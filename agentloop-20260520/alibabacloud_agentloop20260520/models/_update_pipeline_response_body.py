@@ -9,7 +9,7 @@ class UpdatePipelineResponseBody(DaraModel):
         self,
         request_id: str = None,
     ):
-        # The request ID, used to locate the request for troubleshooting.
+        # The request ID, which is used to locate the request during troubleshooting.
         self.request_id = request_id
 
     def validate(self):

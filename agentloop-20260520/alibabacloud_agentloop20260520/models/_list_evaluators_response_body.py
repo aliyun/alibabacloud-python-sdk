@@ -18,7 +18,7 @@ class ListEvaluatorsResponseBody(DaraModel):
     ):
         # The list of evaluator summaries.
         self.evaluators = evaluators
-        # The number of entries per page used for this request.
+        # The number of entries per page used in this request.
         self.max_results = max_results
         # The pagination token for the next page.
         self.next_token = next_token
@@ -90,12 +90,14 @@ class ListEvaluatorsResponseBodyEvaluators(DaraModel):
         metric_name: str = None,
         name: str = None,
         properties: Dict[str, Any] = None,
+        selectable: bool = None,
+        status: str = None,
         type: str = None,
         updated_at: int = None,
     ):
         # The list of annotation tags.
         self.annotations = annotations
-        # The creation time. The value is a UNIX timestamp in seconds.
+        # The creation time, as a UNIX timestamp in seconds.
         self.created_at = created_at
         # The evaluator description.
         self.description = description
@@ -109,9 +111,13 @@ class ListEvaluatorsResponseBodyEvaluators(DaraModel):
         self.name = name
         # The evaluator properties.
         self.properties = properties
+        # Specifies whether the evaluator has a default version available for selection in new evaluation tasks or experiment plans.
+        self.selectable = selectable
+        # The status of the latest evaluator version. DRAFT indicates a draft, PUBLISHED indicates published, and OFFLINE indicates offline.
+        self.status = status
         # The evaluator type.
         self.type = type
-        # The update time. The value is a UNIX timestamp in seconds.
+        # The update time, as a UNIX timestamp in seconds.
         self.updated_at = updated_at
 
     def validate(self):
@@ -146,6 +152,12 @@ class ListEvaluatorsResponseBodyEvaluators(DaraModel):
         if self.properties is not None:
             result['properties'] = self.properties
 
+        if self.selectable is not None:
+            result['selectable'] = self.selectable
+
+        if self.status is not None:
+            result['status'] = self.status
+
         if self.type is not None:
             result['type'] = self.type
 
@@ -179,6 +191,12 @@ class ListEvaluatorsResponseBodyEvaluators(DaraModel):
 
         if m.get('properties') is not None:
             self.properties = m.get('properties')
+
+        if m.get('selectable') is not None:
+            self.selectable = m.get('selectable')
+
+        if m.get('status') is not None:
+            self.status = m.get('status')
 
         if m.get('type') is not None:
             self.type = m.get('type')

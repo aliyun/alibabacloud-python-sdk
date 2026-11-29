@@ -14,7 +14,7 @@ class ListTagResourcesResponseBody(DaraModel):
         request_id: str = None,
         tag_resources: List[main_models.ListTagResourcesResponseBodyTagResources] = None,
     ):
-        # The pagination token. An empty value indicates that no additional pages exist.
+        # The pagination token. If no next page exists, this value is empty.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
@@ -75,7 +75,7 @@ class ListTagResourcesResponseBodyTagResources(DaraModel):
         self.resource_type = resource_type
         # The tag key.
         self.tag_key = tag_key
-        # The tag value.
+        # The tag value. If this parameter is omitted, the system matches resources that have the specified key. An empty string exactly matches an empty value. Null values are not allowed.
         self.tag_value = tag_value
 
     def validate(self):

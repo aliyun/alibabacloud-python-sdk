@@ -12,7 +12,7 @@ class ListTagResourcesShrinkRequest(DaraModel):
         resource_type: str = None,
         tag_shrink: str = None,
     ):
-        # The pagination token. An empty value indicates that no additional pages exist.
+        # The pagination token. If no next page exists, this value is empty.
         self.next_token = next_token
         # The list of resource IDs.
         self.resource_id_shrink = resource_id_shrink
@@ -20,7 +20,7 @@ class ListTagResourcesShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.resource_type = resource_type
-        # The tag filter conditions. Multiple conditions are combined with the AND operator. At least one of resourceId and tag must be specified.
+        # The tag filter conditions. Multiple conditions are combined by using the AND operator. At least one of resourceId and tag must be specified.
         self.tag_shrink = tag_shrink
 
     def validate(self):

@@ -11,11 +11,11 @@ class CreateEvaluatorResponseBody(DaraModel):
         request_id: str = None,
         version: str = None,
     ):
-        # The evaluator name.
+        # The name of the evaluator.
         self.name = name
         # The request ID.
         self.request_id = request_id
-        # The version number that is created.
+        # The created version number.
         self.version = version
 
     def validate(self):

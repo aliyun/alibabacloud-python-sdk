@@ -14,29 +14,32 @@ class CreateEvaluatorSkillRequest(DaraModel):
         description: str = None,
         display_name: str = None,
         enable: bool = None,
+        evaluator_version: str = None,
         files: List[main_models.CreateEvaluatorSkillRequestFiles] = None,
         skill_name: str = None,
         client_token: str = None,
     ):
-        # The AgentSpace name.
+        # The name of the AgentSpace.
         # 
         # This parameter is required.
         self.agent_space = agent_space
-        # The skill description.
+        # The description of the skill.
         self.description = description
         # The display name of the skill.
         self.display_name = display_name
         # Specifies whether to enable the skill.
         self.enable = enable
+        # The target evaluator version number for creating the skill. If omitted, the latestVersion of the evaluator is used.
+        self.evaluator_version = evaluator_version
         # The list of skill files.
         # 
         # This parameter is required.
         self.files = files
-        # The skill name.
+        # The name of the skill.
         # 
         # This parameter is required.
         self.skill_name = skill_name
-        # The idempotency token. CloudSpec declares this query parameter, but the backend does not currently perform idempotency comparison.
+        # The idempotency token. CloudSpec declares this query parameter, but the backend does not currently perform idempotency checks.
         self.client_token = client_token
 
     def validate(self):
@@ -61,6 +64,9 @@ class CreateEvaluatorSkillRequest(DaraModel):
 
         if self.enable is not None:
             result['enable'] = self.enable
+
+        if self.evaluator_version is not None:
+            result['evaluatorVersion'] = self.evaluator_version
 
         result['files'] = []
         if self.files is not None:
@@ -88,6 +94,9 @@ class CreateEvaluatorSkillRequest(DaraModel):
 
         if m.get('enable') is not None:
             self.enable = m.get('enable')
+
+        if m.get('evaluatorVersion') is not None:
+            self.evaluator_version = m.get('evaluatorVersion')
 
         self.files = []
         if m.get('files') is not None:
@@ -118,7 +127,7 @@ class CreateEvaluatorSkillRequestFiles(DaraModel):
         # 
         # This parameter is required.
         self.name = name
-        # The remark for the file.
+        # The remark of the file.
         self.remark = remark
 
     def validate(self):

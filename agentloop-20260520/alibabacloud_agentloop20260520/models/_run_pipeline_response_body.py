@@ -13,7 +13,7 @@ class RunPipelineResponseBody(DaraModel):
         run_id: str = None,
         status: str = None,
     ):
-        # The name of the AgentSpace.
+        # The name of the AgentSpace where the pipeline is located.
         self.agent_space_name = agent_space_name
         # The name of the pipeline.
         self.pipeline_name = pipeline_name

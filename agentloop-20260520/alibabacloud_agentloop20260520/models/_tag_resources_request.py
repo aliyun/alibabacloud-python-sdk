@@ -22,7 +22,7 @@ class TagResourcesRequest(DaraModel):
         # 
         # This parameter is required.
         self.resource_type = resource_type
-        # The list of tags. Up to 20 tag key-value pairs are supported at a time.
+        # The list of tags. You can specify up to 20 tag key-value pairs at a time.
         self.tag = tag
 
     def validate(self):
@@ -71,16 +71,16 @@ class TagResourcesRequestTag(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The tag key. Format requirements:
+        # The tag key. Format requirements are as follows:
         # 
         # - The length must be 1 to 128 characters.
-        # - The key cannot contain "http://" or "https://".
-        # - The key cannot start with "acs:" or "aliyun".
+        # - It cannot contain "http://" or "https://".
+        # - It cannot start with "acs:" or "aliyun".
         self.key = key
-        # The tag value. Format requirements:
+        # The tag value. Format requirements are as follows:
         # 
         # - The length must be 1 to 128 characters.
-        # - The value cannot contain "http://" or "https://".
+        # - It cannot contain "http://" or "https://".
         self.value = value
 
     def validate(self):

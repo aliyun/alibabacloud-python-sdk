@@ -18,7 +18,7 @@ class ListEvaluatorsRequest(DaraModel):
         # 
         # This parameter is required.
         self.agent_space = agent_space
-        # The number of entries returned per page. Default value: 20. Maximum value: 100.
+        # The number of entries to return per page. Default value: 20. Maximum value: 100.
         self.max_results = max_results
         # The fuzzy search condition for the evaluator name.
         self.name = name

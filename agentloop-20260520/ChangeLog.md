@@ -1,3 +1,13 @@
+2026-11-29 Version: 2.8.1
+- Update API CreatePipeline: add request parameters body.source.oss.
+- Update API GetPipeline: add response parameters Body.source.oss.
+- Update API ListPipelines: add response parameters Body.pipelines.$.source.oss.
+- Update API PreviewPipeline: add request parameters body.source.oss.
+- Update API PreviewPipeline: add response parameters Body.meta.failedRows.
+- Update API PreviewPipeline: add response parameters Body.meta.skippedRows.
+- Update API UpdatePipeline: add request parameters body.source.oss.
+
+
 2026-11-23 Version: 2.6.1
 - Generated python 2026-05-20 for AgentLoop.
 

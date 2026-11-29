@@ -45,6 +45,86 @@ class Client(OpenApiClient):
             return endpoint_map.get(region_id)
         return Utils.get_endpoint_rules(product_id, region_id, endpoint_rule, network, suffix)
 
+    def add_audit_conversion_source_with_options(
+        self,
+        agent_space: str,
+        type: str,
+        instance_id: str,
+        request: main_models.AddAuditConversionSourceRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.AddAuditConversionSourceResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'AddAuditConversionSource',
+            version = '2026-05-20',
+            protocol = 'HTTPS',
+            pathname = f'/agentspace/{DaraURL.percent_encode(agent_space)}/audit/sources/{DaraURL.percent_encode(type)}/{DaraURL.percent_encode(instance_id)}',
+            method = 'PUT',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'none'
+        )
+        return DaraCore.from_map(
+            main_models.AddAuditConversionSourceResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def add_audit_conversion_source_with_options_async(
+        self,
+        agent_space: str,
+        type: str,
+        instance_id: str,
+        request: main_models.AddAuditConversionSourceRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.AddAuditConversionSourceResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'AddAuditConversionSource',
+            version = '2026-05-20',
+            protocol = 'HTTPS',
+            pathname = f'/agentspace/{DaraURL.percent_encode(agent_space)}/audit/sources/{DaraURL.percent_encode(type)}/{DaraURL.percent_encode(instance_id)}',
+            method = 'PUT',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'none'
+        )
+        return DaraCore.from_map(
+            main_models.AddAuditConversionSourceResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def add_audit_conversion_source(
+        self,
+        agent_space: str,
+        type: str,
+        instance_id: str,
+        request: main_models.AddAuditConversionSourceRequest,
+    ) -> main_models.AddAuditConversionSourceResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.add_audit_conversion_source_with_options(agent_space, type, instance_id, request, headers, runtime)
+
+    async def add_audit_conversion_source_async(
+        self,
+        agent_space: str,
+        type: str,
+        instance_id: str,
+        request: main_models.AddAuditConversionSourceRequest,
+    ) -> main_models.AddAuditConversionSourceResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.add_audit_conversion_source_with_options_async(agent_space, type, instance_id, request, headers, runtime)
+
     def add_dataset_data_with_options(
         self,
         agent_space: str,
@@ -855,6 +935,10 @@ class Client(OpenApiClient):
             body['name'] = request.name
         if not DaraCore.is_null(request.properties):
             body['properties'] = request.properties
+        if not DaraCore.is_null(request.skills):
+            body['skills'] = request.skills
+        if not DaraCore.is_null(request.status):
+            body['status'] = request.status
         if not DaraCore.is_null(request.type):
             body['type'] = request.type
         if not DaraCore.is_null(request.version):
@@ -908,6 +992,10 @@ class Client(OpenApiClient):
             body['name'] = request.name
         if not DaraCore.is_null(request.properties):
             body['properties'] = request.properties
+        if not DaraCore.is_null(request.skills):
+            body['skills'] = request.skills
+        if not DaraCore.is_null(request.status):
+            body['status'] = request.status
         if not DaraCore.is_null(request.type):
             body['type'] = request.type
         if not DaraCore.is_null(request.version):
@@ -973,6 +1061,8 @@ class Client(OpenApiClient):
             body['displayName'] = request.display_name
         if not DaraCore.is_null(request.enable):
             body['enable'] = request.enable
+        if not DaraCore.is_null(request.evaluator_version):
+            body['evaluatorVersion'] = request.evaluator_version
         if not DaraCore.is_null(request.files):
             body['files'] = request.files
         if not DaraCore.is_null(request.skill_name):
@@ -1018,6 +1108,8 @@ class Client(OpenApiClient):
             body['displayName'] = request.display_name
         if not DaraCore.is_null(request.enable):
             body['enable'] = request.enable
+        if not DaraCore.is_null(request.evaluator_version):
+            body['evaluatorVersion'] = request.evaluator_version
         if not DaraCore.is_null(request.files):
             body['files'] = request.files
         if not DaraCore.is_null(request.skill_name):
@@ -1297,6 +1389,106 @@ class Client(OpenApiClient):
         headers = {}
         return await self.create_experiment_run_with_options_async(agent_space, request, headers, runtime)
 
+    def create_multi_modal_task_with_options(
+        self,
+        request: main_models.CreateMultiModalTaskRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateMultiModalTaskResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.agent_space):
+            body['agentSpace'] = request.agent_space
+        if not DaraCore.is_null(request.args):
+            body['args'] = request.args
+        if not DaraCore.is_null(request.arn):
+            body['arn'] = request.arn
+        if not DaraCore.is_null(request.evaluator_ref):
+            body['evaluatorRef'] = request.evaluator_ref
+        if not DaraCore.is_null(request.oss_region):
+            body['ossRegion'] = request.oss_region
+        if not DaraCore.is_null(request.prompt):
+            body['prompt'] = request.prompt
+        if not DaraCore.is_null(request.task_name):
+            body['taskName'] = request.task_name
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateMultiModalTask',
+            version = '2026-05-20',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/media-processings',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateMultiModalTaskResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_multi_modal_task_with_options_async(
+        self,
+        request: main_models.CreateMultiModalTaskRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateMultiModalTaskResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.agent_space):
+            body['agentSpace'] = request.agent_space
+        if not DaraCore.is_null(request.args):
+            body['args'] = request.args
+        if not DaraCore.is_null(request.arn):
+            body['arn'] = request.arn
+        if not DaraCore.is_null(request.evaluator_ref):
+            body['evaluatorRef'] = request.evaluator_ref
+        if not DaraCore.is_null(request.oss_region):
+            body['ossRegion'] = request.oss_region
+        if not DaraCore.is_null(request.prompt):
+            body['prompt'] = request.prompt
+        if not DaraCore.is_null(request.task_name):
+            body['taskName'] = request.task_name
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateMultiModalTask',
+            version = '2026-05-20',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/media-processings',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateMultiModalTaskResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_multi_modal_task(
+        self,
+        request: main_models.CreateMultiModalTaskRequest,
+    ) -> main_models.CreateMultiModalTaskResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.create_multi_modal_task_with_options(request, headers, runtime)
+
+    async def create_multi_modal_task_async(
+        self,
+        request: main_models.CreateMultiModalTaskRequest,
+    ) -> main_models.CreateMultiModalTaskResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.create_multi_modal_task_with_options_async(request, headers, runtime)
+
     def create_optimize_run_with_options(
         self,
         agent_space: str,
@@ -1511,6 +1703,8 @@ class Client(OpenApiClient):
             body['executePolicy'] = request.execute_policy
         if not DaraCore.is_null(request.pipeline):
             body['pipeline'] = request.pipeline
+        if not DaraCore.is_null(request.pipeline_kind):
+            body['pipelineKind'] = request.pipeline_kind
         if not DaraCore.is_null(request.pipeline_name):
             body['pipelineName'] = request.pipeline_name
         if not DaraCore.is_null(request.sink):
@@ -1556,6 +1750,8 @@ class Client(OpenApiClient):
             body['executePolicy'] = request.execute_policy
         if not DaraCore.is_null(request.pipeline):
             body['pipeline'] = request.pipeline
+        if not DaraCore.is_null(request.pipeline_kind):
+            body['pipelineKind'] = request.pipeline_kind
         if not DaraCore.is_null(request.pipeline_name):
             body['pipelineName'] = request.pipeline_name
         if not DaraCore.is_null(request.sink):
@@ -2261,6 +2457,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.agent_space):
             query['agentSpace'] = request.agent_space
+        if not DaraCore.is_null(request.evaluator_version):
+            query['evaluatorVersion'] = request.evaluator_version
         req = open_api_util_models.OpenApiRequest(
             headers = headers,
             query = Utils.query(query)
@@ -2293,6 +2491,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.agent_space):
             query['agentSpace'] = request.agent_space
+        if not DaraCore.is_null(request.evaluator_version):
+            query['evaluatorVersion'] = request.evaluator_version
         req = open_api_util_models.OpenApiRequest(
             headers = headers,
             query = Utils.query(query)
@@ -2917,6 +3117,86 @@ class Client(OpenApiClient):
         headers = {}
         return await self.get_agent_space_with_options_async(agent_space, request, headers, runtime)
 
+    def get_audit_conversion_source_with_options(
+        self,
+        agent_space: str,
+        type: str,
+        instance_id: str,
+        request: main_models.GetAuditConversionSourceRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAuditConversionSourceResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetAuditConversionSource',
+            version = '2026-05-20',
+            protocol = 'HTTPS',
+            pathname = f'/agentspace/{DaraURL.percent_encode(agent_space)}/audit/sources/{DaraURL.percent_encode(type)}/{DaraURL.percent_encode(instance_id)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAuditConversionSourceResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_audit_conversion_source_with_options_async(
+        self,
+        agent_space: str,
+        type: str,
+        instance_id: str,
+        request: main_models.GetAuditConversionSourceRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAuditConversionSourceResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetAuditConversionSource',
+            version = '2026-05-20',
+            protocol = 'HTTPS',
+            pathname = f'/agentspace/{DaraURL.percent_encode(agent_space)}/audit/sources/{DaraURL.percent_encode(type)}/{DaraURL.percent_encode(instance_id)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAuditConversionSourceResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_audit_conversion_source(
+        self,
+        agent_space: str,
+        type: str,
+        instance_id: str,
+        request: main_models.GetAuditConversionSourceRequest,
+    ) -> main_models.GetAuditConversionSourceResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_audit_conversion_source_with_options(agent_space, type, instance_id, request, headers, runtime)
+
+    async def get_audit_conversion_source_async(
+        self,
+        agent_space: str,
+        type: str,
+        instance_id: str,
+        request: main_models.GetAuditConversionSourceRequest,
+    ) -> main_models.GetAuditConversionSourceResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_audit_conversion_source_with_options_async(agent_space, type, instance_id, request, headers, runtime)
+
     def get_context_store_with_options(
         self,
         agent_space: str,
@@ -3409,6 +3689,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.agent_space):
             query['agentSpace'] = request.agent_space
+        if not DaraCore.is_null(request.evaluator_version):
+            query['evaluatorVersion'] = request.evaluator_version
         if not DaraCore.is_null(request.version):
             query['version'] = request.version
         req = open_api_util_models.OpenApiRequest(
@@ -3443,6 +3725,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.agent_space):
             query['agentSpace'] = request.agent_space
+        if not DaraCore.is_null(request.evaluator_version):
+            query['evaluatorVersion'] = request.evaluator_version
         if not DaraCore.is_null(request.version):
             query['version'] = request.version
         req = open_api_util_models.OpenApiRequest(
@@ -4724,6 +5008,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.agent_space):
             query['agentSpace'] = request.agent_space
+        if not DaraCore.is_null(request.evaluator_version):
+            query['evaluatorVersion'] = request.evaluator_version
         if not DaraCore.is_null(request.max_results):
             query['maxResults'] = request.max_results
         if not DaraCore.is_null(request.next_token):
@@ -4759,6 +5045,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.agent_space):
             query['agentSpace'] = request.agent_space
+        if not DaraCore.is_null(request.evaluator_version):
+            query['evaluatorVersion'] = request.evaluator_version
         if not DaraCore.is_null(request.max_results):
             query['maxResults'] = request.max_results
         if not DaraCore.is_null(request.next_token):
@@ -5414,6 +5702,8 @@ class Client(OpenApiClient):
             query['maxResults'] = request.max_results
         if not DaraCore.is_null(request.next_token):
             query['nextToken'] = request.next_token
+        if not DaraCore.is_null(request.pipeline_kind):
+            query['pipelineKind'] = request.pipeline_kind
         if not DaraCore.is_null(request.pipeline_name):
             query['pipelineName'] = request.pipeline_name
         if not DaraCore.is_null(request.schedule_status):
@@ -5455,6 +5745,8 @@ class Client(OpenApiClient):
             query['maxResults'] = request.max_results
         if not DaraCore.is_null(request.next_token):
             query['nextToken'] = request.next_token
+        if not DaraCore.is_null(request.pipeline_kind):
+            query['pipelineKind'] = request.pipeline_kind
         if not DaraCore.is_null(request.pipeline_name):
             query['pipelineName'] = request.pipeline_name
         if not DaraCore.is_null(request.schedule_status):
@@ -5776,6 +6068,86 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.preview_pipeline_with_options_async(agent_space, request, headers, runtime)
+
+    def remove_audit_conversion_source_with_options(
+        self,
+        agent_space: str,
+        type: str,
+        instance_id: str,
+        request: main_models.RemoveAuditConversionSourceRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.RemoveAuditConversionSourceResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'RemoveAuditConversionSource',
+            version = '2026-05-20',
+            protocol = 'HTTPS',
+            pathname = f'/agentspace/{DaraURL.percent_encode(agent_space)}/audit/sources/{DaraURL.percent_encode(type)}/{DaraURL.percent_encode(instance_id)}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'none'
+        )
+        return DaraCore.from_map(
+            main_models.RemoveAuditConversionSourceResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def remove_audit_conversion_source_with_options_async(
+        self,
+        agent_space: str,
+        type: str,
+        instance_id: str,
+        request: main_models.RemoveAuditConversionSourceRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.RemoveAuditConversionSourceResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'RemoveAuditConversionSource',
+            version = '2026-05-20',
+            protocol = 'HTTPS',
+            pathname = f'/agentspace/{DaraURL.percent_encode(agent_space)}/audit/sources/{DaraURL.percent_encode(type)}/{DaraURL.percent_encode(instance_id)}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'none'
+        )
+        return DaraCore.from_map(
+            main_models.RemoveAuditConversionSourceResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def remove_audit_conversion_source(
+        self,
+        agent_space: str,
+        type: str,
+        instance_id: str,
+        request: main_models.RemoveAuditConversionSourceRequest,
+    ) -> main_models.RemoveAuditConversionSourceResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.remove_audit_conversion_source_with_options(agent_space, type, instance_id, request, headers, runtime)
+
+    async def remove_audit_conversion_source_async(
+        self,
+        agent_space: str,
+        type: str,
+        instance_id: str,
+        request: main_models.RemoveAuditConversionSourceRequest,
+    ) -> main_models.RemoveAuditConversionSourceResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.remove_audit_conversion_source_with_options_async(agent_space, type, instance_id, request, headers, runtime)
 
     def resume_pipeline_with_options(
         self,
@@ -6858,12 +7230,18 @@ class Client(OpenApiClient):
             body['annotations'] = request.annotations
         if not DaraCore.is_null(request.config):
             body['config'] = request.config
+        if not DaraCore.is_null(request.create_version):
+            body['createVersion'] = request.create_version
         if not DaraCore.is_null(request.description):
             body['description'] = request.description
         if not DaraCore.is_null(request.display_name):
             body['displayName'] = request.display_name
         if not DaraCore.is_null(request.properties):
             body['properties'] = request.properties
+        if not DaraCore.is_null(request.skills):
+            body['skills'] = request.skills
+        if not DaraCore.is_null(request.status):
+            body['status'] = request.status
         if not DaraCore.is_null(request.version):
             body['version'] = request.version
         if not DaraCore.is_null(request.version_description):
@@ -6906,12 +7284,18 @@ class Client(OpenApiClient):
             body['annotations'] = request.annotations
         if not DaraCore.is_null(request.config):
             body['config'] = request.config
+        if not DaraCore.is_null(request.create_version):
+            body['createVersion'] = request.create_version
         if not DaraCore.is_null(request.description):
             body['description'] = request.description
         if not DaraCore.is_null(request.display_name):
             body['displayName'] = request.display_name
         if not DaraCore.is_null(request.properties):
             body['properties'] = request.properties
+        if not DaraCore.is_null(request.skills):
+            body['skills'] = request.skills
+        if not DaraCore.is_null(request.status):
+            body['status'] = request.status
         if not DaraCore.is_null(request.version):
             body['version'] = request.version
         if not DaraCore.is_null(request.version_description):
@@ -6978,6 +7362,8 @@ class Client(OpenApiClient):
             body['displayName'] = request.display_name
         if not DaraCore.is_null(request.enable):
             body['enable'] = request.enable
+        if not DaraCore.is_null(request.evaluator_version):
+            body['evaluatorVersion'] = request.evaluator_version
         if not DaraCore.is_null(request.files):
             body['files'] = request.files
         req = open_api_util_models.OpenApiRequest(
@@ -7022,6 +7408,8 @@ class Client(OpenApiClient):
             body['displayName'] = request.display_name
         if not DaraCore.is_null(request.enable):
             body['enable'] = request.enable
+        if not DaraCore.is_null(request.evaluator_version):
+            body['evaluatorVersion'] = request.evaluator_version
         if not DaraCore.is_null(request.files):
             body['files'] = request.files
         req = open_api_util_models.OpenApiRequest(
@@ -7064,6 +7452,102 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.update_evaluator_skill_with_options_async(name, skill_name, request, headers, runtime)
+
+    def update_evaluator_version_status_with_options(
+        self,
+        agent_space: str,
+        name: str,
+        request: main_models.UpdateEvaluatorVersionStatusRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateEvaluatorVersionStatusResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.expected_status):
+            body['expectedStatus'] = request.expected_status
+        if not DaraCore.is_null(request.status):
+            body['status'] = request.status
+        if not DaraCore.is_null(request.version):
+            body['version'] = request.version
+        if not DaraCore.is_null(request.version_description):
+            body['versionDescription'] = request.version_description
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateEvaluatorVersionStatus',
+            version = '2026-05-20',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/evaluators/{DaraURL.percent_encode(agent_space)}/{DaraURL.percent_encode(name)}/version-status',
+            method = 'PUT',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateEvaluatorVersionStatusResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_evaluator_version_status_with_options_async(
+        self,
+        agent_space: str,
+        name: str,
+        request: main_models.UpdateEvaluatorVersionStatusRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateEvaluatorVersionStatusResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.expected_status):
+            body['expectedStatus'] = request.expected_status
+        if not DaraCore.is_null(request.status):
+            body['status'] = request.status
+        if not DaraCore.is_null(request.version):
+            body['version'] = request.version
+        if not DaraCore.is_null(request.version_description):
+            body['versionDescription'] = request.version_description
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateEvaluatorVersionStatus',
+            version = '2026-05-20',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/evaluators/{DaraURL.percent_encode(agent_space)}/{DaraURL.percent_encode(name)}/version-status',
+            method = 'PUT',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateEvaluatorVersionStatusResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_evaluator_version_status(
+        self,
+        agent_space: str,
+        name: str,
+        request: main_models.UpdateEvaluatorVersionStatusRequest,
+    ) -> main_models.UpdateEvaluatorVersionStatusResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.update_evaluator_version_status_with_options(agent_space, name, request, headers, runtime)
+
+    async def update_evaluator_version_status_async(
+        self,
+        agent_space: str,
+        name: str,
+        request: main_models.UpdateEvaluatorVersionStatusRequest,
+    ) -> main_models.UpdateEvaluatorVersionStatusResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.update_evaluator_version_status_with_options_async(agent_space, name, request, headers, runtime)
 
     def update_experiment_plan_with_options(
         self,

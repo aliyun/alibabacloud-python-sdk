@@ -9,6 +9,7 @@ class ListPipelinesRequest(DaraModel):
         self,
         max_results: int = None,
         next_token: str = None,
+        pipeline_kind: str = None,
         pipeline_name: str = None,
         schedule_status: str = None,
         schedule_type: str = None,
@@ -16,15 +17,17 @@ class ListPipelinesRequest(DaraModel):
     ):
         # The maximum number of pipelines to return in the current request. Default value: 20. Maximum value: 100.
         self.max_results = max_results
-        # The pagination token. Pass the nextToken value from the previous response to retrieve the next page of results. Do not specify this parameter for the first request.
+        # The pagination token. Pass the nextToken value from the previous response to retrieve the next page. Do not specify this parameter for the first request.
         self.next_token = next_token
-        # The name of the pipeline. Supports exact matching. If not specified, the results are not filtered by pipeline name.
+        # The pipeline type used for filtering. Valid values: PROCESSING (data processing) and ORCHESTRATION (orchestration task). Default value: PROCESSING.
+        self.pipeline_kind = pipeline_kind
+        # The pipeline name used for filtering. Exact match is supported. If you do not specify this parameter, pipelines are not filtered by name.
         self.pipeline_name = pipeline_name
-        # The schedule status. Valid values: None (no schedule), Active (active), Paused (paused), and Terminated (terminated). If not specified, the results are not filtered by schedule status.
+        # The schedule status used for filtering. Valid values: None (no schedule), Active, Paused, and Terminated. If you do not specify this parameter, pipelines are not filtered by schedule status.
         self.schedule_status = schedule_status
-        # The schedule type. Valid values: RunOnce (single execution), Scheduled (periodic scheduling), and Continuous (continuous execution driven by trace source signals). If not specified, the results are not filtered by schedule type.
+        # The schedule type used for filtering. Valid values: RunOnce (single execution) and Scheduled (periodic scheduling). If you do not specify this parameter, pipelines are not filtered by schedule type.
         self.schedule_type = schedule_type
-        # The name of the output dataset. Supports exact matching and applies to standard sinks, conditional branch sinks, and default sinks. If not specified, the results are not filtered by sink name.
+        # The name of the output dataset used for exact match filtering. This parameter matches regular sinks, conditional branch sinks, and default sinks. If you do not specify this parameter, pipelines are not filtered by sink name.
         self.sink_name = sink_name
 
     def validate(self):
@@ -40,6 +43,9 @@ class ListPipelinesRequest(DaraModel):
 
         if self.next_token is not None:
             result['nextToken'] = self.next_token
+
+        if self.pipeline_kind is not None:
+            result['pipelineKind'] = self.pipeline_kind
 
         if self.pipeline_name is not None:
             result['pipelineName'] = self.pipeline_name
@@ -62,6 +68,9 @@ class ListPipelinesRequest(DaraModel):
 
         if m.get('nextToken') is not None:
             self.next_token = m.get('nextToken')
+
+        if m.get('pipelineKind') is not None:
+            self.pipeline_kind = m.get('pipelineKind')
 
         if m.get('pipelineName') is not None:
             self.pipeline_name = m.get('pipelineName')

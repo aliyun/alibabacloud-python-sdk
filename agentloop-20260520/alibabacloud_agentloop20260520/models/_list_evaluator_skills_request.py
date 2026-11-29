@@ -8,6 +8,7 @@ class ListEvaluatorSkillsRequest(DaraModel):
     def __init__(
         self,
         agent_space: str = None,
+        evaluator_version: str = None,
         max_results: int = None,
         next_token: str = None,
     ):
@@ -15,7 +16,9 @@ class ListEvaluatorSkillsRequest(DaraModel):
         # 
         # This parameter is required.
         self.agent_space = agent_space
-        # The number of entries per page.
+        # The custom evaluator version for which to query the list of skills. If omitted, the latestVersion of the evaluator is used.
+        self.evaluator_version = evaluator_version
+        # The maximum number of results per page.
         self.max_results = max_results
         # The pagination token for the next page.
         self.next_token = next_token
@@ -31,6 +34,9 @@ class ListEvaluatorSkillsRequest(DaraModel):
         if self.agent_space is not None:
             result['agentSpace'] = self.agent_space
 
+        if self.evaluator_version is not None:
+            result['evaluatorVersion'] = self.evaluator_version
+
         if self.max_results is not None:
             result['maxResults'] = self.max_results
 
@@ -43,6 +49,9 @@ class ListEvaluatorSkillsRequest(DaraModel):
         m = m or dict()
         if m.get('agentSpace') is not None:
             self.agent_space = m.get('agentSpace')
+
+        if m.get('evaluatorVersion') is not None:
+            self.evaluator_version = m.get('evaluatorVersion')
 
         if m.get('maxResults') is not None:
             self.max_results = m.get('maxResults')

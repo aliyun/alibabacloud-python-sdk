@@ -14,6 +14,7 @@ class UpdateEvaluatorSkillRequest(DaraModel):
         description: str = None,
         display_name: str = None,
         enable: bool = None,
+        evaluator_version: str = None,
         files: List[main_models.UpdateEvaluatorSkillRequestFiles] = None,
         client_token: str = None,
     ):
@@ -25,8 +26,10 @@ class UpdateEvaluatorSkillRequest(DaraModel):
         self.description = description
         # The display name of the skill.
         self.display_name = display_name
-        # Specifies whether the skill is enabled.
+        # Specifies whether to enable the skill.
         self.enable = enable
+        # The target evaluator version for updating the skill. If omitted, the latestVersion of the evaluator is used.
+        self.evaluator_version = evaluator_version
         # The list of skill files. If specified, the content of the skill files is updated.
         self.files = files
         # The idempotency token. CloudSpec declares this query parameter, but the backend does not currently perform idempotency checks.
@@ -55,6 +58,9 @@ class UpdateEvaluatorSkillRequest(DaraModel):
         if self.enable is not None:
             result['enable'] = self.enable
 
+        if self.evaluator_version is not None:
+            result['evaluatorVersion'] = self.evaluator_version
+
         result['files'] = []
         if self.files is not None:
             for k1 in self.files:
@@ -78,6 +84,9 @@ class UpdateEvaluatorSkillRequest(DaraModel):
 
         if m.get('enable') is not None:
             self.enable = m.get('enable')
+
+        if m.get('evaluatorVersion') is not None:
+            self.evaluator_version = m.get('evaluatorVersion')
 
         self.files = []
         if m.get('files') is not None:

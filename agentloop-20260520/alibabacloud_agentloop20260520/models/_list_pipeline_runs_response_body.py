@@ -16,11 +16,11 @@ class ListPipelineRunsResponseBody(DaraModel):
         runs: List[main_models.ListPipelineRunsResponseBodyRuns] = None,
         total_count: int = None,
     ):
-        # The maximum number of entries per page specified in the request. This value is echoed in the response.
+        # The maximum number of entries per page specified in the request. This is an echoed value.
         self.max_results = max_results
         # The token for the next page. An empty string indicates that the current page is the last page.
         self.next_token = next_token
-        # The request ID. You can use this ID to locate the request when troubleshooting issues.
+        # The request ID, which is used to locate the request during troubleshooting.
         self.request_id = request_id
         # The list of runs.
         self.runs = runs
@@ -95,25 +95,27 @@ class ListPipelineRunsResponseBodyRuns(DaraModel):
         start_time: str = None,
         stats: Dict[str, Any] = None,
         status: str = None,
+        task_version: int = None,
         to_time: int = None,
+        total_count: int = None,
         trigger_time: str = None,
         trigger_type: str = None,
     ):
-        # The name of the AgentSpace to which the run belongs.
+        # The name of the AgentSpace where the run is located.
         self.agent_space_name = agent_space_name
-        # The current attempt number.
+        # The current number of retries.
         self.attempt = attempt
         # The semantic error code.
         self.error_code = error_code
-        # The error message.
+        # The error message. When an OSS import fails or partially succeeds, this field may contain a failure summary and up to three examples, including the package root or object path and the cause.
         self.error_message = error_message
         # The finish time in ISO 8601 UTC format.
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mm:ss.SSSZ
         self.finish_time = finish_time
-        # The start time of the data window. The value is a UNIX timestamp in seconds.
+        # The start time of the data window in UNIX seconds.
         self.from_time = from_time
-        # The maximum number of attempts.
+        # The maximum number of retries.
         self.max_attempts = max_attempts
         # The next retry time in ISO 8601 UTC format.
         # 
@@ -123,16 +125,22 @@ class ListPipelineRunsResponseBodyRuns(DaraModel):
         self.pipeline_name = pipeline_name
         # Run Id
         self.run_id = run_id
-        # The start time of the execution in ISO 8601 UTC format.
+        # The execution start time in ISO 8601 UTC format.
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mm:ss.SSSZ
         self.start_time = start_time
-        # The run statistics metrics, including processedRows (number of processed rows), processedBytes (number of processed bytes), outputRows (number of output rows), outputBytes (number of output bytes), elapsedMs (elapsed time in milliseconds), cpuSec (CPU seconds), cpuCores (number of CPU cores), and tokenCount (number of consumed tokens).
+        # The run statistics, including processedRows (processed rows), processedBytes (processed bytes), outputRows (output rows), outputBytes (output bytes), elapsedMs (elapsed milliseconds), cpuSec (CPU seconds), cpuCores (CPU cores), and tokenCount (consumed tokens).
+        # 
+        # For OSS import row-level billing, `work_total` (billed), `work_success` (successful), `work_failed` (failed), and `work_skipped` (skipped) are used. Package-level failures are billed separately. `work_failed` can be `0` only when there are package-level failures.
         self.stats = stats
         # The run status. Valid values: Pending, Running, Succeeded, Failed, and Cancelled.
         self.status = status
-        # The end time of the data window. The value is a UNIX timestamp in seconds.
+        # The frozen task version number.
+        self.task_version = task_version
+        # The end time of the data window in UNIX seconds.
         self.to_time = to_time
+        # The total number of input records.
+        self.total_count = total_count
         # The trigger time in ISO 8601 UTC format.
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mm:ss.SSSZ
@@ -187,8 +195,14 @@ class ListPipelineRunsResponseBodyRuns(DaraModel):
         if self.status is not None:
             result['status'] = self.status
 
+        if self.task_version is not None:
+            result['taskVersion'] = self.task_version
+
         if self.to_time is not None:
             result['toTime'] = self.to_time
+
+        if self.total_count is not None:
+            result['totalCount'] = self.total_count
 
         if self.trigger_time is not None:
             result['triggerTime'] = self.trigger_time
@@ -239,8 +253,14 @@ class ListPipelineRunsResponseBodyRuns(DaraModel):
         if m.get('status') is not None:
             self.status = m.get('status')
 
+        if m.get('taskVersion') is not None:
+            self.task_version = m.get('taskVersion')
+
         if m.get('toTime') is not None:
             self.to_time = m.get('toTime')
+
+        if m.get('totalCount') is not None:
+            self.total_count = m.get('totalCount')
 
         if m.get('triggerTime') is not None:
             self.trigger_time = m.get('triggerTime')

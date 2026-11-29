@@ -14,7 +14,7 @@ class PreviewPipelineResponseBody(DaraModel):
         meta: main_models.PreviewPipelineResponseBodyMeta = None,
         request_id: str = None,
     ):
-        # The collection of sample rows. This array of maps includes only the first N rows (up to 5 rows by default) and does not reflect the complete write plan.
+        # data is a collection of sample rows (maps in an array) and contains only the first N rows (up to 5 rows by default). It does not reflect the complete write plan.
         self.data = data
         # The query metadata.
         self.meta = meta
@@ -64,6 +64,7 @@ class PreviewPipelineResponseBodyMeta(DaraModel):
         cpu_cores: int = None,
         cpu_sec: float = None,
         elapsed_millisecond: int = None,
+        failed_rows: int = None,
         has_sql: bool = None,
         is_accurate: bool = None,
         keys: List[str] = None,
@@ -74,12 +75,13 @@ class PreviewPipelineResponseBodyMeta(DaraModel):
         progress: str = None,
         scan_bytes: int = None,
         schema: Dict[str, main_models.MetaSchemaValue] = None,
+        skipped_rows: int = None,
         terms: List[Dict[str, Any]] = None,
         where_query: str = None,
     ):
-        # The SPL statement for aggregation analysis.
+        # The Search Processing Language (SPL) statement for aggregation analysis.
         self.agg_query = agg_query
-        # The mapping from column names to data types, such as string, long, double, or json.
+        # meta.columnTypes provides a mapping from column names to data types, such as string, long, double, and json.
         self.column_types = column_types
         # The number of matched log entries.
         self.count = count
@@ -89,29 +91,33 @@ class PreviewPipelineResponseBodyMeta(DaraModel):
         self.cpu_sec = cpu_sec
         # The query duration in milliseconds.
         self.elapsed_millisecond = elapsed_millisecond
-        # Indicates whether an SQL query is used.
+        # The number of rows that failed to be processed in the preview sample. This field is omitted if it is not counted or the count is 0.
+        self.failed_rows = failed_rows
+        # Specifies whether an SQL query is used.
         self.has_sql = has_sql
-        # Indicates whether nanosecond-level ordering is enabled.
+        # Specifies whether nanosecond-level ordering is enabled.
         self.is_accurate = is_accurate
         # The list of result column names.
         self.keys = keys
-        # The maximum number of returned rows.
+        # The maximum number of returned result rows.
         self.limited = limited
         # The query mode identifier.
         self.mode = mode
-        # The number of processed data bytes.
+        # The number of bytes of processed data.
         self.processed_bytes = processed_bytes
         # The number of processed log rows.
         self.processed_rows = processed_rows
-        # The Simple Log Service (SLS) query progress. A value of Complete indicates that the query is finished.
+        # The SLS query progress. A value of Complete indicates that the query is completed.
         self.progress = progress
-        # The number of scanned raw data bytes.
+        # The number of bytes of scanned raw data.
         self.scan_bytes = scan_bytes
-        # The dataset schema for the final output of the pipeline. The keys are field names, and the type in the values supports text, long, double, and json. The field order is determined by the keys field.
+        # The dataset schema of the final pipeline output. The key is the field name, and the type in the value supports text, long, double, and json. The field order is determined by keys.
         self.schema = schema
+        # The number of rows skipped in the preview sample, such as rows filtered by the processing chain. This field is omitted if it is not counted or the count is 0.
+        self.skipped_rows = skipped_rows
         # The column types and aggregation information.
         self.terms = terms
-        # The SPL statement for the filter condition.
+        # The SPL statement for filter conditions.
         self.where_query = where_query
 
     def validate(self):
@@ -142,6 +148,9 @@ class PreviewPipelineResponseBodyMeta(DaraModel):
 
         if self.elapsed_millisecond is not None:
             result['elapsedMillisecond'] = self.elapsed_millisecond
+
+        if self.failed_rows is not None:
+            result['failedRows'] = self.failed_rows
 
         if self.has_sql is not None:
             result['hasSQL'] = self.has_sql
@@ -175,6 +184,9 @@ class PreviewPipelineResponseBodyMeta(DaraModel):
             for k1, v1 in self.schema.items():
                 result['schema'][k1] = v1.to_map() if v1 else None
 
+        if self.skipped_rows is not None:
+            result['skippedRows'] = self.skipped_rows
+
         if self.terms is not None:
             result['terms'] = self.terms
 
@@ -202,6 +214,9 @@ class PreviewPipelineResponseBodyMeta(DaraModel):
 
         if m.get('elapsedMillisecond') is not None:
             self.elapsed_millisecond = m.get('elapsedMillisecond')
+
+        if m.get('failedRows') is not None:
+            self.failed_rows = m.get('failedRows')
 
         if m.get('hasSQL') is not None:
             self.has_sql = m.get('hasSQL')
@@ -235,6 +250,9 @@ class PreviewPipelineResponseBodyMeta(DaraModel):
             for k1, v1 in m.get('schema').items():
                 temp_model = main_models.MetaSchemaValue()
                 self.schema[k1] = temp_model.from_map(v1)
+
+        if m.get('skippedRows') is not None:
+            self.skipped_rows = m.get('skippedRows')
 
         if m.get('terms') is not None:
             self.terms = m.get('terms')

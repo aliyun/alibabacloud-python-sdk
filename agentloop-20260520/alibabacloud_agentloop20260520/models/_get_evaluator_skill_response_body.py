@@ -60,7 +60,7 @@ class GetEvaluatorSkillResponseBodySkill(DaraModel):
         updated_at: int = None,
         versions: List[main_models.GetEvaluatorSkillResponseBodySkillVersions] = None,
     ):
-        # The creation time, in seconds-level UNIX timestamp.
+        # The creation time. UNIX timestamp in seconds.
         self.created_at = created_at
         # The current version.
         self.current_version = current_version
@@ -68,15 +68,15 @@ class GetEvaluatorSkillResponseBodySkill(DaraModel):
         self.description = description
         # The display name.
         self.display_name = display_name
-        # Indicates whether the skill is enabled.
+        # Specifies whether the skill is enabled.
         self.enable = enable
         # The list of skill files.
         self.files = files
         # The latest version.
         self.latest_version = latest_version
-        # The skill name.
+        # The name of the skill.
         self.skill_name = skill_name
-        # The update time, in seconds-level UNIX timestamp.
+        # The update time. UNIX timestamp in seconds.
         self.updated_at = updated_at
         # The list of skill versions.
         self.versions = versions
@@ -179,7 +179,7 @@ class GetEvaluatorSkillResponseBodySkillVersions(DaraModel):
         version: str = None,
         version_description: str = None,
     ):
-        # The version creation time, in seconds-level UNIX timestamp.
+        # The creation time of the version. UNIX timestamp in seconds.
         self.created_at = created_at
         # The version number.
         self.version = version

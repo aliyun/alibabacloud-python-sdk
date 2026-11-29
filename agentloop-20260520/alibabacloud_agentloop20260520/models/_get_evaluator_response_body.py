@@ -60,19 +60,22 @@ class GetEvaluatorResponseBodyEvaluator(DaraModel):
         metric_name: str = None,
         name: str = None,
         properties: Dict[str, Any] = None,
+        selectable: bool = None,
+        skills: List[main_models.GetEvaluatorResponseBodyEvaluatorSkills] = None,
+        status: str = None,
         type: str = None,
         updated_at: int = None,
         versions: List[main_models.GetEvaluatorResponseBodyEvaluatorVersions] = None,
     ):
         # The AgentSpace name.
         self.agent_space = agent_space
-        # The list of annotations.
+        # The list of annotation tags.
         self.annotations = annotations
-        # The configuration of the current version.
+        # The current version configuration.
         self.config = config
-        # The creation time, in seconds-level UNIX timestamp.
+        # The creation time. The value is a UNIX timestamp in seconds.
         self.created_at = created_at
-        # The version number returned in the current response.
+        # The current version number.
         self.current_version = current_version
         # The evaluator description.
         self.description = description
@@ -86,14 +89,24 @@ class GetEvaluatorResponseBodyEvaluator(DaraModel):
         self.name = name
         # The evaluator properties.
         self.properties = properties
+        # Indicates whether this version can be selected when creating an evaluation task or an experiment plan.
+        self.selectable = selectable
+        # The list of business skill summaries for the queried evaluator version.
+        self.skills = skills
+        # The version status. DRAFT indicates a draft. PUBLISHED indicates that the version is published. OFFLINE indicates that the version is offline.
+        self.status = status
         # The evaluator type.
         self.type = type
-        # The update time, in seconds-level UNIX timestamp.
+        # The update time. The value is a UNIX timestamp in seconds.
         self.updated_at = updated_at
         # The list of versions.
         self.versions = versions
 
     def validate(self):
+        if self.skills:
+            for v1 in self.skills:
+                 if v1:
+                    v1.validate()
         if self.versions:
             for v1 in self.versions:
                  if v1:
@@ -136,6 +149,17 @@ class GetEvaluatorResponseBodyEvaluator(DaraModel):
 
         if self.properties is not None:
             result['properties'] = self.properties
+
+        if self.selectable is not None:
+            result['selectable'] = self.selectable
+
+        result['skills'] = []
+        if self.skills is not None:
+            for k1 in self.skills:
+                result['skills'].append(k1.to_map() if k1 else None)
+
+        if self.status is not None:
+            result['status'] = self.status
 
         if self.type is not None:
             result['type'] = self.type
@@ -185,6 +209,18 @@ class GetEvaluatorResponseBodyEvaluator(DaraModel):
         if m.get('properties') is not None:
             self.properties = m.get('properties')
 
+        if m.get('selectable') is not None:
+            self.selectable = m.get('selectable')
+
+        self.skills = []
+        if m.get('skills') is not None:
+            for k1 in m.get('skills'):
+                temp_model = main_models.GetEvaluatorResponseBodyEvaluatorSkills()
+                self.skills.append(temp_model.from_map(k1))
+
+        if m.get('status') is not None:
+            self.status = m.get('status')
+
         if m.get('type') is not None:
             self.type = m.get('type')
 
@@ -203,11 +239,20 @@ class GetEvaluatorResponseBodyEvaluatorVersions(DaraModel):
     def __init__(
         self,
         created_at: int = None,
+        selectable: bool = None,
+        status: str = None,
+        updated_at: int = None,
         version: str = None,
         version_description: str = None,
     ):
-        # The version creation time, in seconds-level UNIX timestamp.
+        # The time when the version was created. The value is a UNIX timestamp in seconds.
         self.created_at = created_at
+        # Indicates whether this version can be selected when creating an evaluation task or an experiment plan.
+        self.selectable = selectable
+        # The version status. DRAFT indicates a draft. PUBLISHED indicates that the version is published. OFFLINE indicates that the version is offline.
+        self.status = status
+        # The time when the version was last updated. The value is a UNIX timestamp in seconds.
+        self.updated_at = updated_at
         # The version number.
         self.version = version
         # The version description.
@@ -224,6 +269,15 @@ class GetEvaluatorResponseBodyEvaluatorVersions(DaraModel):
         if self.created_at is not None:
             result['createdAt'] = self.created_at
 
+        if self.selectable is not None:
+            result['selectable'] = self.selectable
+
+        if self.status is not None:
+            result['status'] = self.status
+
+        if self.updated_at is not None:
+            result['updatedAt'] = self.updated_at
+
         if self.version is not None:
             result['version'] = self.version
 
@@ -237,11 +291,84 @@ class GetEvaluatorResponseBodyEvaluatorVersions(DaraModel):
         if m.get('createdAt') is not None:
             self.created_at = m.get('createdAt')
 
+        if m.get('selectable') is not None:
+            self.selectable = m.get('selectable')
+
+        if m.get('status') is not None:
+            self.status = m.get('status')
+
+        if m.get('updatedAt') is not None:
+            self.updated_at = m.get('updatedAt')
+
         if m.get('version') is not None:
             self.version = m.get('version')
 
         if m.get('versionDescription') is not None:
             self.version_description = m.get('versionDescription')
+
+        return self
+
+class GetEvaluatorResponseBodyEvaluatorSkills(DaraModel):
+    def __init__(
+        self,
+        current_version: str = None,
+        description: str = None,
+        display_name: str = None,
+        enable: bool = None,
+        skill_name: str = None,
+    ):
+        # The skill revision number used by this evaluator version.
+        self.current_version = current_version
+        # The description of the skill purpose.
+        self.description = description
+        # The display name of the skill.
+        self.display_name = display_name
+        # Indicates whether the skill is enabled in the queried evaluator version.
+        self.enable = enable
+        # The skill name.
+        self.skill_name = skill_name
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.current_version is not None:
+            result['currentVersion'] = self.current_version
+
+        if self.description is not None:
+            result['description'] = self.description
+
+        if self.display_name is not None:
+            result['displayName'] = self.display_name
+
+        if self.enable is not None:
+            result['enable'] = self.enable
+
+        if self.skill_name is not None:
+            result['skillName'] = self.skill_name
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('currentVersion') is not None:
+            self.current_version = m.get('currentVersion')
+
+        if m.get('description') is not None:
+            self.description = m.get('description')
+
+        if m.get('displayName') is not None:
+            self.display_name = m.get('displayName')
+
+        if m.get('enable') is not None:
+            self.enable = m.get('enable')
+
+        if m.get('skillName') is not None:
+            self.skill_name = m.get('skillName')
 
         return self
 

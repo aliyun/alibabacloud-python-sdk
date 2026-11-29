@@ -15,13 +15,13 @@ class PreviewPipelineRequest(DaraModel):
         source: main_models.PreviewPipelineRequestSource = None,
         to_time: int = None,
     ):
-        # The start time of the preview data window. The value is a UNIX timestamp in seconds.
+        # The start time of the preview data window, in UNIX seconds.
         self.from_time = from_time
         # The pipeline configuration, including node orchestration.
         self.pipeline = pipeline
         # The data source of the pipeline.
         self.source = source
-        # The end time of the preview data window. The value is a UNIX timestamp in seconds.
+        # The end time of the preview data window, in UNIX seconds.
         self.to_time = to_time
 
     def validate(self):
@@ -73,18 +73,21 @@ class PreviewPipelineRequestSource(DaraModel):
         dataset: main_models.PreviewPipelineRequestSourceDataset = None,
         input_fields: List[main_models.PreviewPipelineRequestSourceInputFields] = None,
         logstore: main_models.PreviewPipelineRequestSourceLogstore = None,
+        oss: main_models.PipelineOssSource = None,
         trajectory: main_models.PreviewPipelineRequestSourceTrajectory = None,
         type: str = None,
     ):
-        # The dataset datasource config in the current AgentSpace.
+        # The datasource config for the dataset in the current AgentSpace.
         self.dataset = dataset
-        # The input fields and their data types. This applies to all data source types.
+        # The input fields and field types. For OSS sources, the server derives input fields from metadata. Omit source.inputFields.
         self.input_fields = input_fields
-        # The Simple Log Service (SLS) Logstore datasource config.
+        # The datasource config for Simple Log Service (SLS) Logstore.
         self.logstore = logstore
-        # The trajectory data configuration. This parameter is optional and takes effect only when the type is trace. It obtains ATIF standard trajectory data from the trajectory cleaning service and extends it based on features.
+        # When source.type is oss, format, region, roleArn, and uri in source.oss are required. formatOptions can be omitted or passed as an empty object {}. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error.
+        self.oss = oss
+        # The trajectory data configuration. This parameter is optional and takes effect only when type is trace. It obtains ATIF standard trajectory data from the trajectory cleaning service and extends it by feature.
         self.trajectory = trajectory
-        # The type of the data source. Currently, SLS is supported.
+        # The type of the data source. Valid values: logstore, dataset, trace, and oss. trace indicates the trajectory signal-driven processing mode. If oss is selected, specify source.oss.
         self.type = type
 
     def validate(self):
@@ -96,6 +99,8 @@ class PreviewPipelineRequestSource(DaraModel):
                     v1.validate()
         if self.logstore:
             self.logstore.validate()
+        if self.oss:
+            self.oss.validate()
         if self.trajectory:
             self.trajectory.validate()
 
@@ -114,6 +119,9 @@ class PreviewPipelineRequestSource(DaraModel):
 
         if self.logstore is not None:
             result['logstore'] = self.logstore.to_map()
+
+        if self.oss is not None:
+            result['oss'] = self.oss.to_map()
 
         if self.trajectory is not None:
             result['trajectory'] = self.trajectory.to_map()
@@ -139,6 +147,10 @@ class PreviewPipelineRequestSource(DaraModel):
             temp_model = main_models.PreviewPipelineRequestSourceLogstore()
             self.logstore = temp_model.from_map(m.get('logstore'))
 
+        if m.get('oss') is not None:
+            temp_model = main_models.PipelineOssSource()
+            self.oss = temp_model.from_map(m.get('oss'))
+
         if m.get('trajectory') is not None:
             temp_model = main_models.PreviewPipelineRequestSourceTrajectory()
             self.trajectory = temp_model.from_map(m.get('trajectory'))
@@ -153,7 +165,7 @@ class PreviewPipelineRequestSourceTrajectory(DaraModel):
         self,
         enrich: main_models.PreviewPipelineRequestSourceTrajectoryEnrich = None,
     ):
-        # The trajectory enrichment configuration. Trajectory data is mounted into the cleaning results based on trace_id. When data is written to the dataset, it is stored in the fixed column agent_trajectory, where the column value is the trajectory JSON content.
+        # Trajectory enrichment: mounts trajectory data into the cleaning result by trace_id. When writing to a dataset, the data is carried in the fixed column agent_trajectory, where the column value is the trajectory JSON content.
         self.enrich = enrich
 
     def validate(self):
@@ -184,7 +196,7 @@ class PreviewPipelineRequestSourceTrajectoryEnrich(DaraModel):
         columns: List[str] = None,
         enabled: bool = None,
     ):
-        # The list of enrichment columns. This parameter is retained for compatibility. The current implementation outputs only the fixed column agent_trajectory, and this parameter no longer affects the output.
+        # The list of enrichment columns. This parameter is retained for compatibility. The current implementation outputs a fixed single column agent_trajectory, and this parameter no longer affects the output.
         self.columns = columns
         # Specifies whether to enable trajectory enrichment.
         self.enabled = enabled
@@ -226,7 +238,7 @@ class PreviewPipelineRequestSourceLogstore(DaraModel):
         self.logstore = logstore
         # The name of the SLS project.
         self.project = project
-        # The filtered query statement (SLS query and analysis syntax).
+        # The filtered query statement, which uses the SLS query and analysis syntax.
         self.query = query
 
     def validate(self):
@@ -269,7 +281,7 @@ class PreviewPipelineRequestSourceInputFields(DaraModel):
     ):
         # The name of the field.
         self.name = name
-        # The data type of the field. Valid values: text, long, double, and json.
+        # The type of the field. Valid values: text, long, double, and json.
         self.type = type
 
     def validate(self):
@@ -306,7 +318,7 @@ class PreviewPipelineRequestSourceDataset(DaraModel):
     ):
         # The name of the source dataset.
         self.dataset = dataset
-        # The data filter condition for the dataset.
+        # The data filtering conditions for the dataset.
         self.filter = filter
 
     def validate(self):
@@ -340,7 +352,7 @@ class PreviewPipelineRequestPipeline(DaraModel):
         self,
         nodes: List[main_models.PreviewPipelineRequestPipelineNodes] = None,
     ):
-        # The list of nodes.
+        # The list of nodes. For non-OSS sources, a non-empty array must be passed. For LeRobot sources, an empty array can be passed for direct preview. For MCAP sources, an empty array must be passed.
         self.nodes = nodes
 
     def validate(self):
@@ -380,7 +392,7 @@ class PreviewPipelineRequestPipelineNodes(DaraModel):
     ):
         # The ID of the node.
         self.id = id
-        # The parameters of the node. The parameters are in key-value format and vary based on the node type.
+        # The parameters of the node. This is a key-value structure and varies based on the node type.
         self.parameters = parameters
         # The type of the node.
         self.type = type
