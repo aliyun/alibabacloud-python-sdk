@@ -1,3 +1,8 @@
+2026-11-29 Version: 1.2.1
+- Update API CreateThirdAppAccessToken: add request parameters EndUserId.
+- Update API GetLatestThirdAppAccessToken: add request parameters EndUserId.
+
+
 2026-11-24 Version: 1.2.0
 - Generated python 2021-02-18 for appstream-center.
 

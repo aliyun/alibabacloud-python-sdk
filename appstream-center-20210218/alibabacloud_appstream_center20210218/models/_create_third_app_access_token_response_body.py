@@ -11,11 +11,11 @@ class CreateThirdAppAccessTokenResponseBody(DaraModel):
         expires_at: int = None,
         request_id: str = None,
     ):
-        # The time-limited static access token created for the specified user and single cloud desktop. This is a sensitive credential. Do not log or expose the full value.
+        # The time-limited static access token created for the specified user and single cloud desktop. This is a sensitive credential. Do not log or disclose the full value.
         self.access_token = access_token
-        # The absolute expiration time of the token, in UNIX milliseconds. This parameter is not empty when the call is successful. GetLatestThirdAppAccessToken returns the original expiration time without extending it.
+        # The absolute expiration time of the token, in UNIX milliseconds. This parameter is not empty when the call is successful. GetLatestThirdAppAccessToken returns the original expiration time and does not extend it.
         self.expires_at = expires_at
-        # The unique identifier of the request, which can be used to locate and troubleshoot issues.
+        # The unique identifier of the request. You can use it to locate and troubleshoot issues.
         self.request_id = request_id
 
     def validate(self):

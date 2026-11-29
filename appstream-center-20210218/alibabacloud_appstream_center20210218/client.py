@@ -59,6 +59,8 @@ class Client(OpenApiClient):
             body['AuthorizerId'] = request.authorizer_id
         if not DaraCore.is_null(request.business_channel):
             body['BusinessChannel'] = request.business_channel
+        if not DaraCore.is_null(request.end_user_id):
+            body['EndUserId'] = request.end_user_id
         if not DaraCore.is_null(request.expiration):
             body['Expiration'] = request.expiration
         if not DaraCore.is_null(request.resource_shrink):
@@ -97,6 +99,8 @@ class Client(OpenApiClient):
             body['AuthorizerId'] = request.authorizer_id
         if not DaraCore.is_null(request.business_channel):
             body['BusinessChannel'] = request.business_channel
+        if not DaraCore.is_null(request.end_user_id):
+            body['EndUserId'] = request.end_user_id
         if not DaraCore.is_null(request.expiration):
             body['Expiration'] = request.expiration
         if not DaraCore.is_null(request.resource_shrink):
@@ -333,6 +337,8 @@ class Client(OpenApiClient):
             body['AuthorizerId'] = request.authorizer_id
         if not DaraCore.is_null(request.business_channel):
             body['BusinessChannel'] = request.business_channel
+        if not DaraCore.is_null(request.end_user_id):
+            body['EndUserId'] = request.end_user_id
         if not DaraCore.is_null(request.resource_shrink):
             body['Resource'] = request.resource_shrink
         req = open_api_util_models.OpenApiRequest(
@@ -369,6 +375,8 @@ class Client(OpenApiClient):
             body['AuthorizerId'] = request.authorizer_id
         if not DaraCore.is_null(request.business_channel):
             body['BusinessChannel'] = request.business_channel
+        if not DaraCore.is_null(request.end_user_id):
+            body['EndUserId'] = request.end_user_id
         if not DaraCore.is_null(request.resource_shrink):
             body['Resource'] = request.resource_shrink
         req = open_api_util_models.OpenApiRequest(

@@ -24,7 +24,7 @@ from setuptools import setup, find_packages
 """
 setup module for alibabacloud_appstream_center20210218.
 
-Created on 23/11/2026
+Created on 29/11/2026
 
 @author: Alibaba Cloud SDK
 """
