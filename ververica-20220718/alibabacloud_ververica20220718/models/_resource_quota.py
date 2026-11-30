@@ -12,8 +12,11 @@ class ResourceQuota(DaraModel):
         request: main_models.ResourceSpec = None,
         used: main_models.ResourceSpec = None,
     ):
+        # The allocated resources.
         self.limit = limit
+        # The guaranteed resources.
         self.request = request
+        # The used resources.
         self.used = used
 
     def validate(self):

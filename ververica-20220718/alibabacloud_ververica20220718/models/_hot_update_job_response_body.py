@@ -17,19 +17,19 @@ class HotUpdateJobResponseBody(DaraModel):
     ):
         # The dynamic update result.
         self.data = data
-        # - If the value of success was false, an error code was returned.
-        # 
-        # - If the value of success was true, a null value was returned.
+        # - The error code. This value is returned when success is false.
+        #  
+        # - If success is true, this value is empty.
         self.error_code = error_code
-        # - If the value of success was false, an error message was returned.
+        # - The error message. This value is returned when success is false.
         # 
-        # - If the value of success was true, a null value was returned.
+        # - If success is true, this value is empty.
         self.error_message = error_message
-        # The status code returned. The value was fixed to 200. The status code 200 indicates that the request was successful.
+        # The HTTP status code. The value is always 200. Use the success parameter to check whether the request is successful.
         self.http_code = http_code
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):

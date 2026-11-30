@@ -416,6 +416,10 @@ from ._list_scheduled_plan_executed_history_response import ListScheduledPlanExe
 from ._list_session_clusters_headers import ListSessionClustersHeaders
 from ._list_session_clusters_response_body import ListSessionClustersResponseBody
 from ._list_session_clusters_response import ListSessionClustersResponse
+from ._list_uploaded_artifacts_headers import ListUploadedArtifactsHeaders
+from ._list_uploaded_artifacts_request import ListUploadedArtifactsRequest
+from ._list_uploaded_artifacts_response_body import ListUploadedArtifactsResponseBody
+from ._list_uploaded_artifacts_response import ListUploadedArtifactsResponse
 from ._list_variables_headers import ListVariablesHeaders
 from ._list_variables_request import ListVariablesRequest
 from ._list_variables_response_body import ListVariablesResponseBody
@@ -565,6 +569,7 @@ from ._list_editable_namespace_response_body import ListEditableNamespaceRespons
 from ._list_patrol_reports_response_body import ListPatrolReportsResponseBodyDataItemsScopeConfig
 from ._list_patrol_reports_response_body import ListPatrolReportsResponseBodyDataItems
 from ._list_patrol_reports_response_body import ListPatrolReportsResponseBodyData
+from ._list_uploaded_artifacts_response_body import ListUploadedArtifactsResponseBodyData
 from ._stop_sql_execution_response_body import StopSqlExecutionResponseBodyData
 from ._trigger_patrol_request import TriggerPatrolRequestScopeConfig
 from ._trigger_patrol_response_body import TriggerPatrolResponseBodyData
@@ -989,6 +994,10 @@ __all__ = [
     ListSessionClustersHeaders,
     ListSessionClustersResponseBody,
     ListSessionClustersResponse,
+    ListUploadedArtifactsHeaders,
+    ListUploadedArtifactsRequest,
+    ListUploadedArtifactsResponseBody,
+    ListUploadedArtifactsResponse,
     ListVariablesHeaders,
     ListVariablesRequest,
     ListVariablesResponseBody,
@@ -1138,6 +1147,7 @@ __all__ = [
     ListPatrolReportsResponseBodyDataItemsScopeConfig,
     ListPatrolReportsResponseBodyDataItems,
     ListPatrolReportsResponseBodyData,
+    ListUploadedArtifactsResponseBodyData,
     StopSqlExecutionResponseBodyData,
     TriggerPatrolRequestScopeConfig,
     TriggerPatrolResponseBodyData,

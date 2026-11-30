@@ -11,9 +11,9 @@ class ExpertResourceSetting(DaraModel):
         jobmanager_resource_setting_spec: main_models.BasicResourceSettingSpec = None,
         resource_plan: str = None,
     ):
-        # The basic resource configuration of the JobManager.
+        # The basic resource settings for JobManager.
         self.jobmanager_resource_setting_spec = jobmanager_resource_setting_spec
-        # The resource configuration plan of the deployment in expert mode.
+        # The resource configuration plan for expert mode.
         self.resource_plan = resource_plan
 
     def validate(self):

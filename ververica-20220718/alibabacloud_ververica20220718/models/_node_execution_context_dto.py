@@ -11,6 +11,7 @@ class NodeExecutionContextDTO(DaraModel):
         self,
         context: Dict[str, str] = None,
     ):
+        # The context key-value pairs passed during workflow node execution.
         self.context = context
 
     def validate(self):

@@ -14,8 +14,11 @@ class SubmitPreviewResult(DaraModel):
         session_id: str = None,
         table_schemas: List[main_models.TableSchema] = None,
     ):
+        # The query ID.
         self.query_id = query_id
+        # session id
         self.session_id = session_id
+        # The list of result table schemas returned by the SQL query preview.
         self.table_schemas = table_schemas
 
     def validate(self):

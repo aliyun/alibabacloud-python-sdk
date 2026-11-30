@@ -15,21 +15,21 @@ class DeployDeploymentDraftAsyncResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The result of the asynchronous operation. This parameter is returned when the request is successful.
+        # The asynchronous operation result information. This parameter is returned when success is true.
         self.data = data
-        # - If success is false, an error code is returned.
-        # 
+        # - If success is false, the business error code is returned.
+        #  
         # - If success is true, an empty value is returned.
         self.error_code = error_code
-        # - If success is false, an error message is returned.
+        # - If success is false, the business error message is returned.
         # 
         # - If success is true, an empty value is returned.
         self.error_message = error_message
-        # The status code of the business operation. A value other than 200 indicates that the operation failed.
+        # Indicates whether the business request is successful. If the value is not empty and is not 200, the business processing fails.
         self.http_code = http_code
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the business request is successful.
         self.success = success
 
     def validate(self):
@@ -89,7 +89,7 @@ class DeployDeploymentDraftAsyncResponseBodyData(DaraModel):
         self,
         ticket_id: str = None,
     ):
-        # The ID of the asynchronous ticket. Use this ID to query the result of the asynchronous operation.
+        # The asynchronous ticket ID. You can use this ID to query the asynchronous operation result.
         self.ticket_id = ticket_id
 
     def validate(self):

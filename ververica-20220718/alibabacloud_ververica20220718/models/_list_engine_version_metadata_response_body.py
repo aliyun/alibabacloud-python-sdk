@@ -15,23 +15,18 @@ class ListEngineVersionMetadataResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # - If the value of success was true, the engine versions that are supported by Realtime Compute for Apache Flink were returned.
-        # 
-        # - If the value of success was false, a null value was returned.
+        # - If success is true, the overall information about the DPI engine versions supported by the system is returned.
+        # - If success is false, a null value is returned.
         self.data = data
-        # - If the value of success was false, an error code was returned.
-        # 
-        # - If the value of success was true, a null value was returned.
+        # The business error code. If success is false, the business error code is returned. If success is true, a null value is returned.
         self.error_code = error_code
-        # - If the value of success was false, an error message was returned.
-        # 
-        # - If the value of success was true, a null value was returned.
+        # The business error message. If success is false, the business error message is returned. If success is true, a null value is returned.
         self.error_message = error_message
-        # The value was fixed to 200.
+        # The fixed value 200.
         self.http_code = http_code
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the business request is successful.
         self.success = success
 
     def validate(self):

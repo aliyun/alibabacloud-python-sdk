@@ -12,7 +12,9 @@ class BriefDeploymentTarget(DaraModel):
     ):
         # The deployment mode.
         self.mode = mode
-        # The name of the queue used for the deployment.
+        # The name.
+        # - perjob type: Use the deployment target name, which can be obtained by calling the ListDeploymentTargets operation.
+        # - session type: Use the session cluster name.
         self.name = name
 
     def validate(self):

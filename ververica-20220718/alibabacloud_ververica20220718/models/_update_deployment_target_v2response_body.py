@@ -15,17 +15,17 @@ class UpdateDeploymentTargetV2ResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The details of the deployment target.
+        # The deployment target details.
         self.data = data
-        # The error code returned if the request fails. This parameter is empty if the request is successful.
+        # The business error code. This parameter is not empty when success is false, and is empty when success is true.
         self.error_code = error_code
-        # The error message returned if the request fails. This parameter is empty if the request is successful.
+        # The business error message. This parameter is not empty when success is false, and is empty when success is true.
         self.error_message = error_message
-        # The HTTP status code. A value of 200 is always returned. Use the success parameter to determine whether the request was successful.
+        # The business status code, which is uniformly set to 200. The success parameter indicates whether the business request is successful.
         self.http_code = http_code
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the business request is successful.
         self.success = success
 
     def validate(self):

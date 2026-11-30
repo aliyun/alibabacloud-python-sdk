@@ -13,19 +13,19 @@ class DeleteFolderResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # - If the value of success was false, an error code was returned.
-        # 
-        # - If the value of success was true, a null value was returned.
+        # - If success is false, the business error code is returned.
+        #  
+        # - If success is true, an empty value is returned.
         self.error_code = error_code
-        # - If the value of success was false, an error message was returned.
+        # - If success is false, the business error message is returned.
         # 
-        # - If the value of success was true, a null value was returned.
+        # - If success is true, an empty value is returned.
         self.error_message = error_message
-        # The HTTP status code. If this parameter was not empty and the value of this parameter was not 200, the request failed.
+        # The business status code. If this value is not empty and is not 200, the request failed.
         self.http_code = http_code
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):

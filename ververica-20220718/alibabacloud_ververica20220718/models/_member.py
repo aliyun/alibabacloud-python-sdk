@@ -10,17 +10,11 @@ class Member(DaraModel):
         member: str = None,
         role: str = None,
     ):
-        # The member ID.
+        # The member UID.
         # 
         # This parameter is required.
         self.member = member
-        # The role of the member.
-        # 
-        # Valid values:
-        # 
-        # *   EDITOR
-        # *   VIEWER
-        # *   ADMIN
+        # The member role.
         self.role = role
 
     def validate(self):

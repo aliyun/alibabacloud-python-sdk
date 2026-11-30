@@ -17,21 +17,21 @@ class ListCustomConnectorsResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # If the value of success was true, the list of custom connectors in the namespace was returned. If the value of success was false, a null value was returned.
+        # The list of custom connectors in the project. If success is true, the list of custom connectors in the project is returned. If success is false, this parameter is empty.
         self.data = data
-        # - If the value of success was false, an error code was returned.
-        # 
-        # - If the value of success was true, a null value was returned.
+        # - If success is false, a business error code is returned.
+        #  
+        # - If success is true, an empty value is returned.
         self.error_code = error_code
-        # - If the value of success was false, an error message was returned.
+        # - If success is false, a business error message is returned.
         # 
-        # - If the value of success was true, a null value was returned.
+        # - If success is true, an empty value is returned.
         self.error_message = error_message
-        # The status code returned. The value was fixed to 200. The status code 200 indicates that the request was successful.
+        # The business status code. The value is uniformly 200. The success parameter indicates whether the request is successful.
         self.http_code = http_code
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):

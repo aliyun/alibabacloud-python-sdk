@@ -17,19 +17,19 @@ class GetDeployDeploymentDraftResultResponseBody(DaraModel):
     ):
         # The deployment result of the job draft.
         self.data = data
-        # - The error code. This parameter is returned when the request fails.
-        # 
-        # - If the request is successful, this parameter is empty.
+        # - If success is false, the business error code is returned.
+        #  
+        # - If success is true, an empty value is returned.
         self.error_code = error_code
-        # - The error message. This parameter is returned when the request fails.
+        # - If success is false, the business error message is returned.
         # 
-        # - If the request is successful, this parameter is empty.
+        # - If success is true, an empty value is returned.
         self.error_message = error_message
-        # The HTTP status code. A value other than 200 indicates that the request failed.
+        # The business status code. If the value is not empty and is not 200, the business processing failed.
         self.http_code = http_code
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the business request is successful.
         self.success = success
 
     def validate(self):

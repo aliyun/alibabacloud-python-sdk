@@ -10,7 +10,7 @@ class CreateDeploymentRequest(DaraModel):
         self,
         body: main_models.Deployment = None,
     ):
-        # The content of the deployment.
+        # The deployment content.
         # 
         # This parameter is required.
         self.body = body

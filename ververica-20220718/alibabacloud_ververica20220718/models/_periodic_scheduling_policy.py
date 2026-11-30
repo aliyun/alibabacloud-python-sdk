@@ -18,12 +18,19 @@ class PeriodicSchedulingPolicy(DaraModel):
         periodic_trigger_time: int = None,
         resource_setting: main_models.BriefResourceSetting = None,
     ):
+        # Indicates whether the one-time trigger is completed.
         self.is_finished = is_finished
+        # The one-time trigger time.
         self.only_once_trigger_time = only_once_trigger_time
+        # Indicates whether the one-time trigger has expired.
         self.only_once_trigger_time_is_expired = only_once_trigger_time_is_expired
+        # The trigger cycle.
         self.periodic_scheduling_level = periodic_scheduling_level
+        # The periodic trigger values.
         self.periodic_scheduling_values = periodic_scheduling_values
+        # The periodic trigger time.
         self.periodic_trigger_time = periodic_trigger_time
+        # The job resource settings.
         self.resource_setting = resource_setting
 
     def validate(self):

@@ -10,7 +10,7 @@ class CreateVariableRequest(DaraModel):
         self,
         body: main_models.Variable = None,
     ):
-        # The parameter that is used to create the variable.
+        # The data content for creating a variable.
         # 
         # This parameter is required.
         self.body = body

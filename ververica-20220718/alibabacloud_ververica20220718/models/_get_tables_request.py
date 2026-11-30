@@ -9,7 +9,7 @@ class GetTablesRequest(DaraModel):
         self,
         table_name: str = None,
     ):
-        # The table name. If this parameter is left empty, information about all tables is returned.
+        # The table name. If this parameter is left empty, the information of all tables is returned.
         self.table_name = table_name
 
     def validate(self):

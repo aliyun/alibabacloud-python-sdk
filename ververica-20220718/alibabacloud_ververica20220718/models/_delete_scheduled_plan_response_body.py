@@ -21,7 +21,7 @@ class DeleteScheduledPlanResponseBody(DaraModel):
         self.error_code = error_code
         # The error message returned if the request fails. This parameter is empty if the request is successful.
         self.error_message = error_message
-        # The business status code. This is always 200. Use the \\`success\\` parameter to check if the request was successful.
+        # The business status code. This is always 200. Use the \`success\` parameter to check if the request was successful.
         self.http_code = http_code
         # The request ID.
         self.request_id = request_id

@@ -11,8 +11,11 @@ class EditableNamespace(DaraModel):
         role: str = None,
         workspace_id: str = None,
     ):
+        # The project name.
         self.namespace = namespace
+        # The user role.
         self.role = role
+        # The workspace ID.
         self.workspace_id = workspace_id
 
     def validate(self):

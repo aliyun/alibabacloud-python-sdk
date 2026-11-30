@@ -9,6 +9,7 @@ class Cell(DaraModel):
         self,
         value: str = None,
     ):
+        # The string value of the cell.
         self.value = value
 
     def validate(self):

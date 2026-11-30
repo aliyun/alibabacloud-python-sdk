@@ -13,10 +13,15 @@ class SqlStatement(DaraModel):
         status_state: str = None,
         type: str = None,
     ):
+        # The statement index.
         self.index = index
+        # The error or status information.
         self.message = message
+        # The single SQL script.
         self.sql_script = sql_script
+        # The statement status.
         self.status_state = status_state
+        # The statement type (DQL / DML_OR_DDL).
         self.type = type
 
     def validate(self):

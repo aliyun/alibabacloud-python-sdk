@@ -16,25 +16,25 @@ class StartJobResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The detailed information about the access denial.
+        # The details of the access denial. This is returned only when the user does not have the required permissions.
         self.access_denied_detail = access_denied_detail
-        # - When \\`success\\` is \\`true\\`, the created instance information is returned.
+        # - If success is true, the created instance information is returned.
         # 
-        # - Returns an empty value if \\`success\\` is false.
+        # - If success is false, a null value is returned.
         self.data = data
-        # - If success is false, the call returns a business error code.If success is true, the call returns business data. The following table describes the data format.If success is true, the call returns business data. The following table describes the data format.
-        # 
-        # - When success is true, an empty value is returned.
+        # - If success is false, the business error code is returned.
+        #  
+        # - If success is true, a null value is returned.
         self.error_code = error_code
-        # - If success is false, a business error message is returned.
+        # - If success is false, the business error message is returned.
         # 
-        # - When \\`success\\` is true, an empty value is returned.
+        # - If success is true, a null value is returned.
         self.error_message = error_message
-        # Fixed value: 200.
+        # The fixed value 200.
         self.http_code = http_code
-        # Request ID.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the service request was successful.
+        # Indicates whether the business request is successful.
         self.success = success
 
     def validate(self):

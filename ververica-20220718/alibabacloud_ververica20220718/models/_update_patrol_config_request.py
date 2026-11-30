@@ -16,9 +16,9 @@ class UpdatePatrolConfigRequest(DaraModel):
         scope_type: str = None,
         timezone: str = None,
     ):
-        # The cron expression that defines the inspection scheduling time.
+        # The Cron expression that defines the inspection schedule.
         self.cron = cron
-        # Specifies whether to enable the inspection.
+        # Specifies whether to enable inspection.
         self.enabled = enabled
         # The inspection scope configuration.
         self.scope_config = scope_config

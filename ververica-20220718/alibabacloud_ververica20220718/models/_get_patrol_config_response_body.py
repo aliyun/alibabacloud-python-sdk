@@ -17,17 +17,17 @@ class GetPatrolConfigResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The inspection configuration response data.
+        # The inspection configuration data.
         self.data = data
-        # The error code. This field is not empty when success is false. This field is empty when success is true.
+        # The error code. This parameter is not empty when the success parameter is false, and is empty when the success parameter is true.
         self.error_code = error_code
-        # The error message. This field is not empty when success is false. This field is empty when success is true.
+        # The error message. This parameter is not empty when the success parameter is false, and is empty when the success parameter is true.
         self.error_message = error_message
-        # The HTTP status code. The value is always 200. Use the success field to determine whether the request was successful.
+        # The HTTP status code. The value is fixed to 200. The success parameter indicates whether the request is successful.
         self.http_code = http_code
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -96,24 +96,24 @@ class GetPatrolConfigResponseBodyData(DaraModel):
         timezone: str = None,
         workspace: str = None,
     ):
-        # The configuration creation time, in milliseconds (UNIX timestamp).
+        # The time when the configuration was created. The value is a timestamp in milliseconds.
         self.config_created_at = config_created_at
-        # The configuration update time, in milliseconds (UNIX timestamp).
+        # The time when the configuration was updated. The value is a timestamp in milliseconds.
         self.config_updated_at = config_updated_at
-        # The cron expression that defines the inspection scheduling time.
+        # The cron expression that defines the inspection schedule.
         self.cron = cron
-        # Indicates whether inspection is enabled.
+        # Indicates whether the inspection is enabled.
         self.enabled = enabled
-        # The namespace.
+        # The project name.
         self.namespace = namespace
-        # The next inspection time, in milliseconds (UNIX timestamp).
+        # The next inspection time. The value is a timestamp in milliseconds.
         self.next_patrol_at = next_patrol_at
         # The inspection scope configuration.
         self.scope_config = scope_config
         # The inspection scope type. Valid values:
-        # - ALL: inspects all deployments.
-        # - TAGS: filters deployments by tag.
-        # - DEPLOYMENTS: inspects specified deployments.
+        # - ALL: Inspects all deployments.
+        # - TAGS: Filters deployments by tag.
+        # - DEPLOYMENTS: Inspects specified deployments.
         self.scope_type = scope_type
         # The time zone.
         self.timezone = timezone
@@ -202,9 +202,9 @@ class GetPatrolConfigResponseBodyDataScopeConfig(DaraModel):
         deployment_ids: List[str] = None,
         tags: Dict[str, List[str]] = None,
     ):
-        # The list of deployment IDs. This field is valid only when scopeType is set to DEPLOYMENTS.
+        # The list of deployment IDs. This parameter is valid only when the scopeType parameter is set to DEPLOYMENTS.
         self.deployment_ids = deployment_ids
-        # The tag mapping. This field is valid only when scopeType is set to TAGS. The key is the tag name, and the value is the list of tag values.
+        # The tag mapping. This parameter is valid only when the scopeType parameter is set to TAGS. The key is the tag name, and the value is a list of tag values.
         self.tags = tags
 
     def validate(self):

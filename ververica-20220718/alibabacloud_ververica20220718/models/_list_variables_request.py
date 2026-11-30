@@ -12,7 +12,7 @@ class ListVariablesRequest(DaraModel):
     ):
         # The page number. Minimum value: 1. Default value: 1.
         self.page_index = page_index
-        # The number of entries per page. Valid values: 1 to 100. Default value: 10.
+        # The number of entries per page. Maximum value: 100. Minimum value: 1. Default value: 10.
         self.page_size = page_size
 
     def validate(self):

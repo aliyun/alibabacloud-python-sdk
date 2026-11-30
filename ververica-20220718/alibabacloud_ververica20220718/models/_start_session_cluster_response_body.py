@@ -13,15 +13,15 @@ class StartSessionClusterResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The error code. This parameter is empty if the request is successful. If the request fails, this parameter is not empty.
+        # The business error code. This parameter is not empty when success is false, and is empty when success is true.
         self.error_code = error_code
-        # The error message. This parameter is empty if the request is successful. If the request fails, this parameter is not empty.
+        # The business error message. This parameter is not empty when success is false, and is empty when success is true.
         self.error_message = error_message
-        # The HTTP status code. A value of 200 is always returned. Use the success parameter to determine whether the request was successful.
+        # The business status code, which is uniformly 200. The success field indicates whether the business request is successful.
         self.http_code = http_code
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the business request is successful.
         self.success = success
 
     def validate(self):

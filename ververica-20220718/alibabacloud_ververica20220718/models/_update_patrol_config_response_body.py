@@ -17,17 +17,17 @@ class UpdatePatrolConfigResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The inspection configuration response data.
+        # The response data for the inspection configuration.
         self.data = data
-        # The error code. This parameter is not empty when success is false. This parameter is empty when success is true.
+        # The business error code. This parameter is not empty when success is false, and is empty when success is true.
         self.error_code = error_code
-        # The error message. This parameter is not empty when success is false. This parameter is empty when success is true.
+        # The business error message. This parameter is not empty when success is false, and is empty when success is true.
         self.error_message = error_message
-        # The HTTP status code, which is always 200. Use the success parameter to determine whether the request was successful.
+        # The business status code, which is uniformly set to 200. Use the success parameter to indicate whether the business request is successful.
         self.http_code = http_code
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the business request is successful.
         self.success = success
 
     def validate(self):
@@ -96,17 +96,17 @@ class UpdatePatrolConfigResponseBodyData(DaraModel):
         timezone: str = None,
         workspace: str = None,
     ):
-        # The configuration creation time, in milliseconds (UNIX timestamp).
+        # The time when the configuration was created. The value is a UNIX timestamp in milliseconds.
         self.config_created_at = config_created_at
-        # The configuration update time, in milliseconds (UNIX timestamp).
+        # The time when the configuration was updated. The value is a UNIX timestamp in milliseconds.
         self.config_updated_at = config_updated_at
-        # The cron expression that defines the inspection scheduling time.
+        # The Cron expression that defines the inspection schedule.
         self.cron = cron
-        # Specifies whether to enable the inspection.
+        # Specifies whether to enable inspection.
         self.enabled = enabled
-        # The namespace.
+        # The project name.
         self.namespace = namespace
-        # The next inspection time, in milliseconds (UNIX timestamp).
+        # The next inspection time. The value is a UNIX timestamp in milliseconds.
         self.next_patrol_at = next_patrol_at
         # The inspection scope configuration.
         self.scope_config = scope_config

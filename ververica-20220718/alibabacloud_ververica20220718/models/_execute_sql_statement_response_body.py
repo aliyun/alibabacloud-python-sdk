@@ -19,17 +19,17 @@ class ExecuteSqlStatementResponseBody(DaraModel):
         self.data = data
         # - If success is false, a business error code is returned.
         #  
-        # - If success is true, an empty value is returned.
+        # - If success is true, a null value is returned.
         self.error_code = error_code
         # - If success is false, a business error message is returned.
         # 
-        # - If success is true, an empty value is returned.
+        # - If success is true, a null value is returned.
         self.error_message = error_message
-        # The HTTP status code, which is always 200. Use the success field to determine whether the request was successful.
+        # The business status code, which is always 200. The success parameter indicates whether the request is successful.
         self.http_code = http_code
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):

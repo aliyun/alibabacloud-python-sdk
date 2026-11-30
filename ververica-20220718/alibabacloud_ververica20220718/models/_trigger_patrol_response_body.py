@@ -15,13 +15,13 @@ class TriggerPatrolResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The response data of the triggered inspection.
+        # The response data for the triggered inspection.
         self.data = data
-        # When success is false, this value is not empty and indicates the business error code. When success is true, this value is empty.
+        # The business error code. This parameter is not empty when success is false, and is empty when success is true.
         self.error_code = error_code
-        # When success is false, this value is not empty and indicates the business error message. When success is true, this value is empty.
+        # The business error message. This parameter is not empty when success is false, and is empty when success is true.
         self.error_message = error_message
-        # The business status code, which is uniformly 200. Use success to determine whether the business request is successful.
+        # The business status code. The value is uniformly 200. The success parameter indicates whether the business request is successful.
         self.http_code = http_code
         # The request ID.
         self.request_id = request_id
@@ -86,7 +86,7 @@ class TriggerPatrolResponseBodyData(DaraModel):
         report_id: str = None,
         status: str = None,
     ):
-        # The generated report ID.
+        # The ID of the generated report.
         self.report_id = report_id
         # The report status.
         self.status = status

@@ -13,9 +13,9 @@ class StartSqlExecutionBody(DaraModel):
     ):
         # The execution description.
         self.description = description
-        # The ID of the associated query script. This is a required parameter. It provides the execution environment configuration (Session Cluster, Flink configuration, etc.) and also serves as the parentResourceId for deduplication.
+        # The ID of the associated query script. This is a required parameter that provides execution environment configurations, such as Session Cluster and Flink configurations, and serves as the parentResourceId for deduplication.
         self.sql_file_id = sql_file_id
-        # The SQL script content to execute.
+        # The content of the SQL script to execute.
         self.sql_script = sql_script
 
     def validate(self):

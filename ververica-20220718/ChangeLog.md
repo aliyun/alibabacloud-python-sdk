@@ -1,3 +1,7 @@
+2026-11-30 Version: 1.15.0
+- Support API ListUploadedArtifacts.
+
+
 2026-08-28 Version: 1.14.0
 - Support API GetPatrolConfig.
 - Support API GetPatrolReportDetail.

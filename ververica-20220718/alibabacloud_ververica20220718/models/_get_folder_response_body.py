@@ -15,21 +15,21 @@ class GetFolderResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The folder information data structure.
+        # The data structure of the folder information.
         self.data = data
-        # - When success is false, a business error code is returned.
+        # - When success is false, the business error code is returned.
         #  
         # - When success is true, an empty value is returned.
         self.error_code = error_code
-        # - When success is false, a business error message is returned.
+        # - When success is false, the business error message is returned.
         # 
         # - When success is true, an empty value is returned.
         self.error_message = error_message
-        # The business status code. If this value is not empty and is not 200, the business request failed.
+        # The business status code, which is uniformly 200. The success parameter indicates whether the business request is successful. If this parameter is not empty and its value is not 200, the business processing failed.
         self.http_code = http_code
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the business request was successful.
+        # Indicates whether the business request is successful.
         self.success = success
 
     def validate(self):

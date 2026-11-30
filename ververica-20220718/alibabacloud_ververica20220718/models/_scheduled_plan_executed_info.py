@@ -23,19 +23,33 @@ class ScheduledPlanExecutedInfo(DaraModel):
         status: main_models.ScheduledPlanExecutedStatus = None,
         workspace: str = None,
     ):
+        # The creation time.
         self.created_at = created_at
+        # The creator.
         self.creator = creator
+        # The creator name.
         self.creator_name = creator_name
+        # The job ID.
         self.deployment_id = deployment_id
+        # The execution ID.
         self.job_resource_upgrading_id = job_resource_upgrading_id
+        # The modification time.
         self.modified_at = modified_at
+        # The modifier.
         self.modifier = modifier
+        # The modifier name.
         self.modifier_name = modifier_name
+        # The execution name.
         self.name = name
+        # The namespace ID.
         self.namespace = namespace
+        # The execution source.
         self.origin = origin
+        # The job instance ID.
         self.origin_job_id = origin_job_id
+        # The job resource change status.
         self.status = status
+        # The workspace ID.
         self.workspace = workspace
 
     def validate(self):

@@ -11,7 +11,9 @@ class RowUpdate(DaraModel):
         row: main_models.Row = None,
         row_kind: str = None,
     ):
+        # The changed row data.
         self.row = row
+        # The change type of the row data.
         self.row_kind = row_kind
 
     def validate(self):

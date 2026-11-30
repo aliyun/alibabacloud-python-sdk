@@ -20,17 +20,22 @@ class Table(DaraModel):
     ):
         # The comment.
         self.comment = comment
+        # The table metadata.
         self.metadata = metadata
-        # The name of the table.
+        # The table name.
         # 
         # This parameter is required.
         self.name = name
-        # The partition key column.
+        # The partition keys.
         self.partition_keys = partition_keys
-        # The parameter configurations of the table.
+        # The table parameter settings.
         self.properties = properties
-        # The schema information about the table.
+        # The table schema information.
         self.schema = schema
+        # TABLE;
+        #   MATERIALIZED_TABLE;
+        #   VIEW;
+        # 
         # This parameter is required.
         self.table_type = table_type
 

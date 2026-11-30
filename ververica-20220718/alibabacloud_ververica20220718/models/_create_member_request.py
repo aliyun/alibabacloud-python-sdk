@@ -10,7 +10,7 @@ class CreateMemberRequest(DaraModel):
         self,
         body: main_models.Member = None,
     ):
-        # The mappings between the ID and permissions of the member.
+        # The mapping between member accounts and permissions.
         self.body = body
 
     def validate(self):

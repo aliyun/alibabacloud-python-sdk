@@ -20,19 +20,25 @@ class ListMembersResponseBody(DaraModel):
         success: bool = None,
         total_size: int = None,
     ):
-        # - If the value of success was false, a null value was returned.
+        # The data.
         # 
-        # - If the value of success was true, the authorization information was returned.
+        # - If success is false, no value is returned.
+        # 
+        # - If success is true, the authorization information is returned.
         self.data = data
-        # - If the value of success was false, an error code was returned.
-        # 
-        # - If the value of success was true, a null value was returned.
+        # The error code.
+        #  
+        # - If success is false, an error code is returned.
+        #  
+        # - If success is true, no value is returned.
         self.error_code = error_code
-        # - If the value of success was false, an error message was returned.
+        # The error message.
         # 
-        # - If the value of success was true, a null value was returned.
+        # - If success is false, an error message is returned.
+        # 
+        # - If success is true, no value is returned.
         self.error_message = error_message
-        # The status code returned. The value was fixed to 200. The status code 200 indicates that the request was successful.
+        # The HTTP status code. The value is always 200. Use the success field to check whether the request is successful.
         self.http_code = http_code
         # The page number.
         self.page_index = page_index
@@ -40,9 +46,9 @@ class ListMembersResponseBody(DaraModel):
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
-        # The total number of entries returned.
+        # The total number of entries that meet the query conditions.
         self.total_size = total_size
 
     def validate(self):

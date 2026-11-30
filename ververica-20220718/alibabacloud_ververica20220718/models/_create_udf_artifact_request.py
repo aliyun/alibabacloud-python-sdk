@@ -10,7 +10,7 @@ class CreateUdfArtifactRequest(DaraModel):
         self,
         body: main_models.UdfArtifact = None,
     ):
-        # The resource file of the UDF.
+        # The custom function resource file.
         # 
         # This parameter is required.
         self.body = body

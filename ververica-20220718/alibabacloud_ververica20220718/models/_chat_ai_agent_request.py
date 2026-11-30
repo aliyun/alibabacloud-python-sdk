@@ -15,13 +15,13 @@ class ChatAiAgentRequest(DaraModel):
         session_id: str = None,
         user_message: str = None,
     ):
-        # The list of Human-in-the-Loop (HITL) approval decisions, used to resume a session interrupted by a hitlPending event.
+        # The list of human-in-the-loop (HITL) approval decisions, which is used to resume a session interrupted by a hitlPending event.
         self.hitl_decisions = hitl_decisions
-        # The resource references, including jobs and skill lists.
+        # The resource references, including the list of jobs and skills.
         self.refs = refs
-        # The session ID. If not specified, the server generates one. For multi-turn conversations, pass the same value across requests.
+        # The session ID. If you do not specify this parameter, the server generates a session ID. For multi-turn conversations, you must use the same session ID.
         self.session_id = session_id
-        # The user natural language input. The value must be 1 to 64,000 characters in length.
+        # The natural language input from the user (1 to 64,000 characters).
         self.user_message = user_message
 
     def validate(self):
@@ -124,9 +124,9 @@ class ChatAiAgentRequestRefsJobs(DaraModel):
         deployment_id: str = None,
         job_id: str = None,
     ):
-        # Deployment ID
+        # The deployment job ID.
         self.deployment_id = deployment_id
-        # Job ID
+        # The job instance ID.
         self.job_id = job_id
 
     def validate(self):
@@ -161,9 +161,9 @@ class ChatAiAgentRequestHitlDecisions(DaraModel):
         decision: str = None,
         hitl_id: str = None,
     ):
-        # The approval decision. Valid values: approve and deny.
+        # The approval decision.
         self.decision = decision
-        # The approval item ID corresponding to the hitlPending event.
+        # The ID of the approval item in the corresponding hitlPending event.
         self.hitl_id = hitl_id
 
     def validate(self):

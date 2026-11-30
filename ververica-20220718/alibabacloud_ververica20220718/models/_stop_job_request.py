@@ -10,7 +10,7 @@ class StopJobRequest(DaraModel):
         self,
         body: main_models.StopJobRequestBody = None,
     ):
-        # The parameters to stop the job instance.
+        # The parameters for stopping a job instance.
         # 
         # This parameter is required.
         self.body = body

@@ -16,15 +16,15 @@ class UpdateVariableResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The details of the access denial. This parameter is returned in scenarios where the account is not authorized to perform operations.
+        # The detailed information about access denial. This field is returned when the user does not have the required permissions to perform the operation.
         self.access_denied_detail = access_denied_detail
-        # The variable structure after the update.
+        # The structure of the updated variable.
         self.data = data
-        # If the value of success was false, an error code was returned. If the value of success was true, a null value was returned.
+        # The business error code. This field is not empty when success is false and is empty when success is true.
         self.error_code = error_code
-        # If the value of success was false, an error message was returned. If the value of success was true, a null value was returned.
+        # The business error message. This field is not empty when success is false and is empty when success is true.
         self.error_message = error_message
-        # The status code returned. The value was fixed to 200. The status code 200 indicates that the request was successful.
+        # The business status code. The value is always 200. The success field indicates whether the request was successful.
         self.http_code = http_code
         # The request ID.
         self.request_id = request_id

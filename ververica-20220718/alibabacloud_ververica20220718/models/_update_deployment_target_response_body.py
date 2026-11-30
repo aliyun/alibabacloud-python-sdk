@@ -21,7 +21,7 @@ class UpdateDeploymentTargetResponseBody(DaraModel):
         self.error_code = error_code
         # The error message returned if the request fails. This parameter is empty if the request is successful.
         self.error_message = error_message
-        # The HTTP status code. A value of 200 is always returned. Use the \\`success\\` parameter to determine whether the request was successful.
+        # The HTTP status code. A value of 200 is always returned. Use the \`success\` parameter to determine whether the request was successful.
         self.http_code = http_code
         # The request ID.
         self.request_id = request_id

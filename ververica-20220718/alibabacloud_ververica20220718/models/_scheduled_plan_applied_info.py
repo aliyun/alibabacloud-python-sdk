@@ -18,15 +18,25 @@ class ScheduledPlanAppliedInfo(DaraModel):
         status_state: str = None,
         workspace: str = None,
     ):
+        # The job ID.
         self.deployment_id = deployment_id
+        # The expected state.
         self.expected_state = expected_state
+        # The modification time.
         self.modified_at = modified_at
+        # The modifier.
         self.modifier = modifier
+        # The modifier name.
         self.modifier_name = modifier_name
+        # The project namespace ID.
         self.namespace = namespace
+        # The scheduled plan ID.
         self.scheduled_plan_id = scheduled_plan_id
+        # The scheduled plan name.
         self.scheduled_plan_name = scheduled_plan_name
+        # The actual state.
         self.status_state = status_state
+        # The workspace ID.
         self.workspace = workspace
 
     def validate(self):

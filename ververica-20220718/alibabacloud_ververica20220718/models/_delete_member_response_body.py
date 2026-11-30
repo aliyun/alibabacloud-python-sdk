@@ -13,19 +13,19 @@ class DeleteMemberResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # - If the value of success was false, an error code was returned.
-        # 
-        # - If the value of success was true, a null value was returned.
+        # - The business error code returned when success is false.
+        #  
+        # - An empty value returned when success is true.
         self.error_code = error_code
-        # - If the value of success was false, an error message was returned.
+        # - The business error message returned when success is false.
         # 
-        # - If the value of success was true, a null value was returned.
+        # - An empty value returned when success is true.
         self.error_message = error_message
-        # The status code returned. The value was fixed to 200. The status code 200 indicates that the request was successful.
+        # The business status code, which is uniformly 200. The success field indicates whether the business request is successful.
         self.http_code = http_code
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the business request is successful.
         self.success = success
 
     def validate(self):

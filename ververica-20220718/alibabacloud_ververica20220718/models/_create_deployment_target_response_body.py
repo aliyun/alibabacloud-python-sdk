@@ -17,15 +17,15 @@ class CreateDeploymentTargetResponseBody(DaraModel):
     ):
         # The data structure that represents the created deployment target.
         self.data = data
-        # The error code. This parameter is returned only when the request fails. If the request is successful, this parameter is empty.
+        # The business error code. This value is not empty when success is false, and is empty when success is true.
         self.error_code = error_code
-        # The error message. This parameter is returned only when the request fails. If the request is successful, this parameter is empty.
+        # The business error message. This value is not empty when success is false, and is empty when success is true.
         self.error_message = error_message
-        # The business status code. A value of 200 is always returned. Use the success parameter to determine whether the request was successful.
+        # The business status code, which is always 200. Use the success parameter to determine whether the business request is successful.
         self.http_code = http_code
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the business request is successful.
         self.success = success
 
     def validate(self):

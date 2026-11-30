@@ -14,20 +14,21 @@ class JobStatus(DaraModel):
         risk_level: str = None,
         running: main_models.JobStatusRunning = None,
     ):
-        # The status of the current job. Valid values:
-        # 
-        # *   STARTING
-        # *   RUNNING
-        # *   CANCELLING
-        # *   FAILED
-        # *   CANCELLED
-        # *   FINISHED
+        # The current status of the instance. Valid values:
+        # - STARTING: Starting.
+        # - RUNNING: Running.
+        # - CANCELLING: Stopping.
+        # - FAILED: Failed.
+        # - CANCELLED: Stopped.
+        # - FINISHED: Completed.
         self.current_job_status = current_job_status
-        # The information about the job failure. This parameter is valid when the value of the currentJobStatus parameter is FAILED.
+        # The instance failure information. This data structure has a value when the job status is FAILED.
         self.failure = failure
+        # The health score. The value ranges from 0 to 100 when it is not empty.
         self.health_score = health_score
+        # The risk level.
         self.risk_level = risk_level
-        # The details of the job. This parameter is valid when the value of the currentJobStatus parameter is RUNNING.
+        # The instance running information. This data structure has a value when the job status is RUNNING.
         self.running = running
 
     def validate(self):

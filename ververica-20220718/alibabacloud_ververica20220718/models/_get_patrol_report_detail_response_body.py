@@ -19,15 +19,15 @@ class GetPatrolReportDetailResponseBody(DaraModel):
     ):
         # The inspection report details.
         self.data = data
-        # The business error code. This value is not empty when success is false. This value is empty when success is true.
+        # The business error code. This value is not empty when success is false, and is empty when success is true.
         self.error_code = error_code
-        # The business error message. This value is not empty when success is false. This value is empty when success is true.
+        # The business error message. This value is not empty when success is false, and is empty when success is true.
         self.error_message = error_message
-        # The business status code, which is always 200. Use success to determine whether the business request was successful.
+        # The business status code, which is always 200. Use the success parameter to determine whether the business request is successful.
         self.http_code = http_code
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the business request was successful.
+        # Indicates whether the business request is successful.
         self.success = success
 
     def validate(self):
@@ -101,7 +101,7 @@ class GetPatrolReportDetailResponseBodyData(DaraModel):
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mmZ
         self.completed_at = completed_at
-        # The creation time.
+        # The creation time. The value is a UNIX timestamp in milliseconds.
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mmZ
         self.created_at = created_at
@@ -119,7 +119,7 @@ class GetPatrolReportDetailResponseBodyData(DaraModel):
         self.trigger_type = trigger_type
         # The list of unhealthy jobs.
         self.unhealthy_jobs = unhealthy_jobs
-        # The update time.
+        # The update time. The value is a UNIX timestamp in milliseconds.
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mmZ
         self.updated_at = updated_at
@@ -319,7 +319,7 @@ class GetPatrolReportDetailResponseBodyDataScopeConfig(DaraModel):
     ):
         # The list of deployment IDs. This parameter is valid only when scopeType is set to DEPLOYMENTS.
         self.deployment_ids = deployment_ids
-        # The tag mapping. This parameter is valid only when scopeType is set to TAGS. The key is the tag name, and the value is the list of tag values.
+        # The tag mapping. This parameter is valid only when scopeType is set to TAGS. The key is the tag name, and the value is a list of tag values.
         self.tags = tags
 
     def validate(self):
@@ -406,11 +406,11 @@ class GetPatrolReportDetailResponseBodyDataOverviewRiskSummary(DaraModel):
         info: int = None,
         warning: int = None,
     ):
-        # The number of critical-level jobs.
+        # The number of jobs at the Critical level.
         self.critical = critical
-        # The number of info-level jobs.
+        # The number of jobs at the Info level.
         self.info = info
-        # The number of warning-level jobs.
+        # The number of jobs at the Warning level.
         self.warning = warning
 
     def validate(self):

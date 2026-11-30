@@ -11,9 +11,9 @@ class SqlExecutionFetchResult(DaraModel):
         dql_result: main_models.DqlResult = None,
         sql_execution: main_models.SqlExecution = None,
     ):
-        # The result of the data query language (DQL) statement.
+        # The data results of the SQL query statement.
         self.dql_result = dql_result
-        # The information about the SQL execution.
+        # The execution information of the SQL script.
         self.sql_execution = sql_execution
 
     def validate(self):

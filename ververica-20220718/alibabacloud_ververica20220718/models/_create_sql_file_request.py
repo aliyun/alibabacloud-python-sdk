@@ -10,7 +10,7 @@ class CreateSqlFileRequest(DaraModel):
         self,
         body: main_models.SqlFile = None,
     ):
-        # The request body, which contains the SQL file content and related metadata to be created.
+        # The request body, which contains the content and related metadata of the SQL file to be created.
         self.body = body
 
     def validate(self):

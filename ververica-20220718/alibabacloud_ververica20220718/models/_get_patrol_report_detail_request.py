@@ -11,11 +11,11 @@ class GetPatrolReportDetailRequest(DaraModel):
         report_id: str = None,
         timezone: str = None,
     ):
-        # The report date in ISO format such as 2026-08-13, or a special value such as today or yesterday. Specify either this parameter or reportId. This parameter is used to retrieve the latest report for the specified date.
+        # The report date in ISO format, such as 2026-08-13, or a special value such as today or yesterday. Specify either this parameter or reportId to retrieve the latest report for the specified date.
         self.date = date
-        # The report ID. Specify either this parameter or date. The reportId parameter takes priority over the date parameter.
+        # The report ID. Specify either this parameter or date. The reportId parameter takes precedence.
         self.report_id = report_id
-        # The time zone. Used together with the date parameter. Default value: UTC.
+        # The time zone used in conjunction with the date parameter. Default value: UTC.
         self.timezone = timezone
 
     def validate(self):

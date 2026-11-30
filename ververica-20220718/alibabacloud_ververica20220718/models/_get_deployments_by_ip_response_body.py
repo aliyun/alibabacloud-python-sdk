@@ -19,15 +19,15 @@ class GetDeploymentsByIpResponseBody(DaraModel):
     ):
         # The response data.
         self.data = data
-        # The error code. This parameter is returned only when success is false. If success is true, this parameter is empty.
+        # The error code. This parameter is not empty and indicates the business error code when success is false. This parameter is empty when success is true.
         self.error_code = error_code
-        # The error message. This parameter is returned only when success is false. If success is true, this parameter is empty.
+        # The error message. This parameter is not empty and indicates the business error message when success is false. This parameter is empty when success is true.
         self.error_message = error_message
-        # The HTTP status code. A value of 200 indicates that the request was successful. Use the success parameter to determine whether the business request was successful.
+        # The HTTP status code. The value is always 200. Use the success parameter to check whether the request is successful.
         self.http_code = http_code
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):

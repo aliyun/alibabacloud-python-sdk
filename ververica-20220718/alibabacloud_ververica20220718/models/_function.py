@@ -14,14 +14,24 @@ class Function(DaraModel):
         gmt_modified: int = None,
         name: str = None,
     ):
+        # The name of the function implementation class.
+        # 
         # This parameter is required.
         self.class_name = class_name
+        # The description of the function.
         self.description = description
+        # FUNCTION_LANGUAGE_INVALID: <code>FUNCTION_LANGUAGE_INVALID = 0;</code>, FUNCTION_LANGUAGE_JAVA: <code>FUNCTION_LANGUAGE_JAVA = 1;</code>, FUNCTION_LANGUAGE_SCALA: <code>FUNCTION_LANGUAGE_SCALA = 2;</code>, FUNCTION_LANGUAGE_PYTHON: <code>FUNCTION_LANGUAGE_PYTHON = 3;</code>
+        # 
         # This parameter is required.
         self.function_language = function_language
+        # FUNCTION_TYPE_INVALID: <code>FUNCTION_TYPE_INVALID = 0;</code>, FUNCTION_TYPE_FLINK: <code>FUNCTION_TYPE_FLINK = 1;</code>, FUNCTION_TYPE_UNKNOWN_EXTERNAL: <code>FUNCTION_TYPE_UNKNOWN_EXTERNAL = 2;</code>
+        # 
         # This parameter is required.
         self.function_type = function_type
+        # The timestamp of the last modification of the function.
         self.gmt_modified = gmt_modified
+        # The name of the function.
+        # 
         # This parameter is required.
         self.name = name
 

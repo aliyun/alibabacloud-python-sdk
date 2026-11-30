@@ -16,13 +16,21 @@ class Event(DaraModel):
         namespace: str = None,
         workspace: str = None,
     ):
+        # The creation time of the run event.
         self.created_at = created_at
+        # The job ID.
         self.deployment_id = deployment_id
+        # The run event ID.
         self.event_id = event_id
+        # The run event name.
         self.event_name = event_name
+        # The job instance ID.
         self.job_id = job_id
+        # The run event message.
         self.message = message
+        # The project.
         self.namespace = namespace
+        # The workspace.
         self.workspace = workspace
 
     def validate(self):

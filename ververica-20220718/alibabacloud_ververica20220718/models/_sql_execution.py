@@ -23,17 +23,29 @@ class SqlExecution(DaraModel):
         statements: List[main_models.SqlStatement] = None,
         workspace: str = None,
     ):
+        # Specifies whether the batch mode is used.
         self.batch_mode = batch_mode
+        # The description.
         self.description = description
+        # The error or status message.
         self.message = message
+        # The name.
         self.name = name
+        # The namespace.
         self.namespace = namespace
+        # The session cluster name.
         self.session_cluster_name = session_cluster_name
+        # The SQL execution ID.
         self.sql_execution_id = sql_execution_id
+        # The associated SQL file ID.
         self.sql_file_id = sql_file_id
+        # The SQL script content.
         self.sql_script = sql_script
+        # The execution status.
         self.state = state
+        # The execution information of each statement in the SQL script.
         self.statements = statements
+        # The workspace.
         self.workspace = workspace
 
     def validate(self):

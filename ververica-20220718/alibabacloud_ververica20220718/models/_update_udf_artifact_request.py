@@ -10,7 +10,7 @@ class UpdateUdfArtifactRequest(DaraModel):
         self,
         body: main_models.UdfArtifact = None,
     ):
-        # The details of the JAR file of the UDF.
+        # The details of the custom function file.
         # 
         # This parameter is required.
         self.body = body

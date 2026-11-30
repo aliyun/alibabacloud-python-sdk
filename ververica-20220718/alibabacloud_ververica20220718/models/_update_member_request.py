@@ -10,7 +10,7 @@ class UpdateMemberRequest(DaraModel):
         self,
         body: main_models.Member = None,
     ):
-        # The permission information about the member.
+        # The details of the member authorization information.
         self.body = body
 
     def validate(self):

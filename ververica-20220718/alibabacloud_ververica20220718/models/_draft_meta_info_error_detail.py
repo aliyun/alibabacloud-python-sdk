@@ -10,7 +10,9 @@ class DraftMetaInfoErrorDetail(DaraModel):
         message: str = None,
         reason: str = None,
     ):
+        # The error message of the metadata validation.
         self.message = message
+        # The reason for the metadata validation failure.
         self.reason = reason
 
     def validate(self):

@@ -17,17 +17,17 @@ class ListPatrolReportsResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The paginated data of inspection reports.
+        # The paged data of inspection reports.
         self.data = data
-        # The business error code. This value is not empty when success is false. This value is empty when success is true.
+        # The business error code. This field is not empty when success is false, and is empty when success is true.
         self.error_code = error_code
-        # The business error message. This value is not empty when success is false. This value is empty when success is true.
+        # The business error message. This field is not empty when success is false, and is empty when success is true.
         self.error_message = error_message
-        # The business status code, which is always 200. Use the success field to determine whether the business request was successful.
+        # The business status code, which is always 200. Use the success field to determine whether the business request is successful.
         self.http_code = http_code
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the business request was successful.
+        # Indicates whether the business request is successful.
         self.success = success
 
     def validate(self):
@@ -94,9 +94,9 @@ class ListPatrolReportsResponseBodyData(DaraModel):
         self.items = items
         # The current page number.
         self.page = page
-        # The number of records per page.
+        # The number of entries per page.
         self.size = size
-        # The total number of records.
+        # The total number of entries.
         self.total = total
 
     def validate(self):
@@ -173,7 +173,7 @@ class ListPatrolReportsResponseBodyDataItems(DaraModel):
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mmZ
         self.completed_at = completed_at
-        # The creation time.
+        # The creation time. The value is a UNIX timestamp in milliseconds.
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mmZ
         self.created_at = created_at
@@ -181,9 +181,9 @@ class ListPatrolReportsResponseBodyDataItems(DaraModel):
         self.error_message = error_message
         # The number of inspected jobs.
         self.inspected_jobs = inspected_jobs
-        # The namespace.
+        # The project name.
         self.namespace = namespace
-        # The number of jobs with delay and backpressure.
+        # The number of jobs with latency and backpressure.
         self.problem_delay_backpressure_count = problem_delay_backpressure_count
         # The number of jobs with unhealthy checkpoints.
         self.problem_unhealthy_checkpoint_count = problem_unhealthy_checkpoint_count
@@ -191,11 +191,11 @@ class ListPatrolReportsResponseBodyDataItems(DaraModel):
         self.problem_unhealthy_count = problem_unhealthy_count
         # The report ID.
         self.report_id = report_id
-        # The number of jobs with a Critical risk level.
+        # The number of jobs with a critical risk level.
         self.risk_critical_count = risk_critical_count
-        # The number of jobs with an Info risk level.
+        # The number of jobs with an info risk level.
         self.risk_info_count = risk_info_count
-        # The number of jobs with a Warning risk level.
+        # The number of jobs with a warning risk level.
         self.risk_warning_count = risk_warning_count
         # The inspection scope configuration.
         self.scope_config = scope_config
@@ -211,7 +211,7 @@ class ListPatrolReportsResponseBodyDataItems(DaraModel):
         self.total_jobs = total_jobs
         # The trigger type.
         self.trigger_type = trigger_type
-        # The update time.
+        # The update time. The value is a UNIX timestamp in milliseconds.
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mmZ
         self.updated_at = updated_at
@@ -362,7 +362,7 @@ class ListPatrolReportsResponseBodyDataItemsScopeConfig(DaraModel):
     ):
         # The list of deployment IDs. This field is valid only when scopeType is set to DEPLOYMENTS.
         self.deployment_ids = deployment_ids
-        # The tag mapping. This field is valid only when scopeType is set to TAGS. The key is the tag name, and the value is a list of tag values.
+        # The tag mappings. This field is valid only when scopeType is set to TAGS. The key is the tag name, and the value is a list of tag values.
         self.tags = tags
 
     def validate(self):

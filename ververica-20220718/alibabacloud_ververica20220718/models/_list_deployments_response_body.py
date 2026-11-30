@@ -20,27 +20,24 @@ class ListDeploymentsResponseBody(DaraModel):
         success: bool = None,
         total_size: int = None,
     ):
-        # - When success is true, returns a list of jobs that meet the query conditions;
-        # 
-        # - When success is false, returns an empty value.
+        # - If success is true, the list of jobs that meet the query conditions is returned.
+        # - If success is false, a null value is returned.
         self.data = data
-        # - When success is false, returns a business error code;
-        # 
-        # - When success is true, returns an empty value.
+        # - If success is false, the business error code is returned.
+        # - If success is true, a null value is returned.
         self.error_code = error_code
-        # - When success is false, returns a business error message;
-        # 
-        # - When success is true, returns an empty value.
+        # - If success is false, the business error message is returned.
+        # - If success is true, a null value is returned.
         self.error_message = error_message
-        # Static field with a fixed value of 200.
+        # Fixed value: 200.
         self.http_code = http_code
-        # Pagination parameter: page index, indicating the requested page number.
+        # The index of the requested page.
         self.page_index = page_index
-        # Pagination parameter: the number of elements on the requested page.
+        # The number of elements on the requested page.
         self.page_size = page_size
-        # Request ID.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the business request succeeded.
+        # Indicates whether the business request is successful.
         self.success = success
         # The total number of elements that meet the query conditions.
         self.total_size = total_size

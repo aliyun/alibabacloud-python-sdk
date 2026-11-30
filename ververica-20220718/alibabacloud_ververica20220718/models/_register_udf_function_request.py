@@ -11,15 +11,15 @@ class RegisterUdfFunctionRequest(DaraModel):
         function_name: str = None,
         udf_artifact_name: str = None,
     ):
-        # The name of the class that corresponds to the UDF.
+        # The class name corresponding to the user-defined function.
         # 
         # This parameter is required.
         self.class_name = class_name
-        # The name of the UDF. In most cases, the name of the UDF is the same as the class name. You can specify a name for the UDF.
+        # The function name. It is generally the same as the class name, but you can specify a custom name.
         # 
         # This parameter is required.
         self.function_name = function_name
-        # The name of the JAR or Python file that corresponds to the UDF.
+        # The name of the JAR or Python file corresponding to the user-defined function.
         # 
         # This parameter is required.
         self.udf_artifact_name = udf_artifact_name

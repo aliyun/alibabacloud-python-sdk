@@ -16,10 +16,15 @@ class UpdateUdfArtifactResult(DaraModel):
         udf_artifact: main_models.UdfArtifact = None,
         update_success: bool = None,
     ):
+        # The colliding classes.
         self.colliding_classes = colliding_classes
+        # The update message.
         self.message = message
+        # The missing classes.
         self.missing_classes = missing_classes
+        # The updated UDF artifact.
         self.udf_artifact = udf_artifact
+        # Indicates whether the update was successful.
         self.update_success = update_success
 
     def validate(self):

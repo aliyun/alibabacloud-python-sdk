@@ -28,22 +28,39 @@ class SessionCluster(DaraModel):
         status: main_models.SessionClusterStatus = None,
         workspace: str = None,
     ):
+        # The resource settings.
         self.basic_resource_setting = basic_resource_setting
+        # The creation time.
         self.created_at = created_at
+        # The creator.
         self.creator = creator
+        # The name of the creator.
         self.creator_name = creator_name
+        # The deployment target.
         self.deployment_target_name = deployment_target_name
+        # The DPI engine version.
         self.engine_version = engine_version
+        # The Flink configuration.
         self.flink_conf = flink_conf
+        # The job labels.
         self.labels = labels
+        # The log configuration.
         self.logging = logging
+        # The modification time.
         self.modified_at = modified_at
+        # The modifier.
         self.modifier = modifier
+        # The name of the modifier.
         self.modifier_name = modifier_name
+        # The name of the session cluster.
         self.name = name
+        # The namespace.
         self.namespace = namespace
+        # The ID of the session cluster.
         self.session_cluster_id = session_cluster_id
+        # The status information of the session cluster.
         self.status = status
+        # The workspace.
         self.workspace = workspace
 
     def validate(self):

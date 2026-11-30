@@ -14,11 +14,17 @@ class NodeExecutionStatusDTO(DaraModel):
         type: str = None,
         workspace: str = None,
     ):
+        # The ID of the execution instance for the workflow node.
         self.execution_id = execution_id
+        # The name of the project workspace.
         self.namespace = namespace
+        # The ID of the resource associated with the workflow node.
         self.resource_id = resource_id
+        # The execution status of the workflow node.
         self.status = status
+        # The type of the workflow node.
         self.type = type
+        # The workspace ID.
         self.workspace = workspace
 
     def validate(self):

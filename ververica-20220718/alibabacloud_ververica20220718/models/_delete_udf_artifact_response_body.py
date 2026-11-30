@@ -15,21 +15,21 @@ class DeleteUdfArtifactResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The result of deleting the user-defined function file.
+        # The result of deleting the custom function file.
         self.data = data
-        # - If success is false, an error code is returned.
-        # 
-        # - If success is true, this parameter is empty.
+        # - If success is false, the business error code is returned.
+        #  
+        # - If success is true, a null value is returned.
         self.error_code = error_code
-        # - If success is false, an error message is returned.
+        # - If success is false, the business error message is returned.
         # 
-        # - If success is true, this parameter is empty.
+        # - If success is true, a null value is returned.
         self.error_message = error_message
-        # The HTTP status code. A value of 200 is returned. Use the success parameter to check if the request was successful.
+        # The business status code, which is always 200. The success field indicates whether the request is successful.
         self.http_code = http_code
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):

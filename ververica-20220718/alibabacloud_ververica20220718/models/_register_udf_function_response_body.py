@@ -15,21 +15,21 @@ class RegisterUdfFunctionResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The information about the UDF.
+        # The user-defined function information.
         self.data = data
-        # - If the value of success was false, an error code was returned.
-        # 
-        # - If the value of success was true, a null value was returned.
+        # - The business error code is returned if success is false.
+        #  
+        # - This value is empty if success is true.
         self.error_code = error_code
-        # - If the value of success was false, an error message was returned.
+        # - The business error message is returned if success is false.
         # 
-        # - If the value of success was true, a null value was returned.
+        # - This value is empty if success is true.
         self.error_message = error_message
-        # The status code returned. The value was fixed to 200. The status code 200 indicates that the request was successful.
+        # The business status code, which is always 200. Use the success parameter to determine whether the request is successful.
         self.http_code = http_code
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):

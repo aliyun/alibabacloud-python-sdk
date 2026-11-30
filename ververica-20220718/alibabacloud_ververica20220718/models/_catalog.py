@@ -13,6 +13,7 @@ class Catalog(DaraModel):
         name: str = None,
         properties: Dict[str, Any] = None,
     ):
+        # The catalog extension configuration.
         self.extension_conf = extension_conf
         # The catalog name.
         # 

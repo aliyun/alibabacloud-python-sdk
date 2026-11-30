@@ -15,13 +15,13 @@ class CreateSavepointRequest(DaraModel):
         # 
         # This parameter is required.
         self.deployment_id = deployment_id
-        # The description of the savepoint.
+        # The description of the job snapshot.
         self.description = description
         # Specifies whether to use the native format mode. Valid values:
         # 
-        # - true: The native format mode is used.
+        # - true: Use.
         # 
-        # - false: The native format mode is not used.
+        # - false: Do not use.
         self.native_format = native_format
 
     def validate(self):

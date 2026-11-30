@@ -14,17 +14,17 @@ class GetDeploymentsByIpRequest(DaraModel):
         src_ip: str = None,
         src_port: str = None,
     ):
-        # The destination IP address. This parameter is used to match the destination sink address of a job.
+        # The destination IP address, which is used to match the destination write address of the job.
         self.dst_ip = dst_ip
-        # The destination port. Use this parameter with dstIp.
+        # The destination port, which is used together with dstIp.
         self.dst_port = dst_port
-        # Specifies whether to exclude the job summary from the response. If you exclude the summary, only deployment information is returned. This improves performance.
+        # Specifies whether to ignore the job summary information in the response and return only the deployment job information to improve performance.
         self.ignore_job_summary = ignore_job_summary
-        # Specifies whether to exclude resource configuration information. This reduces the size of the returned data.
+        # Specifies whether to ignore the resource configuration information to reduce the response size.
         self.ignore_resource_setting = ignore_resource_setting
-        # The source IP address. This parameter is used to match the input source address of a job.
+        # The source IP address, which is used to match the input source address of the job.
         self.src_ip = src_ip
-        # The source port. Use this parameter with srcIp for an exact match of the connection.
+        # The source port, which is used together with srcIp for an exact match of the connection.
         self.src_port = src_port
 
     def validate(self):

@@ -18,25 +18,25 @@ class ListDeploymentsRequest(DaraModel):
         sort_name: str = None,
         status: str = None,
     ):
-        # Creator UID.
+        # The UID of the creator.
         self.creator = creator
-        # Deployment execution mode.
+        # The execution mode of the deployment.
         self.execution_mode = execution_mode
-        # Label name.
+        # The label name.
         self.label_key = label_key
-        # Tag values. Multiple values are separated by semicolons.
+        # The label values. Separate multiple values with semicolons.
         self.label_value_array = label_value_array
-        # Modifier UID.
+        # The UID of the modifier.
         self.modifier = modifier
-        # Deployment name.
+        # The deployment name.
         self.name = name
-        # Pagination parameter. Page index indicating the requested page number. Minimum value is 1. Default value is 1.
+        # The index of the requested page. Minimum value: 1. Default value: 1.
         self.page_index = page_index
-        # Pagination parameter. Number of elements on the requested page. Maximum value is 100, minimum value is 1, and default value is 10.
+        # The number of elements on the requested page. Maximum value: 100. Minimum value: 1. Default value: 10.
         self.page_size = page_size
-        # Sorting method. Supports returning data in descending order by creation time or updated time.
+        # The sorting method. Data can be returned in descending order of creation time or modification time.
         self.sort_name = sort_name
-        # The status of the latest job for the deployment.
+        # The latest job status of the deployment.
         self.status = status
 
     def validate(self):

@@ -12,6 +12,7 @@ class Row(DaraModel):
         self,
         cells: List[main_models.Cell] = None,
     ):
+        # The list of cells corresponding to each column in the row.
         self.cells = cells
 
     def validate(self):

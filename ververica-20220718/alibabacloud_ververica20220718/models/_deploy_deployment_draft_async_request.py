@@ -10,7 +10,7 @@ class DeployDeploymentDraftAsyncRequest(DaraModel):
         self,
         body: main_models.DraftDeployParams = None,
     ):
-        # The job draft and deployment information.
+        # The job draft and deployment stage information.
         # 
         # This parameter is required.
         self.body = body

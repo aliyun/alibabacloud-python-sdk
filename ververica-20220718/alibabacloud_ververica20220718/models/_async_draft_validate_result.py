@@ -13,9 +13,13 @@ class AsyncDraftValidateResult(DaraModel):
         success: bool = None,
         ticket_status: str = None,
     ):
+        # The detailed results of the deep check for the job draft.
         self.draft_validation_detail = draft_validation_detail
+        # The result message of the deep check for the job draft.
         self.message = message
+        # Indicates whether the deep check for the job draft was successful.
         self.success = success
+        # The status of the asynchronous check task.
         self.ticket_status = ticket_status
 
     def validate(self):

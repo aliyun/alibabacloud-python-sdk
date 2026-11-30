@@ -10,9 +10,9 @@ class ListDeploymentDraftsRequest(DaraModel):
         page_index: int = None,
         page_size: int = None,
     ):
-        # The page number to return. The default value is 1.
+        # The page number to return. Default value: 1.
         self.page_index = page_index
-        # The number of entries to return on each page. The default value is 10. The maximum value is 100.
+        # The number of elements on the requested page. Default value: 10. Maximum value: 100.
         self.page_size = page_size
 
     def validate(self):

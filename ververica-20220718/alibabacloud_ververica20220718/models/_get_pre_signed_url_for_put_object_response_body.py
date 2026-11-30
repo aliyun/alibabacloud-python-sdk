@@ -15,11 +15,17 @@ class GetPreSignedUrlForPutObjectResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
+        # The file upload URL.
         self.data = data
+        # The business error code. This parameter is not empty when success is false, and is empty when success is true.
         self.error_code = error_code
+        # The business error message. This parameter is not empty when success is false, and is empty when success is true.
         self.error_message = error_message
+        # The business status code, which is always 200. The success parameter indicates whether the request is successful.
         self.http_code = http_code
+        # The request ID.
         self.request_id = request_id
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):

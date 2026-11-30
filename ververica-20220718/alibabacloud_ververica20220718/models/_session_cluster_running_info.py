@@ -13,8 +13,11 @@ class SessionClusterRunningInfo(DaraModel):
         reference_deployment_ids: List[str] = None,
         started_at: int = None,
     ):
+        # The update time.
         self.last_update_time = last_update_time
+        # The IDs of the deployment jobs running on the session cluster.
         self.reference_deployment_ids = reference_deployment_ids
+        # The start time.
         self.started_at = started_at
 
     def validate(self):

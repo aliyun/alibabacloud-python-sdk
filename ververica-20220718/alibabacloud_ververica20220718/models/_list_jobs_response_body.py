@@ -21,30 +21,31 @@ class ListJobsResponseBody(DaraModel):
         success: bool = None,
         total_size: int = None,
     ):
+        # The details of the access denial. This parameter is returned only when the user does not have the required permissions.
         self.access_denied_detail = access_denied_detail
-        # - An array of job instances for a successful request (when `success` is `true`).
+        # - If success is true, the information of all instances that meet the conditions is returned.
         # 
-        # - An empty array for a failed request (when `success` is `false`).
+        # - If success is false, null is returned.
         self.data = data
-        # - The error code for a failed request (when `success` is `false`).
-        # 
-        # - An empty string if the request is successful (when `success` is `true`).
+        # - If success is false, the error code is returned.
+        #  
+        # - If success is true, null is returned.
         self.error_code = error_code
-        # - The error message for a failed request (when `success` is `false`).
+        # - If success is false, the error message is returned.
         # 
-        # - An empty string if the request is successful (when `success` is `true`).
+        # - If success is true, null is returned.
         self.error_message = error_message
-        # A fixed value of 200.
+        # The HTTP status code. Fixed value: 200.
         self.http_code = http_code
-        # The page number of the returned results.
+        # The page number.
         self.page_index = page_index
-        # The number of entries returned on the current page.
+        # The number of entries per page.
         self.page_size = page_size
-        # The unique request ID.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
-        # The total number of entries that match the query.
+        # The total number of entries that meet the query conditions.
         self.total_size = total_size
 
     def validate(self):

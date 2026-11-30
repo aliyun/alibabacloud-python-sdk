@@ -12,7 +12,7 @@ class BasicResourceSettingSpec(DaraModel):
     ):
         # The number of CPU cores.
         self.cpu = cpu
-        # The capacity of the memory. Unit: GiB.
+        # The memory size, in GiB.
         self.memory = memory
 
     def validate(self):

@@ -14,8 +14,11 @@ class DqlResult(DaraModel):
         submit_preview_result: main_models.SubmitPreviewResult = None,
         table_results: List[main_models.TableResult] = None,
     ):
+        # The index of the corresponding SQL statement.
         self.statement_index = statement_index
+        # The preview submission result.
         self.submit_preview_result = submit_preview_result
+        # The list of table query results.
         self.table_results = table_results
 
     def validate(self):

@@ -12,15 +12,15 @@ class GetDeploymentsByLabelRequest(DaraModel):
         label_key: str = None,
         label_value: str = None,
     ):
-        # Specifies whether to exclude job summary information, such as jobName and status, from the response. If set to true, the response includes only the JobId. This improves performance.
+        # Specifies whether to ignore the job summary information (such as jobName and status) in the response and return only the JobId to improve performance.
         self.ignore_job_summary = ignore_job_summary
-        # Specifies whether to exclude resource configuration information, such as parallelism and the number of CUs, from the response. This reduces the size of the returned data.
+        # Specifies whether to ignore the resource configuration information (such as parallelism and the number of CUs) to reduce the response data size.
         self.ignore_resource_setting = ignore_resource_setting
-        # The label key used for filtering.
+        # The label key used for label filtering.
         # 
         # This parameter is required.
         self.label_key = label_key
-        # The label value. You can specify multiple values separated by commas (,) to create an OR condition.
+        # The label value. Multiple values can be separated by commas (,) to indicate an OR relationship.
         # 
         # This parameter is required.
         self.label_value = label_value

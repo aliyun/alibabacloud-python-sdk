@@ -17,6 +17,7 @@ class TableColumn(DaraModel):
     ):
         # The computed column.
         self.expression = expression
+        # The logical data type of the column.
         self.logical_type = logical_type
         # The metadata information.
         self.metadata_info = metadata_info
@@ -24,9 +25,9 @@ class TableColumn(DaraModel):
         # 
         # This parameter is required.
         self.name = name
-        # Specifies whether the column can have a null value.
+        # Indicates whether the column is nullable.
         self.nullable = nullable
-        # The data type of the column.
+        # The field type.
         self.type = type
 
     def validate(self):

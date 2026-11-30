@@ -14,10 +14,11 @@ class TableResult(DaraModel):
         row_updates: List[main_models.RowUpdate] = None,
         table_name: str = None,
     ):
-        # The ID of the collect sink operator.
+        # The ID of the collect sink operator corresponding to the result table.
         self.collect_sink_operator_id = collect_sink_operator_id
+        # The change information for each row in the result table.
         self.row_updates = row_updates
-        # The name of the table.
+        # The name of the result table.
         self.table_name = table_name
 
     def validate(self):

@@ -22,8 +22,14 @@ class PrimaryKey(DaraModel):
         # 
         # This parameter is required.
         self.constraint_name = constraint_name
+        # CONSTRAINT_TYPE_INVALID;
+        # CONSTRAINT_TYPE_PRIMARY_KEY;
+        # CONSTRAINT_TYPE_UNIQUE;
+        # 
         # This parameter is required.
         self.constraint_type = constraint_type
+        # Specifies whether the primary key constraint is enforced by the system.
+        # 
         # This parameter is required.
         self.enforced = enforced
 

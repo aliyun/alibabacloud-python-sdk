@@ -10,7 +10,7 @@ class StartJobWithParamsRequest(DaraModel):
         self,
         body: main_models.JobStartParameters = None,
     ):
-        # Parameters to start the job instance.
+        # The startup parameters for the job instance.
         self.body = body
 
     def validate(self):

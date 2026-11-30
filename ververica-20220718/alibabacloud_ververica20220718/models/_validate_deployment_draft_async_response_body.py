@@ -17,15 +17,15 @@ class ValidateDeploymentDraftAsyncResponseBody(DaraModel):
     ):
         # The response data.
         self.data = data
-        # The error code. This parameter is returned when the request fails. If the request is successful, this parameter is empty.
+        # The business error code. This field is not empty when success is false, and is empty when success is true.
         self.error_code = error_code
-        # The error message. This parameter is returned when the request fails. If the request is successful, this parameter is empty.
+        # The business error message. This field is not empty when success is false, and is empty when success is true.
         self.error_message = error_message
-        # The status code. This is always 200. Use the success parameter to determine if the request was successful.
+        # The business status code, which is always 200. The success field indicates whether the request is successful.
         self.http_code = http_code
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -85,7 +85,7 @@ class ValidateDeploymentDraftAsyncResponseBodyData(DaraModel):
         self,
         ticket_id: str = None,
     ):
-        # The ID of the asynchronous ticket. Use this ID to query the result of the asynchronous operation.
+        # The asynchronous ticket ID. You can use this ID to query the result of the asynchronous operation.
         self.ticket_id = ticket_id
 
     def validate(self):

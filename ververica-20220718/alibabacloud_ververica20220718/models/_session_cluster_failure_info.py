@@ -11,8 +11,11 @@ class SessionClusterFailureInfo(DaraModel):
         message: str = None,
         reason: str = None,
     ):
+        # The failure time.
         self.failed_at = failed_at
+        # The failure message.
         self.message = message
+        # The failure cause.
         self.reason = reason
 
     def validate(self):

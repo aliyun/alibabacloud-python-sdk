@@ -10,7 +10,7 @@ class UpdateSessionClusterRequest(DaraModel):
         self,
         body: main_models.SessionCluster = None,
     ):
-        # The data structure of the session cluster to be updated.
+        # The data structure representing the session cluster to be updated.
         self.body = body
 
     def validate(self):

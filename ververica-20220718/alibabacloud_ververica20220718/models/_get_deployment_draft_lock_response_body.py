@@ -15,21 +15,21 @@ class GetDeploymentDraftLockResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The details of the edit lock.
+        # The data structure of the edit lock.
         self.data = data
-        # - An error code is returned if the request fails.
-        # 
-        # - This parameter is empty if the request succeeds.
+        # - If the value of the success parameter is false, an error code is returned.
+        #  
+        # - If the value of the success parameter is true, null is returned.
         self.error_code = error_code
-        # - An error message is returned if the request fails.
+        # - If the value of the success parameter is false, an error message is returned.
         # 
-        # - This parameter is empty if the request succeeds.
+        # - If the value of the success parameter is true, null is returned.
         self.error_message = error_message
-        # The HTTP status code. A value other than 200 indicates that the request failed.
+        # The business status code. If the value is not empty and is not 200, the request fails.
         self.http_code = http_code
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):

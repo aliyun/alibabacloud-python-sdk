@@ -20,8 +20,9 @@ class JobDiagnosis(DaraModel):
         self.diagnose_id = diagnose_id
         # The diagnostic time.
         self.diagnose_time = diagnose_time
+        # The health score. Valid values: 0 to 100 when not null.
         self.health_score = health_score
-        # The namespace.
+        # The project namespace.
         self.namespace = namespace
         # The risk level.
         self.risk_level = risk_level

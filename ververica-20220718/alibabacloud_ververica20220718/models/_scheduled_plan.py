@@ -26,20 +26,35 @@ class ScheduledPlan(DaraModel):
         updated_by_user: bool = None,
         workspace: str = None,
     ):
+        # The creation time.
         self.created_at = created_at
+        # The creator.
         self.creator = creator
+        # The creator name.
         self.creator_name = creator_name
+        # The job instance ID.
         self.deployment_id = deployment_id
+        # The modification time.
         self.modified_at = modified_at
+        # The modifier.
         self.modifier = modifier
+        # The modifier name.
         self.modifier_name = modifier_name
+        # The scheduled plan name.
         self.name = name
+        # The namespace ID.
         self.namespace = namespace
+        # The scheduled plan source.
         self.origin = origin
+        # The periodic scheduling policies.
         self.periodic_scheduling_policies = periodic_scheduling_policies
+        # The scheduled plan ID.
         self.scheduled_plan_id = scheduled_plan_id
+        # The scheduled plan status.
         self.status = status
+        # Indicates whether the scheduled plan is updated by a user.
         self.updated_by_user = updated_by_user
+        # The workspace ID.
         self.workspace = workspace
 
     def validate(self):

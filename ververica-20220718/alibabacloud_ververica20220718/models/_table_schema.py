@@ -12,11 +12,11 @@ class TableSchema(DaraModel):
         schema: main_models.Schema = None,
         table_name: str = None,
     ):
-        # The ID of the collect sink operator.
+        # The ID of the collection operator corresponding to the result table.
         self.collect_sink_operator_id = collect_sink_operator_id
-        # The schema of the table.
+        # The structural information of the result table, such as columns and data types.
         self.schema = schema
-        # The name of the table.
+        # The name of the result table.
         self.table_name = table_name
 
     def validate(self):

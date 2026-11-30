@@ -20,23 +20,23 @@ class ListScheduledPlanExecutedHistoryResponseBody(DaraModel):
         success: bool = None,
         total_size: int = None,
     ):
-        # The list of jobs that meet the filter criteria. This parameter is returned only when the request is successful.
+        # The list of jobs that meet the conditions. This field is returned when success is true, and is empty when success is false.
         self.data = data
-        # The error code that is returned if the request fails.
+        # The business error code. This field is not empty when success is false, and is empty when success is true.
         self.error_code = error_code
-        # The error message that is returned if the request fails.
+        # The business error message. This field is not empty when success is false, and is empty when success is true.
         self.error_message = error_message
-        # The HTTP status code. The value is always 200. Use the \\`success\\` parameter to determine whether the request was successful.
+        # The business status code, which is always 200. Use the success field to determine whether the business request is successful.
         self.http_code = http_code
-        # The page number of the returned page.
+        # The page number for pagination.
         self.page_index = page_index
-        # The number of entries on the returned page.
+        # The number of entries per page for pagination.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the business request is successful.
         self.success = success
-        # The total number of entries that meet the filter criteria.
+        # The total number of entries that meet the query conditions.
         self.total_size = total_size
 
     def validate(self):

@@ -11,7 +11,7 @@ class HotUpdateJobFailureInfo(DaraModel):
         message: str = None,
         reason: str = None,
     ):
-        # The error level.
+        # The error severity.
         self.failure_severity = failure_severity
         # The error message.
         self.message = message

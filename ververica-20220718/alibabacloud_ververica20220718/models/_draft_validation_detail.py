@@ -14,8 +14,11 @@ class DraftValidationDetail(DaraModel):
         sql_error_detail: main_models.ValidationErrorDetails = None,
         sql_validation_result: str = None,
     ):
+        # The list of fault details for the data validation of the job draft metadata.
         self.draft_meta_info_error_details = draft_meta_info_error_details
+        # The error details of the SQL check.
         self.sql_error_detail = sql_error_detail
+        # The SQL check result.
         self.sql_validation_result = sql_validation_result
 
     def validate(self):

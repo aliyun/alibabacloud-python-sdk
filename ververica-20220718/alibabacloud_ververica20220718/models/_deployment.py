@@ -35,57 +35,55 @@ class Deployment(DaraModel):
         streaming_resource_setting: main_models.StreamingResourceSetting = None,
         workspace: str = None,
     ):
-        # The data structure required to start the deployed job.
+        # The data structure that is required for a user to start a deployed job.
         self.artifact = artifact
-        # Resource settings for a batch job.
+        # The batch job resource settings.
         self.batch_resource_setting = batch_resource_setting
-        # Creation time.
+        # The creation time.
         self.created_at = created_at
-        # Creator.
+        # The creator.
         self.creator = creator
-        # Name of the creator.
+        # The name of the creator.
         self.creator_name = creator_name
-        # Indicates whether the deployed job has been modified after it was started.
+        # The flag that indicates whether the deployed job has been modified after it was started.
         self.deployment_has_changed = deployment_has_changed
-        # Deployed job ID.
+        # The ID of the deployed job.
         self.deployment_id = deployment_id
-        # Deployment target.
+        # The deployment target.
         self.deployment_target = deployment_target
-        # Description.
+        # The description.
         self.description = description
-        # Engine version.
+        # The DPI engine version.
         self.engine_version = engine_version
-        # Execution mode.
-        # 
-        # - STREAMING: stream mode.
-        # 
-        # - BATCH: batch mode.
+        # The execution mode. Valid values:
+        # - STREAMING: streaming mode
+        # - BATCH: batch mode
         self.execution_mode = execution_mode
-        # Flink configuration.
+        # The Flink configuration.
         self.flink_conf = flink_conf
-        # A summary of information about the job instances under the deployed job.
+        # The summary of job instance information for the deployed job.
         self.job_summary = job_summary
-        # Job labels.
+        # The job labels.
         self.labels = labels
-        # Job variables.
+        # The job variables.
         self.local_variables = local_variables
-        # Log configuration.
+        # The log configuration.
         self.logging = logging
-        # Modification time.
+        # The modification time.
         self.modified_at = modified_at
-        # Modifier.
+        # The modifier.
         self.modifier = modifier
-        # Name of the modifier.
+        # The name of the modifier.
         self.modifier_name = modifier_name
-        # Deployed job name.
+        # The name of the deployed job.
         self.name = name
-        # The name of the namespace.
+        # The name of the project space.
         self.namespace = namespace
-        # Associated job draft ID.
+        # The ID of the associated job draft.
         self.referenced_deployment_draft_id = referenced_deployment_draft_id
-        # Resource settings for a stream job.
+        # The streaming job resource settings.
         self.streaming_resource_setting = streaming_resource_setting
-        # Workspace.
+        # The workspace.
         self.workspace = workspace
 
     def validate(self):

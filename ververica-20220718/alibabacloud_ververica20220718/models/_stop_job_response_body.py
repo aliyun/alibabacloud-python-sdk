@@ -16,24 +16,28 @@ class StopJobResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
+        # The access denial details. This parameter is returned only when the user does not have the required permissions to perform the operation.
         self.access_denied_detail = access_denied_detail
-        # - The details of the stopped job instance, returned if the request succeeds.
+        # The instance data.
         # 
-        # - Empty if the request fails.
+        # - If success is true, the data of the stopped instance is returned.
+        # - If success is false, an empty value is returned.
         self.data = data
-        # - The error code that is returned if the request fails.
+        # The business error code.
         # 
-        # - Empty if the request succeeds.
+        # - If success is false, a business error code is returned.
+        # - If success is true, an empty value is returned.
         self.error_code = error_code
-        # - The error message that is returned if the request fails.
+        # The business error message.
         # 
-        # - Empty if the request succeeds.
+        # - If success is false, a business error message is returned.
+        # - If success is true, an empty value is returned.
         self.error_message = error_message
-        # The value is fixed at 200.
+        # The business status code, which is fixed at 200.
         self.http_code = http_code
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request succeeded.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):

@@ -11,7 +11,7 @@ class GenerateResourcePlanWithFlinkConfAsyncRequest(DaraModel):
         self,
         body: Dict[str, Any] = None,
     ):
-        # The Flink configuration that is used to generate a resource plan.
+        # The Flink configuration required to generate the resource plan.
         self.body = body
 
     def validate(self):

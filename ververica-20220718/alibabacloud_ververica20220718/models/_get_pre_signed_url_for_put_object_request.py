@@ -9,6 +9,8 @@ class GetPreSignedUrlForPutObjectRequest(DaraModel):
         self,
         file_name: str = None,
     ):
+        # The file name.
+        # 
         # This parameter is required.
         self.file_name = file_name
 

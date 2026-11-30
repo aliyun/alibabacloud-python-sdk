@@ -10,7 +10,7 @@ class UpdateDeploymentRequest(DaraModel):
         self,
         body: main_models.Deployment = None,
     ):
-        # The information about the deployment that you want to update.
+        # The job content to update.
         # 
         # This parameter is required.
         self.body = body

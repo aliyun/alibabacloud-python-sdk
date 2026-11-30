@@ -11,10 +11,11 @@ class WatermarkSpec(DaraModel):
         watermark_expression: str = None,
         watermark_type: str = None,
     ):
-        # The column of the event time attribute.
+        # The column for the event time property.
         self.column = column
         # The watermark expression.
         self.watermark_expression = watermark_expression
+        # The watermark type.
         self.watermark_type = watermark_type
 
     def validate(self):

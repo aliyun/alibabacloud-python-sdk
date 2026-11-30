@@ -16,24 +16,25 @@ class GetJobResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
+        # The access denial details. This parameter is returned only when the user does not have the permissions to perform the operation.
         self.access_denied_detail = access_denied_detail
-        # - The job instance information if `success` is `true`.
+        # - If success is true, the queried instance information is returned.
         # 
-        # - An empty object if `success` is `false`.
+        # - If success is false, an empty value is returned.
         self.data = data
-        # - An error code if `success` is `false`.
-        # 
-        # - An empty string if `success` is `true`.
+        # - If success is false, a business error code is returned.
+        #  
+        # - If success is true, an empty value is returned.
         self.error_code = error_code
-        # - An error message if `success` is `false`.
+        # - If success is false, a business error message is returned.
         # 
-        # - An empty string if `success` is `true`.
+        # - If success is true, an empty value is returned.
         self.error_message = error_message
-        # A fixed value of 200.
+        # Fixed value: 200.
         self.http_code = http_code
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the business request is successful.
         self.success = success
 
     def validate(self):

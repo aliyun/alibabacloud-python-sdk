@@ -11,7 +11,10 @@ class Resource(DaraModel):
         elastic_resource: main_models.ResourceSpec = None,
         fixed_resource: main_models.ResourceSpec = None,
     ):
+        # The specification configuration of the elastic resource.
         self.elastic_resource = elastic_resource
+        # The fixed resource.
+        # 
         # This parameter is required.
         self.fixed_resource = fixed_resource
 

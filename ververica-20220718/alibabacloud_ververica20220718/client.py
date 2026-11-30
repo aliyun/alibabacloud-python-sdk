@@ -6,6 +6,7 @@ import json
 
 from typing import Dict, Generator, AsyncGenerator
 
+from alibabacloud_gateway_pop.client import Client as GatewayClientClient
 from alibabacloud_tea_openapi import utils_models as open_api_util_models
 from alibabacloud_tea_openapi.client import Client as OpenApiClient
 from alibabacloud_tea_openapi.utils import Utils
@@ -23,27 +24,10 @@ class Client(OpenApiClient):
         config: open_api_util_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'ververica'
+        gateway_client = GatewayClientClient()
+        self._spi = gateway_client
         self._endpoint_rule = 'regional'
-        self._endpoint_map = {
-            'cn-qingdao': 'ververica.cn-qingdao.aliyuncs.com',
-            'cn-shenzhen': 'ververica.cn-shenzhen.aliyuncs.com',
-            'cn-wulanchabu': 'ververica.cn-wulanchabu.aliyuncs.com',
-            'cn-beijing': 'ververica.cn-beijing.aliyuncs.com',
-            'ap-northeast-1': 'ververica.ap-northeast-1.aliyuncs.com',
-            'cn-chengdu': 'ververica.cn-chengdu.aliyuncs.com',
-            'cn-shanghai': 'ververica.cn-shanghai.aliyuncs.com',
-            'cn-hongkong': 'ververica.cn-hongkong.aliyuncs.com',
-            'ap-southeast-1': 'ververica.ap-southeast-1.aliyuncs.com',
-            'ap-southeast-3': 'ververica.ap-southeast-3.aliyuncs.com',
-            'ap-southeast-5': 'ververica.ap-southeast-5.aliyuncs.com',
-            'cn-zhangjiakou': 'ververica.cn-zhangjiakou.aliyuncs.com',
-            'cn-hangzhou': 'ververica.cn-hangzhou.aliyuncs.com',
-            'us-west-1': 'ververica.us-west-1.aliyuncs.com',
-            'us-east-1': 'ververica.us-east-1.aliyuncs.com',
-            'eu-central-1': 'ververica.eu-central-1.aliyuncs.com',
-            'eu-west-1': 'ververica.eu-west-1.aliyuncs.com',
-            'cn-shanghai-finance-1': 'ververica.cn-shanghai-finance-1.aliyuncs.com'
-        }
         self.check_config(config)
         self._endpoint = self.get_endpoint('ververica', self._region_id, self._endpoint_rule, self._network, self._suffix, self._endpoint_map, self._endpoint)
 
@@ -7222,6 +7206,88 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = main_models.ListSessionClustersHeaders()
         return await self.list_session_clusters_with_options_async(namespace, headers, runtime)
+
+    def list_uploaded_artifacts_with_options(
+        self,
+        namespace: str,
+        request: main_models.ListUploadedArtifactsRequest,
+        headers: main_models.ListUploadedArtifactsHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListUploadedArtifactsResponse:
+        request.validate()
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.workspace):
+            real_headers['workspace'] = str(headers.workspace)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers
+        )
+        params = open_api_util_models.Params(
+            action = 'ListUploadedArtifacts',
+            version = '2022-07-18',
+            protocol = 'HTTPS',
+            pathname = f'/artifacts/v2/namespaces/{DaraURL.percent_encode(namespace)}/artifacts',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListUploadedArtifactsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_uploaded_artifacts_with_options_async(
+        self,
+        namespace: str,
+        request: main_models.ListUploadedArtifactsRequest,
+        headers: main_models.ListUploadedArtifactsHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListUploadedArtifactsResponse:
+        request.validate()
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.workspace):
+            real_headers['workspace'] = str(headers.workspace)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers
+        )
+        params = open_api_util_models.Params(
+            action = 'ListUploadedArtifacts',
+            version = '2022-07-18',
+            protocol = 'HTTPS',
+            pathname = f'/artifacts/v2/namespaces/{DaraURL.percent_encode(namespace)}/artifacts',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListUploadedArtifactsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_uploaded_artifacts(
+        self,
+        namespace: str,
+        request: main_models.ListUploadedArtifactsRequest,
+    ) -> main_models.ListUploadedArtifactsResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.ListUploadedArtifactsHeaders()
+        return self.list_uploaded_artifacts_with_options(namespace, request, headers, runtime)
+
+    async def list_uploaded_artifacts_async(
+        self,
+        namespace: str,
+        request: main_models.ListUploadedArtifactsRequest,
+    ) -> main_models.ListUploadedArtifactsResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.ListUploadedArtifactsHeaders()
+        return await self.list_uploaded_artifacts_with_options_async(namespace, request, headers, runtime)
 
     def list_variables_with_options(
         self,

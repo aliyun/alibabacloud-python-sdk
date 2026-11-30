@@ -15,17 +15,17 @@ class StopApplyScheduledPlanResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The application information for the scheduled plan.
+        # The data structure that represents the scheduled plan application information.
         self.data = data
-        # The error code. This parameter is not empty if the request fails. This parameter is empty if the request is successful.
+        # The business error code. This value is not empty if the success parameter is false, and is empty if the success parameter is true.
         self.error_code = error_code
-        # The error message. This parameter is not empty if the request fails. This parameter is empty if the request is successful.
+        # The business error message. This value is not empty if the success parameter is false, and is empty if the success parameter is true.
         self.error_message = error_message
-        # The HTTP status code. A value of 200 is always returned. Use the \\`success\\` parameter to check if the request was successful.
+        # The business status code, which is always 200. Use the success parameter to determine whether the request is successful.
         self.http_code = http_code
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):

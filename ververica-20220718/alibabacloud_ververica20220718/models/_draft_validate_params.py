@@ -10,7 +10,9 @@ class DraftValidateParams(DaraModel):
         deployment_draft_id: str = None,
         deployment_target_name: str = None,
     ):
+        # The ID of the job draft to be validated.
         self.deployment_draft_id = deployment_draft_id
+        # The name of the deployment target used for validation.
         self.deployment_target_name = deployment_target_name
 
     def validate(self):

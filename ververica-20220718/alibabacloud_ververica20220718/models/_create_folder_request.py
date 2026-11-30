@@ -10,7 +10,7 @@ class CreateFolderRequest(DaraModel):
         self,
         body: main_models.Folder = None,
     ):
-        # The structure of data in the folder.
+        # The data structure of the folder.
         self.body = body
 
     def validate(self):

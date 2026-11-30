@@ -25,31 +25,31 @@ class ChatAiAgentResponseBody(DaraModel):
         tool_name: str = None,
         usage: main_models.ChatAiAgentResponseBodyUsage = None,
     ):
-        # Indicates whether this text segment is complete (the last segment of the message it belongs to).
+        # Specifies whether the text segment is completed, indicating that it is the last segment of the message to which it belongs.
         self.completed = completed
         # The localized display name of the tool.
         self.display_name = display_name
-        # The error message when the tool call fails (only when success is false).
+        # The error message when the call fails. This parameter is returned only when success is false.
         self.error_message = error_message
-        # The error type when the tool call fails (only when success is false).
+        # The error type when the call fails. This parameter is returned only when success is false.
         self.error_type = error_type
         # The event type.
         self.event = event
-        # The tool input key-value pairs. The structure varies depending on the toolName.
+        # The key-value pairs of the tool input parameters. The structure varies based on the toolName.
         self.input = input
-        # The list of items pending approval.
+        # The list of pending approval items.
         self.items = items
-        # The error message (for error events).
+        # The error message for an error event.
         self.message = message
-        # The session ID for this conversation.
+        # The ID of the current session.
         self.session_id = session_id
-        # Indicates whether the tool calling invoke is successful.
+        # Specifies whether the tool invoke is successful.
         self.success = success
         # The text output from the assistant.
         self.text = text
-        # The tool calling ID, used to pair the invoke call and result.
+        # The tool invoke ID, which is used to pair the invoke and result.
         self.tool_call_id = tool_call_id
-        # The tool function name.
+        # The name of the tool function.
         self.tool_name = tool_name
         # The token usage.
         self.usage = usage
@@ -217,11 +217,11 @@ class ChatAiAgentResponseBodyItems(DaraModel):
         hitl_id: str = None,
         tool_name: str = None,
     ):
-        # The original tool parameter key-value pairs.
+        # The original key-value pairs of the tool parameters.
         self.args = args
         # The display name of the tool.
         self.display_name = display_name
-        # The approval item ID, used when returning hitlDecisions.
+        # The ID of the approval item, which is used when passing back hitlDecisions.
         self.hitl_id = hitl_id
         # The name of the intercepted tool.
         self.tool_name = tool_name

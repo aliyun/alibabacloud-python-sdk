@@ -9,7 +9,7 @@ class GetUdfArtifactsRequest(DaraModel):
         self,
         udf_artifact_name: str = None,
     ):
-        # The name of the JAR or Python file that corresponds to the UDF.
+        # The name of the JAR or Python file corresponding to the UDF.
         self.udf_artifact_name = udf_artifact_name
 
     def validate(self):

@@ -10,7 +10,9 @@ class ScheduledPlanExecutedStatus(DaraModel):
         restart_type: str = None,
         status_state: str = None,
     ):
+        # The restart type.
         self.restart_type = restart_type
+        # The current status.
         self.status_state = status_state
 
     def validate(self):

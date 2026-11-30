@@ -37,61 +37,59 @@ class Job(DaraModel):
         user_flink_conf: Dict[str, Any] = None,
         workspace: str = None,
     ):
-        # Job instance content template.
+        # The content template of the job instance.
         self.artifact = artifact
-        # Batch mode resource settings.
+        # The resource settings for batch mode.
         self.batch_resource_setting = batch_resource_setting
-        # Creation time.
+        # The creation time.
         self.created_at = created_at
-        # Creator.
+        # The creator.
         self.creator = creator
-        # Creator name.
+        # The name of the creator.
         self.creator_name = creator_name
-        # Deployment ID.
+        # The ID of the deployed job.
         self.deployment_id = deployment_id
-        # Deployment name.
+        # The name of the deployed job.
         self.deployment_name = deployment_name
-        # Job instance end time.
+        # The end time of the job instance.
         self.end_time = end_time
-        # Job engine version.
+        # The DPI engine version of the job.
         self.engine_version = engine_version
-        # Job instance execution mode.
-        # 
-        # - STREAM: Stream mode.
-        # 
-        # - BATCH: Batch mode.
+        # The execution mode of the job instance. Valid values:
+        # - STREAMING: streaming mode
+        # - BATCH: batch mode
         self.execution_mode = execution_mode
-        # Full parameter settings for the job instance.
+        # The full parameter settings of the job instance.
         self.flink_conf = flink_conf
-        # Job instance ID.
+        # The ID of the job instance.
         self.job_id = job_id
-        # Job variables.
+        # The job variables.
         self.local_variables = local_variables
-        # Job instance log configuration.
+        # The log configuration of the job instance.
         self.logging = logging
-        # Job instance resource information.
+        # The resource information of the job instance.
         self.metric = metric
-        # Modification time.
+        # The modification time.
         self.modified_at = modified_at
-        # Modifier.
+        # The modifier.
         self.modifier = modifier
-        # Modifier name.
+        # The name of the modifier.
         self.modifier_name = modifier_name
         # The name of the namespace.
         self.namespace = namespace
-        # Job instance startup policy.
+        # The startup strategy of the job instance.
         self.restore_strategy = restore_strategy
-        # If the job instance runs on a Session cluster, this shows the Session cluster name; otherwise, it is null.
+        # The name of the session cluster. If the job instance runs in a session cluster, the value is the name of the session cluster. Otherwise, the value is null.
         self.session_cluster_name = session_cluster_name
-        # Job instance start time.
+        # The start time of the job instance.
         self.start_time = start_time
-        # Job instance status.
+        # The status of the job instance.
         self.status = status
-        # Stream mode resource settings.
+        # The resource settings for streaming mode.
         self.streaming_resource_setting = streaming_resource_setting
-        # User job parameter settings.
+        # The parameter settings of the user job.
         self.user_flink_conf = user_flink_conf
-        # Workspace.
+        # The workspace.
         self.workspace = workspace
 
     def validate(self):

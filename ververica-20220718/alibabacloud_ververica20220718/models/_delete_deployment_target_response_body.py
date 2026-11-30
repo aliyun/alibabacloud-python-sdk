@@ -15,17 +15,17 @@ class DeleteDeploymentTargetResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # This data structure represents the deleted deployment target.
+        # The data structure that represents the deleted deployment target.
         self.data = data
-        # The error code. This parameter is returned when success is false. If success is true, this parameter is empty.
+        # The error code. This parameter is not empty when the success parameter is set to false, and is empty when the success parameter is set to true.
         self.error_code = error_code
-        # The error message. This parameter is returned when success is false. If success is true, this parameter is empty.
+        # The error message. This parameter is not empty when the success parameter is set to false, and is empty when the success parameter is set to true.
         self.error_message = error_message
-        # The status code. The value is always 200. Use the success parameter to determine if the request was successful.
+        # The HTTP status code. The value is always 200. Use the success parameter to check whether the request is successful.
         self.http_code = http_code
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):

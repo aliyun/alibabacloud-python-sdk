@@ -15,32 +15,19 @@ class ListPatrolReportsRequest(DaraModel):
         status: str = None,
         trigger_type: str = None,
     ):
-        # The end time of the query. Unit: milliseconds (UNIX timestamp).
+        # The end time for the query, in milliseconds.
         self.end_date = end_date
         # The page number. Pages start from 1. Default value: 1.
         self.page = page
-        # Filters reports by inspection scope type. Valid values:
-        # 
-        # - ALL
-        # - TAGS
-        # - DEPLOYMENTS
+        # The inspection scope type filter. Valid values: ALL, TAGS, and DEPLOYMENTS.
         self.scope_type = scope_type
         # The number of entries per page. Default value: 20. Maximum value: 200.
         self.size = size
-        # The start time of the query. Unit: milliseconds (UNIX timestamp).
+        # The start time for the query, in milliseconds.
         self.start_date = start_date
-        # Filters reports by status. Valid values:
-        # 
-        # - PENDING
-        # - IN_PROGRESS
-        # - COMPLETED
-        # - FAILED
+        # The report status filter. Valid values: PENDING, IN_PROGRESS, COMPLETED, and FAILED.
         self.status = status
-        # Filters reports by trigger type. Valid values:
-        # 
-        # - CRON
-        # - MANUAL
-        # - INNER_API
+        # The trigger type filter. Valid values: CRON, MANUAL, and INNER_API.
         self.trigger_type = trigger_type
 
     def validate(self):

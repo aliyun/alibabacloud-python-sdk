@@ -10,7 +10,7 @@ class GetLineageInfoRequest(DaraModel):
         self,
         body: main_models.GetLineageInfoParams = None,
     ):
-        # The parameters about the lineage information.
+        # The parameter struct for lineage information.
         self.body = body
 
     def validate(self):

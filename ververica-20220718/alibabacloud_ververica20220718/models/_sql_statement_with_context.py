@@ -17,17 +17,17 @@ class SqlStatementWithContext(DaraModel):
     ):
         # The additional dependencies.
         self.additional_dependencies = additional_dependencies
-        # Specifies whether the deployment is a batch deployment.
+        # Specifies whether the job is a batch job.
         # 
         # This parameter is required.
         self.batch_mode = batch_mode
-        # The Realtime Compute for Apache Flink configuration.
+        # The Flink configuration.
         self.flink_configuration = flink_configuration
-        # The code of the deployment.
+        # The code content.
         # 
         # This parameter is required.
         self.statement = statement
-        # The engine version.
+        # The DPI engine version.
         self.version_name = version_name
 
     def validate(self):

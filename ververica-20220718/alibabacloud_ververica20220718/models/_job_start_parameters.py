@@ -16,15 +16,15 @@ class JobStartParameters(DaraModel):
         resource_queue_name: str = None,
         restore_strategy: main_models.DeploymentRestoreStrategy = None,
     ):
-        # Job ID
+        # The job ID.
         self.deployment_id = deployment_id
-        # Job instance ID
+        # The job instance ID.
         self.job_id = job_id
-        # Job variables
+        # The job variables.
         self.local_variables = local_variables
-        # Resource queue for job execution
+        # The resource queue for job execution.
         self.resource_queue_name = resource_queue_name
-        # Job start offset settings
+        # The job startup position settings.
         self.restore_strategy = restore_strategy
 
     def validate(self):

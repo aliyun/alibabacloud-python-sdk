@@ -15,17 +15,17 @@ class CreateScheduledPlanResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # This data structure represents the created scheduled plan.
+        # The data structure that represents the scheduled plan to be created.
         self.data = data
-        # If success is false, this parameter is not empty and indicates the business error code. If success is true, this parameter is empty.
+        # The business error code. This field is not empty when the success field is false, and is empty when the success field is true.
         self.error_code = error_code
-        # If success is false, this parameter is not empty and indicates the business error message. If success is true, this parameter is empty.
+        # The business error message. This field is not empty when the success field is false, and is empty when the success field is true.
         self.error_message = error_message
-        # The business status code. This is always 200. Use the success parameter to determine if the business request was successful.
+        # The business status code, which is always 200. Use the success field to determine whether the request is successful.
         self.http_code = http_code
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the business request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):

@@ -20,23 +20,23 @@ class GetEventsResponseBody(DaraModel):
         success: bool = None,
         total_size: int = None,
     ):
-        # A list of runtime events matching the filter criteria. Returned only when the request is successful (`success` is `true`).
+        # The list of jobs that meet the conditions. This parameter is returned only when the success parameter is set to true.
         self.data = data
-        # The business error code. Returned only when the request fails (that is, `success` is `false`).
+        # The error code. This parameter is returned only when the success parameter is set to false.
         self.error_code = error_code
-        # The business error message. Returned only when the request fails (that is, `success` is `false`).
+        # The error message. This parameter is returned only when the success parameter is set to false.
         self.error_message = error_message
-        # The business status code. This field always returns `200`. To confirm the request\\"s success, check the `success` parameter.
+        # The business status code, which is always 200. Use the success parameter to determine whether the request is successful.
         self.http_code = http_code
-        # The page number of the returned page.
+        # The page number.
         self.page_index = page_index
-        # The number of entries on this page.
+        # The number of elements on the requested page.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the business request was successful.
+        # Indicates whether the request is successful.
         self.success = success
-        # The total number of entries that match the query.
+        # The total number of elements that meet the query conditions.
         self.total_size = total_size
 
     def validate(self):

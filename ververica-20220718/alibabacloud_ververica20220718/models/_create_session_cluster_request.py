@@ -10,7 +10,7 @@ class CreateSessionClusterRequest(DaraModel):
         self,
         body: main_models.SessionCluster = None,
     ):
-        # The data structure of the session cluster to create.
+        # The data structure that represents the session cluster to be created.
         self.body = body
 
     def validate(self):

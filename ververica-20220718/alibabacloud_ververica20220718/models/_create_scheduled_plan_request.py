@@ -10,7 +10,7 @@ class CreateScheduledPlanRequest(DaraModel):
         self,
         body: main_models.ScheduledPlan = None,
     ):
-        # This data structure represents the scheduled plan to be created.
+        # The data structure that represents the scheduled plan to be created.
         self.body = body
 
     def validate(self):

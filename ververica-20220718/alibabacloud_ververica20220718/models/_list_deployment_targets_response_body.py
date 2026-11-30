@@ -20,19 +20,19 @@ class ListDeploymentTargetsResponseBody(DaraModel):
         success: bool = None,
         total_size: int = None,
     ):
-        # - If the value of success was true, a list of clusters in which the deployment is deployed was returned.
+        # - If success is true, the list of deployment targets that meet the query conditions is returned.
         # 
-        # - If the value of success was false, a null value was returned.
+        # - If success is false, null is returned.
         self.data = data
-        # - If the value of success was false, an error code was returned.
-        # 
-        # - If the value of success was true, a null value was returned.
+        # - If success is false, the business error code is returned.
+        #  
+        # - If success is true, null is returned.
         self.error_code = error_code
-        # - If the value of success was false, an error message was returned.
+        # - If success is false, the business error message is returned.
         # 
-        # - If the value of success was true, a null value was returned.
+        # - If success is true, null is returned.
         self.error_message = error_message
-        # The value was fixed to 200.
+        # The HTTP status code. Fixed value: 200.
         self.http_code = http_code
         # The page number.
         self.page_index = page_index
@@ -40,9 +40,9 @@ class ListDeploymentTargetsResponseBody(DaraModel):
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
-        # The total number of entries returned.
+        # The total number of entries that meet the query conditions.
         self.total_size = total_size
 
     def validate(self):

@@ -10,7 +10,7 @@ class UpdateVariableRequest(DaraModel):
         self,
         body: main_models.Variable = None,
     ):
-        # The information about the variable after the update.
+        # The complete data content of the updated variable.
         # 
         # This parameter is required.
         self.body = body

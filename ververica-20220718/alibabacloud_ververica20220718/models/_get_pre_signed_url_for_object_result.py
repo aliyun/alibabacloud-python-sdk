@@ -10,7 +10,9 @@ class GetPreSignedUrlForObjectResult(DaraModel):
         jar_url: str = None,
         pre_signed_url: str = None,
     ):
+        # The JAR storage path.
         self.jar_url = jar_url
+        # The presigned URL.
         self.pre_signed_url = pre_signed_url
 
     def validate(self):

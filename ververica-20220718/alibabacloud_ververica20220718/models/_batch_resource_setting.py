@@ -11,7 +11,7 @@ class BatchResourceSetting(DaraModel):
         basic_resource_setting: main_models.BasicResourceSetting = None,
         max_slot: int = None,
     ):
-        # The resource parameters in basic mode.
+        # The basic mode resource settings.
         self.basic_resource_setting = basic_resource_setting
         # The maximum number of slots.
         self.max_slot = max_slot

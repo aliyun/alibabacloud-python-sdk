@@ -12,8 +12,11 @@ class SessionClusterStatus(DaraModel):
         failure: main_models.SessionClusterFailureInfo = None,
         running: main_models.SessionClusterRunningInfo = None,
     ):
+        # The current status of the session cluster.
         self.current_session_cluster_status = current_session_cluster_status
+        # The session cluster failure information.
         self.failure = failure
+        # The session cluster running information.
         self.running = running
 
     def validate(self):

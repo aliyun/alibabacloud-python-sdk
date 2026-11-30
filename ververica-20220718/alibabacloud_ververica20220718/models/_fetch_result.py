@@ -14,8 +14,11 @@ class FetchResult(DaraModel):
         result_type: str = None,
         table_results: List[main_models.TableResult] = None,
     ):
+        # The message returned when retrieving the query result.
         self.result_message = result_message
+        # The type of the query result.
         self.result_type = result_type
+        # The list of result tables in the query result.
         self.table_results = table_results
 
     def validate(self):

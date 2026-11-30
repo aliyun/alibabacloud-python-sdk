@@ -17,18 +17,23 @@ class SqlFile(DaraModel):
         sql_script: str = None,
         workspace: str = None,
     ):
+        # Specifies whether to run the query script in batch mode.
         self.batch_mode = batch_mode
+        # The description of the query script file.
         self.description = description
-        # The query script name. This field is required when creating a SqlFile.
+        # The name of the query script. This field is required when you create a SqlFile.
         self.name = name
+        # The name of the project workspace.
         self.namespace = namespace
-        # The parent folder ID. This field is required when creating a SqlFile.
+        # The ID of the parent folder. This field is required when you create a SqlFile.
         self.parent_id = parent_id
-        # The session cluster for running the query script. This field is required when creating a SqlFile.
+        # The session cluster used to run the query script. This field is required when you create a SqlFile.
         self.session_cluster_name = session_cluster_name
+        # The unique ID of the query script file.
         self.sql_file_id = sql_file_id
-        # The SQL script. This field is required when creating a SqlFile.
+        # The SQL script. This field is required when you create a SqlFile.
         self.sql_script = sql_script
+        # The workspace ID.
         self.workspace = workspace
 
     def validate(self):

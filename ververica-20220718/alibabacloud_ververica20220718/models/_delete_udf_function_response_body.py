@@ -13,19 +13,19 @@ class DeleteUdfFunctionResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # - If the value of success was false, an error code was returned.
-        # 
-        # - If the value of success was true, a null value was returned.
+        # - When success is false, the business error code is returned.
+        #  
+        # - When success is true, an empty value is returned.
         self.error_code = error_code
-        # - If the value of success was false, an error message was returned.
+        # - When success is false, the business error message is returned.
         # 
-        # - If the value of success was true, a null value was returned.
+        # - When success is true, an empty value is returned.
         self.error_message = error_message
-        # The status code returned. The value was fixed to 200. The status code 200 indicates that the request was successful.
+        # The business status code, which is always 200. The success field indicates whether the request is successful.
         self.http_code = http_code
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):

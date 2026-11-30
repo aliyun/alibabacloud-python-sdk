@@ -11,8 +11,11 @@ class StartSqlExecutionResult(DaraModel):
         sql_execution_id: str = None,
         success: bool = None,
     ):
+        # Indicates whether the execution is newly created. A value of false indicates that an existing non-terminal execution is reused.
         self.newly_created = newly_created
+        # The ID of the SQL execution in UUID format.
         self.sql_execution_id = sql_execution_id
+        # Indicates whether the operation is successful.
         self.success = success
 
     def validate(self):

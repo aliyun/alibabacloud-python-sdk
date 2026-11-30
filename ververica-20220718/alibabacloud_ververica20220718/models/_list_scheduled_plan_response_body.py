@@ -26,7 +26,7 @@ class ListScheduledPlanResponseBody(DaraModel):
         self.error_code = error_code
         # The error message returned if the request fails. This parameter is empty if the request is successful.
         self.error_message = error_message
-        # The HTTP status code. The value is always 200. Use the \\`success\\` parameter to determine if the request was successful.
+        # The HTTP status code. The value is always 200. Use the \`success\` parameter to determine if the request was successful.
         self.http_code = http_code
         # A paging parameter that specifies the page index to return.
         self.page_index = page_index

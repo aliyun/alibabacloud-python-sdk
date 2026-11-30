@@ -16,12 +16,19 @@ class AiModel(DaraModel):
         options: Dict[str, str] = None,
         output_schema: main_models.Schema = None,
     ):
+        # The comment on the AI model.
         self.comment = comment
+        # The input data structure of the AI model.
         self.input_schema = input_schema
+        # The name of the AI model.
+        # 
         # This parameter is required.
         self.name = name
+        # The configuration items of the AI model.
+        # 
         # This parameter is required.
         self.options = options
+        # The output data structure of the AI model.
         self.output_schema = output_schema
 
     def validate(self):

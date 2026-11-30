@@ -15,17 +15,17 @@ class FetchSqlExecutionResultResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The execution result details returned when the request is successful.
+        # The details of the execution result returned when the request is successful.
         self.data = data
-        # The business error code. This value is not empty when success is false. This value is empty when success is true.
+        # The business error code. This parameter is not empty when success is false and is empty when success is true.
         self.error_code = error_code
-        # The business error message. This value is not empty when success is false. This value is empty when success is true.
+        # The business error message. This parameter is not empty when success is false and is empty when success is true.
         self.error_message = error_message
-        # The business status code. The value is always 200. Use success to determine whether the request was successful.
+        # The business status code, which is always 200. Use the success parameter to determine whether the business request is successful.
         self.http_code = http_code
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the business request was successful.
+        # Indicates whether the business request is successful.
         self.success = success
 
     def validate(self):
