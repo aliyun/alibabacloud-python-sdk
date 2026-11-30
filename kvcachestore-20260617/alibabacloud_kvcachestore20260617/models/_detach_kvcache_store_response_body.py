@@ -13,9 +13,9 @@ class DetachKVCacheStoreResponseBody(DaraModel):
         detach_results: List[main_models.DetachKVCacheStoreResponseBodyDetachResults] = None,
         request_id: str = None,
     ):
-        # The list of unmount results.
+        # The list of detach results.
         self.detach_results = detach_results
-        # The request ID. This ID is returned regardless of whether the API call succeeds.
+        # The request ID. This ID is returned regardless of whether the operation is successful.
         self.request_id = request_id
 
     def validate(self):
@@ -57,17 +57,23 @@ class DetachKVCacheStoreResponseBodyDetachResults(DaraModel):
         self,
         error_code: str = None,
         error_message: str = None,
+        instance_id: str = None,
         kvcs_id: str = None,
         status: str = None,
         vsc_id: str = None,
     ):
-        # The error code returned when the operation fails. This field is null when the operation succeeds.
+        # The error code returned when the operation fails. This parameter is null when the operation succeeds.
         self.error_code = error_code
-        # The error message returned when the operation fails. This field is null when the operation succeeds.
+        # The error message returned when the operation fails. This parameter is null when the operation succeeds.
         self.error_message = error_message
+        # The ID of the compute instance.
+        self.instance_id = instance_id
         # KVCacheStore KvcsId
         self.kvcs_id = kvcs_id
-        # The operation result. Valid values: DETACHING (the request is accepted and the asynchronous unmount operation is in progress; this value is also returned for idempotent calls), Success (synchronous verification passed and asynchronous operation completed), and Failed (the operation failed).
+        # The operation result. Valid values:
+        # - DETACHING: The request is accepted and the asynchronous detach operation is in progress. This value is also returned for idempotent calls.
+        # - Success: The synchronous verification is passed and the asynchronous operation is complete.
+        # - Failed: The operation failed.
         self.status = status
         # The ID of the VSC on the compute side.
         self.vsc_id = vsc_id
@@ -85,6 +91,9 @@ class DetachKVCacheStoreResponseBodyDetachResults(DaraModel):
 
         if self.error_message is not None:
             result['ErrorMessage'] = self.error_message
+
+        if self.instance_id is not None:
+            result['InstanceId'] = self.instance_id
 
         if self.kvcs_id is not None:
             result['KvcsId'] = self.kvcs_id
@@ -104,6 +113,9 @@ class DetachKVCacheStoreResponseBodyDetachResults(DaraModel):
 
         if m.get('ErrorMessage') is not None:
             self.error_message = m.get('ErrorMessage')
+
+        if m.get('InstanceId') is not None:
+            self.instance_id = m.get('InstanceId')
 
         if m.get('KvcsId') is not None:
             self.kvcs_id = m.get('KvcsId')

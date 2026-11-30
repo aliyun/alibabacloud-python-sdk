@@ -15,7 +15,7 @@ class AttachKVCacheStoreResponseBody(DaraModel):
     ):
         # The list of mount results.
         self.attach_results = attach_results
-        # The request ID. This ID is returned regardless of whether the API call is successful.
+        # The request ID. This ID is returned regardless of whether the API call succeeds.
         self.request_id = request_id
 
     def validate(self):
@@ -67,7 +67,7 @@ class AttachKVCacheStoreResponseBodyAttachResults(DaraModel):
         self.error_message = error_message
         # KVCacheStore KvcsId
         self.kvcs_id = kvcs_id
-        # The operation result. Valid values: ATTACHING (the request is accepted and the asynchronous mounting is in progress), ATTACHED (idempotent: the mounting is complete), Success (synchronous verification passed and asynchronous mounting is complete), and Failed (the operation failed).
+        # The operation result. Valid values: ATTACHING (the request is accepted and the asynchronous mounting is in progress), ATTACHED (idempotent: the mounting is already complete), Success (synchronous verification passed and asynchronous mounting is complete), and Failed (the operation failed).
         self.status = status
         # The ID of the VSC on the compute side.
         self.vsc_id = vsc_id

@@ -21,7 +21,7 @@ class CreateKVCacheStoreRequest(DaraModel):
         tag: List[main_models.CreateKVCacheStoreRequestTag] = None,
         zone_id: str = None,
     ):
-        # The storage capacity, in GiB. The minimum capacity is 300 TiB (307,200 GiB), and the capacity scales in increments of 300 TiB.
+        # The storage capacity. Unit: GiB. The minimum capacity is 300 TiB (307,200 GiB), and the capacity scales in increments of 300 TiB.
         # 
         # This parameter is required.
         self.capacity = capacity
@@ -29,21 +29,19 @@ class CreateKVCacheStoreRequest(DaraModel):
         self.client_token = client_token
         # The description of the KVCacheStore. The description must be 2 to 256 characters in length and cannot start with http:// or https://. Default value: empty.
         self.description = description
-        # The HPN cluster ID, which is used to create an affinity scheduling relationship between the KVCacheStore and the specified HPN cluster. After the KVCacheStore is created, it may have affinity relationships with multiple HPN clusters based on network topology. You can call the GetKVCacheStore operation to query the available HPN clusters.
-        # 
-        # This parameter is required.
+        # The HPN cluster ID, which is used to create an affinity scheduling relationship between the KVCacheStore and the specified HPN cluster. After creation, the KVCacheStore may have affinity relationships with multiple HPN clusters based on network connections. You can call the GetKVCacheStore operation to query the available HPN clusters.
         self.hpn_zone = hpn_zone
         # The name of the KVCacheStore. The name must be 2 to 128 characters in length and can contain letters and digits. It can also contain colons (:), underscores (_), periods (.), and hyphens (-). If this parameter is not specified, the default value is the KVCacheStore ID.
         self.name = name
-        # The billing method. Valid value: POSTPAY (pay-as-you-go). Default value: POSTPAY.
+        # The billing method. Valid values: POSTPAY (pay-as-you-go). Default value: POSTPAY.
         self.payment_type = payment_type
-        # The ID of the region where the KVCacheStore is created. You can call the DescribeRegions operation to query the list of activated regions.
+        # The region ID where the KVCacheStore is created. You can call the DescribeRegions operation to query the list of available regions.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The ID of the resource group.
+        # The resource group ID.
         self.resource_group_id = resource_group_id
-        # The list of tag key-value pairs for the resource. A maximum of 20 tags are supported. This parameter overrides the parent TagDTO type and uses the Tag type that is consistent with the Get and List responses.
+        # The list of resource tag key-value pairs. A maximum of 20 tags are supported. This overrides the parent TagDTO type and uses the Tag type that is consistent with the responses of the Get and List operations.
         self.tag = tag
         # The zone ID. You can call the DescribeZones operation to query the list of zones in the specified region.
         # 

@@ -17,17 +17,17 @@ class ListKVCacheStoreAttachInfoResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The list of attachment information.
+        # The list of mount information.
         self.attach_infos = attach_infos
-        # The pagination token. It is used to query the next batch of data.
+        # The query token, which is used to query the next batch of data.
         self.next_token = next_token
         # The page number.
         self.page_number = page_number
         # The number of entries per page.
         self.page_size = page_size
-        # The request ID. The request ID is returned regardless of whether the call is successful.
+        # The request ID. This ID is returned regardless of whether the call is successful.
         self.request_id = request_id
-        # The total number of entries returned for the paged query.
+        # The total number of entries returned for paging in a paged query.
         self.total_count = total_count
 
     def validate(self):
@@ -105,25 +105,25 @@ class ListKVCacheStoreAttachInfoResponseBodyAttachInfos(DaraModel):
         vsc_id: str = None,
         zone_id: str = None,
     ):
-        # The time of the last attachment. The time follows the ISO 8601 standard. If the instance is not attached, the value is null.
+        # The time of the last mount operation in ISO 8601 format. If the instance is not mounted, the value is null.
         self.attached_at = attached_at
         # The capacity of the file system. Unit: GiB.
         self.capacity = capacity
-        # The serial number (SN) of the NVMe channel disk. This value is returned only when protocol is set to nvme and the channel is bound in the current round. If other protocols are used or the channel is not bound, the value is null.
+        # The SN of the NVMe controller. This parameter is returned only when Protocol is set to nvme.
         self.control_sn = control_sn
-        # The ID of the compute resource, such as the ECS instance ID or the Lingjun compute node ID.
+        # The compute-side instance ID.
         self.instance_id = instance_id
         # KVCacheStore KvcsId
         self.kvcs_id = kvcs_id
         # The ID of the file system-level mount point.
         self.mount_point_id = mount_point_id
-        # The NGUID of the KVCacheStore data disk. This value is returned only when protocol is set to nvme and the NGUID is generated for the instance. If other protocols are used or the NGUID is missing, the value is null.
+        # The NGUID of the NVMe channel device. This parameter is returned only when Protocol is set to nvme.
         self.nguid = nguid
-        # The access channel protocol of the instance. Valid values: vsc (VSC channel) and nvme (TDC NVMe channel).
+        # The access channel protocol. Valid values: vsc and nvme.
         self.protocol = protocol
         # The region where the instance is deployed.
         self.region_id = region_id
-        # The attachment status. Valid values: Attaching, Attached, and Detaching. After an instance is detached, the record is deleted and not returned.
+        # The mount status. Valid values: Attaching, Attached, and Detaching. After the instance is unmounted, the record is deleted and not returned.
         self.status = status
         # The instance type. Valid value: kvcs.
         self.type = type
