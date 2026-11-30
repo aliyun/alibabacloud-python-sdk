@@ -12,13 +12,13 @@ class CreateEduHomeworkCorrectSubmitRequest(DaraModel):
         image_url: str = None,
         request_id: str = None,
     ):
-        # Specifies whether to correct the image distortion.
+        # Specifies whether to correct the image distortion. Default value: true. If you set this parameter to false, the image is not corrected, and the result coordinates are still based on dewarpUrl.
         self.dewarp = dewarp
-        # The Base64-encoded image.
+        # The Base64-encoded image data, without the data: prefix and MIME declaration.
         self.image_base_64 = image_base_64
-        # The URL of the image.
+        # The image URL.
         self.image_url = image_url
-        # The request ID.
+        # The request ID provided by the caller. A UUID is recommended.
         self.request_id = request_id
 
     def validate(self):

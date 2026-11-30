@@ -15,13 +15,13 @@ class CreateEduHomeworkCorrectSubmitResponseBody(DaraModel):
         message: str = None,
         request_id: str = None,
     ):
-        # The API status.
+        # The result code. If the request is processed normally, the value is SUCCESS. If the request fails, the value is a specific error code.
         self.code = code
-        # The import command.
+        # The result data.
         self.data = data
-        # The request error message.
+        # The error message. If the request is successful, the value is success. If the request fails, the value is the error description.
         self.message = message
-        # The request ID of the caller.
+        # The request ID provided by the caller.
         self.request_id = request_id
 
     def validate(self):
@@ -73,13 +73,16 @@ class CreateEduHomeworkCorrectSubmitResponseBodyData(DaraModel):
         status: str = None,
         task_id: str = None,
     ):
-        # The rotation angle of the image in the clockwise direction, in degrees.
+        # The clockwise rotation angle of the image, in degrees.
         self.angle = angle
-        # The URL of the corrected image. If `dewarp` is set to `false`, the original image is returned.
+        # The URL of the corrected image, which serves as the baseline for all result coordinates. If dewarp is set to false, this may be the URL of the rotated original image.
         self.dewarp_url = dewarp_url
-        # The array of question recognition and grading results.
+        # The question recognition and grading results.
         self.question_results = question_results
-        # The task status.
+        # The task status. The submission operation always returns running. Valid values:
+        # - **running**: The task is running.
+        # - **success**: The task is successful.
+        # - **failed**: The task failed.
         self.status = status
         # The unique identifier of the task, which must be included in subsequent queries.
         self.task_id = task_id
@@ -147,18 +150,18 @@ class CreateEduHomeworkCorrectSubmitResponseBodyDataQuestionResults(DaraModel):
         question_type: str = None,
         solution: str = None,
     ):
-        # The array of answering and grading results for the question.
+        # The answer points and grading results.
         self.answer_results = answer_results
         # Specifies whether the task is completed. Valid values:
         # 
         # - **true**: The task is completed.
         # - **false**: The task is not completed.
         self.finish = finish
-        # The text content of the question.
+        # The text content of the question, which can include LaTeX, line breaks, and whitespace.
         self.question_content = question_content
         # The question ID.
         self.question_id = question_id
-        # The coordinate group of the question area. It generally contains four vertex coordinates, arranged in the order of top-left, top-right, bottom-right, and bottom-left.
+        # The coordinates of the question area, represented as a two-dimensional array. Each block contains four {x,y} points, arranged in the following order: top-left, top-right, bottom-right, and bottom-left.
         self.question_points = question_points
         # The question type.
         self.question_type = question_type
@@ -291,15 +294,18 @@ class CreateEduHomeworkCorrectSubmitResponseBodyDataQuestionResultsAnswerResults
         standard_answer: str = None,
         user_answer: str = None,
     ):
-        # The coordinate group of the user\\"s answering area. It generally contains four vertex coordinates, arranged in the order of top-left, top-right, bottom-right, and bottom-left, such as `[{"x": ..., "y": ...}, ...]`.
+        # The coordinate group of the user\"s answer area. It generally contains four vertex coordinates, arranged in the following order: top-left, top-right, bottom-right, and bottom-left.
         self.answer_points = answer_points
-        # The coordinates of the grading mark point, such as `{ "x": ..., "y": ... }`.
+        # The coordinates of the grading mark point.
         self.check_point = check_point
-        # The grading conclusion, such as `correct`, `wrong`, or `partial`.
+        # The grading result. Valid values:
+        # - **true**: Correct.
+        # - **false**: Incorrect.
+        # - **unknown**: Unable to determine.
         self.check_result = check_result
         # The ground truth.
         self.standard_answer = standard_answer
-        # The student\\"s answer.
+        # The student\"s answer.
         self.user_answer = user_answer
 
     def validate(self):

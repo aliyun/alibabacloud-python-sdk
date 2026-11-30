@@ -1,3 +1,7 @@
+2026-11-30 Version: 3.0.1
+- Update API GetEduHomeworkCorrectionResult: add response parameters Body.data.usage.
+
+
 2026-11-24 Version: 3.0.0
 - Update API CreateEduHomeworkCorrectSubmit: add request parameters body.
 - Update API CreateEduHomeworkCorrectSubmit: delete request parameters dewarp.

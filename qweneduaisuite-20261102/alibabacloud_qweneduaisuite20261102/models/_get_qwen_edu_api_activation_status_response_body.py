@@ -17,9 +17,9 @@ class GetQwenEduApiActivationStatusResponseBody(DaraModel):
         self.code = code
         # The activation result.
         self.data = data
-        # The request error message.
+        # The error message of the request.
         self.message = message
-        # The **POP request ID**. This field is not returned if signature verification or identity authentication fails.
+        # **POP request ID**. This parameter is not returned if signature verification or identity authentication fails.
         self.request_id = request_id
 
     def validate(self):
@@ -69,9 +69,9 @@ class GetQwenEduApiActivationStatusResponseBodyData(DaraModel):
         fail_message: str = None,
         status: str = None,
     ):
-        # The **failure code**. For more information, see 3.4.
+        # **Failure code**. See 3.4.
         self.fail_code = fail_code
-        # The **failure description**.
+        # **Failure description**.
         self.fail_message = fail_message
         # The activation status. Valid values:
         # - ACTIVE: Activated.

@@ -15,11 +15,11 @@ class GetEduHomeworkCorrectionResultResponseBody(DaraModel):
         message: str = None,
         request_id: str = None,
     ):
-        # The API status.
+        # The result code. A value of SUCCESS indicates normal processing. A specific error code indicates a failure.
         self.code = code
-        # The business data. This field is usually empty when the task fails.
+        # The business data. This field is usually empty when the request fails.
         self.data = data
-        # The request error message.
+        # The error message. A value of success indicates a successful request. An error description indicates a failed request.
         self.message = message
         # The request ID, which can be used for troubleshooting.
         self.request_id = request_id
@@ -72,23 +72,32 @@ class GetEduHomeworkCorrectionResultResponseBodyData(DaraModel):
         question_results: List[main_models.GetEduHomeworkCorrectionResultResponseBodyDataQuestionResults] = None,
         status: str = None,
         task_id: str = None,
+        usage: main_models.GetEduHomeworkCorrectionResultResponseBodyDataUsage = None,
     ):
-        # The rotation angle of the image in the clockwise direction, in degrees.
+        # The image rotation angle in the clockwise direction, in degrees.
         self.angle = angle
-        # The URL of the dewarped image. If dewarp is set to false, the URL of the original image is returned.
+        # The URL of the corrected image, which serves as the baseline for all result coordinates. If dewarp is set to false, this may be the rotated original image.
         self.dewarp_url = dewarp_url
-        # The array of question recognition and grading results. For more information, see the following table.
+        # The question recognition and grading results.
         self.question_results = question_results
-        # The task status.
+        # The task status. Valid values:
+        # 
+        # - **running**: The task is running.
+        # - **success**: The task is successful.
+        # - **failed**: The task failed.
         self.status = status
         # The unique identifier of the task.
         self.task_id = task_id
+        # The token usage, returned after the task is completed.
+        self.usage = usage
 
     def validate(self):
         if self.question_results:
             for v1 in self.question_results:
                  if v1:
                     v1.validate()
+        if self.usage:
+            self.usage.validate()
 
     def to_map(self):
         result = dict()
@@ -112,6 +121,9 @@ class GetEduHomeworkCorrectionResultResponseBodyData(DaraModel):
         if self.task_id is not None:
             result['taskId'] = self.task_id
 
+        if self.usage is not None:
+            result['usage'] = self.usage.to_map()
+
         return result
 
     def from_map(self, m: dict = None):
@@ -134,6 +146,47 @@ class GetEduHomeworkCorrectionResultResponseBodyData(DaraModel):
         if m.get('taskId') is not None:
             self.task_id = m.get('taskId')
 
+        if m.get('usage') is not None:
+            temp_model = main_models.GetEduHomeworkCorrectionResultResponseBodyDataUsage()
+            self.usage = temp_model.from_map(m.get('usage'))
+
+        return self
+
+class GetEduHomeworkCorrectionResultResponseBodyDataUsage(DaraModel):
+    def __init__(
+        self,
+        completion_tokens: int = None,
+        prompt_tokens: int = None,
+    ):
+        # The number of output tokens.
+        self.completion_tokens = completion_tokens
+        # The number of input tokens.
+        self.prompt_tokens = prompt_tokens
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.completion_tokens is not None:
+            result['completionTokens'] = self.completion_tokens
+
+        if self.prompt_tokens is not None:
+            result['promptTokens'] = self.prompt_tokens
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('completionTokens') is not None:
+            self.completion_tokens = m.get('completionTokens')
+
+        if m.get('promptTokens') is not None:
+            self.prompt_tokens = m.get('promptTokens')
+
         return self
 
 class GetEduHomeworkCorrectionResultResponseBodyDataQuestionResults(DaraModel):
@@ -147,22 +200,22 @@ class GetEduHomeworkCorrectionResultResponseBodyDataQuestionResults(DaraModel):
         question_type: str = None,
         solution: str = None,
     ):
-        # The array of answering and grading results for the question. For more information, see the following table.
+        # The answer points and grading results.
         self.answer_results = answer_results
-        # Indicates whether the task is finished:
+        # Specifies whether the task is completed. Valid values:
         # 
-        # - **true**: The task is finished.
-        # - **false**: The task is not finished.
+        # - **true**: The task is completed.
+        # - **false**: The task is not completed.
         self.finish = finish
-        # The text content of the question.
+        # The question content text, which can include LaTeX, line breaks, and whitespace.
         self.question_content = question_content
         # The question ID.
         self.question_id = question_id
-        # The coordinate group of the question area. It generally contains four vertex coordinate values, arranged in the order of top-left, top-right, bottom-right, and bottom-left.
+        # The coordinate group of the question area. It generally contains four vertex coordinates, arranged in the order of top-left, top-right, bottom-right, and bottom-left.
         self.question_points = question_points
         # The question type.
         self.question_type = question_type
-        # The question analysis or solution.
+        # The question analysis and solution.
         self.solution = solution
 
     def validate(self):
@@ -291,15 +344,19 @@ class GetEduHomeworkCorrectionResultResponseBodyDataQuestionResultsAnswerResults
         standard_answer: str = None,
         user_answer: str = None,
     ):
-        # The coordinate group of the user\\"s answering area. It generally contains four vertex coordinate values, arranged in the order of top-left, top-right, bottom-right, and bottom-left, such as `[{"x": ..., "y": ...}, ...]`.
+        # The coordinate group of the user answer area. It generally contains four vertex coordinates, arranged in the order of top-left, top-right, bottom-right, and bottom-left.
         self.answer_points = answer_points
-        # The coordinates of the grading mark point, such as `{ "x": ..., "y": ... }`.
+        # The coordinates of the grading mark point.
         self.check_point = check_point
-        # The grading conclusion, such as `correct`, `wrong`, or `partial`.
+        # The grading result. Valid values:
+        # 
+        # - **true**: Correct.
+        # - **false**: Incorrect.
+        # - **unknown**: Unable to determine.
         self.check_result = check_result
         # The ground truth.
         self.standard_answer = standard_answer
-        # The student\\"s answer.
+        # The student answer.
         self.user_answer = user_answer
 
     def validate(self):
