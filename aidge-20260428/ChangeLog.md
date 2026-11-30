@@ -1,3 +1,7 @@
+2026-11-30 Version: 6.1.1
+- Update API VideoGeneration: add request parameters Input.OrbitProfile.
+
+
 2026-11-24 Version: 6.0.1
 - Generated python 2026-04-28 for Aidge.
 

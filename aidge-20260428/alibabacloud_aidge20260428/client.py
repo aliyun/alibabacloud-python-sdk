@@ -1067,6 +1067,124 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.ecom_video_recreation_with_options_async(request, runtime)
 
+    def general_image_generation_with_options(
+        self,
+        tmp_req: main_models.GeneralImageGenerationRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GeneralImageGenerationResponse:
+        tmp_req.validate()
+        request = main_models.GeneralImageGenerationShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.reference_url):
+            request.reference_url_shrink = Utils.array_to_string_with_specified_style(tmp_req.reference_url, 'ReferenceUrl', 'json')
+        query = {}
+        if not DaraCore.is_null(request.job_type):
+            query['JobType'] = request.job_type
+        if not DaraCore.is_null(request.mode):
+            query['Mode'] = request.mode
+        if not DaraCore.is_null(request.n):
+            query['N'] = request.n
+        if not DaraCore.is_null(request.operation):
+            query['Operation'] = request.operation
+        if not DaraCore.is_null(request.prompt):
+            query['Prompt'] = request.prompt
+        if not DaraCore.is_null(request.prompt_extend):
+            query['PromptExtend'] = request.prompt_extend
+        if not DaraCore.is_null(request.ratio):
+            query['Ratio'] = request.ratio
+        if not DaraCore.is_null(request.reference_url_shrink):
+            query['ReferenceUrl'] = request.reference_url_shrink
+        if not DaraCore.is_null(request.resolution):
+            query['Resolution'] = request.resolution
+        if not DaraCore.is_null(request.scene):
+            query['Scene'] = request.scene
+        if not DaraCore.is_null(request.watermark):
+            query['Watermark'] = request.watermark
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GeneralImageGeneration',
+            version = '2026-04-28',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GeneralImageGenerationResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def general_image_generation_with_options_async(
+        self,
+        tmp_req: main_models.GeneralImageGenerationRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GeneralImageGenerationResponse:
+        tmp_req.validate()
+        request = main_models.GeneralImageGenerationShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.reference_url):
+            request.reference_url_shrink = Utils.array_to_string_with_specified_style(tmp_req.reference_url, 'ReferenceUrl', 'json')
+        query = {}
+        if not DaraCore.is_null(request.job_type):
+            query['JobType'] = request.job_type
+        if not DaraCore.is_null(request.mode):
+            query['Mode'] = request.mode
+        if not DaraCore.is_null(request.n):
+            query['N'] = request.n
+        if not DaraCore.is_null(request.operation):
+            query['Operation'] = request.operation
+        if not DaraCore.is_null(request.prompt):
+            query['Prompt'] = request.prompt
+        if not DaraCore.is_null(request.prompt_extend):
+            query['PromptExtend'] = request.prompt_extend
+        if not DaraCore.is_null(request.ratio):
+            query['Ratio'] = request.ratio
+        if not DaraCore.is_null(request.reference_url_shrink):
+            query['ReferenceUrl'] = request.reference_url_shrink
+        if not DaraCore.is_null(request.resolution):
+            query['Resolution'] = request.resolution
+        if not DaraCore.is_null(request.scene):
+            query['Scene'] = request.scene
+        if not DaraCore.is_null(request.watermark):
+            query['Watermark'] = request.watermark
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GeneralImageGeneration',
+            version = '2026-04-28',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GeneralImageGenerationResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def general_image_generation(
+        self,
+        request: main_models.GeneralImageGenerationRequest,
+    ) -> main_models.GeneralImageGenerationResponse:
+        runtime = RuntimeOptions()
+        return self.general_image_generation_with_options(request, runtime)
+
+    async def general_image_generation_async(
+        self,
+        request: main_models.GeneralImageGenerationRequest,
+    ) -> main_models.GeneralImageGenerationResponse:
+        runtime = RuntimeOptions()
+        return await self.general_image_generation_with_options_async(request, runtime)
+
     def general_rephotography_detection_with_options(
         self,
         request: main_models.GeneralRephotographyDetectionRequest,

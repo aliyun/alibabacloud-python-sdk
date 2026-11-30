@@ -20,7 +20,7 @@ class PrepaidTextTranslateResponseBody(DaraModel):
         self.code = code
         # The translation result data, which includes the translation list and usage information.
         self.data = data
-        # The error message. Success is returned for successful calls. If an exception occurs, a specific error message is returned, such as \\"The parameter contains sensitive information. Try another input.\\"
+        # The error message. Success is returned for successful calls. If an exception occurs, a specific error message is returned, such as \"The parameter contains sensitive information. Try another input.\"
         self.message = message
         # The ID of the request, which is used to identify a unique request call.
         self.request_id = request_id

@@ -16,11 +16,11 @@ class VideoGenerationResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The response code. This parameter is not returned for successful calls. A value of success indicates a successful call, and a value of failed indicates a failed call.
+        # The response code. A value of success indicates that the call is successful, and a value of failed indicates that the call fails.
         self.code = code
         # The struct information of the returned result.
         self.data = data
-        # The return message. This parameter is not returned for successful calls. An error message is returned when the call fails.
+        # The returned message. An error message is returned when the call fails.
         self.message = message
         # The request ID, which is used to identify a unique request call.
         self.request_id = request_id
@@ -81,7 +81,7 @@ class VideoGenerationResponseBodyData(DaraModel):
     ):
         # The downstream task ID.
         self.task_id = task_id
-        # The metering and usage information.
+        # The metering and usage information. For the camera_motion mode, ProcessedVideoDurationSeconds indicates the total duration of the actually generated video: 5 seconds when a single stream is successfully generated, and 10 seconds when both streams are successfully generated. It is not calculated based on the value of Output.Duration in the request.
         self.usage_map = usage_map
 
     def validate(self):

@@ -18,7 +18,7 @@ class VideoGenerationRequest(DaraModel):
         # 
         # This parameter is required.
         self.input = input
-        # The intent parameters. Currently unavailable.
+        # The intent parameters. This parameter is currently unavailable.
         self.intent = intent
         # The output parameters.
         # 
@@ -72,7 +72,7 @@ class VideoGenerationRequestOutput(DaraModel):
         quality: str = None,
         ratio: str = None,
     ):
-        # The video duration, which varies based on Intent.goal: auto_video supports 5 to 15 seconds, scripted_video supports 5 to 30 seconds, and camera_motion generates a fixed 10-second video and returns two 5-second videos.
+        # The video duration in seconds, which varies based on Intent.Goal. auto_video supports 5 to 15 seconds, and scripted_video supports 5 to 30 seconds. In camera_motion mode, effects for other durations cannot be guaranteed. Therefore, the video duration is not adjusted based on user input. The default duration of 5 seconds per stream is used, and no error is reported for this. If a single stream is selected through Input.OrbitProfile, one 5-second video is generated. If this parameter is not specified, two 5-second videos are generated, totaling 10 seconds, and they are not spliced into a single video.
         # 
         # This parameter is required.
         self.duration = duration
@@ -80,7 +80,7 @@ class VideoGenerationRequestOutput(DaraModel):
         # 
         # This parameter is required.
         self.quality = quality
-        # The aspect ratio, which varies based on Intent.goal: auto_video and scripted_video only support 9:16, and camera_motion only supports 3:4.
+        # The aspect ratio, which varies based on Intent.Goal. auto_video and scripted_video support only 9:16. camera_motion does not use this field to specify the aspect ratio. The output ratio follows the main image of the person, and no error is reported if the requested ratio differs from the recommended ratio. Upload a 3:4 main image of the person. Other ratios such as 9:16 cannot guarantee the effect and are not recommended.
         self.ratio = ratio
 
     def validate(self):
@@ -122,12 +122,12 @@ class VideoGenerationRequestIntent(DaraModel):
         goal: str = None,
         script: str = None,
     ):
-        # The placement channel.
+        # The delivery channel.
         self.channel = channel
         # The business goal. Valid values:
-        # - camera_motion: camera movement mode. Generates the video based on a fixed 360° camera movement logic.
-        # - scripted_video: scripted mode. Generates the video based on the provided script or prompt.
-        # - auto_video: scriptless mode. Automatically plans the script and generates the video without a provided script.
+        # - camera_motion: 360-degree display mode. Supports model self-rotation and camera orbit. You can use Input.OrbitProfile to select the generation method.
+        # - scripted_video: scripted mode. You provide a script or prompt, and the system generates the video according to the script.
+        # - auto_video: scriptless mode. You do not provide a script, and the system automatically plans the script and generates the video.
         self.goal = goal
         # The script or prompt.
         self.script = script
@@ -170,17 +170,23 @@ class VideoGenerationRequestInput(DaraModel):
         asset_bindings: List[main_models.VideoGenerationRequestInputAssetBindings] = None,
         extra: Dict[str, Any] = None,
         images: List[str] = None,
+        orbit_profile: str = None,
         title: str = None,
     ):
         # The asset binding list.
         self.asset_bindings = asset_bindings
         # The extended information.
         self.extra = extra
-        # The list of product image URLs (1 to 8 images), which must be accessible over the Internet.
+        # The list of product image URLs (1 to 8 images). The URLs must be accessible over the Internet.
         # 
         # This parameter is required.
         self.images = images
-        # The product title. Only the first 60 characters are used.
+        # The 360-degree video camera movement mode. This parameter is optional and valid only when Intent.Goal is set to camera_motion. Valid values:
+        # - model-spin: model self-rotation.
+        # - camera-orbit: 360° camera orbit.
+        # If this parameter is not specified, two videos are generated simultaneously: one for model self-rotation and one for camera orbit, with each video lasting 5 seconds.
+        self.orbit_profile = orbit_profile
+        # The product title. A maximum of the first 60 characters are captured.
         # 
         # This parameter is required.
         self.title = title
@@ -207,6 +213,9 @@ class VideoGenerationRequestInput(DaraModel):
         if self.images is not None:
             result['Images'] = self.images
 
+        if self.orbit_profile is not None:
+            result['OrbitProfile'] = self.orbit_profile
+
         if self.title is not None:
             result['Title'] = self.title
 
@@ -226,6 +235,9 @@ class VideoGenerationRequestInput(DaraModel):
         if m.get('Images') is not None:
             self.images = m.get('Images')
 
+        if m.get('OrbitProfile') is not None:
+            self.orbit_profile = m.get('OrbitProfile')
+
         if m.get('Title') is not None:
             self.title = m.get('Title')
 
@@ -238,21 +250,21 @@ class VideoGenerationRequestInputAssetBindings(DaraModel):
         description: str = None,
         slot: str = None,
     ):
-        # The asset index, such as 0, 1, 2, or 3, which must be consistent with the index of the image URL.
+        # The asset index, such as 0, 1, 2, or 3. The index must be consistent with the number of the image URL.
         self.asset_index = asset_index
         # The description of the image. Examples:   
-        # 1. Description for look_reference: front full-body try-on reference image of the person.   
-        # 2. Description for scene_reference: specified apparel showcase scene.   
+        # 1. Description for look_reference: front full-body outfit reference image of the person.   
+        # 2. Description for scene_reference: specified apparel display scene.   
         # 3. Description for garment_reference:   
-        # - Front view of the top.   
-        # - Back view of the bottom.   
-        # - Side view of the shoes.
+        # ● Front of the top.   
+        # ● Back of the bottom.   
+        # ● Side of the shoes.
         self.description = description
-        # The asset slot. Select one of the following three values: look_reference, scene_reference, or garment_reference.   
+        # The asset usage. Select one of the following three values: look_reference, scene_reference, or garment_reference.   
         # Description:   
-        # - look_reference: corresponds to the full-body try-on effect image of the person (overall visual).   
-        # - scene_reference: corresponds to the scene reference image (usually the cover main image).   
-        # - garment_reference: corresponds to all product detail images (including front, back, and side views of clothes, shoes, skirts, and other partial close-ups).
+        # look_reference: corresponds to the full outfit effect image of the person wearing the clothes (overall visual).   
+        # scene_reference: corresponds to the scene reference image (usually the cover main image).   
+        # garment_reference: corresponds to all product detail images (including partial close-ups such as the front, back, and side of clothes, shoes, and skirts).
         self.slot = slot
 
     def validate(self):

@@ -230,9 +230,9 @@ class CategoryAttributeMatchResponseBodyDataAttributes(DaraModel):
         self.name_en = name_en
         # The description of the matching reason.
         self.reason = reason
-        # The list of selected attribute value texts, such as ["iOS","Android"\\].
+        # The list of selected attribute value texts, such as ["iOS","Android"\].
         self.selected_values = selected_values
-        # The list of selected attribute value IDs, such as [30127,30128\\].
+        # The list of selected attribute value IDs, such as [30127,30128\].
         self.selected_vids = selected_vids
 
     def validate(self):

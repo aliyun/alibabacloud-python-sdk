@@ -41,6 +41,10 @@ from ._ecom_video_recreation_request import EcomVideoRecreationRequest
 from ._ecom_video_recreation_shrink_request import EcomVideoRecreationShrinkRequest
 from ._ecom_video_recreation_response_body import EcomVideoRecreationResponseBody
 from ._ecom_video_recreation_response import EcomVideoRecreationResponse
+from ._general_image_generation_request import GeneralImageGenerationRequest
+from ._general_image_generation_shrink_request import GeneralImageGenerationShrinkRequest
+from ._general_image_generation_response_body import GeneralImageGenerationResponseBody
+from ._general_image_generation_response import GeneralImageGenerationResponse
 from ._general_rephotography_detection_request import GeneralRephotographyDetectionRequest
 from ._general_rephotography_detection_response_body import GeneralRephotographyDetectionResponseBody
 from ._general_rephotography_detection_response import GeneralRephotographyDetectionResponse
@@ -229,6 +233,7 @@ from ._ecom_video_recreation_request import EcomVideoRecreationRequestInputProdu
 from ._ecom_video_recreation_request import EcomVideoRecreationRequestInput
 from ._ecom_video_recreation_request import EcomVideoRecreationRequestOutput
 from ._ecom_video_recreation_response_body import EcomVideoRecreationResponseBodyData
+from ._general_image_generation_response_body import GeneralImageGenerationResponseBodyData
 from ._general_rephotography_detection_response_body import GeneralRephotographyDetectionResponseBodyDataResult
 from ._general_rephotography_detection_response_body import GeneralRephotographyDetectionResponseBodyData
 from ._generate_product_content_response_body import GenerateProductContentResponseBodyData
@@ -378,6 +383,10 @@ __all__ = [
     EcomVideoRecreationShrinkRequest,
     EcomVideoRecreationResponseBody,
     EcomVideoRecreationResponse,
+    GeneralImageGenerationRequest,
+    GeneralImageGenerationShrinkRequest,
+    GeneralImageGenerationResponseBody,
+    GeneralImageGenerationResponse,
     GeneralRephotographyDetectionRequest,
     GeneralRephotographyDetectionResponseBody,
     GeneralRephotographyDetectionResponse,
@@ -566,6 +575,7 @@ __all__ = [
     EcomVideoRecreationRequestInput,
     EcomVideoRecreationRequestOutput,
     EcomVideoRecreationResponseBodyData,
+    GeneralImageGenerationResponseBodyData,
     GeneralRephotographyDetectionResponseBodyDataResult,
     GeneralRephotographyDetectionResponseBodyData,
     GenerateProductContentResponseBodyData,

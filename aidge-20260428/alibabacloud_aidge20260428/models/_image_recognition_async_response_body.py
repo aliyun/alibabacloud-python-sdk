@@ -18,7 +18,7 @@ class ImageRecognitionAsyncResponseBody(DaraModel):
         self.code = code
         # The returned data structure.
         self.data = data
-        # The error message, such as \\"The parameter contains sensitive information. Try another input.\\"
+        # The error message, such as \"The parameter contains sensitive information. Try another input.\"
         self.message = message
         # The request ID.
         self.request_id = request_id

@@ -15,7 +15,7 @@ class VideoGenerationShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.input_shrink = input_shrink
-        # The intent parameters. Currently unavailable.
+        # The intent parameters. This parameter is currently unavailable.
         self.intent_shrink = intent_shrink
         # The output parameters.
         # 
