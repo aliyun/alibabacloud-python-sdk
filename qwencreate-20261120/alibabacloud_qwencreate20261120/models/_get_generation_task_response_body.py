@@ -1,0 +1,200 @@
+# -*- coding: utf-8 -*-
+# This file is auto-generated, don't edit it. Thanks.
+from __future__ import annotations
+
+from typing import List
+
+from alibabacloud_qwencreate20261120 import models as main_models
+from darabonba.model import DaraModel
+
+class GetGenerationTaskResponseBody(DaraModel):
+    def __init__(
+        self,
+        code: str = None,
+        data: main_models.GetGenerationTaskResponseBodyData = None,
+        message: str = None,
+        request_id: str = None,
+    ):
+        # The result code of the request. OK indicates that the call is successful. The task progress is subject to data.taskStatus. If the call fails, the corresponding error code is returned.
+        self.code = code
+        # The current status and time information of the queried task. If the task is successful, this field also includes the list of generation results. If the call fails, the value is null.
+        self.data = data
+        # The result description of the API call. The value is SUCCESS if the call is successful, or the cause of the failure if the call fails.
+        self.message = message
+        # The request ID of the API call. Provide this value when you troubleshoot call issues. To query the task progress, use data.taskId.
+        self.request_id = request_id
+
+    def validate(self):
+        if self.data:
+            self.data.validate()
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.code is not None:
+            result['code'] = self.code
+
+        if self.data is not None:
+            result['data'] = self.data.to_map()
+
+        if self.message is not None:
+            result['message'] = self.message
+
+        if self.request_id is not None:
+            result['requestId'] = self.request_id
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('code') is not None:
+            self.code = m.get('code')
+
+        if m.get('data') is not None:
+            temp_model = main_models.GetGenerationTaskResponseBodyData()
+            self.data = temp_model.from_map(m.get('data'))
+
+        if m.get('message') is not None:
+            self.message = m.get('message')
+
+        if m.get('requestId') is not None:
+            self.request_id = m.get('requestId')
+
+        return self
+
+class GetGenerationTaskResponseBodyData(DaraModel):
+    def __init__(
+        self,
+        code: str = None,
+        end_time: str = None,
+        message: str = None,
+        results: List[main_models.GetGenerationTaskResponseBodyDataResults] = None,
+        submit_time: str = None,
+        task_id: str = None,
+        task_status: str = None,
+        task_type: str = None,
+    ):
+        # The error code returned when the task execution fails. This code is used to locate the cause of the task failure. The top-level code indicates the result of the API call. For the task status, see data.taskStatus.
+        self.code = code
+        # The time when the task ended. The time is in ISO 8601 format with the UTC+8 offset. This field is omitted if the task has not ended.
+        self.end_time = end_time
+        # The cause description returned when the task execution fails. You can use this description together with data.code for troubleshooting. The top-level message describes the result of the API call.
+        self.message = message
+        # The list of generation results. This field is returned only when taskStatus is SUCCEEDED. Each item contains the URL of a generated video.
+        self.results = results
+        # The time when the task was submitted. The time is in ISO 8601 format with the UTC+8 offset, such as 2026-11-19T00:00:00+08:00.
+        self.submit_time = submit_time
+        # The ID of the task corresponding to this query. This value matches the data.taskId returned by the create operation.
+        self.task_id = task_id
+        # The task status. Valid values:
+        # - PENDING: Waiting to be processed.
+        # - RUNNING: Processing.
+        # - SUCCEEDED: Successful.
+        # - FAILED: Failed.
+        # - CANCELED: Canceled.
+        self.task_status = task_status
+        # The task type. Valid values:
+        # - VIDEO_GENERATION: Video generation.
+        # - VIRAL_REPLICA: Viral video replica.
+        self.task_type = task_type
+
+    def validate(self):
+        if self.results:
+            for v1 in self.results:
+                 if v1:
+                    v1.validate()
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.code is not None:
+            result['code'] = self.code
+
+        if self.end_time is not None:
+            result['endTime'] = self.end_time
+
+        if self.message is not None:
+            result['message'] = self.message
+
+        result['results'] = []
+        if self.results is not None:
+            for k1 in self.results:
+                result['results'].append(k1.to_map() if k1 else None)
+
+        if self.submit_time is not None:
+            result['submitTime'] = self.submit_time
+
+        if self.task_id is not None:
+            result['taskId'] = self.task_id
+
+        if self.task_status is not None:
+            result['taskStatus'] = self.task_status
+
+        if self.task_type is not None:
+            result['taskType'] = self.task_type
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('code') is not None:
+            self.code = m.get('code')
+
+        if m.get('endTime') is not None:
+            self.end_time = m.get('endTime')
+
+        if m.get('message') is not None:
+            self.message = m.get('message')
+
+        self.results = []
+        if m.get('results') is not None:
+            for k1 in m.get('results'):
+                temp_model = main_models.GetGenerationTaskResponseBodyDataResults()
+                self.results.append(temp_model.from_map(k1))
+
+        if m.get('submitTime') is not None:
+            self.submit_time = m.get('submitTime')
+
+        if m.get('taskId') is not None:
+            self.task_id = m.get('taskId')
+
+        if m.get('taskStatus') is not None:
+            self.task_status = m.get('taskStatus')
+
+        if m.get('taskType') is not None:
+            self.task_type = m.get('taskType')
+
+        return self
+
+class GetGenerationTaskResponseBodyDataResults(DaraModel):
+    def __init__(
+        self,
+        url: str = None,
+    ):
+        # The access URL of the generated video in this item. You can use this URL to obtain the video file generated by the task.
+        self.url = url
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.url is not None:
+            result['url'] = self.url
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('url') is not None:
+            self.url = m.get('url')
+
+        return self
+
