@@ -1,3 +1,7 @@
+2026-11-30 Version: 3.7.0
+- Support API MultiModalAsyncCancel.
+
+
 2026-11-30 Version: 3.6.11
 - Generated python 2022-03-02 for Green.
 

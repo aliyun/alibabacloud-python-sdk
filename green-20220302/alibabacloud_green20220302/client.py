@@ -1318,6 +1318,80 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.multi_modal_agent_ssewith_options_async(request, runtime)
 
+    def multi_modal_async_cancel_with_options(
+        self,
+        request: main_models.MultiModalAsyncCancelRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.MultiModalAsyncCancelResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.service):
+            query['Service'] = request.service
+        if not DaraCore.is_null(request.service_parameters):
+            query['ServiceParameters'] = request.service_parameters
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'MultiModalAsyncCancel',
+            version = '2022-03-02',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.MultiModalAsyncCancelResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def multi_modal_async_cancel_with_options_async(
+        self,
+        request: main_models.MultiModalAsyncCancelRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.MultiModalAsyncCancelResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.service):
+            query['Service'] = request.service
+        if not DaraCore.is_null(request.service_parameters):
+            query['ServiceParameters'] = request.service_parameters
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'MultiModalAsyncCancel',
+            version = '2022-03-02',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.MultiModalAsyncCancelResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def multi_modal_async_cancel(
+        self,
+        request: main_models.MultiModalAsyncCancelRequest,
+    ) -> main_models.MultiModalAsyncCancelResponse:
+        runtime = RuntimeOptions()
+        return self.multi_modal_async_cancel_with_options(request, runtime)
+
+    async def multi_modal_async_cancel_async(
+        self,
+        request: main_models.MultiModalAsyncCancelRequest,
+    ) -> main_models.MultiModalAsyncCancelResponse:
+        runtime = RuntimeOptions()
+        return await self.multi_modal_async_cancel_with_options_async(request, runtime)
+
     def multi_modal_guard_with_options(
         self,
         request: main_models.MultiModalGuardRequest,
