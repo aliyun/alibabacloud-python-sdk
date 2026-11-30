@@ -15,7 +15,7 @@ class MobileRecycledMetaVerifyResponseBody(DaraModel):
     ):
         # The return code. A value of 200 indicates success, and other values indicate failure.
         # Important
-        # - This parameter indicates whether the API operation was called successfully. For detailed return code descriptions, see Error codes.
+        # - This parameter indicates whether the API operation is called successfully. For more information about return codes, see Error codes.
         # - To view the business verification result, check the fields in ResultObject.
         self.code = code
         # The returned message.
@@ -74,17 +74,17 @@ class MobileRecycledMetaVerifyResponseBodyResultObject(DaraModel):
     ):
         # The query result. Valid values:
         # 
-        # - 1: A query result is returned.
-        # - 3: No query result is returned.
+        # - 1: A query result is found.
+        # - 3: No query result is found.
         self.biz_code = biz_code
-        # The ISP name. Valid values: China Mobile - CMCC, China Unicom - CUCC, and China Telecom - CTCC.
+        # The ISP name. China Mobile - CMCC; China Unicom - CUCC; China Telecom - CTCC.
         self.isp_name = isp_name
         # The detailed verification result. Valid values:
         # 
-        # - 101: The registration time is later than or equal to the activation time of the mobile phone number.
-        # - 102: The registration time is earlier than the activation time of the mobile phone number.
-        # - 103: The newly activated user is not synchronized.
-        # - 301: Data exception or disconnected user.
+        # - 101: The registration date is later than or equal to the activation date of the mobile phone number.
+        # - 102: The registration date is earlier than the activation date of the mobile phone number.
+        # - 103: The newly activated user is not yet synchronized.
+        # - 301: Data exception or deactivated user.
         self.sub_code = sub_code
 
     def validate(self):

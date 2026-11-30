@@ -68,16 +68,16 @@ class InitFaceVerifyResponseBodyResultObject(DaraModel):
         certify_id: str = None,
         certify_url: str = None,
     ):
-        # The unique identifier of ID Verification.
+        # The unique identifier for ID Verification.
         self.certify_id = certify_id
         # The URL for ID Verification in a web browser. After the authentication is completed, the user is redirected based on the ReturnUrl parameter.
         # 
         # >Notice: 
         # 
         # - The CertifyUrl returned by the initialization API operation is **valid for 30 minutes and can be used to submit authentication only once**. Use it within the validity period to avoid repeated use.
-        # - This parameter requires the correct input of the **MetaInfo** parameter to return a CertifyUrl that matches the client. If you cannot obtain it, check whether **MetaInfo** and other input parameters are correct.
+        # - This parameter requires the **MetaInfo** parameter to be correctly passed in the request to return a CertifyUrl that matches the client. If it cannot be obtained, check whether **MetaInfo** and other parameters are correct.
         # 
-        # - The domain name of this URL may change with service updates. To ensure normal service availability, we recommend that you do not configure access control for this domain name.
+        # - The domain name of this URL may change with service updates. To ensure service availability, we recommend that you do not configure access control for this domain name.
         # 
         # - When the browser redirects, try not to use incognito mode or change the URL. Otherwise, a **signature exception** error may occur.
         self.certify_url = certify_url

@@ -20,11 +20,11 @@ class DescribeInfoCheckExportRecordResponseBody(DaraModel):
         total_count: int = None,
         total_page: int = None,
     ):
-        # The return code. A value of 200 indicates success. Other values indicate failure.
+        # The return code. A value of 200 indicates success, and other values indicate failure.
         self.code = code
         # The current page number.
         self.current_page = current_page
-        # The result list.
+        # The list of results.
         self.items = items
         # The error message.
         self.message = message
@@ -32,7 +32,7 @@ class DescribeInfoCheckExportRecordResponseBody(DaraModel):
         self.page_size = page_size
         # Id of the request
         self.request_id = request_id
-        # Indicates whether the response is successful.
+        # Indicates whether the request is successful.
         self.success = success
         # The total number of entries.
         self.total_count = total_count
@@ -127,7 +127,7 @@ class DescribeInfoCheckExportRecordResponseBodyItems(DaraModel):
         status: int = None,
         url: str = None,
     ):
-        # The download time. The value is a UNIX timestamp in milliseconds (ms), for example, 1758250979000.
+        # The download time. The value is a UNIX timestamp in milliseconds. Example: 1758250979000.
         self.download_date = download_date
         # The ID of the download task.
         self.download_task_id = download_task_id
@@ -137,28 +137,28 @@ class DescribeInfoCheckExportRecordResponseBodyItems(DaraModel):
         self.file_name = file_name
         # The file type.
         self.file_type = file_type
-        # The product type name. Valid values:
-        # - **ID_CARD_2_META**: ID card two-element verification.
-        # - **ID_PERIOD**: ID card validity period verification.
-        # - **MOBILE_ONLINE_LENGTH**: Mobile number online duration.
-        # - **MOBILE_ONLINE_STATUS**: Mobile number online status.
-        # - **MOBILE_3_META_SIMPLE**: Mobile number three-element verification (simple edition).
-        # - **MOBILE_3_META**: Mobile number three-element verification (detailed edition).
-        # - **MOBILE_2_META**: Mobile number two-element verification.
-        # - **BANK_CARD_N_META**: Bank card verification (detailed edition).
-        # - **MOBILE_DETECT**: Number detection.
-        # - **VEHICLE_N_META**: Vehicle element verification (enhanced edition).
-        # - **VEHICLE_PENTA_INFO**: Vehicle five-element information recognition.
-        # - **VEHICLE_LICENSE_INFO**: Vehicle information recognition.
-        # - **VEHICLE_INSURE_DATE**: Vehicle insurance date query.
-        # - **VEHICLE_CHECK**: Vehicle element verification.
+        # The product type. Valid values:
+        # - **ID_CARD_2_META**: ID card two-element verification
+        # - **ID_PERIOD**: ID card validity period verification
+        # - **MOBILE_ONLINE_LENGTH**: Mobile number active duration
+        # - **MOBILE_ONLINE_STATUS**: Mobile number active status
+        # - **MOBILE_3_META_SIMPLE**: Mobile number three-element verification (simple edition)
+        # - **MOBILE_3_META**: Mobile number three-element verification (detailed edition)
+        # - **MOBILE_2_META**: Mobile number two-element verification
+        # - **BANK_CARD_N_META**: Bank card verification (detailed edition)
+        # - **MOBILE_DETECT**: Mobile number detection
+        # - **VEHICLE_N_META**: Vehicle element verification (enhanced edition)
+        # - **VEHICLE_PENTA_INFO**: Vehicle five-element information recognition
+        # - **VEHICLE_LICENSE_INFO**: Vehicle information recognition
+        # - **VEHICLE_INSURE_DATE**: Vehicle insurance date query
+        # - **VEHICLE_CHECK**: Vehicle element verification
         self.product_type = product_type
         # The task status. Valid values:
-        # - **1**: File is being generated.
-        # - **2**: File generation is complete.
-        # - **3**: File generation failed.
+        # - **1**: File generation in progress
+        # - **2**: File generation completed
+        # - **3**: File generation failed
         self.status = status
-        # The task URL.
+        # The URL of the task.
         self.url = url
 
     def validate(self):

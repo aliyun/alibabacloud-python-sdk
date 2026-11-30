@@ -75,7 +75,7 @@ class DescribeCloudauthstSceneListResponseBodyItems(DaraModel):
         self.scene_id = scene_id
         # The scenario name.
         self.scene_name = scene_name
-        # Specifies whether to deliver the files generated during verification to the customer\\"s OSS. Valid values:
+        # Specifies whether to deliver the files generated during verification to the customer\"s OSS. Valid values:
         # - **Y**: Enabled.
         # - **N**: Disabled.
         self.store_image = store_image

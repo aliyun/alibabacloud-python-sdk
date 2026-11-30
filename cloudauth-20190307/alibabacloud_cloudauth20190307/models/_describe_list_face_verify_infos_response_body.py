@@ -17,15 +17,15 @@ class DescribeListFaceVerifyInfosResponseBody(DaraModel):
         total_count: int = None,
         total_pages: int = None,
     ):
-        # The list of facial recognition authentication records.
+        # The list of face verification records.
         self.face_verify_infos = face_verify_infos
-        # The specified page number returned.
+        # The number of entries returned per page.
         self.items_per_page = items_per_page
-        # The current page number for pagination.
+        # The current page number.
         self.page_number = page_number
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # The total number of authentication records.
+        # The total number of verification records.
         self.total_count = total_count
         # The total number of pages.
         self.total_pages = total_pages
@@ -103,18 +103,17 @@ class DescribeListFaceVerifyInfosResponseBodyFaceVerifyInfos(DaraModel):
         self.biz_code = biz_code
         # The name.
         self.cert_name = cert_name
-        # The certificate number.
+        # The ID number.
         self.cert_no = cert_no
-        # The certificate ID.
+        # The verification ID.
         self.certify_id = certify_id
-        # The creation time of the facial recognition record. The value is a UNIX timestamp in milliseconds (ms), such as 1740389697000.
+        # The time when the facial recognition record was created. The time is in the UNIX timestamp format. Unit: milliseconds. Example: 1740389697000.
         self.create_time = create_time
         # The scene ID.
         self.scene_id = scene_id
-        # The authentication status. Valid values:
-        # 
-        # - **1**: Authentication passed.
-        # - **2**: Authentication failed.
+        # The verification status. Valid values:
+        # - **1**: Passed.
+        # - **2**: Failed.
         self.status = status
 
     def validate(self):

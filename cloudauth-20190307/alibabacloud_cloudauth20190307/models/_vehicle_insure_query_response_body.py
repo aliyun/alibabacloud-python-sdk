@@ -69,8 +69,9 @@ class VehicleInsureQueryResponseBodyResultObject(DaraModel):
         vehicle_info: str = None,
     ):
         # The verification result code. Valid values:
+        # 
         # > 
-        # > - 1: Found (billable).
+        # > - 1: Record found (billable).
         # > - 3: No record found (not billable).
         self.biz_code = biz_code
         # The insurance date information.

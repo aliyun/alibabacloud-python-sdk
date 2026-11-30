@@ -11,11 +11,11 @@ class DescribeFaceVerifyRequest(DaraModel):
         picture_return_type: str = None,
         scene_id: int = None,
     ):
-        # The unique identifier of the ID Verification request.
+        # The unique identifier for ID Verification.
         self.certify_id = certify_id
         # The image return type.
         self.picture_return_type = picture_return_type
-        # The verification scenario ID.
+        # The ID of the authentication scenario.
         self.scene_id = scene_id
 
     def validate(self):

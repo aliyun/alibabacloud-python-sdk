@@ -14,29 +14,30 @@ class Mobile3MetaDetailVerifyRequest(DaraModel):
     ):
         # The ID card number.
         # 
-        # Note: Only second-generation resident identity cards and residence permits for Hong Kong, Macao, and Taiwan residents are supported.
+        # Note: Only the numbers of the second-generation resident identity card and the residence permit for Hong Kong, Macao, and Taiwan residents are supported.
         # 
-        # - If ParamType is set to normal: enter the plaintext ID card number.
+        # - If ParamType is set to normal, enter the plaintext ID card number.
         # 
-        # - If ParamType is set to md5: enter the ciphertext ID card number.
+        # - If ParamType is set to md5, enter the ciphertext ID card number.
         self.identify_num = identify_num
         # The mobile phone number.
         # 
-        # - If ParamType is set to normal: enter the plaintext mobile phone number.
+        # - If ParamType is set to normal, enter the plaintext mobile phone number.
         # 
-        # - If ParamType is set to md5: enter the ciphertext mobile phone number.
+        # - If ParamType is set to md5, enter the ciphertext mobile phone number.
         self.mobile = mobile
         # The encryption method. Valid values:
         # 
-        # - normal: plaintext without encryption
+        # - normal: no encryption for plaintext
         # 
         # - md5: MD5 encryption
+        # - sm2: SM2 encryption
         self.param_type = param_type
         # The name.
         # 
-        # - If ParamType is set to normal: enter the plaintext name.
+        # - If ParamType is set to normal, enter the plaintext name.
         # 
-        # - If ParamType is set to md5: enter the ciphertext name.
+        # - If ParamType is set to md5, enter the ciphertext name.
         self.user_name = user_name
 
     def validate(self):

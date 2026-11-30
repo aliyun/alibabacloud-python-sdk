@@ -117,7 +117,7 @@ class DescribeListAntCloudAuthScenesResponseBodyScenes(DaraModel):
         self.scene_name = scene_name
         # Indicates whether the scenario is enabled. The value is 1.
         self.status = status
-        # Specifies whether to deliver files generated during authentication to the customer\\"s OSS. Valid values:
+        # Specifies whether to deliver files generated during authentication to the customer\"s OSS. Valid values:
         # - **Y**: Enabled.
         # - **N**: Disabled.
         self.store_image = store_image

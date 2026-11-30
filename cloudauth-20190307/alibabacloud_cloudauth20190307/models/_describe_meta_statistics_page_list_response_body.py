@@ -106,40 +106,40 @@ class DescribeMetaStatisticsPageListResponseBodyItems(DaraModel):
         total_count: int = None,
         unpassed_count: int = None,
     ):
-        # Api。
+        # The API.
         self.api = api
-        # The name corresponding to the API. Valid values:
-        # - **ID_CARD_2_META**: ID card two-element verification
-        # - **ID_PERIOD**: ID card validity period verification
-        # - **MOBILE_ONLINE_LENGTH**: mobile number online duration
-        # - **MOBILE_ONLINE_STATUS**: mobile number online status
-        # - **MOBILE_3_META_SIMPLE**: mobile number three-element verification (simple edition)
-        # - **MOBILE_3_META**: mobile number three-element verification (detailed edition)
-        # - **MOBILE_2_META**: mobile number two-element verification
-        # - **BANK_CARD_N_META**: bank card verification (detailed edition)
-        # - **MOBILE_DETECT**: phone number detection
-        # - **VEHICLE_N_META**: vehicle element verification (enhanced edition)
-        # - **VEHICLE_PENTA_INFO**: vehicle five-element information recognition
-        # - **VEHICLE_LICENSE_INFO**: vehicle information recognition
-        # - **VEHICLE_INSURE_DATE**: vehicle insurance date query
-        # - **VEHICLE_CHECK**: vehicle element verification
+        # The name of the API. Valid values:
+        # - **ID_CARD_2_META**: Two-element verification for ID cards.
+        # - **ID_PERIOD**: Validity period verification for ID cards.
+        # - **MOBILE_ONLINE_LENGTH**: Mobile number in-network duration.
+        # - **MOBILE_ONLINE_STATUS**: Mobile number in-network status.
+        # - **MOBILE_3_META_SIMPLE**: Simplified three-element verification for mobile numbers.
+        # - **MOBILE_3_META**: Detailed three-element verification for mobile numbers.
+        # - **MOBILE_2_META**: Two-element verification for mobile numbers.
+        # - **BANK_CARD_N_META**: Detailed verification for bank cards.
+        # - **MOBILE_DETECT**: Mobile number detection.
+        # - **VEHICLE_N_META**: Enhanced element verification for vehicles.
+        # - **VEHICLE_PENTA_INFO**: Five-element information recognition for vehicles.
+        # - **VEHICLE_LICENSE_INFO**: Vehicle information recognition.
+        # - **VEHICLE_INSURE_DATE**: Vehicle insurance date query.
+        # - **VEHICLE_CHECK**: Element verification for vehicles.
         self.api_name = api_name
-        # The number of successful queries (billable).
+        # The number of hits (billable).
         self.bill_count = bill_count
-        # The query hit rate (%).
+        # The hit rate (%).
         self.bill_rate = bill_rate
-        # The number of successful phone number queries (exclusive to phone number detection).
+        # The number of successful mobile number queries (specific to mobile number detection).
         self.charge_count = charge_count
         # The date. Format: M/d (month/day). For example, 11/8 indicates November 8.
         self.date = date
-        # The carrier name. Valid values:
-        # - **CMCC**: China Mobile
-        # - **CUCC**: China Unicom
-        # - **CTCC**: China Telecom
+        # The name of the Internet service provider (ISP). Valid values:
+        # - **CMCC**: China Mobile.
+        # - **CUCC**: China Unicom.
+        # - **CTCC**: China Telecom.
         self.isp_name = isp_name
-        # The number of calls with no education information found.
+        # The number of calls that return no educational background information.
         self.no_record_count = no_record_count
-        # The number of authentication-passed transactions.
+        # The number of successful authentications.
         self.passed_count = passed_count
         # The authentication pass rate (%).
         self.passed_rate = passed_rate
@@ -149,7 +149,7 @@ class DescribeMetaStatisticsPageListResponseBodyItems(DaraModel):
         self.success_rate = success_rate
         # The total number of entries.
         self.total_count = total_count
-        # The number of authentication-failed calls.
+        # The number of failed calls.
         self.unpassed_count = unpassed_count
 
     def validate(self):

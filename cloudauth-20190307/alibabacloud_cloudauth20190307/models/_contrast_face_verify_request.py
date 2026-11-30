@@ -73,7 +73,7 @@ class ContrastFaceVerifyRequest(DaraModel):
         self.product_code = product_code
         # The ID of the authentication scenario.
         self.scene_id = scene_id
-        # The custom user ID in the customer\\"s business system.
+        # The custom user ID in the customer\"s business system.
         self.user_id = user_id
 
     def validate(self):

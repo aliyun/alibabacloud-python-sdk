@@ -69,9 +69,8 @@ class Vehicle5ItemQueryResponseBodyResultObject(DaraModel):
         vehicle_info: str = None,
     ):
         # The verification result code. Valid values:
-        # 
-        # - **1**: found (billed)
-        # - **3**: no record found (not billed)
+        # - **1**: Found (billable).
+        # - **3**: No record found (not billable).
         self.biz_code = biz_code
         # The vehicle information.
         self.vehicle_info = vehicle_info

@@ -15,22 +15,21 @@ class DescribeListFaceVerifyInfosRequest(DaraModel):
         scene_id: int = None,
         status: int = None,
     ):
-        # The authentication ID.
+        # The verification ID.
         self.certify_id = certify_id
-        # The end time of the authentication query.
+        # The end time for the verification query.
         self.gmt_end = gmt_end
-        # The start time of the authentication query.
+        # The start time for the verification query.
         self.gmt_start = gmt_start
-        # The current page number for pagination.
+        # The current page number.
         self.page_number = page_number
-        # The number of entries per page in a paged query. Maximum value: 100. Default value: 10.
+        # The paging settings for the number of entries per page in a paged query. Maximum value: 100. Default value: 10.
         self.page_size = page_size
         # The scene ID.
         self.scene_id = scene_id
-        # The authentication status. Valid values:
-        # 
-        # - **1**: Authentication passed.
-        # - **2**: Authentication failed.
+        # The verification status. Valid values:
+        # - **1**: Passed.
+        # - **2**: Failed.
         self.status = status
 
     def validate(self):

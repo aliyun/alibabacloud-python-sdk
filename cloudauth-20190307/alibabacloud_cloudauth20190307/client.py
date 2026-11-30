@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Dict
 
 from alibabacloud_cloudauth20190307 import models as main_models
+from alibabacloud_gateway_pop.client import Client as GatewayClientClient
 from alibabacloud_tea_openapi import exceptions as open_api_exceptions
 from alibabacloud_tea_openapi import utils_models as open_api_util_models
 from alibabacloud_tea_openapi.client import Client as OpenApiClient
@@ -29,6 +30,9 @@ class Client(OpenApiClient):
         config: open_api_util_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'Cloudauth'
+        gateway_client = GatewayClientClient()
+        self._spi = gateway_client
         self._endpoint_rule = 'central'
         self._endpoint_map = {
             'cn-beijing': 'cloudauth.cn-beijing.aliyuncs.com'
@@ -7441,10 +7445,16 @@ class Client(OpenApiClient):
             query['RarelyCharacters'] = request.rarely_characters
         if not DaraCore.is_null(request.read_img):
             query['ReadImg'] = request.read_img
+        if not DaraCore.is_null(request.retry_count):
+            query['RetryCount'] = request.retry_count
+        if not DaraCore.is_null(request.retry_mode):
+            query['RetryMode'] = request.retry_mode
         if not DaraCore.is_null(request.return_url):
             query['ReturnUrl'] = request.return_url
         if not DaraCore.is_null(request.scene_id):
             query['SceneId'] = request.scene_id
+        if not DaraCore.is_null(request.strict_answer_match):
+            query['StrictAnswerMatch'] = request.strict_answer_match
         if not DaraCore.is_null(request.suitable_type):
             query['SuitableType'] = request.suitable_type
         if not DaraCore.is_null(request.ui_custom_url):
@@ -7455,6 +7465,8 @@ class Client(OpenApiClient):
             query['ValidityDate'] = request.validity_date
         if not DaraCore.is_null(request.video_evidence):
             query['VideoEvidence'] = request.video_evidence
+        if not DaraCore.is_null(request.voluntary_customized_answers):
+            query['VoluntaryCustomizedAnswers'] = request.voluntary_customized_answers
         if not DaraCore.is_null(request.voluntary_customized_content):
             query['VoluntaryCustomizedContent'] = request.voluntary_customized_content
         body = {}
@@ -7553,10 +7565,16 @@ class Client(OpenApiClient):
             query['RarelyCharacters'] = request.rarely_characters
         if not DaraCore.is_null(request.read_img):
             query['ReadImg'] = request.read_img
+        if not DaraCore.is_null(request.retry_count):
+            query['RetryCount'] = request.retry_count
+        if not DaraCore.is_null(request.retry_mode):
+            query['RetryMode'] = request.retry_mode
         if not DaraCore.is_null(request.return_url):
             query['ReturnUrl'] = request.return_url
         if not DaraCore.is_null(request.scene_id):
             query['SceneId'] = request.scene_id
+        if not DaraCore.is_null(request.strict_answer_match):
+            query['StrictAnswerMatch'] = request.strict_answer_match
         if not DaraCore.is_null(request.suitable_type):
             query['SuitableType'] = request.suitable_type
         if not DaraCore.is_null(request.ui_custom_url):
@@ -7567,6 +7585,8 @@ class Client(OpenApiClient):
             query['ValidityDate'] = request.validity_date
         if not DaraCore.is_null(request.video_evidence):
             query['VideoEvidence'] = request.video_evidence
+        if not DaraCore.is_null(request.voluntary_customized_answers):
+            query['VoluntaryCustomizedAnswers'] = request.voluntary_customized_answers
         if not DaraCore.is_null(request.voluntary_customized_content):
             query['VoluntaryCustomizedContent'] = request.voluntary_customized_content
         body = {}

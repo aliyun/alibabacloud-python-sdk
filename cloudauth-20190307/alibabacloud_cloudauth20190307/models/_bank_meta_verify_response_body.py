@@ -13,13 +13,13 @@ class BankMetaVerifyResponseBody(DaraModel):
         request_id: str = None,
         result_object: main_models.BankMetaVerifyResponseBodyResultObject = None,
     ):
-        # The response code. 200 indicates success. Other values indicate failure.
+        # The return code. A value of 200 indicates success, and other values indicate failure.
         self.code = code
-        # The response message.
+        # The returned message.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # The verification result.
+        # The returned result information.
         self.result_object = result_object
 
     def validate(self):
@@ -68,37 +68,37 @@ class BankMetaVerifyResponseBodyResultObject(DaraModel):
         biz_code: str = None,
         sub_code: str = None,
     ):
-        # The verification result.
+        # The verification result. Valid values:
         # 
-        # - 1: verification passed (billed).
-        # - 2: verification failed (billed).
-        # - 3: no records found (not billed).
+        # - 1: The verification is consistent. You are billed for this result.
+        # - 2: The verification is inconsistent. You are billed for this result.
+        # - 3: No record is found. You are not billed for this result.
         self.biz_code = biz_code
-        # The verification details.
+        # The verification details. Valid values:
         # 
-        # - **101**: verification passed.
-        # - **201**: verification failed. The cardholder information is incorrect.
-        # - **202**: verification failed. Authentication payment is not enabled for the bank card.
-        # - **203**: verification failed. The bank card has expired.
-        # - **204**: verification failed. The bank card is restricted.
-        # - **205**: verification failed. The card has been confiscated.
-        # - **206**: verification failed. The bank card is invalid.
-        # - **207**: verification failed. No matching issuing bank exists.
-        # - **208**: verification failed. The card is not initialized or is a dormant card.
-        # - **209**: verification failed. The card is fraudulent or has been retained.
-        # - **210**: verification failed. The card has been reported lost.
-        # - **211**: verification failed. The maximum number of password attempts has been exceeded.
-        # - **212**: verification failed. The issuing bank does not support this transaction.
-        # - **213**: verification failed. The card status is abnormal or the card is invalid.
-        # - **214**: verification failed. No mobile phone number is registered.
-        # - **215**: verification failed. The password, expiration date, or CVN2 is incorrect.
-        # - **216**: verification failed. Other card exceptions.
-        # - **301**: unable to verify. The bank card does not support this service.
-        # - **302**: unable to verify. Verification failed or the bank refused verification. Contact the issuing bank.
-        # - **303**: unable to verify. The bank card does not support mobile phone number verification.
-        # - **304**: unable to verify. The bank card number is incorrect.
-        # - **305**: unable to verify. Other reasons.
-        # - **306**: unable to verify. The maximum number of verification attempts has been exceeded.
+        # - **101**: The verification is passed.
+        # - **201**: The authentication information is inconsistent. The cardholder information is incorrect.
+        # - **202**: The authentication information is inconsistent. The bank card is not enabled for authenticated payment.
+        # - **203**: The authentication information is inconsistent. The bank card has expired.
+        # - **204**: The authentication information is inconsistent. The bank card is restricted.
+        # - **205**: The authentication information is inconsistent. The bank card has been confiscated.
+        # - **206**: The authentication information is inconsistent. The bank card is invalid.
+        # - **207**: The authentication information is inconsistent. The bank card has no corresponding issuing bank.
+        # - **208**: The authentication information is inconsistent. The bank card is not initialized or is a dormant card.
+        # - **209**: The authentication information is inconsistent. The bank card is a fraudulent or captured card.
+        # - **210**: The authentication information is inconsistent. The bank card has been reported as lost.
+        # - **211**: The authentication information is inconsistent. The number of incorrect password attempts has exceeded the limit.
+        # - **212**: The authentication information is inconsistent. The issuing bank does not support this transaction.
+        # - **213**: The authentication information is inconsistent. The card status is abnormal or the card is invalid.
+        # - **214**: The authentication information is inconsistent. No mobile phone number is reserved.
+        # - **215**: The authentication information is inconsistent. The entered password, expiration date, or CVN2 is incorrect.
+        # - **216**: The authentication information is inconsistent. Other card exceptions occurred.
+        # - **301**: The verification cannot be performed. The bank card does not support this service.
+        # - **302**: The verification cannot be performed. The verification failed or the bank rejected the verification. Contact the issuing bank.
+        # - **303**: The verification cannot be performed. The bank card does not support mobile phone number verification.
+        # - **304**: The verification cannot be performed. The bank card number is incorrect.
+        # - **305**: The verification cannot be performed. Other reasons.
+        # - **306**: The verification cannot be performed. The number of verification attempts has exceeded the limit.
         self.sub_code = sub_code
 
     def validate(self):

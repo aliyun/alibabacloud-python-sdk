@@ -23,7 +23,7 @@ class DescribeVerifySearchPageListResponseBody(DaraModel):
         self.items = items
         # The number of entries per page.
         self.page_size = page_size
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
         # The total number of pages.
         self.total_count = total_count
@@ -117,49 +117,49 @@ class DescribeVerifySearchPageListResponseBodyItems(DaraModel):
         self.certify_id = certify_id
         # The extended information.
         self.ext_info = ext_info
-        # The verification time of the authentication record.
+        # The verification time of the authentication.
         self.gmt_verify = gmt_verify
-        # The liveness detection scheme.
+        # The liveness detection model.
         self.model = model
         # The unique identifier of the customer request.
         self.outer_order_no = outer_order_no
-        # Indicates whether the authentication is passed. Valid values:
+        # Specifies whether the authentication is passed. Valid values:
         # - **T**: Passed.
-        # - **F**: Not passed.
+        # - **F**: Failed.
         self.passed = passed
         # The product code.
         self.product_code = product_code
         # The business scenario risk. Valid values:
         # - **0**: No risk.
-        # - **1**: Risk exists.
+        # - **1**: Risk detected.
         self.risk_biz_scenario = risk_biz_scenario
         # The device risk. Valid values:
         # - **0**: No risk.
-        # - **1**: Risk exists.
+        # - **1**: Risk detected.
         self.risk_device = risk_device
         # The DeviceToken risk. Valid values:
         # - **0**: No risk.
-        # - **1**: Risk exists.
+        # - **1**: Risk detected.
         self.risk_device_token = risk_device_token
-        # The generic risk. Valid values:
+        # The general risk. Valid values:
         # - **0**: No risk.
-        # - **1**: Risk exists.
+        # - **1**: Risk detected.
         self.risk_generic = risk_generic
-        # The large model mining risk. Valid values:
+        # The risk mined by large models. Valid values:
         # - **0**: No risk.
-        # - **1**: Risk exists.
+        # - **1**: Risk detected.
         self.risk_model_mining = risk_model_mining
-        # Specifies whether the device is rooted. Set this parameter to 1 if selected. Otherwise, do not pass this parameter. This corresponds to the identity tag risk type.
+        # Specifies whether the device is rooted. Set this parameter to 1 if the device is rooted. Otherwise, do not specify this parameter. This parameter corresponds to the identity tag risk type.
         self.root = root
         # The scene ID.
         self.scene_id = scene_id
-        # Specifies whether the device is a simulator. Set this parameter to 1 if selected. Otherwise, do not pass this parameter. This corresponds to the device tag risk type.
+        # Specifies whether the device is a simulator. Set this parameter to 1 if the device is a simulator. Otherwise, do not specify this parameter. This parameter corresponds to the device tag risk type.
         self.simulator = simulator
         # The error code returned by the system.
         self.sub_code = sub_code
         # The user ID.
         self.user_id = user_id
-        # Specifies whether virtual video adaptation is used. Set this parameter to 1 if selected. Otherwise, do not pass this parameter. This corresponds to the behavior tag risk type.
+        # Specifies whether virtual video is used. Set this parameter to 1 if virtual video is used. Otherwise, do not specify this parameter. This parameter corresponds to the behavior tag risk type.
         self.virtual_video = virtual_video
 
     def validate(self):
@@ -313,35 +313,35 @@ class DescribeVerifySearchPageListResponseBodyItemsExtInfo(DaraModel):
     ):
         # The masked name.
         self.cert_name = cert_name
-        # The face guard label.
+        # The FaceGuard tag.
         self.device_risk = device_risk
-        # Indicates whether a face attack is detected. Valid values:
+        # Specifies whether a face attack is detected. Valid values:
         # - **T**: Yes.
         # - **F**: No.
         self.face_attack = face_attack
-        # The face attack score. Valid values: 0 to 1. A value closer to 1 indicates a higher likelihood of an attack.
+        # The face attack score. Valid values: 0 to 1. A value closer to 1 indicates a higher probability of a face attack.
         self.face_attack_score = face_attack_score
-        # Indicates whether the face is occluded. T indicates occluded. F indicates not occluded.
+        # Specifies whether the face is occluded. A value of T indicates yes, and a value of F indicates no.
         self.face_occlusion = face_occlusion
-        # The face-to-ID-card comparison score.
+        # The face-to-ID card comparison score.
         self.id_card_verify_score = id_card_verify_score
-        # The OSS bucket for photos.
+        # The OSS bucket name for the photo.
         self.oss_bucket_name = oss_bucket_name
-        # The OSS file name of the OCR ID card face image.
+        # The OSS file name for the face side of the ID card.
         self.oss_id_face_object_name = oss_id_face_object_name
-        # The OSS file name of the OCR ID card national emblem image.
+        # The OSS file name for the national emblem side of the ID card.
         self.oss_id_national_emblem_object_name = oss_id_national_emblem_object_name
-        # The storage object name.
+        # The name of the storage object.
         self.oss_object_name = oss_object_name
-        # The face quality score from liveness detection.
+        # The face quality score for liveness detection.
         self.quality_score = quality_score
         # The face comparison score.
         self.verify_score = verify_score
-        # The list of ASR texts.
+        # The list of automatic speech recognition (ASR) texts.
         self.asr_texts = asr_texts
-        # The list of screen recording file OSS object names.
+        # The list of OSS file names for screen recording files.
         self.screen_video_object_names = screen_video_object_names
-        # The list of audio file OSS object names.
+        # The list of OSS file names for audio files.
         self.voice_object_names = voice_object_names
 
     def validate(self):

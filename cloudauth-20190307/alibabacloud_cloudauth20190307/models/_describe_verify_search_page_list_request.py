@@ -38,9 +38,9 @@ class DescribeVerifySearchPageListRequest(DaraModel):
         # 
         # This parameter is required.
         self.current_page = current_page
-        # The end time of the query. Format: YYYY-MM-DD HH:mm:ss, such as 2025-10-16 23:59:59.
+        # The end time of the query. Format: YYYY-MM-DD HH:mm:ss. Example: 2025-10-16 23:59:59.
         self.end_date = end_date
-        # Specifies whether device risk exists. Set this parameter to true to indicate root = 1, simulator = 1, or virtual_video = 1.
+        # Specifies whether the device has risks. If you set this parameter to true, it indicates that root = 1, simulator = 1, or virtual_video = 1.
         self.has_device_risk = has_device_risk
         # The liveness detection model.
         self.model = model
@@ -50,45 +50,45 @@ class DescribeVerifySearchPageListRequest(DaraModel):
         # 
         # This parameter is required.
         self.page_size = page_size
-        # Indicates whether the authentication is passed. Valid values:
+        # Specifies whether the authentication is passed. Valid values:
         # - **T**: Passed.
-        # - **F**: Not passed.
+        # - **F**: Failed.
         self.passed = passed
         # The product code.
         self.product_code = product_code
         # The business scenario risk. Valid values:
         # - **0**: No risk.
-        # - **1**: Risk exists.
+        # - **1**: Risk detected.
         self.risk_biz_scenario = risk_biz_scenario
         # The device risk. Valid values:
         # - **0**: No risk.
-        # - **1**: Risk exists.
+        # - **1**: Risk detected.
         self.risk_device = risk_device
         # The DeviceToken risk. Valid values:
         # - **0**: No risk.
-        # - **1**: Risk exists.
+        # - **1**: Risk detected.
         self.risk_device_token = risk_device_token
-        # The generic risk. Valid values:
+        # The general risk. Valid values:
         # - **0**: No risk.
-        # - **1**: Risk exists.
+        # - **1**: Risk detected.
         self.risk_generic = risk_generic
-        # The large model mining risk. Valid values:
+        # The risk mined by large models. Valid values:
         # - **0**: No risk.
-        # - **1**: Risk exists.
+        # - **1**: Risk detected.
         self.risk_model_mining = risk_model_mining
-        # Specifies whether the device is rooted. Set this parameter to 1 if selected. Otherwise, do not pass this parameter. This corresponds to the identity tag risk type.
+        # Specifies whether the device is rooted. Set this parameter to 1 if the device is rooted. Otherwise, do not specify this parameter. This parameter corresponds to the identity tag risk type.
         self.root = root
         # The scene ID.
         self.scene_id = scene_id
-        # Specifies whether the device is a simulator. Set this parameter to 1 if selected. Otherwise, do not pass this parameter. This corresponds to the device tag risk type.
+        # Specifies whether the device is a simulator. Set this parameter to 1 if the device is a simulator. Otherwise, do not specify this parameter. This parameter corresponds to the device tag risk type.
         self.simulator = simulator
-        # The start time of the query. Format: YYYY-MM-DD HH:mm:ss, such as 2025-10-10 00:00:00.
+        # The start time of the query. Format: YYYY-MM-DD HH:mm:ss. Example: 2025-10-10 00:00:00.
         self.start_date = start_date
-        # The result code. For more information about valid values, see [SubCode description](https://www.alibabacloud.com/help/en/id-verification/financial-grade-id-verification/error-code-person-verify#d88910e172fgg).
+        # The result code. For details, see [SubCode description](https://www.alibabacloud.com/help/en/id-verification/financial-grade-id-verification/error-code-person-verify#d88910e172fgg).
         self.sub_code = sub_code
-        # Comma-separated result codes. For more information about valid values, see [SubCode description](https://www.alibabacloud.com/help/en/id-verification/financial-grade-id-verification/error-code-person-verify#d88910e172fgg).
+        # The comma-separated result codes. For details, see [SubCode description](https://www.alibabacloud.com/help/en/id-verification/financial-grade-id-verification/error-code-person-verify#d88910e172fgg).
         self.sub_codes = sub_codes
-        # Specifies whether virtual video adaptation is used. Set this parameter to 1 if selected. Otherwise, do not pass this parameter. This corresponds to the behavior tag risk type.
+        # Specifies whether virtual video is used. Set this parameter to 1 if virtual video is used. Otherwise, do not specify this parameter. This parameter corresponds to the behavior tag risk type.
         self.virtual_video = virtual_video
 
     def validate(self):

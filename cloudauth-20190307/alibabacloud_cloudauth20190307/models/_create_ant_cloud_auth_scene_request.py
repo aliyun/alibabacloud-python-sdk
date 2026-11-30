@@ -55,7 +55,7 @@ class CreateAntCloudAuthSceneRequest(DaraModel):
         # 
         # This parameter is required.
         self.scene_name = scene_name
-        # Specifies whether to deliver files generated during verification to the customer\\"s OSS. Valid values:
+        # Specifies whether to deliver files generated during verification to the customer\"s OSS. Valid values:
         # - **Y**: Yes.
         # - **N**: No.
         self.store_image = store_image

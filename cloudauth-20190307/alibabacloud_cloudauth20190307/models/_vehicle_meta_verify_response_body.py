@@ -13,9 +13,9 @@ class VehicleMetaVerifyResponseBody(DaraModel):
         request_id: str = None,
         result_object: main_models.VehicleMetaVerifyResponseBodyResultObject = None,
     ):
-        # The return code. **200** indicates that the request is successful.
+        # The return code. **200** indicates that the API operation was successful.
         self.code = code
-        # The return message.
+        # The returned message.
         self.message = message
         # Id of the request
         self.request_id = request_id
@@ -68,6 +68,7 @@ class VehicleMetaVerifyResponseBodyResultObject(DaraModel):
         biz_code: str = None,
     ):
         # The verification result. Valid values:
+        # 
         # - 1: Consistent (billable).
         # - 2: Inconsistent (billable).
         # - 3: No record found (not billable).

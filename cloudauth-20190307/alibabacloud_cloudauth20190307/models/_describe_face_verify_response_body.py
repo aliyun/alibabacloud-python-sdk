@@ -13,13 +13,13 @@ class DescribeFaceVerifyResponseBody(DaraModel):
         request_id: str = None,
         result_object: main_models.DescribeFaceVerifyResponseBodyResultObject = None,
     ):
-        # The return code. A value of 200 indicates success. Other values indicate failure.
+        # The return code. A value of 200 indicates success, and other values indicate failure.
         self.code = code
         # The error message.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # The result information.
+        # The returned result information.
         self.result_object = result_object
 
     def validate(self):
@@ -75,29 +75,31 @@ class DescribeFaceVerifyResponseBodyResultObject(DaraModel):
         success: str = None,
         user_info: str = None,
     ):
-        # The result of degraded verification.
+        # The result of degraded authentication.
         self.degrade_info = degrade_info
-        # The device risk label.
+        # The device risk tag.
         self.device_risk = device_risk
         # The device token.
         self.device_token = device_token
-        # The identity information of the verification subject. This field is empty for common verification scenarios.
+        # The subject information of the authentication. This parameter is empty in common authentication scenarios.
         self.identity_info = identity_info
-        # The supplementary material information of the verification subject, primarily image-based materials. The value is in JSON format. See the example below.
+        # The attachment information of the authenticated subject, which mainly includes image materials. The value is in JSON format. For more information, see the following example.
         self.material_info = material_info
-        # Indicates whether the verification is passed. A value of T indicates passed. A value of F indicates not passed.
+        # Specifies whether the authentication is passed. Valid values:
+        # - T: Passed.
+        # - F: Not passed.
         self.passed = passed
-        # The verification result description. For more information, see the SubCode description below.
+        # The description of the authentication result. For more information, see the SubCode description below.
         self.sub_code = sub_code
         # Indicates whether the response is successful.
         self.success = success
-        # Records the identity information and corresponding encoding entered by the user in rare character mode. The return data is a JSON-formatted string. An empty string is returned if the name does not contain rare characters.
+        # The identity information entered by the user and the corresponding encoding recorded in the rare character mode. The returned data is a JSON-formatted string. If the name does not contain rare characters, an empty string is returned.
         # 
-        # - name: the name entered by the user.
+        # - name: The name entered by the user.
         # 
-        # - verifyName: the final name encoding that passed verification. For example, if a rare character is verified through transcoding: "Wang Xiansheng", the actual verified name is "Wang Xiansheng" (with a different character).
+        # - verifyName: The final name encoding that passes the verification. For example, if a rare character is verified through transcoding, the user enters "Wang Xiansheng" but the actual verified name is "Wang Xiansheng".
         # 
-        # - number: the ID card number entered by the user.
+        # - number: The ID card number entered by the user.
         self.user_info = user_info
 
     def validate(self):

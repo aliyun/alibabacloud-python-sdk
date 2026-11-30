@@ -13,7 +13,7 @@ class Mobile3MetaDetailVerifyResponseBody(DaraModel):
         request_id: str = None,
         result_object: main_models.Mobile3MetaDetailVerifyResponseBodyResultObject = None,
     ):
-        # The return code. A value of **200** indicates that the API request is successful.
+        # The return code. **200** indicates that the request is successful.
         self.code = code
         # The returned message.
         self.message = message
@@ -70,11 +70,11 @@ class Mobile3MetaDetailVerifyResponseBodyResultObject(DaraModel):
         sub_code: str = None,
     ):
         # The verification result code. Valid values:
-        # - **1**: The verification is consistent.
-        # - **2**: The verification is inconsistent.
-        # - **3**: No record is found.
+        # - **1**: consistent
+        # - **2**: inconsistent
+        # - **3**: no record found
         self.biz_code = biz_code
-        # The ISP name. Valid values:
+        # The name of the Internet service provider (ISP). Valid values:
         # 
         # - **CMCC**: China Mobile.
         # - **CUCC**: China Unicom.
@@ -82,12 +82,12 @@ class Mobile3MetaDetailVerifyResponseBodyResultObject(DaraModel):
         self.isp_name = isp_name
         # The detailed verification result. Valid values:
         # 
-        # - **101**: The verification is passed.
+        # - **101**: Verification passed.
         # - **201**: The mobile phone number and name are inconsistent, and the mobile phone number and ID card number are inconsistent.
         # - **202**: The mobile phone number and name are consistent, but the mobile phone number and ID card number are inconsistent.
         # - **203**: The mobile phone number and ID card number are consistent, but the mobile phone number and name are inconsistent.
         # - **204**: Other inconsistencies.
-        # - **301**: No record is found.
+        # - **301**: No record found.
         self.sub_code = sub_code
 
     def validate(self):
