@@ -76,6 +76,8 @@ class VerifyActivityAdmissionResponseBodyData(DaraModel):
         address: str = None,
         admission_date: str = None,
         allowed_dates: List[str] = None,
+        channel_name: str = None,
+        customer_labels: List[str] = None,
         decision: str = None,
         end_time: str = None,
         masked_id_card_no: str = None,
@@ -90,6 +92,8 @@ class VerifyActivityAdmissionResponseBodyData(DaraModel):
         self.address = address
         self.admission_date = admission_date
         self.allowed_dates = allowed_dates
+        self.channel_name = channel_name
+        self.customer_labels = customer_labels
         self.decision = decision
         self.end_time = end_time
         self.masked_id_card_no = masked_id_card_no
@@ -121,6 +125,12 @@ class VerifyActivityAdmissionResponseBodyData(DaraModel):
 
         if self.allowed_dates is not None:
             result['AllowedDates'] = self.allowed_dates
+
+        if self.channel_name is not None:
+            result['ChannelName'] = self.channel_name
+
+        if self.customer_labels is not None:
+            result['CustomerLabels'] = self.customer_labels
 
         if self.decision is not None:
             result['Decision'] = self.decision
@@ -164,6 +174,12 @@ class VerifyActivityAdmissionResponseBodyData(DaraModel):
 
         if m.get('AllowedDates') is not None:
             self.allowed_dates = m.get('AllowedDates')
+
+        if m.get('ChannelName') is not None:
+            self.channel_name = m.get('ChannelName')
+
+        if m.get('CustomerLabels') is not None:
+            self.customer_labels = m.get('CustomerLabels')
 
         if m.get('Decision') is not None:
             self.decision = m.get('Decision')

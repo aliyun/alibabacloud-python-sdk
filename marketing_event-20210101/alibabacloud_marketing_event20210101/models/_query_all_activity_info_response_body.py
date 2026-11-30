@@ -96,6 +96,7 @@ class QueryAllActivityInfoResponseBodyData(DaraModel):
         activity_id: int = None,
         channel_name: str = None,
         company_name: str = None,
+        customer_labels: List[str] = None,
         customer_name: str = None,
         email: str = None,
         id: int = None,
@@ -107,6 +108,8 @@ class QueryAllActivityInfoResponseBodyData(DaraModel):
         self.activity_id = activity_id
         self.channel_name = channel_name
         self.company_name = company_name
+        # 返回当前报名实际关联的有效标签。无标签时为空数组。
+        self.customer_labels = customer_labels
         self.customer_name = customer_name
         self.email = email
         self.id = id
@@ -131,6 +134,9 @@ class QueryAllActivityInfoResponseBodyData(DaraModel):
 
         if self.company_name is not None:
             result['CompanyName'] = self.company_name
+
+        if self.customer_labels is not None:
+            result['CustomerLabels'] = self.customer_labels
 
         if self.customer_name is not None:
             result['CustomerName'] = self.customer_name
@@ -165,6 +171,9 @@ class QueryAllActivityInfoResponseBodyData(DaraModel):
 
         if m.get('CompanyName') is not None:
             self.company_name = m.get('CompanyName')
+
+        if m.get('CustomerLabels') is not None:
+            self.customer_labels = m.get('CustomerLabels')
 
         if m.get('CustomerName') is not None:
             self.customer_name = m.get('CustomerName')
