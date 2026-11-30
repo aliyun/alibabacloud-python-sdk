@@ -13,7 +13,7 @@ class DescribeUploadTokenResponseBody(DaraModel):
         msg: str = None,
         request_id: str = None,
     ):
-        # The return code. A value of 200 indicates that the request was successful.
+        # The return code. A value of 200 indicates success.
         self.code = code
         # The returned data.
         self.data = data
@@ -76,17 +76,17 @@ class DescribeUploadTokenResponseBodyData(DaraModel):
     ):
         # The AccessKey ID of the temporary credential for file upload.
         self.access_key_id = access_key_id
-        # The temporary authorization secret.
+        # The AccessKey secret of the temporary credential.
         self.access_key_secret = access_key_secret
-        # The bucket name.
+        # The name of the bucket.
         self.bucket_name = bucket_name
         # The expiration time.
         self.expiration = expiration
-        # The file prefix.
+        # The file name prefix.
         self.file_name_prefix = file_name_prefix
         # The internal endpoint of OSS.
         self.oss_internal_end_point = oss_internal_end_point
-        # The Internet endpoint of OSS.
+        # The public endpoint of OSS.
         self.oss_internet_end_point = oss_internet_end_point
         # The security token of the temporary credential for file upload.
         self.security_token = security_token

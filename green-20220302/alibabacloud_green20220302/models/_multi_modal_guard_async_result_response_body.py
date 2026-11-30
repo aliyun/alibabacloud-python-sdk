@@ -75,22 +75,21 @@ class MultiModalGuardAsyncResultResponseBodyData(DaraModel):
         suggestion: str = None,
         task_id: str = None,
     ):
-        # The segmented audio moderation results.
+        # The segmented results of audio moderation.
         self.audio_result = audio_result
-        # The value of the dataId parameter passed in the API request. If this parameter is not passed in the request, this field is not returned.
+        # The value of dataId passed in the API request. If this parameter is not passed in the request, this field is not returned.
         self.data_id = data_id
         # The list of video frame capture results.
         self.frame_result = frame_result
         # The unique ID of the live stream.
         self.live_id = live_id
-        # The data masking result.
+        # The data redaction result.
         self.redact_result = redact_result
         # The suggestion. Valid values:
-        # 
-        # - block: Block the content.
-        # - pass: Allow the content.
-        # - watch: Review the content.
-        # - mask: Mask the content.
+        # - block: Block.
+        # - pass: Pass.
+        # - watch: Monitor.
+        # - mask: Redact.
         self.suggestion = suggestion
         # The task ID.
         self.task_id = task_id
@@ -172,15 +171,15 @@ class MultiModalGuardAsyncResultResponseBodyDataRedactResult(DaraModel):
     ):
         # The processing type.
         self.process_type = process_type
-        # The name of the OSS bucket that stores the masked object.
+        # The name of the OSS bucket that stores the redacted object.
         self.result_oss_bucket_name = result_oss_bucket_name
-        # The name of the OSS object for the masked data.
+        # The name of the redacted OSS object.
         self.result_oss_object_name = result_oss_object_name
-        # The region of the masked OSS object.
+        # The region of the redacted OSS object.
         self.result_oss_region_id = result_oss_region_id
-        # The temporary URL of the masked object.
+        # The temporary URL of the redacted object.
         self.result_url = result_url
-        # The URL of the object before masking.
+        # The source URL before redaction.
         self.source_url = source_url
         # The status.
         self.status = status
@@ -248,16 +247,15 @@ class MultiModalGuardAsyncResultResponseBodyDataFrameResult(DaraModel):
         slice_num: int = None,
         suggestion: str = None,
     ):
-        # The frame moderation results.
+        # The frame detection results.
         self.frames = frames
         # The number of segments.
         self.slice_num = slice_num
         # The moderation suggestion. Valid values:
-        # 
-        # - block: Block the content.
-        # - pass: Allow the content.
-        # - watch: Review the content.
-        # - mask: Mask the content.
+        # - block: Block.
+        # - pass: Pass.
+        # - watch: Monitor.
+        # - mask: Redact.
         self.suggestion = suggestion
 
     def validate(self):
@@ -311,20 +309,19 @@ class MultiModalGuardAsyncResultResponseBodyDataFrameResultFrames(DaraModel):
         timestamp: int = None,
         url: str = None,
     ):
-        # The list of moderation results.
+        # The list of detection results.
         self.detail = detail
         # The error code.
         self.error_code = error_code
         # The error message.
         self.error_msg = error_msg
-        # The position of the captured frame.
+        # The frame offset.
         self.offset = offset
         # The moderation suggestion. Valid values:
-        # 
-        # - block: Block the content.
-        # - pass: Allow the content.
-        # - watch: Review the content.
-        # - mask: Mask the content.
+        # - block: Block.
+        # - pass: Pass.
+        # - watch: Monitor.
+        # - mask: Redact.
         self.suggestion = suggestion
         # The absolute timestamp, in milliseconds.
         self.timestamp = timestamp
@@ -404,22 +401,21 @@ class MultiModalGuardAsyncResultResponseBodyDataFrameResultFramesDetail(DaraMode
         type: str = None,
     ):
         # The risk level. Valid values:
-        # - high: High risk. If a custom dictionary is hit, the risk level is high by default.
+        # - high: High risk. If a custom dictionary is hit, the risk level defaults to high.
         # - medium: Medium risk.
         # - low: Low risk.
         # - none: No risk detected.
         self.level = level
-        # The moderation result.
+        # The detection result.
         self.result = result
         # The moderation suggestion. Valid values:
-        # 
-        # - block: Block the content.
-        # - pass: Allow the content.
-        # - watch: Review the content.
-        # - mask: Mask the content.
+        # - block: Block.
+        # - pass: Pass.
+        # - watch: Monitor.
+        # - mask: Redact.
         self.suggestion = suggestion
-        # The moderation type. Valid values:
-        # - contentModeration: Content compliance moderation.
+        # The detection type. Valid values:
+        # - contentModeration: Content compliance detection.
         # - promptAttack: Prompt attack detection.
         # - sensitiveData: Sensitive content detection.
         # - modelHallucination: Model hallucination detection.
@@ -481,16 +477,16 @@ class MultiModalGuardAsyncResultResponseBodyDataFrameResultFramesDetailResult(Da
         label: str = None,
         level: str = None,
     ):
-        # The confidence score. Valid values: 0 to 100. The value is accurate to two decimal places.
+        # The confidence score. The value ranges from 0 to 100 and is accurate to two decimal places.
         self.confidence = confidence
         # The label description.
         self.description = description
-        # The extended information of the moderation result.
+        # The extended information of the detection result.
         self.ext = ext
         # The label.
         self.label = label
         # The risk level. Valid values:
-        # - high: High risk. If a custom dictionary is hit, the risk level is high by default.
+        # - high: High risk. If a custom dictionary is hit, the risk level defaults to high.
         # - medium: Medium risk.
         # - low: Low risk.
         # - none: No risk detected.
@@ -604,18 +600,17 @@ class MultiModalGuardAsyncResultResponseBodyDataAudioResultSliceDetails(DaraMode
         text: str = None,
         url: str = None,
     ):
-        # The moderation details.
+        # The detection details.
         self.detail = detail
         # The end time of the segment, in seconds.
         self.end_time = end_time
         # The start time of the segment, in seconds.
         self.start_time = start_time
         # The moderation suggestion. Valid values:
-        # 
-        # - block: Block the content.
-        # - pass: Allow the content.
-        # - watch: Review the content.
-        # - mask: Mask the content.
+        # - block: Block.
+        # - pass: Pass.
+        # - watch: Monitor.
+        # - mask: Redact.
         self.suggestion = suggestion
         # The transcribed text of the audio segment.
         self.text = text
@@ -689,22 +684,21 @@ class MultiModalGuardAsyncResultResponseBodyDataAudioResultSliceDetailsDetail(Da
         type: str = None,
     ):
         # The risk level. Valid values:
-        # - high: High risk. If a custom dictionary is hit, the risk level is high by default.
+        # - high: High risk. If a custom dictionary is hit, the risk level defaults to high.
         # - medium: Medium risk.
         # - low: Low risk.
         # - none: No risk detected.
         self.level = level
-        # The list of moderation results.
+        # The list of detection results.
         self.result = result
         # The moderation suggestion. Valid values:
-        # 
-        # - block: Block the content.
-        # - pass: Allow the content.
-        # - watch: Review the content.
-        # - mask: Mask the content.
+        # - block: Block.
+        # - pass: Pass.
+        # - watch: Monitor.
+        # - mask: Redact.
         self.suggestion = suggestion
-        # The moderation type. Valid values:
-        # - contentModeration: Content compliance moderation.
+        # The detection type. Valid values:
+        # - contentModeration: Content compliance detection.
         # - promptAttack: Prompt attack detection.
         # - sensitiveData: Sensitive content detection.
         # - modelHallucination: Model hallucination detection.
@@ -766,16 +760,16 @@ class MultiModalGuardAsyncResultResponseBodyDataAudioResultSliceDetailsDetailRes
         label: str = None,
         level: str = None,
     ):
-        # The confidence score. Valid values: 0 to 100. The value is accurate to two decimal places.
+        # The confidence score. The value ranges from 0 to 100 and is accurate to two decimal places.
         self.confidence = confidence
         # The label description.
         self.description = description
-        # The extended information of the moderation result.
+        # The extended information of the detection result.
         self.ext = ext
         # The label.
         self.label = label
         # The risk level. Valid values:
-        # - high: High risk. If a custom dictionary is hit, the risk level is high by default.
+        # - high: High risk. If a custom dictionary is hit, the risk level defaults to high.
         # - medium: Medium risk.
         # - low: Low risk.
         # - none: No risk detected.

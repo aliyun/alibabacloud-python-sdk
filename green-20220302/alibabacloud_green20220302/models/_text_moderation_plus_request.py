@@ -12,7 +12,7 @@ class TextModerationPlusRequest(DaraModel):
     ):
         # The type of the moderation service.
         self.service = service
-        # The set of parameters required for the moderation service. The value must be a JSON string.
+        # The parameter set required for the moderation service. The value is a JSON string.
         self.service_parameters = service_parameters
 
     def validate(self):

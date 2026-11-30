@@ -15,11 +15,11 @@ class DescribeMultimodalModerationResultResponseBody(DaraModel):
         msg: str = None,
         request_id: str = None,
     ):
-        # The error code, which matches the HTTP status code.
+        # The error code, which is consistent with the HTTP status code.
         self.code = code
         # The returned data.
         self.data = data
-        # The response message for this request.
+        # The response message for the request.
         self.msg = msg
         # The request ID.
         self.request_id = request_id
@@ -73,15 +73,15 @@ class DescribeMultimodalModerationResultResponseBodyData(DaraModel):
         req_id: str = None,
         risk_level: str = None,
     ):
-        # Comment moderation results.
+        # The comment moderation results.
         self.comment_datas = comment_datas
-        # The dataId value passed in the API request. This field is absent if no dataId was provided in the request.
+        # The value of the dataId parameter passed in the API request. If this parameter is not passed in the request, this field is not returned.
         self.data_id = data_id
-        # Main post moderation results.
+        # The main post moderation results.
         self.main_data = main_data
-        # The ReqId field returned by the asynchronous moderation API.
+        # The ReqId field returned by the asynchronous moderation operation.
         self.req_id = req_id
-        # Risk level.
+        # The risk level.
         self.risk_level = risk_level
 
     def validate(self):
@@ -144,7 +144,7 @@ class DescribeMultimodalModerationResultResponseBodyDataMainData(DaraModel):
         self,
         results: List[main_models.DescribeMultimodalModerationResultResponseBodyDataMainDataResults] = None,
     ):
-        # Main post moderation results.
+        # The main post moderation results.
         self.results = results
 
     def validate(self):
@@ -181,9 +181,9 @@ class DescribeMultimodalModerationResultResponseBodyDataMainDataResults(DaraMode
         description: str = None,
         label: str = None,
     ):
-        # Description of the Label field.
+        # The description of the Label field.
         self.description = description
-        # Risk label.
+        # The risk label.
         self.label = label
 
     def validate(self):
@@ -218,9 +218,9 @@ class DescribeMultimodalModerationResultResponseBodyDataCommentDatas(DaraModel):
         comment_datas: List[main_models.DescribeMultimodalModerationResultResponseBodyDataCommentDatasCommentDatas] = None,
         results: List[main_models.DescribeMultimodalModerationResultResponseBodyDataCommentDatasResults] = None,
     ):
-        # Moderation results.
+        # The moderation results.
         self.comment_datas = comment_datas
-        # Comment moderation results.
+        # The comment moderation results.
         self.results = results
 
     def validate(self):
@@ -272,9 +272,9 @@ class DescribeMultimodalModerationResultResponseBodyDataCommentDatasResults(Dara
         description: str = None,
         label: str = None,
     ):
-        # Description of the Label field.
+        # The description of the Label field.
         self.description = description
-        # Risk label.
+        # The risk label.
         self.label = label
 
     def validate(self):
@@ -308,7 +308,7 @@ class DescribeMultimodalModerationResultResponseBodyDataCommentDatasCommentDatas
         self,
         results: List[main_models.DescribeMultimodalModerationResultResponseBodyDataCommentDatasCommentDatasResults] = None,
     ):
-        # Comment moderation results.
+        # The comment moderation results.
         self.results = results
 
     def validate(self):
@@ -345,9 +345,9 @@ class DescribeMultimodalModerationResultResponseBodyDataCommentDatasCommentDatas
         description: str = None,
         label: str = None,
     ):
-        # Description of the Label field.
+        # The description of the Label field.
         self.description = description
-        # Risk label.
+        # The risk label.
         self.label = label
 
     def validate(self):

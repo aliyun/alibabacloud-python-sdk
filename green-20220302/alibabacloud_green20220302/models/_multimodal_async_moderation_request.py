@@ -10,13 +10,11 @@ class MultimodalAsyncModerationRequest(DaraModel):
         service: str = None,
         service_parameters: str = None,
     ):
-        # The type of moderation service. Valid values:
-        # 
-        # - post_text_image_detection: multimodal moderation for post text and images
-        # 
-        # - profile_text_image_detection: multimodal moderation for profile picture and nickname
+        # The type of the moderation service. Valid values:
+        # - post_text_image_detection: multimodal detection for text and images in posts
+        # - profile_text_image_detection: multimodal detection for text and images in profile pictures and nicknames
         self.service = service
-        # The parameter set required by the moderation service. This value must be a JSON string.
+        # The parameter set required for the moderation service, in JSON string format.
         self.service_parameters = service_parameters
 
     def validate(self):

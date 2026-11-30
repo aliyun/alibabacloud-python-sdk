@@ -24,7 +24,7 @@ class ManualCallbackRequest(DaraModel):
         self.data = data
         # The message.
         self.msg = msg
-        # The ID of the platform request. This ID is used to troubleshoot issues.
+        # The platform request ID used for troubleshooting.
         self.req_id = req_id
 
     def validate(self):

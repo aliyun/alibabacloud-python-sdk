@@ -10,9 +10,9 @@ class VideoModerationResultRequest(DaraModel):
         service: str = None,
         service_parameters: str = None,
     ):
-        # The service code for video moderation.
+        # The ServiceCode for video moderation.
         self.service = service
-        # The parameter set required by the moderation service. taskId specifies the task ID of the detection task to query. Only one taskId can be specified per request.
+        # The set of parameters required by the moderation service. Specify the taskId of the moderation task to query. You can specify only one taskId at a time.
         self.service_parameters = service_parameters
 
     def validate(self):

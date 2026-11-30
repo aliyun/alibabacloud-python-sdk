@@ -17,7 +17,7 @@ class MultiModalGuardForBase64ResponseBody(DaraModel):
     ):
         # The error code.
         self.code = code
-        # The response data.
+        # The data.
         self.data = data
         # The error message.
         self.message = message
@@ -75,7 +75,7 @@ class MultiModalGuardForBase64ResponseBodyData(DaraModel):
         self.data_id = data_id
         # The details.
         self.detail = detail
-        # The suggested action.
+        # The recommended action.
         self.suggestion = suggestion
 
     def validate(self):
@@ -130,7 +130,7 @@ class MultiModalGuardForBase64ResponseBodyDataDetail(DaraModel):
         self.level = level
         # The result.
         self.result = result
-        # The suggested action.
+        # The recommended action.
         self.suggestion = suggestion
         # The category.
         self.type = type
@@ -194,7 +194,7 @@ class MultiModalGuardForBase64ResponseBodyDataDetailResult(DaraModel):
         self.confidence = confidence
         # The description.
         self.description = description
-        # The extension information.
+        # The extended information.
         self.ext = ext
         # The label.
         self.label = label

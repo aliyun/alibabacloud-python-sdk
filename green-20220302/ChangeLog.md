@@ -1,3 +1,6 @@
+2026-11-30 Version: 3.6.11
+- Generated python 2022-03-02 for Green.
+
 2026-11-09 Version: 3.6.10
 - Update API DescribeFileModerationResult: add response parameters Body.Data.ManualTaskId.
 - Update API DescribeFileModerationResult: add response parameters Body.Data.TaskId.

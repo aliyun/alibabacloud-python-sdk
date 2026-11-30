@@ -71,11 +71,16 @@ class MultiModalGuardResponseBodyData(DaraModel):
         detail: List[main_models.MultiModalGuardResponseBodyDataDetail] = None,
         suggestion: str = None,
     ):
-        # The data ID of the detection object.
+        # The data ID of the detected object.
         self.data_id = data_id
         # The detection details.
         self.detail = detail
-        # The moderation suggestion. Valid values: -block: The content is non-compliant. -pass: The content is compliant.
+        # The moderation suggestion. Valid values:
+        # 
+        # - block: Block the content.
+        # - pass: Allow the content.
+        # - watch: Monitor the content.
+        # - mask: Mask the content.
         self.suggestion = suggestion
 
     def validate(self):
@@ -126,13 +131,30 @@ class MultiModalGuardResponseBodyDataDetail(DaraModel):
         suggestion: str = None,
         type: str = None,
     ):
-        # The risk level.
+        # The risk level. Valid values:
+        # - high: High risk. If a custom dictionary is hit, the risk level defaults to high.
+        # - medium: Medium risk.
+        # - low: Low risk.
+        # - none: No risk detected.
         self.level = level
         # The detection results.
         self.result = result
-        # The moderation suggestion. Valid values: -**block**: The content is non-compliant. -**pass**: The content is compliant.
+        # The moderation suggestion. Valid values:
+        # 
+        # - block: Block the content.
+        # - pass: Allow the content.
+        # - watch: Monitor the content.
+        # - mask: Mask the content.
         self.suggestion = suggestion
-        # The type.
+        # The detection type. Valid values:
+        # - contentModeration: content compliance detection.
+        # - promptAttack: prompt attack detection.
+        # - sensitiveData: sensitive content detection.
+        # - modelHallucination: model hallucination.
+        # - maliciousFile: malicious file detection.
+        # - maliciousUrl: malicious URL detection.
+        # - waterMark: digital watermark identifier.
+        # - customLabel: custom detection agent.
         self.type = type
 
     def validate(self):
@@ -190,15 +212,19 @@ class MultiModalGuardResponseBodyDataDetailResult(DaraModel):
         label: str = None,
         level: str = None,
     ):
-        # The confidence score. Valid values: 0 to 100. The value is accurate to two decimal places.
+        # The confidence score, ranging from 0 to 100, rounded to two decimal places.
         self.confidence = confidence
-        # The description of the label.
+        # The label description.
         self.description = description
-        # The extended information about the detection results.
+        # The extended information of the detection results.
         self.ext = ext
         # The label.
         self.label = label
-        # The risk level.
+        # The risk level. Valid values:
+        # - high: High risk. If a custom dictionary is hit, the risk level defaults to high.
+        # - medium: Medium risk.
+        # - low: Low risk.
+        # - none: No risk detected.
         self.level = level
 
     def validate(self):

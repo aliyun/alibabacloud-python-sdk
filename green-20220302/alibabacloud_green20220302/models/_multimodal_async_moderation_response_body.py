@@ -13,11 +13,11 @@ class MultimodalAsyncModerationResponseBody(DaraModel):
         msg: str = None,
         request_id: str = None,
     ):
-        # Return code. A value of 200 indicates success.
+        # The return code. A value of 200 indicates success.
         self.code = code
-        # Returned data.
+        # The returned data.
         self.data = data
-        # The response message for this request.
+        # The response message for the request.
         self.msg = msg
         # Id of the request
         self.request_id = request_id
@@ -68,9 +68,9 @@ class MultimodalAsyncModerationResponseBodyData(DaraModel):
         data_id: str = None,
         req_id: str = None,
     ):
-        # The value of dataId passed in the API request. This field is absent if dataId was not included in the request.
+        # The value of the dataId parameter passed in the API request. If this parameter is not specified in the request, this field is not returned.
         self.data_id = data_id
-        # The ReqId field returned by the URL asynchronous enhanced moderation API. Use this field to query moderation results.
+        # The ReqId field returned by the enhanced asynchronous URL moderation API. This field is active and supports Field-specific search to query the moderation result.
         self.req_id = req_id
 
     def validate(self):

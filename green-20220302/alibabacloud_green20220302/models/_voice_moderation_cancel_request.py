@@ -10,7 +10,7 @@ class VoiceModerationCancelRequest(DaraModel):
         service: str = None,
         service_parameters: str = None,
     ):
-        # The type of moderation service. Valid values include \\`nickname_detection\\` for user nicknames. Other values are to be determined.
+        # The type of moderation service. Valid values include \`nickname_detection\` for user nicknames. Other values are to be determined.
         self.service = service
         # The ID of the task that you want to cancel.
         self.service_parameters = service_parameters

@@ -10,9 +10,11 @@ class VoiceModerationResultRequest(DaraModel):
         service: str = None,
         service_parameters: str = None,
     ):
-        # The moderation service type. Supported values include `nickname_detection` for user nickname moderation. Support for more types is planned.
+        # The type of the moderation service. Valid values:
+        # - nickname_detection: User nickname.
+        # - To be determined.
         self.service = service
-        # Parameters that the gateway sends to the backend service.
+        # The description of the parameters that the gateway sends to the backend service in an API request.
         # 
         # For more information, see [ServiceParameter](https://help.aliyun.com/document_detail/43988.html).
         self.service_parameters = service_parameters

@@ -71,15 +71,15 @@ class MultiModalAgentSSEResponseBodyData(DaraModel):
         output: str = None,
         usage: main_models.MultiModalAgentSSEResponseBodyDataUsage = None,
     ):
-        # The timestamp when the session was created.
+        # The timestamp when the session is created.
         self.created = created
-        # The value of DataId passed in the API request. This field is not returned if DataId is not specified in the request.
+        # The value of dataId passed in the API request. If no value is passed in the request, this field is not returned.
         self.data_id = data_id
-        # For streaming output, this value is null during generation. When generation ends, the value is stop if the generation stopped due to a stop token.
+        # If streaming output is used, the value is null during generation. If the generation ends because of a stop token, the value is stop.
         self.finish_reason = finish_reason
         # The output result.
         self.output = output
-        # The credits usage information.
+        # The credits usage.
         self.usage = usage
 
     def validate(self):
@@ -133,7 +133,7 @@ class MultiModalAgentSSEResponseBodyDataUsage(DaraModel):
         self,
         credits: float = None,
     ):
-        # The number of credits consumed.
+        # The consumed credits.
         self.credits = credits
 
     def validate(self):

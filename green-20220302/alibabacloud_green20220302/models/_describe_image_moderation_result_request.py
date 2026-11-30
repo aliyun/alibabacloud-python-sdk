@@ -9,7 +9,7 @@ class DescribeImageModerationResultRequest(DaraModel):
         self,
         req_id: str = None,
     ):
-        # The \\`ReqId\\` returned by the asynchronous Image Moderation Pro API.
+        # The Data.ReqId field returned by the ImageAsyncModeration operation. This field is used to query the results of the asynchronous image moderation task.
         self.req_id = req_id
 
     def validate(self):

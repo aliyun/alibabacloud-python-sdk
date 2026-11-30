@@ -15,13 +15,13 @@ class TextModerationPlusResponseBody(DaraModel):
         message: str = None,
         request_id: str = None,
     ):
-        # The return code. A value of 200 indicates that the request was successful.
+        # The return code. A value of 200 indicates success.
         self.code = code
-        # The data that is returned.
+        # The moderation result data.
         self.data = data
-        # A human-readable description of the error.
+        # The error message.
         self.message = message
-        # The ID of the request.
+        # Id of the request
         self.request_id = request_id
 
     def validate(self):
@@ -82,25 +82,24 @@ class TextModerationPlusResponseBodyData(DaraModel):
         sensitive_result: List[main_models.TextModerationPlusResponseBodyDataSensitiveResult] = None,
         translated_content: str = None,
     ):
-        # The AccountId from the request.
+        # The AccountId parameter specified in the request.
         self.account_id = account_id
-        # The suggested actions.
+        # The suggestion.
         self.advice = advice
         # The attack level.
         self.attack_level = attack_level
-        # The prompt attack detection results.
+        # The prompt attack detection result.
         self.attack_result = attack_result
-        # The ID of the data that was moderated.
-        # 
-        # > If you specify the \\`dataId\\` parameter in the request, the value of this parameter is returned.
+        # The data ID of the moderated object.
+        # > If dataId is specified in the request parameters, the corresponding data ID is returned here.
         self.data_id = data_id
         # The detected language.
         self.detected_language = detected_language
-        # The auxiliary information.
+        # The auxiliary reference information for the text.
         self.ext = ext
-        # The ID of the manual review task.
+        # The ID of the manual moderation task.
         self.manual_task_id = manual_task_id
-        # The moderation results.
+        # The result.
         self.result = result
         # The risk level.
         self.risk_level = risk_level
@@ -108,7 +107,7 @@ class TextModerationPlusResponseBodyData(DaraModel):
         self.score = score
         # The sensitivity level.
         self.sensitive_level = sensitive_level
-        # The sensitive data detection results.
+        # The sensitive data detection result.
         self.sensitive_result = sensitive_result
         # The translated content.
         self.translated_content = translated_content
@@ -314,17 +313,17 @@ class TextModerationPlusResponseBodyDataResult(DaraModel):
         risk_positions: List[main_models.TextModerationPlusResponseBodyDataResultRiskPositions] = None,
         risk_words: str = None,
     ):
-        # The confidence score. The value ranges from 0 to 100. The value is accurate to two decimal places.
+        # The confidence score. Valid values: 0 to 100. The score is accurate to two decimal places.
         self.confidence = confidence
-        # The custom keywords that were hit.
+        # The custom keyword matches.
         self.customized_hit = customized_hit
-        # The description of the label.
+        # The label description.
         self.description = description
         # The label.
         self.label = label
-        # The position information of the risk words.
+        # The position information of risk words.
         self.risk_positions = risk_positions
-        # The risk keywords that were hit.
+        # The matched risk keywords.
         self.risk_words = risk_words
 
     def validate(self):
@@ -401,11 +400,11 @@ class TextModerationPlusResponseBodyDataResultRiskPositions(DaraModel):
         risk_word: str = None,
         start_pos: int = None,
     ):
-        # The end position of the non-compliant word.
+        # The end position of the sensitive word.
         self.end_pos = end_pos
-        # The non-compliant word.
+        # The violating keyword.
         self.risk_word = risk_word
-        # The start position of the non-compliant word.
+        # The start position of the sensitive word.
         self.start_pos = start_pos
 
     def validate(self):
@@ -446,9 +445,9 @@ class TextModerationPlusResponseBodyDataResultCustomizedHit(DaraModel):
         key_words: str = None,
         lib_name: str = None,
     ):
-        # The keywords that were hit, separated by commas.
+        # The matched keywords, separated by commas.
         self.key_words = key_words
-        # The name of the keyword library.
+        # The name of the library.
         self.lib_name = lib_name
 
     def validate(self):
@@ -482,7 +481,7 @@ class TextModerationPlusResponseBodyDataExt(DaraModel):
         self,
         llm_content: main_models.TextModerationPlusResponseBodyDataExtLlmContent = None,
     ):
-        # The LLM output.
+        # The output content of the large language model.
         self.llm_content = llm_content
 
     def validate(self):
@@ -512,7 +511,7 @@ class TextModerationPlusResponseBodyDataExtLlmContent(DaraModel):
         self,
         output_text: str = None,
     ):
-        # The output.
+        # The output content.
         self.output_text = output_text
 
     def validate(self):
@@ -597,11 +596,11 @@ class TextModerationPlusResponseBodyDataAdvice(DaraModel):
         hit_label: str = None,
         hit_lib_name: str = None,
     ):
-        # The suggested answer.
+        # The answer.
         self.answer = answer
-        # The label that was hit.
+        # The matched label.
         self.hit_label = hit_label
-        # The name of the keyword library that was hit.
+        # The name of the matched library.
         self.hit_lib_name = hit_lib_name
 
     def validate(self):

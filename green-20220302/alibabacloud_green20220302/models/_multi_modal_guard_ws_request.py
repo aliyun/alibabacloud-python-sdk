@@ -13,26 +13,23 @@ class MultiModalGuardWsRequest(DaraModel):
         service_parameters: str = None,
     ):
         # The model type. Valid values:
-        # 
         # - LLM
         self.model_type = model_type
         # The protocol type. Valid values:
-        # 
         # - OpenAI
         # - DashScope
         # - Anthropic
         self.protocol_type = protocol_type
         # The moderation service category. Valid values:
-        # 
-        # - query_security_check_pro: AI input content security detection (pro edition).
-        # - response_security_check_pro: AI-generated content security detection (pro edition).
+        # - query_security_check_pro: Pro edition of AI input content security detection.
+        # - response_security_check_pro: Pro edition of AI-generated content security detection.
         # - img_query_security_check: AIGC input image security detection.
         # - img_response_security_check: AIGC output image security detection.
-        # - text_img_mix_guard: Multimodal (text + image) hybrid security detection.
+        # - text_img_mix_guard: Multimodal (text and image) hybrid security detection.
         # - file_security_sync_check: AIGC input or output file security detection.
-        # - text_file_sec_sync_check: Multimodal (text + file) real-time security detection.
+        # - text_file_sec_sync_check: Multimodal (text and file) real-time security detection.
         self.service = service
-        # The parameter set required by the moderation service, in JSON string format. The input parameter for text content is content (String), the input parameter for image content is imageUrls (JSONArray), and the input parameter for file content is fileUrls (JSONArray).
+        # The parameter set required for the moderation service, in JSON string format. Different service types correspond to different input fields: text detection uses content (String, the text content to be detected); image detection uses imageUrls (JSONArray, the list of image URLs to be detected); and file detection uses fileUrls (JSONArray, the list of file URLs to be detected).
         self.service_parameters = service_parameters
 
     def validate(self):

@@ -12,9 +12,9 @@ class MultiModalGuardForBase64Request(DaraModel):
         service: str = None,
         service_parameters: str = None,
     ):
-        # The base64-encoded string of the document.
+        # The Base64-encoded document string.
         self.file_base_64str = file_base_64str
-        # The base64-encoded string of the image.
+        # The Base64-encoded image string.
         self.image_base_64str = image_base_64str
         # Service
         self.service = service

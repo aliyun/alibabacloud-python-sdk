@@ -13,11 +13,11 @@ class TextModerationResponseBody(DaraModel):
         message: str = None,
         request_id: str = None,
     ):
-        # The response code.
+        # The error code.
         self.code = code
         # The moderation result data.
         self.data = data
-        # The response message for the request.
+        # The response message returned for the request.
         self.message = message
         # The request ID.
         self.request_id = request_id
@@ -74,40 +74,40 @@ class TextModerationResponseBodyData(DaraModel):
         manual_task_id: str = None,
         reason: str = None,
     ):
-        # The \\`accountId\\` specified in the request.
+        # The account ID passed in the request parameters.
         self.account_id = account_id
         # The data ID of the moderated object.
-        # 
-        # > If you specify the dataId parameter in the request, its value is returned in this parameter.
+        # > If dataId is specified in the moderation request parameters, the corresponding dataId is returned.
         self.data_id = data_id
-        # The description of the label.
+        # The label description.
         self.descriptions = descriptions
-        # The \\`deviceId\\` specified in the request.
+        # The device ID passed in the request parameters.
         self.device_id = device_id
-        # Auxiliary reference information for the text.
+        # The auxiliary reference information for the text.
         self.ext = ext
-        # The moderation labels. If multiple labels are returned, they are separated by commas (,). Valid values: ad: advertisement profanity: profanity contraband: contraband sexual_content: sexual content violence: violent and terrorist content nonsense: meaningless content spam: spam negative_content: undesirable content cyberbullying: cyberbullying C_customized: A match in a custom library
+        # The labels. Multiple labels are separated by commas (,). Valid values:
+        # - ad: advertisement
+        # - profanity: profanity
+        # - contraband: contraband
+        # - sexual_content: pornography
+        # - violence: violence and terrorism
+        # - nonsense: spamming
+        # - spam: spam
+        # - negative_content: negative scenario
+        # - cyberbullying: cyberbullying
+        # - C_customized: custom library hit
         self.labels = labels
-        # The ID of the manual review task.
+        # The manual moderation task ID.
         self.manual_task_id = manual_task_id
-        # A JSON string that contains the reason for the moderation result. The string includes the following fields:
-        # 
-        # 1. riskTips: The sub-labels.
-        # 
-        # 2. riskWords: The detected risk words.
-        # 
-        # 3. adNums: The detected ad-related numbers.
-        # 
-        # 4. customizedWords: The detected custom words.
-        # 
-        # 5. customizedLibs: The names of the custom libraries that contain a match.
-        # 
-        # 6. riskLevel: The risk level, which is recommended by the system. Valid values:
-        # 
+        # The JSON string for cause identification, which contains the following fields:
+        # 1. riskTips: the fine-grained labels.
+        # 2. riskWords: the hit risk words.
+        # 3. adNums: the hit advertisement accounts.
+        # 4. customizedWords: the hit custom words.
+        # 5. customizedLibs: the names of the hit custom word libraries.
+        # 6. riskLevel: the risk level, which is returned based on the risk level recommended by the system. Valid values:
         # - high: high risk
-        # 
         # - medium: medium risk
-        # 
         # - low: low risk
         self.reason = reason
 
@@ -180,7 +180,7 @@ class TextModerationResponseBodyDataExt(DaraModel):
         self,
         llm_content: main_models.TextModerationResponseBodyDataExtLlmContent = None,
     ):
-        # The output from the Large Language Model (LLM).
+        # The output content of the large language model.
         self.llm_content = llm_content
 
     def validate(self):
