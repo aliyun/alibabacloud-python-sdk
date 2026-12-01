@@ -32,24 +32,26 @@ class DescribeCloudDriveGroupsRequest(DaraModel):
         self.directory_name = directory_name
         # The status of the team workspace.
         self.drive_status = drive_status
-        # Specifies whether a workspace is added. By default, this parameter is left empty, which indicates that all workspaces are queried.
+        # Specifies whether a space is added. By default, this parameter is empty, which indicates that all spaces are queried.
         self.drive_type = drive_type
-        # The IDs of the team workspaces.
+        # The list of team workspace IDs.
         self.group_id = group_id
         # The name of the team workspace. Fuzzy match is supported.
         self.group_name = group_name
-        # The team type. By default, this parameter is left empty, which indicates that all types are queried.
+        # The type of the team. By default, this parameter is empty, which indicates that all types are queried.
         self.group_type = group_type
-        # The number of entries to return on each page during paging in a paged query.
+        # The number of entries to return per page when paging in a paged query.
         # 
         # - Maximum value: 100
         # - Default value: 20
         self.max_results = max_results
-        # The pagination token. Set the value to the `NextToken` value returned from the last call. You do not need to specify this parameter for the first call.
+        # The pagination token. Set the value to the `NextToken` value returned from the previous call. You do not need to specify this parameter for the first call.
         self.next_token = next_token
-        # The ID of the parent node of the object to be queried. To query the root node, set this parameter to `root`. By default, this parameter is left empty, which indicates that all objects are queried.
+        # The ID of the parent node of the object to query. To query the root node, set this parameter to `root`.
+        # 
+        # By default, this parameter is empty, which indicates that all objects are queried.
         self.parent_group_id = parent_group_id
-        # The region ID. You can call [DescribeRegions](https://help.aliyun.com/document_detail/196646.html) to query the list of regions supported by Elastic Desktop Service.
+        # The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/196646.html) operation to query the list of regions supported by Elastic Desktop Service.
         # 
         # This parameter is required.
         self.region_id = region_id

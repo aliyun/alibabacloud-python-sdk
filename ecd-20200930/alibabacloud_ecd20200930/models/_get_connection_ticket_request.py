@@ -23,7 +23,7 @@ class GetConnectionTicketRequest(DaraModel):
         self.client_type = client_type
         # The custom user-mode application to configure. After the credential is obtained, the application is automatically started.
         # 
-        # - appPath: a value of the STRING type that specifies the path of the application startup file. Example: `"C:\\Program Files (x86)\\000\\000.exe"`. Use double backslashes (\\\\) as path separators.
+        # - appPath: a value of the STRING type that specifies the path of the application startup file. Example: `"C:\Program Files (x86)\000\000.exe"`. Use double backslashes (\\) as path separators.
         # - appParameter: a value of the STRING type that specifies the application startup parameters. Example: `"meetingid 000 meetingname aaa"`. Separate parameters with spaces.
         self.command_content = command_content
         # The ID of the cloud computer for which you want to generate a connection credential. This parameter is required to generate the credential.

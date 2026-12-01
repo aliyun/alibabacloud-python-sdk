@@ -17,17 +17,17 @@ class DescribeDesktopsResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The details of the cloud desktops.
+        # The details of the cloud desktop.
         self.desktops = desktops
-        # The token that is used to start the next query. If NextToken is empty, no more results exist.
+        # The token used to start the next query. An empty value indicates that no next token is available.
         self.next_token = next_token
-        # The current page number for a paging query.
+        # The page number of the current page in a paging query.
         self.page_number = page_number
-        # The maximum number of entries per page for a paging query.
+        # The maximum number of entries per page in a paging query.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
-        # The total number of cloud computers.
+        # The total number of cloud desktops.
         self.total_count = total_count
 
     def validate(self):
@@ -171,9 +171,9 @@ class DescribeDesktopsResponseBodyDesktops(DaraModel):
     ):
         # The account type.
         self.account_type = account_type
-        # The list of agents supported by the cloud desktop.
+        # The list of agents supported by the current cloud desktop.
         self.agent_provider_list = agent_provider_list
-        # The maximum number of concurrent sessions allowed per cloud desktop in a multi-session cloud desktop pool.
+        # The number of concurrent sessions allowed per cloud desktop in a multi-session cloud desktop pool.
         self.bind_amount = bind_amount
         # The ID of the cloud desktop template used by the cloud desktop.
         self.bundle_id = bundle_id
@@ -185,7 +185,7 @@ class DescribeDesktopsResponseBodyDesktops(DaraModel):
         self.connection_status = connection_status
         # The number of vCPUs.
         self.cpu = cpu
-        # The creation time of the cloud desktop. The time is in the ISO 8601 standard (UTC).
+        # The time when the cloud desktop was created. The time follows the ISO 8601 standard in UTC.
         self.creation_time = creation_time
         # > This parameter is in invitational preview and is not available.
         self.data_disk_category = data_disk_category
@@ -194,15 +194,15 @@ class DescribeDesktopsResponseBodyDesktops(DaraModel):
         self.desktop_duration_list = desktop_duration_list
         # The ID of the cloud desktop pool to which the cloud desktop belongs. Default value: `null`.
         self.desktop_group_id = desktop_group_id
-        # The cloud desktop ID.
+        # The ID of the cloud desktop.
         self.desktop_id = desktop_id
-        # The cloud desktop name.
+        # The name of the cloud desktop.
         self.desktop_name = desktop_name
-        # The cloud desktop status.
+        # The status of the cloud desktop.
         self.desktop_status = desktop_status
         # The specifications of the cloud desktop.
         self.desktop_type = desktop_type
-        # The directory ID. This is the same as the office network ID (OfficeSiteId).
+        # The directory ID. This ID is the same as the office network ID (OfficeSiteId).
         self.directory_id = directory_id
         # > This parameter is in invitational preview and is not available.
         self.directory_type = directory_type
@@ -210,9 +210,9 @@ class DescribeDesktopsResponseBodyDesktops(DaraModel):
         self.disks = disks
         # The domain type of the directory to which the cloud desktop belongs.
         self.domain_type = domain_type
-        # The number of times the specifications can be downgraded.
+        # The number of allowed specification downgrades.
         self.downgrade_quota = downgrade_quota
-        # The number of times the specifications have been downgraded.
+        # The number of specification downgrades that have been performed.
         self.downgraded_times = downgraded_times
         # The IDs of the authorized users of the cloud desktop.
         self.end_user_ids = end_user_ids
@@ -222,7 +222,7 @@ class DescribeDesktopsResponseBodyDesktops(DaraModel):
         self.env_id = env_id
         # The environment type. This parameter is for internal use only.
         self.env_type = env_type
-        # The expiration time of the subscription cloud desktop. The time is in the ISO 8601 standard (UTC).
+        # The expiration time of the subscription cloud desktop. The time follows the ISO 8601 standard in UTC.
         self.expired_time = expired_time
         # The image version information of the cloud desktop.
         self.fota_update = fota_update
@@ -252,13 +252,13 @@ class DescribeDesktopsResponseBodyDesktops(DaraModel):
         self.management_flags = management_flags
         # The memory size. Unit: MiB.
         self.memory = memory
-        # The ID of the secondary elastic network interface (ENI) created by the cloud desktop service for a RAM or AD user. This ID cannot be modified.
+        # The ID of the secondary ENI created by the cloud desktop service for a RAM or AD user. This ID cannot be modified.
         self.network_interface_id = network_interface_id
         # The IP address of the secondary ENI created by the cloud desktop service for a RAM or AD user.
         self.network_interface_ip = network_interface_ip
-        # The office network ID.
+        # The ID of the office network.
         self.office_site_id = office_site_id
-        # The office network name.
+        # The name of the office network.
         self.office_site_name = office_site_name
         # The account system type of the office network.
         self.office_site_type = office_site_type
@@ -270,9 +270,9 @@ class DescribeDesktopsResponseBodyDesktops(DaraModel):
         self.os_update = os_update
         # The operating system platform information.
         self.platform = platform
-        # The cloud desktop policy ID.
+        # The ID of the cloud desktop policy.
         self.policy_group_id = policy_group_id
-        # The collection of cloud desktop policy IDs.
+        # The list of cloud desktop policy IDs.
         self.policy_group_id_list = policy_group_id_list
         # The policy name.
         self.policy_group_name = policy_group_name
@@ -282,7 +282,7 @@ class DescribeDesktopsResponseBodyDesktops(DaraModel):
         self.progress = progress
         # The protocol type.
         self.protocol_type = protocol_type
-        # The ID of the resource reservation pool associated with the cloud desktop, such as rp-xxx. This parameter is empty if no pool is associated.
+        # The ID of the resource reservation pool associated with the cloud desktop (rp-xxx). This parameter is empty if no pool is associated.
         self.reserve_pool_id = reserve_pool_id
         # The name of the resource reservation pool associated with the cloud desktop. This parameter is empty if no pool is associated.
         self.reserve_pool_name = reserve_pool_name
@@ -294,13 +294,13 @@ class DescribeDesktopsResponseBodyDesktops(DaraModel):
         self.session_type = session_type
         # The user session information of the cloud desktop.
         self.sessions = sessions
-        # The snapshot policy ID.
+        # The ID of the snapshot policy.
         self.snapshot_policy_id = snapshot_policy_id
         # The snapshot policy name.
         self.snapshot_policy_name = snapshot_policy_name
-        # The start time of the query. The time is expressed in the ISO 8601 standard in UTC+0, in the `yyyy-mm-ddthh:mm:ssz` format.
+        # The start time of the query. The time follows the ISO 8601 standard and is in UTC+0. Format: `yyyy-mm-ddthh:mm:ssz`.
         self.standard_start_time = standard_start_time
-        # The time when the cloud desktop was started for the first time. The time follows the ISO 8601 standard in UTC.
+        # The time when the cloud desktop was first started. The time follows the ISO 8601 standard and is in UTC.
         self.start_time = start_time
         # The subnet ID.
         self.subnet_id = subnet_id
@@ -314,13 +314,13 @@ class DescribeDesktopsResponseBodyDesktops(DaraModel):
         self.system_disk_size = system_disk_size
         # The tag information.
         self.tags = tags
-        # Indicates whether volume encryption is enabled.
+        # Specifies whether disk encryption is enabled.
         self.volume_encryption_enabled = volume_encryption_enabled
-        # The ID of the Key Management Service (KMS) key used when volume encryption is enabled. You can obtain the key ID by calling the [ListKeys](https://help.aliyun.com/document_detail/28951.html) operation.
+        # The ID of the Key Management Service (KMS) key used when disk encryption is enabled. You can obtain the key ID by calling the [ListKeys](https://help.aliyun.com/document_detail/28951.html) operation.
         self.volume_encryption_key = volume_encryption_key
         # The zone ID.
         self.zone_id = zone_id
-        # The type of the zone. Default value: `AvailabilityZone`, which indicates a regular availability zone.
+        # The type of the zone to query. Default value: `AvailabilityZone`, which indicates a regular availability zone.
         self.zone_type = zone_type
 
     def validate(self):
@@ -895,7 +895,7 @@ class DescribeDesktopsResponseBodyDesktopsSessions(DaraModel):
     ):
         # The ID of the user connected to the cloud desktop.
         self.end_user_id = end_user_id
-        # The time when the cloud desktop session was connected. The time follows the ISO 8601 standard in UTC.
+        # The time when the cloud desktop session was connected. The time follows the ISO 8601 standard and is in UTC.
         self.establishment_time = establishment_time
         # The name of the external user.
         self.external_user_name = external_user_name
@@ -978,9 +978,9 @@ class DescribeDesktopsResponseBodyDesktopsOsUpdate(DaraModel):
     ):
         # The ID of the health check task.
         self.check_id = check_id
-        # The number of patch packages to be updated.
+        # The number of patches to be updated.
         self.package_count = package_count
-        # The list of system patch packages.
+        # The list of system patches.
         self.packages = packages
 
     def validate(self):
@@ -1081,7 +1081,7 @@ class DescribeDesktopsResponseBodyDesktopsFotaUpdate(DaraModel):
     ):
         # The version number of the current image of the cloud desktop.
         self.current_app_version = current_app_version
-        # The version number of the image to which the cloud desktop can be upgraded.
+        # The image version number to which the cloud desktop can be upgraded.
         self.new_app_version = new_app_version
         # The release notes of the upgradable image.
         self.release_note = release_note
@@ -1151,9 +1151,9 @@ class DescribeDesktopsResponseBodyDesktopsDisks(DaraModel):
         disk_type: str = None,
         performance_level: str = None,
     ):
-        # The disk category. Valid values:
-        # - cloud_efficiency (ultra cloud disk)
-        # - cloud_auto (auto cloud disk)
+        # The disk category.
+        # - cloud_efficiency (high-performance cloud disk)
+        # - cloud_auto (extreme-performance cloud disk)
         # - cloud_essd (enhanced standard SSD cloud disk, supported only by specific instance types)
         self.disk_category = disk_category
         # The disk ID.
@@ -1162,9 +1162,9 @@ class DescribeDesktopsResponseBodyDesktopsDisks(DaraModel):
         self.disk_size = disk_size
         # The disk type.
         self.disk_type = disk_type
-        # The performance level of the enhanced standard SSD cloud disk. This parameter is valid only when the cloud disk is an enhanced standard SSD cloud disk.
+        # The performance level of the standard SSD (ESSD). This parameter takes effect only when the disk is an ESSD.
         # 
-        # For more information about the differences between performance levels, see [Enhanced standard SSD cloud disks](https://help.aliyun.com/document_detail/122389.html).
+        # For more information about the differences between disks at different performance levels, see [Standard SSDs](https://help.aliyun.com/document_detail/122389.html).
         self.performance_level = performance_level
 
     def validate(self):

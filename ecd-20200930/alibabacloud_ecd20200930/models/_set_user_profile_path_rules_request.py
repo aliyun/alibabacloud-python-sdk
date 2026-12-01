@@ -15,10 +15,15 @@ class SetUserProfilePathRulesRequest(DaraModel):
         user_profile_path_rule: List[main_models.SetUserProfilePathRulesRequestUserProfilePathRule] = None,
         user_profile_rule_type: str = None,
     ):
+        # The desktop group ID.
         self.desktop_group_id = desktop_group_id
+        # The region ID.
+        # 
         # This parameter is required.
         self.region_id = region_id
+        # The list of folder blacklists and whitelists configurations.
         self.user_profile_path_rule = user_profile_path_rule
+        # The directory type to be configured.
         self.user_profile_rule_type = user_profile_rule_type
 
     def validate(self):
@@ -73,7 +78,9 @@ class SetUserProfilePathRulesRequestUserProfilePathRule(DaraModel):
         black_path: main_models.SetUserProfilePathRulesRequestUserProfilePathRuleBlackPath = None,
         white_paths: List[main_models.SetUserProfilePathRulesRequestUserProfilePathRuleWhitePaths] = None,
     ):
+        # The blacklist configuration.
         self.black_path = black_path
+        # The list of whitelist configurations.
         self.white_paths = white_paths
 
     def validate(self):
@@ -119,7 +126,9 @@ class SetUserProfilePathRulesRequestUserProfilePathRuleWhitePaths(DaraModel):
         path: str = None,
         type: str = None,
     ):
+        # The whitelist path.
         self.path = path
+        # The path type.
         self.type = type
 
     def validate(self):
@@ -154,7 +163,9 @@ class SetUserProfilePathRulesRequestUserProfilePathRuleBlackPath(DaraModel):
         path: str = None,
         type: str = None,
     ):
+        # The blacklist path.
         self.path = path
+        # The path type.
         self.type = type
 
     def validate(self):

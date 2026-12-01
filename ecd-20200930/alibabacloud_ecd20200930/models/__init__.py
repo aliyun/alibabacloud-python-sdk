@@ -544,6 +544,9 @@ from ._describe_virtual_mfadevices_response import DescribeVirtualMFADevicesResp
 from ._describe_vul_desktops_request import DescribeVulDesktopsRequest
 from ._describe_vul_desktops_response_body import DescribeVulDesktopsResponseBody
 from ._describe_vul_desktops_response import DescribeVulDesktopsResponse
+from ._describe_vul_details_request import DescribeVulDetailsRequest
+from ._describe_vul_details_response_body import DescribeVulDetailsResponseBody
+from ._describe_vul_details_response import DescribeVulDetailsResponse
 from ._describe_vulnerability_request import DescribeVulnerabilityRequest
 from ._describe_vulnerability_response_body import DescribeVulnerabilityResponseBody
 from ._describe_vulnerability_response import DescribeVulnerabilityResponse
@@ -683,6 +686,9 @@ from ._modify_cloud_drive_groups_response import ModifyCloudDriveGroupsResponse
 from ._modify_cloud_drive_permission_request import ModifyCloudDrivePermissionRequest
 from ._modify_cloud_drive_permission_response_body import ModifyCloudDrivePermissionResponseBody
 from ._modify_cloud_drive_permission_response import ModifyCloudDrivePermissionResponse
+from ._modify_cloud_drive_service_request import ModifyCloudDriveServiceRequest
+from ._modify_cloud_drive_service_response_body import ModifyCloudDriveServiceResponseBody
+from ._modify_cloud_drive_service_response import ModifyCloudDriveServiceResponse
 from ._modify_cloud_drive_users_request import ModifyCloudDriveUsersRequest
 from ._modify_cloud_drive_users_response_body import ModifyCloudDriveUsersResponseBody
 from ._modify_cloud_drive_users_response import ModifyCloudDriveUsersResponse
@@ -737,6 +743,9 @@ from ._modify_image_permission_response import ModifyImagePermissionResponse
 from ._modify_nasdefault_mount_target_request import ModifyNASDefaultMountTargetRequest
 from ._modify_nasdefault_mount_target_response_body import ModifyNASDefaultMountTargetResponseBody
 from ._modify_nasdefault_mount_target_response import ModifyNASDefaultMountTargetResponse
+from ._modify_network_package_request import ModifyNetworkPackageRequest
+from ._modify_network_package_response_body import ModifyNetworkPackageResponseBody
+from ._modify_network_package_response import ModifyNetworkPackageResponse
 from ._modify_network_package_bandwidth_request import ModifyNetworkPackageBandwidthRequest
 from ._modify_network_package_bandwidth_response_body import ModifyNetworkPackageBandwidthResponseBody
 from ._modify_network_package_bandwidth_response import ModifyNetworkPackageBandwidthResponse
@@ -761,6 +770,9 @@ from ._modify_office_site_dns_info_response import ModifyOfficeSiteDnsInfoRespon
 from ._modify_office_site_mfa_enabled_request import ModifyOfficeSiteMfaEnabledRequest
 from ._modify_office_site_mfa_enabled_response_body import ModifyOfficeSiteMfaEnabledResponseBody
 from ._modify_office_site_mfa_enabled_response import ModifyOfficeSiteMfaEnabledResponse
+from ._modify_office_site_security_protection_request import ModifyOfficeSiteSecurityProtectionRequest
+from ._modify_office_site_security_protection_response_body import ModifyOfficeSiteSecurityProtectionResponseBody
+from ._modify_office_site_security_protection_response import ModifyOfficeSiteSecurityProtectionResponse
 from ._modify_policy_group_request import ModifyPolicyGroupRequest
 from ._modify_policy_group_response_body import ModifyPolicyGroupResponseBody
 from ._modify_policy_group_response import ModifyPolicyGroupResponse
@@ -1174,6 +1186,7 @@ from ._describe_virtual_mfadevices_response_body import DescribeVirtualMFADevice
 from ._describe_vul_desktops_response_body import DescribeVulDesktopsResponseBodyVulDesktopsCves
 from ._describe_vul_desktops_response_body import DescribeVulDesktopsResponseBodyVulDesktopsFixRecords
 from ._describe_vul_desktops_response_body import DescribeVulDesktopsResponseBodyVulDesktops
+from ._describe_vul_details_response_body import DescribeVulDetailsResponseBodyCves
 from ._describe_vulnerability_response_body import DescribeVulnerabilityResponseBodyVulnerabilityPatchesCves
 from ._describe_vulnerability_response_body import DescribeVulnerabilityResponseBodyVulnerabilityPatches
 from ._describe_vulnerability_response_body import DescribeVulnerabilityResponseBodyVulnerability
@@ -1809,6 +1822,9 @@ __all__ = [
     DescribeVulDesktopsRequest,
     DescribeVulDesktopsResponseBody,
     DescribeVulDesktopsResponse,
+    DescribeVulDetailsRequest,
+    DescribeVulDetailsResponseBody,
+    DescribeVulDetailsResponse,
     DescribeVulnerabilityRequest,
     DescribeVulnerabilityResponseBody,
     DescribeVulnerabilityResponse,
@@ -1948,6 +1964,9 @@ __all__ = [
     ModifyCloudDrivePermissionRequest,
     ModifyCloudDrivePermissionResponseBody,
     ModifyCloudDrivePermissionResponse,
+    ModifyCloudDriveServiceRequest,
+    ModifyCloudDriveServiceResponseBody,
+    ModifyCloudDriveServiceResponse,
     ModifyCloudDriveUsersRequest,
     ModifyCloudDriveUsersResponseBody,
     ModifyCloudDriveUsersResponse,
@@ -2002,6 +2021,9 @@ __all__ = [
     ModifyNASDefaultMountTargetRequest,
     ModifyNASDefaultMountTargetResponseBody,
     ModifyNASDefaultMountTargetResponse,
+    ModifyNetworkPackageRequest,
+    ModifyNetworkPackageResponseBody,
+    ModifyNetworkPackageResponse,
     ModifyNetworkPackageBandwidthRequest,
     ModifyNetworkPackageBandwidthResponseBody,
     ModifyNetworkPackageBandwidthResponse,
@@ -2026,6 +2048,9 @@ __all__ = [
     ModifyOfficeSiteMfaEnabledRequest,
     ModifyOfficeSiteMfaEnabledResponseBody,
     ModifyOfficeSiteMfaEnabledResponse,
+    ModifyOfficeSiteSecurityProtectionRequest,
+    ModifyOfficeSiteSecurityProtectionResponseBody,
+    ModifyOfficeSiteSecurityProtectionResponse,
     ModifyPolicyGroupRequest,
     ModifyPolicyGroupResponseBody,
     ModifyPolicyGroupResponse,
@@ -2439,6 +2464,7 @@ __all__ = [
     DescribeVulDesktopsResponseBodyVulDesktopsCves,
     DescribeVulDesktopsResponseBodyVulDesktopsFixRecords,
     DescribeVulDesktopsResponseBodyVulDesktops,
+    DescribeVulDetailsResponseBodyCves,
     DescribeVulnerabilityResponseBodyVulnerabilityPatchesCves,
     DescribeVulnerabilityResponseBodyVulnerabilityPatches,
     DescribeVulnerabilityResponseBodyVulnerability,

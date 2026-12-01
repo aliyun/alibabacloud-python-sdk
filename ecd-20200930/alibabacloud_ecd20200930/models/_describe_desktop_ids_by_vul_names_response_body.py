@@ -58,9 +58,9 @@ class DescribeDesktopIdsByVulNamesResponseBodyDesktopItems(DaraModel):
         desktop_id: str = None,
         desktop_name: str = None,
     ):
-        # The cloud desktop ID.
+        # The ID of the cloud desktop.
         self.desktop_id = desktop_id
-        # The cloud desktop name.
+        # The name of the cloud desktop.
         self.desktop_name = desktop_name
 
     def validate(self):

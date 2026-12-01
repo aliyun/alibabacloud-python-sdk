@@ -20,7 +20,7 @@ class CreateImageRequest(DaraModel):
         snapshot_id: str = None,
         snapshot_ids: List[str] = None,
     ):
-        # Specifies whether to clear personal user data. If this parameter is set to `true`, the created image clears data in all directories under `C:\\Users` except the `Administrator` and `Public` directories.
+        # Specifies whether to clear personal user data. If this parameter is set to `true`, the created image clears data in all directories under `C:\Users` except the `Administrator` and `Public` directories.
         self.auto_clean_userdata = auto_clean_userdata
         # The list of data cloud disk snapshot IDs. To include data cloud disks when creating an image, specify the corresponding data cloud disk snapshot IDs. A maximum of 100 IDs are supported.
         self.data_snapshot_ids = data_snapshot_ids

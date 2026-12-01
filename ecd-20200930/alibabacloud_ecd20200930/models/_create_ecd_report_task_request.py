@@ -115,7 +115,7 @@ class CreateEcdReportTaskRequestFilterList(DaraModel):
         # - DesktopIP: the cloud computer IP address.
         # - SubPayType: the billing method.
         # - EndUserId: the username (fuzzy match).
-        # - ExpireTime: the expiration time, in the yyyy-MM-dd\\"T\\"HH:mm:ss\\"Z\\" format.
+        # - ExpireTime: the expiration time, in the yyyy-MM-dd\"T\"HH:mm:ss\"Z\" format.
         # - IncludeAssignedUser: specifies whether users are assigned.
         # - ResourceGroupId: the resource group ID.
         # - PolicyId: the policy ID.

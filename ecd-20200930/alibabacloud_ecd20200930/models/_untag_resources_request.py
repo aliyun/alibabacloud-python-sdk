@@ -15,13 +15,13 @@ class UntagResourcesRequest(DaraModel):
         resource_type: str = None,
         tag_key: List[str] = None,
     ):
-        # Specifies whether to unbind all tags from the resource. This parameter takes effect only when TagKey.N is not specified. Default value: false.
+        # Specifies whether to remove all tags from the resource. This parameter takes effect only when TagKey.N is not specified. Default value: false.
         self.all = all
-        # The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/196646.html) operation to query the list of regions supported by cloud computers.
+        # The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/196646.html) operation to query the regions supported by Wuying Cloud Computer.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The list of resource IDs, which are the cloud computer IDs. You can specify 1 to 50 IDs.
+        # The list of resource IDs, which are cloud computer IDs. You can specify 1 to 50 IDs.
         # 
         # This parameter is required.
         self.resource_id = resource_id

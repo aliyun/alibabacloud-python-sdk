@@ -26,7 +26,7 @@ class DescribeDesktopMetadataRequest(DaraModel):
         search_region_id: str = None,
     ):
         # The time when the cloud desktop was created. Specify the time in the UTC format:
-        # `yyyy-MM-dd\\"T\\"HH:mm:ss\\"Z\\"`.
+        # `yyyy-MM-dd\"T\"HH:mm:ss\"Z\"`.
         self.creation_time_start = creation_time_start
         # The list of cloud desktop IDs.
         self.desktop_ids = desktop_ids
@@ -51,7 +51,7 @@ class DescribeDesktopMetadataRequest(DaraModel):
         # The workspace ID.
         self.office_site_id = office_site_id
         # The start time of the operation on the cloud desktop. Time format:
-        # `yyyy-MM-dd\\"T\\"HH:mm:ss\\"Z\\"`.
+        # `yyyy-MM-dd\"T\"HH:mm:ss\"Z\"`.
         self.operation_time_start = operation_time_start
         # The region ID.
         self.region_id = region_id

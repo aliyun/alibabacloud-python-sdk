@@ -60,37 +60,37 @@ class CreateDesktopsRequest(DaraModel):
         self.amount = amount
         # The ID of the application control policy.
         self.app_rule_id = app_rule_id
-        # Specifies whether to enable automatic payment. Valid values:
+        # Specifies whether to enable automatic payment.
         self.auto_pay = auto_pay
-        # Specifies whether to enable auto-renewal. This parameter takes effect only when ChargeType is set to PrePaid. Valid values:
+        # Specifies whether to enable auto-renewal. This parameter takes effect only when `ChargeType` is set to `PrePaid`.
         self.auto_renew = auto_renew
-        # The ID of the cloud desktop template. If you do not specify a template ID, you can complete the creation by specifying the required fields.
+        # The ID of the cloud desktop template. If no template ID is selected, you can complete the creation by populating the required fields.
         self.bundle_id = bundle_id
         # The list of cloud desktop templates.
         self.bundle_models = bundle_models
         # > This field is currently not available for public use.
         self.channel_cookie = channel_cookie
-        # The billing method of the cloud desktop. Valid values:
+        # The billing method of the cloud desktop.
         self.charge_type = charge_type
         # The parameters for creating a cloud desktop without a template. This parameter is invalid if the BundleId parameter is specified.
         self.desktop_attachment = desktop_attachment
         # The private IP address of the cloud desktop.
         self.desktop_member_ip = desktop_member_ip
-        # The name of the cloud desktop. The name must meet the following rules:
+        # The name of the cloud desktop. The name must meet the following requirements:
         # 
-        # - The name can be up to 64 characters in length.
-        # - The name must start with a letter or a Chinese character, and cannot start with http:// or https://.
+        # - The name cannot exceed 64 characters in length.
+        # - The name must start with a letter or a Chinese character, and cannot start with `http://` or `https://`.
         # - The name can contain Chinese characters, letters, digits, colons (:), underscores (_), periods (.), and hyphens (-).
         self.desktop_name = desktop_name
         # The format of the cloud desktop name.
         self.desktop_name_model = desktop_name_model
-        # Specifies whether to automatically add a suffix to the cloud desktop name when you create multiple cloud desktops in a batch. Valid values:
+        # Specifies whether to automatically add a suffix to the cloud desktop name when you create multiple cloud desktops.
         self.desktop_name_suffix = desktop_name_suffix
-        # The details of the scheduled tasks for the cloud desktop. This parameter is being deprecated. Use the TImerGroupId parameter instead.
+        # The details of the scheduled tasks for the cloud desktop. **[Deprecated]** This parameter is being deprecated. Use the TimerGroupId parameter instead.
         self.desktop_timers = desktop_timers
         # > This parameter is not available for use.
         self.directory_id = directory_id
-        # The list of IDs of authorized users to be added to the cloud desktop. You can specify 1 to 100 user IDs.
+        # The IDs of the authorized users to be added to the cloud desktop. You can specify 1 to 100 user IDs.
         self.end_user_id = end_user_id
         # The extended information in JSON string format. This parameter is available only for internal customers.
         self.extend_info = extend_info
@@ -98,35 +98,35 @@ class CreateDesktopsRequest(DaraModel):
         self.group_id = group_id
         # The GPU driver version of the host.
         self.host_gpu_driver_version = host_gpu_driver_version
-        # The custom settings for the hostname of the cloud desktop. This parameter is supported only for cloud desktops whose operating system is Windows in an AD office network.
+        # Custom Settings for the cloud desktop hostname. This parameter is supported only for cloud desktops that are connected to an AD office network and run the Windows operating system.
         # 
-        # The hostname must meet the following rules:
+        # The hostname must meet the following requirements:
         # 
         # - The hostname must be 2 to 15 characters in length.
         # - The hostname can contain letters, digits, and hyphens (-). It cannot start or end with a hyphen, contain consecutive hyphens, or contain only digits.
         # 
-        # When you create multiple cloud desktops, you can use the name_prefix[begin_number,bits]name_suffix format to name them in a unified manner. For example, if you set Hostname to ecd-[1,4]-test, the hostname of the first cloud desktop is ecd-0001-test, the hostname of the second cloud desktop is ecd-0002-test, and so on.
+        # When you create multiple cloud desktops, you can use the `name_prefix[begin_number,bits]name_suffix` format to name the cloud desktops in a unified manner. For example, if you set Hostname to ecd-[1,4]-test, the hostname of the first cloud desktop is ecd-0001-test, the hostname of the second cloud desktop is ecd-0002-test, and so on.
         # 
-        # - name_prefix: the prefix of the hostname.
-        # - [begin_number,bits]: the sequential number in the hostname. begin_number is the starting number. Valid values: 0 to 999999. Default value: 0. bits is the number of digits. Valid values: 1 to 6. Default value: 6.
-        # - name_suffix: the suffix of the hostname.
+        # - ` name_prefix`: the prefix of the hostname.
+        # - ` [begin_number,bits]`: the sequential number in the hostname. `begin_number` is the starting number. Valid values: 0 to 999999. Default value: 0. `bits` is the number of digits. Valid values: 1 to 6. Default value: 6.
+        # -  `name_suffix`: the suffix of the hostname.
         self.hostname = hostname
-        # The purchase parameters for the monthly hourly package.
+        # The purchase parameters for the monthly package.
         self.month_desktop_setting = month_desktop_setting
         # The ID of the office network.
         self.office_site_id = office_site_id
         # The OU path. After this parameter is specified, the cloud desktop joins the corresponding organizational unit (OU) in Active Directory (AD).
         self.ou_path = ou_path
-        # The subscription period of the resource. The unit is specified by PeriodUnit. This parameter takes effect and is required only when ChargeType is set to PrePaid.
+        # The subscription period of the resource. The unit is specified by `PeriodUnit`. This parameter takes effect and is required only when `ChargeType` is set to `PrePaid`.
         # 
-        # - If PeriodUnit is set to Month, valid values of this parameter are:
+        # - If `PeriodUnit` is set to `Month`, valid values of this parameter are:
         # 
         #      - 1
         #     -  2
         #     - 3
         #     - 6
         # 
-        # - If PeriodUnit is set to Year, valid values of this parameter are:
+        # - If `PeriodUnit` is set to `Year`, valid values of this parameter are:
         # 
         #     - 1
         #     - 2
@@ -134,7 +134,7 @@ class CreateDesktopsRequest(DaraModel):
         #     - 4
         #     - 5
         self.period = period
-        # The time unit for the subscription billing method. Valid values:
+        # The time unit of the subscription billing method.
         self.period_unit = period_unit
         # The ID of the policy.
         self.policy_group_id = policy_group_id
@@ -142,28 +142,27 @@ class CreateDesktopsRequest(DaraModel):
         self.promotion_id = promotion_id
         # The additional parameters for specific purchase types.
         self.purchase_options = purchase_options
-        # The ID of the Internet bandwidth throttling rule.
+        # The ID of the public network throttling rule.
         self.qos_rule_id = qos_rule_id
-        # The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/196646.html) operation to query the list of regions supported by WUYING Workspace.
+        # The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/196646.html) operation to query the regions supported by WUYING Workspace.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The user ID for resource ownership in the reseller pattern. This parameter is not required in the non-reseller pattern.
+        # The ID of the user for resource ownership in the reseller pattern. This parameter is not required in the non-reseller pattern.
         self.reseller_owner_uid = reseller_owner_uid
-        # The ID of compute resource pool (rp-xxx). This parameter is optional. If this parameter is specified, the cloud desktop is created from compute resource pool, computing resources are provided by compute resource pool, and no computing fee order is generated. If the ZoneId parameter is explicitly specified, it must be the same as the zone of compute resource pool.
+        # The ID of compute resource pool (rp-xxx). This parameter is optional. If this parameter is specified, the cloud desktop is created from compute resource pool, and computing resources are provided by compute resource pool without generating computing fee orders. If the ZoneId parameter is explicitly specified, it must be the same as the zone of compute resource pool.
         self.reserve_pool_id = reserve_pool_id
-        # The ID of the Wuying resource group.
+        # The ID of the WUYING Workspace resource group.
         self.resource_group_id = resource_group_id
         # > This field is currently not available for public use.
         self.saving_plan_id = saving_plan_id
-        # The ID of the Wuying automatic snapshot policy.
+        # The ID of the automatic snapshot policy for WUYING Workspace.
         self.snapshot_policy_id = snapshot_policy_id
         # The billing method of the cloud desktop. Valid values:
-        # 
-        # - prePaid: monthly subscription without a duration limit.
+        # - prePaid: subscription.
         # - postPaid: pay-as-you-go.
-        # - monthPackage: monthly duration package.
-        # - jvsAgentPackage: JVS agent duration package.
+        # - monthPackage: monthly package.
+        # - jvsAgentPackage: JVS agent package.
         self.sub_pay_type = sub_pay_type
         # The subnet ID.
         self.subnet_id = subnet_id
@@ -171,17 +170,17 @@ class CreateDesktopsRequest(DaraModel):
         self.tag = tag
         # The ID of the scheduled task group.
         self.timer_group_id = timer_group_id
-        # The assignment mode of the cloud desktop. Valid values:
+        # The assignment mode of the cloud desktop.
         # 
-        # > If EndUserId is not specified, the created cloud desktop is not assigned to any user.
+        # > If `EndUserId` is not specified, the created cloud desktop is not assigned to any user.
         self.user_assign_mode = user_assign_mode
         # The custom command script data.
         self.user_commands = user_commands
         # > This parameter is not available for use.
         self.user_name = user_name
-        # Specifies whether to enable cloud disk encryption. Valid values:
+        # Specifies whether to enable cloud disk encryption.
         self.volume_encryption_enabled = volume_encryption_enabled
-        # The ID of the Key Management Service (KMS) key used when cloud disk encryption is enabled. You can call the [ListKeys](https://help.aliyun.com/document_detail/28951.html) operation to obtain the key ID.
+        # The ID of the Key Management Service (KMS) key used when cloud disk encryption is enabled. You can obtain the key ID by calling the [ListKeys](https://help.aliyun.com/document_detail/28951.html) operation.
         self.volume_encryption_key = volume_encryption_key
         # > This parameter is not available for use.
         self.vpc_id = vpc_id
@@ -524,11 +523,11 @@ class CreateDesktopsRequestUserCommands(DaraModel):
         content_encoding: str = None,
         content_type: str = None,
     ):
-        # The content of the command.
+        # The command content.
         self.content = content
-        # The encoding method of the command content. Valid values:
+        # The encoding method of the command content.
         self.content_encoding = content_encoding
-        # The language type of the command. Valid values:
+        # The language type of the command.
         self.content_type = content_type
 
     def validate(self):
@@ -608,9 +607,9 @@ class CreateDesktopsRequestPurchaseOptions(DaraModel):
         credit_package_period_unit: str = None,
         monthly_credits: int = None,
     ):
-        # The quota of the Wuying credit package.
+        # The quota of the WUYING Workspace credit package.
         self.credit_package_amount_spec = credit_package_amount_spec
-        # The duration of the Wuying credit package.
+        # The duration of the WUYING Workspace credit package.
         self.credit_package_period = credit_package_period
         # The unit of the credit package duration.
         self.credit_package_period_unit = credit_package_period_unit
@@ -666,7 +665,7 @@ class CreateDesktopsRequestMonthDesktopSetting(DaraModel):
         self.buyer_id = buyer_id
         # > This field is currently not available for public use.
         self.desktop_id = desktop_id
-        # The plan selected when purchasing a monthly hourly package. Valid values: 120, 250, and 360.
+        # The package option selected when purchasing the monthly package. Valid values: 120, 250, and 360.
         self.use_duration = use_duration
 
     def validate(self):
@@ -714,9 +713,8 @@ class CreateDesktopsRequestDesktopTimers(DaraModel):
     ):
         # Specifies whether to allow end users to configure scheduled tasks.
         self.allow_client_setting = allow_client_setting
-        # The cron expression of the scheduled task.
-        # 
-        # >Notice: You must specify the time in UTC. For example, to specify 00:00:00 every day in UTC+8 (Beijing time), pass 0 0 16 ? * 1,2,3,4,5,6,7.</notice>
+        # The cron expression of the scheduled node.
+        # >Notice: You must specify the time in UTC. For example, to schedule a node at 00:00:00 UTC+8 every day, specify 0 0 16 ? * 1,2,3,4,5,6,7.</notice>
         self.cron_expression = cron_expression
         # Specifies whether to forcibly execute the task.
         self.enforce = enforce
@@ -790,7 +788,7 @@ class CreateDesktopsRequestDesktopNameModel(DaraModel):
         self,
         desktop_name_is_suffix: bool = None,
     ):
-        # Specifies whether to automatically add a suffix to the cloud desktop name when you create multiple cloud desktops in a batch. Default value: true.
+        # Specifies whether to automatically add a suffix to the cloud desktop name when you create multiple cloud desktops. Default value: true.
         self.desktop_name_is_suffix = desktop_name_is_suffix
 
     def validate(self):
@@ -826,35 +824,35 @@ class CreateDesktopsRequestDesktopAttachment(DaraModel):
         system_disk_per_level: str = None,
         system_disk_size: int = None,
     ):
-        # The category of the data cloud disk. The system cloud disk and the data cloud disk must be of the same category. Valid values:
-        # - cloud_auto: standard SSD
-        # - cloud_essd: ESSD cloud disk
+        # The category of the data cloud disk. The system cloud disk and data cloud disk must be of the same category. Valid values:
+        # - cloud_auto: standard SSD.
+        # - cloud_essd: ESSD cloud disk.
         self.data_disk_category = data_disk_category
-        # The performance level of the ESSD. This parameter is required if you select an ESSD. Valid values:
+        # The performance level of the ESSD cloud disk. This parameter is required if the disk category is ESSD. Valid values:
         # - PL0
         # - PL1
         self.data_disk_per_level = data_disk_per_level
-        # The capacity of the user disk. Unit: GiB. Valid values: 40 to 2040, in increments of 10.
+        # The size of the user disk. Valid values: 40 to 2040, in increments of 10 GiB.
         self.data_disk_size = data_disk_size
-        # The language. Valid values:
+        # The default language. Valid values:
         # - zh-CN
         # - zh-HK
         # - en-US
         # - ja-JP
         self.default_language = default_language
-        # The specifications of the cloud desktop. You can call the [DescribeDesktopTypes](https://help.aliyun.com/document_detail/188882.html) operation to query the IDs of supported cloud desktop specifications.
+        # The specifications of the cloud desktop. You can call the [DescribeDesktopTypes](https://help.aliyun.com/document_detail/188882.html) operation to query the supported specification IDs.
         self.desktop_type = desktop_type
-        # The image ID.
+        # The ID of the image.
         self.image_id = image_id
-        # The category of the system cloud disk. The system cloud disk and the data cloud disk must be of the same category. Valid values:
-        # - cloud_auto: standard SSD
-        # - cloud_essd: ESSD cloud disk
+        # The category of the system cloud disk. The system cloud disk and data cloud disk must be of the same category. Valid values:
+        # - cloud_auto: standard SSD.
+        # - cloud_essd: ESSD cloud disk.
         self.system_disk_category = system_disk_category
-        # The performance level of the ESSD. This parameter is required if you select an ESSD. Valid values:
+        # The performance level of the ESSD cloud disk. This parameter is required if the disk category is ESSD. Valid values:
         # - PL0
         # - PL1
         self.system_disk_per_level = system_disk_per_level
-        # The capacity of the system cloud disk. Unit: GiB. Valid values: 40 to 2040, in increments of 10.
+        # The size of the system cloud disk. Valid values: 40 to 2040, in increments of 10 GiB.
         self.system_disk_size = system_disk_size
 
     def validate(self):
@@ -940,30 +938,30 @@ class CreateDesktopsRequestBundleModels(DaraModel):
         self.amount = amount
         # The ID of the cloud desktop template.
         self.bundle_id = bundle_id
-        # The name of the cloud desktop. The name must meet the following rules:
+        # The name of the cloud desktop. The name must meet the following requirements:
         # 
-        # - The name can be up to 64 characters in length.
-        # - The name must start with a letter or a Chinese character, and cannot start with http:// or https://.
+        # - The name cannot exceed 64 characters in length.
+        # - The name must start with a letter or a Chinese character, and cannot start with `http://` or `https://`.
         # - The name can contain Chinese characters, letters, digits, colons (:), underscores (_), periods (.), and hyphens (-).
         self.desktop_name = desktop_name
         # The list of users to whom the cloud desktop is assigned.
         self.end_user_ids = end_user_ids
-        # The custom settings for the hostname of the cloud desktop. This parameter is supported only for cloud desktops whose operating system is Windows in an AD office network.
+        # Custom Settings for the cloud desktop hostname. This parameter is supported only for cloud desktops that are connected to an AD office network and run the Windows operating system.
         # 
-        # The hostname must meet the following rules:
+        # The hostname must meet the following requirements:
         # 
         # - The hostname must be 2 to 15 characters in length.
         # - The hostname can contain letters, digits, and hyphens (-). It cannot start or end with a hyphen, contain consecutive hyphens, or contain only digits.
         # 
-        # When you create multiple cloud desktops, you can use the name_prefix[begin_number,bits]name_suffix format to name them in a unified manner. For example, if you set Hostname to ecd-[1,4]-test, the hostname of the first cloud desktop is ecd-0001-test, the hostname of the second cloud desktop is ecd-0002-test, and so on.
+        # When you create multiple cloud desktops, you can use the `name_prefix[begin_number,bits]name_suffix` format to name the cloud desktops in a unified manner. For example, if you set Hostname to ecd-[1,4]-test, the hostname of the first cloud desktop is ecd-0001-test, the hostname of the second cloud desktop is ecd-0002-test, and so on.
         # 
-        # - name_prefix: the prefix of the hostname.
-        # - [begin_number,bits]: the sequential number in the hostname. begin_number is the starting number. Valid values: 0 to 999999. Default value: 0. bits is the number of digits. Valid values: 1 to 6. Default value: 6.
-        # - name_suffix: the suffix of the hostname.
+        # - ` name_prefix`: the prefix of the hostname.
+        # - ` [begin_number,bits]`: the sequential number in the hostname. `begin_number` is the starting number. Valid values: 0 to 999999. Default value: 0. `bits` is the number of digits. Valid values: 1 to 6. Default value: 6.
+        # -  `name_suffix`: the suffix of the hostname.
         self.hostname = hostname
-        # Specifies whether to enable cloud disk encryption. Valid values:
+        # Specifies whether to enable cloud disk encryption.
         self.volume_encryption_enabled = volume_encryption_enabled
-        # The ID of the Key Management Service (KMS) key used when cloud disk encryption is enabled. You can call the [ListKeys](https://help.aliyun.com/document_detail/28951.html) operation to obtain the key ID.
+        # The ID of the Key Management Service (KMS) key used when cloud disk encryption is enabled. You can obtain the key ID by calling the [ListKeys](https://help.aliyun.com/document_detail/28951.html) operation.
         self.volume_encryption_key = volume_encryption_key
 
     def validate(self):

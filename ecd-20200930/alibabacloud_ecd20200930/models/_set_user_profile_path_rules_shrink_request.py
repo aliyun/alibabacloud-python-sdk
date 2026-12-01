@@ -12,10 +12,15 @@ class SetUserProfilePathRulesShrinkRequest(DaraModel):
         user_profile_path_rule_shrink: str = None,
         user_profile_rule_type: str = None,
     ):
+        # The desktop group ID.
         self.desktop_group_id = desktop_group_id
+        # The region ID.
+        # 
         # This parameter is required.
         self.region_id = region_id
+        # The list of folder blacklists and whitelists configurations.
         self.user_profile_path_rule_shrink = user_profile_path_rule_shrink
+        # The directory type to be configured.
         self.user_profile_rule_type = user_profile_rule_type
 
     def validate(self):

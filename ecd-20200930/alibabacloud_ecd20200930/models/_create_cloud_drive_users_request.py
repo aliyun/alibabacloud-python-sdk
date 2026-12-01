@@ -26,7 +26,7 @@ class CreateCloudDriveUsersRequest(DaraModel):
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The maximum storage capacity of the user\\"s personal drive. This value cannot exceed the remaining allocatable capacity of the enterprise network drive. Unit: bytes.
+        # The maximum storage capacity of the user\"s personal drive. This value cannot exceed the remaining allocatable capacity of the enterprise network drive. Unit: bytes.
         # 
         # This parameter is required.
         self.user_max_size = user_max_size

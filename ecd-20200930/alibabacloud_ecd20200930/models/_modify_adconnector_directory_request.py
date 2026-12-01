@@ -66,7 +66,7 @@ class ModifyADConnectorDirectoryRequest(DaraModel):
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The DNS address of the existing AD subdomain.\\
+        # The DNS address of the existing AD subdomain.\
         # If you specify the `SubDomainName` parameter but you do not specify this parameter, the DNS address of the subdomain is the same as the DNS address of the parent domain.
         self.sub_domain_dns_address = sub_domain_dns_address
         # The domain name of the existing AD subdomain.

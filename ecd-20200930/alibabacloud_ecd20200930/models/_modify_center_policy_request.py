@@ -2262,7 +2262,7 @@ class ModifyCenterPolicyRequestAppScreenshotBuckets(DaraModel):
     ):
         # The name of the bucket.
         self.bucket_name = bucket_name
-        # The region where the user\\"s OSS bucket is located. The value must match the actual region of the bucket.
+        # The region where the user\"s OSS bucket is located. The value must match the actual region of the bucket.
         self.bucket_region_id = bucket_region_id
 
     def validate(self):

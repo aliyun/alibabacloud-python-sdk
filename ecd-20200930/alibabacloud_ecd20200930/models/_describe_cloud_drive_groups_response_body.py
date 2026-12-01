@@ -20,9 +20,9 @@ class DescribeCloudDriveGroupsResponseBody(DaraModel):
         self.cloud_drive_groups = cloud_drive_groups
         # The total number of entries.
         self.count = count
-        # The token for the next query. If `NextToken` is empty, no more results are available.
+        # The pagination token for the next query. If `NextToken` is empty, no more results are available.
         self.next_token = next_token
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
         # Indicates whether the operation is successful.
         self.success = success
@@ -97,7 +97,7 @@ class DescribeCloudDriveGroupsResponseBodyCloudDriveGroups(DaraModel):
     ):
         # The list of team administrators.
         self.admin_user_ids = admin_user_ids
-        # The information about the administrators of the team storage management.
+        # The information about the administrators of the team workspace storage management.
         self.admin_user_infos = admin_user_infos
         # The creation time. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         self.create_time = create_time

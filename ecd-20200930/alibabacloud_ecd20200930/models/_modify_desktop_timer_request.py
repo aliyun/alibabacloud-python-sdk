@@ -25,7 +25,7 @@ class ModifyDesktopTimerRequest(DaraModel):
         # 
         # This parameter is required.
         self.region_id = region_id
-        # Specifies whether to use the `DesktopTimers`\\*\\* parameter. Set the value to `true`\\*\\*.
+        # Specifies whether to use the `DesktopTimers`\*\* parameter. Set the value to `true`\*\*.
         self.use_desktop_timers = use_desktop_timers
 
     def validate(self):
@@ -89,7 +89,7 @@ class ModifyDesktopTimerRequestDesktopTimers(DaraModel):
         self.allow_client_setting = allow_client_setting
         # The cron expression of the schedule.
         # 
-        # > The time must be in UTC. For example, for 24:00 (UTC+8), you must set the value to 0 0 16 ? \\* 1,2,3,4,5,6,7
+        # > The time must be in UTC. For example, for 24:00 (UTC+8), you must set the value to 0 0 16 ? \* 1,2,3,4,5,6,7
         self.cron_expression = cron_expression
         # Specifies whether to forcibly execute the scheduled task.
         # 

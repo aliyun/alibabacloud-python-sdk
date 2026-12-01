@@ -53,64 +53,63 @@ class DescribeDesktopsRequest(DaraModel):
         user_name: str = None,
     ):
         # The business channel. Valid values:
-        # Enterprise: Enterprise Edition
-        # Business: Business Edition
+        # Enterprise: Enterprise Edition.
+        # Business: Business Edition.
         self.business_channel = business_channel
         # The billing method of the cloud desktop.
         self.charge_type = charge_type
-        # The desktop group ID. If you specify `DesktopId`, the `DesktopGroupId` parameter is ignored. If `DesktopId` is empty, the system queries the `DesktopId` of all cloud desktops in the desktop group based on `DesktopGroupId`.
+        # The ID of the cloud desktop pool. If `DesktopId` is specified, `DesktopGroupId` is ignored. If `DesktopId` is empty, the `DesktopId` of all cloud desktops in the cloud desktop pool is obtained based on `DesktopGroupId`.
         self.desktop_group_id = desktop_group_id
-        # The cloud desktop IDs. You can specify 1 to 100 IDs.
+        # The IDs of the cloud desktops. You can specify 1 to 100 IDs.
         self.desktop_id = desktop_id
-        # The cloud desktop name.
+        # The name of the cloud desktop.
         self.desktop_name = desktop_name
-        # The cloud desktop status.
+        # The status of the cloud desktop.
         self.desktop_status = desktop_status
         # The list of cloud desktop statuses.
         self.desktop_status_list = desktop_status_list
-        # The cloud desktop type. You can call the [DescribeDesktopTypes](https://help.aliyun.com/document_detail/188882.html) operation to query the supported cloud desktop types.
+        # The specifications of the cloud desktop. You can call the [DescribeDesktopTypes](https://help.aliyun.com/document_detail/188882.html) operation to query the IDs of the specifications supported by the cloud desktop.
         self.desktop_type = desktop_type
-        # The directory ID. This parameter is equivalent to the office network ID.
+        # The directory ID. The value is the same as the office network ID.
         self.directory_id = directory_id
-        # The authorized users of the cloud desktop. You can specify 1 to 100 users.
+        # The list of authorized users of the cloud desktop. You can specify 1 to 100 users.
         # 
         # > Only one user can connect to and use the cloud desktop at a time.
         self.end_user_id = end_user_id
-        # The authorized users of the cloud desktop to exclude. You can specify 1 to 100 users.
+        # The list of authorized users to exclude from the cloud desktop. You can specify 1 to 100 users.
         self.excluded_end_user_id = excluded_end_user_id
-        # The expiration time of the subscription cloud desktop.
-        # The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        # The expiration time of the subscription cloud desktop. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         self.expired_time = expired_time
         # Specifies whether to query the enterprise resource group information.
         self.fill_resource_group = fill_resource_group
-        # Specifies whether to exclude pooled cloud desktops (cloud desktops in a desktop group).
+        # Specifies whether to exclude pooled cloud desktops (cloud desktops in a cloud desktop pool).
         self.filter_desktop_group = filter_desktop_group
-        # The elastic GPU pool ID.
+        # The ID of the elastic GPU pool.
         self.gpu_instance_group_id = gpu_instance_group_id
-        # The desktop group ID.
+        # The ID of the cloud desktop pool.
         self.group_id = group_id
         # The list of image IDs.
         self.image_id = image_id
-        # Specifies whether to include the automatic snapshot policy information in the response.
+        # Specifies whether to include automatic snapshot policy information in the response.
         self.include_auto_snapshot_policy = include_auto_snapshot_policy
         # The management flag.
         self.management_flag = management_flag
-        # The number of entries to return per page in a paging query.
+        # The number of entries to return on each page in a paging query.
         # 
-        # - Maximum value: 100.
-        # - Default value: 10.
+        # - Maximum value: 100
+        # - Default value: 10
         self.max_results = max_results
-        # Specifies whether there are multiple resources.
+        # Specifies whether multiple resources exist.
         self.multi_resource = multi_resource
         # The private IP address.
         self.network_interface_ip = network_interface_ip
-        # The token that is used to start the next query. If NextToken is empty, no more results exist.
+        # The token used to start the next query. An empty value indicates that no next token is available.
         self.next_token = next_token
-        # The office network ID.
+        # The ID of the office network.
         self.office_site_id = office_site_id
-        # The office network name.
+        # The name of the office network.
         self.office_site_name = office_site_name
-        # Specifies whether to query only pooled cloud desktops (cloud desktops in a desktop group).
+        # Specifies whether to query only pooled cloud desktops (cloud desktops in a cloud desktop pool).
         self.only_desktop_group = only_desktop_group
         # The operating system type.
         self.os_types = os_types
@@ -118,29 +117,29 @@ class DescribeDesktopsRequest(DaraModel):
         self.page_number = page_number
         # The maximum number of entries per page in a paging query.
         self.page_size = page_size
-        # The cloud desktop policy ID.
+        # The ID of the cloud desktop policy.
         self.policy_group_id = policy_group_id
         # The protocol type.
         self.protocol_type = protocol_type
         # The public IP address of the instance.
         self.public_ip = public_ip
-        # The public network bandwidth throttling rule ID.
+        # The ID of the Internet bandwidth throttling rule.
         self.qos_rule_id = qos_rule_id
         # Specifies whether to query the image version information of the cloud desktop.
         self.query_fota_update = query_fota_update
-        # The region ID. You can call the [DescribeRegions](~~DescribeRegions~~) operation to query the regions supported by WUYING Workspace.
+        # The region ID. You can call the [DescribeRegions](~~DescribeRegions~~) operation to query the list of regions supported by WUYING Workspace.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The resource reservation pool ID (rp-xxx). This parameter is used to filter cloud desktops precisely by reservation pool. If this parameter is not specified or is empty, cloud desktops are not filtered by reservation pool.
+        # The ID of the resource reservation pool (rp-xxx). Cloud desktops are filtered by the specified reservation pool. If this parameter is not specified or is empty, cloud desktops are not filtered by reservation pool.
         self.reserve_pool_id = reserve_pool_id
         # The ID of the enterprise resource group.
         self.resource_group_id = resource_group_id
-        # The snapshot policy ID.
+        # The ID of the snapshot policy.
         self.snapshot_policy_id = snapshot_policy_id
-        # The billing method for the cloud desktop.
+        # The purchase method for the cloud desktop.
         self.sub_pay_type = sub_pay_type
-        # The list of tags. A tag consists of a key-value pair and is used to identify a resource. You can use tags to manage cloud desktops in groups for easy search and batch operations. For more information, see [Use tags to manage cloud desktops](https://help.aliyun.com/document_detail/203781.html).
+        # The list of tags. A tag consists of a key-value pair and is used to identify a resource. You can use tags to group and manage cloud desktops for easy search and batch operations. For more information, see [Use tags to manage cloud desktops](https://help.aliyun.com/document_detail/203781.html).
         self.tag = tag
         # The username.
         self.user_name = user_name
@@ -419,9 +418,9 @@ class DescribeDesktopsRequestTag(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The tag key. If you specify `Tag`, `Key` is required. The tag key can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`, and cannot contain only spaces.
+        # The tag key. If you specify `Tag`, `Key` is required. The tag key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, contain `http://` or `https://`, or contain only spaces.
         self.key = key
-        # The tag value. The tag value can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
+        # The tag value. The tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, or contain `http://` or `https://`.
         self.value = value
 
     def validate(self):

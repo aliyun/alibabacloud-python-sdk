@@ -345,7 +345,7 @@ class DescribePolicyGroupsResponseBodyDescribePolicyGroups(DaraModel):
         self.disk_overload = disk_overload
         # The display mode.
         self.display_mode = display_mode
-        # The access control for domain names. Domain names support wildcards (\\*). Separate multiple domain names with commas (,).
+        # The access control for domain names. Domain names support wildcards (\*). Separate multiple domain names with commas (,).
         self.domain_list = domain_list
         # The list of domain name resolution policies.
         self.domain_resolve_rule = domain_resolve_rule
@@ -2180,7 +2180,7 @@ class DescribePolicyGroupsResponseBodyDescribePolicyGroupsAppScreenshotBuckets(D
     ):
         # The bucket name.
         self.bucket_name = bucket_name
-        # The region where the user\\"s OSS bucket is located. It must match the actual region of the bucket.
+        # The region where the user\"s OSS bucket is located. It must match the actual region of the bucket.
         self.bucket_region_id = bucket_region_id
 
     def validate(self):

@@ -17959,6 +17959,92 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.describe_vul_desktops_with_options_async(request, runtime)
 
+    def describe_vul_details_with_options(
+        self,
+        request: main_models.DescribeVulDetailsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeVulDetailsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.alias_name):
+            query['AliasName'] = request.alias_name
+        if not DaraCore.is_null(request.lang):
+            query['Lang'] = request.lang
+        if not DaraCore.is_null(request.name):
+            query['Name'] = request.name
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.type):
+            query['Type'] = request.type
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeVulDetails',
+            version = '2020-09-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeVulDetailsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def describe_vul_details_with_options_async(
+        self,
+        request: main_models.DescribeVulDetailsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeVulDetailsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.alias_name):
+            query['AliasName'] = request.alias_name
+        if not DaraCore.is_null(request.lang):
+            query['Lang'] = request.lang
+        if not DaraCore.is_null(request.name):
+            query['Name'] = request.name
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.type):
+            query['Type'] = request.type
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeVulDetails',
+            version = '2020-09-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeVulDetailsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def describe_vul_details(
+        self,
+        request: main_models.DescribeVulDetailsRequest,
+    ) -> main_models.DescribeVulDetailsResponse:
+        runtime = RuntimeOptions()
+        return self.describe_vul_details_with_options(request, runtime)
+
+    async def describe_vul_details_async(
+        self,
+        request: main_models.DescribeVulDetailsRequest,
+    ) -> main_models.DescribeVulDetailsResponse:
+        runtime = RuntimeOptions()
+        return await self.describe_vul_details_with_options_async(request, runtime)
+
     def describe_vulnerability_with_options(
         self,
         request: main_models.DescribeVulnerabilityRequest,
@@ -22647,6 +22733,100 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.modify_cloud_drive_permission_with_options_async(request, runtime)
 
+    def modify_cloud_drive_service_with_options(
+        self,
+        request: main_models.ModifyCloudDriveServiceRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ModifyCloudDriveServiceResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.allow_client_display):
+            query['AllowClientDisplay'] = request.allow_client_display
+        if not DaraCore.is_null(request.auto_create_user_enable):
+            query['AutoCreateUserEnable'] = request.auto_create_user_enable
+        if not DaraCore.is_null(request.auto_create_user_max_size):
+            query['AutoCreateUserMaxSize'] = request.auto_create_user_max_size
+        if not DaraCore.is_null(request.cds_id):
+            query['CdsId'] = request.cds_id
+        if not DaraCore.is_null(request.cds_name):
+            query['CdsName'] = request.cds_name
+        if not DaraCore.is_null(request.max_size):
+            query['MaxSize'] = request.max_size
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ModifyCloudDriveService',
+            version = '2020-09-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ModifyCloudDriveServiceResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def modify_cloud_drive_service_with_options_async(
+        self,
+        request: main_models.ModifyCloudDriveServiceRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ModifyCloudDriveServiceResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.allow_client_display):
+            query['AllowClientDisplay'] = request.allow_client_display
+        if not DaraCore.is_null(request.auto_create_user_enable):
+            query['AutoCreateUserEnable'] = request.auto_create_user_enable
+        if not DaraCore.is_null(request.auto_create_user_max_size):
+            query['AutoCreateUserMaxSize'] = request.auto_create_user_max_size
+        if not DaraCore.is_null(request.cds_id):
+            query['CdsId'] = request.cds_id
+        if not DaraCore.is_null(request.cds_name):
+            query['CdsName'] = request.cds_name
+        if not DaraCore.is_null(request.max_size):
+            query['MaxSize'] = request.max_size
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ModifyCloudDriveService',
+            version = '2020-09-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ModifyCloudDriveServiceResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def modify_cloud_drive_service(
+        self,
+        request: main_models.ModifyCloudDriveServiceRequest,
+    ) -> main_models.ModifyCloudDriveServiceResponse:
+        runtime = RuntimeOptions()
+        return self.modify_cloud_drive_service_with_options(request, runtime)
+
+    async def modify_cloud_drive_service_async(
+        self,
+        request: main_models.ModifyCloudDriveServiceRequest,
+    ) -> main_models.ModifyCloudDriveServiceResponse:
+        runtime = RuntimeOptions()
+        return await self.modify_cloud_drive_service_with_options_async(request, runtime)
+
     def modify_cloud_drive_users_with_options(
         self,
         request: main_models.ModifyCloudDriveUsersRequest,
@@ -24299,6 +24479,84 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.modify_nasdefault_mount_target_with_options_async(request, runtime)
 
+    def modify_network_package_with_options(
+        self,
+        request: main_models.ModifyNetworkPackageRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ModifyNetworkPackageResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.bandwidth):
+            query['Bandwidth'] = request.bandwidth
+        if not DaraCore.is_null(request.network_package_id):
+            query['NetworkPackageId'] = request.network_package_id
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ModifyNetworkPackage',
+            version = '2020-09-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ModifyNetworkPackageResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def modify_network_package_with_options_async(
+        self,
+        request: main_models.ModifyNetworkPackageRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ModifyNetworkPackageResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.bandwidth):
+            query['Bandwidth'] = request.bandwidth
+        if not DaraCore.is_null(request.network_package_id):
+            query['NetworkPackageId'] = request.network_package_id
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ModifyNetworkPackage',
+            version = '2020-09-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ModifyNetworkPackageResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def modify_network_package(
+        self,
+        request: main_models.ModifyNetworkPackageRequest,
+    ) -> main_models.ModifyNetworkPackageResponse:
+        runtime = RuntimeOptions()
+        return self.modify_network_package_with_options(request, runtime)
+
+    async def modify_network_package_async(
+        self,
+        request: main_models.ModifyNetworkPackageRequest,
+    ) -> main_models.ModifyNetworkPackageResponse:
+        runtime = RuntimeOptions()
+        return await self.modify_network_package_with_options_async(request, runtime)
+
     def modify_network_package_bandwidth_with_options(
         self,
         request: main_models.ModifyNetworkPackageBandwidthRequest,
@@ -24994,6 +25252,80 @@ class Client(OpenApiClient):
     ) -> main_models.ModifyOfficeSiteMfaEnabledResponse:
         runtime = RuntimeOptions()
         return await self.modify_office_site_mfa_enabled_with_options_async(request, runtime)
+
+    def modify_office_site_security_protection_with_options(
+        self,
+        request: main_models.ModifyOfficeSiteSecurityProtectionRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ModifyOfficeSiteSecurityProtectionResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.office_site_ids):
+            query['OfficeSiteIds'] = request.office_site_ids
+        if not DaraCore.is_null(request.security_protection):
+            query['SecurityProtection'] = request.security_protection
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ModifyOfficeSiteSecurityProtection',
+            version = '2020-09-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ModifyOfficeSiteSecurityProtectionResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def modify_office_site_security_protection_with_options_async(
+        self,
+        request: main_models.ModifyOfficeSiteSecurityProtectionRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ModifyOfficeSiteSecurityProtectionResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.office_site_ids):
+            query['OfficeSiteIds'] = request.office_site_ids
+        if not DaraCore.is_null(request.security_protection):
+            query['SecurityProtection'] = request.security_protection
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ModifyOfficeSiteSecurityProtection',
+            version = '2020-09-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ModifyOfficeSiteSecurityProtectionResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def modify_office_site_security_protection(
+        self,
+        request: main_models.ModifyOfficeSiteSecurityProtectionRequest,
+    ) -> main_models.ModifyOfficeSiteSecurityProtectionResponse:
+        runtime = RuntimeOptions()
+        return self.modify_office_site_security_protection_with_options(request, runtime)
+
+    async def modify_office_site_security_protection_async(
+        self,
+        request: main_models.ModifyOfficeSiteSecurityProtectionRequest,
+    ) -> main_models.ModifyOfficeSiteSecurityProtectionResponse:
+        runtime = RuntimeOptions()
+        return await self.modify_office_site_security_protection_with_options_async(request, runtime)
 
     def modify_policy_group_with_options(
         self,

@@ -11,11 +11,11 @@ class DescribeResourceStatisticByRegionRequest(DaraModel):
         region_id: str = None,
         search_region_id: str = None,
     ):
-        # Specifies whether the statistics include the number of shared cloud desktops.
+        # Specifies whether the statistical results include the number of shared desktops.
         self.include_group_desktops = include_group_desktops
-        # The ID of the service region. Valid values: China (Shanghai) and Singapore.
+        # The region ID of the service. Valid values: Shanghai and Singapore.
         self.region_id = region_id
-        # The ID of the region to search. This parameter is used to filter cloud desktops in the specified region.
+        # The search region ID. This parameter is used to filter desktop information in the specified region.
         self.search_region_id = search_region_id
 
     def validate(self):

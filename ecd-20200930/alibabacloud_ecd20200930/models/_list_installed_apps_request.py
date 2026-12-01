@@ -15,10 +15,10 @@ class ListInstalledAppsRequest(DaraModel):
         # 
         # This parameter is required.
         self.desktop_id = desktop_id
-        # The page number.\\
+        # The page number.\
         # Default value: 1.
         self.page_number = page_number
-        # The number of entries per page.\\
+        # The number of entries per page.\
         # Default value: 20.
         self.page_size = page_size
 

@@ -13,9 +13,9 @@ class ImportDriveResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The modification result. A value of `success` indicates success. Otherwise, an error message is returned.
+        # The result code. A value of `success` indicates that the operation is successful. Otherwise, an error message is returned.
         self.code = code
-        # The newly created or reused target drive ID. A success response only indicates that the import task has been accepted.
+        # The newly created or reused target drive ID. A success response only indicates that the import task is accepted.
         self.drive_id = drive_id
         # The response message.
         self.message = message
