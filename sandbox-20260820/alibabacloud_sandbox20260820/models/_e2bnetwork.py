@@ -2,7 +2,7 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
-from typing import List
+from typing import List, Dict, Any
 
 from darabonba.model import DaraModel
 
@@ -13,15 +13,18 @@ class E2BNetwork(DaraModel):
         allow_public_traffic: bool = None,
         deny_out: List[str] = None,
         mask_request_host: str = None,
+        rules: Dict[str, List[Dict[str, Any]]] = None,
     ):
-        # The allowlist for outbound access from the sandbox. After configuration, the sandbox can access only the destinations in the list.
+        # The allowlist for outbound access from the sandbox. After configuration, the sandbox can only access the destinations in the list.
         self.allow_out = allow_out
-        # Specifies whether to allow Direct Internet Access to the sandbox.
+        # Specifies whether Direct Internet Access to the sandbox is allowed.
         self.allow_public_traffic = allow_public_traffic
         # The denylist for outbound access from the sandbox. After configuration, the sandbox cannot access the destinations in the list.
         self.deny_out = deny_out
-        # The domain name used to rewrite the request Host header when accessing the sandbox. If this parameter is not specified, the original Host is retained.
+        # The domain name used to rewrite the request Host header when accessing the sandbox. If not configured, the original Host header remains unchanged.
         self.mask_request_host = mask_request_host
+        # The key is the exact destination hostname or the E2B reserved key @fc.sandbox.identity, and the value is a list of rule objects. The number of hostnames and replacement entries is subject to account quota limits. GetSandboxInner echoes the current hostname rules and configured OAuth options in the same format. User tokens are only used during writes.
+        self.rules = rules
 
     def validate(self):
         pass
@@ -43,6 +46,9 @@ class E2BNetwork(DaraModel):
         if self.mask_request_host is not None:
             result['maskRequestHost'] = self.mask_request_host
 
+        if self.rules is not None:
+            result['rules'] = self.rules
+
         return result
 
     def from_map(self, m: dict = None):
@@ -58,6 +64,9 @@ class E2BNetwork(DaraModel):
 
         if m.get('maskRequestHost') is not None:
             self.mask_request_host = m.get('maskRequestHost')
+
+        if m.get('rules') is not None:
+            self.rules = m.get('rules')
 
         return self
 

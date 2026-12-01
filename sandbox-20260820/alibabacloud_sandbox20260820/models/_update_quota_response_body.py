@@ -13,9 +13,9 @@ class UpdateQuotaResponseBody(DaraModel):
         quota: main_models.Quota = None,
         request_id: str = None,
     ):
-        # The response code. The value is 200 if the request is successful.
+        # The response code. 200 indicates success.
         self.code = code
-        # The response message. The value is success if the request is successful.
+        # The response message. success indicates a successful request.
         self.message = message
         # The quota configuration information.
         self.quota = quota

@@ -17,13 +17,13 @@ class ListQuotaResponseBody(DaraModel):
         quotas: List[main_models.Quota] = None,
         request_id: str = None,
     ):
-        # The response code. A value of 200 indicates success.
+        # The response code. The value is 200 if the request is successful.
         self.code = code
-        # The maximum number of entries to return per page. This field is returned only if a positive integer is specified for maxResults in the request.
+        # The value of the maxResults parameter specified in the request if a positive integer is specified. Otherwise, this field is not returned.
         self.max_results = max_results
-        # The response message. A value of success indicates success.
+        # The response message. The value is success if the request is successful.
         self.message = message
-        # The pagination token for the next page.
+        # The pagination token for the next page, which is used for subsequent queries.
         self.next_token = next_token
         # The list of quota configurations.
         self.quotas = quotas

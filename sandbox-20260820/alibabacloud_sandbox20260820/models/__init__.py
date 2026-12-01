@@ -46,6 +46,7 @@ from ._inner_create_sandbox_input import InnerCreateSandboxInput
 from ._inner_create_sandbox_volume_mounts import InnerCreateSandboxVolumeMounts
 from ._inner_sandbox_runtime_config import InnerSandboxRuntimeConfig
 from ._inner_sandbox_volume_mount import InnerSandboxVolumeMount
+from ._inner_update_sandbox_network_input import InnerUpdateSandboxNetworkInput
 from ._juice_fsvolume_config import JuiceFSVolumeConfig
 from ._log_configuration import LogConfiguration
 from ._metric_data import MetricData
@@ -100,6 +101,9 @@ from ._create_api_key_response_body import CreateApiKeyResponseBody
 from ._create_api_key_response import CreateApiKeyResponse
 from ._create_custom_domain_request import CreateCustomDomainRequest
 from ._create_custom_domain_response import CreateCustomDomainResponse
+from ._create_snapshot_request import CreateSnapshotRequest
+from ._create_snapshot_response_body import CreateSnapshotResponseBody
+from ._create_snapshot_response import CreateSnapshotResponse
 from ._create_team_request import CreateTeamRequest
 from ._create_team_response_body import CreateTeamResponseBody
 from ._create_team_response import CreateTeamResponse
@@ -124,6 +128,9 @@ from ._delete_custom_domain_response import DeleteCustomDomainResponse
 from ._delete_quota_request import DeleteQuotaRequest
 from ._delete_quota_response_body import DeleteQuotaResponseBody
 from ._delete_quota_response import DeleteQuotaResponse
+from ._delete_snapshot_request import DeleteSnapshotRequest
+from ._delete_snapshot_response_body import DeleteSnapshotResponseBody
+from ._delete_snapshot_response import DeleteSnapshotResponse
 from ._delete_team_request import DeleteTeamRequest
 from ._delete_team_response_body import DeleteTeamResponseBody
 from ._delete_team_response import DeleteTeamResponse
@@ -160,6 +167,9 @@ from ._get_resource_usage_request import GetResourceUsageRequest
 from ._get_resource_usage_shrink_request import GetResourceUsageShrinkRequest
 from ._get_resource_usage_response_body import GetResourceUsageResponseBody
 from ._get_resource_usage_response import GetResourceUsageResponse
+from ._get_snapshot_request import GetSnapshotRequest
+from ._get_snapshot_response_body import GetSnapshotResponseBody
+from ._get_snapshot_response import GetSnapshotResponse
 from ._get_team_request import GetTeamRequest
 from ._get_team_response_body import GetTeamResponseBody
 from ._get_team_response import GetTeamResponse
@@ -178,6 +188,10 @@ from ._list_custom_domains_response import ListCustomDomainsResponse
 from ._list_quota_request import ListQuotaRequest
 from ._list_quota_response_body import ListQuotaResponseBody
 from ._list_quota_response import ListQuotaResponse
+from ._list_snapshots_request import ListSnapshotsRequest
+from ._list_snapshots_shrink_request import ListSnapshotsShrinkRequest
+from ._list_snapshots_response_body import ListSnapshotsResponseBody
+from ._list_snapshots_response import ListSnapshotsResponse
 from ._list_teams_request import ListTeamsRequest
 from ._list_teams_response_body import ListTeamsResponseBody
 from ._list_teams_response import ListTeamsResponse
@@ -253,6 +267,7 @@ from ._update_volume_input import UpdateVolumeInputMountConfigVpcConfig
 from ._update_volume_input import UpdateVolumeInputMountConfig
 from ._volume_mount_config import VolumeMountConfigVpcConfig
 from ._get_template_response_body import GetTemplateResponseBodyResourceTags
+from ._list_snapshots_request import ListSnapshotsRequestResourceTags
 from ._list_templates_request import ListTemplatesRequestResourceTags
 
 __all__ = [
@@ -300,6 +315,7 @@ __all__ = [
     InnerCreateSandboxVolumeMounts,
     InnerSandboxRuntimeConfig,
     InnerSandboxVolumeMount,
+    InnerUpdateSandboxNetworkInput,
     JuiceFSVolumeConfig,
     LogConfiguration,
     MetricData,
@@ -354,6 +370,9 @@ __all__ = [
     CreateApiKeyResponse,
     CreateCustomDomainRequest,
     CreateCustomDomainResponse,
+    CreateSnapshotRequest,
+    CreateSnapshotResponseBody,
+    CreateSnapshotResponse,
     CreateTeamRequest,
     CreateTeamResponseBody,
     CreateTeamResponse,
@@ -378,6 +397,9 @@ __all__ = [
     DeleteQuotaRequest,
     DeleteQuotaResponseBody,
     DeleteQuotaResponse,
+    DeleteSnapshotRequest,
+    DeleteSnapshotResponseBody,
+    DeleteSnapshotResponse,
     DeleteTeamRequest,
     DeleteTeamResponseBody,
     DeleteTeamResponse,
@@ -414,6 +436,9 @@ __all__ = [
     GetResourceUsageShrinkRequest,
     GetResourceUsageResponseBody,
     GetResourceUsageResponse,
+    GetSnapshotRequest,
+    GetSnapshotResponseBody,
+    GetSnapshotResponse,
     GetTeamRequest,
     GetTeamResponseBody,
     GetTeamResponse,
@@ -432,6 +457,10 @@ __all__ = [
     ListQuotaRequest,
     ListQuotaResponseBody,
     ListQuotaResponse,
+    ListSnapshotsRequest,
+    ListSnapshotsShrinkRequest,
+    ListSnapshotsResponseBody,
+    ListSnapshotsResponse,
     ListTeamsRequest,
     ListTeamsResponseBody,
     ListTeamsResponse,
@@ -507,5 +536,6 @@ __all__ = [
     UpdateVolumeInputMountConfig,
     VolumeMountConfigVpcConfig,
     GetTemplateResponseBodyResourceTags,
+    ListSnapshotsRequestResourceTags,
     ListTemplatesRequestResourceTags
 ]

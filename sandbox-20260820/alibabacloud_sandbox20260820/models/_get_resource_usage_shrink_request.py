@@ -11,35 +11,35 @@ class GetResourceUsageShrinkRequest(DaraModel):
         granularity: str = None,
         group_by_shrink: str = None,
         sandbox_plan: str = None,
+        snapshot_id: str = None,
         start_time: str = None,
         team_id: str = None,
         template_id: str = None,
         usage_names_shrink: str = None,
     ):
-        # The end time of the query. This time is exclusive. Specify the time on the hour in UTC. The latest allowed time is the start of the current hour. You can query data for a maximum of 7 days at a time. The end time must be later than the start time.
+        # The end time of the query. This time is exclusive. Specify a full hour in UTC. The latest allowed time is the start of the current hour. You can query a maximum of 7 days at a time. The end time must be later than the start time.
         # 
         # This parameter is required.
         self.end_time = end_time
-        # The granularity at which usage data is aggregated. Valid values:
-        # - All: Aggregates the cumulative usage over the entire query period.
-        # - Hour: Aggregates the usage by hour.
-        # - Day: Aggregates the usage every 24 hours starting from the startTime. The last period may be less than 24 hours.
+        # The granularity for aggregating usage. Set to All to view the cumulative usage for the entire query interval. Set to Hour to view hourly usage. Set to Day to aggregate usage every 24 hours from the start time. The last interval can be less than 24 hours.
         # 
         # This parameter is required.
         self.granularity = granularity
-        # The keys used to group the results. You can specify any combination of teamID, templateID, and sandboxPlan. Each key can be specified only once. If you do not specify this parameter, the results are aggregated over the entire query scope.
+        # Specifies the keys by which to group the results. You can use any combination of teamID, templateID, snapshotID, and sandboxPlan. Each key can be specified only once. If this parameter is not specified, the results are aggregated for the entire query range. If you group by snapshotID, only the usage associated with snapshots is returned.
         self.group_by_shrink = group_by_shrink
-        # The sandbox edition to query. Valid values: eco, std, pro, and ent.
+        # The sandbox plan to query. Valid values: eco, std, pro, and ent.
         self.sandbox_plan = sandbox_plan
-        # The start time of the query. This time is inclusive. Specify the time on the hour in UTC, such as 00:00 UTC.
+        # The ID of the snapshot for which you want to query historical usage.
+        self.snapshot_id = snapshot_id
+        # The start time of the query. This time is inclusive. Specify a full hour in UTC, such as 00:00 UTC.
         # 
         # This parameter is required.
         self.start_time = start_time
-        # The ID of the team to query. If you do not specify this parameter, the usage of the current account is queried.
+        # Specifies the team ID. Required when querying by team. If this parameter is omitted, the usage of the current account is queried.
         self.team_id = team_id
         # The ID of the template to query. You must also specify the teamID to which the template belongs.
         self.template_id = template_id
-        # The usage items to query. You can specify 1 to 6 different usage items in a single request. CPU usage items include cpuActive and cpuIdle. Memory usage items include memoryActive and memoryIdle. Disk usage items include disk and diskDeepSleep. The disk item includes the usage of deep sleep disks.
+        # Specifies 1 to 8 different usage item names for each request. For available usage items, refer to the resource usage metrics catalog.
         # 
         # This parameter is required.
         self.usage_names_shrink = usage_names_shrink
@@ -63,6 +63,9 @@ class GetResourceUsageShrinkRequest(DaraModel):
 
         if self.sandbox_plan is not None:
             result['sandboxPlan'] = self.sandbox_plan
+
+        if self.snapshot_id is not None:
+            result['snapshotID'] = self.snapshot_id
 
         if self.start_time is not None:
             result['startTime'] = self.start_time
@@ -91,6 +94,9 @@ class GetResourceUsageShrinkRequest(DaraModel):
 
         if m.get('sandboxPlan') is not None:
             self.sandbox_plan = m.get('sandboxPlan')
+
+        if m.get('snapshotID') is not None:
+            self.snapshot_id = m.get('snapshotID')
 
         if m.get('startTime') is not None:
             self.start_time = m.get('startTime')

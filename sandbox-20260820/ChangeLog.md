@@ -1,3 +1,6 @@
+2026-12-01 Version: 1.6.0
+- Generated python 2026-08-20 for Sandbox.
+
 2026-11-19 Version: 1.5.2
 - Generated python 2026-08-20 for Sandbox.
 

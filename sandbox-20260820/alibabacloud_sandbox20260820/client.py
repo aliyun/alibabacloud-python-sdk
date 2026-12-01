@@ -185,6 +185,76 @@ class Client(OpenApiClient):
         headers = {}
         return await self.create_custom_domain_with_options_async(request, headers, runtime)
 
+    def create_snapshot_with_options(
+        self,
+        request: main_models.CreateSnapshotRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateSnapshotResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(request.body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateSnapshot',
+            version = '2026-08-20',
+            protocol = 'HTTPS',
+            pathname = f'/pop/2026-08-20/snapshots',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateSnapshotResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_snapshot_with_options_async(
+        self,
+        request: main_models.CreateSnapshotRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateSnapshotResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(request.body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateSnapshot',
+            version = '2026-08-20',
+            protocol = 'HTTPS',
+            pathname = f'/pop/2026-08-20/snapshots',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateSnapshotResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_snapshot(
+        self,
+        request: main_models.CreateSnapshotRequest,
+    ) -> main_models.CreateSnapshotResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.create_snapshot_with_options(request, headers, runtime)
+
+    async def create_snapshot_async(
+        self,
+        request: main_models.CreateSnapshotRequest,
+    ) -> main_models.CreateSnapshotResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.create_snapshot_with_options_async(request, headers, runtime)
+
     def create_team_with_options(
         self,
         request: main_models.CreateTeamRequest,
@@ -758,6 +828,86 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.delete_quota_with_options_async(request, headers, runtime)
+
+    def delete_snapshot_with_options(
+        self,
+        snapshot_id: str,
+        request: main_models.DeleteSnapshotRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteSnapshotResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.team_id):
+            query['teamID'] = request.team_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteSnapshot',
+            version = '2026-08-20',
+            protocol = 'HTTPS',
+            pathname = f'/pop/2026-08-20/snapshots/{DaraURL.percent_encode(snapshot_id)}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteSnapshotResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def delete_snapshot_with_options_async(
+        self,
+        snapshot_id: str,
+        request: main_models.DeleteSnapshotRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteSnapshotResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.team_id):
+            query['teamID'] = request.team_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteSnapshot',
+            version = '2026-08-20',
+            protocol = 'HTTPS',
+            pathname = f'/pop/2026-08-20/snapshots/{DaraURL.percent_encode(snapshot_id)}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteSnapshotResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def delete_snapshot(
+        self,
+        snapshot_id: str,
+        request: main_models.DeleteSnapshotRequest,
+    ) -> main_models.DeleteSnapshotResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.delete_snapshot_with_options(snapshot_id, request, headers, runtime)
+
+    async def delete_snapshot_async(
+        self,
+        snapshot_id: str,
+        request: main_models.DeleteSnapshotRequest,
+    ) -> main_models.DeleteSnapshotResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.delete_snapshot_with_options_async(snapshot_id, request, headers, runtime)
 
     def delete_team_with_options(
         self,
@@ -1669,6 +1819,8 @@ class Client(OpenApiClient):
             query['groupBy'] = request.group_by_shrink
         if not DaraCore.is_null(request.sandbox_plan):
             query['sandboxPlan'] = request.sandbox_plan
+        if not DaraCore.is_null(request.snapshot_id):
+            query['snapshotID'] = request.snapshot_id
         if not DaraCore.is_null(request.start_time):
             query['startTime'] = request.start_time
         if not DaraCore.is_null(request.team_id):
@@ -1719,6 +1871,8 @@ class Client(OpenApiClient):
             query['groupBy'] = request.group_by_shrink
         if not DaraCore.is_null(request.sandbox_plan):
             query['sandboxPlan'] = request.sandbox_plan
+        if not DaraCore.is_null(request.snapshot_id):
+            query['snapshotID'] = request.snapshot_id
         if not DaraCore.is_null(request.start_time):
             query['startTime'] = request.start_time
         if not DaraCore.is_null(request.team_id):
@@ -1762,6 +1916,86 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.get_resource_usage_with_options_async(request, headers, runtime)
+
+    def get_snapshot_with_options(
+        self,
+        snapshot_id: str,
+        request: main_models.GetSnapshotRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetSnapshotResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.team_id):
+            query['teamID'] = request.team_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetSnapshot',
+            version = '2026-08-20',
+            protocol = 'HTTPS',
+            pathname = f'/pop/2026-08-20/snapshots/{DaraURL.percent_encode(snapshot_id)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetSnapshotResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_snapshot_with_options_async(
+        self,
+        snapshot_id: str,
+        request: main_models.GetSnapshotRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetSnapshotResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.team_id):
+            query['teamID'] = request.team_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetSnapshot',
+            version = '2026-08-20',
+            protocol = 'HTTPS',
+            pathname = f'/pop/2026-08-20/snapshots/{DaraURL.percent_encode(snapshot_id)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetSnapshotResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_snapshot(
+        self,
+        snapshot_id: str,
+        request: main_models.GetSnapshotRequest,
+    ) -> main_models.GetSnapshotResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_snapshot_with_options(snapshot_id, request, headers, runtime)
+
+    async def get_snapshot_async(
+        self,
+        snapshot_id: str,
+        request: main_models.GetSnapshotRequest,
+    ) -> main_models.GetSnapshotResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_snapshot_with_options_async(snapshot_id, request, headers, runtime)
 
     def get_team_with_options(
         self,
@@ -2254,6 +2488,114 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.list_quota_with_options_async(request, headers, runtime)
+
+    def list_snapshots_with_options(
+        self,
+        tmp_req: main_models.ListSnapshotsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListSnapshotsResponse:
+        tmp_req.validate()
+        request = main_models.ListSnapshotsShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.resource_tags):
+            request.resource_tags_shrink = Utils.array_to_string_with_specified_style(tmp_req.resource_tags, 'resourceTags', 'json')
+        query = {}
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.name):
+            query['name'] = request.name
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        if not DaraCore.is_null(request.resource_group_id):
+            query['resourceGroupID'] = request.resource_group_id
+        if not DaraCore.is_null(request.resource_tags_shrink):
+            query['resourceTags'] = request.resource_tags_shrink
+        if not DaraCore.is_null(request.sandbox_id):
+            query['sandboxID'] = request.sandbox_id
+        if not DaraCore.is_null(request.team_id):
+            query['teamID'] = request.team_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListSnapshots',
+            version = '2026-08-20',
+            protocol = 'HTTPS',
+            pathname = f'/pop/2026-08-20/snapshots',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListSnapshotsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_snapshots_with_options_async(
+        self,
+        tmp_req: main_models.ListSnapshotsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListSnapshotsResponse:
+        tmp_req.validate()
+        request = main_models.ListSnapshotsShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.resource_tags):
+            request.resource_tags_shrink = Utils.array_to_string_with_specified_style(tmp_req.resource_tags, 'resourceTags', 'json')
+        query = {}
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.name):
+            query['name'] = request.name
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        if not DaraCore.is_null(request.resource_group_id):
+            query['resourceGroupID'] = request.resource_group_id
+        if not DaraCore.is_null(request.resource_tags_shrink):
+            query['resourceTags'] = request.resource_tags_shrink
+        if not DaraCore.is_null(request.sandbox_id):
+            query['sandboxID'] = request.sandbox_id
+        if not DaraCore.is_null(request.team_id):
+            query['teamID'] = request.team_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListSnapshots',
+            version = '2026-08-20',
+            protocol = 'HTTPS',
+            pathname = f'/pop/2026-08-20/snapshots',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListSnapshotsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_snapshots(
+        self,
+        request: main_models.ListSnapshotsRequest,
+    ) -> main_models.ListSnapshotsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_snapshots_with_options(request, headers, runtime)
+
+    async def list_snapshots_async(
+        self,
+        request: main_models.ListSnapshotsRequest,
+    ) -> main_models.ListSnapshotsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_snapshots_with_options_async(request, headers, runtime)
 
     def list_teams_with_options(
         self,

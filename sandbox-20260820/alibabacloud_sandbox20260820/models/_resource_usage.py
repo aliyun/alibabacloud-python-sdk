@@ -24,11 +24,11 @@ class ResourceUsage(DaraModel):
         # 
         # This parameter is required.
         self.granularity = granularity
-        # The grouping key used for this query. An empty array is returned when no grouping is applied.
+        # The grouping keys used for this query. This is an empty array if no grouping is applied.
         # 
         # This parameter is required.
         self.group_by = group_by
-        # The usage for each group. If no grouping is applied, the usage for the entire query range is returned. An empty array is returned if there are no usage records within the query range.
+        # The usage for each group. If no grouping is applied, the usage is aggregated across the entire query range. An empty array is returned if no matching groups are found.
         # 
         # This parameter is required.
         self.groups = groups
@@ -95,11 +95,11 @@ class ResourceUsageGroups(DaraModel):
         dimensions: Dict[str, str] = None,
         items: List[main_models.ResourceUsageGroupsItems] = None,
     ):
-        # The team, template, or sandbox version corresponding to the usage of this group.
+        # The team, template, snapshot, or sandbox version corresponding to the usage in this group.
         # 
         # This parameter is required.
         self.dimensions = dimensions
-        # The query result for each requested usage item in this group.
+        # The query results for each requested usage item in this group.
         # 
         # This parameter is required.
         self.items = items
@@ -146,11 +146,11 @@ class ResourceUsageGroupsItems(DaraModel):
         unit: str = None,
         usage_name: str = None,
     ):
-        # The hourly or daily usage arranged in chronological order. Only time periods with records are returned. This field is omitted when granularity is set to All.
+        # The hourly or daily time buckets with usage data, returned in chronological order. An empty array is returned if no buckets are available. This field is omitted if the granularity is All.
         self.buckets = buckets
-        # The cumulative usage of this usage item over the entire query interval. This field is omitted if there are no usage records for the item within the interval.
+        # The accumulated usage for the entire query interval. This field is omitted if no accumulated value is available. A value of 0 indicates that the accumulated usage is zero.
         self.total = total
-        # The unit of usage. The unit is CoreSecond for CPU, and GiBSecond for memory and cloud disks.
+        # The unit of usage. The unit is CoreSecond for CPU, and GiBSecond for memory and disks.
         # 
         # This parameter is required.
         self.unit = unit
@@ -212,15 +212,15 @@ class ResourceUsageGroupsItemsBuckets(DaraModel):
         quantity: float = None,
         start_time: str = None,
     ):
-        # The end time of this usage statistics period, exclusive.
+        # The end time of the usage statistics for this bucket, exclusive.
         # 
         # This parameter is required.
         self.end_time = end_time
-        # The cumulative usage within this time period. The unit is specified by unit.
+        # The accumulated usage during this time bucket. The unit is specified in the unit field.
         # 
         # This parameter is required.
         self.quantity = quantity
-        # The start time of this usage statistics period, inclusive.
+        # The start time of the usage statistics for this bucket, inclusive.
         # 
         # This parameter is required.
         self.start_time = start_time
