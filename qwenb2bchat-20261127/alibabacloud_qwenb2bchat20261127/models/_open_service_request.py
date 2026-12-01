@@ -9,7 +9,7 @@ class OpenServiceRequest(DaraModel):
         self,
         open_benefits: bool = None,
     ):
-        # Required. The JSON boolean value with no default value. If set to false, the API only validates the interface, authentication, identity, and request parameters, and returns TEST_OK upon success without actual activation. If set to true, the API initiates service activation. If OPENING is returned, the activation is still being processed. Repeatedly sending true still triggers the activation operation and is not a read-only status query. String values such as true or false are invalid.
+        # Specifies whether to activate the service. This is a required JSON boolean value with no default value. Set to `false` to validate the API, authentication, identity, and request parameters only. A successful validation returns `TEST_OK` without actual activation. Set to `true` to initiate service activation. If `OPENING` is returned, the activation is still in progress. Repeatedly sending `true` still triggers an activation operation and is not a read-only status query. String values such as `true` or `false` are invalid.
         # 
         # This parameter is required.
         self.open_benefits = open_benefits

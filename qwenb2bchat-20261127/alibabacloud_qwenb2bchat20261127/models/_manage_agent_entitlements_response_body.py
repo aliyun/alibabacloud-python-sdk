@@ -21,7 +21,7 @@ class ManageAgentEntitlementsResponseBody(DaraModel):
         # 
         # This parameter is required.
         self.effective = effective
-        # The error details returned upon failure, including the error code, message, and request correlation ID.
+        # The error details returned upon failure, including the error code, error message, and request correlation ID.
         self.error = error
         # The current entitlement status.
         # 
@@ -75,7 +75,7 @@ class ManageAgentEntitlementsResponseBodyError(DaraModel):
         message: str = None,
         request_id: str = None,
     ):
-        # The error code for programmatic identification.
+        # The machine-readable error code.
         # 
         # This parameter is required.
         self.code = code
@@ -83,7 +83,7 @@ class ManageAgentEntitlementsResponseBodyError(DaraModel):
         # 
         # This parameter is required.
         self.message = message
-        # The request correlation ID for troubleshooting.
+        # The request correlation ID used for troubleshooting.
         # 
         # This parameter is required.
         self.request_id = request_id

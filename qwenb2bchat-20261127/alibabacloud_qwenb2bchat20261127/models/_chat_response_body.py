@@ -18,19 +18,19 @@ class ChatResponseBody(DaraModel):
         error_msg: str = None,
         request_id: str = None,
     ):
-        # After HTTP audio output is enabled, the complete JSON can return audio frames in audioFrames. When type is audio, data is Base64 audio data, and last is a Boolean identifier for the last frame. When type is error, it may contain code, requestId, and message. It can be empty or omitted when no audio is available.
+        # After HTTP audio output is enabled, the complete JSON can return audio frames in `audioFrames`. When `type` is `audio`, `data` is Base64 audio data, and `last` is a Boolean identifier for the final frame. When `type` is `error`, it may contain `code`, `requestId`, and `message`. It can be empty or omitted when no audio is present.
         self.audio_frames = audio_frames
         # The information used to associate the response frame with the original business request and session.
         self.communication = communication
-        # The optional business object. Fields appear based on the actual response. For single-frame HTTP audio responses, the data field may directly be a Base64 string. For the complete polymorphic audio structure, refer to the API description. Clients must not assume that all fixed fields are present.
+        # The optional business object. Fields appear based on the actual response. For single-frame HTTP audio responses, the `data` field may directly be a Base64 string. For the complete polymorphic audio structure, refer to the API description. Clients must not assume that all fixed fields are present.
         self.data = data
-        # The optional error object. If present, treat the request as failed. During the preparation phase, an error HTTP status code and JSON can be returned. For identified business errors, HTTP 200 can be retained, and an error final frame can be used after the first SSE frame is submitted. Prioritize using the HTTP X-Request-Id for correlation.
+        # The optional error object. If it appears, handle it as a failure. During the preparation phase, an error HTTP status code and JSON can be returned. For identified business errors, HTTP 200 can be retained, and an error final frame can be used after the first SSE frame is submitted. Prioritize associating with the HTTP `X-Request-Id`.
         self.error = error
-        # The optional string or numeric value. A value of 0 indicates a successful business response, whereas non-zero or failure codes are treated as errors. The absence of this field does not automatically indicate a failure. You must evaluate the error, HTTP status, and stream end frame to determine the overall result.
+        # The optional string or numeric value. A successful business response may return the number 0. Non-zero or failure codes are treated as errors. The absence of this field does not automatically indicate a failure. You must comprehensively evaluate the error, HTTP status, and stream end frame.
         self.error_code = error_code
-        # The description that corresponds to the top-level business status code in the response.
+        # The description corresponding to the top-level business status code in the response.
         self.error_msg = error_msg
-        # The optional business request correlation ID at the top level of the response. The POP request ID is provided in the x-acs-request-id response header.
+        # The optional business request correlation ID at the top level of the response. The POP request ID is provided by the `x-acs-request-id` response header.
         self.request_id = request_id
 
     def validate(self):
@@ -113,9 +113,9 @@ class ChatResponseBodyError(DaraModel):
         message: str = None,
         request_id: str = None,
     ):
-        # The optional error code, which can be a string or a number, indicating the specific error type of the service or agent. Programs should make judgments based on code rather than relying on the full text of message. A numeric business code of 500 does not necessarily mean the HTTP status code is 500.
+        # The optional error code, which can be a string or a number, indicating the specific error type of the service or agent. Programs should make judgments based on `code` rather than relying on the full text of `message`. A numeric business code of 500 does not necessarily mean the HTTP status is 500.
         self.code = code
-        # The descriptive text of the business error.
+        # The description text of the business error.
         self.message = message
         # The business request correlation ID for failed calls, used to troubleshoot issues.
         self.request_id = request_id
@@ -159,11 +159,11 @@ class ChatResponseBodyData(DaraModel):
         extra_info: main_models.ChatResponseBodyDataExtraInfo = None,
         messages: List[main_models.ChatResponseBodyDataMessages] = None,
     ):
-        # The optional business debug information, which can be omitted or null. In supported joint debugging scenarios, it may contain intentLabel. Read the specific structure and return timing based on the actual response.
+        # The optional business debugging information, which can be omitted or null. It may contain `intentLabel` in supported joint debugging scenarios. Read the specific structure and return timing based on the actual response.
         self.debug = debug
-        # The optional extra information attached to the business response. inputResources is an array of processing results for the input resources in the current round. Elements may contain contentIndex, type, resourceId, url, and fileName. contentIndex is the zero-based index of the original message content array, and text blocks are also counted.
+        # The optional extended information attached to the business response. `inputResources` is an array of processing results for the input resources in the current round. Elements may contain `contentIndex`, `type`, `resourceId`, `url`, and `fileName`. `contentIndex` is the zero-based index of the original message `content` array, and text blocks are also counted.
         self.extra_info = extra_info
-        # The optional array that may contain multiple body, process, or card messages. The multi_load/iframe text is a cumulative snapshot. Do not concatenate the full text of each frame repeatedly. Do not always retrieve only messages[0].
+        # The optional array that may contain multiple body, process, or card messages. The `multi_load/iframe` text is a cumulative snapshot. Do not repeatedly concatenate the full text of each frame. Do not always fetch only `messages[0]`.
         self.messages = messages
 
     def validate(self):
@@ -217,13 +217,13 @@ class ChatResponseBodyDataMessages(DaraModel):
         mime_type: str = None,
         status: str = None,
     ):
-        # The optional polymorphic content, parsed based on mimeType. The multi_load/iframe content is typically a cumulative text snapshot, and subsequent frames update the current content. Process and card messages are handled based on their respective types. Do not force-cast arbitrary content to a string.
+        # The optional polymorphic content, parsed based on `mimeType`. The `multi_load/iframe` content is usually a cumulative text snapshot, and subsequent frames update the current content. Process and card messages are handled according to their respective types. Do not force-cast any `content` to a string.
         self.content = content
-        # The optional and extensible message metadata. Body messages can provide cards through multiLoad. Process messages can include sourceSeq, type, barTitle, and content based on the type to associate and display the corresponding content.
+        # The optional and extensible message metadata. Body messages can provide cards through `multiLoad`. Process messages can include `sourceSeq`, `type`, `barTitle`, and `content` based on the type, which are used to associate and display the corresponding content.
         self.meta_data = meta_data
         # The message type. Parse the body, progress, and optional signals and follow-up questions based on this value. For common types, refer to the integration guide.
         self.mime_type = mime_type
-        # The optional message status, such as processing or complete. The complete status only ends the current message and does not replace the SSE event:complete. An HTTP 200 status code or a single message complete status is not sufficient to determine the success of the entire stream.
+        # The optional message status, such as `processing` or `complete`. The `complete` status only ends this message and does not replace the SSE `event:complete`. Neither HTTP 200 nor a single message `complete` status is sufficient to determine the success of the entire stream.
         self.status = status
 
     def validate(self):
@@ -275,15 +275,15 @@ class ChatResponseBodyDataMessagesMetaData(DaraModel):
         source_seq: str = None,
         type: str = None,
     ):
-        # The context title used to display the current process. For the processing status, refer to the status of the corresponding message.
+        # The context title used to display the current process. For the processing status, see the `status` of the corresponding message.
         self.bar_title = bar_title
-        # The data structure varies based on the module type. In bar/progress, the thinking process uses body, tools and completion prompts use title, and retrieved materials or images during the process use docs and images respectively. For complete keys and examples, refer to the integration guide.
+        # The data structure varies with the module type. In `bar/progress`, the thinking process uses `body`, tools and completion prompts use `title`, and materials or images retrieved during the process use `docs` and `images` respectively. For complete keys and examples, refer to the integration guide.
         self.content = content
-        # The list of structured content associated with the body, such as image-text cards, returned based on the message type.
+        # The list of structured content associated with the body, such as image-text cards, returned by message type.
         self.multi_load = multi_load
-        # Associates updates of the same module based on the current request and sourceSeq. A new complete snapshot replaces the old snapshot.
+        # Associates updates of the same module based on the current request and `sourceSeq`. A new complete snapshot replaces the old snapshot.
         self.source_seq = source_seq
-        # The process module type, such as bar_thinking, bar_tool, bar_think_finish, bar_ref_source_inline, or bar_image_inline. Select the display component based on the actual type.
+        # The process module type, such as `bar_thinking`, `bar_tool`, `bar_think_finish`, `bar_ref_source_inline`, or `bar_image_inline`. Select the display component based on the actual type.
         self.type = type
 
     def validate(self):
@@ -345,9 +345,9 @@ class ChatResponseBodyDataMessagesMetaDataMultiLoad(DaraModel):
         source_seq: str = None,
         type: str = None,
     ):
-        # The optional content. The structure varies based on the card type. Image-text cards may contain resources.
+        # The optional content. The structure varies with the card type. Image-text cards may contain resources.
         self.content = content
-        # Associates with the card reference in the body. The same ID represents the same card.
+        # Associates with the card reference in the body. The same identifier represents the same card.
         self.source_seq = source_seq
         # Selects the card display component based on the type.
         self.type = type
@@ -429,11 +429,11 @@ class ChatResponseBodyDataExtraInfoInputResources(DaraModel):
         type: str = None,
         url: str = None,
     ):
-        # The zero-based index in the original content array, including text blocks.
+        # The zero-based index, counted according to the original `content` array, including text blocks.
         self.content_index = content_index
-        # The file name, returned when available.
+        # Returned when a file name is available.
         self.file_name = file_name
-        # The ID of the input resource in the current round, used to associate the corresponding resource.
+        # The identifier of the input resource in the current round, used to associate the corresponding resource.
         self.resource_id = resource_id
         # The resource type corresponding to the original content block.
         self.type = type
@@ -491,9 +491,9 @@ class ChatResponseBodyCommunication(DaraModel):
         response_id: int = None,
         session_id: str = None,
     ):
-        # The business request ID to which the current response belongs. When returned, it is consistent with communication.requestId in the request.
+        # The business request ID to which the current response belongs. When returned, it is consistent with `communication.requestId` in the request.
         self.request_id = request_id
-        # The optional integer that identifies the business response frame. It can be 0 for gateway multi-frame aggregation. It does not represent a sequence number that can sort all network frames, nor is it a session or request ID.
+        # The optional integer that serves as the business response frame identifier. It can be 0 for gateway multi-frame aggregation. It does not represent a sequence number that can sort all network frames, nor is it a session or request ID.
         self.response_id = response_id
         # The customer session ID to which the current response belongs.
         self.session_id = session_id
@@ -540,17 +540,17 @@ class ChatResponseBodyAudioFrames(DaraModel):
         request_id: str = None,
         type: str = None,
     ):
-        # The error code, which may be provided when audio processing fails.
+        # The error code that may be provided when audio processing fails.
         self.code = code
-        # The Base64 data of the audio frame. The value for the last frame can be an empty string.
+        # The Base64 data of the audio frame. The value for the final frame can be an empty string.
         self.data = data
-        # Indicates whether this is the last frame of the current audio stream. A value of true indicates the last frame.
+        # Specifies whether this is the last frame of the current audio stream.
         self.last = last
-        # The error message returned based on the actual error when audio processing fails.
+        # The error description returned based on the actual error when audio processing fails.
         self.message = message
-        # The request ID used to associate the audio error with the current business request.
+        # The ID used to associate the audio error with the current business request.
         self.request_id = request_id
-        # The frame type. audio indicates an audio frame, and error indicates a processing failure.
+        # The frame type. `audio` indicates audio, and `error` indicates processing failure.
         self.type = type
 
     def validate(self):

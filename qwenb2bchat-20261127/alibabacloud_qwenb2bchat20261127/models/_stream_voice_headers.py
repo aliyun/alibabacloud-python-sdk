@@ -18,25 +18,25 @@ class StreamVoiceHeaders(DaraModel):
         x_request_id: str = None,
     ):
         self.common_headers = common_headers
-        # The required business gateway AccessKey ID for the handshake, used to identify the tenant and credentials; its purpose is different from the Alibaba Cloud API AccessKey ID. The business gateway AccessKey secret is only used on the client side to calculate the signature and is not sent.
+        # The required business gateway AccessKey ID for the handshake. Used to identify the tenant and credentials. Its purpose differs from the Alibaba Cloud API AccessKey ID. The business gateway AccessKey Secret is used only on the client side to calculate the signature and is not sent.
         # 
         # This parameter is required.
         self.x_gwaccess = x_gwaccess
-        # Required for the handshake. A one-time random string. The original value participates in the business signature; it is regenerated for each reconnection and the original handshake signature cannot be replayed.
+        # Required for the handshake. A one-time random string. The original value participates in the business signature. Regenerate for each reconnection. The original handshake signature cannot be replayed.
         # 
         # This parameter is required.
         self.x_gwnonce = x_gwnonce
-        # Optional. To use the current public lower camel case field protocol, pass aliyun-roa; when omitted, the legacy compatible protocol with different field naming is used. The selection made during the handshake applies to the current connection and cannot be switched in subsequent frames. This header does not participate in X-GW signing.
+        # Optional. Pass aliyun-roa for the current public lower camel case field protocol. When omitted, the legacy compatible protocol with different field naming is used. The selection made during the handshake applies to the current connection and cannot be switched in subsequent frames. This header does not participate in X-GW signing.
         self.x_gwprotocol = x_gwprotocol
-        # Required for the handshake. A 64-character lowercase hexadecimal HMAC-SHA256 signature. The string to sign consists of GET, the actual path, the canonicalized actual query, the SHA-256 lowercase digest of the empty request body, the timestamp, and the nonce, concatenated with line breaks. The UTF-8 bytes of the string to sign are signed using the business gateway AccessKey secret; the Alibaba Cloud API signature is generated separately.
+        # Required for the handshake. A 64-character lowercase hexadecimal HMAC-SHA256 signature. The string to sign consists of GET, the actual path, the canonicalized actual query, the SHA-256 lowercase digest of the empty request body, the timestamp, and the nonce, joined by line breaks. Sign the UTF-8 bytes of the string to sign using the business gateway AccessKey Secret. The Alibaba Cloud API signature is generated separately.
         # 
         # This parameter is required.
         self.x_gwsignature = x_gwsignature
-        # Required for the handshake. The numeric string of the current Unix millisecond timestamp. The original value participates in the business signature; it is re-signed after each reconnection update.
+        # Required for the handshake. The numeric string of the current Unix millisecond timestamp. The original value participates in the business signature. Re-sign after updating for each reconnection.
         # 
         # This parameter is required.
         self.x_gwtimestamp = x_gwtimestamp
-        # An optional connection-level correlation ID. When omitted, a server-side diagnostic ID is generated. When explicitly provided, only one 1-128 character [A-Za-z0-9._:-] string is allowed, and the gw-ingress- prefix is reserved for the service. An HTTP 400 error is returned if the format is invalid or multiple values are provided. The business request ID for each turn uses run-task.communication.requestId.
+        # Optional connection-level correlation ID. When omitted, a server-side diagnostic ID is generated. When explicitly provided, only one 1-128 character [A-Za-z0-9._:-] string is allowed. The gw-ingress- prefix is reserved for the service. Returns HTTP 400 if the format is invalid or multiple values are provided. Use run-task.communication.requestId for the business request ID of each turn.
         self.x_request_id = x_request_id
 
     def validate(self):

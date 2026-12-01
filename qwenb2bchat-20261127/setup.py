@@ -24,7 +24,7 @@ from setuptools import setup, find_packages
 """
 setup module for alibabacloud_qwenb2bchat20261127.
 
-Created on 30/11/2026
+Created on 01/12/2026
 
 @author: Alibaba Cloud SDK
 """

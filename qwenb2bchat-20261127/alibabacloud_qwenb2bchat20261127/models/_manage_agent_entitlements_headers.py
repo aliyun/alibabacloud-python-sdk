@@ -17,19 +17,19 @@ class ManageAgentEntitlementsHeaders(DaraModel):
         x_request_id: str = None,
     ):
         self.common_headers = common_headers
-        # Required. The tenant AccessKey ID returned upon initial activation.
+        # The required tenant AccessKey ID returned upon initial activation.
         # 
         # This parameter is required.
         self.x_gwaccess = x_gwaccess
-        # Required. A random string for the current request, which is included in the tenant signature.
+        # The required random string for the current request, which is used for tenant signature calculation.
         # 
         # This parameter is required.
         self.x_gwnonce = x_gwnonce
-        # Required. The lowercase hexadecimal HMAC-SHA256 signature calculated by using the tenant AccessKey secret.
+        # The required HMAC-SHA256 signature in lowercase hexadecimal, calculated by using the tenant AccessKey secret.
         # 
         # This parameter is required.
         self.x_gwsignature = x_gwsignature
-        # Required. The current UNIX timestamp in milliseconds, which is included in the tenant signature.
+        # The required current UNIX timestamp in milliseconds, which is used for tenant signature calculation.
         # 
         # This parameter is required.
         self.x_gwtimestamp = x_gwtimestamp
