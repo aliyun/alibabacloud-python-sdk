@@ -1,3 +1,6 @@
+2026-12-01 Version: 2.5.0
+- Generated python 2021-10-28 for foasconsole.
+
 2026-11-27 Version: 2.4.2
 - Generated python 2021-10-28 for foasconsole.
 

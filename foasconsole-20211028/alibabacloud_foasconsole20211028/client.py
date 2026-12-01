@@ -478,6 +478,128 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.convert_prepay_instance_with_options_async(request, runtime)
 
+    def create_fluss_instance_with_options(
+        self,
+        tmp_req: main_models.CreateFlussInstanceRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateFlussInstanceResponse:
+        tmp_req.validate()
+        request = main_models.CreateFlussInstanceShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.fluss_resource_spec):
+            request.fluss_resource_spec_shrink = Utils.array_to_string_with_specified_style(tmp_req.fluss_resource_spec, 'FlussResourceSpec', 'json')
+        if not DaraCore.is_null(tmp_req.v_switch_ids):
+            request.v_switch_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.v_switch_ids, 'VSwitchIds', 'json')
+        body = {}
+        if not DaraCore.is_null(request.auto_renew):
+            body['AutoRenew'] = request.auto_renew
+        if not DaraCore.is_null(request.duration):
+            body['Duration'] = request.duration
+        if not DaraCore.is_null(request.fluss_resource_spec_shrink):
+            body['FlussResourceSpec'] = request.fluss_resource_spec_shrink
+        if not DaraCore.is_null(request.ha):
+            body['Ha'] = request.ha
+        if not DaraCore.is_null(request.instance_name):
+            body['InstanceName'] = request.instance_name
+        if not DaraCore.is_null(request.pricing_cycle):
+            body['PricingCycle'] = request.pricing_cycle
+        if not DaraCore.is_null(request.promotion_code):
+            body['PromotionCode'] = request.promotion_code
+        if not DaraCore.is_null(request.region):
+            body['Region'] = request.region
+        if not DaraCore.is_null(request.use_promotion_code):
+            body['UsePromotionCode'] = request.use_promotion_code
+        if not DaraCore.is_null(request.v_switch_ids_shrink):
+            body['VSwitchIds'] = request.v_switch_ids_shrink
+        if not DaraCore.is_null(request.vpc_id):
+            body['VpcId'] = request.vpc_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateFlussInstance',
+            version = '2021-10-28',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateFlussInstanceResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_fluss_instance_with_options_async(
+        self,
+        tmp_req: main_models.CreateFlussInstanceRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateFlussInstanceResponse:
+        tmp_req.validate()
+        request = main_models.CreateFlussInstanceShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.fluss_resource_spec):
+            request.fluss_resource_spec_shrink = Utils.array_to_string_with_specified_style(tmp_req.fluss_resource_spec, 'FlussResourceSpec', 'json')
+        if not DaraCore.is_null(tmp_req.v_switch_ids):
+            request.v_switch_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.v_switch_ids, 'VSwitchIds', 'json')
+        body = {}
+        if not DaraCore.is_null(request.auto_renew):
+            body['AutoRenew'] = request.auto_renew
+        if not DaraCore.is_null(request.duration):
+            body['Duration'] = request.duration
+        if not DaraCore.is_null(request.fluss_resource_spec_shrink):
+            body['FlussResourceSpec'] = request.fluss_resource_spec_shrink
+        if not DaraCore.is_null(request.ha):
+            body['Ha'] = request.ha
+        if not DaraCore.is_null(request.instance_name):
+            body['InstanceName'] = request.instance_name
+        if not DaraCore.is_null(request.pricing_cycle):
+            body['PricingCycle'] = request.pricing_cycle
+        if not DaraCore.is_null(request.promotion_code):
+            body['PromotionCode'] = request.promotion_code
+        if not DaraCore.is_null(request.region):
+            body['Region'] = request.region
+        if not DaraCore.is_null(request.use_promotion_code):
+            body['UsePromotionCode'] = request.use_promotion_code
+        if not DaraCore.is_null(request.v_switch_ids_shrink):
+            body['VSwitchIds'] = request.v_switch_ids_shrink
+        if not DaraCore.is_null(request.vpc_id):
+            body['VpcId'] = request.vpc_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateFlussInstance',
+            version = '2021-10-28',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateFlussInstanceResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_fluss_instance(
+        self,
+        request: main_models.CreateFlussInstanceRequest,
+    ) -> main_models.CreateFlussInstanceResponse:
+        runtime = RuntimeOptions()
+        return self.create_fluss_instance_with_options(request, runtime)
+
+    async def create_fluss_instance_async(
+        self,
+        request: main_models.CreateFlussInstanceRequest,
+    ) -> main_models.CreateFlussInstanceResponse:
+        runtime = RuntimeOptions()
+        return await self.create_fluss_instance_with_options_async(request, runtime)
+
     def create_instance_with_options(
         self,
         tmp_req: main_models.CreateInstanceRequest,
@@ -913,6 +1035,96 @@ class Client(OpenApiClient):
     ) -> main_models.DeleteNamespaceResponse:
         runtime = RuntimeOptions()
         return await self.delete_namespace_with_options_async(request, runtime)
+
+    def describe_fluss_instances_with_options(
+        self,
+        request: main_models.DescribeFlussInstancesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeFlussInstancesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.page_index):
+            query['PageIndex'] = request.page_index
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.region):
+            query['Region'] = request.region
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeFlussInstances',
+            version = '2021-10-28',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeFlussInstancesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def describe_fluss_instances_with_options_async(
+        self,
+        request: main_models.DescribeFlussInstancesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeFlussInstancesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.page_index):
+            query['PageIndex'] = request.page_index
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.region):
+            query['Region'] = request.region
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeFlussInstances',
+            version = '2021-10-28',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeFlussInstancesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def describe_fluss_instances(
+        self,
+        request: main_models.DescribeFlussInstancesRequest,
+    ) -> main_models.DescribeFlussInstancesResponse:
+        runtime = RuntimeOptions()
+        return self.describe_fluss_instances_with_options(request, runtime)
+
+    async def describe_fluss_instances_async(
+        self,
+        request: main_models.DescribeFlussInstancesRequest,
+    ) -> main_models.DescribeFlussInstancesResponse:
+        runtime = RuntimeOptions()
+        return await self.describe_fluss_instances_with_options_async(request, runtime)
 
     def describe_instances_with_options(
         self,
@@ -1563,6 +1775,100 @@ class Client(OpenApiClient):
     ) -> main_models.ModifyElasticResourceSpecResponse:
         runtime = RuntimeOptions()
         return await self.modify_elastic_resource_spec_with_options_async(request, runtime)
+
+    def modify_fluss_instance_spec_with_options(
+        self,
+        tmp_req: main_models.ModifyFlussInstanceSpecRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ModifyFlussInstanceSpecResponse:
+        tmp_req.validate()
+        request = main_models.ModifyFlussInstanceSpecShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.fluss_resource_spec):
+            request.fluss_resource_spec_shrink = Utils.array_to_string_with_specified_style(tmp_req.fluss_resource_spec, 'FlussResourceSpec', 'json')
+        body = {}
+        if not DaraCore.is_null(request.fluss_resource_spec_shrink):
+            body['FlussResourceSpec'] = request.fluss_resource_spec_shrink
+        if not DaraCore.is_null(request.instance_id):
+            body['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.promotion_code):
+            body['PromotionCode'] = request.promotion_code
+        if not DaraCore.is_null(request.region):
+            body['Region'] = request.region
+        if not DaraCore.is_null(request.use_promotion_code):
+            body['UsePromotionCode'] = request.use_promotion_code
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ModifyFlussInstanceSpec',
+            version = '2021-10-28',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ModifyFlussInstanceSpecResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def modify_fluss_instance_spec_with_options_async(
+        self,
+        tmp_req: main_models.ModifyFlussInstanceSpecRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ModifyFlussInstanceSpecResponse:
+        tmp_req.validate()
+        request = main_models.ModifyFlussInstanceSpecShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.fluss_resource_spec):
+            request.fluss_resource_spec_shrink = Utils.array_to_string_with_specified_style(tmp_req.fluss_resource_spec, 'FlussResourceSpec', 'json')
+        body = {}
+        if not DaraCore.is_null(request.fluss_resource_spec_shrink):
+            body['FlussResourceSpec'] = request.fluss_resource_spec_shrink
+        if not DaraCore.is_null(request.instance_id):
+            body['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.promotion_code):
+            body['PromotionCode'] = request.promotion_code
+        if not DaraCore.is_null(request.region):
+            body['Region'] = request.region
+        if not DaraCore.is_null(request.use_promotion_code):
+            body['UsePromotionCode'] = request.use_promotion_code
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ModifyFlussInstanceSpec',
+            version = '2021-10-28',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ModifyFlussInstanceSpecResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def modify_fluss_instance_spec(
+        self,
+        request: main_models.ModifyFlussInstanceSpecRequest,
+    ) -> main_models.ModifyFlussInstanceSpecResponse:
+        runtime = RuntimeOptions()
+        return self.modify_fluss_instance_spec_with_options(request, runtime)
+
+    async def modify_fluss_instance_spec_async(
+        self,
+        request: main_models.ModifyFlussInstanceSpecRequest,
+    ) -> main_models.ModifyFlussInstanceSpecResponse:
+        runtime = RuntimeOptions()
+        return await self.modify_fluss_instance_spec_with_options_async(request, runtime)
 
     def modify_instance_spec_with_options(
         self,
@@ -2849,6 +3155,80 @@ class Client(OpenApiClient):
     ) -> main_models.TagResourcesResponse:
         runtime = RuntimeOptions()
         return await self.tag_resources_with_options_async(request, runtime)
+
+    def terminate_hybrid_instance_with_options(
+        self,
+        request: main_models.TerminateHybridInstanceRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.TerminateHybridInstanceResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.region):
+            query['Region'] = request.region
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'TerminateHybridInstance',
+            version = '2021-10-28',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.TerminateHybridInstanceResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def terminate_hybrid_instance_with_options_async(
+        self,
+        request: main_models.TerminateHybridInstanceRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.TerminateHybridInstanceResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.region):
+            query['Region'] = request.region
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'TerminateHybridInstance',
+            version = '2021-10-28',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.TerminateHybridInstanceResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def terminate_hybrid_instance(
+        self,
+        request: main_models.TerminateHybridInstanceRequest,
+    ) -> main_models.TerminateHybridInstanceResponse:
+        runtime = RuntimeOptions()
+        return self.terminate_hybrid_instance_with_options(request, runtime)
+
+    async def terminate_hybrid_instance_async(
+        self,
+        request: main_models.TerminateHybridInstanceRequest,
+    ) -> main_models.TerminateHybridInstanceResponse:
+        runtime = RuntimeOptions()
+        return await self.terminate_hybrid_instance_with_options_async(request, runtime)
 
     def untag_resources_with_options(
         self,
