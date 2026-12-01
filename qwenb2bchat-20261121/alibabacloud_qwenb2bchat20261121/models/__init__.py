@@ -14,6 +14,11 @@ from ._stream_voice_headers import StreamVoiceHeaders
 from ._stream_voice_request import StreamVoiceRequest
 from ._stream_voice_response_body import StreamVoiceResponseBody
 from ._stream_voice_response import StreamVoiceResponse
+from ._chat_request import ChatRequestCommunicationUserInfo
+from ._chat_request import ChatRequestCommunication
+from ._chat_request import ChatRequestDataMessages
+from ._chat_request import ChatRequestData
+from ._chat_request import ChatRequestParams
 from ._chat_response_body import ChatResponseBodyAudioFrames
 from ._chat_response_body import ChatResponseBodyCommunication
 from ._chat_response_body import ChatResponseBodyDataExtraInfoInputResources
@@ -40,6 +45,11 @@ __all__ = [
     StreamVoiceRequest,
     StreamVoiceResponseBody,
     StreamVoiceResponse,
+    ChatRequestCommunicationUserInfo,
+    ChatRequestCommunication,
+    ChatRequestDataMessages,
+    ChatRequestData,
+    ChatRequestParams,
     ChatResponseBodyAudioFrames,
     ChatResponseBodyCommunication,
     ChatResponseBodyDataExtraInfoInputResources,

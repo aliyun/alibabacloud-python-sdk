@@ -13,13 +13,13 @@ class OpenServiceResponseBody(DaraModel):
         sp_instance_id: str = None,
         status: str = None,
     ):
-        # 网关拒绝或处理失败时返回。成功响应没有此对象；平台在抵达业务网关前产生的错误遵循 OpenAPI 公共错误结构。
+        # The details of a non-2xx error response, which are mutually exclusive with the status, orderId, and spInstanceId of a normal response.
         self.error = error
-        # OPENING 或 ACTIVE 时返回的订单号；其他状态省略，无默认值。
+        # The order ID associated with the service activation process. Returned when an order exists.
         self.order_id = order_id
-        # ACTIVE 时返回的 SP 实例 ID；其他状态省略，无默认值。
+        # The service instance ID returned after successful activation and settlement.
         self.sp_instance_id = sp_instance_id
-        # 正常响应必填。TEST_OK：接口验证通过，未发起实际开通；OPENING：已取得订单号，开通仍在处理中；ACTIVE：服务已开通，并返回订单号和实例 ID；ORDER_UNKNOWN：本次开通结果暂不能确认，不表示必定失败；REJECTED：本次因可用额度不足明确拒绝且未返回订单。HTTP 200 不等于已开通。
+        # The test or activation result. TEST_OK indicates that the call verification succeeded.
         self.status = status
 
     def validate(self):
@@ -69,15 +69,15 @@ class OpenServiceResponseBodyError(DaraModel):
         message: str = None,
         request_id: str = None,
     ):
-        # 错误码列表见接口说明。请求校验、鉴权、授权、配额及开通处理错误都使用此位置。
+        # The error code recognizable by programs.
         # 
         # This parameter is required.
         self.code = code
-        # 对应错误的可读说明，不应依赖固定文案判断。开通处理错误可能返回 service activation failed。
+        # The error description.
         # 
         # This parameter is required.
         self.message = message
-        # 用于排查错误；通常对应 X-Request-Id。客户关联号缺失或非法时可返回服务端诊断号，不是订单号。
+        # The correlation ID of the current call.
         # 
         # This parameter is required.
         self.request_id = request_id
