@@ -31,22 +31,22 @@ class GetCustomerOrderListRequest(DaraModel):
     ):
         # The customer account.
         self.customer_account = customer_account
-        # The customer UID.
+        # The UID of the customer.
         self.customer_uid = customer_uid
-        # The start timestamp for order creation. The time range cannot exceed 6 months. The order creation time range and the order payment time range cannot both be empty.
+        # The start timestamp for order creation. The time range cannot exceed 6 months. The order creation time range and the order payment time range cannot be empty at the same time.
         self.order_create_after = order_create_after
-        # The end timestamp for order creation. The time range cannot exceed 6 months. The order creation time range and the order payment time range cannot both be empty.
+        # The end timestamp for order creation. The time range cannot exceed 6 months. The order creation time range and the order payment time range cannot be empty at the same time.
         self.order_create_before = order_create_before
         # The order ID.
         self.order_id = order_id
-        # The start timestamp for order payment. The time range cannot exceed 6 months. The order creation time range and the order payment time range cannot both be empty.
+        # The start timestamp for order payment. The time range cannot exceed 6 months. The order creation time range and the order payment time range cannot be empty at the same time.
         self.order_pay_after = order_pay_after
-        # The end timestamp for order payment. The time range cannot exceed 6 months. The order creation time range and the order payment time range cannot both be empty.
+        # The end timestamp for order payment. The time range cannot exceed 6 months. The order creation time range and the order payment time range cannot be empty at the same time.
         self.order_pay_before = order_pay_before
         # The order status. Valid values:
-        # - 1: unpaid
-        # - 2: canceled
-        # - 3: paid.
+        # - 1: Unpaid.
+        # - 2: Canceled.
+        # - 3: Paid.
         self.order_status = order_status
         # The list of order types.
         self.order_type_list = order_type_list
@@ -54,7 +54,7 @@ class GetCustomerOrderListRequest(DaraModel):
         # 
         # This parameter is required.
         self.page_no = page_no
-        # The number of entries per page.
+        # The page size.
         # 
         # This parameter is required.
         self.page_size = page_size
@@ -62,9 +62,9 @@ class GetCustomerOrderListRequest(DaraModel):
         self.pay_amount_after = pay_amount_after
         # The maximum actual payment amount.
         self.pay_amount_before = pay_amount_before
-        # The payment type. Valid values:
-        # - 1: non-delegated payment
-        # - 2: delegated payment.
+        # The payment method. Valid values:
+        # - 1: Self-paid.
+        # - 2: Paid on behalf.
         self.pay_type = pay_type
         # The product code.
         self.product_code = product_code
@@ -72,8 +72,9 @@ class GetCustomerOrderListRequest(DaraModel):
         self.product_name = product_name
         # The opportunity ID.
         self.project_id = project_id
-        # The employee who follows up with the customer.
+        # The RAM account of the customer manager.
         self.ram_account_for_customer_manager = ram_account_for_customer_manager
+        # The transaction mode.
         self.rebate_type = rebate_type
 
     def validate(self):

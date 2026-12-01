@@ -21,7 +21,7 @@ class GetCustomerOrderListResponseBody(DaraModel):
         success: bool = None,
         total: int = None,
     ):
-        # The details of the access denial.
+        # The access denial details.
         self.access_denied_detail = access_denied_detail
         # The status code.
         self.code = code
@@ -33,11 +33,11 @@ class GetCustomerOrderListResponseBody(DaraModel):
         self.message = message
         # The page number.
         self.page_no = page_no
-        # The number of entries per page.
+        # The page size.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
         # The total number of entries.
         self.total = total
@@ -157,26 +157,23 @@ class GetCustomerOrderListResponseBodyData(DaraModel):
         self.customer_account = customer_account
         # The customer classification.
         self.customer_classification = customer_classification
-        # The customer UID.
+        # The UID of the customer.
         self.customer_uid = customer_uid
-        # The coupon amount.
+        # The voucher amount.
         self.deducted_amount_by_coupons = deducted_amount_by_coupons
         # The discounted price.
         self.discounted_price = discounted_price
         # The order ID.
         self.order_id = order_id
-        # The order status. Valid values:
-        # - 1: unpaid
-        # - 2: paid
-        # - 3: canceled.
+        # The order status. Valid values: 1: Unpaid. 2: Paid. 3: Canceled.
         self.order_status = order_status
-        # The order type. Valid values: BUY, UPGRADE, DOWNGRADE, RENEW, REFUND, OTHERS.
+        # The order type. Valid values: BUY, UPGRADE, DOWNGRADE, RENEW, REFUND, and OTHERS.
         self.order_type = order_type
         # The payment time.
         self.paid_at = paid_at
-        # The payment type. Valid values:
-        # - 1: non-delegated payment
-        # - 2: delegated payment.
+        # The payment method. Valid values:
+        # - 1: Self-paid.
+        # - 2: Paid on behalf.
         self.pay_type = pay_type
         # The original price or list price.
         self.price = price
@@ -186,8 +183,9 @@ class GetCustomerOrderListResponseBodyData(DaraModel):
         self.product_name = product_name
         # The opportunity ID.
         self.project_id = project_id
-        # The employee who follows up with the customer.
+        # The RAM account of the customer manager.
         self.ram_account_for_customer_managers = ram_account_for_customer_managers
+        # The transaction mode. Valid values: 1: Domestic reseller. 2: Domestic payer.
         self.rebate_type = rebate_type
 
     def validate(self):

@@ -1,3 +1,6 @@
+2026-12-01 Version: 1.2.4
+- Generated python 2025-02-27 for Agency.
+
 2026-11-18 Version: 1.2.2
 - Update API GetCustomerOrderList: add request parameters RebateType.
 - Update API GetCustomerOrderList: add response parameters Body.Data.$.RebateType.
