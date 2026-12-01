@@ -17,15 +17,15 @@ class OpenServiceHeaders(DaraModel):
         x_request_id: str = None,
     ):
         self.common_headers = common_headers
-        # 旧版租户签名使用的接入 AK。预发自助开通和探测时省略。
+        # The AccessKey used for legacy tenant signatures. Omit this header during pre-release self-service activation and probing.
         self.x_gwaccess = x_gwaccess
-        # 旧版租户签名使用的请求随机串，每次请求重新生成。预发自助开通和探测时省略。
+        # The random string used for legacy tenant signatures, regenerated for each request. Omit this header during pre-release self-service activation and probing.
         self.x_gwnonce = x_gwnonce
-        # 旧版租户签名使用的 HMAC-SHA256 签名，64 位小写十六进制。预发自助开通和探测时省略。
+        # The HMAC-SHA256 signature used for legacy tenant signatures, represented as a 64-character lowercase hexadecimal string. Omit this header during pre-release self-service activation and probing.
         self.x_gwsignature = x_gwsignature
-        # 旧版租户签名使用的 Unix 毫秒时间戳。预发自助开通和探测时省略。
+        # The UNIX millisecond timestamp used for legacy tenant signatures. Omit this header during pre-release self-service activation and probing.
         self.x_gwtimestamp = x_gwtimestamp
-        # 必填的客户请求关联号，恰好一个，匹配 [A-Za-z0-9._:-]{1,128}；不能使用 gw-ingress- 保留前缀。仅用于关联本次调用，不是订单号或幂等令牌。
+        # Required. The customer request correlation ID. Exactly one ID is allowed, matching the pattern [A-Za-z0-9._:-]{1,128}. The reserved prefix gw-ingress- cannot be used. This ID is only used to correlate the current call and is not an order ID or idempotency token.
         # 
         # This parameter is required.
         self.x_request_id = x_request_id

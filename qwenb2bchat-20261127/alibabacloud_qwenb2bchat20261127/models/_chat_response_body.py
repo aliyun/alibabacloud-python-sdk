@@ -18,19 +18,19 @@ class ChatResponseBody(DaraModel):
         error_msg: str = None,
         request_id: str = None,
     ):
-        # 开通 HTTP 音频输出后，完整 JSON 可在 audioFrames 中返回音频帧。type 为 audio 时，data 为 Base64 音频数据，last 为布尔末帧标识。type 为 error 时可含 code、requestId 和 message。无音频时可为空或省略。
+        # After HTTP audio output is enabled, the complete JSON can return audio frames in audioFrames. When type is audio, data is Base64 audio data, and last is a Boolean identifier for the last frame. When type is error, it may contain code, requestId, and message. It can be empty or omitted when no audio is available.
         self.audio_frames = audio_frames
-        # 用于关联响应帧与原业务请求和会话的信息。
+        # The information used to associate the response frame with the original business request and session.
         self.communication = communication
-        # 可选业务对象，字段按实际响应出现。单帧 HTTP 音频响应的 data 也可能直接为 Base64 字符串；多态音频完整形状见接口说明。客户端不得假定固定字段全部存在。
+        # The optional business object. Fields appear based on the actual response. For single-frame HTTP audio responses, the data field may directly be a Base64 string. For the complete polymorphic audio structure, refer to the API description. Clients must not assume that all fixed fields are present.
         self.data = data
-        # 可选错误对象，出现时按失败处理。准备阶段可用错误HTTP状态+JSON返回；已识别业务错误可保留HTTP200，SSE首帧提交后用错误终帧表达。优先结合HTTP X-Request-Id关联。
+        # The optional error object. If present, treat the request as failed. During the preparation phase, an error HTTP status code and JSON can be returned. For identified business errors, HTTP 200 can be retained, and an error final frame can be used after the first SSE frame is submitted. Prioritize using the HTTP X-Request-Id for correlation.
         self.error = error
-        # 可选字符串或数值，成功业务响应可为数字0；非零或失败码按错误处理。未返回本字段不自动判失败，须综合 error、HTTP 和流终帧。
+        # The optional string or numeric value. A value of 0 indicates a successful business response, whereas non-zero or failure codes are treated as errors. The absence of this field does not automatically indicate a failure. You must evaluate the error, HTTP status, and stream end frame to determine the overall result.
         self.error_code = error_code
-        # 与响应顶层业务状态码对应的说明。
+        # The description that corresponds to the top-level business status code in the response.
         self.error_msg = error_msg
-        # 响应顶层可选的业务请求关联号。POP 请求号由响应头 x-acs-request-id 提供。
+        # The optional business request correlation ID at the top level of the response. The POP request ID is provided in the x-acs-request-id response header.
         self.request_id = request_id
 
     def validate(self):
@@ -113,11 +113,11 @@ class ChatResponseBodyError(DaraModel):
         message: str = None,
         request_id: str = None,
     ):
-        # 可选的错误码，可为字符串或数值，表示服务或 Agent 的具体错误类型。程序应按 code 判断，不依赖 message 全文；数值业务码 500 不代表 HTTP 状态一定为 500。
+        # The optional error code, which can be a string or a number, indicating the specific error type of the service or agent. Programs should make judgments based on code rather than relying on the full text of message. A numeric business code of 500 does not necessarily mean the HTTP status code is 500.
         self.code = code
-        # 业务错误的说明文本。
+        # The descriptive text of the business error.
         self.message = message
-        # 失败调用的业务请求关联号，用于定位问题。
+        # The business request correlation ID for failed calls, used to troubleshoot issues.
         self.request_id = request_id
 
     def validate(self):
@@ -159,11 +159,11 @@ class ChatResponseBodyData(DaraModel):
         extra_info: main_models.ChatResponseBodyDataExtraInfo = None,
         messages: List[main_models.ChatResponseBodyDataMessages] = None,
     ):
-        # 可选业务调试信息，可省略或为 null。在支持的联调场景中可能包含 intentLabel；具体结构和返回时机按实际响应读取。
+        # The optional business debug information, which can be omitted or null. In supported joint debugging scenarios, it may contain intentLabel. Read the specific structure and return timing based on the actual response.
         self.debug = debug
-        # 业务响应附带的可选扩展信息。inputResources 是本轮输入资源的处理结果数组，元素可含 contentIndex、type、resourceId、url 和 fileName。contentIndex 是原始消息 content 数组的零起始下标，文本块也计数。
+        # The optional extra information attached to the business response. inputResources is an array of processing results for the input resources in the current round. Elements may contain contentIndex, type, resourceId, url, and fileName. contentIndex is the zero-based index of the original message content array, and text blocks are also counted.
         self.extra_info = extra_info
-        # 可选数组，可能含多条正文、过程或卡片消息。multi_load/iframe 文本为累计快照，不将每帧全文重复拼接；不要固定只取 messages[0]。
+        # The optional array that may contain multiple body, process, or card messages. The multi_load/iframe text is a cumulative snapshot. Do not concatenate the full text of each frame repeatedly. Do not always retrieve only messages[0].
         self.messages = messages
 
     def validate(self):
@@ -217,13 +217,13 @@ class ChatResponseBodyDataMessages(DaraModel):
         mime_type: str = None,
         status: str = None,
     ):
-        # 可选多态内容，按 mimeType 解析。multi_load/iframe 常为累计文本快照；后帧更新当前内容。过程、卡片按各自类型处理，不把任意 content 强转字符串。
+        # The optional polymorphic content, parsed based on mimeType. The multi_load/iframe content is typically a cumulative text snapshot, and subsequent frames update the current content. Process and card messages are handled based on their respective types. Do not force-cast arbitrary content to a string.
         self.content = content
-        # 可选、可扩展的消息元数据。正文消息可通过 multiLoad 提供卡片；过程消息可按类型包含 sourceSeq、type、barTitle、content，用于关联和展示相应内容。
+        # The optional and extensible message metadata. Body messages can provide cards through multiLoad. Process messages can include sourceSeq, type, barTitle, and content based on the type to associate and display the corresponding content.
         self.meta_data = meta_data
-        # 消息类型，按此值解析正文、进度及可选信号和追问。常见类型见接入说明。
+        # The message type. Parse the body, progress, and optional signals and follow-up questions based on this value. For common types, refer to the integration guide.
         self.mime_type = mime_type
-        # 可选消息状态，如 processing、complete；complete 只结束该消息，不替代 SSE event:complete。HTTP200 或单条消息complete都不足以判定整次流成功。
+        # The optional message status, such as processing or complete. The complete status only ends the current message and does not replace the SSE event:complete. An HTTP 200 status code or a single message complete status is not sufficient to determine the success of the entire stream.
         self.status = status
 
     def validate(self):
@@ -275,15 +275,15 @@ class ChatResponseBodyDataMessagesMetaData(DaraModel):
         source_seq: str = None,
         type: str = None,
     ):
-        # 用于展示当前过程的上下文标题。处理状态见对应消息的 status。
+        # The context title used to display the current process. For the processing status, refer to the status of the corresponding message.
         self.bar_title = bar_title
-        # 数据结构随模块类型变化。bar/progress 中，思考过程使用 body，工具和结束提示使用 title，过程中检索资料或图片分别使用 docs、images。完整键和示例见接入说明。
+        # The data structure varies based on the module type. In bar/progress, the thinking process uses body, tools and completion prompts use title, and retrieved materials or images during the process use docs and images respectively. For complete keys and examples, refer to the integration guide.
         self.content = content
-        # 与正文关联的结构化内容列表，例如图文卡片，按消息类型返回。
+        # The list of structured content associated with the body, such as image-text cards, returned based on the message type.
         self.multi_load = multi_load
-        # 按本次请求和 sourceSeq 关联同一模块的更新。新的完整快照替换旧快照。
+        # Associates updates of the same module based on the current request and sourceSeq. A new complete snapshot replaces the old snapshot.
         self.source_seq = source_seq
-        # 例如 bar_thinking、bar_tool、bar_think_finish、bar_ref_source_inline 或 bar_image_inline。按实际类型选择展示组件。
+        # The process module type, such as bar_thinking, bar_tool, bar_think_finish, bar_ref_source_inline, or bar_image_inline. Select the display component based on the actual type.
         self.type = type
 
     def validate(self):
@@ -345,11 +345,11 @@ class ChatResponseBodyDataMessagesMetaDataMultiLoad(DaraModel):
         source_seq: str = None,
         type: str = None,
     ):
-        # 可选，结构随卡片类型变化。图文卡片可含资源列表。
+        # The optional content. The structure varies based on the card type. Image-text cards may contain resources.
         self.content = content
-        # 与正文中的卡片引用关联。相同标识代表同一卡片。
+        # Associates with the card reference in the body. The same ID represents the same card.
         self.source_seq = source_seq
-        # 按类型选择卡片展示组件。
+        # Selects the card display component based on the type.
         self.type = type
 
     def validate(self):
@@ -389,7 +389,7 @@ class ChatResponseBodyDataExtraInfo(DaraModel):
         self,
         input_resources: List[main_models.ChatResponseBodyDataExtraInfoInputResources] = None,
     ):
-        # 仅在响应提供本轮输入资源处理结果时返回。
+        # Returned only when the response provides the processing results of the input resources in the current round.
         self.input_resources = input_resources
 
     def validate(self):
@@ -429,15 +429,15 @@ class ChatResponseBodyDataExtraInfoInputResources(DaraModel):
         type: str = None,
         url: str = None,
     ):
-        # 从零开始，按原始 content 数组计数，包含文本块。
+        # The zero-based index in the original content array, including text blocks.
         self.content_index = content_index
-        # 有文件名时返回。
+        # The file name, returned when available.
         self.file_name = file_name
-        # 本轮输入资源的标识，用于关联对应资源。
+        # The ID of the input resource in the current round, used to associate the corresponding resource.
         self.resource_id = resource_id
-        # 原始内容块对应的资源类型。
+        # The resource type corresponding to the original content block.
         self.type = type
-        # 本轮输入资源的可访问地址。
+        # The accessible URL of the input resource in the current round.
         self.url = url
 
     def validate(self):
@@ -491,11 +491,11 @@ class ChatResponseBodyCommunication(DaraModel):
         response_id: int = None,
         session_id: str = None,
     ):
-        # 当前响应所属的业务请求 ID，返回时与请求中的 communication.requestId 一致。
+        # The business request ID to which the current response belongs. When returned, it is consistent with communication.requestId in the request.
         self.request_id = request_id
-        # 可选整数，业务响应帧标识；网关多帧聚合可为0。不代表可对所有网络帧排序的序列号，也不是会话或请求ID。
+        # The optional integer that identifies the business response frame. It can be 0 for gateway multi-frame aggregation. It does not represent a sequence number that can sort all network frames, nor is it a session or request ID.
         self.response_id = response_id
-        # 当前响应所属的客户会话 ID。
+        # The customer session ID to which the current response belongs.
         self.session_id = session_id
 
     def validate(self):
@@ -530,8 +530,6 @@ class ChatResponseBodyCommunication(DaraModel):
 
         return self
 
-
-
 class ChatResponseBodyAudioFrames(DaraModel):
     def __init__(
         self,
@@ -542,17 +540,17 @@ class ChatResponseBodyAudioFrames(DaraModel):
         request_id: str = None,
         type: str = None,
     ):
-        # 音频处理失败时可能提供。
+        # The error code, which may be provided when audio processing fails.
         self.code = code
-        # 音频帧的 Base64 数据。末帧的值可以为空字符串。
+        # The Base64 data of the audio frame. The value for the last frame can be an empty string.
         self.data = data
-        # true 表示本路音频的最后一帧。
+        # Indicates whether this is the last frame of the current audio stream. A value of true indicates the last frame.
         self.last = last
-        # 音频处理失败时按实际错误返回。
+        # The error message returned based on the actual error when audio processing fails.
         self.message = message
-        # 用于关联音频错误与本次业务请求。
+        # The request ID used to associate the audio error with the current business request.
         self.request_id = request_id
-        # audio 表示音频，error 表示处理失败。
+        # The frame type. audio indicates an audio frame, and error indicates a processing failure.
         self.type = type
 
     def validate(self):

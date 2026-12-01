@@ -54,6 +54,13 @@ class Client(OpenApiClient):
         runtime: RuntimeOptions,
     ) -> Generator[main_models.ChatResponse, None, None]:
         request.validate()
+        body = {}
+        if not DaraCore.is_null(request.communication):
+            body['communication'] = request.communication
+        if not DaraCore.is_null(request.data):
+            body['data'] = request.data
+        if not DaraCore.is_null(request.params):
+            body['params'] = request.params
         real_headers = {}
         if not DaraCore.is_null(headers.common_headers):
             real_headers = headers.common_headers
@@ -74,7 +81,8 @@ class Client(OpenApiClient):
         if not DaraCore.is_null(headers.x_request_id):
             real_headers['X-Request-Id'] = str(headers.x_request_id)
         req = open_api_util_models.OpenApiRequest(
-            headers = real_headers
+            headers = real_headers,
+            body = Utils.parse_to_map(body)
         )
         params = open_api_util_models.Params(
             action = 'Chat',
@@ -108,6 +116,13 @@ class Client(OpenApiClient):
         runtime: RuntimeOptions,
     ) -> AsyncGenerator[main_models.ChatResponse, None, None]:
         request.validate()
+        body = {}
+        if not DaraCore.is_null(request.communication):
+            body['communication'] = request.communication
+        if not DaraCore.is_null(request.data):
+            body['data'] = request.data
+        if not DaraCore.is_null(request.params):
+            body['params'] = request.params
         real_headers = {}
         if not DaraCore.is_null(headers.common_headers):
             real_headers = headers.common_headers
@@ -128,7 +143,8 @@ class Client(OpenApiClient):
         if not DaraCore.is_null(headers.x_request_id):
             real_headers['X-Request-Id'] = str(headers.x_request_id)
         req = open_api_util_models.OpenApiRequest(
-            headers = real_headers
+            headers = real_headers,
+            body = Utils.parse_to_map(body)
         )
         params = open_api_util_models.Params(
             action = 'Chat',
@@ -162,6 +178,13 @@ class Client(OpenApiClient):
         runtime: RuntimeOptions,
     ) -> main_models.ChatResponse:
         request.validate()
+        body = {}
+        if not DaraCore.is_null(request.communication):
+            body['communication'] = request.communication
+        if not DaraCore.is_null(request.data):
+            body['data'] = request.data
+        if not DaraCore.is_null(request.params):
+            body['params'] = request.params
         real_headers = {}
         if not DaraCore.is_null(headers.common_headers):
             real_headers = headers.common_headers
@@ -182,7 +205,8 @@ class Client(OpenApiClient):
         if not DaraCore.is_null(headers.x_request_id):
             real_headers['X-Request-Id'] = str(headers.x_request_id)
         req = open_api_util_models.OpenApiRequest(
-            headers = real_headers
+            headers = real_headers,
+            body = Utils.parse_to_map(body)
         )
         params = open_api_util_models.Params(
             action = 'Chat',
@@ -207,6 +231,13 @@ class Client(OpenApiClient):
         runtime: RuntimeOptions,
     ) -> main_models.ChatResponse:
         request.validate()
+        body = {}
+        if not DaraCore.is_null(request.communication):
+            body['communication'] = request.communication
+        if not DaraCore.is_null(request.data):
+            body['data'] = request.data
+        if not DaraCore.is_null(request.params):
+            body['params'] = request.params
         real_headers = {}
         if not DaraCore.is_null(headers.common_headers):
             real_headers = headers.common_headers
@@ -227,7 +258,8 @@ class Client(OpenApiClient):
         if not DaraCore.is_null(headers.x_request_id):
             real_headers['X-Request-Id'] = str(headers.x_request_id)
         req = open_api_util_models.OpenApiRequest(
-            headers = real_headers
+            headers = real_headers,
+            body = Utils.parse_to_map(body)
         )
         params = open_api_util_models.Params(
             action = 'Chat',
@@ -260,6 +292,116 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = main_models.ChatHeaders()
         return await self.chat_with_options_async(request, headers, runtime)
+
+    def manage_agent_entitlements_with_options(
+        self,
+        request: main_models.ManageAgentEntitlementsRequest,
+        headers: main_models.ManageAgentEntitlementsHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.ManageAgentEntitlementsResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.action):
+            body['action'] = request.action
+        if not DaraCore.is_null(request.edition):
+            body['edition'] = request.edition
+        if not DaraCore.is_null(request.operation_id):
+            body['operationId'] = request.operation_id
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.x_gwaccess):
+            real_headers['X-GW-Access'] = str(headers.x_gwaccess)
+        if not DaraCore.is_null(headers.x_gwnonce):
+            real_headers['X-GW-Nonce'] = str(headers.x_gwnonce)
+        if not DaraCore.is_null(headers.x_gwsignature):
+            real_headers['X-GW-Signature'] = str(headers.x_gwsignature)
+        if not DaraCore.is_null(headers.x_gwtimestamp):
+            real_headers['X-GW-Timestamp'] = str(headers.x_gwtimestamp)
+        if not DaraCore.is_null(headers.x_request_id):
+            real_headers['X-Request-Id'] = str(headers.x_request_id)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ManageAgentEntitlements',
+            version = '2026-11-27',
+            protocol = 'HTTPS',
+            pathname = f'/v1/api/agent/entitlements',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ManageAgentEntitlementsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def manage_agent_entitlements_with_options_async(
+        self,
+        request: main_models.ManageAgentEntitlementsRequest,
+        headers: main_models.ManageAgentEntitlementsHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.ManageAgentEntitlementsResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.action):
+            body['action'] = request.action
+        if not DaraCore.is_null(request.edition):
+            body['edition'] = request.edition
+        if not DaraCore.is_null(request.operation_id):
+            body['operationId'] = request.operation_id
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.x_gwaccess):
+            real_headers['X-GW-Access'] = str(headers.x_gwaccess)
+        if not DaraCore.is_null(headers.x_gwnonce):
+            real_headers['X-GW-Nonce'] = str(headers.x_gwnonce)
+        if not DaraCore.is_null(headers.x_gwsignature):
+            real_headers['X-GW-Signature'] = str(headers.x_gwsignature)
+        if not DaraCore.is_null(headers.x_gwtimestamp):
+            real_headers['X-GW-Timestamp'] = str(headers.x_gwtimestamp)
+        if not DaraCore.is_null(headers.x_request_id):
+            real_headers['X-Request-Id'] = str(headers.x_request_id)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ManageAgentEntitlements',
+            version = '2026-11-27',
+            protocol = 'HTTPS',
+            pathname = f'/v1/api/agent/entitlements',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ManageAgentEntitlementsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def manage_agent_entitlements(
+        self,
+        request: main_models.ManageAgentEntitlementsRequest,
+    ) -> main_models.ManageAgentEntitlementsResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.ManageAgentEntitlementsHeaders()
+        return self.manage_agent_entitlements_with_options(request, headers, runtime)
+
+    async def manage_agent_entitlements_async(
+        self,
+        request: main_models.ManageAgentEntitlementsRequest,
+    ) -> main_models.ManageAgentEntitlementsResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.ManageAgentEntitlementsHeaders()
+        return await self.manage_agent_entitlements_with_options_async(request, headers, runtime)
 
     def open_service_with_options(
         self,
