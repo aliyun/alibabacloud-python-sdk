@@ -149,7 +149,7 @@ class DescribeScheduleTasksResponseBodyDataTimerInfos(DaraModel):
     ):
         # The task type.
         self.action = action
-        # The ID of the scheduled O\\&M task.
+        # The ID of the scheduled O\&M task.
         self.crontab_job_id = crontab_job_id
         # The cluster ID.
         self.dbcluster_id = dbcluster_id

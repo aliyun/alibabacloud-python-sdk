@@ -14,13 +14,18 @@ class CreateKBSyncLinkResponseBody(DaraModel):
         link_id: str = None,
         link_name: str = None,
         request_id: str = None,
+        selection_mode: str = None,
+        selection_rules: str = None,
         source_dir: str = None,
         sync_interval_minutes: int = None,
         sync_status: str = None,
+        task_id: int = None,
     ):
         # The client identifier.
         self.client_id = client_id
-        # The creation time. The time is displayed in ISO 8601 format in the UTC time zone (format: YYYY-MM-DDTHH:mm:ssZ).
+        # The creation time.
+        # 
+        # The time is in ISO 8601 format and follows the UTC time zone (format: YYYY-MM-DDTHH:mm:ssZ).
         self.creation_time = creation_time
         # The description of the synchronization link.
         self.description = description
@@ -32,6 +37,10 @@ class CreateKBSyncLinkResponseBody(DaraModel):
         self.link_name = link_name
         # The request ID.
         self.request_id = request_id
+        # Returns the current configuration, which does not indicate that synchronization is complete. May not be returned if not set.
+        self.selection_mode = selection_mode
+        # Returns the current configuration, which does not indicate that synchronization is complete. May not be returned if not set.
+        self.selection_rules = selection_rules
         # The address of the source directory for synchronization.
         self.source_dir = source_dir
         # The synchronization interval, in minutes.
@@ -42,6 +51,8 @@ class CreateKBSyncLinkResponseBody(DaraModel):
         # - PAUSED
         # - DELETING
         self.sync_status = sync_status
+        # The ID of the asynchronous configuration task.
+        self.task_id = task_id
 
     def validate(self):
         pass
@@ -72,6 +83,12 @@ class CreateKBSyncLinkResponseBody(DaraModel):
         if self.request_id is not None:
             result['RequestId'] = self.request_id
 
+        if self.selection_mode is not None:
+            result['SelectionMode'] = self.selection_mode
+
+        if self.selection_rules is not None:
+            result['SelectionRules'] = self.selection_rules
+
         if self.source_dir is not None:
             result['SourceDir'] = self.source_dir
 
@@ -80,6 +97,9 @@ class CreateKBSyncLinkResponseBody(DaraModel):
 
         if self.sync_status is not None:
             result['SyncStatus'] = self.sync_status
+
+        if self.task_id is not None:
+            result['TaskId'] = self.task_id
 
         return result
 
@@ -106,6 +126,12 @@ class CreateKBSyncLinkResponseBody(DaraModel):
         if m.get('RequestId') is not None:
             self.request_id = m.get('RequestId')
 
+        if m.get('SelectionMode') is not None:
+            self.selection_mode = m.get('SelectionMode')
+
+        if m.get('SelectionRules') is not None:
+            self.selection_rules = m.get('SelectionRules')
+
         if m.get('SourceDir') is not None:
             self.source_dir = m.get('SourceDir')
 
@@ -114,6 +140,9 @@ class CreateKBSyncLinkResponseBody(DaraModel):
 
         if m.get('SyncStatus') is not None:
             self.sync_status = m.get('SyncStatus')
+
+        if m.get('TaskId') is not None:
+            self.task_id = m.get('TaskId')
 
         return self
 

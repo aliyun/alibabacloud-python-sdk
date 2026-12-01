@@ -3576,6 +3576,8 @@ class Client(OpenApiClient):
             query['DBClusterId'] = request.dbcluster_id
         if not DaraCore.is_null(request.dbname):
             query['DBName'] = request.dbname
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.node_type):
             query['NodeType'] = request.node_type
         if not DaraCore.is_null(request.owner_account):
@@ -3630,6 +3632,8 @@ class Client(OpenApiClient):
             query['DBClusterId'] = request.dbcluster_id
         if not DaraCore.is_null(request.dbname):
             query['DBName'] = request.dbname
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.node_type):
             query['NodeType'] = request.node_type
         if not DaraCore.is_null(request.owner_account):
@@ -4882,6 +4886,8 @@ class Client(OpenApiClient):
             query['Comment'] = request.comment
         if not DaraCore.is_null(request.dbcluster_id):
             query['DBClusterId'] = request.dbcluster_id
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.owner_account):
             query['OwnerAccount'] = request.owner_account
         if not DaraCore.is_null(request.owner_id):
@@ -4922,6 +4928,8 @@ class Client(OpenApiClient):
             query['Comment'] = request.comment
         if not DaraCore.is_null(request.dbcluster_id):
             query['DBClusterId'] = request.dbcluster_id
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.owner_account):
             query['OwnerAccount'] = request.owner_account
         if not DaraCore.is_null(request.owner_id):
@@ -7004,6 +7012,8 @@ class Client(OpenApiClient):
             query['AccountPrivilege'] = request.account_privilege
         if not DaraCore.is_null(request.character_set_name):
             query['CharacterSetName'] = request.character_set_name
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.collate):
             query['Collate'] = request.collate
         if not DaraCore.is_null(request.ctype):
@@ -7014,6 +7024,8 @@ class Client(OpenApiClient):
             query['DBDescription'] = request.dbdescription
         if not DaraCore.is_null(request.dbname):
             query['DBName'] = request.dbname
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.owner_account):
             query['OwnerAccount'] = request.owner_account
         if not DaraCore.is_null(request.owner_id):
@@ -7054,6 +7066,8 @@ class Client(OpenApiClient):
             query['AccountPrivilege'] = request.account_privilege
         if not DaraCore.is_null(request.character_set_name):
             query['CharacterSetName'] = request.character_set_name
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.collate):
             query['Collate'] = request.collate
         if not DaraCore.is_null(request.ctype):
@@ -7064,6 +7078,8 @@ class Client(OpenApiClient):
             query['DBDescription'] = request.dbdescription
         if not DaraCore.is_null(request.dbname):
             query['DBName'] = request.dbname
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.owner_account):
             query['OwnerAccount'] = request.owner_account
         if not DaraCore.is_null(request.owner_id):
@@ -7956,6 +7972,10 @@ class Client(OpenApiClient):
     ) -> main_models.CreateKBSyncLinkResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.ai_table_mcp_endpoint):
+            query['AiTableMcpEndpoint'] = request.ai_table_mcp_endpoint
+        if not DaraCore.is_null(request.chat_member_stale_ttl_seconds):
+            query['ChatMemberStaleTtlSeconds'] = request.chat_member_stale_ttl_seconds
         if not DaraCore.is_null(request.client_id):
             query['ClientId'] = request.client_id
         if not DaraCore.is_null(request.client_secret):
@@ -7972,8 +7992,16 @@ class Client(OpenApiClient):
             query['McpEndpoint'] = request.mcp_endpoint
         if not DaraCore.is_null(request.region_id):
             query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.selection_mode):
+            query['SelectionMode'] = request.selection_mode
+        if not DaraCore.is_null(request.selection_rules):
+            query['SelectionRules'] = request.selection_rules
         if not DaraCore.is_null(request.sheet_mcp_endpoint):
             query['SheetMcpEndpoint'] = request.sheet_mcp_endpoint
+        if not DaraCore.is_null(request.source_config):
+            query['SourceConfig'] = request.source_config
+        if not DaraCore.is_null(request.source_delete_sync_enabled):
+            query['SourceDeleteSyncEnabled'] = request.source_delete_sync_enabled
         if not DaraCore.is_null(request.source_dir):
             query['SourceDir'] = request.source_dir
         if not DaraCore.is_null(request.source_type):
@@ -8014,6 +8042,10 @@ class Client(OpenApiClient):
     ) -> main_models.CreateKBSyncLinkResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.ai_table_mcp_endpoint):
+            query['AiTableMcpEndpoint'] = request.ai_table_mcp_endpoint
+        if not DaraCore.is_null(request.chat_member_stale_ttl_seconds):
+            query['ChatMemberStaleTtlSeconds'] = request.chat_member_stale_ttl_seconds
         if not DaraCore.is_null(request.client_id):
             query['ClientId'] = request.client_id
         if not DaraCore.is_null(request.client_secret):
@@ -8030,8 +8062,16 @@ class Client(OpenApiClient):
             query['McpEndpoint'] = request.mcp_endpoint
         if not DaraCore.is_null(request.region_id):
             query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.selection_mode):
+            query['SelectionMode'] = request.selection_mode
+        if not DaraCore.is_null(request.selection_rules):
+            query['SelectionRules'] = request.selection_rules
         if not DaraCore.is_null(request.sheet_mcp_endpoint):
             query['SheetMcpEndpoint'] = request.sheet_mcp_endpoint
+        if not DaraCore.is_null(request.source_config):
+            query['SourceConfig'] = request.source_config
+        if not DaraCore.is_null(request.source_delete_sync_enabled):
+            query['SourceDeleteSyncEnabled'] = request.source_delete_sync_enabled
         if not DaraCore.is_null(request.source_dir):
             query['SourceDir'] = request.source_dir
         if not DaraCore.is_null(request.source_type):
@@ -8098,6 +8138,8 @@ class Client(OpenApiClient):
             query['RegionId'] = request.region_id
         if not DaraCore.is_null(request.search_mode):
             query['SearchMode'] = request.search_mode
+        if not DaraCore.is_null(request.source_delete_sync_enabled):
+            query['SourceDeleteSyncEnabled'] = request.source_delete_sync_enabled
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -8136,6 +8178,8 @@ class Client(OpenApiClient):
             query['RegionId'] = request.region_id
         if not DaraCore.is_null(request.search_mode):
             query['SearchMode'] = request.search_mode
+        if not DaraCore.is_null(request.source_delete_sync_enabled):
+            query['SourceDeleteSyncEnabled'] = request.source_delete_sync_enabled
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -11898,10 +11942,14 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.backup_retention_policy_on_cluster_deletion):
             query['BackupRetentionPolicyOnClusterDeletion'] = request.backup_retention_policy_on_cluster_deletion
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.cloud_provider):
             query['CloudProvider'] = request.cloud_provider
         if not DaraCore.is_null(request.dbcluster_id):
             query['DBClusterId'] = request.dbcluster_id
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.owner_account):
             query['OwnerAccount'] = request.owner_account
         if not DaraCore.is_null(request.owner_id):
@@ -11938,10 +11986,14 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.backup_retention_policy_on_cluster_deletion):
             query['BackupRetentionPolicyOnClusterDeletion'] = request.backup_retention_policy_on_cluster_deletion
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.cloud_provider):
             query['CloudProvider'] = request.cloud_provider
         if not DaraCore.is_null(request.dbcluster_id):
             query['DBClusterId'] = request.dbcluster_id
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.owner_account):
             query['OwnerAccount'] = request.owner_account
         if not DaraCore.is_null(request.owner_id):
@@ -12534,10 +12586,14 @@ class Client(OpenApiClient):
     ) -> main_models.DeleteDatabaseResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.dbcluster_id):
             query['DBClusterId'] = request.dbcluster_id
         if not DaraCore.is_null(request.dbname):
             query['DBName'] = request.dbname
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.owner_account):
             query['OwnerAccount'] = request.owner_account
         if not DaraCore.is_null(request.owner_id):
@@ -12572,10 +12628,14 @@ class Client(OpenApiClient):
     ) -> main_models.DeleteDatabaseResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.dbcluster_id):
             query['DBClusterId'] = request.dbcluster_id
         if not DaraCore.is_null(request.dbname):
             query['DBName'] = request.dbname
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.owner_account):
             query['OwnerAccount'] = request.owner_account
         if not DaraCore.is_null(request.owner_id):
@@ -33565,6 +33625,76 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.describe_search_parameters_with_options_async(request, runtime)
 
+    def describe_search_serverless_conf_with_options(
+        self,
+        request: main_models.DescribeSearchServerlessConfRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeSearchServerlessConfResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dbcluster_id):
+            query['DBClusterId'] = request.dbcluster_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeSearchServerlessConf',
+            version = '2017-08-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeSearchServerlessConfResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def describe_search_serverless_conf_with_options_async(
+        self,
+        request: main_models.DescribeSearchServerlessConfRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeSearchServerlessConfResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dbcluster_id):
+            query['DBClusterId'] = request.dbcluster_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeSearchServerlessConf',
+            version = '2017-08-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeSearchServerlessConfResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def describe_search_serverless_conf(
+        self,
+        request: main_models.DescribeSearchServerlessConfRequest,
+    ) -> main_models.DescribeSearchServerlessConfResponse:
+        runtime = RuntimeOptions()
+        return self.describe_search_serverless_conf_with_options(request, runtime)
+
+    async def describe_search_serverless_conf_async(
+        self,
+        request: main_models.DescribeSearchServerlessConfRequest,
+    ) -> main_models.DescribeSearchServerlessConfResponse:
+        runtime = RuntimeOptions()
+        return await self.describe_search_serverless_conf_with_options_async(request, runtime)
+
     def describe_shared_backups_with_options(
         self,
         request: main_models.DescribeSharedBackupsRequest,
@@ -35383,6 +35513,76 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.disable_polar_claw_plugin_with_options_async(request, runtime)
 
+    def disable_search_serverless_with_options(
+        self,
+        request: main_models.DisableSearchServerlessRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DisableSearchServerlessResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dbcluster_id):
+            query['DBClusterId'] = request.dbcluster_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DisableSearchServerless',
+            version = '2017-08-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DisableSearchServerlessResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def disable_search_serverless_with_options_async(
+        self,
+        request: main_models.DisableSearchServerlessRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DisableSearchServerlessResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dbcluster_id):
+            query['DBClusterId'] = request.dbcluster_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DisableSearchServerless',
+            version = '2017-08-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DisableSearchServerlessResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def disable_search_serverless(
+        self,
+        request: main_models.DisableSearchServerlessRequest,
+    ) -> main_models.DisableSearchServerlessResponse:
+        runtime = RuntimeOptions()
+        return self.disable_search_serverless_with_options(request, runtime)
+
+    async def disable_search_serverless_async(
+        self,
+        request: main_models.DisableSearchServerlessRequest,
+    ) -> main_models.DisableSearchServerlessResponse:
+        runtime = RuntimeOptions()
+        return await self.disable_search_serverless_with_options_async(request, runtime)
+
     def enable_aidbcluster_dataset_service_with_options(
         self,
         request: main_models.EnableAIDBClusterDatasetServiceRequest,
@@ -36317,6 +36517,96 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.enable_sqlrate_limiting_rules_with_options_async(request, runtime)
 
+    def enable_search_serverless_with_options(
+        self,
+        request: main_models.EnableSearchServerlessRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.EnableSearchServerlessResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dbcluster_id):
+            query['DBClusterId'] = request.dbcluster_id
+        if not DaraCore.is_null(request.scale_max):
+            query['ScaleMax'] = request.scale_max
+        if not DaraCore.is_null(request.scale_min):
+            query['ScaleMin'] = request.scale_min
+        if not DaraCore.is_null(request.serverless_rule_cpu_enlarge_threshold):
+            query['ServerlessRuleCpuEnlargeThreshold'] = request.serverless_rule_cpu_enlarge_threshold
+        if not DaraCore.is_null(request.serverless_rule_cpu_shrink_threshold):
+            query['ServerlessRuleCpuShrinkThreshold'] = request.serverless_rule_cpu_shrink_threshold
+        if not DaraCore.is_null(request.serverless_rule_mode):
+            query['ServerlessRuleMode'] = request.serverless_rule_mode
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'EnableSearchServerless',
+            version = '2017-08-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.EnableSearchServerlessResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def enable_search_serverless_with_options_async(
+        self,
+        request: main_models.EnableSearchServerlessRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.EnableSearchServerlessResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dbcluster_id):
+            query['DBClusterId'] = request.dbcluster_id
+        if not DaraCore.is_null(request.scale_max):
+            query['ScaleMax'] = request.scale_max
+        if not DaraCore.is_null(request.scale_min):
+            query['ScaleMin'] = request.scale_min
+        if not DaraCore.is_null(request.serverless_rule_cpu_enlarge_threshold):
+            query['ServerlessRuleCpuEnlargeThreshold'] = request.serverless_rule_cpu_enlarge_threshold
+        if not DaraCore.is_null(request.serverless_rule_cpu_shrink_threshold):
+            query['ServerlessRuleCpuShrinkThreshold'] = request.serverless_rule_cpu_shrink_threshold
+        if not DaraCore.is_null(request.serverless_rule_mode):
+            query['ServerlessRuleMode'] = request.serverless_rule_mode
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'EnableSearchServerless',
+            version = '2017-08-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.EnableSearchServerlessResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def enable_search_serverless(
+        self,
+        request: main_models.EnableSearchServerlessRequest,
+    ) -> main_models.EnableSearchServerlessResponse:
+        runtime = RuntimeOptions()
+        return self.enable_search_serverless_with_options(request, runtime)
+
+    async def enable_search_serverless_async(
+        self,
+        request: main_models.EnableSearchServerlessRequest,
+    ) -> main_models.EnableSearchServerlessResponse:
+        runtime = RuntimeOptions()
+        return await self.enable_search_serverless_with_options_async(request, runtime)
+
     def evaluate_region_resource_with_options(
         self,
         request: main_models.EvaluateRegionResourceRequest,
@@ -37232,10 +37522,14 @@ class Client(OpenApiClient):
             query['AccountName'] = request.account_name
         if not DaraCore.is_null(request.account_privilege):
             query['AccountPrivilege'] = request.account_privilege
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.dbcluster_id):
             query['DBClusterId'] = request.dbcluster_id
         if not DaraCore.is_null(request.dbname):
             query['DBName'] = request.dbname
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.owner_account):
             query['OwnerAccount'] = request.owner_account
         if not DaraCore.is_null(request.owner_id):
@@ -37274,10 +37568,14 @@ class Client(OpenApiClient):
             query['AccountName'] = request.account_name
         if not DaraCore.is_null(request.account_privilege):
             query['AccountPrivilege'] = request.account_privilege
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.dbcluster_id):
             query['DBClusterId'] = request.dbcluster_id
         if not DaraCore.is_null(request.dbname):
             query['DBName'] = request.dbname
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.owner_account):
             query['OwnerAccount'] = request.owner_account
         if not DaraCore.is_null(request.owner_id):
@@ -38882,8 +39180,12 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.account_name):
             query['AccountName'] = request.account_name
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.dbcluster_id):
             query['DBClusterId'] = request.dbcluster_id
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.new_account_password):
             query['NewAccountPassword'] = request.new_account_password
         if not DaraCore.is_null(request.owner_account):
@@ -38924,8 +39226,12 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.account_name):
             query['AccountName'] = request.account_name
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.dbcluster_id):
             query['DBClusterId'] = request.dbcluster_id
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.new_account_password):
             query['NewAccountPassword'] = request.new_account_password
         if not DaraCore.is_null(request.owner_account):
@@ -40188,6 +40494,8 @@ class Client(OpenApiClient):
             query['BackupPolicyLevel'] = request.backup_policy_level
         if not DaraCore.is_null(request.backup_retention_policy_on_cluster_deletion):
             query['BackupRetentionPolicyOnClusterDeletion'] = request.backup_retention_policy_on_cluster_deletion
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.dbcluster_id):
             query['DBClusterId'] = request.dbcluster_id
         if not DaraCore.is_null(request.data_level_1backup_frequency):
@@ -40206,6 +40514,8 @@ class Client(OpenApiClient):
             query['DataLevel2BackupPeriod'] = request.data_level_2backup_period
         if not DaraCore.is_null(request.data_level_2backup_retention_period):
             query['DataLevel2BackupRetentionPeriod'] = request.data_level_2backup_retention_period
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.owner_account):
             query['OwnerAccount'] = request.owner_account
         if not DaraCore.is_null(request.owner_id):
@@ -40256,6 +40566,8 @@ class Client(OpenApiClient):
             query['BackupPolicyLevel'] = request.backup_policy_level
         if not DaraCore.is_null(request.backup_retention_policy_on_cluster_deletion):
             query['BackupRetentionPolicyOnClusterDeletion'] = request.backup_retention_policy_on_cluster_deletion
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.dbcluster_id):
             query['DBClusterId'] = request.dbcluster_id
         if not DaraCore.is_null(request.data_level_1backup_frequency):
@@ -40274,6 +40586,8 @@ class Client(OpenApiClient):
             query['DataLevel2BackupPeriod'] = request.data_level_2backup_period
         if not DaraCore.is_null(request.data_level_2backup_retention_period):
             query['DataLevel2BackupRetentionPeriod'] = request.data_level_2backup_retention_period
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.owner_account):
             query['OwnerAccount'] = request.owner_account
         if not DaraCore.is_null(request.owner_id):
@@ -40998,12 +41312,16 @@ class Client(OpenApiClient):
     ) -> main_models.ModifyDBClusterAccessWhitelistResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.dbcluster_iparray_attribute):
             query['DBClusterIPArrayAttribute'] = request.dbcluster_iparray_attribute
         if not DaraCore.is_null(request.dbcluster_iparray_name):
             query['DBClusterIPArrayName'] = request.dbcluster_iparray_name
         if not DaraCore.is_null(request.dbcluster_id):
             query['DBClusterId'] = request.dbcluster_id
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.modify_mode):
             query['ModifyMode'] = request.modify_mode
         if not DaraCore.is_null(request.owner_account):
@@ -41050,12 +41368,16 @@ class Client(OpenApiClient):
     ) -> main_models.ModifyDBClusterAccessWhitelistResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.dbcluster_iparray_attribute):
             query['DBClusterIPArrayAttribute'] = request.dbcluster_iparray_attribute
         if not DaraCore.is_null(request.dbcluster_iparray_name):
             query['DBClusterIPArrayName'] = request.dbcluster_iparray_name
         if not DaraCore.is_null(request.dbcluster_id):
             query['DBClusterId'] = request.dbcluster_id
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.modify_mode):
             query['ModifyMode'] = request.modify_mode
         if not DaraCore.is_null(request.owner_account):
@@ -41118,10 +41440,14 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.clear_binlog):
             query['ClearBinlog'] = request.clear_binlog
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.dbcluster_id):
             query['DBClusterId'] = request.dbcluster_id
         if not DaraCore.is_null(request.dbnode_ids):
             query['DBNodeIds'] = request.dbnode_ids
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.from_time_service):
             query['FromTimeService'] = request.from_time_service
         if not DaraCore.is_null(request.owner_account):
@@ -41170,10 +41496,14 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.clear_binlog):
             query['ClearBinlog'] = request.clear_binlog
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.dbcluster_id):
             query['DBClusterId'] = request.dbcluster_id
         if not DaraCore.is_null(request.dbnode_ids):
             query['DBNodeIds'] = request.dbnode_ids
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.from_time_service):
             query['FromTimeService'] = request.from_time_service
         if not DaraCore.is_null(request.owner_account):
@@ -41578,10 +41908,14 @@ class Client(OpenApiClient):
     ) -> main_models.ModifyDBClusterDescriptionResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.dbcluster_description):
             query['DBClusterDescription'] = request.dbcluster_description
         if not DaraCore.is_null(request.dbcluster_id):
             query['DBClusterId'] = request.dbcluster_id
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.owner_account):
             query['OwnerAccount'] = request.owner_account
         if not DaraCore.is_null(request.owner_id):
@@ -41616,10 +41950,14 @@ class Client(OpenApiClient):
     ) -> main_models.ModifyDBClusterDescriptionResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.dbcluster_description):
             query['DBClusterDescription'] = request.dbcluster_description
         if not DaraCore.is_null(request.dbcluster_id):
             query['DBClusterId'] = request.dbcluster_id
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.owner_account):
             query['OwnerAccount'] = request.owner_account
         if not DaraCore.is_null(request.owner_id):
@@ -41764,12 +42102,16 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.auto_add_new_nodes):
             query['AutoAddNewNodes'] = request.auto_add_new_nodes
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.dbcluster_id):
             query['DBClusterId'] = request.dbcluster_id
         if not DaraCore.is_null(request.dbendpoint_description):
             query['DBEndpointDescription'] = request.dbendpoint_description
         if not DaraCore.is_null(request.dbendpoint_id):
             query['DBEndpointId'] = request.dbendpoint_id
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.endpoint_config):
             query['EndpointConfig'] = request.endpoint_config
         if not DaraCore.is_null(request.nodes):
@@ -41818,12 +42160,16 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.auto_add_new_nodes):
             query['AutoAddNewNodes'] = request.auto_add_new_nodes
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.dbcluster_id):
             query['DBClusterId'] = request.dbcluster_id
         if not DaraCore.is_null(request.dbendpoint_description):
             query['DBEndpointDescription'] = request.dbendpoint_description
         if not DaraCore.is_null(request.dbendpoint_id):
             query['DBEndpointId'] = request.dbendpoint_id
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.endpoint_config):
             query['EndpointConfig'] = request.endpoint_config
         if not DaraCore.is_null(request.nodes):
@@ -46807,6 +47153,96 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.modify_search_parameters_with_options_async(request, runtime)
 
+    def modify_search_serverless_conf_with_options(
+        self,
+        request: main_models.ModifySearchServerlessConfRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ModifySearchServerlessConfResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dbcluster_id):
+            query['DBClusterId'] = request.dbcluster_id
+        if not DaraCore.is_null(request.scale_max):
+            query['ScaleMax'] = request.scale_max
+        if not DaraCore.is_null(request.scale_min):
+            query['ScaleMin'] = request.scale_min
+        if not DaraCore.is_null(request.serverless_rule_cpu_enlarge_threshold):
+            query['ServerlessRuleCpuEnlargeThreshold'] = request.serverless_rule_cpu_enlarge_threshold
+        if not DaraCore.is_null(request.serverless_rule_cpu_shrink_threshold):
+            query['ServerlessRuleCpuShrinkThreshold'] = request.serverless_rule_cpu_shrink_threshold
+        if not DaraCore.is_null(request.serverless_rule_mode):
+            query['ServerlessRuleMode'] = request.serverless_rule_mode
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ModifySearchServerlessConf',
+            version = '2017-08-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ModifySearchServerlessConfResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def modify_search_serverless_conf_with_options_async(
+        self,
+        request: main_models.ModifySearchServerlessConfRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ModifySearchServerlessConfResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dbcluster_id):
+            query['DBClusterId'] = request.dbcluster_id
+        if not DaraCore.is_null(request.scale_max):
+            query['ScaleMax'] = request.scale_max
+        if not DaraCore.is_null(request.scale_min):
+            query['ScaleMin'] = request.scale_min
+        if not DaraCore.is_null(request.serverless_rule_cpu_enlarge_threshold):
+            query['ServerlessRuleCpuEnlargeThreshold'] = request.serverless_rule_cpu_enlarge_threshold
+        if not DaraCore.is_null(request.serverless_rule_cpu_shrink_threshold):
+            query['ServerlessRuleCpuShrinkThreshold'] = request.serverless_rule_cpu_shrink_threshold
+        if not DaraCore.is_null(request.serverless_rule_mode):
+            query['ServerlessRuleMode'] = request.serverless_rule_mode
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ModifySearchServerlessConf',
+            version = '2017-08-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ModifySearchServerlessConfResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def modify_search_serverless_conf(
+        self,
+        request: main_models.ModifySearchServerlessConfRequest,
+    ) -> main_models.ModifySearchServerlessConfResponse:
+        runtime = RuntimeOptions()
+        return self.modify_search_serverless_conf_with_options(request, runtime)
+
+    async def modify_search_serverless_conf_async(
+        self,
+        request: main_models.ModifySearchServerlessConfRequest,
+    ) -> main_models.ModifySearchServerlessConfResponse:
+        runtime = RuntimeOptions()
+        return await self.modify_search_serverless_conf_with_options_async(request, runtime)
+
     def modify_security_ips_with_options(
         self,
         request: main_models.ModifySecurityIpsRequest,
@@ -51510,6 +51946,10 @@ class Client(OpenApiClient):
     ) -> main_models.UpdateKBSyncLinkResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.ai_table_mcp_endpoint):
+            query['AiTableMcpEndpoint'] = request.ai_table_mcp_endpoint
+        if not DaraCore.is_null(request.chat_member_stale_ttl_seconds):
+            query['ChatMemberStaleTtlSeconds'] = request.chat_member_stale_ttl_seconds
         if not DaraCore.is_null(request.client_id):
             query['ClientId'] = request.client_id
         if not DaraCore.is_null(request.client_secret):
@@ -51524,8 +51964,16 @@ class Client(OpenApiClient):
             query['McpEndpoint'] = request.mcp_endpoint
         if not DaraCore.is_null(request.region_id):
             query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.selection_mode):
+            query['SelectionMode'] = request.selection_mode
+        if not DaraCore.is_null(request.selection_rules):
+            query['SelectionRules'] = request.selection_rules
         if not DaraCore.is_null(request.sheet_mcp_endpoint):
             query['SheetMcpEndpoint'] = request.sheet_mcp_endpoint
+        if not DaraCore.is_null(request.source_config):
+            query['SourceConfig'] = request.source_config
+        if not DaraCore.is_null(request.source_delete_sync_enabled):
+            query['SourceDeleteSyncEnabled'] = request.source_delete_sync_enabled
         if not DaraCore.is_null(request.sync_enabled):
             query['SyncEnabled'] = request.sync_enabled
         if not DaraCore.is_null(request.sync_interval_minutes):
@@ -51562,6 +52010,10 @@ class Client(OpenApiClient):
     ) -> main_models.UpdateKBSyncLinkResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.ai_table_mcp_endpoint):
+            query['AiTableMcpEndpoint'] = request.ai_table_mcp_endpoint
+        if not DaraCore.is_null(request.chat_member_stale_ttl_seconds):
+            query['ChatMemberStaleTtlSeconds'] = request.chat_member_stale_ttl_seconds
         if not DaraCore.is_null(request.client_id):
             query['ClientId'] = request.client_id
         if not DaraCore.is_null(request.client_secret):
@@ -51576,8 +52028,16 @@ class Client(OpenApiClient):
             query['McpEndpoint'] = request.mcp_endpoint
         if not DaraCore.is_null(request.region_id):
             query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.selection_mode):
+            query['SelectionMode'] = request.selection_mode
+        if not DaraCore.is_null(request.selection_rules):
+            query['SelectionRules'] = request.selection_rules
         if not DaraCore.is_null(request.sheet_mcp_endpoint):
             query['SheetMcpEndpoint'] = request.sheet_mcp_endpoint
+        if not DaraCore.is_null(request.source_config):
+            query['SourceConfig'] = request.source_config
+        if not DaraCore.is_null(request.source_delete_sync_enabled):
+            query['SourceDeleteSyncEnabled'] = request.source_delete_sync_enabled
         if not DaraCore.is_null(request.sync_enabled):
             query['SyncEnabled'] = request.sync_enabled
         if not DaraCore.is_null(request.sync_interval_minutes):
@@ -51638,6 +52098,8 @@ class Client(OpenApiClient):
             query['RegionId'] = request.region_id
         if not DaraCore.is_null(request.search_mode):
             query['SearchMode'] = request.search_mode
+        if not DaraCore.is_null(request.source_delete_sync_enabled):
+            query['SourceDeleteSyncEnabled'] = request.source_delete_sync_enabled
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -51674,6 +52136,8 @@ class Client(OpenApiClient):
             query['RegionId'] = request.region_id
         if not DaraCore.is_null(request.search_mode):
             query['SearchMode'] = request.search_mode
+        if not DaraCore.is_null(request.source_delete_sync_enabled):
+            query['SourceDeleteSyncEnabled'] = request.source_delete_sync_enabled
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )

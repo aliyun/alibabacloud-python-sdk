@@ -117,7 +117,7 @@ class DescribeRdsVSwitchsResponseBodyVSwitchesVSwitch(DaraModel):
         self.iz_no = iz_no
         # The ID of the region to which the vSwitch belongs.
         self.region_no = region_no
-        # The status of the vSwitch. Valid values: ***Pending***\\*: The vSwitch is being configured.\\* **Available**: The vSwitch is available.
+        # The status of the vSwitch. Valid values: ***Pending***\*: The vSwitch is being configured.\* **Available**: The vSwitch is available.
         self.status = status
         # The vSwitch ID.
         self.v_switch_id = v_switch_id

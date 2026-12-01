@@ -22,7 +22,7 @@ class DescribeEncryptionDBRolePrivilegeResponseBody(DaraModel):
         self.data = data
         # The response message.
         # 
-        # > If the request is successful, \\`Successful\\` is returned. If the request fails, an error message, such as an error code, is returned.
+        # > If the request is successful, \`Successful\` is returned. If the request fails, an error message, such as an error code, is returned.
         self.message = message
         # The ID of the request.
         self.request_id = request_id

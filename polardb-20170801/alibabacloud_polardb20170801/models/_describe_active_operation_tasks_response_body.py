@@ -16,7 +16,7 @@ class DescribeActiveOperationTasksResponseBody(DaraModel):
         request_id: str = None,
         total_record_count: int = None,
     ):
-        # The list of O\\&M tasks.
+        # The list of O\&M tasks.
         self.items = items
         # The page number. The value must be greater than 0 and cannot exceed the maximum value of the Integer data type. Default value: 1.
         self.page_number = page_number

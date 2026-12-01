@@ -14,15 +14,13 @@ class CreateLakebaseMountParameterGroupRequest(DaraModel):
         polar_fs_instance_id: str = None,
         region_id: str = None,
     ):
-        # The instance edition. Valid values:
-        # - basic: Basic Edition.
-        # - high_performance: High-performance Edition.
+        # The instance edition. Valid values: basic (Basic Edition) and high_performance (High-performance Edition).
         # 
         # This parameter is required.
         self.param_group_category = param_group_category
-        # The description of the parameter template.
+        # The parameter template description.
         self.parameter_group_desc = parameter_group_desc
-        # The name of the parameter template.
+        # The parameter template name.
         # 
         # This parameter is required.
         self.parameter_group_name = parameter_group_name

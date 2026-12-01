@@ -16,22 +16,22 @@ class CreateGwConsumerOrderRequest(DaraModel):
     ):
         # The idempotency token.
         self.client_token = client_token
-        # The expiration time of the API key in ISO 8601 format. The value must be later than the current time.
+        # The expiration time of the API key. Specify the time in the ISO 8601 standard. The specified time must be later than the current time.
         self.expire_time = expire_time
         # The ID of the AI gateway instance.
         # 
         # This parameter is required.
         self.gateway_id = gateway_id
-        # The number of API keys to generate, which is the number of capacity plans to order. Valid values: 1 to 30.
+        # The number of API keys to generate, which indicates the number of capacity plans to order. Valid values: 1 to 30.
         # 
         # This parameter is required.
         self.key_count = key_count
-        # The number of credits per API key. The value is a positive integer string.
+        # The number of credits for each API key. The value must be a string representing a positive integer.
         # 
         # This parameter is required.
         self.package_spec = package_spec
         # The region ID.
-        # > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/98041.html) operation to query region information.
+        # > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/98041.html) operation to view region details.
         # 
         # This parameter is required.
         self.region_id = region_id

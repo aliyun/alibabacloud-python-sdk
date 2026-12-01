@@ -15,7 +15,7 @@ class CreateApplicationBackupResponseBody(DaraModel):
         self.backup_job_id = backup_job_id
         # The request ID.
         self.request_id = request_id
-        # The ID of the workflow task corresponding to the backup creation.
+        # The ID of the workflow task corresponding to the created backup.
         self.task_id = task_id
 
     def validate(self):

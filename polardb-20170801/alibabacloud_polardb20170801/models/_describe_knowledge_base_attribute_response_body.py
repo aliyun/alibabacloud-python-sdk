@@ -17,23 +17,20 @@ class DescribeKnowledgeBaseAttributeResponseBody(DaraModel):
         request_id: str = None,
         search_mode: str = None,
         shard_count: int = None,
+        source_delete_sync_enabled: bool = None,
         status: str = None,
         total_docs: int = None,
         total_size_bytes: int = None,
     ):
-        # The number of AI applications associated with the knowledge base.
+        # The number of associated AI applications.
         self.binding_app_count = binding_app_count
-        # The time when the knowledge base was created.
-        # 
-        # The time is in ISO 8601 format in UTC (format: YYYY-MM-DDTHH:mm:ssZ).
+        # The creation time. The time is displayed in ISO 8601 format in UTC (YYYY-MM-DDTHH:mm:ssZ).
         self.creation_time = creation_time
         # The description of the knowledge base.
         self.description = description
         # The unique identifier of the knowledge base.
         self.knowledge_base_id = knowledge_base_id
-        # The type of the knowledge base. Valid values:
-        # - PUBLIC
-        # - PERSONAL
+        # The type of the knowledge base. Valid values: PUBLIC and PERSONAL.
         self.knowledge_base_type = knowledge_base_type
         # The ID of the knowledge space.
         self.knowledge_space_id = knowledge_space_id
@@ -50,7 +47,9 @@ class DescribeKnowledgeBaseAttributeResponseBody(DaraModel):
         self.search_mode = search_mode
         # The number of shards.
         self.shard_count = shard_count
-        # The status of the knowledge base.
+        # Specifies whether source deletion synchronization is enabled.
+        self.source_delete_sync_enabled = source_delete_sync_enabled
+        # The status.
         self.status = status
         # The total number of documents.
         self.total_docs = total_docs
@@ -95,6 +94,9 @@ class DescribeKnowledgeBaseAttributeResponseBody(DaraModel):
         if self.shard_count is not None:
             result['ShardCount'] = self.shard_count
 
+        if self.source_delete_sync_enabled is not None:
+            result['SourceDeleteSyncEnabled'] = self.source_delete_sync_enabled
+
         if self.status is not None:
             result['Status'] = self.status
 
@@ -137,6 +139,9 @@ class DescribeKnowledgeBaseAttributeResponseBody(DaraModel):
 
         if m.get('ShardCount') is not None:
             self.shard_count = m.get('ShardCount')
+
+        if m.get('SourceDeleteSyncEnabled') is not None:
+            self.source_delete_sync_enabled = m.get('SourceDeleteSyncEnabled')
 
         if m.get('Status') is not None:
             self.status = m.get('Status')

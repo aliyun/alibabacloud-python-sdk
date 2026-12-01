@@ -18,9 +18,9 @@ class DescribeKBSyncLinksResponseBody(DaraModel):
     ):
         # The list of synchronization links.
         self.items = items
-        # The page number of the returned page.
+        # The current page number of the returned results.
         self.page_number = page_number
-        # The number of records per page in the returned results.
+        # The number of entries per page in the current returned results.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
@@ -89,12 +89,15 @@ class DescribeKBSyncLinksResponseBodyItems(DaraModel):
         link_id: str = None,
         link_name: str = None,
         source_dir: str = None,
+        source_type: str = None,
         sync_interval_minutes: int = None,
         sync_status: str = None,
     ):
-        # The client ID.
+        # The client identifier.
         self.client_id = client_id
-        # The creation time. The time is in ISO 8601 format in the UTC time zone (format: YYYY-MM-DDTHH:mm:ssZ).
+        # The creation time.
+        # 
+        # The time follows the ISO 8601 standard in UTC (format: YYYY-MM-DDTHH:mm:ssZ).
         self.creation_time = creation_time
         # The description of the synchronization link.
         self.description = description
@@ -102,10 +105,12 @@ class DescribeKBSyncLinksResponseBodyItems(DaraModel):
         self.im_platform = im_platform
         # The ID of the synchronization link.
         self.link_id = link_id
-        # The name of the link.
+        # The name of the synchronization link.
         self.link_name = link_name
-        # The address of the source directory for synchronization.
+        # The address of the synchronization source directory.
         self.source_dir = source_dir
+        # The data source type. Valid values: OSS, DINGTALK, FEISHU, SHAREPOINT, and DINGTALK_MINUTES. DINGTALK_MINUTES indicates an independent source for DingTalk AI Minutes.
+        self.source_type = source_type
         # The synchronization interval. Unit: minutes.
         self.sync_interval_minutes = sync_interval_minutes
         # The synchronization status. Valid values:
@@ -144,6 +149,9 @@ class DescribeKBSyncLinksResponseBodyItems(DaraModel):
         if self.source_dir is not None:
             result['SourceDir'] = self.source_dir
 
+        if self.source_type is not None:
+            result['SourceType'] = self.source_type
+
         if self.sync_interval_minutes is not None:
             result['SyncIntervalMinutes'] = self.sync_interval_minutes
 
@@ -174,6 +182,9 @@ class DescribeKBSyncLinksResponseBodyItems(DaraModel):
 
         if m.get('SourceDir') is not None:
             self.source_dir = m.get('SourceDir')
+
+        if m.get('SourceType') is not None:
+            self.source_type = m.get('SourceType')
 
         if m.get('SyncIntervalMinutes') is not None:
             self.sync_interval_minutes = m.get('SyncIntervalMinutes')

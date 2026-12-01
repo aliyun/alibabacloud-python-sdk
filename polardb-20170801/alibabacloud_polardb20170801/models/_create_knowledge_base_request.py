@@ -13,10 +13,11 @@ class CreateKnowledgeBaseRequest(DaraModel):
         name: str = None,
         region_id: str = None,
         search_mode: str = None,
+        source_delete_sync_enabled: bool = None,
     ):
         # The description of the knowledge base.
         self.description = description
-        # The type of the knowledge base: PERSONAL or PUBLIC.
+        # The type of the knowledge base. Valid values: PERSONAL and PUBLIC.
         self.knowledge_base_type = knowledge_base_type
         # The unique identifier of the knowledge space.
         # 
@@ -31,12 +32,14 @@ class CreateKnowledgeBaseRequest(DaraModel):
         # This parameter is required.
         self.region_id = region_id
         # The search mode. Valid values:
-        # * balanced (default): balanced mode
-        # * precise: precise mode
-        # * semantic: semantic mode
-        # * knn: KNN mode
-        # * rrf: reciprocal rank fusion
+        # - balanced: balanced mode (default)
+        # - precise: precise mode
+        # - semantic: semantic mode
+        # - knn: KNN mode
+        # - rrf: RRF fusion
         self.search_mode = search_mode
+        # Specifies whether to synchronize deletions from the source.
+        self.source_delete_sync_enabled = source_delete_sync_enabled
 
     def validate(self):
         pass
@@ -64,6 +67,9 @@ class CreateKnowledgeBaseRequest(DaraModel):
         if self.search_mode is not None:
             result['SearchMode'] = self.search_mode
 
+        if self.source_delete_sync_enabled is not None:
+            result['SourceDeleteSyncEnabled'] = self.source_delete_sync_enabled
+
         return result
 
     def from_map(self, m: dict = None):
@@ -85,6 +91,9 @@ class CreateKnowledgeBaseRequest(DaraModel):
 
         if m.get('SearchMode') is not None:
             self.search_mode = m.get('SearchMode')
+
+        if m.get('SourceDeleteSyncEnabled') is not None:
+            self.source_delete_sync_enabled = m.get('SourceDeleteSyncEnabled')
 
         return self
 

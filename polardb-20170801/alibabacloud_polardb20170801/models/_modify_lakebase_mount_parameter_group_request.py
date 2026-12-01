@@ -20,7 +20,7 @@ class ModifyLakebaseMountParameterGroupRequest(DaraModel):
         # 
         # This parameter is required.
         self.parameter_group_id = parameter_group_id
-        # The new parameter template name.
+        # The new name of the parameter template.
         self.parameter_group_name = parameter_group_name
         # The JSON string of added or modified parameter key-value pairs.
         self.parameters = parameters

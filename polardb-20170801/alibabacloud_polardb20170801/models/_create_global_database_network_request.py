@@ -26,7 +26,7 @@ class CreateGlobalDatabaseNetworkRequest(DaraModel):
         self.enable_global_domain_name = enable_global_domain_name
         # The description of the GDN. The description must meet the following requirements:
         # 
-        # - It cannot start with http\\:// or https\\://.
+        # - It cannot start with http\:// or https\://.
         # 
         # - It must start with a letter or a Chinese character.
         # 

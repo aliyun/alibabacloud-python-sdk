@@ -1087,6 +1087,9 @@ from ._describe_search_modify_parameter_log_response import DescribeSearchModify
 from ._describe_search_parameters_request import DescribeSearchParametersRequest
 from ._describe_search_parameters_response_body import DescribeSearchParametersResponseBody
 from ._describe_search_parameters_response import DescribeSearchParametersResponse
+from ._describe_search_serverless_conf_request import DescribeSearchServerlessConfRequest
+from ._describe_search_serverless_conf_response_body import DescribeSearchServerlessConfResponseBody
+from ._describe_search_serverless_conf_response import DescribeSearchServerlessConfResponse
 from ._describe_shared_backups_request import DescribeSharedBackupsRequest
 from ._describe_shared_backups_response_body import DescribeSharedBackupsResponseBody
 from ._describe_shared_backups_response import DescribeSharedBackupsResponse
@@ -1144,6 +1147,9 @@ from ._disable_polar_claw_cron_job_response import DisablePolarClawCronJobRespon
 from ._disable_polar_claw_plugin_request import DisablePolarClawPluginRequest
 from ._disable_polar_claw_plugin_response_body import DisablePolarClawPluginResponseBody
 from ._disable_polar_claw_plugin_response import DisablePolarClawPluginResponse
+from ._disable_search_serverless_request import DisableSearchServerlessRequest
+from ._disable_search_serverless_response_body import DisableSearchServerlessResponseBody
+from ._disable_search_serverless_response import DisableSearchServerlessResponse
 from ._enable_aidbcluster_dataset_service_request import EnableAIDBClusterDatasetServiceRequest
 from ._enable_aidbcluster_dataset_service_response_body import EnableAIDBClusterDatasetServiceResponseBody
 from ._enable_aidbcluster_dataset_service_response import EnableAIDBClusterDatasetServiceResponse
@@ -1177,6 +1183,9 @@ from ._enable_polar_claw_plugin_response import EnablePolarClawPluginResponse
 from ._enable_sqlrate_limiting_rules_request import EnableSQLRateLimitingRulesRequest
 from ._enable_sqlrate_limiting_rules_response_body import EnableSQLRateLimitingRulesResponseBody
 from ._enable_sqlrate_limiting_rules_response import EnableSQLRateLimitingRulesResponse
+from ._enable_search_serverless_request import EnableSearchServerlessRequest
+from ._enable_search_serverless_response_body import EnableSearchServerlessResponseBody
+from ._enable_search_serverless_response import EnableSearchServerlessResponse
 from ._evaluate_region_resource_request import EvaluateRegionResourceRequest
 from ._evaluate_region_resource_response_body import EvaluateRegionResourceResponseBody
 from ._evaluate_region_resource_response import EvaluateRegionResourceResponse
@@ -1500,6 +1509,9 @@ from ._modify_schedule_task_response import ModifyScheduleTaskResponse
 from ._modify_search_parameters_request import ModifySearchParametersRequest
 from ._modify_search_parameters_response_body import ModifySearchParametersResponseBody
 from ._modify_search_parameters_response import ModifySearchParametersResponse
+from ._modify_search_serverless_conf_request import ModifySearchServerlessConfRequest
+from ._modify_search_serverless_conf_response_body import ModifySearchServerlessConfResponseBody
+from ._modify_search_serverless_conf_response import ModifySearchServerlessConfResponse
 from ._modify_security_ips_request import ModifySecurityIpsRequest
 from ._modify_security_ips_response_body import ModifySecurityIpsResponseBody
 from ._modify_security_ips_response import ModifySecurityIpsResponse
@@ -3330,6 +3342,9 @@ __all__ = [
     DescribeSearchParametersRequest,
     DescribeSearchParametersResponseBody,
     DescribeSearchParametersResponse,
+    DescribeSearchServerlessConfRequest,
+    DescribeSearchServerlessConfResponseBody,
+    DescribeSearchServerlessConfResponse,
     DescribeSharedBackupsRequest,
     DescribeSharedBackupsResponseBody,
     DescribeSharedBackupsResponse,
@@ -3387,6 +3402,9 @@ __all__ = [
     DisablePolarClawPluginRequest,
     DisablePolarClawPluginResponseBody,
     DisablePolarClawPluginResponse,
+    DisableSearchServerlessRequest,
+    DisableSearchServerlessResponseBody,
+    DisableSearchServerlessResponse,
     EnableAIDBClusterDatasetServiceRequest,
     EnableAIDBClusterDatasetServiceResponseBody,
     EnableAIDBClusterDatasetServiceResponse,
@@ -3420,6 +3438,9 @@ __all__ = [
     EnableSQLRateLimitingRulesRequest,
     EnableSQLRateLimitingRulesResponseBody,
     EnableSQLRateLimitingRulesResponse,
+    EnableSearchServerlessRequest,
+    EnableSearchServerlessResponseBody,
+    EnableSearchServerlessResponse,
     EvaluateRegionResourceRequest,
     EvaluateRegionResourceResponseBody,
     EvaluateRegionResourceResponse,
@@ -3743,6 +3764,9 @@ __all__ = [
     ModifySearchParametersRequest,
     ModifySearchParametersResponseBody,
     ModifySearchParametersResponse,
+    ModifySearchServerlessConfRequest,
+    ModifySearchServerlessConfResponseBody,
+    ModifySearchServerlessConfResponse,
     ModifySecurityIpsRequest,
     ModifySecurityIpsResponseBody,
     ModifySecurityIpsResponse,

@@ -1,3 +1,6 @@
+2026-12-01 Version: 9.6.0
+- Generated python 2017-08-01 for polardb.
+
 2026-11-25 Version: 9.5.3
 - Generated python 2017-08-01 for polardb.
 

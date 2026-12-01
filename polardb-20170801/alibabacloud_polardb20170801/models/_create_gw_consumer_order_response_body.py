@@ -17,11 +17,11 @@ class CreateGwConsumerOrderResponseBody(DaraModel):
         self.credit_token = credit_token
         # The expiration time.
         # 
-        # The time is in ISO 8601 format in the UTC time zone (format: YYYY-MM-DDTHH:mm:ssZ).
+        # The time follows the ISO 8601 standard and is in the UTC time zone (format: YYYY-MM-DDTHH:mm:ssZ).
         self.expire_time = expire_time
         # The ID of the AI gateway instance.
         self.gateway_id = gateway_id
-        # The order ID returned after the order is placed.
+        # The ID of the order returned after the purchase.
         self.order_id = order_id
         # The request ID.
         self.request_id = request_id

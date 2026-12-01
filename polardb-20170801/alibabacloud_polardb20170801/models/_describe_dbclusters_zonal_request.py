@@ -57,7 +57,7 @@ class DescribeDBClustersZonalRequest(DaraModel):
         self.dbtype = dbtype
         # The database version.
         self.dbversion = dbversion
-        # The query mode. Set the value to \\`Simple\\`. In this mode, only the basic metadata of the clusters is returned.
+        # The query mode. Set the value to \`Simple\`. In this mode, only the basic metadata of the clusters is returned.
         self.describe_type = describe_type
         # Specifies whether the cluster has expired. Valid values:
         # 
@@ -67,7 +67,7 @@ class DescribeDBClustersZonalRequest(DaraModel):
         self.expired = expired
         # The maximum number of entries to return for the current request. Default value: 10.
         self.max_results = max_results
-        # A token used to retrieve the next page of results. Set this parameter to the \\`NextToken\\` value returned from the previous API call. You do not need to specify this parameter for the first call.
+        # A token used to retrieve the next page of results. Set this parameter to the \`NextToken\` value returned from the previous API call. You do not need to specify this parameter for the first call.
         self.next_token = next_token
         self.owner_account = owner_account
         self.owner_id = owner_id
@@ -270,7 +270,7 @@ class DescribeDBClustersZonalRequestTag(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The key of tag \\`n\\`. You can filter clusters by specifying up to 20 tags. The \\`n\\` must be a unique and consecutive integer that starts from 1. \\`Tag.n.Key\\` corresponds to \\`Tag.n.Value\\`.
+        # The key of tag \`n\`. You can filter clusters by specifying up to 20 tags. The \`n\` must be a unique and consecutive integer that starts from 1. \`Tag.n.Key\` corresponds to \`Tag.n.Value\`.
         self.key = key
         # The value of the tag key.
         self.value = value

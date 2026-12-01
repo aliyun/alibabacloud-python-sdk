@@ -7,17 +7,19 @@ from darabonba.model import DaraModel
 class ModifyDBClusterDescriptionRequest(DaraModel):
     def __init__(
         self,
+        client_token: str = None,
         dbcluster_description: str = None,
         dbcluster_id: str = None,
+        dry_run: bool = None,
         owner_account: str = None,
         owner_id: int = None,
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # The name of the cluster. The name must meet the following requirements:
-        # 
+        # The client token that is used to ensure the idempotence of the request. The client generates the token to ensure that different requests use different values. The token can be up to 64 ASCII characters in length and is case-sensitive.
+        self.client_token = client_token
+        # The cluster name. The name must meet the following requirements:
         # - It cannot start with `http://` or `https://`.
-        # 
         # - It must be 2 to 256 characters in length.
         # 
         # This parameter is required.
@@ -26,6 +28,10 @@ class ModifyDBClusterDescriptionRequest(DaraModel):
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
+        # Specifies whether to perform only a dry run. Valid values:
+        # - true: performs only a dry run without making actual changes. If the dry run succeeds, DryRunOperation is returned. If the dry run fails, the corresponding error code is returned.
+        # - false: performs the actual operation. Default value: false.
+        self.dry_run = dry_run
         self.owner_account = owner_account
         self.owner_id = owner_id
         self.resource_owner_account = resource_owner_account
@@ -39,11 +45,17 @@ class ModifyDBClusterDescriptionRequest(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.client_token is not None:
+            result['ClientToken'] = self.client_token
+
         if self.dbcluster_description is not None:
             result['DBClusterDescription'] = self.dbcluster_description
 
         if self.dbcluster_id is not None:
             result['DBClusterId'] = self.dbcluster_id
+
+        if self.dry_run is not None:
+            result['DryRun'] = self.dry_run
 
         if self.owner_account is not None:
             result['OwnerAccount'] = self.owner_account
@@ -61,11 +73,17 @@ class ModifyDBClusterDescriptionRequest(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('ClientToken') is not None:
+            self.client_token = m.get('ClientToken')
+
         if m.get('DBClusterDescription') is not None:
             self.dbcluster_description = m.get('DBClusterDescription')
 
         if m.get('DBClusterId') is not None:
             self.dbcluster_id = m.get('DBClusterId')
+
+        if m.get('DryRun') is not None:
+            self.dry_run = m.get('DryRun')
 
         if m.get('OwnerAccount') is not None:
             self.owner_account = m.get('OwnerAccount')

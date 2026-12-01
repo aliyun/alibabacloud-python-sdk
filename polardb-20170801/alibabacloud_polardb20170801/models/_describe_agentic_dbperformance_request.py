@@ -16,12 +16,7 @@ class DescribeAgenticDBPerformanceRequest(DaraModel):
         key: str = None,
         start_time: str = None,
     ):
-        # The alert aggregation method. Valid values vary by metric:
-        # - Value: The value of the HTTP status code.
-        # - Average: The average HTTP wait time.
-        # - Value: The value of the Telnet status code.
-        # - TelnetLatency: The average Telnet wait time.
-        # - Average: The average ping packet loss rate.
+        # Specifies whether to aggregate data by instance scope. This parameter takes effect only when neither BranchId nor EndpointId is specified.
         self.aggregate = aggregate
         # The anchor branch ID. If you do not specify this parameter, the main branch of the project is used by default.
         self.branch_id = branch_id

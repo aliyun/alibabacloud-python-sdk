@@ -10,78 +10,79 @@ class CreateDatabaseRequest(DaraModel):
         account_name: str = None,
         account_privilege: str = None,
         character_set_name: str = None,
+        client_token: str = None,
         collate: str = None,
         ctype: str = None,
         dbcluster_id: str = None,
         dbdescription: str = None,
         dbname: str = None,
+        dry_run: bool = None,
         owner_account: str = None,
         owner_id: int = None,
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
         # The name of the account that is authorized to access the database. You can call the [DescribeAccounts](https://help.aliyun.com/document_detail/98107.html) operation to query account information.
-        # >- You can specify only a standard account. By default, privileged accounts have all permissions on all databases. You do not need to grant privileged accounts the permissions to access the database.
-        # >- This parameter is required for PolarDB for PostgreSQL (Compatible with Oracle) clusters or PolarDB for PostgreSQL clusters. This parameter is optional for PolarDB for MySQL clusters.
+        # 
+        # > - Only standard accounts are supported. Privileged accounts have all permissions on the database by default and do not require authorization.
+        # > - This parameter is required for PolarDB for PostgreSQL (Compatible with Oracle) and PolarDB for PostgreSQL clusters. This parameter is optional for PolarDB for MySQL clusters.
         self.account_name = account_name
-        # The permissions that are granted to the account. Valid values:
+        # The permissions of the account. Valid values:
+        # * **ReadWrite**: read and write permissions. 
+        # * **ReadOnly**: read-only permissions. 
+        # * **DMLOnly**: DML-only permissions. 
+        # * **DDLOnly**: DDL-only permissions.  
+        # * **ReadIndex**: read-only and index permissions.  
         # 
-        # *   **ReadWrite**: read and write permissions.
-        # *   **ReadOnly**: read-only permissions.
-        # *   **DMLOnly**: permissions only to execute DML statements on the database.
-        # *   **DDLOnly**: permissions only to execute DDL statements on the database.
-        # *   **ReadIndex**: read-only and index permissions.
+        # Default value: **ReadWrite**.
         # 
-        # The default value is **ReadWrite**.
         # 
-        # > 
-        # 
-        # *   This parameter is valid only when the **AccountName** parameter is specified.
-        # 
-        # *   For a PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL cluster, this parameter is optional. If **AccountName** is specified, it is the account of the database owner.
-        # 
-        # *   For a PolarDB for MySQL cluster, this parameter is optional.
+        # > - This parameter takes effect only when **AccountName** is not empty.
+        # > - This parameter is optional for PolarDB for PostgreSQL (Compatible with Oracle), PolarDB for PostgreSQL, and PolarDB for MySQL clusters. If **AccountName** is specified, the owner of the created database is the specified account.
         self.account_privilege = account_privilege
-        # The character set that is used by the cluster. For more information, see [Character set tables](https://help.aliyun.com/document_detail/99716.html).
+        # The character set. For information about the valid values, see [Character sets](https://help.aliyun.com/document_detail/99716.html).
         # 
         # This parameter is required.
         self.character_set_name = character_set_name
-        # The language that defines the collation rules in the database.
+        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and is case-sensitive. It can be up to 64 characters in length.
+        self.client_token = client_token
+        # The locale setting used to specify the collation of the new database.
         # 
-        # > 
-        # 
-        # *   The language must be compatible with the character set that is specified by **CharacterSetName**.
-        # 
-        # *   This parameter is required for a PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL cluster. This parameter is optional for a PolarDB for MySQL cluster. To view the valid values of this parameter, perform the following steps: Log on to the PolarDB console and click the ID of the cluster. In the left-side navigation pane, choose **Settings and Management** > **Databases**. Then, click **Create Database**.
+        # > - The locale must be compatible with the character set specified by the **CharacterSetName** parameter.
+        # > - This parameter is required for PolarDB for PostgreSQL (Compatible with Oracle) and PolarDB for PostgreSQL clusters. This parameter is optional for PolarDB for MySQL clusters.
+        # To view the valid values of this parameter, log on to the PolarDB console, go to the **Databases** tab on the **Configuration and Management** page, and click **Create Database**.
         self.collate = collate
-        # The language that indicates the character type of the database.
+        # The locale setting used to specify the character classification of the database.
         # 
-        # >- The language must be compatible with the character set that is specified by **CharacterSetName**.
-        # >- The value that you specify must be the same as the value of **Collate**.
-        # >- This parameter is required for PolarDB for PostgreSQL (Compatible with Oracle) clusters or PolarDB for PostgreSQL clusters. This parameter is optional for PolarDB for MySQL clusters.
-        # 
-        # To view the valid values for this parameter, perform the following steps: Log on to the PolarDB console and click the ID of a cluster. In the left-side navigation pane, choose **Settings and Management** > **Databases**. Then, click **Create Database**.
+        # > - The locale must be compatible with the character set specified by the **CharacterSetName** parameter.
+        # > - The value must be the same as that of **Collate**.
+        # > - This parameter is required for PolarDB for PostgreSQL (Compatible with Oracle) and PolarDB for PostgreSQL clusters. This parameter is optional for PolarDB for MySQL clusters.
+        # To view the valid values of this parameter, log on to the PolarDB console, go to the **Databases** tab on the **Configuration and Management** page, and click **Create Database**.
         self.ctype = ctype
-        # The ID of cluster.
+        # The ID of the cluster.
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
-        # The description of the database. The description must meet the following requirements:
+        # The description of the database. The description must meet the following requirements: 
+        # * It cannot start with `http://` or `https://`. 
+        # * It must be 2 to 256 characters in length.
         # 
-        # *   It cannot start with `http://` or `https://`.
-        # *   It must be 2 to 256 characters in length.
-        # 
-        # > This parameter is required for a PolarDB for Oracle or PolarDB for PostgreSQL cluster. This parameter is optional for a PolarDB for MySQL cluster.
+        # > This parameter is required for PolarDB for PostgreSQL (Compatible with Oracle) and PolarDB for PostgreSQL clusters. This parameter is optional for PolarDB for MySQL clusters.
         self.dbdescription = dbdescription
         # The name of the database. The name must meet the following requirements:
+        # * It can contain lowercase letters, digits, hyphens (-), and underscores (_).
+        # * It must start with a letter and end with a letter or digit. It can be up to 64 characters in length. 
         # 
-        # *   The name can contain lowercase letters, digits, hyphens (-), and underscores (_).
-        # *   The name must start with a lowercase letter and end with a lowercase letter or a digit. The name must be 1 to 64 characters in length.
-        # 
-        # > Do not use reserved words as database names, such as `test` or `mysql`.
+        # > - An underscore (_) counts as two characters.
+        # > - Do not use reserved keywords such as `test` and `mysql` as the database name.
         # 
         # This parameter is required.
         self.dbname = dbname
+        # Specifies whether to perform a dry run. Valid values:
+        # * true: performs a dry run without making actual changes. If the dry run succeeds, DryRunOperation is returned. If the dry run fails, the corresponding error code is returned.
+        # * false: performs the operation.
+        # Default value: false.
+        self.dry_run = dry_run
         self.owner_account = owner_account
         self.owner_id = owner_id
         self.resource_owner_account = resource_owner_account
@@ -104,6 +105,9 @@ class CreateDatabaseRequest(DaraModel):
         if self.character_set_name is not None:
             result['CharacterSetName'] = self.character_set_name
 
+        if self.client_token is not None:
+            result['ClientToken'] = self.client_token
+
         if self.collate is not None:
             result['Collate'] = self.collate
 
@@ -118,6 +122,9 @@ class CreateDatabaseRequest(DaraModel):
 
         if self.dbname is not None:
             result['DBName'] = self.dbname
+
+        if self.dry_run is not None:
+            result['DryRun'] = self.dry_run
 
         if self.owner_account is not None:
             result['OwnerAccount'] = self.owner_account
@@ -144,6 +151,9 @@ class CreateDatabaseRequest(DaraModel):
         if m.get('CharacterSetName') is not None:
             self.character_set_name = m.get('CharacterSetName')
 
+        if m.get('ClientToken') is not None:
+            self.client_token = m.get('ClientToken')
+
         if m.get('Collate') is not None:
             self.collate = m.get('Collate')
 
@@ -158,6 +168,9 @@ class CreateDatabaseRequest(DaraModel):
 
         if m.get('DBName') is not None:
             self.dbname = m.get('DBName')
+
+        if m.get('DryRun') is not None:
+            self.dry_run = m.get('DryRun')
 
         if m.get('OwnerAccount') is not None:
             self.owner_account = m.get('OwnerAccount')

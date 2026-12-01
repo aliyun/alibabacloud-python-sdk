@@ -22,7 +22,7 @@ class CreateAIDBClusterDatasetResponseBody(DaraModel):
         self.dataset_id = dataset_id
         # The name of the dataset.
         self.dataset_name = dataset_name
-        # The path of the dataset.
+        # The path to which the dataset belongs.
         self.path = path
         # The request ID.
         self.request_id = request_id

@@ -193,7 +193,7 @@ class DescribeDBClustersZonalResponseBodyItems(DaraModel):
         # 
         # - Prepaid: subscription.
         self.pay_type = pay_type
-        # The Serverless type. \\`**AgileServerless**\\` indicates that the cluster is a Serverless cluster. An empty value indicates that the cluster is a common cluster.
+        # The Serverless type. \`**AgileServerless**\` indicates that the cluster is a Serverless cluster. An empty value indicates that the cluster is a common cluster.
         self.serverless_type = serverless_type
         # The storage capacity of the instance.
         self.storage_space = storage_space

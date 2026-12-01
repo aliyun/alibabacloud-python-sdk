@@ -9,14 +9,23 @@ class UpdateKBSyncLinkResponseBody(DaraModel):
         self,
         link_id: str = None,
         request_id: str = None,
+        selection_mode: str = None,
+        selection_rules: str = None,
         sync_schedule: str = None,
+        task_id: int = None,
     ):
         # The ID of the synchronization link.
         self.link_id = link_id
         # The request ID.
         self.request_id = request_id
-        # The scheduled time of the synchronization task.
+        # Returns the current configuration, which does not mean that the synchronization is completed. This parameter may not be returned if it is not set.
+        self.selection_mode = selection_mode
+        # Returns the current configuration, which does not mean that the synchronization is completed. This parameter may not be returned if it is not set.
+        self.selection_rules = selection_rules
+        # The schedule time of the synchronization task.
         self.sync_schedule = sync_schedule
+        # The ID of the asynchronous configuration task.
+        self.task_id = task_id
 
     def validate(self):
         pass
@@ -32,8 +41,17 @@ class UpdateKBSyncLinkResponseBody(DaraModel):
         if self.request_id is not None:
             result['RequestId'] = self.request_id
 
+        if self.selection_mode is not None:
+            result['SelectionMode'] = self.selection_mode
+
+        if self.selection_rules is not None:
+            result['SelectionRules'] = self.selection_rules
+
         if self.sync_schedule is not None:
             result['SyncSchedule'] = self.sync_schedule
+
+        if self.task_id is not None:
+            result['TaskId'] = self.task_id
 
         return result
 
@@ -45,8 +63,17 @@ class UpdateKBSyncLinkResponseBody(DaraModel):
         if m.get('RequestId') is not None:
             self.request_id = m.get('RequestId')
 
+        if m.get('SelectionMode') is not None:
+            self.selection_mode = m.get('SelectionMode')
+
+        if m.get('SelectionRules') is not None:
+            self.selection_rules = m.get('SelectionRules')
+
         if m.get('SyncSchedule') is not None:
             self.sync_schedule = m.get('SyncSchedule')
+
+        if m.get('TaskId') is not None:
+            self.task_id = m.get('TaskId')
 
         return self
 

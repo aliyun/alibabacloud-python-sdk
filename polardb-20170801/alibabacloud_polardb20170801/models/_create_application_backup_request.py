@@ -12,7 +12,7 @@ class CreateApplicationBackupRequest(DaraModel):
         job_mode: str = None,
         region_id: str = None,
     ):
-        # The ID of the application to back up.
+        # The ID of the application to be backed up.
         # 
         # This parameter is required.
         self.application_id = application_id
@@ -22,7 +22,7 @@ class CreateApplicationBackupRequest(DaraModel):
         # 
         # This parameter is required.
         self.job_mode = job_mode
-        # The ID of the region where the application resides. The server uses the actual region of the application.
+        # The region ID of the region where the application resides. The server uses the actual region of the application.
         self.region_id = region_id
 
     def validate(self):

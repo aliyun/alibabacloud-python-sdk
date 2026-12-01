@@ -11,6 +11,7 @@ class ModifyBackupPolicyShrinkRequest(DaraModel):
         backup_frequency: str = None,
         backup_policy_level: str = None,
         backup_retention_policy_on_cluster_deletion: str = None,
+        client_token: str = None,
         dbcluster_id: str = None,
         data_level_1backup_frequency: str = None,
         data_level_1backup_period: str = None,
@@ -20,6 +21,7 @@ class ModifyBackupPolicyShrinkRequest(DaraModel):
         data_level_2backup_another_region_retention_period: str = None,
         data_level_2backup_period: str = None,
         data_level_2backup_retention_period: str = None,
+        dry_run: bool = None,
         owner_account: str = None,
         owner_id: int = None,
         preferred_backup_period: str = None,
@@ -29,49 +31,51 @@ class ModifyBackupPolicyShrinkRequest(DaraModel):
     ):
         # The advanced backup policies.
         # > * This parameter is not supported by PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL.
-        # > * This parameter is supported only for clusters whose BackupPolicyLevel is set to Advanced.
+        # > * This parameter is supported only by clusters whose BackupPolicyLevel is set to Advanced.
         self.advanced_data_policies_shrink = advanced_data_policies_shrink
         # The backup frequency. Valid values:
         # 
-        # - **Normal** (default): Standard backup. Backups are performed once a day at a specified time.
-        # - **2/24H**: High-frequency backup. Backups are performed once every 2 hours.
-        # - **3/24H**: High-frequency backup. Backups are performed once every 3 hours.
-        # - **4/24H**: High-frequency backup. Backups are performed once every 4 hours.
+        # - **Normal** (default): Performs standard backup once a day at a specified time.
+        # - **2/24H**: Performs high-frequency backup once every 2 hours.
+        # - **3/24H**: Performs high-frequency backup once every 3 hours.
+        # - **4/24H**: Performs high-frequency backup once every 4 hours.
         # 
-        # > * After high-frequency backup is enabled, all backups completed within 24 hours are retained. For backups older than 24 hours, the system retains only the first backup completed after 00:00 each day and deletes the rest.
-        # > * After high-frequency backup is enabled, the backup epoch **PreferredBackupPeriod** parameter is automatically set to all days of the week (Monday to Sunday).
+        # > * After high-frequency backup is enabled, all backups completed within 24 hours are retained. For backups completed more than 24 hours ago, the system retains only the first backup completed after 00:00 each day and deletes the rest.
+        # > * After high-frequency backup is enabled, the backup epoch **PreferredBackupPeriod** parameter is set to all days of the week (Monday to Sunday) by default.
         # > * This parameter is not supported if the region where your PolarDB for MySQL cluster resides supports the cross-region backup feature. For more information about the regions that support cross-region backup, see [Overview](https://help.aliyun.com/document_detail/72672.html).
         # > * After advanced backup is enabled, this parameter no longer takes effect. Use the AdvancedDataPolicies parameter instead.
         self.backup_frequency = backup_frequency
         # The level of the backup policy. Valid values:
-        # * **Normal**: Standard backup.
-        # * **Advanced**: Advanced backup.
+        # * **Normal**: Performs standard backup.
+        # * **Advanced**: Performs advanced backup.
         # > * This parameter is not supported by PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL.
-        # > * You can check the AdvancedPolicyOption parameter in the response of the [DescribeBackupPolicy](https://help.aliyun.com/document_detail/2319231.html) operation to determine whether the cluster supports advanced backup. If the cluster supports advanced backup, you can apply for this feature by referring to the relevant documentation for advanced backup settings.
+        # > * You can check the AdvancedPolicyOption parameter in the response of the [DescribeBackupPolicy](https://help.aliyun.com/document_detail/2319231.html) operation to determine whether the cluster supports advanced backup. If the cluster supports advanced backup, you can apply for this feature by referring to the advanced backup settings documentation.
         # > * After advanced backup is enabled, you **cannot** roll back to standard backup.
         self.backup_policy_level = backup_policy_level
         # Specifies whether to retain backups when a cluster is deleted. Valid values:
         # 
         # - **ALL**: Long-term retention (LTR) of all backups.
         # 
-        # - **LATEST**: Long-term retention (LTR) of the last backup.
+        # - **LATEST**: Long-term retention (LTR) of the latest backup.
         # 
-        # - **NONE**: Does not retain any backups.
+        # - **NONE**: Does not retain backups.
         # 
         # > Default value: NONE.
         self.backup_retention_policy_on_cluster_deletion = backup_retention_policy_on_cluster_deletion
+        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and is case-sensitive. It can be up to 64 characters in length.
+        self.client_token = client_token
         # The cluster ID.
         # 
-        # > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/98094.html) operation to query the information about all clusters in the specified region, including the cluster IDs.
+        # > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/98094.html) operation to query the information about all clusters in a specified region, including the cluster IDs.
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
         # The backup frequency. Valid values:
         # 
-        # - **Normal** (default): Standard backup. Backups are performed once a day at a specified time.
-        # - **2/24H**: High-frequency backup. Backups are performed once every 2 hours.
-        # - **3/24H**: High-frequency backup. Backups are performed once every 3 hours.
-        # - **4/24H**: High-frequency backup. Backups are performed once every 4 hours.
+        # - **Normal** (default): Performs standard backup once a day at a specified time.
+        # - **2/24H**: Performs high-frequency backup once every 2 hours.
+        # - **3/24H**: Performs high-frequency backup once every 3 hours.
+        # - **4/24H**: Performs high-frequency backup once every 4 hours.
         # 
         # > * This parameter is not supported by PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL.
         # > * This parameter is not supported if the region where your PolarDB for MySQL cluster resides does not support cross-region backup. For more information about the regions that support cross-region backup, see [Overview](https://help.aliyun.com/document_detail/72672.html).
@@ -86,9 +90,9 @@ class ModifyBackupPolicyShrinkRequest(DaraModel):
         # * **Saturday**: Saturday
         # * **Sunday**: Sunday
         # 
-        # > * You must specify at least two days. Separate multiple values with commas (,).
+        # > * You must select at least two days. Separate multiple values with commas (,).
         # > * This parameter is not supported by PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL.
-        # > * This parameter is not supported if the region where your PolarDB for MySQL cluster resides does not support cross-region backup. For more information about the regions that support cross-region backup, see [Overview](https://help.aliyun.com/document_detail/72672.html).
+        # > * This parameter is not supported if the region where your PolarDB for MySQL cluster resides does not support the cross-region backup feature. For more information about the regions that support cross-region backup, see [Overview](https://help.aliyun.com/document_detail/72672.html).
         # > * After advanced backup is enabled, this parameter no longer takes effect. Use the AdvancedDataPolicies parameter instead.
         self.data_level_1backup_period = data_level_1backup_period
         # The retention period of level-1 backups. Valid values: 3 to 14. Unit: days.
@@ -100,16 +104,16 @@ class ModifyBackupPolicyShrinkRequest(DaraModel):
         # > * This parameter is not supported by PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL.
         # > * This parameter is not supported if the region where your PolarDB for MySQL cluster resides does not support cross-region backup. For more information about the regions that support cross-region backup, see [Overview](https://help.aliyun.com/document_detail/72672.html).
         self.data_level_1backup_time = data_level_1backup_time
-        # The destination region for cross-region level-2 backups. For more information about the regions that support cross-region backup, see [Overview](https://help.aliyun.com/document_detail/72672.html).
+        # The destination region for cross-region backup of level-2 backups. For more information about the regions that support cross-region backup, see [Overview](https://help.aliyun.com/document_detail/72672.html).
         # > * After advanced backup is enabled, this parameter no longer takes effect. Use the AdvancedDataPolicies parameter instead.
         self.data_level_2backup_another_region_region = data_level_2backup_another_region_region
-        # The retention epoch of cross-region backup for level-2 backups. Valid values:
+        # The retention epoch for cross-region backup of level-2 backups. Valid values:
         # 
-        # - **0**: shutdown the level-2 backup feature.
+        # - **0**: shutdown the cross-region backup feature for level-2 backups.
         # 
-        # - **30 to 7300**: The retention epoch of level-2 backups. Unit: days.
+        # - **30 to 7300**: Specifies the retention epoch for cross-region backup of level-2 backups, in days.
         # 
-        # - **-1**: Long-term retention (LTR) of level-2 backups.
+        # - **-1**: Long-term retention (LTR) of cross-region backups of level-2 backups.
         # 
         #  > * When a cluster is created, the default value is **0**, which indicates that the cross-region backup feature for level-2 backups is shutdown.
         # > * After advanced backup is enabled, this parameter no longer takes effect. Use the AdvancedDataPolicies parameter instead.
@@ -123,22 +127,26 @@ class ModifyBackupPolicyShrinkRequest(DaraModel):
         # * **Saturday**: Saturday
         # * **Sunday**: Sunday
         # 
-        # > * You must specify at least two days. Separate multiple values with commas (,).
+        # > * You must select at least two days. Separate multiple values with commas (,).
         # > * This parameter is not supported by PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL.
-        # > * This parameter is not supported if the region where your PolarDB for MySQL cluster resides does not support cross-region backup. For more information about the regions that support cross-region backup, see [Overview](https://help.aliyun.com/document_detail/72672.html).
+        # > * This parameter is not supported if the region where your PolarDB for MySQL cluster resides does not support the cross-region backup feature. For more information about the regions that support cross-region backup, see [Overview](https://help.aliyun.com/document_detail/72672.html).
         # > * After advanced backup is enabled, this parameter no longer takes effect. Use the AdvancedDataPolicies parameter instead.
         self.data_level_2backup_period = data_level_2backup_period
         # The retention epoch of level-2 backups. Valid values:
         # 
         # - **0**: shutdown the level-2 backup feature.
         # 
-        # - **30 to 7300**: The retention epoch of level-2 backups. Unit: days.
+        # - **30 to 7300**: Specifies the retention epoch of level-2 backups, in days.
         # 
         # - **-1**: Long-term retention (LTR) of level-2 backups.
         # 
         #  > * When a cluster is created, the default value is **0**, which indicates that the level-2 backup feature is shutdown.
         # > * After advanced backup is enabled, this parameter no longer takes effect. Use the AdvancedDataPolicies parameter instead.
         self.data_level_2backup_retention_period = data_level_2backup_retention_period
+        # Specifies whether to perform only a dry run. Valid values:
+        # - true: Performs only a dry run without making actual changes. If the dry run succeeds, DryRunOperation is returned. If the dry run fails, the corresponding error code is returned.
+        # - false (default): Performs the actual operation.
+        self.dry_run = dry_run
         self.owner_account = owner_account
         self.owner_id = owner_id
         # The backup cycle. Valid values: 
@@ -150,7 +158,7 @@ class ModifyBackupPolicyShrinkRequest(DaraModel):
         # * **Saturday**: Saturday
         # * **Sunday**: Sunday
         # 
-        # > * You must specify at least two days. Separate multiple values with commas (,).
+        # > * You must select at least two days. Separate multiple values with commas (,).
         # > * This parameter is not supported if the region where your PolarDB for MySQL cluster resides supports cross-region backup. For more information about the regions that support cross-region backup, see [Overview](https://help.aliyun.com/document_detail/72672.html).
         # > * After advanced backup is enabled, this parameter no longer takes effect. Use the AdvancedDataPolicies parameter instead.
         self.preferred_backup_period = preferred_backup_period
@@ -179,6 +187,9 @@ class ModifyBackupPolicyShrinkRequest(DaraModel):
         if self.backup_retention_policy_on_cluster_deletion is not None:
             result['BackupRetentionPolicyOnClusterDeletion'] = self.backup_retention_policy_on_cluster_deletion
 
+        if self.client_token is not None:
+            result['ClientToken'] = self.client_token
+
         if self.dbcluster_id is not None:
             result['DBClusterId'] = self.dbcluster_id
 
@@ -205,6 +216,9 @@ class ModifyBackupPolicyShrinkRequest(DaraModel):
 
         if self.data_level_2backup_retention_period is not None:
             result['DataLevel2BackupRetentionPeriod'] = self.data_level_2backup_retention_period
+
+        if self.dry_run is not None:
+            result['DryRun'] = self.dry_run
 
         if self.owner_account is not None:
             result['OwnerAccount'] = self.owner_account
@@ -240,6 +254,9 @@ class ModifyBackupPolicyShrinkRequest(DaraModel):
         if m.get('BackupRetentionPolicyOnClusterDeletion') is not None:
             self.backup_retention_policy_on_cluster_deletion = m.get('BackupRetentionPolicyOnClusterDeletion')
 
+        if m.get('ClientToken') is not None:
+            self.client_token = m.get('ClientToken')
+
         if m.get('DBClusterId') is not None:
             self.dbcluster_id = m.get('DBClusterId')
 
@@ -266,6 +283,9 @@ class ModifyBackupPolicyShrinkRequest(DaraModel):
 
         if m.get('DataLevel2BackupRetentionPeriod') is not None:
             self.data_level_2backup_retention_period = m.get('DataLevel2BackupRetentionPeriod')
+
+        if m.get('DryRun') is not None:
+            self.dry_run = m.get('DryRun')
 
         if m.get('OwnerAccount') is not None:
             self.owner_account = m.get('OwnerAccount')

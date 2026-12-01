@@ -19,7 +19,7 @@ class DescribeKBSyncLinksRequest(DaraModel):
         # 
         # This parameter is required.
         self.knowledge_base_id = knowledge_base_id
-        # The page number of the query results. Default value: 1.
+        # The page number of the query result. Default value: 1.
         self.page_number = page_number
         # The number of synchronization links returned per page. Valid values: 10, 20, 30, 50, 100, 200, and 500. Default value: 30.
         self.page_size = page_size

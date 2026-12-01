@@ -12,7 +12,7 @@ class CreatePolarClawSkillTemplateResponseBody(DaraModel):
     ):
         # The request ID.
         self.request_id = request_id
-        # The skill template ID.
+        # The ID of the skill template.
         self.skill_template_id = skill_template_id
 
     def validate(self):
