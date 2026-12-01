@@ -19,15 +19,25 @@ class FindIdpListByLoginIdentifierShrinkRequest(DaraModel):
         support_types: List[str] = None,
         uuid: str = None,
     ):
+        # The features supported by the client.
         self.available_features_shrink = available_features_shrink
+        # The custom client identifier used to distinguish different applications.
         self.client_channel = client_channel
+        # The custom unique ID of the client.
         self.client_id = client_id
+        # The IP address of the client.
         self.client_ip = client_ip
+        # The operating system of the client.
         self.client_os = client_os
+        # The client version of the application.
         self.client_version = client_version
+        # The enterprise identifier.
+        # 
         # This parameter is required.
         self.login_identifier = login_identifier
+        # The supported logon types.
         self.support_types = support_types
+        # The unique identifier of the client. If you use the Wuying client, you can view this parameter in the About dialog box on the client logon page.
         self.uuid = uuid
 
     def validate(self):

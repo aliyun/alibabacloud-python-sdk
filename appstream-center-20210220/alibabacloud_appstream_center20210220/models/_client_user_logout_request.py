@@ -13,10 +13,15 @@ class ClientUserLogoutRequest(DaraModel):
         profile_region: str = None,
         session_id: str = None,
     ):
+        # The client ID.
         self.client_id = client_id
+        # The logon token. This parameter is required. If this parameter is not specified or is left empty, the API returns InvalidParameter.loginToken (HTTP 400). You can call the GetLoginToken or GetStsToken operation to obtain a valid credential.
         self.login_token = login_token
+        # The office network ID.
         self.office_site_id = office_site_id
+        # The site to which the account belongs.
         self.profile_region = profile_region
+        # The ID of the logon session.
         self.session_id = session_id
 
     def validate(self):

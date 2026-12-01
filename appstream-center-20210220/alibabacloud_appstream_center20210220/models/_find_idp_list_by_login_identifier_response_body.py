@@ -17,11 +17,17 @@ class FindIdpListByLoginIdentifierResponseBody(DaraModel):
         request_id: str = None,
         tenant_alias_info: main_models.FindIdpListByLoginIdentifierResponseBodyTenantAliasInfo = None,
     ):
+        # The identity provider information.
         self.idp_infos = idp_infos
+        # The queried office network information.
         self.office_site_info = office_site_info
+        # The central service request URL, used for service high availability scenarios.
         self.pop_region_config = pop_region_config
+        # The site to which the account belongs.
         self.profile_region = profile_region
+        # The request ID.
         self.request_id = request_id
+        # The enterprise identifier information.
         self.tenant_alias_info = tenant_alias_info
 
     def validate(self):
@@ -97,10 +103,15 @@ class FindIdpListByLoginIdentifierResponseBodyTenantAliasInfo(DaraModel):
         tenant_alias: str = None,
         vpc_access_address: str = None,
     ):
+        # The allowed network connectivity for the client.
         self.access_type = access_type
+        # Specifies whether to use ciphertext parameters for logon.
         self.is_login_by_cipher_param = is_login_by_cipher_param
+        # Specifies whether to prefer VPC access.
         self.prefer_vpc_access = prefer_vpc_access
+        # The enterprise identifier.
         self.tenant_alias = tenant_alias
+        # The VPC access address.
         self.vpc_access_address = vpc_access_address
 
     def validate(self):
@@ -158,12 +169,19 @@ class FindIdpListByLoginIdentifierResponseBodyOfficeSiteInfo(DaraModel):
         sso_service_url: str = None,
         vpc_access_address: str = None,
     ):
+        # The allowed network connectivity for the client.
         self.access_type = access_type
+        # The office network ID.
         self.office_site_id = office_site_id
+        # Specifies whether to prefer VPC access.
         self.prefer_vpc_access = prefer_vpc_access
+        # The BID of the account to which the office network belongs.
         self.provider_id = provider_id
+        # The region ID.
         self.region_id = region_id
+        # The SSO service URL.
         self.sso_service_url = sso_service_url
+        # The VPC access address.
         self.vpc_access_address = vpc_access_address
 
     def validate(self):
@@ -237,14 +255,23 @@ class FindIdpListByLoginIdentifierResponseBodyIdpInfos(DaraModel):
         sso_protocol: str = None,
         sso_service_url: str = None,
     ):
+        # The account type.
         self.account_type = account_type
+        # The cookies that the client needs to write to the application to implement in-app single sign-on by using cookies.
         self.cookies = cookies
+        # The configuration ID of the identity provider to which the user belongs.
         self.idp_id = idp_id
+        # The name of the user identity provider.
         self.idp_name = idp_name
+        # The English name.
         self.idp_name_en = idp_name_en
+        # The resource provider to which the application belongs.
         self.idp_provider = idp_provider
+        # Specifies whether to redirect to the browser for logon.
         self.jump_switch = jump_switch
+        # The SSO protocol type.
         self.sso_protocol = sso_protocol
+        # The SSO service URL.
         self.sso_service_url = sso_service_url
 
     def validate(self):

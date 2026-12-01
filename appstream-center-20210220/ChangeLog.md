@@ -1,3 +1,6 @@
+2026-12-01 Version: 1.3.4
+- Generated python 2021-02-20 for appstream-center.
+
 2026-06-08 Version: 1.3.3
 - Update API FindIdpListByLoginIdentifier: add response parameters Body.TenantAliasInfo.IsLoginByCipherParam.
 - Update API GetLoginToken: add request parameters CipherEndUserId.

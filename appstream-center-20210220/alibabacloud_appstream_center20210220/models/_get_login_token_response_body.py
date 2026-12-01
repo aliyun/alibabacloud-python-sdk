@@ -40,34 +40,73 @@ class GetLoginTokenResponseBody(DaraModel):
         window_display_mode: str = None,
         wy_id: str = None,
     ):
+        # The network connectivity type of the client.
         self.access_type = access_type
+        # The account type, which can be a convenience account or an AD domain account.
         self.account_type = account_type
+        # The AD office network address.
         self.ad_domain = ad_domain
+        # The email address of the user. It is returned along with the LoginToken after logon.
+        # 
+        # - If the account is a convenience account, the email address specified when the convenience account was created is returned.
+        # - If the account is an AD domain account, the email address is returned in the following format: username@AD domain name.
         self.email = email
+        # The username of the convenience account or the AD username.
         self.end_user_id = end_user_id
+        # The configuration ID of the identity source to which the user belongs.
         self.idp_id = idp_id
+        # > This parameter is not publicly available.
         self.industry = industry
+        # The token used to keep the user logged on. If the logon is successful and the user enables the keep logged on option, the operation returns the `KeepAliveToken`. If the keep logged on option is not enabled, an empty value is returned.
         self.keep_alive_token = keep_alive_token
+        # The properties of the convenience account. If the account is an AD domain account, an empty value is returned.
         self.label = label
+        # The logon token.
         self.login_token = login_token
+        # The available MFA verification types when MFA verification is triggered.
         self.mfa_type_list = mfa_type_list
+        # The expected next stage. For example, if the administrator enables MFA authentication in the Wuying Workspace Enterprise Edition console, after the username and password authentication is passed (that is, after the `ADPassword` stage), this parameter returns `MFAVerify`, indicating that MFA authentication is required.
+        # 
+        # > For more information about each authentication stage, see the metric description of the `CurrentStage` request parameter in this operation.
         self.next_stage = next_stage
+        # The nickname of the user.
         self.nick_name = nick_name
+        # The office network information corresponding to the AD after AD logon.
         self.office_sites = office_sites
+        # The password policy.
         self.password_strategy = password_strategy
+        # The mobile phone number of the convenience account. If the account is an AD domain account, an empty value is returned.
         self.phone = phone
+        # > This parameter is not publicly available.
         self.props = props
+        # The QR code of the secret key used to attach a virtual MFA device. Base64 encoding is used. This parameter can be empty and is used in the `MFABind` stage.
+        # 
+        # > For more information about each authentication stage, see the metric description of the `CurrentStage` request parameter in this operation.
         self.qr_code_png = qr_code_png
+        # The reason for logon failure.
         self.reason = reason
+        # The request ID.
         self.request_id = request_id
+        # The information related to logon risk identification. If a risk is detected, identity verification is required through the returned email address or mobile phone number.
+        # Call the `SendVerifyCode` operation to send a verification code to the returned mobile phone number or email address, and then call the `GetLoginToken` operation with the `CurrentStage` parameter set to `VerifyForRisk` to verify the identity.
         self.risk_verify_info = risk_verify_info
+        # The secret key used to attach a virtual MFA device. This parameter is used in the `MFABind` stage.
+        # 
+        # > For more information about each authentication stage, see the metric description of the `CurrentStage` request parameter in this operation.
         self.secret = secret
+        # The session ID. This parameter is returned only when the GetLoginToken operation is called for the first time in the same session. If multiple authentications are required, this parameter must be passed in subsequent stages.
         self.session_id = session_id
+        # The name of the enterprise identifier for logon.
         self.tenant_alias = tenant_alias
+        # The Alibaba Cloud account ID. This parameter is used for hardware terminal identification.
         self.tenant_id = tenant_id
+        # The enterprise ID information. In the mobile phone number logon scenario, a single mobile phone number may be authorized to log on to multiple enterprise IDs. In this case, you must pass `CurrentState:PhoneVerifyTenantSelect` to select one of the enterprise IDs for logon.
         self.tenant_infos = tenant_infos
+        # The VPC region ID. This parameter is used for private network logon.
         self.vpc_region_id = vpc_region_id
+        # > This parameter is not publicly available.
         self.window_display_mode = window_display_mode
+        # The globally unique ID of the user.
         self.wy_id = wy_id
 
     def validate(self):
@@ -287,7 +326,9 @@ class GetLoginTokenResponseBodyTenantInfos(DaraModel):
         access_type: str = None,
         tenant_alias: str = None,
     ):
+        # The network connectivity type of the client.
         self.access_type = access_type
+        # The enterprise ID.
         self.tenant_alias = tenant_alias
 
     def validate(self):
@@ -324,9 +365,13 @@ class GetLoginTokenResponseBodyRiskVerifyInfo(DaraModel):
         locked: bool = None,
         phone: str = None,
     ):
+        # The email address used for identity verification.
         self.email = email
+        # The lock duration. Unit: seconds.
         self.last_lock_duration = last_lock_duration
+        # Indicates whether the user is locked.
         self.locked = locked
+        # The mobile phone number used for identity verification.
         self.phone = phone
 
     def validate(self):
@@ -373,7 +418,9 @@ class GetLoginTokenResponseBodyPasswordStrategy(DaraModel):
         tenant_alternative_chars: List[str] = None,
         tenant_password_length: int = None,
     ):
+        # The required password content.
         self.tenant_alternative_chars = tenant_alternative_chars
+        # The required password length.
         self.tenant_password_length = tenant_password_length
 
     def validate(self):
@@ -408,7 +455,9 @@ class GetLoginTokenResponseBodyMfaTypeList(DaraModel):
         name: str = None,
         stage: str = None,
     ):
+        # The MFA verification type.
         self.name = name
+        # The value of the CurrentStage parameter after the MFA type is selected.
         self.stage = stage
 
     def validate(self):

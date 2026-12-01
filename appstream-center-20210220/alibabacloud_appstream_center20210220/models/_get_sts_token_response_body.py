@@ -11,7 +11,9 @@ class GetStsTokenResponseBody(DaraModel):
         request_id: str = None,
         sts_token_model: main_models.GetStsTokenResponseBodyStsTokenModel = None,
     ):
+        # The request ID.
         self.request_id = request_id
+        # The details of the temporary identity credential.
         self.sts_token_model = sts_token_model
 
     def validate(self):
@@ -52,11 +54,17 @@ class GetStsTokenResponseBodyStsTokenModel(DaraModel):
         sts_token: str = None,
         tenant_id: int = None,
     ):
+        # The end user ID.
         self.end_user_id = end_user_id
+        # The logon token.
         self.login_token = login_token
+        # The region where the user profile is stored.
         self.profile_region = profile_region
+        # The logon session ID.
         self.session_id = session_id
+        # The temporary identity credential.
         self.sts_token = sts_token
+        # The tenant ID (Alibaba Cloud account UID).
         self.tenant_id = tenant_id
 
     def validate(self):

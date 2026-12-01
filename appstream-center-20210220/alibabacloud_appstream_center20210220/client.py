@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Dict
 
 from alibabacloud_appstream_center20210220 import models as main_models
+from alibabacloud_gateway_pop.client import Client as GatewayClientClient
 from alibabacloud_tea_openapi import utils_models as open_api_util_models
 from alibabacloud_tea_openapi.client import Client as OpenApiClient
 from alibabacloud_tea_openapi.utils import Utils
@@ -20,7 +21,10 @@ class Client(OpenApiClient):
         config: open_api_util_models.Config,
     ):
         super().__init__(config)
-        self._endpoint_rule = ''
+        self._product_id = 'appstream-center'
+        gateway_client = GatewayClientClient()
+        self._spi = gateway_client
+        self._endpoint_rule = 'regional'
         self.check_config(config)
         self._endpoint = self.get_endpoint('appstream-center', self._region_id, self._endpoint_rule, self._network, self._suffix, self._endpoint_map, self._endpoint)
 
@@ -275,6 +279,8 @@ class Client(OpenApiClient):
             query['ClientVersion'] = request.client_version
         if not DaraCore.is_null(request.current_stage):
             query['CurrentStage'] = request.current_stage
+        if not DaraCore.is_null(request.device_invitation_code):
+            query['DeviceInvitationCode'] = request.device_invitation_code
         if not DaraCore.is_null(request.directory_id):
             query['DirectoryId'] = request.directory_id
         if not DaraCore.is_null(request.encrypted_finger_print_data):
@@ -385,6 +391,8 @@ class Client(OpenApiClient):
             query['ClientVersion'] = request.client_version
         if not DaraCore.is_null(request.current_stage):
             query['CurrentStage'] = request.current_stage
+        if not DaraCore.is_null(request.device_invitation_code):
+            query['DeviceInvitationCode'] = request.device_invitation_code
         if not DaraCore.is_null(request.directory_id):
             query['DirectoryId'] = request.directory_id
         if not DaraCore.is_null(request.encrypted_finger_print_data):
