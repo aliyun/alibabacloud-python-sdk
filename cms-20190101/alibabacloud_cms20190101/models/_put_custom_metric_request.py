@@ -70,7 +70,7 @@ class PutCustomMetricRequestMetricList(DaraModel):
         # 
         # The key and value must be 1 to 64 characters in length. If the length exceeds 64 characters, the string is truncated to 64 characters.
         # 
-        # The key and value can contain letters, digits, periods (.), hyphens (-), underscores (_), forward slashes (/), and backslashes (\\).
+        # The key and value can contain letters, digits, periods (.), hyphens (-), underscores (_), forward slashes (/), and backslashes (\).
         # 
         # > You must specify the Dimensions parameter as a JSON string to represent the map object. The key-value pairs must be specified in order.
         # 

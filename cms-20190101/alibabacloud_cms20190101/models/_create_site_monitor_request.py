@@ -11,6 +11,7 @@ class CreateSiteMonitorRequest(DaraModel):
         agent_group: str = None,
         alert_ids: str = None,
         custom_schedule: str = None,
+        dry_run: bool = None,
         interval: str = None,
         isp_cities: str = None,
         options_json: str = None,
@@ -27,8 +28,13 @@ class CreateSiteMonitorRequest(DaraModel):
         self.agent_group = agent_group
         # The ID of the alert rule. For more information about how to obtain the ID of an existing alert rule in CloudMonitor, see [DescribeMetricRuleList](https://help.aliyun.com/document_detail/114941.html).
         self.alert_ids = alert_ids
-        # The custom detection period. You can only select a specific time period from Monday to Sunday for detection.
+        # The custom detection cycle. You can only select a specific time period from Monday to Sunday for detection.
         self.custom_schedule = custom_schedule
+        # Specifies whether to perform only a dry run. Valid values:
+        # - true: checks parameters, permissions, resources, quotas, and dependencies without creating or modifying resources, or triggering monitoring, billing, or notifications. If the check passes, the system returns HTTP 400 and DryRunOperation. If the check fails, the system returns an actual business error.
+        # - false: performs the actual operation.
+        # Default value: false.
+        self.dry_run = dry_run
         # The monitoring frequency. Valid values: 1 minute, 5 minutes, 15 minutes, 30 minutes, and 60 minutes. Default value: 1 minute.
         self.interval = interval
         # The probe information. If this parameter is left empty, the system randomly selects three detection points. The value is a JSON array. Example: `[{"city":"546","isp":"465"},{"city":"572","isp":"465"},{"city":"738","isp":"465"}]`, which correspond to Beijing, Hangzhou, and Qingdao. For more information about how to obtain detection point information, see [DescribeSiteMonitorISPCityList](https://help.aliyun.com/document_detail/115045.html).
@@ -40,7 +46,7 @@ class CreateSiteMonitorRequest(DaraModel):
         # 
         # This parameter is required.
         self.task_name = task_name
-        # The monitoring type of the site monitoring node. Currently, site monitoring nodes support the following types: HTTP(S), PING, TCP, UDP, DNS, SMTP, POP3, FTP, and WEBSOCKET.
+        # The monitoring type of the monitoring task. Site monitoring tasks support the following types: HTTP, PING, TCP, UDP, DNS, SMTP, POP3, FTP, and WEBSOCKET. The HTTP type applies to both HTTP and HTTPS addresses. There is no separate HTTPS type.
         # 
         # This parameter is required.
         self.task_type = task_type
@@ -66,6 +72,9 @@ class CreateSiteMonitorRequest(DaraModel):
 
         if self.custom_schedule is not None:
             result['CustomSchedule'] = self.custom_schedule
+
+        if self.dry_run is not None:
+            result['DryRun'] = self.dry_run
 
         if self.interval is not None:
             result['Interval'] = self.interval
@@ -103,6 +112,9 @@ class CreateSiteMonitorRequest(DaraModel):
 
         if m.get('CustomSchedule') is not None:
             self.custom_schedule = m.get('CustomSchedule')
+
+        if m.get('DryRun') is not None:
+            self.dry_run = m.get('DryRun')
 
         if m.get('Interval') is not None:
             self.interval = m.get('Interval')

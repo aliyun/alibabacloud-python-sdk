@@ -17,20 +17,22 @@ class CreateSiteMonitorResponseBody(DaraModel):
         request_id: str = None,
         success: str = None,
     ):
-        # The status code. A value of 200 indicates success.
+        # The status code.
+        # 
+        # > 200 indicates success.
         self.code = code
         self.create_result_list = create_result_list
-        # The details of the monitoring task result.
+        # The result details of the monitoring task.
         self.data = data
         # The returned message.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the operation is successful. Valid values:
+        # Indicates whether the operation was successful. Valid values:
         # 
-        # - true: The operation is successful.
+        # - true: The operation was successful.
         # 
-        # - false: The operation fails.
+        # - false: The operation failed.
         self.success = success
 
     def validate(self):

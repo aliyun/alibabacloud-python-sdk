@@ -1,3 +1,6 @@
+2026-12-01 Version: 4.0.14
+- Generated python 2019-01-01 for Cms.
+
 2026-11-18 Version: 4.0.13
 - Update API DeleteContact: add request parameters DryRun.
 - Update API PutContact: add request parameters DryRun.

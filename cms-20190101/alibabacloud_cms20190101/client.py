@@ -1947,6 +1947,8 @@ class Client(OpenApiClient):
             query['AlertIds'] = request.alert_ids
         if not DaraCore.is_null(request.custom_schedule):
             query['CustomSchedule'] = request.custom_schedule
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.interval):
             query['Interval'] = request.interval
         if not DaraCore.is_null(request.isp_cities):
@@ -1993,6 +1995,8 @@ class Client(OpenApiClient):
             query['AlertIds'] = request.alert_ids
         if not DaraCore.is_null(request.custom_schedule):
             query['CustomSchedule'] = request.custom_schedule
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.interval):
             query['Interval'] = request.interval
         if not DaraCore.is_null(request.isp_cities):
@@ -10235,6 +10239,8 @@ class Client(OpenApiClient):
     ) -> main_models.DisableSiteMonitorsResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.task_ids):
             query['TaskIds'] = request.task_ids
         req = open_api_util_models.OpenApiRequest(
@@ -10263,6 +10269,8 @@ class Client(OpenApiClient):
     ) -> main_models.DisableSiteMonitorsResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.task_ids):
             query['TaskIds'] = request.task_ids
         req = open_api_util_models.OpenApiRequest(
@@ -11689,6 +11697,8 @@ class Client(OpenApiClient):
             query['AlertIds'] = request.alert_ids
         if not DaraCore.is_null(request.custom_schedule):
             query['CustomSchedule'] = request.custom_schedule
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.interval):
             query['Interval'] = request.interval
         if not DaraCore.is_null(request.interval_unit):
@@ -11733,6 +11743,8 @@ class Client(OpenApiClient):
             query['AlertIds'] = request.alert_ids
         if not DaraCore.is_null(request.custom_schedule):
             query['CustomSchedule'] = request.custom_schedule
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.interval):
             query['Interval'] = request.interval
         if not DaraCore.is_null(request.interval_unit):

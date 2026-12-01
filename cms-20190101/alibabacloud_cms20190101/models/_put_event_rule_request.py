@@ -136,7 +136,7 @@ class PutEventRuleRequestEventPattern(DaraModel):
         # 
         # - Maintenance: O&M.
         # 
-        # - \\*: unlimited.
+        # - \*: unlimited.
         self.event_type_list = event_type_list
         # The level of the event-triggered alert rule. Valid values of N: 1 to 50. Valid values:
         # 
@@ -146,7 +146,7 @@ class PutEventRuleRequestEventPattern(DaraModel):
         # 
         # - INFO: information.
         # 
-        # - \\*: all levels.
+        # - \*: all levels.
         self.level_list = level_list
         # The name of the event-triggered alert rule. Valid values of N: 1 to 50.
         self.name_list = name_list

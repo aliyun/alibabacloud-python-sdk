@@ -10,6 +10,7 @@ class ModifySiteMonitorRequest(DaraModel):
         address: str = None,
         alert_ids: str = None,
         custom_schedule: str = None,
+        dry_run: bool = None,
         interval: str = None,
         interval_unit: str = None,
         isp_cities: str = None,
@@ -20,19 +21,24 @@ class ModifySiteMonitorRequest(DaraModel):
     ):
         # The URL or IP address of the monitoring task.
         self.address = address
-        # The ID of the alert rule. The alert rule must already exist in CloudMonitor. You can call the [DescribeMetricRuleList](https://help.aliyun.com/document_detail/114941.html) operation to query the alert rule ID.
+        # The ID of the alert rule. The alert rule must already exist in CloudMonitor. You can call the DescribeMetricRuleList operation to query the alert rule ID. For more information, see [DescribeMetricRuleList](https://help.aliyun.com/document_detail/114941.html).
         self.alert_ids = alert_ids
-        # The custom probing schedule. You can select a specific time period from Monday to Sunday for probing.
+        # The custom detection period. You can only select a specific time period from Monday to Sunday for detection.
         self.custom_schedule = custom_schedule
+        # Specifies whether to perform only a dry run. Valid values:
+        # - true: Performs a dry run. The system checks parameters, permissions, resources, quotas, and dependencies without creating or modifying resources, and does not trigger probing, billing, or notifications. If the check passes, an HTTP 400 error and DryRunOperation are returned. If the check fails, the actual business error is returned.
+        # - false: Performs the actual operation.
+        # Default value: false.
+        self.dry_run = dry_run
         # The monitoring frequency. Valid values: 1, 5, and 15. Unit: minutes. Default value: 1.
         self.interval = interval
         # The unit of the monitoring metrics.
         # 
         # Unit: milliseconds (ms).
         self.interval_unit = interval_unit
-        # The probe information. The value is a JSON array. Example: `[{"city":"546","isp":"465"},{"city":"572","isp":"465"},{"city":"738","isp":"465"}]`. The `city` values correspond to Beijing, Hangzhou, and Qingdao.
+        # The probe information. The value is a JSON array. Example: `[{"city":"546","isp":"465"},{"city":"572","isp":"465"},{"city":"738","isp":"465"}]`. The `city` values correspond to Beijing, Hangzhou, and Qingdao, respectively.
         # 
-        # > You can call the [DescribeSiteMonitorISPCityList](https://help.aliyun.com/document_detail/115045.html) operation to obtain the detection point information. If this parameter is left empty, the system randomly selects three detection points.
+        # > You can call the DescribeSiteMonitorISPCityList operation to obtain the detection point information. For more information, see [DescribeSiteMonitorISPCityList](https://help.aliyun.com/document_detail/115045.html). If this parameter is left empty, the system randomly selects three detection points.
         self.isp_cities = isp_cities
         # The advanced extension options for the protocol type of the monitoring task. Different protocol types correspond to different extension options.
         self.options_json = options_json
@@ -60,6 +66,9 @@ class ModifySiteMonitorRequest(DaraModel):
 
         if self.custom_schedule is not None:
             result['CustomSchedule'] = self.custom_schedule
+
+        if self.dry_run is not None:
+            result['DryRun'] = self.dry_run
 
         if self.interval is not None:
             result['Interval'] = self.interval
@@ -94,6 +103,9 @@ class ModifySiteMonitorRequest(DaraModel):
 
         if m.get('CustomSchedule') is not None:
             self.custom_schedule = m.get('CustomSchedule')
+
+        if m.get('DryRun') is not None:
+            self.dry_run = m.get('DryRun')
 
         if m.get('Interval') is not None:
             self.interval = m.get('Interval')
