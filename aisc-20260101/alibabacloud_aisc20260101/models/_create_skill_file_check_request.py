@@ -11,9 +11,12 @@ class CreateSkillFileCheckRequest(DaraModel):
     def __init__(
         self,
         files: List[main_models.CreateSkillFileCheckRequestFiles] = None,
+        source: str = None,
     ):
         # The file information.
         self.files = files
+        # The upload source. If left empty, user_upload is used by default. Security operations agents use sec_ops_agent.
+        self.source = source
 
     def validate(self):
         if self.files:
@@ -31,6 +34,9 @@ class CreateSkillFileCheckRequest(DaraModel):
             for k1 in self.files:
                 result['Files'].append(k1.to_map() if k1 else None)
 
+        if self.source is not None:
+            result['Source'] = self.source
+
         return result
 
     def from_map(self, m: dict = None):
@@ -41,20 +47,24 @@ class CreateSkillFileCheckRequest(DaraModel):
                 temp_model = main_models.CreateSkillFileCheckRequestFiles()
                 self.files.append(temp_model.from_map(k1))
 
+        if m.get('Source') is not None:
+            self.source = m.get('Source')
+
         return self
-
-
 
 class CreateSkillFileCheckRequestFiles(DaraModel):
     def __init__(
         self,
         download_url: str = None,
         file_name: str = None,
+        upload_key: str = None,
     ):
         # The public URL for downloading the file. The downloaded file must be a compressed package in tar.gz or zip format.
         self.download_url = download_url
-        # The file name. If this parameter is not specified, the file name is parsed from DownloadUrl.
+        # The file name. If not specified, the file name is parsed from DownloadUrl.
         self.file_name = file_name
+        # The tenant-isolated OSS temporary object key returned by GenerateSkillOssUploadCredential. Specify either this parameter or DownloadUrl.
+        self.upload_key = upload_key
 
     def validate(self):
         pass
@@ -70,6 +80,9 @@ class CreateSkillFileCheckRequestFiles(DaraModel):
         if self.file_name is not None:
             result['FileName'] = self.file_name
 
+        if self.upload_key is not None:
+            result['UploadKey'] = self.upload_key
+
         return result
 
     def from_map(self, m: dict = None):
@@ -79,6 +92,9 @@ class CreateSkillFileCheckRequestFiles(DaraModel):
 
         if m.get('FileName') is not None:
             self.file_name = m.get('FileName')
+
+        if m.get('UploadKey') is not None:
+            self.upload_key = m.get('UploadKey')
 
         return self
 

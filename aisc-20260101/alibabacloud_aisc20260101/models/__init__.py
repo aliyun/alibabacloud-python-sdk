@@ -2,20 +2,72 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
+from ._create_attack_target_request import CreateAttackTargetRequest
+from ._create_attack_target_response_body import CreateAttackTargetResponseBody
+from ._create_attack_target_response import CreateAttackTargetResponse
 from ._create_skill_file_check_request import CreateSkillFileCheckRequest
 from ._create_skill_file_check_response_body import CreateSkillFileCheckResponseBody
 from ._create_skill_file_check_response import CreateSkillFileCheckResponse
+from ._create_target_scan_task_request import CreateTargetScanTaskRequest
+from ._create_target_scan_task_response_body import CreateTargetScanTaskResponseBody
+from ._create_target_scan_task_response import CreateTargetScanTaskResponse
+from ._delete_attack_target_request import DeleteAttackTargetRequest
+from ._delete_attack_target_response_body import DeleteAttackTargetResponseBody
+from ._delete_attack_target_response import DeleteAttackTargetResponse
+from ._delete_scanner_task_request import DeleteScannerTaskRequest
+from ._delete_scanner_task_response_body import DeleteScannerTaskResponseBody
+from ._delete_scanner_task_response import DeleteScannerTaskResponse
+from ._generate_relay_poller_script_request import GenerateRelayPollerScriptRequest
+from ._generate_relay_poller_script_response_body import GenerateRelayPollerScriptResponseBody
+from ._generate_relay_poller_script_response import GenerateRelayPollerScriptResponse
+from ._get_attack_target_request import GetAttackTargetRequest
+from ._get_attack_target_response_body import GetAttackTargetResponseBody
+from ._get_attack_target_response import GetAttackTargetResponse
+from ._get_scanner_task_hit_data_url_request import GetScannerTaskHitDataUrlRequest
+from ._get_scanner_task_hit_data_url_response_body import GetScannerTaskHitDataUrlResponseBody
+from ._get_scanner_task_hit_data_url_response import GetScannerTaskHitDataUrlResponse
+from ._get_scanner_task_result_html_url_request import GetScannerTaskResultHtmlUrlRequest
+from ._get_scanner_task_result_html_url_response_body import GetScannerTaskResultHtmlUrlResponseBody
+from ._get_scanner_task_result_html_url_response import GetScannerTaskResultHtmlUrlResponse
 from ._list_aiagent_event_request import ListAIAgentEventRequest
 from ._list_aiagent_event_response_body import ListAIAgentEventResponseBody
 from ._list_aiagent_event_response import ListAIAgentEventResponse
+from ._list_attack_targets_request import ListAttackTargetsRequest
+from ._list_attack_targets_response_body import ListAttackTargetsResponseBody
+from ._list_attack_targets_response import ListAttackTargetsResponse
+from ._list_scan_tasks_by_target_request import ListScanTasksByTargetRequest
+from ._list_scan_tasks_by_target_response_body import ListScanTasksByTargetResponseBody
+from ._list_scan_tasks_by_target_response import ListScanTasksByTargetResponse
 from ._list_sub_tasks_request import ListSubTasksRequest
 from ._list_sub_tasks_response_body import ListSubTasksResponseBody
 from ._list_sub_tasks_response import ListSubTasksResponse
+from ._stop_scanner_task_request import StopScannerTaskRequest
+from ._stop_scanner_task_response_body import StopScannerTaskResponseBody
+from ._stop_scanner_task_response import StopScannerTaskResponse
+from ._test_connectivity_request import TestConnectivityRequest
+from ._test_connectivity_response_body import TestConnectivityResponseBody
+from ._test_connectivity_response import TestConnectivityResponse
+from ._create_attack_target_response_body import CreateAttackTargetResponseBodyData
 from ._create_skill_file_check_request import CreateSkillFileCheckRequestFiles
 from ._create_skill_file_check_response_body import CreateSkillFileCheckResponseBodyDataUploadResults
 from ._create_skill_file_check_response_body import CreateSkillFileCheckResponseBodyData
+from ._create_target_scan_task_response_body import CreateTargetScanTaskResponseBodyData
+from ._generate_relay_poller_script_response_body import GenerateRelayPollerScriptResponseBodyData
+from ._get_attack_target_response_body import GetAttackTargetResponseBodyData
+from ._get_scanner_task_hit_data_url_response_body import GetScannerTaskHitDataUrlResponseBodyData
+from ._get_scanner_task_result_html_url_response_body import GetScannerTaskResultHtmlUrlResponseBodyData
 from ._list_aiagent_event_response_body import ListAIAgentEventResponseBodyData
 from ._list_aiagent_event_response_body import ListAIAgentEventResponseBodyPageInfo
+from ._list_attack_targets_response_body import ListAttackTargetsResponseBodyData
+from ._list_scan_tasks_by_target_response_body import ListScanTasksByTargetResponseBodyData
+from ._list_sub_tasks_response_body import ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultAssetScan
+from ._list_sub_tasks_response_body import ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultHealthCheck
+from ._list_sub_tasks_response_body import ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultMcpCheck
+from ._list_sub_tasks_response_body import ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultMemoryCheck
+from ._list_sub_tasks_response_body import ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultSessionCheck
+from ._list_sub_tasks_response_body import ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultSkillCheck
+from ._list_sub_tasks_response_body import ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultVulScan
+from ._list_sub_tasks_response_body import ListSubTasksResponseBodyDataTaskResultMessageFullCheckResult
 from ._list_sub_tasks_response_body import ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResultRiskInfoExtConfigDetail
 from ._list_sub_tasks_response_body import ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResultRiskInfoExtConfig
 from ._list_sub_tasks_response_body import ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResultRiskInfoExtGuardrailDetailResult
@@ -30,22 +82,75 @@ from ._list_sub_tasks_response_body import ListSubTasksResponseBodyDataTaskResul
 from ._list_sub_tasks_response_body import ListSubTasksResponseBodyDataTaskResultMessage
 from ._list_sub_tasks_response_body import ListSubTasksResponseBodyData
 from ._list_sub_tasks_response_body import ListSubTasksResponseBodyPageInfo
+from ._test_connectivity_response_body import TestConnectivityResponseBodyData
 
 __all__ = [
+    CreateAttackTargetRequest,
+    CreateAttackTargetResponseBody,
+    CreateAttackTargetResponse,
     CreateSkillFileCheckRequest,
     CreateSkillFileCheckResponseBody,
     CreateSkillFileCheckResponse,
+    CreateTargetScanTaskRequest,
+    CreateTargetScanTaskResponseBody,
+    CreateTargetScanTaskResponse,
+    DeleteAttackTargetRequest,
+    DeleteAttackTargetResponseBody,
+    DeleteAttackTargetResponse,
+    DeleteScannerTaskRequest,
+    DeleteScannerTaskResponseBody,
+    DeleteScannerTaskResponse,
+    GenerateRelayPollerScriptRequest,
+    GenerateRelayPollerScriptResponseBody,
+    GenerateRelayPollerScriptResponse,
+    GetAttackTargetRequest,
+    GetAttackTargetResponseBody,
+    GetAttackTargetResponse,
+    GetScannerTaskHitDataUrlRequest,
+    GetScannerTaskHitDataUrlResponseBody,
+    GetScannerTaskHitDataUrlResponse,
+    GetScannerTaskResultHtmlUrlRequest,
+    GetScannerTaskResultHtmlUrlResponseBody,
+    GetScannerTaskResultHtmlUrlResponse,
     ListAIAgentEventRequest,
     ListAIAgentEventResponseBody,
     ListAIAgentEventResponse,
+    ListAttackTargetsRequest,
+    ListAttackTargetsResponseBody,
+    ListAttackTargetsResponse,
+    ListScanTasksByTargetRequest,
+    ListScanTasksByTargetResponseBody,
+    ListScanTasksByTargetResponse,
     ListSubTasksRequest,
     ListSubTasksResponseBody,
     ListSubTasksResponse,
+    StopScannerTaskRequest,
+    StopScannerTaskResponseBody,
+    StopScannerTaskResponse,
+    TestConnectivityRequest,
+    TestConnectivityResponseBody,
+    TestConnectivityResponse,
+    CreateAttackTargetResponseBodyData,
     CreateSkillFileCheckRequestFiles,
     CreateSkillFileCheckResponseBodyDataUploadResults,
     CreateSkillFileCheckResponseBodyData,
+    CreateTargetScanTaskResponseBodyData,
+    GenerateRelayPollerScriptResponseBodyData,
+    GetAttackTargetResponseBodyData,
+    GetScannerTaskHitDataUrlResponseBodyData,
+    GetScannerTaskResultHtmlUrlResponseBodyData,
     ListAIAgentEventResponseBodyData,
     ListAIAgentEventResponseBodyPageInfo,
+    ListAttackTargetsResponseBodyData,
+    ListScanTasksByTargetResponseBodyData,
+    ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultAssetScan,
+    ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultHealthCheck,
+    ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultMcpCheck,
+    ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultMemoryCheck,
+    ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultSessionCheck,
+    ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultSkillCheck,
+    ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultVulScan,
+    ListSubTasksResponseBodyDataTaskResultMessageFullCheckResult,
     ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResultRiskInfoExtConfigDetail,
     ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResultRiskInfoExtConfig,
     ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResultRiskInfoExtGuardrailDetailResult,
@@ -59,5 +164,6 @@ __all__ = [
     ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResult,
     ListSubTasksResponseBodyDataTaskResultMessage,
     ListSubTasksResponseBodyData,
-    ListSubTasksResponseBodyPageInfo
+    ListSubTasksResponseBodyPageInfo,
+    TestConnectivityResponseBodyData
 ]

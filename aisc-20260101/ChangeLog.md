@@ -1,3 +1,6 @@
+2026-12-01 Version: 1.2.4
+- Generated python 2026-01-01 for AISC.
+
 2026-08-12 Version: 1.2.0
 - Support API ListAIAgentEvent.
 

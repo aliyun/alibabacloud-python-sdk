@@ -18,7 +18,7 @@ class ListSubTasksResponseBody(DaraModel):
         self.data = data
         # The pagination information.
         self.page_info = page_info
-        # Id of the request
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):
@@ -72,7 +72,7 @@ class ListSubTasksResponseBodyPageInfo(DaraModel):
         page_size: int = None,
         total_count: int = None,
     ):
-        # The number of data entries displayed on the current page.
+        # The number of entries displayed on the current page.
         self.count = count
         # The current page number.
         self.current_page = current_page
@@ -122,19 +122,28 @@ class ListSubTasksResponseBodyPageInfo(DaraModel):
 class ListSubTasksResponseBodyData(DaraModel):
     def __init__(
         self,
+        agent_name: str = None,
         file_hash: str = None,
+        gmt_task_finished: int = None,
+        gmt_task_start: int = None,
         id: int = None,
         target: str = None,
         task_result_message: main_models.ListSubTasksResponseBodyDataTaskResultMessage = None,
         task_status: str = None,
     ):
+        # The display name of the agent. It is parsed from the application information based on the subtask target. This field is empty if the application record is missing.
+        self.agent_name = agent_name
         # The hash value of the uploaded file.
         self.file_hash = file_hash
+        # The timestamp in milliseconds when the subtask finishes. This field is empty if the subtask has not finished.
+        self.gmt_task_finished = gmt_task_finished
+        # The timestamp in milliseconds when the subtask starts. This field is empty if the subtask has not started.
+        self.gmt_task_start = gmt_task_start
         # The task ID.
         self.id = id
         # The detection target.
         self.target = target
-        # The task result information.
+        # The task result message.
         self.task_result_message = task_result_message
         # The task status.
         self.task_status = task_status
@@ -148,8 +157,17 @@ class ListSubTasksResponseBodyData(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.agent_name is not None:
+            result['AgentName'] = self.agent_name
+
         if self.file_hash is not None:
             result['FileHash'] = self.file_hash
+
+        if self.gmt_task_finished is not None:
+            result['GmtTaskFinished'] = self.gmt_task_finished
+
+        if self.gmt_task_start is not None:
+            result['GmtTaskStart'] = self.gmt_task_start
 
         if self.id is not None:
             result['Id'] = self.id
@@ -167,8 +185,17 @@ class ListSubTasksResponseBodyData(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('AgentName') is not None:
+            self.agent_name = m.get('AgentName')
+
         if m.get('FileHash') is not None:
             self.file_hash = m.get('FileHash')
+
+        if m.get('GmtTaskFinished') is not None:
+            self.gmt_task_finished = m.get('GmtTaskFinished')
+
+        if m.get('GmtTaskStart') is not None:
+            self.gmt_task_start = m.get('GmtTaskStart')
 
         if m.get('Id') is not None:
             self.id = m.get('Id')
@@ -188,12 +215,17 @@ class ListSubTasksResponseBodyData(DaraModel):
 class ListSubTasksResponseBodyDataTaskResultMessage(DaraModel):
     def __init__(
         self,
+        full_check_result: main_models.ListSubTasksResponseBodyDataTaskResultMessageFullCheckResult = None,
         skill_check_result: main_models.ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResult = None,
     ):
-        # The skill check task result.
+        # The check result of the full check task, which provides the status and description for each check item.
+        self.full_check_result = full_check_result
+        # The Skill check task result.
         self.skill_check_result = skill_check_result
 
     def validate(self):
+        if self.full_check_result:
+            self.full_check_result.validate()
         if self.skill_check_result:
             self.skill_check_result.validate()
 
@@ -202,6 +234,9 @@ class ListSubTasksResponseBodyDataTaskResultMessage(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.full_check_result is not None:
+            result['FullCheckResult'] = self.full_check_result.to_map()
+
         if self.skill_check_result is not None:
             result['SkillCheckResult'] = self.skill_check_result.to_map()
 
@@ -209,6 +244,10 @@ class ListSubTasksResponseBodyDataTaskResultMessage(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('FullCheckResult') is not None:
+            temp_model = main_models.ListSubTasksResponseBodyDataTaskResultMessageFullCheckResult()
+            self.full_check_result = temp_model.from_map(m.get('FullCheckResult'))
+
         if m.get('SkillCheckResult') is not None:
             temp_model = main_models.ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResult()
             self.skill_check_result = temp_model.from_map(m.get('SkillCheckResult'))
@@ -218,10 +257,22 @@ class ListSubTasksResponseBodyDataTaskResultMessage(DaraModel):
 class ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResult(DaraModel):
     def __init__(
         self,
+        en_report_url: str = None,
+        en_risk_name: str = None,
         risk_info: List[main_models.ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResultRiskInfo] = None,
+        score: int = None,
+        zh_report_url: str = None,
     ):
-        # The file detection risk information.
+        # The temporary download URL for the English report of the Skill package.
+        self.en_report_url = en_report_url
+        # The English risk name of the Skill package.
+        self.en_risk_name = en_risk_name
+        # The file check risk information.
         self.risk_info = risk_info
+        # The check score of the Skill package.
+        self.score = score
+        # The temporary download URL for the Chinese report of the Skill package.
+        self.zh_report_url = zh_report_url
 
     def validate(self):
         if self.risk_info:
@@ -234,20 +285,44 @@ class ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResult(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.en_report_url is not None:
+            result['EnReportUrl'] = self.en_report_url
+
+        if self.en_risk_name is not None:
+            result['EnRiskName'] = self.en_risk_name
+
         result['RiskInfo'] = []
         if self.risk_info is not None:
             for k1 in self.risk_info:
                 result['RiskInfo'].append(k1.to_map() if k1 else None)
 
+        if self.score is not None:
+            result['Score'] = self.score
+
+        if self.zh_report_url is not None:
+            result['ZhReportUrl'] = self.zh_report_url
+
         return result
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('EnReportUrl') is not None:
+            self.en_report_url = m.get('EnReportUrl')
+
+        if m.get('EnRiskName') is not None:
+            self.en_risk_name = m.get('EnRiskName')
+
         self.risk_info = []
         if m.get('RiskInfo') is not None:
             for k1 in m.get('RiskInfo'):
                 temp_model = main_models.ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResultRiskInfo()
                 self.risk_info.append(temp_model.from_map(k1))
+
+        if m.get('Score') is not None:
+            self.score = m.get('Score')
+
+        if m.get('ZhReportUrl') is not None:
+            self.zh_report_url = m.get('ZhReportUrl')
 
         return self
 
@@ -258,11 +333,13 @@ class ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResultRiskInfo(Dara
         path: str = None,
         result_type: str = None,
     ):
-        # The file detection risk list.
+        # The list of file check risks.
         self.ext = ext
         # The file path.
         self.path = path
-        # The result type.
+        # The result type of the check. Valid values:
+        # - **0**: No risk.
+        # - **1**: Risk detected.
         self.result_type = result_type
 
     def validate(self):
@@ -307,13 +384,13 @@ class ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResultRiskInfoExt(D
         sensitive: main_models.ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResultRiskInfoExtSensitive = None,
         virus: List[main_models.ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResultRiskInfoExtVirus] = None,
     ):
-        # The configuration detection risks.
+        # The configuration check risk.
         self.config = config
-        # The safety guardrail detection risks.
+        # The security guardrail detection risk.
         self.guardrail = guardrail
-        # The sensitive information risks.
+        # The sensitive information risk.
         self.sensitive = sensitive
-        # The virus detection risks.
+        # The virus detection risk.
         self.virus = virus
 
     def validate(self):
@@ -378,9 +455,9 @@ class ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResultRiskInfoExtVi
         score: int = None,
         type: str = None,
     ):
-        # The extended information field. This is a reserved parameter.
+        # The extended information field, which is a reserved parameter.
         self.ext = ext
-        # The risk score. Maximum value: 100.
+        # The risk score. The maximum score is 100.
         self.score = score
         # The virus type.
         self.type = type
@@ -498,7 +575,7 @@ class ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResultRiskInfoExtGu
     ):
         # The list of risk details.
         self.detail = detail
-        # The processing suggestion.
+        # The handling suggestion.
         self.suggestion = suggestion
 
     def validate(self):
@@ -552,7 +629,7 @@ class ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResultRiskInfoExtGu
         self.level = level
         # The list of result details.
         self.result = result
-        # The processing suggestion.
+        # The handling suggestion.
         self.suggestion = suggestion
         # The risk type.
         self.type = type
@@ -611,7 +688,7 @@ class ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResultRiskInfoExtGu
         label: str = None,
         level: str = None,
     ):
-        # The confidence score. Valid values: 0 to 100.
+        # The confidence level. Valid values: 0 to 100.
         self.confidence = confidence
         # The result description.
         self.description = description
@@ -707,13 +784,13 @@ class ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResultRiskInfoExtCo
         item_name: str = None,
         line: str = None,
     ):
-        # The detected content.
+        # The matched content.
         self.content = content
         # The description.
         self.description = description
-        # The check item name.
+        # The name of the check item.
         self.item_name = item_name
-        # The line number of the detected content.
+        # The line number of the matched content.
         self.line = line
 
     def validate(self):
@@ -751,6 +828,493 @@ class ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResultRiskInfoExtCo
 
         if m.get('Line') is not None:
             self.line = m.get('Line')
+
+        return self
+
+class ListSubTasksResponseBodyDataTaskResultMessageFullCheckResult(DaraModel):
+    def __init__(
+        self,
+        asset_scan: main_models.ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultAssetScan = None,
+        health_check: main_models.ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultHealthCheck = None,
+        mcp_check: main_models.ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultMcpCheck = None,
+        memory_check: main_models.ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultMemoryCheck = None,
+        session_check: main_models.ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultSessionCheck = None,
+        skill_check: main_models.ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultSkillCheck = None,
+        vul_scan: main_models.ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultVulScan = None,
+    ):
+        # The result of the asset scanning check item.
+        self.asset_scan = asset_scan
+        # The result of the health check item.
+        self.health_check = health_check
+        # The result of the MCP detection check item. If the detector is not integrated, the result defaults to success.
+        self.mcp_check = mcp_check
+        # The result of the memory check item. If the detector is not connected, the result defaults to success.
+        self.memory_check = memory_check
+        # The result of the session check item. If the detector is not connected, the result defaults to success.
+        self.session_check = session_check
+        # The result of the Skill file check item.
+        self.skill_check = skill_check
+        # The result of the vulnerability scanning check item.
+        self.vul_scan = vul_scan
+
+    def validate(self):
+        if self.asset_scan:
+            self.asset_scan.validate()
+        if self.health_check:
+            self.health_check.validate()
+        if self.mcp_check:
+            self.mcp_check.validate()
+        if self.memory_check:
+            self.memory_check.validate()
+        if self.session_check:
+            self.session_check.validate()
+        if self.skill_check:
+            self.skill_check.validate()
+        if self.vul_scan:
+            self.vul_scan.validate()
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.asset_scan is not None:
+            result['AssetScan'] = self.asset_scan.to_map()
+
+        if self.health_check is not None:
+            result['HealthCheck'] = self.health_check.to_map()
+
+        if self.mcp_check is not None:
+            result['McpCheck'] = self.mcp_check.to_map()
+
+        if self.memory_check is not None:
+            result['MemoryCheck'] = self.memory_check.to_map()
+
+        if self.session_check is not None:
+            result['SessionCheck'] = self.session_check.to_map()
+
+        if self.skill_check is not None:
+            result['SkillCheck'] = self.skill_check.to_map()
+
+        if self.vul_scan is not None:
+            result['VulScan'] = self.vul_scan.to_map()
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('AssetScan') is not None:
+            temp_model = main_models.ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultAssetScan()
+            self.asset_scan = temp_model.from_map(m.get('AssetScan'))
+
+        if m.get('HealthCheck') is not None:
+            temp_model = main_models.ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultHealthCheck()
+            self.health_check = temp_model.from_map(m.get('HealthCheck'))
+
+        if m.get('McpCheck') is not None:
+            temp_model = main_models.ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultMcpCheck()
+            self.mcp_check = temp_model.from_map(m.get('McpCheck'))
+
+        if m.get('MemoryCheck') is not None:
+            temp_model = main_models.ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultMemoryCheck()
+            self.memory_check = temp_model.from_map(m.get('MemoryCheck'))
+
+        if m.get('SessionCheck') is not None:
+            temp_model = main_models.ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultSessionCheck()
+            self.session_check = temp_model.from_map(m.get('SessionCheck'))
+
+        if m.get('SkillCheck') is not None:
+            temp_model = main_models.ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultSkillCheck()
+            self.skill_check = temp_model.from_map(m.get('SkillCheck'))
+
+        if m.get('VulScan') is not None:
+            temp_model = main_models.ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultVulScan()
+            self.vul_scan = temp_model.from_map(m.get('VulScan'))
+
+        return self
+
+class ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultVulScan(DaraModel):
+    def __init__(
+        self,
+        message: str = None,
+        percent: int = None,
+        status: str = None,
+        strategy_id: int = None,
+    ):
+        # The result description of the check item, such as the cause of failure, the cause of skipping, or the delivered policy ID.
+        self.message = message
+        # The progress percentage of the check item. Valid values: 0 to 100. This field is not used in the current version.
+        self.percent = percent
+        # The status of the check item. Valid values: init, running, success, failed, timeout, and skipped.
+        self.status = status
+        # The policy ID corresponding to the check item. This field is used only by the health check item.
+        self.strategy_id = strategy_id
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.message is not None:
+            result['Message'] = self.message
+
+        if self.percent is not None:
+            result['Percent'] = self.percent
+
+        if self.status is not None:
+            result['Status'] = self.status
+
+        if self.strategy_id is not None:
+            result['StrategyId'] = self.strategy_id
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('Message') is not None:
+            self.message = m.get('Message')
+
+        if m.get('Percent') is not None:
+            self.percent = m.get('Percent')
+
+        if m.get('Status') is not None:
+            self.status = m.get('Status')
+
+        if m.get('StrategyId') is not None:
+            self.strategy_id = m.get('StrategyId')
+
+        return self
+
+class ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultSkillCheck(DaraModel):
+    def __init__(
+        self,
+        message: str = None,
+        percent: int = None,
+        status: str = None,
+        strategy_id: int = None,
+    ):
+        # The result description of the check item, such as the cause of failure, the cause of skipping, or the delivered policy ID.
+        self.message = message
+        # The progress percentage of the check item. Valid values: 0 to 100. This field is not used in the current version.
+        self.percent = percent
+        # The status of the check item. Valid values: init, running, success, failed, timeout, and skipped.
+        self.status = status
+        # The policy ID corresponding to the check item. This field is used only by the health check item.
+        self.strategy_id = strategy_id
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.message is not None:
+            result['Message'] = self.message
+
+        if self.percent is not None:
+            result['Percent'] = self.percent
+
+        if self.status is not None:
+            result['Status'] = self.status
+
+        if self.strategy_id is not None:
+            result['StrategyId'] = self.strategy_id
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('Message') is not None:
+            self.message = m.get('Message')
+
+        if m.get('Percent') is not None:
+            self.percent = m.get('Percent')
+
+        if m.get('Status') is not None:
+            self.status = m.get('Status')
+
+        if m.get('StrategyId') is not None:
+            self.strategy_id = m.get('StrategyId')
+
+        return self
+
+class ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultSessionCheck(DaraModel):
+    def __init__(
+        self,
+        message: str = None,
+        percent: int = None,
+        status: str = None,
+        strategy_id: int = None,
+    ):
+        # The result description of the check item, such as the cause of failure, the cause of skipping, or the delivered policy ID.
+        self.message = message
+        # The progress percentage of the check item. Valid values: 0 to 100. This field is not used in the current version.
+        self.percent = percent
+        # The status of the check item. Valid values: init, running, success, failed, timeout, and skipped.
+        self.status = status
+        # The policy ID corresponding to the check item. This field is used only by the health check item.
+        self.strategy_id = strategy_id
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.message is not None:
+            result['Message'] = self.message
+
+        if self.percent is not None:
+            result['Percent'] = self.percent
+
+        if self.status is not None:
+            result['Status'] = self.status
+
+        if self.strategy_id is not None:
+            result['StrategyId'] = self.strategy_id
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('Message') is not None:
+            self.message = m.get('Message')
+
+        if m.get('Percent') is not None:
+            self.percent = m.get('Percent')
+
+        if m.get('Status') is not None:
+            self.status = m.get('Status')
+
+        if m.get('StrategyId') is not None:
+            self.strategy_id = m.get('StrategyId')
+
+        return self
+
+class ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultMemoryCheck(DaraModel):
+    def __init__(
+        self,
+        message: str = None,
+        percent: int = None,
+        status: str = None,
+        strategy_id: int = None,
+    ):
+        # The result description of the check item, such as the cause of failure, the cause of skipping, or the delivered policy ID.
+        self.message = message
+        # The progress percentage of the check item. Valid values: 0 to 100. This field is not used in the current version.
+        self.percent = percent
+        # The status of the check item. Valid values: init, running, success, failed, timeout, and skipped.
+        self.status = status
+        # The policy ID corresponding to the check item. This field is used only by the health check item.
+        self.strategy_id = strategy_id
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.message is not None:
+            result['Message'] = self.message
+
+        if self.percent is not None:
+            result['Percent'] = self.percent
+
+        if self.status is not None:
+            result['Status'] = self.status
+
+        if self.strategy_id is not None:
+            result['StrategyId'] = self.strategy_id
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('Message') is not None:
+            self.message = m.get('Message')
+
+        if m.get('Percent') is not None:
+            self.percent = m.get('Percent')
+
+        if m.get('Status') is not None:
+            self.status = m.get('Status')
+
+        if m.get('StrategyId') is not None:
+            self.strategy_id = m.get('StrategyId')
+
+        return self
+
+class ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultMcpCheck(DaraModel):
+    def __init__(
+        self,
+        message: str = None,
+        percent: int = None,
+        status: str = None,
+        strategy_id: int = None,
+    ):
+        # The result description of the check item, such as the cause of failure, the cause of skipping, or the delivered policy ID.
+        self.message = message
+        # The progress percentage of the check item. Valid values: 0 to 100. This field is not used in the current version.
+        self.percent = percent
+        # The status of the check item. Valid values: init, running, success, failed, timeout, and skipped.
+        self.status = status
+        # The policy ID corresponding to the check item. This field is used only by the health check item.
+        self.strategy_id = strategy_id
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.message is not None:
+            result['Message'] = self.message
+
+        if self.percent is not None:
+            result['Percent'] = self.percent
+
+        if self.status is not None:
+            result['Status'] = self.status
+
+        if self.strategy_id is not None:
+            result['StrategyId'] = self.strategy_id
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('Message') is not None:
+            self.message = m.get('Message')
+
+        if m.get('Percent') is not None:
+            self.percent = m.get('Percent')
+
+        if m.get('Status') is not None:
+            self.status = m.get('Status')
+
+        if m.get('StrategyId') is not None:
+            self.strategy_id = m.get('StrategyId')
+
+        return self
+
+class ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultHealthCheck(DaraModel):
+    def __init__(
+        self,
+        message: str = None,
+        percent: int = None,
+        status: str = None,
+        strategy_id: int = None,
+    ):
+        # The result description of the check item, such as the cause of failure, the cause of skipping, or the delivered policy ID.
+        self.message = message
+        # The progress percentage of the check item. Valid values: 0 to 100. This field is not used in the current version.
+        self.percent = percent
+        # The status of the check item. Valid values: init, running, success, failed, timeout, and skipped.
+        self.status = status
+        # The policy ID corresponding to the check item. This field is used only by the health check item.
+        self.strategy_id = strategy_id
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.message is not None:
+            result['Message'] = self.message
+
+        if self.percent is not None:
+            result['Percent'] = self.percent
+
+        if self.status is not None:
+            result['Status'] = self.status
+
+        if self.strategy_id is not None:
+            result['StrategyId'] = self.strategy_id
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('Message') is not None:
+            self.message = m.get('Message')
+
+        if m.get('Percent') is not None:
+            self.percent = m.get('Percent')
+
+        if m.get('Status') is not None:
+            self.status = m.get('Status')
+
+        if m.get('StrategyId') is not None:
+            self.strategy_id = m.get('StrategyId')
+
+        return self
+
+class ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultAssetScan(DaraModel):
+    def __init__(
+        self,
+        message: str = None,
+        percent: int = None,
+        status: str = None,
+        strategy_id: int = None,
+    ):
+        # The result description of the check item, such as the cause of failure, the cause of skipping, or the delivered policy ID.
+        self.message = message
+        # The progress percentage of the check item. Valid values: 0 to 100. This field is not used in the current version.
+        self.percent = percent
+        # The status of the check item. Valid values: init, running, success, failed, timeout, and skipped.
+        self.status = status
+        # The policy ID corresponding to the check item. This field is used only by the health check item.
+        self.strategy_id = strategy_id
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.message is not None:
+            result['Message'] = self.message
+
+        if self.percent is not None:
+            result['Percent'] = self.percent
+
+        if self.status is not None:
+            result['Status'] = self.status
+
+        if self.strategy_id is not None:
+            result['StrategyId'] = self.strategy_id
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('Message') is not None:
+            self.message = m.get('Message')
+
+        if m.get('Percent') is not None:
+            self.percent = m.get('Percent')
+
+        if m.get('Status') is not None:
+            self.status = m.get('Status')
+
+        if m.get('StrategyId') is not None:
+            self.strategy_id = m.get('StrategyId')
 
         return self
 

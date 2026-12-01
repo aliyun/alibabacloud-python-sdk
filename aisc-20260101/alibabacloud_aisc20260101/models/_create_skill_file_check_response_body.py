@@ -56,9 +56,9 @@ class CreateSkillFileCheckResponseBodyData(DaraModel):
     ):
         # The number of files that failed to be uploaded.
         self.fail_count = fail_count
-        # The ID of the root task returned after the task is submitted.
+        # The root task ID returned after the task is submitted.
         self.root_task_id = root_task_id
-        # The number of files that are uploaded.
+        # The number of files that are uploaded successfully.
         self.success_count = success_count
         # The upload results.
         self.upload_results = upload_results
@@ -120,7 +120,7 @@ class CreateSkillFileCheckResponseBodyDataUploadResults(DaraModel):
     ):
         # The error message returned when the file fails to be uploaded.
         self.error_msg = error_msg
-        # The SHA256 value of the uploaded file.
+        # The SHA256 hash of the uploaded file.
         self.file_hash = file_hash
         # The name of the file.
         self.file_name = file_name

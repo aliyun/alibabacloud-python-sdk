@@ -18,7 +18,10 @@ class ListAIAgentEventRequest(DaraModel):
         infra_name: str = None,
         infra_region_id: str = None,
         lang: str = None,
+        order: str = None,
+        order_by: str = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
         risk_level: str = None,
         risk_name: str = None,
         source: str = None,
@@ -46,22 +49,26 @@ class ListAIAgentEventRequest(DaraModel):
         self.current_page = current_page
         # The infrastructure instance ID.
         self.infra_instance_id = infra_instance_id
-        # The infrastructure name.
+        # The name of the infrastructure.
         self.infra_name = infra_name
-        # The infrastructure region.
+        # The region of the infrastructure.
         self.infra_region_id = infra_region_id
-        # The language of the response. Valid values:
-        # 
+        # The language of the notification message. Valid values:
         # - **zh** (default): Chinese.
         # - **en**: English.
         self.lang = lang
+        # The sort order. Valid values: asc for ascending order; desc for descending order.
+        self.order = order
+        # The field used for sorting. Currently, only sorting by check time is supported.
+        self.order_by = order_by
         # The number of entries per page.
         self.page_size = page_size
+        # The ID of the member account in the resource directory (Alibaba Cloud account). You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
         # The risk level of the check item to query. Valid values:
-        # 
-        # - **high**: High.
-        # - **medium**: Medium.
-        # - **low**: Low.
+        # - **high**: High risk.
+        # - **medium**: Medium risk.
+        # - **low**: Low risk.
         self.risk_level = risk_level
         # The risk name. Fuzzy match is supported.
         self.risk_name = risk_name
@@ -74,7 +81,7 @@ class ListAIAgentEventRequest(DaraModel):
         self.source = source
         # The event status. Valid values:
         # 1. unhandled: Pending.
-        # 2. handling: Being processed.
+        # 2. handling: Processing.
         # 3. fixed: Fixed.
         # 4. ignored: Ignored.
         # 5. rescanned: Rescanned.
@@ -82,12 +89,12 @@ class ListAIAgentEventRequest(DaraModel):
         # The list of statuses.
         self.status_list = status_list
         # The cloud asset vendor. Valid values:
-        # - **DIFY**: DIFY.
-        # - **BAILIAN**: BAILIAN.
-        # - **VOLCAI**: VOLCAI.
-        # - **AGENTRUN**: AGENTRUN.
-        # - **PAI**: PAI.
-        # - **OpenClaw**: OpenClaw.
+        # - ** DIFY**: DIFY.
+        # - ** BAILIAN**: BAILIAN.
+        # - ** VOLCAI**: VOLCAI.
+        # - ** AGENTRUN**: AGENTRUN.
+        # - ** PAI**: PAI.
+        # - ** OpenClaw**: OpenClaw.
         self.vendor = vendor
 
     def validate(self):
@@ -125,8 +132,17 @@ class ListAIAgentEventRequest(DaraModel):
         if self.lang is not None:
             result['Lang'] = self.lang
 
+        if self.order is not None:
+            result['Order'] = self.order
+
+        if self.order_by is not None:
+            result['OrderBy'] = self.order_by
+
         if self.page_size is not None:
             result['PageSize'] = self.page_size
+
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
 
         if self.risk_level is not None:
             result['RiskLevel'] = self.risk_level
@@ -177,8 +193,17 @@ class ListAIAgentEventRequest(DaraModel):
         if m.get('Lang') is not None:
             self.lang = m.get('Lang')
 
+        if m.get('Order') is not None:
+            self.order = m.get('Order')
+
+        if m.get('OrderBy') is not None:
+            self.order_by = m.get('OrderBy')
+
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('RiskLevel') is not None:
             self.risk_level = m.get('RiskLevel')

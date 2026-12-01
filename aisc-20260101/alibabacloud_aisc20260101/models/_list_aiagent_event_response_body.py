@@ -14,7 +14,7 @@ class ListAIAgentEventResponseBody(DaraModel):
         page_info: main_models.ListAIAgentEventResponseBodyPageInfo = None,
         request_id: str = None,
     ):
-        # The list of event information returned.
+        # The list of returned event information.
         self.data = data
         # The pagination information.
         self.page_info = page_info
@@ -74,11 +74,11 @@ class ListAIAgentEventResponseBodyPageInfo(DaraModel):
     ):
         # The current page number.
         self.current_page = current_page
-        # The NextToken value returned when the NextToken-based pagination method is used.
+        # The NextToken value returned when the NextToken pagination method is used.
         self.next_token = next_token
         # The number of entries per page.
         self.page_size = page_size
-        # The total number of records in the query result.
+        # The total number of entries returned.
         self.total_count = total_count
 
     def validate(self):
@@ -159,34 +159,34 @@ class ListAIAgentEventResponseBodyData(DaraModel):
         # 7. app
         # 8. identity
         self.asset_type = asset_type
-        # The check time.
+        # The check time. The value is a UNIX timestamp in seconds.
         self.check_time = check_time
-        # The event handling time.
+        # The event processing time. The value is a UNIX timestamp in seconds.
         self.handle_time = handle_time
         # The primary key ID.
         self.id = id
-        # The infrastructure instance ID.
+        # The ID of the infrastructure instance.
         self.infra_instance_id = infra_instance_id
         # The public IP address of the infrastructure.
         self.infra_internet_ip = infra_internet_ip
         # The private IP address of the infrastructure.
         self.infra_intranet_ip = infra_intranet_ip
-        # The infrastructure name.
+        # The name of the infrastructure.
         self.infra_name = infra_name
-        # The infrastructure region.
+        # The region of the infrastructure.
         self.infra_region_id = infra_region_id
         # The infrastructure type.
         self.infra_type = infra_type
         # The risk description.
         self.risk_desc = risk_desc
-        # The risk level of the detected alert. Valid values:
-        # 
-        # - **high**: High.
-        # - **medium**: Medium.
-        # - **low**: Low.
+        # The risk level of the scanned alert. Valid values:
+        # - **high**: High risk.
+        # - **medium**: Medium risk.
+        # - **low**: Low risk.
         self.risk_level = risk_level
         # The risk name.
         self.risk_name = risk_name
+        # The ID of the associated skill.
         self.skill_id = skill_id
         # The event source. Valid values:
         # 1. cspm
@@ -197,18 +197,18 @@ class ListAIAgentEventResponseBodyData(DaraModel):
         self.source = source
         # The status. Valid values:
         # 1. unhandled: Pending.
-        # 2. handling: Being processed.
+        # 2. handling: Processing.
         # 3. fixed: Fixed.
         # 4. ignored: Ignored.
         # 5. rescanned: Rescanned.
         self.status = status
         # The cloud asset vendor. Valid values:
-        # - **DIFY**: DIFY.
-        # - **BAILIAN**: BAILIAN.
-        # - **VOLCAI**: VOLCAI.
-        # - **AGENTRUN**: AGENTRUN.
-        # - **PAI**: PAI.
-        # - **OpenClaw**: OpenClaw.
+        # - ** DIFY**: DIFY.
+        # - ** BAILIAN**: BAILIAN.
+        # - ** VOLCAI**: VOLCAI.
+        # - ** AGENTRUN**: AGENTRUN.
+        # - ** PAI**: PAI.
+        # - ** OpenClaw**: OpenClaw.
         self.vendor = vendor
 
     def validate(self):
