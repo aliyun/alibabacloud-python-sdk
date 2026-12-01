@@ -12,13 +12,13 @@ class QueryVideoCognitionJobRequest(DaraModel):
         job_id: str = None,
         params: str = None,
     ):
-        # A container for parameters that determine which algorithm results to include in the response.
+        # Specifies whether to include the complete algorithm results in the query results.
         self.include_results = include_results
-        # The ID of the intelligent tagging job. You can obtain this ID from the response of the [SubmitIntelligentTaggingJob](https://help.aliyun.com/document_detail/478786.html) operation.
+        # The ID of the intelligent tagging job to query. You can obtain the ID from the response parameters of the [Submit a smart tagging job](https://help.aliyun.com/document_detail/478786.html) operation.
         # 
         # This parameter is required.
         self.job_id = job_id
-        # Additional request parameters, specified as a JSON string.
+        # The additional request parameters, represented as a JSON string.
         self.params = params
 
     def validate(self):
@@ -62,11 +62,11 @@ class QueryVideoCognitionJobRequestIncludeResults(DaraModel):
         need_ocr: bool = None,
         need_process: bool = None,
     ):
-        # Specifies whether to return the ASR results.
+        # Specifies whether to display the automatic speech recognition (ASR) results.
         self.need_asr = need_asr
-        # Specifies whether to return the OCR results.
+        # Specifies whether to display the optical character recognition (OCR) results.
         self.need_ocr = need_ocr
-        # Specifies whether to return a link to the raw operator results.
+        # Specifies whether to display the links to the original results of the operators.
         self.need_process = need_process
 
     def validate(self):

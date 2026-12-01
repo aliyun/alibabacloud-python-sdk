@@ -12,15 +12,15 @@ class ListSchedulesRequest(DaraModel):
         page_size: int = None,
         window_duration_seconds: int = None,
     ):
-        # The name of the channel.
+        # The channel name.
         # 
         # This parameter is required.
         self.channel_name = channel_name
-        # The page number. Default value: 1.
+        # The current page number. Default value: 1.
         self.page_no = page_no
         # The number of entries per page. Default value: 10.
         self.page_size = page_size
-        # The time window of the program schedule.
+        # The duration of the schedule window.
         # 
         # This parameter is required.
         self.window_duration_seconds = window_duration_seconds

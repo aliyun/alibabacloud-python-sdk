@@ -13,7 +13,7 @@ class GetLiveTranscodeJobResponseBody(DaraModel):
         job: main_models.GetLiveTranscodeJobResponseBodyJob = None,
         request_id: str = None,
     ):
-        # The information about the transcoding job.
+        # The transcoding job information.
         self.job = job
         # The request ID.
         self.request_id = request_id
@@ -60,31 +60,28 @@ class GetLiveTranscodeJobResponseBodyJob(DaraModel):
         template_name: str = None,
         template_type: str = None,
     ):
-        # The time when the job was created.
+        # The creation time. The time is in ISO 8601 format and uses UTC (ending with Z).
         self.create_time = create_time
         # The ID of the transcoding job.
         self.job_id = job_id
         # The name of the transcoding job.
         self.name = name
-        # The information about the output stream.
+        # The output stream information.
         self.output_stream = output_stream
-        # The start mode of the job.
+        # The start mode.
         self.start_mode = start_mode
-        # The state of the job.
-        # 
-        # - 0: The job is not started.
-        # 
-        # - 1: The job is in progress.
-        # 
-        # - 2: The job is stopped.
+        # The job status. Valid values:
+        # - 0: Not started.
+        # - 1: Running.
+        # - 2: Stopped.
         self.status = status
-        # The information about the input stream.
+        # The input stream information.
         self.stream_input = stream_input
         # The template ID.
         self.template_id = template_id
-        # The template name.
+        # The name of the template.
         self.template_name = template_name
-        # The type of the template.
+        # The templatetype.
         self.template_type = template_type
 
     def validate(self):
@@ -172,9 +169,9 @@ class GetLiveTranscodeJobResponseBodyJobStreamInput(DaraModel):
         input_url: str = None,
         type: str = None,
     ):
-        # The URL of the input stream.
+        # The input stream URL.
         self.input_url = input_url
-        # The type of the input stream.
+        # The input stream type.
         self.type = type
 
     def validate(self):
@@ -208,7 +205,7 @@ class GetLiveTranscodeJobResponseBodyJobOutputStream(DaraModel):
         self,
         stream_infos: List[main_models.GetLiveTranscodeJobResponseBodyJobOutputStreamStreamInfos] = None,
     ):
-        # The information about the output stream.
+        # The output stream information.
         self.stream_infos = stream_infos
 
     def validate(self):
@@ -245,9 +242,9 @@ class GetLiveTranscodeJobResponseBodyJobOutputStreamStreamInfos(DaraModel):
         output_url: str = None,
         type: str = None,
     ):
-        # The URL of the output stream.
+        # The output stream URL.
         self.output_url = output_url
-        # The type of the output stream protocol. Only the RTMP protocol is supported.
+        # The output stream protocol type. Currently, only the RTMP protocol is supported.
         self.type = type
 
     def validate(self):

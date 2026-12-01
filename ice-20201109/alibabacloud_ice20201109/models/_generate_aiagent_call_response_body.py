@@ -15,17 +15,17 @@ class GenerateAIAgentCallResponseBody(DaraModel):
         token: str = None,
         user_id: str = None,
     ):
-        # The name of the agent in the Alibaba Real-time Communication (ARTC) channel.
+        # The name of the agent in the ARTC channel.
         self.aiagent_user_id = aiagent_user_id
-        # The user ID of the avatar in the channel.
+        # The user ID of the digital human joining the channel.
         self.avatar_user_id = avatar_user_id
-        # The ID of the ARTC channel.
+        # The ARTC channel ID.
         self.channel_id = channel_id
-        # The ID of the generated agent instance.
+        # The instance ID of the generated agent.
         self.instance_id = instance_id
         # The request ID.
         self.request_id = request_id
-        # The client-side ARTC token.
+        # The ARTC token on the client side.
         self.token = token
         # The username in the ARTC channel.
         self.user_id = user_id

@@ -16,15 +16,15 @@ class ListSearchLibResponseBody(DaraModel):
         success: str = None,
         total: int = None,
     ):
-        # The status code.
+        # The return code.
         self.code = code
         # The request ID.
         self.request_id = request_id
-        # Search library information.
+        # The list of search library information.
         self.search_lib_info_list = search_lib_info_list
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
-        # The total number of entries.
+        # The total count.
         self.total = total
 
     def validate(self):
@@ -91,9 +91,12 @@ class ListSearchLibResponseBodySearchLibInfoList(DaraModel):
         self.index_info = index_info
         # The search library configuration.
         self.search_lib_config = search_lib_config
-        # The search library.
+        # The search library name.
         self.search_lib_name = search_lib_name
-        # The status of the search library.
+        # The status. Valid values:
+        # - normal: Normal.
+        # - deleting: Deleting.
+        # - deleteFail: Deletion failed.
         self.status = status
 
     def validate(self):
@@ -149,29 +152,19 @@ class ListSearchLibResponseBodySearchLibInfoListIndexInfo(DaraModel):
         index_status: str = None,
         index_type: str = None,
     ):
-        # The readiness status of the index. Valid values:
-        # 
-        # - Initializing: The index is being initialized.
-        # 
-        # - Normal: The index is ready.
-        # 
-        # - Fail: The index failed to be created.
+        # The index readiness status. Valid values:
+        # - Initializing: Active.
+        # - Normal: Inactive.
+        # - Fail: Failed.
         self.index_readiness = index_readiness
-        # The index status.
-        # 
-        # Default value: Active. Valid values:
-        # 
-        # - Active: The index is active.
-        # 
-        # - Deactive: The index is inactive.
+        # The index status. Default value: Active. Valid values:
+        # - Active: Active.
+        # - Deactive: Inactive.
         self.index_status = index_status
         # The index type. Valid values:
-        # 
-        # - mm: Large language model (LLM).
-        # 
-        # - face: Face recognition.
-        # 
-        # - aiLabel: Smart tagging.
+        # - mm: Large model.
+        # - face: Face.
+        # - aiLabel: Intelligent tag.
         self.index_type = index_type
 
     def validate(self):

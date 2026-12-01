@@ -16,27 +16,27 @@ class CreateRecognitionEntityRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # The type of recognition algorithm. Valid values:
+        # The recognition type. Valid values:
         # 
-        # - landmark
+        # - landmark: custom landmark
         # 
-        # - object
+        # - object: custom object
         # 
-        # - logo
+        # - logo: custom logo
         # 
-        # - face
+        # - face: custom face
         # 
-        # - label
+        # - label: custom label
         # 
         # This parameter is required.
         self.algorithm = algorithm
-        # The extra information about the custom entity, provided as a JSON string. Max length: 256 bytes.
+        # The additional information about the custom recognition entity. The value is a JSON string and can be up to 256 bytes in length.
         self.entity_info = entity_info
-        # The name of the custom entity. Max length: 64 bytes.
+        # The name of the custom recognition entity. The name can be up to 64 bytes in length.
         # 
         # This parameter is required.
         self.entity_name = entity_name
-        # The ID of the recognition library.
+        # The ID of the recognition library. You can call the [ListRecognitionLibs](https://help.aliyun.com/document_detail/2926699.html) operation to obtain the ID.
         # 
         # This parameter is required.
         self.lib_id = lib_id

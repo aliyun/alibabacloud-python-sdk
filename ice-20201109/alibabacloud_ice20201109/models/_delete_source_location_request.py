@@ -10,7 +10,7 @@ class DeleteSourceLocationRequest(DaraModel):
         soft_delete: bool = None,
         source_location_name: str = None,
     ):
-        # Specifies whether to use delete markers.
+        # The soft delete flag.
         self.soft_delete = soft_delete
         # The name of the source location.
         # 

@@ -13,7 +13,7 @@ class DescribeMeterImsMediaConvertUsageResponseBody(DaraModel):
         data: List[main_models.DescribeMeterImsMediaConvertUsageResponseBodyData] = None,
         request_id: str = None,
     ):
-        # The usage statistics of IMS on VOD transcoding.
+        # The metering data for VOD transcoding in IMS.
         self.data = data
         # The request ID.
         self.request_id = request_id
@@ -59,11 +59,11 @@ class DescribeMeterImsMediaConvertUsageResponseBodyData(DaraModel):
         specification: str = None,
         time: int = None,
     ):
-        # The usage duration, in minutes.
+        # The duration, in minutes.
         self.duration = duration
-        # The transcoding specifications.
+        # The transcoding specification.
         self.specification = specification
-        # The beginning time of usage. The value is a 10-digit timestamp.
+        # The start timestamp of the time period, which is a 10-digit UNIX timestamp.
         self.time = time
 
     def validate(self):

@@ -15,7 +15,7 @@ class GetProjectExportJobResponseBody(DaraModel):
     ):
         # The project export task.
         self.project_export_job = project_export_job
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -59,11 +59,11 @@ class GetProjectExportJobResponseBodyProjectExportJob(DaraModel):
         user_data: str = None,
     ):
         # The error code of the project export task.
-        # >Notice: Check this field when the task fails.
+        # >Notice: Check this field if the task fails.</notice>
         self.code = code
         # The export result.
         self.export_result = export_result
-        # The type of the project export. Valid values:
+        # The export type of the project. Valid values:
         # - **BaseTimeline**: timeline.
         # - **AdobePremierePro**: Adobe Premiere Pro project.
         self.export_type = export_type
@@ -71,17 +71,17 @@ class GetProjectExportJobResponseBodyProjectExportJob(DaraModel):
         self.job_id = job_id
         # The error message of the project export task.
         # 
-        # >Notice: Check this field when the task fails.
+        # >Notice: Check this field if the task fails.</notice>
         self.message = message
-        # The ID of the online editing project.
+        # The ID of the cloud editing project.
         self.project_id = project_id
         # The status of the project export task. Valid values:
         # - **Init**: initial state.
         # - **Processing**: processing.
-        # - **Success**: succeeded.
+        # - **Success**: successful.
         # - **Failed**: failed.
         self.status = status
-        # The custom settings in JSON format.
+        # The custom user data in JSON format.
         self.user_data = user_data
 
     def validate(self):
@@ -156,11 +156,13 @@ class GetProjectExportJobResponseBodyProjectExportJobExportResult(DaraModel):
         srt_list: List[main_models.GetProjectExportJobResponseBodyProjectExportJobExportResultSrtList] = None,
         timeline: str = None,
     ):
+        # The URL of the exported audio file.
         self.audio_url = audio_url
-        # The file URL of the exported project, which is typically an authenticated OSS URL. This field is returned when the export type is AdobePremierePro.
+        # The file URL of the exported project, which is typically an OSS URL with authentication. This field is returned when the export type is AdobePremierePro.
         self.project_url = project_url
+        # The list of exported subtitle files.
         self.srt_list = srt_list
-        # The online editing timeline. This field is returned when the export type is BaseTimeline. For more information about the structure, see [Timeline configuration](https://help.aliyun.com/document_detail/198823.html).
+        # The cloud editing timeline. This field is returned when the export type is BaseTimeline. For the specific structure definition, see [Timeline configuration](https://help.aliyun.com/document_detail/198823.html).
         self.timeline = timeline
 
     def validate(self):
@@ -215,7 +217,9 @@ class GetProjectExportJobResponseBodyProjectExportJobExportResultSrtList(DaraMod
         srt_url: str = None,
         tag: str = None,
     ):
+        # The URL of the subtitle file.
         self.srt_url = srt_url
+        # The language tag of the subtitle.
         self.tag = tag
 
     def validate(self):

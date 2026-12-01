@@ -16,15 +16,15 @@ class ListChannelsResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The channels.
+        # The channel list.
         self.channel_list = channel_list
         # The page number. Default value: 1.
         self.page_no = page_no
         # The number of entries per page. Valid values: 1 to 100. Default value: 10.
         self.page_size = page_size
-        # **Request ID**
+        # **The request ID.**
         self.request_id = request_id
-        # The total number of channels returned.
+        # The total number of channels.
         self.total_count = total_count
 
     def validate(self):

@@ -19,9 +19,10 @@ class SubmitDNAJobShrinkRequest(DaraModel):
         template_id: str = None,
         user_data: str = None,
     ):
-        # The DNA configuration in JSON format. If specified, these settings override the corresponding template parameters.
+        # The DNA configuration, which is a JSON object.
+        # If you specify this parameter, it overwrites the template parameters.
         self.config = config
-        # The DNA library ID. To create a DNA library, see [CreateDNADB](https://help.aliyun.com/document_detail/479275.html).
+        # The ID of the DNA library. To create a DNA library, see [CreateDNADB - Create a DNA library](https://help.aliyun.com/document_detail/479275.html).
         # 
         # This parameter is required.
         self.dbid = dbid
@@ -31,17 +32,17 @@ class SubmitDNAJobShrinkRequest(DaraModel):
         self.input_shrink = input_shrink
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The pipeline ID.
+        # The ID of the pipeline.
         self.pipeline_id = pipeline_id
-        # The unique primary key for the video. You are responsible for ensuring its uniqueness.
+        # The unique primary key of the video. You must ensure its uniqueness.
         # 
         # This parameter is required.
         self.primary_key = primary_key
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The template ID.
+        # The ID of the template.
         self.template_id = template_id
-        # The user-defined data. The maximum length is 128 bytes.
+        # The custom user data. The maximum length is 128 bytes.
         self.user_data = user_data
 
     def validate(self):

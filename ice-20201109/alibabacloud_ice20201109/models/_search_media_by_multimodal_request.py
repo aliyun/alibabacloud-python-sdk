@@ -16,35 +16,27 @@ class SearchMediaByMultimodalRequest(DaraModel):
         text: str = None,
         utc_create: str = None,
     ):
-        # Custom filters. A JSON string. Supported backing fields include integer field intField1 and string fields strField1 and strField2. Only one matching condition can be applied per field, and filters across different fields are combined with a logical AND relationship.
-        # 
-        # - Exact match example: {"intField1":12,"strField1":"abc"}
-        # 
-        # - Multi-value match example: {"intField1":[12,13],"strField1":["abc","cd"]}
-        # 
-        # - Range match example: {"intField1":{"gte":12,"lte":13}}
+        # The custom filters. The value is a JSON string. Supported fields include the integer field intField1 and the string fields strField1 and strField2. You can specify at most one match type for a single field. Filters for different fields are combined by using the AND logical operator. Examples:
+        # - Exact match, such as {"intField1":12,"strField1":"abc"}
+        # - Multi-value match, such as {"intField1":[12,13],"strField1":["abc","cd"]}
+        # - Range match, such as {"intField1":{"gte":12,"lte":13}}
         self.custom_filters = custom_filters
-        # The type of the media assets.
-        # 
-        # Valid values:
-        # 
-        # - image
-        # 
-        # - video (default)
+        # The media asset type. Default value: video. Valid values:
+        # - image: Images.
+        # - video: Videos.
         self.media_type = media_type
-        # Namespace.
+        # The namespace.
         self.namespace = namespace
-        # The page number. Default value: 1.
+        # The current page number. Default value: 1.
         self.page_no = page_no
-        # The number of entries per page. Default value: 10. Maximum value: 50.
+        # The number of entries to return on each page. Default value: 10. Maximum value: 50.
         self.page_size = page_size
         # The search library.
         self.search_lib_name = search_lib_name
-        # The content that you want to query. You can describe the content in natural language.
+        # The search content. It can be a natural language description.
         self.text = text
-        # Creation time, in milliseconds UNIX timestamp. gte indicates greater than or equal to, and lte indicates less than or equal to.
-        # 
-        # - Range example: {"gte":1761205662998,"lte":1771205662998}
+        # The creation time. The value is a timestamp in milliseconds. gte indicates greater than or equal to, and lte indicates less than or equal to.
+        # - Range match, such as {"gte":1761205662998,"lte":1771205662998}
         self.utc_create = utc_create
 
     def validate(self):

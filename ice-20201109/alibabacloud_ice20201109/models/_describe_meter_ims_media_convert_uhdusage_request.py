@@ -12,17 +12,19 @@ class DescribeMeterImsMediaConvertUHDUsageRequest(DaraModel):
         region_id: str = None,
         start_ts: int = None,
     ):
-        # The end of the time range to query. The value is a 10-digit timestamp.
+        # The end timestamp, which is a 10-digit UNIX timestamp.
         # 
         # This parameter is required.
         self.end_ts = end_ts
-        # The time granularity of the query. Valid values: 3600 (hour) and 86400 (day).
+        # The time granularity of the query. Valid values:
+        # - 3600: hourly
+        # - 86400: daily
         # 
         # This parameter is required.
         self.interval = interval
-        # This parameter does not take effect. By default, the usage data of all regions is returned.
+        # This parameter does not take effect. By default, the usage data for all regions is returned.
         self.region_id = region_id
-        # The beginning of the time range to query. The value is a 10-digit timestamp.
+        # The start timestamp, which is a 10-digit UNIX timestamp.
         # 
         # This parameter is required.
         self.start_ts = start_ts

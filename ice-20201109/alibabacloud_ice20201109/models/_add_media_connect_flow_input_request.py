@@ -20,34 +20,35 @@ class AddMediaConnectFlowInputRequest(DaraModel):
         srt_pbkey_len: str = None,
         with_internal_vip: str = None,
     ):
-        # IP address whitelist in CIDR notation. Separate multiple CIDR blocks with commas.
+        # The IP address whitelist in CIDR format. Separate multiple CIDR blocks with commas (,).
         self.cidrs = cidrs
-        # Flow instance ID
+        # The flow instance ID.
         # 
         # This parameter is required.
         self.flow_id = flow_id
-        # Input URL. Required only when the input type is RTMP-PULL or SRT-Listener.
+        # The input URL. This parameter is required only when the input type is RTMP-PULL or SRT-Listener.
         self.input_from_url = input_from_url
-        # Input name
+        # The input name.
         # 
         # This parameter is required.
         self.input_name = input_name
-        # Input type
+        # The input type.
         # 
         # This parameter is required.
         self.input_protocol = input_protocol
-        # Maximum bitrate in bits per second (bps)
+        # The input bitrate, in bit/s.
         self.max_bitrate = max_bitrate
-        # Upstream Flow ID. Required only when the input type is Flow.
+        # The peer flow ID. This parameter is required only when the input type is Flow.
         self.pair_flow_id = pair_flow_id
-        # Upstream Flow output name. Required only when the input type is Flow.
+        # The output name of the peer flow. This parameter is required only when the input type is Flow.
         self.pair_output_name = pair_output_name
-        # SRT latency in milliseconds. Required only when the input type is SRT-Listener or SRT-Caller.
+        # The SRT latency. This parameter is required only when the input type is SRT-Listener or SRT-Caller.
         self.srt_latency = srt_latency
-        # SRT encryption key. Required only when the input type is SRT-Listener or SRT-Caller.
+        # The SRT passphrase. This parameter is required only when the input type is SRT-Listener or SRT-Caller.
         self.srt_passphrase = srt_passphrase
-        # SRT encryption key length in bytes. Required only when the input type is SRT-Listener or SRT-Caller.
+        # The SRT encryption key length. This parameter is required only when the input type is SRT-Listener or SRT-Caller.
         self.srt_pbkey_len = srt_pbkey_len
+        # Specifies whether to return the internal network push IP address. This parameter is valid only when cloud access is established through an Express Connect circuit.
         self.with_internal_vip = with_internal_vip
 
     def validate(self):

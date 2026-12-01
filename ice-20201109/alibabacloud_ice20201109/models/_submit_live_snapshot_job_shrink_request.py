@@ -14,22 +14,19 @@ class SubmitLiveSnapshotJobShrinkRequest(DaraModel):
         template_id: str = None,
     ):
         # The snapshot callback URL.
-        # 
-        # - It cannot exceed 255 characters in length.
-        # 
-        # - Both HTTP and HTTPS URLs are supported.
+        # - Maximum length: 255.
+        # - HTTP and HTTPS are supported.
         self.callback_url = callback_url
-        # The name of the job.
-        # 
-        # - It cannot exceed 128 characters in length.
+        # The task name.
+        # - Maximum length: 128.
         # 
         # This parameter is required.
         self.job_name = job_name
-        # The information about the output snapshot.
+        # The snapshot output information.
         # 
         # This parameter is required.
         self.snapshot_output_shrink = snapshot_output_shrink
-        # The information about the input stream.
+        # The stream input information.
         # 
         # This parameter is required.
         self.stream_input_shrink = stream_input_shrink

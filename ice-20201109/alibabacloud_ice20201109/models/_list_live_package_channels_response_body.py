@@ -17,17 +17,17 @@ class ListLivePackageChannelsResponseBody(DaraModel):
         sort_by: str = None,
         total_count: int = None,
     ):
-        # The live package channels.
+        # The list of real-time packaging channels.
         self.live_package_channels = live_package_channels
         # The page number.
         self.page_no = page_no
         # The number of entries per page. Valid values: 1 to 100. Default value: 10.
         self.page_size = page_size
-        # The request ID.
+        # The unique identifier of the request.
         self.request_id = request_id
-        # The sort order. Valid values: asc and desc (default).
+        # The sorting order. Valid values: asc (ascending) and desc (descending, default).
         self.sort_by = sort_by
-        # The total number of entries returned.
+        # The total number of records.
         self.total_count = total_count
 
     def validate(self):
@@ -101,23 +101,23 @@ class ListLivePackageChannelsResponseBodyLivePackageChannels(DaraModel):
         segment_count: int = None,
         segment_duration: int = None,
     ):
-        # The channel name.
+        # The name of the channel.
         self.channel_name = channel_name
-        # The time when the channel was created.
+        # The creation time. The time is in ISO 8601 format and uses UTC time (ending with Z).
         self.create_time = create_time
-        # The channel description.
+        # The description of the channel.
         self.description = description
-        # The channel group name.
+        # The name of the channel group.
         self.group_name = group_name
-        # The ingest endpoints.
+        # The array of ingest endpoints.
         self.ingest_endpoints = ingest_endpoints
-        # The time when the channel was last modified.
+        # The last modified time.
         self.last_modified = last_modified
-        # The ingest protocol. Only HLS is supported.
+        # The input protocol, such as HLS.
         self.protocol = protocol
-        # The number of M3U8 segments.
+        # The number of m3u8 segments in the input stream.
         self.segment_count = segment_count
-        # The segment duration.
+        # The duration of segments in the input stream.
         self.segment_duration = segment_duration
 
     def validate(self):
@@ -204,11 +204,11 @@ class ListLivePackageChannelsResponseBodyLivePackageChannelsIngestEndpoints(Dara
         url: str = None,
         username: str = None,
     ):
-        # The ingest endpoint ID.
+        # The ID of the ingest endpoint.
         self.id = id
         # The password.
         self.password = password
-        # The ingest endpoint URL.
+        # The URL of the ingest endpoint.
         self.url = url
         # The username.
         self.username = username

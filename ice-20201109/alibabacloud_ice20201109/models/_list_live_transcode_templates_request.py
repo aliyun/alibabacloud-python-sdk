@@ -15,38 +15,28 @@ class ListLiveTranscodeTemplatesRequest(DaraModel):
         type: str = None,
         video_codec: str = None,
     ):
-        # The category of the template. Valid values:
-        # 
-        # - system
-        # 
-        # - customized
+        # The template category. Valid values:
+        # - system: System.
+        # - customized: Custom.
         self.category = category
-        # The search keyword. You can use the template ID or name as the keyword to search for templates. If you search for templates by name, fuzzy match is supported.
+        # The search keyword. You can search by template ID or name. Fuzzy match is supported for template names.
         self.key_word = key_word
-        # The page number of the page to return. Default value: 1.
+        # The page number. Default value: 1.
         self.page_no = page_no
         # The number of entries per page. Default value: 10. Maximum value: 100.
         self.page_size = page_size
-        # The sorting order. By default, the query results are sorted by creation time in descending order. Valid values:
-        # 
-        # - asc
-        # 
-        # - desc
+        # The sort order. The results are sorted by creation time. Default value: desc. Valid values:
+        # - asc: Ascending.
+        # - desc: Descending.
         self.sort_by = sort_by
-        # The type of the template. Valid values:
-        # 
-        # - normal
-        # 
-        # - narrow-band
-        # 
-        # - audio-only
-        # 
-        # - origin
+        # The template type. Valid values:
+        # - normal: Standard.
+        # - narrow-band: Narrowband HD.
+        # - audio-only: Audio-only.
+        # - origin: Original quality.
         self.type = type
         # The video codec. Valid values:
-        # 
         # - H.264
-        # 
         # - H.265
         self.video_codec = video_codec
 

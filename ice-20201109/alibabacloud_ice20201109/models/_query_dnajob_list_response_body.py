@@ -13,7 +13,7 @@ class QueryDNAJobListResponseBody(DaraModel):
         job_list: List[main_models.QueryDNAJobListResponseBodyJobList] = None,
         request_id: str = None,
     ):
-        # The queried media fingerprint analysis jobs.
+        # The DNA job information.
         self.job_list = job_list
         # The request ID.
         self.request_id = request_id
@@ -68,37 +68,34 @@ class QueryDNAJobListResponseBodyJobList(DaraModel):
         status: str = None,
         user_data: str = None,
     ):
-        # The response code.
+        # The error code returned for the job execution.
         self.code = code
-        # The configurations of the media fingerprint analysis job.
+        # The DNA configuration.
         self.config = config
-        # The time when the job was created.
+        # The time when the job was created. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
         self.creation_time = creation_time
-        # The ID of the media fingerprint library.
+        # The ID of the DNA library.
         self.dbid = dbid
-        # The URL of the media fingerprint analysis result.
+        # The URL of the DNA result.
         self.dnaresult = dnaresult
-        # The time when the job was complete.
+        # The time when the job was completed. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
         self.finish_time = finish_time
         # The job ID.
         self.id = id
-        # The details of the input file.
+        # The input file.
         self.input = input
-        # The returned message.
+        # The error message returned for the job execution.
         self.message = message
-        # The primary key of the video. You must make sure that each primary key is unique.
+        # The unique primary key of the video. You must ensure the uniqueness of the primary key.
         self.primary_key = primary_key
-        # The job state. Valid values:
+        # The status of the job. Valid values:
         # 
-        # - **Queuing**: The job is waiting in the queue.
-        # 
-        # - **Analysing**: The job is in progress.
-        # 
-        # - **Success**: The job is successful.
-        # 
+        # - **Queuing**: The job is queued.
+        # - **Analysing**: The job is being analyzed.
+        # - **Success**: The job succeeded.
         # - **Fail**: The job failed.
         self.status = status
-        # The user-defined data.
+        # The custom user data.
         self.user_data = user_data
 
     def validate(self):
@@ -195,19 +192,18 @@ class QueryDNAJobListResponseBodyJobListInput(DaraModel):
         media: str = None,
         type: str = None,
     ):
-        # The input file. The file can be an OSS object or a media asset. The path of an OSS object can be in one of the following formats:
+        # The information about the input file. Both OSS URLs and media asset IDs are supported.
+        # An OSS URL must be in one of the following formats:
         # 
-        # 1\\. oss\\://bucket/object
+        # - oss://bucket/object
+        # - http(s)://bucket.oss-[regionId].aliyuncs.com/object
         # 
-        # 2\\. http(s)://bucket.oss-[regionId].aliyuncs.com/object
-        # 
-        # In the preceding paths, bucket indicates an OSS bucket that resides in the same region as the current project, and object indicates the path of the object in the bucket.
+        # In the formats, bucket is the name of the OSS bucket that resides in the same region as the current project, and object is the file path.
         self.media = media
         # The type of the input file. Valid values:
         # 
-        # 1. OSS: Object Storage Service (OSS) object.
-        # 
-        # 2. Media: media asset.
+        # - OSS: the URL of an OSS object.
+        # - Media: the ID of a media asset.
         self.type = type
 
     def validate(self):

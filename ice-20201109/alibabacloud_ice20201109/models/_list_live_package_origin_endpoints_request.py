@@ -14,11 +14,11 @@ class ListLivePackageOriginEndpointsRequest(DaraModel):
         page_size: int = None,
         sort_by: str = None,
     ):
-        # The channel name.
+        # The name of the channel.
         # 
         # This parameter is required.
         self.channel_name = channel_name
-        # The channel group name.
+        # The name of the channel group.
         # 
         # This parameter is required.
         self.group_name = group_name
@@ -28,7 +28,10 @@ class ListLivePackageOriginEndpointsRequest(DaraModel):
         self.page_no = page_no
         # The number of entries per page.
         self.page_size = page_size
-        # The sort order by creation time. Valid values: asc and desc (default).
+        # The sorting order by creation time. Valid values:
+        # - asc: Ascending order.
+        # - desc: Descending order.
+        # Default value: desc.
         self.sort_by = sort_by
 
     def validate(self):

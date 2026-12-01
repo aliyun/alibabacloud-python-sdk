@@ -11,9 +11,9 @@ class GetVodPackagingConfigurationResponseBody(DaraModel):
         packaging_configuration: main_models.VodPackagingConfiguration = None,
         request_id: str = None,
     ):
-        # The information about the packaging configuration.
+        # The details of the VOD packaging configuration.
         self.packaging_configuration = packaging_configuration
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):

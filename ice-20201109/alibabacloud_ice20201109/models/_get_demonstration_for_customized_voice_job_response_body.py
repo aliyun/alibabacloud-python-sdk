@@ -14,15 +14,13 @@ class GetDemonstrationForCustomizedVoiceJobResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The data returned.
+        # The response data.
         self.data = data
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
-        # 
-        # - true
-        # 
-        # - false
+        # Indicates whether the operation is successful. Valid values:
+        # - true: Successful.
+        # - false: Failed.
         self.success = success
 
     def validate(self):
@@ -64,7 +62,7 @@ class GetDemonstrationForCustomizedVoiceJobResponseBodyData(DaraModel):
         self,
         demonstration_list: List[main_models.GetDemonstrationForCustomizedVoiceJobResponseBodyDataDemonstrationList] = None,
     ):
-        # A list of 20 text entries to be read and the corresponding sample audio.
+        # The demonstration list, which returns 20 text passages to be read aloud and their corresponding audio samples.
         self.demonstration_list = demonstration_list
 
     def validate(self):
@@ -102,17 +100,13 @@ class GetDemonstrationForCustomizedVoiceJobResponseBodyDataDemonstrationList(Dar
         demo_audio: str = None,
         text: str = None,
     ):
-        # The sequence number of the text, which corresponds to the AduioRecordId parameter to be passed during audio check.
+        # The sequence number of the text, which corresponds to the AudioRecordId field that must be passed during audio detection.
         self.audio_id = audio_id
         # The URL of the sample audio.
-        # 
-        # - The value is an Object Storage Service (OSS) URL.
-        # 
-        #   \\*\\*
-        # 
-        #   **Note**: The URL expires in 12 hours.
+        # - OSS URL.
+        # >Notice: The audio file expires in 12 hours.</notice>
         self.demo_audio = demo_audio
-        # The text content to be read.
+        # The text content to be read aloud.
         self.text = text
 
     def validate(self):

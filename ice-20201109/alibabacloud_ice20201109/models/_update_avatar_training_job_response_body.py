@@ -12,15 +12,13 @@ class UpdateAvatarTrainingJobResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The data returned.
+        # The response data.
         self.data = data
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
-        # 
-        # - true
-        # 
-        # - false
+        # Indicates whether the call was successful. Valid values:
+        # - true: The call was successful.
+        # - false: The call failed.
         self.success = success
 
     def validate(self):
@@ -62,7 +60,7 @@ class UpdateAvatarTrainingJobResponseBodyData(DaraModel):
         self,
         job_id: str = None,
     ):
-        # The ID of the digital human training job.
+        # The ID of the digital human training task.
         self.job_id = job_id
 
     def validate(self):

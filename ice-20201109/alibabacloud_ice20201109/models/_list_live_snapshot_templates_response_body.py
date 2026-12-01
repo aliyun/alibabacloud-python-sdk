@@ -19,7 +19,7 @@ class ListLiveSnapshotTemplatesResponseBody(DaraModel):
     ):
         # The page number.
         self.page_no = page_no
-        # The number of entries per page.
+        # The number of items per page.
         self.page_size = page_size
         # The ID of the request.
         self.request_id = request_id
@@ -97,15 +97,15 @@ class ListLiveSnapshotTemplatesResponseBodyTemplateList(DaraModel):
         time_interval: int = None,
         type: str = None,
     ):
-        # The time when the template was created. The time format is UTC.
+        # The creation time. The time is displayed in ISO 8601 format in UTC (ending with Z).
         self.create_time = create_time
         # The ID of the template.
         self.template_id = template_id
         # The name of the template.
         self.template_name = template_name
-        # The snapshot interval in seconds.
+        # The snapshot interval, in seconds.
         self.time_interval = time_interval
-        # The type of the template.
+        # The templatetype.
         self.type = type
 
     def validate(self):

@@ -16,17 +16,17 @@ class ListLiveRecordTemplatesRequest(DaraModel):
         template_ids: List[str] = None,
         type: str = None,
     ):
-        # The keyword to search for templates by ID or name. Fuzzy matching is supported for template names.
+        # The search keyword. You can search by template ID or name. Fuzzy match is supported for names.
         self.keyword = keyword
         # The page number. Minimum value: 1. Default value: 1.
         self.page_no = page_no
-        # The number of entries to return on each page. Value range: 1–100. Default value: 10.
+        # The page size. Valid values: 1 to 100. Default value: 10.
         self.page_size = page_size
-        # The sort order. The default sort is descending by creation time.
+        # The sorting parameter. By default, templates are sorted in descending order of creation time.
         self.sort_by = sort_by
-        # The template IDs to retrieve.
+        # The list of recording template IDs.
         self.template_ids = template_ids
-        # The template type.
+        # The templatetype.
         self.type = type
 
     def validate(self):

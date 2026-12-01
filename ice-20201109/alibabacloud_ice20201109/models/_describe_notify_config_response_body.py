@@ -15,23 +15,25 @@ class DescribeNotifyConfigResponseBody(DaraModel):
         request_id: str = None,
         token: str = None,
     ):
+        # The OSS output directory prefix for sentence-level audio recording, in the format of `oss://<bucket>/<prefix>/`. This field is required when custom OSS recording is enabled. The service automatically generates the recording directory and WAV file names under this prefix. This is not the path to a specific final WAV file, nor is it an HTTPS download URL.
         self.audio_oss_path = audio_oss_path
-        # The URL where event callbacks are sent.
+        # The URL used to receive callback notifications.
         self.callback_url = callback_url
+        # Indicates whether to enable the user OSS output for sentence-level audio recording. Valid values:
+        # - true: Enabled.
+        # - false: Disabled.
+        # When this feature is enabled, you must also enable notifications, configure a callback URL, specify a valid OSS directory, and subscribe to the corresponding recording events.
         self.enable_audio_recording = enable_audio_recording
         # Indicates whether notifications are enabled.
         self.enable_notify = enable_notify
-        # The event types. If you do not specify this parameter, all event types are selected by default.
-        # 
-        # - `agent_start`: The agent is ready.
-        # 
-        # - `agent_stop`: The agent is stopped.
-        # 
-        # - `error`: The task encountered an error.
+        # The event types. If not specified, all event types are selected. Valid values:
+        # - agent_start: The agent is ready.
+        # - agent_stop: The agent is stopped.
+        # - error: A task error occurred.
         self.event_types = event_types
-        # The unique identifier for the request.
+        # The ID of the request.
         self.request_id = request_id
-        # The authentication token used to verify the callback. This token is included in the `Authorization` field of the request header for each event callback.
+        # The authentication token for callbacks. This token is included in the Authorization header of the callback request.
         self.token = token
 
     def validate(self):

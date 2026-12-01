@@ -16,15 +16,15 @@ class ListChannelAlertsResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The page number. Default value: 1.
+        # The current page number. Default value: 1.
         self.page_no = page_no
-        # The number of entries per page.
+        # The page size.
         self.page_size = page_size
-        # The alerts.
+        # The list of program alerts.
         self.program_alerts = program_alerts
-        # **Request ID**
+        # **The request ID.**
         self.request_id = request_id
-        # The total number of alerts returned.
+        # The number of alerts.
         self.total_count = total_count
 
     def validate(self):
@@ -90,11 +90,14 @@ class ListChannelAlertsResponseBodyProgramAlerts(DaraModel):
     ):
         # The ARN of the program.
         self.arn = arn
-        # The alert type.
+        # The category. Valid values:
+        # - Scheduling Error: An error occurred while building the schedule.
+        # - PlayBack Warning: An exception occurred when pulling the address while adding a source.
+        # - info: Information.
         self.category = category
-        # The number of alerts.
+        # The total number.
         self.count = count
-        # The time when the alert was last modified in UTC.
+        # The modification time.
         self.gmt_modified = gmt_modified
         # The name of the program.
         self.program_name = program_name

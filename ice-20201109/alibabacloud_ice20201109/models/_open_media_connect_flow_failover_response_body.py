@@ -14,11 +14,11 @@ class OpenMediaConnectFlowFailoverResponseBody(DaraModel):
     ):
         # The response body.
         self.content = content
-        # The call description.
+        # The description of the operation call.
         self.description = description
         # The request ID.
         self.request_id = request_id
-        # The returned error code. A value of 0 indicates the call is successful.
+        # The returned error code. A value of 0 indicates success.
         self.ret_code = ret_code
 
     def validate(self):

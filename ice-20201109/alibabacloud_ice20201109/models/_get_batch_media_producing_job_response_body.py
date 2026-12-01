@@ -13,7 +13,7 @@ class GetBatchMediaProducingJobResponseBody(DaraModel):
         editing_batch_job: main_models.GetBatchMediaProducingJobResponseBodyEditingBatchJob = None,
         request_id: str = None,
     ):
-        # The information about the quick video production job.
+        # The batch intelligent one-click video production task information.
         self.editing_batch_job = editing_batch_job
         # The request ID.
         self.request_id = request_id
@@ -64,71 +64,59 @@ class GetBatchMediaProducingJobResponseBodyEditingBatchJob(DaraModel):
         sub_job_list: List[main_models.GetBatchMediaProducingJobResponseBodyEditingBatchJobSubJobList] = None,
         user_data: str = None,
     ):
-        # The time when the job was complete.
+        # The time when the task was completed. The time is displayed in UTC.
         # 
-        # The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        # Format: "YYYY-MM-DD\"T\"hh:mm:ss\"Z\"".
         self.complete_time = complete_time
-        # The time when the job was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        # The time when the task was created. The time is displayed in UTC.
         self.create_time = create_time
-        # The editing configurations. For more information, see [EditingConfig](~~2692547#1be9bba03b7qu~~).
+        # The editing-related configuration. For more information about the structure, see [EditingConfig](~~2692547#1be9bba03b7qu~~).
         self.editing_config = editing_config
-        # The extended information. This parameter contains the following fields:
+        # The extended information. Field details:
         # 
-        # ErrorCode: the error code of the main job.
+        # - ErrorCode: the error code of the main task
         # 
-        # ErrorMessage: the error message of the main job.
+        # - ErrorMessage: the error message of the main task
         self.extend = extend
-        # Additional input.
-        # 
-        # - When JobType is Smart_Mix_Timeline_Organize or Screen_Media_Highlights_Timeline_Organize, the additional input is the material selection result.
-        # 
-        # - When JobType is Scene_Batch_Editing, the additional input is a list of video editing project IDs.
+        # The additional input.
+        # - If JobType is set to Smart_Mix_Timeline_Organize or Screen_Media_Highlights_Timeline_Organize, the additional input is the media selection result.
+        # - If JobType is set to Scene_Batch_Editing, the additional input is the list of editing project IDs.
         self.extend_input = extend_input
-        # Additional outputs.
-        # 
-        # - When JobType is Smart_Mix_Media_Select or Screen_Media_Highlights_Media_Select, material selection results are additionally returned.
+        # The additional output.
+        # - If JobType is set to Smart_Mix_Media_Select or Screen_Media_Highlights_Media_Select, the media selection result is additionally returned.
         self.extend_output = extend_output
-        # The input configurations. For more information, see [InputConfig](~~2692547#2faed1559549n~~).
+        # The user synthesis output configuration. For more information about the structure, see [InputConfig](~~2692547#2faed1559549n~~).
         self.input_config = input_config
-        # The job ID.
+        # The task ID.
         self.job_id = job_id
-        # Task Type:
-        # 
-        # - Script (Script-based automated video editing)
-        # 
-        # - Smart_Mix (Intelligent text-to-media matching for video editing)
-        # 
-        # - Sports_Highlights (Sporting event highlights compilation)
-        # 
-        # - Screen_Media_Highlights (High-energy multi-media mashup editing)
-        # 
-        # - Smart_Mix_Media_Select (Intelligent matching – Material selection)
-        # 
-        # - Smart_Mix_Timeline_Organize (Intelligent matching – Timeline orchestration)
-        # 
-        # - Screen_Media_Highlights_Media_Select (High-energy mashup – Material selection)
-        # 
-        # - Screen_Media_Highlights_Timeline_Organize (High-energy mashup – Timeline orchestration)
-        # 
-        # - Scene_Batch_Editing (Batch synthesis across multiple timelines)
+        # The task type. Valid values:
+        # - Script: scripted automatic video production
+        # - Smart_Mix: intelligent image and text matching video production
+        # - Sports_Highlights: sports event highlights video production
+        # - Screen_Media_Highlights: high-energy mashup video production
+        # - Smart_Mix_Media_Select: intelligent matching - media selection
+        # - Smart_Mix_Timeline_Organize: intelligent matching - timeline arrangement
+        # - Screen_Media_Highlights_Media_Select: high-energy mashup - media selection
+        # - Screen_Media_Highlights_Timeline_Organize: high-energy mashup - timeline arrangement
+        # - Scene_Batch_Editing: multi-timeline batch synthesis
         self.job_type = job_type
-        # The time when the job was last modified.
+        # The time when the task was modified. The time is displayed in UTC.
         # 
-        # The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        # Format: "YYYY-MM-DD\"T\"hh:mm:ss\"Z\"".
         self.modified_time = modified_time
-        # The output configurations. For more information, see [OutputConfig](~~2692547#447b928fcbuoa~~).
+        # The output configuration. For more information about the structure, see [OutputConfig](~~2692547#447b928fcbuoa~~).
         self.output_config = output_config
-        # The job state. Valid values:
+        # The task status. Valid values:
         # 
-        # Init: The job is initialized.
+        # - Init: initialized
         # 
-        # Processing: The job is in progress.
+        # - Processing: processing
         # 
-        # Finished: The job is complete.
+        # - Finished: finished
         self.status = status
-        # The quick video production subjobs.
+        # The list of one-click video production subtasks.
         self.sub_job_list = sub_job_list
-        # The user-defined data, including the business and callback configurations. For more information, see [UserData](https://help.aliyun.com/document_detail/357745.html).
+        # The user business and callback configurations. For more information about the structure, see [UserData](~~357745#section-urj-v3f-0s1~~).
         self.user_data = user_data
 
     def validate(self):
@@ -249,29 +237,29 @@ class GetBatchMediaProducingJobResponseBodyEditingBatchJobSubJobList(DaraModel):
         project_id: str = None,
         status: str = None,
     ):
-        # The duration of the output video, in seconds (s).
+        # The duration of the produced video. Unit: seconds.
         self.duration = duration
-        # The error code that is returned if the subjob failed. This parameter is not returned if the subjob is successful.
+        # The error code returned when the subtask fails. This parameter is not returned if the subtask is successful.
         self.error_code = error_code
-        # The error message that is returned if the subjob failed. This parameter is not returned if the subjob is successful.
+        # The error message returned when the subtask fails. This parameter is not returned if the subtask is successful.
         self.error_message = error_message
-        # The subjob ID.
+        # The subtask ID.
         self.job_id = job_id
-        # The ID of the output media asset.
+        # The ID of the produced media asset.
         self.media_id = media_id
-        # The URL of the output file.
+        # The URL of the output video file.
         self.media_url = media_url
-        # The ID of the online editing project.
+        # The ID of the cloud editing project.
         self.project_id = project_id
-        # The subjob state. Valid values:
+        # The subtask status. Valid values:
         # 
-        # Init: The subjob is initialized.
+        # - Init: initialized
         # 
-        # Processing: The subjob is in progress.
+        # - Processing: processing
         # 
-        # Success: The subjob is successful.
+        # - Success: successful
         # 
-        # Failed: The subjob failed.
+        # - Failed: failed
         self.status = status
 
     def validate(self):

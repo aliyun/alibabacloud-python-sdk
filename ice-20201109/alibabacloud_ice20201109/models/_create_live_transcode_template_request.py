@@ -12,21 +12,18 @@ class CreateLiveTranscodeTemplateRequest(DaraModel):
         template_config: main_models.CreateLiveTranscodeTemplateRequestTemplateConfig = None,
         type: str = None,
     ):
-        # The name of the template.
+        # The template name.
         # 
         # This parameter is required.
         self.name = name
-        # The configuration of the template.
+        # The template configuration.
+        # > The parameter requirements vary based on the template type (Type). If the Type parameter is set to normal, you must specify at least one of the width and height parameters, and the frame rate and bitrate parameters are required. For other template types, specify parameters as needed.
         self.template_config = template_config
-        # The type of the template. Valid values:
-        # 
-        # - normal
-        # 
-        # - narrow-band
-        # 
-        # - audio-only
-        # 
-        # - origin
+        # The template type. Valid values:
+        # - normal: Normal template.
+        # - narrow-band: Narrowband HD template.
+        # - audio-only: Audio-only template.
+        # - origin: Original quality template.
         # 
         # This parameter is required.
         self.type = type
@@ -118,27 +115,44 @@ class CreateLiveTranscodeTemplateRequestTemplateConfigVideoParams(DaraModel):
         profile: str = None,
         width: str = None,
     ):
-        # The bitrate of the output video. Unit: Kbit/s. Valid values: 1 to 6000.
+        # The bitrate of the transcoded video. Unit: kbps. Valid values: 1 to 6000.
         self.bitrate = bitrate
-        # The encoding type. Valid values:
+        # The video codec. Valid values:
         # 
         # - H.264
-        # 
         # - H.265
         self.codec = codec
-        # The frame rate of the output video. Unit: frames per second (FPS). Valid values: 1 to 60.
+        # The frame rate of the transcoded video. Unit: FPS. Valid values: 1 to 60.
         self.fps = fps
-        # The group of pictures (GOP) of the output video. Unit: frame. Valid values: 1 to 3000.
+        # The group of pictures (GOP) size of the video. Unit: frames. Valid values: 1 to 3000.
         self.gop = gop
-        # The height of the output video. Valid values: Height ≥ 128 max (Height,Width) ≤ 2560 min (Height,Width) ≤ 1440
+        # The height of the transcoded video. Valid values:
         # 
-        # Note: The resolution of the output video that is transcoded by using the H.265 Narrowband HD transcoding template cannot exceed 1280 × 720 pixels.
+        # - Height ≥ 128
+        # 
+        # - max(Height, Width) ≤ 2560
+        # 
+        # - min(Height, Width) ≤ 1440
+        # 
+        # >Notice: The resolution of an H.265 Narrowband HD template cannot exceed 1280×720.
         self.height = height
-        # The encoding profile. The profile determines how a video is encoded. In most cases, a greater value indicates better image quality and higher resource consumption. Valid values: 1: baseline. This value is suitable for mobile devices. 2: main. This value is suitable for standard-definition devices. 3: high. This value is suitable for high-definition devices.
-        self.profile = profile
-        # The width of the output video. Valid values: Width ≥ 128 max (Height,Width) ≤ 2560 min (Height,Width) ≤ 1440
+        # The encoding profile. A set of specific encoding features supported by the video. Generally, a larger value indicates better video quality but higher resource consumption for encoding and decoding. Valid values:
         # 
-        # Note: The resolution of the output video that is transcoded by using the H.265 Narrowband HD transcoding template cannot exceed 1280 × 720 pixels.
+        # - 1: Baseline profile, suitable for mobile devices.
+        # 
+        # - 2: Main profile, suitable for standard-resolution devices.
+        # 
+        # - 3: High profile, suitable for high-resolution devices.
+        self.profile = profile
+        # The width of the transcoded video. Valid values:
+        # 
+        # - Width ≥ 128
+        # 
+        # - max(Height, Width) ≤ 2560
+        # 
+        # - min(Height, Width) ≤ 1440
+        # 
+        # >Notice: The resolution of an H.265 Narrowband HD template cannot exceed 1280×720.
         self.width = width
 
     def validate(self):
@@ -206,29 +220,28 @@ class CreateLiveTranscodeTemplateRequestTemplateConfigAudioParams(DaraModel):
         profile: str = None,
         samplerate: str = None,
     ):
-        # The bitrate of the output audio. Unit: Kbit/s. Valid values: 1 to 1000.
+        # The bitrate of the transcoded audio. Unit: kbps. Valid values: 1 to 1000.
         self.bitrate = bitrate
-        # The number of sound channels. Valid values: 1: mono 2: binaural
+        # The number of audio channels. Valid values:
+        # 
+        # - 1: Mono.
+        # 
+        # - 2: Stereo.
         self.channels = channels
         # The audio codec. Valid values:
         # 
         # - AAC
-        # 
         # - MP3
         self.codec = codec
-        # The audio codec profile. Valid values when the Codec parameter is set to AAC:
-        # 
+        # The audio encoding profile. If the Codec parameter is set to AAC, valid values:
         # - aac_low
-        # 
         # - aac_he
-        # 
         # - aac_he_v2
-        # 
         # - aac_ld
         self.profile = profile
         # The audio sampling rate. Valid values: 22050 to 96000.
         # 
-        # Note: If you set AudioProfile to aac_ld, the audio sampling rate cannot exceed 44,100.
+        # >Notice: If the AudioProfile parameter is set to aac_ld, the sampling rate cannot exceed 44100.
         self.samplerate = samplerate
 
     def validate(self):

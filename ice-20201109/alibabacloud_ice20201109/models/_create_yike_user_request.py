@@ -13,11 +13,11 @@ class CreateYikeUserRequest(DaraModel):
         user_name_prefix: str = None,
         workspace_id: str = None,
     ):
-        # The user\\"s nickname.
+        # The user\"s nickname.
         # 
         # This parameter is required.
         self.nickname = nickname
-        # The user\\"s password.
+        # The user\"s password.
         # 
         # This parameter is required.
         self.password = password

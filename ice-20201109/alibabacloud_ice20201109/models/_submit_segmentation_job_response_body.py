@@ -10,9 +10,9 @@ class SubmitSegmentationJobResponseBody(DaraModel):
         job_id: str = None,
         request_id: str = None,
     ):
-        # The ID of the segmentation job.
+        # The ID of the video splitting task.
         self.job_id = job_id
-        # The unique ID of the request.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):

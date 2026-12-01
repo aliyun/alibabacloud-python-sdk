@@ -9,7 +9,7 @@ class StopAIWorkflowTaskRequest(DaraModel):
         self,
         task_id: str = None,
     ):
-        # The ID of the workflow task.
+        # The ID of the intelligent workflow task.
         self.task_id = task_id
 
     def validate(self):

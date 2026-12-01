@@ -13,11 +13,11 @@ class SubmitCopyrightExtractJobResponseBody(DaraModel):
         request_id: str = None,
         status_code: int = None,
     ):
-        # The returned data.
+        # The response data.
         self.data = data
         # The response message.
         self.message = message
-        # The request ID.
+        # Id of the request
         self.request_id = request_id
         # The status code.
         self.status_code = status_code

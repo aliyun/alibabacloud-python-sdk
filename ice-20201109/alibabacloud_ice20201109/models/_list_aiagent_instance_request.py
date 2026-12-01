@@ -13,17 +13,17 @@ class ListAIAgentInstanceRequest(DaraModel):
         page_size: int = None,
         start_time: str = None,
     ):
-        # Agent ID.
+        # The agent ID.
         # 
         # This parameter is required.
         self.aiagent_id = aiagent_id
-        # End time of the query in ISO 8601 format. No default value.
+        # The end time of the query in ISO 8601 format. Default value: none.
         self.end_time = end_time
-        # Page number. Default is 1. Valid values: 1 to 100.
+        # The page number. Default value: 1. Valid values: 1 to 100.
         self.page_number = page_number
-        # Number of results per page. Default is 10. Valid values: 0 to 100.
+        # The number of entries per page. Default value: 10. Valid values: 0 to 100.
         self.page_size = page_size
-        # Start time of the query in ISO 8601 format. No default value.
+        # The start time of the query in ISO 8601 format. Default value: none.
         self.start_time = start_time
 
     def validate(self):

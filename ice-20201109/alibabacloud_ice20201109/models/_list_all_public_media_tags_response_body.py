@@ -13,7 +13,7 @@ class ListAllPublicMediaTagsResponseBody(DaraModel):
         media_tag_list: List[main_models.ListAllPublicMediaTagsResponseBodyMediaTagList] = None,
         request_id: str = None,
     ):
-        # The tags of media assets in the public media library.
+        # The list of tags in the public material library.
         self.media_tag_list = media_tag_list
         # The request ID.
         self.request_id = request_id
@@ -62,11 +62,11 @@ class ListAllPublicMediaTagsResponseBodyMediaTagList(DaraModel):
     ):
         # The ID of the media tag.
         self.media_tag_id = media_tag_id
-        # The name of the media tag in Chinese.
+        # The Chinese name of the media tag.
         self.media_tag_name_chinese = media_tag_name_chinese
-        # The name of the material tag in English.
+        # The English name of the media tag.
         self.media_tag_name_english = media_tag_name_english
-        # The options.
+        # The list of options.
         self.options = options
 
     def validate(self):
@@ -122,11 +122,11 @@ class ListAllPublicMediaTagsResponseBodyMediaTagListOptions(DaraModel):
         option_english_name: str = None,
         option_id: str = None,
     ):
-        # The option name in Chinese.
+        # The Chinese name of the filter option.
         self.option_chinese_name = option_chinese_name
-        # The option name in English.
+        # The English name of the filter option.
         self.option_english_name = option_english_name
-        # The option ID.
+        # The ID of the filter option.
         self.option_id = option_id
 
     def validate(self):

@@ -15,29 +15,24 @@ class ListMediaInfoJobsRequest(DaraModel):
         start_of_create_time: str = None,
         status: str = None,
     ):
-        # The end of the time range during which the jobs to be queried were created. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+        # The end time of the job creation time filter. Format: yyyy-MM-ddTHH:mm:ssZ.
         self.end_of_create_time = end_of_create_time
-        # The job ID.
+        # The job ID used to filter results.
         self.job_id = job_id
-        # The pagination token that is used in the next request to retrieve a new page of results. You do not need to specify this parameter for the first request.
+        # The mark for the next page during consecutive paging. This parameter is not required for the first paged query.
         self.next_page_token = next_page_token
-        # The order that you use to sort the query results. Valid values:
-        # 
-        # - CreateTimeDesc: sorts the query results by creation time in descending order.
-        # 
-        # - CreateTimeAsc: sorts the query results by creation time in ascending order.
+        # The sort order. Valid values:
+        # - CreateTimeDesc: Sorts by creation time in descending order.
+        # - CreateTimeAsc: Sorts by creation time in ascending order.
         self.order_by = order_by
         # The number of entries per page. Default value: 10.
         self.page_size = page_size
-        # The beginning of the time range during which the jobs to be queried were created. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+        # The start time of the job creation time filter. Format: yyyy-MM-ddTHH:mm:ssZ.
         self.start_of_create_time = start_of_create_time
-        # The state of the job. Valid values:
-        # 
-        # - Init: The job is submitted.
-        # 
-        # - Success: The job is successful.
-        # 
-        # - Fail: The job failed.
+        # The job status. Valid values:
+        # - Init: Submitted.
+        # - Success: Succeeded.
+        # - Fail: Failed.
         self.status = status
 
     def validate(self):

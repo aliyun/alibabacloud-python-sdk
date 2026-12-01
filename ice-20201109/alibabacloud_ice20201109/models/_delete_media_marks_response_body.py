@@ -11,9 +11,9 @@ class DeleteMediaMarksResponseBody(DaraModel):
         media_mark_ids: str = None,
         request_id: str = None,
     ):
-        # The ID of the media asset.
+        # The media asset ID.
         self.media_id = media_id
-        # The IDs of the deleted marks separated with commas (,).
+        # The IDs of the deleted marks, separated by commas.
         self.media_mark_ids = media_mark_ids
         # The request ID.
         self.request_id = request_id

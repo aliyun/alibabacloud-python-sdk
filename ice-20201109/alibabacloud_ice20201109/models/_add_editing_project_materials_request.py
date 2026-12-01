@@ -10,21 +10,16 @@ class AddEditingProjectMaterialsRequest(DaraModel):
         material_maps: str = None,
         project_id: str = None,
     ):
-        # The material ID. Separate multiple material IDs with commas (,). Each type supports up to 10 material IDs. The following material types are supported:
-        # 
-        # - video
-        # 
-        # - audio
-        # 
-        # - image
-        # 
-        # - liveStream
-        # 
-        # - editingProject
+        # The material IDs. Separate multiple IDs with commas (,). A maximum of 10 material IDs are supported for each type. Valid values:
+        # - "video": video
+        # - "audio": audio
+        # - "image": image
+        # - "liveStream": live stream
+        # - "editingProject": editing project
         # 
         # This parameter is required.
         self.material_maps = material_maps
-        # The ID of the online editing project.
+        # The ID of the cloud editing project.
         # 
         # This parameter is required.
         self.project_id = project_id

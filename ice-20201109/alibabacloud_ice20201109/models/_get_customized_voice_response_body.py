@@ -12,15 +12,13 @@ class GetCustomizedVoiceResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The data returned.
+        # The response data.
         self.data = data
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
-        # 
-        # - true
-        # 
-        # - false
+        # Indicates whether the request is successful. Valid values:
+        # - true: Successful.
+        # - false: Failed.
         self.success = success
 
     def validate(self):
@@ -62,7 +60,7 @@ class GetCustomizedVoiceResponseBodyData(DaraModel):
         self,
         customized_voice: main_models.GetCustomizedVoiceResponseBodyDataCustomizedVoice = None,
     ):
-        # The personalized human voice.
+        # The customized voice.
         self.customized_voice = customized_voice
 
     def validate(self):
@@ -97,23 +95,19 @@ class GetCustomizedVoiceResponseBodyDataCustomizedVoice(DaraModel):
         voice_id: str = None,
         voice_name: str = None,
     ):
-        # The media asset ID of the sample audio file.
+        # The ID of the sample audio media asset.
         self.demo_audio_media_id = demo_audio_media_id
         # The gender. Valid values:
         # 
-        # - female
+        # - female: Female.
         # 
-        # - male
+        # - male: Male.
         self.gender = gender
-        # The demonstration scenario.
+        # The demonstration scenario. Valid values:
         # 
-        # Valid values:
-        # 
-        # - **story**
-        # 
-        # - **interaction**
-        # 
-        # - **navigation**
+        # - **story**: Story.
+        # - **interaction**: Interaction.
+        # - **navigation**: Navigation.
         self.scenario = scenario
         # The voice description.
         self.voice_desc = voice_desc

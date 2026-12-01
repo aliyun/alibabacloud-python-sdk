@@ -28,75 +28,58 @@ class QueryIProductionJobResponseBody(DaraModel):
         template_id: str = None,
         user_data: str = None,
     ):
-        # The time when the job was created, in UTC.
+        # The creation time in GMT.
         self.create_time = create_time
-        # The time when the job was completed, in UTC.
+        # The completion time in GMT.
         self.finish_time = finish_time
-        # The name of the algorithm to use. Valid values:
+        # The name of the algorithm feature to use. Valid values:
         # 
-        # - **Cover**: smart cover
-        # 
-        # - **VideoClip**: video summary
-        # 
-        # - **VideoDelogo**: video logo removal
-        # 
-        # - **VideoDetext**: video text removal
-        # 
-        # - **CaptionExtraction**: caption extraction
-        # 
-        # - **VideoGreenScreenMatting**: green screen matting
-        # 
-        # - **FaceBeauty**: video beautification
-        # 
-        # - **VideoH2V**: horizontal-to-vertical video conversion
-        # 
-        # - **MusicSegmentDetect**: chorus detection
-        # 
-        # - **AudioBeatDetection**: beat detection
-        # 
-        # - **AudioQualityAssessment**: audio quality assessment
-        # 
-        # - **SpeechDenoise**: speech denoising
-        # 
-        # - **AudioMixing**: audio mixing
-        # 
-        # - **MusicDemix**: music source separation
+        # - **Cover**: Intelligent cover
+        # - **VideoClip**: Video synopsis
+        # - **VideoDelogo**: Video icon removal
+        # - **VideoDetext**: Video subtitle removal
+        # - **CaptionExtraction**: Subtitle fetch
+        # - **VideoGreenScreenMatting**: Image matting
+        # - **FaceBeauty**: Video face beautification
+        # - **VideoH2V**: Video landscape-to-portrait conversion
+        # - **MusicSegmentDetect**: Chorus detection
+        # - **AudioBeatDetection**: Beat detection
+        # - **AudioQualityAssessment**: Audio quality assessment
+        # - **SpeechDenoise**: Speech noise reduction
+        # - **AudioMixing**: Audio mixing
+        # - **MusicDemix**: Vocal and accompaniment separation
         self.function_name = function_name
         # The input media.
         self.input = input
         # The job ID.
         self.job_id = job_id
-        # A JSON object that contains the parameters for the algorithm job. The specific parameters vary depending on the selected algorithm.
+        # The algorithm job parameters. This is a JSON object. The parameters vary based on the algorithm.
         self.job_params = job_params
         # The job name.
         self.name = name
         # The output media.
         self.output = output
-        # An array of output file paths.
+        # The output file array.
         self.output_files = output_files
-        # The output media asset IDs.
+        # The list of media asset IDs output by the job.
         self.output_media_ids = output_media_ids
-        # An array of output file URLs.
+        # The output file URL array.
         self.output_urls = output_urls
         # The request ID.
         self.request_id = request_id
-        # The algorithm output, returned as a JSON string. The structure of the output varies based on the `FunctionName`. For more information, see the additional notes below.
+        # The result information output by the algorithm. The output varies based on FunctionName and is in JSON format. For more information, see the following sections.
         self.result = result
-        # The job configuration.
+        # The job configuration information.
         self.schedule_config = schedule_config
         # The job status. Valid values:
-        # 
-        # - Queuing: The job is awaiting processing.
-        # 
-        # - Analyzing: The job is being processed.
-        # 
-        # - Fail: The job failed to complete.
-        # 
-        # - Success: The job completed successfully.
+        # - Queuing: The job is queued.
+        # - Analysing: The job is being analyzed.
+        # - Fail: The job failed.
+        # - Success: The job succeeded.
         self.status = status
         # The template ID.
         self.template_id = template_id
-        # The user data. The system returns this value unchanged.
+        # The user-defined data. This data is returned as-is when the result is retrieved.
         self.user_data = user_data
 
     def validate(self):
@@ -231,11 +214,11 @@ class QueryIProductionJobResponseBodyScheduleConfig(DaraModel):
     ):
         # The pipeline ID.
         self.pipeline_id = pipeline_id
-        # The job\\"s priority within the pipeline.
+        # The priority of the job in its corresponding pipeline.
         # 
-        # - A larger value indicates a higher priority. The highest priority is 10.
+        # - Highest priority: 10.
         # 
-        # - Default: **6**.
+        # - Default value: **6**.
         self.priority = priority
 
     def validate(self):
@@ -272,24 +255,20 @@ class QueryIProductionJobResponseBodyOutput(DaraModel):
         output_url: str = None,
         type: str = None,
     ):
-        # The service that the media asset belongs to.
+        # The business to which the media asset belongs.
         self.biz = biz
-        # The destination for the output. If the output `Type` is `OSS`, this parameter returns an OSS file URL. If the output `Type` is `Media`, it returns the specified or a newly generated media asset ID.
+        # The output media. If Type is set to OSS, the OSS URL is returned. If Type is set to Media, the specified media asset ID or a newly generated media asset ID is returned.
         # 
-        # Valid OSS URL formats:
-        # 
-        # 1. oss\\://bucket/object
-        # 
-        # 2. http(s)://bucket.oss-[RegionId].aliyuncs.com/object
-        #    In these formats, `bucket` is the name of the OSS bucket in the same region as the current project, and `object` is the file path.
+        # The OSS URL must be in one of the following formats:
+        # - oss://bucket/object
+        # - http(s)://bucket.oss-[RegionId].aliyuncs.com/object
+        # where bucket is the name of the OSS bucket that resides in the same region as the current project, and object is the file path.
         self.media = media
-        # The OSS URL of the output file. This value is returned only when `Type` is `Media`.
+        # The OSS URL of the specified output file when Type is set to Media.
         self.output_url = output_url
         # The media type. Valid values:
-        # 
-        # - OSS: An OSS file URL.
-        # 
-        # - Media: A media asset ID.
+        # - OSS: OSS path.
+        # - Media: media asset ID.
         self.type = type
 
     def validate(self):
@@ -336,19 +315,15 @@ class QueryIProductionJobResponseBodyInput(DaraModel):
         media: str = None,
         type: str = None,
     ):
-        # The source file for the job. Set this to an OSS file URL if `Type` is `OSS`, or a media asset ID if `Type` is `Media`.
-        # Valid OSS URL formats:
-        # 
-        # 1. oss\\://bucket/object
-        # 
-        # 2. http(s)://bucket.oss-[RegionId].aliyuncs.com/object
-        #    In these formats, `bucket` is the name of the OSS bucket in the same region as the current project, and `object` is the file path.
+        # The input media. If Type is set to OSS, enter the OSS URL. If Type is set to Media, enter the media asset ID.
+        # The OSS URL must be in one of the following formats:
+        # - oss://bucket/object
+        # - http(s)://bucket.oss-[RegionId].aliyuncs.com/object
+        # where bucket is the name of the OSS bucket that resides in the same region as the current project, and object is the file path.
         self.media = media
         # The input type. Valid values:
-        # 
-        # 1. OSS: An OSS file URL.
-        # 
-        # 2. Media: A media asset ID.
+        # - OSS: OSS file URL.
+        # - Media: media asset ID.
         self.type = type
 
     def validate(self):

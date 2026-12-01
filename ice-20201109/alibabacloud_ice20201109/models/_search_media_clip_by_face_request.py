@@ -14,19 +14,19 @@ class SearchMediaClipByFaceRequest(DaraModel):
         page_size: int = None,
         search_lib_name: str = None,
     ):
-        # The ID of the entity.
+        # The entity ID.
         self.entity_id = entity_id
-        # The value of this parameter is the same as that of the FaceSearchToken parameter in the SearchMediaByFace request. This specifies to return media asset clips that meet the same query conditions.
+        # The value must be the same as the FaceSearchToken value in the [coarse search operation](https://help.aliyun.com/document_detail/612893.html). This parameter is used to determine whether the paginated results are returned under the same search conditions.
         # 
         # This parameter is required.
         self.face_search_token = face_search_token
-        # The ID of the media asset.
+        # The media asset ID.
         # 
         # This parameter is required.
         self.media_id = media_id
-        # The page number. Default value: 1.
+        # The current page number. Default value: 1.
         self.page_no = page_no
-        # The number of entries per page. Default value: 10. Maximum value: 50.
+        # The number of entries to return on each page. Default value: 10. Maximum value: 50.
         self.page_size = page_size
         # The name of the search library.
         self.search_lib_name = search_lib_name

@@ -17,67 +17,53 @@ class SearchEditingProjectRequest(DaraModel):
         status: str = None,
         template_type: str = None,
     ):
-        # The source of the project.
+        # The creation source. Valid values:
         # 
-        # -OpenAPI
+        # - OpenAPI: OpenAPI.
         # 
-        # -AliyunConsole
+        # - AliyunConsole: Alibaba Cloud console.
         # 
-        # -WebSDK
-        # 
-        # Valid values:
-        # 
-        # - AliyunConsole: The project is created in the Alibaba Cloud console.
-        # 
-        # - WebSDK: The project is created by using the SDK for Web.
-        # 
-        # - OpenAPI: The project is created by calling API operations.
+        # - WebSDK: WebSDK.
         self.create_source = create_source
-        # The end of the time range to query. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        # The end time of the creation time. The time is in the yyyy-MM-ddTHH:mm:ssZ format (UTC).
         self.end_time = end_time
         # The page number. Default value: 1.
         self.page_no = page_no
-        # The number of entries per page. Default value: 10. Valid values: 1 to 100.
+        # The number of entries per page. Default value: 10. Maximum value: 100.
         self.page_size = page_size
-        # The type of the editing project. Default value: EditingProject. Valid values:
+        # The type of the editing project. Default value: EditingProject.
         # 
-        # - EditingProject: a regular editing project.
+        # Valid values:
         # 
-        # - LiveEditingProject: a live stream editing project.
+        # - EditingProject: Standard editing project. This is the default value.
+        # 
+        # - LiveEditingProject: Live editing project.
         self.project_type = project_type
-        # The sorting rule of results. Valid values:
+        # The sorting method for the results. Valid values:
         # 
-        # \\- CreationTime:Desc (default): The results are sorted in reverse chronological order based on the creation time.
+        # - CreationTime:Desc: Sort by creation time in descending order. This is the default value.
         # 
-        # \\- CreationTime:Asc: The results are sorted in chronological order based on the creation time.
+        # - CreationTime:Asc: Sort by creation time in ascending order.
         self.sort_by = sort_by
-        # The beginning of the time range to query. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        # The start time of the creation time. The time is in the yyyy-MM-ddTHH:mm:ssZ format (UTC).
         self.start_time = start_time
-        # The status of the online editing project. Separate multiple values with commas (,). By default, all online editing projects are queried.
+        # The status of the cloud editing project. Separate multiple values with commas (,). By default, all cloud editing projects are retrieved.
         # 
         # Valid values:
         # 
-        # -Draft
+        # - Draft: draft.
         # 
-        # -Producing
+        # - Producing: producing.
         # 
-        # -Produced
+        # - Produced: produced.
         # 
-        # -ProduceFailed
+        # - ProduceFailed: production failed.
         self.status = status
-        # The template type. Valid values:
+        # The templatetype. Valid values:
         # 
-        # -Timeline
-        # 
-        # -VETemplate
-        # 
-        # Valid values:
-        # 
-        # - Timeline: regular template.
+        # - Timeline: timeline.
         # 
         # - VETemplate: advanced template.
-        # 
-        # - None: No template is used.
         self.template_type = template_type
 
     def validate(self):

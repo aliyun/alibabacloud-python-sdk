@@ -11,9 +11,9 @@ class UpdateProgramResponseBody(DaraModel):
         program: main_models.ChannelAssemblyProgram = None,
         request_id: str = None,
     ):
-        # The information about the program.
+        # The program information.
         self.program = program
-        # **Request ID**
+        # **The request ID.**
         self.request_id = request_id
 
     def validate(self):

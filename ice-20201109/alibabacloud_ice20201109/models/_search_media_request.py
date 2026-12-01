@@ -16,27 +16,24 @@ class SearchMediaRequest(DaraModel):
         search_lib_name: str = None,
         sort_by: str = None,
     ):
-        # The custom filter, specified as a JSON string. Supports the integer field intField1 and the string fields strField1 and strField2. Use only one match type per field. Conditions on different fields are combined with a logical AND.
-        # 
-        # - Exact match: `{"intField1":12,"strField1":"abc"}`
-        # 
-        # - Multi-value match: `{"intField1":[12,13],"strField1":["abc","cd"]}`
-        # 
-        # - Range match: `{"intField1":{"gte":12,"lte":13}}`
+        # The custom filters. The value is a JSON string. Supported fields include the integer field intField1 and the string fields strField1 and strField2. You can select at most one match type for the same field. Filters for different fields use the logical AND operator.
+        # - Exact match, such as {"intField1":12,"strField1":"abc"}
+        # - Multi-value match, such as {"intField1":[12,13],"strField1":["abc","cd"]}
+        # - Range match, such as {"intField1":{"gte":12,"lte":13}}
         self.custom_filters = custom_filters
         # The entity ID.
         self.entity_id = entity_id
-        # The filter condition for the search. <props="china">For syntax rules, see the [Media Search Protocol](https://help.aliyun.com/document_detail/2584256.html).
+        # The filter conditions. <props="china">For syntax rules, see [Media asset search protocol](https://help.aliyun.com/document_detail/2584256.html).
         self.match = match
-        # The page number to return. The default value is 1.
+        # The page number. Default value: 1.
         self.page_no = page_no
-        # The number of results per page. The default value is 10, and the maximum value is 50.
+        # The number of entries to return on each page. Default value: 10. Maximum value: 50.
         self.page_size = page_size
-        # The scroll token for deep pagination. It is a 32-character string. This parameter is not required for the first search request. If a search is successful, the response includes a `ScrollToken` to mark the current position. Use this token in subsequent requests to retrieve the next page of results. This parameter is required to iterate through all matching results. For optimal performance, use this parameter when the `PageNo` value exceeds 200. You can scroll only forward, up to a maximum of 1,000 media assets.
+        # The pagination token, which is a 32-character string. You do not need to specify this parameter when you initiate a search request for the first time. If the search request returns data, the server returns this parameter value to record the position of the current search data. Record the returned parameter value and specify this parameter in the next search based on the following requirements or suggestions: This parameter is required when you need to traverse all data that matches the search conditions. When the value of the PageNo parameter exceeds 200, specify this parameter to optimize search performance. You can only page backward, and the maximum pagination distance is 1,000 media assets.
         self.scroll_token = scroll_token
-        # The name of the search library.
+        # The search library.
         self.search_lib_name = search_lib_name
-        # The sort field and sort order. Separate multiple sort criteria with a comma (,).
+        # The sort fields and sort order. Separate multiple values with commas (,).
         self.sort_by = sort_by
 
     def validate(self):

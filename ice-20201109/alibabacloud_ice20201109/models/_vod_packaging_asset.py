@@ -14,10 +14,15 @@ class VodPackagingAsset(DaraModel):
         group_name: str = None,
         input: main_models.VodPackagingAssetInput = None,
     ):
+        # The asset name. It must be unique per user, up to 128 characters in length, and match the format [A-Za-z0-9_-]+.
         self.asset_name = asset_name
+        # The content ID in the DRM system. The format is [A-Za-z0-9_-]+, and the maximum length is 256 characters.
         self.content_id = content_id
+        # The creation time. The format is 2024-11-21T06:45:32Z, which indicates 2024-11-21 14:45:32 in UTC+8.
         self.create_time = create_time
+        # The name of the packaging group.
         self.group_name = group_name
+        # The input configuration of the asset.
         self.input = input
 
     def validate(self):
@@ -72,7 +77,9 @@ class VodPackagingAssetInput(DaraModel):
         media: str = None,
         type: str = None,
     ):
+        # The input media asset. Currently, only OSS paths are supported, such as OSS://test-bucket/video/202208/test.m3u8. Only inputs with the .m3u8 extension are supported.
         self.media = media
+        # The input type. Currently, only OSS is supported.
         self.type = type
 
     def validate(self):

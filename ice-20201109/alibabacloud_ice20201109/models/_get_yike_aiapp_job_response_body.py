@@ -21,13 +21,13 @@ class GetYikeAIAppJobResponseBody(DaraModel):
         result: main_models.GetYikeAIAppJobResponseBodyResult = None,
         status: str = None,
     ):
-        # The Yike AI App ID.
+        # The AI application ID.
         self.app_id = app_id
-        # The input parameters for the Yike AI App, provided as a JSON string.
+        # The input parameters for running the AI application, serialized as a JSON string.
         self.app_params = app_params
-        # The UTC time when the job finished, in `yyyy-MM-ddTHH:mm:ssZ` format.
+        # The end time of the task, in the yyyy-MM-ddTHH:mm:ssZ format (UTC).
         self.execution_finish_time = execution_finish_time
-        # The UTC time when the job started, in `yyyy-MM-ddTHH:mm:ssZ` format.
+        # The start time of the task, in the yyyy-MM-ddTHH:mm:ssZ format (UTC).
         self.execution_start_time = execution_start_time
         # The folder ID.
         self.folder_id = folder_id
@@ -37,19 +37,14 @@ class GetYikeAIAppJobResponseBody(DaraModel):
         self.production_id = production_id
         # The request ID.
         self.request_id = request_id
-        # The job results.
+        # The task execution result.
         self.result = result
-        # The status of the job. Valid values:
-        # 
-        # - `Created`: The job is created.
-        # 
-        # - `Queuing`: The job is queued for processing.
-        # 
-        # - `Executing`: The job is running.
-        # 
-        # - `Finished`: The job completed successfully.
-        # 
-        # - `Failed`: The job failed.
+        # The task status. Valid values:
+        # - Created: The task is newly created.
+        # - Queuing: The task is in the queue.
+        # - Executing: The task is being executed.
+        # - Finished: The task execution is complete.
+        # - Failed: The task execution failed.
         self.status = status
 
     def validate(self):
@@ -135,11 +130,11 @@ class GetYikeAIAppJobResponseBodyResult(DaraModel):
         image_result: List[main_models.GetYikeAIAppJobResponseBodyResultImageResult] = None,
         video_result: List[main_models.GetYikeAIAppJobResponseBodyResultVideoResult] = None,
     ):
-        # The audio results.
+        # The audio task result.
         self.audio_result = audio_result
-        # The image results.
+        # The image task result.
         self.image_result = image_result
-        # The video results.
+        # The video task result.
         self.video_result = video_result
 
     def validate(self):
@@ -208,7 +203,7 @@ class GetYikeAIAppJobResponseBodyResultVideoResult(DaraModel):
     ):
         # The media asset ID.
         self.media_id = media_id
-        # The OSS URL of the output file.
+        # The downloadable OSS URL.
         self.output_url = output_url
 
     def validate(self):
@@ -245,7 +240,7 @@ class GetYikeAIAppJobResponseBodyResultImageResult(DaraModel):
     ):
         # The media asset ID.
         self.media_id = media_id
-        # The OSS URL of the output file.
+        # The downloadable OSS URL.
         self.output_url = output_url
 
     def validate(self):
@@ -282,7 +277,7 @@ class GetYikeAIAppJobResponseBodyResultAudioResult(DaraModel):
     ):
         # The media asset ID.
         self.media_id = media_id
-        # The OSS URL of the output file.
+        # The downloadable OSS URL.
         self.output_url = output_url
 
     def validate(self):

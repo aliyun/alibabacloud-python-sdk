@@ -12,11 +12,9 @@ class SetYikeUserRoleResponseBody(DaraModel):
     ):
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the operation succeeded.
-        # 
-        # - true: Success
-        # 
-        # - false: Failure
+        # Indicates whether the user role is set successfully. Valid values:
+        # - true: Success.
+        # - false: Failure.
         self.result = result
 
     def validate(self):

@@ -14,17 +14,17 @@ class ListAdInsertionsRequest(DaraModel):
         page_size: int = None,
         sort_by: str = None,
     ):
-        # The configuration name. Fuzzy match is supported.
+        # The keyword used to query ad insertion configurations by name. Fuzzy match is supported.
         self.keyword = keyword
-        # The maximum number of entries to retrieve in a subsequent request. If this parameter is used, the pagination parameters become invalid. Default value: 10.
+        # The maximum number of entries to return for the next page of results. When this parameter is specified, pagination parameters are ignored. Default value: 10.
         self.max_results = max_results
-        # The token that is used in the next request to retrieve a new page of results. If this parameter is used, the pagination parameters become invalid.
+        # The token used to retrieve the next page of results. When this parameter is specified, pagination parameters are ignored.
         self.next_token = next_token
         # The page number. Default value: 1.
         self.page_no = page_no
         # The number of entries per page. Default value: 10.
         self.page_size = page_size
-        # The sorting order of the configurations by creation time. asc: ascending. desc: descending.
+        # The sort order. Valid values: asc (ascending order by creation time) and desc (descending order by creation time).
         self.sort_by = sort_by
 
     def validate(self):

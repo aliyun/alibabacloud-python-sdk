@@ -19,19 +19,17 @@ class GetStreamTagListResponseBody(DaraModel):
     ):
         # The return code.
         self.code = code
-        # The pagination token that is used in the next request to retrieve a new page of results.
+        # The pagination token.
         self.next_token = next_token
-        # The ID of the request.
+        # Id of the request
         self.request_id = request_id
-        # The tag information.
+        # The list of tagging records.
         self.stream_tag_list = stream_tag_list
-        # Indicates whether the request is successful. Valid values:
-        # 
-        # - true
-        # 
-        # - false
+        # Indicates whether the call is successful. Valid values:
+        # - true: The call is successful.
+        # - false: The call failed.
         self.success = success
-        # The total number of entries that are returned.
+        # The total number of records.
         self.total = total
 
     def validate(self):
@@ -99,9 +97,9 @@ class GetStreamTagListResponseBodyStreamTagList(DaraModel):
         start_time: str = None,
         user_data: str = None,
     ):
-        # The end time. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        # The end time. Format: yyyy-MM-ddTHH:mm:ssZ (UTC).
         self.end_time = end_time
-        # The start time. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        # The start time. Format: yyyy-MM-ddTHH:mm:ssZ (UTC).
         self.start_time = start_time
         # The user-defined data.
         self.user_data = user_data

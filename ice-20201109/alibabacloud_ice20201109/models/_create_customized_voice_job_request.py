@@ -14,40 +14,31 @@ class CreateCustomizedVoiceJobRequest(DaraModel):
         voice_name: str = None,
     ):
         # The gender. Valid values:
-        # 
-        # - female
-        # 
-        # - male
+        # - female: Female.
+        # - male: Male.
         # 
         # This parameter is required.
         self.gender = gender
         # The scenario. Valid values:
-        # 
-        # - story
-        # 
-        # - interaction
-        # 
-        # - navigation
+        # - story: Story.
+        # - interaction: Interaction.
+        # - navigation: Navigation.
         # 
         # This parameter is required.
         self.scenario = scenario
-        # The voice description.
-        # 
-        # - Must be 256 characters or fewer.
+        # The description of the voice.
+        # - The description cannot exceed 256 characters in length.
         self.voice_desc = voice_desc
-        # The custom voice ID. This is typically an English name or Pinyin.
+        # The custom voice ID, which can be the English name or Pinyin of the voice.
         # 
-        # - Must be unique among your other custom voices.
-        # 
-        # - Must be 32 characters or fewer.
-        # 
-        # - Can contain only letters and numbers.
+        # - The ID cannot be the same as the ID of any other custom voice.
+        # - The ID cannot exceed 32 characters in length.
+        # - Only letters and digits are supported.
         # 
         # This parameter is required.
         self.voice_id = voice_id
-        # The voice name, typically in Chinese.
-        # 
-        # - Must be 32 characters or fewer.
+        # The name of the voice, which is typically a Chinese name.
+        # - The name cannot exceed 32 characters in length.
         self.voice_name = voice_name
 
     def validate(self):

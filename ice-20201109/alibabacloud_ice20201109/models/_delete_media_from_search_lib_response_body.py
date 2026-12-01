@@ -12,17 +12,15 @@ class DeleteMediaFromSearchLibResponseBody(DaraModel):
         request_id: str = None,
         success: str = None,
     ):
-        # The status code returned.
+        # The return code.
         self.code = code
-        # The ID of the media asset.
+        # The media asset ID.
         self.media_id = media_id
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
-        # 
-        # - true
-        # 
-        # - false
+        # Indicates whether the call was successful. Valid values:
+        # - true: Successful.
+        # - false: Failed.
         self.success = success
 
     def validate(self):

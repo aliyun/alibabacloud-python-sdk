@@ -14,11 +14,11 @@ class AIAgentTemplateConfig(DaraModel):
         vision_chat: main_models.AIAgentTemplateConfigVisionChat = None,
         voice_chat: main_models.AIAgentTemplateConfigVoiceChat = None,
     ):
-        # 3D avatar parameters.
+        # The 3D digital human parameters.
         self.avatar_chat_3d = avatar_chat_3d
-        # Vision agent parameters.
+        # The visual agent parameters.
         self.vision_chat = vision_chat
-        # Voice chat parameters.
+        # The voice call parameters.
         self.voice_chat = voice_chat
 
     def validate(self):
@@ -92,87 +92,81 @@ class AIAgentTemplateConfigVoiceChat(DaraModel):
         wake_up_query: str = None,
         workflow_override_params: str = None,
     ):
-        # A list of hot words to improve ASR accuracy. A maximum of 128 words is supported.
+        # The ASR hot word list. The hot word list supports a maximum of 128 words.
         self.asr_hot_words = asr_hot_words
-        # The language ID for Automatic Speech Recognition (ASR).
-        # Possible values:
-        # 
-        # - `zh_mandarin`: Chinese
-        # 
-        # - `en`: English
-        # 
-        # - `zh_en`: Chinese-English
-        # 
-        # - `es`: Spanish
-        # 
-        # - `jp`: Japanese
+        # The ASR language ID.
+        # Valid values:
+        # - zh_mandarin: Chinese.
+        # - en: English.
+        # - zh_en: Mixed Chinese and English.
+        # - es: Spanish.
+        # - jp: Japanese.
         self.asr_language_id = asr_language_id
-        # The maximum duration of silence in milliseconds before a sentence break is detected. Range: 200 to 1,200. Default: 400.
+        # The speech segmentation detection threshold. Silence that exceeds this threshold is treated as a sentence break. Valid values: 200 to 1200. Unit: milliseconds. Default value: 400.
         self.asr_max_silence = asr_max_silence
-        # The URL of the agent\\"s avatar for voice chat. Default: none.
+        # The avatar URL of the agent for voice calls. Default value: none.
         self.avatar_url = avatar_url
-        # The type of the agent\\"s avatar URL. Default: none.
+        # The type of the avatar URL for the agent. Default value: none.
         self.avatar_url_type = avatar_url_type
-        # Parameters for Alibaba Cloud Bailian. For details, see [Bailian App Params](https://help.aliyun.com/document_detail/2858132.html).
+        # The parameters for Alibaba Cloud Model Studio Application Center. For the parameter format, refer to [Alibaba Cloud Model Studio Application Center parameters](https://help.aliyun.com/document_detail/2858132.html).
         self.bailian_app_params = bailian_app_params
+        # Specifies whether to enable the single-character interruption filtering policy. Default value: `true`.
         self.char_break = char_break
-        # Specifies whether to enable intelligent segmentation. If enabled, this feature intelligently merges pauses in a user\\"s speech into a single, complete sentence. Default: `true`.
+        # Specifies whether to enable intelligent segmentation. After this feature is enabled, sentence breaks in user speech are intelligently merged into a single sentence. Default value: true.
         self.enable_intelligent_segment = enable_intelligent_segment
-        # Specifies whether to enable Push-to-Talk mode. Default: `false`.
+        # Specifies whether to enable the push-to-talk mode. Default value: false.
         self.enable_push_to_talk = enable_push_to_talk
-        # Specifies whether to enable voice interruption. Default: `true`.
+        # Specifies whether to support voice interruption. Default value: true.
         self.enable_voice_interrupt = enable_voice_interrupt
-        # Specifies whether to enable graceful shutdown. Default: `false`.
+        # Specifies whether to enable graceful shutdown. Default value: false.
         # 
-        # - If enabled, the agent finishes its current speech (up to 10 seconds) before stopping.
+        # - Graceful shutdown: When the agent is stopped, it finishes broadcasting the current speech before stopping, with a maximum broadcast time of 10 seconds.
         self.graceful_shutdown = graceful_shutdown
-        # The greeting message delivered when a user joins the session. If this parameter is omitted, the greeting configured in the agent template is used. Maximum length: 128 characters.
+        # The greeting message, which takes effect when joining the session. If left empty, the greeting configured in the agent template is used. Maximum length: 128 characters.
         self.greeting = greeting
-        # A list of specific words or phrases that trigger a conversation interruption.
+        # The list of specific words or phrases that trigger conversation interruption.
         self.interrupt_words = interrupt_words
-        # The LLM/MLLM conversation history.
+        # The historical conversation context of the LLM or MLLM.
         self.llm_history = llm_history
-        # The maximum number of conversation turns to retain in the LLM/MLLM history. Default: 10.
+        # The maximum number of retained rounds for the LLM or MLLM historical conversation context. Default value: 10.
         self.llm_history_limit = llm_history_limit
-        # The system prompt for the LLM, applied when the call starts.
+        # The system prompt for the LLM after the call starts.
         self.llm_system_prompt = llm_system_prompt
-        # The maximum idle time in seconds with no interaction before the agent goes offline. Default: 600.
+        # The maximum waiting time without interaction with the agent. If this timeout is reached, the agent goes offline. Unit: seconds. Default value: 600.
         self.max_idle_time = max_idle_time
-        # Specifies whether to use voiceprint recognition. Default: `false`.
+        # Specifies whether to enable voiceprint recognition. Default value: false.
         self.use_voiceprint = use_voiceprint
-        # The time in seconds that the agent waits after a user leaves before closing the task. Default: 5.
+        # The timeout period for the agent to close the task after the user leaves the session. Unit: seconds. Default value: 5.
         self.user_offline_timeout = user_offline_timeout
-        # The time in seconds that the agent waits for a user to join before closing the task. Default: 60.
+        # The timeout period for the agent to close the task if the user does not join the session. Unit: seconds. Default value: 60.
         self.user_online_timeout = user_online_timeout
-        # The interruption sensitivity threshold. A higher value makes it more difficult to interrupt the agent. Range: 0 to 11. Default: 11.
+        # The interruption threshold parameter. Valid values: 0 to 11. Default value: 11.
         # 
-        # - `0`: Disables Voice Activity Detection (VAD).
-        # 
-        # - `1` to `10`: A higher value makes it more difficult to interrupt the agent.
-        # 
-        # - `11`: Offers lower audio distortion and stronger resistance to interference.
+        # - 0: Disables the VAD feature.
+        # - 1 to 10: A higher value indicates that it is more difficult to interrupt.
+        # - 11: Significantly different from previous values, featuring lower speech damage in pre-processing and stronger anti-interference capabilities.
         self.vad_level = vad_level
-        # The ID of the Text-to-Speech (TTS) voice. Changes take effect on the next utterance. If omitted, the default voice from the agent template is used. This parameter applies only to preset TTS voices. Maximum length: 64 characters. For available values, see [Intelligent voice effect samples](https://help.aliyun.com/document_detail/449563.html).
+        # The voice ID, which takes effect on the next sentence after modification. If left empty, the voice ID configured in the agent template is used. This parameter applies only to preset TTS. Maximum length: 64 characters. For valid values, refer to [Intelligent speech effect examples](https://help.aliyun.com/document_detail/449563.html).
         self.voice_id = voice_id
-        # A list of available voices.
+        # The list of available voices.
         self.voice_id_list = voice_id_list
-        # The unique ID for voiceprint recognition. Default: not specified.
+        # The unique identity ID for voiceprint recognition. Default value: none.
         self.voiceprint_id = voiceprint_id
-        # The speaking volume of the agent.
+        # The volume of the agent\"s speech.
         # 
-        # - If omitted, the system uses adaptive volume mode.
+        # - If left empty: The adaptive volume mode recommended by Alibaba Cloud is used by default.
         # 
-        # - If specified, the valid range is 0 to 400. The output volume is calculated as: `Output Volume in Workflow` \\* (`volume`/100). For example:
+        # - If specified: Valid values are 0 to 400. Output volume = Speech output volume in the workflow × volume / 100. Examples:
         # 
-        # 1. If `volume` is `0`, the output is silent.
+        # 1. If volume is set to 0, the output volume is 0.
+        #  
+        # 2. If volume is set to 100, the output volume is the original volume.
         # 
-        # 2. If `volume` is `100`, the output volume is the original volume.
-        # 
-        # 3. If `volume` is `200`, the output volume is twice the original volume.
+        # 3. If volume is set to 200, the output volume is twice the original volume.
         self.volume = volume
-        # An initial user query that the agent addresses immediately when the call starts.
+        # The user instruction before the call starts, which is used for the agent to respond immediately after the call starts.
         self.wake_up_query = wake_up_query
-        # Workflow override parameters. Default: empty.
+        # The workflow override parameters. Default value: none.
         self.workflow_override_params = workflow_override_params
 
     def validate(self):
@@ -365,21 +359,21 @@ class AIAgentTemplateConfigVoiceChatLlmHistory(DaraModel):
         content: str = None,
         role: str = None,
     ):
-        # The text content of the message.
+        # The actual text of the conversation content, which records the specific expression or response of the role in the conversation.
         self.content = content
         # The role of the conversation participant. Valid values:
         # 
-        # - `user`: The user.
+        # - user: The user.
         # 
-        # - `assistant`: The AI assistant.
+        # - assistant: The assistant.
         # 
-        # - `system`: The system.
+        # - system: The system.
         # 
-        # - `function`: A function call.
+        # - function: The function.
         # 
-        # - `plugin`: A plugin.
+        # - plugin: The plug-in.
         # 
-        # - `tool`: A tool.
+        # - tool: The tool.
         self.role = role
 
     def validate(self):
@@ -437,82 +431,77 @@ class AIAgentTemplateConfigVisionChat(DaraModel):
         wake_up_query: str = None,
         workflow_override_params: str = None,
     ):
-        # A list of hot words to improve ASR accuracy. A maximum of 128 words is supported.
+        # The ASR hot word list. The hot word list supports a maximum of 128 words.
         self.asr_hot_words = asr_hot_words
-        # The language ID for Automatic Speech Recognition (ASR). Possible values:
-        # 
-        # - `zh_mandarin`: Chinese
-        # 
-        # - `en`: English
-        # 
-        # - `zh_en`: Chinese-English
-        # 
-        # - `es`: Spanish
-        # 
-        # - `jp`: Japanese
+        # The ASR language ID.
+        # Valid values:
+        # - zh_mandarin: Chinese.
+        # - en: English.
+        # - zh_en: Mixed Chinese and English.
+        # - es: Spanish.
+        # - jp: Japanese.
         self.asr_language_id = asr_language_id
-        # The maximum duration of silence in milliseconds before a sentence break is detected. Range: 200 to 1,200. Default: 400.
+        # The speech segmentation detection threshold. Silence that exceeds this threshold is treated as a sentence break. Valid values: 200 to 1200. Unit: milliseconds. Default value: 400.
         self.asr_max_silence = asr_max_silence
-        # Parameters for Alibaba Cloud Bailian. For details, see [Bailian App Params](https://help.aliyun.com/document_detail/2858132.html).
+        # The parameters for Alibaba Cloud Model Studio Application Center. For the parameter format, refer to [Alibaba Cloud Model Studio Application Center parameters](https://help.aliyun.com/document_detail/2858132.html).
         self.bailian_app_params = bailian_app_params
+        # Specifies whether to enable the single-character interruption filtering policy. Default value: `true`.
         self.char_break = char_break
-        # Specifies whether to enable intelligent segmentation. If enabled, this feature intelligently merges pauses in a user\\"s speech into a single, complete sentence. Default: `true`.
+        # Specifies whether to enable intelligent segmentation. After this feature is enabled, sentence breaks in user speech are intelligently merged into a single sentence. Default value: true.
         self.enable_intelligent_segment = enable_intelligent_segment
-        # Specifies whether to enable Push-to-Talk mode. Default: `false`.
+        # Specifies whether to enable the push-to-talk mode. Default value: false.
         self.enable_push_to_talk = enable_push_to_talk
-        # Specifies whether to enable voice interruption. Default: `true`.
+        # Specifies whether to support voice interruption. Default value: true.
         self.enable_voice_interrupt = enable_voice_interrupt
-        # Specifies whether to enable graceful shutdown. Default: `false`.
+        # Specifies whether to enable graceful shutdown. Default value: false.
         # 
-        # - If enabled, the agent finishes its current speech (up to 10 seconds) before stopping.
+        # Graceful shutdown: When the agent is stopped, it finishes broadcasting the current speech before stopping, with a maximum broadcast time of 10 seconds.
         self.graceful_shutdown = graceful_shutdown
-        # The greeting message delivered when a user joins the session. If this parameter is omitted, the greeting configured in the agent template is used. Maximum length: 128 characters.
+        # The greeting message, which takes effect when joining the session. If left empty, the greeting configured in the agent template is used. Maximum length: 128 characters.
         self.greeting = greeting
-        # A list of specific words or phrases that trigger a conversation interruption.
+        # The list of specific words or phrases that trigger conversation interruption.
         self.interrupt_words = interrupt_words
-        # The LLM/MLLM conversation history.
+        # The maximum number of retained rounds for the LLM or MLLM historical conversation context. Default value: 10.
         self.llm_history = llm_history
-        # The maximum number of conversation turns to retain in the LLM/MLLM history. Default: 10.
+        # The maximum number of retained rounds for the LLM or MLLM historical conversation context. Default value: 10.
         self.llm_history_limit = llm_history_limit
-        # The system prompt for the LLM, applied when the call starts.
+        # The system prompt for the LLM after the call starts.
         self.llm_system_prompt = llm_system_prompt
-        # The maximum idle time in seconds with no interaction before the agent goes offline. Default: 600.
+        # The maximum waiting time without interaction with the agent. If this timeout is reached, the agent goes offline. Unit: seconds. Default value: 600.
         self.max_idle_time = max_idle_time
-        # Specifies whether to use voiceprint recognition. Default: `false`.
+        # Specifies whether to enable voiceprint recognition. Default value: false.
         self.use_voiceprint = use_voiceprint
-        # The time in seconds that the agent waits after a user leaves before closing the task. Default: 5.
+        # The timeout period for the agent to close the task after the user leaves the session. Unit: seconds. Default value: 5.
         self.user_offline_timeout = user_offline_timeout
-        # The time in seconds that the agent waits for a user to join before closing the task. Default: 60.
+        # The timeout period for the agent to close the task if the user does not join the session. Unit: seconds. Default value: 60.
         self.user_online_timeout = user_online_timeout
-        # The interruption sensitivity threshold. A higher value makes it more difficult to interrupt the agent. Range: 0 to 11. Default: 11.
+        # The interruption threshold parameter. Valid values: 0 to 11. Default value: 11.
         # 
-        # - `0`: Disables VAD.
-        # 
-        # - `1` to `10`: A higher value makes it more difficult to interrupt the agent.
-        # 
-        # - `11`: Offers lower audio distortion and stronger resistance to interference.
+        # - 0: Disables the VAD feature.
+        # - 1 to 10: A higher value indicates that it is more difficult to interrupt.
+        # - 11: Significantly different from previous values, featuring lower speech damage in pre-processing and stronger anti-interference capabilities.
         self.vad_level = vad_level
-        # The ID of the Text-to-Speech (TTS) voice. Changes take effect on the next utterance. If omitted, the default voice from the agent template is used. This parameter applies only to preset TTS voices. Maximum length: 64 characters. For available values, see [Intelligent voice effect samples](https://help.aliyun.com/document_detail/449563.html).
+        # The voice ID, which takes effect on the next sentence after modification. If left empty, the voice ID configured in the agent template is used. This parameter applies only to preset TTS. Maximum length: 64 characters. For valid values, refer to [Intelligent speech effect examples](https://help.aliyun.com/document_detail/449563.html).
         self.voice_id = voice_id
-        # A list of available voices.
+        # The list of available voices.
         self.voice_id_list = voice_id_list
-        # The unique ID for voiceprint recognition. Default: not specified.
+        # The unique identity ID for voiceprint recognition. Default value: none.
         self.voiceprint_id = voiceprint_id
-        # The speaking volume of the agent.
+        # The volume of the agent\"s speech.
         # 
-        # - If omitted, the system uses adaptive volume mode.
+        # If left empty: The adaptive volume mode recommended by Alibaba Cloud is used by default.
         # 
-        # - If specified, the valid range is 0 to 400. The output volume is calculated as: `Output Volume in Workflow` \\* (`volume`/100). For example:
+        # If specified: Valid values are 0 to 400. Output volume = Speech output volume in the workflow × volume / 100. Examples:
         # 
-        # 1. If `volume` is `0`, the output is silent.
+        # If volume is set to 0, the output volume is 0.
         # 
-        # 2. If `volume` is `100`, the output volume is the original volume.
+        # If volume is set to 100, the output volume is the original volume.
         # 
-        # 3. If `volume` is `200`, the output volume is twice the original volume.
+        # If volume is set to 200, the output volume is twice the original volume.
         self.volume = volume
-        # An initial user query that the agent addresses immediately when the call starts.
+        # The user instruction before the call starts, which is used for the agent to respond immediately after the call starts.
         self.wake_up_query = wake_up_query
-        # Workflow override parameters. Default: empty.
+        # The workflow override parameters. Default value: none.
         self.workflow_override_params = workflow_override_params
 
     def validate(self):
@@ -693,21 +682,21 @@ class AIAgentTemplateConfigVisionChatLlmHistory(DaraModel):
         content: str = None,
         role: str = None,
     ):
-        # The text content of the message.
+        # The actual text of the conversation content, which records the specific expression or response of the role in the conversation.
         self.content = content
         # The role of the conversation participant. Valid values:
         # 
-        # - `user`: The user.
+        # - user: User.
         # 
-        # - `assistant`: The AI assistant.
+        # - assistant: Assistant.
         # 
-        # - `system`: The system.
+        # - system: System.
         # 
-        # - `function`: A function call.
+        # - function: Function.
         # 
-        # - `plugin`: A plugin.
+        # - plugin: Plug-in.
         # 
-        # - `tool`: A tool.
+        # - tool: Tool.
         self.role = role
 
     def validate(self):
@@ -766,84 +755,79 @@ class AIAgentTemplateConfigAvatarChat3D(DaraModel):
         wake_up_query: str = None,
         workflow_override_params: str = None,
     ):
-        # A list of hot words to improve ASR accuracy. A maximum of 128 words is supported.
+        # The ASR hot word list. The hot word list supports a maximum of 128 words.
         self.asr_hot_words = asr_hot_words
-        # The language ID for Automatic Speech Recognition (ASR). Possible values:
-        # 
-        # - `zh_mandarin`: Chinese
-        # 
-        # - `en`: English
-        # 
-        # - `zh_en`: Chinese-English
-        # 
-        # - `es`: Spanish
-        # 
-        # - `jp`: Japanese
+        # The ASR language ID.
+        # Valid values:
+        # - zh_mandarin: Chinese.
+        # - en: English.
+        # - zh_en: Mixed Chinese and English.
+        # - es: Spanish.
+        # - jp: Japanese.
         self.asr_language_id = asr_language_id
-        # The maximum duration of silence in milliseconds before a sentence break is detected. Range: 200 to 1,200. Default: 400.
+        # The speech segmentation detection threshold. Silence that exceeds this threshold is treated as a sentence break. Valid values: 200 to 1200. Unit: milliseconds. Default value: 400.
         self.asr_max_silence = asr_max_silence
-        # The ID of the avatar model.
+        # The ID of the digital human model.
         self.avatar_id = avatar_id
-        # Parameters for Alibaba Cloud Bailian. For details, see [Bailian App Params](https://help.aliyun.com/document_detail/2858132.html).
+        # The parameters for Alibaba Cloud Model Studio Application Center. For the parameter format, refer to [Alibaba Cloud Model Studio Application Center parameters](https://help.aliyun.com/document_detail/2858132.html).
         self.bailian_app_params = bailian_app_params
+        # Specifies whether to enable the single-character interruption filtering policy. Default value: `true`.
         self.char_break = char_break
-        # Specifies whether to enable intelligent segmentation. If enabled, this feature intelligently merges pauses in a user\\"s speech into a single, complete sentence. Default: `true`.
+        # Specifies whether to enable intelligent segmentation. After this feature is enabled, sentence breaks in user speech are intelligently merged into a single sentence. Default value: true.
         self.enable_intelligent_segment = enable_intelligent_segment
-        # Specifies whether to enable Push-to-Talk mode. Default: `false`.
+        # Specifies whether to enable the push-to-talk mode. Default value: false.
         self.enable_push_to_talk = enable_push_to_talk
-        # Specifies whether to enable voice interruption. Default: `true`.
+        # Specifies whether to support voice interruption. Default value: true.
         self.enable_voice_interrupt = enable_voice_interrupt
-        # Specifies whether to enable graceful shutdown. Default: `false`.
+        # Specifies whether to enable graceful shutdown. Default value: false.
         # 
-        # - If enabled, the agent finishes its current speech (up to 10 seconds) before stopping.
+        # - Graceful shutdown: When the agent is stopped, it finishes broadcasting the current speech before stopping, with a maximum broadcast time of 10 seconds.
         self.graceful_shutdown = graceful_shutdown
-        # The greeting message delivered when a user joins the session. If this parameter is omitted, the greeting configured in the agent template is used. Maximum length: 128 characters.
+        # The greeting message, which takes effect when joining the session. If left empty, the greeting configured in the agent template is used. Maximum length: 128 characters.
         self.greeting = greeting
-        # A list of specific words or phrases that trigger a conversation interruption.
+        # The list of specific words or phrases that trigger conversation interruption.
         self.interrupt_words = interrupt_words
-        # The LLM/MLLM conversation history.
+        # The maximum number of retained rounds for the LLM or MLLM historical conversation context. Default value: 10.
         self.llm_history = llm_history
-        # The maximum number of conversation turns to retain in the LLM/MLLM history. Default: 10.
+        # The maximum number of retained rounds for the LLM or MLLM historical conversation context. Default value: 10.
         self.llm_history_limit = llm_history_limit
-        # The system prompt for the LLM, applied when the call starts.
+        # The system prompt for the LLM after the call starts.
         self.llm_system_prompt = llm_system_prompt
-        # The maximum idle time in seconds with no interaction before the agent goes offline. Default: 600.
+        # The maximum waiting time without interaction with the agent. If this timeout is reached, the agent goes offline. Unit: seconds. Default value: 600.
         self.max_idle_time = max_idle_time
-        # Specifies whether to use voiceprint recognition. Default: `false`.
+        # Specifies whether to enable voiceprint recognition. Default value: false.
         self.use_voiceprint = use_voiceprint
-        # The time in seconds that the agent waits after a user leaves before closing the task. Default: 5.
+        # The timeout period for the agent to close the task after the user leaves the session. Unit: seconds. Default value: 5.
         self.user_offline_timeout = user_offline_timeout
-        # The time in seconds that the agent waits for a user to join before closing the task. Default: 60.
+        # The timeout period for the agent to close the task if the user does not join the session. Unit: seconds. Default value: 60.
         self.user_online_timeout = user_online_timeout
-        # The interruption sensitivity threshold. A higher value makes it more difficult to interrupt the agent. Range: 0 to 11. Default: 11.
+        # The interruption threshold parameter. Valid values: 0 to 11. Default value: 11.
         # 
-        # - `0`: Disables VAD.
-        # 
-        # - `1` to `10`: A higher value makes it more difficult to interrupt the agent.
-        # 
-        # - `11`: Offers lower audio distortion and stronger resistance to interference.
+        # - 0: Disables the VAD feature.
+        # - 1 to 10: A higher value indicates that it is more difficult to interrupt.
+        # - 11: Significantly different from previous values, featuring lower speech damage in pre-processing and stronger anti-interference capabilities.
         self.vad_level = vad_level
-        # The ID of the Text-to-Speech (TTS) voice. Changes take effect on the next utterance. If omitted, the default voice from the agent template is used. This parameter applies only to preset TTS voices. Maximum length: 64 characters. For available values, see [Intelligent voice effect samples](https://help.aliyun.com/document_detail/449563.html).
+        # The voice ID, which takes effect on the next sentence after modification. If left empty, the voice ID configured in the agent template is used. This parameter applies only to preset TTS. Maximum length: 64 characters. For valid values, refer to [Intelligent speech effect examples](https://help.aliyun.com/document_detail/449563.html).
         self.voice_id = voice_id
-        # A list of available voices.
+        # The list of available voices.
         self.voice_id_list = voice_id_list
-        # The unique ID for voiceprint recognition. Default: not specified.
+        # The unique identity ID for voiceprint recognition. Default value: none.
         self.voiceprint_id = voiceprint_id
-        # The speaking volume of the agent.
+        # The volume of the agent\"s speech.
         # 
-        # - If omitted, the system uses adaptive volume mode.
+        # - If left empty: The adaptive volume mode recommended by Alibaba Cloud is used by default.
         # 
-        # - If specified, the valid range is 0 to 400. The output volume is calculated as: `Output Volume in Workflow` \\* (`volume`/100). For example:
+        # - If specified: Valid values are 0 to 400. Output volume = Speech output volume in the workflow × volume / 100. Examples:
         # 
-        # 1. If `volume` is `0`, the output is silent.
+        # 1. If volume is set to 0, the output volume is 0.
+        #  
+        # 2. If volume is set to 100, the output volume is the original volume.
         # 
-        # 2. If `volume` is `100`, the output volume is the original volume.
-        # 
-        # 3. If `volume` is `200`, the output volume is twice the original volume.
+        # 3. If volume is set to 200, the output volume is twice the original volume.
         self.volume = volume
-        # An initial user query that the agent addresses immediately when the call starts.
+        # The user instruction before the call starts, which is used for the agent to respond immediately after the call starts.
         self.wake_up_query = wake_up_query
-        # Workflow override parameters. Default: empty.
+        # The workflow override parameters. Default value: none.
         self.workflow_override_params = workflow_override_params
 
     def validate(self):
@@ -1030,21 +1014,21 @@ class AIAgentTemplateConfigAvatarChat3DLlmHistory(DaraModel):
         content: str = None,
         role: str = None,
     ):
-        # The text content of the message.
+        # The actual text of the conversation content, which records the specific expression or response of the role in the conversation.
         self.content = content
         # The role of the conversation participant. Valid values:
         # 
-        # - `user`: The user.
+        # - user: User.
         # 
-        # - `assistant`: The AI assistant.
+        # - assistant: Assistant.
         # 
-        # - `system`: The system.
+        # - system: System.
         # 
-        # - `function`: A function call.
+        # - function: Function.
         # 
-        # - `plugin`: A plugin.
+        # - plugin: Plug-in.
         # 
-        # - `tool`: A tool.
+        # - tool: Tool.
         self.role = role
 
     def validate(self):

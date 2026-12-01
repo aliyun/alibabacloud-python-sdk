@@ -62,9 +62,9 @@ class UpdateMediaInfoRequest(DaraModel):
         # 
         # For a media asset from Object Storage Service (OSS), the URL may have one of the following formats:
         # 
-        # 1\\. http(s)://example-bucket.oss-cn-shanghai.aliyuncs.com/example.mp4
+        # 1\. http(s)://example-bucket.oss-cn-shanghai.aliyuncs.com/example.mp4
         # 
-        # 2\\. oss\\://example-bucket/example.mp4. This format indicates that the region in which the OSS bucket of the media asset resides is the same as the region in which OSS is activated.
+        # 2\. oss\://example-bucket/example.mp4. This format indicates that the region in which the OSS bucket of the media asset resides is the same as the region in which OSS is activated.
         self.input_url = input_url
         # The ID of the media asset. If this parameter is left empty, you must specify the input URL of the media asset, which has been registered in the IMS content library.
         self.media_id = media_id

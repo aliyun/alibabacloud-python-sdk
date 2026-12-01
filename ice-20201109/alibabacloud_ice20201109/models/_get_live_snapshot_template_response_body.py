@@ -17,29 +17,23 @@ class GetLiveSnapshotTemplateResponseBody(DaraModel):
         time_interval: int = None,
         type: str = None,
     ):
-        # The time when the configuration was modified.
+        # The modification time. The time is in ISO 8601 format in UTC (ending with Z).
         self.create_time = create_time
-        # The time when the template was created.
+        # The creation time.
         self.last_modified = last_modified
-        # The naming format of the snapshot captured in overwrite mode.
+        # The snapshot file overwrite format.
         self.overwrite_format = overwrite_format
         # The request ID.
         self.request_id = request_id
-        # The naming format of the snapshot captured in time series mode.
+        # The snapshot file sequence format.
         self.sequence_format = sequence_format
         # The template ID.
         self.template_id = template_id
         # The template name.
         self.template_name = template_name
-        # The interval between two adjacent snapshots.
+        # The snapshot time interval, in seconds.
         self.time_interval = time_interval
-        # The type of the template.
-        # 
-        # Valid values:
-        # 
-        # - system
-        # 
-        # - custom
+        # The templatetype.
         self.type = type
 
     def validate(self):

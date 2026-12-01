@@ -11,9 +11,9 @@ class GetEditingProjectResponseBody(DaraModel):
         project: main_models.GetEditingProjectResponseBodyProject = None,
         request_id: str = None,
     ):
-        # The information about the online editing project.
+        # The cloud editing project.
         self.project = project
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -67,101 +67,72 @@ class GetEditingProjectResponseBodyProject(DaraModel):
         timeline_convert_status: str = None,
         title: str = None,
     ):
-        # The business configuration of the project. This parameter can be ignored for general editing projects.
+        # The business configuration of the project. This can be ignored for standard editing projects.
         self.business_config = business_config
-        # The business status of the project. This parameter can be ignored for general editing projects. Valid values:
-        # 
-        # Reserving
-        # 
-        # ReservationCanceled
-        # 
-        # BroadCasting
-        # 
-        # LoadingFailed
-        # 
-        # LiveFinished
+        # The business status of the project. This can be ignored for standard editing projects. Valid values:
+        # - Reserving: Reserving.
+        # - ReservationCanceled: Reservation canceled.
+        # - BroadCasting: Broadcasting.
+        # - LoadingFailed: Loading failed.
+        # - LiveFinished: Live streaming finished.
         self.business_status = business_status
-        # The material parameter corresponding to the template, in the JSON format. If TemplateId is specified, ClipsParam must also be specified. For more information<props="china">, see [Create and use a regular template](https://help.aliyun.com/document_detail/328557.html) and [Create and use an advanced template](https://help.aliyun.com/document_detail/291418.html).
+        # The media asset parameters corresponding to the template, in JSON format. When TemplateId is not empty, ClipsParam cannot be empty. For the specific format, see [Create and use standard templates](https://help.aliyun.com/document_detail/445399.html) and [Create and use advanced templates](https://help.aliyun.com/document_detail/445389.html).
         self.clips_param = clips_param
-        # The thumbnail URL of the online editing project.
+        # The cover of the cloud editing project.
         self.cover_url = cover_url
-        # The method for creating the online editing project. Valid values:
-        # 
-        # \\- OpenAPI
-        # 
-        # \\- AliyunConsole
-        # 
-        # \\- WebSDK
-        # 
-        # \\- LiveEditingOpenAPI
-        # 
-        # \\- LiveEditingConsole
+        # The creation method of the cloud editing project. Valid values:
+        # - OpenAPI
+        # - AliyunConsole
+        # - WebSDK
+        # - LiveEditingOpenAPI
+        # - LiveEditingConsole
         self.create_source = create_source
-        # The time when the online editing project was created.
+        # The creation time of the cloud editing project. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
         self.create_time = create_time
-        # The description of the online editing project.
+        # The description of the cloud editing project.
         self.description = description
-        # The total duration of the online editing project.
+        # The total duration of the cloud editing project.
         self.duration = duration
-        # The method for editing the online editing project. Valid values:
-        # 
-        # \\- OpenAPI
-        # 
-        # \\- AliyunConsole
-        # 
-        # \\- WebSDK
-        # 
-        # \\- LiveEditingOpenAPI
-        # 
-        # \\- LiveEditingConsole
+        # The editing method of the cloud editing project. Valid values:
+        # - OpenAPI
+        # - AliyunConsole
+        # - WebSDK
+        # - LiveEditingOpenAPI
+        # - LiveEditingConsole
         self.modified_source = modified_source
-        # The time when the online editing project was last modified.
+        # The last modified time of the cloud editing project. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
         self.modified_time = modified_time
-        # The ID of the online editing project.
+        # The ID of the cloud editing project.
         self.project_id = project_id
         # The type of the editing project. Default value: EditingProject. Valid values:
-        # 
-        # \\- EditingProject: a regular editing project.
-        # 
-        # \\- LiveEditingProject: a live stream editing project.
+        # - EditingProject: Standard editing project.
+        # - LiveEditingProject: Live editing project.
         self.project_type = project_type
-        # The status of the online editing project. Valid values:
-        # 
-        # \\- Draft
-        # 
-        # \\- Editing
-        # 
-        # \\- Producing
-        # 
-        # \\- Produced
-        # 
-        # \\- ProduceFailed
-        # 
-        # \\- Deleted
+        # The status of the cloud editing project. Valid values:
+        # - Draft
+        # - Editing
+        # - Producing
+        # - Produced
+        # - ProduceFailed
+        # - Deleted
         self.status = status
-        # The template ID.
+        # The ID of the template.
         self.template_id = template_id
-        # The template type of the online editing project. Valid values:
-        # 
-        # \\- Timeline
-        # 
-        # \\- VETemplate
+        # The template type of the cloud editing project. Valid values:
+        # - Timeline
+        # - VETemplate
         self.template_type = template_type
-        # The timeline of the online editing project.
+        # The timeline of the cloud editing project.
         self.timeline = timeline
-        # The error message returned if the project conversion failed. The error message displays the detailed information about the failure, and is returned only if the value of TimelineConvertStatus is ConvertFailed.
+        # The error message for project conversion failure. This is returned only when TimelineConvertStatus is ConvertFailed and contains detailed information about the conversion failure.
         self.timeline_convert_error_message = timeline_convert_error_message
-        # The project conversion status. Conversion of an API-style timeline into a frontend-style timeline is an asynchronous process and takes effect only if RequestSource:WebSDK is specified.
-        # 
-        # \\- Unconverted
-        # 
-        # \\- Converting
-        # 
-        # \\- Converted
-        # 
-        # \\- ConvertFailed
+        # The timeline conversion status of the project. Converting an API-style timeline to a frontend-style timeline is an asynchronous process and takes effect only when RequestSource is set to WebSDK. Valid values:
+        # - Unconverted: The timeline is not converted.
+        # - Converting: The project is being converted.
+        # - Converted: The project conversion is completed.
+        # - ConvertFailed: The project conversion failed.
         self.timeline_convert_status = timeline_convert_status
-        # The title of the online editing project.
+        # The title of the cloud editing project.
         self.title = title
 
     def validate(self):

@@ -15,51 +15,17 @@ class ListTemplatesRequest(DaraModel):
         status: str = None,
         type: str = None,
     ):
-        # The source from which the template was created.
-        # 
-        # Valid values:
-        # 
-        # - AliyunConsole
-        # 
-        # - WebSDK
-        # 
-        # - OpenAPI
+        # The creation source.
         self.create_source = create_source
-        # The search keyword. You can use the template ID or title as the keyword to search for templates.
+        # The search keyword. You can search by template ID and title.
         self.keyword = keyword
         self.page_no = page_no
         self.page_size = page_size
-        # The sorting parameter. By default, the query results are sorted by creation time in descending order.
-        # 
-        # Valid values:
-        # 
-        # - CreationTime:Asc: sorted by creation time in ascending order.
-        # 
-        # - CreationTime:Desc: sorted by creation time in descending order.
+        # The sort parameter. By default, templates are sorted in descending order of creation time.
         self.sort_type = sort_type
-        # The template state.
-        # 
-        # Valid values:
-        # 
-        # - UploadFailed: Failed to upload the video.
-        # 
-        # - ProcessFailed: Failed to process the advanced template.
-        # 
-        # - Available: The template is available.
-        # 
-        # - Uploading: The video is being uploaded.
-        # 
-        # - Created: The template is created but not ready for use.
-        # 
-        # - Processing: The advanced template is being processed.
+        # The template status.
         self.status = status
-        # The template type.
-        # 
-        # Valid values:
-        # 
-        # - Timeline
-        # 
-        # - VETemplate
+        # The templatetype.
         self.type = type
 
     def validate(self):

@@ -9,7 +9,7 @@ class GetMediaConnectFlowAllOutputNameRequest(DaraModel):
         self,
         flow_id: str = None,
     ):
-        # The ID of the MediaConnect flow.
+        # The instance ID of the flow.
         # 
         # This parameter is required.
         self.flow_id = flow_id

@@ -13,7 +13,7 @@ class CancelDNAJobRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # The ID of the media fingerprint analysis job that you want to cancel.
+        # The ID of the DNA job to cancel.
         # 
         # This parameter is required.
         self.job_id = job_id

@@ -10,13 +10,11 @@ class SetContentAnalyzeConfigResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The Request ID.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the configuration succeeded. Valid values:
-        # 
-        # - true: Success
-        # 
-        # - false: Failed
+        # Indicates whether the configuration is set successfully. Valid values:
+        # - true: Succeeded.
+        # - false: Failed.
         self.success = success
 
     def validate(self):

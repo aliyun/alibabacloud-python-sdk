@@ -11,9 +11,9 @@ class UpdateRtcRobotInstanceRequest(DaraModel):
         config: main_models.UpdateRtcRobotInstanceRequestConfig = None,
         instance_id: str = None,
     ):
-        # The configuration for the AI Agent instance.
+        # The configuration.
         self.config = config
-        # The ID of the AI Agent instance to update.
+        # The instance ID.
         # 
         # This parameter is required.
         self.instance_id = instance_id
@@ -53,11 +53,11 @@ class UpdateRtcRobotInstanceRequestConfig(DaraModel):
         greeting: str = None,
         voice_id: str = None,
     ):
-        # Controls whether voice interrupt is enabled. This change takes effect immediately.
+        # Specifies whether voice interruption is allowed. This setting takes effect immediately.
         self.enable_voice_interrupt = enable_voice_interrupt
-        # The greeting message. The greeting is not updated if it has already been played.
+        # The greeting. Modifications do not take effect if the greeting has already been played.
         self.greeting = greeting
-        # The ID of the voice. The new voice takes effect on the AI Agent\\"s next utterance.
+        # The voice ID. The change takes effect for the next sentence spoken by the agent.
         self.voice_id = voice_id
 
     def validate(self):

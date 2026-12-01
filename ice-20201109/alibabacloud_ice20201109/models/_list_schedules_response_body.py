@@ -16,15 +16,15 @@ class ListSchedulesResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The page number. Default value: 1.
+        # The current page number. Default value: 1.
         self.page_no = page_no
-        # The number of entries per page. Default value: 20. Valid values: 1 to 100.
+        # The number of entries per page. Default value: 20. Maximum value: 100.
         self.page_size = page_size
-        # The program schedule.
+        # The program schedules.
         self.programs = programs
-        # **Request ID**
+        # **The request ID.**
         self.request_id = request_id
-        # The total number of entries returned.
+        # The total number of entries that meet the request conditions.
         self.total_count = total_count
 
     def validate(self):

@@ -11,9 +11,9 @@ class GetDynamicImageJobResponseBody(DaraModel):
         dynamic_image_job: main_models.GetDynamicImageJobResponseBodyDynamicImageJob = None,
         request_id: str = None,
     ):
-        # The information about the snapshot job.
+        # The dynamic image task information.
         self.dynamic_image_job = dynamic_image_job
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -65,55 +65,39 @@ class GetDynamicImageJobResponseBodyDynamicImageJob(DaraModel):
         trigger_source: str = None,
         user_data: str = None,
     ):
-        # Error codes
+        # The error code.
         self.code = code
-        # The time when the job was created.
+        # The creation time. The time is in the ISO 8601 format and UTC, ending with Z.
         self.create_time = create_time
-        # The time when the job was complete.
+        # The time when the task was completed. The time is in the ISO 8601 format and UTC, ending with Z.
         self.finish_time = finish_time
-        # The input of the job.
+        # The input of the task.
         self.input = input
-        # The job ID.
+        # The ID of the task.
         self.job_id = job_id
-        # The error message that is returned.
+        # The error message.
         self.message = message
-        # The time when the job was last modified.
+        # The last modification time. The time is in the ISO 8601 format and UTC, ending with Z.
         self.modified_time = modified_time
-        # The name of the job.
+        # The name of the task.
         self.name = name
-        # The output of the job.
+        # The output of the task.
         self.output = output
-        # The URL of the output animated image.
+        # The URL of the output dynamic image.
         self.output_url = output_url
-        # The ID of the MPS queue to which the job was submitted.
+        # The ID of the pipeline.
         self.pipeline_id = pipeline_id
-        # The state of the job.
-        # 
-        # Valid values:
-        # 
-        # - Init: The job is submitted.
-        # 
-        # - Success: The job is successful.
-        # 
-        # - Fail: The job failed.
+        # The status of the task.
         self.status = status
-        # The time when the job was submitted.
+        # The time when the task was submitted. The time is in the ISO 8601 format and UTC, ending with Z.
         self.submit_time = submit_time
-        # The animation template configuration.
+        # The dynamic image template configuration.
         self.template_config = template_config
-        # The template ID.
+        # The ID of the template.
         self.template_id = template_id
-        # The request trigger source.
-        # 
-        # Valid values:
-        # 
-        # - Console
-        # 
-        # - Workflow
-        # 
-        # - API
+        # The trigger source of the request.
         self.trigger_source = trigger_source
-        # The user-defined data.
+        # The custom user data.
         self.user_data = user_data
 
     def validate(self):
@@ -244,15 +228,18 @@ class GetDynamicImageJobResponseBodyDynamicImageJobOutput(DaraModel):
         oss_file: main_models.GetDynamicImageJobResponseBodyDynamicImageJobOutputOssFile = None,
         type: str = None,
     ):
-        # The input file. If Type is set to OSS, the URL of an OSS object is returned. If Type is set to Media, the ID of a media asset is returned. The URL of an OSS object can be in one of the following formats:
+        # The output media. If Type is set to OSS, enter the URL of the OSS object. If Type is set to Media, enter the ID of the media asset.
+        # The URL of the OSS object must be in one of the following formats:
+        # - oss://bucket/object
+        # - http(s)://bucket.oss-[RegionId].aliyuncs.com/object
         # 
-        # 1. OSS://bucket/object
-        # 
-        # 2. http(s)://bucket.oss-[RegionId].aliyuncs.com/object In the URL, bucket specifies an OSS bucket that resides in the same region as the job, and object specifies the object URL in OSS.
+        # In the formats, bucket is the name of the OSS bucket that resides in the same region as the current project, and object is the file path.
         self.media = media
-        # The three key elements of OSS.
+        # The OSS triplet.
         self.oss_file = oss_file
-        # The type of the input file. Valid values: OSS: an OSS object. Media: a media asset.
+        # The output type. Valid values:
+        # - OSS: the URL of an OSS object.
+        # - Media: the ID of a media asset.
         self.type = type
 
     def validate(self):
@@ -296,11 +283,11 @@ class GetDynamicImageJobResponseBodyDynamicImageJobOutputOssFile(DaraModel):
         location: str = None,
         object: str = None,
     ):
-        # The OSS bucket.
+        # OSS Bucket
         self.bucket = bucket
-        # The OSS location.
+        # OSS Location
         self.location = location
-        # The OSS object.
+        # OSS Object
         self.object = object
 
     def validate(self):
@@ -342,21 +329,18 @@ class GetDynamicImageJobResponseBodyDynamicImageJobInput(DaraModel):
         oss_file: main_models.GetDynamicImageJobResponseBodyDynamicImageJobInputOssFile = None,
         type: str = None,
     ):
-        # The input file. If Type is set to OSS, the URL of an OSS object is returned. If Type is set to Media, the ID of a media asset is returned. The URL of an OSS object can be in one of the following formats:
+        # The input media. If Type is set to OSS, enter the URL of the OSS object. If Type is set to Media, enter the ID of the media asset.
+        # The URL of the OSS object must be in one of the following formats:
+        # - oss://bucket/object
+        # - http(s)://bucket.oss-[RegionId].aliyuncs.com/object
         # 
-        # 1. OSS://bucket/object
-        # 
-        # 2. http(s)://bucket.oss-[RegionId].aliyuncs.com/object
-        # 
-        # In the URL, bucket specifies an OSS bucket that resides in the same region as the job, and object specifies the object URL in OSS.
+        # In the formats, bucket is the name of the OSS bucket that resides in the same region as the current project, and object is the file path.
         self.media = media
-        # The three key elements of OSS.
+        # The OSS triplet.
         self.oss_file = oss_file
-        # The type of the input file. Valid values:
-        # 
-        # 1. OSS: an Object Storage Service (OSS) object.
-        # 
-        # 2. Media: a media asset.
+        # The input type. Valid values:
+        # - OSS: the URL of an OSS object.
+        # - Media: the ID of a media asset.
         self.type = type
 
     def validate(self):
@@ -400,11 +384,11 @@ class GetDynamicImageJobResponseBodyDynamicImageJobInputOssFile(DaraModel):
         location: str = None,
         object: str = None,
     ):
-        # The OSS bucket.
+        # OSS Bucket
         self.bucket = bucket
-        # The OSS location.
+        # OSS Location
         self.location = location
-        # The OSS object.
+        # OSS Object
         self.object = object
 
     def validate(self):

@@ -52,11 +52,11 @@ class GetYikeUserResponseBodyUserInfo(DaraModel):
         workspace_id: str = None,
         yike_user_id: str = None,
     ):
-        # The user\\"s nickname.
+        # The nickname.
         self.nickname = nickname
-        # The user name.
+        # The username.
         self.user_name = user_name
-        # The ID of the workspace.
+        # The workspace ID.
         self.workspace_id = workspace_id
         # The user ID.
         self.yike_user_id = yike_user_id

@@ -12,17 +12,15 @@ class UpdateMediaToSearchLibResponseBody(DaraModel):
         request_id: str = None,
         success: str = None,
     ):
-        # The status code returned.
+        # The return code.
         self.code = code
         # The ID of the media asset.
         self.media_id = media_id
         # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
-        # 
-        # - true
-        # 
-        # - false
+        # Indicates whether the call is successful. Valid values:
+        # - true: Successful.
+        # - false: Failed.
         self.success = success
 
     def validate(self):

@@ -15,33 +15,30 @@ class InsertMediaToSearchLibRequest(DaraModel):
         namespace: str = None,
         search_lib_name: str = None,
     ):
-        # Image set information. Supports only the IPCamera scenario, and MediaType must be video.
+        # The information about the image set. This parameter is supported only in IP camera scenarios. The MediaType parameter must be set to video.
         self.images_input = images_input
-        # The URL of the video, audio, or image file that you want to import to the search library.
+        # The URL of the video, audio, or image file to be added to the library. Do not use temporary URLs, and ensure that the source file is accessible.
         # 
-        # Note: Make sure that you specify a correct file name and the bucket in which the file resides is in the same region where this operation is called. Otherwise, the file cannot be found or the operation may fail.
-        # 
-        # Specify an Object Storage Service (OSS) URL in the following format: oss\\://[Bucket name]/[File path]. For example, you can specify oss\\://[example-bucket-****]/[object_path-****].
-        # 
-        # Specify an HTTP URL in the following format: public endpoint. For example, you can specify http\\://example-test-\\*\\*\\*\\*.mp4.
+        # > Ensure that the file name is correct and the bucket is in the same region where the API is called. Otherwise, the file may not be found or the API call may fail.
+        # > - OSS URL (recommended): oss://[bucket name]/[file path], such as oss://[example-bucket-****]/[object_path-****].
+        # > - HTTP URL: a publicly downloadable URL, such as http://example-test-****.mp4.
         # 
         # This parameter is required.
         self.input = input
-        # The ID of the media asset. Each media ID is unique. If you leave this parameter empty, a media ID is automatically generated for this parameter.
+        # The ID of the media asset. The ID must be unique. If you do not specify this parameter, the system automatically generates an ID.
         self.media_id = media_id
-        # The type of the media asset. Valid values:
-        # 
-        # - video (default)
-        # 
-        # - image
-        # 
-        # - audio
+        # The type of the media asset. Default value: video. Valid values:
+        # - video: Video.
+        # - image: Image.
+        # - audio: Audio.
         self.media_type = media_type
-        # The message body.
+        # The information about the media asset. The value is a JSON string. Supported fields:
+        # - title: the title, of the String type.
+        # - customFields: the custom fields, of the JSONObject type. This parameter cannot be modified. Supported sub-fields include intField1 of the Integer type, and strField1 and strField2 of the String type.
         self.msg_body = msg_body
-        # Namespace.
+        # The namespace.
         self.namespace = namespace
-        # The name of the search library. Default value: ims-default-search-lib.
+        # The name of the search library. You must call the CreateSearchLib operation to create the search library in advance.
         self.search_lib_name = search_lib_name
 
     def validate(self):

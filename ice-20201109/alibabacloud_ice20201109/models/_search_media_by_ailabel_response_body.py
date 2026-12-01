@@ -16,15 +16,15 @@ class SearchMediaByAILabelResponseBody(DaraModel):
         success: str = None,
         total: int = None,
     ):
-        # The status code returned.
+        # The return code.
         self.code = code
-        # The media assets that contain the specified content.
+        # The matched media assets.
         self.media_list = media_list
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
-        # The total number of audio and video files that meet the conditions.
+        # The total number of matched media assets.
         self.total = total
 
     def validate(self):
@@ -97,59 +97,33 @@ class SearchMediaByAILabelResponseBodyMediaList(DaraModel):
         tags: str = None,
         title: str = None,
     ):
-        # The details of the AI job.
+        # The detailed AI information.
         self.ai_data = ai_data
-        # The ID of the application. Default value: app-1000000.
+        # The application ID. Default value: app-1000000.
         self.app_id = app_id
-        # The URL of the thumbnail.
+        # The cover URL.
         self.cover_url = cover_url
-        # The time when the media asset was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        # The creation time. The format is yyyy-MM-ddTHH:mm:ssZ (UTC time).
         self.creation_time = creation_time
-        # The description of the media asset.
+        # The description.
         self.description = description
         # The duration. Unit: seconds.
         self.duration = duration
-        # The ID of the media asset.
+        # The media asset ID.
         self.media_id = media_id
-        # The time when the media asset was updated. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        # The modification time. The format is yyyy-MM-ddTHH:mm:ssZ (UTC time).
         self.modification_time = modification_time
         # The size of the source file. Unit: bytes.
         self.size = size
         # The array of video snapshot URLs.
         self.snapshots = snapshots
-        # The status of the video.
-        # 
-        # Valid values:
-        # 
-        # - PrepareFail
-        # 
-        # - UploadFail
-        # 
-        # - Init
-        # 
-        # - UploadSucc
-        # 
-        # - Transcoding
-        # 
-        # - TranscodeFail
-        # 
-        # - Deleted
-        # 
-        # - Normal
-        # 
-        # - Uploading
-        # 
-        # - Preparing
-        # 
-        # - Blocked
-        # 
-        # - Checking
+        # The video status.
         self.status = status
-        # The storage address.
+        # The storage location.
         self.storage_location = storage_location
-        # The tags of the media asset.
+        # The list of tags.
         self.tags = tags
-        # The title of the media asset.
+        # The title.
         self.title = title
 
     def validate(self):
@@ -259,11 +233,11 @@ class SearchMediaByAILabelResponseBodyMediaListAiData(DaraModel):
         asr_info: List[main_models.SearchMediaByAILabelResponseBodyMediaListAiDataAsrInfo] = None,
         ocr_info: List[main_models.SearchMediaByAILabelResponseBodyMediaListAiDataOcrInfo] = None,
     ):
-        # The tags of the AI job.
+        # The list of AI label information.
         self.ai_label_info = ai_label_info
-        # The information about audio files.
+        # The list of speech information.
         self.asr_info = asr_info
-        # The information about subtitle files.
+        # The list of subtitle information.
         self.ocr_info = ocr_info
 
     def validate(self):
@@ -333,9 +307,9 @@ class SearchMediaByAILabelResponseBodyMediaListAiDataOcrInfo(DaraModel):
         timestamp: float = None,
         to: float = None,
     ):
-        # The ID of the clip.
+        # The clip ID.
         self.clip_id = clip_id
-        # The content of the text.
+        # The text content.
         self.content = content
         # The start time of the clip.
         self.from_ = from_
@@ -397,9 +371,9 @@ class SearchMediaByAILabelResponseBodyMediaListAiDataAsrInfo(DaraModel):
         timestamp: float = None,
         to: float = None,
     ):
-        # The ID of the clip.
+        # The clip ID.
         self.clip_id = clip_id
-        # The content of the audio.
+        # The text content.
         self.content = content
         # The start time of the clip.
         self.from_ = from_
@@ -465,15 +439,15 @@ class SearchMediaByAILabelResponseBodyMediaListAiDataAiLabelInfo(DaraModel):
     ):
         # The category.
         self.category = category
-        # The ID of the face.
+        # The face ID.
         self.face_id = face_id
-        # The ID of the entity.
+        # The entity ID.
         self.label_id = label_id
-        # The name of the entity.
+        # The entity name.
         self.label_name = label_name
-        # The type of the tag.
+        # The label type.
         self.label_type = label_type
-        # The information about the clips.
+        # The clip information.
         self.occurrences = occurrences
         # The source.
         self.source = source
@@ -556,9 +530,9 @@ class SearchMediaByAILabelResponseBodyMediaListAiDataAiLabelInfoOccurrences(Dara
         to: float = None,
         tracks: List[main_models.SearchMediaByAILabelResponseBodyMediaListAiDataAiLabelInfoOccurrencesTracks] = None,
     ):
-        # The ID of the clip.
+        # The clip ID.
         self.clip_id = clip_id
-        # The content of the text.
+        # The text content.
         self.content = content
         # The fine-grained ID of the entity.
         self.finegrain_id = finegrain_id
@@ -566,15 +540,15 @@ class SearchMediaByAILabelResponseBodyMediaListAiDataAiLabelInfoOccurrences(Dara
         self.finegrain_name = finegrain_name
         # The start time of the clip.
         self.from_ = from_
-        # The image that contains the most face information.
+        # The optimal face image.
         self.image = image
         # The score.
         self.score = score
-        # The sequence ID of the vector table.
+        # The vector table sequence ID.
         self.table_batch_seq_id = table_batch_seq_id
         # The end time of the clip.
         self.to = to
-        # The tracks.
+        # The track sequence.
         self.tracks = tracks
 
     def validate(self):
@@ -666,9 +640,9 @@ class SearchMediaByAILabelResponseBodyMediaListAiDataAiLabelInfoOccurrencesTrack
         size: float = None,
         timestamp: float = None,
     ):
-        # The coordinates of the bounding box.
+        # The position coordinates of the bounding box.
         self.position = position
-        # The size of the bounding box.
+        # The area of the face bounding box.
         self.size = size
         # The timestamp of the track.
         self.timestamp = timestamp

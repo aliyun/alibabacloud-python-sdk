@@ -10,9 +10,9 @@ class StartRtcRobotInstanceResponseBody(DaraModel):
         instance_id: str = None,
         request_id: str = None,
     ):
-        # The instance\\"s unique identifier.
+        # The instance ID.
         self.instance_id = instance_id
-        # The ID of the request.
+        # Id of the request
         self.request_id = request_id
 
     def validate(self):

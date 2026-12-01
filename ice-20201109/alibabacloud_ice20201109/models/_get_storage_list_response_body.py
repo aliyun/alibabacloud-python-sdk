@@ -13,9 +13,9 @@ class GetStorageListResponseBody(DaraModel):
         request_id: str = None,
         storage_info_list: List[main_models.GetStorageListResponseBodyStorageInfoList] = None,
     ):
-        # The ID of the request.
+        # Id of the request
         self.request_id = request_id
-        # The storage configurations.
+        # The list of storage configurations.
         self.storage_info_list = storage_info_list
 
     def validate(self):
@@ -67,19 +67,19 @@ class GetStorageListResponseBodyStorageInfoList(DaraModel):
     ):
         # The application ID.
         self.app_id = app_id
-        # The time when the configuration was created.
+        # The creation time. The time follows the ISO 8601 standard and is in UTC (ending with Z).
         self.creation_time = creation_time
-        # Indicates whether it is the default storage location.
+        # Indicates whether the storage is the default storage.
         self.default_storage = default_storage
-        # Indicates whether temporary files created during editing processes are stored in this location.
+        # Indicates whether the storage is the default storage for editing.
         self.editing_temp_file_storage = editing_temp_file_storage
-        # The time when the configuration was last modified.
+        # The last modification time. The time follows the ISO 8601 standard and is in UTC (ending with Z).
         self.modified_time = modified_time
-        # The file path.
+        # The OSS path.
         self.path = path
         # The OSS storage status.
         self.status = status
-        # The bucket.
+        # The OSS storage.
         self.storage_location = storage_location
         # The storage type.
         self.storage_type = storage_type

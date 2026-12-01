@@ -17,7 +17,7 @@ class SubmitSyncMediaInfoJobRequest(DaraModel):
         # 
         # This parameter is required.
         self.input = input
-        # The job name.
+        # The name of the job.
         self.name = name
         # The scheduling parameters. This parameter is optional.
         self.schedule_config = schedule_config
@@ -73,9 +73,9 @@ class SubmitSyncMediaInfoJobRequestScheduleConfig(DaraModel):
         pipeline_id: str = None,
         priority: int = None,
     ):
-        # The ID of the MPS queue to which the job was submitted.
+        # The ID of the pipeline.
         self.pipeline_id = pipeline_id
-        # The priority of the job. Valid values: 1 to 10. The greater the value, the higher the priority.
+        # The priority of the job. A larger value indicates a higher priority. Valid values: 1 to 10.
         self.priority = priority
 
     def validate(self):
@@ -110,21 +110,17 @@ class SubmitSyncMediaInfoJobRequestInput(DaraModel):
         media: str = None,
         type: str = None,
     ):
-        # The media object.
+        # The media value.
+        # - If Type is set to OSS, the value is a URL. Both OSS and HTTP protocols are supported.
+        # > The OSS bucket in the URL must be added to [Storage Management](https://help.aliyun.com/document_detail/609918.html) in IMS before use.
         # 
-        # - If Type is set to OSS, set this parameter to the URL of an OSS object. Both the OSS and HTTP protocols are supported.
-        # 
-        # > Before you use the OSS bucket in the URL, you must add the bucket on the [Storage Management](https://help.aliyun.com/document_detail/609918.html) page of the Intelligent Media Services (IMS) console.
-        # 
-        # - If Type is set to Media, set this parameter to the ID of a media asset.
+        # - If Type is set to Media, the value is a media asset ID.
         # 
         # This parameter is required.
         self.media = media
-        # The type of the media object.
-        # 
-        # - OSS: an Object Storage Service (OSS) object.
-        # 
-        # - Media: a media asset.
+        # The media object type. Valid values:
+        # - OSS: OSS file.
+        # - Media: media asset ID.
         # 
         # This parameter is required.
         self.type = type

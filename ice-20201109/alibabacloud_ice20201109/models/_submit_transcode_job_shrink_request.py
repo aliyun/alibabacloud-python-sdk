@@ -14,21 +14,21 @@ class SubmitTranscodeJobShrinkRequest(DaraModel):
         schedule_config_shrink: str = None,
         user_data: str = None,
     ):
-        # The idempotence key. Ensures request idempotence.
+        # The client token that is used to ensure request idempotency.
         self.client_token = client_token
-        # The input group for the job. A single input creates a transcoding job. Multiple inputs create a media merging job.
+        # The input group of the job. A single input indicates a transcoding job. Multiple inputs indicate an audio and video stream merging job.
         # 
         # This parameter is required.
         self.input_group_shrink = input_group_shrink
-        # The job name.
+        # The name of the job.
         self.name = name
-        # The output group for the job.
+        # The task output group.
         # 
         # This parameter is required.
         self.output_group_shrink = output_group_shrink
-        # The job scheduling information.
+        # The task scheduling information.
         self.schedule_config_shrink = schedule_config_shrink
-        # Custom settings in JSON format. The length is limited to 512 bytes. Supports [custom webhook address configuration](https://help.aliyun.com/document_detail/451631.html).
+        # The custom settings in JSON format. The maximum length is 512 bytes. [Custom callback URL configuration](https://help.aliyun.com/document_detail/451631.html) is supported.
         self.user_data = user_data
 
     def validate(self):

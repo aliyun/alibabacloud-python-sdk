@@ -15,21 +15,24 @@ class ListChannelAlertsRequest(DaraModel):
         resource_arn: str = None,
         sort_by_modified_time: str = None,
     ):
-        # The alert type.
+        # The alert type. Valid values:
+        # - Scheduling Error: An error occurred while building the schedule.
+        # - PlayBack Warning: An exception occurred when pulling the address while adding a source.
+        # - info: Information.
         self.category = category
-        # The end of the time range to query.
+        # The end time.
         self.gmt_end = gmt_end
-        # The beginning of the time range to query.
+        # The start time.
         self.gmt_start = gmt_start
-        # The page number. Default value: 1.
+        # The current page number. Default value: 1.
         self.page_no = page_no
-        # The number of entries per page.
+        # The page size.
         self.page_size = page_size
         # The ARN of the channel.
         # 
         # This parameter is required.
         self.resource_arn = resource_arn
-        # The sorting order by modification time. Valid values: asc and desc.
+        # Sorts the results by modification time.
         self.sort_by_modified_time = sort_by_modified_time
 
     def validate(self):

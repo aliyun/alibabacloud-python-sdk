@@ -64,41 +64,36 @@ class GetMediaConvertJobResponseBodyJob(DaraModel):
         state: str = None,
         user_data: str = None,
     ):
-        # The idempotency parameter for the job creation request.
+        # The idempotency parameter for the media transcoding job creation request.
         self.client_token = client_token
-        # The error code if the job fails.
+        # The media transcoding failure code.
         self.code = code
-        # The job configuration.
+        # The configuration of the media transcoding job.
         self.config = config
-        # The time when the job was created, in the yyyy-MM-ddTHH:mm:ssZ format (UTC).
+        # The creation time of the job, in the yyyy-MM-ddTHH:mm:ssZ format (UTC).
         self.create_time = create_time
-        # The time when the job finished, in the yyyy-MM-ddTHH:mm:ssZ format (UTC).
+        # The completion time of the job, in the yyyy-MM-ddTHH:mm:ssZ format (UTC).
         self.finish_time = finish_time
-        # The job ID. This is a 32-character string.
+        # The ID of the media transcoding job, which is a 32-character string.
         self.job_id = job_id
-        # The error message detailing the failure.
+        # The detailed information about the media transcoding failure.
         self.message = message
-        # The execution results of the outputs specified in the job configuration.
+        # The list of media transcoding output result details, which correspond to the execution results of the transcoding output list in the transcoding configuration.
         self.output_details = output_details
-        # The execution results of the output groups specified in the job configuration.
+        # The list of media transcoding output group results, which correspond to the execution results of the transcoding output group list in the transcoding configuration.
         self.output_group_details = output_group_details
-        # The completion percentage.
+        # The completion percentage of the job.
         self.percent = percent
         # The pipeline ID.
         self.pipeline_id = pipeline_id
-        # The ID of the job creation request.
+        # The request ID for creating the media transcoding job.
         self.request_id = request_id
-        # The job state. Valid values:
-        # 
-        # - Inited: The job is initialized.
-        # 
-        # - Running: The job is in progress.
-        # 
-        # - Complete: The job finished successfully.
-        # 
-        # - Error: The job failed.
-        # 
-        # - Cancelled: The job was cancelled.
+        # The status of the media transcoding job. Valid values:
+        # - Inited: Initialized.
+        # - Running: Running.
+        # - Complete: Transcoding completed.
+        # - Error: Transcoding error.
+        # - Cancelled: Canceled.
         self.state = state
         # The user data.
         self.user_data = user_data
@@ -229,13 +224,13 @@ class GetMediaConvertJobResponseBodyJobConfig(DaraModel):
         output_groups: List[main_models.MediaConvertOutputGroup] = None,
         outputs: List[main_models.MediaConvertOutput] = None,
     ):
-        # The job inputs.
+        # The list of inputs for the media transcoding job.
         self.inputs = inputs
-        # The job name.
+        # The name of the job.
         self.job_name = job_name
-        # The job output group configurations.
+        # The list of output group configurations for the media transcoding job.
         self.output_groups = output_groups
-        # The job output configurations.
+        # The list of output configurations for the media transcoding job.
         self.outputs = outputs
 
     def validate(self):

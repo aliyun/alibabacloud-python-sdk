@@ -10,11 +10,11 @@ class SendLiveTranscodeJobCommandRequest(DaraModel):
         command: str = None,
         job_id: str = None,
     ):
-        # The operation command. Only the stop command is supported. This command is used to stop a transcoding job.
+        # The operation instruction. Currently, only stop is supported, which is used to shut down a video transcoding task.
         # 
         # This parameter is required.
         self.command = command
-        # The ID of the transcoding job.
+        # The video transcoding task ID.
         # 
         # This parameter is required.
         self.job_id = job_id

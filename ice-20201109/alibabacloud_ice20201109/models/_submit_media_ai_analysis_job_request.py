@@ -11,11 +11,11 @@ class SubmitMediaAiAnalysisJobRequest(DaraModel):
         input: str = None,
         user_data: str = None,
     ):
-        # The analysis parameters.
+        # The media asset analysis parameters.
         self.analysis_params = analysis_params
-        # The media asset that you want to analyze. You can specify an Object Storage Service (OSS) URL, a media asset ID, or an external URL.
+        # The input media. Only OSS URLs and media asset IDs in the same region are supported.
         self.input = input
-        # Custom settings in JSON format, with a maximum length of 512 bytes. Supports [custom webhook address configuration](https://help.aliyun.com/document_detail/451631.html).
+        # The custom settings in JSON format. The maximum length is 512 bytes. [Custom callback URL configuration](https://help.aliyun.com/document_detail/451631.html) is supported.
         self.user_data = user_data
 
     def validate(self):

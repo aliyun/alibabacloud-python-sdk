@@ -14,9 +14,9 @@ class BatchGetMediaInfosResponseBody(DaraModel):
         media_infos: List[main_models.BatchGetMediaInfosResponseBodyMediaInfos] = None,
         request_id: str = None,
     ):
-        # A list of media IDs for which information could not be retrieved.
+        # The list of media asset information that failed to be retrieved.
         self.ignored_list = ignored_list
-        # A list of media assets.
+        # The collection of matching media assets.
         self.media_infos = media_infos
         # The request ID.
         self.request_id = request_id
@@ -69,13 +69,13 @@ class BatchGetMediaInfosResponseBodyMediaInfos(DaraModel):
         media_dynamic_info: main_models.BatchGetMediaInfosResponseBodyMediaInfosMediaDynamicInfo = None,
         media_id: str = None,
     ):
-        # A list of basic file information.
+        # The list of basic file information.
         self.file_info_list = file_info_list
-        # The basic information about the media asset.
+        # The basic information of the media asset.
         self.media_basic_info = media_basic_info
-        # The dynamic information about the media asset.
+        # The media asset type.
         self.media_dynamic_info = media_dynamic_info
-        # The media ID.
+        # The ID of the media asset.
         self.media_id = media_id
 
     def validate(self):
@@ -135,13 +135,11 @@ class BatchGetMediaInfosResponseBodyMediaInfosMediaDynamicInfo(DaraModel):
         self,
         dynamic_meta_data: main_models.BatchGetMediaInfosResponseBodyMediaInfosMediaDynamicInfoDynamicMetaData = None,
     ):
-        # The type of dynamic metadata. Valid values:
+        # The type. Valid values:
         # 
-        # - `"ai"`: Standardized data derived from raw AI results.
-        # 
-        # - `"user-defined"`: The user-defined metadata.
-        # 
-        # - `"system"`: The system-generated data.
+        # - ai: AI data processed from original AI results.
+        # - user-defined: User-defined metadata.
+        # - system: System-provided metadata.
         self.dynamic_meta_data = dynamic_meta_data
 
     def validate(self):
@@ -171,7 +169,7 @@ class BatchGetMediaInfosResponseBodyMediaInfosMediaDynamicInfoDynamicMetaData(Da
         self,
         data: str = None,
     ):
-        # The content of the dynamic metadata.
+        # The media asset type.
         self.data = data
 
     def validate(self):
@@ -217,7 +215,7 @@ class BatchGetMediaInfosResponseBodyMediaInfosMediaBasicInfo(DaraModel):
         transcode_status: str = None,
         user_data: str = None,
     ):
-        # The business associated with the media asset.
+        # The business to which the media asset belongs.
         self.biz = biz
         # The business type of the media asset.
         self.business_type = business_type
@@ -225,41 +223,35 @@ class BatchGetMediaInfosResponseBodyMediaInfosMediaBasicInfo(DaraModel):
         self.category = category
         # The cover URL.
         self.cover_url = cover_url
-        # The time the media asset was created.
+        # The creation time of the media asset. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
         self.create_time = create_time
-        # The time the media asset was deleted.
+        # The deletion time of the media asset. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
         self.deleted_time = deleted_time
         # The description.
         self.description = description
-        # The URL of the media asset in its source system.
+        # The URL of the media asset to be registered in the corresponding system.
         self.input_url = input_url
-        # The media ID.
+        # The ID of the media asset.
         self.media_id = media_id
         # The tags.
         self.media_tags = media_tags
-        # The media type. Valid values:
-        # 
-        # - `Image`
-        # 
-        # - `Video`
-        # 
-        # - `Audio`
-        # 
-        # - `Text`
+        # The media type of the media asset. Valid values:
+        # - Image
+        # - Video
+        # - Audio
+        # - Text
         self.media_type = media_type
-        # The time the media asset was last modified.
+        # The modification time of the media asset. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
         self.modified_time = modified_time
         # The snapshots.
         self.snapshots = snapshots
         # The source. Valid values:
-        # 
-        # - `OSS`
-        # 
-        # - `VOD`
+        # - OSS
+        # - vod
         self.source = source
         # The sprite images.
         self.sprite_images = sprite_images
-        # The status of the media asset.
+        # The resource status.
         self.status = status
         # The title.
         self.title = title
@@ -404,13 +396,13 @@ class BatchGetMediaInfosResponseBodyMediaInfosFileInfoList(DaraModel):
         subtitle_stream_info_list: List[main_models.BatchGetMediaInfosResponseBodyMediaInfosFileInfoListSubtitleStreamInfoList] = None,
         video_stream_info_list: List[main_models.BatchGetMediaInfosResponseBodyMediaInfosFileInfoListVideoStreamInfoList] = None,
     ):
-        # The audio streams.
+        # The audio stream information. A media asset may contain multiple audio streams.
         self.audio_stream_info_list = audio_stream_info_list
-        # The basic information about the file, such as the duration and file size.
+        # The basic file information, including the duration and size.
         self.file_basic_info = file_basic_info
-        # The subtitle streams.
+        # The subtitle stream information. A media asset may have multiple subtitle streams.
         self.subtitle_stream_info_list = subtitle_stream_info_list
-        # The video streams.
+        # The video stream information. A media asset may have multiple video streams.
         self.video_stream_info_list = video_stream_info_list
 
     def validate(self):
@@ -512,7 +504,7 @@ class BatchGetMediaInfosResponseBodyMediaInfosFileInfoListVideoStreamInfoList(Da
         self.avg_fps = avg_fps
         # The bitrate.
         self.bitrate = bitrate
-        # The full name of the codec.
+        # The long name of the codec.
         self.codec_long_name = codec_long_name
         # The short name of the codec.
         self.codec_name = codec_name
@@ -522,39 +514,39 @@ class BatchGetMediaInfosResponseBodyMediaInfosFileInfoListVideoStreamInfoList(Da
         self.codec_tag_string = codec_tag_string
         # The time base of the codec.
         self.codec_time_base = codec_time_base
-        # The display aspect ratio (DAR).
+        # The display aspect ratio.
         self.dar = dar
         # The duration.
         self.duration = duration
-        # The frame rate.
+        # The video frame rate.
         self.fps = fps
-        # Indicates whether B-frames exist.
+        # Indicates whether the video stream contains B-frames.
         self.has_bframes = has_bframes
-        # The height of the video.
+        # The height.
         self.height = height
-        # The index of the stream.
+        # The video stream index.
         self.index = index
         # The language.
         self.lang = lang
-        # The level.
+        # The encoding level.
         self.level = level
-        # This parameter is an alias for `NumFrames`.
+        # The total number of frames.
         self.nb_frames = nb_frames
         # The total number of frames.
         self.num_frames = num_frames
         # The pixel format.
         self.pix_fmt = pix_fmt
-        # The profile.
+        # The encoding profile.
         self.profile = profile
-        # The rotation angle.
+        # The rotation.
         self.rotate = rotate
-        # The sample aspect ratio (SAR).
+        # The sample aspect ratio.
         self.sar = sar
-        # The start time.
+        # The start time. Unit: seconds.
         self.start_time = start_time
-        # The time base.
+        # The timebase.
         self.timebase = timebase
-        # The width of the video.
+        # The width.
         self.width = width
 
     def validate(self):
@@ -729,7 +721,7 @@ class BatchGetMediaInfosResponseBodyMediaInfosFileInfoListSubtitleStreamInfoList
         start_time: str = None,
         timebase: str = None,
     ):
-        # The full name of the codec.
+        # The long name of the codec.
         self.codec_long_name = codec_long_name
         # The short name of the codec.
         self.codec_name = codec_name
@@ -741,13 +733,13 @@ class BatchGetMediaInfosResponseBodyMediaInfosFileInfoListSubtitleStreamInfoList
         self.codec_time_base = codec_time_base
         # The duration.
         self.duration = duration
-        # The index of the stream.
+        # The index of the audio stream.
         self.index = index
         # The language.
         self.lang = lang
-        # The start time.
+        # The start time. Unit: seconds.
         self.start_time = start_time
-        # The time base.
+        # The timebase.
         self.timebase = timebase
 
     def validate(self):
@@ -845,7 +837,7 @@ class BatchGetMediaInfosResponseBodyMediaInfosFileInfoListFileBasicInfo(DaraMode
         self.duration = duration
         # The file name.
         self.file_name = file_name
-        # The file size, in bytes.
+        # The file size in bytes.
         self.file_size = file_size
         # The file status.
         self.file_status = file_status
@@ -857,7 +849,7 @@ class BatchGetMediaInfosResponseBodyMediaInfosFileInfoListFileBasicInfo(DaraMode
         self.format_name = format_name
         # The height.
         self.height = height
-        # The region where the file is stored.
+        # The storage region of the file.
         self.region = region
         # The width.
         self.width = width
@@ -968,9 +960,9 @@ class BatchGetMediaInfosResponseBodyMediaInfosFileInfoListAudioStreamInfoList(Da
         self.bitrate = bitrate
         # The channel layout.
         self.channel_layout = channel_layout
-        # The number of audio channels.
+        # The number of channels.
         self.channels = channels
-        # The full name of the codec.
+        # The long name of the codec.
         self.codec_long_name = codec_long_name
         # The short name of the codec.
         self.codec_name = codec_name
@@ -982,23 +974,23 @@ class BatchGetMediaInfosResponseBodyMediaInfosFileInfoListAudioStreamInfoList(Da
         self.codec_time_base = codec_time_base
         # The duration.
         self.duration = duration
-        # The frame rate.
+        # The audio frame rate.
         self.fps = fps
-        # The index of the stream.
+        # The index of the audio stream.
         self.index = index
         # The language.
         self.lang = lang
         # The total number of frames.
         self.num_frames = num_frames
-        # The profile.
+        # The encoding profile.
         self.profile = profile
         # The sample format.
         self.sample_fmt = sample_fmt
         # The sample rate.
         self.sample_rate = sample_rate
-        # The start time.
+        # The start time. Unit: seconds.
         self.start_time = start_time
-        # The time base.
+        # The timebase.
         self.timebase = timebase
 
     def validate(self):

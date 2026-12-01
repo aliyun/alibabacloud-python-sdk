@@ -11,7 +11,7 @@ class GetMediaProducingJobResponseBody(DaraModel):
         media_producing_job: main_models.GetMediaProducingJobResponseBodyMediaProducingJob = None,
         request_id: str = None,
     ):
-        # The details of the media producing job.
+        # The cloud editing project information.
         self.media_producing_job = media_producing_job
         # The request ID.
         self.request_id = request_id
@@ -66,55 +66,57 @@ class GetMediaProducingJobResponseBodyMediaProducingJob(DaraModel):
         user_data: str = None,
         vod_media_id: str = None,
     ):
-        # The clip parameters of the template used for the job.
+        # The template parameters corresponding to the video editing and producing job.
         self.clips_param = clips_param
-        # The error code of the media producing job. >Notice: This parameter is returned only if the job fails.
+        # The error code of the video editing and producing job.
+        # >Notice: Check this field when the job fails.
         self.code = code
-        # The time in UTC when the media producing job was completed, formatted as `YYYY-MM-DD\\"T\\"hh:mm:ss\\"Z\\"`.
+        # The time when the video editing and producing job was completed. The time is displayed in UTC.
+        # 
+        # Format: "YYYY-MM-DD\"T\"hh:mm:ss\"Z\"".
         self.complete_time = complete_time
-        # The time in UTC when the media producing job was created, formatted as `YYYY-MM-DD\\"T\\"hh:mm:ss\\"Z\\"`.
+        # The time when the video editing and producing job was created. The time is displayed in UTC.
+        # 
+        # Format: "YYYY-MM-DD\"T\"hh:mm:ss\"Z\"".
         self.create_time = create_time
-        # The duration of the output media. >Notice: This parameter is returned only if the job is successful and the output is an audio or video file.
+        # The duration of the produced media asset.
+        # >Notice: This field has a value only when the producing task is successful and the produced media asset is an audio or video file.
         self.duration = duration
-        # The job ID.
+        # The ID of the video editing and producing job.
         self.job_id = job_id
-        # The ID of the output media asset.
+        # The resource ID of the produced media asset.
         self.media_id = media_id
-        # The URL of the output media file.
+        # The URL of the resource file for the produced media asset.
         self.media_url = media_url
-        # The error message of the media producing job.
+        # The error message of the video editing and producing job.
         # 
-        # >Notice: 
-        # 
-        # This parameter is returned only if the job fails.
+        # >Notice: Check this field when the job fails.
         self.message = message
-        # The time in UTC when the media producing job was last modified, formatted as `YYYY-MM-DD\\"T\\"hh:mm:ss\\"Z\\"`.
+        # The time when the video editing and producing job was modified. The time is displayed in UTC.
+        # 
+        # Format: "YYYY-MM-DD\"T\"hh:mm:ss\"Z\"".
         self.modified_time = modified_time
-        # The progress of the job. Valid values: 0 to 100.
+        # The processing progress of the task. Valid values: 0 to 100. A value of 0 indicates that the task has not started, and a value of 100 indicates that the task is completed.
         self.progress = progress
-        # The project ID.
+        # The ID of the cloud editing project.
         self.project_id = project_id
-        # The status of the media producing job. Valid values:
+        # The status of the video editing and producing job. Valid values:
         # 
-        # - `Init` (Initialized)
-        # 
-        # - `Queuing` (In queue)
-        # 
-        # - `Processing` (In progress)
-        # 
-        # - `Success` (Successful)
-        # 
-        # - `Failed` (Failed)
+        # - Init: Initial state.
+        # - Queuing: Queuing.
+        # - Processing: Processing.
+        # - Success: Succeeded.
+        # - Failed: Failed.
         self.status = status
-        # If the job is a subtask of a batch smart one-click video creation task, this parameter contains the subtask\\"s materials, such as the title and speech script.
+        # The material information used by the subtask, such as the voiceover script and title. This field is returned when the editing task is a subtask of a batch intelligent one-click video producing task.
         self.sub_job_materials = sub_job_materials
-        # The ID of the template used for the job.
+        # The ID of the template corresponding to the video editing and producing job.
         self.template_id = template_id
-        # The timeline of the media producing job.
+        # The timeline corresponding to the video editing and producing job.
         self.timeline = timeline
-        # The user data, in JSON format.
+        # The custom user settings in JSON format.
         self.user_data = user_data
-        # The ID of the media asset in VOD (Video on Demand). This ID is returned if the job\\"s output is stored in VOD.
+        # The media asset ID in ApsaraVideo VOD. If the produced media asset of the editing task is exported to ApsaraVideo VOD, the produced media asset is registered as a media asset in ApsaraVideo VOD. This field indicates the ID of the media asset in ApsaraVideo VOD.
         self.vod_media_id = vod_media_id
 
     def validate(self):

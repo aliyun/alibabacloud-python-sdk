@@ -14,13 +14,13 @@ class ListMediaConvertJobsResponseBody(DaraModel):
         next_page_token: str = None,
         request_id: str = None,
     ):
-        # A list of media convert jobs.
+        # The list of jobs.
         self.jobs = jobs
-        # The token to retrieve the next page of results. This value is empty when there are no more results to return.
+        # The read position returned by the current call. An empty value indicates that all data has been read.
         # 
         # This parameter is required.
         self.next_page_token = next_page_token
-        # The request ID.
+        # Id of the request
         self.request_id = request_id
 
     def validate(self):

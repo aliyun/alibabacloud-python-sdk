@@ -14,15 +14,13 @@ class AddStreamTagToSearchLibResponseBody(DaraModel):
     ):
         # The return code.
         self.code = code
-        # The ID of the media asset.
+        # The media asset ID.
         self.media_id = media_id
         # Id of the request
         self.request_id = request_id
-        # Indicates whether the request is successful. Default value: true. Valid values:
-        # 
-        # - true
-        # 
-        # - false
+        # Indicates whether the call was successful. Valid values:
+        # - true: Successful.
+        # - false: Failed.
         self.success = success
 
     def validate(self):

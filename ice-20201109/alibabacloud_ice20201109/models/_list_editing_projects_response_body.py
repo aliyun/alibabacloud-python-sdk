@@ -15,15 +15,15 @@ class ListEditingProjectsResponseBody(DaraModel):
         project_list: List[main_models.ListEditingProjectsResponseBodyProjectList] = None,
         request_id: str = None,
     ):
-        # The maximum number of entries returned.
+        # The maximum number of records returned for the current request.
         self.max_results = max_results
-        # A pagination token. It can be used in the next request to retrieve a new page of results. If NextToken is empty, no next page exists.
+        # The token for the next query. An empty value indicates that all data has been read.
         # 
         # This parameter is required.
         self.next_token = next_token
-        # The queried online editing projects.
+        # The list of cloud editing projects.
         self.project_list = project_list
-        # The request ID.
+        # Id of the request
         self.request_id = request_id
 
     def validate(self):
@@ -91,59 +91,47 @@ class ListEditingProjectsResponseBodyProjectList(DaraModel):
         template_type: str = None,
         title: str = None,
     ):
-        # The business configuration of the project. This parameter can be ignored for general editing projects.
+        # The business configuration of the project. You can ignore this parameter for regular editing projects.
         self.business_config = business_config
-        # The business status of the project. This parameter can be ignored for general editing projects.
+        # The business status of the project. You can ignore this parameter for regular editing projects.
         self.business_status = business_status
-        # The thumbnail URL of the online editing project.
+        # The URL of the cover image for the cloud editing project.
         self.cover_url = cover_url
-        # The method for editing the online editing project. Valid values:
-        # 
-        # \\- OpenAPI
-        # 
-        # \\- AliyunConsole
-        # 
-        # \\- WebSDK
+        # The creation source of the cloud editing project. Valid values:
+        # - OpenAPI
+        # - AliyunConsole
+        # - WebSDK
         self.create_source = create_source
-        # The time when the online editing project was created.
+        # The creation time of the cloud editing project. The time is in the ISO 8601 standard and is displayed in UTC.
         self.create_time = create_time
-        # The description of the online editing project.
+        # The description of the cloud editing project.
         self.description = description
-        # The error code returned if the production of the online editing project failed.
+        # The error code returned when the production of the cloud editing project fails.
         self.error_code = error_code
-        # The error message returned if the production of the online editing project failed.
+        # The error message returned when the production of the cloud editing project fails.
         self.error_message = error_message
-        # The method for modifying the online editing project last time.
+        # The source of the last modification.
         self.modified_source = modified_source
-        # The time when the online editing project was last modified.
+        # The last modification time of the cloud editing project. The time is in the ISO 8601 standard and is displayed in UTC.
         self.modified_time = modified_time
-        # The ID of the online editing project.
+        # The ID of the cloud editing project.
         self.project_id = project_id
         # The type of the editing project. Valid values:
-        # 
-        # - EditingProject: a regular editing project.
-        # 
-        # - LiveEditingProject: a live stream editing project.
+        # - EditingProject: regular editing project.
+        # - LiveEditingProject: live editing project.
         self.project_type = project_type
-        # The status of the online editing project. Valid values:
-        # 
-        # \\- Draft
-        # 
-        # \\- Editing
-        # 
-        # \\- Producing
-        # 
-        # \\- Produced
-        # 
-        # \\- ProduceFailed
+        # The status of the cloud editing project. Valid values:
+        # - Draft
+        # - Editing
+        # - Producing
+        # - Produced
+        # - ProduceFailed
         self.status = status
-        # The template type. Valid values:
-        # 
-        # - Timeline: a regular template.
-        # 
-        # - VETemplate: an advanced template.
+        # The templatetype. Valid values:
+        # - Timeline: regular template.
+        # - VETemplate: advanced template.
         self.template_type = template_type
-        # The title of the online editing project.
+        # The title of the cloud editing project.
         self.title = title
 
     def validate(self):

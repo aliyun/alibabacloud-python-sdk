@@ -13,7 +13,7 @@ class ListDNADBRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # The IDs of the media fingerprint libraries. We recommend that you query at most 10 libraries at a time. Separate multiple library IDs with commas (,).
+        # The list of media fingerprint library IDs. We recommend that you specify a maximum of 10 IDs at a time. Separate multiple IDs with commas (,).
         self.dbids = dbids
         self.owner_account = owner_account
         self.owner_id = owner_id

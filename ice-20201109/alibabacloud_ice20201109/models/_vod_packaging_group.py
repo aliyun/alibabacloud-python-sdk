@@ -14,11 +14,17 @@ class VodPackagingGroup(DaraModel):
         domain_name: str = None,
         group_name: str = None,
     ):
+        # The approximate number of packaged assets in the packaging group. This value cannot be used as a strict real-time count.
         self.approximate_asset_count = approximate_asset_count
+        # The number of packaging configurations in the packaging group.
         self.configuration_count = configuration_count
+        # The creation time of the packaging group. This value is returned by the service.
         self.create_time = create_time
+        # The description of the packaging group.
         self.description = description
+        # The playback domain name of the packaging group. All VOD packaged assets in the same packaging group share the same domain name.
         self.domain_name = domain_name
+        # The name of the packaging group. It is unique per user, up to 128 characters in length, and matches the format [A-Za-z0-9_-]+.
         self.group_name = group_name
 
     def validate(self):

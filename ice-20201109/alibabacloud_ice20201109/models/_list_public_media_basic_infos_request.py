@@ -17,65 +17,45 @@ class ListPublicMediaBasicInfosRequest(DaraModel):
     ):
         # The business type of the media asset. Valid values:
         # 
-        # - sticker
+        # - sticker: sticker
         # 
-        # - bgm
+        # - bgm: background music
         # 
-        # - bgi
+        # - bgi: background image
         self.business_type = business_type
-        # Specifies whether to return the basic information of the media asset.
+        # Specifies whether to include basic file information in the response.
         self.include_file_basic_info = include_file_basic_info
-        # The maximum number of entries to return.
+        # The maximum number of entries to return for a single request.
         # 
         # Maximum value: 100. Default value: 10.
         self.max_results = max_results
-        # The media tag. All media assets that contain the specified media tag are returned. Valid values:
-        # 
-        # - Sticker tags:
-        # 
-        #   - sticker-atmosphere
-        # 
-        #   - sticker-bubble
-        # 
-        #   - sticker-cute
-        # 
-        #   - sticker-daily
-        # 
-        #   - sticker-expression
-        # 
-        #   - sticker-gif
-        # 
-        # - Background music (BGM) tags:
-        # 
-        #   - bgm-romantic
-        # 
-        #   - bgm-cuisine
-        # 
-        #   - bgm-chinese-style
-        # 
-        #   - bgm-upbeat
-        # 
-        #   - bgm-dynamic
-        # 
-        #   - bgm-relaxing
-        # 
-        #   - bgm-quirky
-        # 
-        #   - bgm-beauty
-        # 
-        # - Background image (BGI) tags:
-        # 
-        #   - bgi-grad
-        # 
-        #   - bgi-solid
-        # 
-        #   - bgi-pic
+        # The media asset tag. The system matches media assets based on this mediaTagId and returns all media assets that contain this tag. Valid values:
+        # - sticker: stickers
+        #   - sticker-atmosphere: atmosphere
+        #   - sticker-bubble: bubble
+        #   - sticker-cute: cute
+        #   - sticker-daily: daily
+        #   - sticker-expression: expression
+        #   - sticker-gif: GIF
+        # - bgm: background music
+        #   - bgm-romantic: romantic
+        #   - bgm-cuisine: cuisine
+        #   - bgm-chinese-style: Chinese style
+        #   - bgm-upbeat: upbeat
+        #   - bgm-dynamic: dynamic
+        #   - bgm-relaxing: relaxing
+        #   - bgm-quirky: quirky
+        #   - bgm-beauty: fashion and beauty
+        # - bgi: background images
+        #   - bgi-grad: gradient background
+        #   - bgi-solid: solid color background
+        #   - bgi-pic: image background
         self.media_tag_id = media_tag_id
-        # The pagination token that is used in the next request to retrieve a new page of results. You do not need to specify this parameter for the first request. You must specify the token that is obtained from the previous query as the value of NextToken.
+        # The token that indicates the position from which the next query starts. An empty value indicates that all data has been read.
         self.next_token = next_token
-        # The page number. Default value: 1
+        # The current page number. Default value: 1.
         self.page_no = page_no
-        # The number of entries per page. Default value: 10. Maximum value: 100.
+        # The number of entries to return on each page. Default value: 10. Maximum value: 100.
         self.page_size = page_size
 
     def validate(self):

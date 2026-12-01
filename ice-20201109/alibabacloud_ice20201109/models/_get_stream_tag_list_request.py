@@ -17,27 +17,26 @@ class GetStreamTagListRequest(DaraModel):
         sort_by: str = None,
         start_time: str = None,
     ):
-        # The end of the query time range, based on the tagging timestamp. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+        # The end time of the tagging operation. Format: yyyy-MM-ddTHH:mm:ssZ (UTC).
         self.end_time = end_time
-        # The ID of the media asset.
+        # The media asset ID.
         self.media_id = media_id
         # The namespace.
         self.namespace = namespace
-        # The pagination token that is used in the next request to retrieve a new page of results.
+        # The token for the next query.
         self.next_token = next_token
-        # The page number. Default value: 1.
+        # The current page number for paging in the paged query. Default value: 1.
         self.page_no = page_no
-        # The number of entries per page. Valid values: 1 to 100. Default value: 10.
+        # The number of entries per page. Valid values: 1 to 50. Default value: 10.
         self.page_size = page_size
-        # The name of the search library.
+        # The search library.
         self.search_lib_name = search_lib_name
-        # The sorting order for the results. Valid values:
-        # 
-        # - StartTime:Desc (default): Sort by creation time in descending order.
-        # 
-        # - StartTime:Asc: Sort by creation time in ascending order.
+        # The sorting method for query results. Valid values:
+        # - StartTime:Desc: Sorts the results by creation time in descending order.
+        # - StartTime:Asc: Sorts the results by creation time in ascending order.
+        # Default value: StartTime:Desc.
         self.sort_by = sort_by
-        # The start of the query time range, based on the tagging timestamp. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+        # The start time of the tagging operation. Format: yyyy-MM-ddTHH:mm:ssZ (UTC).
         self.start_time = start_time
 
     def validate(self):

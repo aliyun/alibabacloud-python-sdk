@@ -10,9 +10,9 @@ class QueryIProductionJobRequest(DaraModel):
         client_token: str = None,
         job_id: str = None,
     ):
-        # A token that ensures request idempotence.
+        # The idempotency parameter.
         self.client_token = client_token
-        # The intelligent job ID.
+        # The ID of the intelligent job.
         # 
         # This parameter is required.
         self.job_id = job_id

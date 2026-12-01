@@ -11,14 +11,11 @@ class SetYikeUserRoleRequest(DaraModel):
         yike_user_id: str = None,
     ):
         # The user role. Valid values:
-        # 
-        # - SuperAdmin: Super Admin.
-        # 
-        # - Admin: Admin.
-        # 
-        # - RegularUser: Regular User.
+        # - SuperAdmin: Primary administrator.
+        # - Admin: Administrator.
+        # - RegularUser: Regular member.
         self.role_name = role_name
-        # The sub-account user ID.
+        # The ID of the RAM user.
         self.yike_user_id = yike_user_id
 
     def validate(self):

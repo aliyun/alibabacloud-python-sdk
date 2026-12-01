@@ -9,7 +9,7 @@ class CloseMediaConnectFlowFailoverRequest(DaraModel):
         self,
         flow_id: str = None,
     ):
-        # The ID of the MediaConnect flow.
+        # The MediaConnect instance ID.
         self.flow_id = flow_id
 
     def validate(self):

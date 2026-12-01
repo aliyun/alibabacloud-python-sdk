@@ -12,17 +12,15 @@ class CreateStreamToSearchLibResponseBody(DaraModel):
         request_id: str = None,
         success: str = None,
     ):
-        # The status code returned.
+        # The return code.
         self.code = code
-        # The ID of the media asset.
+        # The media asset ID.
         self.media_id = media_id
-        # The ID of the request.
+        # Id of the request
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
-        # 
-        # - true: succeeded.
-        # 
-        # - false: failed.
+        # Indicates whether the call is successful. Valid values:
+        # - true: The call is successful.
+        # - false: The call fails.
         self.success = success
 
     def validate(self):

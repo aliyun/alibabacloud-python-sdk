@@ -25,39 +25,31 @@ class GetLiveSnapshotJobResponseBody(DaraModel):
     ):
         # The snapshot callback URL.
         self.callback_url = callback_url
-        # The time when the file was created.
+        # The creation time. The time is in ISO 8601 format and in UTC (ending with Z).
         self.create_time = create_time
         # The job ID.
         self.job_id = job_id
-        # The name of the job.
+        # The job name.
         self.job_name = job_name
-        # The time when the file was last modified.
+        # The last modified time.
         self.last_modified = last_modified
-        # The naming format of the snapshot captured in overwrite mode.
+        # The overwrite snapshot format.
         self.overwrite_format = overwrite_format
         # The request ID.
         self.request_id = request_id
-        # The naming format of the snapshot captured in time series mode.
+        # The sequence snapshot format.
         self.sequence_format = sequence_format
         # The output information.
         self.snapshot_output = snapshot_output
-        # The state of the job.
-        # 
-        # Valid values:
-        # 
-        # - init: The job is not started.
-        # 
-        # - paused: The job is paused.
-        # 
-        # - started: The job is in progress.
+        # The job status.
         self.status = status
         # The input information.
         self.stream_input = stream_input
         # The template ID.
         self.template_id = template_id
-        # The name of the template.
+        # The template name.
         self.template_name = template_name
-        # The interval between two adjacent snapshots.
+        # The snapshot interval. Unit: seconds.
         self.time_interval = time_interval
 
     def validate(self):
@@ -169,9 +161,9 @@ class GetLiveSnapshotJobResponseBodyStreamInput(DaraModel):
         type: str = None,
         url: str = None,
     ):
-        # The type of the input stream. The value can only be rtmp.
+        # The input type. Currently, only RTMP is supported.
         self.type = type
-        # The URL of the input stream.
+        # The input URL.
         self.url = url
 
     def validate(self):
@@ -207,11 +199,11 @@ class GetLiveSnapshotJobResponseBodySnapshotOutput(DaraModel):
         endpoint: str = None,
         storage_type: str = None,
     ):
-        # The bucket of the output endpoint. If the storage type is set to oss, the OSS bucket is returned.
+        # The bucket of the output endpoint. The OSS bucket is returned when the type is oss.
         self.bucket = bucket
-        # The output endpoint. If the storage type is set to oss, the Object Storage Service (OSS) domain name is returned.
+        # The output endpoint. The OSS domain name is returned when the type is oss.
         self.endpoint = endpoint
-        # The storage type. The value can only be oss.
+        # The storage type. Currently, only OSS is supported.
         self.storage_type = storage_type
 
     def validate(self):

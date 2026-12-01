@@ -13,7 +13,7 @@ class ListDNADBResponseBody(DaraModel):
         dblist: List[main_models.ListDNADBResponseBodyDBList] = None,
         request_id: str = None,
     ):
-        # The queried media fingerprint libraries.
+        # The list of media fingerprint libraries.
         self.dblist = dblist
         # The request ID.
         self.request_id = request_id
@@ -66,24 +66,17 @@ class ListDNADBResponseBodyDBList(DaraModel):
         # The description of the media fingerprint library.
         self.description = description
         # The model of the media fingerprint library. Valid values:
-        # 
-        # - **Video**
-        # 
-        # - **Audio**
-        # 
-        # - **Image**
-        # 
-        # - **Text** (supported only in the China (Shanghai) region)
+        # - **Video**: Video.
+        # - **Audio**: Audio.
+        # - **Image**: Image.
+        # - **Text**: Text. Only supported in the China (Shanghai) region.
         self.model = model
         # The name of the media fingerprint library.
         self.name = name
-        # The state of the media fingerprint library. Default value: **offline**. \\*\\*\\*\\*Valid values:
-        # 
-        # - **offline**: The media fingerprint library is offline.
-        # 
-        # - **active**: The media fingerprint library is online.
-        # 
-        # - **deleted**: The media fingerprint library is deleted.
+        # The status of the media fingerprint library. Default value: **offline**. **active** indicates that the library is available. Valid values:
+        # - **offline**: Offline.
+        # - **active**: Online.
+        # - **deleted**: Deleted.
         self.status = status
 
     def validate(self):

@@ -17,7 +17,7 @@ class ListLiveRecordJobsResponseBody(DaraModel):
         sort_by: str = None,
         total_count: int = None,
     ):
-        # The list of live stream recording jobs.
+        # The list of real-time recording jobs.
         self.live_record_jobs = live_record_jobs
         # The page number. Default value: 1.
         self.page_no = page_no
@@ -25,9 +25,9 @@ class ListLiveRecordJobsResponseBody(DaraModel):
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
-        # The sorting order. By default, the query results are sorted by creation time in descending order.
+        # The sorting parameter. By default, jobs are sorted in descending order of creation time.
         self.sort_by = sort_by
-        # The total number of entries returned.
+        # The total number of records.
         self.total_count = total_count
 
     def validate(self):
@@ -101,7 +101,7 @@ class ListLiveRecordJobsResponseBodyLiveRecordJobs(DaraModel):
         template_id: str = None,
         template_name: str = None,
     ):
-        # The time when the job was created.
+        # The creation time. The time follows the ISO 8601 standard and is in UTC (ending with Z).
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mmZ
         self.create_time = create_time
@@ -111,9 +111,9 @@ class ListLiveRecordJobsResponseBodyLiveRecordJobs(DaraModel):
         self.name = name
         # The callback URL.
         self.notify_url = notify_url
-        # The storage address of the recording.
+        # The storage address for the recording.
         self.record_output = record_output
-        # The state of the recording job.
+        # The status of the recording job.
         self.status = status
         # The URL of the live stream.
         self.stream_input = stream_input
@@ -239,17 +239,11 @@ class ListLiveRecordJobsResponseBodyLiveRecordJobsRecordOutput(DaraModel):
         endpoint: str = None,
         type: str = None,
     ):
-        # The bucket name.
+        # The name of the bucket.
         self.bucket = bucket
         # The endpoint of the storage service.
         self.endpoint = endpoint
         # The type of the storage address.
-        # 
-        # Valid values:
-        # 
-        # - vod
-        # 
-        # - oss
         self.type = type
 
     def validate(self):

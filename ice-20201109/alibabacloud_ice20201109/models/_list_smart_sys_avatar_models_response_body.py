@@ -16,9 +16,9 @@ class ListSmartSysAvatarModelsResponseBody(DaraModel):
     ):
         # The request ID.
         self.request_id = request_id
-        # A list of system digital avatars.
+        # The list of digital humans.
         self.smart_sys_avatar_model_list = smart_sys_avatar_model_list
-        # The total number of system digital avatars.
+        # The total number of system digital human avatars.
         self.total_count = total_count
 
     def validate(self):
@@ -73,21 +73,21 @@ class ListSmartSysAvatarModelsResponseBodySmartSysAvatarModelList(DaraModel):
         video_url: str = None,
         width: int = None,
     ):
-        # The digital avatar ID. Use this ID when you submit a rendering job or use the digital avatar in an intelligent timeline.
+        # The ID of the digital human. This ID is used to submit a standalone digital human rendering task or use the digital human avatar in an intelligent timeline.
         self.avatar_id = avatar_id
-        # The digital avatar name.
+        # The name of the digital human.
         self.avatar_name = avatar_name
         # The video bitrate.
         self.bitrate = bitrate
-        # The URL of the sample cover for the digital avatar.
+        # The URL of the sample cover image for the digital human.
         self.cover_url = cover_url
-        # The video height.
+        # The height of the video resolution.
         self.height = height
-        # Indicates whether portrait mask rendering is supported.
+        # Specifies whether portrait mask rendering is supported.
         self.output_mask = output_mask
-        # The URL of the sample video for the digital avatar.
+        # The URL of the sample video for the digital human.
         self.video_url = video_url
-        # The video width.
+        # The width of the video resolution.
         self.width = width
 
     def validate(self):

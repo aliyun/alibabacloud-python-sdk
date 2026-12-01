@@ -13,9 +13,9 @@ class DeleteMediaInfosResponseBody(DaraModel):
         ignored_list: List[str] = None,
         request_id: str = None,
     ):
-        # The IDs or URLs of media assets that cannot be deleted. Generally, media assets cannot be deleted if you do not have the required permissions.
+        # The list of media asset IDs or URLs (exactly as entered) that cannot be deleted. This is generally caused by a lack of permissions.
         self.forbidden_list = forbidden_list
-        # The IDs or URLs of ignored media assets. An error occurred while obtaining such media assets.
+        # The list of IDs or input URLs (exactly as entered) that encountered errors.
         self.ignored_list = ignored_list
         # The request ID.
         self.request_id = request_id

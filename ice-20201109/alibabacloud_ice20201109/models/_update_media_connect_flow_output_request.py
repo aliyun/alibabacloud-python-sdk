@@ -18,23 +18,23 @@ class UpdateMediaConnectFlowOutputRequest(DaraModel):
     ):
         # The IP address whitelist.
         self.cidrs = cidrs
-        # The flow ID.
+        # The instance ID of the flow.
         # 
         # This parameter is required.
         self.flow_id = flow_id
-        # The output name.
+        # The name of the output.
         # 
         # This parameter is required.
         self.output_name = output_name
-        # The output URL. You can modify this parameter only when the output type is RTMP-PUSH or SRT-Caller.
+        # The output URL. You can modify this parameter when the output type is RTMP-PUSH or SRT-Caller.
         self.output_to_url = output_to_url
-        # The maximum number of viewers.
+        # The maximum number of concurrent viewers.
         self.player_limit = player_limit
-        # The latency for the SRT stream. You can modify this parameter only when the source type is SRT-Listener or SRT-Caller.
+        # The SRT latency. You can modify this parameter when the input type is SRT-Listener or SRT-Caller.
         self.srt_latency = srt_latency
-        # The SRT key. You can modify this parameter only when the source type is SRT-Listener or SRT-Caller.
+        # The SRT encryption passphrase. You can modify this parameter when the input type is SRT-Listener or SRT-Caller.
         self.srt_passphrase = srt_passphrase
-        # The encryption key length. You can modify this parameter only when the source type is SRT-Listener or SRT-Caller.
+        # The SRT encryption key length. You can modify this parameter when the input type is SRT-Listener or SRT-Caller.
         self.srt_pbkey_len = srt_pbkey_len
 
     def validate(self):

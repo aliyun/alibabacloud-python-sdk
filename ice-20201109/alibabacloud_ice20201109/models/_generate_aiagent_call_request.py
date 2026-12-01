@@ -17,29 +17,29 @@ class GenerateAIAgentCallRequest(DaraModel):
         user_data: str = None,
         user_id: str = None,
     ):
-        # The AI agent ID.
+        # The agent ID.
         # 
         # This parameter is required.
         self.aiagent_id = aiagent_id
-        # The agent template configuration. The configuration you provide merges with the agent template configuration in the console. If you omit this parameter, the agent uses the default configuration from the console.
+        # The agent template configurations. The specified configurations are merged and updated with the agent template configurations in the console. If you do not specify this parameter, the default configurations of the agent in the console are used.
         # 
-        # > Compatibility with `TemplateConfig`: Fields in `AgentConfig` take precedence. If a field is specified in `TemplateConfig` but not in `AgentConfig`, the system uses the value from `TemplateConfig`. We recommend using `AgentConfig` instead of `TemplateConfig`.
+        # > Compatibility rules for TemplateConfig: The fields in AgentConfig take precedence. If TemplateConfig contains fields that are not specified in AgentConfig, the fields in TemplateConfig are used. We recommend that you use AgentConfig instead of TemplateConfig.
         self.agent_config = agent_config
-        # The chat synchronization configuration.
+        # The configurations for synchronizing chat records.
         self.chat_sync_config = chat_sync_config
-        # Optional. The expiration time of the token in seconds. Default value: 3600. Value range: 0 to 604800.
+        # Optional. The expiration time of the token. Unit: seconds. Default value: 3600. Valid values: 0 to 604800.
         self.expire = expire
-        # A unique identifier for the session. If not provided, a new session is created.
+        # The unique identifier of the conversation. Default value: none.
         self.session_id = session_id
-        # - This configuration merges with the agent template configuration in the console.
+        # - The specified configurations are merged and updated with the agent template configurations in the console.
         # 
-        # - If you omit this parameter, the agent uses the default configuration from the console.
+        # - If you do not specify this parameter, the default configurations of the agent in the console are used.
         # 
-        # > The agent template configuration. This parameter is deprecated. Use the AgentConfig parameter instead.
+        # > The agent template configurations. **[Deprecated]** This parameter is deprecated. For more information, see the AgentConfig parameter.
         self.template_config = template_config
-        # User data.
+        # The custom user information.
         self.user_data = user_data
-        # The username in the channel. If you do not specify a username, one is automatically generated. The username can be up to 64 characters in length.
+        # The username in the conversation channel. If you do not specify this parameter, the system automatically generates a username. The username can be up to 64 characters in length.
         self.user_id = user_id
 
     def validate(self):
@@ -118,9 +118,9 @@ class GenerateAIAgentCallRequestChatSyncConfig(DaraModel):
         imaiagent_id: str = None,
         receiver_id: str = None,
     ):
-        # The ID of the Instant Messaging (IM) agent.
+        # The ID of the IM agent.
         self.imaiagent_id = imaiagent_id
-        # The user ID of the recipient.
+        # The ID of the receiving user.
         self.receiver_id = receiver_id
 
     def validate(self):

@@ -13,15 +13,15 @@ class QueryTraceM3u8JobListRequest(DaraModel):
         page_number: int = None,
         page_size: int = None,
     ):
-        # The end of the creation time range for the query, in UNIX timestamp format.
+        # The end time for creation, in UNIX timestamp format.
         self.create_time_end = create_time_end
-        # The start of the creation time range for the query, in UNIX timestamp format.
+        # The start time for creation, in UNIX timestamp format.
         self.create_time_start = create_time_start
-        # The job ID. You can obtain the value of this parameter from the response of the SubmitTraceM3u8Job operation.
+        # The job ID. You can obtain it from the response parameters returned when you submit a video tracing watermark m3u8 job.
         self.job_id = job_id
         # The page number.
         self.page_number = page_number
-        # The number of entries to return on each page.
+        # The number of entries per page.
         self.page_size = page_size
 
     def validate(self):

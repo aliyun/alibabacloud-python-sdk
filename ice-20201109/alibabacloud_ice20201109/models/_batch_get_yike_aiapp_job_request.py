@@ -9,7 +9,7 @@ class BatchGetYikeAIAppJobRequest(DaraModel):
         self,
         job_ids: str = None,
     ):
-        # A list of job IDs, separated by commas.
+        # The list of task IDs. Separate multiple IDs with commas.
         self.job_ids = job_ids
 
     def validate(self):

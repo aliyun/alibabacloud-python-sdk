@@ -15,7 +15,7 @@ class UploadMediaByURLResponseBody(DaraModel):
     ):
         # The request ID.
         self.request_id = request_id
-        # An array of upload jobs.
+        # The information about multiple jobs.
         self.upload_jobs = upload_jobs
 
     def validate(self):
@@ -59,11 +59,11 @@ class UploadMediaByURLResponseBodyUploadJobs(DaraModel):
         media_id: str = None,
         source_url: str = None,
     ):
-        # The upload job ID.
+        # The upload task ID.
         self.job_id = job_id
-        # The media ID.
+        # The media asset ID.
         self.media_id = media_id
-        # The source URL corresponding to the upload job.
+        # The source file URL of the upload task.
         self.source_url = source_url
 
     def validate(self):

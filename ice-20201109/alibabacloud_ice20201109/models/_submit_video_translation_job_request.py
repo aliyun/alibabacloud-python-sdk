@@ -20,32 +20,29 @@ class SubmitVideoTranslationJobRequest(DaraModel):
         title: str = None,
         user_data: str = None,
     ):
-        # A client-generated token that ensures the idempotence of the request.
+        # Ensures the idempotence of the request.
         self.client_token = client_token
-        # The job description.
+        # The task description.
         self.description = description
-        # Configuration parameters for the video translation job, specified as a JSON string.
+        # The configuration parameters for the video translation task. Must be in JSON format.
         self.editing_config = editing_config
-        # The input parameters for the video translation job.
-        # 
-        # - The input can be a video or a subtitle file.
-        # 
-        # - The value must be a JSON string.
+        # The input parameters for the video translation task.
+        # - Supports videos and subtitle files as input.
+        # - Must be in JSON format.
         self.input_config = input_config
-        # Output parameters for the video translation job. The output can be a video or a subtitle file.
+        # The output parameters for the video translation task. Supports video and subtitle file types as output.
         self.output_config = output_config
         self.signature = signature
-        # The system automatically populates this parameter. You do not need to set it.
+        # Automatically populated. You do not need to specify this parameter.
         self.signature_mehtod = signature_mehtod
         self.signature_nonce = signature_nonce
-        # The system automatically populates this parameter. You do not need to set it.
+        # Automatically populated. You do not need to specify this parameter.
         self.signature_type = signature_type
         self.signature_version = signature_version
-        # The job title.
+        # The task title.
         self.title = title
-        # User data for the job, provided as a JSON string. The string can be up to 512 bytes long.
-        # 
-        # - Use this parameter to [configure a custom callback URL](https://help.aliyun.com/document_detail/451631.html).
+        # The custom information in JSON format. The maximum length is 512 bytes.
+        # - [Supports custom callback URL configuration](https://help.aliyun.com/document_detail/451631.html)
         self.user_data = user_data
 
     def validate(self):

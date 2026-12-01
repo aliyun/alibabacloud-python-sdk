@@ -12,20 +12,16 @@ class AddCategoryRequest(DaraModel):
         type: str = None,
     ):
         # The category name.
-        # 
-        # - The value can be up to 64 bytes in length.
-        # 
-        # - The value must be encoded in UTF-8.
+        # - The maximum length is 64 bytes.
+        # - UTF-8 encoding.
         # 
         # This parameter is required.
         self.cate_name = cate_name
-        # The ID of the parent category.
+        # The parent category ID.
         self.parent_id = parent_id
-        # The type of the category. Valid values:
-        # 
-        # - default: audio, video, and image files. This is the default value.
-        # 
-        # - material: short video materials.
+        # The category type. Valid values:
+        # - default (default): audio, video, and image category.                                 
+        # - material: short video material category.
         self.type = type
 
     def validate(self):

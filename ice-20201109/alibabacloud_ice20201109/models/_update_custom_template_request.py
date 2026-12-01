@@ -13,7 +13,7 @@ class UpdateCustomTemplateRequest(DaraModel):
     ):
         # The template name.
         self.name = name
-        # The [template parameters](https://help.aliyun.com/document_detail/448291.html).
+        # The [template parameter](https://help.aliyun.com/document_detail/448291.html).
         self.template_config = template_config
         # The template ID.
         # 

@@ -16,17 +16,17 @@ class ListWorkflowTasksResponseBody(DaraModel):
         task_list: List[main_models.ListWorkflowTasksResponseBodyTaskList] = None,
         total_count: int = None,
     ):
-        # The maximum number of entries returned in this response.
+        # The maximum number of tasks returned for the current request.
         self.max_results = max_results
-        # A pagination token.
+        # The pagination token for the next page.
         # 
         # This parameter is required.
         self.next_token = next_token
         # The ID of the request.
         self.request_id = request_id
-        # The media workflow tasks.
+        # The list of media workflow tasks.
         self.task_list = task_list
-        # The total number of entries returned. By default, this parameter is not returned.
+        # The total number of entries that meet the current request conditions. This parameter is optional and is not returned by default.
         self.total_count = total_count
 
     def validate(self):
@@ -92,29 +92,22 @@ class ListWorkflowTasksResponseBodyTaskList(DaraModel):
         user_data: str = None,
         workflow: main_models.ListWorkflowTasksResponseBodyTaskListWorkflow = None,
     ):
-        # The time the task was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        # The time when the task was created. Format: yyyy-MM-ddTHH:mm:ssZ.
         self.create_time = create_time
-        # The time the task was completed. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        # The time when the task was created. Format: yyyy-MM-ddTHH:mm:ssZ.
         self.finish_time = finish_time
-        # The task state.
-        # 
-        # **Valid values**:
-        # 
-        # - Init: Initializing
-        # 
-        # - Failed
-        # 
-        # - Canceled
-        # 
-        # - Processing
-        # 
-        # - Succeed
+        # The status of the task. Valid values:
+        # - Init: The task is initialized.
+        # - Failed: The task failed.
+        # - Canceled: The task is canceled.
+        # - Processing: The task is being executed.
+        # - Succeed: The task succeeded.
         self.status = status
         # The ID of the workflow task.
         self.task_id = task_id
-        # The input data for the workflow task.
+        # The input of the workflow task.
         self.task_input = task_input
-        # The custom data that was passed when the task was submitted.
+        # The custom fields specified when the workflow task is submitted.
         self.user_data = user_data
         # The information about the workflow template.
         self.workflow = workflow
@@ -188,23 +181,21 @@ class ListWorkflowTasksResponseBodyTaskListWorkflow(DaraModel):
         type: str = None,
         workflow_id: str = None,
     ):
-        # The creation time of the workflow template.
+        # The time when the workflow template was created. The time is in ISO 8601 format and in UTC (ending with Z).
         self.create_time = create_time
-        # The source of the media file. Valid values:
-        # 
-        # - OSS: an OSS object.
-        # 
-        # - Media: a media asset.
+        # The media source. Valid values:
+        # - OSS: OSS file.
+        # - Media: Media asset.
         self.media_type = media_type
-        # The last modification time of the workflow template.
+        # The time when the workflow template was last modified. The time is in YYYY-MM-DD HH:mm:ss Z format and includes the time zone offset.
         self.modified_time = modified_time
         # The name of the workflow template.
         self.name = name
         # The status of the workflow template.
         self.status = status
-        # The type of the workflow template.
+        # The templatetype of the workflow.
         self.type = type
-        # The workflow ID.
+        # The ID of the workflow.
         self.workflow_id = workflow_id
 
     def validate(self):

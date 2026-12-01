@@ -12,7 +12,7 @@ class PrecheckYikeAIAppJobRequest(DaraModel):
     ):
         # The application ID.
         self.app_id = app_id
-        # The application\\"s runtime parameters, serialized as a JSON string.
+        # The application\"s runtime parameters, serialized as a JSON string.
         self.app_params = app_params
 
     def validate(self):

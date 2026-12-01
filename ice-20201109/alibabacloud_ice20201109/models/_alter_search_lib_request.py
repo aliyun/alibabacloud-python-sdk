@@ -10,9 +10,8 @@ class AlterSearchLibRequest(DaraModel):
         search_lib_config: str = None,
         search_lib_name: str = None,
     ):
-        # The configuration of the search library, in JSON string format. The fields include the following:
-        # 
-        # - faceGroupIds: The IDs of custom face recognition libraries. You can create these libraries by calling the CreateRecognitionLib operation. You can specify up to three library IDs, separated by commas (,).
+        # The search library configuration in JSON string format. The configuration includes the following fields:
+        # - faceGroupIds: the IDs of the self-registered face libraries created by calling CreateRecognitionLib. You can specify up to three self-registered face libraries, separated by commas (,).
         self.search_lib_config = search_lib_config
         # The search library.
         # 

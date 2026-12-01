@@ -17,9 +17,9 @@ class GetMediaConnectFlowResponseBody(DaraModel):
         self.content = content
         # The description of the API call.
         self.description = description
-        # Request ID
+        # The request ID.
         self.request_id = request_id
-        # The return code. A value of 0 indicates success.
+        # The returned status code. A value of 0 indicates success.
         self.retcode = retcode
 
     def validate(self):
@@ -73,18 +73,19 @@ class GetMediaConnectFlowResponseBodyContent(DaraModel):
         flow_status: str = None,
         start_time: str = None,
     ):
-        # The creation time of the MediaConnect Flow instance.
+        # The creation time of the flow. The time is in ISO 8601 format in UTC (ending with Z).
         self.create_time = create_time
-        # Indicates whether Input Failover is enabled for the flow. Valid values: `yes` and `no`.
+        # Indicates whether dual-stream disaster recovery is enabled for the flow input. Valid values: yes and no.
         self.flow_failover = flow_failover
-        # The ID of the MediaConnect Flow instance.
+        # The flow instance ID.
         self.flow_id = flow_id
-        # The name of the MediaConnect Flow instance.
+        # The name of the flow instance.
         self.flow_name = flow_name
+        # The region to which the flow instance belongs.
         self.flow_region = flow_region
-        # The status of the MediaConnect Flow instance.
+        # The status of the flow.
         self.flow_status = flow_status
-        # The start time of the MediaConnect Flow instance.
+        # The start time of the flow. The time is in ISO 8601 format in UTC (ending with Z).
         self.start_time = start_time
 
     def validate(self):

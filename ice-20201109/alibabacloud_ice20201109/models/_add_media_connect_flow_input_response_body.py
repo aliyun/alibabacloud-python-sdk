@@ -13,13 +13,13 @@ class AddMediaConnectFlowInputResponseBody(DaraModel):
         request_id: str = None,
         ret_code: int = None,
     ):
-        # Response body
+        # The response body.
         self.content = content
-        # API call description
+        # The API call description.
         self.description = description
-        # Request ID
+        # The request ID.
         self.request_id = request_id
-        # Error code. A value of 0 indicates success.
+        # The returned error code. A value of 0 indicates success.
         self.ret_code = ret_code
 
     def validate(self):
@@ -68,8 +68,9 @@ class AddMediaConnectFlowInputResponseBodyContent(DaraModel):
         inner_input_url: str = None,
         input_url: str = None,
     ):
+        # The internal network push IP address. This parameter is valid only when cloud access is established through an Express Connect circuit.
         self.inner_input_url = inner_input_url
-        # Input URL
+        # The input URL.
         self.input_url = input_url
 
     def validate(self):

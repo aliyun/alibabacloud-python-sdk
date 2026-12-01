@@ -14,44 +14,41 @@ class LiveManifestConfig(DaraModel):
         min_buffer_time: int = None,
         min_update_period: int = None,
         min_video_bitrate: int = None,
+        part_hold_back_ms: int = None,
         presentation_delay: int = None,
         segment_count: int = None,
         segment_template_format: str = None,
         stream_order: str = None,
     ):
-        # The type of ad markers to include in the manifest.
-        # 
-        # *   NONE: Removes all ad markers.
-        # *   DATE_RANGE: Inserts EXT-X-DATERANGE tags (HLS spec). Valid for HLS/HLS-CMAF endpoints.
-        # *   XML: Inserts XML-based ad markers (DASH spec). Valid for DASH endpoints.
+        # The ad markers supported in the playlist. Valid values:
+        # - NONE: removes ad markers.
+        # - DATE_RANGE: uses the EXT-X-DATERANGE marker in the HLS specification. Available when the endpoint protocol is HLS or HLS_CMAF.
+        # - XML: uses XML ad markers in the DASH specification. Available when the endpoint protocol is DASH.
         self.ad_markers = ad_markers
-        # The interval, in seconds, at which to insert the EXT-X-PROGRAM-DATE-TIME tag into the playlist. By default, no tags are inserted. Valid values: 1 to 3600. Applies only to HLS and HLS-CMAF endpoints.
+        # The interval at which the EXT-X-PROGRAM-DATE-TIME time tag is inserted, in seconds. By default, no tag is inserted. Valid values: 1 to 3600. Applicable to the HLS and HLS_CMAF protocols.
         self.date_time_interval = date_time_interval
-        # The duration of the startover window, in seconds. It defines the maximum time a viewer can seek backward in the live stream. Valid values: 1 to 3600. Default value: 60. Applies only to DASH endpoints.
+        # The maximum time-shift duration during live streaming, in seconds. Valid values: 1 to 3600. Default value: 60. Applicable to DASH.
         self.manifest_duration = manifest_duration
-        # The maximum bitrate threshold (in bits per second) that video tracks must be at or below to be available for playback from this endpoint. It must be a positive integer. If not set, no maximum bitrate is enforced.
+        # The maximum input bitrate threshold, in bit/s. The video track must have a bitrate less than or equal to this threshold to be played from this endpoint. Valid values: integers greater than 0. Default value: empty, which indicates that no maximum bitrate is set.
         self.max_video_bitrate = max_video_bitrate
-        # The minimum buffer time, in seconds. Valid values: 1 to 30. Default value: the duration of two segments. Applies only to DASH endpoints.
-        # 
-        # Note: Setting this value too low may cause playback to stutter. We recommend a value no less than two segment durations.
+        # The minimum buffer time, in seconds. Valid values: 1 to 30. Default value: the duration of two segments. Applicable only to DASH. Note: A small minimum buffer time may cause stuttering during playback. Set this value to no less than the duration of two segments.
         self.min_buffer_time = min_buffer_time
-        # The minimum update period for the manifest, in seconds. Valid values: 1 to 3600. Default value: the duration of two segments. Applies only to DASH endpoints.
-        # 
-        # Note: For smooth playback, set this value to be less than MinBufferTime.
+        # The minimum update interval, in seconds. Valid values: 1 to 3600. Default value: the duration of two segments. Applicable to DASH. Note: Set this parameter to a value less than the minimum buffer time. A large value may cause stuttering during DASH playback.
         self.min_update_period = min_update_period
-        # The minimum bitrate threshold (in bits per second) that video tracks must be at or above to be available for playback from this endpoint. It must be a positive integer. If not set, no minimum bitrate is enforced.
+        # The minimum input bitrate threshold, in bit/s. The video track must have a bitrate greater than or equal to this threshold to be played from this endpoint. Valid values: integers greater than 0. Default value: empty, which indicates that no minimum bitrate is set.
         self.min_video_bitrate = min_video_bitrate
-        # The suggested presentation delay, in seconds. Valid values: 1 to 60. Default value: the duration of three segments.
+        # The part segment cache duration, in milliseconds. The minimum value is twice the PartDurationMs, and the maximum value is three times the SegmentDuration. Applicable only to LL_HLS_CMAF.
+        self.part_hold_back_ms = part_hold_back_ms
+        # The recommended playback start delay, in seconds. Valid values: 1 to 60. Default value: the duration of three segments.
         self.presentation_delay = presentation_delay
-        # The number of segments to include in the playlist. Applies to HLS and HLS-CMAF protocols. If not set, the channel\\"s default configuration is used. Valid values: 2 to 100.
+        # The number of segments. Applicable to the HLS and HLS_CMAF protocols. By default, the configuration of the channel is used. Valid values: 2 to 100.
         self.segment_count = segment_count
-        # The format of the segment template. Only NUMBER_TIMELINE is supported (default). Applies only to DASH endpoints.
+        # The segment template. Currently, only NUMBER_TIMELINE is supported. Default value: NUMBER_TIMELINE. Applicable to DASH.
         self.segment_template_format = segment_template_format
-        # The order of streams in the master playlist. Valid values:
-        # 
-        # *   ORIGINAL: Preserves the original order of the input streams.
-        # *   VIDEO_BITRATE_ASCENDING: sorts the streams in ascending order of bitrates, from lowest to highest.
-        # *   VIDEO_BITRATE_DESCENDING: sorts the streams in descending order of bitrates, from highest to lowest.
+        # The stream sorting rule. Valid values:
+        # - ORIGINAL: keeps the sorting of the input sub-playlists.
+        # - VIDEO_BITRATE_ASCENDING: sorts video streams in ascending order of bitrate.
+        # - VIDEO_BITRATE_DESCENDING: sorts video streams in descending order of bitrate.
         self.stream_order = stream_order
 
     def validate(self):
@@ -82,6 +79,9 @@ class LiveManifestConfig(DaraModel):
 
         if self.min_video_bitrate is not None:
             result['MinVideoBitrate'] = self.min_video_bitrate
+
+        if self.part_hold_back_ms is not None:
+            result['PartHoldBackMs'] = self.part_hold_back_ms
 
         if self.presentation_delay is not None:
             result['PresentationDelay'] = self.presentation_delay
@@ -119,6 +119,9 @@ class LiveManifestConfig(DaraModel):
 
         if m.get('MinVideoBitrate') is not None:
             self.min_video_bitrate = m.get('MinVideoBitrate')
+
+        if m.get('PartHoldBackMs') is not None:
+            self.part_hold_back_ms = m.get('PartHoldBackMs')
 
         if m.get('PresentationDelay') is not None:
             self.presentation_delay = m.get('PresentationDelay')

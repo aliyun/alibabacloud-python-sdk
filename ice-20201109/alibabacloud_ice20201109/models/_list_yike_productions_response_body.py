@@ -15,9 +15,9 @@ class ListYikeProductionsResponseBody(DaraModel):
         production_list: List[main_models.ListYikeProductionsResponseBodyProductionList] = None,
         request_id: str = None,
     ):
-        # The maximum number of results returned on each page.
+        # The maximum number of results.
         self.max_results = max_results
-        # A pagination token. If more results are available, you can use this token in the next request to retrieve the next page of results. If this field is empty, all results have been returned.
+        # The next token.
         self.next_token = next_token
         # The list of projects.
         self.production_list = production_list
@@ -86,15 +86,15 @@ class ListYikeProductionsResponseBodyProductionList(DaraModel):
         self.auth = auth
         # The cover URL.
         self.cover_url = cover_url
-        # The creation time of the project.
+        # The creation time. The time follows the ISO 8601 standard and is in UTC (ending with Z).
         self.create_time = create_time
-        # The creator name.
+        # The username of the creator.
         self.create_user_name = create_user_name
         # The project description.
         self.description = description
         # The project ID.
         self.production_id = production_id
-        # The title of the project.
+        # The title.
         self.title = title
         # The workspace ID.
         self.workspace_id = workspace_id

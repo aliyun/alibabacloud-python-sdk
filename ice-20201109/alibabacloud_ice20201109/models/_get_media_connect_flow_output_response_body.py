@@ -15,11 +15,11 @@ class GetMediaConnectFlowOutputResponseBody(DaraModel):
     ):
         # The response body.
         self.content = content
-        # The call description.
+        # The description of the API call.
         self.description = description
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # The returned error code. A value of 0 indicates the call is successful.
+        # The returned error code. A value of 0 indicates success.
         self.ret_code = ret_code
 
     def validate(self):
@@ -78,51 +78,29 @@ class GetMediaConnectFlowOutputResponseBodyContent(DaraModel):
         srt_passphrase: str = None,
         srt_pbkey_len: int = None,
     ):
-        # The IP address whitelist in CIDR format. CIDR blocks are separated with commas (,).
+        # The IP address whitelist in CIDR format. Multiple CIDR blocks are separated by commas (,).
         self.cidrs = cidrs
-        # The time when the flow was created.
+        # The time when the flow was created. The time follows the ISO 8601 standard in UTC (ending with Z).
         self.create_time = create_time
-        # Indicates whether the output is disabled. Valid values: yes or no.
+        # Indicates whether the output is disabled. Valid values: yes and no.
         self.forbid = forbid
-        # The output name.
+        # The name of the output.
         self.output_name = output_name
-        # The output type.
-        # 
-        # Valid values:
-        # 
-        # - RTMP-PUSH
-        # 
-        # - SRT-Caller
-        # 
-        # - RTMP-PULL
-        # 
-        # - SRT-Listener
-        # 
-        # - Flow
+        # The output protocol.
         self.output_protocol = output_protocol
         # The output URL.
         self.output_url = output_url
-        # The ID of the destination flow. This parameter is returned when the output type is Flow.
+        # The peer Flow instance ID. This parameter is required when the output type is Flow.
         self.pair_flow_id = pair_flow_id
-        # The source name of the destination flow. This parameter is returned when the output type is Flow.
+        # The input name of the peer flow. This parameter is required when the output type is Flow.
         self.pair_input_name = pair_input_name
-        # The maximum number of viewers.
+        # The maximum number of players.
         self.player_limit = player_limit
-        # The latency for the SRT stream. Unit: milliseconds. This parameter is returned when the source type is SRT-Listener or SRT-Caller.
+        # The SRT latency in milliseconds. This parameter is required only when the input type is SRT-Listener or SRT-Caller.
         self.srt_latency = srt_latency
-        # The SRT key. This parameter is returned when the source type is SRT-Listener or SRT-Caller.
+        # The SRT encryption passphrase. This parameter is required only when the input type is SRT-Listener or SRT-Caller.
         self.srt_passphrase = srt_passphrase
-        # The encryption key length. This parameter is returned when the source type is SRT-Listener or SRT-Caller.
-        # 
-        # Valid values:
-        # 
-        # - 0
-        # 
-        # - 16
-        # 
-        # - 24
-        # 
-        # - 32
+        # The SRT encryption key length. This parameter is required only when the input type is SRT-Listener or SRT-Caller.
         self.srt_pbkey_len = srt_pbkey_len
 
     def validate(self):

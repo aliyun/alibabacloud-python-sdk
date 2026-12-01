@@ -14,19 +14,8 @@ class MediaConvertJobFeature(DaraModel):
         metadata: Dict[str, str] = None,
         watermarks: List[main_models.MediaConvertJobFeatureWatermarks] = None,
     ):
-        # Clip settings.
         self.clip = clip
-        # Specifies the metadata for the output video container format, provided as JSON key-value pairs. Example: `{"key1":"value1","key2":"value2"}`.
-        # 
-        # - Maximum key length: 64 characters.
-        # 
-        # - Maximum value length: 512 characters.
-        # 
-        # You can add a maximum of four metadata key-value pairs.
         self.metadata = metadata
-        # A list of watermark settings to overlay on the video. If specified, these settings override the corresponding parameters in the specified watermark template.
-        # 
-        # - You can add a maximum of four watermarks per transcoding job.
         self.watermarks = watermarks
 
     def validate(self):
@@ -90,113 +79,19 @@ class MediaConvertJobFeatureWatermarks(DaraModel):
         x: str = None,
         y: str = None,
     ):
-        # Specifies whether the font size of the text watermark adapts to the output video resolution.
-        # 
-        # - `true`: The font size is adaptive.
-        # 
-        # - `false`: The font size is fixed.
-        # 
-        # - Default value: `false`.
         self.adaptive = adaptive
-        # The border color of the text watermark.
-        # 
-        # - Default value: `black`.
         self.border_color = border_color
-        # The border width of the text watermark.
-        # 
-        # - Unit: pixels.
-        # 
-        # - Value range: [0, 4096].
-        # 
-        # - Default value: `0`.
         self.border_width = border_width
-        # The content of the text watermark.
         self.content = content
-        # The opacity of the font.
-        # 
-        # - Value range: (0, 1].
-        # 
-        # - Default value: `1.0`.
         self.font_alpha = font_alpha
-        # The font color of the text watermark.
-        # 
-        # - Default value: `black`.
         self.font_color = font_color
-        # The font name for the text watermark.
-        # 
-        # - Default value: `SimSun`.
         self.font_name = font_name
-        # The font size of the text watermark.
-        # 
-        # - Value range: (4, 120).
-        # 
-        # - Default value: `16`.
         self.font_size = font_size
-        # The height of the watermark. If specified, this value overrides the corresponding parameter in the watermark template. You can specify the value in two ways:
-        # 
-        # - As an integer, representing the height in pixels.
-        # 
-        #   - Unit: pixels.
-        # 
-        #   - Value range: [8, 4096].
-        # 
-        # - As a decimal, representing the ratio of the height to the height of the output video.
-        # 
-        #   - Value range: (0, 1).
-        # 
-        #   - Supports up to four decimal places, such as `0.9999`. The system truncates additional digits.
         self.height = height
-        # The ID of the watermark template.
         self.template_id = template_id
-        # The type of the watermark.
-        # 
-        # - `Text`: A text watermark. You must also set the text watermark parameters.
-        # 
-        # - `Image`: An image watermark. You must also set the image watermark parameters.
-        # 
-        # Default value: The system automatically determines the type based on the watermark template.
         self.type = type
-        # The width of the watermark. If specified, this value overrides the corresponding parameter in the watermark template. You can specify the value in two ways:
-        # 
-        # - As an integer, representing the width in pixels.
-        # 
-        #   - Unit: pixels.
-        # 
-        #   - Value range: [8, 4096].
-        # 
-        # - As a decimal, representing the ratio of the width to the width of the output video.
-        # 
-        #   - Value range: (0, 1).
-        # 
-        #   - Supports up to four decimal places, such as `0.9999`. The system truncates additional digits.
         self.width = width
-        # The horizontal offset of the watermark relative to the output video. If specified, this value overrides the corresponding parameter in the watermark template. You can specify the value in two ways:
-        # 
-        # - As an integer, representing the offset in pixels.
-        # 
-        #   - Unit: pixels.
-        # 
-        #   - Value range: [8, 4096].
-        # 
-        # - As a decimal, representing the ratio of the offset to the width of the output video.
-        # 
-        #   - Value range: (0, 1).
-        # 
-        #   - Supports up to four decimal places, such as `0.9999`. The system truncates additional digits.
         self.x = x
-        # The vertical offset of the watermark relative to the output video. If specified, this value overrides the corresponding parameter in the watermark template. You can specify the value in two ways:
-        # 
-        # - As an integer, representing the offset in pixels.
-        # 
-        #   - Unit: pixels.
-        # 
-        #   - Value range: [8, 4096].
-        # 
-        # - As a decimal, representing the ratio of the offset to the height of the output video.
-        # 
-        #   - Value range: (0, 1).
-        # 
-        #   - Supports up to four decimal places, such as `0.9999`. The system truncates additional digits.
         self.y = y
 
     def validate(self):
@@ -303,15 +198,7 @@ class MediaConvertJobFeatureClip(DaraModel):
         config_to_clip_first_part: str = None,
         time_span: main_models.MediaConvertJobFeatureClipTimeSpan = None,
     ):
-        # Specifies whether to clip the first segment before concatenation.
-        # 
-        # - `true`: The system clips the first segment before concatenation and transcoding.
-        # 
-        # - `false`: The system first concatenates and transcodes the segments, and then clips the resulting video.
-        # 
-        # - Default value: `false`.
         self.config_to_clip_first_part = config_to_clip_first_part
-        # The time span for the clip.
         self.time_span = time_span
 
     def validate(self):
@@ -349,29 +236,8 @@ class MediaConvertJobFeatureClipTimeSpan(DaraModel):
         end: str = None,
         seek: str = None,
     ):
-        # Specifies the duration of the clip, relative to the `Seek` time. By default, the clip extends to the end of the video. You can specify either `Duration` or `End`, but not both. If `End` is specified, `Duration` is ignored.
-        # 
-        # - Format: `hh:mm:ss[.SSS]` or `sssss[.SSS]`.
-        # 
-        # - Value range: `[00:00:00.000, 23:59:59.999]` or `[0.000, 86399.999]`.
-        # 
-        # - Example: `00:01:59.999` or `180.30`.
         self.duration = duration
-        # Specifies the end time of the clip. You can specify either `End` or `Duration`, but not both. If `End` is specified, `Duration` is ignored.
-        # 
-        # - Format: `hh:mm:ss[.SSS]` or `sssss[.SSS]`.
-        # 
-        # - Value range: `[00:00:00.000, 23:59:59.999]` or `[0.000, 86399.999]`.
-        # 
-        # - Example: `00:01:59.999` or `180.30`.
         self.end = end
-        # Specifies the start time of the clip. If this parameter is not set, the clip starts from the beginning of the video.
-        # 
-        # - Format: `hh:mm:ss[.SSS]` or `sssss[.SSS]`.
-        # 
-        # - Value range: `[00:00:00.000, 23:59:59.999]` or `[0.000, 86399.999]`.
-        # 
-        # - Example: `00:01:59.999` or `180.30`.
         self.seek = seek
 
     def validate(self):

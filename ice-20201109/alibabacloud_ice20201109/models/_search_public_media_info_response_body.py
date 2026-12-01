@@ -14,11 +14,11 @@ class SearchPublicMediaInfoResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # Public copyright media asset information
+        # The public copyright media asset information.
         self.public_media_infos = public_media_infos
-        # Request ID
+        # The request ID.
         self.request_id = request_id
-        # The total amount of Data under the current request conditions.
+        # The total number of entries that match the request conditions.
         self.total_count = total_count
 
     def validate(self):
@@ -69,13 +69,13 @@ class SearchPublicMediaInfoResponseBodyPublicMediaInfos(DaraModel):
         media_info: main_models.SearchPublicMediaInfoResponseBodyPublicMediaInfosMediaInfo = None,
         remaining_auth_time: str = None,
     ):
-        # Indicates whether you have purchased a resource plan that includes this media asset.
+        # Indicates whether the user has purchased a resource plan that includes the media asset.
         self.authorized = authorized
-        # Whether the media asset is collected.
+        # Indicates whether the media asset has been added to favorites.
         self.favorite = favorite
-        # Media asset information
+        # The media asset information.
         self.media_info = media_info
-        # Remaining validity period of the resource plan (Day)
+        # The remaining validity period of the resource plan, in days.
         self.remaining_auth_time = remaining_auth_time
 
     def validate(self):
@@ -125,11 +125,11 @@ class SearchPublicMediaInfoResponseBodyPublicMediaInfosMediaInfo(DaraModel):
         media_basic_info: main_models.SearchPublicMediaInfoResponseBodyPublicMediaInfosMediaInfoMediaBasicInfo = None,
         media_id: str = None,
     ):
-        # Dynamic metadata
+        # The dynamic metadata.
         self.dynamic_meta_data = dynamic_meta_data
         # BasicInfo
         self.media_basic_info = media_basic_info
-        # Media asset ID
+        # The media asset ID.
         self.media_id = media_id
 
     def validate(self):
@@ -188,35 +188,35 @@ class SearchPublicMediaInfoResponseBodyPublicMediaInfosMediaInfoMediaBasicInfo(D
         title: str = None,
         user_data: str = None,
     ):
-        # Media Asset Business Type
+        # The business type of the media asset.
         self.business_type = business_type
-        # Categorization
+        # The category.
         self.category = category
-        # Thumbnail URL
+        # The cover URL.
         self.cover_url = cover_url
-        # Media Asset Creation Time
+        # The creation time of the media asset. The time is in the ISO 8601 format and in UTC (ending with Z).
         self.create_time = create_time
-        # Media Asset Deletion Time
+        # The deletion time of the media asset. The time is in the ISO 8601 format and in UTC (ending with Z).
         self.deleted_time = deleted_time
-        # Content description
+        # The content description.
         self.description = description
         # MediaId
         self.media_id = media_id
-        # Label
+        # The tags.
         self.media_tags = media_tags
-        # Media asset media type
+        # The media type of the media asset.
         self.media_type = media_type
-        # Updated At
+        # The modification time of the media asset. The time is in the ISO 8601 format and in UTC (ending with Z).
         self.modified_time = modified_time
-        # Source
+        # The source.
         self.source = source
-        # sprite
+        # The sprite images.
         self.sprite_images = sprite_images
-        # Resource status
+        # The resource status.
         self.status = status
-        # title
+        # The title.
         self.title = title
-        # User Data
+        # The user data.
         self.user_data = user_data
 
     def validate(self):
@@ -329,15 +329,13 @@ class SearchPublicMediaInfoResponseBodyPublicMediaInfosMediaInfoDynamicMetaData(
         data: str = None,
         type: str = None,
     ):
-        # Metadata JSON string
+        # The metadata JSON string.
         self.data = data
-        # Type. Valid values:
+        # The type. Valid values:
         # 
-        # - "ai": AI data processed and normalized from original AI results
-        # 
-        # - "user-defined": User-defined metadata
-        # 
-        # - "system": System-provided
+        # - ai: AI data processed from original AI results.
+        # - user-defined: user-defined metadata.
+        # - system: system-provided metadata.
         self.type = type
 
     def validate(self):

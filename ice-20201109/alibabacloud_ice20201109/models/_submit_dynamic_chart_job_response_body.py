@@ -10,9 +10,9 @@ class SubmitDynamicChartJobResponseBody(DaraModel):
         job_id: str = None,
         request_id: str = None,
     ):
-        # The Job ID.
+        # The task ID.
         self.job_id = job_id
-        # The Request ID.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):

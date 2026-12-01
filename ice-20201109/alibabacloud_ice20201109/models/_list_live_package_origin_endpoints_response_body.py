@@ -17,17 +17,20 @@ class ListLivePackageOriginEndpointsResponseBody(DaraModel):
         sort_by: str = None,
         total_count: int = None,
     ):
-        # The origin endpoints returned.
+        # The live packaging origin endpoints.
         self.live_package_origin_endpoints = live_package_origin_endpoints
         # The page number.
         self.page_no = page_no
         # The number of entries per page.
         self.page_size = page_size
-        # The request ID.
+        # The unique ID of the request.
         self.request_id = request_id
-        # The sort order. Valid values: `asc` and `desc` (default).
+        # The sorting order. Valid values:
+        # - `asc`: Ascending order.
+        # - `desc`: Descending order.
+        # Default value: `desc`.
         self.sort_by = sort_by
-        # The total number of entries returned.
+        # The total number of entries.
         self.total_count = total_count
 
     def validate(self):
@@ -107,29 +110,29 @@ class ListLivePackageOriginEndpointsResponseBodyLivePackageOriginEndpoints(DaraM
     ):
         # The authorization code.
         self.authorization_code = authorization_code
-        # The channel name.
+        # The name of the channel.
         self.channel_name = channel_name
-        # The time when the endpoint was created.
+        # The creation time. The time is displayed in the ISO 8601 standard in UTC (ending with Z).
         self.create_time = create_time
-        # The endpoint description.
+        # The description of the endpoint.
         self.description = description
-        # The endpoint name.
+        # The name of the endpoint.
         self.endpoint_name = endpoint_name
-        # The endpoint URL.
+        # The URL of the endpoint.
         self.endpoint_url = endpoint_url
-        # The channel group name.
+        # The name of the channel group.
         self.group_name = group_name
-        # The IP address blacklist.
+        # The IP blacklist.
         self.ip_blacklist = ip_blacklist
-        # The IP address whitelist.
+        # The IP whitelist.
         self.ip_whitelist = ip_whitelist
         # The time when the endpoint was last modified.
         self.last_modified = last_modified
-        # The playlist name.
+        # The name of the manifest.
         self.manifest_name = manifest_name
         # The distribution protocol.
         self.protocol = protocol
-        # The number of days that time-shifted content is available.
+        # The time-shift duration in days.
         self.timeshift_vision = timeshift_vision
 
     def validate(self):

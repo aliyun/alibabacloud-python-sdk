@@ -12,16 +12,19 @@ class LivePackagingConfig(DaraModel):
         self,
         drm_config: main_models.LivePackagingConfigDrmConfig = None,
         live_manifest_configs: List[main_models.LiveManifestConfig] = None,
+        part_duration_ms: int = None,
         segment_duration: int = None,
         use_audio_rendition_groups: bool = None,
     ):
-        # Configuration for the DRM provider. To disable DRM, leave all fields in this object empty.
+        # The DRM encryption provider configuration. If encryption is not used, leave all fields empty.
         self.drm_config = drm_config
-        # Live stream manifest configuration. Only one configuration is supported.
+        # The live streaming manifest configuration. Up to one configuration is supported.
         self.live_manifest_configs = live_manifest_configs
-        # The duration of each output segment, in seconds. If not set, this defaults to the channel\\"s configured segment duration. The final segment duration is a multiple of the source segment duration that is closest to and not less than this value. Valid values: 1 to 30.
+        # The duration of an LL-HLS part or an LL-DASH chunk in milliseconds. The value must be no less than 200 and no greater than the segment duration in milliseconds.
+        self.part_duration_ms = part_duration_ms
+        # The duration of each segment in seconds. Default value: the segment duration of the channel. The actual segment duration is the nearest multiple of the source segment duration that is greater than or equal to the configured value. Valid values: 1 to 30.
         self.segment_duration = segment_duration
-        # Specifies whether to create separate audio rendition groups for TS segments.
+        # Specifies whether to separate audio tracks for TS segments.
         self.use_audio_rendition_groups = use_audio_rendition_groups
 
     def validate(self):
@@ -45,6 +48,9 @@ class LivePackagingConfig(DaraModel):
             for k1 in self.live_manifest_configs:
                 result['LiveManifestConfigs'].append(k1.to_map() if k1 else None)
 
+        if self.part_duration_ms is not None:
+            result['PartDurationMs'] = self.part_duration_ms
+
         if self.segment_duration is not None:
             result['SegmentDuration'] = self.segment_duration
 
@@ -65,6 +71,9 @@ class LivePackagingConfig(DaraModel):
                 temp_model = main_models.LiveManifestConfig()
                 self.live_manifest_configs.append(temp_model.from_map(k1))
 
+        if m.get('PartDurationMs') is not None:
+            self.part_duration_ms = m.get('PartDurationMs')
+
         if m.get('SegmentDuration') is not None:
             self.segment_duration = m.get('SegmentDuration')
 
@@ -83,29 +92,29 @@ class LivePackagingConfigDrmConfig(DaraModel):
         system_ids: List[str] = None,
         url: str = None,
     ):
-        # The content ID in the DRM system. The maximum length is 256 characters. Letters, digits, underscores (_), and hyphens (-) are supported. You must ensure this ID is unique to prevent playback failures.
+        # The content ID in the DRM system. Format: [A-Za-z0-9_-]+. Maximum length: 256 characters. You must ensure the uniqueness of the content ID. Otherwise, DRM playback may fail.
         self.content_id = content_id
-        # The encryption method. Valid value:
+        # The encryption algorithm. Valid values:
+        # - SAMPLE_AES
         # 
-        # *   SAMPLE_AES
-        # 
-        # If not specified, encryption is disabled.
+        # Default value: empty, which indicates no encryption.
         self.encryption_method = encryption_method
-        # A 128-bit, 16-byte hex value represented by a 32-character string that is used with the key for encrypting data blocks. If you leave this parameter empty, MediaPackage creates a constant initialization vector (IV). If it is specified, the value is passed to the DRM service.
+        # The optional 128-bit (16-byte) hexadecimal value represented by a 32-character string, used with the key for encrypted data blocks. If you do not specify this value, MediaPackage creates a constant initialization vector (IV). Default value: empty. If specified, the value is passed through to the provider as a constant initialization vector.
         self.iv = iv
-        # The key rotation interval for DRM, in seconds. The default value of 0 disables key rotation.
+        # The DRM key rotation interval in seconds. Default value: 0, which indicates that keys are not rotated.
         self.rotate_period = rotate_period
-        # The ID of the DRM system. The supported systems depend on the protocol.
+        # The DRM system IDs, which are determined by the protocol type used.
+        # - DASH: supports Google Widevine and Microsoft PlayReady
+        # - HLS: not supported
+        # - HLS_CMAF: supports Apple FairPlay, Google Widevine, and Microsoft PlayReady
         # 
-        # *   DASH: Supports Google Widevine and Microsoft PlayReady.
-        # *   HLS: DRM is not supported.
-        # *   HLS-CMAF: Supports Apple FairPlay, Google Widevine, and Microsoft PlayReady.
-        # 
-        # The corresponding System IDs are:
-        # 
-        # *   Apple FairPlay: 94ce86fb-07ff-4f43-adb8-93d2fa968ca2
-        # *   Google Widevine: edef8ba9-79d6-4ace-a3c8-27dcd51d21ed
-        # *   Microsoft PlayReady: 9a04f079-9840-4286-ab92-e65be0885f95
+        # The following three DRM systems are supported, with their corresponding system IDs:
+        # - Apple FairPlay:
+        # 94ce86fb-07ff-4f43-adb8-93d2fa968ca2
+        # - Google Widevine:
+        # edef8ba9-79d6-4ace-a3c8-27dcd51d21ed
+        # - Microsoft PlayReady:
+        # 9a04f079-9840-4286-ab92-e65be0885f95.
         self.system_ids = system_ids
         # The URL of the DRM key provider.
         self.url = url

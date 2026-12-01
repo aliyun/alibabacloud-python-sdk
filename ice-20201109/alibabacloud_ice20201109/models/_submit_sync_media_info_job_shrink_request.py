@@ -16,7 +16,7 @@ class SubmitSyncMediaInfoJobShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.input_shrink = input_shrink
-        # The job name.
+        # The name of the job.
         self.name = name
         # The scheduling parameters. This parameter is optional.
         self.schedule_config_shrink = schedule_config_shrink

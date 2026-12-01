@@ -11,17 +11,14 @@ class SubYikeUserCreditResponseBody(DaraModel):
         request_id: str = None,
         result: bool = None,
     ):
-        # The error code returned if the operation fails. A possible value is:
-        # 
-        # - `NOT_ENOUGH_ALLOCATE_CREDIT_QUOTA`: The sub-account\\"s credit balance is insufficient.
+        # The error code returned when the deduction fails. Valid values:
+        # - NOT_ENOUGH_ALLOCATE_CREDIT_QUOTA: the credit balance of the RAM user is insufficient.
         self.error_code = error_code
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the operation succeeded.
-        # 
-        # - `true`: The operation succeeded.
-        # 
-        # - `false`: The operation failed.
+        # Indicates whether the deduction is successful. Valid values:
+        # - true: Successful.
+        # - false: Failed.
         self.result = result
 
     def validate(self):

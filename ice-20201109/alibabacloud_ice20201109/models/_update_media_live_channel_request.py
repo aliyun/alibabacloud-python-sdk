@@ -19,19 +19,19 @@ class UpdateMediaLiveChannelRequest(DaraModel):
     ):
         # The audio settings.
         self.audio_settings = audio_settings
-        # The ID of the channel.
+        # The channel ID.
         # 
         # This parameter is required.
         self.channel_id = channel_id
-        # The inputs associated with the channel.
+        # The input attachment settings.
         # 
         # This parameter is required.
         self.input_attachments = input_attachments
-        # The name of the channel. Letters, digits, hyphens (-), and underscores (_) are supported. It can be up to 64 characters in length.
+        # The channel name. The name can contain letters, digits, hyphens (-), and underscores (_). The name can be up to 64 characters in length.
         # 
         # This parameter is required.
         self.name = name
-        # The output groups.
+        # The output group configuration.
         # 
         # This parameter is required.
         self.output_groups = output_groups
@@ -133,37 +133,28 @@ class UpdateMediaLiveChannelRequestVideoSettings(DaraModel):
         video_codec_type: str = None,
         width: int = None,
     ):
-        # The height of the output. If you set it to 0 or leave it empty, the height automatically adapts to the specified width to maintain the original aspect ratio.
-        # 
+        # The height of the video resolution. If you do not specify this parameter or set it to 0, the height is automatically scaled based on the width.
         # Valid values:
-        # 
-        # - For regular transcoding, the larger dimension cannot exceed 3840 px, and the smaller one cannot exceed 2160 px.
-        # 
-        # - For Narrowband HD™ transcoding, the larger dimension cannot exceed 1920 px, and the smaller one cannot exceed 1080 px.
+        # - For standard transcoding: max(Width, Height) < 3840 and min(Width, Height) < 2160.
+        # - For Narrowband HD transcoding: max(Width, Height) < 1920 and min(Width, Height) < 1080.
         self.height = height
-        # The name of the video settings. Letters, digits, hyphens (-), and underscores (_) are supported. It can be up to 64 characters in length.
+        # The name of the video setting. The name can contain letters, digits, hyphens (-), and underscores (_). It can be up to 64 characters in length.
         # 
         # This parameter is required.
         self.name = name
         # The video codec. Valid values: H264 and H265.
         self.video_codec = video_codec
-        # The video encoding settings.
+        # The video codec settings.
         self.video_codec_setting = video_codec_setting
         # The video transcoding method. Valid values:
-        # 
-        # - NORMAL: regular transcoding
-        # 
-        # - NBHD: Narrowband HD™ transcoding
-        # 
-        # If not specified, regular transcoding is used by default.
+        # - NORMAL: standard transcoding.
+        # - NBHD: Narrowband HD transcoding.
+        # Default value: NORMAL.
         self.video_codec_type = video_codec_type
-        # The width of the output. If you set it to 0 or leave it empty, the width automatically adapts to the specified height to maintain the original aspect ratio.
-        # 
+        # The width of the video resolution. If you do not specify this parameter or set it to 0, the width is automatically scaled based on the height.
         # Valid values:
-        # 
-        # - For regular transcoding, the larger dimension cannot exceed 3840 px, and the smaller one cannot exceed 2160 px.
-        # 
-        # - For Narrowband HD™ transcoding, the larger dimension cannot exceed 1920 px, and the smaller one cannot exceed 1080 px.
+        # - For standard transcoding: max(Width, Height) < 3840 and min(Width, Height) < 2160.
+        # - For Narrowband HD transcoding: max(Width, Height) < 1920 and min(Width, Height) < 1080.
         self.width = width
 
     def validate(self):
@@ -226,13 +217,13 @@ class UpdateMediaLiveChannelRequestVideoSettingsVideoCodecSetting(DaraModel):
         gop: main_models.UpdateMediaLiveChannelRequestVideoSettingsVideoCodecSettingGop = None,
         rate: main_models.UpdateMediaLiveChannelRequestVideoSettingsVideoCodecSettingRate = None,
     ):
-        # The video encoding settings.
+        # The video codec detail settings.
         self.codec_detail = codec_detail
-        # The frame rate. If it is not specified, the source specification is used.
+        # The video frame rate settings. If you do not specify this parameter, the frame rate settings of the source video are used.
         self.framerate = framerate
-        # The GOP setting. If it is not specified, the source specification is used.
+        # The video group of pictures (GOP) settings. If you do not specify this parameter, the GOP settings of the source video are used.
         self.gop = gop
-        # The video encoding rate. If it is not specified, the source specification is used.
+        # The video encoding rate settings. If you do not specify this parameter, the rate settings of the source video are used.
         self.rate = rate
 
     def validate(self):
@@ -292,13 +283,13 @@ class UpdateMediaLiveChannelRequestVideoSettingsVideoCodecSettingRate(DaraModel)
         max_bitrate: int = None,
         rate_control_mode: str = None,
     ):
-        # The video bitrate. Unit: bit/s. If you set it to 0 or leave it empty, the source specification is used. Valid values: 50000 to 6000000. The value must be divisible by 1000.
+        # The video bitrate. Unit: bit/s. If you do not specify this parameter or set it to 0, the bitrate of the source video is used. Valid values: 50000 to 6000000. The value must be a multiple of 1000.
         self.bitrate = bitrate
-        # The video buffer size. Unit: bit/s. Valid values: 100000 to 6000000. The value must be divisible by 1000.
+        # The buffer size for video encoding. Unit: bit/s. Valid values: 100000 to 6000000. The value must be a multiple of 1000.
         self.buffer_size = buffer_size
-        # The maximum bitrate. Unit: bit/s. Valid values: 100000 to 6000000. The value must be divisible by 1000.
+        # The maximum bitrate for video encoding. Unit: bit/s. Valid values: 100000 to 6000000. The value must be a multiple of 1000.
         self.max_bitrate = max_bitrate
-        # The bitrate control mode. Valid values: CBR, ABR, and VBR.
+        # The rate control mode for video encoding. Valid values: CBR, ABR, and VBR.
         self.rate_control_mode = rate_control_mode
 
     def validate(self):
@@ -346,11 +337,11 @@ class UpdateMediaLiveChannelRequestVideoSettingsVideoCodecSettingGop(DaraModel):
         gop_size: int = None,
         gop_size_units: str = None,
     ):
-        # The number of B frames. Valid values: 1 to 3.
+        # The number of B-frames. Valid values: 1 to 3.
         self.bframes_num = bframes_num
-        # The GOP size. When GopSizeUnits is set to SECONDS, the value range is from 1 to 20. When GopSizeUnits is set to FRAMES, the value range is from 1 to 3000.
+        # The size of the video GOP. If the length unit is SECONDS, valid values are 1 to 20. If the length unit is FRAMES, valid values are 1 to 3000.
         self.gop_size = gop_size
-        # The GOP size unit. Valid values: FRAMES and SECONDS.
+        # The unit of the video GOP length. Valid values: FRAMES (frames) and SECONDS (seconds).
         self.gop_size_units = gop_size_units
 
     def validate(self):
@@ -392,11 +383,11 @@ class UpdateMediaLiveChannelRequestVideoSettingsVideoCodecSettingFramerate(DaraM
         framerate_denominator: int = None,
         framerate_numerator: int = None,
     ):
-        # The frame rate mode. Valid values: SPECIFIED (fixed frame rate) and FROM_SOURCE (use source specification).
+        # The frame rate setting mode. Valid values: SPECIFIED (fixed frame rate) and FROM_SOURCE (same as the source video).
         self.framerate_control = framerate_control
-        # The denominator of the fixed frame rate. The parameter is required when FramerateControl is set to SPECIFIED. Valid values: 1 to 60. The numerator must be divisible by the denominator.
+        # The denominator of the fixed frame rate. This parameter is required when the frame rate setting mode is set to SPECIFIED. Valid values: 1 to 60. The value must be divisible by the numerator.
         self.framerate_denominator = framerate_denominator
-        # The numerator of the fixed frame rate. The parameter is required when FramerateControl is set to SPECIFIED. Valid values: 1 to 60. The numerator must be divisible by the denominator.
+        # The numerator of the fixed frame rate. This parameter is required when the frame rate setting mode is set to SPECIFIED. Valid values: 1 to 60. The denominator must be divisible by the numerator.
         self.framerate_numerator = framerate_numerator
 
     def validate(self):
@@ -437,9 +428,9 @@ class UpdateMediaLiveChannelRequestVideoSettingsVideoCodecSettingCodecDetail(Dar
         level: str = None,
         profile: str = None,
     ):
-        # The video encoding level. It is not supported yet.
+        # The video encoding level. This parameter is not supported.
         self.level = level
-        # The H.264 profile. Valid values: BASELINE, HIGH, and MAIN. Default value: MAIN. The parameter takes effect only when the codec is H.264.
+        # The H.264 encoding profile. Valid values: BASELINE, HIGH, and MAIN. Default value: MAIN. This parameter takes effect only when the H.264 encoder is used.
         self.profile = profile
 
     def validate(self):
@@ -476,17 +467,17 @@ class UpdateMediaLiveChannelRequestOutputGroups(DaraModel):
         outputs: List[main_models.UpdateMediaLiveChannelRequestOutputGroupsOutputs] = None,
         type: str = None,
     ):
-        # The MediaPackage destination.
+        # The output group settings when the output group type is MediaPackage.
         self.media_package_group_setting = media_package_group_setting
-        # The name of the output group. Letters, digits, hyphens (-), and underscores (_) are supported. It can be up to 64 characters in length.
+        # The output group name. The name can contain letters, digits, hyphens (-), and underscores (_). The name can be up to 64 characters in length.
         # 
         # This parameter is required.
         self.name = name
-        # The outputs in the output group.
+        # The output list settings.
         # 
         # This parameter is required.
         self.outputs = outputs
-        # The output group type. Only MediaPackage is supported.
+        # The output group type. Currently, only MediaPackage is supported.
         # 
         # This parameter is required.
         self.type = type
@@ -549,23 +540,20 @@ class UpdateMediaLiveChannelRequestOutputGroupsOutputs(DaraModel):
         name: str = None,
         video_setting_name: str = None,
     ):
-        # The referenced AudioSettings.
+        # The list of referenced audio setting names.
         self.audio_setting_names = audio_setting_names
-        # The settings of the output delivered to MediaPackage.
+        # The output settings when the output group type is MediaPackage.
         self.media_package_output_setting = media_package_output_setting
         # The media type of the output. Valid values:
-        # 
-        # - 0: Audio and Video
-        # 
-        # - 1: Audio If you set the value to 1, you cannot reference VideoSettings.
-        # 
-        # - 2: Video. If you set the value to 2, you cannot reference AudioSettings.
+        # - 0: audio and video.
+        # - 1: audio only. If this value is set, you cannot reference video settings.
+        # - 2: video only. If this value is set, you cannot reference audio settings.
         self.media_type = media_type
-        # The name of the output. Letters, digits, hyphens (-), and underscores (_) are supported. It can be up to 64 characters in length.
+        # The output name. The name can contain letters, digits, hyphens (-), and underscores (_). The name can be up to 64 characters in length.
         # 
         # This parameter is required.
         self.name = name
-        # The name of the referenced VideoSettings.
+        # The name of the referenced video setting.
         self.video_setting_name = video_setting_name
 
     def validate(self):
@@ -620,9 +608,9 @@ class UpdateMediaLiveChannelRequestOutputGroupsOutputsMediaPackageOutputSetting(
         audio_group_id: str = None,
         name_modifier: str = None,
     ):
-        # The manifest audio group ID. To associate several audio tracks into one group, assign the same audio group ID. Viewers can select a track as needed. Letters, digits, hyphens (-), and underscores (_) are supported. It can be up to 40 characters in length.
+        # The manifest audio group ID settings. By specifying AudioGroupId, you can group multiple audio tracks into the same group to facilitate track selection during playback. The ID can contain letters, digits, hyphens (-), and underscores (_). The ID can be up to 40 characters in length.
         self.audio_group_id = audio_group_id
-        # The manifest name modifier. The child manifests include this modifier in their M3U8 file names. Letters, digits, hyphens (-), and underscores (_) are supported. The maximum length is 40 characters.
+        # The manifest suffix, which is generally used for naming child m3u8 files. The suffix can contain letters, digits, hyphens (-), and underscores (_). The suffix can be up to 40 characters in length.
         self.name_modifier = name_modifier
 
     def validate(self):
@@ -657,11 +645,11 @@ class UpdateMediaLiveChannelRequestOutputGroupsMediaPackageGroupSetting(DaraMode
         channel_name: str = None,
         group_name: str = None,
     ):
-        # ChannelName in MediaPackage.
+        # The ChannelName of the referenced MediaPackage.
         # 
         # This parameter is required.
         self.channel_name = channel_name
-        # GroupName in MediaPackage.
+        # The GroupName of the referenced MediaPackage.
         # 
         # This parameter is required.
         self.group_name = group_name
@@ -699,23 +687,19 @@ class UpdateMediaLiveChannelRequestInputAttachments(DaraModel):
         input_id: str = None,
         language_name: str = None,
     ):
-        # The audio selectors.
+        # The audio selector list.
         self.audio_selectors = audio_selectors
-        # The ID of the associated input.
+        # The ID of the attached input.
         # 
         # This parameter is required.
         self.input_id = input_id
-        # The tag that identifies the language of the RTMP input. It can be referenced by the output. The maximum length is 32 characters. Supported characters:
-        # 
-        # - Unicode letters
-        # 
-        # - Digits (0-9)
-        # 
-        # - Underscore (_)
-        # 
-        # - Hyphen (-)
-        # 
-        # - Space (a space cannot be at the beginning or end)
+        # The language name. This parameter is valid only for RTMP inputs and specifies the Name tag used by the output.
+        # The value can be up to 32 characters in length and supports the following character types:
+        # - Unicode letters of various languages: including Latin letters (such as English and French), Chinese, Arabic, and letters of other languages.
+        # - Digits: 0 to 9. 
+        # - Underscores (_) 
+        # - Hyphens (-)
+        # - Spaces: spaces can appear in the middle of the value, but not at the beginning or end.
         self.language_name = language_name
 
     def validate(self):
@@ -766,13 +750,13 @@ class UpdateMediaLiveChannelRequestInputAttachmentsAudioSelectors(DaraModel):
         audio_track_selection: List[main_models.UpdateMediaLiveChannelRequestInputAttachmentsAudioSelectorsAudioTrackSelection] = None,
         name: str = None,
     ):
-        # The audio language selection.
+        # The language selector.
         self.audio_language_selection = audio_language_selection
-        # The audio PID selection.
+        # The PID selector.
         self.audio_pid_selection = audio_pid_selection
-        # The audio track selection.
+        # The track selector.
         self.audio_track_selection = audio_track_selection
-        # The name of the audio selector. Letters, digits, hyphens (-), and underscores (_) are supported. It can be up to 64 characters in length.
+        # The audio selector name. The name can contain letters, digits, hyphens (-), and underscores (_). The name can be up to 64 characters in length.
         # 
         # This parameter is required.
         self.name = name
@@ -834,7 +818,7 @@ class UpdateMediaLiveChannelRequestInputAttachmentsAudioSelectorsAudioTrackSelec
         self,
         track_id: int = None,
     ):
-        # Specify one or more audio tracks from within a source using Track ID.
+        # The track ID of the input source stream. The value starts from 1.
         # 
         # This parameter is required.
         self.track_id = track_id
@@ -864,7 +848,7 @@ class UpdateMediaLiveChannelRequestInputAttachmentsAudioSelectorsAudioPidSelecti
         self,
         pid: int = None,
     ):
-        # Enter a specific PID from within a source.
+        # The PID of the input source stream.
         # 
         # This parameter is required.
         self.pid = pid
@@ -894,7 +878,7 @@ class UpdateMediaLiveChannelRequestInputAttachmentsAudioSelectorsAudioLanguageSe
         self,
         language_code: str = None,
     ):
-        # Enter a three-letter ISO 639-2 language code from within an audio source.
+        # The ISO 639-2 language code. The code is 3 characters in length.
         # 
         # This parameter is required.
         self.language_code = language_code
@@ -929,27 +913,25 @@ class UpdateMediaLiveChannelRequestAudioSettings(DaraModel):
         language_name: str = None,
         name: str = None,
     ):
-        # The audio codec. If it is not specified, the source specification is used. Valid values: aac and libfdk_aac.
+        # The audio codec type. If this parameter is left empty, the value is copy, which means the source codec is used.
+        # Valid values: aac and libfdk_aac.
         self.audio_codec = audio_codec
-        # The audio encoding settings.
+        # The audio codec settings.
         self.audio_codec_setting = audio_codec_setting
-        # The name of the audio selector.
+        # The audio selector name.
         self.audio_selector_name = audio_selector_name
-        # Enter a three-letter ISO 639-2 language code. If the audio track selected by the audio selector has a language code, the language code specified in the audio selector is used. If the selected audio track does not have a language code, or if the audio selector cannot find a track that matches its criteria, this language code is used.
+        # The ISO 639-2 language code. The code is 3 characters in length.
+        # If the output corresponding to the audio track selected by the selector has a language code, the language code of the selector takes precedence. If the audio track selected by the selector does not have a language code or no audio track matches the selector, this language code is used.
         self.language_code = language_code
-        # The tag that identifies the language of the RTMP input. It can be referenced by the output. The maximum length is 32 characters. Supported characters:
-        # 
-        # - Unicode letters
-        # 
-        # - Digits (0-9)
-        # 
-        # - Underscore (_)
-        # 
-        # - Hyphen (-)
-        # 
-        # - Space (a space cannot be at the beginning or end)
+        # The language name. This parameter is valid only for RTMP inputs and specifies the Name tag used by the output.
+        # The value can be up to 32 characters in length and supports the following character types:
+        # - Unicode letters of various languages: including Latin letters (such as English and French), Chinese, Arabic, and letters of other languages.
+        # - Digits: 0 to 9. 
+        # - Underscores (_) 
+        # - Hyphens (-)
+        # - Spaces: spaces can appear in the middle of the value, but not at the beginning or end.
         self.language_name = language_name
-        # The name of the audio settings. Letters, digits, hyphens (-), and underscores (_) are supported. It can be up to 64 characters in length.
+        # The audio setting name. The name can contain letters, digits, hyphens (-), and underscores (_). The name can be up to 64 characters in length.
         # 
         # This parameter is required.
         self.name = name
@@ -1015,7 +997,9 @@ class UpdateMediaLiveChannelRequestAudioSettingsAudioCodecSetting(DaraModel):
     ):
         # The audio bitrate. Unit: bit/s. Valid values: 8000 to 1000000. The value must be divisible by 1000.
         self.bitrate = bitrate
-        # The audio codec profile. When AudioCodec is set to aac, AAC-LOW and AAC-MAIN are supported. When AudioCodec is set to libfdk_aac, AAC-LOW, AAC-HE, and AAC-HEV2 are supported.
+        # The audio codec profile.
+        # When the codec is aac, valid values are AAC-LOW and AAC-MAIN.
+        # When the codec is libfdk_aac, valid values are AAC-LOW, AAC-HE, and AAC-HEV2.
         self.profile = profile
         # The audio sample rate. Unit: Hz. Valid values: 22050, 32000, 44100, 48000, and 96000.
         self.sample_rate = sample_rate

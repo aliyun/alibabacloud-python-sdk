@@ -13,7 +13,7 @@ class DeleteLiveSnapshotFilesResponseBody(DaraModel):
         delete_file_result_list: List[main_models.DeleteLiveSnapshotFilesResponseBodyDeleteFileResultList] = None,
         request_id: str = None,
     ):
-        # An array of deletion results.
+        # The list of deletion results.
         self.delete_file_result_list = delete_file_result_list
         # The ID of the request.
         self.request_id = request_id
@@ -58,9 +58,9 @@ class DeleteLiveSnapshotFilesResponseBodyDeleteFileResultList(DaraModel):
         create_timestamp: int = None,
         result: str = None,
     ):
-        # The creation timestamp of the file.
+        # The creation timestamp.
         self.create_timestamp = create_timestamp
-        # The deletion result. A value of `OK` indicates the operation succeeded. Other values indicate that it failed.
+        # The deletion result. OK indicates that the deletion was successful. Other values indicate that the deletion failed.
         self.result = result
 
     def validate(self):

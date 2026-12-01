@@ -18,7 +18,7 @@ class ListLiveTranscodeTemplatesResponseBody(DaraModel):
         self.request_id = request_id
         # The list of transcoding templates.
         self.template_content_list = template_content_list
-        # The total number of entries returned.
+        # The total number of entries.
         self.total_count = total_count
 
     def validate(self):
@@ -71,17 +71,17 @@ class ListLiveTranscodeTemplatesResponseBodyTemplateContentList(DaraModel):
         template_id: str = None,
         type: str = None,
     ):
-        # The category of the template. Valid values:
+        # The category of the template.
         self.category = category
-        # The time when the job was created.
+        # The creation time. The time is displayed in ISO 8601 format in UTC (ending with Z).
         self.create_time = create_time
-        # The template name.
+        # The name of the template.
         self.name = name
-        # The configuration of the template.
+        # The template configuration.
         self.template_config = template_config
-        # The template ID.
+        # The ID of the template.
         self.template_id = template_id
-        # The type of the template.
+        # The templatetype.
         self.type = type
 
     def validate(self):
@@ -191,17 +191,17 @@ class ListLiveTranscodeTemplatesResponseBodyTemplateContentListTemplateConfigVid
     ):
         # The video bitrate.
         self.bitrate = bitrate
-        # The encoding format.
+        # The video codec.
         self.codec = codec
         # The video frame rate.
         self.fps = fps
-        # The group of pictures (GOP) of the output video. Unit: frame.
+        # The video GOP. Unit: frames.
         self.gop = gop
-        # The vertical resolution of the video.
+        # The video height.
         self.height = height
-        # The encoding profile.
+        # The codec profile.
         self.profile = profile
-        # The horizontal resolution of the video.
+        # The video width.
         self.width = width
 
     def validate(self):
@@ -271,13 +271,13 @@ class ListLiveTranscodeTemplatesResponseBodyTemplateContentListTemplateConfigAud
     ):
         # The audio bitrate.
         self.bitrate = bitrate
-        # The number of sound channels.
+        # The number of audio channels.
         self.channels = channels
         # The audio codec.
         self.codec = codec
-        # The encoding profile.
+        # The codec profile.
         self.profile = profile
-        # The audio sampling rate.
+        # The audio sample rate.
         self.samplerate = samplerate
 
     def validate(self):

@@ -11,9 +11,9 @@ class GetLiveRecordJobResponseBody(DaraModel):
         record_job: main_models.GetLiveRecordJobResponseBodyRecordJob = None,
         request_id: str = None,
     ):
-        # The details of the recording job.
+        # The recording job.
         self.record_job = record_job
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -57,7 +57,7 @@ class GetLiveRecordJobResponseBodyRecordJob(DaraModel):
         template_id: str = None,
         template_name: str = None,
     ):
-        # The time when the job was created.
+        # The creation time. The time is in the ISO 8601 format and in UTC (ending with Z).
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mmZ
         self.create_time = create_time
@@ -67,19 +67,11 @@ class GetLiveRecordJobResponseBodyRecordJob(DaraModel):
         self.name = name
         # The callback URL.
         self.notify_url = notify_url
-        # The storage address of the recording.
+        # The recording storage URL.
         self.record_output = record_output
-        # The state of the recording job.
-        # 
-        # Valid values:
-        # 
-        # - paused: The job is paused.
-        # 
-        # - initial: The job is not started.
-        # 
-        # - started: The job is in progress.
+        # The status of the recording job.
         self.status = status
-        # The URL of the live stream.
+        # The live stream URL.
         self.stream_input = stream_input
         # The ID of the recording template.
         self.template_id = template_id
@@ -165,9 +157,9 @@ class GetLiveRecordJobResponseBodyRecordJobStreamInput(DaraModel):
         type: str = None,
         url: str = None,
     ):
-        # The type of the live stream. The value can only be rtmp.
+        # The live stream type. Currently, only RTMP is supported.
         self.type = type
-        # The URL of the live stream.
+        # The live stream URL.
         self.url = url
 
     def validate(self):
@@ -205,15 +197,9 @@ class GetLiveRecordJobResponseBodyRecordJobRecordOutput(DaraModel):
     ):
         # The bucket name.
         self.bucket = bucket
-        # The endpoint of the storage service.
+        # The storage service endpoint.
         self.endpoint = endpoint
-        # The type of the storage address.
-        # 
-        # Valid values:
-        # 
-        # - vod
-        # 
-        # - oss
+        # The storage URL type.
         self.type = type
 
     def validate(self):

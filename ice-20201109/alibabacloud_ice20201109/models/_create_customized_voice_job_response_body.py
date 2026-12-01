@@ -16,11 +16,10 @@ class CreateCustomizedVoiceJobResponseBody(DaraModel):
         self.data = data
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the call is successful. Valid values:
         # 
-        # - true: The request was successful.
-        # 
-        # - false: The request failed.
+        # - true: The call is successful.
+        # - false: The call fails.
         self.success = success
 
     def validate(self):
@@ -63,7 +62,7 @@ class CreateCustomizedVoiceJobResponseBodyData(DaraModel):
         job_id: str = None,
         voice_id: str = None,
     ):
-        # The voice cloning job ID.
+        # The ID of the voice cloning task.
         self.job_id = job_id
         # The voice ID.
         self.voice_id = voice_id

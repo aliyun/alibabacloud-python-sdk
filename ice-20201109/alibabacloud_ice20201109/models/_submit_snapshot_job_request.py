@@ -15,13 +15,13 @@ class SubmitSnapshotJobRequest(DaraModel):
         template_config: main_models.SubmitSnapshotJobRequestTemplateConfig = None,
         user_data: str = None,
     ):
-        # The input for the snapshot job.
+        # The snapshot input.
         # 
         # This parameter is required.
         self.input = input
-        # The name of the snapshot job.
+        # The name of the job.
         self.name = name
-        # The output destination for the snapshot job.
+        # The snapshot output.
         # 
         # This parameter is required.
         self.output = output
@@ -31,7 +31,7 @@ class SubmitSnapshotJobRequest(DaraModel):
         # 
         # This parameter is required.
         self.template_config = template_config
-        # Custom user data, passed as a JSON-formatted string.
+        # The custom user data.
         self.user_data = user_data
 
     def validate(self):
@@ -101,9 +101,9 @@ class SubmitSnapshotJobRequestTemplateConfig(DaraModel):
         overwrite_params: main_models.SubmitSnapshotJobRequestTemplateConfigOverwriteParams = None,
         template_id: str = None,
     ):
-        # Parameters used to override settings in the specified template.
+        # The override parameters.
         self.overwrite_params = overwrite_params
-        # The snapshot template ID.
+        # The ID of the template.
         # 
         # This parameter is required.
         self.template_id = template_id
@@ -151,27 +151,27 @@ class SubmitSnapshotJobRequestTemplateConfigOverwriteParams(DaraModel):
         type: str = None,
         width: int = None,
     ):
-        # The threshold for detecting and filtering black content in the first frame. This applies only to multi-frame snapshots.
+        # The threshold for filtering black screen images in the first frame of multi-frame snapshots.
         self.black_level = black_level
-        # The number of snapshots to capture.
+        # The number of snapshots.
         self.count = count
         # The frame type.
         self.frame_type = frame_type
-        # The output image height.
+        # The height of the output image.
         self.height = height
-        # The interval between snapshots.
+        # The snapshot interval. Unit: seconds.
         self.interval = interval
-        # Specifies whether to stitch snapshots into a single sprite. This applies only to WebVTT snapshots.
+        # The WebVTT snapshot configuration. Specifies whether to stitch the output.
         self.is_spt_frag = is_spt_frag
-        # The threshold for determining whether a pixel is black.
+        # The threshold for determining whether a pixel is a black pixel.
         self.pixel_black_threshold = pixel_black_threshold
-        # The sprite configuration.
+        # The sprite snapshot configuration.
         self.sprite_snapshot_config = sprite_snapshot_config
-        # The start time for capturing snapshots.
+        # The start time of the snapshot. Unit: milliseconds.
         self.time = time
         # The snapshot type.
         self.type = type
-        # The output image width.
+        # The width of the output image.
         self.width = width
 
     def validate(self):
@@ -267,19 +267,19 @@ class SubmitSnapshotJobRequestTemplateConfigOverwriteParamsSpriteSnapshotConfig(
         margin: int = None,
         padding: int = None,
     ):
-        # The height of each tile. Default: the height of the output snapshot.
+        # The height of a single image. Default value: the height of the snapshot output resolution.
         self.cell_height = cell_height
-        # The width of each tile. Default: the width of the output snapshot.
+        # The width of a single image. Default value: the width of the snapshot output resolution.
         self.cell_width = cell_width
         # The background color.
         self.color = color
-        # The number of columns in the sprite grid.
+        # The number of columns for image stitching.
         self.columns = columns
-        # The number of rows in the sprite grid.
+        # The number of rows for image stitching.
         self.lines = lines
-        # The margin around the sprite, in pixels. Default value: 0.
+        # The margin width. Default value: 0. Unit: pixels.
         self.margin = margin
-        # The padding between tiles, in pixels. Default value: 0.
+        # The spacing between images. Default value: 0. Unit: pixels.
         self.padding = padding
 
     def validate(self):
@@ -343,7 +343,7 @@ class SubmitSnapshotJobRequestScheduleConfig(DaraModel):
         self,
         pipeline_id: str = None,
     ):
-        # The pipeline ID.
+        # The ID of the pipeline.
         self.pipeline_id = pipeline_id
 
     def validate(self):
@@ -372,35 +372,35 @@ class SubmitSnapshotJobRequestOutput(DaraModel):
         media: str = None,
         type: str = None,
     ):
-        # The output media asset.
+        # The output media.
         # 
-        # - If `Type` is `OSS`, specify the OSS URL for the output file.
+        # - If Type is set to OSS, enter the OSS URL.
         # 
-        # - If `Type` is `Media`, specify the ID of the output media asset.
+        # - If Type is set to Media, enter the media asset ID.
         # 
-        # The OSS URL must be in one of the following formats:
+        # The OSS URL must follow these rules:
         # 
-        # 1. `oss://bucket/object`
+        # 1. oss://bucket/object
         # 
-        # 2. `http(s)://bucket.oss-[RegionId].aliyuncs.com/object`
+        # 2. http(s)://bucket.oss-[RegionId].aliyuncs.com/object
         # 
-        # In these formats, `bucket` is the name of an OSS bucket located in the same region as the current project, and `object` is the file path.
+        # In the URLs, bucket is the name of the OSS bucket that resides in the same region as the current project, and object is the file path.
         # 
-        # - When capturing multiple static snapshots, the `object` must contain the `{Count}` placeholder.
+        # - When capturing multiple static snapshots, the object must contain the "{Count}" placeholder.
         # 
-        # - When capturing a sprite, the `object` must contain the `{TileCount}` placeholder.
+        # - When capturing a sprite snapshot, the object must contain the "{TileCount}" placeholder.
         # 
-        # - For WebVTT snapshots, the filename in the `object` path must end with `.vtt`.
+        # - For WebVTT snapshots, the object suffix must be ".vtt".
         # 
-        # > The OSS bucket specified in the URL must be added to IMS [storage management](https://help.aliyun.com/document_detail/609918.html) before use.
+        # > The OSS bucket in the URL must be added to the IMS [storage management](https://help.aliyun.com/document_detail/609918.html) before it can be used.
         # 
         # This parameter is required.
         self.media = media
-        # The type of the output. Valid values:
+        # The input type. Valid values:
         # 
-        # - `OSS`: an OSS file URL.
+        # - OSS: the URL of an OSS object.
         # 
-        # - `Media`: a media asset ID.
+        # - Media: the ID of a media asset.
         # 
         # This parameter is required.
         self.type = type
@@ -437,28 +437,28 @@ class SubmitSnapshotJobRequestInput(DaraModel):
         media: str = None,
         type: str = None,
     ):
-        # The input media asset.
+        # The input media.
         # 
-        # - If `Type` is `OSS`, specify the OSS URL of the input file.
+        # - If Type is set to OSS, enter the OSS URL.
         # 
-        # - If `Type` is `Media`, specify the ID of the media asset.
+        # - If Type is set to Media, enter the media asset ID.
         # 
-        # The OSS URL must be in one of the following formats:
+        # The OSS URL must follow these rules:
         # 
-        # 1. `oss://bucket/object`
+        # 1. oss://bucket/object
         # 
-        # 2. `http(s)://bucket.oss-[RegionId].aliyuncs.com/object`
-        #    <br>In these formats, `bucket` is the name of an OSS bucket located in the same region as the current project, and `object` is the file path.<br>
+        # 2. http(s)://bucket.oss-[RegionId].aliyuncs.com/object
+        # In the URLs, bucket is the name of the OSS bucket that resides in the same region as the current project, and object is the file path.
         # 
-        # > The OSS bucket specified in the URL must be added to IMS [storage management](https://help.aliyun.com/document_detail/609918.html) before use.
+        # > The OSS bucket in the URL must be added to the IMS [storage management](https://help.aliyun.com/document_detail/609918.html) before it can be used.
         # 
         # This parameter is required.
         self.media = media
-        # The type of the input. Valid values:
+        # The input type. Valid values:
         # 
-        # - `OSS`: an OSS file URL.
+        # - OSS: the URL of an OSS object.
         # 
-        # - `Media`: a media asset ID.
+        # - Media: the ID of a media asset.
         # 
         # This parameter is required.
         self.type = type

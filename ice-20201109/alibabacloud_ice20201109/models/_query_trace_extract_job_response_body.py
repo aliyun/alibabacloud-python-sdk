@@ -13,11 +13,11 @@ class QueryTraceExtractJobResponseBody(DaraModel):
         request_id: str = None,
         status_code: int = None,
     ):
-        # The data returned.
+        # The response data.
         self.data = data
-        # The message returned.
+        # The response message.
         self.message = message
-        # The ID of the request.
+        # Id of the request
         self.request_id = request_id
         # The status code.
         self.status_code = status_code
@@ -67,7 +67,7 @@ class QueryTraceExtractJobResponseBodyData(DaraModel):
         self,
         trace: str = None,
     ):
-        # The trace watermark information.
+        # The tracing watermark information.
         self.trace = trace
 
     def validate(self):

@@ -9,7 +9,7 @@ class DeleteSmartJobResponseBody(DaraModel):
         self,
         request_id: str = None,
     ):
-        # The request ID.
+        # RequestId
         self.request_id = request_id
 
     def validate(self):

@@ -14,7 +14,7 @@ class ActiveAiRtcLicenseResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The error code returned.
+        # The error code.
         self.code = code
         # The HTTP status code.
         self.http_status_code = http_status_code
@@ -24,7 +24,7 @@ class ActiveAiRtcLicenseResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the call was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):

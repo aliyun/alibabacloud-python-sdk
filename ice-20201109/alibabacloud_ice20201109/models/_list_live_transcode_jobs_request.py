@@ -15,37 +15,30 @@ class ListLiveTranscodeJobsRequest(DaraModel):
         status: int = None,
         type: str = None,
     ):
-        # The search keyword. You can use the job ID or name as the keyword to search for jobs. If you search for jobs by name, fuzzy match is supported.
+        # The search keyword. You can search by job ID or name. Fuzzy match is supported for job names.
         self.key_word = key_word
         # The page number. Default value: 1.
         self.page_no = page_no
         # The number of entries per page. Default value: 10. Maximum value: 100.
         self.page_size = page_size
-        # The sorting order. By default, the query results are sorted by creation time in descending order. Valid values:
-        # 
-        # - asc
-        # 
-        # - desc
+        # The sort order based on CreateTime. Default value: desc. Valid values:
+        # - asc: Ascending order.
+        # - desc: Descending order.
         self.sort_by = sort_by
-        # The start mode of the transcoding job.
-        # 
-        # - 0: The transcoding job immediately starts.
-        # 
-        # - 1: The transcoding job starts at the scheduled time.
+        # The start mode. Valid values:
+        # - 0: Starts immediately.
+        # - 1: Starts at a scheduled time.
         self.start_mode = start_mode
-        # The state of the job.
-        # 
-        # 0: The job is not started. 1: The job is in progress. 2: The job is stopped.
+        # The job status. Valid values:
+        # - 0: Not started.
+        # - 1: Running.
+        # - 2: Stopped.
         self.status = status
-        # The type of the template used by the transcoding job.
-        # 
-        # - normal
-        # 
-        # - narrow-band
-        # 
-        # - audio-only
-        # 
-        # - origin
+        # The template type corresponding to the transcoding job. Valid values:
+        # - normal: Standard template.
+        # - narrow-band: Narrowband HD template.
+        # - audio-only: Audio-only template.
+        # - origin: Original quality template.
         self.type = type
 
     def validate(self):

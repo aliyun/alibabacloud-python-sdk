@@ -17,21 +17,19 @@ class ListVodPackagingConfigurationsResponseBody(DaraModel):
         sort_by: str = None,
         total_count: int = None,
     ):
-        # The packaging configurations.
+        # The list of packaging configurations.
         self.packaging_configurations = packaging_configurations
-        # The page number. Default value: 1.
+        # The page number for paging. Default value: 1.
         self.page_no = page_no
-        # The number of entries per page. Default value: 10.
+        # The number of entries to return on each page for paging. Default value: 10.
         self.page_size = page_size
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # The sorting order of the packaging configurations based on the time when they were created. Valid values:
-        # 
-        # - desc: descending order.
-        # 
-        # - asc: ascending order.
+        # The sort order. Default value: desc. Valid values:
+        # - desc: Sorts the list in descending order of creation time.
+        # - asc: Sorts the list in ascending order of creation time.
         self.sort_by = sort_by
-        # The total number of entries returned.
+        # The total number of entries.
         self.total_count = total_count
 
     def validate(self):

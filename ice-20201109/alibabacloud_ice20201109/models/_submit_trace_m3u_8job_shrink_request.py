@@ -15,23 +15,24 @@ class SubmitTraceM3u8JobShrinkRequest(DaraModel):
     ):
         # The URI of the key server.
         self.key_uri = key_uri
-        # The OSS destination for the output M3U8 file.
+        # The OSS output address of the m3u8 file.
         # 
-        # > The OSS bucket must be in the same region as your MPS service.
+        # 
+        # > The region of the OSS bucket must be the same as the region of the current MPS.
         # 
         # This parameter is required.
         self.output_shrink = output_shrink
-        # A JSON string that contains parameters for the watermarking job. The following parameter is supported:
+        # The watermark job parameters. The value is a JSON string. The following parameters are supported:
         # 
-        # - `m3u8Type`: The algorithm type. The default value is `v1`.
+        # - m3u8Type: the algorithm type. Default value: v1.
         # 
-        #   - `v1`: Generates an M3U8 file that uses an absolute path. The file can be played directly. The signature is valid for 24 hours. After expiration, you must submit a new job to get a new M3U8 file.
+        #   - v1: generates an m3u8 file with an absolute path, which can be played directly. The signature authentication is valid for 24 hours. After the authentication expires, you must resubmit the job to obtain the m3u8 file.
         # 
-        #   - `v2`: Generates an M3U8 file that uses a relative path. This file must be stored in the same directory as the TS files.
+        #   - v2: generates an m3u8 file with a relative path, which must be placed in the same directory as the TS files.
         self.params = params
-        # The watermark content to embed.
+        # The tracing watermark information.
         self.trace = trace
-        # The media ID of the processed A/B stream for video watermarking for tracing. This ID is returned in the response when you submit the A/B stream job.
+        # The media ID of the processed tracing watermark AB stream. You can obtain this ID from the response parameters of the operation that submits a video tracing watermark AB stream job.
         self.trace_media_id = trace_media_id
 
     def validate(self):

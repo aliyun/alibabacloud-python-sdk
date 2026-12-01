@@ -10,9 +10,9 @@ class SubmitTextGenerateJobResponseBody(DaraModel):
         job_id: str = None,
         request_id: str = None,
     ):
-        # The smart job ID.
+        # The ID of the intelligent task.
         self.job_id = job_id
-        # The request ID.
+        # Id of the request
         self.request_id = request_id
 
     def validate(self):

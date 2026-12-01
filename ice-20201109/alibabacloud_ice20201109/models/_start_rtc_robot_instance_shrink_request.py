@@ -14,23 +14,23 @@ class StartRtcRobotInstanceShrinkRequest(DaraModel):
         user_data: str = None,
         user_id: str = None,
     ):
-        # The authentication token required to join the RTC call. You must generate this token using your RTC AppKey.
+        # The RTC join token. You must generate this token by using the RTC AppKey.
         # 
         # This parameter is required.
         self.auth_token = auth_token
-        # The RTC channel\\"s unique identifier.
+        # The RTC channel ID.
         # 
         # This parameter is required.
         self.channel_id = channel_id
-        # Specifies advanced call configurations that override the agent\\"s default configurations. If you omit this parameter, the agent uses its default configurations.
+        # The advanced call configuration. If specified, this configuration overwrites the default configurations that were set when the AI agent was created. If not specified, the default configurations are used.
         self.config_shrink = config_shrink
-        # The AI agent\\"s unique identifier.
+        # The AI agent ID.
         # 
         # This parameter is required.
         self.robot_id = robot_id
-        # User-defined information.
+        # The custom user information.
         self.user_data = user_data
-        # The AI agent\\"s unique identifier within the channel.
+        # The ID of the AI agent in the channel.
         # 
         # This parameter is required.
         self.user_id = user_id

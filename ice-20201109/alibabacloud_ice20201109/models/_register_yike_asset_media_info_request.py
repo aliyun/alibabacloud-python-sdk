@@ -12,9 +12,9 @@ class RegisterYikeAssetMediaInfoRequest(DaraModel):
         media_type: str = None,
         production_id: str = None,
     ):
-        # The ID of the folder.
+        # The folder ID.
         self.folder_id = folder_id
-        # The URL of the media asset. You can use the FileURL value that is returned by the CreateYikeAssetUpload operation.
+        # The URL of the media asset. You can pass in the FileURL returned by the CreateYikeAssetUpload operation.
         # 
         # This parameter is required.
         self.input_url = input_url
@@ -22,7 +22,7 @@ class RegisterYikeAssetMediaInfoRequest(DaraModel):
         # 
         # This parameter is required.
         self.media_type = media_type
-        # The ID of the production. If this parameter is omitted, the media asset is uploaded to the default production.
+        # The project ID. If this parameter is not specified, the media asset is uploaded to the default project.
         self.production_id = production_id
 
     def validate(self):

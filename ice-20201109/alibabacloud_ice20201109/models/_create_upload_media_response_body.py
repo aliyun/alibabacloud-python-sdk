@@ -14,23 +14,21 @@ class CreateUploadMediaResponseBody(DaraModel):
         upload_address: str = None,
         upload_auth: str = None,
     ):
-        # The OSS URL of the file, without authentication parameters.
+        # The OSS URL of the file (without authentication).
         self.file_url = file_url
-        # The ID of the media asset.
+        # The media asset ID.
         self.media_id = media_id
-        # The URL of the media asset.
-        # 
-        # > This will be a CDN URL if a CDN domain is configured, or an OSS URL otherwise. If you receive a 403 error when accessing this URL in a browser, it is likely because URL authentication is enabled for the VOD domain. To resolve this, either disable URL authentication or generate a signed URL for access.
+        # The media asset URL.
+        # > If a CDN domain name is configured, a CDN URL is returned. Otherwise, an OSS URL is returned. If the returned MediaURL is inaccessible (403) in a browser, URL signing is enabled for the VOD domain name. Disable URL signing or generate a signing signature.
         self.media_url = media_url
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
         # The upload address.
-        # 
-        # > The returned upload address is Base64-encoded and must be decoded before use. You only need to manually decode this address if you are using a native OSS SDK or an OSS API to perform the upload.
+        # > The upload address returned by the operation is a Base64-encoded value. When you call an SDK or API to upload media assets, decode the value by using Base64 before use. Only uploads through the native OSS SDK or OSS API require you to parse UploadAddress.
         self.upload_address = upload_address
         # The upload credential.
         # 
-        # > The returned upload credential is Base64-encoded and must be decoded before use. You only need to manually decode this credential if you are using a native OSS SDK or an OSS API to perform the upload.
+        # > The upload credential returned by the operation is a Base64-encoded value. When you call an SDK or API to upload media assets, decode the value by using Base64 before use. Only uploads through the native OSS SDK or OSS API require you to parse UploadAuth.
         self.upload_auth = upload_auth
 
     def validate(self):

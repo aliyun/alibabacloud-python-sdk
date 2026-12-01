@@ -16,17 +16,17 @@ class ListRecognitionEntitiesRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # The type of recognition algorithm associated with the entity. Valid values:
+        # The recognition type. Valid values:
         # 
-        # - landmark
+        # - landmark: custom landmark
         # 
-        # - object
+        # - object: custom object
         # 
-        # - logo
+        # - logo: custom logo
         # 
-        # - face
+        # - face: custom face
         # 
-        # - label
+        # - label: custom label
         # 
         # This parameter is required.
         self.algorithm = algorithm
@@ -40,7 +40,7 @@ class ListRecognitionEntitiesRequest(DaraModel):
         # 
         # This parameter is required.
         self.page_number = page_number
-        # The number of entries per page. Valid values: 1 to 50.
+        # The number of entries per page. Maximum value: 50.
         # 
         # This parameter is required.
         self.page_size = page_size

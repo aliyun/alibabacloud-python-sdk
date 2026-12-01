@@ -1312,6 +1312,7 @@ from ._aiagent_config import AIAgentConfigInterruptConfig
 from ._aiagent_config import AIAgentConfigLlmConfigFunctionMap
 from ._aiagent_config import AIAgentConfigLlmConfigLlmHistory
 from ._aiagent_config import AIAgentConfigLlmConfig
+from ._aiagent_config import AIAgentConfigTransferCallConfig
 from ._aiagent_config import AIAgentConfigTtsConfigPronunciationRules
 from ._aiagent_config import AIAgentConfigTtsConfig
 from ._aiagent_config import AIAgentConfigTurnDetectionConfig
@@ -3443,6 +3444,7 @@ __all__ = [
     AIAgentConfigLlmConfigFunctionMap,
     AIAgentConfigLlmConfigLlmHistory,
     AIAgentConfigLlmConfig,
+    AIAgentConfigTransferCallConfig,
     AIAgentConfigTtsConfigPronunciationRules,
     AIAgentConfigTtsConfig,
     AIAgentConfigTurnDetectionConfig,

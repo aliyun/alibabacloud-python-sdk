@@ -16,9 +16,9 @@ class ListAIAgentVoiceprintsResponseBody(DaraModel):
     ):
         # The request ID.
         self.request_id = request_id
-        # The total number of matching voiceprints.
+        # The total number of voiceprints.
         self.total_count = total_count
-        # A list of voiceprint objects.
+        # The list of voiceprint information.
         self.voiceprints = voiceprints
 
     def validate(self):
@@ -68,11 +68,11 @@ class ListAIAgentVoiceprintsResponseBodyVoiceprints(DaraModel):
         gmt_modified: str = None,
         voiceprint_id: str = None,
     ):
-        # The time the voiceprint was created. The time is in UTC and formatted according to the ISO 8601 standard.
+        # The creation time.
         self.gmt_create = gmt_create
-        # The time the voiceprint was last modified. The time is in UTC and formatted according to the ISO 8601 standard.
+        # The modification time.
         self.gmt_modified = gmt_modified
-        # The unique voiceprint ID.
+        # The unique ID for voiceprint recognition.
         self.voiceprint_id = voiceprint_id
 
     def validate(self):

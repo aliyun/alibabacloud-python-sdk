@@ -21,13 +21,13 @@ class ListLiveSnapshotJobsResponseBody(DaraModel):
         self.job_list = job_list
         # The page number.
         self.page_no = page_no
-        # The number of jobs to return per page.
+        # The number of entries per page.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
-        # The sort order for the job list. For example, "desc" indicates descending order.
+        # The sort order.
         self.sort_by = sort_by
-        # The total number of jobs found.
+        # The total number of entries.
         self.total_count = total_count
 
     def validate(self):
@@ -100,13 +100,13 @@ class ListLiveSnapshotJobsResponseBodyJobList(DaraModel):
         template_name: str = None,
         time_interval: int = None,
     ):
-        # The creation time of the job.
+        # The creation time. The time is displayed in UTC and follows the ISO 8601 standard.
         self.create_time = create_time
         # The job ID.
         self.job_id = job_id
         # The job name.
         self.job_name = job_name
-        # Details of the snapshot output.
+        # The output information.
         self.snapshot_output = snapshot_output
         # The job status.
         self.status = status
@@ -114,7 +114,7 @@ class ListLiveSnapshotJobsResponseBodyJobList(DaraModel):
         self.template_id = template_id
         # The template name.
         self.template_name = template_name
-        # The interval between snapshots, in seconds.
+        # The snapshot interval. Unit: seconds.
         self.time_interval = time_interval
 
     def validate(self):
@@ -188,11 +188,11 @@ class ListLiveSnapshotJobsResponseBodyJobListSnapshotOutput(DaraModel):
         endpoint: str = None,
         storage_type: str = None,
     ):
-        # The name of the OSS Bucket.
+        # The output bucket. If the storage type is OSS, the OSS bucket name is returned.
         self.bucket = bucket
-        # The domain name of the OSS endpoint.
+        # The output endpoint. If the storage type is OSS, the OSS domain name is returned.
         self.endpoint = endpoint
-        # The storage type. Only Object Storage Service (OSS) is supported.
+        # The storage type. Only OSS is supported.
         self.storage_type = storage_type
 
     def validate(self):

@@ -16,15 +16,17 @@ class SearchMediaClipByFaceResponseBody(DaraModel):
         success: str = None,
         total: int = None,
     ):
-        # The status code returned.
+        # The return code.
         self.code = code
-        # The media asset clips that meet the requirements.
+        # The collection of matched media asset clips.
         self.media_clip_list = media_clip_list
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values: true and false.
+        # Indicates whether the operation is successful. Valid values:
+        # - true: Successful.
+        # - false: Failed.
         self.success = success
-        # The total number of media asset clips that meet the conditions.
+        # The total number of matched media asset clips.
         self.total = total
 
     def validate(self):
@@ -88,15 +90,20 @@ class SearchMediaClipByFaceResponseBodyMediaClipList(DaraModel):
         occurrences_infos: List[main_models.SearchMediaClipByFaceResponseBodyMediaClipListOccurrencesInfos] = None,
         score: float = None,
     ):
-        # The type of the character. Valid values: celebrity sensitive politician custom unknown
+        # The person type. Valid values:
+        # - celebrity: Celebrity.
+        # - sensitive: Sensitive person.
+        # - politician: Politician.
+        # - custom: Custom person.
+        # - unknown: Unknown person.
         self.category = category
-        # The ID of the entity, which is the same as the entity ID returned in tag analysis.
+        # The entity ID, which corresponds to the entity ID in the tag analysis result.
         self.entity_id = entity_id
-        # The name of the entity.
+        # The entity name.
         self.label_name = label_name
-        # The information about clips related to the face.
+        # The clustering information of the person clips.
         self.occurrences_infos = occurrences_infos
-        # The score of the clip. The value is of the Float type. The value is in the range of [0,1].
+        # The score of the matched clip. The value is a floating-point number in the range of [0, 1].
         self.score = score
 
     def validate(self):
@@ -159,13 +166,13 @@ class SearchMediaClipByFaceResponseBodyMediaClipListOccurrencesInfos(DaraModel):
         start_time: float = None,
         track_data: List[main_models.SearchMediaClipByFaceResponseBodyMediaClipListOccurrencesInfosTrackData] = None,
     ):
-        # The end time of the clip. Unit: seconds. The value is of the Float type.
+        # The end time of the matched clip, in seconds. The value is a floating-point number.
         self.end_time = end_time
-        # Expression.
+        # The facial expression.
         self.expression = expression
-        # The start time of the clip. Unit: seconds. The value is of the Float type.
+        # The start time of the matched clip, in seconds. The value is a floating-point number.
         self.start_time = start_time
-        # The information about the face in the clip.
+        # The specific information of the face in the clip.
         self.track_data = track_data
 
     def validate(self):
@@ -220,9 +227,9 @@ class SearchMediaClipByFaceResponseBodyMediaClipListOccurrencesInfosTrackData(Da
         box_position: main_models.SearchMediaClipByFaceResponseBodyMediaClipListOccurrencesInfosTrackDataBoxPosition = None,
         timestamp: float = None,
     ):
-        # The coordinates of the face.
+        # The coordinate information of the face.
         self.box_position = box_position
-        # The timestamp when the face appears in the clip. Unit: seconds. The value is of the Float type.
+        # The timestamp when the face appears in the media asset, in seconds. The value is a floating-point number.
         self.timestamp = timestamp
 
     def validate(self):
@@ -261,13 +268,13 @@ class SearchMediaClipByFaceResponseBodyMediaClipListOccurrencesInfosTrackDataBox
         x: int = None,
         y: int = None,
     ):
-        # The height of the rectangle frame. Unit: pixels.
+        # The height of the bounding box, in pixels.
         self.h = h
-        # The width of the rectangle frame. Unit: pixels.
+        # The width of the bounding box, in pixels.
         self.w = w
-        # The x-axis coordinate of the upper-left corner. Unit: pixels.
+        # The x-axis coordinate of the upper-left vertex, in pixels.
         self.x = x
-        # The y-axis coordinate of the upper-left corner. Unit: pixels.
+        # The y-axis coordinate of the upper-left vertex, in pixels.
         self.y = y
 
     def validate(self):

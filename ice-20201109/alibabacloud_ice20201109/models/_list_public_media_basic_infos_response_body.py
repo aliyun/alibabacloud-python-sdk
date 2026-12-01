@@ -16,15 +16,15 @@ class ListPublicMediaBasicInfosResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The maximum number of entries returned.
+        # The maximum number of records returned for the current request.
         self.max_results = max_results
-        # The media assets that meet the specified conditions.
+        # The collection of matching media assets.
         self.media_infos = media_infos
-        # A pagination token. It can be used in the next request to retrieve a new page of results. If NextToken is empty, no next page exists.
+        # The token that indicates the position from which the next query starts. An empty value indicates that all data has been read.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
-        # The total number of media assets that meet the specified conditions.
+        # The total number of matching media assets.
         self.total_count = total_count
 
     def validate(self):
@@ -86,11 +86,11 @@ class ListPublicMediaBasicInfosResponseBodyMediaInfos(DaraModel):
         media_basic_info: main_models.ListPublicMediaBasicInfosResponseBodyMediaInfosMediaBasicInfo = None,
         media_id: str = None,
     ):
-        # The file information of the media asset.
+        # The file information.
         self.file_info_list = file_info_list
-        # The basic information of the media asset.
+        # The basic media asset information.
         self.media_basic_info = media_basic_info
-        # The ID of the media asset.
+        # The media asset ID.
         self.media_id = media_id
 
     def validate(self):
@@ -159,35 +159,35 @@ class ListPublicMediaBasicInfosResponseBodyMediaInfosMediaBasicInfo(DaraModel):
     ):
         # The business type of the media asset.
         self.business_type = business_type
-        # The category of the media asset.
+        # The category.
         self.category = category
-        # The thumbnail URL of the media asset.
+        # The URL of the cover image.
         self.cover_url = cover_url
-        # The time when the media asset was created.
+        # The time when the media asset was created. The time follows the ISO 8601 standard and is displayed in UTC.
         self.create_time = create_time
-        # The time when the media asset was deleted.
+        # The time when the media asset was deleted. The time follows the ISO 8601 standard and is displayed in UTC.
         self.deleted_time = deleted_time
-        # The description of the media asset.
+        # The description.
         self.description = description
-        # The URL of the media asset in another service.
+        # The URL of the media asset to be registered in the corresponding system.
         self.input_url = input_url
-        # The ID of the media asset.
+        # The media asset ID.
         self.media_id = media_id
-        # The tags of the media asset.
+        # The tags.
         self.media_tags = media_tags
-        # The type of the media asset.
+        # The media type of the media asset.
         self.media_type = media_type
-        # The time when the media asset was last modified.
+        # The time when the media asset was modified. The time follows the ISO 8601 standard and is displayed in UTC.
         self.modified_time = modified_time
-        # The snapshots of the media asset.
+        # The snapshots.
         self.snapshots = snapshots
-        # The source of the media asset.
+        # The source.
         self.source = source
-        # The status of the media asset.
+        # The status of the resource.
         self.status = status
-        # The title of the media asset.
+        # The title.
         self.title = title
-        # The transcoding status of the media asset.
+        # The transcoding status.
         self.transcode_status = transcode_status
         # The user data.
         self.user_data = user_data
@@ -313,7 +313,7 @@ class ListPublicMediaBasicInfosResponseBodyMediaInfosFileInfoList(DaraModel):
         self,
         file_basic_info: main_models.ListPublicMediaBasicInfosResponseBodyMediaInfosFileInfoListFileBasicInfo = None,
     ):
-        # The basic information of the file, such as the duration and size.
+        # The basic file information, including duration and size.
         self.file_basic_info = file_basic_info
 
     def validate(self):
@@ -359,19 +359,19 @@ class ListPublicMediaBasicInfosResponseBodyMediaInfosFileInfoListFileBasicInfo(D
         self.duration = duration
         # The file name.
         self.file_name = file_name
-        # The file size. Unit: bytes.
+        # The file size in bytes.
         self.file_size = file_size
         # The file status.
         self.file_status = file_status
         # The file type.
         self.file_type = file_type
-        # The Object Storage Service (OSS) URL of the file.
+        # The OSS URL of the file.
         self.file_url = file_url
         # The container format.
         self.format_name = format_name
         # The height.
         self.height = height
-        # The region in which the file resides.
+        # The storage region of the file.
         self.region = region
         # The width.
         self.width = width

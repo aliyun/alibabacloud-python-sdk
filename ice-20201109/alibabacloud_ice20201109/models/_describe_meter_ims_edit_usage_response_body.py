@@ -13,7 +13,7 @@ class DescribeMeterImsEditUsageResponseBody(DaraModel):
         data: List[main_models.DescribeMeterImsEditUsageResponseBodyData] = None,
         request_id: str = None,
     ):
-        # The usage statistics of IMS on VOD editing.
+        # The usage data of IMS VOD video editing.
         self.data = data
         # The request ID.
         self.request_id = request_id
@@ -59,11 +59,11 @@ class DescribeMeterImsEditUsageResponseBodyData(DaraModel):
         profile: str = None,
         time: int = None,
     ):
-        # The usage duration, in minutes.
+        # The duration. Unit: minutes.
         self.duration = duration
-        # The video profile.
+        # The specification.
         self.profile = profile
-        # The beginning time of usage. The value is a 10-digit timestamp.
+        # The start timestamp of the time period. The value is a 10-digit UNIX timestamp.
         self.time = time
 
     def validate(self):

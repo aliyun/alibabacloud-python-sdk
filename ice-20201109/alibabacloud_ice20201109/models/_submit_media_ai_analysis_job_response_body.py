@@ -10,9 +10,9 @@ class SubmitMediaAiAnalysisJobResponseBody(DaraModel):
         media_id: str = None,
         request_id: str = None,
     ):
-        # The ID of the media asset.
+        # The media asset ID.
         self.media_id = media_id
-        # The request ID.
+        # Id of the request
         self.request_id = request_id
 
     def validate(self):

@@ -15,11 +15,19 @@ class VodPackagingConfiguration(DaraModel):
         package_config: main_models.VodPackagingConfig = None,
         protocol: str = None,
     ):
+        # The name of the packaging configuration. The name can be up to 128 characters in length, must match the [A-Za-z0-9_-]+ format, and must be unique per user.
         self.configuration_name = configuration_name
+        # The creation time.
         self.create_time = create_time
+        # The description of the packaging configuration.
         self.description = description
+        # The name of the packaging group. The name can be up to 128 characters in length and must match the [A-Za-z0-9_-]+ format.
         self.group_name = group_name
         self.package_config = package_config
+        # The packaging type. Valid values:
+        # - HLS: HLS protocol playback format.
+        # - HLS_CMAF: CMAF playback format for the HLS protocol.
+        # - DASH: DASH protocol playback format.
         self.protocol = protocol
 
     def validate(self):

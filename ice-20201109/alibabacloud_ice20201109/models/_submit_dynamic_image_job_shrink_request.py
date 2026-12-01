@@ -14,13 +14,13 @@ class SubmitDynamicImageJobShrinkRequest(DaraModel):
         template_config_shrink: str = None,
         user_data: str = None,
     ):
-        # The job input.
+        # The task input.
         # 
         # This parameter is required.
         self.input_shrink = input_shrink
-        # The job name.
+        # The task name.
         self.name = name
-        # The job output.
+        # The task output.
         # 
         # This parameter is required.
         self.output_shrink = output_shrink
@@ -30,7 +30,7 @@ class SubmitDynamicImageJobShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.template_config_shrink = template_config_shrink
-        # The user-defined data.
+        # The custom user data.
         self.user_data = user_data
 
     def validate(self):

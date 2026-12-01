@@ -10,11 +10,11 @@ class UpdateMediaMarksRequest(DaraModel):
         media_id: str = None,
         media_marks: str = None,
     ):
-        # The ID of the media asset.
+        # The media asset ID.
         # 
         # This parameter is required.
         self.media_id = media_id
-        # The marks of the media asset.
+        # The mark information.
         # 
         # This parameter is required.
         self.media_marks = media_marks

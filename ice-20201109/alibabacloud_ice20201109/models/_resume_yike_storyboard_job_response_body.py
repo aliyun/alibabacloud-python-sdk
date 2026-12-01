@@ -10,9 +10,9 @@ class ResumeYikeStoryboardJobResponseBody(DaraModel):
         job_id: str = None,
         request_id: str = None,
     ):
-        # The ID of the storyboard job. This ID is returned in the response when you submit the job.
+        # The task ID. You can obtain it from the response parameters returned when you submit a storyboard generation task.
         self.job_id = job_id
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):

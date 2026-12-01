@@ -10,11 +10,11 @@ class DeleteMediaConnectFlowInputRequest(DaraModel):
         flow_id: str = None,
         input_name: str = None,
     ):
-        # The flow ID.
+        # The flow instance ID.
         # 
         # This parameter is required.
         self.flow_id = flow_id
-        # Input name. Required when primary/standby input is enabled for the instance.
+        # The name of the input. This parameter is required when active/standby inputs are enabled for the instance.
         self.input_name = input_name
 
     def validate(self):

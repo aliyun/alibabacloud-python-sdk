@@ -12,17 +12,9 @@ class SendLiveSnapshotJobCommandRequest(DaraModel):
     ):
         # The operation command.
         # 
-        # Valid values:
-        # 
-        # - stop
-        # 
-        # - restart
-        # 
-        # - start
-        # 
         # This parameter is required.
         self.command = command
-        # The ID of the snapshot job.
+        # The ID of the snapshot task.
         # 
         # This parameter is required.
         self.job_id = job_id

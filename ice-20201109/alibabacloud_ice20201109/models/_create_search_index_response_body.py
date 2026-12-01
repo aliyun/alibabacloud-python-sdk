@@ -11,15 +11,13 @@ class CreateSearchIndexResponseBody(DaraModel):
         request_id: str = None,
         success: str = None,
     ):
-        # Return code.
+        # The return code.
         self.code = code
-        # Request ID.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the invocation succeeded. Valid values:
-        # 
-        # - true: Invocation succeeded
-        # 
-        # - false: Failed to invoke
+        # Indicates whether the call was successful. Valid values:
+        # - true: The call was successful.                  
+        # - false: The call failed.
         self.success = success
 
     def validate(self):

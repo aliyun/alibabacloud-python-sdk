@@ -16,15 +16,17 @@ class SearchMediaByHybridResponseBody(DaraModel):
         success: str = None,
         total: int = None,
     ):
-        # The status code returned.
+        # The return code.
         self.code = code
-        # The media assets that match the search query.
+        # The collection of media assets that meet the requirements.
         self.media_list = media_list
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values: true and false.
+        # Indicates whether the operation is successful. Valid values:
+        # - true: The operation is successful.
+        # - false: The operation fails.
         self.success = success
-        # The total number of media assets that match the search criteria.
+        # The total number of media assets that meet the search conditions.
         self.total = total
 
     def validate(self):
@@ -85,9 +87,9 @@ class SearchMediaByHybridResponseBodyMediaList(DaraModel):
         clip_info: List[main_models.SearchMediaByHybridResponseBodyMediaListClipInfo] = None,
         media_id: str = None,
     ):
-        # The information about the relevant clips.
+        # The clip information.
         self.clip_info = clip_info
-        # The ID of the media asset.
+        # The media asset ID.
         self.media_id = media_id
 
     def validate(self):
@@ -131,11 +133,11 @@ class SearchMediaByHybridResponseBodyMediaListClipInfo(DaraModel):
         score: float = None,
         to: float = None,
     ):
-        # The start time of the relevant clip.
+        # The start time of the clip.
         self.from_ = from_
-        # The relevance score of the clip for the query.
+        # The score.
         self.score = score
-        # The end time of the relevant clip.
+        # The end time of the clip.
         self.to = to
 
     def validate(self):

@@ -17,31 +17,29 @@ class ListHotwordLibrariesRequest(DaraModel):
         start_time: str = None,
         usage_scenario: str = None,
     ):
-        # The end of the time range to query.
+        # The end time for filtering. The time is in ISO 8601 format and uses UTC time (ending with Z).
         self.end_time = end_time
-        # The maximum number of entries to return.
+        # The maximum number of records returned for the current request.
         # 
-        # Default value: 10. Valid values: 1 to 100.
+        # Maximum value: 100. Default value: 10.
         self.max_results = max_results
         # The name of the hotword library.
         self.name = name
-        # The pagination token that is used in the next request to retrieve a new page of results.
+        # The position from which to start reading.
         self.next_token = next_token
         # The page number. Default value: 1.
         self.page_no = page_no
-        # The number of entries per page. Default value: 10. Valid values: 1 to 100.
+        # The number of entries per page. Default value: 10. Maximum value: 100.
         self.page_size = page_size
-        # The sorting order. By default, the query results are sorted by creation time in descending order.
+        # The sorting parameter. By default, the results are sorted in descending order of creation time.
         self.sort_by = sort_by
-        # The beginning of the time range to query.
+        # The start time for filtering. The time is in ISO 8601 format and uses UTC time (ending with Z).
         self.start_time = start_time
-        # The usage scenario of the hotword library. Valid values:
-        # 
-        # - ASR: Automatic Speech Recognition
-        # 
-        # - StructuredMediaAssets: structured media analysis
-        # 
-        # - VideoTranslation: Video translation. This field cannot be modified after the hotword library is created.
+        # The scenarios of the hotword library. Valid values:
+        # - ASR: ASR intelligent text recognition.
+        # - StructuredMediaAssets: Structured media assets.
+        # - VideoTranslation: Video translation.
+        # Once a hotword library is created, this field cannot be modified.
         self.usage_scenario = usage_scenario
 
     def validate(self):

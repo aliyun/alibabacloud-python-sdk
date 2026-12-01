@@ -12,13 +12,13 @@ class SubmitSportsHighlightsJobRequest(DaraModel):
         output_config: str = None,
         user_data: str = None,
     ):
-        # A client-generated token to ensure request idempotency.
+        # The client token that is used to ensure the idempotence of the request.
         self.client_token = client_token
-        # The input configuration. For more information, see [input configuration parameters](~~2843158#5cbc796a9cuu8~~).
+        # The input configuration. For more information, see [InputConfig parameter description](~~2843158#5cbc796a9cuu8~~).
         self.input_config = input_config
-        # The output configuration. For more information, see [output configuration parameters](~~2843158#b7dad99fe5q0r~~).
+        # The output configuration. For more information, see [OutputConfig parameter description](~~2843158#b7dad99fe5q0r~~).
         self.output_config = output_config
-        # The user data, containing business and callback configurations. For more information about the structure, see [user data configuration](https://help.aliyun.com/document_detail/357745.html).
+        # The user business configuration and callback configuration. For more information about the structure, see [UserData configuration](https://help.aliyun.com/document_detail/357745.html).
         self.user_data = user_data
 
     def validate(self):

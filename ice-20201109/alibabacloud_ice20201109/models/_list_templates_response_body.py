@@ -16,9 +16,9 @@ class ListTemplatesResponseBody(DaraModel):
     ):
         # The request ID.
         self.request_id = request_id
-        # The queried templates.
+        # The list of templates.
         self.templates = templates
-        # The total number of entries returned.
+        # The total number of entries that meet the request conditions.
         self.total_count = total_count
 
     def validate(self):
@@ -78,77 +78,31 @@ class ListTemplatesResponseBodyTemplates(DaraModel):
         template_id: str = None,
         type: str = None,
     ):
-        # The clip parameters.
+        # The editing parameters.
         self.clips_param = clips_param
-        # The template configurations.
+        # The template configuration.
         self.config = config
-        # The thumbnail URL.
+        # The cover URL.
         self.cover_url = cover_url
-        # The source from which the template was created.
-        # 
-        # Valid values:
-        # 
-        # - AliyunConsole
-        # 
-        # - WebSDK
-        # 
-        # - OpenAPI
+        # The creation source.
         self.create_source = create_source
-        # The time when the template was created.
+        # The creation time. The time is in ISO 8601 format and uses UTC (ending with Z).
         self.creation_time = creation_time
-        # The source from which the template was modified.
-        # 
-        # Valid values:
-        # 
-        # - AliyunConsole
-        # 
-        # - WebSDK
-        # 
-        # - OpenAPI
+        # The modification source.
         self.modified_source = modified_source
-        # The time when the template was last modified.
+        # The modification time. The time is in ISO 8601 format and uses UTC (ending with Z).
         self.modified_time = modified_time
         # The template name.
         self.name = name
-        # The preview media asset.
+        # The preview media.
         self.preview_media = preview_media
-        # The state of the preview media asset.
-        # 
-        # Valid values:
-        # 
-        # - PrepareFail
-        # 
-        # - Init
-        # 
-        # - Normal
-        # 
-        # - Preparing
+        # The preview media status.
         self.preview_media_status = preview_media_status
-        # The template state.
-        # 
-        # Valid values:
-        # 
-        # - UploadFailed: Failed to upload the video.
-        # 
-        # - ProcessFailed: Failed to process the advanced template.
-        # 
-        # - Available: The template is available.
-        # 
-        # - Uploading: The video is being uploaded.
-        # 
-        # - Created: The template is created but not ready for use.
-        # 
-        # - Processing: The advanced template is being processed.
+        # The template status.
         self.status = status
         # The template ID.
         self.template_id = template_id
-        # The template type.
-        # 
-        # Valid values:
-        # 
-        # - Timeline: regular template.
-        # 
-        # - VETemplate: advanced template.
+        # The templatetype.
         self.type = type
 
     def validate(self):

@@ -16,11 +16,11 @@ class SubmitYikeAIAppJobRequest(DaraModel):
         # 
         # This parameter is required.
         self.app_id = app_id
-        # The AI application runtime parameters, as a JSON string.
+        # The runtime parameters of the AI application. The value is a JSON-serialized string.
         self.app_params = app_params
-        # The ID of the folder. If provided, the output is saved to this folder.
+        # The folder ID. This parameter is used to save results to the specified folder.
         self.folder_id = folder_id
-        # The ID of the project. If provided, the output is saved to this project.
+        # The project ID. This parameter is used to save results to the specified project.
         self.production_id = production_id
 
     def validate(self):

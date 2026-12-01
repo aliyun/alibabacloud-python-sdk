@@ -15,47 +15,22 @@ class GetVideoListRequest(DaraModel):
         start_time: str = None,
         status: str = None,
     ):
-        # The ID of the category.
+        # The category ID.
         self.cate_id = cate_id
-        # The end of the time range to query. The end time must be later than the start time. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+        # The end time for the creation time filter. The end time must be later than the start time. Format: yyyy-MM-ddTHH:mm:ssZ (UTC time).
         self.end_time = end_time
-        # The page number. Default value: 1.
+        # The current page number. Default value: 1.
         self.page_no = page_no
-        # The number of entries per page. Default value: 10. Maximum value: 50.
+        # The number of entries to return on each page. Default value: 10. Maximum value: 50.
         self.page_size = page_size
-        # The sorting method of the results. Valid values:
+        # The sorting method for query results. Valid values:
         # 
-        # - CreationTime:Desc (default): sorts results in reverse chronological order.
-        # 
-        # - CreationTime:Asc: sorts results in chronological order.
+        # - CreationTime:Desc: Sorts query results by creation time in descending order. This is the default value.
+        # - CreationTime:Asc: Sorts query results by creation time in ascending order.
         self.sort_by = sort_by
-        # The beginning of the time range to query. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+        # The start time for the creation time filter. Format: yyyy-MM-ddTHH:mm:ssZ (UTC time).
         self.start_time = start_time
-        # The status of the video. You can specify multiple video statuses and separate them with commas (,).
-        # 
-        # Valid values:
-        # 
-        # - PrepareFail: The file is abnormal.
-        # 
-        # - UploadFail: The video failed to be uploaded.
-        # 
-        # - UploadSucc: The video is uploaded.
-        # 
-        # - Transcoding: The video is being transcoded.
-        # 
-        # - TranscodeFail: The video failed to be transcoded.
-        # 
-        # - ProduceFail: The video failed to be produced.
-        # 
-        # - Normal: The video is normal.
-        # 
-        # - Uploading: The video is being uploaded.
-        # 
-        # - Preparing: The file is being generated.
-        # 
-        # - Blocked: The video is blocked.
-        # 
-        # - checking: The video is being reviewed.
+        # The video status. You can specify multiple statuses separated by commas (,).
         self.status = status
 
     def validate(self):

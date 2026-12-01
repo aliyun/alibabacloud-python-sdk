@@ -9,7 +9,7 @@ class GetChannelRequest(DaraModel):
         self,
         channel_name: str = None,
     ):
-        # The name of the channel.
+        # The channel name.
         # 
         # This parameter is required.
         self.channel_name = channel_name

@@ -15,29 +15,29 @@ class SubmitLiveTranscodeJobRequest(DaraModel):
         timed_config: main_models.SubmitLiveTranscodeJobRequestTimedConfig = None,
         transcode_output: main_models.SubmitLiveTranscodeJobRequestTranscodeOutput = None,
     ):
-        # The name of the transcoding job.
+        # The name of the task.
         # 
         # This parameter is required.
         self.name = name
-        # The start mode of the transcoding job.
+        # The start mode. Valid values:
         # 
-        # - 0: The transcoding job immediately starts.
-        # 
-        # - 1: The transcoding job starts at the scheduled time.
+        # - 0: Starts the task immediately.
+        # - 1: Starts the task at a scheduled time.
         # 
         # This parameter is required.
         self.start_mode = start_mode
-        # The information about the input stream.
+        # The stream input information.
         # 
         # This parameter is required.
         self.stream_input = stream_input
-        # The template ID.
+        # The ID of the template.
         # 
         # This parameter is required.
         self.template_id = template_id
-        # The configuration of a timed transcoding job. This parameter is required if you set StartMode to 1.
+        # The configuration of the scheduled task.
+        # This parameter is required when StartMode is set to 1.
         self.timed_config = timed_config
-        # The information about the transcoding output.
+        # The transcoding output information.
         # 
         # This parameter is required.
         self.transcode_output = transcode_output
@@ -106,9 +106,12 @@ class SubmitLiveTranscodeJobRequestTranscodeOutput(DaraModel):
         domain_name: str = None,
         type: str = None,
     ):
-        # The streaming domain name of ApsaraVideo Live.
+        # The streaming domain name for ApsaraVideo Live.
         self.domain_name = domain_name
-        # The type of the output stream. A value of LiveCenter indicates that the URL of the output stream is generated based on the domain name of ApsaraVideo Live. The value can only be LiveCenter.
+        # The type of the output stream.
+        # LiveCenter: the URL generated based on the ApsaraVideo Live domain name.
+        # 
+        # > Currently, only LiveCenter is supported.
         # 
         # This parameter is required.
         self.type = type
@@ -145,9 +148,11 @@ class SubmitLiveTranscodeJobRequestTimedConfig(DaraModel):
         end_time: str = None,
         start_time: str = None,
     ):
-        # The stop time of the transcoding job. Note: The time span between the stop time and the current time cannot exceed seven days.
+        # The stop time of the transcoding task.
+        # >Notice: The interval between the stop time and the current time cannot exceed 7 days.</notice>. The time is in ISO 8601 format and must be in UTC (ending with Z).
         self.end_time = end_time
-        # The start time of the transcoding job. Note: The time span between the start time and the current time cannot exceed seven days.
+        # The start time of the transcoding task.
+        # >Notice: The interval between the start time and the current time cannot exceed 7 days.</notice>. The time is in ISO 8601 format and must be in UTC (ending with Z).
         self.start_time = start_time
 
     def validate(self):
@@ -186,7 +191,7 @@ class SubmitLiveTranscodeJobRequestStreamInput(DaraModel):
         # 
         # This parameter is required.
         self.input_url = input_url
-        # The type of the input stream. The value can only be rtmp.
+        # The type of the input stream. Only RTMP is supported.
         # 
         # This parameter is required.
         self.type = type

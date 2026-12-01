@@ -10,9 +10,9 @@ class SubmitDNAJobResponseBody(DaraModel):
         job_id: str = None,
         request_id: str = None,
     ):
-        # The ID of the DNA job. Save this ID for subsequent API calls.
+        # The ID of the video DNA job. Save this ID for subsequent calls to other related operations.
         self.job_id = job_id
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):

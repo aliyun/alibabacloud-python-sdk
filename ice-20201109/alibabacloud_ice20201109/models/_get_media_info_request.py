@@ -13,29 +13,31 @@ class GetMediaInfoRequest(DaraModel):
         output_type: str = None,
         return_detailed_info: str = None,
     ):
-        # The validity period of the signed URL, in seconds.
+        # The expiration time of the returned file signature, in seconds.
         self.auth_timeout = auth_timeout
-        # The address of the media asset to query. You must first register the media asset in the IMS media library and bind it to a `mediaId`.
+        # The URL of the media asset to be queried in the corresponding system. The media asset must be registered in the IMS content library and attached to an IMS media ID before use.
         # 
-        # - Object Storage Service (OSS) URL. Two formats are supported:
+        # - OSS URLs: Two formats are supported:
         # 
-        # `http(s)://example-bucket.oss-cn-shanghai.aliyuncs.com/example.mp4`
+        # http(s)://example-bucket.oss-cn-shanghai.aliyuncs.com/example.mp4 or
         # 
-        # `oss://example-bucket/example.mp4`. When you use this format, the OSS region defaults to the service endpoint region.
+        # oss://example-bucket/example.mp4. In this format, the default OSS region is the same as the service registration area.
         self.input_url = input_url
-        # The ID of the media asset in Intelligent Media Services (IMS). If you omit this parameter, you must specify `InputURL`.
+        # The IMS media asset ID. If this parameter is empty, InputURL must be specified.
         self.media_id = media_id
-        # The type of URL to return for the media asset file.
+        # The type of the media asset file URL returned in the response. Valid values:
         # 
-        # - `oss`: Returns the OSS URL. This is the default value.
+        # - oss: Returns an OSS URL. This is the default value.
         # 
-        # - `cdn`: Returns the Content Delivery Network (CDN) URL. A CDN URL is returned only if the media asset was imported from Video on Demand (VOD) and has a CDN domain name configured in VOD.
+        # - cdn: Returns a CDN URL. A CDN URL is returned only when the media asset is imported from ApsaraVideo VOD and an accelerated domain name is configured in ApsaraVideo VOD.
         self.output_type = output_type
-        # Whether to return detailed information for specific media asset fields. The only supported field is `AiRoughData.StandardSmartTagJob`, which specifies how the result of a tag analysis task is returned.
+        # Specifies whether to return detailed information for the corresponding media asset fields. Supported fields:
         # 
-        # - `false`: The task result is returned as a URL. This is the default value.
+        # AiRoughData.StandardSmartTagJob: Specifies whether to return detailed tagging results if the media asset has been submitted for tag analysis.
         # 
-        # - `true`: The task result is returned as a string.
+        # - Default value: false. The task result is returned as a URL.
+        # 
+        # - true: The task result is returned as text.
         self.return_detailed_info = return_detailed_info
 
     def validate(self):

@@ -14,11 +14,11 @@ class GetIpcDeviceInfoResponseBody(DaraModel):
         request_id: str = None,
         total: int = None,
     ):
-        # List of device identity information.
+        # The list of device identification information.
         self.device_infos = device_infos
-        # Request ID.
+        # The request ID.
         self.request_id = request_id
-        # Total number of records.
+        # The total number of entries.
         self.total = total
 
     def validate(self):
@@ -68,17 +68,14 @@ class GetIpcDeviceInfoResponseBodyDeviceInfos(DaraModel):
         device_id: str = None,
         expire_time: str = None,
     ):
-        # Capability. Valid values:
-        # 
-        # - understand: understanding
-        # 
-        # - understand-reid: understanding with reid
-        # 
-        # - search: search
+        # The capability. Valid values:
+        # - understand: Understanding.
+        # - understand-reid: Understanding with ReID.
+        # - search: Search.
         self.capability = capability
-        # Device ID.
+        # The device ID.
         self.device_id = device_id
-        # Expiration Time. UTC time in the format yyyy-MM-ddTHH:mm:ssZ.
+        # The expiration time in UTC. Format: yyyy-MM-ddTHH:mm:ssZ.
         self.expire_time = expire_time
 
     def validate(self):

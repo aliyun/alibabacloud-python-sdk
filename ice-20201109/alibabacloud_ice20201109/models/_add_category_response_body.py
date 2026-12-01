@@ -11,7 +11,7 @@ class AddCategoryResponseBody(DaraModel):
         category: main_models.AddCategoryResponseBodyCategory = None,
         request_id: str = None,
     ):
-        # The information about the category.
+        # The media asset category information.
         self.category = category
         # The request ID.
         self.request_id = request_id
@@ -57,15 +57,13 @@ class AddCategoryResponseBodyCategory(DaraModel):
         self.cate_id = cate_id
         # The category name.
         self.cate_name = cate_name
-        # The level of the category. A value of **0** indicates a level-1 category, a value of **1** indicates a level-2 category, and a value of **2** indicates a level-3 category.
+        # The category level. The first-level category has a level of **0**, the second-level category has a level of **1**, and the third-level category has a level of **2**.
         self.level = level
-        # The ID of the parent category. By default, if ParentId is left empty or less than 1, -1 is returned, which indicates that the created category is the root directory.
+        # The parent category ID. If the ParentId parameter is set to empty or a value less than 1, the default return value is -1, which indicates that the created category is a root directory.
         self.parent_id = parent_id
-        # The type of the category. Valid values:
-        # 
-        # - **default**: audio, video, and image files. This is the default value.
-        # 
-        # - **material**: short video materials.
+        # The category type. Valid values:
+        # - **default** (default): audio, video, and image category.
+        # - **material**: short video material category.
         self.type = type
 
     def validate(self):

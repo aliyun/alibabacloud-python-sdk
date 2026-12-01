@@ -15,33 +15,26 @@ class QuerySearchIndexResponseBody(DaraModel):
         search_lib_name: str = None,
         success: str = None,
     ):
-        # The status code returned.
+        # The return code.
         self.code = code
-        # The state of the index. Valid values:
-        # 
-        # - active: the index is enabled.
-        # 
-        # - Deactive: the index is not enabled.
+        # The index status. Valid values:
+        # - Active: Active.
+        # - Deactive: Inactive.
         self.index_status = index_status
-        # The category of the index. Valid values:
-        # 
-        # - mm: large visual model.
-        # 
-        # - face: face recognition.
-        # 
-        # - aiLabel: smart tagging.
+        # The index type. Valid values:
+        # - mm: Large model.
+        # - face: Face.
+        # - aiLabel: Smart tag.
         self.index_type = index_type
         # The total number of media assets.
         self.media_total = media_total
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
         # The name of the search library.
         self.search_lib_name = search_lib_name
-        # Indicates whether the request was successful. Valid values:
-        # 
-        # - true
-        # 
-        # - false
+        # Indicates whether the call was successful. Valid values:
+        # - true: Successful.
+        # - false: Failed.
         self.success = success
 
     def validate(self):

@@ -18,19 +18,19 @@ class GetHotwordLibraryResponseBody(DaraModel):
         request_id: str = None,
         usage_scenario: str = None,
     ):
-        # The time when the hotword library was created.
+        # The creation time of the hotword library. The time is in ISO 8601 format and uses UTC (ending with Z).
         self.creation_time = creation_time
         # The description of the hotword library.
         self.description = description
-        # The ID of the hotword library.
+        # The hotword library ID.
         self.hotword_library_id = hotword_library_id
-        # The hotword list.
+        # The list of hotwords.
         self.hotwords = hotwords
         # The name of the hotword library.
         self.name = name
-        # The ID of the request.
+        # Id of the request
         self.request_id = request_id
-        # The usage scenario of the hotword library.
+        # The scenarios of the hotword library.
         self.usage_scenario = usage_scenario
 
     def validate(self):

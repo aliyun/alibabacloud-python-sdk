@@ -12,17 +12,13 @@ class SubmitVideoTranslationJobResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The data returned.
+        # The response data.
         self.data = data
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
-        # 
-        # Valid values:
-        # 
-        # - true: The request was successful.
-        # 
-        # - false: The request failed.
+        # Indicates whether the call was successful. Valid values:
+        # - true: Successful.
+        # - false: Failed.
         self.success = success
 
     def validate(self):
@@ -64,7 +60,7 @@ class SubmitVideoTranslationJobResponseBodyData(DaraModel):
         self,
         job_id: str = None,
     ):
-        # The video translation job ID.
+        # The ID of the video translation task.
         self.job_id = job_id
 
     def validate(self):

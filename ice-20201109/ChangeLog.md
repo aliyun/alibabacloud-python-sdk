@@ -1,3 +1,6 @@
+2026-12-01 Version: 6.20.4
+- Generated python 2020-11-09 for ICE.
+
 2026-07-16 Version: 6.20.0
 - Support API SubmitCosyVoiceCustomizedVoiceJob.
 

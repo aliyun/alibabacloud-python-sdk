@@ -12,20 +12,16 @@ class SubmitAudioProduceJobResponseBody(DaraModel):
         request_id: str = None,
         state: str = None,
     ):
-        # The job ID.
+        # The task ID.
         self.job_id = job_id
-        # The media ID.
+        # The media asset ID.
         self.media_id = media_id
         # The request ID.
         self.request_id = request_id
-        # The job status.
-        # 
+        # The task status. Valid values:
         # - Created
-        # 
         # - Executing
-        # 
         # - Finished
-        # 
         # - Failed
         self.state = state
 

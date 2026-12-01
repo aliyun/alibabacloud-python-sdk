@@ -11,7 +11,7 @@ class CreateLivePackageChannelGroupResponseBody(DaraModel):
         live_package_channel_group: main_models.CreateLivePackageChannelGroupResponseBodyLivePackageChannelGroup = None,
         request_id: str = None,
     ):
-        # The information about the channel group.
+        # The channel group.
         self.live_package_channel_group = live_package_channel_group
         # The request ID.
         self.request_id = request_id
@@ -53,15 +53,15 @@ class CreateLivePackageChannelGroupResponseBodyLivePackageChannelGroup(DaraModel
         last_modified: str = None,
         origin_domain: str = None,
     ):
-        # The time when the channel group was created. It is in the yyyy-MM-ddTHH:mm:ssZ format and displayed in UTC.
+        # The time when the channel group was created. Format: yyyy-MM-ddTHH:mm:ssZ (UTC time).
         self.create_time = create_time
-        # The channel group description.
+        # The description of the channel group.
         self.description = description
-        # The channel group name.
+        # The name of the channel group.
         self.group_name = group_name
-        # The time when the channel group was last modified. It is in the yyyy-MM-ddTHH:mm:ssZ format and displayed in UTC.
+        # The time when the channel group was created. Format: yyyy-MM-ddTHH:mm:ssZ (UTC time).
         self.last_modified = last_modified
-        # The origin domain.
+        # The origin domain name.
         self.origin_domain = origin_domain
 
     def validate(self):

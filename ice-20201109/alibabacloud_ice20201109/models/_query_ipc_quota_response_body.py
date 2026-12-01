@@ -14,11 +14,11 @@ class QueryIpcQuotaResponseBody(DaraModel):
         request_id: str = None,
         total: str = None,
     ):
-        # List of IPC usage information.
+        # The list of IPC usage information.
         self.ipc_quota_infos = ipc_quota_infos
-        # Request ID.
+        # The request ID.
         self.request_id = request_id
-        # Total number of records.
+        # The total number of records.
         self.total = total
 
     def validate(self):
@@ -69,19 +69,16 @@ class QueryIpcQuotaResponseBodyIpcQuotaInfos(DaraModel):
         date_time: str = None,
         max_quota: int = None,
     ):
-        # Capability. Valid values:
-        # 
-        # - understand: understanding
-        # 
-        # - understand-reid: understanding with reid
-        # 
-        # - search: search
+        # The capability. Valid values:
+        # - understand: Understanding.
+        # - understand-reid: Understanding with ReID.
+        # - search: Search.
         self.capability = capability
-        # Consumed quota.
+        # The consumed quota.
         self.consumed_quota = consumed_quota
-        # Corresponding time. UTC time in the format: yyyy-MM-ddTHH:mm:ssZ.
+        # The corresponding time. The time must be in UTC and follow the yyyy-MM-ddTHH:mm:ssZ format.
         self.date_time = date_time
-        # Maximum available quota.
+        # The maximum available quota.
         self.max_quota = max_quota
 
     def validate(self):

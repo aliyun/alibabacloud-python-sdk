@@ -16,15 +16,15 @@ class ListAIAgentPhoneNumberResponseBody(DaraModel):
         request_id: str = None,
         total_number: int = None,
     ):
-        # Array of returned Data.
+        # The returned data array.
         self.data = data
-        # Page number.
+        # The page number.
         self.page_number = page_number
-        # Number of records returned per page.
+        # The number of entries returned per page.
         self.page_size = page_size
-        # Request ID.
+        # The request ID.
         self.request_id = request_id
-        # Total number of phone numbers found in the query.
+        # The total number of phone numbers returned.
         self.total_number = total_number
 
     def validate(self):
@@ -85,17 +85,17 @@ class ListAIAgentPhoneNumberResponseBodyData(DaraModel):
         phone_number: str = None,
         status: int = None,
     ):
-        # Phone number.
+        # The phone number.
         self.phone_number = phone_number
-        # Phone number status.
+        # The phone number status. Valid values:
         # 
-        # - 1: "Activation in progress".
+        # - 1: Activation in progress.
         # 
-        # - 2: "Normal".
+        # - 2: Normal.
         # 
-        # - 3: "Deactivation in progress".
+        # - 3: Unregistering.
         # 
-        # - 4: "Deactivated".
+        # - 4: Unregistered.
         self.status = status
 
     def validate(self):

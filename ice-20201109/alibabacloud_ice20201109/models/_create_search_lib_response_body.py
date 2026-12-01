@@ -12,16 +12,14 @@ class CreateSearchLibResponseBody(DaraModel):
         search_lib_name: str = None,
         success: str = None,
     ):
-        # The status code.
+        # The return code.
         self.code = code
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
         # The name of the search library.
         self.search_lib_name = search_lib_name
-        # Indicates whether the call was successful.
-        # 
+        # Indicates whether the call was successful. Valid values:
         # - **true**: The call was successful.
-        # 
         # - **false**: The call failed.
         self.success = success
 

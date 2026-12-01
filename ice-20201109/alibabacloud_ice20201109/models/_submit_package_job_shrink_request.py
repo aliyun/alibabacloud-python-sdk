@@ -13,7 +13,7 @@ class SubmitPackageJobShrinkRequest(DaraModel):
         schedule_config_shrink: str = None,
         user_data: str = None,
     ):
-        # The input of the job.
+        # The inputs for the job.
         # 
         # This parameter is required.
         self.inputs_shrink = inputs_shrink
@@ -23,9 +23,9 @@ class SubmitPackageJobShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.output_shrink = output_shrink
-        # The scheduling settings.
+        # The scheduling configuration.
         self.schedule_config_shrink = schedule_config_shrink
-        # The user-defined data.
+        # The custom user data.
         self.user_data = user_data
 
     def validate(self):

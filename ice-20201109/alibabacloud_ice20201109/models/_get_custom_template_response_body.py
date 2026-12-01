@@ -11,7 +11,7 @@ class GetCustomTemplateResponseBody(DaraModel):
         custom_template: main_models.GetCustomTemplateResponseBodyCustomTemplate = None,
         request_id: str = None,
     ):
-        # The template details.
+        # The template information.
         self.custom_template = custom_template
         # The request ID.
         self.request_id = request_id
@@ -60,29 +60,29 @@ class GetCustomTemplateResponseBodyCustomTemplate(DaraModel):
         type: int = None,
         type_name: str = None,
     ):
-        # The time when the template was created.
+        # The time when the template was created. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
         self.create_time = create_time
-        # Reserved for frontend display.
+        # The reserved information for frontend display.
         self.frontend_hint = frontend_hint
-        # Indicates whether the template is a default template.
+        # Indicates whether the template is the default template.
         self.is_default = is_default
-        # The time when the template was last modified.
+        # The time when the template was modified. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
         self.modified_time = modified_time
-        # The status of the template.
+        # The template status.
         self.status = status
-        # The ID of the template subtype.
+        # The template subtype ID.
         self.subtype = subtype
-        # The name of the template subtype.
+        # The template subtype name.
         self.subtype_name = subtype_name
-        # The template configuration, in a JSON string.
+        # The template configurations.
         self.template_config = template_config
         # The template ID.
         self.template_id = template_id
         # The template name.
         self.template_name = template_name
-        # The ID of the template type.
+        # The templatetype ID.
         self.type = type
-        # The name of the template type.
+        # The templatetype name.
         self.type_name = type_name
 
     def validate(self):
@@ -178,7 +178,7 @@ class GetCustomTemplateResponseBodyCustomTemplateFrontendHint(DaraModel):
         self,
         transcode_template_hint: main_models.GetCustomTemplateResponseBodyCustomTemplateFrontendHintTranscodeTemplateHint = None,
     ):
-        # Hint for transcoding templates.
+        # The hint information for the transcoding template.
         self.transcode_template_hint = transcode_template_hint
 
     def validate(self):

@@ -11,7 +11,7 @@ class DecryptKMSDataKeyResponseBody(DaraModel):
         data_key: main_models.DecryptKMSDataKeyResponseBodyDataKey = None,
         request_id: str = None,
     ):
-        # The information about the decryption result.
+        # The decryption result.
         self.data_key = data_key
         # The request ID.
         self.request_id = request_id
@@ -50,9 +50,9 @@ class DecryptKMSDataKeyResponseBodyDataKey(DaraModel):
         key_id: str = None,
         plaintext: str = None,
     ):
-        # The ID of the customer master key (CMK) that was used to decrypt the ciphertext.
+        # The ID of the master key used to decrypt the ciphertext.
         self.key_id = key_id
-        # The plaintext that is generated after decryption.
+        # The plaintext obtained after decryption.
         self.plaintext = plaintext
 
     def validate(self):

@@ -13,7 +13,7 @@ class SubmitMediaConvertJobResponseBody(DaraModel):
         job: main_models.SubmitMediaConvertJobResponseBodyJob = None,
         request_id: str = None,
     ):
-        # The media transcoding job.
+        # The media transcoding task.
         self.job = job
         # The request ID.
         self.request_id = request_id
@@ -61,35 +61,30 @@ class SubmitMediaConvertJobResponseBodyJob(DaraModel):
         state: str = None,
         user_data: str = None,
     ):
-        # The idempotency token for the request.
+        # The idempotency parameter for the media transcoding task creation request.
         self.client_token = client_token
-        # The error code returned if the job fails.
+        # The error code returned when the media transcoding task fails.
         self.code = code
-        # The job configuration.
+        # The media transcoding task configuration.
         self.config = config
-        # The job ID.
+        # The media transcoding task ID.
         self.job_id = job_id
-        # The error message returned if the job fails.
+        # The detailed error message returned when the media transcoding task fails.
         self.message = message
-        # The output details.
+        # The media transcoding output result list.
         self.output_details = output_details
-        # The output group details.
+        # The media transcoding output group result list.
         self.output_group_details = output_group_details
         # The pipeline ID.
         self.pipeline_id = pipeline_id
         # The request ID.
         self.request_id = request_id
-        # The job status. Valid values:
-        # 
-        # - Inited: The job has been initialized.
-        # 
-        # - Running: The job is running.
-        # 
-        # - Success: The job has completed successfully.
-        # 
-        # - Failed: The job has failed.
-        # 
-        # - Canceled: The job has been canceled.
+        # The media transcoding task status. Valid values:
+        # - Inited: initialized.
+        # - Running: running.
+        # - Success: transcoding succeeded.
+        # - Failed: transcoding failed.
+        # - Cancelled: canceled.
         self.state = state
         # The user data.
         self.user_data = user_data
@@ -202,13 +197,13 @@ class SubmitMediaConvertJobResponseBodyJobConfig(DaraModel):
         output_groups: List[main_models.MediaConvertOutputGroup] = None,
         outputs: List[main_models.MediaConvertOutput] = None,
     ):
-        # The job inputs.
+        # The media transcoding task input list.
         self.inputs = inputs
-        # The job name.
+        # The task name.
         self.job_name = job_name
-        # The output group configurations.
+        # The media transcoding task output group configuration list.
         self.output_groups = output_groups
-        # The output configurations.
+        # The media transcoding output configuration list.
         self.outputs = outputs
 
     def validate(self):

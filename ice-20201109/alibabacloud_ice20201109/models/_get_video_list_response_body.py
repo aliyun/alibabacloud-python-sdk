@@ -16,19 +16,17 @@ class GetVideoListResponseBody(DaraModel):
         success: str = None,
         total: int = None,
     ):
-        # The status code returned.
+        # The return code.
         self.code = code
-        # The information about the audio and video files.
+        # The list of media asset information.
         self.media_list = media_list
         # The ID of the request.
         self.request_id = request_id
         # Indicates whether the request is successful. Valid values:
-        # 
-        # - true
-        # 
-        # - false
+        # - true: The request is successful.
+        # - false: The request fails.
         self.success = success
-        # The total number of audio and video files that meet the conditions.
+        # The total number of media assets that meet the filter conditions.
         self.total = total
 
     def validate(self):
@@ -102,59 +100,35 @@ class GetVideoListResponseBodyMediaList(DaraModel):
         tags: str = None,
         title: str = None,
     ):
-        # The ID of the application. Default value: app-1000000.
+        # The application ID. Default value: app-1000000.
         self.app_id = app_id
-        # The ID of the category.
+        # The category ID.
         self.cate_id = cate_id
-        # The name of the category.
+        # The category name.
         self.cate_name = cate_name
-        # The URL of the thumbnail.
+        # The URL of the cover image.
         self.cover_url = cover_url
-        # The time when the audio or video file was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        # The creation time. Format: yyyy-MM-ddTHH:mm:ssZ (UTC time).
         self.creation_time = creation_time
-        # The description of the audio or video file.
+        # The description.
         self.description = description
         # The duration. Unit: seconds.
         self.duration = duration
-        # The ID of the audio or video file.
+        # The media asset ID.
         self.media_id = media_id
-        # The time when the audio or video file was updated. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        # The update time. Format: yyyy-MM-ddTHH:mm:ssZ (UTC time).
         self.modification_time = modification_time
         # The size of the source file. Unit: bytes.
         self.size = size
         # The array of video snapshot URLs.
         self.snapshots = snapshots
-        # The status of the video.
-        # 
-        # Valid values:
-        # 
-        # - PrepareFail: The file is abnormal.
-        # 
-        # - UploadFail: The video failed to be uploaded.
-        # 
-        # - UploadSucc: The video is uploaded.
-        # 
-        # - Transcoding: The video is being transcoded.
-        # 
-        # - TranscodeFail: The video failed to be transcoded.
-        # 
-        # - ProduceFail: The video failed to be produced.
-        # 
-        # - Normal: The video is normal.
-        # 
-        # - Uploading: The video is being uploaded.
-        # 
-        # - Preparing: The file is being generated.
-        # 
-        # - Blocked: The video is blocked.
-        # 
-        # - checking: The video is being reviewed.
+        # The video status.
         self.status = status
-        # The storage address.
+        # The storage location.
         self.storage_location = storage_location
-        # The tags of the audio or video file.
+        # The list of tags.
         self.tags = tags
-        # The title of the audio or video file.
+        # The title.
         self.title = title
 
     def validate(self):

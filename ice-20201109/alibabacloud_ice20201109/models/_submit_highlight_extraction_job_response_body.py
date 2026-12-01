@@ -10,9 +10,9 @@ class SubmitHighlightExtractionJobResponseBody(DaraModel):
         job_id: str = None,
         request_id: str = None,
     ):
-        # The ID of the highlight extraction job.
+        # The job ID of the highlight extraction task.
         self.job_id = job_id
-        # The ID of the request.
+        # Id of the request
         self.request_id = request_id
 
     def validate(self):

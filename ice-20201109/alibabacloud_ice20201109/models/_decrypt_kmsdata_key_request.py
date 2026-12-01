@@ -9,7 +9,7 @@ class DecryptKMSDataKeyRequest(DaraModel):
         self,
         ciphertext_blob: str = None,
     ):
-        # The ciphertext that you want to decrypt.
+        # The ciphertext to be decrypted.
         # 
         # This parameter is required.
         self.ciphertext_blob = ciphertext_blob

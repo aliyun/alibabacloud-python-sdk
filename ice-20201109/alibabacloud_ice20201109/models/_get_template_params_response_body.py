@@ -14,9 +14,9 @@ class GetTemplateParamsResponseBody(DaraModel):
         request_id: str = None,
         template_id: str = None,
     ):
-        # The queried parameters.
+        # The parameter list.
         self.param_list = param_list
-        # The request ID.
+        # Id of the request
         self.request_id = request_id
         # The template ID.
         self.template_id = template_id
@@ -78,33 +78,25 @@ class GetTemplateParamsResponseBodyParamList(DaraModel):
     ):
         # The original subtitle content.
         self.content = content
-        # The thumbnail URL of the original material.
+        # The thumbnail URL of the original media.
         self.cover_url = cover_url
-        # The height of the original material in the output video, in absolute pixel values. This value is returned only for standard templates created in the console.
+        # The height of the original media in the output video, in absolute pixel values. Currently, this value is returned only for common templates created in the console.
         self.height = height
         # The parameter name.
         self.key = key
-        # The URL of the original material.
+        # The URL of the original media.
         self.media_url = media_url
-        # In-point of the original material segment relative to the timeline, in seconds. This value is returned only for standard templates created in the console.
+        # The in-point of the original media clip relative to the timeline. Unit: seconds. Currently, this value is returned only for common templates created in the console.
         self.timeline_in = timeline_in
-        # Out-point of the original material segment relative to the timeline, in seconds. This value is returned only for standard templates created in the console.
+        # The out-point of the original media clip relative to the timeline. Unit: seconds. Currently, this value is returned only for common templates created in the console.
         self.timeline_out = timeline_out
-        # The material type.
-        # 
-        # Valid values:
-        # 
-        # - Video
-        # 
-        # - Text
-        # 
-        # - Image
+        # The media type.
         self.type = type
-        # The width of the original material in the output video, in absolute pixel values. This value is returned only for standard templates created in the console.
+        # The width of the original media in the output video, in absolute pixel values. Currently, this value is returned only for common templates created in the console.
         self.width = width
-        # The horizontal distance of the original material relative to the top-left corner of the video, in absolute pixel values. This value is returned only for standard templates created in the console.
+        # The horizontal distance of the original media from the upper-left corner of the video, in absolute pixel values. Currently, this value is returned only for common templates created in the console.
         self.x = x
-        # The vertical distance of the original material relative to the top-left corner of the video, in absolute pixel values. This value is returned only for standard templates created in the console.
+        # The vertical distance of the original media from the upper-left corner of the video, in absolute pixel values. Currently, this value is returned only for common templates created in the console.
         self.y = y
 
     def validate(self):

@@ -13,7 +13,7 @@ class UpdateLivePackageChannelResponseBody(DaraModel):
         live_package_channel: main_models.UpdateLivePackageChannelResponseBodyLivePackageChannel = None,
         request_id: str = None,
     ):
-        # The information about the live package channel.
+        # The detailed information about the live packaging channel.
         self.live_package_channel = live_package_channel
         # The request ID.
         self.request_id = request_id
@@ -59,23 +59,23 @@ class UpdateLivePackageChannelResponseBodyLivePackageChannel(DaraModel):
         segment_count: int = None,
         segment_duration: int = None,
     ):
-        # The channel name.
+        # The name of the channel.
         self.channel_name = channel_name
-        # The time when the channel was created.
+        # The time when the channel was created. The time follows the ISO 8601 standard in UTC (ending with Z).
         self.create_time = create_time
-        # The channel description. It can be up to 1,000 characters in length.
+        # The description of the channel. The description can be up to 1,000 characters in length.
         self.description = description
-        # The channel group name.
+        # The name of the channel group.
         self.group_name = group_name
-        # The ingest endpoints.
+        # The array of ingest endpoints.
         self.ingest_endpoints = ingest_endpoints
         # The time when the channel was last modified.
         self.last_modified = last_modified
-        # The ingest protocol. Only HLS is supported.
+        # The input stream protocol. Valid values: HLS, HLS_CMAF, and SRT_RTMP.
         self.protocol = protocol
-        # The number of segments.
+        # The number of segments in the input stream.
         self.segment_count = segment_count
-        # The segment duration.
+        # The duration of each segment in the input stream.
         self.segment_duration = segment_duration
 
     def validate(self):
@@ -162,11 +162,11 @@ class UpdateLivePackageChannelResponseBodyLivePackageChannelIngestEndpoints(Dara
         url: str = None,
         username: str = None,
     ):
-        # The ingest endpoint ID.
+        # The ID of the ingest endpoint.
         self.id = id
         # The password.
         self.password = password
-        # The ingest endpoint URL.
+        # The URL of the ingest endpoint.
         self.url = url
         # The username.
         self.username = username

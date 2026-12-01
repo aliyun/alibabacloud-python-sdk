@@ -9,7 +9,7 @@ class DeleteAvatarTrainingJobRequest(DaraModel):
         self,
         job_id: str = None,
     ):
-        # The ID of the digital human training job.
+        # The ID of the digital human training task.
         # 
         # This parameter is required.
         self.job_id = job_id

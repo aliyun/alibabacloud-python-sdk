@@ -13,9 +13,9 @@ class GetLivePackageChannelResponseBody(DaraModel):
         live_package_channel: main_models.GetLivePackageChannelResponseBodyLivePackageChannel = None,
         request_id: str = None,
     ):
-        # Details of the live package channel.
+        # The detailed information about the real-time packaging channel.
         self.live_package_channel = live_package_channel
-        # The request ID.
+        # The unique identifier of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -59,23 +59,23 @@ class GetLivePackageChannelResponseBodyLivePackageChannel(DaraModel):
         segment_count: int = None,
         segment_duration: int = None,
     ):
-        # The channel name.
+        # The name of the channel.
         self.channel_name = channel_name
-        # The time when the channel was created.
+        # The creation time. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
         self.create_time = create_time
-        # The channel description.
+        # The description of the channel.
         self.description = description
-        # The channel group name.
+        # The name of the channel group.
         self.group_name = group_name
-        # The ingest endpoints.
+        # The array of ingest endpoints.
         self.ingest_endpoints = ingest_endpoints
-        # The time when the endpoint was last modified.
+        # The last modification time.
         self.last_modified = last_modified
-        # The ingest protocol. Only HLS is supported.
+        # The ingest protocol. Valid values: HLS, HLS_CMAF, and SRT_RTMP.
         self.protocol = protocol
-        # The number of M3U8 segments.
+        # The number of m3u8 segments in the ingest stream.
         self.segment_count = segment_count
-        # The segment duration.
+        # The segment duration of the ingest stream.
         self.segment_duration = segment_duration
 
     def validate(self):
@@ -162,11 +162,11 @@ class GetLivePackageChannelResponseBodyLivePackageChannelIngestEndpoints(DaraMod
         url: str = None,
         username: str = None,
     ):
-        # The ingest endpoint ID.
+        # The ID of the ingest endpoint.
         self.id = id
         # The password.
         self.password = password
-        # The ingest endpoint URL.
+        # The URL of the ingest endpoint.
         self.url = url
         # The username.
         self.username = username

@@ -11,7 +11,7 @@ class UpdateLivePackageOriginEndpointResponseBody(DaraModel):
         live_package_origin_endpoint: main_models.UpdateLivePackageOriginEndpointResponseBodyLivePackageOriginEndpoint = None,
         request_id: str = None,
     ):
-        # The information about the origin endpoint.
+        # The origin endpoint type.
         self.live_package_origin_endpoint = live_package_origin_endpoint
         # The request ID.
         self.request_id = request_id
@@ -66,9 +66,9 @@ class UpdateLivePackageOriginEndpointResponseBodyLivePackageOriginEndpoint(DaraM
         self.authorization_code = authorization_code
         # The channel name.
         self.channel_name = channel_name
-        # The time when the endpoint was created.
+        # The creation time. The time is displayed in ISO 8601 format in UTC (ending with Z).
         self.create_time = create_time
-        # The endpoint description.
+        # The description of the endpoint.
         self.description = description
         # The endpoint name.
         self.endpoint_name = endpoint_name
@@ -76,19 +76,19 @@ class UpdateLivePackageOriginEndpointResponseBodyLivePackageOriginEndpoint(DaraM
         self.endpoint_url = endpoint_url
         # The channel group name.
         self.group_name = group_name
-        # The IP address blacklist. It supports subnet masks. Multiple IP addresses are separated by commas (,).
+        # The IP blacklist. CIDR blocks are supported. Separate multiple IP addresses or CIDR blocks with commas (,).
         self.ip_blacklist = ip_blacklist
-        # The IP address whitelist. It supports subnet masks. Multiple IP addresses are separated by commas (,).
+        # The IP whitelist. CIDR blocks are supported. Separate multiple IP addresses or CIDR blocks with commas (,).
         self.ip_whitelist = ip_whitelist
-        # The time when the endpoint was last modified.
+        # The last modified time.
         self.last_modified = last_modified
-        # Live packaging configuration
+        # The live packaging configuration.
         self.live_packaging_config = live_packaging_config
-        # The playlist name. Default value: manifest.
+        # The name of the playlist. Default value: manifest.
         self.manifest_name = manifest_name
-        # The protocol. Only HLS is supported.
+        # The protocol. Only HTTP Live Streaming (HLS) is supported.
         self.protocol = protocol
-        # The number of days that time-shifted content is available. Maximum value: 30.
+        # The number of time-shift days. Maximum value: 30.
         self.timeshift_vision = timeshift_vision
 
     def validate(self):

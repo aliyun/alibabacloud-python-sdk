@@ -12,13 +12,13 @@ class CreateYikeAssetUploadResponseBody(DaraModel):
         upload_address: str = None,
         upload_auth: str = None,
     ):
-        # OSS URL of the file without authentication.
+        # The OSS URL of the file without authentication.
         self.file_url = file_url
-        # Request ID.
+        # The request ID.
         self.request_id = request_id
-        # Upload URL.
+        # The upload URL.
         self.upload_address = upload_address
-        # Upload credential.
+        # The upload credential.
         self.upload_auth = upload_auth
 
     def validate(self):

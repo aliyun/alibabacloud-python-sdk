@@ -10,11 +10,11 @@ class AddMediaMarksRequest(DaraModel):
         media_id: str = None,
         media_marks: str = None,
     ):
-        # The ID of the media asset.
+        # The media asset ID.
         # 
         # This parameter is required.
         self.media_id = media_id
-        # The mark information. The value must be a JSONArray.
+        # The mark information. The string content must conform to the JSONArray format.
         # 
         # This parameter is required.
         self.media_marks = media_marks

@@ -14,9 +14,9 @@ class GetPlayInfoResponseBody(DaraModel):
         play_info_list: List[main_models.GetPlayInfoResponseBodyPlayInfoList] = None,
         request_id: str = None,
     ):
-        # The basic information about the media asset.
+        # The media asset information.
         self.media_base = media_base
-        # A list of audio or video playback streams.
+        # The playback information (stream information) of the audio or video.
         self.play_info_list = play_info_list
         # The request ID.
         self.request_id = request_id
@@ -93,119 +93,91 @@ class GetPlayInfoResponseBodyPlayInfoList(DaraModel):
     ):
         # The color bit depth.
         self.bit_depth = bit_depth
-        # The bitrate of the media stream in Kbit/s.
+        # The bitrate of the media stream. Unit: Kbps.
         self.bitrate = bitrate
-        # The creation time. The time is in the *yyyy-MM-dd*T*HH:mm:ss*Z format. The time is displayed in UTC.
+        # The creation time. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.
         self.creation_time = creation_time
         # The definition of the video stream. Valid values:
         # 
-        # - **FD**: fluent
-        # 
-        # - **LD**: standard definition
-        # 
-        # - **SD**: high definition
-        # 
-        # - **HD**: ultra-high definition
-        # 
-        # - **OD**: original
-        # 
-        # - **2K**
-        # 
-        # - **4K**
-        # 
-        # - **SQ**: standard-quality audio
-        # 
-        # - **HQ**: high-quality audio
-        # 
-        # - **AUTO**: adaptive bitrate
+        # - **FD**: Smooth.
+        # - **LD**: Standard definition.
+        # - **SD**: High definition.
+        # - **HD**: Ultra high definition.
+        # - **OD**: Original definition.
+        # - **2K**: 2K.
+        # - **4K**: 4K.
+        # - **SQ**: Standard audio quality.
+        # - **HQ**: High audio quality.
+        # - **AUTO**: Adaptive bitrate.
         self.definition = definition
-        # The duration of the media stream in seconds.
+        # The duration of the media stream. Unit: seconds.
         self.duration = duration
-        # Indicates whether the media stream is encrypted. Valid values:
+        # Specifies whether the media stream is encrypted. Valid values:
         # 
         # - **0**: No.
-        # 
         # - **1**: Yes.
         self.encrypt = encrypt
         # The encryption type of the media stream. Valid values:
         # 
-        # - **AliyunVoDEncryption**: Alibaba Cloud VoD Encryption.
-        # 
+        # - **AliyunVoDEncryption**: Alibaba Cloud video encryption.
         # - **HLSEncryption**: HLS standard encryption.
         # 
-        # > If a stream is encrypted with **AliyunVoDEncryption**, you can play it only with the Alibaba Cloud Player SDK.
+        # > If the encryption type is **AliyunVoDEncryption**, the media stream can be played only by using the ApsaraVideo Player SDK.
         self.encrypt_type = encrypt_type
-        # The OSS file URL.
+        # The OSS URL of the file.
         self.file_url = file_url
         # The format of the media stream.
-        # 
-        # - For video streams, valid values are **mp4** and **m3u8**.
-        # 
-        # - For audio-only streams, the value is **mp3**.
+        # - If the media file is a video, valid values are **mp4** and **m3u8**.
+        # - If the media file is an audio file, the value is **mp3**.
         self.format = format
-        # The frame rate of the media stream in frames per second.
+        # The frame rate of the media stream. Unit: frames per second.
         self.fps = fps
-        # The High Dynamic Range (HDR) type of the media stream. Valid values:
-        # 
+        # The HDR type of the media stream. Valid values:
         # - HDR
-        # 
         # - HDR10
-        # 
         # - HLG
-        # 
         # - DolbyVision
-        # 
         # - HDRVivid
-        # 
         # - SDR+
         self.hdrtype = hdrtype
-        # The height of the media stream in pixels.
+        # The height of the media stream. Unit: px.
         self.height = height
         # The job ID.
         self.job_id = job_id
-        # The last modification time. The time is in the *yyyy-MM-dd*T*HH:mm:ss*Z format. The time is displayed in UTC.
+        # The update time. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.
         self.modification_time = modification_time
         # The Narrowband HD type. Valid values:
         # 
-        # - **0**: regular.
-        # 
+        # - **0**: Standard.
         # - **1.0**: Narrowband HD 1.0.
-        # 
         # - **2.0**: Narrowband HD 2.0.
         # 
-        # This parameter applies only if a definition is configured in the built-in transcoding template for Narrowband HD 1.0. For more information, see [Configure transcoding templates - Definition](https://help.aliyun.com/document_detail/52839.html).
+        # This parameter takes effect only when the definition of the built-in transcoding template for Narrowband HD 1.0 is configured. For more information, see [Transcoding template configuration - Definition](https://help.aliyun.com/document_detail/52839.html).
         self.narrow_band_type = narrow_band_type
         # The playback URL of the video stream.
         self.play_url = play_url
-        # The size of the media stream in bytes.
+        # The size of the media stream. Unit: bytes.
         self.size = size
-        # The media stream status. Valid values:
+        # The status of the media stream. Valid values:
         # 
-        # - **Normal**: The stream is available.
-        # 
-        # - **Invisible**: The stream is not visible.
+        # - **Normal**: Normal.
+        # - **Invisible**: Invisible.
         self.status = status
-        # The stream tags, which are used to identify the transcoding type.
+        # The stream tag, which is used to identify the transcoding processing type.
         self.stream_tags = stream_tags
-        # The type of the media stream. The value is **video** for video streams or **audio** for audio-only streams.
+        # The type of the media stream. If the media stream is a video, the value is **video**. If the media stream is an audio file, the value is **audio**.
         self.stream_type = stream_type
-        # The type of the transcoding template. Valid values:
-        # 
-        # - `Normal`: regular transcoding
-        # 
-        # - `AudioTranscode`: audio transcoding
-        # 
-        # - `Remux`: remuxing
-        # 
-        # - `NarrowBandV1`: Narrowband HD 1.0
-        # 
-        # - `NarrowBandV2`: Narrowband HD 2.0
-        # 
-        # - `UHD`: audio and video enhancement (ultra-high definition)
+        # The transcoding templatetype. Valid values:
+        # - Normal: Standard template.
+        # - AudioTranscode: Audio transcoding.
+        # - Remux: Re-encapsulation.
+        # - NarrowBandV1: Narrowband HD 1.0.
+        # - NarrowBandV2: Narrowband HD 2.0.
+        # - UHD: Audio and video enhancement (Ultra HD).
         self.trans_template_type = trans_template_type
-        # The ID of the watermark that is associated with the media stream.
+        # The ID of the watermark associated with the current media stream.
         self.watermark_id = watermark_id
-        # The width of the media stream in pixels.
+        # The width of the media stream. Unit: px.
         self.width = width
 
     def validate(self):
@@ -373,45 +345,43 @@ class GetPlayInfoResponseBodyMediaBase(DaraModel):
         status: str = None,
         title: str = None,
     ):
-        # The category ID. You can obtain the category ID in one of the following ways:
-        # 
-        # - Log on to the [IMS console](https://ims.console.aliyun.com) and choose **media asset management** > **category management** to view the category ID.
-        # 
-        # - The create category operation returns the category ID in the `CateId` parameter.
-        # 
-        # - The get category operation returns the category ID in the `CateId` parameter.
+        # The category ID. You can obtain the category ID by using one of the following methods:
+        # - Log on to the [IMS console](https://ims.console.aliyun.com) and choose **Media Assets** > **Categories** to view the category ID.
+        # - Call the API operation for creating a category. The category ID is the value of the CateId response parameter.
+        # - Call the API operation for querying a category. The category ID is the value of the CateId response parameter.
         self.cate_id = cate_id
-        # The cover URL.
+        # The URL of the cover image.
         self.cover_url = cover_url
-        # The time when the media asset was created.
+        # The creation time. The time is in the ISO 8601 format and includes the time zone offset.
         self.creation_time = creation_time
-        # The description.
+        # The content description.
         self.description = description
-        # The media asset ID.
+        # The media ID.
         self.media_id = media_id
         # The tags.
         # 
-        # - You can add up to 16 tags.
+        # - A maximum of 16 tags are supported.
         # 
-        # - Separate multiple tags with commas (,).
+        # - Separate multiple tags with commas.
         # 
-        # - The maximum length of a tag is 32 bytes.
+        # - Each tag cannot exceed 32 bytes in size.
         # 
-        # - Tags must be UTF-8 encoded.
+        # - The tags are encoded in UTF-8.
         self.media_tags = media_tags
-        # The type of the media file. Valid values:
+        # The media file type. Valid values:
         # 
-        # `video`: A video file. `audio`: An audio-only file.
+        # video: Video.
+        # audio: Audio only.
         self.media_type = media_type
-        # The status of the media asset. Valid values:
+        # The resource status. Valid values:
         # 
-        # - `Init`: The source file is not ready.
+        # - Init: The initial state. The source file is not ready.
         # 
-        # - `Preparing`: The source file is being prepared. This process may involve uploading or compositing.
+        # - Preparing: The source file is being prepared, such as being uploaded or edited and produced.
         # 
-        # - `PrepareFail`: Preparation of the source file failed. For example, the system failed to retrieve the source file metadata.
+        # - PrepareFail: The preparation of the source file failed, such as a failure to obtain the source file information.
         # 
-        # - `Normal`: The source file is ready.
+        # - Normal: The normal state. The source file is ready.
         self.status = status
         # The title.
         self.title = title

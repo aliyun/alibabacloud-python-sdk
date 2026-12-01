@@ -15,17 +15,17 @@ class QueryMediaCensorJobDetailRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # The ID of the content moderation job. You can obtain the job ID from the response parameters of the [SubmitMediaCensorJob](https://help.aliyun.com/document_detail/444848.html) operation.
+        # The ID of the content moderation job. You can obtain the ID from the response parameters of [Submit a content moderation job](https://help.aliyun.com/document_detail/444848.html).
         # 
         # This parameter is required.
         self.job_id = job_id
-        # The number of entries per page.
+        # The maximum number of entries to return per page.
         # 
         # - Default value: **30**.
         # 
-        # - Valid values: **1 to 300**.
+        # - Valid values: **1** to **300**.
         self.maximum_page_size = maximum_page_size
-        # The pagination token that is used in the next request to retrieve a new page of results. You do not need to specify this parameter for the first request. You must specify the token that is obtained from the previous query as the value of NextToken.
+        # The token for the next page. Leave this parameter empty for the first request. The token is returned after the first query.
         self.next_page_token = next_page_token
         self.owner_account = owner_account
         self.owner_id = owner_id

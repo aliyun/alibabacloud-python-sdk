@@ -12,73 +12,49 @@ class CreateCustomTemplateRequest(DaraModel):
         template_config: str = None,
         type: int = None,
     ):
-        # The template name.
+        # The name of the template.
         # 
         # This parameter is required.
         self.name = name
-        # The template subtype.
+        # The subtype of the template.
         # 
-        # Valid values for transcoding templates:
+        # Subtypes of transcoding templates:
+        # - 1: normal transcoding template (Normal)
+        # - 2: audio transcoding template (AudioTranscode)
+        # - 3: remuxing (Remux)
+        # - 4: Narrow Band HD 1.0 (NarrowBandV1)
+        # - 5: Narrow Band HD 2.0 (NarrowBandV2)
         # 
-        # - 1 (Normal): regular template.
+        # Subtypes of snapshot templates:
+        # - 1: normal snapshot or static snapshot (Normal)
+        # - 2: sprite snapshot (Sprite)
+        # - 3: WebVTT snapshot (WebVtt)
         # 
-        # - 2 (AudioTranscode): audio transcoding template.
+        # Subtypes of AI-based content moderation templates:
+        # - 1: video moderation (Video) 
+        # - 2: audio moderation (Audio)
+        # - 3: image moderation (Image)
         # 
-        # - 3 (Remux): container format conversion template.
-        # 
-        # - 4 (NarrowBandV1): Narrowband HD 1.0 template.
-        # 
-        # - 5 (NarrowBandV2): Narrowband HD 2.0 template.
-        # 
-        # Valid values for snapshot templates:
-        # 
-        # - 1 (Normal): regular template.
-        # 
-        # - 2 (Sprite): sprite template.
-        # 
-        # - 3 (WebVtt): WebVTT template.
-        # 
-        # Valid values for AI-assisted content moderation templates:
-        # 
-        # - 1 (Video): video moderation template.
-        # 
-        # - 2 (Audio): audio moderation template.
-        # 
-        # - 3 (Image): image moderation template.
-        # 
-        # Valid values for AI-assisted intelligent erasure templates.
-        # 
-        # - 1 (VideoDelogo): logo erasure template.
-        # 
-        # - 2 (VideoDetext): subtitle erasure template.
+        # Subtypes of AI-based smart erasure templates:
+        # - 1: icon erasure (VideoDelogo)
+        # - 2: subtitle erasure (VideoDetext)
         self.subtype = subtype
-        # The template configurations. For more information, see [Template parameters](https://help.aliyun.com/document_detail/448291.html).
+        # The template configuration. For detailed metric description, see [Template parameters](https://help.aliyun.com/document_detail/448291.html).
         # 
         # This parameter is required.
         self.template_config = template_config
-        # The template type. Valid values:
-        # 
-        # - 1: transcoding template.
-        # 
-        # - 2: snapshot template.
-        # 
-        # - 3: animated image template.
-        # 
-        # - 4\\. image watermark template.
-        # 
-        # - 5: text watermark template.
-        # 
-        # - 6: subtitle template.
-        # 
-        # - 7: AI-assisted content moderation template.
-        # 
-        # - 8: AI-assisted intelligent thumbnail template.
-        # 
-        # - 9: AI-assisted intelligent erasure template.
-        # 
-        # - 10: AI-assisted media fingerprint analysis template.
-        # 
-        # - 11: AI-assisted smart tagging template.
+        # The templatetype. Valid values:
+        # - 1: transcoding template
+        # - 2: snapshot template
+        # - 3: animated image template
+        # - 4: image watermark template
+        # - 5: text watermark template
+        # - 6: subtitle template
+        # - 7: AI-based content moderation
+        # - 8: AI-based smart thumbnail
+        # - 9: AI-based smart erasure
+        # - 10: AI-based DNA template
+        # - 11: AI-based label template
         # 
         # This parameter is required.
         self.type = type

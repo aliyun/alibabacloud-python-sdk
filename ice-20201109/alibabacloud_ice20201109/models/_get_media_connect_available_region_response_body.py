@@ -15,13 +15,13 @@ class GetMediaConnectAvailableRegionResponseBody(DaraModel):
         request_id: str = None,
         ret_code: int = None,
     ):
-        # The rsponse body.
+        # The response body.
         self.content = content
-        # The call description.
+        # The description of the API call.
         self.description = description
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # The returned error code. A value of 0 indicates the call is successful.
+        # The returned error code. A value of 0 indicates success.
         self.ret_code = ret_code
 
     def validate(self):
@@ -70,9 +70,9 @@ class GetMediaConnectAvailableRegionResponseBodyContent(DaraModel):
         default_region: str = None,
         region_list: List[str] = None,
     ):
-        # The default region. You can ignore the parameter.
+        # The default region information, which can be ignored.
         self.default_region = default_region
-        # The supported regions.
+        # The region list information.
         self.region_list = region_list
 
     def validate(self):

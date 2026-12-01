@@ -16,25 +16,25 @@ class StartAIAgentOutboundCallRequest(DaraModel):
         session_id: str = None,
         user_data: str = None,
     ):
-        # The AI agent ID configured in the [IMS console](https://ims.console.aliyun.com/ai/robot/list).
+        # The ID of the AI agent configured in the [IMS console](https://ims.console.aliyun.com/ai/robot/list).
         # 
         # This parameter is required.
         self.aiagent_id = aiagent_id
-        # The called number.
+        # The callee number.
         # 
         # This parameter is required.
         self.called_number = called_number
-        # The caller number. Only numbers from mainland China are supported.
+        # The caller number. Only phone numbers in the Chinese mainland are supported.
         # 
         # This parameter is required.
         self.caller_number = caller_number
-        # The AI agent outbound call configuration.
+        # The outbound call configuration of the AI agent.
         self.config = config
-        # A reserved parameter.
+        # The reserved parameter.
         self.ims_aiagent_free_ob_call = ims_aiagent_free_ob_call
-        # A unique identifier for the session. You can use this ID to store, query, and synchronize chat history across multiple calls. This parameter is optional.
+        # The unique identifier of the conversation, which can be used to store, query, and synchronize chat records across multiple calls. Default value: none.
         self.session_id = session_id
-        # The user-defined data.
+        # The user-defined message.
         self.user_data = user_data
 
     def validate(self):

@@ -16,21 +16,21 @@ class ListRecognitionLibsRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # The type of recognition algorithm. Valid values:
+        # The recognition type. Valid values:
         # 
-        # - landmark
+        # - landmark: custom landmark
         # 
-        # - object
+        # - object: custom object
         # 
-        # - logo
+        # - logo: custom logo
         # 
-        # - face
+        # - face: custom face
         # 
-        # - label
+        # - label: custom label
         # 
         # This parameter is required.
         self.algorithm = algorithm
-        # Library ID. If provided, the query returns only this specific library. A list of IDs separated by commas (",") is also supported.
+        # The ID of the library. If you specify this parameter, the system queries the specified library. You can specify multiple IDs separated by commas (,).
         self.lib_id = lib_id
         self.owner_account = owner_account
         self.owner_id = owner_id
@@ -38,7 +38,7 @@ class ListRecognitionLibsRequest(DaraModel):
         # 
         # This parameter is required.
         self.page_number = page_number
-        # The number of entries per page. Valid values: 1 to 50.
+        # The number of entries per page. The maximum number of entries per page is 50.
         # 
         # This parameter is required.
         self.page_size = page_size

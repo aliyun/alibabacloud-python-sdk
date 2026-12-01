@@ -20,83 +20,80 @@ class ListMediaBasicInfosRequest(DaraModel):
         start_time: str = None,
         status: str = None,
     ):
-        # The authentication expiration time, in seconds.
-        # 
+        # The authentication expiration time. Unit: seconds.
         # - Minimum value: 1.
-        # 
         # - Maximum value: 86400.
-        # 
         # - Default value: 3600.
         self.auth_timeout = auth_timeout
-        # The business type. Valid values:
+        # The business type of the media asset. Valid values:
         # 
-        # - `subtitles`: subtitles
+        # - "subtitles": Subtitles.
         # 
-        # - `watermark`: watermark
+        # - "watermark": Watermark.
         # 
-        # - `opening`: opening
+        # - "opening": Opening.
         # 
-        # - `ending`: ending
+        # - "ending": Ending.
         # 
-        # - `general`: General
+        # - "general": General.
         self.business_type = business_type
-        # The end time of the query range, based on the creation time (`utcCreated`).
+        # The end time of the creation time (utcCreated).
         # 
-        # - The query returns results created at or before this time (inclusive).
+        # - The interval is closed, which means the time must be earlier than or equal to the end time.
         # 
-        # - The time must be in UTC and comply with the ISO 8601 standard. The format is `YYYY-MM-DD\\"T\\"HH:mm:ss\\"Z\\"`. For example, `2017-01-11T12:00:00Z` corresponds to 20:00:00 on January 11, 2017 (UTC+8).
+        # - Specify the time in the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format. The time must be in UTC. For example, 2017-01-11T12:00:00Z indicates 20:00:00 on January 11, 2017 (UTC+8).
         self.end_time = end_time
-        # Set to `true` to include basic file information in the response.
+        # Specifies whether to include the basic information of the file in the response.
         self.include_file_basic_info = include_file_basic_info
-        # The maximum number of results to return per page.
+        # The maximum number of records to return for the current request.
         # 
         # Maximum value: 100. Default value: 10.
         self.max_results = max_results
-        # The media ID.
+        # The ID of the media asset. A single media asset ID supports prefix matching.
         self.media_id = media_id
-        # The media type. Valid values:
+        # The media type of the media asset. Valid values:
         # 
-        # - `image`: image
+        # - "image": Image.
         # 
-        # - `video`: video
+        # - "video": Video.
         # 
-        # - `audio`: audio
+        # - "audio": Audio.
         # 
-        # - `text`: text
+        # - "text": Text.
         self.media_type = media_type
-        # The pagination token used to retrieve the next page of results. An empty value indicates that all results have been returned.
+        # The token that indicates the position from which the current call starts to read. An empty value indicates that all data has been read.
         self.next_token = next_token
-        # The sort order for results based on the creation time (`utcCreated`). The default is descending. Valid values:
+        # The sort order based on utcCreated. Default value: desc. Valid values:
         # 
-        # - `desc`: Descending order
+        # - "desc": Descending order.
         # 
-        # - `asc`: Ascending order
+        # - "asc": Ascending order.
         self.sort_by = sort_by
         # The source. Valid values:
         # 
-        # - `oss`: OSS
+        # - "oss": OSS storage.
         # 
-        # - `vod`: video on demand
+        # - "vod": VOD.
         # 
-        # - `live`: live streaming
+        # - "live": ApsaraVideo Live.
         # 
-        # - `general`: Other sources (default).
+        # - "general": Other sources (default).
         self.source = source
-        # The start time of the query range, based on the creation time (`utcCreated`).
+        # The start time of the creation time (utcCreated).
         # 
-        # - The query returns results created after this time (exclusive).
+        # - The interval is open, which means the time must be later than the start time.
         # 
-        # - The time must be in UTC and comply with the ISO 8601 standard. The format is `YYYY-MM-DD\\"T\\"HH:mm:ss\\"Z\\"`. For example, `2017-01-11T12:00:00Z` corresponds to 20:00:00 on January 11, 2017 (UTC+8).
+        # - Specify the time in the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format. The time must be in UTC. For example, 2017-01-11T12:00:00Z indicates 20:00:00 on January 11, 2017 (UTC+8).
         self.start_time = start_time
-        # The media status. Valid values:
+        # The resource status. Valid values:
         # 
-        # - `Init`: The source file is not ready.
+        # - Init: Initial state. The source file is not ready.
         # 
-        # - `Preparing`: The source file is being prepared. For example, it is being uploaded or composited.
+        # - Preparing: The source file is being prepared, such as being uploaded or edited and produced.
         # 
-        # - `PrepareFail`: The source file failed to prepare. This may occur, for example, if the system fails to retrieve information about the source file.
+        # - PrepareFail: The source file fails to be prepared, such as failing to obtain the source file information.
         # 
-        # - `Normal`: The source file is ready.
+        # - Normal: Normal. The source file is ready.
         self.status = status
 
     def validate(self):

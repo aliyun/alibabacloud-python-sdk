@@ -16,7 +16,7 @@ class SubmitPackageJobRequest(DaraModel):
         schedule_config: main_models.SubmitPackageJobRequestScheduleConfig = None,
         user_data: str = None,
     ):
-        # The input of the job.
+        # The inputs for the job.
         # 
         # This parameter is required.
         self.inputs = inputs
@@ -26,9 +26,9 @@ class SubmitPackageJobRequest(DaraModel):
         # 
         # This parameter is required.
         self.output = output
-        # The scheduling settings.
+        # The scheduling configuration.
         self.schedule_config = schedule_config
-        # The user-defined data.
+        # The custom user data.
         self.user_data = user_data
 
     def validate(self):
@@ -95,9 +95,9 @@ class SubmitPackageJobRequestScheduleConfig(DaraModel):
         pipeline_id: str = None,
         priority: int = None,
     ):
-        # The ID of the MPS queue to which the job was submitted.
+        # The pipeline ID.
         self.pipeline_id = pipeline_id
-        # The priority of the job. Valid values: 1 to 10. The greater the value, the higher the priority.
+        # The job priority. A larger value indicates a higher priority. Valid values: 1 to 10.
         self.priority = priority
 
     def validate(self):
@@ -132,15 +132,17 @@ class SubmitPackageJobRequestOutput(DaraModel):
         media: str = None,
         type: str = None,
     ):
-        # The media object. If Type is set to OSS, set this parameter to the URL of an OSS object. Both the OSS and HTTP protocols are supported. If Type is set to Media, set this parameter to the ID of a media asset.
+        # The media value:
+        #      
+        # - If the type is OSS, the media is a URL that supports the OSS and HTTP protocols.
+        #      
+        # - If the type is Media, the media is a media asset ID.
         # 
         # This parameter is required.
         self.media = media
-        # The type of the media object. Valid values:
-        # 
-        # - OSS: an OSS object.
-        # 
-        # - Media: a media asset.
+        # The media object type. Valid values:
+        # - OSS: OSS file.
+        # - Media: media asset ID.
         # 
         # This parameter is required.
         self.type = type
@@ -176,7 +178,7 @@ class SubmitPackageJobRequestInputs(DaraModel):
         self,
         input: main_models.SubmitPackageJobRequestInputsInput = None,
     ):
-        # The information about the input stream file.
+        # The packaging playback stream file information.
         # 
         # This parameter is required.
         self.input = input
@@ -209,19 +211,17 @@ class SubmitPackageJobRequestInputsInput(DaraModel):
         media: str = None,
         type: str = None,
     ):
-        # The media object.
+        # The media value:
         # 
-        # - If Type is set to OSS, set this parameter to the URL of an OSS object. Both the OSS and HTTP protocols are supported.
+        # - If the type is OSS, the input source is a URL that supports the OSS and HTTP protocols.
         # 
-        # - If Type is set to Media, set this parameter to the ID of a media asset.
+        # - If the type is Media, the input source is a media asset ID.
         # 
         # This parameter is required.
         self.media = media
-        # The type of the media object. Valid values:
-        # 
-        # - OSS: an Object Storage Service (OSS) object.
-        # 
-        # - Media: a media asset.
+        # The media object type. Valid values:
+        # - OSS: OSS file.
+        # - Media: media asset ID.
         # 
         # This parameter is required.
         self.type = type

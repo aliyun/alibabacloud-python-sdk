@@ -11,19 +11,16 @@ class CreatePipelineRequest(DaraModel):
         priority: int = None,
         speed: str = None,
     ):
-        # The name of the MPS queue.
+        # The name of the pipeline.
         # 
         # This parameter is required.
         self.name = name
-        # The priority. Default value: 6. Valid values: 1 to 10. A greater value specifies a higher priority.
+        # The priority of the pipeline. Valid values: 1 to 10. Default value: 6. A larger value indicates a higher priority.
         self.priority = priority
-        # The type of the MPS queue. Valid values:
-        # 
-        # 1. Standard: standard MPS queue.
-        # 
-        # 2. Boost: MPS queue with transcoding speed boosted.
-        # 
-        # 3. NarrowBandHDV2: MPS queue that supports Narrowband HD 2.0.
+        # The type of the pipeline. Valid values:
+        # - Standard: standard pipeline
+        # - Boost: accelerated transcoding pipeline
+        # - NarrowBandHDV2: Narrowband HD 2.0 pipeline
         # 
         # This parameter is required.
         self.speed = speed

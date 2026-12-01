@@ -13,9 +13,9 @@ class GetVodPackagingAssetResponseBody(DaraModel):
         asset: main_models.GetVodPackagingAssetResponseBodyAsset = None,
         request_id: str = None,
     ):
-        # The information about the asset.
+        # The details of the VOD packaging asset.
         self.asset = asset
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):
@@ -56,17 +56,17 @@ class GetVodPackagingAssetResponseBodyAsset(DaraModel):
         group_name: str = None,
         input: main_models.GetVodPackagingAssetResponseBodyAssetInput = None,
     ):
-        # The name of the asset.
+        # The name of the packaging asset.
         self.asset_name = asset_name
-        # The content ID in the DRM system. The maximum length is 256 characters. Letters, digits, underscores (_), and hyphens (-) are supported.
+        # The content ID in the Digital Rights Management (DRM) system. The format is [A-Za-z0-9_-]+, and the maximum length is 256 characters.
         self.content_id = content_id
-        # The time when the asset was created. It follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        # The time when the asset was created. The format is 2024-11-21T06:45:32Z, which indicates 2024-11-21 14:45:32 in UTC+8.
         self.create_time = create_time
-        # The egress endpoints, each corresponding to a packaging configuration.
+        # The list of output endpoints for asset packaging and playback. Each packaging configuration corresponds to one packaging playback endpoint.
         self.egress_endpoints = egress_endpoints
         # The name of the packaging group.
         self.group_name = group_name
-        # The asset input configurations.
+        # The input of the packaging asset.
         self.input = input
 
     def validate(self):
@@ -136,9 +136,9 @@ class GetVodPackagingAssetResponseBodyAssetInput(DaraModel):
         media: str = None,
         type: str = None,
     ):
-        # The URL of the media file. Only M3U8 files stored in OSS are supported.
+        # The input media asset. Currently, only OSS paths are supported, such as OSS://test-bucket/video/202208/test.m3u8. Only inputs with the .m3u8 extension are supported.
         self.media = media
-        # The input type. Only Object Storage Service (OSS) is supported.
+        # The input type. Currently, only Object Storage Service (OSS) is supported.
         self.type = type
 
     def validate(self):
@@ -176,15 +176,12 @@ class GetVodPackagingAssetResponseBodyAssetEgressEndpoints(DaraModel):
     ):
         # The name of the packaging configuration.
         self.configuration_name = configuration_name
-        # The asset status. Valid values:
-        # 
-        # - Queuing: The asset is waiting for packaging.
-        # 
-        # - Playable: The asset is packaged and playable.
-        # 
-        # - Failed: The asset fails to be packaged.
+        # The status. Valid values:
+        # - Queuing: Queued for processing.
+        # - Playable: Playable.
+        # - Failed: Packaging failed and playback is unavailable.
         self.status = status
-        # The playback URL. If the asset fails to be packaged, no playback URL is returned.
+        # The playback URL. If asset packaging fails, the corresponding playback URL is not returned.
         self.url = url
 
     def validate(self):

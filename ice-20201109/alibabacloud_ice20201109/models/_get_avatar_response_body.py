@@ -12,15 +12,13 @@ class GetAvatarResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The data returned.
+        # The response data.
         self.data = data
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
-        # 
-        # - **true**
-        # 
-        # - **false**
+        # Indicates whether the call was successful. Valid values:
+        # - **true**: The call was successful.
+        # - **false**: The call failed.
         self.success = success
 
     def validate(self):
@@ -62,7 +60,7 @@ class GetAvatarResponseBodyData(DaraModel):
         self,
         avatar: main_models.GetAvatarResponseBodyDataAvatar = None,
     ):
-        # The information about the digital human.
+        # The digital human.
         self.avatar = avatar
 
     def validate(self):
@@ -102,21 +100,21 @@ class GetAvatarResponseBodyDataAvatar(DaraModel):
     ):
         # The description of the digital human.
         self.avatar_description = avatar_description
-        # The ID of the digital human.
+        # The digital human ID.
         self.avatar_id = avatar_id
         # The name of the digital human.
         self.avatar_name = avatar_name
         # The type of the digital human.
         self.avatar_type = avatar_type
-        # The height of the digital human image in pixels.
+        # The height of the digital human image, in pixels.
         self.height = height
         # The media asset ID of the portrait image.
         self.portrait = portrait
         # The thumbnail URL.
         self.thumbnail = thumbnail
-        # Indicates whether the digital human supports alpha channels.
+        # Indicates whether the digital human supports the alpha channel.
         self.transparent = transparent
-        # The width of the digital human image in pixels.
+        # The width of the digital human image, in pixels.
         self.width = width
 
     def validate(self):

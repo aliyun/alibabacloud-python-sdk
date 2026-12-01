@@ -16,9 +16,9 @@ class ListLiveSnapshotFilesResponseBody(DaraModel):
     ):
         # The list of files.
         self.file_list = file_list
-        # The start time of the next page. If no value is returned, the pagination ends.
+        # The start time of the next page. If this parameter is not returned, all pages have been returned. The time is in UTC and follows the ISO 8601 standard, ending with Z.
         self.next_start_time = next_start_time
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -71,17 +71,17 @@ class ListLiveSnapshotFilesResponseBodyFileList(DaraModel):
         oss_endpoint: str = None,
         oss_object: str = None,
     ):
-        # The time when the template was created.
+        # The creation time. The time is in UTC and follows the ISO 8601 standard, ending with Z.
         self.create_time = create_time
-        # The creation timestamp that is used as an input parameter for a delete API operation.
+        # The creation timestamp, which is used as a parameter in the delete operation.
         self.create_timestamp = create_timestamp
-        # Specifies whether to overlay snapshots.
+        # Indicates whether the snapshot is overwritten.
         self.is_overlay = is_overlay
         # The OSS bucket.
         self.oss_bucket = oss_bucket
-        # The Object Storage Service (OSS) domain name.
+        # The OSS endpoint.
         self.oss_endpoint = oss_endpoint
-        # The location in which the OSS object is stored.
+        # The path of the OSS object.
         self.oss_object = oss_object
 
     def validate(self):

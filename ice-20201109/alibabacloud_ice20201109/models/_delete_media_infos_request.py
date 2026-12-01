@@ -11,22 +11,11 @@ class DeleteMediaInfosRequest(DaraModel):
         input_urls: str = None,
         media_ids: str = None,
     ):
-        # Specifies whether to delete the physical file of the media asset.
-        # 
-        # If the media asset is stored in your own OSS bucket, you must authorize the service role AliyunICEDefaultRole in advance. For more information<props="china">, see [Authorize IMS to delete recording files in OSS](https://help.aliyun.com/zh/ims/user-guide/record?spm=a2c4g.11186623.0.i8#0737d9c437bmn).
+        # Specifies whether to delete the physical files of the media assets. If the storage address of a media asset is a user-owned OSS bucket, you must authorize the AliyunICEDefaultRole service role in advance<props="china">. For more information, see [Delete recorded files (OSS authorization management)](https://www.alibabacloud.com/help/en/ims/user-guide/record#0737d9c437bmn).
         self.delete_physical_files = delete_physical_files
-        # The URL of the media asset that you want to delete. The file corresponding to the URL must be registered with IMS. Separate multiple URLs with commas (,). The following two formats are supported:
-        # 
-        # 1. http(s)://example-bucket.oss-cn-shanghai.aliyuncs.com/example.mp4?
-        # 
-        # 2. OSS://example-bucket/example.mp4?<br>
-        #    In this format, it is considered by default that the region of the OSS bucket in which the media asset resides is the same as the region in which IMS is activated.
+        # The URLs of the media assets to be deleted in the corresponding system. The files corresponding to the URLs must be registered in IMS first. Separate multiple URLs with commas (,). Two formats are supported: 1. http(s)://example-bucket.oss-cn-shanghai.aliyuncs.com/example.mp4? 2. OSS://example-bucket/example.mp4? In the second format, the default OSS region is the same as the service registration area.
         self.input_urls = input_urls
-        # The ID of the media asset that you want to delete from Intelligent Media Services (IMS).
-        # 
-        # - Separate multiple IDs with commas (,).
-        # 
-        # If you leave MediaIds empty, you must specify InputURLs.
+        # The IMS media asset IDs. Separate multiple IDs with commas (,). If the MediaIds parameter is empty, the InputURLs parameter must not be empty.
         self.media_ids = media_ids
 
     def validate(self):

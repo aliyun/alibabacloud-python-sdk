@@ -13,7 +13,7 @@ class CreateCustomTemplateResponseBody(DaraModel):
     ):
         # The template information.
         self.custom_template = custom_template
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -58,25 +58,25 @@ class CreateCustomTemplateResponseBodyCustomTemplate(DaraModel):
         type: int = None,
         type_name: str = None,
     ):
-        # The time when the template was created.
+        # The time when the template was created. The time follows the ISO 8601 standard in UTC (ending with Z).
         self.create_time = create_time
         # Indicates whether the template is the default template.
         self.is_default = is_default
-        # The time when the template was last modified.
+        # The time when the template was modified. The time follows the ISO 8601 standard in UTC (ending with Z).
         self.modified_time = modified_time
-        # The template state.
+        # The status of the template.
         self.status = status
-        # The subtype name of the template.
+        # The name of the template subtype.
         self.subtype = subtype
-        # The template configurations.
+        # The template configuration.
         self.template_config = template_config
-        # The template ID.
+        # The ID of the template.
         self.template_id = template_id
-        # The template name.
+        # The name of the template.
         self.template_name = template_name
-        # The type ID of the template.
+        # The templatetype ID.
         self.type = type
-        # The type name of the template.
+        # The templatetype name.
         self.type_name = type_name
 
     def validate(self):

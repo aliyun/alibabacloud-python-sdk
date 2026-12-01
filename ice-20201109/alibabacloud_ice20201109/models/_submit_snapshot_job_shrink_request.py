@@ -14,13 +14,13 @@ class SubmitSnapshotJobShrinkRequest(DaraModel):
         template_config_shrink: str = None,
         user_data: str = None,
     ):
-        # The input for the snapshot job.
+        # The snapshot input.
         # 
         # This parameter is required.
         self.input_shrink = input_shrink
-        # The name of the snapshot job.
+        # The name of the job.
         self.name = name
-        # The output destination for the snapshot job.
+        # The snapshot output.
         # 
         # This parameter is required.
         self.output_shrink = output_shrink
@@ -30,7 +30,7 @@ class SubmitSnapshotJobShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.template_config_shrink = template_config_shrink
-        # Custom user data, passed as a JSON-formatted string.
+        # The custom user data.
         self.user_data = user_data
 
     def validate(self):

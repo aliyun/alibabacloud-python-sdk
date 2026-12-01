@@ -11,7 +11,7 @@ class CreateStreamToSearchLibRequest(DaraModel):
         namespace: str = None,
         search_lib_name: str = None,
     ):
-        # The URL of the live stream to be ingested and analyzed.
+        # The URL of the live stream.
         self.input = input
         # The namespace.
         self.namespace = namespace

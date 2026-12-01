@@ -15,31 +15,21 @@ class ListDynamicImageJobsRequest(DaraModel):
         start_of_create_time: str = None,
         status: str = None,
     ):
-        # The end of the time range during which the jobs to be queried were created.
+        # The end time of the creation time filter. The time is in ISO 8601 format and uses UTC (ending with Z).
         self.end_of_create_time = end_of_create_time
-        # The job ID.
+        # The task ID.
         self.job_id = job_id
-        # The pagination token that is used in the next request to retrieve a new page of results.
+        # The mark for the next page during continuous paging in a paged query.
         self.next_page_token = next_page_token
-        # The order that you use to sort the query results. Valid values:
-        # 
-        # 1. CreateTimeAsc: sorts the jobs by creation time in ascending order.
-        # 
-        # 2. CreateTimeDesc: sorts the jobs by creation time in descending order.
+        # The sort order. Valid values: 
+        # - CreateTimeAsc: Sorts by creation time in ascending order.
+        # - CreateTimeDesc: Sorts by creation time in descending order.
         self.order_by = order_by
         # The number of entries per page. Default value: 20. Maximum value: 100.
         self.page_size = page_size
-        # The beginning of the time range during which the jobs to be queried were created.
+        # The start time of the creation time filter. The time is in ISO 8601 format and uses UTC (ending with Z).
         self.start_of_create_time = start_of_create_time
-        # The state of the job.
-        # 
-        # Valid values:
-        # 
-        # - Init: The job is submitted.
-        # 
-        # - Success: The job is successful.
-        # 
-        # - Fail: The job failed.
+        # The task status.
         self.status = status
 
     def validate(self):

@@ -12,15 +12,15 @@ class UpdateHotwordLibraryShrinkRequest(DaraModel):
         hotwords_shrink: str = None,
         name: str = None,
     ):
-        # The description of the hotword library. It can be up to 200 characters in length.
+        # The description of the hotword library. Maximum length: 200 characters.
         self.description = description
         # The ID of the hotword library.
         # 
         # This parameter is required.
         self.hotword_library_id = hotword_library_id
-        # The hotword list. You can add up to 300 hotword entries to a single library.
+        # The list of hotwords. Maximum length: 300 items.
         self.hotwords_shrink = hotwords_shrink
-        # The name of the hotword library. It can be up to 100 characters in length.
+        # The name of the hotword library. Maximum length: 100 characters.
         self.name = name
 
     def validate(self):

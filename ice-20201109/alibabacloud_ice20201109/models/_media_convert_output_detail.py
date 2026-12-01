@@ -17,27 +17,26 @@ class MediaConvertOutputDetail(DaraModel):
         status: str = None,
         task_id: str = None,
     ):
-        # The error code for a failed task.
+        # The error code for a transcoding failure.
         self.code = code
-        # The time the output task was created, in UTC format (*yyyy-MM-dd*T*HH:mm:ss*Z)
+        # The time when the output was created. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
         self.create_time = create_time
-        # The time the output task finished, in UTC format (*yyyy-MM-dd*T*HH:mm:ss*Z)
+        # The time when the output was completed. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
         self.finish_time = finish_time
-        # The reason for a task failure.
+        # The detailed cause of the transcoding failure.
         self.message = message
-        # The name of the output.
+        # The name of the transcoding output.
         self.name = name
-        # The detailed output results.
+        # The details of the output result.
         self.result = result
         # The task status. Valid values:
-        # 
-        # *   Init: Initializing the task.
-        # *   Scheduled: The task is scheduled for processing.
-        # *   Success: The task is completed.
-        # *   Failed: The task failed.
-        # *   Skipped: The task was skipped.
+        # - Init: Initialized.
+        # - Scheduled: Scheduled.
+        # - Success: Succeeded.
+        # - Failed: Failed.
+        # - Skipped: Skipped.
         self.status = status
-        # The task ID.
+        # The ID of the transcoding output task.
         self.task_id = task_id
 
     def validate(self):
@@ -112,7 +111,7 @@ class MediaConvertOutputDetailResult(DaraModel):
     ):
         # The metadata of the audio and video streams.
         self.out_file_meta = out_file_meta
-        # Details about the generated output file.
+        # The details of the output file.
         self.output_file = output_file
 
     def validate(self):
@@ -153,17 +152,16 @@ class MediaConvertOutputDetailResultOutputFile(DaraModel):
         type: str = None,
         url: str = None,
     ):
-        # The value depends on the Type field:
+        # The media value.
         # 
-        # *   If Type is set to OSS, the value is the URL of the output file. The following formats are supported: oss://... and https://...
-        # *   If Type is set to Media, the value is the ID of the media asset.
+        # - When Type is set to OSS, the URL supports the OSS and HTTP protocols.
+        # - When Type is set to Media, the value is the media asset ID.
         self.media = media
-        # The type of the output file. Valid values:
-        # 
-        # *   OSS: an Object Storage Service (OSS) object.
-        # *   Media: a media asset.
+        # The media object type. Valid values:
+        # - OSS: OSS file.
+        # - Media: Media asset ID.
         self.type = type
-        # If Type is set to Media, this field provides the actual storage URL of the media asset.
+        # The actual file URL when Type is set to Media.
         self.url = url
 
     def validate(self):

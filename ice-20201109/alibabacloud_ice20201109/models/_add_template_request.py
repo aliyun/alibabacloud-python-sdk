@@ -16,51 +16,35 @@ class AddTemplateRequest(DaraModel):
         status: str = None,
         type: str = None,
     ):
-        # - The template configurations. The Config object of a regular template is encapsulated based on the Timeline object of an online editing project. The Config object of a custom template provides more flexible features. If you have special requirements, we recommend that you understand the structure of a Config object and configure a custom template. For more information, see [Config object of a regular template](https://help.aliyun.com/document_detail/456193.html).
-        # 
-        # - For more information about Config object examples, see [Basic template configurations](https://help.aliyun.com/document_detail/451634.html).
+        # - The Config of a common template is an encapsulation based on the cloud editing timeline. A custom template Config provides more flexibility. If you have specific requirements, familiarize yourself with the Config structure and customize the template. For more information, see [Config details for common templates](https://help.aliyun.com/document_detail/456193.html).
+        # - For more template Config examples, see [Common Config examples for common templates](https://help.aliyun.com/document_detail/451634.html).
+        # - For the Config configuration of a one-click video generation template, see [Metric description of configuration parameters for one-click video generation templates](https://help.aliyun.com/document_detail/2878274.html).
         self.config = config
-        # The URL of the template thumbnail.
+        # The template cover.
         self.cover_url = cover_url
-        # The name of the custom template.
+        # The custom template name.
         self.name = name
-        # The ID of the template preview video.
+        # The media ID of the template preview video.
         self.preview_media = preview_media
-        # The IDs of the materials associated with the template for use by the regular template editor.
+        # The materials associated with the template, used by the common template editor.
         self.related_mediaids = related_mediaids
-        # The source from which the template is created. Valid values:
-        # 
-        # - OpenAPI
-        # 
-        # - AliyunConsole
-        # 
-        # - WebSDK
-        # 
-        # <!---->
+        # The template creation source. Valid values:
+        # - OpenAPI: Created through OpenAPI.
+        # - AliyunConsole: Created in the Alibaba Cloud Management Console.
+        # - WebSDK: Created through WebSDK.
         self.source = source
-        # The template state. Valid values:
-        # 
-        # - Available: The template is available.
-        # 
-        # - Created: The template is created but not ready for use.
-        # 
-        # - Uploading: The video is being uploaded.
-        # 
-        # - Processing: The advanced template is being processed.
-        # 
-        # - UploadFailed: Failed to upload the video.
-        # 
-        # - ProcessFailed: Failed to process the advanced template.
-        # 
-        # <!---->
+        # The template status. Valid values:
+        # - Available: Normal.
+        # - Created: Created but unavailable.
+        # - Uploading: Uploading.
+        # - Processing: The advanced template is being analyzed.
+        # - UploadFailed: Upload failed.
+        # - ProcessFailed: Advanced template analysis failed.
         self.status = status
-        # The template type. Valid values:
-        # 
-        # - Timeline: a regular template created based on the timeline of a video editing project, in which multiple materials are arranged in sequence across multiple layers. It can be used to convert text and images into videos, create photo albums, add opening and closing parts, and apply the default watermark.
-        # 
-        # - VETemplate: an advanced template created using effects of Adobe After Effects (AE). It can be used to produce complex animations and advanced media effects.
-        # 
-        # <!---->
+        # The templatetype. Valid values:  
+        # - Timeline: common template. Created based on the timeline of a video clip project, where multiple materials are spliced across multiple layers. It supports effects such as text-and-image-to-video conversion, photo albums, opening and ending credits, and default watermarks.
+        # - VETemplate: advanced template. Created based on Adobe After Effects (AE) effects to achieve advanced media effects with complex animation styles.
+        # - BatchEditing: one-click video generation template. Supports configuring parameters such as sticker watermarks, background music, background images, voiceover subtitle styles, title subtitle styles, and output resolution. These parameters are automatically applied when a one-click video generation node is committed.
         self.type = type
 
     def validate(self):

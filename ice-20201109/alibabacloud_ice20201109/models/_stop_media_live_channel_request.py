@@ -9,7 +9,7 @@ class StopMediaLiveChannelRequest(DaraModel):
         self,
         channel_id: str = None,
     ):
-        # The ID of the channel.
+        # The channel ID.
         # 
         # This parameter is required.
         self.channel_id = channel_id

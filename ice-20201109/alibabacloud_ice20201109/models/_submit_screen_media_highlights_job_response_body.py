@@ -10,9 +10,9 @@ class SubmitScreenMediaHighlightsJobResponseBody(DaraModel):
         job_id: str = None,
         request_id: str = None,
     ):
-        # The ID of the highlight compilation job.
+        # The ID of the high-energy video compilation task.
         self.job_id = job_id
-        # A unique ID for the request.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):

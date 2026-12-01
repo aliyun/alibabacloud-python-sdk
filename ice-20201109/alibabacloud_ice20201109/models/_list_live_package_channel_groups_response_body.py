@@ -17,7 +17,7 @@ class ListLivePackageChannelGroupsResponseBody(DaraModel):
         sort_by: str = None,
         total_count: int = None,
     ):
-        # The channel groups returned.
+        # The channel groups.
         self.live_package_channel_groups = live_package_channel_groups
         # The page number.
         self.page_no = page_no
@@ -27,7 +27,7 @@ class ListLivePackageChannelGroupsResponseBody(DaraModel):
         self.request_id = request_id
         # The sort order.
         self.sort_by = sort_by
-        # The total number of entries returned.
+        # The total number of records.
         self.total_count = total_count
 
     def validate(self):
@@ -97,15 +97,15 @@ class ListLivePackageChannelGroupsResponseBodyLivePackageChannelGroups(DaraModel
         last_modified: str = None,
         origin_domain: str = None,
     ):
-        # The time when the channel group was created. It is in the `yyyy-MM-ddTHH:mm:ssZ` format and displayed in UTC.
+        # The time when the channel group was created. The time follows the `yyyy-MM-ddTHH:mm:ssZ` format and is displayed in UTC.
         self.create_time = create_time
-        # The channel group description.
+        # The description of the channel group.
         self.description = description
-        # The channel group name.
+        # The name of the channel group.
         self.group_name = group_name
-        # The time when the channel group was last modified. It is in the `yyyy-MM-ddTHH:mm:ssZ` format and displayed in UTC.
+        # The time when the channel group was last modified. The time follows the `yyyy-MM-ddTHH:mm:ssZ` format and is displayed in UTC.
         self.last_modified = last_modified
-        # The origin domain.
+        # The origin domain name.
         self.origin_domain = origin_domain
 
     def validate(self):

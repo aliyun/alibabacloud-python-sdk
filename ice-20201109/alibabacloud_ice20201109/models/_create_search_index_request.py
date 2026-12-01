@@ -12,31 +12,27 @@ class CreateSearchIndexRequest(DaraModel):
         index_type: str = None,
         search_lib_name: str = None,
     ):
-        # Index configuration
+        # The index configuration.
         self.index_config = index_config
-        # Index status. Default value is Active. Valid values:
-        # 
-        # - Active: Activated.
-        # 
-        # - Deactive: Deactivated.
+        # The index status. Default value: Active. Valid values:
+        # - Active: activated.
+        # - Deactive: deactivated.
         self.index_status = index_status
-        # The category of the index. Valid values:
-        # 
-        # - mm: large visual model. You can use this model to describe complex visual features and identify and search for specific actions, movements, and events in videos, such as when athletes score a goal or get injured.
-        # 
-        # > This feature is in the public preview phase. You can use this feature for free for 1,000 hours of videos.
-        # 
-        # - face: face recognition. You can use the face recognition technology to describe face characteristics and automatically mark or search for faces in videos.
-        # 
-        # - aiLabel: smart tagging. The smart tagging category is used to describe content such as subtitles and audio in videos. You can use the speech recognition technology to automatically extract, mark, and search for subtitles and dialog content from videos. This helps you quickly locate the video content that is related to specific topics or keywords.
+        # The index type. Valid values:
+        # - mm: large model visual state. Describes complex visual features and actions in videos, which helps identify and search for specific actions, movements, and events in videos, such as a football player scoring a goal or a basketball player getting injured.
+        # > 
+        # > The shared edition supports 1,000 hours of video. After the quota is exceeded, the system no longer performs large model visual state analysis.
+        # - face: automatic face recognition. Describes facial features in videos. By using face recognition technology, faces in videos can be automatically tagged and searched.
+        # > 
+        # > The shared edition supports 1 million face analyses. After the quota is exceeded, the system no longer performs face analysis.
+        # - aiLabel: intelligent tag. Describes subtitles, speech, and other content in videos. By using text and speech recognition technologies, language information such as subtitles and dialogues in videos can be automatically extracted for tagging and searching. This helps users quickly search for and locate content involving specific topics or keywords in videos.
         # 
         # This parameter is required.
         self.index_type = index_type
-        # Search library name.
+        # The name of the search library.
         # 
-        # - If no search library name is specified, the search index is created under the default IMS search library by default. The default value is ims-default-search-lib.
-        # 
-        # - You can also use the [QuerySearchLib](https://help.aliyun.com/document_detail/2584455.html) API to retrieve information about existing search libraries.
+        # - If you do not specify a search library name, the search index is created in the default search library of IMS by default. Default value: ims-default-search-lib.
+        # - You can also call the [QuerySearchLib](https://help.aliyun.com/document_detail/2584455.html) operation to query existing search library information.
         self.search_lib_name = search_lib_name
 
     def validate(self):

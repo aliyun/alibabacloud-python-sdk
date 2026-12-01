@@ -12,33 +12,26 @@ class AlterSearchIndexRequest(DaraModel):
         index_type: str = None,
         search_lib_name: str = None,
     ):
-        # The configurations of the index.
-        # 
-        # > You must specify either IndexStatus or IndexConfig.
+        # The index configuration.
+        # >Notice:  You must specify either the IndexStatus or IndexConfig parameter.
         self.index_config = index_config
-        # The state of the index. Valid values:
+        # The index status. Default value: Active. Valid values:
+        # - Active: Active.
+        # - Deactive: Inactive.
         # 
-        # - active (default): the index is enabled.
-        # 
-        # - Deactive: the index is not enabled.
-        # 
-        # > You must specify either IndexStatus or IndexConfig.
+        # >Notice:  You must specify either the IndexStatus or IndexConfig parameter.
         self.index_status = index_status
-        # The category of the index. Valid values:
-        # 
-        # - mm: large visual model.
-        # 
-        # - face: face recognition.
-        # 
-        # - aiLabel: smart tagging.
+        # The index type. Valid values:
+        # - mm: Foundation model.
+        # - face: Face.
+        # - aiLabel: Intelligent tag.
         # 
         # This parameter is required.
         self.index_type = index_type
         # The name of the search library.
         # 
-        # - If you leave this parameter empty, the search index is created in the default search library of Intelligent Media Service (IMS). Default value: ims-default-search-lib.
-        # 
-        # - To query information about an existing search library, call the [QuerySearchLib](https://help.aliyun.com/document_detail/2584455.html) API operation.
+        # - If you do not specify the search library name, the search index is created in the default search library of IMS by default. Default value: ims-default-search-lib.
+        # - You can also call the [QuerySearchLib](https://help.aliyun.com/document_detail/2584455.html) operation to query information about existing search libraries.
         self.search_lib_name = search_lib_name
 
     def validate(self):

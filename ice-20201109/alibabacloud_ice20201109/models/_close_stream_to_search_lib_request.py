@@ -11,7 +11,7 @@ class CloseStreamToSearchLibRequest(DaraModel):
         namespace: str = None,
         search_lib_name: str = None,
     ):
-        # The ID of the media asset.
+        # The media asset ID.
         self.media_id = media_id
         # The namespace.
         self.namespace = namespace

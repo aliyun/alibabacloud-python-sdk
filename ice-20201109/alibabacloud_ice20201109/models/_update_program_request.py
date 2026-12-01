@@ -16,25 +16,25 @@ class UpdateProgramRequest(DaraModel):
         source_type: str = None,
         transition: str = None,
     ):
-        # The information about ad breaks.
+        # The ad break information.
         self.ad_breaks = ad_breaks
-        # The name of the channel.
+        # The channel name.
         # 
         # This parameter is required.
         self.channel_name = channel_name
-        # Extracts a clip from the source.
+        # The clip range information.
         self.clip_range = clip_range
-        # The name of the program.
+        # The program name.
         # 
         # This parameter is required.
         self.program_name = program_name
-        # The name of the source location.
+        # The source location name.
         self.source_location_name = source_location_name
-        # The name of the source.
+        # The source name.
         self.source_name = source_name
-        # The source type of the program. Valid values: vodSource and liveSource.
+        # The source type of the program.
         self.source_type = source_type
-        # The program transition method.
+        # The program transition information.
         self.transition = transition
 
     def validate(self):

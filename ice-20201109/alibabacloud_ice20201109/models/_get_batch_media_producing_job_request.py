@@ -9,7 +9,7 @@ class GetBatchMediaProducingJobRequest(DaraModel):
         self,
         job_id: str = None,
     ):
-        # The ID of the quick video production job.
+        # The ID of the batch intelligent one-click video production job.
         self.job_id = job_id
 
     def validate(self):

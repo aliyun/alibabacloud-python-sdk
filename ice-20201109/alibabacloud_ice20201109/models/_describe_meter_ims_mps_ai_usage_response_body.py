@@ -13,7 +13,7 @@ class DescribeMeterImsMpsAiUsageResponseBody(DaraModel):
         data: List[main_models.DescribeMeterImsMpsAiUsageResponseBodyData] = None,
         request_id: str = None,
     ):
-        # The usage statistics of IMS on AI processing of MPS.
+        # The MPS-AI metering data in IMS.
         self.data = data
         # The request ID.
         self.request_id = request_id
@@ -59,11 +59,13 @@ class DescribeMeterImsMpsAiUsageResponseBodyData(DaraModel):
         time: int = None,
         type: str = None,
     ):
-        # The usage duration, in minutes.
+        # The duration, in minutes.
         self.duration = duration
-        # The beginning time of usage. The value is a 10-digit timestamp.
+        # The start timestamp of the time period, which is a 10-digit UNIX timestamp.
         self.time = time
         # The AI type. Valid values:
+        # - Censor: moderation.
+        # - Product: production.
         self.type = type
 
     def validate(self):

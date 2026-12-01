@@ -9,7 +9,7 @@ class GetLivePackageChannelGroupRequest(DaraModel):
         self,
         group_name: str = None,
     ):
-        # The channel group name.
+        # The name of the channel group.
         # 
         # This parameter is required.
         self.group_name = group_name

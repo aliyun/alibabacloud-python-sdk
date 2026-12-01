@@ -12,15 +12,15 @@ class SubmitMediaInfoJobShrinkRequest(DaraModel):
         schedule_config_shrink: str = None,
         user_data: str = None,
     ):
-        # The input for the job.
+        # The task input.
         # 
         # This parameter is required.
         self.input_shrink = input_shrink
-        # The job name.
+        # The task name.
         self.name = name
-        # The scheduling settings.
+        # The scheduling parameters.
         self.schedule_config_shrink = schedule_config_shrink
-        # The custom user data.
+        # The user data.
         self.user_data = user_data
 
     def validate(self):

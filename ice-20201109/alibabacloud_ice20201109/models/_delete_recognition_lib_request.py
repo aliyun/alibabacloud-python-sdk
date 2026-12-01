@@ -14,17 +14,17 @@ class DeleteRecognitionLibRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # The type of recognition algorithm. Valid values:
+        # The recognition type. Valid values:
         # 
-        # - landmark
+        # - landmark: custom landmark
         # 
-        # - object
+        # - object: custom object
         # 
-        # - logo
+        # - logo: custom logo
         # 
-        # - face
+        # - face: custom face
         # 
-        # - label
+        # - label: custom label
         # 
         # This parameter is required.
         self.algorithm = algorithm

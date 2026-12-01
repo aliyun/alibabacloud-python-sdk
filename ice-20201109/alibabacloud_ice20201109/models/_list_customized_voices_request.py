@@ -13,15 +13,12 @@ class ListCustomizedVoicesRequest(DaraModel):
     ):
         # The page number. Default value: 1.
         self.page_no = page_no
-        # The number of entries per page. Default value: 10. Valid values: 1 to 100.
+        # The number of entries per page. Default value: 10. Maximum value: 100.
         self.page_size = page_size
-        # - The voice type. Valid values:
-        # 
-        #   - Basic
-        # 
-        #   - Standard
-        # 
-        # - If you do not specify this parameter, the default value Basic is used.
+        # The voice type. Valid values:
+        # - Basic: Basic edition.
+        # - Standard: Standard edition.
+        # If you do not specify this parameter, the default value Basic is used.
         self.type = type
 
     def validate(self):

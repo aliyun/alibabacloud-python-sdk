@@ -18,7 +18,7 @@ class QuerySearchLibResponseBody(DaraModel):
         status: str = None,
         success: str = None,
     ):
-        # The status code.
+        # The return code.
         self.code = code
         # The index information.
         self.index_info = index_info
@@ -28,13 +28,14 @@ class QuerySearchLibResponseBody(DaraModel):
         self.search_lib_config = search_lib_config
         # The name of the search library.
         self.search_lib_name = search_lib_name
-        # The status of the search library.
+        # The status. Valid values:
+        # - Normal
+        # - Deleting
+        # - Deletion failed
         self.status = status
-        # Indicates whether the call was successful.
-        # 
-        # - **true**: The call was successful.
-        # 
-        # - **false**: The call failed.
+        # Indicates whether the call is successful. Valid values:
+        # - true: The call is successful.
+        # - false: The call fails.
         self.success = success
 
     def validate(self):
@@ -108,27 +109,19 @@ class QuerySearchLibResponseBodyIndexInfo(DaraModel):
         index_status: str = None,
         index_type: str = None,
     ):
-        # The readiness status of the index. Valid values:
-        # 
-        # - Initializing: The index is being initialized.
-        # 
-        # - Normal: The index is ready.
-        # 
-        # - Fail: The index failed to be created.
+        # The index readiness status. Valid values:
+        # - Initializing: Initializing.
+        # - Normal: Normal.
+        # - Fail: Failed.
         self.index_readiness = index_readiness
-        # The status of the index. Valid values:
-        # 
-        # - Active: The index is active.
-        # 
-        # - Deactive: The index is inactive.
+        # The index status. Valid values:
+        # - Active: Active.
+        # - Deactive: Inactive.
         self.index_status = index_status
         # The index type. Valid values:
-        # 
-        # - mm: Large language model (LLM).
-        # 
-        # - face: Face recognition.
-        # 
-        # - aiLabel: Smart tagging.
+        # - mm: Large model.
+        # - face: Face.
+        # - aiLabel: Intelligent tag.
         self.index_type = index_type
 
     def validate(self):

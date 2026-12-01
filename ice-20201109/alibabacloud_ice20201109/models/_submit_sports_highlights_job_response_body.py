@@ -10,7 +10,7 @@ class SubmitSportsHighlightsJobResponseBody(DaraModel):
         job_id: str = None,
         request_id: str = None,
     ):
-        # The sports highlight job ID.
+        # The sports highlights job ID.
         self.job_id = job_id
         # The request ID.
         self.request_id = request_id

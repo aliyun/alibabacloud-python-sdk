@@ -13,9 +13,9 @@ class QueryMediaCensorJobDetailResponseBody(DaraModel):
         media_censor_job_detail: main_models.QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetail = None,
         request_id: str = None,
     ):
-        # The results of the content moderation job.
+        # The list of content moderation job results.
         self.media_censor_job_detail = media_censor_job_detail
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -66,44 +66,44 @@ class QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetail(DaraModel):
         vensor_censor_result: main_models.QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailVensorCensorResult = None,
         video_censor_config: main_models.QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailVideoCensorConfig = None,
     ):
-        # The moderation results of live comments.
+        # The barrage moderation result.
         self.barrage_censor_result = barrage_censor_result
-        # The error code returned if the job failed. This parameter is not returned if the job is successful.
+        # The error code returned when the job fails. This parameter is not returned when the job is successful.
         self.code = code
         self.cover_image_censor_results = cover_image_censor_results
-        # The time when the content moderation job was created.
+        # The creation time. The time is in the ISO 8601 format and in UTC (ending with Z).
         self.creation_time = creation_time
-        # The moderation results of descriptions.
+        # The description moderation result.
         self.desc_censor_result = desc_censor_result
-        # The time when the content moderation job was complete.
+        # The completion time. The time is in the ISO 8601 format and in UTC (ending with Z).
         self.finish_time = finish_time
-        # The information about the job input.
+        # The job input.
         self.input = input
         # The ID of the content moderation job.
         self.job_id = job_id
-        # The error message returned if the job failed. This parameter is not returned if the job is successful.
+        # The error message returned when the job fails. This parameter is not returned when the job is successful.
         self.message = message
-        # The ID of the ApsaraVideo Media Processing (MPS) queue to which the job was submitted.
+        # The pipeline ID.
         self.pipeline_id = pipeline_id
-        # The job state.
+        # The job status.
         self.state = state
-        # The overall result of the content moderation job. Valid values:
+        # The overall moderation result of the job. Valid values:
         # 
         # - **pass**: The content passes the moderation.
         # 
-        # - **review**: The content needs to be manually reviewed.
+        # - **review**: The content requires manual review.
         # 
-        # - **block**: The content needs to be blocked.
+        # - **block**: The content is blocked.
         # 
-        # > If the moderation result of any type of content is review, the overall result is review. If the moderation result of any type of content is block, the overall result is block.
+        # > If the moderation result of any type is review, the overall result is review. If the moderation result of any type is block, the overall result is block.
         self.suggestion = suggestion
-        # The moderation results of titles.
+        # The title moderation result.
         self.title_censor_result = title_censor_result
-        # The user-defined data.
+        # The custom user data.
         self.user_data = user_data
-        # The moderation results of videos.
+        # The video moderation results.
         self.vensor_censor_result = vensor_censor_result
-        # The video moderation configurations.
+        # The video moderation configuration.
         self.video_censor_config = video_censor_config
 
     def validate(self):
@@ -245,13 +245,13 @@ class QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailVideoCensorConfig
     ):
         # The custom business type. Default value: common.
         self.biz_type = biz_type
-        # The information about output snapshots.
+        # The storage address of the video snapshot results.
         self.output_file = output_file
-        # Indicates whether the video content needs to be moderated. Default value: **true**. Valid values:
+        # Specifies whether to moderate the video content. Default value: **true**. Valid values:
         # 
-        # - **true**: The video content needs to be moderated.
+        # - **true**: Moderate the video content.
         # 
-        # - **false**: The video content does not need to be moderated.
+        # - **false**: Do not moderate the video content.
         self.video_censor = video_censor
 
     def validate(self):
@@ -295,13 +295,13 @@ class QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailVideoCensorConfig
         location: str = None,
         object: str = None,
     ):
-        # The OSS bucket in which the output snapshot is stored.
+        # The OSS bucket where the snapshot output file is stored.
         self.bucket = bucket
-        # The OSS region in which the output snapshot resides.
+        # The OSS location of the OSS bucket where the snapshot output file is stored.
         self.location = location
-        # The OSS object that is generated as the output snapshot.
+        # The OSS object of the snapshot output file.
         # 
-        # > In the example, {Count} is a placeholder. The OSS objects that are generated as output snapshots are named `output00001-****.jpg`, `output00002-****.jpg`, and so on.
+        # > In the example, {Count} is a placeholder. The image objects are sequentially named `output00001-****.jpg`, `output00002-****.jpg`, and so on.
         self.object = object
 
     def validate(self):
@@ -344,7 +344,7 @@ class QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailVensorCensorResul
         video_timelines: main_models.QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailVensorCensorResultVideoTimelines = None,
     ):
         self.censor_results = censor_results
-        # A pagination token. It can be used in the next request to retrieve a new page of results.
+        # The token for the next page.
         self.next_page_token = next_page_token
         self.video_timelines = video_timelines
 
@@ -647,31 +647,31 @@ class QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailTitleCensorResult
     ):
         # The label of the moderation result. Valid values:
         # 
-        # - **normal**: normal content.
+        # - **normal**: normal
         # 
-        # - **spam**: spam.
+        # - **spam**: spam
         # 
-        # - **ad**: ads.
+        # - **ad**: advertisement
         # 
-        # - **abuse**: abuse content.
+        # - **abuse**: abuse
         # 
-        # - **flood**: excessive junk content.
+        # - **flood**: flooding
         # 
-        # - **contraband**: prohibited content.
+        # - **contraband**: contraband
         # 
-        # - **meaningless**: meaningless content.
+        # - **meaningless**: meaningless
         self.label = label
         # The score.
         self.rate = rate
-        # The moderation scenario. The value is **antispam**.
+        # The moderation scene. Set the value to **antispam**, which indicates text anti-spam.
         self.scene = scene
-        # The recommended subsequent operation. Valid values:
+        # The moderation suggestion. Valid values:
         # 
         # - **pass**: The content passes the moderation.
         # 
-        # - **review**: The content needs to be manually reviewed.
+        # - **review**: The content requires manual review.
         # 
-        # - **block**: The content needs to be blocked.
+        # - **block**: The content is blocked.
         self.suggestion = suggestion
 
     def validate(self):
@@ -719,11 +719,11 @@ class QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailInput(DaraModel):
         location: str = None,
         object: str = None,
     ):
-        # The name of the OSS bucket in which the input file is stored.
+        # The OSS bucket of the input file.
         self.bucket = bucket
-        # The OSS region in which the input file resides.
+        # The OSS location of the input file.
         self.location = location
-        # The name of the OSS object that is used as the input file.
+        # The OSS object of the input file.
         self.object = object
 
     def validate(self):
@@ -768,31 +768,31 @@ class QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailDescCensorResult(
     ):
         # The label of the moderation result. Valid values:
         # 
-        # - **normal**: normal content.
+        # - **normal**: normal
         # 
-        # - **spam**: spam.
+        # - **spam**: spam
         # 
-        # - **ad**: ads.
+        # - **ad**: advertisement
         # 
-        # - **abuse**: abuse content.
+        # - **abuse**: abuse
         # 
-        # - **flood**: excessive junk content.
+        # - **flood**: flooding
         # 
-        # - **contraband**: prohibited content.
+        # - **contraband**: contraband
         # 
-        # - **meaningless**: meaningless content.
+        # - **meaningless**: meaningless
         self.label = label
         # The score.
         self.rate = rate
-        # The moderation scenario. The value is **antispam**.
+        # The moderation scene. Set the value to **antispam**, which indicates text anti-spam.
         self.scene = scene
-        # The recommended subsequent operation. Valid values:
+        # The moderation suggestion. Valid values:
         # 
         # - **pass**: The content passes the moderation.
         # 
-        # - **review**: The content needs to be manually reviewed.
+        # - **review**: The content requires manual review.
         # 
-        # - **block**: The content needs to be blocked.
+        # - **block**: The content is blocked.
         self.suggestion = suggestion
 
     def validate(self):
@@ -1017,31 +1017,31 @@ class QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailBarrageCensorResu
     ):
         # The label of the moderation result. Valid values:
         # 
-        # - **normal**: normal content.
+        # - **normal**: normal
         # 
-        # - **spam**: spam.
+        # - **spam**: spam
         # 
-        # - **ad**: ads.
+        # - **ad**: advertisement
         # 
-        # - **abuse**: abuse content.
+        # - **abuse**: abuse
         # 
-        # - **flood**: excessive junk content.
+        # - **flood**: flooding
         # 
-        # - **contraband**: prohibited content.
+        # - **contraband**: contraband
         # 
-        # - **meaningless**: meaningless content.
+        # - **meaningless**: meaningless
         self.label = label
         # The score.
         self.rate = rate
-        # The moderation scenario. The value is **antispam**.
+        # The moderation scene. Set the value to **antispam**, which indicates text anti-spam.
         self.scene = scene
-        # The recommended subsequent operation. Valid values:
+        # The moderation suggestion. Valid values:
         # 
         # - **pass**: The content passes the moderation.
         # 
-        # - **review**: The content needs to be manually reviewed.
+        # - **review**: The content requires manual review.
         # 
-        # - **block**: The content needs to be blocked.
+        # - **block**: The content is blocked.
         self.suggestion = suggestion
 
     def validate(self):

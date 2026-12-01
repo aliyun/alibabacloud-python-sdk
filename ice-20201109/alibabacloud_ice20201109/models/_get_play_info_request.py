@@ -11,15 +11,15 @@ class GetPlayInfoRequest(DaraModel):
         input_url: str = None,
         media_id: str = None,
     ):
-        # The validity period of the playback URL, in seconds. The value defaults to 3600, which is also the minimum.
+        # The expiration time of the file signature. Unit: seconds.
         self.auth_timeout = auth_timeout
-        # The InputURL used to register the media asset. For more information, see [RegisterMediaInfo](https://help.aliyun.com/document_detail/441152.html).
-        # 
-        # > Specify at least one of MediaId and InputURL.
+        # The input URL specified when the media asset is registered. For more information, see [RegisterMediaInfo](https://help.aliyun.com/document_detail/441152.html).
+        # > 
+        # > At least one of the MediaId and InputURL parameters must be specified.
         self.input_url = input_url
-        # The media asset ID.
-        # 
-        # > Specify at least one of MediaId and InputURL.
+        # The media ID.
+        # > 
+        # > At least one of the MediaId and InputURL parameters must be specified.
         self.media_id = media_id
 
     def validate(self):

@@ -12,21 +12,18 @@ class SearchIndexJobRerunRequest(DaraModel):
         search_lib_name: str = None,
         task: str = None,
     ):
-        # The ID of the media asset. Separate multiple IDs with commas (,).
+        # The media asset IDs. Separate multiple IDs with commas.
         # 
         # This parameter is required.
         self.media_ids = media_ids
-        # Namespace.
+        # The namespace.
         self.namespace = namespace
         # The search library.
         self.search_lib_name = search_lib_name
-        # The type of the job. Separate multiple types with commas (,).
-        # 
-        # - aiLabel: smart tagging.
-        # 
-        # - face: face recognition.
-        # 
-        # - mm: large visual model.
+        # The task types. Separate multiple types with commas. Valid values:
+        # - aiLabel: Intelligent tagging.
+        # - face: Face.
+        # - mm: Large model.
         self.task = task
 
     def validate(self):

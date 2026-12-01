@@ -13,7 +13,7 @@ class GetPublicMediaInfoResponseBody(DaraModel):
         media_info: main_models.GetPublicMediaInfoResponseBodyMediaInfo = None,
         request_id: str = None,
     ):
-        # Media asset information
+        # The media asset information.
         self.media_info = media_info
         # RequestId
         self.request_id = request_id
@@ -54,13 +54,13 @@ class GetPublicMediaInfoResponseBodyMediaInfo(DaraModel):
         media_basic_info: main_models.GetPublicMediaInfoResponseBodyMediaInfoMediaBasicInfo = None,
         media_id: str = None,
     ):
-        # Public media asset dynamic metadata
+        # The dynamic metadata of the public media asset.
         self.dynamic_meta_data = dynamic_meta_data
         # FileInfos
         self.file_info_list = file_info_list
         # BasicInfo
         self.media_basic_info = media_basic_info
-        # Media asset ID
+        # The ID of the media asset.
         self.media_id = media_id
 
     def validate(self):
@@ -134,35 +134,35 @@ class GetPublicMediaInfoResponseBodyMediaInfoMediaBasicInfo(DaraModel):
         title: str = None,
         user_data: str = None,
     ):
-        # Media asset business type
+        # The business type of the media asset.
         self.business_type = business_type
-        # categorization
+        # The category of the media asset.
         self.category = category
-        # thumbnail URL
+        # The URL of the cover image.
         self.cover_url = cover_url
-        # Media asset creation time
+        # The time when the media asset was created.
         self.create_time = create_time
-        # Media asset deletion time
+        # The time when the media asset was deleted.
         self.deleted_time = deleted_time
-        # Content description
+        # The description of the media asset.
         self.description = description
         # MediaId
         self.media_id = media_id
-        # label
+        # The tags of the media asset.
         self.media_tags = media_tags
-        # media asset Type
+        # The media type of the media asset.
         self.media_type = media_type
-        # Updated At
+        # The time when the media asset was modified.
         self.modified_time = modified_time
-        # Source
+        # The source of the media asset.
         self.source = source
-        # sprite
+        # The sprite images.
         self.sprite_images = sprite_images
-        # Resource status
+        # The status of the resource.
         self.status = status
-        # title
+        # The title of the media asset.
         self.title = title
-        # User Data
+        # The user data.
         self.user_data = user_data
 
     def validate(self):
@@ -277,13 +277,13 @@ class GetPublicMediaInfoResponseBodyMediaInfoFileInfoList(DaraModel):
         subtitle_stream_info_list: List[main_models.GetPublicMediaInfoResponseBodyMediaInfoFileInfoListSubtitleStreamInfoList] = None,
         video_stream_info_list: List[main_models.GetPublicMediaInfoResponseBodyMediaInfoFileInfoListVideoStreamInfoList] = None,
     ):
-        # Audio stream information. A media asset may contain multiple audio streams.
+        # The audio stream information. A media asset may contain multiple audio streams.
         self.audio_stream_info_list = audio_stream_info_list
-        # Basic file information, including duration and size.
+        # The basic information about the file, including the duration and size.
         self.file_basic_info = file_basic_info
-        # Caption stream information. A media asset may have multiple caption streams.
+        # The subtitle stream information. A media asset may contain multiple subtitle streams.
         self.subtitle_stream_info_list = subtitle_stream_info_list
-        # Video stream information; a media asset may contain multiple video streams.
+        # The video stream information. A media asset may contain multiple video streams.
         self.video_stream_info_list = video_stream_info_list
 
     def validate(self):
@@ -381,53 +381,53 @@ class GetPublicMediaInfoResponseBodyMediaInfoFileInfoListVideoStreamInfoList(Dar
         timebase: str = None,
         width: str = None,
     ):
-        # average frame rate
+        # The average frame rate.
         self.avg_fps = avg_fps
-        # bitrate
+        # The bitrate of the file.
         self.bitrate = bitrate
-        # Long name of the encoding format
+        # The long name of the codec.
         self.codec_long_name = codec_long_name
-        # Encoding format short name
+        # The short name of the codec.
         self.codec_name = codec_name
-        # Encoding format tag
+        # The codec tag.
         self.codec_tag = codec_tag
-        # Encoding format mark text
+        # The codec tag string.
         self.codec_tag_string = codec_tag_string
-        # Codec time base
+        # The time base of the codec.
         self.codec_time_base = codec_time_base
-        # Encoded display aspect ratio
+        # The display aspect ratio.
         self.dar = dar
-        # Duration
+        # The duration of the file.
         self.duration = duration
-        # video frame rate
+        # The video frame rate.
         self.fps = fps
-        # Whether B-frames are present
+        # Indicates whether the video stream contains B-frames.
         self.has_bframes = has_bframes
-        # Height
+        # The height of the video.
         self.height = height
-        # Video stream ordinal number
+        # The index of the video stream.
         self.index = index
-        # Language
+        # The language.
         self.lang = lang
-        # Encoding Level
+        # The encoding level.
         self.level = level
-        # total number of frames
+        # The total number of frames.
         self.nb_frames = nb_frames
-        # Total number of frames
+        # The total number of frames.
         self.num_frames = num_frames
-        # Pixel format
+        # The pixel format.
         self.pix_fmt = pix_fmt
-        # codec profile
+        # The codec profile.
         self.profile = profile
-        # rotate
+        # The rotation angle.
         self.rotate = rotate
-        # Sample Aspect Ratio (SAR)
+        # The sample aspect ratio.
         self.sar = sar
-        # start time
+        # The start time.
         self.start_time = start_time
-        # time base
+        # The timebase.
         self.timebase = timebase
-        # Width
+        # The width of the video.
         self.width = width
 
     def validate(self):
@@ -602,25 +602,25 @@ class GetPublicMediaInfoResponseBodyMediaInfoFileInfoListSubtitleStreamInfoList(
         start_time: str = None,
         timebase: str = None,
     ):
-        # Long name of encoding format
+        # The long name of the codec.
         self.codec_long_name = codec_long_name
-        # Brief name of encoding format
+        # The short name of the codec.
         self.codec_name = codec_name
-        # Encoding format tag
+        # The codec tag.
         self.codec_tag = codec_tag
-        # Encoding format mark text
+        # The codec tag string.
         self.codec_tag_string = codec_tag_string
-        # Codec time base
+        # The time base of the codec.
         self.codec_time_base = codec_time_base
-        # Duration
+        # The duration of the file.
         self.duration = duration
-        # Caption stream ordinal number
+        # The index of the subtitle stream.
         self.index = index
-        # Language
+        # The language.
         self.lang = lang
-        # Start time
+        # The start time.
         self.start_time = start_time
-        # Time base
+        # The timebase.
         self.timebase = timebase
 
     def validate(self):
@@ -712,27 +712,27 @@ class GetPublicMediaInfoResponseBodyMediaInfoFileInfoListFileBasicInfo(DaraModel
         region: str = None,
         width: str = None,
     ):
-        # Bitrate
+        # The bitrate of the file.
         self.bitrate = bitrate
-        # Duration
+        # The duration of the file.
         self.duration = duration
-        # File name
+        # The name of the file.
         self.file_name = file_name
-        # File Size (bytes)
+        # The size of the file in bytes.
         self.file_size = file_size
-        # File status
+        # The status of the file.
         self.file_status = file_status
-        # File type
+        # The type of the file.
         self.file_type = file_type
-        # Preview or sample playback URL for the copyrighted media asset.
+        # The preview URL for copyrighted media assets.
         self.file_url = file_url
-        # Container format
+        # The container format of the file.
         self.format_name = format_name
-        # Height
+        # The height of the video.
         self.height = height
-        # File storage area
+        # The region where the file is stored.
         self.region = region
-        # Width
+        # The width of the video.
         self.width = width
 
     def validate(self):
@@ -837,41 +837,41 @@ class GetPublicMediaInfoResponseBodyMediaInfoFileInfoListAudioStreamInfoList(Dar
         start_time: str = None,
         timebase: str = None,
     ):
-        # bitrate
+        # The bitrate of the file.
         self.bitrate = bitrate
-        # Sound channel output layout
+        # The channel layout.
         self.channel_layout = channel_layout
-        # the number of sound channels
+        # The number of channels.
         self.channels = channels
-        # Long name of the encoding format
+        # The long name of the codec.
         self.codec_long_name = codec_long_name
-        # short name of the encoding format
+        # The short name of the codec.
         self.codec_name = codec_name
-        # Encoding format tag
+        # The codec tag.
         self.codec_tag = codec_tag
-        # Encoding format tag text
+        # The codec tag string.
         self.codec_tag_string = codec_tag_string
-        # Codec time base
+        # The time base of the codec.
         self.codec_time_base = codec_time_base
-        # Duration
+        # The duration of the file.
         self.duration = duration
-        # Audio frame rate
+        # The audio frame rate.
         self.fps = fps
-        # Audio stream ordinal number
+        # The index of the audio stream.
         self.index = index
-        # Language
+        # The language.
         self.lang = lang
-        # Total number of frames
+        # The total number of frames.
         self.num_frames = num_frames
-        # codec profile
+        # The codec profile.
         self.profile = profile
-        # Sampling format
+        # The sampling format.
         self.sample_fmt = sample_fmt
-        # Sample rate
+        # The sample rate.
         self.sample_rate = sample_rate
-        # Start time
+        # The start time.
         self.start_time = start_time
-        # Timebase
+        # The timebase.
         self.timebase = timebase
 
     def validate(self):
@@ -1002,15 +1002,12 @@ class GetPublicMediaInfoResponseBodyMediaInfoDynamicMetaData(DaraModel):
         data: str = None,
         type: str = None,
     ):
-        # Metadata in JSON format
+        # The metadata in JSON format.
         self.data = data
-        # Type. Valid values:
-        # 
-        # - "ai": AI data processed from raw AI results
-        # 
-        # - "user-defined": User-defined metadata
-        # 
-        # - "system": System-provided
+        # The type. Valid values:
+        # - "ai": AI data processed from original AI results
+        # - "user-defined": user-defined metadata
+        # - "system": system-generated metadata
         self.type = type
 
     def validate(self):

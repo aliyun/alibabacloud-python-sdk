@@ -10,9 +10,9 @@ class SetAIAgentVoiceprintShrinkRequest(DaraModel):
         input_shrink: str = None,
         voiceprint_id: str = None,
     ):
-        # The input file.
+        # The input media.
         self.input_shrink = input_shrink
-        # A unique identifier for the voiceprint. Generate this ID based on your own business rules. Requirement: 1 to 127 characters in length.
+        # The unique identifier of a voiceprint. Generate this ID based on your business rules. Character length: 1-127.
         self.voiceprint_id = voiceprint_id
 
     def validate(self):

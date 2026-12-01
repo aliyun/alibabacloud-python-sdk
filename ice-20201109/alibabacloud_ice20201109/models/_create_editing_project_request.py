@@ -18,35 +18,41 @@ class CreateEditingProjectRequest(DaraModel):
         timeline: str = None,
         title: str = None,
     ):
-        # The business configuration of the project. This parameter can be ignored for general editing projects.
+        # The business configuration of the project. You can ignore this parameter for standard editing projects.
         # 
-        # For a live stream editing project, observe the following rules: OutputMediaConfig.StorageLocation is required. OutputMediaConfig.Path is optional. If you do not specify this option, the live streaming clips are stored in the root directory by default.
+        # - If the project is a live streaming editing project, OutputMediaConfig.StorageLocation is required.
         # 
-        # Valid values of OutputMediaTarget include vod-media and oss-object. If you do not specify OutputMediaTarget, the default value oss-object is used.
+        # - If OutputMediaConfig.Path is not specified, the produced live streaming clips are stored in the root directory by default. 
         # 
-        # If you set OutputMediaTarget to vod-media, the setting of OutputMediaConfig.Path does not take effect.
+        # - OutputMediaTarget can be set to vod-media or oss-object. If not specified, the default value is oss-object.
+        # 
+        # - If OutputMediaTarget is set to vod-media, the Path parameter does not take effect.
         self.business_config = business_config
-        # The material parameter corresponding to the template, in the JSON format. If TemplateId is specified, ClipsParam must also be specified. For more information<props="china">, see [Create and use a regular template](https://help.aliyun.com/document_detail/328557.html) and [Create and use an advanced template](https://help.aliyun.com/document_detail/291418.html).
+        # The material parameters for the template in JSON format. If TemplateId is specified, ClipsParam must also be specified. For more information about the format, see [Create and use standard templates](https://help.aliyun.com/document_detail/445399.html) and [Create and use advanced templates](https://help.aliyun.com/document_detail/445389.html).
         self.clips_param = clips_param
-        # The thumbnail URL of the online editing project.
+        # The cover of the cloud editing project.
         self.cover_url = cover_url
-        # The description of the online editing project.
+        # The description of the cloud editing project.
         self.description = description
-        # The material associated with the project. Separate multiple material IDs with commas (,). Each type supports up to 10 material IDs.
+        # The materials associated with the project. Separate multiple material IDs with commas (,). You can associate up to 10 material IDs of each type.
         self.material_maps = material_maps
-        # The type of the editing project. Valid values: EditingProject and LiveEditingProject. A value of EditingProject indicates a regular editing project, and a value of LiveEditingProject indicates a live stream editing project.
+        # The type of the editing project.
+        # 
+        # - EditingProject: standard editing project.
+        # 
+        # - LiveEditingProject: live streaming editing project.
         self.project_type = project_type
-        # The template ID. This parameter is used to quickly build a timeline with ease. Note: Only one of Timeline and TemplateId can be specified. If TemplateId is specified, ClipsParam must also be specified.
+        # The template ID. You can use a template to quickly build a timeline.
+        # >Notice: You must specify either Timeline or TemplateId, but not both. If TemplateId is specified, ClipsParam must also be specified.
         self.template_id = template_id
-        # The template type. This parameter is required if you create a template-based online editing project. Default value: Timeline. Valid values:
-        # 
-        # - Timeline: a regular template.
-        # 
-        # - VETemplate: an advanced template.
+        # The templatetype. This parameter is required when you create a cloud editing project based on a template. Default value: Timeline.
+        # Valid values:
+        # - Timeline: standard template.
+        # - VETemplate: advanced template.
         self.template_type = template_type
-        # The timeline of the online editing project, in the JSON format.
+        # The timeline of the cloud editing project in JSON format.
         self.timeline = timeline
-        # The title of the online editing project.
+        # The title of the cloud editing project.
         # 
         # This parameter is required.
         self.title = title

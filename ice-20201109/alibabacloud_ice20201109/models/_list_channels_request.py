@@ -16,21 +16,21 @@ class ListChannelsRequest(DaraModel):
         sort_by_modified_time: str = None,
         state: int = None,
     ):
-        # The name of the channel.
+        # The channel name.
         self.channel_name = channel_name
-        # The tier of the channel. Valid values: basic and standard.
+        # The channel tier.
         self.channel_tier = channel_tier
-        # The page number. Default value: 1.
+        # The current page number. Default value: 1.
         self.page_no = page_no
-        # The number of entries per page. Valid values: 1 to 100. Default value: 10.
+        # The number of entries per page. Default value: 10. Maximum value: 100.
         self.page_size = page_size
-        # The playback mode. Valid values: loop and linear.
+        # The playback mode.
         self.playback_mode = playback_mode
-        # The sorting order by creation time. Valid values: asc and desc.
+        # Sorts the results by creation time.
         self.sort_by = sort_by
-        # The sorting order by modification time. Valid values: asc and desc.
+        # Sorts the results by modification time.
         self.sort_by_modified_time = sort_by_modified_time
-        # The channel status. A value of 0 specifies stopped. A value of 1 specifies started.
+        # The channel state. Valid values: 0: Stopped. 1: Started.
         self.state = state
 
     def validate(self):

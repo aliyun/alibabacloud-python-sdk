@@ -13,9 +13,9 @@ class GetCustomTemplateRequest(DaraModel):
     ):
         # The template subtype.
         self.subtype = subtype
-        # The ID of the custom template.
+        # The template ID.
         self.template_id = template_id
-        # The ID of the template type. This parameter is required if you omit `TemplateId` to get a default template.
+        # The templatetype ID used when querying the default template. This parameter is required when TemplateId is empty.
         self.type = type
 
     def validate(self):

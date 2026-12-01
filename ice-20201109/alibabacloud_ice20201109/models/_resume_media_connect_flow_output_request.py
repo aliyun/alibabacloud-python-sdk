@@ -10,7 +10,7 @@ class ResumeMediaConnectFlowOutputRequest(DaraModel):
         flow_id: str = None,
         output_name: str = None,
     ):
-        # The ID of the MediaConnect flow.
+        # The Flow instance ID.
         self.flow_id = flow_id
         # The name of the output.
         self.output_name = output_name

@@ -12,7 +12,7 @@ class GetAvatarTrainingJobResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The data returned if the request was successful.
+        # The data returned upon a successful call.
         self.data = data
         # The request ID.
         self.request_id = request_id
@@ -58,7 +58,7 @@ class GetAvatarTrainingJobResponseBodyData(DaraModel):
         self,
         avatar_training_job: main_models.GetAvatarTrainingJobResponseBodyDataAvatarTrainingJob = None,
     ):
-        # The information about the digital human training job.
+        # The digital human training task.
         self.avatar_training_job = avatar_training_job
 
     def validate(self):
@@ -108,29 +108,28 @@ class GetAvatarTrainingJobResponseBodyDataAvatarTrainingJob(DaraModel):
         self.avatar_name = avatar_name
         # The type of the digital human.
         self.avatar_type = avatar_type
-        # - The time when the first training was initiated.
-        # 
-        # - The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        # The time when the training was first initiated. The time is in UTC.
         self.first_training_time = first_training_time
-        # The ID of the digital human training job.
+        # The ID of the digital human task.
         self.job_id = job_id
-        # - The time when the last training was initiated.
-        # 
-        # - The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        # The time of the most recent training. The time is in UTC.
         self.last_training_time = last_training_time
         # The status description.
         self.message = message
-        # The media asset ID of the portrait image.
+        # The media asset ID of the profile picture.
         self.portrait = portrait
-        # - The state of the digital human training job.
-        # 
-        # - Valid values: Init, Queuing, Training, Success, and Fail.
+        # The status of the digital human training task. Valid values:
+        # - Init: initialized or draft
+        # - Queuing: queuing
+        # - Training: training
+        # - Success: succeeded
+        # - Fail: failed
         self.status = status
-        # The thumbnail URL.
+        # The URL of the thumbnail.
         self.thumbnail = thumbnail
-        # Indicates whether the input video supports alpha channels.
+        # Indicates whether the input video supports a transparent channel.
         self.transparent = transparent
-        # The ID of the video used for training.
+        # The media asset ID of the training video.
         self.video = video
 
     def validate(self):

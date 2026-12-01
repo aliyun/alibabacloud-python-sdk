@@ -15,11 +15,11 @@ class CreateMediaConnectFlowResponseBody(DaraModel):
     ):
         # The response body.
         self.content = content
-        # The returned message.
+        # The description returned in the response.
         self.description = description
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # The returned error code. A value of 0 indicates the call is successful.
+        # The error code returned. A value of 0 indicates success.
         self.ret_code = ret_code
 
     def validate(self):
@@ -67,7 +67,7 @@ class CreateMediaConnectFlowResponseBodyContent(DaraModel):
         self,
         flow_id: str = None,
     ):
-        # The flow ID.
+        # The flow instance ID.
         self.flow_id = flow_id
 
     def validate(self):

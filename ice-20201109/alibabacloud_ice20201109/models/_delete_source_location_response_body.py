@@ -10,13 +10,11 @@ class DeleteSourceLocationResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # **Request ID**
+        # **The request ID.**
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid value:
-        # 
-        # - true: The request succeeded.
-        # 
-        # - false: The request failed.
+        # Indicates whether the request is successful. Valid values:
+        # - true: Successful.
+        # - false: Failed.
         self.success = success
 
     def validate(self):

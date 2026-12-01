@@ -16,15 +16,15 @@ class GetEditingProjectMaterialsResponseBody(DaraModel):
         project_materials: List[str] = None,
         request_id: str = None,
     ):
-        # Media assets associated with live streams.
+        # The materials associated with the live stream.
         self.live_materials = live_materials
-        # Collection of matching media assets.
+        # The media assets that meet the requirements.
         self.media_infos = media_infos
-        # ID of the project.
+        # The project ID.
         self.project_id = project_id
-        # Media assets associated with the editing project. After a live stream ends, it is linked to a standard editing project.
+        # The materials associated with the editing project. A live editing project is associated with a regular editing project after the live stream ends.
         self.project_materials = project_materials
-        # ID of the request.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):
@@ -95,11 +95,11 @@ class GetEditingProjectMaterialsResponseBodyMediaInfos(DaraModel):
         media_basic_info: main_models.GetEditingProjectMaterialsResponseBodyMediaInfosMediaBasicInfo = None,
         media_id: str = None,
     ):
-        # File information.
+        # The file information.
         self.file_info_list = file_info_list
-        # Basic information about the media asset.
+        # The basic information of the media asset.
         self.media_basic_info = media_basic_info
-        # ID of the media asset.
+        # The media ID.
         self.media_id = media_id
 
     def validate(self):
@@ -167,41 +167,41 @@ class GetEditingProjectMaterialsResponseBodyMediaInfosMediaBasicInfo(DaraModel):
         transcode_status: str = None,
         user_data: str = None,
     ):
-        # Business type of the media asset.
+        # The business type.
         self.business_type = business_type
-        # Category of the media asset.
+        # The category.
         self.category = category
-        # URL of the thumbnail image.
+        # The URL of the cover image.
         self.cover_url = cover_url
-        # Time when the media asset was created.
+        # The time when the media asset was created. The time follows the ISO 8601 standard in UTC (ending with Z).
         self.create_time = create_time
-        # Time when the media asset was deleted.
+        # The time when the media asset was deleted. The time follows the ISO 8601 standard in UTC (ending with Z).
         self.deleted_time = deleted_time
-        # Description of the media asset.
+        # The description.
         self.description = description
-        # URL of the media asset in the source system.
+        # The URL of the media asset to be registered in the corresponding system.
         self.input_url = input_url
-        # ID of the media asset.
+        # The media ID.
         self.media_id = media_id
-        # Tags associated with the media asset.
+        # The tags.
         self.media_tags = media_tags
-        # Media type of the asset.
+        # The media type.
         self.media_type = media_type
-        # Time when the media asset was last modified.
+        # The time when the media asset was modified. The time follows the ISO 8601 standard in UTC (ending with Z).
         self.modified_time = modified_time
-        # Thumbnail images.
+        # The snapshots.
         self.snapshots = snapshots
-        # Source of the media asset.
+        # The source.
         self.source = source
-        # Sprite image.
+        # The image sprites.
         self.sprite_images = sprite_images
-        # Status of the resource.
+        # The resource status.
         self.status = status
-        # Title of the media asset.
+        # The title.
         self.title = title
-        # Status of the transcoding task.
+        # The transcoding status.
         self.transcode_status = transcode_status
-        # User-defined data.
+        # The user data.
         self.user_data = user_data
 
     def validate(self):
@@ -331,7 +331,7 @@ class GetEditingProjectMaterialsResponseBodyMediaInfosFileInfoList(DaraModel):
         self,
         file_basic_info: main_models.GetEditingProjectMaterialsResponseBodyMediaInfosFileInfoListFileBasicInfo = None,
     ):
-        # Basic file information, such as duration and size.
+        # The basic information of the file, including the duration and size.
         self.file_basic_info = file_basic_info
 
     def validate(self):
@@ -371,27 +371,27 @@ class GetEditingProjectMaterialsResponseBodyMediaInfosFileInfoListFileBasicInfo(
         region: str = None,
         width: str = None,
     ):
-        # Bitrate of the file.
+        # The bitrate.
         self.bitrate = bitrate
-        # Duration of the file.
+        # The duration.
         self.duration = duration
-        # Name of the file.
+        # The file name.
         self.file_name = file_name
-        # Size of the file, in bytes.
+        # The file size in bytes.
         self.file_size = file_size
-        # Status of the file.
+        # The file status.
         self.file_status = file_status
-        # Type of the file.
+        # The file type.
         self.file_type = file_type
-        # OSS URL of the file.
+        # The OSS URL of the file.
         self.file_url = file_url
-        # Container format.
+        # The container format.
         self.format_name = format_name
-        # Height of the video.
+        # The height.
         self.height = height
-        # Region where the file is stored.
+        # The storage region of the file.
         self.region = region
-        # Width of the video.
+        # The width.
         self.width = width
 
     def validate(self):
@@ -482,13 +482,13 @@ class GetEditingProjectMaterialsResponseBodyLiveMaterials(DaraModel):
         live_url: str = None,
         stream_name: str = None,
     ):
-        # Name of the live streaming application.
+        # The application name of the live stream.
         self.app_name = app_name
-        # Streaming domain name for live streaming.
+        # The domain name of the live stream.
         self.domain_name = domain_name
-        # Streaming URL for the live stream.
+        # The URL of the live stream.
         self.live_url = live_url
-        # Name of the live stream.
+        # The stream name of the live stream.
         self.stream_name = stream_name
 
     def validate(self):

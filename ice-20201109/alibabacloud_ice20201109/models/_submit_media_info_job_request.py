@@ -13,15 +13,15 @@ class SubmitMediaInfoJobRequest(DaraModel):
         schedule_config: main_models.SubmitMediaInfoJobRequestScheduleConfig = None,
         user_data: str = None,
     ):
-        # The input for the job.
+        # The task input.
         # 
         # This parameter is required.
         self.input = input
-        # The job name.
+        # The task name.
         self.name = name
-        # The scheduling settings.
+        # The scheduling parameters.
         self.schedule_config = schedule_config
-        # The custom user data.
+        # The user data.
         self.user_data = user_data
 
     def validate(self):
@@ -75,7 +75,7 @@ class SubmitMediaInfoJobRequestScheduleConfig(DaraModel):
     ):
         # The pipeline ID.
         self.pipeline_id = pipeline_id
-        # The job priority. A higher value means a higher priority. Valid values range from 1 to 10.
+        # The task priority. A larger value indicates a higher priority. Valid values: 1 to 10.
         self.priority = priority
 
     def validate(self):
@@ -110,21 +110,17 @@ class SubmitMediaInfoJobRequestInput(DaraModel):
         media: str = None,
         type: str = None,
     ):
-        # The source of the input media:
+        # The media value.
+        # - If Type is set to OSS, this parameter specifies the URL, which supports the OSS and HTTP protocols.
+        # > The OSS bucket in the URL must be added to the IMS [storage management](https://help.aliyun.com/document_detail/609918.html) before use.
         # 
-        # - If `Type` is `OSS`, set this parameter to the URL of the input file. You can use OSS (`oss://`), HTTP, or HTTPS URLs.
-        # 
-        # > You must first add the OSS bucket specified in the URL to Intelligent Media Management Service (IMS) by using [Storage Management](https://help.aliyun.com/document_detail/609918.html).
-        # 
-        # - If `Type` is `Media`, set this parameter to the media asset ID.
+        # - If Type is set to Media, this parameter specifies the media asset ID.
         # 
         # This parameter is required.
         self.media = media
-        # The type of the input media.
-        # 
-        # - `OSS`: The input is an OSS file.
-        # 
-        # - `Media`: The input is a media asset ID.
+        # The media object type. Valid values:
+        # - OSS: OSS file.
+        # - Media: media asset ID.
         # 
         # This parameter is required.
         self.type = type

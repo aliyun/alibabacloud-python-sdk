@@ -41,7 +41,7 @@ class AiRtcLicenseInfoDTO(DaraModel):
         # The status of the batch. Valid values:
         # 
         # *   1: Active
-        # *   2\\. Expired
+        # *   2\. Expired
         self.status = status
         # The license type. Valid values:
         # 

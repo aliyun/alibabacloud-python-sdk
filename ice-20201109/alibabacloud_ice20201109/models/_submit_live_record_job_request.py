@@ -14,17 +14,17 @@ class SubmitLiveRecordJobRequest(DaraModel):
         stream_input: main_models.SubmitLiveRecordJobRequestStreamInput = None,
         template_id: str = None,
     ):
-        # The name of the recording job.
+        # The name of the recording task.
         # 
         # This parameter is required.
         self.name = name
         # The callback URL.
         self.notify_url = notify_url
-        # The storage address of the recording.
+        # The storage URL for the recording.
         # 
         # This parameter is required.
         self.record_output = record_output
-        # The URL of the live stream.
+        # The live stream URL.
         # 
         # This parameter is required.
         self.stream_input = stream_input
@@ -88,11 +88,11 @@ class SubmitLiveRecordJobRequestStreamInput(DaraModel):
         type: str = None,
         url: str = None,
     ):
-        # The type of the live stream URL. The value can only be rtmp.
+        # The type of the live stream URL. Valid value: rtmp.
         # 
         # This parameter is required.
         self.type = type
-        # The URL of the live stream.
+        # The live stream URL.
         self.url = url
 
     def validate(self):
@@ -128,11 +128,11 @@ class SubmitLiveRecordJobRequestRecordOutput(DaraModel):
         endpoint: str = None,
         type: str = None,
     ):
-        # The bucket name.
+        # The name of the storage space.
         self.bucket = bucket
         # The endpoint of the storage service.
         self.endpoint = endpoint
-        # The type of the storage address.
+        # The type of the storage URL.
         # 
         # This parameter is required.
         self.type = type

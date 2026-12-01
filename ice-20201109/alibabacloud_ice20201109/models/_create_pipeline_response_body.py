@@ -11,7 +11,7 @@ class CreatePipelineResponseBody(DaraModel):
         pipeline: main_models.CreatePipelineResponseBodyPipeline = None,
         request_id: str = None,
     ):
-        # The information about the MPS queue.
+        # The pipeline information.
         self.pipeline = pipeline
         # The request ID.
         self.request_id = request_id
@@ -55,33 +55,19 @@ class CreatePipelineResponseBodyPipeline(DaraModel):
         speed: str = None,
         status: str = None,
     ):
-        # The time when the template was created.
+        # The time when the pipeline was created. The time is in ISO 8601 format and uses UTC (ending with Z).
         self.create_time = create_time
-        # The time when the template was last modified.
+        # The time when the pipeline was last modified. The time is in ISO 8601 format and uses UTC (ending with Z).
         self.modified_time = modified_time
-        # The name of the MPS queue.
+        # The name of the pipeline.
         self.name = name
-        # The ID of the MPS queue.
+        # The ID of the pipeline.
         self.pipeline_id = pipeline_id
-        # The priority of the MPS queue.
+        # The priority of the pipeline.
         self.priority = priority
-        # The type of the MPS queue.
-        # 
-        # Valid values:
-        # 
-        # - Boost: MPS queue with transcoding speed boosted.
-        # 
-        # - Standard: standard MPS queue.
-        # 
-        # - NarrowBandHDV2: MPS queue that supports Narrowband HD 2.0.
+        # The type of the pipeline.
         self.speed = speed
-        # The state of the MPS queue.
-        # 
-        # Valid values:
-        # 
-        # - Active
-        # 
-        # - Paused
+        # The status of the pipeline.
         self.status = status
 
     def validate(self):

@@ -63,15 +63,15 @@ class GetMediaInfoJobResponseBodyMediaInfoJob(DaraModel):
         trigger_source: str = None,
         user_data: str = None,
     ):
-        # Indicates whether asynchronous processing was performed.
+        # Indicates whether the job is processed asynchronously.
         self.async_ = async_
-        # The time when the job was complete.
+        # The job completion time in ISO 8601 format, in UTC.
         self.finish_time = finish_time
-        # The input of the job.
+        # The job input.
         self.input = input
         # The job ID.
         self.job_id = job_id
-        # The details of the media information.
+        # The media information details.
         self.media_info_property = media_info_property
         # The job name.
         self.name = name
@@ -79,13 +79,24 @@ class GetMediaInfoJobResponseBodyMediaInfoJob(DaraModel):
         self.request_id = request_id
         # The scheduling information.
         self.schedule_config = schedule_config
-        # The state of the job. Valid values: Init (the job is submitted), Success (the job is successful), and Fail (the job failed).
+        # The job status. Valid values: 
+        # - Init: Submitted.
+        # 
+        # - Success: Succeeded.
+        # 
+        # - Fail: Failed.
         self.status = status
         # The job submission information.
         self.submit_result_json = submit_result_json
-        # The time when the job was submitted.
+        # The job submission time in ISO 8601 format, in UTC.
         self.submit_time = submit_time
-        # The source of the job. Valid values: API, WorkFlow, and Console.
+        # The job source. Valid values: 
+        # 
+        # - API: API.
+        # 
+        # - WorkFlow: Workflow.
+        # 
+        # - Console: Console.
         self.trigger_source = trigger_source
         # The user data.
         self.user_data = user_data
@@ -196,9 +207,9 @@ class GetMediaInfoJobResponseBodyMediaInfoJobScheduleConfig(DaraModel):
         pipeline_id: str = None,
         priority: int = None,
     ):
-        # The ID of the MPS queue to which the job was submitted.
+        # The pipeline ID.
         self.pipeline_id = pipeline_id
-        # The priority of the job. Valid values: 1 to 10. The greater the value, the higher the priority.
+        # The job priority. A larger value indicates a higher priority. Valid values: 1 to 10.
         self.priority = priority
 
     def validate(self):
@@ -234,11 +245,11 @@ class GetMediaInfoJobResponseBodyMediaInfoJobMediaInfoProperty(DaraModel):
         file_basic_info: main_models.GetMediaInfoJobResponseBodyMediaInfoJobMediaInfoPropertyFileBasicInfo = None,
         video_stream_info_list: List[main_models.GetMediaInfoJobResponseBodyMediaInfoJobMediaInfoPropertyVideoStreamInfoList] = None,
     ):
-        # The information about the audio stream.
+        # The audio stream information.
         self.audio_stream_info_list = audio_stream_info_list
         # The basic file information.
         self.file_basic_info = file_basic_info
-        # The information about the video stream.
+        # The video stream information.
         self.video_stream_info_list = video_stream_info_list
 
     def validate(self):
@@ -324,37 +335,34 @@ class GetMediaInfoJobResponseBodyMediaInfoJobMediaInfoPropertyVideoStreamInfoLis
         self.avg_fps = avg_fps
         # The bitrate.
         self.bit_rate = bit_rate
-        # The name of the encoding format.
+        # The codec long name.
         self.codec_long_name = codec_long_name
-        # The encoding format.
+        # The codec name.
         self.codec_name = codec_name
-        # The tag of the encoding format.
+        # The codec tag.
         self.codec_tag = codec_tag
-        # The tag string of the encoding format.
+        # The codec tag string.
         self.codec_tag_string = codec_tag_string
-        # The time base of the encoder.
+        # The codec time base.
         self.codec_time_base = codec_time_base
         # The display aspect ratio.
         self.dar = dar
-        # The duration of the file.
+        # The duration.
         self.duration = duration
         # The frame rate.
         self.fps = fps
-        # Indicates whether the video stream contains bidirectional frames (B-frames). Valid values:
-        # 
-        # - 0: The stream contains no B-frames.
-        # 
-        # - 1: The stream contains one B-frame.
-        # 
-        # - 2: The stream contains multiple consecutive B-frames.
+        # Indicates whether B-frames exist. Valid values:
+        # - 0: No B-frames.
+        # - 1: One B-frame.
+        # - 2: Multiple consecutive B-frames.
         self.has_bframes = has_bframes
-        # The height of the output video.
+        # The height.
         self.height = height
-        # The sequence number of the stream.
+        # The stream index.
         self.index = index
-        # The language of the stream.
+        # The language.
         self.lang = lang
-        # The codec level.
+        # The encoding level.
         self.level = level
         # The total number of frames.
         self.num_frames = num_frames
@@ -362,15 +370,15 @@ class GetMediaInfoJobResponseBodyMediaInfoJobMediaInfoPropertyVideoStreamInfoLis
         self.pix_fmt = pix_fmt
         # The encoder profile.
         self.profile = profile
-        # The rotation angle of the video image.
+        # The video rotation angle.
         self.rotate = rotate
-        # The aspect ratio of the area from which the sampling points are collected.
+        # The sample aspect ratio.
         self.sar = sar
-        # The start time of the stream.
+        # The start time, in seconds.
         self.start_time = start_time
         # The time base.
         self.time_base = time_base
-        # The width of the output video.
+        # The width.
         self.width = width
 
     def validate(self):
@@ -543,27 +551,27 @@ class GetMediaInfoJobResponseBodyMediaInfoJobMediaInfoPropertyFileBasicInfo(Dara
     ):
         # The video bitrate.
         self.bitrate = bitrate
-        # The duration of the video. Unit: seconds.
+        # The video duration in seconds.
         self.duration = duration
         # The file name.
         self.file_name = file_name
         # The file size.
         self.file_size = file_size
-        # The state of the file.
+        # The file status.
         self.file_status = file_status
         # The file type.
         self.file_type = file_type
-        # The URL of the file.
+        # The file URL.
         self.file_url = file_url
-        # The name of the video format.
+        # The video format name.
         self.format_name = format_name
-        # The height of the output video.
+        # The height.
         self.height = height
-        # The ID of the media asset.
+        # The media asset ID.
         self.media_id = media_id
-        # The region in which the file resides.
+        # The region where the file is located.
         self.region = region
-        # The width of the output video.
+        # The width.
         self.width = width
 
     def validate(self):
@@ -673,31 +681,31 @@ class GetMediaInfoJobResponseBodyMediaInfoJobMediaInfoPropertyAudioStreamInfoLis
     ):
         # The bitrate.
         self.bitrate = bitrate
-        # The sound channel layout.
+        # The channel layout.
         self.channel_layout = channel_layout
-        # The number of sound channels.
+        # The number of channels.
         self.channels = channels
-        # The name of the encoding format.
+        # The codec long name.
         self.codec_long_name = codec_long_name
-        # The encoding format.
+        # The codec name.
         self.codec_name = codec_name
-        # The encoder tag.
+        # The codec tag.
         self.codec_tag = codec_tag
-        # The name of the encoder tag.
+        # The codec tag string.
         self.codec_tag_string = codec_tag_string
-        # The time base of the encoder.
+        # The codec time base.
         self.codec_time_base = codec_time_base
-        # The duration of the stream. Unit: seconds.
+        # The duration, in seconds.
         self.duration = duration
-        # The sequence number of the stream.
+        # The stream index.
         self.index = index
-        # The language of the stream.
+        # The language.
         self.lang = lang
         # The sample format.
         self.sample_fmt = sample_fmt
-        # The sampling rate. Unit: Hz.
+        # The sample rate in Hz.
         self.sample_rate = sample_rate
-        # The start time of the stream.
+        # The start time, in seconds.
         self.start_time = start_time
         # The time base.
         self.timebase = timebase
@@ -812,13 +820,15 @@ class GetMediaInfoJobResponseBodyMediaInfoJobInput(DaraModel):
         media: str = None,
         type: str = None,
     ):
-        # The media object. If Type is set to OSS, the URL of an OSS object is returned. Both the OSS and HTTP protocols are supported. If Type is set to Media, the ID of a media asset is returned.
+        # The media value:
+        #       
+        # - If the type is OSS, the value is a URL that supports the OSS and HTTP protocols.
+        #      
+        # - If the type is Media, the value is a media asset ID.
         self.media = media
-        # The type of the media object. Valid values:
-        # 
-        # - OSS: an Object Storage Service (OSS) object.
-        # 
-        # - Media: a media asset.
+        # The media object type. Valid values: 
+        # - OSS: OSS file.
+        # - Media: Media asset ID.
         self.type = type
 
     def validate(self):

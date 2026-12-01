@@ -11,21 +11,17 @@ class DeleteEditingProjectMaterialsRequest(DaraModel):
         material_type: str = None,
         project_id: str = None,
     ):
-        # The material ID. Separate multiple material IDs with commas (,). You can specify up to 10 IDs.
+        # The IDs of the materials. Separate multiple material IDs with commas (,). You can specify up to 10 material IDs.
         # 
         # This parameter is required.
         self.material_ids = material_ids
-        # The material type. Valid values:
+        # The type of the material. Valid values:
         # 
-        # \\- video
-        # 
-        # \\- image
-        # 
-        # \\- audio
-        # 
-        # \\- subtitle
-        # 
-        # \\- text
+        # - video
+        # - image
+        # - audio
+        # - subtitle
+        # - text
         # 
         # This parameter is required.
         self.material_type = material_type

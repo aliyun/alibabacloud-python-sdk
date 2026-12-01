@@ -14,19 +14,19 @@ class GetYikeStoryboardJobResponseBody(DaraModel):
         job_status: str = None,
         request_id: str = None,
     ):
-        # The storyboard job ID. You can obtain this ID from the response parameters of the [SubmitStoryboardJob](https://help.aliyun.com/document_detail/461964.html) operation.
+        # The job ID. You can obtain this value from the response parameters of [Submit a packaging job](https://help.aliyun.com/document_detail/461964.html).
         self.job_id = job_id
-        # A JSON object that contains the parameters for the job. The structure of this object varies based on the AI algorithm.
+        # The algorithm job parameters. This is a JSON object whose content varies depending on the algorithm.
         self.job_params = job_params
         # The job result.
         self.job_result = job_result
         # The job status. Valid values:
         # 
-        # - **Succeeded**: The job completed successfully.
+        # - **Succeeded**: The job is processed.
         # 
-        # - **Failed**: The job failed to complete.
+        # - **Failed**: The job failed.
         # 
-        # - **Running**: The job is in progress.
+        # - **Running**: The job is being processed.
         self.job_status = job_status
         # The request ID.
         self.request_id = request_id
@@ -90,17 +90,17 @@ class GetYikeStoryboardJobResponseBodyJobResult(DaraModel):
         success_storyboard_ids: str = None,
         success_storyboard_list: str = None,
     ):
-        # A list of IDs for storyboards that encountered an exception.
+        # The list of exception storyboard IDs.
         self.exception_storyboard_ids = exception_storyboard_ids
-        # A list of shots that failed to generate.
+        # The list of failed shots.
         self.failure_shot_list = failure_shot_list
         # The downloadable OSS URL.
         self.output_url = output_url
-        # Detailed information about each storyboard in the job.
+        # The detailed storyboard information for the storyboard generation task.
         self.storyboard_info_list = storyboard_info_list
-        # A comma-separated list of successful storyboard IDs.
+        # The list of successful storyboard IDs, separated by commas.
         self.success_storyboard_ids = success_storyboard_ids
-        # A list of IDs for successful storyboards.
+        # The list of successful storyboards.
         self.success_storyboard_list = success_storyboard_list
 
     def validate(self):
@@ -172,15 +172,15 @@ class GetYikeStoryboardJobResponseBodyJobParams(DaraModel):
         self.aspect_ratio = aspect_ratio
         # The OSS URL of the file.
         self.file_url = file_url
-        # The model parameters.
+        # The random seed.
         self.model_params = model_params
-        # The narration voice.
+        # The narration voice ID.
         self.narration_voice_id = narration_voice_id
         # The resolution of the generated video.
         self.resolution = resolution
-        # The shot generation mode.
+        # The shot prompt generation mode.
         self.shot_prompt_mode = shot_prompt_mode
-        # The shot splitting mode.
+        # The shot split mode.
         self.shot_split_mode = shot_split_mode
         # The source type.
         self.source_type = source_type
@@ -188,9 +188,9 @@ class GetYikeStoryboardJobResponseBodyJobParams(DaraModel):
         self.style_id = style_id
         # The job title.
         # 
-        # \\- Maximum length: 128 bytes.
+        # \- Maximum length: 128 bytes.
         # 
-        # \\- UTF-8 encoding.
+        # \- UTF-8 encoded.
         self.title = title
         # The video model.
         self.video_model = video_model

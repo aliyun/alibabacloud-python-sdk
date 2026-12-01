@@ -18,19 +18,19 @@ class SubmitAIAgentVideoAuditTaskShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.aiagent_id = aiagent_id
-        # The interval, in milliseconds, at which to submit captured frames to the AI agent. Valid values: 0 to 5000. Default value: 3000. If it is set to 0, all captured frames are sent to the model in a single batch request. Otherwise, frames are sent sequentially with the specified interval between each request.
+        # The moderation interval, in milliseconds. Valid values: 0 to 5000. Default value: 3000. If you set this parameter to 0, all captured frame data specified in CapturePolicies is sent to the large model in the corresponding agent at a time. If you set this parameter to a non-zero value, such as 3000, all captured frame data is sent to the large model in sequence at an interval of 3,000 milliseconds.
         self.audit_interval = audit_interval
-        # Callback configurations.
+        # The callback configuration.
         self.callback_config_shrink = callback_config_shrink
-        # An array of frame-capturing policies. Each policy defines a set of frames to be analyzed and will generate a separate result from the model.
+        # The array of moderation policies. Each policy generates a model result.
         # 
         # This parameter is required.
         self.capture_policies_shrink = capture_policies_shrink
-        # The details of the input file.
+        # The input file.
         # 
         # This parameter is required.
         self.input_shrink = input_shrink
-        # The user-defined data.
+        # The custom user data.
         self.user_data = user_data
 
     def validate(self):

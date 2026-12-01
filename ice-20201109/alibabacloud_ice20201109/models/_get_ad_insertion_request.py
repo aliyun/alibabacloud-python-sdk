@@ -9,7 +9,7 @@ class GetAdInsertionRequest(DaraModel):
         self,
         name: str = None,
     ):
-        # The name of the ad insertion configuration that you want to query.
+        # The name of the configuration for exact match.
         # 
         # This parameter is required.
         self.name = name

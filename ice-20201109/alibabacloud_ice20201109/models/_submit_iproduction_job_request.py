@@ -18,67 +18,52 @@ class SubmitIProductionJobRequest(DaraModel):
         template_id: str = None,
         user_data: str = None,
     ):
-        # The name of the algorithm function. Valid values:
+        # The name of the algorithm feature to be used. Valid values:
         # 
-        # - **Cover**: Generates a smart cover.
-        # 
-        # - **VideoClip**: Creates a video summary.
-        # 
-        # - **VideoDelogo**: Removes logos from a video.
-        # 
-        # - **VideoDetext**: Removes text from a video.
-        # 
-        # - **CaptionExtraction**: Extracts captions from a video.
-        # 
-        # - **VideoGreenScreenMatting**: Performs green screen keying for a video.
-        # 
-        # - **FaceBeauty**: Applies beauty filters to faces in a video.
-        # 
-        # - **VideoH2V**: Converts a horizontal video to a vertical video.
-        # 
-        # - **MusicSegmentDetect**: Detects chorus segments in music.
-        # 
-        # - **AudioBeatDetection**: Detects the beat of an audio track.
-        # 
-        # - **AudioQualityAssessment**: Assesses audio quality.
-        # 
-        # - **SpeechDenoise**: Reduces noise in speech audio.
-        # 
-        # - **AudioMixing**: Mixes audio tracks.
-        # 
-        # - **MusicDemix**: Separates vocals from accompaniment in music.
+        # - **Cover**: intelligent cover
+        # - **VideoClip**: video synopsis
+        # - **VideoDelogo**: video icon removal
+        # - **VideoDetext**: video subtitle removal
+        # - **CaptionExtraction**: subtitle fetch
+        # - **VideoGreenScreenMatting**: image matting
+        # - **FaceBeauty**: video face beautification
+        # - **VideoH2V**: video horizontal-to-vertical conversion
+        # - **MusicSegmentDetect**: chorus detection
+        # - **AudioBeatDetection**: audio beat detection
+        # - **AudioQualityAssessment**: audio quality assessment
+        # - **SpeechDenoise**: speech denoising
+        # - **AudioMixing**: audio mixing
+        # - **MusicDemix**: vocal and accompaniment separation
         # 
         # This parameter is required.
         self.function_name = function_name
-        # The input media asset. You can specify an OSS file or a media asset ID.
+        # The input media. OSS paths and media asset IDs are supported.
         # 
-        # The requirements for input files vary by algorithm function. For more information, see the supplementary instructions.
+        # The file requirements for the Input parameter vary based on the algorithm feature. For more information, see the supplementary instructions below.
         # 
         # This parameter is required.
         self.input = input
-        # The algorithm job parameters, specified as a JSON-formatted string. The content of the JSON object varies by algorithm function. For more information, see the supplementary instructions.
+        # The algorithm job parameters. The value is a JSON object. The parameters vary based on the algorithm. For more information, see the supplementary instructions.
         self.job_params = job_params
-        # The ID of the algorithm model. If you do not specify this parameter, the system uses the default model for the selected function. We recommend leaving this parameter empty unless you need to use a specific alternative model.
+        # The algorithm model ID. If this parameter is left empty, the default model for the corresponding feature is selected. You can leave this parameter empty and use the default model.
         # 
-        # The following function offers an alternative model:
-        # 
-        # - `VideoDetext`
-        # 
-        #   - Set `ModelId` to `algo-video-detext-new` to use an advanced subtitle removal algorithm. This model provides higher quality results but is slower and more expensive than the default model.
+        # Currently, the following algorithm features support non-default models:
+        # * VideoDetext
+        #   * ModelId = algo-video-detext-new: a subtitle removal algorithm with better effects. It is slower and more expensive than the default algorithm.
         self.model_id = model_id
-        # The name of the job, which can be up to 100 characters long.
+        # The name of the job. The name can be up to 100 characters in length.
         self.name = name
-        # The output destination. You can specify an OSS file path or a media asset ID.
+        # The output media. OSS paths and media asset IDs are supported.
         # 
-        # The output files vary by algorithm function. For more information, see the supplementary instructions.
+        # The output files for the Output parameter vary based on the algorithm feature. For more information, see the supplementary instructions below.
         # 
         # This parameter is required.
         self.output = output
-        # The configuration for job scheduling.
+        # The job scheduling configuration.
         self.schedule_config = schedule_config
-        # The ID of the template.
+        # The template ID.
         self.template_id = template_id
-        # Custom user data. The system passes this data through and returns it as-is in the callback or response. The length cannot exceed 256 characters.
+        # The custom user data. The data is returned as is when the result is obtained. The value can be up to 256 characters in length.
         self.user_data = user_data
 
     def validate(self):
@@ -163,9 +148,9 @@ class SubmitIProductionJobRequestScheduleConfig(DaraModel):
         pipeline_id: str = None,
         priority: int = None,
     ):
-        # The ID of the pipeline.
+        # The pipeline ID.
         self.pipeline_id = pipeline_id
-        # The job priority, which can be an integer from 1 to 10. A smaller value indicates a higher priority.
+        # The priority of the job. Valid values: 1 to 10. A smaller value indicates a higher priority.
         self.priority = priority
 
     def validate(self):
@@ -202,17 +187,17 @@ class SubmitIProductionJobRequestOutput(DaraModel):
         output_url: str = None,
         type: str = None,
     ):
-        # The service to which the media asset belongs.
+        # The business to which the media asset belongs.
         self.biz = biz
         # This parameter is required.
         self.media = media
-        # If `Type` is set to `Media`, you can use this parameter to specify the OSS URL for the output file. The bucket must be registered in either IMS or VOD.
+        # The OSS URL of the output file. This parameter is required when Type is set to Media. The bucket must be registered in IMS or ApsaraVideo VOD.
         self.output_url = output_url
-        # The type of the output media. Valid values:
+        # The media type. Valid values:
         # 
-        # - `OSS`: An OSS file path.
+        # - OSS: OSS path
         # 
-        # - `Media`: A media asset ID.
+        # - Media: media asset ID
         # 
         # This parameter is required.
         self.type = type
@@ -261,21 +246,21 @@ class SubmitIProductionJobRequestInput(DaraModel):
         media: str = None,
         type: str = None,
     ):
-        # The OSS URL of the input file or the ID of the input media asset.
-        # The OSS URL can be in one of the following formats:
+        # The input media. Both OSS URLs and media asset IDs are supported.
+        # OSS URL rules (choose one of the following two formats):
+        # 1. oss://bucket/object
+        # 2. http(s)://bucket.oss-[regionId].aliyuncs.com/object
+        # where bucket is the name of the OSS bucket that resides in the same region as the current project, and object is the file path.
         # 
-        # 1. `oss://<bucket>/<object>`
-        # 
-        # 2. `http(s)://<bucket>.oss-<regionId>.aliyuncs.com/<object>`
-        #    In these formats, `<bucket>` is the name of an OSS bucket in the same region as your project, and `<object>` is the file path.
+        # To use a media asset ID, you must first register the file as an Intelligent Media Services (IMS) media asset. You can upload media assets in the console or call the [RegisterMediaInfo](https://help.aliyun.com/document_detail/441152.html) operation to register a file in OSS as a media asset. The returned MediaId is the media asset ID. A media asset ID is only an identifier for the file. The file itself is still stored in OSS.
         # 
         # This parameter is required.
         self.media = media
-        # The type of input media. Valid values:
+        # The media type. Valid values:
         # 
-        # - `OSS`: An OSS file path.
+        # - OSS: OSS path
         # 
-        # - `Media`: A media asset ID.
+        # - Media: media asset ID
         # 
         # This parameter is required.
         self.type = type

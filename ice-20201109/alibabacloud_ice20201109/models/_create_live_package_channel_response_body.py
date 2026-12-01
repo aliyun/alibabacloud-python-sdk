@@ -13,9 +13,9 @@ class CreateLivePackageChannelResponseBody(DaraModel):
         live_package_channel: main_models.CreateLivePackageChannelResponseBodyLivePackageChannel = None,
         request_id: str = None,
     ):
-        # The information about the live package channel.
+        # The details of the live packaging channel.
         self.live_package_channel = live_package_channel
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -59,23 +59,23 @@ class CreateLivePackageChannelResponseBodyLivePackageChannel(DaraModel):
         segment_count: int = None,
         segment_duration: int = None,
     ):
-        # The channel name.
+        # The name of the channel.
         self.channel_name = channel_name
-        # The time when the channel was created. It is in the yyyy-MM-ddTHH:mm:ssZ format and displayed in UTC.
+        # The time when the channel was created. Format: yyyy-MM-ddTHH:mm:ssZ (UTC time).
         self.create_time = create_time
-        # The channel description.
+        # The description of the channel.
         self.description = description
-        # The channel group name.
+        # The name of the channel group.
         self.group_name = group_name
         # The ingest endpoints.
         self.ingest_endpoints = ingest_endpoints
-        # The time when the channel was last modified. It is in the yyyy-MM-ddTHH:mm:ssZ format and displayed in UTC.
+        # The time when the channel was created. Format: yyyy-MM-ddTHH:mm:ssZ (UTC time).
         self.last_modified = last_modified
-        # The ingest protocol. Only HLS is supported.
+        # The ingest protocol. Valid values: HLS, HLS_CMAF, and SRT_RTMP.
         self.protocol = protocol
-        # The number of M3U8 segments.
+        # The number of m3u8 segments for the ingest stream.
         self.segment_count = segment_count
-        # The segment duration.
+        # The segment duration for the ingest stream.
         self.segment_duration = segment_duration
 
     def validate(self):
@@ -162,11 +162,11 @@ class CreateLivePackageChannelResponseBodyLivePackageChannelIngestEndpoints(Dara
         url: str = None,
         username: str = None,
     ):
-        # The ingest endpoint ID.
+        # The ID of the ingest endpoint.
         self.id = id
         # The password.
         self.password = password
-        # The ingest endpoint URL.
+        # The URL of the ingest endpoint.
         self.url = url
         # The username.
         self.username = username

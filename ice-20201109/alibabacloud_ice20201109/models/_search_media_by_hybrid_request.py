@@ -17,35 +17,31 @@ class SearchMediaByHybridRequest(DaraModel):
         text: str = None,
         utc_create: str = None,
     ):
-        # Custom filters. A JSON string. Supported backing fields include integer field intField1 and string fields strField1 and strField2. Only one matching condition can be applied per field, and filters across different fields are combined with a logical AND relationship.
-        # 
-        # - Exact match example: {"intField1":12,"strField1":"abc"}
-        # 
-        # - Multi-value example: {"intField1":[12,13],"strField1":["abc","cd"]}
-        # 
-        # - Range example: {"intField1":{"gte":12,"lte":13}}
+        # The custom filter. The value is a JSON string. The supported fields include the integer field intField1 and the string fields strField1 and strField2. You can specify at most one match type for a single field. Filters for different fields are combined by using the AND logical operator.
+        # - Exact match. Example: {"intField1":12,"strField1":"abc"}.
+        # - Multi-value match. Example: {"intField1":[12,13],"strField1":["abc","cd"]}.
+        # - Range match. Example: {"intField1":{"gte":12,"lte":13}}.
         self.custom_filters = custom_filters
-        # The ID of the media asset. If provided, the details of the media asset are returned.
+        # The media asset ID. If specified, the detailed hit information of the media asset is returned.
         self.media_id = media_id
-        # The type of media assets. Valid values:
-        # 
-        # - image
-        # 
-        # - video
+        # The media asset type.
         self.media_type = media_type
         # The namespace.
         self.namespace = namespace
-        # The page number. Default value: 1.
-        self.page_no = page_no
-        # The number of entries per page. Valid values: 1 to 50. Default value: 10.
-        self.page_size = page_size
-        # The name of the search library
-        self.search_lib_name = search_lib_name
-        # The natural language search query.
-        self.text = text
-        # Creation time, in milliseconds UNIX timestamp. gte means greater than or equal to, and lte means less than or equal to.
+        # The current page number. Default value: 1.
         # 
-        # - Range example: {"gte":1761205662998,"lte":1771205662998}
+        # Valid values:
+        # - image: Images.
+        # - video: Videos.
+        self.page_no = page_no
+        # The number of entries returned per page. Default value: 10. Maximum value: 50.
+        self.page_size = page_size
+        # The search library.
+        self.search_lib_name = search_lib_name
+        # The search content.
+        self.text = text
+        # The creation time. The value is a millisecond timestamp. gte indicates greater than or equal to, and lte indicates less than or equal to.
+        # - Range match. Example: {"gte":1761205662998,"lte":1771205662998}.
         self.utc_create = utc_create
 
     def validate(self):

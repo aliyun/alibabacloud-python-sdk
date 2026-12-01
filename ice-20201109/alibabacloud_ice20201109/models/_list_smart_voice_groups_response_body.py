@@ -13,9 +13,9 @@ class ListSmartVoiceGroupsResponseBody(DaraModel):
         request_id: str = None,
         voice_groups: List[main_models.ListSmartVoiceGroupsResponseBodyVoiceGroups] = None,
     ):
-        # The request ID.
+        # Id of the request
         self.request_id = request_id
-        # An array of voice groups.
+        # The result set of voice groups.
         self.voice_groups = voice_groups
 
     def validate(self):
@@ -60,7 +60,7 @@ class ListSmartVoiceGroupsResponseBodyVoiceGroups(DaraModel):
     ):
         # The name of the voice group.
         self.type = type
-        # The voice list.
+        # The list of voices.
         self.voice_list = voice_list
 
     def validate(self):
@@ -114,18 +114,19 @@ class ListSmartVoiceGroupsResponseBodyVoiceGroupsVoiceList(DaraModel):
         self.desc = desc
         # The name of the voice.
         self.name = name
-        # Notes for the voice.
+        # The remarks for the voice.
         self.remark = remark
-        # The sample rates supported by the voice.
+        # The sample rates supported by the current voice.
         self.support_sample_rate = support_sample_rate
-        # The tag for the voice category.
+        # The voice type tag.
         self.tag = tag
-        # The voice ID.
+        # The ID of the voice.
         self.voice = voice
+        # The speech service source of the voice.
         self.voice_source = voice_source
         # The voice type.
         self.voice_type = voice_type
-        # The URL of the sample audio.
+        # The URL of the sample audio for the voice.
         self.voice_url = voice_url
 
     def validate(self):

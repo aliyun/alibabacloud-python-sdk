@@ -17,19 +17,21 @@ class SubmitASRJobRequest(DaraModel):
     ):
         # The job description. The maximum length is 128 bytes.
         self.description = description
-        # The duration of the segment to transcribe.
+        # The duration.
         self.duration = duration
-        # The configuration for speech-to-text conversion:
+        # The audio speech-to-text configuration:
         # 
-        # - HotwordLibraryIdList: A list of custom vocabulary IDs. Only one custom vocabulary ID is currently supported. Future releases will support multiple IDs.
+        # - HotwordLibraryIdList: the list of hotword library IDs. Currently, only one hotword library ID can be passed. Support for multiple hotword library IDs is planned for the future.
+        # - SentenceMaxLength: the maximum length of each sentence in the output result. Type: int.
+        # - EnableSemanticSentenceDetection: specifies whether to segment sentences in the output result based on semantics. Type: bool. Default value: false.
         self.editing_config = editing_config
-        # The input configuration. Specify either an OSS URL or a media ID from the media library.
+        # The input configuration. OSS URLs and content library material IDs are supported.
         self.input_file = input_file
-        # The start time of the segment to be transcribed from the media file.
+        # The start time.
         self.start_time = start_time
         # The job title. The maximum length is 128 bytes.
         self.title = title
-        # User-defined settings in JSON format. Use this to pass business-related data, such as the operating environment or other job details.
+        # The custom settings. You can pass in customer business information, such as the business environment and job information, in JSON string format.
         self.user_data = user_data
 
     def validate(self):

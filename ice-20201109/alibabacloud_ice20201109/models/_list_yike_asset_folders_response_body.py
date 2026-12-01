@@ -18,13 +18,13 @@ class ListYikeAssetFoldersResponseBody(DaraModel):
     ):
         # The folder list.
         self.folder_list = folder_list
-        # The maximum number of results per page.
+        # The maximum number of results.
         self.max_results = max_results
-        # The token used to retrieve the next page of results. If this parameter is not returned, all results have been retrieved.
+        # The token for the next page.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
-        # The total count of folders.
+        # The total number of folders.
         self.total = total
 
     def validate(self):

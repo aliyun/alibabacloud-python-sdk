@@ -15,23 +15,23 @@ class ListAIAgentDialoguesRequest(DaraModel):
         session_id: str = None,
         start_time: int = None,
     ):
-        # The end Unix timestamp (inclusive), in milliseconds.
+        # The end UNIX timestamp in milliseconds. The value is inclusive.
         # 
         # This parameter is required.
         self.end_time = end_time
-        # The sort order. Valid values: `ASC` (ascending) and `DESC` (descending). Default value: `DESC`.
+        # The sort order. Valid values: ASC for ascending order and DESC for descending order. Default value: DESC.
         self.order = order
         # The page number. Default value: 1.
         self.page_number = page_number
-        # The number of items per page. Maximum value: 100. Default value: 20.
+        # The page size. Maximum value: 100. Default value: 20.
         self.page_size = page_size
-        # The number of most recent dialogue rounds to return. This value must be a positive integer. This parameter is mutually exclusive with pagination parameters; if specified, it overrides them.
+        # The limit on dialogue rounds. Specifies the number of most recent dialogue rounds to return. The value must be a positive integer. This parameter is mutually exclusive with pagination parameters. If this parameter is specified, pagination parameters are ignored.
         self.round_limit = round_limit
         # The session ID.
         # 
         # This parameter is required.
         self.session_id = session_id
-        # The start Unix timestamp (inclusive), in milliseconds.
+        # The start UNIX timestamp in milliseconds. The value is inclusive.
         # 
         # This parameter is required.
         self.start_time = start_time

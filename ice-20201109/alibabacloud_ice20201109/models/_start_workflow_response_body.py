@@ -12,7 +12,7 @@ class StartWorkflowResponseBody(DaraModel):
     ):
         # The request ID.
         self.request_id = request_id
-        # The ID of the workflow task.
+        # The workflow task ID.
         self.task_id = task_id
 
     def validate(self):

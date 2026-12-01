@@ -13,17 +13,17 @@ class SubmitLiveRecordJobShrinkRequest(DaraModel):
         stream_input_shrink: str = None,
         template_id: str = None,
     ):
-        # The name of the recording job.
+        # The name of the recording task.
         # 
         # This parameter is required.
         self.name = name
         # The callback URL.
         self.notify_url = notify_url
-        # The storage address of the recording.
+        # The storage URL for the recording.
         # 
         # This parameter is required.
         self.record_output_shrink = record_output_shrink
-        # The URL of the live stream.
+        # The live stream URL.
         # 
         # This parameter is required.
         self.stream_input_shrink = stream_input_shrink

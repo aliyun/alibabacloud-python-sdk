@@ -13,7 +13,7 @@ class ListLivePackageChannelsRequest(DaraModel):
         page_size: int = None,
         sort_by: str = None,
     ):
-        # The channel group name.
+        # The name of the channel group.
         # 
         # This parameter is required.
         self.group_name = group_name
@@ -23,13 +23,7 @@ class ListLivePackageChannelsRequest(DaraModel):
         self.page_no = page_no
         # The number of entries per page. Default value: 10.
         self.page_size = page_size
-        # The sort order by creation time. Default value: desc.
-        # 
-        # Valid values:
-        # 
-        # - asc
-        # 
-        # - desc
+        # The sorting order by creation time. Default value: desc (descending order).
         self.sort_by = sort_by
 
     def validate(self):

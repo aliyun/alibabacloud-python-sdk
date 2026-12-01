@@ -13,39 +13,24 @@ class SubmitStandardCustomizedVoiceJobRequest(DaraModel):
         gender: str = None,
         voice_name: str = None,
     ):
-        # - The material assets IDs of the materials for training.
+        # The list of media asset IDs for training audio materials. Separate multiple media asset IDs with commas (,).
         # 
-        # - Separate multiple media IDs with commas (,).
-        # 
-        # > : The total duration of all materials must be within 15 to 30 minutes. The duration of each material must be greater than 1 minute.
+        # >Notice: The total duration of all materials must be between 15 and 30 minutes, and the duration of each individual material must be greater than 1 minute.
         self.audios = audios
-        # - The media asset ID of the authentication audio.
-        # 
-        # - Upload an audio file for identity authentication. If the voiceprint extracted from the uploaded file differs from that of the training file, the job fails.
-        # 
-        #   \\*\\*
-        # 
-        #   **Note**: Clearly read and record the following text: I confirm to customize human voice cloning and provide audio files that contain my voice for training. I promise that I am responsible for the customized content and that the content complies with laws and regulations.
+        # The media asset ID of the authentication audio. Upload an audio clip to verify your identity. The task fails if the voiceprint does not match the training audio.
+        # >Notice: Read and record the following statement clearly: I confirm that I am initiating voice cloning customization. The training audio is provided by me. I commit to being responsible for the customized content and guarantee that no illegal or non-compliant content will be created.
         self.authentication = authentication
-        # The URL of the sample audio file.
-        # 
-        # - If this parameter is specified, a sample audio file is generated at the specified Object Storage Service (OSS) URL after the training is complete.
-        # 
-        # - If this parameter is not specified, no sample audio file is generated.
-        # 
-        #   \\*\\*
-        # 
-        #   **Note**: The URL must be a valid public OSS URL within your Alibaba Cloud account.
+        # The audio output address for the sample.  
+        # - If you specify this parameter, a sample audio file is generated at the specified OSS address after training succeeds.  
+        # - If you do not specify this parameter, no sample audio is generated.
+        # >Notice: The address must be a valid public OSS URL under your account.
         self.demo_audio_media_url = demo_audio_media_url
         # The gender. Valid values:
         # 
         # - female
-        # 
         # - male
         self.gender = gender
-        # The voice name.
-        # 
-        # - The name can be up to 32 characters in length.
+        # The voice name. The name can be up to 32 characters in length.
         self.voice_name = voice_name
 
     def validate(self):

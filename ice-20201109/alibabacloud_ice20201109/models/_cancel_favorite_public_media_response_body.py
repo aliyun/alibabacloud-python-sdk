@@ -12,9 +12,9 @@ class CancelFavoritePublicMediaResponseBody(DaraModel):
         ignored_list: List[str] = None,
         request_id: str = None,
     ):
-        # List of IDs for which removing from favorites failed.
+        # The list of IDs that failed to be removed from favorites.
         self.ignored_list = ignored_list
-        # Request ID
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):

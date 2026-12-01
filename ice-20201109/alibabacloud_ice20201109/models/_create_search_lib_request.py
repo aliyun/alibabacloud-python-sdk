@@ -10,11 +10,10 @@ class CreateSearchLibRequest(DaraModel):
         search_lib_config: str = None,
         search_lib_name: str = None,
     ):
-        # The configuration of the search library, in JSON string format. The fields include the following:
-        # 
-        # - faceGroupIds: The IDs of custom face recognition libraries. You can create these libraries by calling the CreateRecognitionLib operation. You can specify up to three library IDs, separated by commas (,).
+        # The configuration of the search library. The value is a JSON string that contains the following field:
+        # - faceGroupIds: the IDs of self-registered face libraries. The face libraries are created by calling CreateRecognitionLib. You can specify up to three self-registered face libraries. Separate multiple IDs with commas (,).
         self.search_lib_config = search_lib_config
-        # The name of the search library. The name can contain letters and digits. For IP camera (IPC) monitoring scenarios, the name must start with the `IPCamera_` prefix. For other scenarios, you can use a custom name.
+        # The name of the search library. It must be a combination of digits and letters. For IP camera (IPC) scenarios, the prefix must be "IPCamera_". For other scenarios, you can customize the name.
         # 
         # This parameter is required.
         self.search_lib_name = search_lib_name

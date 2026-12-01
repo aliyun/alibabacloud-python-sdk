@@ -16,7 +16,7 @@ class MediaConvertOutputDetailFileMeta(DaraModel):
     ):
         # The audio stream information.
         self.audio_stream_info_list = audio_stream_info_list
-        # The basic information of the media file.
+        # The basic file information.
         self.file_basic_info = file_basic_info
         # The video stream information.
         self.video_stream_info_list = video_stream_info_list
@@ -104,51 +104,50 @@ class MediaConvertOutputDetailFileMetaVideoStreamInfoList(DaraModel):
         self.avg_fps = avg_fps
         # The bitrate.
         self.bit_rate = bit_rate
-        # The full name of the codec.
+        # The codec long name.
         self.codec_long_name = codec_long_name
-        # The short name of the codec.
+        # The codec name.
         self.codec_name = codec_name
-        # The tag of the codec.
+        # The codec tag.
         self.codec_tag = codec_tag
-        # The tag of the codec.
+        # The codec tag string.
         self.codec_tag_string = codec_tag_string
-        # The time base used by the codec.
+        # The codec time base.
         self.codec_time_base = codec_time_base
         # The display aspect ratio.
         self.dar = dar
-        # The duration of the stream. Unit: seconds.
+        # The duration in seconds.
         self.duration = duration
         # The frame rate.
         self.fps = fps
-        # Indicates whether the video stream contains B-frames. Valid value:
-        # 
-        # *   0: None.
-        # *   1: One B-frame.
-        # *   2: Multiple consecutive B-frames.
+        # Specifies whether B-frames are included. Valid values:
+        # - 0: No B-frames. 
+        # - 1: One B-frame. 
+        # - 2: Multiple consecutive B-frames.
         self.has_bframes = has_bframes
-        # The height of the video stream, in pixels.
+        # The height.
         self.height = height
-        # The index of this stream within the file.
+        # The stream index.
         self.index = index
-        # The language code for the stream.
+        # The language.
         self.lang = lang
-        # The codec level.
+        # The encoding level.
         self.level = level
         # The total number of frames.
         self.num_frames = num_frames
         # The pixel format.
         self.pix_fmt = pix_fmt
-        # The codec profile.
+        # The encoder profile.
         self.profile = profile
-        # The rotation angle applied to the video. Valid values: 0, 90, 180, and 270. Default value: 0.
+        # The video rotation angle. Valid values: 0, 90, 180, and 270. Default value: 0.
         self.rotate = rotate
         # The sample aspect ratio.
         self.sar = sar
-        # The start time of the stream.
+        # The start time.
         self.start_time = start_time
-        # The time base of the stream\\"s presentation timestamps.
+        # The time base.
         self.time_base = time_base
-        # The width of the video stream, in pixels.
+        # The width.
         self.width = width
 
     def validate(self):
@@ -321,27 +320,27 @@ class MediaConvertOutputDetailFileMetaFileBasicInfo(DaraModel):
     ):
         # The video bitrate.
         self.bitrate = bitrate
-        # The total duration of the media file. Unit: seconds.
+        # The video duration in seconds.
         self.duration = duration
-        # The name of the file.
+        # The file name.
         self.file_name = file_name
-        # The file size. Unit: bytes.
+        # The file size in bytes.
         self.file_size = file_size
-        # The status of the file.
+        # The file status.
         self.file_status = file_status
-        # Indicates if this is the source or a transcoded output. Valid values: source_file and transcode_file.
+        # The file type. Valid values: source_file, transcode_file.
         self.file_type = file_type
-        # The URL of the file.
+        # The file URL.
         self.file_url = file_url
-        # The container format name.
+        # The video format name.
         self.format_name = format_name
-        # The height of the video, in pixels.
+        # The height.
         self.height = height
-        # The ID of the media asset.
+        # The media asset ID.
         self.media_id = media_id
-        # The storage region of the file.
+        # The region where the file is located.
         self.region = region
-        # The width of the video, in pixels.
+        # The width.
         self.width = width
 
     def validate(self):
@@ -451,33 +450,33 @@ class MediaConvertOutputDetailFileMetaAudioStreamInfoList(DaraModel):
     ):
         # The bitrate.
         self.bitrate = bitrate
-        # The layout of the audio channels.
+        # The channel layout.
         self.channel_layout = channel_layout
-        # The number of audio channels.
+        # The number of channels.
         self.channels = channels
-        # The full name of the codec.
+        # The codec long name.
         self.codec_long_name = codec_long_name
-        # The short name of the codec.
+        # The codec name.
         self.codec_name = codec_name
-        # The tag of the codec.
+        # The codec tag.
         self.codec_tag = codec_tag
-        # The tag of the codec.
+        # The codec tag string.
         self.codec_tag_string = codec_tag_string
-        # The time base used by the codec.
+        # The codec time base.
         self.codec_time_base = codec_time_base
-        # The duration of the stream. Unit: seconds.
+        # The duration in seconds.
         self.duration = duration
-        # The index of this stream within the file.
+        # The stream index.
         self.index = index
-        # The language code for the stream.
+        # The language.
         self.lang = lang
-        # The audio sample format.
+        # The sample format.
         self.sample_fmt = sample_fmt
-        # The sample rate. Unit: Hz.
+        # The sample rate in Hz.
         self.sample_rate = sample_rate
-        # The start time of the stream. Unit: seconds.
+        # The start time.
         self.start_time = start_time
-        # The time base of the stream\\"s presentation timestamps.
+        # The time base.
         self.timebase = timebase
 
     def validate(self):

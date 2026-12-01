@@ -18,31 +18,26 @@ class SearchMediaByFaceRequest(DaraModel):
         search_lib_name: str = None,
         utc_create: str = None,
     ):
-        # Custom filters. A JSON string. The following backing fields are supported: intField1 (integer type), strField1 and strField2 (string type). For the same field, only one matching mode can be specified. Filters across different fields are combined with a logical AND relationship.
-        # 
-        # - Exact match, for example: {"intField1":12,"strField1":"abc"}
-        # 
-        # - Multi-value match, for example: {"intField1":[12,13],"strField1":["abc","cd"]}
-        # 
-        # - Range match, for example: {"intField1":{"gte":12,"lte":13}}
+        # The custom filters. The value is a JSON string. Supported fields include the integer field intField1 and the string fields strField1 and strField2. You can select at most one match type for the same field. Filters for different fields are combined by using the AND operator.
+        # - Exact match, such as {"intField1":12,"strField1":"abc"}.
+        # - Multi-value match, such as {"intField1":[12,13],"strField1":["abc","cd"]}.
+        # - Range match, such as {"intField1":{"gte":12,"lte":13}}.
         self.custom_filters = custom_filters
-        # The ID of the entity.
+        # The entity ID.
         self.entity_id = entity_id
-        # The token that is used to identify the query. You can use this parameter in the SearchMediaClipByFace operation to specify the same query conditions.
+        # This parameter is used to determine whether the paginated results are returned under the same search conditions. It is used in conjunction with the FaceSearchToken parameter in the [exact search operation](https://help.aliyun.com/document_detail/612891.html).
         # 
         # This parameter is required.
         self.face_search_token = face_search_token
-        # The type of the media asset. Valid values:
-        # 
-        # - image
-        # 
-        # - video
+        # The media asset type. Valid values:
+        # - image: Image.
+        # - video: Video.
         self.media_type = media_type
-        # Namespace.
+        # The namespace.
         self.namespace = namespace
-        # The page number. Default value: 1.
+        # The current page number. Default value: 1.
         self.page_no = page_no
-        # The number of entries per page. Default value: 10. Maximum value: 50.
+        # The number of entries to return on each page. Default value: 10. Maximum value: 50.
         self.page_size = page_size
         # The URL of the face image.
         # 
@@ -50,9 +45,8 @@ class SearchMediaByFaceRequest(DaraModel):
         self.person_image_url = person_image_url
         # The name of the search library.
         self.search_lib_name = search_lib_name
-        # Creation time, in milliseconds UNIX timestamp. Use gte for greater than or equal to, and lte for less than or equal to.
-        # 
-        # - Example range: {"gte":1761205662998,"lte":1771205662998}
+        # The creation time. The value is a timestamp in milliseconds. gte indicates greater than or equal to, and lte indicates less than or equal to.
+        # - Range match, such as {"gte":1761205662998,"lte":1771205662998}.
         self.utc_create = utc_create
 
     def validate(self):

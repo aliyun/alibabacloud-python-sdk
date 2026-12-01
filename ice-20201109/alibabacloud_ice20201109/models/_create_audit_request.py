@@ -9,7 +9,7 @@ class CreateAuditRequest(DaraModel):
         self,
         audit_content: str = None,
     ):
-        # The review results. You can specify the results for a maximum of 20 videos at a time. The value must be converted to a string. For more information about the parameters in AuditContent, see the "AuditContent" section of this topic.
+        # The array of review content. A maximum of 20 videos can be reviewed at a time. Convert the array to a string before passing it as the parameter value. For the specific parameter structure, see the AuditContent table below.
         # 
         # This parameter is required.
         self.audit_content = audit_content

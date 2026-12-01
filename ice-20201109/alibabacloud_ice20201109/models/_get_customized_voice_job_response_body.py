@@ -12,15 +12,13 @@ class GetCustomizedVoiceJobResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The data returned if the request was successful.
+        # The data returned when the call is successful.
         self.data = data
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
-        # 
-        # - true
-        # 
-        # - false
+        # Indicates whether the call is successful. Valid values:
+        # - true: The call is successful.
+        # - false: The call failed.
         self.success = success
 
     def validate(self):
@@ -62,7 +60,7 @@ class GetCustomizedVoiceJobResponseBodyData(DaraModel):
         self,
         customized_voice_job: main_models.GetCustomizedVoiceJobResponseBodyDataCustomizedVoiceJob = None,
     ):
-        # The information about the human voice cloning job.
+        # The voice cloning task.
         self.customized_voice_job = customized_voice_job
 
     def validate(self):
@@ -101,45 +99,32 @@ class GetCustomizedVoiceJobResponseBodyDataCustomizedVoiceJob(DaraModel):
         voice_id: str = None,
         voice_name: str = None,
     ):
-        # The time when the job was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        # The creation time in UTC format.
         self.create_time = create_time
         # The gender. Valid values:
-        # 
-        # - female
-        # 
-        # - male
+        # - female: Female.
+        # - male: Male.
         self.gender = gender
-        # The ID of the human voice cloning job.
+        # The ID of the voice cloning task.
         self.job_id = job_id
-        # The status description.
+        # The additional description of the status.
         self.message = message
         # The scenario. Valid values:
-        # 
-        # - story
-        # 
-        # - interaction
-        # 
-        # - navigation
+        # - story: Story.
+        # - interaction: Interaction.
+        # - navigation: Navigation.
         self.scenario = scenario
-        # The job state. Valid values:
-        # 
-        # - Initialization
-        # 
-        # - AudioDetecting
-        # 
-        # - PreTraining
-        # 
-        # - Training
-        # 
-        # - Success
-        # 
-        # - Fail
+        # The task status. Valid values:
+        # - Initialization: Initialized.
+        # - AudioDetecting: Audio detection is in progress.
+        # - PreTraining: Submitted for training and pending.
+        # - Training: Training is in progress.
+        # - Success: Training succeeded.
+        # - Fail: Training failed.
         self.status = status
-        # The type of the human voice cloning job. Valid values:
-        # 
-        # - Basic
-        # 
-        # - Standard
+        # The type of the voice cloning task. Valid values:
+        # - Basic: Basic edition.
+        # - Standard: Standard edition.
         self.type = type
         # The voice description.
         self.voice_desc = voice_desc

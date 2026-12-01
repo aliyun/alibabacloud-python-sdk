@@ -16,23 +16,20 @@ class ListLiveSnapshotTemplatesRequest(DaraModel):
         template_ids: List[str] = None,
         type: str = None,
     ):
-        # The page number. The value must be greater than or equal to 1. Default value: 1.
+        # The page number. Valid values: [1, n). Default value: 1.
         self.page_no = page_no
-        # The number of entries per page. Valid values: 1 to 100. Default value: 10.
+        # The number of items per page. Valid values: [1, 100]. Default value: 10.
         self.page_size = page_size
-        # The search keyword. You can perform a fuzzy search by template ID or template name.
-        # 
-        # - Maximum length: 128 characters.
+        # The search keyword. You can search by template ID or name. Fuzzy match is supported for template names.
+        # - The maximum length is 128 characters.
         self.search_key_word = search_key_word
-        # The sorting method. By default, results are sorted by creation time in descending order.
+        # The sort order. By default, the results are sorted by CreateTime in descending order.
         self.sort_by = sort_by
-        # The template IDs.
-        # 
-        # - This parameter does not take effect if `SearchKeyWord` is specified.
-        # 
-        # - You can specify a maximum of 200 template IDs.
+        # The template IDs used for the query.
+        # - If SearchKeyWord is specified, this parameter does not take effect.
+        # - The maximum array length is 200.
         self.template_ids = template_ids
-        # The type of the template. By default, templates of all types are queried.
+        # The templatetype. By default, all types are queried.
         self.type = type
 
     def validate(self):

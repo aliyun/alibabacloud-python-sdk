@@ -13,7 +13,7 @@ class ListPipelinesResponseBody(DaraModel):
         pipeline_list: List[main_models.ListPipelinesResponseBodyPipelineList] = None,
         request_id: str = None,
     ):
-        # The queried MPS queues.
+        # The list of pipelines.
         self.pipeline_list = pipeline_list
         # The request ID.
         self.request_id = request_id
@@ -63,25 +63,19 @@ class ListPipelinesResponseBodyPipelineList(DaraModel):
         speed: str = None,
         status: str = None,
     ):
-        # The time when the template was created.
+        # The pipeline creation time. The time is displayed in ISO 8601 format in UTC (ending with Z).
         self.create_time = create_time
-        # The time when the template was last modified.
+        # The pipeline modification time. The time is displayed in ISO 8601 format in UTC (ending with Z).
         self.modified_time = modified_time
-        # The name of the MPS queue.
+        # The pipeline name.
         self.name = name
-        # The ID of the MPS queue.
+        # The pipeline ID.
         self.pipeline_id = pipeline_id
-        # The priority of the MPS queue.
+        # The pipeline priority.
         self.priority = priority
-        # The type of the MPS queue.
+        # The pipeline type.
         self.speed = speed
-        # The state of the MPS queue.
-        # 
-        # Valid values:
-        # 
-        # - Active
-        # 
-        # - Paused
+        # The pipeline status.
         self.status = status
 
     def validate(self):

@@ -12,15 +12,15 @@ class DeleteMediaFromSearchLibRequest(DaraModel):
         namespace: str = None,
         search_lib_name: str = None,
     ):
-        # The ID of the media asset.
+        # The media asset ID.
         # 
         # This parameter is required.
         self.media_id = media_id
-        # The message body.
+        # The message body of the media asset information.
         self.msg_body = msg_body
-        # Namespace.
+        # The namespace.
         self.namespace = namespace
-        # The name of the search library. Default value: ims-default-search-lib.
+        # The name of the search library. You must call the CreateSearchLib operation to create the search library in advance.
         self.search_lib_name = search_lib_name
 
     def validate(self):

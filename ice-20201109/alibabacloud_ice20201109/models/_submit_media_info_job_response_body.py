@@ -13,7 +13,7 @@ class SubmitMediaInfoJobResponseBody(DaraModel):
         media_info_job: main_models.SubmitMediaInfoJobResponseBodyMediaInfoJob = None,
         request_id: str = None,
     ):
-        # The media information job.
+        # MediaInfoJobDTO
         self.media_info_job = media_info_job
         # The request ID.
         self.request_id = request_id
@@ -63,41 +63,35 @@ class SubmitMediaInfoJobResponseBodyMediaInfoJob(DaraModel):
         trigger_source: str = None,
         user_data: str = None,
     ):
-        # Indicates whether to process the job asynchronously.
+        # Specifies whether the job is processed asynchronously.
         self.async_ = async_
-        # The time when the job was completed.
+        # The task completion time. The time is in ISO 8601 format and uses UTC (ending with Z).
         self.finish_time = finish_time
-        # The job input.
+        # The task input.
         self.input = input
         # The job ID.
         self.job_id = job_id
-        # Details of the media information.
+        # The media information details.
         self.media_info_property = media_info_property
-        # The job name.
+        # The task name.
         self.name = name
         # The request ID.
         self.request_id = request_id
-        # The scheduling configuration.
+        # The scheduling information.
         self.schedule_config = schedule_config
         # The job status. Valid values:
-        # 
-        # - `Init`: Submitted.
-        # 
-        # - `Success`: Successful.
-        # 
-        # - `Fail`: Failed.
+        # - Init: Submitted.
+        # - Success: Succeeded.
+        # - Fail: Failed.
         self.status = status
-        # The job submission details.
+        # The job submission information.
         self.submit_result_json = submit_result_json
-        # The time when the job was submitted.
+        # The task submission time. The time is in ISO 8601 format and uses UTC (ending with Z).
         self.submit_time = submit_time
-        # The source of the job. Valid values:
-        # 
-        # - `API`: The job was submitted by calling an API operation.
-        # 
-        # - `WorkFlow`: The job was triggered by a workflow.
-        # 
-        # - `Console`: The job was submitted in the console.
+        # The job source. Valid values:
+        # - API: API.
+        # - WorkFlow: Workflow.
+        # - Console: Console.
         self.trigger_source = trigger_source
         # The user data.
         self.user_data = user_data
@@ -210,7 +204,7 @@ class SubmitMediaInfoJobResponseBodyMediaInfoJobScheduleConfig(DaraModel):
     ):
         # The pipeline ID.
         self.pipeline_id = pipeline_id
-        # The job priority. Higher values indicate higher priority. Valid values range from 1 to 10.
+        # The task priority. A larger value indicates a higher priority. Valid values: 1 to 10.
         self.priority = priority
 
     def validate(self):
@@ -246,11 +240,11 @@ class SubmitMediaInfoJobResponseBodyMediaInfoJobMediaInfoProperty(DaraModel):
         file_basic_info: main_models.SubmitMediaInfoJobResponseBodyMediaInfoJobMediaInfoPropertyFileBasicInfo = None,
         video_stream_info_list: List[main_models.SubmitMediaInfoJobResponseBodyMediaInfoJobMediaInfoPropertyVideoStreamInfoList] = None,
     ):
-        # A list of audio stream details.
+        # The audio stream information.
         self.audio_stream_info_list = audio_stream_info_list
-        # Basic information about the file.
+        # The basic file information.
         self.file_basic_info = file_basic_info
-        # A list of video stream details.
+        # The video stream information.
         self.video_stream_info_list = video_stream_info_list
 
     def validate(self):
@@ -334,55 +328,52 @@ class SubmitMediaInfoJobResponseBodyMediaInfoJobMediaInfoPropertyVideoStreamInfo
     ):
         # The average frame rate.
         self.avg_fps = avg_fps
-        # The bitrate of the stream, in Kbit/s.
+        # The bitrate.
         self.bit_rate = bit_rate
-        # The full name of the codec.
+        # The codec long name.
         self.codec_long_name = codec_long_name
-        # The stream\\"s codec.
+        # The codec name.
         self.codec_name = codec_name
-        # The codec tag.
+        # The codec format tag.
         self.codec_tag = codec_tag
-        # The codec tag string.
+        # The codec format tag string.
         self.codec_tag_string = codec_tag_string
-        # The time base of the codec.
+        # The codec time base.
         self.codec_time_base = codec_time_base
-        # The display aspect ratio (DAR).
+        # The display aspect ratio.
         self.dar = dar
-        # The duration of the stream, in seconds.
+        # The duration.
         self.duration = duration
         # The frame rate.
         self.fps = fps
-        # Indicates whether the stream contains B-frames. Valid values:
-        # 
-        # - `0`: The stream does not contain B-frames.
-        # 
-        # - `1`: The stream contains one B-frame.
-        # 
-        # - `2`: The stream contains two or more consecutive B-frames.
+        # Specifies whether the video stream contains B-frames. Valid values:
+        # - 0: No B-frames.
+        # - 1: One B-frame.
+        # - 2: Multiple consecutive B-frames.
         self.has_bframes = has_bframes
-        # The height of the video, in pixels.
+        # The height.
         self.height = height
         # The stream index.
         self.index = index
-        # The stream\\"s language.
+        # The language.
         self.lang = lang
-        # The codec level.
+        # The encoding level.
         self.level = level
         # The total number of frames.
         self.num_frames = num_frames
         # The pixel format.
         self.pix_fmt = pix_fmt
-        # The codec profile.
+        # The encoder preset.
         self.profile = profile
-        # The rotation angle of the video, in degrees.
+        # The video rotation angle.
         self.rotate = rotate
-        # The sample aspect ratio (SAR).
+        # The sample aspect ratio.
         self.sar = sar
-        # The start time of the stream, in seconds.
+        # The start time, in seconds.
         self.start_time = start_time
-        # The stream\\"s time base.
+        # The time base.
         self.time_base = time_base
-        # The width of the video, in pixels.
+        # The width.
         self.width = width
 
     def validate(self):
@@ -553,29 +544,29 @@ class SubmitMediaInfoJobResponseBodyMediaInfoJobMediaInfoPropertyFileBasicInfo(D
         region: str = None,
         width: str = None,
     ):
-        # The video bitrate, in Kbit/s.
+        # The video bitrate.
         self.bitrate = bitrate
-        # The duration of the video, in seconds.
+        # The video duration.
         self.duration = duration
         # The file name.
         self.file_name = file_name
-        # The file size, in bytes.
+        # The file size.
         self.file_size = file_size
         # The file status.
         self.file_status = file_status
         # The file type.
         self.file_type = file_type
-        # The URL of the file.
+        # The file URL.
         self.file_url = file_url
-        # The name of the video format.
+        # The video format name.
         self.format_name = format_name
-        # The height of the video, in pixels.
+        # The height.
         self.height = height
-        # The media ID.
+        # The media asset ID.
         self.media_id = media_id
-        # The region where the file is stored.
+        # The region where the file is located.
         self.region = region
-        # The width of the video, in pixels.
+        # The width.
         self.width = width
 
     def validate(self):
@@ -683,35 +674,35 @@ class SubmitMediaInfoJobResponseBodyMediaInfoJobMediaInfoPropertyAudioStreamInfo
         start_time: str = None,
         timebase: str = None,
     ):
-        # The bitrate of the stream.
+        # The bitrate.
         self.bitrate = bitrate
         # The channel layout.
         self.channel_layout = channel_layout
-        # The number of audio channels.
+        # The number of channels.
         self.channels = channels
-        # The full name of the codec.
+        # The codec long name.
         self.codec_long_name = codec_long_name
-        # The stream\\"s codec.
+        # The codec name.
         self.codec_name = codec_name
         # The codec tag.
         self.codec_tag = codec_tag
         # The codec tag string.
         self.codec_tag_string = codec_tag_string
-        # The time base of the codec.
+        # The codec time base.
         self.codec_time_base = codec_time_base
-        # The duration of the stream, in seconds.
+        # The duration, in seconds.
         self.duration = duration
         # The stream index.
         self.index = index
-        # The stream\\"s language.
+        # The language.
         self.lang = lang
         # The sample format.
         self.sample_fmt = sample_fmt
-        # The sample rate, in Hz.
+        # The sample rate. Unit: Hz.
         self.sample_rate = sample_rate
-        # The start time of the stream, in seconds.
+        # The start time, in seconds.
         self.start_time = start_time
-        # The stream\\"s time base.
+        # The time base.
         self.timebase = timebase
 
     def validate(self):
@@ -824,17 +815,13 @@ class SubmitMediaInfoJobResponseBodyMediaInfoJobInput(DaraModel):
         media: str = None,
         type: str = None,
     ):
-        # The value of the media object. This value depends on the `Type` parameter.
-        # 
-        # - If `Type` is `OSS`, this parameter is the URL of the media file. Both the `oss://` and HTTPS protocols are supported.
-        # 
-        # - If `Type` is `Media`, this parameter is the media ID.
+        # The media value.
+        # - If the type is OSS, the value is a URL. The OSS and HTTP protocols are supported.
+        # - If the type is Media, the value is a media asset ID.
         self.media = media
-        # The type of input media. Valid values:
-        # 
-        # - `OSS`: An Object Storage Service (OSS) file.
-        # 
-        # - `Media`: A media ID.
+        # The media object type. Valid values:
+        # - OSS: OSS file.
+        # - Media: Media asset ID.
         self.type = type
 
     def validate(self):

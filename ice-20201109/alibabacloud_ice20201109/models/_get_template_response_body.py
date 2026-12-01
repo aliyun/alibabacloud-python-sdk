@@ -62,77 +62,58 @@ class GetTemplateResponseBodyTemplate(DaraModel):
         template_id: str = None,
         type: str = None,
     ):
-        # The clip parameters for submitting a video production job. You can replace mediaId and text with real values to submit a job. References:
+        # The ClipsParam parameter template for submitting a synthesis task. You can replace mediaId and text with actual parameters to submit the synthesis task. For usage methods, refer to:
         # 
-        # - [Create and use a regular template](https://help.aliyun.com/document_detail/445399.html)
-        # 
+        # - [Create and use standard templates](https://help.aliyun.com/document_detail/445399.html)
         # - [Create and use advanced templates](https://help.aliyun.com/document_detail/445389.html)
         self.clips_param = clips_param
-        # The template configurations.
-        # 
-        # - For more information about the configurations of a regular template, see [Config object of a regular template](https://help.aliyun.com/document_detail/456193.html).
-        # 
-        # - For more information about the configurations of an advanced template, see [Create and use advanced templates](https://help.aliyun.com/document_detail/445389.html).
+        # The template configuration.
+        # - For standard template configuration, refer to [Timeline template configuration details](https://help.aliyun.com/document_detail/456193.html).
+        # - For advanced template configuration, refer to [Create advanced templates](https://help.aliyun.com/document_detail/445389.html).
+        # - For one-click video production template configuration, refer to [One-click video production template configuration parameter description](https://help.aliyun.com/document_detail/2878274.html).
         self.config = config
-        # The thumbnail URL.
+        # The cover URL.
         self.cover_url = cover_url
-        # The source from which the template was created. Valid values:
-        # 
-        # - AliyunConsole
-        # 
+        # The creation source. Valid values:
+        # - AliyunConsole    
         # - OpenAPI
-        # 
         # - WebSDK
         self.create_source = create_source
-        # The time when the template was created.
+        # The creation time. The time is in the ISO 8601 format and uses UTC (ending with Z).
         self.creation_time = creation_time
-        # The source from which the template was modified. Valid values:
-        # 
-        # - AliyunConsole
-        # 
+        # The modification source. Valid values:
+        # - AliyunConsole    
         # - OpenAPI
-        # 
         # - WebSDK
         self.modified_source = modified_source
-        # The time when the template was last modified.
+        # The modification time. The time is in the ISO 8601 format and uses UTC (ending with Z).
         self.modified_time = modified_time
         # The template name.
         self.name = name
         # The preview media asset.
         self.preview_media = preview_media
-        # The state of the preview media asset. Valid values:
-        # 
-        # - Init: the initial state, which indicates that the source file is not ready.
-        # 
-        # - Preparing: The source file is being prepared. For example, the file is being uploaded or edited.
-        # 
-        # - PrepareFail: The source file failed to be prepared. For example, the information about the source file failed to be obtained.
-        # 
-        # - Normal: The source file is ready.
+        # The preview media asset status. Valid values:
+        # - Init (initial status: the source file is not ready)
+        # - Preparing (the source file is being prepared, such as being uploaded or undergoing editing and synthesis)
+        # - PrepareFail (the source file preparation failed, such as a failure to obtain the source file information)
+        # - Normal (normal: the source file is ready)
         self.preview_media_status = preview_media_status
-        # The IDs of the materials associated with the template for use by the regular template editor.
+        # The media assets associated with the template. Used by the standard template editor.
         self.related_mediaids = related_mediaids
-        # The template state. Valid values:
-        # 
+        # The template status. Valid values:
         # - Available
-        # 
         # - Created
-        # 
         # - Uploading
-        # 
         # - Processing
-        # 
         # - UploadFailed
-        # 
         # - ProcessFailed
         self.status = status
         # The template ID.
         self.template_id = template_id
-        # The template type. Valid values:
-        # 
-        # - Timeline
-        # 
-        # - VETemplate
+        # The templatetype. Valid values:
+        # - Timeline: standard template
+        # - VETemplate: advanced template
+        # - BatchEditing: one-click video production template
         self.type = type
 
     def validate(self):

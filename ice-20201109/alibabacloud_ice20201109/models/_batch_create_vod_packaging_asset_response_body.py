@@ -14,11 +14,11 @@ class BatchCreateVodPackagingAssetResponseBody(DaraModel):
         request_id: str = None,
         result_list: List[main_models.BatchCreateVodPackagingAssetResponseBodyResultList] = None,
     ):
-        # The name of the packaging group.
+        # The name of the VOD packaging group.
         self.group_name = group_name
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # The results of asset ingestion.
+        # The list of creation results.
         self.result_list = result_list
 
     def validate(self):
@@ -68,11 +68,11 @@ class BatchCreateVodPackagingAssetResponseBodyResultList(DaraModel):
         code: str = None,
         message: str = None,
     ):
-        # The information about the ingested asset.
+        # The information about the successfully created asset.
         self.asset = asset
-        # The error code for failed ingestion.
+        # The error code for the creation failure.
         self.code = code
-        # The error message for failed ingestion.
+        # The detailed information about the creation failure.
         self.message = message
 
     def validate(self):

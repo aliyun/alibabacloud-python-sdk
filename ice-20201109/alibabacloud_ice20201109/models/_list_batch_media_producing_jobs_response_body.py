@@ -15,15 +15,15 @@ class ListBatchMediaProducingJobsResponseBody(DaraModel):
         next_token: str = None,
         request_id: str = None,
     ):
-        # The queried quick video production jobs.
+        # The list of one-click video production jobs.
         self.editing_batch_job_list = editing_batch_job_list
-        # The number of entries per page. Valid values: 1 to 100.
+        # The number of entries per page. Maximum value: 100.
         # 
         # Default value: 10.
         self.max_results = max_results
-        # A pagination token. It can be used in the next request to retrieve a new page of results.
+        # The pagination token for the next query.
         self.next_token = next_token
-        # The request ID.
+        # Id of the request
         self.request_id = request_id
 
     def validate(self):
@@ -87,43 +87,27 @@ class ListBatchMediaProducingJobsResponseBodyEditingBatchJobList(DaraModel):
         status: str = None,
         user_data: str = None,
     ):
-        # The time when the job was complete. The time follows the ISO 8601 standard in the *yyyy-MM-dd*T*HH:mm:ss*Z format. The time is displayed in UTC.
+        # The completion time. Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).
         self.complete_time = complete_time
-        # The time when the job was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        # The creation time. The time is displayed in UTC.
         self.create_time = create_time
-        # The editing configurations. For more information, see [EditingConfig](~~2692547#1be9bba03b7qu~~).
+        # The editing configurations. For more information about the structure, see [EditingConfig](~~2692547#1be9bba03b7qu~~).
         self.editing_config = editing_config
         # The extended information of the job.
         self.extend = extend
-        # The input configurations.
+        # The input configuration for user synthesis.
         self.input_config = input_config
-        # The ID of the quick video production job.
+        # The ID of the one-click video production job.
         self.job_id = job_id
         # The job type.
-        # 
-        # Valid values:
-        # 
-        # - Script: script-based editing job that mixes media assets.
-        # 
-        # - Smart_Mix: intelligent editing job that mixes media assets.
         self.job_type = job_type
-        # The time when the job was last modified.
+        # The last modification time. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
         self.modified_time = modified_time
-        # The output configurations. For more information, see [OutputConfig](~~2692547#447b928fcbuoa~~).
+        # The output configurations. For more information about the structure, see [OutputConfig](~~2692547#447b928fcbuoa~~).
         self.output_config = output_config
-        # The job state.
-        # 
-        # Valid values:
-        # 
-        # - Finished
-        # 
-        # - Init
-        # 
-        # - Failed
-        # 
-        # - Processing
+        # The job status.
         self.status = status
-        # The user-defined data in the JSON format, which can be up to 512 bytes in length. You can specify a custom callback URL. For more information, see [Configure a callback upon editing completion](https://help.aliyun.com/document_detail/451631.html).
+        # The custom settings in JSON format. The maximum length is 512 bytes. You can configure a [custom callback URL](~~451631#section-fbd-xz2-xum~~).
         self.user_data = user_data
 
     def validate(self):

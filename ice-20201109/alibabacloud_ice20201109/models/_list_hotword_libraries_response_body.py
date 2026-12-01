@@ -16,13 +16,13 @@ class ListHotwordLibrariesResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The hotword libraries.
+        # The list of hotword libraries.
         self.hotword_library_list = hotword_library_list
-        # The maximum number of hotword libraries that can be returned.
+        # The maximum number of hotword library information records returned.
         self.max_results = max_results
-        # A pagination token that can be used in the next request to retrieve a new page of results. If it is empty, all results are returned.
+        # The position to which the current call has read. An empty value indicates that all data has been read.
         self.next_token = next_token
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
         # The total number of hotword libraries.
         self.total_count = total_count
@@ -89,23 +89,21 @@ class ListHotwordLibrariesResponseBodyHotwordLibraryList(DaraModel):
         name: str = None,
         usage_scenario: str = None,
     ):
-        # The time when the hotword library was created.
+        # The creation time. The time is in ISO 8601 format and uses UTC time (ending with Z).
         self.creation_time = creation_time
-        # The description of the hotword library. It can be up to 200 characters in length.
+        # The description. The maximum length is 200 characters.
         self.description = description
         # The ID of the hotword library.
         self.hotword_library_id = hotword_library_id
-        # The time when the hotword library was last modified.
+        # The modification time. The time is in ISO 8601 format and uses UTC time (ending with Z).
         self.modified_time = modified_time
         # The name of the hotword library.
         self.name = name
-        # The usage scenario of the hotword library. Valid values:
-        # 
-        # - ASR: Automatic Speech Recognition
-        # 
-        # - StructuredMediaAssets: structured media analysis
-        # 
-        # - VideoTranslation: Video translation This field cannot be modified after the hotword library is created.
+        # The scenarios of the hotword library. Valid values:
+        # - ASR: ASR intelligent text recognition.
+        # - StructuredMediaAssets: Structured media assets.
+        # - VideoTranslation: Video translation.
+        # Once a hotword library is created, this field cannot be modified.
         self.usage_scenario = usage_scenario
 
     def validate(self):

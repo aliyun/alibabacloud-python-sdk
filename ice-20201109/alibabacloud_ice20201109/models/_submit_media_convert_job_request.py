@@ -12,15 +12,15 @@ class SubmitMediaConvertJobRequest(DaraModel):
         pipeline_id: str = None,
         user_data: str = None,
     ):
-        # A unique client token that ensures request idempotency.
+        # The idempotency key. Ensures request idempotency.
         self.client_token = client_token
-        # The transcoding job configuration. For more information, see [MediaConvertJobConfig](https://help.aliyun.com/document_detail/2999539.html).
+        # The transcoding task configuration. For more information, see [MediaConvertJobConfig](https://help.aliyun.com/document_detail/2999539.html).
         # 
         # This parameter is required.
         self.config = config
-        # The ID of the pipeline for the transcoding job.
+        # The pipeline ID.
         self.pipeline_id = pipeline_id
-        # Custom data to pass with the job.
+        # The user data.
         self.user_data = user_data
 
     def validate(self):

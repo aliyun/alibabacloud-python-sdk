@@ -17,17 +17,17 @@ class SearchMediaResponseBody(DaraModel):
         success: str = None,
         total: int = None,
     ):
-        # The status code.
+        # The response code.
         self.code = code
-        # A collection of media assets that match the criteria.
+        # The matching media assets.
         self.media_info_list = media_info_list
         # The request ID.
         self.request_id = request_id
-        # The token used to retrieve the next page of results.
+        # The pagination token.
         self.scroll_token = scroll_token
         # Indicates whether the request was successful.
         self.success = success
-        # The total number of media assets matching the search criteria.
+        # The total number of media assets that meet the conditions.
         self.total = total
 
     def validate(self):
@@ -99,17 +99,17 @@ class SearchMediaResponseBodyMediaInfoList(DaraModel):
         media_basic_info: main_models.SearchMediaResponseBodyMediaInfoListMediaBasicInfo = None,
         media_id: str = None,
     ):
-        # The detailed AI data.
+        # The detailed AI information.
         self.ai_data = ai_data
-        # A summary of the AI processing data.
+        # The AI summary data.
         self.ai_rough_data = ai_rough_data
-        # Custom fields for filtering, provided as a JSON string.
+        # The custom filter parameters.
         self.custom_fields = custom_fields
-        # A list of file information.
+        # The file information.
         self.file_info_list = file_info_list
-        # A list of indexing statuses for different index types.
+        # The list of index statuses.
         self.index_status_list = index_status_list
-        # Basic information about the media asset.
+        # The basic information of the media asset.
         self.media_basic_info = media_basic_info
         # The media asset ID.
         self.media_id = media_id
@@ -234,49 +234,49 @@ class SearchMediaResponseBodyMediaInfoListMediaBasicInfo(DaraModel):
         self.cate_id = cate_id
         # The category name.
         self.cate_name = cate_name
-        # The category of the media asset.
+        # The category.
         self.category = category
-        # The URL of the cover image.
+        # The cover URL.
         self.cover_url = cover_url
-        # The time when the media asset was created.
+        # The creation time of the media asset. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
         self.create_time = create_time
-        # The time when the media asset was deleted.
+        # The deletion time of the media asset. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
         self.deleted_time = deleted_time
-        # The description of the media asset.
+        # The content description.
         self.description = description
-        # The source URL of the media asset.
+        # The URL of the media asset to be registered in the corresponding system.
         self.input_url = input_url
         # The media asset ID.
         self.media_id = media_id
-        # The tags assigned to the media asset. Multiple tags are separated by commas.
+        # The tags.
         self.media_tags = media_tags
-        # The type of the media asset.
+        # The media type of the media asset.
         self.media_type = media_type
-        # The time when the media asset was last modified.
+        # The modification time of the media asset. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
         self.modified_time = modified_time
         # The namespace.
         self.namespace = namespace
-        # A unique, custom ID for the user. It must be 6 to 64 characters long and can contain letters, digits, hyphens (-), and underscores (_).
+        # The custom ID. It must be 6 to 64 characters in length and can contain only lowercase letters, uppercase letters, digits, hyphens, and underscores. The ID must be unique per user.
         self.reference_id = reference_id
-        # Snapshot information in JSON format.
+        # The snapshots.
         self.snapshots = snapshots
-        # The source of the media asset.
+        # The source.
         self.source = source
-        # Sprite Image information in JSON format.
+        # The sprite images.
         self.sprite_images = sprite_images
-        # The status of the media asset.
+        # The resource status.
         self.status = status
         # The stream status.
         self.stream_status = stream_status
-        # The title of the media asset.
+        # The title.
         self.title = title
-        # The transcoding status of the media asset.
+        # The transcoding status.
         self.transcode_status = transcode_status
         # The upload source.
         self.upload_source = upload_source
-        # The custom user data.
+        # The user data.
         self.user_data = user_data
-        # A computer-vision-generated description of the media content.
+        # The visual description.
         self.vision_description = vision_description
 
     def validate(self):
@@ -455,21 +455,15 @@ class SearchMediaResponseBodyMediaInfoListIndexStatusList(DaraModel):
         index_status: str = None,
         index_type: str = None,
     ):
-        # The status of the index. Valid values:
-        # 
-        # - `Running`: The index is being created.
-        # 
-        # - `Fail`: The index creation failed.
-        # 
-        # - `Success`: The index was created.
+        # The index status. Valid values:
+        # - Running: Running.
+        # - Fail: Failed.
+        # - Success: Successful.
         self.index_status = index_status
-        # The type of the index. Valid values:
-        # 
-        # - `mm`: Large Language Model (LLM).
-        # 
-        # - `face`: Face.
-        # 
-        # - `aiLabel`: Smart tagging.
+        # The index type. Valid values:
+        # - mm: Large model.
+        # - face: Face.
+        # - aiLabel: Smart label.
         self.index_type = index_type
 
     def validate(self):
@@ -503,7 +497,7 @@ class SearchMediaResponseBodyMediaInfoListFileInfoList(DaraModel):
         self,
         file_basic_info: main_models.SearchMediaResponseBodyMediaInfoListFileInfoListFileBasicInfo = None,
     ):
-        # Basic information about the file, such as its duration and size.
+        # The basic information of the file, including the duration and size.
         self.file_basic_info = file_basic_info
 
     def validate(self):
@@ -546,33 +540,33 @@ class SearchMediaResponseBodyMediaInfoListFileInfoListFileBasicInfo(DaraModel):
         region: str = None,
         width: str = None,
     ):
-        # The bitrate of the file.
+        # The bitrate.
         self.bitrate = bitrate
-        # The time when the file was created.
+        # The creation time. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
         self.create_time = create_time
-        # The duration of the file.
+        # The duration.
         self.duration = duration
-        # The name of the file.
+        # The file name.
         self.file_name = file_name
         # The file size in bytes.
         self.file_size = file_size
-        # The status of the file.
+        # The file status.
         self.file_status = file_status
-        # The type of the file.
+        # The file type.
         self.file_type = file_type
-        # The Object Storage Service (OSS) URL of the file.
+        # The OSS URL of the file.
         self.file_url = file_url
-        # The container format of the file.
+        # The container format.
         self.format_name = format_name
-        # The height of the video in pixels.
+        # The height.
         self.height = height
-        # Information about the image set.
+        # The image set information.
         self.images_input = images_input
-        # The time when the file was last modified.
+        # The last modification time. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
         self.modified_time = modified_time
-        # The region where the file is stored.
+        # The storage region of the file.
         self.region = region
-        # The width of the video in pixels.
+        # The width.
         self.width = width
 
     def validate(self):
@@ -682,15 +676,15 @@ class SearchMediaResponseBodyMediaInfoListAiRoughData(DaraModel):
         save_type: str = None,
         status: str = None,
     ):
-        # The AI category applied to the media asset.
+        # The TV series.
         self.ai_category = ai_category
-        # The ID of the AI job.
+        # The AI job ID.
         self.ai_job_id = ai_job_id
-        # The URL of the raw AI result file.
+        # The AI result.
         self.result = result
-        # The save type of the AI data.
+        # The storage type.
         self.save_type = save_type
-        # The save status of the AI data.
+        # The data status.
         self.status = status
 
     def validate(self):
@@ -744,11 +738,11 @@ class SearchMediaResponseBodyMediaInfoListAiData(DaraModel):
         asr_info: List[main_models.SearchMediaResponseBodyMediaInfoListAiDataAsrInfo] = None,
         ocr_info: List[main_models.SearchMediaResponseBodyMediaInfoListAiDataOcrInfo] = None,
     ):
-        # A list of AI label information.
+        # The list of AI label information.
         self.ai_label_info = ai_label_info
-        # A list of Automatic Speech Recognition (ASR) results.
+        # The list of ASR information.
         self.asr_info = asr_info
-        # A list of Optical Character Recognition (OCR) results.
+        # The list of subtitle information.
         self.ocr_info = ocr_info
 
     def validate(self):
@@ -820,7 +814,7 @@ class SearchMediaResponseBodyMediaInfoListAiDataOcrInfo(DaraModel):
     ):
         # The clip ID.
         self.clip_id = clip_id
-        # The recognized text content.
+        # The text content.
         self.content = content
         # The start time of the clip.
         self.from_ = from_
@@ -884,7 +878,7 @@ class SearchMediaResponseBodyMediaInfoListAiDataAsrInfo(DaraModel):
     ):
         # The clip ID.
         self.clip_id = clip_id
-        # The transcribed text content.
+        # The text content.
         self.content = content
         # The start time of the clip.
         self.from_ = from_
@@ -948,19 +942,19 @@ class SearchMediaResponseBodyMediaInfoListAiDataAiLabelInfo(DaraModel):
         occurrences: List[main_models.SearchMediaResponseBodyMediaInfoListAiDataAiLabelInfoOccurrences] = None,
         source: str = None,
     ):
-        # The category of the label.
+        # The category.
         self.category = category
-        # The ID of the recognized face.
+        # The face ID.
         self.face_id = face_id
-        # The ID of the entity.
+        # The entity ID.
         self.label_id = label_id
-        # The name of the entity.
+        # The entity name.
         self.label_name = label_name
-        # The type of the label.
+        # The label type.
         self.label_type = label_type
-        # A list of clips where the entity appears.
+        # The list of occurrences.
         self.occurrences = occurrences
-        # The source of the AI data.
+        # The source.
         self.source = source
 
     def validate(self):
@@ -1049,15 +1043,15 @@ class SearchMediaResponseBodyMediaInfoListAiDataAiLabelInfoOccurrences(DaraModel
         self.finegrain_name = finegrain_name
         # The start time of the clip.
         self.from_ = from_
-        # The optimal image of the recognized face, encoded in Base64.
+        # The Base64 encoding of the optimal face image.
         self.image = image
-        # The confidence score for the recognition result.
+        # The score.
         self.score = score
         # The sequence ID of the vector table.
         self.table_batch_seq_id = table_batch_seq_id
         # The end time of the clip.
         self.to = to
-        # A sequence of tracks that represent the entity within the clip.
+        # The list of tracks.
         self.tracks = tracks
         # The clip ID.
         self.clip_id = clip_id
@@ -1151,11 +1145,11 @@ class SearchMediaResponseBodyMediaInfoListAiDataAiLabelInfoOccurrencesTracks(Dar
         size: float = None,
         timestamp: float = None,
     ):
-        # The coordinates of the bounding box.
+        # The position coordinates of the bounding box.
         self.position = position
-        # The size of the bounding box.
+        # The area of the face bounding box.
         self.size = size
-        # The timestamp of the track data point.
+        # The timestamp of the track.
         self.timestamp = timestamp
 
     def validate(self):

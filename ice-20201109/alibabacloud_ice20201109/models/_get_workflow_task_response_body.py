@@ -11,9 +11,9 @@ class GetWorkflowTaskResponseBody(DaraModel):
         request_id: str = None,
         workflow_task: main_models.GetWorkflowTaskResponseBodyWorkflowTask = None,
     ):
-        # The request ID.
+        # Id of the request
         self.request_id = request_id
-        # The information about the workflow task.
+        # The workflow task information.
         self.workflow_task = workflow_task
 
     def validate(self):
@@ -56,33 +56,21 @@ class GetWorkflowTaskResponseBodyWorkflowTask(DaraModel):
         user_data: str = None,
         workflow: main_models.GetWorkflowTaskResponseBodyWorkflowTaskWorkflow = None,
     ):
-        # The results for all nodes of the workflow task.
+        # The results of each node in the workflow task, in JSON format. The content varies based on the workflow configuration.
         self.activity_results = activity_results
-        # The time when the task was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        # The task creation time. Format: yyyy-MM-ddTHH:mm:ssZ.
         self.create_time = create_time
-        # The time when the task was complete. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        # The task completion time. Format: yyyy-MM-ddTHH:mm:ssZ.
         self.finish_time = finish_time
-        # The task state.
-        # 
-        # Valid values:
-        # 
-        # - Init: The task is being initialized.
-        # 
-        # - Failed: The task failed.
-        # 
-        # - Canceled: The task is canceled.
-        # 
-        # - Processing: The task is in progress.
-        # 
-        # - Succeed: The task is successful.
+        # The task status.
         self.status = status
-        # The ID of the workflow task.
+        # The workflow task ID.
         self.task_id = task_id
-        # The input of the workflow task.
+        # The workflow task input.
         self.task_input = task_input
-        # The user-defined field that was specified when the workflow task was submitted.
+        # The custom fields specified when the workflow task was submitted.
         self.user_data = user_data
-        # The workflow Information.
+        # The workflow information.
         self.workflow = workflow
 
     def validate(self):
@@ -159,29 +147,15 @@ class GetWorkflowTaskResponseBodyWorkflowTaskWorkflow(DaraModel):
         type: str = None,
         workflow_id: str = None,
     ):
-        # The time when the workflow was created.
+        # The workflow creation time. The time follows the ISO 8601 standard in UTC (ending with Z).
         self.create_time = create_time
-        # The time when the workflow was last modified.
+        # The time when the workflow was last modified. The time follows the ISO 8601 standard in UTC (ending with Z).
         self.modified_time = modified_time
         # The workflow name.
         self.name = name
-        # The workflow state.
-        # 
-        # Valid values:
-        # 
-        # - Active
-        # 
-        # - Inactive
+        # The workflow status.
         self.status = status
         # The workflow type.
-        # 
-        # Valid values:
-        # 
-        # - Customize: custom workflow.
-        # 
-        # - System: system workflow.
-        # 
-        # - Common: user-created workflow.
         self.type = type
         # The workflow ID.
         self.workflow_id = workflow_id

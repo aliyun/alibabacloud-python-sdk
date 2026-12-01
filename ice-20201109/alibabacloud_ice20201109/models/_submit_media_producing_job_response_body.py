@@ -13,15 +13,15 @@ class SubmitMediaProducingJobResponseBody(DaraModel):
         request_id: str = None,
         vod_media_id: str = None,
     ):
-        # The job ID.
+        # The ID of the producing job.
         self.job_id = job_id
-        # The media ID.
+        # The ID of the produced media asset.
         self.media_id = media_id
-        # The project ID.
+        # The ID of the editing project.
         self.project_id = project_id
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # The VOD media ID. Returned if the output destination is VOD.
+        # The ID of the VOD media asset. This parameter is returned if the video output location is VOD.
         self.vod_media_id = vod_media_id
 
     def validate(self):

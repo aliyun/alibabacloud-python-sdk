@@ -16,15 +16,17 @@ class SearchMediaByMultimodalResponseBody(DaraModel):
         success: str = None,
         total: int = None,
     ):
-        # The status code returned.
+        # The return code.
         self.code = code
-        # The media assets that contain the specified content.
+        # The collection of media assets that meet the search criteria.
         self.media_list = media_list
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values: true false
+        # Indicates whether the operation is successful. Valid values:
+        # - true: The operation is successful.
+        # - false: The operation fails.
         self.success = success
-        # The total number of data records that meet the specified filter condition.
+        # The total number of media assets that meet the search criteria.
         self.total = total
 
     def validate(self):
@@ -85,9 +87,9 @@ class SearchMediaByMultimodalResponseBodyMediaList(DaraModel):
         clip_info: List[main_models.SearchMediaByMultimodalResponseBodyMediaListClipInfo] = None,
         media_id: str = None,
     ):
-        # The information about the clip.
+        # The clip information.
         self.clip_info = clip_info
-        # The ID of the media asset.
+        # The media asset ID.
         self.media_id = media_id
 
     def validate(self):

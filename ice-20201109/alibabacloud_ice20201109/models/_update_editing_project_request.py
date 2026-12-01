@@ -16,27 +16,26 @@ class UpdateEditingProjectRequest(DaraModel):
         timeline: str = None,
         title: str = None,
     ):
-        # The business status of the project. You can typically ignore this parameter for standard cloud editing projects. Use this parameter to modify the project\\"s reservation status:
+        # The business status of the project. This parameter can be ignored for general editing projects. You can modify the reservation status of the project. Valid values:
         # 
-        # - `Reserving`: The project is being reserved.
-        # 
-        # - `ReservationCanceled`: The reservation for the project is canceled.
+        # - Reserving: The project is being reserved.
+        # - ReservationCanceled: The reservation is canceled.
         self.business_status = business_status
-        # The clip parameters for the template, in JSON format. This parameter is required if you specify `TemplateId`.<props="china"> For more information about the format, see [Create and use a standard template](https://help.aliyun.com/document_detail/328557.html) and [Create and use an advanced template](https://help.aliyun.com/document_detail/291418.html).
+        # The material parameters for the template in JSON format. If TemplateId is specified, ClipsParam must also be specified. <props="china">For more information about the format, see [Create and use standard templates](https://help.aliyun.com/document_detail/328557.html) and [Create and use advanced templates](https://help.aliyun.com/document_detail/291418.html).
         self.clips_param = clips_param
-        # The project cover.
+        # The cover URL of the cloud editing project.
         self.cover_url = cover_url
-        # The project description.
+        # The description of the cloud editing project.
         self.description = description
-        # The project ID.
+        # The ID of the cloud editing project.
         # 
         # This parameter is required.
         self.project_id = project_id
-        # The template ID. Use this parameter to quickly build a timeline.>Notice: You can specify only one of `ProjectId`, `Timeline`, and `TemplateId`. If you specify `TemplateId`, `ClipsParam` is required.
+        # The template ID, which is used to quickly and easily build a timeline. <notice>Only one of ProjectId, Timeline, and TemplateId can be specified. If TemplateId is specified, ClipsParam must also be specified.</notice>
         self.template_id = template_id
-        # The project timeline, in JSON format.
+        # The timeline of the cloud editing project in JSON format.
         self.timeline = timeline
-        # The project title.
+        # The title of the cloud editing project.
         self.title = title
 
     def validate(self):

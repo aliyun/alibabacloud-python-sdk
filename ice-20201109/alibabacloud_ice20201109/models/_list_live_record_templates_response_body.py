@@ -19,15 +19,15 @@ class ListLiveRecordTemplatesResponseBody(DaraModel):
     ):
         # The page number.
         self.page_no = page_no
-        # The number of templates per page.
+        # The page size.
         self.page_size = page_size
         # The list of recording templates.
         self.record_template_list = record_template_list
         # The request ID.
         self.request_id = request_id
-        # The sort order. By default, templates are sorted by creation time in descending order.
+        # The sorting parameter. By default, templates are sorted in descending order of creation time.
         self.sort_by = sort_by
-        # The total number of templates.
+        # The total number of records.
         self.total_count = total_count
 
     def validate(self):
@@ -98,11 +98,11 @@ class ListLiveRecordTemplatesResponseBodyRecordTemplateList(DaraModel):
         template_id: str = None,
         type: str = None,
     ):
-        # The time the template was created.
+        # The creation time. The time follows the ISO 8601 standard in UTC (ending with Z).
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mmZ
         self.create_time = create_time
-        # The time the template was last modified.
+        # The last modified time.
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mmZ
         self.last_modified = last_modified
@@ -112,7 +112,7 @@ class ListLiveRecordTemplatesResponseBodyRecordTemplateList(DaraModel):
         self.record_format_list = record_format_list
         # The template ID.
         self.template_id = template_id
-        # The template type.
+        # The templatetype.
         self.type = type
 
     def validate(self):
@@ -182,15 +182,15 @@ class ListLiveRecordTemplatesResponseBodyRecordTemplateListRecordFormatList(Dara
         slice_duration: int = None,
         slice_oss_object_prefix: str = None,
     ):
-        # The duration of the recording cycle, in seconds.
+        # The cycle recording duration. Unit: seconds.
         self.cycle_duration = cycle_duration
-        # The recording file format.
+        # The format.
         self.format = format
-        # The object prefix for the recording file stored in Object Storage Service (OSS).
+        # The name of the recording file stored in OSS.
         self.oss_object_prefix = oss_object_prefix
-        # The duration of each slice, in seconds.
+        # The duration of a single slice. Unit: seconds.
         self.slice_duration = slice_duration
-        # The object prefix for the Transport Stream (TS) slice.
+        # The name of the TS slice.
         self.slice_oss_object_prefix = slice_oss_object_prefix
 
     def validate(self):

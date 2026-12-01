@@ -11,19 +11,23 @@ class ListAvatarTrainingJobsRequest(DaraModel):
         page_size: int = None,
         status: str = None,
     ):
-        # - The page number.
-        # 
-        # - Default value: 1.
+        # The page number. Default value: 1.
         self.page_no = page_no
-        # - The number of entries per page.
-        # 
-        # - Default value: 10.
-        # 
-        # - Valid values: 1 to 100.
+        # The number of entries per page.
+        # - Default value: 10
+        # - Maximum value: 100
         self.page_size = page_size
-        # - The job state.
+        # The task status. Valid values:
         # 
-        # - Valid values: Init, Queuing, Training, Success, and Fail.
+        # - Init: initialized or draft
+        # 
+        # - Queuing: queuing
+        # 
+        # - Training: training
+        # 
+        # - Success: training succeeded
+        # 
+        # - Fail: training failed
         self.status = status
 
     def validate(self):

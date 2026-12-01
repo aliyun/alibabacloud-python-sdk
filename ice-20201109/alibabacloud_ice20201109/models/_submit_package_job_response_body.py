@@ -10,7 +10,7 @@ class SubmitPackageJobResponseBody(DaraModel):
         job_id: str = None,
         request_id: str = None,
     ):
-        # The job ID.
+        # The packaging job ID.
         self.job_id = job_id
         # The request ID.
         self.request_id = request_id

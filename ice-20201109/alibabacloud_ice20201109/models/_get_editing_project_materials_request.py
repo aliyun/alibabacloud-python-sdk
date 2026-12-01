@@ -9,7 +9,7 @@ class GetEditingProjectMaterialsRequest(DaraModel):
         self,
         project_id: str = None,
     ):
-        # ID of the online editing project.
+        # The ID of the cloud editing project.
         # 
         # This parameter is required.
         self.project_id = project_id

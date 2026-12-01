@@ -11,7 +11,7 @@ class GenerateKMSDataKeyResponseBody(DaraModel):
         data_key: main_models.GenerateKMSDataKeyResponseBodyDataKey = None,
         request_id: str = None,
     ):
-        # The information about the data key.
+        # The data key (DK) information.
         self.data_key = data_key
         # The request ID.
         self.request_id = request_id
@@ -51,11 +51,11 @@ class GenerateKMSDataKeyResponseBodyDataKey(DaraModel):
         key_id: str = None,
         plaintext: str = None,
     ):
-        # The ciphertext of the encrypted data key. This parameter is used as CipherText when you create a transcoding job.
+        # The ciphertext of the encrypted data key (DK). This value is used for the CipherText parameter when you submit a transcoding job.
         self.ciphertext_blob = ciphertext_blob
-        # The ID of the customer master key (CMK). The ID must be globally unique.
+        # The globally unique identifier of the master key.
         self.key_id = key_id
-        # The Base64-encoded plaintext of the data key.
+        # The Base64-encoded plaintext of the data key (DK).
         self.plaintext = plaintext
 
     def validate(self):

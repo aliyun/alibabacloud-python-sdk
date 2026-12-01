@@ -11,7 +11,7 @@ class AddTemplateResponseBody(DaraModel):
         request_id: str = None,
         template: main_models.AddTemplateResponseBodyTemplate = None,
     ):
-        # The request ID.
+        # Id of the request
         self.request_id = request_id
         # The template information.
         self.template = template
@@ -57,59 +57,23 @@ class AddTemplateResponseBodyTemplate(DaraModel):
         template_id: str = None,
         type: str = None,
     ):
-        # The template configurations.
+        # The Timeline template Config documentation.
         self.config = config
-        # The URL of the template thumbnail.
+        # The template cover.
         self.cover_url = cover_url
-        # The source from which the template was created.
-        # 
-        # Valid values:
-        # 
-        # - AliyunConsole
-        # 
-        # - WebSDK
-        # 
-        # - OpenAPI
+        # The template creation source.
         self.create_source = create_source
-        # The source from which the template was modified.
-        # 
-        # Valid values:
-        # 
-        # - AliyunConsole
-        # 
-        # - WebSDK
-        # 
-        # - OpenAPI
+        # The template modification source.
         self.modified_source = modified_source
         # The template name.
         self.name = name
-        # The ID of the preview video.
+        # The media ID of the preview video.
         self.preview_media = preview_media
-        # The template state.
-        # 
-        # Valid values:
-        # 
-        # - UploadFailed: Failed to upload the video.
-        # 
-        # - ProcessFailed: Failed to process the advanced template.
-        # 
-        # - Available: The template is available.
-        # 
-        # - Uploading: The video is being uploaded.
-        # 
-        # - Created: The template is created but not ready for use.
-        # 
-        # - Processing: The advanced template is being processed.
+        # The template status.
         self.status = status
         # The template ID.
         self.template_id = template_id
-        # The template type.
-        # 
-        # Valid values:
-        # 
-        # - Timeline: regular template.
-        # 
-        # - VETemplate: advanced template.
+        # The templatetype.
         self.type = type
 
     def validate(self):

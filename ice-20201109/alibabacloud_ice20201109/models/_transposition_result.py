@@ -10,11 +10,11 @@ class TranspositionResult(DaraModel):
         target_language: str = None,
         translated_text: str = None,
     ):
-        # *   The target language of the translation.
-        # *   This field is only used in translation-related scenarios.
+        # - The target language for translation transposition. For more information, see the list of target languages for video translation.
+        # - This field is only used in video translation scenarios.
         self.target_language = target_language
-        # *   The translated text corresponding to the matched hotwords. Maximum length: 100 characters.
-        # *   This field is only used in translation-related scenarios.
+        # - The text after translation transposition, which is the expected output text after the matched hot word is translated. The maximum length is 100 characters.
+        # - This field is only used in scenarios related to the translation feature.
         self.translated_text = translated_text
 
     def validate(self):

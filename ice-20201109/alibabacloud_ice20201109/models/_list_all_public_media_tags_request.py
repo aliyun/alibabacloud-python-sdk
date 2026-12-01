@@ -10,11 +10,11 @@ class ListAllPublicMediaTagsRequest(DaraModel):
         business_type: str = None,
         entity_id: str = None,
     ):
-        # The business type of the media asset.
+        # The media asset business type.
         self.business_type = business_type
-        # The entity ID, which is used to distinguish between media assets of different types in the public domain.
+        # The entity ID, used to distinguish different types of public copyright media assets. Valid values:
         # 
-        # Set this parameter to Copyright_Music, which indicates music in the public domain.
+        # - Copyright_Music: public copyright music.
         self.entity_id = entity_id
 
     def validate(self):

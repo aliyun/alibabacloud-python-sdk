@@ -9,7 +9,7 @@ class DeleteSmartJobRequest(DaraModel):
         self,
         job_id: str = None,
     ):
-        # The IDs of the jobs to delete. Separate multiple IDs with commas (,).
+        # The job ID. Separate multiple job IDs with commas.
         self.job_id = job_id
 
     def validate(self):

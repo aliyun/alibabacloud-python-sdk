@@ -9,7 +9,7 @@ class DeleteVodPackagingConfigurationRequest(DaraModel):
         self,
         configuration_name: str = None,
     ):
-        # The name of the packaging configuration.
+        # The name of the VOD packaging configuration.
         self.configuration_name = configuration_name
 
     def validate(self):

@@ -14,29 +14,29 @@ class SubmitLiveTranscodeJobShrinkRequest(DaraModel):
         timed_config_shrink: str = None,
         transcode_output_shrink: str = None,
     ):
-        # The name of the transcoding job.
+        # The name of the task.
         # 
         # This parameter is required.
         self.name = name
-        # The start mode of the transcoding job.
+        # The start mode. Valid values:
         # 
-        # - 0: The transcoding job immediately starts.
-        # 
-        # - 1: The transcoding job starts at the scheduled time.
+        # - 0: Starts the task immediately.
+        # - 1: Starts the task at a scheduled time.
         # 
         # This parameter is required.
         self.start_mode = start_mode
-        # The information about the input stream.
+        # The stream input information.
         # 
         # This parameter is required.
         self.stream_input_shrink = stream_input_shrink
-        # The template ID.
+        # The ID of the template.
         # 
         # This parameter is required.
         self.template_id = template_id
-        # The configuration of a timed transcoding job. This parameter is required if you set StartMode to 1.
+        # The configuration of the scheduled task.
+        # This parameter is required when StartMode is set to 1.
         self.timed_config_shrink = timed_config_shrink
-        # The information about the transcoding output.
+        # The transcoding output information.
         # 
         # This parameter is required.
         self.transcode_output_shrink = transcode_output_shrink

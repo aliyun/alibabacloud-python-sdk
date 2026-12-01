@@ -14,15 +14,13 @@ class ListAvatarsResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The data returned.
+        # The response data.
         self.data = data
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
-        # 
-        # - true
-        # 
-        # - false
+        # Indicates whether the request is successful. Valid values:
+        # - true: Successful.
+        # - false: Failed.
         self.success = success
 
     def validate(self):
@@ -65,9 +63,9 @@ class ListAvatarsResponseBodyData(DaraModel):
         avatar_list: List[main_models.ListAvatarsResponseBodyDataAvatarList] = None,
         total_count: int = None,
     ):
-        # The queried digital humans.
+        # The list of digital humans.
         self.avatar_list = avatar_list
-        # The total number of entries returned.
+        # The total number of records.
         self.total_count = total_count
 
     def validate(self):
@@ -123,11 +121,11 @@ class ListAvatarsResponseBodyDataAvatarList(DaraModel):
         self.avatar_name = avatar_name
         # The type of the digital human.
         self.avatar_type = avatar_type
-        # The media asset ID of the portrait image.
+        # The media asset ID of the profile picture.
         self.portrait = portrait
-        # The thumbnail URL.
+        # The URL of the thumbnail.
         self.thumbnail = thumbnail
-        # Indicates whether the digital human image supports the alpha channels.
+        # Indicates whether the current digital human image supports an alpha channel.
         self.transparent = transparent
 
     def validate(self):

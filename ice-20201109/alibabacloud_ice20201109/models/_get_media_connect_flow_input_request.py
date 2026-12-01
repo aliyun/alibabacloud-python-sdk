@@ -10,10 +10,11 @@ class GetMediaConnectFlowInputRequest(DaraModel):
         flow_id: str = None,
         with_internal_vip: str = None,
     ):
-        # The ID of the Flow instance.
+        # The instance ID of the flow.
         # 
         # This parameter is required.
         self.flow_id = flow_id
+        # Specifies whether to return the internal IP address for stream pushing. This parameter is valid only when cloud access is established through an Express Connect circuit.
         self.with_internal_vip = with_internal_vip
 
     def validate(self):

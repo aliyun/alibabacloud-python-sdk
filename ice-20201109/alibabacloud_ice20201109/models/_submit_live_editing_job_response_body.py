@@ -14,17 +14,17 @@ class SubmitLiveEditingJobResponseBody(DaraModel):
         request_id: str = None,
         vod_media_id: str = None,
     ):
-        # The ID of the live editing job.
+        # The ID of the live editing task.
         self.job_id = job_id
-        # The ID of the output media asset.
+        # The media asset ID of the output.
         self.media_id = media_id
-        # The URL of the output file.
+        # The URL of the output.
         self.media_url = media_url
         # The ID of the live editing project.
         self.project_id = project_id
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # The ID of the VOD media asset. This parameter is returned only if the output destination is VOD.
+        # The VOD media asset ID. This parameter is returned when the video output destination is VOD.
         self.vod_media_id = vod_media_id
 
     def validate(self):

@@ -15,19 +15,15 @@ class CreateDNADBRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # The description of the DNA database.
+        # The description of the DNA library.
         self.description = description
-        # The DNA database model. Valid values:
-        # 
-        # - **Video**: For video content.
-        # 
-        # - **Audio**: For audio content.
-        # 
-        # - **Image**: For image content. (Deprecated)
-        # 
-        # - **Text**: For text content. Supported only in the China (Shanghai) region. (Deprecated)
+        # The model of the DNA library. Valid values:
+        # - **Video**: Video.
+        # - **Audio**: Audio.
+        # - **Image**: **[Deprecated]** Image.
+        # - **Text**: **[Deprecated]** Text. Supported only in the China (Shanghai) region.
         self.model = model
-        # The name of the DNA database.
+        # The name of the DNA library.
         # 
         # This parameter is required.
         self.name = name

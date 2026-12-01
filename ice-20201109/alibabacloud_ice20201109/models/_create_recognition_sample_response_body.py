@@ -10,9 +10,9 @@ class CreateRecognitionSampleResponseBody(DaraModel):
         request_id: str = None,
         sample_id: str = None,
     ):
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # The ID of the sample.
+        # The ID of the created sample.
         self.sample_id = sample_id
 
     def validate(self):

@@ -10,9 +10,9 @@ class CreateLiveRecordTemplateResponseBody(DaraModel):
         request_id: str = None,
         template_id: str = None,
     ):
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # The ID of the Live Record Template.
+        # The ID of the template.
         self.template_id = template_id
 
     def validate(self):

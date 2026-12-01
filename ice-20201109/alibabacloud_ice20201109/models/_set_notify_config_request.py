@@ -15,27 +15,30 @@ class SetNotifyConfigRequest(DaraModel):
         event_types: str = None,
         token: str = None,
     ):
-        # The ID of the AI Agent.
+        # The agent ID.
         # 
         # This parameter is required.
         self.aiagent_id = aiagent_id
+        # Required when custom OSS recording is enabled. The Object Storage Service (OSS) output directory prefix for sentence-level audio recording, in the format of `oss://<bucket>/<prefix>/`. The service automatically generates the recording directory and WAV file names under this prefix. This is not the path to a specific final WAV file, nor is it an HTTPS download URL.
         self.audio_oss_path = audio_oss_path
-        # The callback URL for receiving event notifications. This is not set by default.
+        # The URL for receiving callback notifications. By default, this parameter is not specified.
         self.callback_url = callback_url
+        # Specifies whether to enable user OSS output for sentence-level audio recording. Valid values:
+        # - true: Enabled.
+        # - false: Disabled.
+        # When this feature is enabled, you must also enable notifications, configure a callback URL, specify a valid OSS directory, and subscribe to the corresponding recording events.
         self.enable_audio_recording = enable_audio_recording
-        # Specifies whether to enable or disable event notifications.
+        # Specifies whether to enable or disable event callbacks.
         # 
         # This parameter is required.
         self.enable_notify = enable_notify
-        # The event types. If you do not specify this parameter, all event types are subscribed to by default. Valid values:
-        # 
-        # - agent_start
-        # 
-        # - agent_stop
-        # 
-        # - error
+        # The event types. If you do not specify this parameter, all event types are selected. Valid values:
+        # - agent_start: The agent is ready.
+        # - agent_stop: The agent is stopped.
+        # - error: A task error occurs.
+        # - session_start: The session is ready.
         self.event_types = event_types
-        # An authentication token for event callbacks. The service includes this token in the `Authorization` header of each callback request.
+        # The authentication token for callbacks. This token is included in the Authorization header of the callback request. By default, this parameter is not specified.
         self.token = token
 
     def validate(self):

@@ -11,11 +11,11 @@ class DeleteLiveSnapshotFilesShrinkRequest(DaraModel):
         delete_original_file: bool = None,
         job_id: str = None,
     ):
-        # A list of creation timestamps for the files to delete. You can specify up to 200 timestamps per request.
+        # The list of creation timestamps. You can delete up to 200 files at a time.
         # 
         # This parameter is required.
         self.create_timestamp_list_shrink = create_timestamp_list_shrink
-        # Specifies whether to delete the original OSS files. The default value is false.
+        # Specifies whether to delete the original file. Default value: false.
         self.delete_original_file = delete_original_file
         # The ID of the snapshot job.
         # 

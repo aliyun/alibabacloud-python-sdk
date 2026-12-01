@@ -11,9 +11,9 @@ class ListMediaMarksResponseBody(DaraModel):
         media_marks: str = None,
         request_id: str = None,
     ):
-        # The ID of the media asset.
+        # The media asset ID.
         self.media_id = media_id
-        # The marks of the media asset, in the JSONArray format.
+        # The list of mark information. The string content is in JSONArray format.
         self.media_marks = media_marks
         # The request ID.
         self.request_id = request_id

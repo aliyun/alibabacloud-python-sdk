@@ -13,7 +13,7 @@ class GetChannelResponseBody(DaraModel):
     ):
         # The channel information.
         self.channel = channel
-        # **Request ID**
+        # **The request ID.**
         self.request_id = request_id
 
     def validate(self):

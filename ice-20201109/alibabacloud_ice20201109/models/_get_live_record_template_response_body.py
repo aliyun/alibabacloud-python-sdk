@@ -56,11 +56,11 @@ class GetLiveRecordTemplateResponseBodyRecordTemplate(DaraModel):
         template_id: str = None,
         type: str = None,
     ):
-        # The time when the job was created.
+        # The creation time. The time follows the ISO 8601 standard in UTC and ends with Z.
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mmZ
         self.create_time = create_time
-        # The time when the template was last modified.
+        # The last modified time.
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mmZ
         self.last_modified = last_modified
@@ -70,13 +70,7 @@ class GetLiveRecordTemplateResponseBodyRecordTemplate(DaraModel):
         self.record_format_list = record_format_list
         # The template ID.
         self.template_id = template_id
-        # The type of the template.
-        # 
-        # Valid values:
-        # 
-        # - system
-        # 
-        # - custom
+        # The templatetype.
         self.type = type
 
     def validate(self):
@@ -146,15 +140,15 @@ class GetLiveRecordTemplateResponseBodyRecordTemplateRecordFormatList(DaraModel)
         slice_duration: int = None,
         slice_oss_object_prefix: str = None,
     ):
-        # The duration of the recording cycle. Unit: seconds. If you do not specify this parameter, the default value 6 hours is used.
+        # The cycle recording duration. Unit: seconds. If this parameter is not specified, the default value is 6 hours.
         self.cycle_duration = cycle_duration
-        # The output file format.
+        # The format.
         self.format = format
-        # The name of the recording file that is stored in Object Storage Service (OSS).
+        # The name of the recording file stored in OSS.
         self.oss_object_prefix = oss_object_prefix
-        # The duration of a single segment. Unit: seconds.
+        # The duration of a single slice. Unit: seconds.
         self.slice_duration = slice_duration
-        # The name of the TS segment.
+        # The name of the TS slice.
         self.slice_oss_object_prefix = slice_oss_object_prefix
 
     def validate(self):

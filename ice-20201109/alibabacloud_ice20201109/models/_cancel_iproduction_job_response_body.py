@@ -12,11 +12,11 @@ class CancelIProductionJobResponseBody(DaraModel):
         message: str = None,
         request_id: str = None,
     ):
-        # The details about the access denial. This parameter is returned only if Resource Access Management (RAM) permission verification failed.
+        # The details about the access denial. This field is returned only when RAM authentication fails.
         self.access_denied_detail = access_denied_detail
-        # The message returned.
+        # The response message.
         self.message = message
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):
@@ -64,45 +64,32 @@ class CancelIProductionJobResponseBodyAccessDeniedDetail(DaraModel):
         no_permission_type: str = None,
         policy_type: str = None,
     ):
-        # The operation that failed the permission check.
+        # The authentication action.
         self.auth_action = auth_action
-        # The identity. Values:
-        # 
-        # - RAM user: a UID
-        # 
+        # The identity used for authentication in the request. Valid values:
+        # - RAM user: RAM user UID
         # - RAM role: RoleName:RoleSessionName
-        # 
-        # - Federated user: ProviderType/ProviderName
+        # - Federated: ProviderType/ProviderName
         self.auth_principal_display_name = auth_principal_display_name
-        # The account to which the principal belongs.
+        # The account to which the authenticate principal belongs.
         self.auth_principal_owner_id = auth_principal_owner_id
-        # The type of identity that made the request. Valid values:
-        # 
+        # The type of the identity used for authentication in the request. Valid values:
         # - SubUser: RAM user
-        # 
         # - AssumedRoleUser: RAM role
-        # 
-        # - Federated: SSO federated user
+        # - Federated: SSO federated identity
         self.auth_principal_type = auth_principal_type
         # The encoded diagnostic message.
         self.encoded_diagnostic_message = encoded_diagnostic_message
-        # The type of policy that resulted in the denial. Valid values:
-        # 
-        # - **ImplicitDeny**: The resource holder has not configured a policy for the current user. By default, unauthorized operations are denied.
-        # 
-        # - **ExplicitDeny**: The RAM policy configured by the resource holder explicitly denies the current user access to the corresponding resources.
+        # The type of denial by the access policy. Valid values:
+        # - **ImplicitDeny**: The resource owner has not configured a relevant permission policy for the current user. Access to unauthorized operations is denied by default.
+        # - **ExplicitDeny**: The RAM policy configured by the resource owner explicitly denies the current user access to the corresponding resource.
         self.no_permission_type = no_permission_type
-        # The type of policy that triggered the permission failure.
-        # 
-        # - **ControlPolicy**: control policy
-        # 
-        # - **SessionPolicy**: an additional policy attached to a temporary token.
-        # 
+        # The type of the policy that caused the access denial. Valid values:
+        # - **ControlPolicy**: control policy.
+        # - **SessionPolicy**: an additional permission policy attached to a temporary token.
         # - **AssumeRolePolicy**: the trust policy of a RAM role.
-        # 
-        # - **AccountLevelIdentityBasedPolicy**: an identity-based policy at the account level (custom or system).
-        # 
-        # - **ResourceGroupLevelIdentityBasedPolicy**: an identity-based policy scoped to a resource group.
+        # - **AccountLevelIdentityBasedPolicy**: an identity-access policy at the account authorization scope, including custom policies and system policies.
+        # - **ResourceGroupLevelIdentityBasedPolicy**: an identity-access policy at the resource group authorization scope, including custom policies and system policies.
         self.policy_type = policy_type
 
     def validate(self):

@@ -9,7 +9,7 @@ class DeleteMediaConnectFlowRequest(DaraModel):
         self,
         flow_id: str = None,
     ):
-        # The flow ID.
+        # The instance ID of the flow.
         # 
         # This parameter is required.
         self.flow_id = flow_id

@@ -11,13 +11,13 @@ class QueryVideoCognitionJobShrinkRequest(DaraModel):
         job_id: str = None,
         params: str = None,
     ):
-        # A container for parameters that determine which algorithm results to include in the response.
+        # Specifies whether to include the complete algorithm results in the query results.
         self.include_results_shrink = include_results_shrink
-        # The ID of the intelligent tagging job. You can obtain this ID from the response of the [SubmitIntelligentTaggingJob](https://help.aliyun.com/document_detail/478786.html) operation.
+        # The ID of the intelligent tagging job to query. You can obtain the ID from the response parameters of the [Submit a smart tagging job](https://help.aliyun.com/document_detail/478786.html) operation.
         # 
         # This parameter is required.
         self.job_id = job_id
-        # Additional request parameters, specified as a JSON string.
+        # The additional request parameters, represented as a JSON string.
         self.params = params
 
     def validate(self):

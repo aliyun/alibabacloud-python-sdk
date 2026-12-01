@@ -19,21 +19,21 @@ class ListAdInsertionsResponseBody(DaraModel):
         sort_by: str = None,
         total_count: int = None,
     ):
-        # Array
+        # The list of ad insertion configurations.
         self.configs = configs
-        # The maximum number of entries to retrieve in a subsequent request. If this parameter is used, the pagination parameters become invalid.
+        # The maximum number of entries to return for the next page of results. When this parameter is specified, pagination parameters are ignored.
         self.max_results = max_results
-        # The token that is used in the next request to retrieve a new page of results. If this parameter is used, the pagination parameters become invalid.
+        # The token used to retrieve the next page of results. When this parameter is specified, pagination parameters are ignored.
         self.next_token = next_token
         # The page number.
         self.page_no = page_no
         # The number of entries per page.
         self.page_size = page_size
-        # The ID of the request.
+        # Id of the request
         self.request_id = request_id
-        # The sorting order of the configurations by creation time. asc: ascending. desc: descending.
+        # The sort order. Valid values: asc (ascending order by creation time) and desc (descending order by creation time).
         self.sort_by = sort_by
-        # The total number of entries returned.
+        # The total number of entries.
         self.total_count = total_count
 
     def validate(self):
@@ -121,25 +121,25 @@ class ListAdInsertionsResponseBodyConfigs(DaraModel):
         personalization_threshold: int = None,
         slate_ad_url: str = None,
     ):
-        # Indicates whether ad marker passthrough is enabled.
+        # The ad marker passthrough settings.
         self.ad_marker_passthrough = ad_marker_passthrough
-        # The request URL of the ad decision server (ADS).
+        # The URL of the ad decision server.
         self.ads_url = ads_url
-        # The CDN configurations.
+        # The CDN configuration.
         self.cdn_config = cdn_config
-        # The player parameter variables and aliases.
+        # The aliases of the dynamic configuration.
         self.config_aliases = config_aliases
-        # The URL prefix for the source content.
+        # The prefix of the content URL.
         self.content_url_prefix = content_url_prefix
-        # The time when the configuration was created.
+        # The creation time. The time follows the ISO 8601 standard in UTC (ending with Z).
         self.create_time = create_time
-        # The time when the configuration was last modified.
+        # The last modified time.
         self.last_modified = last_modified
-        # The playback endpoint configuration.
+        # The manifest endpoint configuration.
         self.manifest_endpoint_config = manifest_endpoint_config
         # The name of the ad insertion configuration.
         self.name = name
-        # The personalization threshold that defines the maximum duration of underfilled time allowed in an ad break.
+        # The threshold for personalization configuration.
         self.personalization_threshold = personalization_threshold
         # The URL of the slate ad.
         self.slate_ad_url = slate_ad_url
@@ -235,9 +235,9 @@ class ListAdInsertionsResponseBodyConfigsManifestEndpointConfig(DaraModel):
         dash_prefix: str = None,
         hls_prefix: str = None,
     ):
-        # DASH manifest playback endpoint prefix
+        # The prefix of the DASH manifest endpoint.
         self.dash_prefix = dash_prefix
-        # The prefix of the playback endpoint for HLS manifests.
+        # The prefix of the HLS manifest endpoint.
         self.hls_prefix = hls_prefix
 
     def validate(self):
@@ -274,7 +274,7 @@ class ListAdInsertionsResponseBodyConfigsCdnConfig(DaraModel):
     ):
         # The CDN prefix for ad segments.
         self.ad_segment_url_prefix = ad_segment_url_prefix
-        # The CDN prefix for content segments.
+        # The CDN prefix for video content segments.
         self.content_segment_url_prefix = content_segment_url_prefix
 
     def validate(self):

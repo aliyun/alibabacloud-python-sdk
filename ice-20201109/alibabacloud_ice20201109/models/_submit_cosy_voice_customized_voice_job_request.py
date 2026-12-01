@@ -13,15 +13,15 @@ class SubmitCosyVoiceCustomizedVoiceJobRequest(DaraModel):
         model: str = None,
         voice_name: str = None,
     ):
-        # The media asset ID of the training audio material. Currently, only one audio material can be used for training.
+        # The media asset ID of the audio material for training. Currently, only one audio material is supported for training.
         self.audios = audios
-        # The sample audio output address.  
-        # - If you specify this parameter, a sample audio file is generated at the specified OSS address after training succeeds.  
-        # >Notice: The address must be a valid public OSS address under your account.
+        # The sample audio output URL.  
+        # - If you specify this parameter, a sample audio file is generated at the specified OSS URL after the training job succeeds.  
+        # >Notice: The URL must be a valid public OSS URL under your account.</notice>
         self.demo_audio_media_url = demo_audio_media_url
         # The gender. Valid values:
-        # - female
-        # - male
+        # - female: Female.
+        # - male: Male.
         self.gender = gender
         # The voice cloning model. Valid values:
         # - **cosyvoice-v3-plus**
@@ -29,7 +29,7 @@ class SubmitCosyVoiceCustomizedVoiceJobRequest(DaraModel):
         # - **cosyvoice-v3.5-plus**
         # - **cosyvoice-v3.5-flash**
         self.model = model
-        # The voice name. The name can be up to 32 characters in length.
+        # The name of the voice. The name cannot exceed 32 characters in length.
         self.voice_name = voice_name
 
     def validate(self):

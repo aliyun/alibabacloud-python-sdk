@@ -13,9 +13,9 @@ class BatchCreateVodPackagingAssetRequest(DaraModel):
         assets: List[main_models.BatchCreateVodPackagingAssetRequestAssets] = None,
         group_name: str = None,
     ):
-        # The assets that you want to ingest.
+        # The list of VOD packaging asset configurations.
         self.assets = assets
-        # The name of the packaging group.
+        # The name of the VOD packaging group.
         self.group_name = group_name
 
     def validate(self):
@@ -59,11 +59,11 @@ class BatchCreateVodPackagingAssetRequestAssets(DaraModel):
         content_id: str = None,
         input: main_models.BatchCreateVodPackagingAssetRequestAssetsInput = None,
     ):
-        # The name of the asset. The name must be unique and can be up to 128 characters in length. Letters, digits, underscores (_), and hyphens (-) are supported.
+        # The name of the asset. It must be unique per user and can be up to 128 characters in length. The value must match the regular expression [A-Za-z0-9_-]+.
         self.asset_name = asset_name
-        # The content ID in the digital rights management (DRM) system. The maximum length is 256 characters. Letters, digits, underscores (_), and hyphens (-) are supported.
+        # The content ID in the digital rights management (DRM) system. It can be up to 256 characters in length and must match the regular expression [A-Za-z0-9_-]+.
         self.content_id = content_id
-        # The asset input configurations.
+        # The asset input configuration.
         self.input = input
 
     def validate(self):
@@ -106,7 +106,7 @@ class BatchCreateVodPackagingAssetRequestAssetsInput(DaraModel):
         media: str = None,
         type: str = None,
     ):
-        # The URL of the media file. You can only specify a M3U8 file stored in Object Storage Service (OSS).
+        # The input media asset. Only Object Storage Service (OSS) paths are supported, such as OSS://test-bucket/video/202208/test.m3u8. Only inputs with the .m3u8 extension are supported.
         self.media = media
         # The input type. Only OSS is supported.
         self.type = type

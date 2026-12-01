@@ -10,7 +10,7 @@ class StartAIAgentOutboundCallResponseBody(DaraModel):
         instance_id: str = None,
         request_id: str = None,
     ):
-        # The call instance ID.
+        # The instance ID of the call.
         self.instance_id = instance_id
         # The request ID.
         self.request_id = request_id

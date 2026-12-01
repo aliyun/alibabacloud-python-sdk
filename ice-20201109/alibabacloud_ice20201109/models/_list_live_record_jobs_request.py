@@ -15,37 +15,23 @@ class ListLiveRecordJobsRequest(DaraModel):
         start_time: str = None,
         status: str = None,
     ):
-        # The end of the time range to query. The maximum time range between EndTime and StartTime cannot exceed 30 days. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+        # The end time of the query. The interval between the end time and the start time cannot exceed 30 days. The time is in the yyyy-MM-ddTHH:mm:ssZ format (UTC).
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mmZ
         self.end_time = end_time
-        # The search keyword. You can use the job ID or name as the keyword to search for jobs.
+        # The search keyword. You can search by job ID or job name.
         self.keyword = keyword
         # The page number. Default value: 1.
         self.page_no = page_no
         # The number of entries per page. Default value: 10.
         self.page_size = page_size
-        # The sorting order. By default, the query results are sorted by creation time in descending order.
-        # 
-        # Valid values:
-        # 
-        # - asc: sorts the query results in ascending order.
-        # 
-        # - desc: sorts the query results in descending order.
+        # The sorting parameter. By default, jobs are sorted in descending order of creation time.
         self.sort_by = sort_by
-        # The beginning of the time range to query. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+        # The start time of the query. The time is in the yyyy-MM-ddTHH:mm:ssZ format (UTC).
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mmZ
         self.start_time = start_time
-        # The state of the job. By default, the state is not filtered.
-        # 
-        # Valid values:
-        # 
-        # - paused: The job is paused.
-        # 
-        # - initial: The job is not started.
-        # 
-        # - started: The job is in progress.
+        # The status of the job. By default, no status filter is applied.
         self.status = status
 
     def validate(self):

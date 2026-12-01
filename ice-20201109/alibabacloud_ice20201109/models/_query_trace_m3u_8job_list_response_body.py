@@ -15,11 +15,11 @@ class QueryTraceM3u8JobListResponseBody(DaraModel):
         request_id: str = None,
         status_code: int = None,
     ):
-        # The data returned.
+        # The returned data.
         self.data = data
-        # The message returned.
+        # The returned message.
         self.message = message
-        # The ID of the request.
+        # Id of the request
         self.request_id = request_id
         # The status code.
         self.status_code = status_code
@@ -83,23 +83,23 @@ class QueryTraceM3u8JobListResponseBodyData(DaraModel):
         user_data: str = None,
         user_id: int = None,
     ):
-        # The creation time of the job.
+        # The creation time.
         self.gmt_create = gmt_create
-        # The last modification time of the job.
+        # The modification time.
         self.gmt_modified = gmt_modified
         # The job ID.
         self.job_id = job_id
-        # The output video.
+        # The output of the watermarked video.
         self.output = output
-        # The current status of the job.
+        # The status.
         self.status = status
         # The watermark information.
         self.trace = trace
-        # The media ID for the trace watermark.
+        # The tracing media ID.
         self.trace_media_id = trace_media_id
-        # The user-defined data.
+        # The user data.
         self.user_data = user_data
-        # The ID of the user who initiated the job.
+        # The user ID.
         self.user_id = user_id
 
     def validate(self):
@@ -178,13 +178,11 @@ class QueryTraceM3u8JobListResponseBodyDataOutput(DaraModel):
         media: str = None,
         type: str = None,
     ):
-        # The specific output information.
+        # The output file information.
         self.media = media
-        # The type of the output file. Valid values:
-        # 
-        # - OSS: an OSS object.
-        # 
-        # - Media: a media asset.
+        # The media object type. Valid values: 
+        # - OSS: OSS file.
+        # - Media: media asset ID.
         self.type = type
 
     def validate(self):

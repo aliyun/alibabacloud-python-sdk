@@ -24,15 +24,15 @@ class SubmitYikeStoryboardJobRequest(DaraModel):
     ):
         # The aspect ratio of the output video.
         self.aspect_ratio = aspect_ratio
-        # The storyboard generation execution mode.
+        # The execution mode for storyboard generation. Valid values:
         # 
-        # - `FullPipeline`: Executes the full generation pipeline, including both storyboard creation and shot video generation.
+        # - FullPipeline: full pipeline generation, which includes storyboard generation and shot video generation.
         # 
-        # - `StoryboardOnly`: Generates only the storyboard.
+        # - StoryboardOnly: generates only the storyboard.
         self.exec_mode = exec_mode
-        # The OSS address of the file.
+        # The OSS URL of the file.
         self.file_url = file_url
-        # Parameters for the model, in JSON format.
+        # The model feature parameters in JSON format.
         self.model_params = model_params
         # The narration voice ID.
         self.narration_voice_id = narration_voice_id
@@ -42,17 +42,16 @@ class SubmitYikeStoryboardJobRequest(DaraModel):
         self.shot_prompt_mode = shot_prompt_mode
         # The shot split mode.
         self.shot_split_mode = shot_split_mode
-        # Specifies whether to skip a failed shot. The default value is `true`.
+        # Specifies whether to skip failed shots. Default value: True.
         self.skip_failure_shot = skip_failure_shot
         # The source type.
         self.source_type = source_type
         # The storyboard style ID.
         self.style_id = style_id
-        # The job title. It must be a UTF-8 encoded string of up to 128 bytes. If you do not specify a title, the system generates a default one based on the date.
+        # The task title. If not specified, a default title is automatically generated based on the date. The title cannot exceed 128 bytes in length and must be UTF-8 encoded.
         self.title = title
-        # Custom settings in JSON format. This parameter can contain the following field:
-        # 
-        # - The `NotifyAddress` field specifies the callback URL that is invoked when the job is complete. Both MNS and HTTP callbacks are supported.
+        # The custom settings in JSON format. Fields:
+        # - NotifyAddress: the callback URL for task completion. MNS callbacks and HTTP callbacks are supported.
         self.user_data = user_data
         # The video model.
         self.video_model = video_model

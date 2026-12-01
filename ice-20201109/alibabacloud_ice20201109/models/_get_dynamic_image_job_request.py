@@ -9,7 +9,7 @@ class GetDynamicImageJobRequest(DaraModel):
         self,
         job_id: str = None,
     ):
-        # The job ID.
+        # The ID of the dynamic image task.
         self.job_id = job_id
 
     def validate(self):

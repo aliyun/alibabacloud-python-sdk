@@ -10,11 +10,11 @@ class CreateMediaConnectFlowRequest(DaraModel):
         flow_name: str = None,
         flow_region: str = None,
     ):
-        # The flow name.
+        # The name of the flow instance.
         # 
         # This parameter is required.
         self.flow_name = flow_name
-        # The region in which the flow resides.
+        # The region where the flow instance resides.
         # 
         # This parameter is required.
         self.flow_region = flow_region

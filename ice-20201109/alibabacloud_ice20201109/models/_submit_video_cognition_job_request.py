@@ -15,17 +15,17 @@ class SubmitVideoCognitionJobRequest(DaraModel):
         title: str = None,
         user_data: str = None,
     ):
-        # The input media object.
+        # The input media structure.
         self.input = input
-        # A JSON string containing additional parameters for operators such as natural language processing, shot detection, custom tagging, and action recognition.
+        # The additional request parameters, represented as a JSON string. This parameter supports additional parameters for operators such as natural language processing, shot segmentation, custom tagging, and action recognition.
         self.params = params
         # The template configuration.
         self.template_config = template_config
-        # The ID of the template that specifies the analysis algorithms to use. For more information about managing templates, see [Create Custom Template](https://help.aliyun.com/zh/ims/developer-reference/api-ice-2020-11-09-createcustomtemplate?spm=a2c4g.11186623.help-menu-193643.d_5_0_3_3_0_0.17b66afamjKySv) and [AI-powered tagging template](https://help.aliyun.com/zh/ims/user-guide/smart-tagging-template?spm=a2c4g.11186623.0.i15).
+        # The ID of the template used to specify the analysis algorithm. For related operations, see [Create a custom template](https://www.alibabacloud.com/help/en/ims/developer-reference/api-ice-2020-11-09-createcustomtemplate) and [Smart label templates](https://www.alibabacloud.com/help/en/ims/user-guide/smart-tagging-template).
         self.template_id = template_id
-        # The title of the video. The title can contain Chinese characters, English letters, digits, and hyphens (-). The title cannot start with a special character and must not exceed 256 bytes in length.
+        # The video title. The title supports Chinese characters, English letters, digits, and hyphens (-). It cannot start with a special character and cannot exceed 256 bytes in length.
         self.title = title
-        # The user-defined data. The service returns this data unmodified in the callback notification. This parameter cannot exceed 1,024 bytes.
+        # The user-defined data. This data is returned as-is when the result is retrieved. The length cannot exceed 1,024 bytes.
         self.user_data = user_data
 
     def validate(self):
@@ -86,19 +86,15 @@ class SubmitVideoCognitionJobRequestInput(DaraModel):
         media: str = None,
         type: str = None,
     ):
-        # If `Type` is `OSS`, specify the Object Storage Service (OSS) URL of the media file. Example: `OSS://test-bucket/video/202208/test.mp4`
-        # 
-        # If `Type` is `Media`, specify the media ID. Example: `c5c62d8f0361337cab312dce8e77dc6d`
-        # 
-        # If `Type` is `URL`, specify the HTTP URL of the media file. Example: `https://zc-test.oss-cn-shanghai.aliyuncs.com/test/unknowFace.mp4`
+        # The media address. If the Type parameter is set to OSS, specify an OSS address, such as OSS://test-bucket/video/202208/test.mp4. If the Type parameter is set to Media, specify a mediaId, such as c5c62d8f0361337cab312dce8e77dc6d. If the Type parameter is set to URL, specify an HTTP URL, such as https://zc-test.oss-cn-shanghai.aliyuncs.com/test/unknowFace.mp4.
         self.media = media
-        # The type of the input media. Valid values:
+        # The media type. Valid values:
         # 
-        # - `OSS`
+        # - OSS
         # 
-        # - `Media`
+        # - Media
         # 
-        # - `URL`
+        # - URL
         self.type = type
 
     def validate(self):

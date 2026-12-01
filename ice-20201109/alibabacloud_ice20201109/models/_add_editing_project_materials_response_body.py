@@ -18,11 +18,11 @@ class AddEditingProjectMaterialsResponseBody(DaraModel):
     ):
         # The materials associated with the live stream.
         self.live_materials = live_materials
-        # The media assets that meet the specified conditions.
+        # The collection of qualified media assets.
         self.media_infos = media_infos
-        # The ID of the online editing project.
+        # The ID of the cloud editing project.
         self.project_id = project_id
-        # The materials associated with the editing project. A live stream editing project will be associated with a regular editing project after the live streaming ends.
+        # The materials associated with the editing project. A live editing project is associated with a common editing project after the live stream ends.
         self.project_materials = project_materials
         # The request ID.
         self.request_id = request_id
@@ -97,7 +97,7 @@ class AddEditingProjectMaterialsResponseBodyMediaInfos(DaraModel):
     ):
         # FileInfos
         self.file_info_list = file_info_list
-        # The basic information of the media assets.
+        # The basic information of the media asset.
         self.media_basic_info = media_basic_info
         # The ID of the media asset.
         self.media_id = media_id
@@ -169,45 +169,41 @@ class AddEditingProjectMaterialsResponseBodyMediaInfosMediaBasicInfo(DaraModel):
     ):
         # The business type of the media asset.
         self.business_type = business_type
-        # The category of the media asset.
+        # The category.
         self.category = category
-        # The thumbnail URL of the media asset.
+        # The URL of the cover image.
         self.cover_url = cover_url
-        # The time when the media asset was created.
+        # The time when the media asset was created. The time is displayed in ISO 8601 format in UTC (ending with Z).
         self.create_time = create_time
-        # The time when the media asset was deleted.
+        # The time when the media asset was deleted. The time is displayed in ISO 8601 format in UTC (ending with Z).
         self.deleted_time = deleted_time
-        # The description of the media asset.
+        # The description.
         self.description = description
-        # The URL of the media asset in another service.
+        # The URL of the media asset to be registered in the corresponding system.
         self.input_url = input_url
         # The ID of the media asset.
         self.media_id = media_id
-        # The tags of the media asset.
+        # The tags.
         self.media_tags = media_tags
-        # The type of the media asset.
+        # The media type of the media asset.
         self.media_type = media_type
-        # The time when the media asset was last modified.
+        # The time when the media asset was modified. The time is displayed in ISO 8601 format in UTC (ending with Z).
         self.modified_time = modified_time
-        # The snapshots of the media asset.
+        # The snapshots.
         self.snapshots = snapshots
-        # The source of the media asset.
+        # The source.
         self.source = source
-        # The sprite of the media asset.
+        # The sprite images.
         self.sprite_images = sprite_images
         # The status of the media asset. Valid values:
-        # 
-        # \\- Init
-        # 
-        # \\- Preparing
-        # 
-        # \\- PrepareFail
-        # 
-        # \\- Normal
+        # - Init: initialized
+        # - Preparing: preparing
+        # - PrepareFail: preparation failed
+        # - Normal: normal
         self.status = status
-        # The title of the media asset.
+        # The title.
         self.title = title
-        # The transcoding status of the media asset.
+        # The transcoding status.
         self.transcode_status = transcode_status
         # The user data.
         self.user_data = user_data
@@ -383,31 +379,26 @@ class AddEditingProjectMaterialsResponseBodyMediaInfosFileInfoListFileBasicInfo(
         self.bitrate = bitrate
         # The duration.
         self.duration = duration
-        # The file name.
+        # The name of the file.
         self.file_name = file_name
-        # The file size. Unit: bytes.
+        # The size of the file in bytes.
         self.file_size = file_size
-        # The file status.
-        # 
-        # -Uploading
-        # 
-        # -Normal
-        # 
-        # -UploadFail
-        # 
-        # -Disable
-        # 
-        # -Deleted
+        # The status of the file. Valid values:
+        # - Uploading: uploading
+        # - Normal: normal
+        # - UploadFail: upload failed
+        # - Disable: disabled
+        # - Deleted: deleted
         self.file_status = file_status
-        # The file type.
+        # The type of the file.
         self.file_type = file_type
-        # The Object Storage Service (OSS) URL of the file.
+        # The OSS URL of the file.
         self.file_url = file_url
-        # The container format.
+        # The encapsulation format.
         self.format_name = format_name
         # The height.
         self.height = height
-        # The region in which the file resides.
+        # The storage region of the file.
         self.region = region
         # The width.
         self.width = width
@@ -500,7 +491,7 @@ class AddEditingProjectMaterialsResponseBodyLiveMaterials(DaraModel):
         live_url: str = None,
         stream_name: str = None,
     ):
-        # The application name of the live stream.
+        # The name of the live streaming application.
         self.app_name = app_name
         # The domain name of the live stream.
         self.domain_name = domain_name

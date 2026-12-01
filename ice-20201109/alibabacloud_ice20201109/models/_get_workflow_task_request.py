@@ -9,7 +9,7 @@ class GetWorkflowTaskRequest(DaraModel):
         self,
         task_id: str = None,
     ):
-        # The ID of the workflow task.
+        # The workflow task ID.
         self.task_id = task_id
 
     def validate(self):

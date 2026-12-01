@@ -13,7 +13,7 @@ class QueryDNAJobListRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # The IDs of the media fingerprint analysis jobs that you want to query. We recommend that you query at most 10 jobs at a time. Separate multiple job IDs with commas (,).
+        # The IDs of the DNA jobs to query. You can query up to 10 job IDs at a time. Separate multiple IDs with commas (,).
         self.job_ids = job_ids
         self.owner_account = owner_account
         self.owner_id = owner_id

@@ -13,7 +13,7 @@ class GetAdInsertionResponseBody(DaraModel):
     ):
         # The ad insertion configuration.
         self.config = config
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):
@@ -59,27 +59,27 @@ class GetAdInsertionResponseBodyConfig(DaraModel):
         personalization_threshold: int = None,
         slate_ad_url: str = None,
     ):
-        # Indicates whether ad marker passthrough is enabled.
+        # The ad marker passthrough.
         self.ad_marker_passthrough = ad_marker_passthrough
-        # The URL of the ad decision server (ADS).
+        # The URL of the ad policy server.
         self.ads_url = ads_url
-        # The CDN configurations.
+        # The CDN configuration.
         self.cdn_config = cdn_config
-        # The aliases for dynamic variable replacement.
+        # The dynamic configuration aliases.
         self.config_aliases = config_aliases
-        # The prefix of the source URL.
+        # The content URL prefix.
         self.content_url_prefix = content_url_prefix
-        # The time when the configuration was created.
+        # The creation time in ISO 8601 format in UTC (ending with Z).
         self.create_time = create_time
-        # The time when the configuration was last modified.
+        # The last modified time.
         self.last_modified = last_modified
-        # The playback endpoint prefix for accessing manifests.
+        # The manifest endpoint configuration.
         self.manifest_endpoint_config = manifest_endpoint_config
-        # The name of the configuration.
+        # The name of the ad insertion configuration.
         self.name = name
-        # The personalization threshold.
+        # The personalization configuration threshold.
         self.personalization_threshold = personalization_threshold
-        # The URL of the slate ad.
+        # The slate ad URL.
         self.slate_ad_url = slate_ad_url
 
     def validate(self):
@@ -173,9 +173,9 @@ class GetAdInsertionResponseBodyConfigManifestEndpointConfig(DaraModel):
         dash_prefix: str = None,
         hls_prefix: str = None,
     ):
-        # DASH manifest playback endpoint prefix
+        # The DASH manifest endpoint prefix.
         self.dash_prefix = dash_prefix
-        # The playback endpoint prefix for accessing HLS manifests.
+        # The HLS manifest endpoint prefix.
         self.hls_prefix = hls_prefix
 
     def validate(self):
@@ -210,9 +210,9 @@ class GetAdInsertionResponseBodyConfigCdnConfig(DaraModel):
         ad_segment_url_prefix: str = None,
         content_segment_url_prefix: str = None,
     ):
-        # The CDN prefix for accessing ad segments.
+        # The CDN prefix for ad segments.
         self.ad_segment_url_prefix = ad_segment_url_prefix
-        # The CDN prefix for accessing content segments.
+        # The CDN prefix for video content segments.
         self.content_segment_url_prefix = content_segment_url_prefix
 
     def validate(self):

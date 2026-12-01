@@ -16,9 +16,9 @@ class ListTranscodeJobsResponseBody(DaraModel):
     ):
         # The list of jobs.
         self.jobs = jobs
-        # The token for the next page of results. Leave this parameter empty for the first request. The token is returned after the first query.
+        # The token for the next page. Leave this parameter empty for the first request. The token is returned after the first query.
         self.next_page_token = next_page_token
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):
@@ -79,41 +79,36 @@ class ListTranscodeJobsResponseBodyJobs(DaraModel):
         trigger_source: str = None,
         user_data: str = None,
     ):
-        # The time when the job was created. The time is in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
+        # The time when the job was created. Format: yyyy-MM-ddTHH:mm:ssZ.
         self.create_time = create_time
-        # The time when the job was complete. The time is in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
+        # The time when the job was completed. Format: yyyy-MM-ddTHH:mm:ssZ.
         self.finish_time = finish_time
-        # The input group of the job. A single input indicates a transcoding job. Multiple inputs indicate a composition job.
+        # The input group of the job. A single input indicates a transcoding job. Multiple inputs indicate an audio and video merging job.
         self.input_group = input_group
         # The number of sub-jobs.
         self.job_count = job_count
-        # The job name.
+        # The name of the job.
         self.name = name
         # The output group of the job.
         self.output_group = output_group
-        # The parent job ID.
+        # The ID of the parent job.
         self.parent_job_id = parent_job_id
-        # The progress of the job.
+        # The completion percentage of the job.
         self.percent = percent
-        # The request ID of the job.
+        # The request ID used to submit the job.
         self.request_id = request_id
-        # The schedule configuration of the job.
+        # The job scheduling configuration.
         self.schedule_config = schedule_config
-        # The status of the job. Valid values:
-        # 
-        # - `Success`: The job is successful if at least one sub-job is successful.
-        # 
-        # - `Fail`: The job fails if all sub-jobs fail.
+        # The status of the job. Valid values: 
+        # - Success: The job is successful if at least one sub-job succeeds after all sub-jobs are completed. 
+        # - Fail: The job fails if all sub-jobs fail.
         self.status = status
-        # The time when the job was submitted. The time is in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
+        # The time when the job was submitted. Format: yyyy-MM-ddTHH:mm:ssZ.
         self.submit_time = submit_time
-        # The source of the job. Valid values:
-        # 
-        # - `API`: The job is submitted by calling an API operation.
-        # 
-        # - `Workflow`: The job is triggered by a workflow.
-        # 
-        # - `Console`: The job is submitted on the console.
+        # The source that triggered the job. Valid values:
+        # - API: API.
+        # - WorkFlow: Workflow.
+        # - Console: Console.
         self.trigger_source = trigger_source
         # The user data.
         self.user_data = user_data
@@ -244,7 +239,7 @@ class ListTranscodeJobsResponseBodyJobsScheduleConfig(DaraModel):
     ):
         # The pipeline ID.
         self.pipeline_id = pipeline_id
-        # The priority of the job. A larger value indicates a higher priority. The value can be an integer from 1 to 10.
+        # The priority of the job. A larger value indicates a higher priority. Valid values: 1 to 10.
         self.priority = priority
 
     def validate(self):
@@ -281,7 +276,7 @@ class ListTranscodeJobsResponseBodyJobsOutputGroup(DaraModel):
     ):
         # The output media configuration.
         self.output = output
-        # The job processing configuration.
+        # The processing configuration of the job.
         self.process_config = process_config
 
     def validate(self):
@@ -326,17 +321,17 @@ class ListTranscodeJobsResponseBodyJobsOutputGroupProcessConfig(DaraModel):
         text_watermarks: List[main_models.ListTranscodeJobsResponseBodyJobsOutputGroupProcessConfigTextWatermarks] = None,
         transcode: main_models.ListTranscodeJobsResponseBodyJobsOutputGroupProcessConfigTranscode = None,
     ):
-        # The configurations for combining multiple inputs.
+        # The multi-input mixing configuration.
         self.combine_configs = combine_configs
-        # The encryption settings.
+        # The encryption configuration.
         self.encryption = encryption
-        # The image watermark configurations.
+        # The image watermark settings.
         self.image_watermarks = image_watermarks
-        # Specifies whether to inherit tags from the input stream. This parameter applies only when the input is a Media Asset. Default Value: false
+        # Specifies whether to inherit the tags of the input stream. This parameter does not take effect if the input is not a media asset. Default value: false.
         self.is_inherit_tags = is_inherit_tags
-        # The subtitle burn-in settings.
+        # The subtitle configuration.
         self.subtitles = subtitles
-        # The text watermark configurations.
+        # The text watermark settings.
         self.text_watermarks = text_watermarks
         # The transcoding configuration.
         self.transcode = transcode
@@ -444,9 +439,9 @@ class ListTranscodeJobsResponseBodyJobsOutputGroupProcessConfigTranscode(DaraMod
         overwrite_params: main_models.ListTranscodeJobsResponseBodyJobsOutputGroupProcessConfigTranscodeOverwriteParams = None,
         template_id: str = None,
     ):
-        # The override parameter. If you specify this parameter, the corresponding parameter in the template is overwritten.
+        # The overwrite parameters. If specified, these parameters overwrite the corresponding parameters in the template.
         self.overwrite_params = overwrite_params
-        # The template ID.
+        # The ID of the template.
         self.template_id = template_id
 
     def validate(self):
@@ -490,9 +485,9 @@ class ListTranscodeJobsResponseBodyJobsOutputGroupProcessConfigTranscodeOverwrit
         self.audio = audio
         # The container format settings.
         self.container = container
-        # The muxing settings.
+        # The multiplexing settings.
         self.mux_config = mux_config
-        # The custom tags.
+        # The tags to add to the media stream.
         self.tags = tags
         # The video settings.
         self.video = video
@@ -574,95 +569,72 @@ class ListTranscodeJobsResponseBodyJobsOutputGroupProcessConfigTranscodeOverwrit
         scan_mode: str = None,
         width: str = None,
     ):
-        # The maximum bitrate for adaptive bitrate (ABR) streaming. This parameter is valid only for videos with a narrow height and a wide width. Valid values: 10 to 50000. Unit: Kbit/s.
+        # The maximum adaptive bitrate (ABR). This parameter takes effect only when Narrowband HD 1.0 is enabled. Valid values: 10 to 50000. Unit: Kbps.
         self.abr_max = abr_max
         # The average video bitrate.
-        # 
         # - Valid values: 10 to 50000.
-        # 
         # - Unit: Kbit/s.
         self.bitrate = bitrate
         # The buffer size.
         # 
         # - Valid values: 1000 to 128000.
-        # 
         # - Default value: 6000.
-        # 
-        # - Unit: Kbit.
+        # - Unit: Kb.
         self.bufsize = bufsize
-        # The video codec.
+        # The encoding format.
         self.codec = codec
-        # The quality-to-bitrate control factor.
-        # 
+        # The Constant Rate Factor (CRF) for bitrate-quality control.
         # - Valid values: 0 to 51.
+        # - Default value: 23 for H.264 and 26 for H.265.
         # 
-        # - Default value: If the codec is H.264, the default value is 23. If the codec is H.265, the default value is 26.
-        # 
-        # If you specify Crf, the value of Bitrate is ignored.
+        # If Crf is specified, the Bitrate setting becomes invalid.
         self.crf = crf
-        # The cropping settings. Two modes are supported.
-        # 
-        # - Automatic: Set the value to `border` to automatically detect and crop black borders.
-        # 
-        # - Manual: Specify the crop area in the `width:height:left:top` format. Example: `1280:800:0:140`.
+        # The video cropping settings. Two methods are supported:
+        # - Automatically detect and crop black borders. Set the value to border.
+        # - Custom cropping. Format: width:height:left:top. Example: 1280:800:0:140.
         self.crop = crop
         # The frame rate.
-        # 
-        # - Valid values: 0 to 60.
-        # 
-        # - If the frame rate of the input file is greater than 60, the value is 60.
-        # 
+        # - Valid values: 0 (exclusive) to 60 (inclusive).
+        # - If the frame rate of the input file exceeds 60, the value 60 is used.
         # - Default value: the frame rate of the input file.
         self.fps = fps
-        # The maximum number of frames in a Group of Pictures (GOP).
-        # 
+        # The maximum number of frames between keyframes.
         # - Valid values: 1 to 1080000.
-        # 
         # - Default value: 250.
         self.gop = gop
-        # The height.
-        # 
+        # The height of the video.
         # - Valid values: 128 to 4096.
-        # 
-        # - Unit: px.
-        # 
-        # - Default value: the height of the source video.
+        # - Unit: pixels.
+        # - Default value: the original height of the video.
         self.height = height
-        # Specifies whether to enable adaptive resolution by long and short sides.
+        # Specifies whether to enable adaptive orientation mode (long and short side mode).
         self.long_short_mode = long_short_mode
-        # The maximum video bitrate. Valid values: 10 to 50000. Unit: Kbit/s.
+        # The peak video bitrate. Valid values: 10 to 50000. Unit: Kbps.
         self.maxrate = maxrate
-        # The settings for adding black bars.
-        # 
-        # - Format: `width:height:left:top`.
-        # 
-        # - Example: `1280:800:0:140`.
+        # The video padding settings used to add black borders.
+        # - Format: width:height:left:top.
+        # - Example: 1280:800:0:140.
         self.pad = pad
-        # The pixel format. Valid values include `yuv420p` and `yuvj420p`.
+        # The pixel format of the video. Valid values: standard pixel formats such as yuv420p and yuvj420p.
         self.pix_fmt = pix_fmt
-        # The preset of the video encoder. This parameter is supported only when the video codec is H.264. Valid values: `veryfast`, `fast`, `medium`, `slow`, and `slower`. Default value: `medium`.
+        # The video algorithm preset. This parameter is supported only for H.264. Valid values: veryfast, fast, medium, slow, and slower.
+        # Default value: medium.
         self.preset = preset
-        # The encoding profile. Valid values include baseline, main, and high.
+        # The encoding profile. Valid values:
+        # - baseline: For mobile devices.
+        # - main: For standard-resolution devices.
+        # - high: For high-resolution devices.
         # 
-        # - `baseline`: suitable for mobile devices.
-        # 
-        # - `main`: suitable for standard-definition devices.
-        # 
-        # - `high`: suitable for high-definition devices.
-        # 
-        # Default value: `high`.
+        # Default value: high.
         self.profile = profile
-        # Specifies whether to delete the video. Valid values: `true` and `false`.
+        # Specifies whether to remove the video.
         self.remove = remove
-        # The scan mode. Valid values: `interlaced` and `progressive`.
+        # The scan mode. Valid values: interlaced and progressive.
         self.scan_mode = scan_mode
-        # The width.
-        # 
+        # The width of the video.
         # - Valid values: 128 to 4096.
-        # 
-        # - Unit: px.
-        # 
-        # - Default value: the width of the source video.
+        # - Unit: pixels.
+        # - Default value: the original width of the video.
         self.width = width
 
     def validate(self):
@@ -792,7 +764,7 @@ class ListTranscodeJobsResponseBodyJobsOutputGroupProcessConfigTranscodeOverwrit
         self,
         segment: main_models.ListTranscodeJobsResponseBodyJobsOutputGroupProcessConfigTranscodeOverwriteParamsMuxConfigSegment = None,
     ):
-        # The segment settings.
+        # The segmentation settings.
         self.segment = segment
 
     def validate(self):
@@ -823,9 +795,9 @@ class ListTranscodeJobsResponseBodyJobsOutputGroupProcessConfigTranscodeOverwrit
         duration: str = None,
         force_seg_time: str = None,
     ):
-        # The duration of each segment.
+        # The segment duration.
         self.duration = duration
-        # The time points at which to enforce segmentation.
+        # The forced segmentation time.
         self.force_seg_time = force_seg_time
 
     def validate(self):
@@ -896,25 +868,21 @@ class ListTranscodeJobsResponseBodyJobsOutputGroupProcessConfigTranscodeOverwrit
         # The audio bitrate of the output file.
         # 
         # - Valid values: 8 to 1000.
-        # 
-        # - Unit: Kbit/s.
-        # 
+        # - Unit: Kbps.
         # - Default value: 128.
         self.bitrate = bitrate
         # The number of audio channels. Default value: 2.
         self.channels = channels
-        # The audio codec. Valid values: `AAC`, `MP3`, `VORBIS`, and `FLAC`. Default value: `AAC`.
+        # The audio codec. Valid values: AAC, MP3, VORBIS, and FLAC. Default value: AAC.
         self.codec = codec
-        # The audio encoding preset. This parameter is supported only when the audio codec is AAC. Valid values: `aac_low`, `aac_he`, `aac_he_v2`, `aac_ld`, and `aac_eld`.
+        # The audio encoding profile. When the codec is AAC, valid values are aac_low, aac_he, aac_he_v2, aac_ld, and aac_eld.
         self.profile = profile
-        # Specifies whether to delete the audio stream. Valid values: `true` and `false`.
+        # Specifies whether to remove the audio stream.
         self.remove = remove
         # The sample rate.
         # 
-        # - Valid values: 22050, 32000, 44100, 48000, and 96000.
-        # 
         # - Default value: 44100.
-        # 
+        # - Valid values: 22050, 32000, 44100, 48000, and 96000.
         # - Unit: Hz.
         self.samplerate = samplerate
         # The volume control settings.
@@ -992,7 +960,7 @@ class ListTranscodeJobsResponseBodyJobsOutputGroupProcessConfigTranscodeOverwrit
         self.loudness_range_target = loudness_range_target
         # The volume adjustment method.
         self.method = method
-        # The true peak level.
+        # The peak volume.
         self.true_peak = true_peak
 
     def validate(self):
@@ -1039,9 +1007,9 @@ class ListTranscodeJobsResponseBodyJobsOutputGroupProcessConfigTextWatermarks(Da
         overwrite_params: main_models.ListTranscodeJobsResponseBodyJobsOutputGroupProcessConfigTextWatermarksOverwriteParams = None,
         template_id: str = None,
     ):
-        # The override parameter. If you specify this parameter, the corresponding parameter in the template is overwritten.
+        # The overwrite parameters. If specified, these parameters overwrite the corresponding parameters in the template.
         self.overwrite_params = overwrite_params
-        # The template ID.
+        # The ID of the template.
         self.template_id = template_id
 
     def validate(self):
@@ -1086,31 +1054,28 @@ class ListTranscodeJobsResponseBodyJobsOutputGroupProcessConfigTextWatermarksOve
         left: str = None,
         top: str = None,
     ):
-        # Specifies whether to adjust the font size based on the output video size.
-        # 
-        # - `true`: The font size is automatically adjusted based on the output video size.
-        # 
-        # - `false`: The font size remains fixed and is not affected by the output video size.
-        # 
-        # Default value: false
+        # Specifies whether to adjust the font size based on the output video size. Valid values:
+        # - true: The system automatically adjusts the font size of the text based on the output video size.
+        # - false: The font size remains fixed and is not affected by the output video size.
+        # Default value: false.
         self.adaptive = adaptive
-        # The color of the border.
+        # The border color.
         self.border_color = border_color
-        # The width of the border.
+        # The border width.
         self.border_width = border_width
-        # The watermark text, which must be UTF-8 encoded. The text does not need to be Base64 encoded.
+        # The watermark text. Base64 encoding is not required. The string must be UTF-8 encoded.
         self.content = content
-        # The transparency.
+        # The font transparency.
         self.font_alpha = font_alpha
-        # The color.
+        # The font color.
         self.font_color = font_color
-        # The font.
+        # The font name.
         self.font_name = font_name
         # The font size.
         self.font_size = font_size
-        # The distance from the left edge of the video.
+        # The distance from the left edge for the watermark position.
         self.left = left
-        # The distance of the watermark from the top edge.
+        # The distance from the top edge for the watermark position.
         self.top = top
 
     def validate(self):
@@ -1195,7 +1160,7 @@ class ListTranscodeJobsResponseBodyJobsOutputGroupProcessConfigSubtitles(DaraMod
     ):
         # The overwrite parameters. If specified, these parameters overwrite the corresponding parameters in the template.
         self.overwrite_params = overwrite_params
-        # The template ID.
+        # The ID of the template.
         self.template_id = template_id
 
     def validate(self):
@@ -1233,7 +1198,7 @@ class ListTranscodeJobsResponseBodyJobsOutputGroupProcessConfigSubtitlesOverwrit
         file: main_models.ListTranscodeJobsResponseBodyJobsOutputGroupProcessConfigSubtitlesOverwriteParamsFile = None,
         format: str = None,
     ):
-        # The file encoding format.
+        # The encoding format of the file.
         self.char_enc = char_enc
         # The subtitle file.
         self.file = file
@@ -1280,17 +1245,11 @@ class ListTranscodeJobsResponseBodyJobsOutputGroupProcessConfigSubtitlesOverwrit
         media: str = None,
         type: str = None,
     ):
-        # The media value:
-        # 
-        # - If type is OSS, the value is a URL. Both OSS and HTTP protocols are supported.
-        # 
-        # - If type is Media, the value is the Media Asset ID.
+        # The media value. If the type is OSS, the value is a URL that supports the OSS and HTTP protocols. If the type is Media, the value is a media asset ID.
         self.media = media
-        # The type of the media object. Valid values:
-        # 
-        # - OSS: an Object Storage Service (OSS) file.
-        # 
-        # - Media: the ID of the Media Asset.
+        # The object type of the media. Valid values:
+        # - OSS: OSS file.
+        # - Media: Media asset ID.
         self.type = type
 
     def validate(self):
@@ -1325,9 +1284,9 @@ class ListTranscodeJobsResponseBodyJobsOutputGroupProcessConfigImageWatermarks(D
         overwrite_params: main_models.ListTranscodeJobsResponseBodyJobsOutputGroupProcessConfigImageWatermarksOverwriteParams = None,
         template_id: str = None,
     ):
-        # The override parameter. If you specify this parameter, the corresponding parameter in the template is overwritten.
+        # The overwrite parameters. If specified, these parameters overwrite the corresponding parameters in the template.
         self.overwrite_params = overwrite_params
-        # The template ID.
+        # The ID of the template.
         self.template_id = template_id
 
     def validate(self):
@@ -1369,19 +1328,19 @@ class ListTranscodeJobsResponseBodyJobsOutputGroupProcessConfigImageWatermarksOv
         timeline: main_models.ListTranscodeJobsResponseBodyJobsOutputGroupProcessConfigImageWatermarksOverwriteParamsTimeline = None,
         width: str = None,
     ):
-        # The horizontal offset of the watermark.
+        # The x-coordinate of the watermark.
         self.dx = dx
-        # The vertical offset of the watermark.
+        # The y-coordinate of the watermark.
         self.dy = dy
         # The watermark image file.
         self.file = file
-        # The height of the watermark.
+        # The height.
         self.height = height
-        # The reference position. Valid values: `TopLeft`, `TopRight`, `BottomLeft`, and `BottomRight`. Default value: `TopLeft`.
+        # The reference position. Valid values: TopLeft, TopRight, BottomLeft, and BottomRight. Default value: TopLeft.
         self.refer_pos = refer_pos
-        # The timeline settings.
+        # The display time settings.
         self.timeline = timeline
-        # The width of the watermark.
+        # The width.
         self.width = width
 
     def validate(self):
@@ -1451,7 +1410,7 @@ class ListTranscodeJobsResponseBodyJobsOutputGroupProcessConfigImageWatermarksOv
         duration: str = None,
         start: str = None,
     ):
-        # The display duration in seconds. You can also set the value to `ToEND`.
+        # The display duration. The value can be a number of seconds or ToEND.
         self.duration = duration
         # The start time.
         self.start = start
@@ -1488,17 +1447,14 @@ class ListTranscodeJobsResponseBodyJobsOutputGroupProcessConfigImageWatermarksOv
         media: str = None,
         type: str = None,
     ):
-        # The media information. The value of this parameter varies based on the value of Type.
+        # The media value:
         # 
-        # - If Type is set to `OSS`, the value of this parameter must be an OSS URL. Both the `oss://` and `http(s)://` protocols are supported.
-        # 
-        # - If Type is set to `Media`, the value of this parameter must be a media ID.
+        # - If the type is OSS, the value is a URL that supports the OSS and HTTP protocols.
+        # - If the type is Media, the value is a media asset ID.
         self.media = media
-        # The type of the media asset. Valid values:
-        # 
-        # - `OSS`: an OSS file.
-        # 
-        # - `Media`: a media asset ID.
+        # The media object type. Valid values: 
+        # - OSS: OSS file.
+        # - Media: Media asset ID.
         self.type = type
 
     def validate(self):
@@ -1534,7 +1490,7 @@ class ListTranscodeJobsResponseBodyJobsOutputGroupProcessConfigEncryption(DaraMo
         decrypt_key_uri: str = None,
         encrypt_type: str = None,
     ):
-        # The key ciphertext for standard encryption.
+        # The ciphertext of the standard encryption key.
         self.cipher_text = cipher_text
         # The URL of the decryption service for standard encryption.
         self.decrypt_key_uri = decrypt_key_uri
@@ -1581,13 +1537,13 @@ class ListTranscodeJobsResponseBodyJobsOutputGroupProcessConfigCombineConfigs(Da
         start: float = None,
         video_index: str = None,
     ):
-        # The audio stream index.
+        # The index of the audio stream.
         # 
         # This parameter is required.
         self.audio_index = audio_index
-        # The duration of the input stream. The default is the duration of the video.
+        # The duration of the input stream. Default value: the duration of the video.
         self.duration = duration
-        # The start time of the input stream. The default value is 0.
+        # The start time of the input stream. Default value: 0.
         self.start = start
         # The index of the video stream.
         # 
@@ -1639,19 +1595,15 @@ class ListTranscodeJobsResponseBodyJobsOutputGroupOutput(DaraModel):
         output_url: str = None,
         type: str = None,
     ):
-        # The media information. The value of this parameter varies based on the value of Type.
-        # 
-        # - If Type is set to `OSS`, the value of this parameter must be an OSS URL. Both the `oss://` and `http(s)://` protocols are supported.
-        # 
-        # - If Type is set to `Media`, the value of this parameter must be a media ID.
+        # The media value.
+        # - If Type is set to OSS, the value is a URL that supports the OSS and HTTP protocols.
+        # - If Type is set to Media, the value is a media asset ID.
         self.media = media
-        # The URL of the output stream. This parameter is required only when you transcode a media stream.
+        # The URL of the transcoded output stream. Specify this parameter only when the output is a media asset stream.
         self.output_url = output_url
-        # The type of the media asset. Valid values:
-        # 
-        # - `OSS`: an OSS file.
-        # 
-        # - `Media`: a media asset ID.
+        # The media object type. Valid values:
+        # - OSS: OSS file.
+        # - Media: Media asset ID.
         self.type = type
 
     def validate(self):
@@ -1693,19 +1645,15 @@ class ListTranscodeJobsResponseBodyJobsInputGroup(DaraModel):
         media: str = None,
         type: str = None,
     ):
-        # The URL of the media stream. This parameter is required only when you transcode a media stream.
+        # The URL of the media asset stream. Specify this parameter only when you transcode a media asset stream.
         self.input_url = input_url
-        # The media information. The value of this parameter varies based on the value of Type.
-        # 
-        # - If Type is set to `OSS`, the value of this parameter must be an OSS URL. Both the `oss://` and `http(s)://` protocols are supported.
-        # 
-        # - If Type is set to `Media`, the value of this parameter must be a media ID.
+        # The media value.
+        # - If Type is set to OSS, the value is a URL that supports the OSS and HTTP protocols.
+        # - If Type is set to Media, the value is a media asset ID.
         self.media = media
-        # The type of the media asset. Valid values:
-        # 
-        # - `OSS`: an OSS file.
-        # 
-        # - `Media`: a media asset ID.
+        # The media object type. Valid values:
+        # - OSS: OSS file.
+        # - Media: Media asset ID.
         self.type = type
 
     def validate(self):

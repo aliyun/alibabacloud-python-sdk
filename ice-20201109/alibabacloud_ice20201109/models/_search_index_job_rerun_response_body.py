@@ -15,17 +15,15 @@ class SearchIndexJobRerunResponseBody(DaraModel):
         request_id: str = None,
         success: str = None,
     ):
-        # The status code returned.
+        # The return code.
         self.code = code
         # The response data.
         self.data = data
         # The request ID.
         self.request_id = request_id
         # Indicates whether the request is successful. Valid values:
-        # 
-        # - true
-        # 
-        # - false
+        # - true: Successful.
+        # - false: Failed.
         self.success = success
 
     def validate(self):
@@ -73,7 +71,7 @@ class SearchIndexJobRerunResponseBodyData(DaraModel):
         self,
         media_ids_no_exist: List[str] = None,
     ):
-        # The media asset IDs that do not exist.
+        # The list of non-existent media asset IDs.
         self.media_ids_no_exist = media_ids_no_exist
 
     def validate(self):

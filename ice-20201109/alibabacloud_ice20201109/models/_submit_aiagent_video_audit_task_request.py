@@ -21,19 +21,19 @@ class SubmitAIAgentVideoAuditTaskRequest(DaraModel):
         # 
         # This parameter is required.
         self.aiagent_id = aiagent_id
-        # The interval, in milliseconds, at which to submit captured frames to the AI agent. Valid values: 0 to 5000. Default value: 3000. If it is set to 0, all captured frames are sent to the model in a single batch request. Otherwise, frames are sent sequentially with the specified interval between each request.
+        # The moderation interval, in milliseconds. Valid values: 0 to 5000. Default value: 3000. If you set this parameter to 0, all captured frame data specified in CapturePolicies is sent to the large model in the corresponding agent at a time. If you set this parameter to a non-zero value, such as 3000, all captured frame data is sent to the large model in sequence at an interval of 3,000 milliseconds.
         self.audit_interval = audit_interval
-        # Callback configurations.
+        # The callback configuration.
         self.callback_config = callback_config
-        # An array of frame-capturing policies. Each policy defines a set of frames to be analyzed and will generate a separate result from the model.
+        # The array of moderation policies. Each policy generates a model result.
         # 
         # This parameter is required.
         self.capture_policies = capture_policies
-        # The details of the input file.
+        # The input file.
         # 
         # This parameter is required.
         self.input = input
-        # The user-defined data.
+        # The custom user data.
         self.user_data = user_data
 
     def validate(self):
@@ -106,13 +106,15 @@ class SubmitAIAgentVideoAuditTaskRequestInput(DaraModel):
         media: str = None,
         type: str = None,
     ):
-        # The OSS URL of the input file. Format:
+        # The information about the input file. OSS URLs are supported. The URL format is as follows:
         # 
         # http(s)://{BucketName}.{Endpoint}/{ObjectName}
-        self.media = media
-        # The type of the input file. Valid values:
         # 
-        # - OSS: an OSS object.
+        # Only OSS buckets in the same region as the service are supported. For example, the API service in the China (Shanghai) region supports only OSS buckets in the China (Shanghai) region.
+        self.media = media
+        # The input type. Valid values:
+        # 
+        # - OSS: the URL of an OSS file.
         self.type = type
 
     def validate(self):
@@ -149,13 +151,13 @@ class SubmitAIAgentVideoAuditTaskRequestCapturePolicies(DaraModel):
         prompt: str = None,
         start_time: int = None,
     ):
-        # The duration over which to capture the specified number of frames. Unit: seconds.
+        # The duration of a single frame capture, in seconds.
         self.duration = duration
         # The number of frames to capture.
         self.frame_count = frame_count
-        # The text prompt to send to the MLLM along with the captured frames.
+        # The text parameter used when you call the multimodal large model.
         self.prompt = prompt
-        # The timestamp in the video at which to start capturing frames. Unit: seconds.
+        # The time when frame capture is triggered, in seconds.
         self.start_time = start_time
 
     def validate(self):
@@ -202,9 +204,9 @@ class SubmitAIAgentVideoAuditTaskRequestCallbackConfig(DaraModel):
         token: str = None,
         url: str = None,
     ):
-        # The authentication token for callback.
+        # The authentication token for the callback.
         self.token = token
-        # The URL for receiving callback notifications.
+        # The URL where you want to receive callback notifications.
         self.url = url
 
     def validate(self):

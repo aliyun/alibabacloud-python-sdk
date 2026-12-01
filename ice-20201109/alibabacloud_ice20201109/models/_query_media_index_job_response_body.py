@@ -15,17 +15,15 @@ class QueryMediaIndexJobResponseBody(DaraModel):
         request_id: str = None,
         success: str = None,
     ):
-        # The response code.
+        # The return code.
         self.code = code
-        # The indexing jobs enabled for the media asset.
+        # The list of index task information.
         self.index_job_info_list = index_job_info_list
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
-        # 
-        # - true
-        # 
-        # - false
+        # Indicates whether the call was successful. Valid values:
+        # - true: Successful.
+        # - false: Failed.
         self.success = success
 
     def validate(self):
@@ -82,25 +80,19 @@ class QueryMediaIndexJobResponseBodyIndexJobInfoList(DaraModel):
         index_type: str = None,
         status: str = None,
     ):
-        # The end time of the indexing job.
+        # The completion time.
         self.gmt_finish = gmt_finish
-        # The time when the index job was submitted.
+        # The submission time.
         self.gmt_submit = gmt_submit
-        # The index type. Valid values:
-        # 
-        # - mm: large visual model.
-        # 
-        # - face: face recognition.
-        # 
-        # - aiLabel: smart tagging.
+        # The index category. Valid values:
+        # - mm: Large model.
+        # - face: Face.
+        # - aiLabel: Intelligent tag.
         self.index_type = index_type
-        # The job status. Valid values:
-        # 
-        # - Running
-        # 
-        # - Success
-        # 
-        # - Fail
+        # The task status. Valid values: 
+        # - Running: Running.
+        # - Success: Successful.
+        # - Fail: Failed.
         self.status = status
 
     def validate(self):

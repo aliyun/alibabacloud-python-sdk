@@ -14,9 +14,9 @@ class ListDNAFilesResponseBody(DaraModel):
         next_page_token: str = None,
         request_id: str = None,
     ):
-        # The queried files.
+        # The file list.
         self.file_list = file_list
-        # A pagination token. It can be used in the next request to retrieve a new page of results.
+        # The token for the next page.
         self.next_page_token = next_page_token
         # The request ID.
         self.request_id = request_id
@@ -67,9 +67,9 @@ class ListDNAFilesResponseBodyFileList(DaraModel):
         input_file: main_models.ListDNAFilesResponseBodyFileListInputFile = None,
         primary_key: str = None,
     ):
-        # The Object Storage Service (OSS) information about the input file.
+        # The OSS information of the input file.
         self.input_file = input_file
-        # The primary key of the file.
+        # The user primary key of the DNA file.
         self.primary_key = primary_key
 
     def validate(self):
@@ -107,11 +107,11 @@ class ListDNAFilesResponseBodyFileListInputFile(DaraModel):
         location: str = None,
         object: str = None,
     ):
-        # The name of the OSS bucket in which the input file is stored.
+        # The OSS bucket of the input file.
         self.bucket = bucket
-        # The OSS region in which the input file resides.
+        # The OSS location of the input file.
         self.location = location
-        # The name of the OSS object that is used as the input file.
+        # The OSS object of the input file.
         self.object = object
 
     def validate(self):

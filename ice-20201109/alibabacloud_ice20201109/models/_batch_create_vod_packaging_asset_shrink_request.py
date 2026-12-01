@@ -10,9 +10,9 @@ class BatchCreateVodPackagingAssetShrinkRequest(DaraModel):
         assets_shrink: str = None,
         group_name: str = None,
     ):
-        # The assets that you want to ingest.
+        # The list of VOD packaging asset configurations.
         self.assets_shrink = assets_shrink
-        # The name of the packaging group.
+        # The name of the VOD packaging group.
         self.group_name = group_name
 
     def validate(self):

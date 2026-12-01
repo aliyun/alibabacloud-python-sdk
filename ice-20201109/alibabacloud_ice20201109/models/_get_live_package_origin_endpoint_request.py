@@ -11,15 +11,15 @@ class GetLivePackageOriginEndpointRequest(DaraModel):
         endpoint_name: str = None,
         group_name: str = None,
     ):
-        # The channel name.
+        # The name of the channel.
         # 
         # This parameter is required.
         self.channel_name = channel_name
-        # The endpoint name.
+        # The name of the endpoint.
         # 
         # This parameter is required.
         self.endpoint_name = endpoint_name
-        # The channel group name.
+        # The name of the channel group.
         # 
         # This parameter is required.
         self.group_name = group_name

@@ -12,7 +12,7 @@ class CreateLiveTranscodeTemplateResponseBody(DaraModel):
     ):
         # The request ID.
         self.request_id = request_id
-        # The ID of the template.
+        # The template ID.
         self.template_id = template_id
 
     def validate(self):

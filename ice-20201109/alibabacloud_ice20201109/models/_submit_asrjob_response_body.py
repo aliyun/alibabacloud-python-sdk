@@ -11,18 +11,14 @@ class SubmitASRJobResponseBody(DaraModel):
         request_id: str = None,
         state: str = None,
     ):
-        # The ID of the intelligent job.
+        # The smart job ID.
         self.job_id = job_id
         # The request ID.
         self.request_id = request_id
         # The job status. Valid values:
-        # 
         # - Created
-        # 
         # - Executing
-        # 
         # - Finished
-        # 
         # - Failed
         self.state = state
 

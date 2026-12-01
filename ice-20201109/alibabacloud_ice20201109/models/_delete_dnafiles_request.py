@@ -14,13 +14,13 @@ class DeleteDNAFilesRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # The ID of the media fingerprint library from which you want to delete files.
+        # The ID of the DNA library from which you want to delete files.
         # 
         # This parameter is required.
         self.dbid = dbid
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The primary key values of the files that you want to delete. Separate multiple values with commas (,). You can delete up to 50 files at a time.
+        # The primary keys of the files that you want to delete. Separate multiple primary keys with commas (,). You can delete up to 50 files at a time.
         # 
         # This parameter is required.
         self.primary_keys = primary_keys

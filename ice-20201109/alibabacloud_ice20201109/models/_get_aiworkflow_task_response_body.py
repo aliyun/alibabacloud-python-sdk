@@ -64,7 +64,7 @@ class GetAIWorkflowTaskResponseBodyWorkflowTask(DaraModel):
         self.finish_time = finish_time
         # The input parameters of the workflow task.
         self.inputs = inputs
-        # The results of the workflow nodes. The structure of this JSON varies based on the workflow\\"s configuration.
+        # The results of the workflow nodes. The structure of this JSON varies based on the workflow\"s configuration.
         self.node_results = node_results
         # The node output.
         self.outputs = outputs
@@ -181,7 +181,7 @@ class GetAIWorkflowTaskResponseBodyWorkflowTaskWorkflow(DaraModel):
     ):
         # The time when the template was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         self.create_time = create_time
-        # The workflow\\"s topological structure.
+        # The workflow\"s topological structure.
         self.graph = graph
         # The time when the template was last modified. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         self.modified_time = modified_time

@@ -12,13 +12,13 @@ class ListLivePackageChannelGroupsRequest(DaraModel):
         page_size: int = None,
         sort_by: str = None,
     ):
-        # The channel group name or description. Fuzzy match is supported.
+        # The name or description of the channel group. Fuzzy matching is supported.
         self.keyword = keyword
-        # The page number. Pages start from page 1. Default value: 1.
+        # The page number. Valid values: integers greater than or equal to 1. Default value: 1.
         self.page_no = page_no
         # The number of entries per page. Valid values: 1 to 100. Default value: 10.
         self.page_size = page_size
-        # The sort order by creation time. Default value: desc.
+        # The sort order by creation time. Default value: desc, which indicates descending order.
         self.sort_by = sort_by
 
     def validate(self):

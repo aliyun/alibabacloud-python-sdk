@@ -9,7 +9,7 @@ class DeleteLiveTranscodeTemplateRequest(DaraModel):
         self,
         template_id: str = None,
     ):
-        # The template ID. To obtain the template ID, log on to the [Intelligent Media Services (IMS) console](https://ice.console.aliyun.com/summary), choose Real-time Media Processing > Template Management, and then click the Transcoding tab. Alternatively, find the ID from the response parameters of the [CreateLiveTranscodeTemplate](https://help.aliyun.com/document_detail/449217.html) operation.
+        # The template ID. You can obtain the template ID from the [Intelligent Media Services console](https://ice.console.aliyun.com/summary) by choosing Templates > Real-time Transcoding Templates, or from the response parameters of [Create a real-time transcoding template](https://help.aliyun.com/document_detail/449217.html).
         # 
         # This parameter is required.
         self.template_id = template_id

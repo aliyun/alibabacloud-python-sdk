@@ -9,7 +9,7 @@ class DeleteCustomizedVoiceJobRequest(DaraModel):
         self,
         job_id: str = None,
     ):
-        # The ID of the human voice cloning job.
+        # The ID of the voice cloning task.
         # 
         # This parameter is required.
         self.job_id = job_id

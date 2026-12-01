@@ -17,27 +17,27 @@ class CreateRecognitionSampleRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # The type of recognition this sample is for.
+        # The recognition type. Valid values:
         # 
-        # - landmark
+        # - landmark: custom landmark
         # 
-        # - object
+        # - object: custom object
         # 
-        # - logo
+        # - logo: custom logo
         # 
-        # - face
+        # - face: custom face
         # 
-        # - label
+        # - label: custom label
         # 
         # This parameter is required.
         self.algorithm = algorithm
-        # The ID of the specific entity within the library.
+        # The ID of the entity.
         # 
         # This parameter is required.
         self.entity_id = entity_id
         # The URL of the sample image.
         self.image_url = image_url
-        # The custom text label.
+        # The text prompt for the custom label.
         self.label_prompt = label_prompt
         # The ID of the recognition library.
         # 

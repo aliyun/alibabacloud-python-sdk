@@ -14,15 +14,13 @@ class ListCustomizedVoicesResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The data returned.
+        # The returned data.
         self.data = data
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
-        # 
-        # - true
-        # 
-        # - false
+        # Indicates whether the request is successful. Valid values:
+        # - true: The request is successful.
+        # - false: The request fails.
         self.success = success
 
     def validate(self):
@@ -65,9 +63,9 @@ class ListCustomizedVoicesResponseBodyData(DaraModel):
         customized_voice_list: List[main_models.ListCustomizedVoicesResponseBodyDataCustomizedVoiceList] = None,
         total_count: int = None,
     ):
-        # The queried personalized human voices.
+        # The list of personalized voices.
         self.customized_voice_list = customized_voice_list
-        # The total number of entries returned.
+        # The total number of entries.
         self.total_count = total_count
 
     def validate(self):
@@ -115,33 +113,26 @@ class ListCustomizedVoicesResponseBodyDataCustomizedVoiceList(DaraModel):
         voice_id: str = None,
         voice_name: str = None,
     ):
-        # The media asset ID of the sample audio file.
+        # The media asset ID of the demo audio.
         self.demo_audio_media_id = demo_audio_media_id
         # The gender. Valid values:
-        # 
-        # - female
-        # 
-        # - male
+        # - female: Female.
+        # - male: Male.
         self.gender = gender
         # The scenario. Valid values:
-        # 
-        # - story
-        # 
-        # - interaction
-        # 
-        # - navigation
+        # - story: Story.
+        # - interaction: Interaction.
+        # - navigation: Navigation.
         self.scenario = scenario
-        # - The voice type. Valid values:
-        # 
-        #   - Basic
-        # 
-        #   - Standard
+        # The voice type. Valid values:
+        # - Basic: Basic edition.
+        # - Standard: Standard edition.
         self.type = type
         # The voice description.
         self.voice_desc = voice_desc
         # The voice ID.
         self.voice_id = voice_id
-        # The voice name.
+        # The voice name, which is typically in Chinese.
         self.voice_name = voice_name
 
     def validate(self):

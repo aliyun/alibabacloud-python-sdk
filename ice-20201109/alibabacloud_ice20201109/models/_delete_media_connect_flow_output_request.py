@@ -10,11 +10,11 @@ class DeleteMediaConnectFlowOutputRequest(DaraModel):
         flow_id: str = None,
         output_name: str = None,
     ):
-        # The flow ID.
+        # The instance ID of the flow.
         # 
         # This parameter is required.
         self.flow_id = flow_id
-        # The name of the output that you want to delete.
+        # The name of the output.
         # 
         # This parameter is required.
         self.output_name = output_name

@@ -12,7 +12,7 @@ class SetAIAgentVoiceprintResponseBody(DaraModel):
     ):
         # The request ID.
         self.request_id = request_id
-        # The ID of the registered voiceprint.
+        # The voiceprint ID registered by the user.
         self.voiceprint_id = voiceprint_id
 
     def validate(self):

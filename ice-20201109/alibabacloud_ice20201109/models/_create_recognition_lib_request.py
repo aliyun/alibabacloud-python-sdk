@@ -15,23 +15,23 @@ class CreateRecognitionLibRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # The type of recognition algorithm. Valid values:
+        # The recognition type. Valid values:
         # 
-        # - landmark
+        # - landmark: custom landmark
         # 
-        # - object
+        # - object: custom object
         # 
-        # - logo
+        # - logo: custom logo
         # 
-        # - face
+        # - face: custom face
         # 
-        # - label
+        # - label: custom label
         # 
         # This parameter is required.
         self.algorithm = algorithm
-        # The description of the recognition library. Max length: 128 bytes.
+        # The description of the recognition library. The description can be up to 128 bytes in length.
         self.lib_description = lib_description
-        # The name of the recognition library. Max length: 64 bytes.
+        # The name of the recognition library. The name can be up to 64 bytes in length.
         # 
         # This parameter is required.
         self.lib_name = lib_name

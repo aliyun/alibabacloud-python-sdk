@@ -14,9 +14,9 @@ class BatchGetYikeAssetMediaInfosResponseBody(DaraModel):
         media_infos: List[main_models.BatchGetYikeAssetMediaInfosResponseBodyMediaInfos] = None,
         request_id: str = None,
     ):
-        # The list of IDs of media assets that failed to be obtained.
+        # The list of IDs that failed to be retrieved.
         self.ignored_list = ignored_list
-        # The list of matched media assets.
+        # The collection of media assets that meet the specified criteria.
         self.media_infos = media_infos
         # The request ID.
         self.request_id = request_id
@@ -69,13 +69,13 @@ class BatchGetYikeAssetMediaInfosResponseBodyMediaInfos(DaraModel):
         media_basic_info: main_models.BatchGetYikeAssetMediaInfosResponseBodyMediaInfosMediaBasicInfo = None,
         media_id: str = None,
     ):
-        # The business data.
+        # The business information.
         self.biz_data = biz_data
-        # The list of file information.
+        # The file list information.
         self.file_info_list = file_info_list
-        # The basic information about the media asset.
+        # The basic information of the media asset.
         self.media_basic_info = media_basic_info
-        # The ID of the media asset.
+        # The media asset ID.
         self.media_id = media_id
 
     def validate(self):
@@ -155,41 +155,41 @@ class BatchGetYikeAssetMediaInfosResponseBodyMediaInfosMediaBasicInfo(DaraModel)
     ):
         # The business to which the media asset belongs.
         self.biz = biz
-        # The business type.
+        # The business type of the media asset.
         self.business_type = business_type
-        # The category of the media asset.
+        # The category.
         self.category = category
-        # The URL of the cover image.
+        # The cover URL.
         self.cover_url = cover_url
         # The time when the media asset was created.
         self.create_time = create_time
         # The time when the media asset was deleted.
         self.deleted_time = deleted_time
-        # The description of the media asset.
+        # The description.
         self.description = description
-        # The source URL of the media asset.
+        # The URL of the media asset to be registered in the corresponding system.
         self.input_url = input_url
-        # The ID of the media asset.
+        # The media asset ID.
         self.media_id = media_id
-        # The tags of the media asset.
+        # The tags.
         self.media_tags = media_tags
-        # The type of the media asset.
+        # The media type of the media asset.
         self.media_type = media_type
-        # The time when the media asset was last modified.
+        # The time when the media asset was modified.
         self.modified_time = modified_time
         # The snapshots.
         self.snapshots = snapshots
-        # The source of the media asset.
+        # The source.
         self.source = source
         # The sprite images.
         self.sprite_images = sprite_images
-        # The status of the media asset.
+        # The resource status.
         self.status = status
-        # The title of the media asset.
+        # The title.
         self.title = title
         # The transcoding status.
         self.transcode_status = transcode_status
-        # The custom user data.
+        # The user data.
         self.user_data = user_data
 
     def validate(self):
@@ -325,7 +325,7 @@ class BatchGetYikeAssetMediaInfosResponseBodyMediaInfosFileInfoList(DaraModel):
         self,
         file_basic_info: main_models.BatchGetYikeAssetMediaInfosResponseBodyMediaInfosFileInfoListFileBasicInfo = None,
     ):
-        # The basic information about the file, including the duration and size.
+        # The basic file information, including the duration and size.
         self.file_basic_info = file_basic_info
 
     def validate(self):
@@ -367,23 +367,23 @@ class BatchGetYikeAssetMediaInfosResponseBodyMediaInfosFileInfoListFileBasicInfo
     ):
         # The bitrate.
         self.bitrate = bitrate
-        # The duration of the file.
+        # The duration.
         self.duration = duration
-        # The name of the file.
+        # The file name.
         self.file_name = file_name
-        # The size of the file, in bytes.
+        # The file size in bytes.
         self.file_size = file_size
-        # The status of the file.
+        # The file status.
         self.file_status = file_status
-        # The type of the file.
+        # The file type.
         self.file_type = file_type
         # The OSS URL of the file.
         self.file_url = file_url
-        # The container format of the file.
+        # The container format.
         self.format_name = format_name
         # The height.
         self.height = height
-        # The region where the file is stored.
+        # The storage region of the file.
         self.region = region
         # The width.
         self.width = width
@@ -484,23 +484,23 @@ class BatchGetYikeAssetMediaInfosResponseBodyMediaInfosBizData(DaraModel):
         source_name: str = None,
         source_type: str = None,
     ):
-        # The audit label.
+        # The moderation label.
         self.audit_blocked_label = audit_blocked_label
-        # The audit status.
+        # The moderation status.
         self.audit_status = audit_status
         # The ID of the creation job.
         self.creation_job_id = creation_job_id
-        # The ID of the folder.
+        # The folder ID.
         self.folder_id = folder_id
-        # Indicates whether the media asset is a favorite.
+        # Specifies whether the media asset is favorited.
         self.is_favorite = is_favorite
-        # Indicates whether the media asset is logically deleted.
+        # Indicates whether the item is logically deleted.
         self.is_logical_deleted = is_logical_deleted
-        # The sub-type of the media asset.
+        # The media asset subtype.
         self.media_asset_sub_type = media_asset_sub_type
-        # The type of the media asset.
+        # The media asset type.
         self.media_asset_type = media_asset_type
-        # The ID of the production.
+        # The project ID.
         self.production_id = production_id
         # The source ID.
         self.source_id = source_id

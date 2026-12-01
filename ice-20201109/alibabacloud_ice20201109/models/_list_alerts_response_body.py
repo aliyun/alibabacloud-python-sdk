@@ -16,15 +16,15 @@ class ListAlertsResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The alerts.
+        # The alert list.
         self.alerts = alerts
-        # The page number. Default value: 1.
+        # The current page number. Default value: 1.
         self.page_no = page_no
-        # The number of entries per page. Default value: 10. Valid values: 1 to 100.
+        # The number of entries per page. Default value: 10. Maximum value: 100.
         self.page_size = page_size
-        # **Request ID**
+        # **The request ID.**
         self.request_id = request_id
-        # The total number of entries returned.
+        # The total number of entries that meet the conditions.
         self.total_count = total_count
 
     def validate(self):
@@ -90,19 +90,22 @@ class ListAlertsResponseBodyAlerts(DaraModel):
         related_resource_arns: str = None,
         resource_arn: str = None,
     ):
-        # The alert type.
+        # The category. Valid values:
+        # - Scheduling Error: An error occurred while building the schedule.
+        # - PlayBack Warning: An exception occurred while pulling the address when adding a source.
+        # - info: Information.
         self.category = category
         # The error code.
         self.code = code
-        # The time when the alert was received in UTC.
+        # The creation time.
         self.gmt_create = gmt_create
-        # The time when the alert was modified in UTC.
+        # The modification time.
         self.gmt_modified = gmt_modified
         # The error message.
         self.message = message
-        # The ARN of the related resource.
+        # The ARNs of related resources.
         self.related_resource_arns = related_resource_arns
-        # The ARN of the resource.
+        # The resource ARN.
         self.resource_arn = resource_arn
 
     def validate(self):

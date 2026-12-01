@@ -10,21 +10,16 @@ class QuerySearchIndexRequest(DaraModel):
         index_type: str = None,
         search_lib_name: str = None,
     ):
-        # The category of the index. Valid values:
-        # 
-        # - mm: large visual model.
-        # 
-        # - face: face recognition.
-        # 
-        # - aiLabel: smart tagging.
+        # The index type. Valid values:
+        # - mm: Large model.
+        # - face: Face.
+        # - aiLabel: Smart tag.
         # 
         # This parameter is required.
         self.index_type = index_type
         # The name of the search library.
-        # 
-        # - If you leave this parameter empty, the search index is created in the default search library of Intelligent Media Service (IMS). Default value: ims-default-search-lib.
-        # 
-        # - To query information about an existing search library, call the [QuerySearchLib](https://help.aliyun.com/document_detail/2584455.html) API operation.
+        # - If you do not specify a search library name, the search index is created in the default search library of IMS by default. Default value: ims-default-search-lib.
+        # - You can also call the [QuerySearchLib](https://help.aliyun.com/document_detail/2584455.html) operation to query existing search libraries.
         self.search_lib_name = search_lib_name
 
     def validate(self):

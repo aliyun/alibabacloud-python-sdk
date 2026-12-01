@@ -9,7 +9,7 @@ class GetHotwordLibraryRequest(DaraModel):
         self,
         hotword_library_id: str = None,
     ):
-        # The ID of the hotword library.
+        # The hotword library ID.
         # 
         # This parameter is required.
         self.hotword_library_id = hotword_library_id

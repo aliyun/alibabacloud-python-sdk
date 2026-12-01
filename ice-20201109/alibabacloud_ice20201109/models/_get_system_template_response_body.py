@@ -56,11 +56,11 @@ class GetSystemTemplateResponseBodySystemTemplate(DaraModel):
         type: int = None,
         type_name: str = None,
     ):
-        # The template state.
+        # The template status.
         self.status = status
-        # The subtype ID of the template.
+        # The template subtype ID.
         self.subtype = subtype
-        # The subtype name of the template.
+        # The template subtype name.
         self.subtype_name = subtype_name
         # The template parameters.
         self.template_config = template_config
@@ -68,9 +68,9 @@ class GetSystemTemplateResponseBodySystemTemplate(DaraModel):
         self.template_id = template_id
         # The template name.
         self.template_name = template_name
-        # The type ID of the template.
+        # The templatetype ID.
         self.type = type
-        # The type name of the template.
+        # The templatetype name.
         self.type_name = type_name
 
     def validate(self):

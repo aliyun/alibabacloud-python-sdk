@@ -10,7 +10,7 @@ class GetLiveRecordTemplateRequest(DaraModel):
         job_id: str = None,
         template_id: str = None,
     ):
-        # The ID of the recording job. You can specify the JobId parameter to retrieve the snapshot of the template used by the job.
+        # The recording task ID. Specify this parameter to retrieve the template snapshot used by the task.
         self.job_id = job_id
         # The template ID.
         # 

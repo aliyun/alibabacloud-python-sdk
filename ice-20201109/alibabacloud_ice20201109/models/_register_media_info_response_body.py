@@ -10,7 +10,7 @@ class RegisterMediaInfoResponseBody(DaraModel):
         media_id: str = None,
         request_id: str = None,
     ):
-        # The ID of the media asset in IMS.
+        # The IMS media asset ID.
         self.media_id = media_id
         # The request ID.
         self.request_id = request_id

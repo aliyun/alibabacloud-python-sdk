@@ -16,21 +16,21 @@ class DescribeRtcRobotInstanceResponseBody(DaraModel):
         user_data: str = None,
         user_id: str = None,
     ):
-        # The authentication token for the RTC Channel.
+        # The authentication token for joining the RTC channel.
         self.auth_token = auth_token
         # The channel ID.
         self.channel_id = channel_id
-        # The advanced configurations of the AI agent.
+        # The advanced configuration of the AI agent.
         self.config = config
         # The request ID.
         self.request_id = request_id
-        # The status of the instance. Valid values:
+        # The instance status. Valid values:
         # 
-        # - `Executing`: The instance is running.
+        # - Executing: Running.
         # 
-        # - `Finished`: The instance has stopped.
+        # - Finished: Finished.
         self.status = status
-        # The custom user data.
+        # The custom user information.
         self.user_data = user_data
         # The ID of the AI agent in the channel.
         self.user_id = user_id
@@ -100,9 +100,9 @@ class DescribeRtcRobotInstanceResponseBodyConfig(DaraModel):
         greeting: str = None,
         voice_id: str = None,
     ):
-        # Specifies whether to allow voice interruption.
+        # Specifies whether voice interruption is allowed.
         self.enable_voice_interrupt = enable_voice_interrupt
-        # The welcome message.
+        # The greeting message.
         self.greeting = greeting
         # The voice ID.
         self.voice_id = voice_id

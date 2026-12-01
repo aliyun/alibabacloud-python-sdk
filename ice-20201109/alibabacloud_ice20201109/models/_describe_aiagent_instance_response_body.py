@@ -11,7 +11,7 @@ class DescribeAIAgentInstanceResponseBody(DaraModel):
         instance: main_models.DescribeAIAgentInstanceResponseBodyInstance = None,
         request_id: str = None,
     ):
-        # Information about the AI agent instance.
+        # The agent instance information.
         self.instance = instance
         # The request ID.
         self.request_id = request_id
@@ -58,9 +58,9 @@ class DescribeAIAgentInstanceResponseBodyInstance(DaraModel):
         template_config: main_models.AIAgentTemplateConfig = None,
         user_data: str = None,
     ):
-        # The configuration of the AI agent.
+        # The template configuration of the agent.
         self.agent_config = agent_config
-        # Information about the call.
+        # The PSTN call details. This parameter may be empty if the call has not ended.
         self.call_info = call_info
         # The URL of the call log.
         self.call_log_url = call_log_url
@@ -68,15 +68,15 @@ class DescribeAIAgentInstanceResponseBodyInstance(DaraModel):
         self.gmt_create = gmt_create
         # The modification time (UTC).
         self.gmt_modified = gmt_modified
-        # The runtime configuration of the AI agent.
+        # The runtime configuration of the agent.
         self.runtime_config = runtime_config
-        # The session ID for the conversation. This parameter is empty by default.
+        # The unique identifier of the conversation. Default value: none.
         self.session_id = session_id
-        # The status of the AI agent instance, such as `Finished` or `Executing`.
+        # The status of the agent instance, such as Finished and Executing.
         self.status = status
-        # The AI agent template configuration.
+        # The template configuration of the agent.
         self.template_config = template_config
-        # The user data.
+        # The custom user data.
         self.user_data = user_data
 
     def validate(self):

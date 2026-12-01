@@ -11,9 +11,9 @@ class CreateEditingProjectResponseBody(DaraModel):
         project: main_models.CreateEditingProjectResponseBodyProject = None,
         request_id: str = None,
     ):
-        # The information about the online editing project.
+        # The cloud editing project.
         self.project = project
-        # The request ID.
+        # Id of the request
         self.request_id = request_id
 
     def validate(self):
@@ -66,13 +66,13 @@ class CreateEditingProjectResponseBodyProject(DaraModel):
         timeline: str = None,
         title: str = None,
     ):
-        # The business configuration of the project. This parameter can be ignored for general editing projects.
+        # The business configuration of the project. You can ignore this parameter for standard editing projects.
         self.business_config = business_config
-        # The business status of the project. This parameter can be ignored for general editing projects. Valid values:
+        # The business status of the project. You can ignore this parameter for standard editing projects.
         # 
         # - Reserving
         # 
-        # - ReservationCanceled
+        # - ReservationCanceled 
         # 
         # - BroadCasting
         # 
@@ -80,79 +80,75 @@ class CreateEditingProjectResponseBodyProject(DaraModel):
         # 
         # - LiveFinished
         self.business_status = business_status
-        # The template material parameters.
+        # The material parameters for the template.
         self.clips_param = clips_param
-        # The thumbnail URL of the online editing project.
+        # The cover of the cloud editing project.
         self.cover_url = cover_url
-        # The method for creating the online editing project. Valid values:
+        # The method used to create the cloud editing project.
         # 
-        # \\- OpenAPI
+        # - OpenAPI
         # 
-        # \\- AliyunConsole
+        # - AliyunConsole
         # 
-        # \\- WebSDK
+        # - WebSDK
         # 
-        # \\- LiveEditingOpenAPI
+        # - LiveEditingOpenAPI 
         # 
-        # \\- LiveEditingConsole
+        # - LiveEditingConsole
         self.create_source = create_source
-        # The time when the online editing project was created.
+        # The time when the cloud editing project was created. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
         self.create_time = create_time
-        # The description of the online editing project.
+        # The description of the project.
         self.description = description
-        # The duration of the online editing project.
+        # The duration of the cloud editing project.
         self.duration = duration
-        # The method for editing the online editing project. Valid values:
+        # The method used to modify the cloud editing project.
         # 
-        # \\- OpenAPI
-        # 
-        # \\- AliyunConsole
-        # 
-        # \\- WebSDK
-        # 
-        # \\- LiveEditingOpenAPI
-        # 
-        # \\- LiveEditingConsole
+        # - OpenAPI
+        # - AliyunConsole
+        # - WebSDK
+        # - LiveEditingOpenAPI 
+        # - LiveEditingConsole
         self.modified_source = modified_source
-        # The time when the online editing project was last edited.
+        # The time when the cloud editing project was modified. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
         self.modified_time = modified_time
-        # The ID of the online editing project.
+        # The ID of the cloud editing project.
         self.project_id = project_id
-        # The type of the editing project. Default value: EditingProject. Valid values:
+        # The type of the editing project. Default value: EditingProject.
         # 
-        # \\- EditingProject: a regular editing project.
+        # - EditingProject: standard editing project.
         # 
-        # \\- LiveEditingProject: a live stream editing project.
+        # - LiveEditingProject: live streaming editing project.
         self.project_type = project_type
-        # The status of the online editing project.
+        # The status of the cloud editing project.
         # 
-        # Valid values:
+        # All cloud editing project statuses:
         # 
-        # \\- 1: Draft
+        # - 1: Draft.
         # 
-        # \\- 2: Editing
+        # - 2: Editing.
         # 
-        # \\- 3: Producing
+        # - 3: Producing.
         # 
-        # \\- 4: Produced
+        # - 4: Produced.
         # 
-        # \\- 5: ProduceFailed
+        # - 5: ProduceFailed.
         # 
-        # \\- 7: Deleted
+        # - 7: Deleted.
         self.status = status
-        # The status of the online editing project. For more information, see the status list.
+        # The name of the cloud editing status, which corresponds to the status name in the status list.
         self.status_name = status_name
         # The template ID.
         self.template_id = template_id
-        # The template type of the online editing project. Valid values:
+        # The template type of the cloud editing project.
         # 
-        # \\- Timeline
+        # - Timeline
         # 
-        # \\- VETemplate
+        # - VETemplate
         self.template_type = template_type
-        # The timeline of the online editing project, in the JSON format.<props="china">For more information about objects in a timeline, see [Timeline configurations](https://help.aliyun.com/document_detail/198823.htm?spm=a2c4g.11186623.2.9.90dc653dF67srN#topic-2024662). If you leave this parameter empty, an empty timeline is created and the duration of the online editing project is zero.
+        # The timeline of the cloud editing project in JSON format. For more information about the structure, see [TimeLine](~~198823#topic-2024662~~). If this field is empty, an empty timeline is created and the total duration of the cloud editing project is 0.
         self.timeline = timeline
-        # The title of the online editing project.
+        # The title of the cloud editing project.
         self.title = title
 
     def validate(self):

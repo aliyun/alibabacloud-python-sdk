@@ -11,11 +11,11 @@ class SubmitAvatarVideoJobResponseBody(DaraModel):
         media_id: str = None,
         request_id: str = None,
     ):
-        # The [smart job]() ID.
+        # The ID of the smart job.
         self.job_id = job_id
-        # The ID of the output video\\"s [media asset]().
+        # The media asset ID of the final video.
         self.media_id = media_id
-        # The request ID.
+        # Id of the request
         self.request_id = request_id
 
     def validate(self):

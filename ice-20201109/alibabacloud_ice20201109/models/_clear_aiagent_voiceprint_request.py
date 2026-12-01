@@ -10,9 +10,9 @@ class ClearAIAgentVoiceprintRequest(DaraModel):
         registration_mode: str = None,
         voiceprint_id: str = None,
     ):
-        # The registration mode. The default is `Explicit`.
+        # The voiceprint registration mode. Default value: Explicit.
         self.registration_mode = registration_mode
-        # The unique identifier of the voiceprint to clear.
+        # The identity identifier used to uniquely identify a voiceprint.
         self.voiceprint_id = voiceprint_id
 
     def validate(self):

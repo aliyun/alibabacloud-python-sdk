@@ -13,7 +13,7 @@ class DeleteDNADBRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # The ID of the media fingerprint library that you want to delete.
+        # The ID of the DNA library to delete.
         # 
         # This parameter is required.
         self.dbid = dbid

@@ -11,21 +11,18 @@ class CreateLiveTranscodeTemplateShrinkRequest(DaraModel):
         template_config_shrink: str = None,
         type: str = None,
     ):
-        # The name of the template.
+        # The template name.
         # 
         # This parameter is required.
         self.name = name
-        # The configuration of the template.
+        # The template configuration.
+        # > The parameter requirements vary based on the template type (Type). If the Type parameter is set to normal, you must specify at least one of the width and height parameters, and the frame rate and bitrate parameters are required. For other template types, specify parameters as needed.
         self.template_config_shrink = template_config_shrink
-        # The type of the template. Valid values:
-        # 
-        # - normal
-        # 
-        # - narrow-band
-        # 
-        # - audio-only
-        # 
-        # - origin
+        # The template type. Valid values:
+        # - normal: Normal template.
+        # - narrow-band: Narrowband HD template.
+        # - audio-only: Audio-only template.
+        # - origin: Original quality template.
         # 
         # This parameter is required.
         self.type = type

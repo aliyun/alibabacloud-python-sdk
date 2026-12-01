@@ -11,7 +11,7 @@ class CreateYikeWorkspaceResponseBody(DaraModel):
         request_id: str = None,
         workspace_id: str = None,
     ):
-        # The ID of the project.
+        # The project ID.
         self.production_id = production_id
         # The request ID.
         self.request_id = request_id

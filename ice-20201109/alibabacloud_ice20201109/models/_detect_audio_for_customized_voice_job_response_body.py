@@ -12,11 +12,13 @@ class DetectAudioForCustomizedVoiceJobResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The data returned.
+        # The response data.
         self.data = data
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values: true false
+        # Indicates whether the operation was successful. Valid values:
+        # - true: The operation was successful.
+        # - false: The operation failed.
         self.success = success
 
     def validate(self):
@@ -59,13 +61,12 @@ class DetectAudioForCustomizedVoiceJobResponseBodyData(DaraModel):
         pass_: bool = None,
         reason: str = None,
     ):
-        # Indicates whether the audio file passes the check. Valid values:
+        # Indicates whether the audio passed the check. Valid values:
         # 
-        # - true
-        # 
-        # - false
+        # - true: The audio passed the check.
+        # - false: The audio failed the check.
         self.pass_ = pass_
-        # The reason returned if the audio file failed to pass the check.
+        # The specific reason why the audio failed the check.
         self.reason = reason
 
     def validate(self):

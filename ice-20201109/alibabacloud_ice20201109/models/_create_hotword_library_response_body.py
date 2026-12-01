@@ -12,7 +12,7 @@ class CreateHotwordLibraryResponseBody(DaraModel):
     ):
         # The ID of the hotword library.
         self.hotword_library_id = hotword_library_id
-        # The ID of the request.
+        # Id of the request
         self.request_id = request_id
 
     def validate(self):

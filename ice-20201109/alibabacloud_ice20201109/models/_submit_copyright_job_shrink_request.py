@@ -17,39 +17,37 @@ class SubmitCopyrightJobShrinkRequest(DaraModel):
         total_time: int = None,
         user_data: str = None,
     ):
-        # A description of the watermark job.
+        # The description of the watermark information.
         self.description = description
-        # The input video file to be watermarked.
+        # The video file to which the watermark is to be added.
         # 
-        # > - The OSS object or media asset must be in the same region as the service call.
+        # > - The region of the OSS file or media asset must be the same as the region of the current IMS.
         # 
         # This parameter is required.
         self.input_shrink = input_shrink
-        # The watermark level, which specifies the embedding channel. Valid values are 0, 1, and 2, which correspond to the U, UV, and YUV channels, respectively.
+        # The watermark level, which indicates the embedding channel. Valid values: 0 (0u), 1 (1uv), and 2 (2yuv).
         self.level = level
-        # The watermark content to embed.
+        # The watermark information to be added.
         # 
         # This parameter is required.
         self.message = message
-        # The location of the output file.
+        # The URL of the output file.
         # 
-        # > - The OSS bucket must be in the same region as the service call.
+        # > - The region of OSS must be the same as the region of the current IMS.
         # 
         # This parameter is required.
         self.output_shrink = output_shrink
-        # The parameters for the watermark job, specified as a JSON string. The following parameter is supported:
+        # The parameters of the watermark job, in the JSON string format. The following parameters are supported:
         # 
-        # - `algoType`: The algorithm type. Defaults to `v1`.
-        # 
-        #   - `v1`: For videos 3 minutes or longer.
-        # 
-        #   - `v2`: For short videos.
+        # - algoType: the algorithm type. Default value: v1.
+        #   - v1: long video copyright watermark, which supports only videos longer than 3 minutes.
+        #   - v2: short video copyright watermark.
         self.params = params
-        # The start time of the watermark in seconds. Defaults to 0.
+        # The start time of the watermark, in seconds. If you do not specify this parameter, the default value is 0.
         self.start_time = start_time
-        # The end time of the watermark in seconds. If unspecified, the watermark is applied until the video ends.
+        # The end time of the watermark, in seconds. If you do not specify this parameter, the default value is the duration of the video.
         self.total_time = total_time
-        # The user data. The value can be up to 1,024 bytes in length.
+        # The user-defined data, with a maximum length of 1,024 bytes.
         self.user_data = user_data
 
     def validate(self):

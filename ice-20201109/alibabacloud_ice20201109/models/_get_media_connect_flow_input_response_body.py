@@ -17,9 +17,9 @@ class GetMediaConnectFlowInputResponseBody(DaraModel):
         self.content = content
         # The description of the API call.
         self.description = description
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # The error code returned. A value of 0 indicates success.
+        # The returned error code. A value of 0 indicates success.
         self.ret_code = ret_code
 
     def validate(self):
@@ -89,47 +89,49 @@ class GetMediaConnectFlowInputResponseBodyContent(DaraModel):
         srt_passphrase: str = None,
         srt_pbkey_len: int = None,
     ):
-        # The IP address whitelist for the backup input.
+        # The IP address whitelist of the backup input.
         self.backup_cidrs = backup_cidrs
         # The time when the backup input was created.
         self.backup_create_time = backup_create_time
+        # The internal IP address for pushing the backup stream. This parameter is valid only when cloud access is established through an Express Connect circuit.
         self.backup_inner_input_url = backup_inner_input_url
         # The name of the backup input.
         self.backup_input_name = backup_input_name
-        # The status of the backup input. It indicates whether the backup stream is being pushed.
+        # The status of the backup input, which indicates whether the backup stream is being pushed.
         self.backup_input_status = backup_input_status
         # The URL of the backup input.
         self.backup_input_url = backup_input_url
-        # The bitrate of the backup input.
+        # The maximum bitrate of the backup input.
         self.backup_max_bitrate = backup_max_bitrate
-        # The SRT latency for the backup input.
+        # The SRT latency of the backup input.
         self.backup_srt_latency = backup_srt_latency
-        # The SRT encryption key for the backup input.
+        # The SRT encryption passphrase of the backup input.
         self.backup_srt_passphrase = backup_srt_passphrase
-        # The SRT encryption key length for the backup input.
+        # The SRT encryption key length of the backup input.
         self.backup_srt_pbkey_len = backup_srt_pbkey_len
-        # The IP address whitelist in CIDR format. Separate multiple IP address segments with commas.
+        # The IP address whitelist in CIDR format. Multiple CIDR blocks are separated by commas (,).
         self.cidrs = cidrs
-        # The time when the input was created.
+        # The time when the input was created. The time is displayed in UTC and formatted in accordance with ISO 8601, ending with Z.
         self.create_time = create_time
+        # The internal IP address for stream pushing. This parameter is valid only when cloud access is established through an Express Connect circuit.
         self.inner_input_url = inner_input_url
-        # The input name.
+        # The name of the input.
         self.input_name = input_name
         # The input type.
         self.input_protocol = input_protocol
-        # The input status. It indicates whether the primary stream is being pushed.
+        # The input status, which indicates whether the primary stream is being pushed.
         self.input_status = input_status
-        # The input URL.
+        # The URL of the input.
         self.input_url = input_url
-        # The input bitrate, in bps.
+        # The maximum bitrate of the input, in bps.
         self.max_bitrate = max_bitrate
-        # The ID of the peer Flow instance. This parameter is required only if the output type is Flow.
+        # The instance ID of the peer flow. This parameter is required when the output type is Flow.
         self.pair_flow_id = pair_flow_id
-        # The output name of the peer Flow. This parameter is required only when the input type is Flow.
+        # The output name of the peer flow. This parameter is required only when the input type is Flow.
         self.pair_output_name = pair_output_name
-        # The SRT latency in milliseconds (ms). This parameter is required only when the input type is SRT-Listener or SRT-Caller.
+        # The SRT latency, in milliseconds. This parameter is required only when the input type is SRT-Listener or SRT-Caller.
         self.srt_latency = srt_latency
-        # The SRT encryption key. This parameter is required only when the input type is SRT-Listener or SRT-Caller.
+        # The SRT encryption passphrase. This parameter is required only when the input type is SRT-Listener or SRT-Caller.
         self.srt_passphrase = srt_passphrase
         # The SRT encryption key length. This parameter is required only when the input type is SRT-Listener or SRT-Caller.
         self.srt_pbkey_len = srt_pbkey_len

@@ -16,15 +16,15 @@ class SearchMediaByFaceResponseBody(DaraModel):
         success: str = None,
         total: int = None,
     ):
-        # The status code returned.
+        # The return code.
         self.code = code
-        # The media assets that meet the conditions.
+        # The collection of media assets that meet the search conditions.
         self.media_info_list = media_info_list
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values: true false
+        # Indicates whether the operation is successful. Valid values: true: Successful. false: Failed.
         self.success = success
-        # The total number of data records that meet the specified filter condition.
+        # The total number of media assets that meet the search conditions.
         self.total = total
 
     def validate(self):
@@ -84,7 +84,7 @@ class SearchMediaByFaceResponseBodyMediaInfoList(DaraModel):
         self,
         media_id: str = None,
     ):
-        # The ID of the media asset.
+        # The media asset ID.
         self.media_id = media_id
 
     def validate(self):

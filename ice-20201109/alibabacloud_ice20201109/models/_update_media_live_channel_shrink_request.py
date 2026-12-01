@@ -16,19 +16,19 @@ class UpdateMediaLiveChannelShrinkRequest(DaraModel):
     ):
         # The audio settings.
         self.audio_settings_shrink = audio_settings_shrink
-        # The ID of the channel.
+        # The channel ID.
         # 
         # This parameter is required.
         self.channel_id = channel_id
-        # The inputs associated with the channel.
+        # The input attachment settings.
         # 
         # This parameter is required.
         self.input_attachments_shrink = input_attachments_shrink
-        # The name of the channel. Letters, digits, hyphens (-), and underscores (_) are supported. It can be up to 64 characters in length.
+        # The channel name. The name can contain letters, digits, hyphens (-), and underscores (_). The name can be up to 64 characters in length.
         # 
         # This parameter is required.
         self.name = name
-        # The output groups.
+        # The output group configuration.
         # 
         # This parameter is required.
         self.output_groups_shrink = output_groups_shrink

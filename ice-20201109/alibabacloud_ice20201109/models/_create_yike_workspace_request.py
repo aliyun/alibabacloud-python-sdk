@@ -10,11 +10,11 @@ class CreateYikeWorkspaceRequest(DaraModel):
         title: str = None,
         user_count_limit: int = None,
     ):
-        # The workspace title.
+        # The project title.
         # 
         # This parameter is required.
         self.title = title
-        # The maximum number of users in the workspace.
+        # The maximum number of users in the workspace team.
         # 
         # This parameter is required.
         self.user_count_limit = user_count_limit

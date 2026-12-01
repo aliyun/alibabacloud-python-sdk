@@ -13,9 +13,9 @@ class ListAIAgentInstanceResponseBody(DaraModel):
         instances: List[main_models.ListAIAgentInstanceResponseBodyInstances] = None,
         request_id: str = None,
     ):
-        # List of agent instance objects.
+        # The list of agent instance structs.
         self.instances = instances
-        # Request ID.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):
@@ -62,23 +62,23 @@ class ListAIAgentInstanceResponseBodyInstances(DaraModel):
         template_config: main_models.AIAgentTemplateConfig = None,
         user_data: str = None,
     ):
-        # Template configuration used by the agent instance.
+        # The template configuration used by the agent instance.
         self.agent_config = agent_config
-        # URL of the call log file. The file contains a JSON-formatted CallLog structure.
+        # The URL of the conversation call log file for the agent. The file contains the CallLog struct in JSON format.
         self.call_log_url = call_log_url
-        # Runtime configuration required by the agent.
+        # The runtime configuration required for the agent.
         self.runtime_config = runtime_config
-        # Instance status:
+        # The instance status. Valid values:
         # 
-        # - Created: The call started but no connection was established between both ends.
+        # - Created: The call is initiated, but the connection between the two parties is not established.
         # 
-        # - Executing: The call is in progress and a connection is established between both ends.
+        # - Executing: The call is being executed, and the connection between the two parties is established.
         # 
-        # - Finished: The call ended.
+        # - Finished: The call is finished.
         self.status = status
-        # Template configuration used by the agent instance.
+        # The template configuration used by the agent instance.
         self.template_config = template_config
-        # User-defined information.
+        # The user-defined data.
         self.user_data = user_data
 
     def validate(self):

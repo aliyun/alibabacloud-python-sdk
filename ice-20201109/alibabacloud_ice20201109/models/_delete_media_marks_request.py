@@ -10,11 +10,9 @@ class DeleteMediaMarksRequest(DaraModel):
         media_id: str = None,
         media_mark_ids: str = None,
     ):
-        # The ID of the media asset.
+        # The media asset ID.
         self.media_id = media_id
-        # The mark ID. You can specify multiple mark IDs separated with commas (,).
-        # 
-        # If you do not specify MediaMarkIds, all the marks of the media asset are deleted.
+        # The mark IDs. Multiple values are supported and separated by commas. If MediaMarkIds is empty, all mark information of the media asset is deleted by default.
         self.media_mark_ids = media_mark_ids
 
     def validate(self):

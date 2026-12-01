@@ -12,9 +12,9 @@ class AddStreamTagToSearchLibRequest(DaraModel):
         namespace: str = None,
         search_lib_name: str = None,
     ):
-        # The ID of the media asset.
+        # The media asset ID.
         self.media_id = media_id
-        # The message body.
+        # The message body for media asset information.
         self.msg_body = msg_body
         # The namespace.
         self.namespace = namespace

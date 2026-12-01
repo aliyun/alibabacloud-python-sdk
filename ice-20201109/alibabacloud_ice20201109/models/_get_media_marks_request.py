@@ -10,9 +10,9 @@ class GetMediaMarksRequest(DaraModel):
         media_id: str = None,
         media_mark_ids: str = None,
     ):
-        # The ID of the media asset.
+        # The media asset ID.
         self.media_id = media_id
-        # The mark ID. You can specify multiple mark IDs separated with commas (,).
+        # The mark IDs. Separate multiple values with commas.
         self.media_mark_ids = media_mark_ids
 
     def validate(self):

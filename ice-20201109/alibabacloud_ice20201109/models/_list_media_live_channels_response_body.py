@@ -16,15 +16,15 @@ class ListMediaLiveChannelsResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The channels.
+        # The channel configurations.
         self.channels = channels
-        # The number of entries returned per page.
+        # The number of entries returned per page during paging in a paged query.
         self.max_results = max_results
-        # A pagination token. It can be used in the next request to retrieve a new page of results.
+        # The pagination token.
         self.next_token = next_token
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # The total number of entries returned.
+        # The total number of entries that meet the conditions of a conditional query with paging.
         self.total_count = total_count
 
     def validate(self):
@@ -95,21 +95,21 @@ class ListMediaLiveChannelsResponseBodyChannels(DaraModel):
     ):
         # The audio settings.
         self.audio_settings = audio_settings
-        # The ID of the channel.
+        # The channel ID.
         self.channel_id = channel_id
-        # The time when the channel was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        # The time when the channel was created. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format (RFC 3339 format) and in UTC+0.
         self.create_time = create_time
-        # The inputs associated with the channel.
+        # The input attachment settings.
         self.input_attachments = input_attachments
-        # The time when the channel was last started. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC. If the channel has never been started since it was created, an empty string is returned.
+        # The last time when the channel was started. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format (RFC 3339 format) and in UTC+0. If the channel has never been started since it was created, an empty string is returned.
         self.last_start_time = last_start_time
-        # The time when the channel was last stopped. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC. If the channel has never stopped since it was created, an empty string is returned.
+        # The last time when the channel was stopped. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format (RFC 3339 format) and in UTC+0. If the channel has never been stopped since it was created, an empty string is returned.
         self.last_stop_time = last_stop_time
-        # The name of the channel.
+        # The channel name.
         self.name = name
-        # The output groups.
+        # The output group configurations.
         self.output_groups = output_groups
-        # The state of the channel. Valid values: IDLE, STARTING, RUNNING, RECOVERING, and STOPPING.
+        # The channel status. Valid values: IDLE, STARTING, RUNNING, RECOVERING, and STOPPING.
         self.state = state
         # The video settings.
         self.video_settings = video_settings
@@ -233,17 +233,17 @@ class ListMediaLiveChannelsResponseBodyChannelsVideoSettings(DaraModel):
         video_codec_type: str = None,
         width: int = None,
     ):
-        # The height of the video in pixels.
+        # The height of the video resolution.
         self.height = height
-        # The name of the video settings.
+        # The name of the video setting.
         self.name = name
-        # The video codec.
+        # The video codec type.
         self.video_codec = video_codec
-        # The video encoding settings.
+        # The video codec settings.
         self.video_codec_setting = video_codec_setting
-        # The video transcoding method. Valid values: NORMAL (regular transcoding) and NBHD (Narrowband HD™ transcoding).
+        # The video transcoding method, such as standard transcoding and Narrowband HD transcoding.
         self.video_codec_type = video_codec_type
-        # The width of the video in pixels.
+        # The width of the video resolution.
         self.width = width
 
     def validate(self):
@@ -306,13 +306,13 @@ class ListMediaLiveChannelsResponseBodyChannelsVideoSettingsVideoCodecSetting(Da
         gop: main_models.ListMediaLiveChannelsResponseBodyChannelsVideoSettingsVideoCodecSettingGop = None,
         rate: main_models.ListMediaLiveChannelsResponseBodyChannelsVideoSettingsVideoCodecSettingRate = None,
     ):
-        # The video encoding settings.
+        # The video codec detail settings.
         self.codec_detail = codec_detail
-        # The frame rate.
+        # The video frame rate settings.
         self.framerate = framerate
-        # The GOP setting.
+        # The video GOP settings.
         self.gop = gop
-        # The video encoding rate.
+        # The video codec rate settings.
         self.rate = rate
 
     def validate(self):
@@ -372,13 +372,13 @@ class ListMediaLiveChannelsResponseBodyChannelsVideoSettingsVideoCodecSettingRat
         max_bitrate: int = None,
         rate_control_mode: str = None,
     ):
-        # The video bitrate. Unit: bit/s.
+        # The video bitrate.
         self.bitrate = bitrate
-        # The video buffer size. Unit: bit/s.
+        # The video codec buffer size.
         self.buffer_size = buffer_size
-        # The maximum bitrate. Unit: bit/s.
+        # The maximum video bitrate.
         self.max_bitrate = max_bitrate
-        # The bitrate control mode.
+        # The video codec rate control mode.
         self.rate_control_mode = rate_control_mode
 
     def validate(self):
@@ -426,11 +426,11 @@ class ListMediaLiveChannelsResponseBodyChannelsVideoSettingsVideoCodecSettingGop
         gop_size: int = None,
         gop_size_units: str = None,
     ):
-        # The number of B frames.
+        # The number of B-frames.
         self.bframes_num = bframes_num
-        # The GOP size.
+        # The video GOP size.
         self.gop_size = gop_size
-        # The GOP size unit.
+        # The unit of the video GOP size.
         self.gop_size_units = gop_size_units
 
     def validate(self):
@@ -472,11 +472,11 @@ class ListMediaLiveChannelsResponseBodyChannelsVideoSettingsVideoCodecSettingFra
         framerate_denominator: int = None,
         framerate_numerator: int = None,
     ):
-        # The frame rate mode.
+        # The video frame rate control mode.
         self.framerate_control = framerate_control
-        # The denominator of the fixed frame rate.
+        # The video frame rate denominator.
         self.framerate_denominator = framerate_denominator
-        # The numerator of the fixed frame rate.
+        # The video frame rate numerator.
         self.framerate_numerator = framerate_numerator
 
     def validate(self):
@@ -517,9 +517,9 @@ class ListMediaLiveChannelsResponseBodyChannelsVideoSettingsVideoCodecSettingCod
         level: str = None,
         profile: str = None,
     ):
-        # The video encoding level. It is not supported yet.
+        # The video codec level. This parameter is not supported.
         self.level = level
-        # The H.264 profile.
+        # The video codec profile.
         self.profile = profile
 
     def validate(self):
@@ -557,13 +557,13 @@ class ListMediaLiveChannelsResponseBodyChannelsOutputGroups(DaraModel):
         outputs: List[main_models.ListMediaLiveChannelsResponseBodyChannelsOutputGroupsOutputs] = None,
         type: str = None,
     ):
-        # The MediaPackage destination.
+        # The output group settings when the output group type is MediaPackage.
         self.media_package_group_setting = media_package_group_setting
-        # The URL for monitoring the output group. The parameter is returned only when the output gourp type is MediaPackage.
+        # The output group monitoring URL for monitoring. This URL is returned only when the output group type is MediaPackage and you query the channel details.
         self.monitor_url = monitor_url
-        # The name of the output group.
+        # The output group name.
         self.name = name
-        # The outputs in the output group.
+        # The output settings.
         self.outputs = outputs
         # The output group type.
         self.type = type
@@ -632,15 +632,15 @@ class ListMediaLiveChannelsResponseBodyChannelsOutputGroupsOutputs(DaraModel):
         name: str = None,
         video_setting_name: str = None,
     ):
-        # The referenced AudioSettings.
+        # The list of referenced audio setting names.
         self.audio_setting_names = audio_setting_names
-        # The settings of the output delivered to MediaPackage.
+        # The output settings when the output group type is MediaPackage.
         self.media_package_output_setting = media_package_output_setting
         # The media type of the output.
         self.media_type = media_type
-        # The name of the output.
+        # The output name.
         self.name = name
-        # The name of the referenced VideoSettings.
+        # The name of the referenced video setting.
         self.video_setting_name = video_setting_name
 
     def validate(self):
@@ -695,9 +695,9 @@ class ListMediaLiveChannelsResponseBodyChannelsOutputGroupsOutputsMediaPackageOu
         audio_group_id: str = None,
         name_modifier: str = None,
     ):
-        # The manifest audio group ID.
+        # The audio group ID in the manifest.
         self.audio_group_id = audio_group_id
-        # The manifest name modifier. The child manifests include this modifier in their M3U8 file names.
+        # The manifest suffix.
         self.name_modifier = name_modifier
 
     def validate(self):
@@ -732,9 +732,9 @@ class ListMediaLiveChannelsResponseBodyChannelsOutputGroupsMediaPackageGroupSett
         channel_name: str = None,
         group_name: str = None,
     ):
-        # ChannelName in MediaPackage.
+        # The channel name of the referenced MediaPackage.
         self.channel_name = channel_name
-        # GroupName in MediaPackage.
+        # The group name of the referenced MediaPackage.
         self.group_name = group_name
 
     def validate(self):
@@ -773,13 +773,13 @@ class ListMediaLiveChannelsResponseBodyChannelsInputAttachments(DaraModel):
     ):
         # The audio selectors.
         self.audio_selectors = audio_selectors
-        # The ID of the input.
+        # The ID of the attached input.
         # 
         # This parameter is required.
         self.input_id = input_id
-        # The name of the input.
+        # The input name.
         self.input_name = input_name
-        # The name of the language.
+        # The language name. This parameter is valid only for RTMP inputs and specifies the name tag used by the output.
         self.language_name = language_name
 
     def validate(self):
@@ -836,13 +836,13 @@ class ListMediaLiveChannelsResponseBodyChannelsInputAttachmentsAudioSelectors(Da
         audio_track_selection: List[main_models.ListMediaLiveChannelsResponseBodyChannelsInputAttachmentsAudioSelectorsAudioTrackSelection] = None,
         name: str = None,
     ):
-        # The audio language selection.
+        # The language selector.
         self.audio_language_selection = audio_language_selection
-        # The audio PID selection.
+        # The PID selector.
         self.audio_pid_selection = audio_pid_selection
-        # The audio track selection.
+        # The audio track selector.
         self.audio_track_selection = audio_track_selection
-        # The name of the audio selector.
+        # The audio selector name.
         # 
         # This parameter is required.
         self.name = name
@@ -904,7 +904,7 @@ class ListMediaLiveChannelsResponseBodyChannelsInputAttachmentsAudioSelectorsAud
         self,
         track_id: int = None,
     ):
-        # The track ID from within a source.
+        # The track ID of the input source stream.
         # 
         # This parameter is required.
         self.track_id = track_id
@@ -934,7 +934,7 @@ class ListMediaLiveChannelsResponseBodyChannelsInputAttachmentsAudioSelectorsAud
         self,
         pid: int = None,
     ):
-        # A PID from within a source.
+        # The PID of the input source stream.
         # 
         # This parameter is required.
         self.pid = pid
@@ -964,7 +964,7 @@ class ListMediaLiveChannelsResponseBodyChannelsInputAttachmentsAudioSelectorsAud
         self,
         language_code: str = None,
     ):
-        # A three-letter ISO 639-2 language code from within an audio source.
+        # The ISO 639-2 language code. The code consists of three characters.
         # 
         # This parameter is required.
         self.language_code = language_code
@@ -1001,15 +1001,15 @@ class ListMediaLiveChannelsResponseBodyChannelsAudioSettings(DaraModel):
     ):
         # The audio codec.
         self.audio_codec = audio_codec
-        # The audio encoding settings.
+        # The audio codec settings.
         self.audio_codec_setting = audio_codec_setting
-        # The name of the audio selector.
+        # The audio selector name.
         self.audio_selector_name = audio_selector_name
-        # A three-letter ISO 639-2 language code.
+        # The ISO 639-2 language code. The code consists of three characters.
         self.language_code = language_code
-        # The name of the language.
+        # The language name. This parameter is valid only for RTMP inputs and specifies the name tag used by the output.
         self.language_name = language_name
-        # The name of the audio settings.
+        # The audio setting name.
         self.name = name
 
     def validate(self):
@@ -1071,11 +1071,11 @@ class ListMediaLiveChannelsResponseBodyChannelsAudioSettingsAudioCodecSetting(Da
         profile: str = None,
         sample_rate: int = None,
     ):
-        # The audio bitrate. Unit: bit/s.
+        # The audio bitrate.
         self.bitrate = bitrate
         # The audio codec profile.
         self.profile = profile
-        # The audio sample rate. Unit: Hz.
+        # The audio sample rate.
         self.sample_rate = sample_rate
 
     def validate(self):

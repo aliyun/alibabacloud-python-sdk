@@ -10,7 +10,7 @@ class CreateRecognitionLibResponseBody(DaraModel):
         lib_id: str = None,
         request_id: str = None,
     ):
-        # The ID of the recognition library created.
+        # The ID of the created recognition library.
         self.lib_id = lib_id
         # The request ID.
         self.request_id = request_id

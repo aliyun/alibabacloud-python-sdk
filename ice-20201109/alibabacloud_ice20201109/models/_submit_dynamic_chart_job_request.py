@@ -21,37 +21,37 @@ class SubmitDynamicChartJobRequest(DaraModel):
         unit: str = None,
         user_data: str = None,
     ):
-        # The axis style settings. If `XAxisFontInterval` is not specified or is set to 0, the system automatically calculates the interval.
+        # The axis style. If XAxisFontInterval is not specified or is set to 0, the algorithm automatically calculates the interval.
         self.axis_params = axis_params
-        # The settings for the chart background. You can specify a Background Color or a Background Image.
+        # The chart background.
         self.background = background
-        # The overall configuration for the chart\\"s appearance and timing.
+        # The chart configuration.
         self.chart_config = chart_config
-        # The chart title settings.
+        # The main title.
         self.chart_title = chart_title
-        # The chart type to generate.
+        # The chart type.
         # 
         # This parameter is required.
         self.chart_type = chart_type
-        # The data source label settings.
+        # The data source.
         self.data_source = data_source
-        # The job description.
+        # The task description.
         self.description = description
-        # The input data configuration, which specifies the Excel file location.
+        # The input data for the chart.
         # 
         # This parameter is required.
         self.input = input
-        # The output video configuration.
+        # The output settings.
         # 
         # This parameter is required.
         self.output_config = output_config
-        # The subtitle settings.
+        # The subtitle.
         self.subtitle = subtitle
-        # The job title.
+        # The task title.
         self.title = title
-        # The data unit label settings.
+        # The unit.
         self.unit = unit
-        # The custom user data in JSON format.
+        # The custom data in JSON format.
         self.user_data = user_data
 
     def validate(self):

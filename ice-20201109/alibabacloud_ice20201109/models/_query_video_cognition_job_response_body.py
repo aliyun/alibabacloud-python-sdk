@@ -18,26 +18,26 @@ class QueryVideoCognitionJobResponseBody(DaraModel):
         template_id: str = None,
         user_data: str = None,
     ):
-        # The input file.
+        # The input media asset information of the task.
         self.input = input
-        # The job status. Valid values:
+        # The status of the task. Valid values:
         # 
-        # - **Success**: The job succeeded.
+        # - **Success**: The task is processed successfully.
         # 
-        # - **Fail**: The job failed.
+        # - **Fail**: The task fails to be processed.
         # 
-        # - **Processing**: The job is in progress.
+        # - **Processing**: The task is being processed.
         # 
-        # - **Submitted**: The job has been submitted and is awaiting processing.
+        # - **Submitted**: The task is submitted and waiting to be processed.
         self.job_status = job_status
-        # The request parameters.
+        # The extended parameters.
         self.params = params
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
         self.results = results
-        # The template ID.
+        # The ID of the smart tagging template.
         self.template_id = template_id
-        # The user data.
+        # The custom user information.
         self.user_data = user_data
 
     def validate(self):
@@ -179,7 +179,7 @@ class QueryVideoCognitionJobResponseBodyInput(DaraModel):
     ):
         # The URL of the input file.
         self.media = media
-        # The type of the input file. Valid value: OSS.
+        # The type of the input file. Valid values: OSS.
         self.type = type
 
     def validate(self):

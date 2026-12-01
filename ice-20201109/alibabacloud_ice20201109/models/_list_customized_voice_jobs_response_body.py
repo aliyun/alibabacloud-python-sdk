@@ -14,11 +14,13 @@ class ListCustomizedVoiceJobsResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The data returned.
+        # The response data.
         self.data = data
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values: true false
+        # Indicates whether the operation was successful. Valid values:
+        # - true: Successful.
+        # - false: Failed.
         self.success = success
 
     def validate(self):
@@ -61,9 +63,9 @@ class ListCustomizedVoiceJobsResponseBodyData(DaraModel):
         customized_voice_job_list: List[main_models.ListCustomizedVoiceJobsResponseBodyDataCustomizedVoiceJobList] = None,
         total_count: int = None,
     ):
-        # The queried human voice cloning jobs.
+        # The list of voice cloning tasks.
         self.customized_voice_job_list = customized_voice_job_list
-        # The total number of entries returned.
+        # The total number of entries.
         self.total_count = total_count
 
     def validate(self):
@@ -115,59 +117,42 @@ class ListCustomizedVoiceJobsResponseBodyDataCustomizedVoiceJobList(DaraModel):
         voice_id: str = None,
         voice_name: str = None,
     ):
-        # - The time when the job was created.
-        # 
-        # - The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        # The time when the task was created. The time is in UTC.
         self.create_time = create_time
         # The gender. Valid values:
-        # 
-        # - female
-        # 
-        # - male
+        # - female: Female.
+        # - male: Male.
         self.gender = gender
-        # The time when the job was created.
+        # The creation time.
         self.gmt_create = gmt_create
-        # The ID of the human voice cloning job.
+        # The ID of the voice cloning task.
         self.job_id = job_id
-        # The returned message.
+        # The additional description of the status.
         self.message = message
         # The scenario. Valid values:
-        # 
-        # - story
-        # 
-        # - interaction
-        # 
-        # - navigation
+        # - story: Story.
+        # - interaction: Interaction.
+        # - navigation: Navigation.
         self.scenario = scenario
-        # The job state. Valid values:
-        # 
-        # - Initialization
-        # 
-        # - AudioDetecting
-        # 
-        # - PreTraining
-        # 
-        # - Training
-        # 
-        # - Success
-        # 
-        # - Fail
+        # The status of the task. Valid values:
+        # - Initialization: Initialized.
+        # - AudioDetecting: Audio detection in progress.
+        # - PreTraining: Submitted and pending training.
+        # - Training: Training in progress.
+        # - Success: Training succeeded.
+        # - Fail: Training failed.
         self.status = status
-        # - The voice type. Valid values:
-        # 
-        #   - Basic
-        # 
-        #   - Standard
+        # The voice type. Valid values:
+        # - Basic: Basic edition.
+        # - Standard: Standard edition.
         self.type = type
-        # The voice description.
-        # 
-        # - The description can be up to 256 characters in length.
+        # The description of the voice.
+        # - The description cannot exceed 256 characters in length.
         self.voice_desc = voice_desc
-        # The voice ID.
+        # The ID of the voice.
         self.voice_id = voice_id
-        # The voice name.
-        # 
-        # - The name can be up to 32 characters in length.
+        # The name of the voice, which is typically in Chinese.
+        # - The name cannot exceed 32 characters in length.
         self.voice_name = voice_name
 
     def validate(self):
