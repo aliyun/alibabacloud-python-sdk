@@ -122,28 +122,28 @@ class CreateClusterRequest(DaraModel):
         # 
         # **Network components**: Required. Two network types, Flannel and Terway, are supported. You must select one of the network types when you create a cluster:
         # 
-        # - Flannel: [{"name":"flannel","config":""}\\].
-        # - Terway: [{"name": "terway-eniip","config": ""}\\].
+        # - Flannel: [{"name":"flannel","config":""}\].
+        # - Terway: [{"name": "terway-eniip","config": ""}\].
         # 
         # **Storage components**: Optional. Only `csi` is supported:
         # 
-        # `csi`: [{"name":"csi-plugin","config": ""},{"name": "csi-provisioner","config": ""}\\].
+        # `csi`: [{"name":"csi-plugin","config": ""},{"name": "csi-provisioner","config": ""}\].
         # 
         # **Log component**: Optional. We recommend that you enable this component. If you do not enable Simple Log Service, you cannot use the cluster audit feature.
         # 
-        # - Use an existing `SLS Project`: [{"name": "loongcollector","config": "{\\"IngressDashboardEnabled\\":\\"true\\",\\"sls_project_name\\":\\"your_sls_project_name\\"}"}\\].
-        # - Create a new `SLS Project`: [{"name": "loongcollector","config": "{\\"IngressDashboardEnabled\\":\\"true\\"}"}\\].
+        # - Use an existing `SLS Project`: [{"name": "loongcollector","config": "{\"IngressDashboardEnabled\":\"true\",\"sls_project_name\":\"your_sls_project_name\"}"}\].
+        # - Create a new `SLS Project`: [{"name": "loongcollector","config": "{\"IngressDashboardEnabled\":\"true\"}"}\].
         # 
         # **Ingress component**: Optional. By default, the `nginx-ingress-controller` Ingress component is installed in ACK dedicated clusters.
         # 
-        # - Install the Ingress component and enable Internet access: [{"name":"nginx-ingress-controller","config":"{\\"IngressSlbNetworkType\\":\\"internet\\"}"}\\].
-        # - Disable the default installation of the Ingress component: [{"name": "nginx-ingress-controller","config": "","disabled": true}\\].
+        # - Install the Ingress component and enable Internet access: [{"name":"nginx-ingress-controller","config":"{\"IngressSlbNetworkType\":\"internet\"}"}\].
+        # - Disable the default installation of the Ingress component: [{"name": "nginx-ingress-controller","config": "","disabled": true}\].
         # 
         # **Event center**: Optional. Enabled by default.
         # 
         # The event center provides capabilities such as storage, query, and alerting for Kubernetes events. The Logstore associated with the Kubernetes event center is free of charge for 90 days. For more information about the free quota policy, see [Create and use a Kubernetes event center](https://help.aliyun.com/document_detail/150476.html).
         # 
-        # Example of enabling the event center: [{"name":"ack-node-problem-detector","config":"{\\"sls_project_name\\":\\"your_sls_project_name\\"}"}\\].
+        # Example of enabling the event center: [{"name":"ack-node-problem-detector","config":"{\"sls_project_name\":\"your_sls_project_name\"}"}\].
         self.addons = addons
         # A ServiceAccount is the access credential for communication between pods and the cluster API server. `api-audiences` specifies the valid identities for request `tokens` and is used by the `apiserver` to verify whether a request `token` is valid. You can configure multiple `audiences` and separate them with commas (,).
         # 

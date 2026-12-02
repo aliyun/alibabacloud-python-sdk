@@ -442,6 +442,7 @@ from ._create_cluster_request import CreateClusterRequestOperationPolicy
 from ._create_cluster_request import CreateClusterRequestRrsaConfig
 from ._create_cluster_request import CreateClusterRequestWorkerDataDisks
 from ._create_cluster_node_pool_request import CreateClusterNodePoolRequestAutoMode
+from ._create_cluster_node_pool_request import CreateClusterNodePoolRequestAutoScalingScalingConfig
 from ._create_cluster_node_pool_request import CreateClusterNodePoolRequestAutoScaling
 from ._create_cluster_node_pool_request import CreateClusterNodePoolRequestEfloNodeGroup
 from ._create_cluster_node_pool_request import CreateClusterNodePoolRequestInterconnectConfig
@@ -494,6 +495,7 @@ from ._describe_cluster_events_response_body import DescribeClusterEventsRespons
 from ._describe_cluster_events_response_body import DescribeClusterEventsResponseBodyPageInfo
 from ._describe_cluster_logs_response import DescribeClusterLogsResponseBody
 from ._describe_cluster_node_pool_detail_response_body import DescribeClusterNodePoolDetailResponseBodyAutoMode
+from ._describe_cluster_node_pool_detail_response_body import DescribeClusterNodePoolDetailResponseBodyAutoScalingScalingConfig
 from ._describe_cluster_node_pool_detail_response_body import DescribeClusterNodePoolDetailResponseBodyAutoScaling
 from ._describe_cluster_node_pool_detail_response_body import DescribeClusterNodePoolDetailResponseBodyEfloNodeGroup
 from ._describe_cluster_node_pool_detail_response_body import DescribeClusterNodePoolDetailResponseBodyInterconnectConfig
@@ -518,6 +520,7 @@ from ._describe_cluster_node_pool_detail_response_body import DescribeClusterNod
 from ._describe_cluster_node_pool_detail_response_body import DescribeClusterNodePoolDetailResponseBodyStatus
 from ._describe_cluster_node_pool_detail_response_body import DescribeClusterNodePoolDetailResponseBodyTeeConfig
 from ._describe_cluster_node_pools_response_body import DescribeClusterNodePoolsResponseBodyNodepoolsAutoMode
+from ._describe_cluster_node_pools_response_body import DescribeClusterNodePoolsResponseBodyNodepoolsAutoScalingScalingConfig
 from ._describe_cluster_node_pools_response_body import DescribeClusterNodePoolsResponseBodyNodepoolsAutoScaling
 from ._describe_cluster_node_pools_response_body import DescribeClusterNodePoolsResponseBodyNodepoolsEfloNodeGroup
 from ._describe_cluster_node_pools_response_body import DescribeClusterNodePoolsResponseBodyNodepoolsInterconnectConfig
@@ -662,6 +665,7 @@ from ._modify_cluster_request import ModifyClusterRequestControlPlaneEndpointsCo
 from ._modify_cluster_request import ModifyClusterRequestOperationPolicyClusterAutoUpgrade
 from ._modify_cluster_request import ModifyClusterRequestOperationPolicy
 from ._modify_cluster_request import ModifyClusterRequestSystemEventsLogging
+from ._modify_cluster_node_pool_request import ModifyClusterNodePoolRequestAutoScalingScalingConfig
 from ._modify_cluster_node_pool_request import ModifyClusterNodePoolRequestAutoScaling
 from ._modify_cluster_node_pool_request import ModifyClusterNodePoolRequestEfloNodeGroup
 from ._modify_cluster_node_pool_request import ModifyClusterNodePoolRequestKubernetesConfig
@@ -1133,6 +1137,7 @@ __all__ = [
     CreateClusterRequestRrsaConfig,
     CreateClusterRequestWorkerDataDisks,
     CreateClusterNodePoolRequestAutoMode,
+    CreateClusterNodePoolRequestAutoScalingScalingConfig,
     CreateClusterNodePoolRequestAutoScaling,
     CreateClusterNodePoolRequestEfloNodeGroup,
     CreateClusterNodePoolRequestInterconnectConfig,
@@ -1185,6 +1190,7 @@ __all__ = [
     DescribeClusterEventsResponseBodyPageInfo,
     DescribeClusterLogsResponseBody,
     DescribeClusterNodePoolDetailResponseBodyAutoMode,
+    DescribeClusterNodePoolDetailResponseBodyAutoScalingScalingConfig,
     DescribeClusterNodePoolDetailResponseBodyAutoScaling,
     DescribeClusterNodePoolDetailResponseBodyEfloNodeGroup,
     DescribeClusterNodePoolDetailResponseBodyInterconnectConfig,
@@ -1209,6 +1215,7 @@ __all__ = [
     DescribeClusterNodePoolDetailResponseBodyStatus,
     DescribeClusterNodePoolDetailResponseBodyTeeConfig,
     DescribeClusterNodePoolsResponseBodyNodepoolsAutoMode,
+    DescribeClusterNodePoolsResponseBodyNodepoolsAutoScalingScalingConfig,
     DescribeClusterNodePoolsResponseBodyNodepoolsAutoScaling,
     DescribeClusterNodePoolsResponseBodyNodepoolsEfloNodeGroup,
     DescribeClusterNodePoolsResponseBodyNodepoolsInterconnectConfig,
@@ -1353,6 +1360,7 @@ __all__ = [
     ModifyClusterRequestOperationPolicyClusterAutoUpgrade,
     ModifyClusterRequestOperationPolicy,
     ModifyClusterRequestSystemEventsLogging,
+    ModifyClusterNodePoolRequestAutoScalingScalingConfig,
     ModifyClusterNodePoolRequestAutoScaling,
     ModifyClusterNodePoolRequestEfloNodeGroup,
     ModifyClusterNodePoolRequestKubernetesConfig,

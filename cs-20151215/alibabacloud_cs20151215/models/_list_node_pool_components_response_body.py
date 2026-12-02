@@ -16,9 +16,9 @@ class ListNodePoolComponentsResponseBody(DaraModel):
     ):
         # The list of node components.
         self.components = components
-        # The maximum number of results to return. Default value: 200.
+        # The maximum number of results per page. Default value: 200.
         self.max_results = max_results
-        # The next token for pagination.
+        # The pagination token.
         self.next_token = next_token
 
     def validate(self):
@@ -68,7 +68,7 @@ class ListNodePoolComponentsResponseBodyComponents(DaraModel):
         name: str = None,
         version: str = None,
     ):
-        # The configuration schema of the node component, including custom parameters and system parameters.
+        # The parameter schema of the node component, including custom parameters and system parameters.
         self.config_schema = config_schema
         # The name of the node component.
         self.name = name
