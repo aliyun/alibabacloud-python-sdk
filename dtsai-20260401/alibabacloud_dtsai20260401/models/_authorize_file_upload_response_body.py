@@ -31,7 +31,7 @@ class AuthorizeFileUploadResponseBody(DaraModel):
         self.authorizations = authorizations
         # The destination OSS bucket.
         self.bucket = bucket
-        # The Base64-encoded PostObject policy, which includes the object key and file size limits.
+        # The Base64-encoded PostObject policy, which includes the object key and file size limit.
         self.encoded_policy = encoded_policy
         # OSS Endpoint
         self.endpoint = endpoint
@@ -43,7 +43,7 @@ class AuthorizeFileUploadResponseBody(DaraModel):
         self.expire_time = expire_time
         # The business semantic status code.
         self.http_status_code = http_status_code
-        # The object key that must be used exactly as provided for the upload.
+        # The object key that must be used as-is for the upload.
         self.object_key = object_key
         # The request ID.
         self.request_id = request_id
@@ -169,9 +169,9 @@ class AuthorizeFileUploadResponseBodyAuthorizations(DaraModel):
         object_key: str = None,
         signature: str = None,
     ):
-        # The Base64-encoded PostObject policy, which includes the object key and file size limits.
+        # The Base64-encoded PostObject policy, which includes the object key and file size limit.
         self.encoded_policy = encoded_policy
-        # The object key that must be used exactly as provided for the upload.
+        # The object key that must be used as-is for the upload.
         self.object_key = object_key
         # The policy signature.
         self.signature = signature

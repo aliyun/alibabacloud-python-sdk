@@ -2,6 +2,8 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
+from typing import Dict, Any
+
 from darabonba.model import DaraModel
 
 class WebSearchRequest(DaraModel):
@@ -11,14 +13,15 @@ class WebSearchRequest(DaraModel):
         max_results: int = None,
         query: str = None,
         region_id: str = None,
+        reserved: Dict[str, Any] = None,
         url_scope_domains: str = None,
         url_scope_mode: str = None,
     ):
-        # The agent name.
+        # The name of the agent.
         self.agent_name = agent_name
         # The maximum number of results to return. Default value: 10. Valid values: 1 to 50.
         self.max_results = max_results
-        # The search query string.
+        # The search query statement.
         # 
         # This parameter is required.
         self.query = query
@@ -26,9 +29,11 @@ class WebSearchRequest(DaraModel):
         # 
         # This parameter is required.
         self.region_id = region_id
-        # A comma-separated list of domain names. The total length cannot exceed 20,480 characters, and the list can contain up to 100 entries. Subdomains are included by default.
+        # This parameter is reserved and does not need to be specified.
+        self.reserved = reserved
+        # A comma-separated list of domain names. The list can contain up to 100 domain names and be up to 20,480 characters in length. Subdomains are included by default.
         self.url_scope_domains = url_scope_domains
-        # The domain scope mode. Valid values: allowOnly and deny. This parameter must be specified together with UrlScopeDomains, or both must be omitted.
+        # The domain name scope mode. Valid values: allowOnly and deny. You must specify both this parameter and UrlScopeDomains or omit both.
         self.url_scope_mode = url_scope_mode
 
     def validate(self):
@@ -51,6 +56,9 @@ class WebSearchRequest(DaraModel):
         if self.region_id is not None:
             result['RegionId'] = self.region_id
 
+        if self.reserved is not None:
+            result['Reserved'] = self.reserved
+
         if self.url_scope_domains is not None:
             result['UrlScopeDomains'] = self.url_scope_domains
 
@@ -72,6 +80,9 @@ class WebSearchRequest(DaraModel):
 
         if m.get('RegionId') is not None:
             self.region_id = m.get('RegionId')
+
+        if m.get('Reserved') is not None:
+            self.reserved = m.get('Reserved')
 
         if m.get('UrlScopeDomains') is not None:
             self.url_scope_domains = m.get('UrlScopeDomains')

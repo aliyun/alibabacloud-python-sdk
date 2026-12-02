@@ -30,7 +30,7 @@ class DescribeDocParserJobResultResponseBody(DaraModel):
         self.result_type = result_type
         # oss url
         self.result_url = result_url
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):

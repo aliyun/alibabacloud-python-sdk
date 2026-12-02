@@ -2,7 +2,7 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
-from typing import BinaryIO
+from typing import BinaryIO, Dict, Any
 
 from darabonba.model import DaraModel
 
@@ -31,33 +31,34 @@ class CreateDocParserJobAdvanceRequest(DaraModel):
         output_format: str = None,
         parse_scene: str = None,
         region_id: str = None,
+        reserved: Dict[str, Any] = None,
         response_mode: str = None,
         result_type: str = None,
         table_format: str = None,
     ):
-        # The name of the agent.
+        # The agent name.
         self.agent_name = agent_name
-        # The Automatic Speech Recognition (ASR) language hint. Valid values: auto, zh, and en. Default value: auto. If set to auto, the language field in the result is empty.
+        # The language hint for Automatic Speech Recognition (ASR). Valid values: auto, zh, and en. Default value: auto. When auto is used, the language field in the result is empty.
         self.asr_language = asr_language
         # Specifies whether to output segmented audio clips to OSS. Default value: true.
         self.audio_clip_output = audio_clip_output
-        # The audio chunk window duration in seconds. This parameter takes effect only for pure audio files. Valid values: 10 to 600. If this parameter is passed in a video request, an InvalidParameter error is returned.
+        # The audio chunk window duration in seconds. This parameter takes effect only for pure audio. Valid values: 10 to 600. If this parameter is passed in a video request, an InvalidParameter error is returned.
         self.audio_window_seconds = audio_window_seconds
         # Specifies whether to generate a one-sentence summary for each segment. Default value: true.
         self.chunk_summary = chunk_summary
-        # Specifies whether to extract the directory and section structure of the document.
+        # Specifies whether to extract the table of contents and section structure of the document. Default value: false.
         self.document_structure = document_structure
         # The format of the input file. Valid values:
         # 
         # - **pdf**: PDF file.
         # 
-        # - **docx**: Word file in DOCX format.
+        # - **docx**: Word document (DOCX format).
         # 
-        # - **doc**: Word file in DOC format.
+        # - **doc**: Word document (DOC format).
         # 
-        # - **pptx**: PowerPoint file in PPTX format.
+        # - **pptx**: PowerPoint presentation (PPTX format).
         # 
-        # - **ppt**: PowerPoint file in PPT format.
+        # - **ppt**: PowerPoint presentation (PPT format).
         # 
         # - **txt**: Plain text file.
         # 
@@ -71,12 +72,12 @@ class CreateDocParserJobAdvanceRequest(DaraModel):
         # 
         # This parameter is required.
         self.file_format = file_format
-        # The name of the file, which must include the file name extension.
+        # The name of the file. The name must include the file name extension.
         # 
         # This parameter is required.
         self.file_name = file_name
         # The HTTP or HTTPS URL of the file to be parsed.
-        # > SDKs for various programming languages also provide the `CreateDocParserJobAdvance` method, which allows you to pass a local file stream (such as InputStream in Java) directly without uploading the file to OSS and constructing a FileUrl in advance. When you use the Advance method, replace the `FileUrl` parameter (URL string) with the `FileUrlObject` parameter (file stream) and keep other request parameters unchanged. The SDK automatically performs the following operations:
+        # > SDKs in various languages also provide the `CreateDocParserJobAdvance` method, which allows you to directly pass a local file stream (such as InputStream in Java) without uploading the file to OSS and constructing a FileUrl in advance. When you use the Advance method, use the `FileUrlObject` parameter (file stream) instead of the `FileUrl` parameter (URL string), and keep other request parameters unchanged. The SDK automatically performs the following operations:
         # > 1. Obtains temporary OSS upload credentials.
         # > 2. Uploads the file stream directly to OSS.
         # > 3. Calls the CreateDocParserJob operation by using the generated OSS URL.
@@ -85,19 +86,19 @@ class CreateDocParserJobAdvanceRequest(DaraModel):
         self.frame_output = frame_output
         # Specifies whether to generate a global summary for the entire media. Default value: true.
         self.global_summary = global_summary
-        # The image handling mode. Valid values: ignore, base64, placeholder, and oss. Default value: oss. If set to oss, image links are returned in the body text.
+        # The image hosting mode. Valid values: ignore, base64, placeholder, and oss. Default value: oss. In oss mode, image links are returned in the body text.
         self.image_mode = image_mode
         # Specifies whether to generate image understanding text. Valid values: full and none. Default value: full.
         self.image_understanding = image_understanding
-        # The media chunking interval in seconds. This parameter takes effect only for videos and when the chunking strategy is set to interval. Valid values: 5 to 600.
+        # The media chunk interval in seconds. This parameter takes effect only for videos. It specifies the duration of each segment in seconds when the interval strategy is used. Valid values: 5 to 600.
         self.media_chunk_interval_seconds = media_chunk_interval_seconds
-        # The chunking strategy. This parameter takes effect only for videos. Valid values: scene and interval. Default value: scene, which chunks the video by scene. If set to interval, the video is chunked by fixed intervals.
+        # The chunking strategy. This parameter takes effect only for videos. Valid values: scene and interval. Default value: scene. In scene mode, the video is chunked by scene. In interval mode, the video is chunked at fixed intervals.
         self.media_chunk_strategy = media_chunk_strategy
-        # The number of media frames extracted per minute. This parameter takes effect only for videos. Valid values: 0 to 30. A value of 0 indicates that the dynamic frame budget is disabled.
+        # The number of frames extracted per minute. This parameter takes effect only for videos. Valid values: 0 to 30. A value of 0 indicates that the dynamic frame budget is disabled.
         self.media_frames_per_minute = media_frames_per_minute
-        # The maximum media frame budget. This parameter takes effect only for videos. It specifies the upper limit of the frame budget. Valid values: 1 to 600. If the lower limit is also set, the lower limit must not be greater than the upper limit.
+        # The maximum media frame budget. This parameter takes effect only for videos. It specifies the upper limit of the frame budget. Valid values: 1 to 600. If the lower limit is also set, the lower limit cannot be greater than the upper limit.
         self.media_max_frame_budget = media_max_frame_budget
-        # The minimum media frame budget. This parameter takes effect only for videos. It specifies the lower limit of the frame budget. Valid values: 1 to 600. If the upper limit is also set, the lower limit must not be greater than the upper limit.
+        # The minimum media frame budget. This parameter takes effect only for videos. It specifies the lower limit of the frame budget. Valid values: 1 to 600. If the upper limit is also set, the lower limit cannot be greater than the upper limit.
         self.media_min_frame_budget = media_min_frame_budget
         # The OSS file URL.
         self.oss_file_url = oss_file_url
@@ -107,15 +108,17 @@ class CreateDocParserJobAdvanceRequest(DaraModel):
         # 
         # This parameter is required.
         self.output_format = output_format
-        # The parsing scene. This parameter takes effect only for document and image parsing. Valid values: general and formula_ocr. Default value: general. If set to formula_ocr, full-page OCR is performed and formulas are output in LaTeX format.
+        # The parsing scene. This parameter takes effect only for document and image parsing. Valid values: general and formula_ocr. Default value: general. In formula_ocr mode, full-page OCR is performed, and formulas are output in LaTeX format.
         self.parse_scene = parse_scene
         # The region ID.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The response mode. Valid values: async and sync. Default value: async, which returns only the JobId and requires the caller to poll for the result. If set to sync, the parsing result is returned synchronously within the same request. For more information, see the response description below.
+        # Reserved for system use. You do not need to specify this parameter.
+        self.reserved = reserved
+        # The response mode. Valid values: async and sync. Default value: async. In async mode, only the JobId is returned, and the caller must poll for the result. In sync mode, the parsing result is returned synchronously within the same request. For more information, see the response description below.
         self.response_mode = response_mode
-        # The result return method. Valid values: content and url. Default value: content, which returns the Markdown body text. If set to url, a temporary OSS download URL is returned.
+        # The result return method. Valid values: content and url. Default value: content. In content mode, the Markdown body text is returned. In url mode, a temporary OSS download URL is returned.
         self.result_type = result_type
         # The table format. Valid values: html and markdown. Default value: markdown.
         self.table_format = table_format
@@ -193,6 +196,9 @@ class CreateDocParserJobAdvanceRequest(DaraModel):
 
         if self.region_id is not None:
             result['RegionId'] = self.region_id
+
+        if self.reserved is not None:
+            result['Reserved'] = self.reserved
 
         if self.response_mode is not None:
             result['ResponseMode'] = self.response_mode
@@ -272,6 +278,9 @@ class CreateDocParserJobAdvanceRequest(DaraModel):
 
         if m.get('RegionId') is not None:
             self.region_id = m.get('RegionId')
+
+        if m.get('Reserved') is not None:
+            self.reserved = m.get('Reserved')
 
         if m.get('ResponseMode') is not None:
             self.response_mode = m.get('ResponseMode')

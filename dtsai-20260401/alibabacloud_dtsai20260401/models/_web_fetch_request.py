@@ -2,6 +2,8 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
+from typing import Dict, Any
+
 from darabonba.model import DaraModel
 
 class WebFetchRequest(DaraModel):
@@ -10,9 +12,10 @@ class WebFetchRequest(DaraModel):
         agent_name: str = None,
         output_format: str = None,
         region_id: str = None,
+        reserved: Dict[str, Any] = None,
         url: str = None,
     ):
-        # The agent name.
+        # The name of the agent.
         self.agent_name = agent_name
         # The output format. Valid values:
         # 
@@ -20,12 +23,14 @@ class WebFetchRequest(DaraModel):
         # 
         # - **html**: HTML format.
         # 
-        # - **text**: plain text format.
+        # - **text**: Plain text format.
         self.output_format = output_format
         # The region ID.
         # 
         # This parameter is required.
         self.region_id = region_id
+        # Reserved for system use. You do not need to specify this parameter.
+        self.reserved = reserved
         # The URL of the target web page to fetch.
         # 
         # This parameter is required.
@@ -48,6 +53,9 @@ class WebFetchRequest(DaraModel):
         if self.region_id is not None:
             result['RegionId'] = self.region_id
 
+        if self.reserved is not None:
+            result['Reserved'] = self.reserved
+
         if self.url is not None:
             result['Url'] = self.url
 
@@ -63,6 +71,9 @@ class WebFetchRequest(DaraModel):
 
         if m.get('RegionId') is not None:
             self.region_id = m.get('RegionId')
+
+        if m.get('Reserved') is not None:
+            self.reserved = m.get('Reserved')
 
         if m.get('Url') is not None:
             self.url = m.get('Url')

@@ -18,7 +18,7 @@ class WebFetchResponseBody(DaraModel):
         url: str = None,
         url_type: str = None,
     ):
-        # The web page content.
+        # The content of the web page.
         self.content = content
         # The actual output format. Valid values:
         # 
@@ -26,7 +26,7 @@ class WebFetchResponseBody(DaraModel):
         # 
         # - **html**: HTML format.
         # 
-        # - **text**: plain text format.
+        # - **text**: Plain text format.
         self.content_format = content_format
         # The error code.
         self.error_code = error_code
@@ -36,19 +36,19 @@ class WebFetchResponseBody(DaraModel):
         self.http_status_code = http_status_code
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
-        # The web page title.
+        # The title of the web page.
         self.title = title
         # The URL of the web page.
         self.url = url
         # The URL classification result. Valid values:
-        # - **static_html**: Static HTML page.
-        # - **dynamic_js**: Single-page application (SPA) page that requires JavaScript rendering.
-        # - **audio**: Audio file.
-        # - **video**: Video file.
-        # - **document**: Document file (PDF, Word, PPT, or Excel).
-        # - **unknown**: Unrecognizable.
+        # - **static_html**: Static HTML pages.
+        # - **dynamic_js**: Single-page application (SPA) pages that require JavaScript rendering.
+        # - **audio**: Audio files.
+        # - **video**: Video files.
+        # - **document**: Document files, such as PDF, Word, PPT, and Excel.
+        # - **unknown**: Unrecognized.
         self.url_type = url_type
 
     def validate(self):

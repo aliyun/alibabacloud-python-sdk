@@ -11,9 +11,9 @@ class DescribeDocParserJobStatusRequest(DaraModel):
         job_id: str = None,
         region_id: str = None,
     ):
-        # The agent name.
+        # The name of the agent.
         self.agent_name = agent_name
-        # The ID of the document parsing task. You can obtain the ID by calling CreateDocParserJob.
+        # The ID of the document parsing task. You can obtain the ID by calling the CreateDocParserJob operation.
         # 
         # This parameter is required.
         self.job_id = job_id

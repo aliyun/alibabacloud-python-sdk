@@ -25,15 +25,15 @@ class WebSearchResponseBody(DaraModel):
         self.error_message = error_message
         # The HTTP status code.
         self.http_status_code = http_status_code
-        # The search query string.
+        # The search query statement.
         self.query = query
         # The request ID.
         self.request_id = request_id
         # The list of search results.
         self.search_result = search_result
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
-        # The total number of results returned.
+        # The actual total number of returned results.
         self.total_results = total_results
 
     def validate(self):
@@ -113,7 +113,7 @@ class WebSearchResponseBodySearchResult(DaraModel):
         title: str = None,
         url: str = None,
     ):
-        # The snippet of the web page content.
+        # The summary of the web page content.
         self.snippet = snippet
         # The title of the web page.
         self.title = title

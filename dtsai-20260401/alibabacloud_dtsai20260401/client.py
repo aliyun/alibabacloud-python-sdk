@@ -293,10 +293,14 @@ class Client(OpenApiClient):
 
     def create_doc_parser_job_with_options(
         self,
-        request: main_models.CreateDocParserJobRequest,
+        tmp_req: main_models.CreateDocParserJobRequest,
         runtime: RuntimeOptions,
     ) -> main_models.CreateDocParserJobResponse:
-        request.validate()
+        tmp_req.validate()
+        request = main_models.CreateDocParserJobShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.reserved):
+            request.reserved_shrink = Utils.array_to_string_with_specified_style(tmp_req.reserved, 'Reserved', 'json')
         query = {}
         if not DaraCore.is_null(request.agent_name):
             query['AgentName'] = request.agent_name
@@ -342,6 +346,8 @@ class Client(OpenApiClient):
             query['ParseScene'] = request.parse_scene
         if not DaraCore.is_null(request.region_id):
             query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.reserved_shrink):
+            query['Reserved'] = request.reserved_shrink
         if not DaraCore.is_null(request.response_mode):
             query['ResponseMode'] = request.response_mode
         if not DaraCore.is_null(request.result_type):
@@ -369,10 +375,14 @@ class Client(OpenApiClient):
 
     async def create_doc_parser_job_with_options_async(
         self,
-        request: main_models.CreateDocParserJobRequest,
+        tmp_req: main_models.CreateDocParserJobRequest,
         runtime: RuntimeOptions,
     ) -> main_models.CreateDocParserJobResponse:
-        request.validate()
+        tmp_req.validate()
+        request = main_models.CreateDocParserJobShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.reserved):
+            request.reserved_shrink = Utils.array_to_string_with_specified_style(tmp_req.reserved, 'Reserved', 'json')
         query = {}
         if not DaraCore.is_null(request.agent_name):
             query['AgentName'] = request.agent_name
@@ -418,6 +428,8 @@ class Client(OpenApiClient):
             query['ParseScene'] = request.parse_scene
         if not DaraCore.is_null(request.region_id):
             query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.reserved_shrink):
+            query['Reserved'] = request.reserved_shrink
         if not DaraCore.is_null(request.response_mode):
             query['ResponseMode'] = request.response_mode
         if not DaraCore.is_null(request.result_type):
@@ -525,7 +537,7 @@ class Client(OpenApiClient):
                 content_type = ''
             )
             oss_header = {
-                'host': Utils.get_endpoint(auth_response_body.get('Endpoint'), use_accelerate, self._endpoint_type),
+                'host': auth_response_body.get('Endpoint'),
                 'OSSAccessKeyId': auth_response_body.get('AccessKeyId'),
                 'policy': auth_response_body.get('EncodedPolicy'),
                 'Signature': auth_response_body.get('Signature'),
@@ -533,7 +545,7 @@ class Client(OpenApiClient):
                 'file': file_obj,
                 'success_action_status': '201'
             }
-            self._post_ossobject(auth_response_body.get('Bucket'), oss_header, runtime)
+            self._upload_ossobject(auth_response_body.get('Bucket'), oss_header, use_accelerate, runtime)
             create_doc_parser_job_req.file_url = f"http://{auth_response_body.get('Bucket')}.{auth_response_body.get('Endpoint')}/{auth_response_body.get('ObjectKey')}"
         create_doc_parser_job_resp = self.create_doc_parser_job_with_options(create_doc_parser_job_req, runtime)
         return create_doc_parser_job_resp
@@ -606,7 +618,7 @@ class Client(OpenApiClient):
                 content_type = ''
             )
             oss_header = {
-                'host': Utils.get_endpoint(auth_response_body.get('Endpoint'), use_accelerate, self._endpoint_type),
+                'host': auth_response_body.get('Endpoint'),
                 'OSSAccessKeyId': auth_response_body.get('AccessKeyId'),
                 'policy': auth_response_body.get('EncodedPolicy'),
                 'Signature': auth_response_body.get('Signature'),
@@ -614,7 +626,7 @@ class Client(OpenApiClient):
                 'file': file_obj,
                 'success_action_status': '201'
             }
-            await self._post_ossobject_async(auth_response_body.get('Bucket'), oss_header, runtime)
+            await self._upload_ossobject_async(auth_response_body.get('Bucket'), oss_header, use_accelerate, runtime)
             create_doc_parser_job_req.file_url = f"http://{auth_response_body.get('Bucket')}.{auth_response_body.get('Endpoint')}/{auth_response_body.get('ObjectKey')}"
         create_doc_parser_job_resp = await self.create_doc_parser_job_with_options_async(create_doc_parser_job_req, runtime)
         return create_doc_parser_job_resp
@@ -781,10 +793,14 @@ class Client(OpenApiClient):
 
     def web_fetch_with_options(
         self,
-        request: main_models.WebFetchRequest,
+        tmp_req: main_models.WebFetchRequest,
         runtime: RuntimeOptions,
     ) -> main_models.WebFetchResponse:
-        request.validate()
+        tmp_req.validate()
+        request = main_models.WebFetchShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.reserved):
+            request.reserved_shrink = Utils.array_to_string_with_specified_style(tmp_req.reserved, 'Reserved', 'json')
         query = {}
         if not DaraCore.is_null(request.agent_name):
             query['AgentName'] = request.agent_name
@@ -792,6 +808,8 @@ class Client(OpenApiClient):
             query['OutputFormat'] = request.output_format
         if not DaraCore.is_null(request.region_id):
             query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.reserved_shrink):
+            query['Reserved'] = request.reserved_shrink
         if not DaraCore.is_null(request.url):
             query['Url'] = request.url
         req = open_api_util_models.OpenApiRequest(
@@ -815,10 +833,14 @@ class Client(OpenApiClient):
 
     async def web_fetch_with_options_async(
         self,
-        request: main_models.WebFetchRequest,
+        tmp_req: main_models.WebFetchRequest,
         runtime: RuntimeOptions,
     ) -> main_models.WebFetchResponse:
-        request.validate()
+        tmp_req.validate()
+        request = main_models.WebFetchShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.reserved):
+            request.reserved_shrink = Utils.array_to_string_with_specified_style(tmp_req.reserved, 'Reserved', 'json')
         query = {}
         if not DaraCore.is_null(request.agent_name):
             query['AgentName'] = request.agent_name
@@ -826,6 +848,8 @@ class Client(OpenApiClient):
             query['OutputFormat'] = request.output_format
         if not DaraCore.is_null(request.region_id):
             query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.reserved_shrink):
+            query['Reserved'] = request.reserved_shrink
         if not DaraCore.is_null(request.url):
             query['Url'] = request.url
         req = open_api_util_models.OpenApiRequest(
@@ -863,10 +887,14 @@ class Client(OpenApiClient):
 
     def web_search_with_options(
         self,
-        request: main_models.WebSearchRequest,
+        tmp_req: main_models.WebSearchRequest,
         runtime: RuntimeOptions,
     ) -> main_models.WebSearchResponse:
-        request.validate()
+        tmp_req.validate()
+        request = main_models.WebSearchShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.reserved):
+            request.reserved_shrink = Utils.array_to_string_with_specified_style(tmp_req.reserved, 'Reserved', 'json')
         query = {}
         if not DaraCore.is_null(request.agent_name):
             query['AgentName'] = request.agent_name
@@ -876,6 +904,8 @@ class Client(OpenApiClient):
             query['Query'] = request.query
         if not DaraCore.is_null(request.region_id):
             query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.reserved_shrink):
+            query['Reserved'] = request.reserved_shrink
         if not DaraCore.is_null(request.url_scope_domains):
             query['UrlScopeDomains'] = request.url_scope_domains
         if not DaraCore.is_null(request.url_scope_mode):
@@ -901,10 +931,14 @@ class Client(OpenApiClient):
 
     async def web_search_with_options_async(
         self,
-        request: main_models.WebSearchRequest,
+        tmp_req: main_models.WebSearchRequest,
         runtime: RuntimeOptions,
     ) -> main_models.WebSearchResponse:
-        request.validate()
+        tmp_req.validate()
+        request = main_models.WebSearchShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.reserved):
+            request.reserved_shrink = Utils.array_to_string_with_specified_style(tmp_req.reserved, 'Reserved', 'json')
         query = {}
         if not DaraCore.is_null(request.agent_name):
             query['AgentName'] = request.agent_name
@@ -914,6 +948,8 @@ class Client(OpenApiClient):
             query['Query'] = request.query
         if not DaraCore.is_null(request.region_id):
             query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.reserved_shrink):
+            query['Reserved'] = request.reserved_shrink
         if not DaraCore.is_null(request.url_scope_domains):
             query['UrlScopeDomains'] = request.url_scope_domains
         if not DaraCore.is_null(request.url_scope_mode):
@@ -950,3 +986,29 @@ class Client(OpenApiClient):
     ) -> main_models.WebSearchResponse:
         runtime = RuntimeOptions()
         return await self.web_search_with_options_async(request, runtime)
+
+    def _upload_ossobject(
+        self,
+        bucket_name: str,
+        form: dict,
+        use_accelerate: bool,
+        runtime: RuntimeOptions,
+    ) -> dict:
+        oss_private_url = self.get_ossprivate_url(runtime)
+        if not DaraCore.is_null(oss_private_url) and oss_private_url != '':
+            return self.post_ossobject_with_url(oss_private_url, bucket_name, form, runtime)
+        form["host"] = Utils.get_endpoint(str(form.get("host")), use_accelerate, self._endpoint_type)
+        return self._post_ossobject(bucket_name, form, runtime)
+
+    async def _upload_ossobject_async(
+        self,
+        bucket_name: str,
+        form: dict,
+        use_accelerate: bool,
+        runtime: RuntimeOptions,
+    ) -> dict:
+        oss_private_url = self.get_ossprivate_url(runtime)
+        if not DaraCore.is_null(oss_private_url) and oss_private_url != '':
+            return await self.post_ossobject_with_url_async(oss_private_url, bucket_name, form, runtime)
+        form["host"] = Utils.get_endpoint(str(form.get("host")), use_accelerate, self._endpoint_type)
+        return await self._post_ossobject_async(bucket_name, form, runtime)
