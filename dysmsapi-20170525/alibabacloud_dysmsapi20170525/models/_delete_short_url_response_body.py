@@ -11,13 +11,12 @@ class DeleteShortUrlResponseBody(DaraModel):
         message: str = None,
         request_id: str = None,
     ):
-        # The status code of the request.
+        # The response code.
         # 
-        # - `OK` indicates the request was successful.
-        # 
+        # - OK indicates that the request was successful.
         # - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
         self.code = code
-        # The response message.
+        # The description of the response code.
         self.message = message
         # The request ID.
         self.request_id = request_id

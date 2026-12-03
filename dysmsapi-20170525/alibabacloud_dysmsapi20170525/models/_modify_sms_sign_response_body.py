@@ -12,16 +12,16 @@ class ModifySmsSignResponseBody(DaraModel):
         request_id: str = None,
         sign_name: str = None,
     ):
-        # 请求状态码。
+        # The status code of the request.
         # 
-        # * 返回OK代表请求成功。
-        # * 其他错误码，请参见[API错误码](https://help.aliyun.com/document_detail/101346.html)。
+        # * A value of OK indicates that the request is successful.
+        # * For other error codes, see [API error codes](https://help.aliyun.com/document_detail/101346.html).
         self.code = code
-        # 状态码的描述。
+        # The description of the status code.
         self.message = message
-        # 请求ID。
+        # The ID of the request.
         self.request_id = request_id
-        # 签名名称。
+        # The name of the signature.
         self.sign_name = sign_name
 
     def validate(self):

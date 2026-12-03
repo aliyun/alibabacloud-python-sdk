@@ -16,7 +16,7 @@ class GetCardSmsDetailsResponseBody(DaraModel):
         message: str = None,
         success: bool = None,
     ):
-        # The access denied details. This parameter is returned only when the RAM check fails.
+        # The details about the access denial. This field is returned only when a RAM permission verification fails.
         self.access_denied_detail = access_denied_detail
         # The card SMS sending result.
         self.card_send_detail_dto = card_send_detail_dto
@@ -87,13 +87,13 @@ class GetCardSmsDetailsResponseBodyCardSendDetailDTO(DaraModel):
         records: List[main_models.GetCardSmsDetailsResponseBodyCardSendDetailDTORecords] = None,
         total_count: int = None,
     ):
-        # The page number.
+        # The current page number.
         self.current_page = current_page
-        # The number of entries per page.
+        # The number of records per page.
         self.page_size = page_size
         # The list of card SMS sending records.
         self.records = records
-        # The total count.
+        # The total number of records.
         self.total_count = total_count
 
     def validate(self):
@@ -161,30 +161,30 @@ class GetCardSmsDetailsResponseBodyCardSendDetailDTORecords(DaraModel):
         self.err_code = err_code
         # The outId passed by the customer.
         self.out_id = out_id
-        # The phone number that received the SMS.
+        # The phone number that received the SMS message.
         self.phone_number = phone_number
-        # The receive time.
+        # The time when the message was received. Format: YYYY-MM-DD HH:mm:ss.
         self.receive_date = receive_date
-        # The SMS receive type.
+        # The type of the received SMS message.
         self.receive_type = receive_type
-        # The render time.
+        # The rendering time. Format: YYYY-MM-DD HH:mm:ss.
         self.render_date = render_date
-        # The parsing status. Valid values:
+        # The rendering status. Valid values:
         # 
-        # - 0: not parsed.
-        # - 1: parsed successfully.
-        # - 3: not parsed.
+        # - 0: not rendered.
+        # - 1: rendered.
+        # - 3: not rendered.
         self.render_status = render_status
-        # The SMS sending time.
+        # The time when the SMS message was sent. Format: YYYY-MM-DD HH:mm:ss.
         self.send_date = send_date
         # The sending status. Valid values:
         # 
-        # - 1: sending.
-        # - 2: sending failed.
-        # - 3: sending succeeded.
-        # - 4: addressing failed.
+        # - 1: Sending.
+        # - 2: Failed.
+        # - 3: Sent.
+        # - 4: Addressing failed.
         self.send_status = send_status
-        # The SMS content. Only text SMS has a value.
+        # The SMS content. This field has a value only for text SMS messages.
         self.sms_content = sms_content
         # The template code.
         self.template_code = template_code

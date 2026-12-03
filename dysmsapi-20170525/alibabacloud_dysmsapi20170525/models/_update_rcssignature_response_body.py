@@ -14,11 +14,20 @@ class UpdateRCSSignatureResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
+        # The details about the access denial.
         self.access_denied_detail = access_denied_detail
+        # The request status code. A value of OK indicates that the request was successful.
         self.code = code
+        # Indicates whether the edit was successful.
         self.data = data
+        # The description of the status code.
         self.message = message
+        # The ID of the request.
         self.request_id = request_id
+        # Indicates whether the call was successful.
+        # 
+        # - **true**: The call was successful.
+        # - **false**: The call failed.
         self.success = success
 
     def validate(self):

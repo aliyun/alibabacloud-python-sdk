@@ -16,7 +16,7 @@ class GetSmsOcrOssInfoRequest(DaraModel):
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
         # The OCR task type. Valid values:
-        # - ICP_DOMAIN: ICP filing screenshot for domain-type links.
+        # - ICP_DOMAIN: ICP filing screenshot for domain name type links.
         self.task_type = task_type
 
     def validate(self):

@@ -11,7 +11,7 @@ class SmsConversionIntlResponseBody(DaraModel):
         message: str = None,
         request_id: str = None,
     ):
-        # The status code. A return value of OK indicates that the request was successful. For other error codes, see [Error Code List](https://help.aliyun.com/document_detail/101346.html?spm=a2c4g.101345.0.0.74326ff2J5EZyt).
+        # The status code. OK indicates that the request was successful. For other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.html?spm=a2c4g.101345.0.0.74326ff2J5EZyt).
         self.code = code
         # The description of the status code.
         self.message = message

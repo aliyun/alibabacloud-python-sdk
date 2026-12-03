@@ -20,19 +20,19 @@ class AddSmsSignRequest(DaraModel):
         sign_type: int = None,
     ):
         self.owner_id = owner_id
-        # The description of the SMS signature scenario. The description cannot exceed 200 characters in length.
+        # The description of the SMS signature scenario. The description can be up to 200 characters in length.
         # 
-        # This is reference information for signature review. Providing a complete application description helps reviewers understand your business scenario and improves review efficiency. Guidelines for filling in:
+        # The description serves as reference information for signature review. A complete description helps reviewers understand your business scenario and improves review efficiency. Guidelines:
         # 
-        # - You can provide the use cases of a business that has been launched.
+        # - Provide the use scenario of your launched business.
         # 
-        # - You can provide real-world SMS message examples to reflect your business scenarios.
+        # - Provide real-scenario SMS examples that reflect your business scenario.
         # 
-        # - You can provide the parameter values passed to variables and describe the business use cases and the reasons for choosing these variable attributes in detail.
+        # - Provide the content of variable parameters and describe the business scenario and the reason for selecting the variable attribute in detail.
         # 
-        # - You can provide the website links, registered domain names, or app store download links of your actual business.
+        # - Provide the website link of your actual business, filed domain name address, or app marketplace download link.
         # 
-        # - For login scenarios, you can provide a test account and password.
+        # - For logon scenarios, provide a test account and password.
         # 
         # This parameter is required.
         self.remark = remark
@@ -42,32 +42,32 @@ class AddSmsSignRequest(DaraModel):
         # 
         # This parameter is required.
         self.sign_file_list = sign_file_list
-        # The signature name. The signature name must comply with the [Signature specifications](~~108076#section-0p8-qn8-mmy~~).
+        # The signature name. The signature name must comply with the [signature specifications](~~108076#section-0p8-qn8-mmy~~).
         # 
-        # > - Signature names are case-insensitive. For example, [Aliyun Communication] and [aliyun communication] are considered the same name.
-        # > - When your verification code signature and general-purpose signature have the same name, the system uses the general-purpose signature to send SMS messages by default.
+        # > - Signature names are case-insensitive. For example, **Aliyun Communication** and **aliyun communication** are considered the same name.
+        # > - If your verification code signature and general-purpose signature have the same name, the system uses the general-purpose signature to send messages by default.
         # 
         # This parameter is required.
         self.sign_name = sign_name
         # The source of the signature. Valid values:
         # 
-        # -  **0**: Full name or abbreviation of an enterprise or public institution.
-        # -  **1**: Full name or abbreviation of a website registered with the Ministry of Industry and Information Technology (MIIT).
-        # -  **2**: Full name or abbreviation of an app.
-        # -  **3**: Full name or abbreviation of an official account or mini program.
-        # -  **4**: Full name or abbreviation of an e-commerce platform store name.
-        # -  **5**: Full name or abbreviation of a trademark name.
+        # - **0**: the full name or abbreviation of an enterprise or public institution.
+        # - **1**: the full name or abbreviation of a website that has an Chinese Chinese Chinese Chinese filing.
+        # - **2**: the full name or abbreviation of an app.
+        # - **3**: the full name or abbreviation of an official account or mini program.
+        # - **4**: the full name or abbreviation of an e-commerce store.
+        # - **5**: the full name or abbreviation of a trademark.
         # 
-        # For detailed descriptions of signature sources, see [Signature source](https://help.aliyun.com/en/sms/user-guide/signature-specifications-1?spm=a2c4g.11186623.0.0.4f9710fder2gR7#section-xup-k46-yi4).
+        # For more information about signature sources, see [Signature sources](https://www.alibabacloud.com/help/en/sms/user-guide/signature-specifications-1#section-xup-k46-yi4).
         # 
-        # >This API does not support applying for signatures whose signature source is **Test or learning** or **Online trial**. If you need to apply for signatures with these two sources, go to the [Short Message Service (SMS) console](https://dysms.console.aliyun.com/domestic/text/sign/add/qualification) to submit your application.
+        # > This operation does not support applying for signatures whose source is **Testing or Learning** or **Online Trial**. To apply for signatures with these sources, go to the [China Chinese Chinese console](https://dysms.console.aliyun.com/domestic/text/sign/add/qualification).
         # 
         # This parameter is required.
         self.sign_source = sign_source
-        # The type of the signature.
+        # The type of the signature. Valid values:
         # 
-        # - **0**: Verification code
-        # - **1**: General-purpose
+        # - **0**: verification code
+        # - **1**: general-purpose
         self.sign_type = sign_type
 
     def validate(self):
@@ -146,15 +146,15 @@ class AddSmsSignRequestSignFileList(DaraModel):
         file_contents: str = None,
         file_suffix: str = None,
     ):
-        # The Base64-encoded string of the qualification certificate file for the signature. The image size cannot exceed 2 MB. In some scenarios, you need to upload a certificate file when you apply for a signature.
+        # The Base64-encoded string of the qualification certificate file for the signature. The image cannot exceed 2 MB. In some scenarios, you must upload a certificate file when applying for a signature.
         # 
-        # For detailed specifications, see [File upload specifications](https://help.aliyun.com/document_detail/463316.html).
+        # For more information, see [File upload specifications](https://help.aliyun.com/document_detail/463316.html).
         # 
         # This parameter is required.
         self.file_contents = file_contents
-        # The format of the signature certificate file. Multiple images can be uploaded. Currently, JPG, PNG, GIF, and JPEG formats are supported. In some scenarios, you need to upload a certificate file when you apply for a signature.
+        # The format of the certificate file for the signature. You can upload multiple images. Supported plaintext formats are JPG, PNG, GIF, and JPEG. In some scenarios, you must upload a certificate file when applying for a signature.
         # 
-        # > If the signature is for third-party use or if you are an individual-certified user whose self-use signature source is an enterprise or public institution name, you also need to upload a certificate file and a power of attorney. For more information, see [Certificate file](https://help.aliyun.com/document_detail/108076.html) and [Power of attorney](https://help.aliyun.com/document_detail/56741.html).
+        # > If the signature is used by others or the signature source of a user who has completed verify your identity - Individual account is an enterprise or public institution name, you must also upload a certificate file and a delegate authorization letter. For details, see [Certificate files](https://help.aliyun.com/document_detail/108076.html) and [Letter of authorization](https://help.aliyun.com/document_detail/56741.html).
         # 
         # This parameter is required.
         self.file_suffix = file_suffix

@@ -13,13 +13,21 @@ class SendRCSRequest(DaraModel):
         template_code: str = None,
         template_param: str = None,
     ):
+        # The external transaction extension field, which is carried in the receipt message.
         self.out_id = out_id
+        # The 11-digit mobile phone number.
+        # 
         # This parameter is required.
         self.phone_numbers = phone_numbers
+        # The SMS signature name.
+        # 
         # This parameter is required.
         self.sign_name = sign_name
+        # The template code.
+        # 
         # This parameter is required.
         self.template_code = template_code
+        # The template parameters in JSON format. Example: {"username":"Xiao Li","account":"1001112"}.
         self.template_param = template_param
 
     def validate(self):

@@ -17,25 +17,23 @@ class QuerySmsTrademarkResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The details of the access denial.
+        # The details about the access denial.
         self.access_denied_detail = access_denied_detail
-        # The status code of the request.
+        # The request status code.
         # 
-        # - `OK` indicates that the request was successful.
-        # 
-        # - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
+        # * OK indicates that the request was successful.
+        # * For other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
         self.code = code
-        # A list of trademark details.
+        # The list of trademark details.
         self.data = data
         # The description of the status code.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request is successful. Valid values:
+        # Indicates whether the call was successful. Valid values:
         # 
-        # - **true**: The request is successful.
-        # 
-        # - **false**: The request fails.
+        # - **true**: The call was successful.
+        # - **false**: The call failed.
         self.success = success
 
     def validate(self):
@@ -109,13 +107,13 @@ class QuerySmsTrademarkResponseBodyData(DaraModel):
     ):
         # The applicant name.
         self.trademark_applicant_name = trademark_applicant_name
-        # The validity period of the trademark.
+        # The effective and expiration date of the exclusive right, in the format of YYYY-MM-DD~YYYY-MM-DD.
         self.trademark_eff_exp_date = trademark_eff_exp_date
-        # The trademark ID.
+        # The trademark material ID.
         self.trademark_id = trademark_id
-        # The name of the trademark.
+        # The trademark name.
         self.trademark_name = trademark_name
-        # The Object Storage Service (OSS) file key for the trademark image.
+        # The image fileKey returned by OSS for the trademark screenshot.
         self.trademark_pic = trademark_pic
         # The URL of the trademark screenshot.
         self.trademark_pic_url = trademark_pic_url

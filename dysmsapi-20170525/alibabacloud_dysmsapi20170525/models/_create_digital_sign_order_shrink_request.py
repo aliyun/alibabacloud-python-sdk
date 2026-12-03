@@ -21,66 +21,51 @@ class CreateDigitalSignOrderShrinkRequest(DaraModel):
         sign_source: int = None,
         submitter: str = None,
     ):
-        # Reserved for future use.
+        # Optional.
         self.extend_message = extend_message
-        # The qualification information. This object is required when you create a signature, or when you update a signature\\"s qualification information.
-        # 
-        # - qualificationCompanyName: Company name. The name can be up to 150 characters long. It cannot consist of only digits or contain symbols other than the middle dot (·), Chinese brackets (【】), Chinese parentheses (（）), English parentheses (()), and spaces.
-        # 
-        # - `qualificationOrganizationCode`: The 18-character Unified Social Credit Identifier (USCI). It must be an 18-digit code or a code that consists of 18 uppercase or lowercase letters and digits.
-        # 
-        # - `qualificationAdminName`: The name of the agent or legal representative. The name must be in Chinese.
-        # 
-        # - `qualificationAdminIDCard`: The 18-digit ID card number of the agent. Only PRC ID cards are supported.
-        # 
-        # - `qualificationLegalPersonName`: The name of the legal representative or agent.
-        # 
-        # - `qualificationLegalPersonIDCard`: The 18-digit ID card number of the legal representative. Only PRC ID cards are supported.
+        # The qualification information. This parameter is required when you create a signature. It is also required when you update a signature and need to change the qualification information.
+        # - qualificationCompanyName: the enterprise name. Only the middle dot (·), Chinese brackets ([], ()), English parentheses (()), and spaces are supported. Other symbols or pure numbers are not allowed. The length cannot exceed 150 characters.
+        # - qualificationOrganizationCode: the unified social credit code of the enterprise (18 digits). Only the 18-digit code consisting of numbers and uppercase or lowercase English letters is supported.
+        # - qualificationAdminName: the name of the handler (in Chinese) or the legal representative.
+        # - qualificationAdminIDCard: the ID card number of the handler (18 digits). Only ID cards are supported. The data validation format is the ID card format (18 digits consisting of numbers and letters).
+        # - qualificationLegalPersonName: the name of the legal representative or the handler.
+        # - qualificationLegalPersonIDCard: the ID card number (18 digits). Only ID cards are supported. The data validation format is the ID card format (18 digits consisting of numbers and letters).
         self.order_context_shrink = order_context_shrink
-        # The operation to perform on the signature. Valid values:
-        # 
-        # - `UPDATE_DIGITALSMS_SIGN`: Update a signature.
-        # 
-        # - `DELETE_DIGITALSMS_SIGN`: Delete a signature.
-        # 
-        # - `CREATE_DIGITALSMS_SIGN`: Create a signature.
+        # Required. The request type. Specifies the operation to perform on the signature based on the enumerated values. Valid values:
+        # - UPDATE_DIGITALSMS_SIGN: Updates the signature.
+        # - DELETE_DIGITALSMS_SIGN: Deletes the signature.
+        # - CREATE_DIGITALSMS_SIGN: Creates the signature.
         self.order_type = order_type
         self.owner_id = owner_id
-        # The ID of the qualification.
+        # Optional.
         self.qualification_id = qualification_id
-        # The version of the qualification.
+        # Optional.
         self.qualification_version = qualification_version
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The unique ID of the signature.
+        # The signature ID, which is the unique identifier of the signature in the system.
         self.sign_id = sign_id
-        # The industry type. This parameter is required when you create or update a signature. It is optional when you delete a signature. Valid values:
-        # 
-        # - `0`: General (GENERAL)
-        # 
-        # - `1`: E-commerce and retail (ECOMMERCE)
+        # The industry type. This parameter is required when you create or update a signature, and is optional when you delete a signature. Valid values:
+        # - 0: GENERAL.
+        # - 1: ECOMMERCE.
         self.sign_industry = sign_industry
-        # The signature name. This parameter is required for creating, updating, and deleting signatures.
+        # The signature name. This parameter is required when you create, update, or delete a signature.
         # 
-        # 1. The name must be 2 to 16 characters in length.
+        # 1. Only pure Chinese, Chinese and English, Chinese and numbers, or English and numbers are supported. The length must be 2 to 16 characters.
         # 
-        # 2. The name can contain Chinese characters, letters, and digits.
-        # 
-        # - Special characters are not allowed, including $, &, %, #, @, !, ^, \\*, (, ), _, +, -, =, {, }, [, ], |, ;, :, \\", ", <, >, ,, ., /, ?, \\~, and .
-        # 
-        # - The name cannot be only letters.
-        # 
-        # - The name cannot be only digits. Spaces are not allowed.
-        # 
+        # 2. Input limits:
+        # - Special characters are not allowed, including but not limited to "$, &, %, #, @, !, ^, *, (, ), _, +, -, =, {, }, [, ], |, , :, \", ", <, >, ,, ., /, ?, ~, semicolon, and `".
+        # - Pure English letters are not supported.
+        # - Pure numbers are not supported. Spaces are strictly prohibited, whether single or multiple consecutive spaces.
         # - Emojis are not allowed.
         self.sign_name = sign_name
-        # The signature source. This parameter is required when you create or update a signature. It is optional when you delete a signature. Valid values:
-        # 
-        # - `0`: Enterprises and public institutions
-        # 
-        # - `2`: App
+        # The signature source. This parameter is required when you create or update a signature, and is optional when you delete a signature. Valid values:
+        # - 0: enterprise or institution.
+        # - 2: app.
+        # - 4: e-commerce or flagship store.
+        # - 5: trademark name.
         self.sign_source = sign_source
-        # The ID of the user who submits the order.
+        # Optional.
         self.submitter = submitter
 
     def validate(self):

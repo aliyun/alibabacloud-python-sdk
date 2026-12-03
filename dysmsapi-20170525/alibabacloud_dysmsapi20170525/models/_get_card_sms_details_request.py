@@ -18,28 +18,28 @@ class GetCardSmsDetailsRequest(DaraModel):
         resource_owner_id: int = None,
         send_date: str = None,
     ):
-        # The card SMS sending ID. When you send a card SMS by calling the [SendCardSms](https://help.aliyun.com/document_detail/434120.html) or [SendBatchCardSms](https://help.aliyun.com/document_detail/434119.html) operation, obtain the BizCardId field from the response.
+        # The card SMS sending ID. You can obtain the value of the BizCardId field from the response when you call the [SendCardSms](https://help.aliyun.com/document_detail/434120.html) or [SendBatchCardSms](https://help.aliyun.com/document_detail/434119.html) operation to send card SMS messages.
         self.biz_card_id = biz_card_id
-        # The digital SMS sending ID. When you send a card SMS by calling the [SendCardSms](https://help.aliyun.com/document_detail/434120.html) or [SendBatchCardSms](https://help.aliyun.com/document_detail/434119.html) operation, obtain the BizDigitalId field from the response.
+        # The digital SMS sending ID. You can obtain the value of the BizDigitalId field from the response when you call the [SendCardSms](https://help.aliyun.com/document_detail/434120.html) or [SendBatchCardSms](https://help.aliyun.com/document_detail/434119.html) operation to send card SMS messages.
         self.biz_digit_id = biz_digit_id
-        # The text SMS sending ID. When you send a card SMS by calling the [SendCardSms](https://help.aliyun.com/document_detail/434120.html) or [SendBatchCardSms](https://help.aliyun.com/document_detail/434119.html) operation, obtain the BizSmsId field from the response.
+        # The text SMS sending ID. You can obtain the value of the BizSmsId field from the response when you call the [SendCardSms](https://help.aliyun.com/document_detail/434120.html) or [SendBatchCardSms](https://help.aliyun.com/document_detail/434119.html) operation to send card SMS messages.
         self.biz_sms_id = biz_sms_id
-        # The current page number when you paginate sending records.
+        # The current page number when viewing sending records by page.
         self.current_page = current_page
         self.owner_id = owner_id
-        # The number of card SMS records to display on each page when you paginate sending records.
+        # The number of card SMS records to display per page when viewing sending records by page.
         # 
         # Valid values: 1 to 50.
         self.page_size = page_size
-        # The domestic mobile phone number that received the SMS. Format: an 11-digit mobile phone number. For example, 1390000****.
+        # The China-based mobile phone number that received the SMS message. Format: an 11-digit phone number, such as 1390000\*\*\*\*.
         # 
         # This parameter is required.
         self.phone_number = phone_number
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The card SMS sending date. Records from the last 30 days can be queried.
+        # The date on which the card SMS message was sent. You can query records from the last 30 days.
         # 
-        # Format: yyyyMMdd. For example, 20240112.
+        # Format: yyyyMMdd. Example: 20240112.
         # 
         # This parameter is required.
         self.send_date = send_date

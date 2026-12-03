@@ -13,19 +13,19 @@ class SendCardSmsResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # 请求状态码。
-        # * 返回OK代表请求成功。
-        # * 其他错误码，请参见[错误码列表](https://help.aliyun.com/document_detail/101346.html)。
+        # The request status code.
+        # * OK indicates that the request was successful.
+        # * For other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
         self.code = code
-        # 返回数据。
+        # The returned data.
         self.data = data
-        # 请求ID。
+        # The request ID.
         self.request_id = request_id
-        # 调用接口是否成功。取值：
+        # Indicates whether the call was successful. Valid values:
         # 
-        # - **true**：调用成功。
+        # - **true**: The call was successful.
         # 
-        # - **false**：调用失败。
+        # - **false**: The call failed.
         self.success = success
 
     def validate(self):
@@ -78,21 +78,21 @@ class SendCardSmsResponseBodyData(DaraModel):
         media_mobiles: str = None,
         not_media_mobiles: str = None,
     ):
-        # 卡片短信发送ID。
+        # The sending ID of the card short message.
         self.biz_card_id = biz_card_id
-        # 数字短信发送ID。
+        # The sending ID of the digital short message.
         self.biz_digital_id = biz_digital_id
-        # 文本短信发送ID。
+        # The sending ID of the text short message.
         self.biz_sms_id = biz_sms_id
-        # 卡片短信模板审核状态。取值：
-        # - **0**：审核中。
-        # - **1**：审核通过。
-        # - **2**：审核不通过。
-        # >  审核不通过的短信可通过**FallbackType**字段设置回落流程。
+        # The review status of the card short message template. Valid values:
+        # - **0**: Under review.
+        # - **1**: Approved.
+        # - **2**: Rejected.
+        # >  Short messages that fail the review can be configured with a fallback process through the **FallbackType** field.
         self.card_tmp_state = card_tmp_state
-        # 接收卡片短信的手机号。
+        # The phone numbers that received the card short message.
         self.media_mobiles = media_mobiles
-        # 回落的手机号。
+        # The phone numbers that fell back.
         self.not_media_mobiles = not_media_mobiles
 
     def validate(self):

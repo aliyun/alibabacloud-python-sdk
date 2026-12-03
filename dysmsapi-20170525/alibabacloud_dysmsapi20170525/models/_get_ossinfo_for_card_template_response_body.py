@@ -13,20 +13,20 @@ class GetOSSInfoForCardTemplateResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # 请求状态码。
+        # The request status code.
         # 
-        # - OK：代表请求成功。
-        # - 其他错误码，请参见[API错误码](https://help.aliyun.com/document_detail/101346.html)。
+        # - OK: The request is successful.
+        # - For other error codes, refer to [API error codes](https://help.aliyun.com/document_detail/101346.html).
         self.code = code
-        # 返回数据。
+        # The response data.
         self.data = data
-        # 请求ID。
+        # The request ID.
         self.request_id = request_id
-        # 调用接口是否成功。取值：
+        # Indicates whether the API operation was called successfully. Valid values:
         # 
-        # - **true**：调用成功。
+        # - **true**: The call was successful.
         # 
-        # - **false**：调用失败。
+        # - **false**: The call failed.
         self.success = success
 
     def validate(self):
@@ -81,21 +81,21 @@ class GetOSSInfoForCardTemplateResponseBodyData(DaraModel):
         signature: str = None,
         start_path: str = None,
     ):
-        # 签名使用的AccessKey ID。
+        # The AccessKey ID used for signing.
         self.access_key_id = access_key_id
-        # 阿里云账号ID。
+        # The Alibaba Cloud account ID.
         self.ali_uid = ali_uid
-        # OSS文件保存桶名称。
+        # The name of the OSS bucket where files are stored.
         self.bucket = bucket
-        # 超时时间戳。单位：秒。
+        # The expiration timestamp. Unit: seconds.
         self.expire_time = expire_time
-        # 访问地址。
+        # The access address.
         self.host = host
-        # 签名策略。
+        # The signature policy.
         self.policy = policy
-        # 短信签名。
+        # The text message signature.
         self.signature = signature
-        # 策略路径。
+        # The start path.
         self.start_path = start_path
 
     def validate(self):

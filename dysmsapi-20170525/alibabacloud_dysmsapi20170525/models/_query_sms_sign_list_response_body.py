@@ -18,21 +18,21 @@ class QuerySmsSignListResponseBody(DaraModel):
         sms_sign_list: List[main_models.QuerySmsSignListResponseBodySmsSignList] = None,
         total_count: int = None,
     ):
-        # The HTTP status code. Valid values:
+        # The request status code. Valid values:
         #  
         # - OK: The request was successful.
         # 
         # - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
         self.code = code
-        # The page number. Default value: **1**.
+        # The current page number. Default value: **1**.
         self.current_page = current_page
         # The description of the status code.
         self.message = message
-        # The number of signatures to return on each page. Default value: **10**. Valid values: **1 to 50**.
+        # The number of signatures displayed per page. Default value: **10**. Valid values: **1 to 50**.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
-        # The list of returned results.
+        # The result list.
         self.sms_sign_list = sms_sign_list
         # The total number of signatures.
         self.total_count = total_count
@@ -115,45 +115,45 @@ class QuerySmsSignListResponseBodySmsSignList(DaraModel):
         trademark_id: int = None,
         authorization_letter_audit_pass: bool = None,
     ):
-        # The APP-ICP filing entity ID.
+        # The ID of the APP-ICP filing entity.
         self.app_icp_record_id = app_icp_record_id
-        # The audit status of the signature. Valid values:
+        # The signature approval status. Valid values:
         # 
-        # - **AUDIT_STATE_INIT**: under review.
+        # - **AUDIT_STATE_INIT**: Under review.
         # 
-        # - **AUDIT_STATE_PASS**: approved.
+        # - **AUDIT_STATE_PASS**: Approved.
         # 
-        # - **AUDIT_STATE_NOT_PASS**: rejected. You can view the rejection reason in the Reason response parameter.
+        # - **AUDIT_STATE_NOT_PASS**: Rejected. Check the Reason response parameter for the rejection reason.
         # 
-        # - **AUDIT_STATE_CANCEL**: review canceled.
+        # - **AUDIT_STATE_CANCEL**: Review canceled.
         self.audit_status = audit_status
-        # The ID of the letter of authorization.
+        # The ID of the authorization letter.
         self.authorization_letter_id = authorization_letter_id
-        # The scenario type of the signature. Valid values:
+        # The signature scenario type. Valid values:
         # 
-        # - Verification code.
+        # - Verification code type.
         # 
-        # - General-purpose.
+        # - General type.
         self.business_type = business_type
-        # The time when the SMS signature was created. The format is yyyy-MM-dd HH:mm:ss.
+        # The date and time when the SMS signature was created, in the format of yyyy-MM-dd HH:mm:ss.
         self.create_date = create_date
-        # The order ID.
+        # The ticket number.
         # 
-        # This parameter is used by auditors when querying the audit. You must provide this order ID if you need to expedite the audit.
+        # Reviewers use this parameter when querying reviews. Provide this ticket number if you need to expedite the review.
         self.order_id = order_id
-        # The audit remarks.
+        # The review remarks.
         # 
-        # - If the audit status is **approved** or **under review**, the Reason parameter is displayed as "No audit remarks".
+        # - If the review status is **Approved** or **Under review**, the Reason parameter displays "No review remarks".
         # 
-        # - If the audit status is **rejected**, the Reason parameter displays the specific reason for the rejection.
+        # - If the review status is **Rejected**, the Reason parameter displays the specific reason for rejection.
         self.reason = reason
         # The signature name.
         self.sign_name = sign_name
-        # The trademark entity ID.
+        # The ID of the trademark entity.
         self.trademark_id = trademark_id
-        # The audit status of the letter of authorization. Valid values:
-        # - true: approved.
-        # - false: not approved (includes all statuses other than approved).
+        # The review status of the authorization letter. Valid values:
+        # - true: Approved.
+        # - false: Not approved (includes all statuses other than approved).
         self.authorization_letter_audit_pass = authorization_letter_audit_pass
 
     def validate(self):
@@ -239,7 +239,7 @@ class QuerySmsSignListResponseBodySmsSignListReason(DaraModel):
         reject_info: str = None,
         reject_sub_info: str = None,
     ):
-        # The time when the signature was rejected. The format is yyyy-MM-dd HH:mm:ss.
+        # The time when the signature was rejected, in the format of yyyy-MM-dd HH:mm:ss.
         self.reject_date = reject_date
         # The reason for the rejection.
         self.reject_info = reject_info

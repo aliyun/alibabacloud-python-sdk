@@ -16,11 +16,20 @@ class CreateRCSTemplateResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
+        # The details returned when access is denied.
         self.access_denied_detail = access_denied_detail
+        # The request status code. A value of OK indicates that the request is successful.
         self.code = code
+        # The returned data, which includes TemplateCode (String).
         self.data = data
+        # The description of the status code.
         self.message = message
+        # The request ID.
         self.request_id = request_id
+        # Indicates whether the call is successful. Valid values:
+        # 
+        # - **true**: The call is successful.
+        # - **false**: The call fails.
         self.success = success
 
     def validate(self):

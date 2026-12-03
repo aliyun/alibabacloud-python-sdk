@@ -15,25 +15,25 @@ class GetSmsOcrOssInfoResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # 访问被拒绝详细信息，只有 RAM 校验失败才会返回此字段。
+        # The access denial details. This field is returned only when the RAM authentication fails.
         self.access_denied_detail = access_denied_detail
-        # 请求状态码。
+        # The request status code.
         # 
-        # - 返回 OK 代表请求成功。
+        # - OK indicates that the request was successful.
         # 
-        # - 其他错误码，请参见 [API 错误码](https://www.alibabacloud.com/help/en/sms/developer-reference/api-error-codes)。
+        # - For other error codes, see [API error codes](https://www.alibabacloud.com/help/en/sms/developer-reference/api-error-codes).
         self.code = code
-        # 状态码的描述。
+        # The description of the status code.
         self.message = message
-        # OSS配置信息。
+        # The OSS configuration information.
         self.model = model
-        # 本次调用请求的 ID，是由阿里云为该请求生成的唯一标识符，可用于排查和定位问题。
+        # The request ID. Alibaba Cloud generates a unique identifier for each request. You can use the request ID to troubleshoot issues.
         self.request_id = request_id
-        # 调用接口是否成功。取值：
+        # Indicates whether the API call was successful. Valid values:
         # 
-        # - true：调用成功。
+        # - true: The call was successful.
         # 
-        # - false：调用失败。
+        # - false: The call failed.
         self.success = success
 
     def validate(self):
@@ -99,19 +99,19 @@ class GetSmsOcrOssInfoResponseBodyModel(DaraModel):
         signature: str = None,
         start_path: str = None,
     ):
-        # 签名使用的 AccessKey ID。
+        # The AccessKey ID used for signing.
         self.access_key_id = access_key_id
-        # bucket名称。
+        # The bucket name.
         self.bucket = bucket
-        # 过期时间戳，单位：秒。
+        # The expiration timestamp. Unit: seconds.
         self.expire_time = expire_time
-        # Host 地址。
+        # The host address.
         self.host = host
-        # 签名策略。
+        # The signature policy.
         self.policy = policy
-        # 根据 AccessKey Secret 和 Policy 计算出的签名信息。调用 OSS API 时，OSS 验证该签名信息，从而确认请求的合法性。
+        # The signature information calculated based on the AccessKey Secret and Policy. When you call an OSS API operation, OSS verifies this signature to confirm the validity of the request.
         self.signature = signature
-        # 策略路径。
+        # The policy path.
         self.start_path = start_path
 
     def validate(self):

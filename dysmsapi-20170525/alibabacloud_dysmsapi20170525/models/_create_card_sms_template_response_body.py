@@ -16,17 +16,15 @@ class CreateCardSmsTemplateResponseBody(DaraModel):
         # The request status code. Valid values:
         # 
         # - OK: The request was successful.
-        # 
-        # - For a list of other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
+        # - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
         self.code = code
-        # The data returned by the operation.
+        # The response object.
         self.data = data
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
+        # Indicates whether the call was successful. Valid values:
         # 
         # - **true**: The call was successful.
-        # 
         # - **false**: The call failed.
         self.success = success
 
@@ -75,9 +73,9 @@ class CreateCardSmsTemplateResponseBodyData(DaraModel):
         self,
         template_code: str = None,
     ):
-        # The code for the card SMS template. You can view the **Template Code** on the **Card SMS** > [template management](https://dysms.console.aliyun.com/domestic/card) page in the console.
+        # The code of the card SMS template. You can view the **Template Code** on the [Template Management](https://dysms.console.aliyun.com/domestic/card) page in the **Card SMS** section of the console.
         # 
-        # > The card SMS template must be approved before it can be used.
+        # > The template must be added and approved.
         self.template_code = template_code
 
     def validate(self):

@@ -23,60 +23,60 @@ class SendCardSmsRequest(DaraModel):
         template_code: str = None,
         template_param: str = None,
     ):
-        # The card message objects.
+        # The card short message objects.
         # 
         # This parameter is required.
         self.card_objects = card_objects
-        # The code of the card message template. On the [Template Management](https://dysms.console.aliyun.com/domestic/card) page of the **Card Messages** module in the console, select the code of an approved card message template.
+        # The card short message template code. Select an approved card short message template code on the [Template management](https://dysms.console.aliyun.com/domestic/card) page under **Card SMS** in the console.
         # 
         # This parameter is required.
         self.card_template_code = card_template_code
-        # The code of the fallback digital message template. This parameter is required if you set **FallbackType** to **DIGITALSMS**.
+        # The template code for the fallback digital short message. This parameter is required when **FallbackType** is set to **DIGITALSMS** for falling back to a digital short message.
         # 
-        # You can view the digital message template list on the [Template Management](https://dysms.console.aliyun.com/domestic/digit) page of the **Digital Messages** module in the console.
+        # You can view the digital short message template list on the [Template management](https://dysms.console.aliyun.com/domestic/digit) page under **Digital SMS** in the console.
         # 
-        # > The template must be added and approved.
+        # >The template must have been added and passed the review.
         self.digital_template_code = digital_template_code
-        # The actual values of the variables in the fallback digital message template. This parameter is required if the digital message template specified by **DigitalTemplateCode** contains variables.
+        # The actual values of the template variables in the fallback digital short message template. This parameter is required when the digital short message template specified by **DigitalTemplateCode** contains variables.
         # 
-        # > If the JSON value contains line breaks, follow the standard JSON protocol.
+        # >If the JSON string needs to contain line breaks, follow the standard JSON protocol.
         self.digital_template_param = digital_template_param
         # The fallback type. Valid values:
-        # - **SMS**: Falls back to a text message for phone numbers that do not support card messages.
-        # - **DIGITALSMS**: Falls back to a digital message for phone numbers that do not support card messages.
-        # - **NONE**: No fallback is required.
+        # - **SMS**: falls back to a text short message for phone numbers that do not support card short messages.
+        # - **DIGITALSMS**: falls back to a digital short message for phone numbers that do not support card short messages.
+        # - **NONE**: no fallback.
         # 
         # This parameter is required.
         self.fallback_type = fallback_type
         # The ID reserved for the caller.
         self.out_id = out_id
-        # The signature name. You can call the [QuerySmsSignList](https://help.aliyun.com/document_detail/419282.html) operation to query the signatures applied for under the current account or view the signature list in the [Short Message Service (SMS) console](https://dysms.console.aliyun.com/domestic/text/sign).
-        # > The signature must be approved.
+        # The SMS signature name. You can call the [QuerySmsSignList](https://help.aliyun.com/document_detail/419282.html) operation to query the signatures that are created for the current account or view the signature list in the [SMS console](https://dysms.console.aliyun.com/domestic/text/sign).
+        # >The signature must have passed the review.
         # 
         # This parameter is required.
         self.sign_name = sign_name
-        # The code of the fallback text message template. This parameter is required if you set **FallbackType** to **SMS**.
+        # The template code for the fallback text short message. This parameter is required when **FallbackType** is set to **SMS** for falling back to a text short message.
         # 
-        # You can call the [QuerySmsTemplateList](https://help.aliyun.com/document_detail/419288.html) operation to query the templates applied for under the current account or view the template list in the [SMS console](https://dysms.console.aliyun.com/domestic/text/template).
-        # > The template must be added and approved.
+        # You can call the [QuerySmsTemplateList](https://help.aliyun.com/document_detail/419288.html) operation to query the templates that are created for the current account or view the template list in the [SMS console](https://dysms.console.aliyun.com/domestic/text/template).
+        # >The template must have been added and passed the review.
         self.sms_template_code = sms_template_code
-        # The actual values of the variables in the fallback text message template. This parameter is required if the text message template specified by **SmsTemplateCode** contains variables.
+        # The actual values of the template variables in the fallback text short message template. This parameter is required when the text short message template specified by **SmsTemplateCode** contains variables.
         # 
-        # > If the JSON value contains line breaks, follow the standard JSON protocol.
+        # >If the JSON string needs to contain line breaks, follow the standard JSON protocol.
         self.sms_template_param = sms_template_param
-        # The extension code of the MO message. An MO message is a message sent to the communications service provider to customize a service, perform a query, or handle other business. The message is charged at the standard rate of the carrier.
-        # > If you do not have such requirements, ignore this parameter.
+        # The uplink short message extension code. Uplink short messages are messages sent to a telecommunications service provider to subscribe to a service, complete a query, or handle a business. Uplink short messages are charged based on the standard SMS rates of the carrier.
+        # >Ignore this field if you do not have the preceding requirements.
         self.sms_up_extend_code = sms_up_extend_code
-        # The code of the custom content template.
+        # The template code for custom message content.
         # 
-        # The custom content is sent to the recipient as a text message template combined with a card parsing link. Log on to the [SMS console](https://dysms.console.aliyun.com/overview), choose **Domestic Messages** or **International/HK/MO/TW Messages**, and view the **Template Code** on the **Template Management** tab.
+        # Custom content is delivered to the terminal in the format of the selected text short message template plus the card parsing link. Log on to the [SMS console](https://dysms.console.aliyun.com/overview), select **Domestic Messages** or **International/Hong Kong, Macao, and Taiwan Messages**, and view the **Template CODE** on the **Template Management** tab.
         # 
-        # > - The template code must be added and approved. To send international or Hong Kong, Macao, or Taiwan messages, use an international or Hong Kong, Macao, or Taiwan message template.
-        # > - For example, if the selected text message template is "You have a new message" and the card parsing link is `1*.cn/2**d`, the final content is `You have a new message 1*.cn/2**d`. Test the message and control the word count before sending.
+        # > - The template code must have been added and passed the review. When sending international/Hong Kong, Macao, and Taiwan messages, use the corresponding international/Hong Kong, Macao, and Taiwan SMS template.
+        # > - Example: If the selected text short message template content is "You have a message to check" and the card parsing link is `1*.cn/2**d`, the final delivered content is `You have a message to check 1*.cn/2**d`. Test and control the character count before sending.
         self.template_code = template_code
-        # The actual values of the variables in the custom content template. This parameter is required if the message template specified by **TemplateCode** contains variables.
+        # The actual values of the template variables in the custom message content template. This parameter is required when the SMS template specified by **TemplateCode** contains variables.
         # 
-        # > If the JSON value contains line breaks, follow the standard JSON protocol.
+        # >If the JSON string needs to contain line breaks, follow the standard JSON protocol.
         self.template_param = template_param
 
     def validate(self):
@@ -180,11 +180,11 @@ class SendCardSmsRequestCardObjects(DaraModel):
         dync_params: str = None,
         mobile: str = None,
     ):
-        # 渲染失败后跳转链接。
+        # The redirect URL when rendering fails.
         self.custom_url = custom_url
-        # 动态参数。动参变量不需要${}
+        # The dynamic parameters. Dynamic parameter variables do not require ${}.
         self.dync_params = dync_params
-        # 接收卡片短信的手机号码。
+        # The phone number that receives the card short message.
         self.mobile = mobile
 
     def validate(self):

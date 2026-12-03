@@ -17,6 +17,7 @@ class CreateSmsTemplateRequest(DaraModel):
         remark: str = None,
         resource_owner_account: str = None,
         resource_owner_id: int = None,
+        sale_sku_code: str = None,
         template_content: str = None,
         template_name: str = None,
         template_rule: str = None,
@@ -24,117 +25,95 @@ class CreateSmsTemplateRequest(DaraModel):
         traffic_driving: str = None,
     ):
         # The business scenario.
-        # 
-        # - If the associated signature\\"s use case is "Live App", `ApplySceneContent` must be an app URL that starts with `http://` or `https://`.
-        # 
-        # - This parameter is required if the associated signature\\"s use case is "Registered Trademark Name" or "organization name".
+        #  - If the scenarios of the SMS signature associated with the template is "Online app", `ApplySceneContent` must be an app link starting with `http://` or `https://`.
+        #  - If the scenarios of the SMS signature associated with the template is "Registered trademark name" or "Enterprise or public institution name", `ApplySceneContent` is required.
         self.apply_scene_content = apply_scene_content
-        # The type of the template for international/Hong Kong, Macao, and Taiwan messages. This parameter is required when **TemplateType** is set to **3**. Valid values:
-        # 
-        # - **0**: notification message.
-        # 
-        # - **1**: promotional message.
-        # 
-        # - **2**: verification code.
+        # The international/Hong Kong (China), Macao (China), and Taiwan (China) template type. This parameter is required when the **TemplateType** parameter is set to **3**. Valid values:
+        # - **0**: SMS notification.
+        # - **1**: Promotional SMS.
+        # - **2**: Verification code.
         self.intl_type = intl_type
-        # Additional information. You can upload supporting documents or business screenshots to help reviewers better understand your business scenario. If you are applying for a promotional message template (where `TemplateType` is `2`), you must upload user authorization materials. For more information, see [Specifications for Uploading User Authorization Materials](https://help.aliyun.com/document_detail/312341.html).
+        # Additional materials. You can upload business proof files or business screenshots to help reviewers understand your business details. If you are applying for a promotional SMS template (TemplateType is 2), upload user authorization proof materials. For specifications, see [User authorization proof material upload specifications](https://help.aliyun.com/document_detail/312341.html).
         self.more_data = more_data
         self.owner_id = owner_id
-        # The name of the signature to associate with the template. The signature must be an approved signature.
+        # The signature name to associate with the template. The associated SMS signature must be an approved signature.
         # 
-        # >Notice: 
+        # <notice>
         # 
-        # - This parameter is required if **TemplateType** is set to **0**, **1**, or **2**.
+        # - This parameter is required when the TemplateType parameter is set to **0**, **1**, or **2**.
         # 
-        # - Associating a signature can expedite the review process. The signature associated here is unrelated to the one you select when sending SMS messages.
+        # - Associating a signature can improve the review efficiency. The signature associated here is not related to the signature selected when sending SMS messages.</notice>
         self.related_sign_name = related_sign_name
-        # Describe the business scenario for the SMS messages, or provide a URL for online scenarios. You must also provide a complete SMS example with actual values for any variables. Complete information increases the chance of template approval. Templates that do not provide this information as specified may be rejected.
+        # Describe your SMS business scenario or provide an online link to the business scenario, and provide a complete SMS example with variable values filled in. Complete information helps improve the template approval rate. Failure to follow the specifications or leaving this field empty may affect the template review result.
         self.remark = remark
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The template content. The content must be 500 characters or less.
+        # The Short Message Service specification code. Only verification code type templates support selecting an SMS service specification.
+        self.sale_sku_code = sale_sku_code
+        # The template content. The content can be up to 500 characters in length.
         # 
-        # The template content and variables must comply with the [SMS Template Specifications](https://help.aliyun.com/document_detail/463161.html). Templates that do not comply may be rejected. You can find common template examples on the [Apply for Template](https://dysms.console.aliyun.com/domestic/text/template/add) page. Using these examples can speed up the review process and increase the approval rate. For variable specifications, see [Variable Specifications for the TemplateContent Parameter](https://help.aliyun.com/document_detail/2806243.html).
+        # The template content and variable content must comply with the [SMS template specifications](https://help.aliyun.com/document_detail/463161.html). Otherwise, the template will fail the review. You can also view common template examples on the [Apply for template](https://dysms.console.aliyun.com/domestic/text/template/add) page. Using example templates can improve the review efficiency and approval rate. For variable specifications, see [TemplateContent parameter variable specifications](https://help.aliyun.com/document_detail/2806243.html).
         # 
         # This parameter is required.
         self.template_content = template_content
-        # The template name. The name must be 30 characters or less.
+        # The template name. The name can be up to 30 characters in length.
         # 
         # This parameter is required.
         self.template_name = template_name
-        # The rules for variables in the template. For instructions on how to define these rules, see [Sample Document](https://help.aliyun.com/document_detail/2806243.html).
+        # The template variable rules. For how to fill in variable rules, see the [example documentation](https://help.aliyun.com/document_detail/2806243.html).
         # 
-        # > - This parameter is required if the message template contains variables.
+        # > - This field is required if the SMS template contains variables.
         self.template_rule = template_rule
         # The SMS type. Valid values:
         # 
-        # - **0**: verification code.
+        # - **0**: Verification code.
+        # - **1**: SMS notification.
+        # - **2**: Promotional SMS.
+        # - **3**: International/Hong Kong (China), Macao (China), and Taiwan (China) message.
         # 
-        # - **1**: notification message.
-        # 
-        # - **2**: promotional message.
-        # 
-        # - **3**: international/Hong Kong, Macao, and Taiwan messages.
-        # 
-        # > Only enterprise-verified users can apply for promotional messages or international/Hong Kong, Macao, and Taiwan messages. For more information about the differences in privileges between individual and enterprise users, see [Usage Notes](https://help.aliyun.com/zh/sms/user-guide/usage-notes?spm=a2c4g.11186623.0.0.67447f576NJnE8).
+        # > Only users that have completed enterprise identity authentication can apply for promotional SMS and international/Hong Kong (China), Macao (China), and Taiwan (China) messages. For details about the differences between individual and enterprise user privileges, see [Usage notes](https://www.alibabacloud.com/help/en/sms/user-guide/usage-notes).
         # 
         # This parameter is required.
         self.template_type = template_type
         # >Warning: 
+        # To manage SMS content security, SMS content that contains traffic-driving information such as phone numbers and links may be blocked by carriers, resulting in delivery failures. Avoid including such information in SMS templates to reduce the risk of delivery failures.
         # 
-        # To control the security of SMS content, messages that contain traffic-driving information, such as phone numbers and links, may be blocked by carriers, which can lead to delivery failures. To reduce this risk, we recommend that you avoid including such information in message templates.
+        # The JSON string of the traffic-driving information list.
+        # >Notice: Pass the value as a JSON string.
         # 
-        # 
-        # 
-        # A JSON string that contains a list of traffic-driving information.
-        # >Notice: The value must be a JSON array serialized into a string.
-        # 
-        # ### 1. Fields
+        # ### 1. Field description:
         # 
         # {
-        # "trafficDrivingType":"traffic driving type",
-        # "trafficDrivingContent":"traffic driving content",
-        # "variableName":"variable name",
-        # "companyName":"organization name",
-        # "organizationCode":"unified social credit code",
-        # "icpNo":"ICP filing or license number",
-        # "icpPicOssKey":"OSS key of the ICP filing screenshot",
-        # "companyDifferentFromSignQuaReason":"Reason for the discrepancy between the organization name and the signature qualification"
+        #     "trafficDrivingType":"Traffic-driving type",
+        #     "trafficDrivingContent":"Traffic-driving content",
+        #     "variableName":"Variable name",
+        #     "companyName":"Enterprise or public institution name",
+        #     "organizationCode":"Unified social credit code",
+        #     "icpNo":"ICP filing/license number",
+        #     "icpPicOssKey":"ICP filing screenshot OssKey",
+        #     "companyDifferentFromSignQuaReason":"Reason why the enterprise name differs from the signature qualification"
         # }
         # 
-        # ### 2. Notes
+        # ### 2. Precautions:
         # 
-        # - If the content is not a variable, do not pass the `variableName` parameter.
+        # - If the content is not a variable, do not pass variableName.
         # 
-        # - If the organization name is different from the one in the signature qualification, pass the `companyDifferentFromSignQuaReason` parameter.
+        # - If the enterprise or public institution name differs from the enterprise name in the signature qualification, pass companyDifferentFromSignQuaReason.
         # 
-        # - If `trafficDrivingType` is set to `DOMAIN`, all parameters in this object are required.
+        # - If trafficDrivingType=DOMAIN, pass all parameters.
         # 
-        # - If `trafficDrivingType` is set to another value, pass the `trafficDrivingType`, `trafficDrivingContent`, `variableName` (if applicable), `companyName`, `organizationCode`, and `companyDifferentFromSignQuaReason` (if applicable) parameters.
+        # - If trafficDrivingType is set to other values, pass trafficDrivingType, trafficDrivingContent, variableName (as needed), companyName, organizationCode, and companyDifferentFromSignQuaReason (as needed).
         # 
-        # ### 3. trafficDrivingType enum values
-        # 
-        # >Warning: 
-        # 
-        # Due to regulatory requirements, mobile phone numbers are not supported.
-        # 
-        # 
-        # 
-        # - DOMAIN: A domain link.
-        # 
-        # - FIXED_PHONE: Fixed-line phone.
-        # 
-        # - 400_PHONE: Phone number prefixed with 400.
-        # 
-        # - 800_PHONE: Phone number prefixed with 800.
-        # 
-        # - 95_PHONE: Phone number prefixed with 95.
-        # 
-        # - 96_PHONE: Phone number prefixed with 96.
-        # 
-        # - 1_PHONE: A 3- to 8-digit phone number that starts with 1.
-        # 
-        # - OTHER_PHONE: Other phone number.
+        # ### 3. Enumerated values for trafficDrivingType:
+        # >Warning: Due to regulatory requirements, mobile phone numbers are not supported.
+        # - DOMAIN: domain name link.
+        # - FIXED_PHONE: landline phone number.
+        # - 400_PHONE: phone number starting with 400.
+        # - 800_PHONE: phone number starting with 800.
+        # - 95_PHONE: phone number starting with 95.
+        # - 96_PHONE: phone number starting with 96.
+        # - 1_PHONE: phone number starting with 1, 3 to 8 digits.
+        # - OTHER_PHONE: other phone number.
         self.traffic_driving = traffic_driving
 
     def validate(self):
@@ -168,6 +147,9 @@ class CreateSmsTemplateRequest(DaraModel):
 
         if self.resource_owner_id is not None:
             result['ResourceOwnerId'] = self.resource_owner_id
+
+        if self.sale_sku_code is not None:
+            result['SaleSkuCode'] = self.sale_sku_code
 
         if self.template_content is not None:
             result['TemplateContent'] = self.template_content
@@ -211,6 +193,9 @@ class CreateSmsTemplateRequest(DaraModel):
 
         if m.get('ResourceOwnerId') is not None:
             self.resource_owner_id = m.get('ResourceOwnerId')
+
+        if m.get('SaleSkuCode') is not None:
+            self.sale_sku_code = m.get('SaleSkuCode')
 
         if m.get('TemplateContent') is not None:
             self.template_content = m.get('TemplateContent')

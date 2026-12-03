@@ -16,23 +16,23 @@ class QuerySmsAuthorizationLetterShrinkRequest(DaraModel):
         state: str = None,
         status: str = None,
     ):
-        # The list of letter of authorization IDs.
+        # The list of authorization letter IDs.
         self.authorization_letter_id_list_shrink = authorization_letter_id_list_shrink
         # The unified social credit code of the authorizing party. The length cannot exceed 150 characters.
         self.organization_code = organization_code
         self.owner_id = owner_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The signature name. If the authorization scope includes multiple signatures when you create the letter of authorization, the letters of authorization that contain the signature are returned.
+        # The signature name. If the authorization scope includes multiple signatures when you create the authorization letter, the authorization letters that contain this signature are returned.
         self.sign_name = sign_name
-        # The review status of the letter of authorization, which is related to the review status of the signature. Valid values:
-        # - **INT**: Pending review. The letter of authorization has been created. After you submit a signature application, it enters the review process.
-        # - **PASSED**: Review passed. When a signature in the authorized signature scope of the letter of authorization passes the review, the status of the letter of authorization changes to PASSED.
+        # The review status of the authorization letter, which is related to the signature review status. Valid values:
+        # - **INT**: Pending review. The authorization letter is created and enters the review process after you submit a signature application.
+        # - **PASSED**: Approved. When a signature in the authorized signature scope of the authorization letter is approved, the status of the authorization letter changes to PASSED.
         self.state = state
-        # The availability status of the letter of authorization, which is related to the validity period of the letter of authorization. Valid values:
+        # The availability status of the authorization letter, which is related to the validity period of the authorization letter. Valid values:
         # 
-        # - **VALID**: Available. The letter of authorization is within the validity period.
-        # - **INVALID**: Unavailable. The letter of authorization has expired.
+        # - **VALID**: Available. The authorization letter is within its validity period.
+        # - **INVALID**: Unavailable. The authorization letter has expired.
         self.status = status
 
     def validate(self):

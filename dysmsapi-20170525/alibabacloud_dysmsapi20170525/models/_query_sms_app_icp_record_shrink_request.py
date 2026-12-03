@@ -12,7 +12,7 @@ class QuerySmsAppIcpRecordShrinkRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # A list of icp record entity IDs.
+        # The list of ICP filing entity IDs.
         # 
         # This parameter is required.
         self.app_icp_record_id_list_shrink = app_icp_record_id_list_shrink

@@ -22,11 +22,11 @@ class TagResourcesRequest(DaraModel):
         self.owner_id = owner_id
         # The product name. Default value: **dysms**.
         self.prod_code = prod_code
-        # The region ID. Default value: **cn-hangzhou**. For more region IDs, see [Endpoints](https://help.aliyun.com/document_detail/419270.html).
+        # The region ID. Default value: **cn-hangzhou**. For more region IDs, see [Service registration](https://help.aliyun.com/document_detail/419270.html).
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The SMS template codes. The number of codes cannot exceed 20.
+        # The SMS template code. You can specify up to 20 template codes.
         self.resource_id = resource_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id

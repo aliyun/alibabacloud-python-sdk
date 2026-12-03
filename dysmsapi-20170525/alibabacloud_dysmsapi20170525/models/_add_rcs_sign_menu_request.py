@@ -10,8 +10,12 @@ class AddRcsSignMenuRequest(DaraModel):
         menu_content: str = None,
         sign_name: str = None,
     ):
+        # The menu content in JSON format. For more information about the menu format, see the MenuContent fixed menu syntax description below.
+        # 
         # This parameter is required.
         self.menu_content = menu_content
+        # The name of the text message signature.
+        # 
         # This parameter is required.
         self.sign_name = sign_name
 

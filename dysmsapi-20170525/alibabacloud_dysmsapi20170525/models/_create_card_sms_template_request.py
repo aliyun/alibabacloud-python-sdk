@@ -14,29 +14,23 @@ class CreateCardSmsTemplateRequest(DaraModel):
         template: Dict[str, Any] = None,
         template_name: str = None,
     ):
-        # The vendors to which the template will be submitted. Valid values:
+        # The manufacturers to which the template is submitted. Valid values:
         # 
-        # - **HuaWei**: Huawei
+        # - **HuaWei**: Huawei.
+        # - **XiaoMi**: Xiaomi.
+        # - **OPPO**: OPPO.
+        # - **VIVO**: VIVO.
+        # - **MEIZU**: Meizu.
+        # - **HONOR**: Honor.
         # 
-        # - **XiaoMi**: Xiaomi
-        # 
-        # - **OPPO**: OPPO
-        # 
-        # - **VIVO**: VIVO
-        # 
-        # - **MEIZU**: MEIZU
-        # 
-        # - **HONOR**: HONOR
-        # 
-        # > If you do not specify this parameter, the system automatically submits the template to all supported mobile phone vendors.
+        # > If this parameter is not specified, the system automatically matches the mobile phone manufacturers that support the template.
         self.factorys = factorys
-        # A description of the template.
+        # The description of the uploaded template.
         self.memo = memo
         # The content of the card SMS template.
         # 
-        # > - For more information about the `Template`, `ExtendInfo`, `TemplateContent`, `TmpCard`, and `Action` fields, see [Card SMS template parameters](https://help.aliyun.com/document_detail/434929.html).
-        # >
-        # > - The content structure varies based on the type of card SMS template. For more information, see [Card SMS template examples](https://help.aliyun.com/document_detail/435361.html).
+        # > - For descriptions of fields such as Template, ExtendInfo, TemplateContent, TmpCard, and Action, see [Card SMS template parameter field descriptions](https://help.aliyun.com/document_detail/434929.html).
+        # > - The content structure varies depending on the type of card SMS template. For more information, see [Card SMS template examples](https://help.aliyun.com/document_detail/435361.html).
         # 
         # This parameter is required.
         self.template = template

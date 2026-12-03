@@ -15,34 +15,29 @@ class QuerySmsSignResponseBody(DaraModel):
         sign_name: str = None,
         sign_status: int = None,
     ):
-        # The status code of the request.
+        # The request status code.
         # 
-        # - `OK` indicates that the request was successful.
-        # 
-        # - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
+        # * A value of OK indicates that the request is successful.
+        # * For other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
         self.code = code
         # The date and time when the SMS signature was created.
         self.create_date = create_date
         # The description of the status code.
         self.message = message
-        # The review reason.
+        # The review remarks.
         # 
-        # - If the review status is **Approved** or **Pending Review**, this parameter is empty.
-        # 
-        # - If the review status is **Rejected**, this parameter provides the reason for the rejection.
+        # - If the review status is **Approved** or **Under review**, the Reason parameter displays "No review remarks".
+        # - If the review status is **Rejected**, the Reason parameter displays the specific reason for the rejection.
         self.reason = reason
         # The request ID.
         self.request_id = request_id
         # The SMS signature.
         self.sign_name = sign_name
-        # The review status of the SMS signature. Valid values:
+        # The review status of the signature. Valid values:
         # 
-        # - **0**: Pending Review.
-        # 
+        # - **0**: Under review.
         # - **1**: Approved.
-        # 
-        # - **2**: Rejected. For details, see the `Reason` parameter.
-        # 
+        # - **2**: Rejected. Check the Reason response parameter for the reason.
         # - **10**: Canceled.
         self.sign_status = sign_status
 

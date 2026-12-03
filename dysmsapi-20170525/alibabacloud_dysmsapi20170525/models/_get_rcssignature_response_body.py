@@ -17,11 +17,20 @@ class GetRCSSignatureResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
+        # The details returned when access is denied.
         self.access_denied_detail = access_denied_detail
+        # The request status code. OK indicates that the request was successful.
         self.code = code
+        # The returned data.
         self.data = data
+        # The description of the status code.
         self.message = message
+        # The request ID.
         self.request_id = request_id
+        # Indicates whether the call was successful. Valid values:
+        # 
+        # - **true**: The call was successful.
+        # - **false**: The call failed.
         self.success = success
 
     def validate(self):
@@ -79,8 +88,6 @@ class GetRCSSignatureResponseBody(DaraModel):
 class GetRCSSignatureResponseBodyData(DaraModel):
     def __init__(
         self,
-        background_image: str = None,
-        bubble_color: str = None,
         category: int = None,
         chatbot_code: str = None,
         chatbot_name: str = None,
@@ -98,23 +105,37 @@ class GetRCSSignatureResponseBodyData(DaraModel):
         sign_id: int = None,
         sign_name: str = None,
     ):
-        self.background_image = background_image
-        self.bubble_color = bubble_color
+        # The industry type code.
         self.category = category
+        # The unique identifier of the Chatbot.
         self.chatbot_code = chatbot_code
+        # The name of the Chatbot.
         self.chatbot_name = chatbot_name
+        # The description.
         self.description = description
+        # The latitude of the address. The value is in numeric format with up to 3 decimal places.
         self.latitude = latitude
+        # The fileKey of the logo image.
         self.logo = logo
+        # The longitude of the address. The value is in numeric format with up to 3 decimal places.
         self.longitude = longitude
+        # The office address.
         self.office_address = office_address
+        # The list of registration results.
         self.register_result_list = register_result_list
+        # The service email address.
         self.service_email = service_email
+        # The service phone number.
         self.service_phone = service_phone
+        # The URL of the terms of service.
         self.service_terms = service_terms
+        # The URL of the official service website.
         self.service_website = service_website
+        # The list of listing results.
         self.shelf_result_list = shelf_result_list
+        # The unique identifier of the signature.
         self.sign_id = sign_id
+        # The signature name.
         self.sign_name = sign_name
 
     def validate(self):
@@ -132,12 +153,6 @@ class GetRCSSignatureResponseBodyData(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
-        if self.background_image is not None:
-            result['BackgroundImage'] = self.background_image
-
-        if self.bubble_color is not None:
-            result['BubbleColor'] = self.bubble_color
-
         if self.category is not None:
             result['Category'] = self.category
 
@@ -194,12 +209,6 @@ class GetRCSSignatureResponseBodyData(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
-        if m.get('BackgroundImage') is not None:
-            self.background_image = m.get('BackgroundImage')
-
-        if m.get('BubbleColor') is not None:
-            self.bubble_color = m.get('BubbleColor')
-
         if m.get('Category') is not None:
             self.category = m.get('Category')
 
@@ -264,9 +273,17 @@ class GetRCSSignatureResponseBodyDataShelfResultList(DaraModel):
         shelf_status: int = None,
         shelf_status_reasons: List[main_models.GetRCSSignatureResponseBodyDataShelfResultListShelfStatusReasons] = None,
     ):
+        # The carrier code.
         self.operator_code = operator_code
+        # The product type.
         self.product_type = product_type
+        # The listing status. Valid values:
+        # 
+        # - **1**: Listing in progress.
+        # - **2**: Listing succeeded.
+        # - **3**: Listing failed.
         self.shelf_status = shelf_status
+        # The list of listing status reasons.
         self.shelf_status_reasons = shelf_status_reasons
 
     def validate(self):
@@ -321,7 +338,9 @@ class GetRCSSignatureResponseBodyDataShelfResultListShelfStatusReasons(DaraModel
         reason_code: str = None,
         reason_desc_list: List[str] = None,
     ):
+        # The reason code of the listing status.
         self.reason_code = reason_code
+        # The list of reason descriptions.
         self.reason_desc_list = reason_desc_list
 
     def validate(self):
@@ -359,10 +378,19 @@ class GetRCSSignatureResponseBodyDataRegisterResultList(DaraModel):
         register_status: int = None,
         register_status_reasons: List[main_models.GetRCSSignatureResponseBodyDataRegisterResultListRegisterStatusReasons] = None,
     ):
+        # The carrier code.
         self.operator_code = operator_code
+        # The product type.
         self.product_type = product_type
+        # The time when the registration was completed, in the format of YYYY-MM-DD HH:mm:ss.
         self.register_complete_time = register_complete_time
+        # The registration status. Valid values:
+        # 
+        # - **1**: Registration in progress.
+        # - **2**: Registration failed.
+        # - **3**: Registration succeeded.
         self.register_status = register_status
+        # The list of registration status reasons.
         self.register_status_reasons = register_status_reasons
 
     def validate(self):
@@ -423,7 +451,9 @@ class GetRCSSignatureResponseBodyDataRegisterResultListRegisterStatusReasons(Dar
         reason_code: str = None,
         reason_desc_list: List[str] = None,
     ):
+        # The reason code of the registration status.
         self.reason_code = reason_code
+        # The list of reason descriptions.
         self.reason_desc_list = reason_desc_list
 
     def validate(self):

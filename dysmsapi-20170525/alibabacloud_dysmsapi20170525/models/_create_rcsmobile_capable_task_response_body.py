@@ -16,11 +16,17 @@ class CreateRCSMobileCapableTaskResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
+        # The details of the access denial.
         self.access_denied_detail = access_denied_detail
+        # The status code of the request. A value of OK indicates that the request is successful.
         self.code = code
+        # The returned data. For more information, see the Data response structure description below.
         self.data = data
+        # The description of the status code.
         self.message = message
+        # The request ID.
         self.request_id = request_id
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):

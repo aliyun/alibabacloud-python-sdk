@@ -9,7 +9,7 @@ class GetRCSSignatureRequest(DaraModel):
         self,
         sign_name: str = None,
     ):
-        # 签名名称
+        # The name of the 5G message signature.
         self.sign_name = sign_name
 
     def validate(self):

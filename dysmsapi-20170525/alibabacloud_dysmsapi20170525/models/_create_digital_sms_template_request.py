@@ -19,7 +19,7 @@ class CreateDigitalSmsTemplateRequest(DaraModel):
         template_name: str = None,
     ):
         self.owner_id = owner_id
-        # The application description. Describe your business use case for the template.
+        # The application description for the SMS template. Describe your business scenarios in the description.
         # 
         # This parameter is required.
         self.remark = remark
@@ -27,11 +27,11 @@ class CreateDigitalSmsTemplateRequest(DaraModel):
         self.resource_owner_id = resource_owner_id
         # The signature.
         self.sign_name = sign_name
-        # An array of objects that define the template content.
+        # The content array of the SMS template.
         # 
         # This parameter is required.
         self.template_contents = template_contents
-        # The template name. The name can contain up to 20 characters.
+        # The name of the template. The name cannot exceed 20 characters in length.
         # 
         # This parameter is required.
         self.template_name = template_name
@@ -108,13 +108,13 @@ class CreateDigitalSmsTemplateRequestTemplateContents(DaraModel):
         file_size: int = None,
         file_suffix: str = None,
     ):
-        # The file content, converted to a Base64 string. The file must be UTF-8 encoded before the Base64 conversion.
+        # The Base64-encoded content of the file. Convert the binary array of the file to Base64 by using the UTF-8 encoding format.
         self.file_contents = file_contents
-        # The file name without the extension.
+        # The name of the file. Do not include the file name extension.
         self.file_name = file_name
-        # The file size, in bytes.
+        # The size of the file. Unit: bytes.
         self.file_size = file_size
-        # The file suffix. Supported formats are `txt` for text; `gif`, `jpg`, and `png` for images; `mp3` for audio; and `mp4` for video. You can upload only one video file per template.
+        # The file name extension. Text content must be in TXT format. Images support GIF, JPG, and PNG formats. Audio files support the MP3 format. Video files support the MP4 format. Only one video file can be uploaded.
         self.file_suffix = file_suffix
 
     def validate(self):

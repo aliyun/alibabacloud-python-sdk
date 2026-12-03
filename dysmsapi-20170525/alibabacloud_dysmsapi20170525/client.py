@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Dict
 
 from alibabacloud_dysmsapi20170525 import models as main_models
+from alibabacloud_gateway_pop.client import Client as GatewayClientClient
 from alibabacloud_tea_openapi import utils_models as open_api_util_models
 from alibabacloud_tea_openapi.client import Client as OpenApiClient
 from alibabacloud_tea_openapi.utils import Utils
@@ -20,6 +21,9 @@ class Client(OpenApiClient):
         config: open_api_util_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'Dysmsapi'
+        gateway_client = GatewayClientClient()
+        self._spi = gateway_client
         self._endpoint_rule = 'central'
         self._endpoint_map = {
             'ap-southeast-1': 'dysmsapi.ap-southeast-1.aliyuncs.com',
@@ -27,18 +31,7 @@ class Client(OpenApiClient):
             'cn-beijing': 'dysmsapi-proxy.cn-beijing.aliyuncs.com',
             'cn-hongkong': 'dysmsapi-xman.cn-hongkong.aliyuncs.com',
             'eu-central-1': 'dysmsapi.eu-central-1.aliyuncs.com',
-            'us-east-1': 'dysmsapi.us-east-1.aliyuncs.com',
-            'cn-zhangjiakou': 'dysmsapi.aliyuncs.com',
-            'cn-shenzhen-finance-1': 'dysmsapi.aliyuncs.com',
-            'cn-shenzhen': 'dysmsapi.aliyuncs.com',
-            'cn-shanghai-finance-1': 'dysmsapi.aliyuncs.com',
-            'cn-qingdao': 'dysmsapi.aliyuncs.com',
-            'cn-north-2-gov-1': 'dysmsapi.aliyuncs.com',
-            'cn-huhehaote': 'dysmsapi.aliyuncs.com',
-            'cn-hangzhou-finance': 'dysmsapi.aliyuncs.com',
-            'cn-hangzhou': 'dysmsapi.aliyuncs.com',
-            'cn-chengdu': 'dysmsapi.aliyuncs.com',
-            'cn-beijing-finance-1': 'dysmsapi.aliyuncs.com'
+            'us-east-1': 'dysmsapi.us-east-1.aliyuncs.com'
         }
         self.check_config(config)
         self._endpoint = self.get_endpoint('dysmsapi', self._region_id, self._endpoint_rule, self._network, self._suffix, self._endpoint_map, self._endpoint)
@@ -508,6 +501,80 @@ class Client(OpenApiClient):
     ) -> main_models.AddSmsTemplateResponse:
         runtime = RuntimeOptions()
         return await self.add_sms_template_with_options_async(request, runtime)
+
+    def add_template_sign_rel_with_options(
+        self,
+        request: main_models.AddTemplateSignRelRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.AddTemplateSignRelResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.sign_names):
+            query['SignNames'] = request.sign_names
+        if not DaraCore.is_null(request.template_code):
+            query['TemplateCode'] = request.template_code
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'AddTemplateSignRel',
+            version = '2017-05-25',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.AddTemplateSignRelResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def add_template_sign_rel_with_options_async(
+        self,
+        request: main_models.AddTemplateSignRelRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.AddTemplateSignRelResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.sign_names):
+            query['SignNames'] = request.sign_names
+        if not DaraCore.is_null(request.template_code):
+            query['TemplateCode'] = request.template_code
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'AddTemplateSignRel',
+            version = '2017-05-25',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.AddTemplateSignRelResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def add_template_sign_rel(
+        self,
+        request: main_models.AddTemplateSignRelRequest,
+    ) -> main_models.AddTemplateSignRelResponse:
+        runtime = RuntimeOptions()
+        return self.add_template_sign_rel_with_options(request, runtime)
+
+    async def add_template_sign_rel_async(
+        self,
+        request: main_models.AddTemplateSignRelRequest,
+    ) -> main_models.AddTemplateSignRelResponse:
+        runtime = RuntimeOptions()
+        return await self.add_template_sign_rel_with_options_async(request, runtime)
 
     def change_signature_qualification_with_options(
         self,
@@ -1068,6 +1135,88 @@ class Client(OpenApiClient):
     ) -> main_models.CreateDigitalSmsTemplateResponse:
         runtime = RuntimeOptions()
         return await self.create_digital_sms_template_with_options_async(request, runtime)
+
+    def create_rcsasset_with_options(
+        self,
+        request: main_models.CreateRCSAssetRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateRCSAssetResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.asset_file_oss_key):
+            query['AssetFileOssKey'] = request.asset_file_oss_key
+        if not DaraCore.is_null(request.asset_file_type):
+            query['AssetFileType'] = request.asset_file_type
+        if not DaraCore.is_null(request.sign_name):
+            query['SignName'] = request.sign_name
+        if not DaraCore.is_null(request.thumbnail_file_oss_key):
+            query['ThumbnailFileOssKey'] = request.thumbnail_file_oss_key
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateRCSAsset',
+            version = '2017-05-25',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateRCSAssetResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_rcsasset_with_options_async(
+        self,
+        request: main_models.CreateRCSAssetRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateRCSAssetResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.asset_file_oss_key):
+            query['AssetFileOssKey'] = request.asset_file_oss_key
+        if not DaraCore.is_null(request.asset_file_type):
+            query['AssetFileType'] = request.asset_file_type
+        if not DaraCore.is_null(request.sign_name):
+            query['SignName'] = request.sign_name
+        if not DaraCore.is_null(request.thumbnail_file_oss_key):
+            query['ThumbnailFileOssKey'] = request.thumbnail_file_oss_key
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateRCSAsset',
+            version = '2017-05-25',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateRCSAssetResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_rcsasset(
+        self,
+        request: main_models.CreateRCSAssetRequest,
+    ) -> main_models.CreateRCSAssetResponse:
+        runtime = RuntimeOptions()
+        return self.create_rcsasset_with_options(request, runtime)
+
+    async def create_rcsasset_async(
+        self,
+        request: main_models.CreateRCSAssetRequest,
+    ) -> main_models.CreateRCSAssetResponse:
+        runtime = RuntimeOptions()
+        return await self.create_rcsasset_with_options_async(request, runtime)
 
     def create_rcsmobile_capable_task_with_options(
         self,
@@ -1712,6 +1861,8 @@ class Client(OpenApiClient):
             query['ResourceOwnerAccount'] = request.resource_owner_account
         if not DaraCore.is_null(request.resource_owner_id):
             query['ResourceOwnerId'] = request.resource_owner_id
+        if not DaraCore.is_null(request.sale_sku_code):
+            query['SaleSkuCode'] = request.sale_sku_code
         if not DaraCore.is_null(request.template_content):
             query['TemplateContent'] = request.template_content
         if not DaraCore.is_null(request.template_name):
@@ -1768,6 +1919,8 @@ class Client(OpenApiClient):
             query['ResourceOwnerAccount'] = request.resource_owner_account
         if not DaraCore.is_null(request.resource_owner_id):
             query['ResourceOwnerId'] = request.resource_owner_id
+        if not DaraCore.is_null(request.sale_sku_code):
+            query['SaleSkuCode'] = request.sale_sku_code
         if not DaraCore.is_null(request.template_content):
             query['TemplateContent'] = request.template_content
         if not DaraCore.is_null(request.template_name):
@@ -1994,6 +2147,80 @@ class Client(OpenApiClient):
     ) -> main_models.DeleteExtCodeSignResponse:
         runtime = RuntimeOptions()
         return await self.delete_ext_code_sign_with_options_async(request, runtime)
+
+    def delete_rcsasset_with_options(
+        self,
+        request: main_models.DeleteRCSAssetRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteRCSAssetResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.asset_code):
+            query['AssetCode'] = request.asset_code
+        if not DaraCore.is_null(request.sign_name):
+            query['SignName'] = request.sign_name
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteRCSAsset',
+            version = '2017-05-25',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteRCSAssetResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def delete_rcsasset_with_options_async(
+        self,
+        request: main_models.DeleteRCSAssetRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteRCSAssetResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.asset_code):
+            query['AssetCode'] = request.asset_code
+        if not DaraCore.is_null(request.sign_name):
+            query['SignName'] = request.sign_name
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteRCSAsset',
+            version = '2017-05-25',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteRCSAssetResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def delete_rcsasset(
+        self,
+        request: main_models.DeleteRCSAssetRequest,
+    ) -> main_models.DeleteRCSAssetResponse:
+        runtime = RuntimeOptions()
+        return self.delete_rcsasset_with_options(request, runtime)
+
+    async def delete_rcsasset_async(
+        self,
+        request: main_models.DeleteRCSAssetRequest,
+    ) -> main_models.DeleteRCSAssetResponse:
+        runtime = RuntimeOptions()
+        return await self.delete_rcsasset_with_options_async(request, runtime)
 
     def delete_short_url_with_options(
         self,
@@ -2330,6 +2557,80 @@ class Client(OpenApiClient):
     ) -> main_models.DeleteSmsTemplateResponse:
         runtime = RuntimeOptions()
         return await self.delete_sms_template_with_options_async(request, runtime)
+
+    def delete_template_sign_rel_with_options(
+        self,
+        request: main_models.DeleteTemplateSignRelRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteTemplateSignRelResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.sign_names):
+            query['SignNames'] = request.sign_names
+        if not DaraCore.is_null(request.template_code):
+            query['TemplateCode'] = request.template_code
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteTemplateSignRel',
+            version = '2017-05-25',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteTemplateSignRelResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def delete_template_sign_rel_with_options_async(
+        self,
+        request: main_models.DeleteTemplateSignRelRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteTemplateSignRelResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.sign_names):
+            query['SignNames'] = request.sign_names
+        if not DaraCore.is_null(request.template_code):
+            query['TemplateCode'] = request.template_code
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteTemplateSignRel',
+            version = '2017-05-25',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteTemplateSignRelResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def delete_template_sign_rel(
+        self,
+        request: main_models.DeleteTemplateSignRelRequest,
+    ) -> main_models.DeleteTemplateSignRelResponse:
+        runtime = RuntimeOptions()
+        return self.delete_template_sign_rel_with_options(request, runtime)
+
+    async def delete_template_sign_rel_async(
+        self,
+        request: main_models.DeleteTemplateSignRelRequest,
+    ) -> main_models.DeleteTemplateSignRelResponse:
+        runtime = RuntimeOptions()
+        return await self.delete_template_sign_rel_with_options_async(request, runtime)
 
     def get_card_sms_details_with_options(
         self,
@@ -4095,6 +4396,166 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.query_page_smart_short_url_log_with_options_async(request, runtime)
 
+    def query_rcsasset_detail_with_options(
+        self,
+        request: main_models.QueryRCSAssetDetailRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.QueryRCSAssetDetailResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.asset_code):
+            query['AssetCode'] = request.asset_code
+        if not DaraCore.is_null(request.sign_name):
+            query['SignName'] = request.sign_name
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'QueryRCSAssetDetail',
+            version = '2017-05-25',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.QueryRCSAssetDetailResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def query_rcsasset_detail_with_options_async(
+        self,
+        request: main_models.QueryRCSAssetDetailRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.QueryRCSAssetDetailResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.asset_code):
+            query['AssetCode'] = request.asset_code
+        if not DaraCore.is_null(request.sign_name):
+            query['SignName'] = request.sign_name
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'QueryRCSAssetDetail',
+            version = '2017-05-25',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.QueryRCSAssetDetailResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def query_rcsasset_detail(
+        self,
+        request: main_models.QueryRCSAssetDetailRequest,
+    ) -> main_models.QueryRCSAssetDetailResponse:
+        runtime = RuntimeOptions()
+        return self.query_rcsasset_detail_with_options(request, runtime)
+
+    async def query_rcsasset_detail_async(
+        self,
+        request: main_models.QueryRCSAssetDetailRequest,
+    ) -> main_models.QueryRCSAssetDetailResponse:
+        runtime = RuntimeOptions()
+        return await self.query_rcsasset_detail_with_options_async(request, runtime)
+
+    def query_rcsasset_list_with_options(
+        self,
+        request: main_models.QueryRCSAssetListRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.QueryRCSAssetListResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.asset_code):
+            query['AssetCode'] = request.asset_code
+        if not DaraCore.is_null(request.expire_status):
+            query['ExpireStatus'] = request.expire_status
+        if not DaraCore.is_null(request.page_no):
+            query['PageNo'] = request.page_no
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.sign_name):
+            query['SignName'] = request.sign_name
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'QueryRCSAssetList',
+            version = '2017-05-25',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.QueryRCSAssetListResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def query_rcsasset_list_with_options_async(
+        self,
+        request: main_models.QueryRCSAssetListRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.QueryRCSAssetListResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.asset_code):
+            query['AssetCode'] = request.asset_code
+        if not DaraCore.is_null(request.expire_status):
+            query['ExpireStatus'] = request.expire_status
+        if not DaraCore.is_null(request.page_no):
+            query['PageNo'] = request.page_no
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.sign_name):
+            query['SignName'] = request.sign_name
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'QueryRCSAssetList',
+            version = '2017-05-25',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.QueryRCSAssetListResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def query_rcsasset_list(
+        self,
+        request: main_models.QueryRCSAssetListRequest,
+    ) -> main_models.QueryRCSAssetListResponse:
+        runtime = RuntimeOptions()
+        return self.query_rcsasset_list_with_options(request, runtime)
+
+    async def query_rcsasset_list_async(
+        self,
+        request: main_models.QueryRCSAssetListRequest,
+    ) -> main_models.QueryRCSAssetListResponse:
+        runtime = RuntimeOptions()
+        return await self.query_rcsasset_list_with_options_async(request, runtime)
+
     def query_rcsmobile_capable_with_options(
         self,
         request: main_models.QueryRCSMobileCapableRequest,
@@ -4508,6 +4969,8 @@ class Client(OpenApiClient):
             query['ResourceOwnerId'] = request.resource_owner_id
         if not DaraCore.is_null(request.sign_name):
             query['SignName'] = request.sign_name
+        if not DaraCore.is_null(request.sku_code):
+            query['SkuCode'] = request.sku_code
         if not DaraCore.is_null(request.start_date):
             query['StartDate'] = request.start_date
         if not DaraCore.is_null(request.template_type):
@@ -4554,6 +5017,8 @@ class Client(OpenApiClient):
             query['ResourceOwnerId'] = request.resource_owner_id
         if not DaraCore.is_null(request.sign_name):
             query['SignName'] = request.sign_name
+        if not DaraCore.is_null(request.sku_code):
+            query['SkuCode'] = request.sku_code
         if not DaraCore.is_null(request.start_date):
             query['StartDate'] = request.start_date
         if not DaraCore.is_null(request.template_type):
@@ -5336,6 +5801,8 @@ class Client(OpenApiClient):
             query['ResourceOwnerAccount'] = request.resource_owner_account
         if not DaraCore.is_null(request.resource_owner_id):
             query['ResourceOwnerId'] = request.resource_owner_id
+        if not DaraCore.is_null(request.sku_code):
+            query['SkuCode'] = request.sku_code
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -5372,6 +5839,8 @@ class Client(OpenApiClient):
             query['ResourceOwnerAccount'] = request.resource_owner_account
         if not DaraCore.is_null(request.resource_owner_id):
             query['ResourceOwnerId'] = request.resource_owner_id
+        if not DaraCore.is_null(request.sku_code):
+            query['SkuCode'] = request.sku_code
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -6299,6 +6768,76 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.send_sms_with_options_async(request, runtime)
 
+    def send_test_verification_with_options(
+        self,
+        request: main_models.SendTestVerificationRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.SendTestVerificationResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.phone):
+            query['Phone'] = request.phone
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'SendTestVerification',
+            version = '2017-05-25',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SendTestVerificationResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def send_test_verification_with_options_async(
+        self,
+        request: main_models.SendTestVerificationRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.SendTestVerificationResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.phone):
+            query['Phone'] = request.phone
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'SendTestVerification',
+            version = '2017-05-25',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SendTestVerificationResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def send_test_verification(
+        self,
+        request: main_models.SendTestVerificationRequest,
+    ) -> main_models.SendTestVerificationResponse:
+        runtime = RuntimeOptions()
+        return self.send_test_verification_with_options(request, runtime)
+
+    async def send_test_verification_async(
+        self,
+        request: main_models.SendTestVerificationRequest,
+    ) -> main_models.SendTestVerificationResponse:
+        runtime = RuntimeOptions()
+        return await self.send_test_verification_with_options_async(request, runtime)
+
     def sms_conversion_intl_with_options(
         self,
         request: main_models.SmsConversionIntlRequest,
@@ -6872,10 +7411,6 @@ class Client(OpenApiClient):
     ) -> main_models.UpdateRCSSignatureResponse:
         request.validate()
         query = {}
-        if not DaraCore.is_null(request.background_image):
-            query['BackgroundImage'] = request.background_image
-        if not DaraCore.is_null(request.bubble_color):
-            query['BubbleColor'] = request.bubble_color
         if not DaraCore.is_null(request.category):
             query['Category'] = request.category
         if not DaraCore.is_null(request.description):
@@ -6924,10 +7459,6 @@ class Client(OpenApiClient):
     ) -> main_models.UpdateRCSSignatureResponse:
         request.validate()
         query = {}
-        if not DaraCore.is_null(request.background_image):
-            query['BackgroundImage'] = request.background_image
-        if not DaraCore.is_null(request.bubble_color):
-            query['BubbleColor'] = request.bubble_color
         if not DaraCore.is_null(request.category):
             query['Category'] = request.category
         if not DaraCore.is_null(request.description):
@@ -7310,6 +7841,8 @@ class Client(OpenApiClient):
             query['ResourceOwnerAccount'] = request.resource_owner_account
         if not DaraCore.is_null(request.resource_owner_id):
             query['ResourceOwnerId'] = request.resource_owner_id
+        if not DaraCore.is_null(request.sale_sku_code):
+            query['SaleSkuCode'] = request.sale_sku_code
         if not DaraCore.is_null(request.template_code):
             query['TemplateCode'] = request.template_code
         if not DaraCore.is_null(request.template_content):
@@ -7368,6 +7901,8 @@ class Client(OpenApiClient):
             query['ResourceOwnerAccount'] = request.resource_owner_account
         if not DaraCore.is_null(request.resource_owner_id):
             query['ResourceOwnerId'] = request.resource_owner_id
+        if not DaraCore.is_null(request.sale_sku_code):
+            query['SaleSkuCode'] = request.sale_sku_code
         if not DaraCore.is_null(request.template_code):
             query['TemplateCode'] = request.template_code
         if not DaraCore.is_null(request.template_content):
@@ -7420,10 +7955,6 @@ class Client(OpenApiClient):
     ) -> main_models.UpgradeToRCSSignatureResponse:
         request.validate()
         query = {}
-        if not DaraCore.is_null(request.background_image):
-            query['BackgroundImage'] = request.background_image
-        if not DaraCore.is_null(request.bubble_color):
-            query['BubbleColor'] = request.bubble_color
         if not DaraCore.is_null(request.category):
             query['Category'] = request.category
         if not DaraCore.is_null(request.description):
@@ -7472,10 +8003,6 @@ class Client(OpenApiClient):
     ) -> main_models.UpgradeToRCSSignatureResponse:
         request.validate()
         query = {}
-        if not DaraCore.is_null(request.background_image):
-            query['BackgroundImage'] = request.background_image
-        if not DaraCore.is_null(request.bubble_color):
-            query['BubbleColor'] = request.bubble_color
         if not DaraCore.is_null(request.category):
             query['Category'] = request.category
         if not DaraCore.is_null(request.description):

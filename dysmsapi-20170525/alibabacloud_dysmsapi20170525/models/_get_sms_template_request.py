@@ -15,10 +15,10 @@ class GetSmsTemplateRequest(DaraModel):
         self.owner_id = owner_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The code of the SMS template.
+        # The code of the message template.
         # 
-        # - Obtain the SMS template code from the response parameters of the [CreateSmsTemplate](https://help.aliyun.com/document_detail/2807431.html) operation.
-        # - View the SMS template code on the [Templates](https://dysms.console.aliyun.com/domestic/text/template) page.
+        # - Obtain the template code from the response parameters of the [CreateSmsTemplate](https://help.aliyun.com/document_detail/2807431.html) operation.
+        # - View the template code on the [Template Management](https://dysms.console.aliyun.com/domestic/text/template) page.
         # 
         # This parameter is required.
         self.template_code = template_code

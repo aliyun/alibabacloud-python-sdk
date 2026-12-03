@@ -15,11 +15,20 @@ class UpgradeToRCSSignatureResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
+        # The details returned when access is denied.
         self.access_denied_detail = access_denied_detail
+        # The request status code. A return value of OK indicates that the request was successful.
         self.code = code
+        # The returned data.
         self.data = data
+        # The description of the status code.
         self.message = message
+        # The ID of the request.
         self.request_id = request_id
+        # Indicates whether the call was successful.
+        # 
+        # - **true**: The call was successful.
+        # - **false**: The call failed.
         self.success = success
 
     def validate(self):
@@ -80,7 +89,9 @@ class UpgradeToRCSSignatureResponseBodyData(DaraModel):
         chatbot_code: str = None,
         sign_id: int = None,
     ):
+        # The unique identifier of the chatbot.
         self.chatbot_code = chatbot_code
+        # The unique identifier of the signature.
         self.sign_id = sign_id
 
     def validate(self):

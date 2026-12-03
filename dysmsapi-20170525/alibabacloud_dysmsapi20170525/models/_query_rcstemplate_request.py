@@ -9,6 +9,8 @@ class QueryRCSTemplateRequest(DaraModel):
         self,
         template_code: str = None,
     ):
+        # The template code. Obtained by calling the [CreateRCSTemplate](~~CreateRCSTemplate~~) operation.
+        # 
         # This parameter is required.
         self.template_code = template_code
 

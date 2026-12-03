@@ -9,11 +9,11 @@ class QueryCardSmsTemplateRequest(DaraModel):
         self,
         template_code: str = None,
     ):
-        # The code of the card SMS template. Valid values:
+        # The code of the card message template. Valid values:
         # 
-        # - After you call the [CreateCardSmsTemplate](~~CreateCardSmsTemplate~~) operation, the value of the **TemplateCode** response parameter is the code of the newly created card SMS template.
+        # - The value of the **TemplateCode** response parameter returned after you call the [CreateCardSmsTemplate](~~CreateCardSmsTemplate~~) operation is the code of the newly created card message template.
         # 
-        # - You can also log on to the [Domestic Card SMS](https://dysms.console.aliyun.com/domestic/card) page in the console and view the card SMS template code on the **Template Management** tab.
+        # - You can also log on to the console and go to the [China Card Messages](https://dysms.console.aliyun.com/domestic/card) page to view the card message template code on the **Template Management** tab.
         # 
         # This parameter is required.
         self.template_code = template_code

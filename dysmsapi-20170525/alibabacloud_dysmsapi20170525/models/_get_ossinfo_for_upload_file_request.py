@@ -14,7 +14,7 @@ class GetOSSInfoForUploadFileRequest(DaraModel):
     ):
         # The business type. Default value: **fcMediaSms**.
         # 
-        # When you create a signature or template and upload **More Materials**, the value is **fcMediaSms**.
+        # When you create a signature or template and upload **additional materials**, set this parameter to **fcMediaSms**.
         self.biz_type = biz_type
         self.owner_id = owner_id
         self.resource_owner_account = resource_owner_account

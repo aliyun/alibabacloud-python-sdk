@@ -12,16 +12,16 @@ class ModifySmsTemplateResponseBody(DaraModel):
         request_id: str = None,
         template_code: str = None,
     ):
-        # 请求状态码。
+        # The request status code.
         # 
-        # - 返回OK代表请求成功。
-        # - 其他错误码，请参见[错误码列表](https://help.aliyun.com/document_detail/101346.html)。
+        # - A return value of OK indicates that the request is successful.
+        # - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
         self.code = code
-        # 状态码的描述。
+        # The description of the status code.
         self.message = message
-        # 请求ID。
+        # The request ID.
         self.request_id = request_id
-        # 已修改的模板Code。
+        # The code of the modified template.
         self.template_code = template_code
 
     def validate(self):

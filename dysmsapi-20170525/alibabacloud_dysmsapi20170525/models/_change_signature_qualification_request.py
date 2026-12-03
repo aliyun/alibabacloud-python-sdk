@@ -14,16 +14,16 @@ class ChangeSignatureQualificationRequest(DaraModel):
         resource_owner_id: int = None,
         signature_name: str = None,
     ):
-        # The ID of the authorization letter.
+        # The authorization letter ID.
         self.authorization_letter_id = authorization_letter_id
         self.owner_id = owner_id
-        # The ID of the qualification, which is returned when you apply for it. You can also find this ID on the [Qualification Management](https://dysms.console.aliyun.com/domestic/text/qualification) page in the console for messages to the Chinese mainland.
+        # The qualification ID returned when you applied for the qualification. You can obtain the qualification ID of the current account on the [Qualification Management](https://dysms.console.aliyun.com/domestic/text/qualification) page in the China SMS section of the console.
         # 
         # This parameter is required.
         self.qualification_id = qualification_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The signature.
+        # The SMS signature.
         # 
         # This parameter is required.
         self.signature_name = signature_name

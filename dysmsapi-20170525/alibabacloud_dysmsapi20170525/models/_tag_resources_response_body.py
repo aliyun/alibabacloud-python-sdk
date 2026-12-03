@@ -16,10 +16,10 @@ class TagResourcesResponseBody(DaraModel):
         # - OK: The request was successful.
         # - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
         self.code = code
-        # The result of adding the tags. Valid values:
+        # The execution result of adding tags. Valid values:
         # 
-        # - **true**: success.
-        # - **false**: failure.
+        # - **true**: Succeeded.
+        # - **false**: Failed.
         self.data = data
         # The request ID.
         self.request_id = request_id

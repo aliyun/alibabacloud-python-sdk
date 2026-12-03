@@ -15,11 +15,10 @@ class QueryShortUrlResponseBody(DaraModel):
     ):
         # The request status code.
         # 
-        # - A successful request returns `OK`.
-        # 
+        # - OK indicates that the request was successful.
         # - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
         self.code = code
-        # The details of the short link.
+        # The details of the short URL.
         self.data = data
         # The description of the status code.
         self.message = message
@@ -78,29 +77,26 @@ class QueryShortUrlResponseBodyData(DaraModel):
         source_url: str = None,
         unique_visitor_count: str = None,
     ):
-        # The creation date and time of the short link.
+        # The time when the short URL was created in the YYYY-MM-DD HH:mm:ss format.
         self.create_date = create_date
-        # The expiration date and time of the short link.
+        # The expiration time of the short URL in the YYYY-MM-DD HH:mm:ss format.
         self.expire_date = expire_date
-        # The page view (PV) count for the short link.
+        # The page view (PV) data of the short URL.
         self.page_view_count = page_view_count
-        # The generated short link.
+        # The short URL.
         self.short_url = short_url
-        # The name of the service that generated the short link.
+        # The service name of the short URL.
         self.short_url_name = short_url_name
-        # The short link status. Valid values:
+        # The status of the short URL. Valid values:
         # 
-        # - **expired**: The short link has expired.
-        # 
-        # - **effective**: The short link is active.
-        # 
-        # - **audit**: The short link is under review.
-        # 
-        # - **reject**: The short link was rejected.
+        # - **expired**: Expired.
+        # - **effective**: Active.
+        # - **audit**: Under review.
+        # - **reject**: Rejected.
         self.short_url_status = short_url_status
-        # The source URL.
+        # The original URL.
         self.source_url = source_url
-        # The unique visitor (UV) count for the short link.
+        # The unique visitor (UV) data of the short URL.
         self.unique_visitor_count = unique_visitor_count
 
     def validate(self):

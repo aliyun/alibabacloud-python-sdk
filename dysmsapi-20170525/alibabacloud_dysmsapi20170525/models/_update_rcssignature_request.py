@@ -7,8 +7,6 @@ from darabonba.model import DaraModel
 class UpdateRCSSignatureRequest(DaraModel):
     def __init__(
         self,
-        background_image: str = None,
-        bubble_color: str = None,
         category: int = None,
         description: str = None,
         latitude: str = None,
@@ -21,31 +19,61 @@ class UpdateRCSSignatureRequest(DaraModel):
         service_website: str = None,
         sign_name: str = None,
     ):
-        # 背景图片ossKey
-        self.background_image = background_image
-        # 气泡颜色
-        self.bubble_color = bubble_color
-        # 行业类型
+        # The industry type code. Valid values:
+        # 
+        # - 01: Agriculture, forestry, animal husbandry, and fishery.
+        # - 02: Mining.
+        # - 03: Manufacturing.
+        # - 04: Production and supply of electricity, gas, and water.
+        # - 05: Construction.
+        # - 06: Transportation, storage, and postal services.
+        # - 07: Information transmission, software, and information technology services.
+        # - 08: Wholesale and retail.
+        # - 09: Accommodation and catering.
+        # - 10: Finance.
+        # - 11: Real estate.
+        # - 12: Leasing and business services.
+        # - 13: Scientific research and technology services.
+        # - 14: Water conservancy, environment, and public facilities management.
+        # - 15: Residential services, repairs, and other services.
+        # - 16: Education.
+        # - 17: Health, social security, and social welfare.
+        # - 18: Culture, sports, and entertainment.
+        # - 19: Public administration and social organizations.
+        # - 20: International organizations.
+        # - 21: National defense.
+        # 
+        # This parameter is required.
         self.category = category
-        # 描述信息
+        # The description. English double quotation marks, backslashes, and emoji characters are not allowed.
+        # 
+        # This parameter is required.
         self.description = description
-        # 纬度
+        # The latitude of the address location. The value must be in numeric format with up to three decimal places.
         self.latitude = latitude
-        # logo图片ossKey
+        # The fileKey of the logo image.
+        # 
+        # - Call the [GetOSSInfoForUploadFile](~~GetOSSInfoForUploadFile~~) operation to retrieve OSS configuration information. Set the BusinessType parameter to fcMediasms, upload the image to OSS, and then obtain the fileKey. For more information, see [Upload files through OSS](https://www.alibabacloud.com/help/en/sms/upload-files-through-oss).
+        # 
+        # - The logo image must not exceed 50 KB in size and must be 400 × 400 pixels.
+        # 
+        # This parameter is required.
         self.logo = logo
-        # 经度
+        # The longitude of the address location. The value must be in numeric format with up to three decimal places.
         self.longitude = longitude
-        # 办公地址
+        # The office address. Chinese or English square brackets are not allowed.
         self.office_address = office_address
-        # 服务邮箱
+        # The service email address. Chinese characters are not allowed.
         self.service_email = service_email
-        # 服务电话
+        # The service phone number. Chinese characters are not allowed.
         self.service_phone = service_phone
-        # 服务条款URL
+        # The URL of the terms of service. The value must start with http:// or https://.
         self.service_terms = service_terms
-        # 服务官网URL
+        # The URL of the service website. The value must start with http:// or https://.
         self.service_website = service_website
-        # 签名名称（用于定位5G签名）
+        # The signature name. The signature name cannot be modified. It is used only to locate the 5G signature to edit. The value must be an existing, active text SMS signature.
+        # 
+        # This parameter is required.
         self.sign_name = sign_name
 
     def validate(self):
@@ -56,12 +84,6 @@ class UpdateRCSSignatureRequest(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
-        if self.background_image is not None:
-            result['BackgroundImage'] = self.background_image
-
-        if self.bubble_color is not None:
-            result['BubbleColor'] = self.bubble_color
-
         if self.category is not None:
             result['Category'] = self.category
 
@@ -99,12 +121,6 @@ class UpdateRCSSignatureRequest(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
-        if m.get('BackgroundImage') is not None:
-            self.background_image = m.get('BackgroundImage')
-
-        if m.get('BubbleColor') is not None:
-            self.bubble_color = m.get('BubbleColor')
-
         if m.get('Category') is not None:
             self.category = m.get('Category')
 

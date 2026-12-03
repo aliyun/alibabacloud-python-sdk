@@ -20,26 +20,26 @@ class GetSmsTemplateListShrinkRequest(DaraModel):
         template_type: int = None,
         usable_state_list_shrink: str = None,
     ):
-        # 模板审核状态
+        # The template audit status.
         self.audit_status = audit_status
         self.owner_id = owner_id
-        # 页码, 默认1
+        # The page number. Default value: 1.
         self.page_index = page_index
-        # 每页数量，默认10
+        # The number of entries per page. Default value: 10.
         self.page_size = page_size
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # 签名
+        # The signature name.
         self.sign_name = sign_name
-        # 模板code
+        # The template code.
         self.template_code = template_code
-        # 模板名称
+        # The template name.
         self.template_name = template_name
-        # 模板标签
+        # The template tag.
         self.template_tag = template_tag
-        # 模板类型
+        # The templatetype.
         self.template_type = template_type
-        # 模板状态
+        # The template status.
         self.usable_state_list_shrink = usable_state_list_shrink
 
     def validate(self):

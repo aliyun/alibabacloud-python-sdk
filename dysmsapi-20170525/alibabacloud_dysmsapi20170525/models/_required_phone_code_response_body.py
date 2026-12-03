@@ -21,17 +21,17 @@ class RequiredPhoneCodeResponseBody(DaraModel):
         # - OK indicates that the request was successful.
         # - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
         self.code = code
-        # This field is not returned and can be ignored.
+        # No data is returned. You can ignore this parameter.
         self.data = data
         # The description of the status code.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the operation call is successful. Valid values:
+        # Indicates whether the call was successful. Valid values:
         # 
-        # - **true**: The call is successful.
+        # - **true**: The call was successful.
         # 
-        # - **false**: The call fails.
+        # - **false**: The call failed.
         self.success = success
 
     def validate(self):

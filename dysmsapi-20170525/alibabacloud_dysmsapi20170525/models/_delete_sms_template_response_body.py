@@ -12,16 +12,16 @@ class DeleteSmsTemplateResponseBody(DaraModel):
         request_id: str = None,
         template_code: str = None,
     ):
-        # 请求状态码。
+        # The response code.
         # 
-        # - 返回OK代表请求成功。
-        # - 其他错误码，请参见[API错误码](https://help.aliyun.com/document_detail/101346.html)。
+        # - OK indicates that the request was successful.
+        # - For other error codes, see [API error codes](https://help.aliyun.com/document_detail/101346.html).
         self.code = code
-        # 状态码的描述。
+        # The description of the status code.
         self.message = message
-        # 请求ID。
+        # The request ID.
         self.request_id = request_id
-        # 已删除的模板Code。
+        # The code of the deleted template.
         self.template_code = template_code
 
     def validate(self):

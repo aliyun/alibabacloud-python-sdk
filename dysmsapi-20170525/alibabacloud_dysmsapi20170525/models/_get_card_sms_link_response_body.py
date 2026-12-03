@@ -13,18 +13,18 @@ class GetCardSmsLinkResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # 请求状态码。取值：
-        # - OK：代表请求成功。
-        # - 其他错误码，请参见[错误码列表](https://help.aliyun.com/document_detail/101346.html)。
+        # The request status code. Valid values:
+        # - OK: The request is successful.
+        # - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
         self.code = code
-        # 返回数据。
+        # The returned data.
         self.data = data
-        # 请求ID。
+        # The request ID.
         self.request_id = request_id
-        # 接口调用是否成功。取值：
+        # Indicates whether the API call is successful. Valid values:
         # 
-        # - **true**：调用成功。
-        # - **false**：调用失败。
+        # - **true**: The call is successful.
+        # - **false**: The call fails.
         self.success = success
 
     def validate(self):
@@ -76,20 +76,20 @@ class GetCardSmsLinkResponseBodyData(DaraModel):
         card_tmp_state: int = None,
         not_media_mobiles: str = None,
     ):
-        # 支持卡片短信的手机号码。
+        # The mobile phone numbers that support card messages.
         self.card_phone_numbers = card_phone_numbers
-        # 用于申请卡片短信短链的短信签名，在发送时签名、接收号码、卡片短信短链要一一对应。
+        # The text message signatures used to apply for the short links of the card messages. When sending messages, the signature, recipient mobile phone number, and short link must correspond to each other one by one.
         self.card_sign_names = card_sign_names
-        # 卡片短信短链。
+        # The short links for the card messages.
         self.card_sms_links = card_sms_links
-        # 卡片短信模板审核状态。取值：
-        # - **0**：审核中。
-        # - **1**：审核通过。
-        # - **2**：审核不通过。
+        # The review status of the card message template. Valid values:
+        # - **0**: Under review.
+        # - **1**: Approved.
+        # - **2**: Rejected.
         # 
-        # > 未审核通过的短信走回落流程。
+        # > Messages that are not approved fall back to standard text messages.
         self.card_tmp_state = card_tmp_state
-        # 不支持卡片短信的手机号。
+        # The mobile phone numbers that do not support card messages.
         self.not_media_mobiles = not_media_mobiles
 
     def validate(self):

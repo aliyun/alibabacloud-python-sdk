@@ -17,43 +17,43 @@ class GetCardSmsLinkRequest(DaraModel):
         phone_number_json: str = None,
         sign_name_json: str = None,
     ):
-        # The encoding type of the short URL for the card message. Valid values:
-        # - 1: bulk sending.
-        # - 2: personalized.
+        # The encoding type of the short link for the card message. Valid values:
+        # - 1: mass messaging
+        # - 2: personalized messaging
         self.card_code_type = card_code_type
-        # The type of the short URL for the card message. Valid values:
-        # - 1: standard short URL.
-        # - 2: custom short URL.
+        # The type of the short link for the card message. Valid values:
+        # - 1: standard generated short code
+        # - 2: custom generated short code
         # 
-        # > If **CardLinkType** is left empty, the default value is standard short URL. To generate a custom short URL, contact Alibaba Cloud operations to register in advance.
+        # > If **CardLinkType** is not specified, the default value is the standard generated short code. To generate a custom short code, contact Alibaba Cloud operations personnel for registration.
         self.card_link_type = card_link_type
-        # The code of the card message template. In the console, go to the [Card Messages > Template Management](https://dysms.console.aliyun.com/domestic/card) page and select the code of an approved card message template.
+        # The code of the card message template. Select an approved card message template code on the [Card Messages > Template Management](https://dysms.console.aliyun.com/domestic/card) page in the console.
         # 
         # This parameter is required.
         self.card_template_code = card_template_code
-        # The variables of the card message template.
+        # The dynamic parameters of the card message.
         self.card_template_param_json = card_template_param_json
-        # The custom short code. The value must be 4 to 8 digits or letters.
+        # The custom short code. The length must be 4 to 8 characters and can contain only digits and letters.
         # 
-        # > This parameter is required when the generation type is custom short URL.
+        # > This parameter is required when the generation type is custom generated short code.
         self.custom_short_code_json = custom_short_code_json
-        # The short URL domain assigned to the sending account. The domain must be registered in advance.
+        # The short link domain name assigned to the sending account, which must be registered in advance.
         # 
         # > - When **CardLinkType** is set to **2**, the **Domain** parameter is required.
-        # > - If the **Domain** parameter is left empty, the system default domain is used. The value can be up to 100 characters in length.
+        # > - If the **Domain** parameter is not specified, the system default domain name is used. The length cannot exceed 100 characters.
         self.domain = domain
-        # The external extension field.
+        # The extended field for the external ID.
         self.out_id = out_id
-        # The phone number, user ID, or internal system identifier.
+        # The mobile phone number, user ID, or internal system identifier.
         # 
-        # > - Supports up to 10,000 phone numbers.
-        # > - You can also specify a custom identifier of up to 60 characters.
-        # > - For OPPO templates, you can submit up to 10 requests at a time.
+        # > - A maximum of 10,000 mobile phone numbers are supported.
+        # > - You can also use a custom identifier, which cannot exceed 60 characters in length.
+        # > - For OPPO templates, you can apply for a maximum of 10 at a time.
         self.phone_number_json = phone_number_json
-        # The signature name of the SMS message.
-        # In the console, go to the [Domestic Messages > Signature Management](https://dysms.console.aliyun.com/domestic/text/sign) tab and view the name in the **Signature Name** column. You can also call the [QuerySmsSignList](https://www.alibabacloud.com/help/en/sms/developer-reference/api-dysmsapi-2017-05-25-querysmssignlist) operation to view SMS signature names.
+        # The name of the text message signature.
+        # You can view the signature name in the **Signature Name** column on the [Domestic Messages > Signature Management](https://dysms.console.aliyun.com/domestic/text/sign) tab in the console. You can also call the [QuerySmsSignList](https://www.alibabacloud.com/help/en/sms/developer-reference/api-dysmsapi-2017-05-25-querysmssignlist) operation to query the text message signature name.
         # 
-        # > The signature must be added and approved. The number of SMS signatures must match the number of phone numbers, and each signature must correspond to a phone number.
+        # > The signature must be added and approved. The number of signatures must be the same as the number of mobile phone numbers, and the signatures must correspond to the mobile phone numbers one by one.
         # 
         # This parameter is required.
         self.sign_name_json = sign_name_json

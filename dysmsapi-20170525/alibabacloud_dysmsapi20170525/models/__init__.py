@@ -17,6 +17,9 @@ from ._add_sms_sign_response import AddSmsSignResponse
 from ._add_sms_template_request import AddSmsTemplateRequest
 from ._add_sms_template_response_body import AddSmsTemplateResponseBody
 from ._add_sms_template_response import AddSmsTemplateResponse
+from ._add_template_sign_rel_request import AddTemplateSignRelRequest
+from ._add_template_sign_rel_response_body import AddTemplateSignRelResponseBody
+from ._add_template_sign_rel_response import AddTemplateSignRelResponse
 from ._change_signature_qualification_request import ChangeSignatureQualificationRequest
 from ._change_signature_qualification_response_body import ChangeSignatureQualificationResponseBody
 from ._change_signature_qualification_response import ChangeSignatureQualificationResponse
@@ -37,6 +40,9 @@ from ._create_digital_sign_order_response import CreateDigitalSignOrderResponse
 from ._create_digital_sms_template_request import CreateDigitalSmsTemplateRequest
 from ._create_digital_sms_template_response_body import CreateDigitalSmsTemplateResponseBody
 from ._create_digital_sms_template_response import CreateDigitalSmsTemplateResponse
+from ._create_rcsasset_request import CreateRCSAssetRequest
+from ._create_rcsasset_response_body import CreateRCSAssetResponseBody
+from ._create_rcsasset_response import CreateRCSAssetResponse
 from ._create_rcsmobile_capable_task_request import CreateRCSMobileCapableTaskRequest
 from ._create_rcsmobile_capable_task_response_body import CreateRCSMobileCapableTaskResponseBody
 from ._create_rcsmobile_capable_task_response import CreateRCSMobileCapableTaskResponse
@@ -67,6 +73,9 @@ from ._create_sms_trademark_response import CreateSmsTrademarkResponse
 from ._delete_ext_code_sign_request import DeleteExtCodeSignRequest
 from ._delete_ext_code_sign_response_body import DeleteExtCodeSignResponseBody
 from ._delete_ext_code_sign_response import DeleteExtCodeSignResponse
+from ._delete_rcsasset_request import DeleteRCSAssetRequest
+from ._delete_rcsasset_response_body import DeleteRCSAssetResponseBody
+from ._delete_rcsasset_response import DeleteRCSAssetResponse
 from ._delete_short_url_request import DeleteShortUrlRequest
 from ._delete_short_url_response_body import DeleteShortUrlResponseBody
 from ._delete_short_url_response import DeleteShortUrlResponse
@@ -79,6 +88,9 @@ from ._delete_sms_sign_response import DeleteSmsSignResponse
 from ._delete_sms_template_request import DeleteSmsTemplateRequest
 from ._delete_sms_template_response_body import DeleteSmsTemplateResponseBody
 from ._delete_sms_template_response import DeleteSmsTemplateResponse
+from ._delete_template_sign_rel_request import DeleteTemplateSignRelRequest
+from ._delete_template_sign_rel_response_body import DeleteTemplateSignRelResponseBody
+from ._delete_template_sign_rel_response import DeleteTemplateSignRelResponse
 from ._get_card_sms_details_request import GetCardSmsDetailsRequest
 from ._get_card_sms_details_response_body import GetCardSmsDetailsResponseBody
 from ._get_card_sms_details_response import GetCardSmsDetailsResponse
@@ -140,6 +152,12 @@ from ._query_mobiles_card_support_response import QueryMobilesCardSupportRespons
 from ._query_page_smart_short_url_log_request import QueryPageSmartShortUrlLogRequest
 from ._query_page_smart_short_url_log_response_body import QueryPageSmartShortUrlLogResponseBody
 from ._query_page_smart_short_url_log_response import QueryPageSmartShortUrlLogResponse
+from ._query_rcsasset_detail_request import QueryRCSAssetDetailRequest
+from ._query_rcsasset_detail_response_body import QueryRCSAssetDetailResponseBody
+from ._query_rcsasset_detail_response import QueryRCSAssetDetailResponse
+from ._query_rcsasset_list_request import QueryRCSAssetListRequest
+from ._query_rcsasset_list_response_body import QueryRCSAssetListResponseBody
+from ._query_rcsasset_list_response import QueryRCSAssetListResponse
 from ._query_rcsmobile_capable_request import QueryRCSMobileCapableRequest
 from ._query_rcsmobile_capable_response_body import QueryRCSMobileCapableResponseBody
 from ._query_rcsmobile_capable_response import QueryRCSMobileCapableResponse
@@ -215,6 +233,9 @@ from ._send_rcsreply_response import SendRCSReplyResponse
 from ._send_sms_request import SendSmsRequest
 from ._send_sms_response_body import SendSmsResponseBody
 from ._send_sms_response import SendSmsResponse
+from ._send_test_verification_request import SendTestVerificationRequest
+from ._send_test_verification_response_body import SendTestVerificationResponseBody
+from ._send_test_verification_response import SendTestVerificationResponse
 from ._sms_conversion_intl_request import SmsConversionIntlRequest
 from ._sms_conversion_intl_response_body import SmsConversionIntlResponseBody
 from ._sms_conversion_intl_response import SmsConversionIntlResponse
@@ -282,6 +303,8 @@ from ._get_sms_sign_response_body import GetSmsSignResponseBodySignIspRegisterDe
 from ._get_sms_template_response_body import GetSmsTemplateResponseBodyAuditInfo
 from ._get_sms_template_response_body import GetSmsTemplateResponseBodyFileUrlList
 from ._get_sms_template_response_body import GetSmsTemplateResponseBodyMoreDataFileUrlList
+from ._get_sms_template_response_body import GetSmsTemplateResponseBodySignInfoListSignInfoList
+from ._get_sms_template_response_body import GetSmsTemplateResponseBodySignInfoList
 from ._get_sms_template_response_body import GetSmsTemplateResponseBodySignList
 from ._get_sms_template_list_response_body import GetSmsTemplateListResponseBodyDataListTemplateTag
 from ._get_sms_template_list_response_body import GetSmsTemplateListResponseBodyDataList
@@ -298,6 +321,13 @@ from ._query_mobiles_card_support_response_body import QueryMobilesCardSupportRe
 from ._query_mobiles_card_support_response_body import QueryMobilesCardSupportResponseBodyData
 from ._query_page_smart_short_url_log_response_body import QueryPageSmartShortUrlLogResponseBodyModelList
 from ._query_page_smart_short_url_log_response_body import QueryPageSmartShortUrlLogResponseBodyModel
+from ._query_rcsasset_detail_response_body import QueryRCSAssetDetailResponseBodyDataAuditStatusListAuditFailInfo
+from ._query_rcsasset_detail_response_body import QueryRCSAssetDetailResponseBodyDataAuditStatusList
+from ._query_rcsasset_detail_response_body import QueryRCSAssetDetailResponseBodyData
+from ._query_rcsasset_list_response_body import QueryRCSAssetListResponseBodyDataListAuditStatusListAuditFailInfo
+from ._query_rcsasset_list_response_body import QueryRCSAssetListResponseBodyDataListAuditStatusList
+from ._query_rcsasset_list_response_body import QueryRCSAssetListResponseBodyDataList
+from ._query_rcsasset_list_response_body import QueryRCSAssetListResponseBodyData
 from ._query_send_details_response_body import QuerySendDetailsResponseBodySmsSendDetailDTOsSmsSendDetailDTO
 from ._query_send_details_response_body import QuerySendDetailsResponseBodySmsSendDetailDTOs
 from ._query_send_statistics_response_body import QuerySendStatisticsResponseBodyDataTargetList
@@ -319,8 +349,6 @@ from ._send_batch_card_sms_response_body import SendBatchCardSmsResponseBodyData
 from ._send_card_sms_request import SendCardSmsRequestCardObjects
 from ._send_card_sms_response_body import SendCardSmsResponseBodyData
 from ._send_logistics_sms_response_body import SendLogisticsSmsResponseBodyData
-from ._send_rcsresponse_body import SendRCSResponseBodyData
-from ._send_rcsreply_response_body import SendRCSReplyResponseBodyData
 from ._submit_sms_qualification_request import SubmitSmsQualificationRequestBusinessLicensePics
 from ._submit_sms_qualification_request import SubmitSmsQualificationRequestOtherFiles
 from ._tag_resources_request import TagResourcesRequestTag
@@ -345,6 +373,9 @@ __all__ = [
     AddSmsTemplateRequest,
     AddSmsTemplateResponseBody,
     AddSmsTemplateResponse,
+    AddTemplateSignRelRequest,
+    AddTemplateSignRelResponseBody,
+    AddTemplateSignRelResponse,
     ChangeSignatureQualificationRequest,
     ChangeSignatureQualificationResponseBody,
     ChangeSignatureQualificationResponse,
@@ -365,6 +396,9 @@ __all__ = [
     CreateDigitalSmsTemplateRequest,
     CreateDigitalSmsTemplateResponseBody,
     CreateDigitalSmsTemplateResponse,
+    CreateRCSAssetRequest,
+    CreateRCSAssetResponseBody,
+    CreateRCSAssetResponse,
     CreateRCSMobileCapableTaskRequest,
     CreateRCSMobileCapableTaskResponseBody,
     CreateRCSMobileCapableTaskResponse,
@@ -395,6 +429,9 @@ __all__ = [
     DeleteExtCodeSignRequest,
     DeleteExtCodeSignResponseBody,
     DeleteExtCodeSignResponse,
+    DeleteRCSAssetRequest,
+    DeleteRCSAssetResponseBody,
+    DeleteRCSAssetResponse,
     DeleteShortUrlRequest,
     DeleteShortUrlResponseBody,
     DeleteShortUrlResponse,
@@ -407,6 +444,9 @@ __all__ = [
     DeleteSmsTemplateRequest,
     DeleteSmsTemplateResponseBody,
     DeleteSmsTemplateResponse,
+    DeleteTemplateSignRelRequest,
+    DeleteTemplateSignRelResponseBody,
+    DeleteTemplateSignRelResponse,
     GetCardSmsDetailsRequest,
     GetCardSmsDetailsResponseBody,
     GetCardSmsDetailsResponse,
@@ -468,6 +508,12 @@ __all__ = [
     QueryPageSmartShortUrlLogRequest,
     QueryPageSmartShortUrlLogResponseBody,
     QueryPageSmartShortUrlLogResponse,
+    QueryRCSAssetDetailRequest,
+    QueryRCSAssetDetailResponseBody,
+    QueryRCSAssetDetailResponse,
+    QueryRCSAssetListRequest,
+    QueryRCSAssetListResponseBody,
+    QueryRCSAssetListResponse,
     QueryRCSMobileCapableRequest,
     QueryRCSMobileCapableResponseBody,
     QueryRCSMobileCapableResponse,
@@ -543,6 +589,9 @@ __all__ = [
     SendSmsRequest,
     SendSmsResponseBody,
     SendSmsResponse,
+    SendTestVerificationRequest,
+    SendTestVerificationResponseBody,
+    SendTestVerificationResponse,
     SmsConversionIntlRequest,
     SmsConversionIntlResponseBody,
     SmsConversionIntlResponse,
@@ -610,6 +659,8 @@ __all__ = [
     GetSmsTemplateResponseBodyAuditInfo,
     GetSmsTemplateResponseBodyFileUrlList,
     GetSmsTemplateResponseBodyMoreDataFileUrlList,
+    GetSmsTemplateResponseBodySignInfoListSignInfoList,
+    GetSmsTemplateResponseBodySignInfoList,
     GetSmsTemplateResponseBodySignList,
     GetSmsTemplateListResponseBodyDataListTemplateTag,
     GetSmsTemplateListResponseBodyDataList,
@@ -626,6 +677,13 @@ __all__ = [
     QueryMobilesCardSupportResponseBodyData,
     QueryPageSmartShortUrlLogResponseBodyModelList,
     QueryPageSmartShortUrlLogResponseBodyModel,
+    QueryRCSAssetDetailResponseBodyDataAuditStatusListAuditFailInfo,
+    QueryRCSAssetDetailResponseBodyDataAuditStatusList,
+    QueryRCSAssetDetailResponseBodyData,
+    QueryRCSAssetListResponseBodyDataListAuditStatusListAuditFailInfo,
+    QueryRCSAssetListResponseBodyDataListAuditStatusList,
+    QueryRCSAssetListResponseBodyDataList,
+    QueryRCSAssetListResponseBodyData,
     QuerySendDetailsResponseBodySmsSendDetailDTOsSmsSendDetailDTO,
     QuerySendDetailsResponseBodySmsSendDetailDTOs,
     QuerySendStatisticsResponseBodyDataTargetList,
@@ -647,8 +705,6 @@ __all__ = [
     SendCardSmsRequestCardObjects,
     SendCardSmsResponseBodyData,
     SendLogisticsSmsResponseBodyData,
-    SendRCSResponseBodyData,
-    SendRCSReplyResponseBodyData,
     SubmitSmsQualificationRequestBusinessLicensePics,
     SubmitSmsQualificationRequestOtherFiles,
     TagResourcesRequestTag,

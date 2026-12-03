@@ -19,34 +19,34 @@ class CreateSmsTrademarkRequest(DaraModel):
         self.owner_id = owner_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The name of the applicant. The value can be up to 50 characters in length.
+        # The applicant name. The value can be up to 50 characters in length.
         # 
         # This parameter is required.
         self.trademark_applicant_name = trademark_applicant_name
-        # The effective and expiration dates of the exclusive right.
+        # The validity period of the exclusive right. The format is YYYY-MM-DD~YYYY-MM-DD.
         # 
         # This parameter is required.
         self.trademark_eff_exp_date = trademark_eff_exp_date
-        # The trademark name. The value can be up to 15 characters in length.
+        # The trademark name. The value can be up to 18 characters in length.
         # 
         # This parameter is required.
         self.trademark_name = trademark_name
         # The fileKey of the trademark details screenshot.
         # 
         # 1. How to query a trademark:
-        # - Log on to the China Trademark Network, click **Trademark Online Query**, and take a screenshot of the trademark details.
-        # - Accept the terms of use and enter the **Application/Registration Number** to query.
-        # - Click the **Application/Registration Number** to view the details.
+        # - Log on to the China Trademark Office website, click Trademark Online Query, and take a screenshot of the trademark details.
+        # - Accept the user agreement, enter the Application/Registration Number, and query.
+        # - Click the Application/Registration Number to view the details.
         # 
         # 2. Information about the trademark file uploaded to OSS. File upload requirements:
-        # - The name of the file to be uploaded cannot contain Chinese characters or special characters.
-        # - Only images in JPG, PNG, GIF, and JPEG formats are supported, and the image size cannot exceed 5 MB.
-        # - The screenshot must contain the complete URL.
-        # - The trademark image must be clear and identical to the **signature name**.
-        # - The **applicant name** must be identical to the name of the enterprise or institution associated with the signature.
-        # - The trademark status must be registered trademark.
+        # - The name of the file to be uploaded must not contain Chinese characters or special characters.
+        # - Only JPG, PNG, GIF, and JPEG image formats are supported, and the image size must not exceed 5 MB.
+        # - The screenshot must include the complete URL.
+        # - The trademark image must be clear and exactly match the signature name.
+        # - The applicant name must exactly match the name of the enterprise or institution associated with the signature.
+        # - The trademark status must be registered.
         # 
-        # 3. To obtain the fileKey, see [Upload files to OSS](https://help.aliyun.com/document_detail/2833114.html).
+        # 3. To obtain the fileKey, refer to [Upload files to OSS](https://help.aliyun.com/document_detail/2833114.html).
         # 
         # This parameter is required.
         self.trademark_pic = trademark_pic

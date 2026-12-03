@@ -17,23 +17,23 @@ class QuerySmsQualificationRecordResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # 访问被拒绝详细信息。
+        # The details of the access denial.
         self.access_denied_detail = access_denied_detail
-        # 请求状态码。
+        # The request status code.
         # 
-        # * 返回OK代表请求成功。
-        # * 其他错误码，请参见本章节的错误码列表或产品[API错误码](https://help.aliyun.com/document_detail/101346.html)。
+        # * A return value of OK indicates that the request is successful.
+        # * For other error codes, see the error code list in this topic or the [API error codes](https://help.aliyun.com/document_detail/101346.html) of the service.
         self.code = code
-        # 资质审核列表
+        # The qualification verification list.
         self.data = data
-        # 状态码的描述。
+        # The description of the status code.
         self.message = message
-        # 请求ID。
+        # The request ID.
         self.request_id = request_id
-        # 调用接口是否成功。取值：
+        # Indicates whether the operation was successful. Valid values:
         # 
-        # - **true**：调用成功。
-        # - **false**：调用失败。
+        # - **true**: The operation was successful.
+        # - **false**: The operation failed.
         self.success = success
 
     def validate(self):
@@ -96,13 +96,13 @@ class QuerySmsQualificationRecordResponseBodyData(DaraModel):
         page_size: int = None,
         total: int = None,
     ):
-        # 满足过滤条件的数据列表。
+        # The list of data that meets the filter conditions.
         self.list = list
-        # 当前页码。
+        # The current page number.
         self.page_no = page_no
-        # 每页数据条数。
+        # The number of entries per page.
         self.page_size = page_size
-        # 总条数。
+        # The total number of entries.
         self.total = total
 
     def validate(self):
@@ -165,34 +165,34 @@ class QuerySmsQualificationRecordResponseBodyDataList(DaraModel):
         use_by_self: str = None,
         work_order_id: int = None,
     ):
-        # 审核备注。
+        # The review remark.
         self.audit_remark = audit_remark
-        # 审核时间。
+        # The review time. The format is YYYY-MM-DD HH:mm:ss.
         self.audit_time = audit_time
-        # 企业名称。
+        # The enterprise name.
         self.company_name = company_name
-        # 资质创建时间。
+        # The time when the qualification was created. The format is YYYY-MM-DD HH:mm:ss.
         self.create_date = create_date
-        # 资质ID。
+        # The qualification ID.
         self.group_id = group_id
-        # 法人姓名。
+        # The name of the legal representative.
         self.legal_person_name = legal_person_name
-        # 资质名称。
+        # The qualification name.
         self.qualification_group_name = qualification_group_name
-        # 审核状态。取值：
+        # The review status. Valid values:
         # 
-        # - INIT：审核中。
-        # - NOT_PASS：审核不通过。 
-        # - PASS：审核通过。
-        # - NOT_FINISH：资料待补充。
-        # - CANCEL：已撤回。
+        # - INIT: Under review.
+        # - NOT_PASS: Review failed. 
+        # - PASS: Review passed.
+        # - NOT_FINISH: Information to be supplemented.
+        # - CANCEL: Withdrawn.
         self.state_name = state_name
-        # 资质申请用途，取值：
+        # The purpose of the qualification application. Valid values:
         # 
-        # - **true**：自用。
-        # - **false**：他用。
+        # - **true**: Self-use.
+        # - **false**: Use by others.
         self.use_by_self = use_by_self
-        # 审核工单ID。
+        # The review ticket ID.
         self.work_order_id = work_order_id
 
     def validate(self):

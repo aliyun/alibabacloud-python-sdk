@@ -13,20 +13,20 @@ class GetMediaResourceIdResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # 请求状态码。
+        # The request status code.
         # 
-        # - 返回OK代表请求成功。
-        # - 其他错误码，请参见[错误码列表](https://help.aliyun.com/document_detail/101346.html)。
+        # - OK indicates that the request was successful.
+        # - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
         self.code = code
-        # 返回数据。
+        # The returned data.
         self.data = data
-        # 请求ID。
+        # The request ID.
         self.request_id = request_id
-        # 调用接口是否成功。取值：
+        # Indicates whether the call was successful. Valid values:
         # 
-        # - **true**：调用成功。
+        # - **true**: The call was successful.
         # 
-        # - **false**：调用失败。
+        # - **false**: The call failed.
         self.success = success
 
     def validate(self):
@@ -75,9 +75,9 @@ class GetMediaResourceIdResponseBodyData(DaraModel):
         res_url_download: str = None,
         resource_id: int = None,
     ):
-        # 资源下载地址。
+        # The resource download URL.
         self.res_url_download = res_url_download
-        # 资源ID。
+        # The resource ID.
         self.resource_id = resource_id
 
     def validate(self):

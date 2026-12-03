@@ -11,10 +11,16 @@ class QueryRCSMobileCapableRequest(DaraModel):
         sign_name: str = None,
         template_code: str = None,
     ):
+        # The list of mobile phone numbers to query. Only 11-digit mobile phone numbers without country codes are supported. Separate multiple mobile phone numbers with commas (,). You can specify up to 100 mobile phone numbers.
+        # 
         # This parameter is required.
         self.phone_numbers = phone_numbers
+        # The name of the text message signature.
+        # 
         # This parameter is required.
         self.sign_name = sign_name
+        # The template code.
+        # 
         # This parameter is required.
         self.template_code = template_code
 

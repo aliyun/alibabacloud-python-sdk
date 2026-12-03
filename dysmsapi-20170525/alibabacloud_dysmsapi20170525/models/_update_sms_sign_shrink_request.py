@@ -22,77 +22,65 @@ class UpdateSmsSignShrinkRequest(DaraModel):
         third_party: bool = None,
         trademark_id: int = None,
     ):
-        # The ID of the app\\"s ICP filing entity.
-        # 
-        # > - This parameter is required if `SignSource` is set to 2.
-        # >
-        # > - You can obtain the filing entity ID by calling the [Create ICP Filing Entity](~~CreateSmsAppIcpRecord~~) operation.
+        # The ID of the app ICP filing entity.
+        # > - If SignSource is set to 2, you must pass the ICP filing entity ID.
+        # > - You can obtain the ICP filing entity ID by calling the [CreateSmsAppIcpRecord](~~CreateSmsAppIcpRecord~~) API operation.
         self.app_icp_record_id = app_icp_record_id
-        # The app store link. This parameter is required if the signature source (`SignSource`) is an app (the value is 2). The link must start with `http://` or `https://`, and the app must be published in the app store.
+        # The app store link. If the signature source is "Launched App", which means the SignSource parameter is set to 2, enter an app store link that starts with http:// or https:// and make sure that the app is launched.
         self.apply_scene_content = apply_scene_content
-        # The authorization letter ID. This parameter is required if the signature is for third-party use (`ThirdParty` is set to `true`). The Unified Social Credit Code on the authorization letter must match the code in the selected qualification\\"s information.
+        # The ID of the letter of authorization. If the signature is for third-party use, the ID of the letter of authorization cannot be empty. Otherwise, the signature review fails. The unified social credit code in the letter of authorization must be consistent with the unified social credit code field in the qualification information bound to the signature. Otherwise, the signature creation fails.
         self.authorization_letter_id = authorization_letter_id
-        # Additional supporting materials. You can upload supporting business documents or business screenshots to help with the review. For details on what to upload, see [Signature application materials](~~108076#section-xup-k46-yi4~~).
+        # The additional materials. Upload supplementary business proof documents or business screenshots to help reviewers understand your business details. For more information, see [Signature application materials](~~108076#section-xup-k46-yi4~~) and upload the relevant materials.
         self.more_data_shrink = more_data_shrink
         self.owner_id = owner_id
         # The ID of the approved qualification.
         # 
-        # > - You must [apply for a qualification](https://help.aliyun.com/zh/sms/user-guide/new-qualification?spm=a2c4g.11186623.0.0.718d187bbkpMRK) before applying for an SMS signature.
-        # >
-        # > - You can find the qualification ID on the [qualification management](https://dysms.console.aliyun.com/domestic/text/qualification) page.
+        # > - Before applying for an SMS signature, [apply for a qualification](https://www.alibabacloud.com/help/en/sms/user-guide/new-qualification).
+        # > - You can view the qualification ID on the [Qualification Management](https://dysms.console.aliyun.com/domestic/text/qualification) page.
         # 
         # This parameter is required.
         self.qualification_id = qualification_id
-        # A description of the SMS signature\\"s use case. This information is used during the review and must be 200 characters or less.
+        # The scenario description of the SMS signature. This is one of the reference information for signature review. The length cannot exceed 200 characters.
+        # >  - You can provide the usage scenarios of launched services and provide website links or app store download links for the actual services.
+        # >  - You can provide a complete SMS example to reflect your business scenarios.
+        # >  - You can provide the parameter passing content of variables to describe the business usage scenarios and the reasons for selecting the variable attributes in detail.
+        # >  - If the signature involves government or enterprise institutions, add a remark with the landline phone number of the institution.
         # 
-        # > - Describe the use case for your live service. Include relevant links, such as a website link or an app store link.
-        # >
-        # > - Provide a complete example of an SMS message that reflects your use case.
-        # >
-        # > - Provide the values for any variables. Describe the use case in detail and explain why the variables are necessary.
-        # >
-        # > - If the signature involves a government agency or public institution, provide its official landline number.
-        # 
-        # Providing complete and accurate information accelerates the review process. If you do not provide the required information, your signature application may be rejected.
+        # A complete application description improves the review efficiency of signatures and templates. If the description is not filled out according to the specifications or is left blank, the signature review may be affected.
         self.remark = remark
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The name of the rejected SMS signature. You can find rejected SMS signatures on the [Domestic Messages > Signature Management](https://dysms.console.aliyun.com/domestic/text/sign) page in the console, or by calling the [QuerySmsSignList](~~QuerySmsSignList~~) operation.
+        # The SMS signature that has not passed the review. You can view the SMS signatures that failed the review on the [Domestic Message > Signature Management](https://dysms.console.aliyun.com/domestic/text/sign) tab in the console. You can also call the [QuerySmsSignList](~~QuerySmsSignList~~) API operation to view the SMS signatures that failed the review.
         # 
         # This parameter is required.
         self.sign_name = sign_name
         # The signature source. Valid values:
         # 
-        # - **0**: The full or abbreviated name of an enterprise or public institution. **(Recommended)**
+        # -  **0**: The full name or abbreviation of an enterprise or institution. **(Recommended)**
+        # -  **5**: The full name or abbreviation of a trademark.
+        # -  **2**: The full name or abbreviation of an app. **(Not recommended)**
         # 
-        # - **5**: The full or abbreviated trademark name.
-        # 
-        # - **2**: The full or abbreviated name of an app. **(Not recommended)**
-        # 
-        # For more information, see [signature source](~~108076#section-fow-bfu-wo9~~).
+        # For detailed descriptions of signature sources, see [Signature sources](~~108076#section-fow-bfu-wo9~~).
         # 
         # This parameter is required.
         self.sign_source = sign_source
         # The signature type. Valid values:
         # 
-        # - **0**: verification code.
+        # - **0**: Verification code.
+        # - **1**: General (default).
         # 
-        # - **1**: general (default).
-        # 
-        # We recommend that you use the default value, **general**.
+        # Use the default value: **General**.
         self.sign_type = sign_type
-        # The signature purpose. Valid values:
+        # The signature usage. Valid values:
         # 
-        # - false: for own use (default). The signature is for a business, website, or product owned by your account\\"s verified entity.
+        # - false: Self-use (default). The signature is the enterprise, website, or product name that has passed the real-name verification of the current account.
         # 
-        # - true: for third-party use. The signature is for a business, website, or product not owned by your account\\"s verified entity.
-        #   >Notice: Ensure the selected qualification ID matches the signature purpose (for own use or for third-party use).
+        # - true: Third-party use. The signature is an enterprise, website, or product name that has not passed the real-name verification of the current account.
+        # >Notice: If the signature is for self-use, select a self-use qualification ID. If the signature is for third-party use, select a third-party use qualification ID.</notice>
         self.third_party = third_party
-        # The trademark entity ID.
-        # 
-        # > - This parameter is required if `SignSource` is set to 5.
-        # >
-        # > - You can obtain the trademark entity ID by calling the [Create Trademark Entity](~~CreateSmsTrademark~~) operation.
+        # The ID of the trademark entity.
+        # > - If SignSource is set to 5, you must pass the trademark entity ID.
+        # > - You can obtain the trademark entity ID by calling the [CreateSmsTrademark](~~CreateSmsTrademark~~) API operation.
         self.trademark_id = trademark_id
 
     def validate(self):

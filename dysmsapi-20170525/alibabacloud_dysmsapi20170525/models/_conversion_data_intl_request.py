@@ -13,15 +13,15 @@ class ConversionDataIntlRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # The conversion rate monitoring value.
+        # The conversion rate monitoring report value.
         # >This parameter is of the double type. Valid values: [0,1].
         # 
         # This parameter is required.
         self.conversion_rate = conversion_rate
         self.owner_id = owner_id
-        # The point in time when the conversion rate is observed. The value must be a Unix timestamp in milliseconds, represented as a long integer.
+        # The point in time for conversion rate observation. The value must be a UNIX timestamp in milliseconds (long integer).
         # 
-        # >If you do not specify this parameter, the current timestamp is used by default.
+        # >If this field is not specified, the current timestamp is used by default.
         self.report_time = report_time
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id

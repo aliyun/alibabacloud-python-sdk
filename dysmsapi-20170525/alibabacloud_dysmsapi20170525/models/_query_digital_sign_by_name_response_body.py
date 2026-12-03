@@ -16,47 +16,32 @@ class QueryDigitalSignByNameResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Details of the access denial. This parameter is returned only if Resource Access Management (RAM) authentication fails.
+        # The details of the access denial. This field is returned only when RAM authentication fails.
         self.access_denied_detail = access_denied_detail
-        # The status code of the request. A value of `OK` indicates that the request was successful. Other values indicate error codes.
+        # The request status code. A value of OK indicates success, and other values indicate error codes.
         self.code = code
-        # - `gmtModified`: The time when the signature was last modified.
-        # 
-        # - `creator`: The ID of the user who created the signature.
-        # 
-        # - `signName`: The name of the digital SMS signature.
-        # 
-        # - `qualificationId`: The ID of the qualification. You can create qualifications in the console or by calling an API operation.
-        # 
-        # - `signIndustry`: The industry type. Valid values: `0` (General) and `1` (E-commerce).
-        # 
-        # - `signVersion`: The version of the signature. This value is updated for each new version. The current version is 1.
-        # 
-        # - `telecomRegisterStatus`: The filing status with China Telecom. Valid values: `0` (Filing Failed), `3` (Filing Successful), `-1` (Filing in Progress), and `-2` (Not Filed).
-        # 
-        # - `signCode`: The code of the digital SMS signature.
-        # 
-        # - `gmtCreate`: The time when the signature was created.
-        # 
-        # - `signId`: The ID of the signature. This is a unique identifier.
-        # 
-        # - `mobileRegisterStatus`: The filing status with China Mobile.
-        # 
-        # - `SignSource`: The source of the signature. Valid values:
-        # 
-        # - `mobileAvailableStatus`: The availability status with China Mobile. Valid values: `0` (Unavailable) and `1` (Available). We recommend that you select an available signature when you create a template or send a digital SMS message.
-        # 
-        # - `unicomRegisterStatus`: The filing status with China Unicom. Valid values: `0` (Filing Failed), `3` (Filing Successful), `-1` (Filing in Progress), and `-2` (Not Filed).
-        # 
-        # - `unicomAvailableStatus`: The availability status with China Unicom. Valid values: `0` (Unavailable) and `1` (Available). We recommend that you select an available signature when you create a template or send a digital SMS message.
-        # 
-        # - `telecomAvailableStatus`: The availability status with China Telecom. Valid values: `0` (Unavailable) and `1` (Available). We recommend that you select an available signature when you create a template or send a digital SMS message.
+        # - gmtModified: The last modification time.
+        # - creator: The ID of the creator.
+        # - signName: The name of the SMS signature.
+        # - qualificationId: The qualification ID, which is the ID of the qualification created by using the API operation or the console.
+        # - signIndustry: The industry type. Valid values: 0: General (GENERAL). 1: E-commerce and retail (ECOMMERCE).
+        # - signVersion: The signature version. The number is updated upon version iteration. The current value is 1.
+        # - telecomRegisterStatus: The registration status with China Telecom. Valid values: 0: Registration failed. 3: Registration succeeded. -1: Registering. -2: Not registered.
+        # - signCode: The code of the SMS signature.
+        # - gmtCreate: The creation time.
+        # - signId: The signature ID, which is the unique identifier of the signature in the system.
+        # - mobileRegisterStatus: The registration status with China Mobile.
+        # - SignSource: The source of the signature. Valid values: 0: The full name or abbreviation of an enterprise or institution. 2: The full name or abbreviation of an app. 5: The full name or abbreviation of a trademark. 7: E-commerce or flagship store (this type can only be created by using the API operation).
+        # - mobileAvailableStatus: The availability on China Mobile. Valid values: 0: Unavailable. 1: Available. When creating a template or sending a digital SMS message, select an available signature whenever possible.
+        # - unicomRegisterStatus: The registration status with China Unicom. Valid values: 0: Registration failed. 3: Registration succeeded. -1: Registering. -2: Not registered.
+        # - unicomAvailableStatus: The availability on China Unicom. Valid values: 0: Unavailable. 1: Available. When creating a template or sending a digital SMS message, select an available signature whenever possible.
+        # - telecomAvailableStatus: The availability on China Telecom. Valid values: 0: Unavailable. 1: Available. When creating a template or sending a digital SMS message, select an available signature whenever possible.
         self.data = data
         # The description of the status code.
         self.message = message
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful. Valid values: true: Successful. false: Failed.
         self.success = success
 
     def validate(self):

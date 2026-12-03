@@ -17,11 +17,24 @@ class GetSmsTemplateListResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
+        # The details about the access denial. This field is returned only when a RAM permission verification fails.
         self.access_denied_detail = access_denied_detail
+        # The request status code. Valid values:
+        # 
+        # * OK: The request was successful.
+        # * For other error codes, refer to the **Error codes** section of this topic or [API error codes](https://help.aliyun.com/document_detail/101346.html).
         self.code = code
+        # The returned data.
         self.data = data
+        # The error message. This field is returned only when an error occurs.
         self.message = message
+        # The request ID. Alibaba Cloud generates a unique identifier for each request. You can use the request ID to troubleshoot issues.
         self.request_id = request_id
+        # Indicates whether the API call was successful. Valid values:
+        # 
+        # - **true**: The call was successful.
+        # 
+        # - **false**: The call failed.
         self.success = success
 
     def validate(self):
@@ -84,9 +97,13 @@ class GetSmsTemplateListResponseBodyData(DaraModel):
         page_size: int = None,
         total: int = None,
     ):
+        # The list of data that meets the filter conditions.
         self.list = list
+        # The current page number.
         self.page_no = page_no
+        # The number of entries per page.
         self.page_size = page_size
+        # The total number of entries.
         self.total = total
 
     def validate(self):
@@ -149,25 +166,25 @@ class GetSmsTemplateListResponseBodyDataList(DaraModel):
         usable_state_list: List[str] = None,
         work_order_id: str = None,
     ):
-        # 模板审核状态
+        # The template audit status.
         self.audit_status = audit_status
-        # 创建时间
+        # The creation time.
         self.gmt_create = gmt_create
-        # 签名
+        # The signature.
         self.sign_name = sign_name
-        # 模板code
+        # The template code.
         self.template_code = template_code
-        # 模板内容
+        # The template content.
         self.template_content = template_content
-        # 模板名称
+        # The template name.
         self.template_name = template_name
-        # 模板标签
+        # The template tag.
         self.template_tag = template_tag
-        # 模板类型
+        # The templatetype.
         self.template_type = template_type
-        # 模板可用状态
+        # The list of template usable statuses.
         self.usable_state_list = usable_state_list
-        # 工单号
+        # The ticket ID.
         self.work_order_id = work_order_id
 
     def validate(self):
@@ -258,7 +275,9 @@ class GetSmsTemplateListResponseBodyDataListTemplateTag(DaraModel):
         tag_key: str = None,
         tag_value: str = None,
     ):
+        # The tag key.
         self.tag_key = tag_key
+        # The tag value.
         self.tag_value = tag_value
 
     def validate(self):

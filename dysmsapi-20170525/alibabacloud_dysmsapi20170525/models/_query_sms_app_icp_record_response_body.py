@@ -17,25 +17,24 @@ class QuerySmsAppIcpRecordResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The access denial details.
+        # The details of the access denial.
         self.access_denied_detail = access_denied_detail
-        # The status code of the request.
+        # The request status code.
         # 
-        # - OK indicates a successful request.
-        # 
-        # - For other error codes, see the [error code list](https://help.aliyun.com/document_detail/101346.htm).
+        # - A value of OK indicates that the request is successful.
+        # - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.htm).
         self.code = code
-        # A list of APP-ICP record entity details.
+        # The list of app ICP filing entity details.
         self.data = data
         # The description of the status code.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Specifies whether the API call was successful. Valid values:
+        # Specifies whether the operation is successful. Valid values:
         # 
-        # - **true**: The call was successful.
+        # - **true**: The operation is successful.
         # 
-        # - **false**: The call failed.
+        # - **false**: The operation fails.
         self.success = success
 
     def validate(self):
@@ -112,29 +111,29 @@ class QuerySmsAppIcpRecordResponseBodyData(DaraModel):
         app_store_download_pic_url: str = None,
         domain: str = None,
     ):
-        # The approval date.
+        # The approval date in the YYYY-MM-DD format.
         self.app_approval_date = app_approval_date
-        # The icp filing/license number.
+        # The ICP filing number or license number.
         self.app_icp_license_number = app_icp_license_number
-        # The ID of the APP-ICP record material.
+        # The app ICP filing material ID.
         self.app_icp_record_id = app_icp_record_id
-        # The OSS fileKey for the APP-ICP record screenshot.
+        # The file key of the app ICP filing screenshot returned by OSS.
         self.app_icp_record_pic = app_icp_record_pic
-        # The URL of the APP-ICP record screenshot.
+        # The URL of the app ICP filing screenshot.
         self.app_icp_record_pic_url = app_icp_record_pic_url
-        # The hosting unit name.
+        # The name of the organizer.
         self.app_principal_unit_name = app_principal_unit_name
-        # APP实际运行截图Osskey
+        # The OSS key of the app runtime screenshot.
         self.app_runtime_pic = app_runtime_pic
-        # APP实际运行截图url地址
+        # The URL of the app runtime screenshot.
         self.app_runtime_pic_url = app_runtime_pic_url
         # The app service name.
         self.app_service_name = app_service_name
-        # APP应用商店下载截图Osskey
+        # The OSS key of the app store download screenshot.
         self.app_store_download_pic = app_store_download_pic
-        # APP应用商店下载截图url地址
+        # The URL of the app store download screenshot.
         self.app_store_download_pic_url = app_store_download_pic_url
-        # The app store link.
+        # The link to the app in the app store.
         self.domain = domain
 
     def validate(self):

@@ -16,11 +16,19 @@ class QueryRcsSignMenuByVersionResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
+        # The details returned when access is denied.
         self.access_denied_detail = access_denied_detail
+        # The status code of the request. A value of OK indicates that the request is successful.
         self.code = code
+        # The response data, which includes `MenuContent` (the menu content in JSON format).
         self.data = data
+        # The description of the status code.
         self.message = message
+        # The ID of the request.
         self.request_id = request_id
+        # Specifies whether the call is successful. Valid values:
+        # - **true**: The call is successful.
+        # - **false**: The call fails.
         self.success = success
 
     def validate(self):

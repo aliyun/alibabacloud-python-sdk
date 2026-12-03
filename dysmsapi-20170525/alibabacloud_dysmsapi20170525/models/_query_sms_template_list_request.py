@@ -12,14 +12,17 @@ class QuerySmsTemplateListRequest(DaraModel):
         page_size: int = None,
         resource_owner_account: str = None,
         resource_owner_id: int = None,
+        sku_code: str = None,
     ):
         self.owner_id = owner_id
         # The current page number. Default value: **1**.
         self.page_index = page_index
-        # The number of templates displayed per page. Valid values: **1 to 50**. Default value: **10**.
+        # The number of templates to return on each page. Valid values: **1** to **50**. Default value: **10**.
         self.page_size = page_size
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
+        # The specification code of Short Message Service, which is used to filter templates.
+        self.sku_code = sku_code
 
     def validate(self):
         pass
@@ -44,6 +47,9 @@ class QuerySmsTemplateListRequest(DaraModel):
         if self.resource_owner_id is not None:
             result['ResourceOwnerId'] = self.resource_owner_id
 
+        if self.sku_code is not None:
+            result['SkuCode'] = self.sku_code
+
         return result
 
     def from_map(self, m: dict = None):
@@ -62,6 +68,9 @@ class QuerySmsTemplateListRequest(DaraModel):
 
         if m.get('ResourceOwnerId') is not None:
             self.resource_owner_id = m.get('ResourceOwnerId')
+
+        if m.get('SkuCode') is not None:
+            self.sku_code = m.get('SkuCode')
 
         return self
 

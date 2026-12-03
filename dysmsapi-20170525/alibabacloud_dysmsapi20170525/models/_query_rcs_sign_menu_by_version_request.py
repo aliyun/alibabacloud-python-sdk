@@ -10,8 +10,14 @@ class QueryRcsSignMenuByVersionRequest(DaraModel):
         rcs_menu_version: str = None,
         sign_name: str = None,
     ):
+        # The menu version.
+        # 
+        # > You can only query the most recently submitted version, as well as versions that are partially or fully effective.
+        # 
         # This parameter is required.
         self.rcs_menu_version = rcs_menu_version
+        # The name of the text message signature.
+        # 
         # This parameter is required.
         self.sign_name = sign_name
 

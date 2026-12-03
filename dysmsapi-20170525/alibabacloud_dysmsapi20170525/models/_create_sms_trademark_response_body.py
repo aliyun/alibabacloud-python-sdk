@@ -14,11 +14,11 @@ class CreateSmsTrademarkResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The details about the access denial.
+        # The details of the access denial.
         self.access_denied_detail = access_denied_detail
-        # The status code of the request.
+        # The request status code.
         # 
-        # * If OK is returned, the request was successful.
+        # * A value of OK indicates that the request is successful.
         # * For other error codes, see the error code list in this topic or [API error codes](https://help.aliyun.com/document_detail/101346.html).
         self.code = code
         # The trademark ID.
@@ -27,11 +27,11 @@ class CreateSmsTrademarkResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the API call was successful. Valid values:
+        # Indicates whether the API operation is successful. Valid values:
         # 
-        # - **true**: The call was successful.
+        # - **true**: The call is successful.
         # 
-        # - **false**: The call failed.
+        # - **false**: The call fails.
         self.success = success
 
     def validate(self):

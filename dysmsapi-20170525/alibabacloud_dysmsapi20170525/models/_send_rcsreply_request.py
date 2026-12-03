@@ -14,15 +14,25 @@ class SendRCSReplyRequest(DaraModel):
         template_code: str = None,
         template_param: str = None,
     ):
+        # The target RcsID to reply to. You can only specify the rcs_id of the user\"s upstream message. Do not specify the ID of a downstream message.
+        # 
         # This parameter is required.
         self.in_reply_to_rcs_id = in_reply_to_rcs_id
+        # The external transaction ID extension field. This field is included in the receipt message.
         self.out_id = out_id
+        # The 11-digit mobile phone number.
+        # 
         # This parameter is required.
         self.phone_numbers = phone_numbers
+        # The name of the SMS signature.
+        # 
         # This parameter is required.
         self.sign_name = sign_name
+        # The template code.
+        # 
         # This parameter is required.
         self.template_code = template_code
+        # The template parameters in JSON format. Example: {"username":"Alice","account":"1001112"}.
         self.template_param = template_param
 
     def validate(self):

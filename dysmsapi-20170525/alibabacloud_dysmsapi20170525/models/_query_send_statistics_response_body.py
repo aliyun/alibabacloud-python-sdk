@@ -15,13 +15,13 @@ class QuerySendStatisticsResponseBody(DaraModel):
         message: str = None,
         request_id: str = None,
     ):
-        # The response code. Valid values:
+        # The request status code. Valid values:
         # 
-        # - OK: The request was successful.
+        # - OK: The request is successful.
         # 
-        # - For other values, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
+        # - Other error codes: For more information, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
         self.code = code
-        # The data returned.
+        # The returned data.
         self.data = data
         # The description of the status code.
         self.message = message
@@ -74,9 +74,9 @@ class QuerySendStatisticsResponseBodyData(DaraModel):
         target_list: List[main_models.QuerySendStatisticsResponseBodyDataTargetList] = None,
         total_size: int = None,
     ):
-        # A list of delivery statistics.
+        # The list of returned data.
         self.target_list = target_list
-        # The total number of entries returned.
+        # The total number of returned entries.
         self.total_size = total_size
 
     def validate(self):
@@ -122,15 +122,15 @@ class QuerySendStatisticsResponseBodyDataTargetList(DaraModel):
         send_date: str = None,
         total_count: int = None,
     ):
-        # The number of messages with no delivery receipts.
+        # The number of messages for which no receipts are received.
         self.no_responded_count = no_responded_count
-        # The number of messages with failed delivery receipts.
+        # The number of messages for which failed receipts are received.
         self.responded_fail_count = responded_fail_count
-        # The number of messages with successful delivery receipts.
+        # The number of messages for which successful receipts are received.
         self.responded_success_count = responded_success_count
-        # The date the messages were sent. Format: yyyyMMdd.
+        # The SMS sending date. Format: yyyyMMdd.
         self.send_date = send_date
-        # The number of successfully sent messages (billable message count).
+        # The number of successfully sent messages (billable messages).
         self.total_count = total_count
 
     def validate(self):

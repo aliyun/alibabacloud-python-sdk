@@ -21,63 +21,63 @@ class SendBatchCardSmsRequest(DaraModel):
         template_code: str = None,
         template_param_json: str = None,
     ):
-        # The code of the card SMS template. On the **Card SMS** [Template Management](https://dysms.console.aliyun.com/domestic/card) page in the console, select the code of a card SMS template that has been **approved**.
+        # The code of the card message template. On the **Card Message** [Template Management](https://dysms.console.aliyun.com/domestic/card) page in the console, select a card message template code that has **passed the review**.
         # 
         # This parameter is required.
         self.card_template_code = card_template_code
-        # The actual values of the variables in the card SMS template. This parameter is required when the card SMS template specified by **CardTemplateCode** contains variables.
+        # The actual values of the variables in the card message template. This parameter is required when the **CardTemplateCode** card message template contains variables.
         # 
-        # >If the JSON contains line breaks, handle them based on the standard JSON protocol.
+        # >If the JSON contains line breaks, process them according to the standard JSON protocol.
         self.card_template_param_json = card_template_param_json
-        # The code of the digital SMS template used for fallback. This parameter is required when **FallbackType** is set to **DIGITALSMS** (fallback to digital SMS).
+        # The code of the fallback digital message template. This parameter is required when **FallbackType** is set to **DIGITALSMS** for fallback to digital messages.
         # 
-        # You can view the list of digital SMS templates on the **Domestic Digital SMS** [Template Management](https://dysms.console.aliyun.com/domestic/digit) page in the console.
+        # You can view the digital message template list on the **Domestic Digital Message** [Template Management](https://dysms.console.aliyun.com/domestic/digit) page in the console.
         # >The template must be added and approved.
         self.digital_template_code = digital_template_code
-        # The actual values of the variables in the digital SMS template. This parameter is required when the fallback digital SMS template specified by **DigitalTemplateCode** contains variables.
-        # >If the JSON contains line breaks, handle them based on the standard JSON protocol.
+        # The actual values of the variables in the digital message template. This parameter is required when the **DigitalTemplateCode** fallback digital message template contains variables.
+        # >If the JSON contains line breaks, process them according to the standard JSON protocol.
         self.digital_template_param_json = digital_template_param_json
         # The fallback type. Valid values:
-        # - **SMS**: Phone numbers that do not support card SMS messages fall back to text SMS messages.
-        # - **DIGITALSMS**: Phone numbers that do not support card SMS messages fall back to digital SMS messages.
+        # - **SMS**: Falls back to text messages for phone numbers that do not support card messages.
+        # - **DIGITALSMS**: Falls back to digital messages for phone numbers that do not support card messages.
         # - **NONE**: No fallback is required.
         # 
         # This parameter is required.
         self.fallback_type = fallback_type
         # The ID reserved for the caller.
         self.out_id = out_id
-        # The mobile phone numbers that receive the SMS messages.
+        # The phone numbers to receive the messages.
         # 
         # This parameter is required.
         self.phone_number_json = phone_number_json
-        # The name of the SMS signature.
-        # You can call the [QuerySmsSignList](https://help.aliyun.com/document_detail/419282.html) operation to query the signatures that have been submitted under the current account, or you can view the list of signatures in the [Short Message Service console](https://dysms.console.aliyun.com/domestic/text/sign).
-        # >The signature must be added and approved. The number of SMS signatures must be the same as the number of phone numbers, and the signatures must be in one-to-one correspondence with the phone numbers.
+        # The signature names for the messages.
+        # You can call the [QuerySmsSignList](https://help.aliyun.com/document_detail/419282.html) operation to query signatures applied for under the current account, or view the signature list in the [SMS Service console](https://dysms.console.aliyun.com/domestic/text/sign).
+        # >The signatures must be added and approved. The number of signatures must be the same as the number of phone numbers, and they must correspond one-to-one.
         # 
         # This parameter is required.
         self.sign_name_json = sign_name_json
-        # The code of the text SMS template used for fallback. This parameter is required when **FallbackType** is set to **SMS** (fallback to text SMS).
+        # The code of the fallback text message template. This parameter is required when **FallbackType** is set to **SMS** for fallback to text messages.
         # 
-        # You can call the [QuerySmsTemplateList](https://help.aliyun.com/document_detail/419288.html) operation to query the templates that have been submitted under the current account, or you can view the list of templates in the [Short Message Service console](https://dysms.console.aliyun.com/domestic/text/template).
+        # You can call the [QuerySmsTemplateList](https://help.aliyun.com/document_detail/419288.html) operation to query templates applied for under the current account, or view the template list in the [SMS Service console](https://dysms.console.aliyun.com/domestic/text/template).
         # >The template must be added and approved.
         self.sms_template_code = sms_template_code
-        # The actual values of the variables in the text SMS template. This parameter is required when the fallback text SMS template specified by **SmsTemplateCode** contains variables.
+        # The actual values of the variables in the text message template. This parameter is required when the **SmsTemplateCode** fallback text message template contains variables.
         # 
-        # >If the JSON contains line breaks, handle them based on the standard JSON protocol.
+        # >If the JSON contains line breaks, process them according to the standard JSON protocol.
         self.sms_template_param_json = sms_template_param_json
-        # The extension code of the MO (mobile-originated) SMS message.
+        # The upstream message extension code.
         self.sms_up_extend_code_json = sms_up_extend_code_json
-        # The code of the custom send content template.
+        # The code of the custom content template.
         # 
-        # The custom content is sent to the terminal in the form of the selected text SMS template plus the card parsing link. You can log on to the [Short Message Service console](https://dysms.console.aliyun.com/overview), choose **Domestic Messages** or **International/Hong Kong, Macao, and Taiwan Messages**, and then view the **Template Code** on the **Template Management** page.
+        # The custom content is sent to the terminal in the format of the selected text message template plus the card parsing link. Log on to the [SMS Service console](https://dysms.console.aliyun.com/overview), select **Domestic Messages** or **International/Hong Kong, Macao, and Taiwan Messages**, and view the **Template CODE** on the **Template Management** page.
         # 
-        # > - The template must be added and approved. To send international or Hong Kong, Macao, and Taiwan messages, use an international or Hong Kong, Macao, and Taiwan SMS template.
-        # > - For example, the selected text SMS template content is: You have a message to check; the card parsing link is: `1*.cn/2**d`. The final delivered content is: `You have a message to check 1*.cn/2**d`. Perform testing and control the number of characters before sending.
+        # > - The template must be added and approved. When sending international/Hong Kong, Macao, and Taiwan messages, use the corresponding international message template.
+        # > - For example, if the selected text message template content is: You have a message to view, and the card parsing link is: `1*.cn/2**d`, the final delivered content is: `You have a message to view 1*.cn/2**d`. Test and control the character count before sending.
         self.template_code = template_code
-        # The actual values of the variables in the custom send content template. This parameter is required when the SMS template specified by **TemplateCode** contains variables.
+        # The actual values of the variables in the custom content template. This parameter is required when the **TemplateCode** contains a message template with variables.
         # 
-        # > - If the JSON contains line breaks, handle them based on the standard JSON protocol.
-        # > - The number of template variable values must be the same as the number of phone numbers and signatures, and they must be in one-to-one correspondence. This indicates that an SMS message with the corresponding signature is sent to the specified phone number, and the variable parameters in the SMS template are replaced with the corresponding values.
+        # > - If the JSON contains line breaks, process them according to the standard JSON protocol.
+        # > - The number of template variable values must be the same as the number of phone numbers and signatures, and they must correspond one-to-one. This indicates that the message with the corresponding signature is sent to the specified phone number, and the variables in the message template are replaced with the corresponding values.
         self.template_param_json = template_param_json
 
     def validate(self):

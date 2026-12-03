@@ -9,6 +9,8 @@ class QueryRCSMobileCapableTaskResultRequest(DaraModel):
         self,
         task_id: str = None,
     ):
+        # The task ID. It is returned when you call the [CreateRCSMobileCapableTask](~~CreateRCSMobileCapableTask~~) operation to create a task.
+        # 
         # This parameter is required.
         self.task_id = task_id
 
