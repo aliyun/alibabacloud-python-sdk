@@ -1,3 +1,9 @@
+2026-12-03 Version: 2.60.0
+- Support API InvokeDesktopService.
+- Update API InvokeSkill: add request parameters Agent-Identity-Token.
+- Update API InvokeSkill: add request parameters Agent-Proof-Token.
+
+
 2026-11-25 Version: 2.59.0
 - Support API AddRobotToScenegroup.
 

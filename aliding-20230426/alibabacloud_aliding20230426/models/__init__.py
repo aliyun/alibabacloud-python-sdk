@@ -1020,6 +1020,9 @@ from ._invoke_container_shrink_headers import InvokeContainerShrinkHeaders
 from ._invoke_container_request import InvokeContainerRequest
 from ._invoke_container_response_body import InvokeContainerResponseBody
 from ._invoke_container_response import InvokeContainerResponse
+from ._invoke_desktop_service_headers import InvokeDesktopServiceHeaders
+from ._invoke_desktop_service_request import InvokeDesktopServiceRequest
+from ._invoke_desktop_service_response import InvokeDesktopServiceResponse
 from ._invoke_page_headers import InvokePageHeaders
 from ._invoke_page_shrink_headers import InvokePageShrinkHeaders
 from ._invoke_page_request import InvokePageRequest
@@ -3828,6 +3831,9 @@ __all__ = [
     InvokeContainerRequest,
     InvokeContainerResponseBody,
     InvokeContainerResponse,
+    InvokeDesktopServiceHeaders,
+    InvokeDesktopServiceRequest,
+    InvokeDesktopServiceResponse,
     InvokePageHeaders,
     InvokePageShrinkHeaders,
     InvokePageRequest,

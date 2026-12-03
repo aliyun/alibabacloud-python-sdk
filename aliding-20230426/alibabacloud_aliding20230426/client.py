@@ -13,6 +13,7 @@ from alibabacloud_tea_openapi.client import Client as OpenApiClient
 from alibabacloud_tea_openapi.utils import Utils
 from darabonba.core import DaraCore as DaraCore
 from darabonba.runtime import RuntimeOptions
+from darabonba.url import Url as DaraURL
 
 """
 """
@@ -21048,6 +21049,128 @@ class Client(OpenApiClient):
         headers = main_models.InvokeContainerHeaders()
         return await self.invoke_container_with_options_async(request, headers, runtime)
 
+    def invoke_desktop_service_with_options(
+        self,
+        service_code: str,
+        request: main_models.InvokeDesktopServiceRequest,
+        headers: main_models.InvokeDesktopServiceHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.InvokeDesktopServiceResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.account_id):
+            query['accountId'] = request.account_id
+        if not DaraCore.is_null(request.content_type):
+            query['contentType'] = request.content_type
+        if not DaraCore.is_null(request.header_json):
+            query['headerJson'] = request.header_json
+        if not DaraCore.is_null(request.host):
+            query['host'] = request.host
+        if not DaraCore.is_null(request.method):
+            query['method'] = request.method
+        if not DaraCore.is_null(request.param_json):
+            query['paramJson'] = request.param_json
+        if not DaraCore.is_null(request.path):
+            query['path'] = request.path
+        if not DaraCore.is_null(request.sandbox_id):
+            query['sandboxId'] = request.sandbox_id
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.agent_identity_token):
+            real_headers['Agent-Identity-Token'] = str(headers.agent_identity_token)
+        if not DaraCore.is_null(headers.agent_proof_token):
+            real_headers['Agent-Proof-Token'] = str(headers.agent_proof_token)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'InvokeDesktopService',
+            version = '2023-04-26',
+            protocol = 'HTTPS',
+            pathname = f'/ai/v1/desktop/service/{DaraURL.percent_encode(service_code)}/invoke',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'none'
+        )
+        return DaraCore.from_map(
+            main_models.InvokeDesktopServiceResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def invoke_desktop_service_with_options_async(
+        self,
+        service_code: str,
+        request: main_models.InvokeDesktopServiceRequest,
+        headers: main_models.InvokeDesktopServiceHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.InvokeDesktopServiceResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.account_id):
+            query['accountId'] = request.account_id
+        if not DaraCore.is_null(request.content_type):
+            query['contentType'] = request.content_type
+        if not DaraCore.is_null(request.header_json):
+            query['headerJson'] = request.header_json
+        if not DaraCore.is_null(request.host):
+            query['host'] = request.host
+        if not DaraCore.is_null(request.method):
+            query['method'] = request.method
+        if not DaraCore.is_null(request.param_json):
+            query['paramJson'] = request.param_json
+        if not DaraCore.is_null(request.path):
+            query['path'] = request.path
+        if not DaraCore.is_null(request.sandbox_id):
+            query['sandboxId'] = request.sandbox_id
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.agent_identity_token):
+            real_headers['Agent-Identity-Token'] = str(headers.agent_identity_token)
+        if not DaraCore.is_null(headers.agent_proof_token):
+            real_headers['Agent-Proof-Token'] = str(headers.agent_proof_token)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'InvokeDesktopService',
+            version = '2023-04-26',
+            protocol = 'HTTPS',
+            pathname = f'/ai/v1/desktop/service/{DaraURL.percent_encode(service_code)}/invoke',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'none'
+        )
+        return DaraCore.from_map(
+            main_models.InvokeDesktopServiceResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def invoke_desktop_service(
+        self,
+        service_code: str,
+        request: main_models.InvokeDesktopServiceRequest,
+    ) -> main_models.InvokeDesktopServiceResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.InvokeDesktopServiceHeaders()
+        return self.invoke_desktop_service_with_options(service_code, request, headers, runtime)
+
+    async def invoke_desktop_service_async(
+        self,
+        service_code: str,
+        request: main_models.InvokeDesktopServiceRequest,
+    ) -> main_models.InvokeDesktopServiceResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.InvokeDesktopServiceHeaders()
+        return await self.invoke_desktop_service_with_options_async(service_code, request, headers, runtime)
+
     def invoke_page_with_options(
         self,
         request: main_models.InvokePageRequest,
@@ -21175,6 +21298,10 @@ class Client(OpenApiClient):
             real_headers = headers.common_headers
         if not DaraCore.is_null(headers.account_context_shrink):
             real_headers['AccountContext'] = DaraCore.to_json_string(headers.account_context_shrink)
+        if not DaraCore.is_null(headers.agent_identity_token):
+            real_headers['Agent-Identity-Token'] = str(headers.agent_identity_token)
+        if not DaraCore.is_null(headers.agent_proof_token):
+            real_headers['Agent-Proof-Token'] = str(headers.agent_proof_token)
         req = open_api_util_models.OpenApiRequest(
             headers = real_headers,
             body = Utils.parse_to_map(body)
@@ -21233,6 +21360,10 @@ class Client(OpenApiClient):
             real_headers = headers.common_headers
         if not DaraCore.is_null(headers.account_context_shrink):
             real_headers['AccountContext'] = DaraCore.to_json_string(headers.account_context_shrink)
+        if not DaraCore.is_null(headers.agent_identity_token):
+            real_headers['Agent-Identity-Token'] = str(headers.agent_identity_token)
+        if not DaraCore.is_null(headers.agent_proof_token):
+            real_headers['Agent-Proof-Token'] = str(headers.agent_proof_token)
         req = open_api_util_models.OpenApiRequest(
             headers = real_headers,
             body = Utils.parse_to_map(body)
@@ -21291,6 +21422,10 @@ class Client(OpenApiClient):
             real_headers = headers.common_headers
         if not DaraCore.is_null(headers.account_context_shrink):
             real_headers['AccountContext'] = DaraCore.to_json_string(headers.account_context_shrink)
+        if not DaraCore.is_null(headers.agent_identity_token):
+            real_headers['Agent-Identity-Token'] = str(headers.agent_identity_token)
+        if not DaraCore.is_null(headers.agent_proof_token):
+            real_headers['Agent-Proof-Token'] = str(headers.agent_proof_token)
         req = open_api_util_models.OpenApiRequest(
             headers = real_headers,
             body = Utils.parse_to_map(body)
@@ -21340,6 +21475,10 @@ class Client(OpenApiClient):
             real_headers = headers.common_headers
         if not DaraCore.is_null(headers.account_context_shrink):
             real_headers['AccountContext'] = DaraCore.to_json_string(headers.account_context_shrink)
+        if not DaraCore.is_null(headers.agent_identity_token):
+            real_headers['Agent-Identity-Token'] = str(headers.agent_identity_token)
+        if not DaraCore.is_null(headers.agent_proof_token):
+            real_headers['Agent-Proof-Token'] = str(headers.agent_proof_token)
         req = open_api_util_models.OpenApiRequest(
             headers = real_headers,
             body = Utils.parse_to_map(body)

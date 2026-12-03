@@ -12,9 +12,13 @@ class InvokeSkillHeaders(DaraModel):
         self,
         common_headers: Dict[str, str] = None,
         account_context: main_models.InvokeSkillHeadersAccountContext = None,
+        agent_identity_token: str = None,
+        agent_proof_token: str = None,
     ):
         self.common_headers = common_headers
         self.account_context = account_context
+        self.agent_identity_token = agent_identity_token
+        self.agent_proof_token = agent_proof_token
 
     def validate(self):
         if self.account_context:
@@ -31,6 +35,12 @@ class InvokeSkillHeaders(DaraModel):
         if self.account_context is not None:
             result['AccountContext'] = self.account_context.to_map()
 
+        if self.agent_identity_token is not None:
+            result['Agent-Identity-Token'] = self.agent_identity_token
+
+        if self.agent_proof_token is not None:
+            result['Agent-Proof-Token'] = self.agent_proof_token
+
         return result
 
     def from_map(self, m: dict = None):
@@ -41,6 +51,12 @@ class InvokeSkillHeaders(DaraModel):
         if m.get('AccountContext') is not None:
             temp_model = main_models.InvokeSkillHeadersAccountContext()
             self.account_context = temp_model.from_map(m.get('AccountContext'))
+
+        if m.get('Agent-Identity-Token') is not None:
+            self.agent_identity_token = m.get('Agent-Identity-Token')
+
+        if m.get('Agent-Proof-Token') is not None:
+            self.agent_proof_token = m.get('Agent-Proof-Token')
 
         return self
 
