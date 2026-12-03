@@ -59,15 +59,13 @@ class DescribeCnameReusesResponseBodyCnameReuses(DaraModel):
         domain: str = None,
         enable: int = None,
     ):
-        # The reused canonical name value.
+        # The reused CNAME value.
         self.cname = cname
         # The domain name of the website.
         self.domain = domain
         # Indicates whether CNAME reuse is enabled. Valid values:
-        # 
-        # - **0**: disabled
-        # 
-        # - **1**: enabled
+        # - **0**: Disabled.
+        # - **1**: Enabled.
         self.enable = enable
 
     def validate(self):

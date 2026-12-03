@@ -15,19 +15,18 @@ class DescribeDomainResourceRequest(DaraModel):
         page_size: int = None,
         query_domain_pattern: str = None,
     ):
-        # The domain name to query.
+        # The domain name of the website to query.
         self.domain = domain
-        # The IDs of the Anti-DDoS Pro instances to query.
+        # The IDs of the Anti-DDoS Pro or Anti-DDoS Premium instances to query.
         self.instance_ids = instance_ids
-        # The number of the page to return. The default value is **1**.
+        # The page number of the page to return in a paged query. Default value: **1**.
         self.page_number = page_number
-        # The number of forwarding rules per page.
+        # The number of forwarding rules to return on each page in a paged query.
         self.page_size = page_size
-        # The matching pattern for the query. Valid values:
+        # The matching mode for the query. Valid values:
         # 
-        # - **fuzzy** (default): Specifies a fuzzy search.
-        # 
-        # - **exact**: Specifies an exact match.
+        # - **fuzzy** (default): fuzzy match.
+        # - **exact**: exact match.
         self.query_domain_pattern = query_domain_pattern
 
     def validate(self):

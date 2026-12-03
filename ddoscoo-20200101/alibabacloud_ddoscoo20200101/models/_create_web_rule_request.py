@@ -17,55 +17,51 @@ class CreateWebRuleRequest(DaraModel):
         rs_type: int = None,
         rules: str = None,
     ):
-        # The ID of the protection rule to associate. This parameter is used when an Alibaba Cloud service, such as Object Storage Service (OSS), is integrated with an Anti-DDoS instance.
+        # The protection ID to be associated. This parameter applies to scenarios where other cloud services, such as Object Storage Service (OSS), are integrated with Anti-DDoS Pro and Anti-DDoS Premium.
         # 
-        # > This parameter is for internal use. Do not use this parameter.
+        # > This parameter is in internal testing. Do not use it for now.
         # 
-        # For example, if your OSS is integrated with an Anti-DDoS Proxy instance, the instance allocates a resource pool of IP addresses to the OSS tenant account. Each IP address has a unique protection ID. The protection ID is a CNAME that resolves to the IP address of the Anti-DDoS instance by default. You can resolve the CNAME to an IP address. This lets you reuse the IP address for flexible scheduling.
+        # Example: If your OSS service is integrated with Anti-DDoS Pro and Anti-DDoS Premium, Anti-DDoS Pro and Anti-DDoS Premium allocates an IP resource pool to the OSS production account. Each IP resource corresponds to a unique protection ID. A protection ID is a CNAME address that is parsed to the corresponding IP Address of Anti-DDoS Proxy instance by default. Protection IDs, which are CNAME addresses, can be parsed to reuse the same IP address for flexible scheduling.
         # 
-        # > You cannot specify both **InstanceIds** and **DefenseId**.
+        # > You cannot specify both **InstanceIds** and **DefenseId** at the same time.
         self.defense_id = defense_id
-        # The domain name of the website to add to the Anti-DDoS Proxy instance for protection.
+        # The domain name of the website that you want to add to Anti-DDoS Pro and Anti-DDoS Premium for protection.
         # 
         # This parameter is required.
         self.domain = domain
-        # The advanced HTTPS settings. This parameter takes effect only when the value of **ProxyType** includes **https**. This parameter is a JSON string. The value is a JSON object that contains the following fields:
+        # The advanced HTTPS settings. These settings take effect only when the website protocol type supports HTTPS, which means **ProxyType** includes **https**. The value is a string that represents a JSON struct. The JSON struct contains the following fields:
         # 
-        # - **Http2https**: This field is an integer. Optional. Specifies whether to forcibly redirect HTTP requests to HTTPS requests. Valid values: **0** (disabled) and **1** (enabled). The default value is 0.
+        # - **Http2https**: Integer | Optional | Specifies whether to enable the forcible redirect feature for HTTPS. Valid values: **0** (disabled) and **1** (enabled). Default value: **0**.
         # 
-        #   This setting is available when your website supports both HTTP and HTTPS. If you enable this setting, all HTTP requests are redirected to HTTPS requests over port 443.
+        #     This setting applies when your website supports both HTTP and HTTPS. After you enable this setting, all HTTP requests are forcibly redirected to HTTPS requests, and the default redirect port is 443.
         # 
-        # - **Https2http**: This field is an integer. Optional. Specifies whether to enable HTTP back-to-origin. Valid values: **0** (disabled) and **1** (enabled). The default value is 0.
+        # - **Https2http**: Integer | Optional | Specifies whether to enable the HTTP back-to-origin feature. Valid values: **0** (disabled) and **1** (enabled). Default value: **0**.
         # 
-        #   This setting applies to websites that do not support HTTPS back-to-origin. If you enable this setting, all HTTPS requests are sent to the origin server over HTTP on port 80 by default. All WebSockets requests are sent to the origin server over WebSocket.
+        #     This setting applies when your website does not support HTTPS back-to-origin. After you enable this setting, all HTTPS requests are forwarded to the origin server over HTTP (WebSocket requests are forwarded over WebSocket), and the default back-to-origin port is 80.
         # 
-        # - **Http2**: This field is an integer. Optional. Specifies whether to enable HTTP/2. Valid values: **0** (disabled) and **1** (enabled). The default value is 0.
+        # - **Http2**: Integer | Optional | Specifies whether to enable HTTP/2. Valid values: **0** (disabled) and **1** (enabled). Default value: **0**.
         # 
-        #   If you enable this setting, HTTP/2 is used.
+        #     After you enable this setting, the protocol version is HTTP/2.
         self.https_ext = https_ext
-        # The IDs of the Anti-DDoS Proxy instances to associate.
+        # The IDs of the Anti-DDoS Pro or Anti-DDoS Premium instances to be associated.
         self.instance_ids = instance_ids
-        # The ID of the resource group to which the Anti-DDoS Proxy instance belongs in Resource Management. If you leave this parameter empty, the instance belongs to the default resource group.
+        # The ID of the resource group to which the Anti-DDoS Pro or Anti-DDoS Premium instance belongs in Resource Management. Default value: null, which indicates the default resource group.
         # 
         # For more information about resource groups, see [Create a resource group](https://help.aliyun.com/document_detail/94485.html).
         self.resource_group_id = resource_group_id
         # The address type of the origin server. Valid values:
-        # 
-        # - **0**: IP address.
-        # 
-        # - **1**: domain name. This value is typically used when a proxy service, such as Web Application Firewall (WAF), is deployed between the origin server and the Anti-DDoS Proxy instance. The domain name is the back-to-origin address of the proxy service, such as the canonical name (CNAME) of WAF.
+        # - **0**: the IP address of the origin server.
+        # - **1**: the domain name of the origin server. This value is typically used when other proxy services, such as WAF, are deployed between the origin server and Anti-DDoS Pro or Anti-DDoS Premium. It specifically refers to the redirect address of the proxy service, such as the CNAME address of WAF.
         # 
         # This parameter is required.
         self.rs_type = rs_type
-        # The details of the forwarding rule, in a JSON string format. The value is an array of objects. Each object contains the following fields:
+        # The detailed configuration of the forwarding rule for website services. The value is a string that represents a JSON array. Each element in the JSON array is a JSON struct that contains the following fields:
         # 
-        # - **ProxyRules**: This field is a JSON array. Required. The information about the origin server, including the port number and server address. Each object in the array contains the following fields:
+        # - **ProxyRules**: JSON array | Required | The information about the origin server, including the port number and server address. Each element in the array is a JSON struct that contains the following fields:
+        #     - **ProxyPort**: Integer | Required | The port number corresponding to the protocol.
+        #     - **RealServers**: String array | Required | The server addresses.
         # 
-        #   - **ProxyPort**: This field is an integer. Required. The port number that is used by the protocol.
-        # 
-        #   - **RealServers**: This field is a string array. Required. The addresses of the origin servers.
-        # 
-        # - **ProxyType**: This field is a string. Required. The protocol of the website. Valid values: **http**, **https**, **websocket**, and **websockets**.
+        # - **ProxyType**: String | Required | The protocol type of the website. Valid values: **http**, **https**, **websocket**, and **websockets**.
         # 
         # This parameter is required.
         self.rules = rules

@@ -13,9 +13,9 @@ class DescribeDomainBpsResponseBody(DaraModel):
         domain_bps: List[main_models.DescribeDomainBpsResponseBodyDomainBps] = None,
         request_id: str = None,
     ):
-        # The bandwidths.
+        # The list of queried bandwidth data.
         self.domain_bps = domain_bps
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):

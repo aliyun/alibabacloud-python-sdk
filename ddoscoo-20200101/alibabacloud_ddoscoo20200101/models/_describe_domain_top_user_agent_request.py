@@ -14,11 +14,11 @@ class DescribeDomainTopUserAgentRequest(DaraModel):
         region: str = None,
         start_time: int = None,
     ):
-        # The domain name of the website service.
-        # > The domain name must have a website traffic forwarding rule configured. You can call [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) to query all domain names.
+        # The domain name of the website.
+        # > A traffic forwarding rule for website services must be configured for the domain name. You can call [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) to query all domain names.
         self.domain = domain
-        # The end time of the query. This value is a UNIX timestamp. Unit: seconds.
-        # > The value must be on the hour or half hour.
+        # The end time of the query. The value is a UNIX timestamp. Unit: seconds.
+        # > The time must be exact to the minute.
         # 
         # This parameter is required.
         self.end_time = end_time
@@ -26,15 +26,18 @@ class DescribeDomainTopUserAgentRequest(DaraModel):
         # 
         # This parameter is required.
         self.limit = limit
+        # The source of the queried data. Valid values:
+        # - **block**: statistics on blocked access sources
+        # - **visit**: statistics on normal access sources
         self.query_type = query_type
-        # The region of the service. Valid values:
+        # The service region. Valid values:
         # - **cn**: the Chinese mainland.
         # - **cn-hongkong**: outside the Chinese mainland.
         # 
         # This parameter is required.
         self.region = region
-        # The start time of the query. This value is a UNIX timestamp. Unit: seconds.
-        # > The value must be on the hour or half hour.
+        # The start time of the query. The value is a UNIX timestamp. Unit: seconds.
+        # > The time must be exact to the minute.
         # 
         # This parameter is required.
         self.start_time = start_time

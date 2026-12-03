@@ -10,13 +10,13 @@ class DescribeHeadersRequest(DaraModel):
         domain: str = None,
         resource_group_id: str = None,
     ):
-        # The domain name for which to query custom headers.
+        # The domain name for which you want to query custom headers.
         # 
-        # > You can call the [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) operation to query all domain names.
+        # > You can call the [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) operation to query all domain names that are added to Anti-DDoS Pro or Anti-DDoS Premium.
         # 
         # This parameter is required.
         self.domain = domain
-        # The ID of the resource group in Resource Management to which the Anti-DDoS Pro or Anti-DDoS Premium instance belongs. This parameter is empty by default, which indicates that the instance belongs to the default resource group.
+        # The ID of the resource group to which the Anti-DDoS Pro or Anti-DDoS Premium instance belongs in Resource Management. If this parameter is left empty, the instance belongs to the default resource group.
         self.resource_group_id = resource_group_id
 
     def validate(self):

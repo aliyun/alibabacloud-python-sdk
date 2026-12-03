@@ -1,3 +1,7 @@
+2026-12-03 Version: 4.0.5
+- Update API DescribeWebPreciseAccessRule: add response parameters Body.PreciseAccessConfigList.$.RuleList.$.CaseInsensitive.
+
+
 2026-10-14 Version: 4.0.4
 - Update API DescribeInstanceSpecs: add response parameters Body.InstanceSpecs.$.BaseProtectionBandwidth.
 

@@ -41,7 +41,7 @@ class SwitchSchedulerRuleRequest(DaraModel):
         # 
         # - **Interval**: optional. The waiting time that is required before the service traffic is switched back. Unit: minutes. Data type: integer. Usage notes:
         # 
-        #   - If the **State** parameter is set to **0**, you must set this parameter to \\*\\*-1\\*\\*. Otherwise, the call fails.
+        #   - If the **State** parameter is set to **0**, you must set this parameter to \*\*-1\*\*. Otherwise, the call fails.
         # 
         #   - If the **State** parameter is set to **1**, you do not need to set this parameter.
         # 

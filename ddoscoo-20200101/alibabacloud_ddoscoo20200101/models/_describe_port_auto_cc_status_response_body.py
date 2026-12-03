@@ -13,7 +13,7 @@ class DescribePortAutoCcStatusResponseBody(DaraModel):
         port_auto_cc_status: List[main_models.DescribePortAutoCcStatusResponseBodyPortAutoCcStatus] = None,
         request_id: str = None,
     ):
-        # An array that consists of the configurations of the Intelligent Protection policy.
+        # The configuration information of AI-based intelligent protection for non-website services.
         self.port_auto_cc_status = port_auto_cc_status
         # The ID of the request.
         self.request_id = request_id
@@ -60,27 +60,23 @@ class DescribePortAutoCcStatusResponseBodyPortAutoCcStatus(DaraModel):
         web_mode: str = None,
         web_switch: str = None,
     ):
-        # The mode of the Intelligent Protection policy. Valid values:
-        # 
-        # *   **normal**
-        # *   **loose**
-        # *   **strict**
+        # The mode of AI-based intelligent protection. Valid values:
+        # - **normal**: Normal.
+        # - **loose**: Loose.
+        # - **strict**: Strict.
         self.mode = mode
-        # The status of the Intelligent Protection policy. Valid values:
-        # 
-        # *   **on**: enabled
-        # *   **off**: disabled
+        # The status of the AI-based intelligent protection switch. Valid values:
+        # - **on**: Enabled.
+        # - **off**: Disabled.
         self.switch = switch
-        # The protection mode for ports 80 and 443. Valid values:
-        # 
-        # *   **normal**
-        # *   **loose**
-        # *   **strict**
+        # The protection pattern for ports 80 and 443. Valid values:
+        # - **normal**: Normal.
+        # - **loose**: Loose.
+        # - **strict**: Strict.
         self.web_mode = web_mode
-        # The status of the Intelligent Protection policy for ports 80 and 443. Valid values:
-        # 
-        # *   **on**: enabled
-        # *   **off**: disabled
+        # The status of the protection switch for ports 80 and 443. Valid values:
+        # - **on**: Enabled.
+        # - **off**: Disabled.
         self.web_switch = web_switch
 
     def validate(self):

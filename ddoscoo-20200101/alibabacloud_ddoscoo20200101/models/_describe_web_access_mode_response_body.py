@@ -13,7 +13,7 @@ class DescribeWebAccessModeResponseBody(DaraModel):
         domain_modes: List[main_models.DescribeWebAccessModeResponseBodyDomainModes] = None,
         request_id: str = None,
     ):
-        # The access mode information of website businesses.
+        # The access mode information of the website services.
         self.domain_modes = domain_modes
         # The ID of the request.
         self.request_id = request_id
@@ -59,12 +59,9 @@ class DescribeWebAccessModeResponseBodyDomainModes(DaraModel):
         domain: str = None,
     ):
         # The access mode. Valid values:
-        # 
-        # - **0**: A record access
-        # 
-        # - **1**: Anti-DDoS Proxy mode
-        # 
-        # - **2**: Back-to-origin mode
+        # - **0**: A record
+        # - **1**: Anti-DDoS mode
+        # - **2**: back-to-origin mode
         self.access_mode = access_mode
         # The domain name of the website.
         self.domain = domain

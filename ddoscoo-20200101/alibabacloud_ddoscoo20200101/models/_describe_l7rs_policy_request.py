@@ -13,15 +13,15 @@ class DescribeL7RsPolicyRequest(DaraModel):
         real_servers: List[str] = None,
         resource_group_id: str = None,
     ):
-        # The domain name of the website to query.
+        # The domain name of the website service to query.
         # 
-        # > A forwarding rule must be configured for the domain name. You can call the [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) operation to query the domain names for which forwarding rules are configured.
+        # > The domain name must have a forwarding rule configured for the website service. You can call the [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) operation to query all domain names that have forwarding rules configured for website services.
         # 
         # This parameter is required.
         self.domain = domain
-        # An array that consists of N addresses of origin servers to query. The maximum value of N is 200. You can specify up to 200 addresses.
+        # The list of origin server addresses to query. Maximum value of N: 200, which means you can configure up to 200 origin server addresses.
         self.real_servers = real_servers
-        # The ID of the resource group to which the instance belongs in Resource Management. This parameter is empty by default, which indicates that the instance belongs to the default resource group.
+        # The ID of the resource group to which the Anti-DDoS Pro or Anti-DDoS Premium instance belongs in Resource Management. Default value: empty, which indicates the default resource group.
         # 
         # For more information about resource groups, see [Create a resource group](https://help.aliyun.com/document_detail/94485.html).
         self.resource_group_id = resource_group_id

@@ -13,7 +13,7 @@ class DescribeWebCacheConfigsResponseBody(DaraModel):
         domain_cache_configs: List[main_models.DescribeWebCacheConfigsResponseBodyDomainCacheConfigs] = None,
         request_id: str = None,
     ):
-        # An array that consists of Static Page Caching configurations.
+        # The configuration information of the static page caching feature.
         self.domain_cache_configs = domain_cache_configs
         # The ID of the request.
         self.request_id = request_id
@@ -60,20 +60,18 @@ class DescribeWebCacheConfigsResponseBodyDomainCacheConfigs(DaraModel):
         enable: int = None,
         mode: str = None,
     ):
-        # An array that consists of custom caching rules.
+        # The configurations of custom cache rules.
         self.custom_rules = custom_rules
         # The domain name of the website.
         self.domain = domain
-        # The status of the Static Page Caching policy. Valid values:
-        # 
-        # *   **1**: enabled
-        # *   **0**: disabled
+        # The enabling status. Valid values:
+        # - **1**: Enabled.
+        # - **0**: Disabled.
         self.enable = enable
         # The cache mode. Valid values:
-        # 
-        # *   **standard**: The standard cache mode is used.
-        # *   **aggressive**: The enhanced cache mode is used.
-        # *   **bypass**: No data is cached.
+        # - **standard**: Standard mode.
+        # - **aggressive**: Strong Mode.
+        # - **bypass**: No caching.
         self.mode = mode
 
     def validate(self):
@@ -133,14 +131,13 @@ class DescribeWebCacheConfigsResponseBodyDomainCacheConfigsCustomRules(DaraModel
         # The expiration time of the page cache. Unit: seconds.
         self.cache_ttl = cache_ttl
         # The cache mode. Valid values:
-        # 
-        # *   **standard**: The standard cache mode is used.
-        # *   **aggressive**: The enhanced cache mode is used.
-        # *   **bypass**: No data is cached.
+        # - **standard**: Standard mode.
+        # - **aggressive**: Strong Mode.
+        # - **bypass**: No caching.
         self.mode = mode
         # The name of the rule.
         self.name = name
-        # The path to the cached page.
+        # The path of the cached page.
         self.uri = uri
 
     def validate(self):

@@ -13,28 +13,24 @@ class ModifySceneDefensePolicyRequest(DaraModel):
         start_time: int = None,
         template: str = None,
     ):
-        # The end time of the policy. The value is a UNIX timestamp. Unit: milliseconds.
+        # The time when the policy stops taking effect. Specify the time as a UNIX timestamp in milliseconds.
         # 
         # This parameter is required.
         self.end_time = end_time
-        # The name of the policy.
+        # The policy name.
         # 
         # This parameter is required.
         self.name = name
-        # The ID of the policy that you want to modify.
-        # 
-        # > You can call the [DescribeSceneDefensePolicies](https://help.aliyun.com/document_detail/159382.html) operation to query the IDs of all policies.
+        # The ID of the policy to be modified.
+        # > You can call the [DescribeSceneDefensePolicies](https://help.aliyun.com/document_detail/159382.html) operation to query all policy IDs.
         # 
         # This parameter is required.
         self.policy_id = policy_id
-        # The start time of the policy. The value is a UNIX timestamp. Unit: milliseconds.
+        # The time when the policy starts to take effect. Specify the time as a UNIX timestamp in milliseconds.
         # 
         # This parameter is required.
         self.start_time = start_time
-        # The template of the policy. Valid values:
-        # 
-        # *   **promotion**: important activity.
-        # *   **bypass**: all traffic forwarded.
+        # The policy templatetype. Set the value to **promotion**, which indicates an important activity.
         # 
         # This parameter is required.
         self.template = template

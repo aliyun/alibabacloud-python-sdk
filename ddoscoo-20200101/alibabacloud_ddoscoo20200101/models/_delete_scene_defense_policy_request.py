@@ -9,9 +9,9 @@ class DeleteSceneDefensePolicyRequest(DaraModel):
         self,
         policy_id: str = None,
     ):
-        # The ID of the policy that you want to delete.
+        # The ID of the policy to delete.
         # 
-        # > You can call the [DescribeSceneDefensePolicies](https://help.aliyun.com/document_detail/159382.html) operation to query the IDs of all policies.
+        # > You can call [DescribeSceneDefensePolicies](https://help.aliyun.com/document_detail/159382.html) to query all policy IDs.
         # 
         # This parameter is required.
         self.policy_id = policy_id

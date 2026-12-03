@@ -10,9 +10,9 @@ class DescribeAttackAnalysisMaxQpsResponseBody(DaraModel):
         qps: int = None,
         request_id: str = None,
     ):
-        # The peak value of the DDoS attack. Unit: QPS.
+        # The peak QPS of DDoS attacks. Unit: QPS.
         self.qps = qps
-        # The ID of this request.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):

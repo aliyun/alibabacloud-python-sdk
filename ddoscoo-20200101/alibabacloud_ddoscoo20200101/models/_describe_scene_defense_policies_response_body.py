@@ -16,11 +16,11 @@ class DescribeSceneDefensePoliciesResponseBody(DaraModel):
     ):
         # The detailed configurations of the scenario-specific policies.
         self.policies = policies
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
         # Indicates whether the request was successful. Valid values:
-        # - **true**: The request was successful.
-        # - **false**: The request failed.
+        # - **true**: The call was successful.
+        # - **false**: The call failed.
         self.success = success
 
     def validate(self):
@@ -77,31 +77,31 @@ class DescribeSceneDefensePoliciesResponseBodyPolicies(DaraModel):
         template: str = None,
     ):
         # The execution status of the policy. Valid values:
-        # - **1**: not executed or execution completed.
-        # - **0**: being executed.
-        # - **-1**: execution failed.
+        # - **1**: Not executed or execution completed.
+        # - **0**: Executing.
+        # - **-1**: Execution failed.
         self.done = done
-        # The time when the policy stops taking effect. The value is a timestamp. Unit: milliseconds.
+        # The time when the policy stops taking effect. The value is a UNIX timestamp in milliseconds.
         self.end_time = end_time
         # The policy name.
         self.name = name
-        # The number of protected objects in the policy.
+        # The number of protected objects for the policy.
         self.object_count = object_count
-        # The policy ID.
+        # The ID of the policy.
         self.policy_id = policy_id
         # The runtime rules of the policy.
         self.runtime_policies = runtime_policies
-        # The time when the policy starts to take effect. The value is a timestamp. Unit: milliseconds.
+        # The time when the policy starts taking effect. The value is a UNIX timestamp in milliseconds.
         self.start_time = start_time
-        # The status of the policy. Valid values:
-        # - **0**: disabled.
-        # - **1**: pending activation.
-        # - **2**: active.
-        # - **3**: expired.
+        # The effective status of the policy. Valid values:
+        # - **0**: Disabled.
+        # - **1**: Pending to take effect.
+        # - **2**: In effect.
+        # - **3**: Expired.
         self.status = status
-        # The templatetype used by the policy. Valid values:
+        # The template type used by the policy. Valid values:
         # - **promotion**: Important Activity template.
-        # - **bypass**: full forwarding template.
+        # - **bypass**: Full forwarding template.
         self.template = template
 
     def validate(self):
@@ -188,30 +188,30 @@ class DescribeSceneDefensePoliciesResponseBodyPoliciesRuntimePolicies(DaraModel)
         status: int = None,
         old_value: str = None,
     ):
-        # The protection rule when the policy takes effect.
+        # The protection rules when the policy takes effect.
         # 
-        # If **PolicyType** is **1**, the value is **{"cc_rule_enable": false }**, which indicates that frequency control is disabled.
+        # If **PolicyType** is set to **1**, the value is **{"cc_rule_enable": false }**, which indicates that frequency control is disabled.
         # 
-        # If **PolicyType** is **2**, the value is **{"ai_rule_enable": 0}**, which indicates that AI-based intelligent analysis is disabled.
+        # If **PolicyType** is set to **2**, the value is **{"ai_rule_enable": 0}**, which indicates that AI-based intelligent protection is disabled.
         self.new_value = new_value
         # The type of protection feature change triggered when the policy takes effect. Valid values:
-        # - **1**: frequency control feature change.
-        # - **2**: AI-based intelligent analysis feature change.
+        # - **1**: Frequency control feature change.
+        # - **2**: AI-based intelligent protection feature change.
         self.policy_type = policy_type
         # The runtime status of the policy. Valid values:
-        # - **0**: not delivered or policy restored successfully.
-        # - **1**: active (policy takes effect).
-        # - **2**: being restored (policy restoration).
-        # - **3**: policy took effect successfully.
-        # - **4**: policy failed to take effect.
-        # - **5**: policy restoration failed.
-        # - **6**: the configuration of the object associated with the policy does not exist (may have been deleted).
+        # - **0**: Not delivered or the policy was restored successfully.
+        # - **1**: Taking effect.
+        # - **2**: Restoring.
+        # - **3**: The policy took effect successfully.
+        # - **4**: The policy failed to take effect.
+        # - **5**: The policy restoration failed.
+        # - **6**: The configuration of the object corresponding to the policy does not exist. The object may have been deleted.
         self.status = status
-        # The protection rule before the policy takes effect.
+        # The protection rules before the policy takes effect.
         # 
-        # If **PolicyType** is **1**, the value is **{"cc_rule_enable": true}**, which indicates that frequency control is enabled.
+        # If **PolicyType** is set to **1**, the value is **{"cc_rule_enable": true}**, which indicates that frequency control is enabled.
         # 
-        # If **PolicyType** is **2**, the value is **{"ai_rule_enable": 1}**, which indicates that AI-based intelligent analysis is enabled.
+        # If **PolicyType** is set to **2**, the value is **{"ai_rule_enable": 1}**, which indicates that AI-based intelligent protection is enabled.
         self.old_value = old_value
 
     def validate(self):

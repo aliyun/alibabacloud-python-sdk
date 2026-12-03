@@ -11,12 +11,13 @@ class DescribeDDosEventMaxRequest(DaraModel):
         ip: str = None,
         start_time: int = None,
     ):
-        # The end of the time range to query. This value is a UNIX timestamp. Unit: seconds.
+        # The end timestamp of the query. Unit: seconds.
         # 
         # This parameter is required.
         self.end_time = end_time
+        # The IP address of the Anti-DDoS Proxy instance that is under attack.
         self.ip = ip
-        # The start of the time range to query. This value is a UNIX timestamp. Unit: seconds.
+        # The start timestamp of the query. Unit: seconds.
         # 
         # This parameter is required.
         self.start_time = start_time

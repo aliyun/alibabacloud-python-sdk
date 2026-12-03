@@ -13,7 +13,7 @@ class DescribeDomainQPSListResponseBody(DaraModel):
         domain_qpslist: List[main_models.DescribeDomainQPSListResponseBodyDomainQPSList] = None,
         request_id: str = None,
     ):
-        # An array that consists of the statistics on the QPS of the website.
+        # The QPS statistics for website services.
         self.domain_qpslist = domain_qpslist
         # The ID of the request.
         self.request_id = request_id
@@ -65,19 +65,19 @@ class DescribeDomainQPSListResponseBodyDomainQPSList(DaraModel):
         total_count: int = None,
         total_qps: int = None,
     ):
-        # The attack QPS.
+        # The QPS of attacks.
         self.attack_qps = attack_qps
         # The number of cache hits.
         self.cache_hits = cache_hits
         # The index number of the returned data.
         self.index = index
-        # The peak attack QPS.
+        # The peak QPS of attacks.
         self.max_attack_qps = max_attack_qps
-        # The peak of normal QPS.
+        # The peak normal QPS.
         self.max_normal_qps = max_normal_qps
-        # The peak of total QPS.
+        # The peak total QPS.
         self.max_qps = max_qps
-        # The time when the data was collected. The value is a UNIX timestamp. Unit: seconds.
+        # The statistical time. The time is in the UNIX timestamp format. Unit: seconds.
         self.time = time
         # The total number of requests.
         self.total_count = total_count

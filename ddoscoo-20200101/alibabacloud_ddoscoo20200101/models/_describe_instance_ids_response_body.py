@@ -13,9 +13,9 @@ class DescribeInstanceIdsResponseBody(DaraModel):
         instance_ids: List[main_models.DescribeInstanceIdsResponseBodyInstanceIds] = None,
         request_id: str = None,
     ):
-        # The IDs, editions, remarks, and IP types of the Anti-DDoS Pro or Anti-DDoS Premium instances.
+        # The IDs, editions, remarks, and IP address types of the Anti-DDoS Pro or Anti-DDoS Premium instances.
         self.instance_ids = instance_ids
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -65,21 +65,21 @@ class DescribeInstanceIdsResponseBodyInstanceIds(DaraModel):
         # 
         # - **0**: Anti-DDoS Pro or Anti-DDoS Premium (outside the Chinese mainland) Insurance Edition.
         # - **1**: Anti-DDoS Pro or Anti-DDoS Premium (outside the Chinese mainland) Unlimited Edition.
-        # - **2**: Anti-DDoS Pro or Anti-DDoS Premium (outside the Chinese mainland) Acceleration Line.
-        # - **3**: Anti-DDoS Pro or Anti-DDoS Premium (outside the Chinese mainland) Secure Acceleration Line.
+        # - **2**: Anti-DDoS Pro or Anti-DDoS Premium (outside the Chinese mainland) acceleration line.
+        # - **3**: Anti-DDoS Pro or Anti-DDoS Premium (outside the Chinese mainland) secure acceleration line.
         # - **9**: Anti-DDoS Pro or Anti-DDoS Premium (the Chinese mainland) Professional Edition.
         self.edition = edition
         # The instance ID.
         self.instance_id = instance_id
-        # The IP forwarding mode of the instance. Valid values:
+        # The IP address forwarding mode of the instance. Valid values:
         # 
-        # - **fnat**: The IP versions of the origin server and the client are the same. IPv4 client requests are forwarded to the IPv4 origin server, and IPv6 client requests are forwarded to the IPv6 origin server.
-        # - **v6tov4**: Both IPv6 and IPv4 client requests are forwarded to the IPv4 origin server.
+        # - **fnat**: The IP version of the origin server is the same as that of the client. Requests from IPv4 clients are forwarded to IPv4 origin servers, and requests from IPv6 clients are forwarded to IPv6 origin servers.
+        # - **v6tov4**: Requests from both IPv6 and IPv4 clients are forwarded to IPv4 origin servers.
         self.ip_mode = ip_mode
         # The IP protocol version of the instance. Valid values:
         # 
-        # - **Ipv4**: IPv4.
-        # - **Ipv6**: IPv6.
+        # - **Ipv4**: IPv4
+        # - **Ipv6**: IPv6
         self.ip_version = ip_version
         # The remark of the instance.
         self.remark = remark

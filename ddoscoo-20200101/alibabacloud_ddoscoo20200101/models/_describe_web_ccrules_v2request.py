@@ -12,15 +12,15 @@ class DescribeWebCCRulesV2Request(DaraModel):
         owner: str = None,
         page_size: str = None,
     ):
-        # The domain name of the website that is added to Anti-DDoS Pro and Anti-DDoS Premium for protection.
+        # The domain name of the website to be protected by Anti-DDoS Pro and Anti-DDoS Premium.
         self.domain = domain
-        # The start index, which specifies the position from which the results are displayed. Default value: **0**.
+        # The starting index of the entries to return. Default value: **0**.
         self.offset = offset
         # The source of the rule. Valid values:
-        # - **manual** (default): manually added.
-        # - **clover**: automatically generated.
+        # - **manual** (default): Manually added.
+        # - **clover**: Automatically generated.
         self.owner = owner
-        # The number of entries per page. Maximum value: **20**. Default value: **20**.
+        # The number of entries to return on each page. Maximum value: **20**. Default value: **20**.
         self.page_size = page_size
 
     def validate(self):

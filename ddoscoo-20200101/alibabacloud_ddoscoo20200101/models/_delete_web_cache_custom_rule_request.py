@@ -13,17 +13,17 @@ class DeleteWebCacheCustomRuleRequest(DaraModel):
         resource_group_id: str = None,
         rule_names: List[str] = None,
     ):
-        # The domain name for which you want to delete the custom rules of the Static Page Caching policy.
+        # The domain name for which you want to delete custom rules for the static page caching feature.
         # 
-        # > You can call the [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) operation to query all the domain names that are added to Anti-DDoS Pro or Anti-DDoS Premium.
+        # > You can invoke the [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) operation to query all domain names that are added to Anti-DDoS Pro or Anti-DDoS Premium.
         # 
         # This parameter is required.
         self.domain = domain
-        # The ID of the resource group to which the instance belongs in Resource Management.
+        # The ID of the resource group to which the Anti-DDoS Pro or Anti-DDoS Premium instance belongs in Resource Management.
         # 
-        # If you do not configure this parameter, the instance belongs to the default resource group.
+        # If you do not configure the Settings for this parameter, the default resource group is used.
         self.resource_group_id = resource_group_id
-        # An array consisting of the names of the rules that you want to delete.
+        # The names of the rules that you want to delete.
         # 
         # This parameter is required.
         self.rule_names = rule_names

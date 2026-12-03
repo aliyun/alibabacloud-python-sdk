@@ -12,12 +12,12 @@ class DescribeWebCcProtectSwitchRequest(DaraModel):
         domains: List[str] = None,
         resource_group_id: str = None,
     ):
-        # The domain names of website services. You can specify up to 5 domain names.
-        # > The domain names must have website configuration forwarding rules configured. You can call [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) to query all domain names.
+        # The domain names of the website services. You can query up to five domain names.
+        # > The domain names must have website traffic forwarding rules configured. You can call the [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) operation to query all domain names.
         # 
         # This parameter is required.
         self.domains = domains
-        # The ID of the resource group to which the Anti-DDoS Pro or Anti-DDoS Premium instance belongs in Resource Management. This parameter is empty by default, which indicates that the instance belongs to the default resource group.
+        # The ID of the resource group to which the Anti-DDoS Pro or Anti-DDoS Premium instance belongs in Resource Management. Default value: empty, which specifies the default resource group.
         self.resource_group_id = resource_group_id
 
     def validate(self):

@@ -13,7 +13,7 @@ class DescribeWebAreaBlockConfigsResponseBody(DaraModel):
         area_block_configs: List[main_models.DescribeWebAreaBlockConfigsResponseBodyAreaBlockConfigs] = None,
         request_id: str = None,
     ):
-        # The configuration information of the Location Blacklist feature (for domain names).
+        # The Location Blacklist configurations for website services by domain name.
         self.area_block_configs = area_block_configs
         # The ID of the request.
         self.request_id = request_id
@@ -60,7 +60,7 @@ class DescribeWebAreaBlockConfigsResponseBodyAreaBlockConfigs(DaraModel):
     ):
         # The domain name of the website.
         self.domain = domain
-        # The information about the blocked regions.
+        # The blocked regions.
         self.region_list = region_list
 
     def validate(self):
@@ -104,10 +104,8 @@ class DescribeWebAreaBlockConfigsResponseBodyAreaBlockConfigsRegionList(DaraMode
         region: str = None,
     ):
         # The blocking status. Valid values:
-        # 
-        # - **0**: not blocked
-        # 
-        # - **1**: blocked
+        # - **0**: Not blocked.
+        # - **1**: Blocked.
         self.block = block
         # The region.
         self.region = region

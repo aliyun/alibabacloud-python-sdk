@@ -10,15 +10,15 @@ class DescribeSceneDefenseObjectsRequest(DaraModel):
         policy_id: str = None,
         resource_group_id: str = None,
     ):
-        # The ID of the policy that you want to query.
+        # The ID of the policy to query.
         # 
-        # > You can call the [DescribeSceneDefensePolicies](https://help.aliyun.com/document_detail/159382.html) operation to query the IDs of all policies.
+        # > You can call [DescribeSceneDefensePolicies](https://help.aliyun.com/document_detail/159382.html) to query all policy IDs.
         # 
         # This parameter is required.
         self.policy_id = policy_id
-        # The ID of the resource group to which the instance belongs in Resource Management.
+        # The ID of the resource group to which the Anti-DDoS Pro or Anti-DDoS Premium instance belongs in Resource Management.
         # 
-        # If you do not configure this parameter, the instance belongs to the default resource group.
+        # If you do not specify this parameter, the default resource group is used.
         self.resource_group_id = resource_group_id
 
     def validate(self):

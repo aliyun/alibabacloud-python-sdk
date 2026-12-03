@@ -11,9 +11,8 @@ class DescribeWebAccessModeRequest(DaraModel):
         self,
         domains: List[str] = None,
     ):
-        # The domain names of website businesses.
-        # 
-        # > The domain names must have website forwarding rules configured. You can call [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) to query all domain names.
+        # The domain names of the website services.
+        # > The domain names must have forwarding rules for website services configured. You can call [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) to query all domain names.
         # 
         # This parameter is required.
         self.domains = domains

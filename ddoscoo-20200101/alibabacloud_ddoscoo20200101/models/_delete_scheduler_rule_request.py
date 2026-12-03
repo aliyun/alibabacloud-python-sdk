@@ -10,9 +10,9 @@ class DeleteSchedulerRuleRequest(DaraModel):
         resource_group_id: str = None,
         rule_name: str = None,
     ):
-        # The ID of the resource group to which the instance belongs in Resource Management. This parameter is empty by default, which indicates that the instance belongs to the default resource group.
+        # The ID of the resource group to which the Anti-DDoS Pro or Anti-DDoS Premium instance belongs in Resource Management. Default value: empty, which indicates the default resource group.
         self.resource_group_id = resource_group_id
-        # The name of the scheduling rule that you want to delete.
+        # The name of the rule to delete.
         # 
         # This parameter is required.
         self.rule_name = rule_name

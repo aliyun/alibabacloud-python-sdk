@@ -14,17 +14,16 @@ class ConfigWebIpSetRequest(DaraModel):
         resource_group_id: str = None,
         white_list: List[str] = None,
     ):
-        # The list of IP addresses or address segments to add to the blacklist. You can add up to 200 IP addresses or address segments.
+        # The list of IP addresses or CIDR blocks in the blacklist. Maximum value of N: 200. You can add up to 200 IP addresses or CIDR blocks to the blacklist.
         self.black_list = black_list
-        # The domain name of the website.
-        # 
-        # > A website forwarding rule must be configured for the domain name. Call [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) to query all domain names.
+        # The domain name of the website service.
+        # > The domain name must be configured with a forwarding rule for website services. You can call the [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) operation to query all domain names.
         # 
         # This parameter is required.
         self.domain = domain
-        # The ID of the resource group in Resource Management to which the Anti-DDoS instance belongs. If you leave this parameter empty, the instance is added to the default resource group.
+        # The ID of the resource group to which the Anti-DDoS Pro or Anti-DDoS Premium instance belongs in Resource Management. If this parameter is left empty, the instance belongs to the default resource group.
         self.resource_group_id = resource_group_id
-        # The IP addresses or CIDR blocks for the whitelist. You can add up to 200 IP addresses or CIDR blocks.
+        # The list of IP addresses or CIDR blocks in the whitelist. Maximum value of N: 200. You can add up to 200 IP addresses or CIDR blocks to the whitelist.
         self.white_list = white_list
 
     def validate(self):

@@ -21,21 +21,21 @@ class DescribeWebRulesRequest(DaraModel):
         self.cname = cname
         # The domain name of the website to query.
         # 
-        # > The domain name must have a website forwarding rule configured. You can call [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) to query all domain names that have website forwarding rules configured.
+        # > The domain name must be configured with a forwarding rule for website services. You can call [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) to query all domain names that are configured with forwarding rules for website services.
         self.domain = domain
         # The IDs of the Anti-DDoS Pro or Anti-DDoS Premium instances to query.
         self.instance_ids = instance_ids
-        # The page number when you use paging. Set the current page number. Default value: **1**.
+        # The page number for the current page in a paging query. Default value: **1**.
         self.page_number = page_number
-        # The number of forwarding rules per page when you use paging. Set the number of entries per page. Valid values: **1** to **10**.
+        # The number of forwarding rules to return on each page in a paging query. Valid values: **1** to **10**.
         self.page_size = page_size
         # The query match mode. Valid values:
-        # - **fuzzy** (default): fuzzy match.
-        # - **exact**: exact match.
+        # - **fuzzy**: Fuzzy match. This is the default value.
+        # - **exact**: Exact match.
         self.query_domain_pattern = query_domain_pattern
         # The ID of the resource group to which the Anti-DDoS Pro or Anti-DDoS Premium instance belongs in Resource Management.
         # 
-        # If you do not set this parameter to a value, the instance belongs to the default resource group.
+        # If you do not specify this parameter, the default resource group is used.
         self.resource_group_id = resource_group_id
 
     def validate(self):

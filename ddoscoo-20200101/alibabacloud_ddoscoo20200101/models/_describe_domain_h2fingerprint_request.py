@@ -13,20 +13,23 @@ class DescribeDomainH2FingerprintRequest(DaraModel):
         query_type: str = None,
         start_time: int = None,
     ):
-        # The domain name of the website.
+        # The domain name of the website service.
         # 
-        # > You can invoke [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) to query the domain names of all websites that are protected by Anti-DDoS Pro and Anti-DDoS Premium.
+        # > You can invoke [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) to query the domain names of all website services that are added to Anti-DDoS Pro and Anti-DDoS Premium.
         self.domain = domain
-        # The end of the time range to query. The value is a UNIX timestamp. Unit: seconds.
-        # > The value must be on the hour or half hour.
+        # The end time of the query. The value is a UNIX timestamp. Unit: seconds.
+        # > The time must be specified in whole minutes.
         self.end_time = end_time
         # The number of entries to return.
         # 
         # This parameter is required.
         self.limit = limit
+        # The source of the queried data. Valid values:
+        # - **block**: statistics on blocked access sources.
+        # - **visit**: statistics on normal access sources.
         self.query_type = query_type
-        # The beginning of the time range to query. The value is a UNIX timestamp. Unit: seconds.
-        # > The value must be on the hour or half hour.
+        # The start time of the query. The value is a UNIX timestamp. Unit: seconds.
+        # > The time must be specified in whole minutes.
         # 
         # This parameter is required.
         self.start_time = start_time

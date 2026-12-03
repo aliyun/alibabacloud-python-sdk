@@ -12,7 +12,7 @@ class CreateSceneDefensePolicyRequest(DaraModel):
         start_time: int = None,
         template: str = None,
     ):
-        # The end time when the policy takes effect. This value is a UNIX timestamp. Unit: milliseconds.
+        # The time when the policy stops taking effect. Specify the time in the UNIX timestamp format. Unit: milliseconds.
         # 
         # This parameter is required.
         self.end_time = end_time
@@ -20,13 +20,11 @@ class CreateSceneDefensePolicyRequest(DaraModel):
         # 
         # This parameter is required.
         self.name = name
-        # The start time when the policy takes effect. This value is a UNIX timestamp. Unit: milliseconds.
+        # The time when the policy takes effect. Specify the time in the UNIX timestamp format. Unit: milliseconds.
         # 
         # This parameter is required.
         self.start_time = start_time
-        # The policy template. Valid values:
-        # - **promotion**: Important Activity template.
-        # - **bypass**: full forwarding.
+        # The policy template type. Set the value to **promotion**, which indicates an important activity.
         # 
         # This parameter is required.
         self.template = template

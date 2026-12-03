@@ -38,9 +38,9 @@ class ModifyHeadersRequest(DaraModel):
         # 
         # Field description:
         # 
-        # `X-Client-IP`: Forwards the client\\"s real IP address.
+        # `X-Client-IP`: Forwards the client\"s real IP address.
         # 
-        # `X-True-IP`: Forwards the client\\"s connection IP address.
+        # `X-True-IP`: Forwards the client\"s connection IP address.
         # 
         # `Web-Server-Type`: Informs the back-end server about the type of front-end web server or proxy that is handling the request.
         # 

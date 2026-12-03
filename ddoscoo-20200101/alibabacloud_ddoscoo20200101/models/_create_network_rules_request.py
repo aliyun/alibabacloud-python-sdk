@@ -10,13 +10,17 @@ class CreateNetworkRulesRequest(DaraModel):
         ip_mode: str = None,
         network_rules: str = None,
     ):
+        # The IP forwarding mode. Valid values:
+        # 
+        # - **v6tov4**: forwards requests from IPv6 clients to IPv4 origin servers.
+        # - **fnat**: forwards requests to origin servers that use the same IP version as the clients. Specifically, requests from IPv4 clients are forwarded to IPv4 origin servers, and requests from IPv6 clients are forwarded to IPv6 origin servers.
         self.ip_mode = ip_mode
-        # The details of the port forwarding rules, expressed as a character string in JSON format with the following structure:
-        # - **InstanceId**: String. Required. The Anti-DDoS Pro or Anti-DDoS Premium instance ID.
-        # - **Protocol**: String. Required. The forwarding protocol type. Valid values: **tcp**, **udp**.
-        # - **FrontendPort**: Integer. Required. The Redirection Port.
-        # - **BackendPort**: Integer. Required. The origin server port.
-        # - **RealServers**: JSON array. Required. The list of origin server IP addresses. A maximum of 20 IP addresses are supported.
+        # The details of the port forwarding rules, expressed as a string in JSON format. The structure is as follows:
+        # - **InstanceId**: String type, required. The Anti-DDoS Pro or Anti-DDoS Premium instance ID.
+        # - **Protocol**: String type, required. The forwarding protocol type. Valid values: **tcp** and **udp**.
+        # - **FrontendPort**: Integer type, required. The redirection port.
+        # - **BackendPort**: Integer type, required. The origin server port.
+        # - **RealServers**: JSON array type, required. The IP addresses of the origin server. A maximum of 20 IP addresses are supported.
         # 
         # This parameter is required.
         self.network_rules = network_rules

@@ -11,19 +11,19 @@ class AddAutoCcWhitelistRequest(DaraModel):
         instance_id: str = None,
         whitelist: str = None,
     ):
-        # **[Deprecated]** This parameter is deprecated.
+        # **[Deprecated]**
         # 
-        # > This parameter specifies the validity period of blacklist IP addresses. Whitelist IP addresses are permanently valid by default. You do not need to set this parameter.
+        # > This parameter specifies the validity period of a blacklisted IP address. Whitelisted IP addresses are permanently valid by default. You do not need to specify this parameter.
         self.expire_time = expire_time
-        # The ID of the Anti-DDoS Pro or Anti-DDoS Premium instance for which you want to add whitelist IP addresses.
+        # The ID of the Anti-DDoS Pro or Anti-DDoS Premium instance to which you want to add the whitelisted IP address.
         # 
-        # > You can invoke [DescribeInstanceIds](https://help.aliyun.com/document_detail/157459.html) to query the IDs of all Anti-DDoS Pro or Anti-DDoS Premium instances.
+        # > You can call the [DescribeInstanceIds](https://help.aliyun.com/document_detail/157459.html) operation to query the IDs of all Anti-DDoS Pro or Anti-DDoS Premium instances.
         # 
         # This parameter is required.
         self.instance_id = instance_id
-        # The configuration of the whitelist IP addresses to add. This parameter is a string that is converted from a JSON array. Each element in the JSON array is a whitelist IP struct that contains the following field:
+        # The configuration of the IP address to be added to the whitelist. The value is a string that represents a JSON array. Each element in the JSON array is a whitelist IP address struct that contains the following parameters:
         # 
-        # - **src**: String | Required | The IP address to add to the whitelist.
+        # - **src**: String | Required | The IP address to be added to the whitelist.
         # 
         # This parameter is required.
         self.whitelist = whitelist

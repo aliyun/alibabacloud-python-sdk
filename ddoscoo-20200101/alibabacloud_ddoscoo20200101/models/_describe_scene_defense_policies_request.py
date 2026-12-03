@@ -13,17 +13,17 @@ class DescribeSceneDefensePoliciesRequest(DaraModel):
     ):
         # The ID of the resource group to which the Anti-DDoS Pro or Anti-DDoS Premium instance belongs in Resource Management.
         # 
-        # If you do not configure this parameter, the default resource group is used.
+        # If you do not specify this parameter, the default resource group is used.
         self.resource_group_id = resource_group_id
-        # The status of the policy that you want to query. Valid values:
-        # - **0**: disabled.
-        # - **1**: pending activation.
-        # - **2**: active.
-        # - **3**: expired.
+        # The effective status of the policy that you want to query. Valid values:
+        # - **0**: Disabled.
+        # - **1**: Pending to take effect.
+        # - **2**: In effect.
+        # - **3**: Expired.
         self.status = status
-        # The templatetype used by the policy that you want to query. Valid values:
+        # The template type used by the policy that you want to query. Valid values:
         # - **promotion**: Important Activity template.
-        # - **bypass**: full forwarding template.
+        # - **bypass**: Full forwarding template.
         self.template = template
 
     def validate(self):

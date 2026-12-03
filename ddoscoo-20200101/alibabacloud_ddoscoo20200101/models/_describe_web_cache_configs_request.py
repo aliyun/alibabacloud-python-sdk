@@ -12,13 +12,13 @@ class DescribeWebCacheConfigsRequest(DaraModel):
         domains: List[str] = None,
         resource_group_id: str = None,
     ):
-        # An array consisting of domain names for which you want to query the Static Page Caching configurations.
+        # The list of domain names for which you want to query the configurations of the static page caching feature.
         # 
         # This parameter is required.
         self.domains = domains
-        # The ID of the resource group to which the instance belongs in Resource Management.
+        # The ID of the resource group to which the Anti-DDoS Pro or Anti-DDoS Premium instance belongs in Resource Management.
         # 
-        # If you do not configure this parameter, the instance belongs to the default resource group.
+        # If you do not specify this parameter, the default resource group is used.
         self.resource_group_id = resource_group_id
 
     def validate(self):

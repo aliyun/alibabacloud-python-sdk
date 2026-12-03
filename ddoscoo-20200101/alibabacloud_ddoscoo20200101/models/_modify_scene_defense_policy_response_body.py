@@ -12,10 +12,9 @@ class ModifySceneDefensePolicyResponseBody(DaraModel):
     ):
         # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the request is successful. Valid values:
-        # 
-        # *   **true**: yes
-        # *   **false**: no
+        # Indicates whether the call was successful. Valid values:
+        # - **true**: Yes.
+        # - **false**: No.
         self.success = success
 
     def validate(self):

@@ -11,12 +11,13 @@ class DescribeAttackAnalysisMaxQpsRequest(DaraModel):
         ip: str = None,
         start_time: int = None,
     ):
-        # The end time of the query. Use the UNIX timestamp format. Unit: seconds.
+        # The end time of the query. The value is a UNIX timestamp. Unit: seconds.
         # 
         # This parameter is required.
         self.end_time = end_time
+        # The IP address of the Anti-DDoS Proxy instance to query.
         self.ip = ip
-        # The start time of the query. Use the UNIX timestamp format. Unit: seconds.
+        # The start time of the query. The value is a UNIX timestamp. Unit: seconds.
         # 
         # This parameter is required.
         self.start_time = start_time

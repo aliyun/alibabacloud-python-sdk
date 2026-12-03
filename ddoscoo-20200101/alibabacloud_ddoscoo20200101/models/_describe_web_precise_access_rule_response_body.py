@@ -13,7 +13,7 @@ class DescribeWebPreciseAccessRuleResponseBody(DaraModel):
         precise_access_config_list: List[main_models.DescribeWebPreciseAccessRuleResponseBodyPreciseAccessConfigList] = None,
         request_id: str = None,
     ):
-        # The precise access control rules for the website.
+        # The accurate access control rules for website services.
         self.precise_access_config_list = precise_access_config_list
         # The ID of the request.
         self.request_id = request_id
@@ -101,33 +101,30 @@ class DescribeWebPreciseAccessRuleResponseBodyPreciseAccessConfigListRuleList(Da
     def __init__(
         self,
         action: str = None,
+        case_insensitive: bool = None,
         condition_list: List[main_models.DescribeWebPreciseAccessRuleResponseBodyPreciseAccessConfigListRuleListConditionList] = None,
         expire_period: int = None,
         expires: int = None,
         name: str = None,
         owner: str = None,
     ):
-        # The action that is performed on requests that match the rule. Valid values:
-        # 
-        # - **accept**: allows the requests.
-        # 
-        # - **block**: blocks the requests.
-        # 
-        # - **challenge**: triggers a JavaScript Challenge for the requests.
+        # The action performed on matched requests. Valid values:
+        # - **accept**: allow
+        # - **block**: block
+        # - **challenge**: challenge
         self.action = action
+        self.case_insensitive = case_insensitive
         # The list of match conditions.
         self.condition_list = condition_list
-        # The validity period of the rule. This value is a UNIX timestamp. Unit: seconds.
+        # The expiration timestamp of the rule. Unit: seconds.
         self.expire_period = expire_period
-        # The validity period of the rule. Unit: seconds. This parameter is required only when the **action** of the rule is **block**. Requests that match the rule are blocked within the validity period. A value of **0** indicates that the rule is permanently valid.
+        # The validity period of the rule. Unit: seconds. This parameter takes effect only when the match action of the rule is block (**action** is **block**). Access requests are blocked within the validity period. A value of **0** indicates that the rule permanently takes effect.
         self.expires = expires
         # The name of the rule.
         self.name = name
         # The source of the rule. Valid values:
-        # 
-        # - **manual** (default): The rule is manually created.
-        # 
-        # - **clover**: The rule is automatically generated.
+        # - **manual**: manually added (default)
+        # - **clover**: automatically generated
         self.owner = owner
 
     def validate(self):
@@ -143,6 +140,9 @@ class DescribeWebPreciseAccessRuleResponseBodyPreciseAccessConfigListRuleList(Da
             result = _map
         if self.action is not None:
             result['Action'] = self.action
+
+        if self.case_insensitive is not None:
+            result['CaseInsensitive'] = self.case_insensitive
 
         result['ConditionList'] = []
         if self.condition_list is not None:
@@ -167,6 +167,9 @@ class DescribeWebPreciseAccessRuleResponseBodyPreciseAccessConfigListRuleList(Da
         m = m or dict()
         if m.get('Action') is not None:
             self.action = m.get('Action')
+
+        if m.get('CaseInsensitive') is not None:
+            self.case_insensitive = m.get('CaseInsensitive')
 
         self.condition_list = []
         if m.get('ConditionList') is not None:
@@ -199,25 +202,22 @@ class DescribeWebPreciseAccessRuleResponseBodyPreciseAccessConfigListRuleListCon
     ):
         # The match content.
         self.content = content
-        # The match conditions of the rule. The value is a JSON string. The value contains the following fields:
+        # The match conditions of the rule. The structure is as follows:
+        #  > If multiple match conditions are configured, the conditions are connected by the AND logical operator.
         # 
-        # > If you specify multiple match conditions, the logical relation between these conditions is AND.
+        #    - **field**: String. The match field.
+        #    - **match_method**: String. The match method.
+        #  
+        #         > For more information about the valid values of **field** and **match_method**, see the supplementary description below the request parameter table.
         # 
-        # - **field**: The match field. This parameter is of the string type.
-        # 
-        # - **match_method**: The match method. This parameter is of the string type.
-        # 
-        #   > For more information about the valid values of **field** and **match_method**, see the "Additional information about field and match_method" section in this topic.
-        # 
-        # - **content**: The match content. This parameter is of the string type.
-        # 
-        # - **header_name**: The name of the header field. This parameter is of the string type. This parameter is required only when **field** is set to **header**.
+        #    - **content**: String. The match content.
+        # - **header_name**: String. The name of the header field. This parameter takes effect only when **field** is set to **header**.
         self.content_list = content_list
         # The match field.
         self.field = field
         # The name of the custom HTTP header field.
         # 
-        # > This parameter is required only when **Field** is set to **header**.
+        # > This parameter takes effect only when **Field** is set to **header**.
         self.header_name = header_name
         # The logical operator.
         self.match_method = match_method

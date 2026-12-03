@@ -14,14 +14,14 @@ class DescribeSceneDefenseObjectsResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The information about the protected assets.
+        # The information about the protected objects of the scenario-specific policy.
         self.objects = objects
         # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
+        # Indicates whether the request is successful. Valid values:
         # 
-        # *   **true**: yes
-        # *   **false**: no
+        # - **true**: The request is successful.
+        # - **false**: The request fails.
         self.success = success
 
     def validate(self):
@@ -71,11 +71,11 @@ class DescribeSceneDefenseObjectsResponseBodyObjects(DaraModel):
         policy_id: str = None,
         vip: str = None,
     ):
-        # The domain name that is protected by the policy.
+        # The domain name protected by the policy.
         self.domain = domain
-        # The ID of the policy.
+        # The ID of the scenario-specific policy.
         self.policy_id = policy_id
-        # The IP address of the Anti-DDoS Pro or Anti-DDoS Premium instance that is protected by the policy.
+        # The IP address of the Anti-DDoS Pro or Anti-DDoS Premium instance protected by the policy.
         self.vip = vip
 
     def validate(self):

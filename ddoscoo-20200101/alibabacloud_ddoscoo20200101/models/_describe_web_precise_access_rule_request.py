@@ -13,19 +13,16 @@ class DescribeWebPreciseAccessRuleRequest(DaraModel):
         owner: str = None,
         resource_group_id: str = None,
     ):
-        # The domain name of the website.
-        # 
-        # > A forwarding rule must be configured for the domain name. You can call [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) to query all domain names.
+        # The domain names of the website services.
+        # > The domain names must be configured with forwarding rules for website services. You can call [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) to query all domain names.
         # 
         # This parameter is required.
         self.domains = domains
-        # The source of the rule. Valid values:
-        # 
-        # - **manual** (default): The rule is manually created.
-        # 
-        # - **clover**: The rule is automatically generated.
+        # The source of the rules. Valid values:
+        # - **manual**: manually added (default)
+        # - **clover**: automatically generated
         self.owner = owner
-        # The ID of the resource group to which the Anti-DDoS Pro instance belongs in Resource Management. This parameter is empty by default, which indicates that the instance belongs to the default resource group.
+        # The ID of the resource group to which the Anti-DDoS Pro or Anti-DDoS Premium instance belongs in Resource Management. If this parameter is left empty, the instance belongs to the default resource group.
         self.resource_group_id = resource_group_id
 
     def validate(self):

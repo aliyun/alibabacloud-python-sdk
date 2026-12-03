@@ -13,12 +13,11 @@ class DescribeWebAreaBlockConfigsRequest(DaraModel):
         resource_group_id: str = None,
     ):
         # The domain names of the website services.
-        # 
-        # > The domain names must have forwarding rules configured for website services. You can call [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) to query all domain names.
+        # > The domain names must have forwarding rules for website services configured. You can call the [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) operation to query all domain names.
         # 
         # This parameter is required.
         self.domains = domains
-        # The resource group ID of the Anti-DDoS Proxy instance in Resource Management. The default value is empty, which indicates that the instance belongs to the default resource group.
+        # The ID of the resource group to which the Anti-DDoS Pro or Anti-DDoS Premium instance belongs in Resource Management. By default, this parameter is empty, which indicates the default resource group.
         self.resource_group_id = resource_group_id
 
     def validate(self):

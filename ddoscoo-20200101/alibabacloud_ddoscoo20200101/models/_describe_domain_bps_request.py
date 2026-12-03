@@ -14,30 +14,27 @@ class DescribeDomainBpsRequest(DaraModel):
         start_time: int = None,
     ):
         # The domain name of the website.
-        # 
-        # > A forwarding rule must be configured for the domain name. You can call the [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) operation to query all domain names.
+        # > A traffic forwarding rule for websites must be configured for the domain name. You can call [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) to query all domain names.
         self.domain = domain
-        # The end of the time range to query. This value is a UNIX timestamp. Unit: seconds.
+        # The end time of the request data to query. The time is expressed as a UNIX timestamp in seconds.
         # 
-        # > This UNIX timestamp must indicate a point in time that is accurate to the minute.
+        # > The time must be specified in whole minutes.
         # 
         # This parameter is required.
         self.end_time = end_time
-        # The interval for returning data. Unit: seconds. Valid values are 300, 3600, and 86400. If the time span between StartTime and EndTime is less than 3 days, valid values are 300, 3600, and 86400. If the time span between StartTime and EndTime is from 3 to 30 days, valid values are 3600 and 86400. If the time span between StartTime and EndTime is 31 days or longer, the valid value is 86400. If you leave this parameter empty or specify an invalid value, the default value is used.
+        # The time granularity of the queried data. Unit: seconds. Valid values: 300, 3600, and 86400. If the time range is less than 3 days, valid values are 300, 3600, and 86400. If the time range is 3 to 31 days, valid values are 3600 and 86400. If the time range is more than 31 days, the valid value is 86400. If this parameter is not specified or an unsupported value is specified, the default value is used.
         # 
         # This parameter is required.
         self.interval = interval
-        # The region in which your service is deployed. Valid values:
-        # 
-        # - **cn**: a region in the Chinese mainland.
-        # 
-        # - **cn-hongkong**: a region outside the Chinese mainland.
+        # The service region. Valid values:
+        # - **cn**: the Chinese mainland.
+        # - **cn-hongkong**: outside the Chinese mainland.
         # 
         # This parameter is required.
         self.region = region
-        # The beginning of the time range to query. This value is a UNIX timestamp. Unit: seconds.
+        # The start time of the request data to query. The time is expressed as a UNIX timestamp in seconds.
         # 
-        # > This UNIX timestamp must indicate a point in time that is accurate to the minute.
+        # > The time must be specified in whole minutes.
         # 
         # This parameter is required.
         self.start_time = start_time

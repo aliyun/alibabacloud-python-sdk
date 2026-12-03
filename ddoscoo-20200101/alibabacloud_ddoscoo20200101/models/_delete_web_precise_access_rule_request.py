@@ -13,15 +13,14 @@ class DeleteWebPreciseAccessRuleRequest(DaraModel):
         resource_group_id: str = None,
         rule_names: List[str] = None,
     ):
-        # The domain name of the website.
-        # 
-        # > A forwarding rule must be configured for the domain name. You can call the [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) operation to query all domain names.
+        # The domain name of the website service.
+        # > A traffic forwarding rule for website services must be configured for the domain name. You can call the [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) operation to query all domain names.
         # 
         # This parameter is required.
         self.domain = domain
-        # The ID of the resource group to which the instance belongs in Resource Management. This parameter is empty by default, which indicates that the instance belongs to the default resource group.
+        # The ID of the resource group to which the Anti-DDoS Pro or Anti-DDoS Premium instance belongs in Resource Management. If this parameter is left empty, the instance belongs to the default resource group.
         self.resource_group_id = resource_group_id
-        # An array that consists of the names of rules to delete.
+        # The names of the accurate access control rules to delete.
         # 
         # This parameter is required.
         self.rule_names = rule_names

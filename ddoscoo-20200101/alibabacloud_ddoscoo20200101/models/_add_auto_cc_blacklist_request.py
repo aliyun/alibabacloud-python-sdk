@@ -11,21 +11,18 @@ class AddAutoCcBlacklistRequest(DaraModel):
         expire_time: int = None,
         instance_id: str = None,
     ):
-        # The IP addresses to add to the blacklist. This is a JSON array. Each object in the array contains the following field:
-        # 
-        # - **src**: String. Required. The IP address to add.
-        # 
-        # > You can add up to 2,000 IP addresses per request.
+        # The details of the IP addresses to be added to the blacklist. The value is a JSON string in the following format:
+        # - **src**: String. Required. The IP address to be added to the blacklist.
+        # > You can manually add up to 2,000 IP addresses to the blacklist. Separate multiple IP addresses with spaces or line breaks.
         # 
         # This parameter is required.
         self.blacklist = blacklist
-        # The expiration time for the blacklist entries, in seconds. Valid values: **300** to **604800**.
+        # The expiration time of the blacklist. You can specify a custom value. Valid values: **300** to **604800**. Unit: seconds.
         # 
         # This parameter is required.
         self.expire_time = expire_time
-        # The ID of the Anti-DDoS Pro instance.
-        # 
-        # > Call the **DescribeInstanceIds** operation to query the IDs of all Anti-DDoS Pro instances.
+        # The ID of the Anti-DDoS Pro or Anti-DDoS Premium instance.
+        # > You can call the **DescribeInstanceIds** operation to query the IDs of all Anti-DDoS Pro or Anti-DDoS Premium instances.
         # 
         # This parameter is required.
         self.instance_id = instance_id

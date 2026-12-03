@@ -11,7 +11,7 @@ class DescribeDefenseCountStatisticsResponseBody(DaraModel):
         defense_count_statistics: main_models.DescribeDefenseCountStatisticsResponseBodyDefenseCountStatistics = None,
         request_id: str = None,
     ):
-        # The statistics on the number of advanced mitigation sessions.
+        # The statistics on advanced mitigation sessions.
         self.defense_count_statistics = defense_count_statistics
         # The ID of the request.
         self.request_id = request_id
@@ -52,13 +52,13 @@ class DescribeDefenseCountStatisticsResponseBodyDefenseCountStatistics(DaraModel
         max_usable_defense_count_current_month: int = None,
         sec_high_speed_count_remain: int = None,
     ):
-        # The number of advanced mitigation sessions that are used within the current calendar month.
+        # The total number of advanced mitigation sessions used in the current calendar month, including the advanced mitigation sessions provided by the instance and the global advanced mitigation session.
         self.defense_count_total_usage_of_current_month = defense_count_total_usage_of_current_month
-        # The number of available global advanced mitigation sessions for the Insurance mitigation plan.
+        # The number of remaining advanced mitigation sessions of the Insurance mitigation plan in the global advanced mitigation session.
         self.flow_pack_count_remain = flow_pack_count_remain
-        # The maximum number of advanced mitigation sessions available for the current calendar month. The advanced mitigation sessions include the advanced mitigation sessions that are provided free of charge and the global advanced mitigation sessions that you purchase.
+        # The maximum number of advanced mitigation sessions that can be used in the current calendar month, including the advanced mitigation sessions provided by the instance and the global advanced mitigation session.
         self.max_usable_defense_count_current_month = max_usable_defense_count_current_month
-        # The number of available global advanced mitigation sessions for the Secure Chinese Mainland Acceleration (Sec-CMA) mitigation plan.
+        # The number of remaining advanced mitigation sessions for secure acceleration in the global advanced mitigation session.
         self.sec_high_speed_count_remain = sec_high_speed_count_remain
 
     def validate(self):

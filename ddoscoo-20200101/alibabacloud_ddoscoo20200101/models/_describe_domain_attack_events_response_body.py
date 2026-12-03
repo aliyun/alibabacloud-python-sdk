@@ -14,11 +14,11 @@ class DescribeDomainAttackEventsResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # An array that consists of the details of the DDoS attack event.
+        # The information about DDoS attack events against website services.
         self.domain_attack_events = domain_attack_events
         # The ID of the request.
         self.request_id = request_id
-        # The total number of returned DDoS attack events.
+        # The total number of attack events.
         self.total_count = total_count
 
     def validate(self):
@@ -71,11 +71,11 @@ class DescribeDomainAttackEventsResponseBodyDomainAttackEvents(DaraModel):
     ):
         # The attacked domain name.
         self.domain = domain
-        # The time when the DDoS attack stopped. The value is a UNIX timestamp. Unit: seconds.
+        # The end time of the attack. Specify a UNIX timestamp. Unit: seconds.
         self.end_time = end_time
-        # The peak attack QPS.
+        # The Peak Attack Throughput in queries per second (QPS).
         self.max_qps = max_qps
-        # The time when the DDoS attack started. The value is a UNIX timestamp. Unit: seconds.
+        # The start time of the attack. Specify a UNIX timestamp. Unit: seconds.
         self.start_time = start_time
 
     def validate(self):

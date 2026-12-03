@@ -12,7 +12,7 @@ class DescribeDomainsResponseBody(DaraModel):
         domains: List[str] = None,
         request_id: str = None,
     ):
-        # An array consisting of details of the domain name for which the forwarding rules are configured.
+        # The domain names for which website service forwarding rules are configured.
         self.domains = domains
         # The ID of the request.
         self.request_id = request_id

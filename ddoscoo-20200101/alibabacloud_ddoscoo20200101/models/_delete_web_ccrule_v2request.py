@@ -11,19 +11,15 @@ class DeleteWebCCRuleV2Request(DaraModel):
         owner: str = None,
         rule_names: str = None,
     ):
-        # The domain name of the website.
-        # 
-        # > A forwarding rule must be configured for the domain name. You can call the [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) operation to query all domain names.
+        # The domain name of the website service. The domain name must have a forwarding rule configured for website services. You can call the [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) operation to query all domain names.
         # 
         # This parameter is required.
         self.domain = domain
-        # The source of the rule. Valid values:
-        # 
-        # - **manual** (default): manually created.
-        # 
-        # - **clover**: automatically created. Specify this value when you want to delete intelligent protection rules.
+        # The source of the rules. Valid values:
+        # - **manual**: Manually added. This is the default value.
+        # - **clover**: Automatically generated. Specify this value to delete intelligent rules.
         self.owner = owner
-        # The names of the rules that you want to delete.
+        # The names of the rules to delete.
         self.rule_names = rule_names
 
     def validate(self):

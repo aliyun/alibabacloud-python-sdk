@@ -14,23 +14,25 @@ class DescribeAutoCcBlacklistRequest(DaraModel):
         query_type: str = None,
     ):
         # The ID of the Anti-DDoS Pro or Anti-DDoS Premium instance.
-        # 
-        # > Call the [DescribeInstanceIds](https://help.aliyun.com/document_detail/157459.html) operation to query the IDs of all Anti-DDoS Pro and Anti-DDoS Premium instances.
+        # > You can call the [DescribeInstanceIds](https://help.aliyun.com/document_detail/157459.html) operation to query the IDs of all Anti-DDoS Pro or Anti-DDoS Premium instances.
         # 
         # This parameter is required.
         self.instance_id = instance_id
-        # The keyword for a fuzzy search. The value is a prefix of the source IP address that you want to query.
+        # The prefix of the source IP address used for keyword-based queries.
         # 
-        # > The keyword must be more than three characters long.
+        # > The prefix must be more than three characters in length.
         self.key_word = key_word
-        # The number of the page to return for a paged query. For example, to query the results on the first page, set the value to **1**.
+        # The page number to return for a paged query. For example, to query the first page, set the value to **1**.
         # 
         # This parameter is required.
         self.page_number = page_number
-        # The number of records to display on each page.
+        # The number of entries to return on each page.
         # 
         # This parameter is required.
         self.page_size = page_size
+        # The source of the blacklisted IP addresses to query. Valid values:
+        # - **manual**: Manually added.
+        # - **auto**: Automatically added.
         self.query_type = query_type
 
     def validate(self):

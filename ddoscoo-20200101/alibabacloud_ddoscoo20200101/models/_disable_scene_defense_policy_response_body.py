@@ -12,11 +12,9 @@ class DisableSceneDefensePolicyResponseBody(DaraModel):
     ):
         # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the API call was successful. Valid values:
-        # 
-        # - **true**: Yes
-        # 
-        # - **false**: No
+        # Indicates whether the call was successful. Valid values:
+        # - **true**: Yes.
+        # - **false**: No.
         self.success = success
 
     def validate(self):

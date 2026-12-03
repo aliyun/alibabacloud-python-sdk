@@ -10,12 +10,11 @@ class DeleteSceneDefensePolicyResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
-        # 
-        # *   **true**
-        # *   **false**
+        # Indicates whether the call was successful. Valid values:
+        # - **true**: Yes.
+        # - **false**: No.
         self.success = success
 
     def validate(self):

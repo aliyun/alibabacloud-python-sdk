@@ -112,8 +112,8 @@ class DescribeBlockStatusResponseBodyStatusListBlockStatusList(DaraModel):
         # The end time of the blocking. The value is a UNIX timestamp. Unit: seconds.
         self.end_time = end_time
         # The type of the blocked line. Valid values:
-        # - **ct**: China Telecom international line.
-        # - **cut**: China Unicom international line.
+        # - **ct**: China Telecom overseas line.
+        # - **cut**: China Unicom overseas line.
         self.line = line
         # The start time of the blocking. The value is a UNIX timestamp. Unit: seconds.
         self.start_time = start_time

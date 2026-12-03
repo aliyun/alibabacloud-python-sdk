@@ -10,11 +10,11 @@ class CreateSceneDefensePolicyResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
         # Indicates whether the policy is created. Valid values:
         # - **true**: The policy is created.
-        # - **false**: The policy failed to be created.
+        # - **false**: The policy is not created.
         self.success = success
 
     def validate(self):

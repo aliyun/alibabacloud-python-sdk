@@ -15,26 +15,29 @@ class DescribeDomainTopRefererRequest(DaraModel):
         start_time: int = None,
     ):
         # The domain name of the website service.
-        # > The domain name must have a website traffic forwarding rule configured. You can call [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) to query all domain names.
+        # > The domain name must be configured with a traffic forwarding rule for the website service. You can call the [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) operation to query all domain names.
         self.domain = domain
-        # The end time of the query. This value is a UNIX timestamp. Unit: seconds.
-        # > The value must be on the hour or half hour.
+        # The end time of the query. The value is a UNIX timestamp in seconds.
+        # > The time must be accurate to the minute.
         # 
         # This parameter is required.
         self.end_time = end_time
-        # The number of data entries to return.
+        # The number of entries to return.
         # 
         # This parameter is required.
         self.limit = limit
+        # The source of the queried data. Valid values:
+        # - **block**: statistics on blocked access sources
+        # - **visit**: statistics on normal access sources
         self.query_type = query_type
-        # The region of the service. Valid values:
-        # - **cn**: the Chinese mainland.
-        # - **cn-hongkong**: outside the Chinese mainland.
+        # The service region. Valid values:
+        # - **cn**: the Chinese mainland
+        # - **cn-hongkong**: outside the Chinese mainland
         # 
         # This parameter is required.
         self.region = region
-        # The start time of the query. This value is a UNIX timestamp. Unit: seconds.
-        # > The value must be on the hour or half hour.
+        # The start time of the query. The value is a UNIX timestamp in seconds.
+        # > The time must be accurate to the minute.
         # 
         # This parameter is required.
         self.start_time = start_time

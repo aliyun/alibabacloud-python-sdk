@@ -13,9 +13,9 @@ class DescribeDomainCcProtectSwitchResponseBody(DaraModel):
         protect_switch_list: List[main_models.DescribeDomainCcProtectSwitchResponseBodyProtectSwitchList] = None,
         request_id: str = None,
     ):
-        # The status of each protection feature for the website.
+        # The enabling status of each protection feature for the website services.
         self.protect_switch_list = protect_switch_list
-        # The ID of the request. This ID is unique to the request. Use the request ID to troubleshoot issues.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -67,73 +67,50 @@ class DescribeDomainCcProtectSwitchResponseBodyProtectSwitchList(DaraModel):
         precise_rule_enable: int = None,
         region_block_enable: int = None,
     ):
-        # The mode of AI-powered protection. Valid values:
-        # 
-        # - **watch**: Warning mode
-        # 
-        # - **defense**: Defense mode
+        # The mode of AI-based intelligent protection. Valid values:
+        # - **watch**: warning mode
+        # - **defense**: defense mode
         self.ai_mode = ai_mode
-        # The status of the AI-powered protection feature. Valid values:
-        # 
-        # - **0**: Disabled
-        # 
-        # - **1**: Enabled
+        # The enabling status of the AI-based intelligent protection feature. Valid values:
+        # - **0**: disabled
+        # - **1**: enabled
         self.ai_rule_enable = ai_rule_enable
-        # The level of AI-powered protection. Valid values:
-        # 
-        # - **level30**: Loose
-        # 
-        # - **level60**: Normal
-        # 
-        # - **level90**: Strict
+        # The level of AI-based intelligent protection. Valid values:
+        # - **level30**: loose
+        # - **level60**: normal
+        # - **level90**: strict
         self.ai_template = ai_template
-        # The status of the blacklists and whitelists feature. Valid values:
-        # 
-        # - **0**: Disabled
-        # 
-        # - **1**: Enabled
+        # The enabling status of the blacklists and whitelists feature. Valid values:
+        # - **0**: disabled
+        # - **1**: enabled
         self.black_white_list_enable = black_white_list_enable
-        # The status of custom CC rules. Valid values:
-        # 
-        # - **0**: Disabled
-        # 
-        # - **1**: Enabled
+        # The enabling status of custom HTTP flood rules. Valid values:
+        # - **0**: disabled
+        # - **1**: enabled
         self.cc_custom_rule_enable = cc_custom_rule_enable
-        # The status of the rate limiting (CC protection) feature. Valid values:
-        # 
-        # - **0**: Disabled
-        # 
-        # - **1**: Enabled
+        # The enabling status of the frequency control (HTTP flood mitigation) feature. Valid values:
+        # - **0**: disabled
+        # - **1**: enabled
         self.cc_enable = cc_enable
-        # The status of the global switch for custom and precise CC protection. Valid values:
-        # 
-        # - **open**: Enabled
-        # 
-        # - **close**: Disabled
+        # The enabling status of custom and accurate HTTP flood mitigation. Valid values:
+        # - **open**: enabled
+        # - **close**: disabled
         self.cc_global_switch = cc_global_switch
-        # The CC protection mode. Valid values:
-        # 
-        # - **default**: Normal
-        # 
-        # - **gf_under_attack**: Emergency
-        # 
-        # - **gf_sos_verify**: Strict
-        # 
-        # - **gf_sos_enhance**: Very Strict
+        # The HTTP flood defense pattern. Valid values:
+        # - **default**: normal
+        # - **gf_under_attack**: emergency
+        # - **gf_sos_verify**: strict
+        # - **gf_sos_enhance**: very strict
         self.cc_template = cc_template
         # The domain name of the website.
         self.domain = domain
-        # The status of the precise access control feature. Valid values:
-        # 
-        # - **0**: Disabled
-        # 
-        # - **1**: Enabled
+        # The enabling status of the accurate access control feature. Valid values:
+        # - **0**: disabled
+        # - **1**: enabled
         self.precise_rule_enable = precise_rule_enable
-        # The status of the Location Blacklist (Domain Names) feature. Valid values:
-        # 
-        # - **0**: Disabled
-        # 
-        # - **1**: Enabled
+        # The enabling status of the location blacklist feature for the domain name. Valid values:
+        # - **0**: disabled
+        # - **1**: enabled
         self.region_block_enable = region_block_enable
 
     def validate(self):

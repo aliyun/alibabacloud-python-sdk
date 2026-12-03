@@ -14,11 +14,11 @@ class DescribeDomainTopHttpMethodRequest(DaraModel):
         region: str = None,
         start_time: int = None,
     ):
-        # The domain name of the website.
-        # > The domain name must have a website forwarding rule configured. You can call [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) to query all domain names.
+        # The domain name of the website service.
+        # > The domain name must have a website service forwarding rule configured. You can call [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) to query all domain names.
         self.domain = domain
-        # The end time of the query. Specify a UNIX timestamp. Unit: seconds.
-        # > The value must be on the hour or on the minute.
+        # The end time of the query. The value is a UNIX timestamp in seconds.
+        # > The time must be on the minute.
         # 
         # This parameter is required.
         self.end_time = end_time
@@ -26,15 +26,18 @@ class DescribeDomainTopHttpMethodRequest(DaraModel):
         # 
         # This parameter is required.
         self.limit = limit
+        # The source of the queried data. Valid values:
+        # - **block**: statistics on blocked access sources.
+        # - **visit**: statistics on normal access sources.
         self.query_type = query_type
-        # The region of the service. Valid values:
+        # The service region. Valid values:
         # - **cn**: the Chinese mainland.
         # - **cn-hongkong**: outside the Chinese mainland.
         # 
         # This parameter is required.
         self.region = region
-        # The start time of the query. Specify a UNIX timestamp. Unit: seconds.
-        # > The value must be on the hour or on the minute.
+        # The start time of the query. The value is a UNIX timestamp in seconds.
+        # > The time must be on the minute.
         # 
         # This parameter is required.
         self.start_time = start_time

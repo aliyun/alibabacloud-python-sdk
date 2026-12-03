@@ -10,18 +10,18 @@ class ConfigL7GlobalRuleRequest(DaraModel):
         domain: str = None,
         rule_attr: str = None,
     ):
-        # The domain name of the website service to configure.
+        # The domain name of the website service.
         # 
         # This parameter is required.
         self.domain = domain
-        # The action and switch settings for global template rules. The value is a string converted from a JSON struct array. The JSON struct contains the following fields:
+        # Configures the actions and enabling status of global template rules. The value is a string converted from a JSON struct array. The JSON struct contains the following fields:
         # 
         #  - **RuleId**: String | Required | The rule ID.
-        #  - **Action**: String | Required | The rule action. Valid values:
+        #  - **Action**: String | Required | The action of the rule. Valid values:
         #     - **block**: Block.
         #     - **watch**: Monitor.
         #     - **challenge**: JavaScript Challenge.
-        #  - **Enabled**: Integer | Required | The rule switch. Valid values:
+        #  - **Enabled**: Integer | Required | Specifies whether the rule is enabled. Valid values:
         #     - **1**: enables the rule.
         #     - **0**: disables the rule.
         # 

@@ -14,11 +14,11 @@ class DescribeDomainResourceResponseBody(DaraModel):
         total_count: int = None,
         web_rules: List[main_models.DescribeDomainResourceResponseBodyWebRules] = None,
     ):
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # The total number of web rules returned.
+        # The total number of forwarding rules for website services returned.
         self.total_count = total_count
-        # An array of web rule configurations.
+        # The configurations of the forwarding rules for website services.
         self.web_rules = web_rules
 
     def validate(self):
@@ -90,135 +90,110 @@ class DescribeDomainResourceResponseBodyWebRules(DaraModel):
         ssl_protocols: str = None,
         white_list: List[str] = None,
     ):
-        # An array of IP addresses on the blocklist for the domain.
+        # The IP addresses in the blacklist for the domain name.
         self.black_list = black_list
-        # Whether CC protection is enabled. Valid values:
+        # Indicates whether Frequency Control protection is enabled. Valid values:
         # 
-        # - **true**: Enabled.
-        # 
-        # - **false**: Disabled.
+        # - **true**: enabled.
+        # - **false**: disabled.
         self.cc_enabled = cc_enabled
-        # Whether custom CC protection rules are enabled. Valid values:
+        # Indicates whether custom Frequency Control protection is enabled. Valid values:
         # 
-        # - **true**: Enabled.
-        # 
-        # - **false**: Disabled.
+        # - **true**: enabled.
+        # - **false**: disabled.
         self.cc_rule_enabled = cc_rule_enabled
-        # The CC protection mode. Valid values:
+        # The mode of Frequency Control protection. Valid values:
         # 
-        # - **default**: normal mode
-        # 
-        # - **gf_under_attack**: Emergency mode
-        # 
-        # - **gf_sos_verify**: Strict mode
-        # 
-        # - **gf_sos_enhance**: Super Strict mode
+        # - **default**: Normal mode.
+        # - **gf_under_attack**: Emergency mode.
+        # - **gf_sos_verify**: Strict mode.
+        # - **gf_sos_enhance**: Super Strict mode.
         self.cc_template = cc_template
-        # The name of the SSL certificate used by the domain.
+        # The name of the SSL certificate used by the domain name.
         self.cert_name = cert_name
-        # The CNAME assigned to the domain by Anti-DDoS Pro.
+        # The CNAME record assigned by Anti-DDoS Pro or Anti-DDoS Premium to the domain name.
         self.cname = cname
-        # An array of custom cipher suites.
+        # The custom cipher suites.
         self.custom_ciphers = custom_ciphers
-        # The domain name.
+        # The domain name of the website service.
         self.domain = domain
-        # Whether HTTP/2 is enabled. Valid values:
+        # Indicates whether HTTP/2 is enabled. Valid values:
         # 
-        # - **true**: Enabled.
-        # 
-        # - **false**: Disabled.
+        # - **true**: enabled.
+        # - **false**: disabled.
         self.http_2enable = http_2enable
-        # Whether forced HTTPS redirect is enabled. Valid values:
+        # Indicates whether HTTPS force redirect is enabled. Valid values:
         # 
-        # - **true**: Enabled.
-        # 
-        # - **false**: Disabled.
+        # - **true**: enabled.
+        # - **false**: disabled.
         self.http_2https_enable = http_2https_enable
-        # Whether HTTP back-to-source is enabled. Valid values:
+        # Indicates whether HTTP back-to-origin is enabled. Valid values:
         # 
-        # - **true**: Enabled.
-        # 
-        # - **false**: Disabled.
+        # - **true**: enabled.
+        # - **false**: disabled.
         self.https_2http_enable = https_2http_enable
-        # The advanced HTTPS settings, formatted as a JSON string. These settings apply only when the domain uses HTTPS (the `ProxyType` value includes `https`). The string contains the following fields:
+        # The advanced HTTPS settings. These settings take effect only when the website protocol type supports HTTPS (the value of **ProxyType** includes **https**). The value is a JSON string that contains the following fields:
         # 
-        # - **Http2https**: integer. Specifies whether to enable forced HTTPS redirect. Valid values: **0** (disabled) and **1** (enabled).
-        # 
-        # - **Https2http**: integer. Specifies whether to enable HTTP back-to-source. Valid values: **0** (disabled) and **1** (enabled).
-        # 
-        # - **Http2**: integer. Specifies whether to enable HTTP/2. Valid values: **0** (disabled) and **1** (enabled).
+        # - **Http2https**: Integer type | Indicates whether HTTPS force redirect is enabled. Valid values: **0** (disabled) and **1** (enabled).
+        # - **Https2http**: Integer type | Indicates whether HTTP back-to-origin is enabled. Valid values: **0** (disabled) and **1** (enabled).
+        # - **Http2**: Integer type | Indicates whether HTTP/2 is enabled. Valid values: **0** (disabled) and **1** (enabled).
         self.https_ext = https_ext
-        # An array of IDs for the Anti-DDoS Pro instances associated with the domain.
+        # The IDs of the Anti-DDoS Pro or Anti-DDoS Premium instances associated with the domain name.
         self.instance_ids = instance_ids
-        # Whether Online Certificate Status Protocol (OCSP) is enabled. Valid values:
-        # 
-        # - **true**: Enabled.
-        # 
-        # - **false**: Disabled.
+        # Indicates whether Online Certificate Status Protocol (OCSP) is enabled. Valid values:
+        # - **true**: enabled.
+        # - **false**: disabled.
         self.ocsp_enabled = ocsp_enabled
-        # The back-to-source load balancing algorithm. This algorithm determines how traffic is distributed to origin servers. Valid values:
+        # The type of the back-to-origin load balancing algorithm. Valid values:
         # 
-        # - **ip_hash**: IP Hash. This algorithm hashes the source IP address and routes all requests from the same IP address to the same origin server.
-        # 
-        # - **rr**: Round Robin. This algorithm distributes requests across origin servers in turn.
-        # 
-        # - **least_time**: Least Time. This algorithm uses intelligent DNS resolution to minimize end-to-end latency from the protection node to the origin server.
+        # - **ip_hash**: IP hash algorithm. This algorithm maps requests based on the source IP addresses and directs all requests from the same IP address to the same origin server.
+        # - **rr**: Round-robin algorithm. This algorithm is used to allocate requests to different origin servers in turn.
+        # - **least_time**: Least-time algorithm. This algorithm uses intelligent DNS resolution capability to ensure the shortest latency for service traffic across the entire link from the protection node to the origin server when you forward the traffic back.
         self.policy_mode = policy_mode
-        # Whether Anti-DDoS Pro forwards traffic for the domain. Valid values:
+        # Indicates whether Anti-DDoS Pro or Anti-DDoS Premium forwards traffic for the website service. Valid values:
         # 
-        # - **true**: Forwarding is enabled.
-        # 
-        # - **false**: Forwarding is disabled.
+        # - **true**: Traffic is forwarded.
+        # - **false**: Traffic forwarding is stopped.
         self.proxy_enabled = proxy_enabled
-        # An array of proxy configurations for the domain, each specifying a protocol and its associated ports.
+        # The protocol and port configurations of the website.
         self.proxy_types = proxy_types
-        # The reason the domain is penalized. Valid values:
+        # The reason why the domain name is penalized for violations. Valid values:
+        # - **1**: The domain name does not have an ICP filing.
+        # - **2**: The business operated by the domain name does not meet regulatory requirements.
         # 
-        # - **1**: The domain does not have an ICP filing.
-        # 
-        # - **2**: The business hosted on the domain does not meet regulatory requirements.
-        # 
-        # If both reasons apply, this parameter returns **2**.
+        # If both reasons **1** and **2** apply, this parameter returns **2**.
         self.punish_reason = punish_reason
-        # Whether the domain is penalized. Valid values:
+        # Indicates whether the domain name is penalized for violations. Valid values:
         # 
-        # - **true**: The domain is penalized. For more information, see the `PunishReason` parameter.
-        # 
-        # - **false**: The domain is not penalized.
+        # - **true**: The domain name is penalized. You can check the **PunishReason** parameter for the specific reason.
+        # - **false**: The domain name is not penalized.
         self.punish_status = punish_status
-        # An array of origin server addresses.
+        # The addresses of the origin servers.
         self.real_servers = real_servers
         # The address type of the origin server. Valid values:
         # 
-        # - **0**: IP address
-        # 
-        # - **1**: domain
+        # - **0**: IP address.
+        # - **1**: domain name.
         self.rs_type = rs_type
-        # Whether TLS 1.3 is enabled. Valid values:
+        # Indicates whether TLS 1.3 is enabled. Valid values:
         # 
-        # - **true**: Enabled.
-        # 
-        # - **false**: Disabled.
+        # - **true**: enabled.
+        # - **false**: disabled.
         self.ssl_13enabled = ssl_13enabled
-        # The cipher suite configuration type. Valid values:
+        # The type of the cipher suite. Valid values:
         # 
-        # - **default**: Custom
-        # 
-        # - **all**: All
-        # 
-        # - **strong**: Strong
-        # 
-        # - **improved**: Improved
+        # - **default**: custom cipher suite.
+        # - **all**: all cipher suites.
+        # - **strong**: strong cipher suite.
+        # - **improved**: enhanced cipher suite.
         self.ssl_ciphers = ssl_ciphers
-        # The minimum TLS protocol version. Valid values:
+        # The TLS version. Valid values:
         # 
-        # - **tls1.0**: TLS 1.0 and later versions.
-        # 
-        # - **tls1.1**: TLS 1.1 and later versions.
-        # 
-        # - **tls1.2**: TLS 1.2 and later versions.
+        # - **tls1.0**: TLS 1.0 and later.
+        # - **tls1.1**: TLS 1.1 and later.
+        # - **tls1.2**: TLS 1.2 and later.
         self.ssl_protocols = ssl_protocols
-        # An array of IP addresses on the allowlist for the domain.
+        # The IP addresses in the whitelist for the domain name.
         self.white_list = white_list
 
     def validate(self):
@@ -399,17 +374,14 @@ class DescribeDomainResourceResponseBodyWebRulesProxyTypes(DaraModel):
         proxy_ports: List[str] = None,
         proxy_type: str = None,
     ):
-        # The array of ports associated with the protocol.
+        # The ports used by the website to provide external services.
         self.proxy_ports = proxy_ports
-        # The proxy protocol. Valid values:
+        # The protocol type used by the website to provide external services. Valid values:
         # 
-        # - **http**: HTTP
-        # 
-        # - **https**: HTTPS
-        # 
-        # - **websocket**: WebSocket
-        # 
-        # - **websockets**: WebSockets
+        # - **http**: HTTP.
+        # - **https**: HTTPS.
+        # - **websocket**: WebSocket.
+        # - **websockets**: WebSockets.
         self.proxy_type = proxy_type
 
     def validate(self):

@@ -19,29 +19,33 @@ class CreatePortRequest(DaraModel):
     ):
         # The origin server port. Valid values: **0** to **65535**.
         self.backend_port = backend_port
-        # The forward port. Valid values: **0** to **65535**.
+        # The redirection port. Valid values: **0** to **65535**.
         # 
         # This parameter is required.
         self.frontend_port = frontend_port
         # The forwarding protocol type. Valid values:
         # 
-        # - **tcp**: TCP protocol.
-        # - **udp**: UDP protocol.
+        # - **tcp**: TCP
+        # - **udp**: UDP
         # 
         # This parameter is required.
         self.frontend_protocol = frontend_protocol
         # The ID of the Anti-DDoS Pro or Anti-DDoS Premium instance to which the port forwarding rule belongs.
         # 
-        # > You can call [DescribeInstanceIds](https://help.aliyun.com/document_detail/157459.html) to query the IDs of all Anti-DDoS Pro or Anti-DDoS Premium instances.
+        # > You can call the [DescribeInstanceIds](https://help.aliyun.com/document_detail/157459.html) operation to query the IDs of all Anti-DDoS Pro or Anti-DDoS Premium instances.
         # 
         # This parameter is required.
         self.instance_id = instance_id
+        # The IP forwarding mode. Valid values:
+        # 
+        # - **v6tov4**: The IP versions of the origin server and the client are the same. IPv4 client requests are forwarded to an IPv4 origin server, and IPv6 client requests are forwarded to an IPv6 origin server.
+        # - **fnat**: IPv6 client requests are forwarded to an IPv4 origin server.
         self.ip_mode = ip_mode
-        # The traffic redirection switch. Valid values:
-        # - **0**: disabled.
-        # - **1**: enabled.
+        # Specifies whether to enable traffic redirection. Valid values:
+        # - **0**: disabled
+        # - **1**: enabled
         self.proxy_enable = proxy_enable
-        # The list of origin server IP addresses.
+        # The list of origin IP addresses.
         # 
         # This parameter is required.
         self.real_servers = real_servers
