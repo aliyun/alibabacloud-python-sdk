@@ -1,3 +1,11 @@
+2026-12-03 Version: 3.0.0
+- Delete API QuerySendDetails.
+- Update API CheckSmsVerifyCode: add response parameters Body.RequestId.
+- Update API CheckSmsVerifyCode: delete request parameters OwnerId.
+- Update API CheckSmsVerifyCode: delete request parameters ResourceOwnerAccount.
+- Update API CheckSmsVerifyCode: delete request parameters ResourceOwnerId.
+
+
 2025-09-28 Version: 2.0.0
 - Delete API JyCreateVerifyScheme.
 - Delete API JyQueryAppInfoBySceneCode.
