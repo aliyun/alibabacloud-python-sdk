@@ -29,7 +29,7 @@ class DescribeInstanceConfigsRequest(DaraModel):
         # 
         # - CORE
         self.config_type = config_type
-        # The description of the configuration item\\"s feature.
+        # The description of the configuration item\"s feature.
         self.description = description
         # The instance ID.
         # 

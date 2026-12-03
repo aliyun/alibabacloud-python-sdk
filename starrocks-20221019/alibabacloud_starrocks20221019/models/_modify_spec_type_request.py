@@ -20,7 +20,7 @@ class ModifySpecTypeRequest(DaraModel):
         self.auto_pay = auto_pay
         # Specifies whether to restart in fast restart mode. Default value: false.
         # 
-        # - true: Restarts compute nodes in fast restart mode. Compute nodes are restarted in multiple batches. Nodes within a batch are restarted in parallel, and batches execute serially.
+        # - true: Restarts compute nodes in fast restart mode. The compute nodes are restarted in multiple batches. Nodes within a batch are restarted in parallel, and batches execute serially.
         # - false: Restarts compute nodes in rolling restart mode.
         self.fast_mode = fast_mode
         # The instance ID.

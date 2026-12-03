@@ -14,11 +14,11 @@ class UpdateGatewayRequest(DaraModel):
     ):
         # The number of gateway nodes.
         self.fe_node_number = fe_node_number
-        # The ID of the gateway.
+        # The gateway ID.
         self.gateway_id = gateway_id
-        # The name of the gateway.
+        # The gateway name.
         self.gateway_name = gateway_name
-        # The ID of the instance.
+        # The instance ID.
         self.instance_id = instance_id
 
     def validate(self):

@@ -15,7 +15,7 @@ class QueryRefundPriceResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The access denied detail.
+        # AccessDeniedDetail
         self.access_denied_detail = access_denied_detail
         # The refund amount.
         self.data = data
@@ -27,7 +27,7 @@ class QueryRefundPriceResponseBody(DaraModel):
         self.http_status_code = http_status_code
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request succeeded.
+        # The request result.
         self.success = success
 
     def validate(self):

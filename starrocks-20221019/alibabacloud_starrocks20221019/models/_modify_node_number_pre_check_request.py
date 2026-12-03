@@ -15,11 +15,11 @@ class ModifyNodeNumberPreCheckRequest(DaraModel):
         # 
         # This parameter is required.
         self.instance_id = instance_id
-        # The warehouse ID.
+        # The compute group ID.
         # 
         # This parameter is required.
         self.node_group_id = node_group_id
-        # The number of nodes to which you want to change to.
+        # The target number of nodes.
         # 
         # This parameter is required.
         self.target = target

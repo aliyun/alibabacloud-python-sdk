@@ -12,13 +12,13 @@ class DeleteScalingRuleRequest(DaraModel):
         scaling_rule_id: str = None,
         trigger_type: str = None,
     ):
-        # The instance ID.
+        # The ID of the instance.
         self.instance_id = instance_id
-        # The node group ID.
+        # The ID of the compute group.
         # 
         # This parameter is required.
         self.node_group_id = node_group_id
-        # The ID of the scaling rule to be deleted.
+        # The ID of the scaling rule that you want to delete.
         # 
         # This parameter is required.
         self.scaling_rule_id = scaling_rule_id

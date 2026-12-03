@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import Dict
 
+from alibabacloud_gateway_pop.client import Client as GatewayClientClient
 from alibabacloud_starrocks20221019 import models as main_models
 from alibabacloud_tea_openapi import utils_models as open_api_util_models
 from alibabacloud_tea_openapi.client import Client as OpenApiClient
@@ -20,6 +21,9 @@ class Client(OpenApiClient):
         config: open_api_util_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'starrocks'
+        gateway_client = GatewayClientClient()
+        self._spi = gateway_client
         self._endpoint_rule = 'regional'
         self.check_config(config)
         self._endpoint = self.get_endpoint('starrocks', self._region_id, self._endpoint_rule, self._network, self._suffix, self._endpoint_map, self._endpoint)
@@ -2176,6 +2180,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.cluster_id):
             query['ClusterId'] = request.cluster_id
+        if not DaraCore.is_null(request.include_storage_volume_ids):
+            query['IncludeStorageVolumeIds'] = request.include_storage_volume_ids
         if not DaraCore.is_null(request.page_number):
             query['PageNumber'] = request.page_number
         if not DaraCore.is_null(request.page_size):
@@ -2224,6 +2230,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.cluster_id):
             query['ClusterId'] = request.cluster_id
+        if not DaraCore.is_null(request.include_storage_volume_ids):
+            query['IncludeStorageVolumeIds'] = request.include_storage_volume_ids
         if not DaraCore.is_null(request.page_number):
             query['PageNumber'] = request.page_number
         if not DaraCore.is_null(request.page_size):
@@ -3762,6 +3770,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.auto_pay):
             query['AutoPay'] = request.auto_pay
+        if not DaraCore.is_null(request.disk_role):
+            query['DiskRole'] = request.disk_role
         if not DaraCore.is_null(request.fast_mode):
             query['FastMode'] = request.fast_mode
         if not DaraCore.is_null(request.instance_id):
@@ -3802,6 +3812,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.auto_pay):
             query['AutoPay'] = request.auto_pay
+        if not DaraCore.is_null(request.disk_role):
+            query['DiskRole'] = request.disk_role
         if not DaraCore.is_null(request.fast_mode):
             query['FastMode'] = request.fast_mode
         if not DaraCore.is_null(request.instance_id):
@@ -3950,6 +3962,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.auto_pay):
             query['AutoPay'] = request.auto_pay
+        if not DaraCore.is_null(request.disk_role):
+            query['DiskRole'] = request.disk_role
         if not DaraCore.is_null(request.fast_mode):
             query['FastMode'] = request.fast_mode
         if not DaraCore.is_null(request.instance_id):
@@ -3960,6 +3974,8 @@ class Client(OpenApiClient):
             query['PromotionOptionNo'] = request.promotion_option_no
         if not DaraCore.is_null(request.target):
             query['Target'] = request.target
+        if not DaraCore.is_null(request.wal_target):
+            query['WalTarget'] = request.wal_target
         req = open_api_util_models.OpenApiRequest(
             headers = headers,
             query = Utils.query(query)
@@ -3990,6 +4006,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.auto_pay):
             query['AutoPay'] = request.auto_pay
+        if not DaraCore.is_null(request.disk_role):
+            query['DiskRole'] = request.disk_role
         if not DaraCore.is_null(request.fast_mode):
             query['FastMode'] = request.fast_mode
         if not DaraCore.is_null(request.instance_id):
@@ -4000,6 +4018,8 @@ class Client(OpenApiClient):
             query['PromotionOptionNo'] = request.promotion_option_no
         if not DaraCore.is_null(request.target):
             query['Target'] = request.target
+        if not DaraCore.is_null(request.wal_target):
+            query['WalTarget'] = request.wal_target
         req = open_api_util_models.OpenApiRequest(
             headers = headers,
             query = Utils.query(query)
@@ -5400,6 +5420,8 @@ class Client(OpenApiClient):
     ) -> main_models.QueryModifyDiskNumberPriceResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.disk_role):
+            query['DiskRole'] = request.disk_role
         if not DaraCore.is_null(request.instance_id):
             query['InstanceId'] = request.instance_id
         if not DaraCore.is_null(request.node_group_id):
@@ -5436,6 +5458,8 @@ class Client(OpenApiClient):
     ) -> main_models.QueryModifyDiskNumberPriceResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.disk_role):
+            query['DiskRole'] = request.disk_role
         if not DaraCore.is_null(request.instance_id):
             query['InstanceId'] = request.instance_id
         if not DaraCore.is_null(request.node_group_id):
@@ -5576,6 +5600,8 @@ class Client(OpenApiClient):
     ) -> main_models.QueryModifyDiskSizePriceResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.disk_role):
+            query['DiskRole'] = request.disk_role
         if not DaraCore.is_null(request.instance_id):
             query['InstanceId'] = request.instance_id
         if not DaraCore.is_null(request.node_group_id):
@@ -5584,6 +5610,8 @@ class Client(OpenApiClient):
             query['PromotionOptionNo'] = request.promotion_option_no
         if not DaraCore.is_null(request.target):
             query['Target'] = request.target
+        if not DaraCore.is_null(request.wal_target):
+            query['WalTarget'] = request.wal_target
         req = open_api_util_models.OpenApiRequest(
             headers = headers,
             query = Utils.query(query)
@@ -5612,6 +5640,8 @@ class Client(OpenApiClient):
     ) -> main_models.QueryModifyDiskSizePriceResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.disk_role):
+            query['DiskRole'] = request.disk_role
         if not DaraCore.is_null(request.instance_id):
             query['InstanceId'] = request.instance_id
         if not DaraCore.is_null(request.node_group_id):
@@ -5620,6 +5650,8 @@ class Client(OpenApiClient):
             query['PromotionOptionNo'] = request.promotion_option_no
         if not DaraCore.is_null(request.target):
             query['Target'] = request.target
+        if not DaraCore.is_null(request.wal_target):
+            query['WalTarget'] = request.wal_target
         req = open_api_util_models.OpenApiRequest(
             headers = headers,
             query = Utils.query(query)

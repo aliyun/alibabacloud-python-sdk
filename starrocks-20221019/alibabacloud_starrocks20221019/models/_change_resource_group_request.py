@@ -16,13 +16,13 @@ class ChangeResourceGroupRequest(DaraModel):
         # 
         # This parameter is required.
         self.instance_id = instance_id
-        # The ID of the destination resource group.
+        # The ID of the target resource group.
         # 
         # This parameter is required.
         self.new_resource_group_id = new_resource_group_id
-        # The ID of the region where the cluster resides.
+        # The ID of the region where the cluster is located.
         self.region_id = region_id
-        # The resource type. Only instance is supported.
+        # The resource type. Currently, only instance is supported.
         # 
         # This parameter is required.
         self.resource_type = resource_type

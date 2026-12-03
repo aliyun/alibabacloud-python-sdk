@@ -13,9 +13,9 @@ class ModifyDiskPerformanceLevelRequest(DaraModel):
         promotion_option_no: str = None,
         target: str = None,
     ):
-        # Specifies whether automatic payment is enabled for all products specified in the Products parameter. Valid values:
-        # - true: automatic payment.
-        # - false: no automatic payment.
+        # Specifies whether to automatically pay for all products specified in the Products parameter. Valid values:
+        # - true: enables automatic payment.
+        # - false: disables automatic payment.
         self.auto_pay = auto_pay
         # The instance ID.
         # 
@@ -27,7 +27,7 @@ class ModifyDiskPerformanceLevelRequest(DaraModel):
         self.node_group_id = node_group_id
         # The coupon ID.
         self.promotion_option_no = promotion_option_no
-        # The target disk performance level (PL).
+        # The target cloud disk performance level.
         # 
         # This parameter is required.
         self.target = target

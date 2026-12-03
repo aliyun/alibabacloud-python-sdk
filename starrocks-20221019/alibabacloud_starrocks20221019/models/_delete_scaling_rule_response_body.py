@@ -17,7 +17,7 @@ class DeleteScalingRuleResponseBody(DaraModel):
     ):
         # AccessDeniedDetail
         self.access_denied_detail = access_denied_detail
-        # The upgradable version number.
+        # Indicates whether the operation is successful.
         self.data = data
         # The error code.
         self.err_code = err_code
@@ -25,7 +25,7 @@ class DeleteScalingRuleResponseBody(DaraModel):
         self.err_message = err_message
         # The HTTP status code.
         self.http_status_code = http_status_code
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
         # Indicates whether the request is successful.
         self.success = success

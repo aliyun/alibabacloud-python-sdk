@@ -15,19 +15,19 @@ class ResumeInstanceResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Details about access denial.
+        # AccessDeniedDetail
         self.access_denied_detail = access_denied_detail
-        # The returned data.
+        # Indicates whether the operation is successful.
         self.data = data
         # The error code.
         self.err_code = err_code
         # The error message.
         self.err_message = err_message
-        # The HTTP request status code.
+        # The HTTP status code.
         self.http_status_code = http_status_code
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):

@@ -30,7 +30,7 @@ class QueryModifyCuPriceResponseBody(DaraModel):
         self.http_status_code = http_status_code
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request is successful.
+        # Indicates whether the request was successful.
         self.success = success
 
     def validate(self):
@@ -115,13 +115,13 @@ class QueryModifyCuPriceResponseBodyData(DaraModel):
         self.discount_amount = discount_amount
         # The coupon information.
         self.optional_promotions = optional_promotions
-        # The original price, which is calculated by multiplying the list price by the billable usage.
+        # The original amount, which is calculated by multiplying the list price by the billable usage.
         self.original_amount = original_amount
         # The returned data structure.
         self.rules = rules
-        # The discount price based on the official website discount.
+        # The discounted price based on the official discount.
         self.stand_discount_price = stand_discount_price
-        # The official website discount price.
+        # The official discount price.
         self.stand_price = stand_price
         # The transaction amount.
         self.trade_amount = trade_amount
@@ -236,7 +236,7 @@ class QueryModifyCuPriceResponseBodyDataRules(DaraModel):
         name: str = None,
         rule_desc_id: str = None,
     ):
-        # Queries the price for bulk purchasing Elastic Computing Service servers with a specific configuration. Valid values: 1 to 1000.
+        # The price for batch purchasing Elastic Computing Service servers with a specific configuration. Valid values: 1 to 1000.
         # 
         # Default value: 1.
         self.amount = amount
@@ -333,11 +333,11 @@ class QueryModifyCuPriceResponseBodyDataDepreciateInfo(DaraModel):
     ):
         # The price reduction ratio.
         self.cheap_rate = cheap_rate
-        # The total official website price after the price reduction.
+        # The total official price after the price reduction.
         self.cheap_stand_amount = cheap_stand_amount
         # Indicates whether the price reduction margin is displayed.
         self.is_show = is_show
-        # The original total official website price.
+        # The original total official price.
         self.original_stand_amount = original_stand_amount
 
     def validate(self):
@@ -390,9 +390,9 @@ class QueryModifyCuPriceResponseBodyDataComponentPrices(DaraModel):
         self.component_name = component_name
         # The discount amount.
         self.discount_amount = discount_amount
-        # The original price.
+        # The original amount.
         self.original_amount = original_amount
-        # The final price, which is the original price minus the discount.
+        # The final price, which is the original amount minus the discount amount.
         self.trade_amount = trade_amount
 
     def validate(self):

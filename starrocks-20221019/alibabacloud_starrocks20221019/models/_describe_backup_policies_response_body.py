@@ -129,7 +129,7 @@ class DescribeBackupPoliciesResponseBodyData(DaraModel):
         self.policy_id = policy_id
         # The values for the policy execution cycle.
         self.recurrence_values = recurrence_values
-        # The timeout period of the backup task, in seconds.
+        # The timeout period for the backup task, in seconds.
         self.timeout_seconds = timeout_seconds
 
     def validate(self):

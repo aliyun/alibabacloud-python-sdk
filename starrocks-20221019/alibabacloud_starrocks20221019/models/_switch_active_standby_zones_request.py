@@ -12,7 +12,7 @@ class SwitchActiveStandbyZonesRequest(DaraModel):
     ):
         # The instance ID.
         self.instance_id = instance_id
-        # The ID of the target zone.
+        # The target zone ID.
         self.target_zone_id = target_zone_id
 
     def validate(self):

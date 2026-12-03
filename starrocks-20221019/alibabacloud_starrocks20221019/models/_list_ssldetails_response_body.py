@@ -102,11 +102,11 @@ class ListSSLDetailsResponseBodyData(DaraModel):
         self.enable_ssl = enable_ssl
         # Indicates whether the certificate is valid.
         self.is_valid = is_valid
-        # The Distinguished Name (DN) of the certificate\\"s issuer. For a system-generated certificate, this value matches the `SubjectDN`. For a custom certificate, it identifies the Certificate Authority (CA) that issued the certificate.
+        # The Distinguished Name (DN) of the certificate\"s issuer. For a system-generated certificate, this value matches the `SubjectDN`. For a custom certificate, it identifies the Certificate Authority (CA) that issued the certificate.
         self.issuer_dn = issuer_dn
-        # The end time of the certificate\\"s validity period.
+        # The end time of the certificate\"s validity period.
         self.not_after = not_after
-        # The start time of the certificate\\"s validity period.
+        # The start time of the certificate\"s validity period.
         self.not_before = not_before
         # The Base64-encoded content of the certificate file in PKCS#12 (.p12) format. For a system-generated certificate, this is the content of the generated file. For a custom certificate, this is the content that was provided during upload.
         self.ssl_certificate_text = ssl_certificate_text
@@ -118,7 +118,7 @@ class ListSSLDetailsResponseBodyData(DaraModel):
         # 
         # - unknown
         self.status = status
-        # The subject\\"s Distinguished Name (DN), which includes the following information:
+        # The subject\"s Distinguished Name (DN), which includes the following information:
         # 
         # - **C**: The country code where the organization is located.
         # 

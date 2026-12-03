@@ -11,15 +11,13 @@ class RestartNodeGroupRequest(DaraModel):
         instance_id: str = None,
         node_group_id: str = None,
     ):
-        # Whether to restart in fast mode. Default value: false.
-        # 
-        # - true: Restart compute nodes in fast mode. Nodes restart in batches. Within each batch, nodes restart in parallel. Between batches, restarts run sequentially.
-        # 
-        # - false: Restart compute nodes using rolling restart.
+        # Specifies whether to restart in fast restart mode. Default value: false. Valid values:
+        # - true: Restarts compute nodes in fast restart mode. The compute nodes are restarted in multiple batches. Nodes within a batch are restarted in parallel, and batches execute serially.
+        # - false: Restarts compute nodes in rolling restart mode.
         self.fast_mode = fast_mode
-        # The ID of the instance.
+        # The instance ID.
         self.instance_id = instance_id
-        # The ID of the compute group.
+        # The node group ID.
         self.node_group_id = node_group_id
 
     def validate(self):

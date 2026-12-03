@@ -14,11 +14,11 @@ class EnableMultiAzRequest(DaraModel):
         observers: List[main_models.EnableMultiAzRequestObservers] = None,
         promotion_option_no: str = None,
     ):
-        # Instance ID.
+        # The instance ID.
         self.instance_id = instance_id
-        # Multi-zone information.
+        # The multi-zone information.
         self.observers = observers
-        # Coupon.
+        # The coupon.
         self.promotion_option_no = promotion_option_no
 
     def validate(self):
@@ -67,9 +67,9 @@ class EnableMultiAzRequestObservers(DaraModel):
         vsw_id: str = None,
         zone_id: str = None,
     ):
-        # vSwitch ID.
+        # The vSwitch ID.
         self.vsw_id = vsw_id
-        # Zone ID.
+        # The zone ID.
         self.zone_id = zone_id
 
     def validate(self):

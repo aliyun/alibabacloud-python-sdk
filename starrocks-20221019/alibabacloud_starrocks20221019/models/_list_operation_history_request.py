@@ -16,7 +16,7 @@ class ListOperationHistoryRequest(DaraModel):
         page_size: int = None,
         start_time: int = None,
     ):
-        # The end time of the operation. The value is a UNIX timestamp in milliseconds.
+        # The end time of the operation. The time is a UNIX timestamp in milliseconds.
         self.end_time = end_time
         # The instance ID.
         # 
@@ -25,87 +25,87 @@ class ListOperationHistoryRequest(DaraModel):
         # The operation ID.
         self.operation_id = operation_id
         # The operation status. Valid values:
-        # - COMPLETED: Completed.
-        # - TERMINATED: Terminated.
-        # - HUMAN_PROCESSING: Pending manual processing.
+        # - COMPLETED: completed
+        # - TERMINATED: terminated
+        # - HUMAN_PROCESSING: pending manual processing
         self.operation_status = operation_status
         # The operation type. Valid values:
-        # - trial_to_official: Upgrades the trial edition to the standard edition.
-        # - upgrade_version: Upgrades the version.
-        # - update_configuration: Updates the configuration.
-        # - update_public_network_status: Updates the public network status.
-        # - create_cluster: Creates a cluster.
-        # - delete_cluster: Deletes a cluster.
-        # - disable_cluster: Stops a cluster.
-        # - enable_cluster: Recovers a cluster.
-        # - restart_cluster: Restarts a cluster.
-        # - migrate_cluster: Migrates a cluster.
-        # - renew_cluster: Renews a cluster.
-        # - modify_charge_type: Changes the billing method.
-        # - UPGRADE: Upgrades a cluster.
-        # - DOWNGRADE: Downgrades a cluster.
-        # - create_node_group: Creates a node group.
-        # - delete_node_group: Deletes a node group.
-        # - disable_node_group: Stops a node group.
-        # - enable_node_group: Recovers a node group.
-        # - sre_operation: Performs O&M on a cluster.
-        # - resource_change: Changes resources.
-        # - disable_postpaid_resource: Disables pay-as-you-go resources.
-        # - enable_postpaid_resource: Recovers pay-as-you-go resources.
-        # - restart_node_group: Restarts a compute group.
-        # - enable_ha_cluster: Enables high availability (HA) to keep the cluster active.
-        # - restart_node: Restarts a node.
-        # - backup: Backs up data.
-        # - delete_backup: Deletes a data backup.
-        # - cancel_backup_task: Cancels a data backup task.
-        # - modify_timezone: Modifies the system time zone.
-        # - restore: Recovers data.
-        # - switch_az: Switches the primary and secondary zones.
-        # - rollback_upgrade_version: Rolls back a version upgrade.
-        # - scale_out_fe: Scales out FE nodes.
-        # - scale_in_fe: Scales in FE nodes.
-        # - upgrade_fe_cu: Upgrades the FE CU specifications.
-        # - downgrade_fe_cu: Decrease the quota of FE CU specifications.
-        # - increase_fe_disk_size: Increases the FE disk size.
-        # - decrease_fe_disk_size: Decreases the FE disk size.
-        # - increase_fe_disk_number: Increases the number of FE disks.
-        # - decrease_fe_disk_number: Decreases the number of FE disks.
-        # - upgrade_fe_disk_performance_level: Upgrades the FE disk performance level (PL).
-        # - downgrade_fe_disk_performance_level: Decrease the quota of the FE disk performance level (PL).
-        # - create_agent: Creates an agent.
-        # - upgrade_agent_cu: Upgrades the agent CU specifications.
-        # - scale_out_be: Scales out BE nodes.
-        # - scale_in_be: Scales in BE nodes.
-        # - upgrade_be_cu: Upgrades the BE CU specifications.
-        # - downgrade_be_cu: Decrease the quota of BE CU specifications.
-        # - increase_be_disk_size: Increases the BE disk size.
-        # - decrease_be_disk_size: Decreases the BE disk size.
-        # - increase_be_disk_number: Increases the number of BE disks.
-        # - decrease_be_disk_number: Decreases the number of BE disks.
-        # - upgrade_be_disk_performance_level: Upgrades the BE disk performance level (PL).
-        # - downgrade_be_disk_performance_level: Decrease the quota of the BE disk performance level (PL).
-        # - upgrade_be_spec_type: Upgrades the BE specification type.
-        # - downgrade_be_spec_type: Decrease the quota of the BE specification type.
-        # - scale_out_cn: Scales out CN nodes.
-        # - scale_in_cn: Scales in CN nodes.
-        # - upgrade_cn_cu: Upgrades the CN CU specifications.
-        # - downgrade_cn_cu: Decrease the quota of CN CU specifications.
-        # - increase_cn_disk_size: Increases the CN disk size.
-        # - decrease_cn_disk_size: Decreases the CN disk size.
-        # - increase_cn_disk_number: Increases the number of CN disks.
-        # - decrease_cn_disk_number: Decreases the number of CN disks.
-        # - upgrade_cn_disk_performance: Upgrades the CN disk performance level (PL).
-        # - downgrade_cn_disk_performance: Decrease the quota of the CN disk performance level (PL).
-        # - upgrade_cn_spec_type: Upgrades the CN specification type.
-        # - downgrade_cn_spec_type: Decrease the quota of the CN specification type.
-        # - elastic_scale_out_cn: Elastically scales out CN nodes.
-        # - elastic_scale_in_cn: Elastically scales in CN nodes.
+        # - trial_to_official: upgrade from the trial edition to the standard edition
+        # - upgrade_version: version upgrade
+        # - update_configuration: configuration update
+        # - update_public_network_status: update the public network status
+        # - create_cluster: create a cluster
+        # - delete_cluster: delete a cluster
+        # - disable_cluster: stop a cluster
+        # - enable_cluster: recover a cluster
+        # - restart_cluster: restart a cluster
+        # - migrate_cluster: migrate a cluster
+        # - renew_cluster: cluster renewal
+        # - modify_charge_type: change the billing method
+        # - UPGRADE: upgrade a cluster
+        # - DOWNGRADE: downgrade a cluster
+        # - create_node_group: create a node group
+        # - delete_node_group: delete a node group
+        # - disable_node_group: stop a node group
+        # - enable_node_group: recover a node group
+        # - sre_operation: perform O&M on a cluster
+        # - resource_change: resource change
+        # - disable_postpaid_resource: disable pay-as-you-go resources
+        # - enable_postpaid_resource: recover pay-as-you-go resources
+        # - restart_node_group: restart a compute group
+        # - enable_ha_cluster: enable high availability (HA) for a cluster to keep it active
+        # - restart_node: restart a node
+        # - backup: data backup
+        # - delete_backup: delete a data backup
+        # - cancel_backup_task: cancel a data backup task
+        # - modify_timezone: change the system time zone
+        # - restore: recover data
+        # - switch_az: switch the primary and secondary active zones
+        # - rollback_upgrade_version: roll back a version upgrade
+        # - scale_out_fe: scale out FE nodes
+        # - scale_in_fe: scale in FE nodes
+        # - upgrade_fe_cu: upgrade FE CU specifications
+        # - downgrade_fe_cu: decrease the quota of FE CU specifications
+        # - increase_fe_disk_size: increase the FE disk size
+        # - decrease_fe_disk_size: decrease the FE disk size
+        # - increase_fe_disk_number: increase the number of FE disks
+        # - decrease_fe_disk_number: decrease the number of FE disks
+        # - upgrade_fe_disk_performance_level: upgrade the FE disk performance level (PL)
+        # - downgrade_fe_disk_performance_level: decrease the quota of the FE disk performance level (PL)
+        # - create_agent: create an agent
+        # - upgrade_agent_cu: upgrade agent CU specifications
+        # - scale_out_be: scale out BE nodes
+        # - scale_in_be: scale in BE nodes
+        # - upgrade_be_cu: upgrade BE CU specifications
+        # - downgrade_be_cu: decrease the quota of BE CU specifications
+        # - increase_be_disk_size: increase the BE disk size
+        # - decrease_be_disk_size: decrease the BE disk size
+        # - increase_be_disk_number: increase the number of BE disks
+        # - decrease_be_disk_number: decrease the number of BE disks
+        # - upgrade_be_disk_performance_level: upgrade the BE disk performance level (PL)
+        # - downgrade_be_disk_performance_level: decrease the quota of the BE disk performance level (PL)
+        # - upgrade_be_spec_type: upgrade the BE specification type
+        # - downgrade_be_spec_type: decrease the quota of the BE specification type
+        # - scale_out_cn: scale out CN nodes
+        # - scale_in_cn: scale in CN nodes
+        # - upgrade_cn_cu: upgrade CN CU specifications
+        # - downgrade_cn_cu: decrease the quota of CN CU specifications
+        # - increase_cn_disk_size: increase the CN disk size
+        # - decrease_cn_disk_size: decrease the CN disk size
+        # - increase_cn_disk_number: increase the number of CN disks
+        # - decrease_cn_disk_number: decrease the number of CN disks
+        # - upgrade_cn_disk_performance: upgrade the CN disk performance level (PL)
+        # - downgrade_cn_disk_performance: decrease the quota of the CN disk performance level (PL)
+        # - upgrade_cn_spec_type: upgrade the CN specification type
+        # - downgrade_cn_spec_type: decrease the quota of the CN specification type
+        # - elastic_scale_out_cn: elastically scale out CN nodes
+        # - elastic_scale_in_cn: elastically scale in CN nodes
         self.operation_type = operation_type
-        # The page number of the current page. Default value: 1.
+        # The page number. Default value: 1.
         self.page_number = page_number
-        # The number of entries per page for paging in a paged query. Default value: 10.
+        # The number of entries per page in a paging query. Default value: 10.
         self.page_size = page_size
-        # The start time of the operation. The value is a UNIX timestamp in milliseconds.
+        # The start time of the operation. The time is a UNIX timestamp in milliseconds.
         self.start_time = start_time
 
     def validate(self):

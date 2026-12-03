@@ -20,17 +20,17 @@ class QueryPriceV1ResponseBody(DaraModel):
     ):
         # AccessDeniedDetail
         self.access_denied_detail = access_denied_detail
-        # Response data.
+        # The returned data.
         self.data = data
-        # Error code.
+        # The error code.
         self.err_code = err_code
-        # Error message.
+        # The error message.
         self.err_message = err_message
-        # HTTP status code.
+        # The HTTP status code.
         self.http_status_code = http_status_code
-        # Request ID.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the request succeeded.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -106,27 +106,27 @@ class QueryPriceV1ResponseBodyData(DaraModel):
         stand_price: float = None,
         trade_amount: float = None,
     ):
-        # Component prices.
+        # The component prices.
         self.component_prices = component_prices
-        # Currency.
+        # The currency.
         self.currency = currency
-        # Promotion information.
+        # The promotion information.
         self.depreciate_info = depreciate_info
-        # Discount amount = original amount − billable amount (including coupon discounts).
+        # The discount amount, which equals the original price minus the payable amount on the bill, including the amount deducted by coupons.
         self.discount_amount = discount_amount
-        # Product original price.
+        # The original price of the product.
         self.module_instance = module_instance
-        # Coupon information.
+        # The coupon information.
         self.optional_promotions = optional_promotions
-        # Original amount = list price × usage.
+        # The original price, which equals the list price multiplied by the billable usage.
         self.original_amount = original_amount
-        # Response data structure.
+        # The returned data structure.
         self.rules = rules
-        # Discounted price.
+        # The discount price.
         self.stand_discount_price = stand_discount_price
-        # Official discounted price.
+        # The discounted price on the official website.
         self.stand_price = stand_price
-        # Final amount.
+        # The transaction amount.
         self.trade_amount = trade_amount
 
     def validate(self):
@@ -254,11 +254,11 @@ class QueryPriceV1ResponseBodyDataRules(DaraModel):
         name: str = None,
         rule_desc_id: str = None,
     ):
-        # Quantity.
+        # The quantity.
         self.amount = amount
-        # Rule name.
+        # The rule name.
         self.name = name
-        # Rule ID.
+        # The rule ID.
         self.rule_desc_id = rule_desc_id
 
     def validate(self):
@@ -300,11 +300,11 @@ class QueryPriceV1ResponseBodyDataOptionalPromotions(DaraModel):
         promotion_name: str = None,
         promotion_option_no: str = None,
     ):
-        # Coupon description.
+        # The coupon description.
         self.promotion_desc = promotion_desc
-        # Coupon name.
+        # The coupon name.
         self.promotion_name = promotion_name
-        # Coupon ID.
+        # The ID of the coupon.
         self.promotion_option_no = promotion_option_no
 
     def validate(self):
@@ -347,13 +347,13 @@ class QueryPriceV1ResponseBodyDataModuleInstance(DaraModel):
         stand_price: str = None,
         total_product_fee: str = None,
     ):
-        # Pricing module code.
+        # The pricing module code.
         self.module_code = module_code
-        # Pricing module name.
+        # The pricing module name.
         self.module_name = module_name
-        # Discounted price.
+        # The discounted price.
         self.stand_price = stand_price
-        # Product original price.
+        # The original price of the product.
         self.total_product_fee = total_product_fee
 
     def validate(self):
@@ -402,13 +402,13 @@ class QueryPriceV1ResponseBodyDataDepreciateInfo(DaraModel):
         is_show: bool = None,
         original_stand_amount: float = None,
     ):
-        # Discount rate.
+        # The price reduction ratio.
         self.cheap_rate = cheap_rate
-        # Total official price after discount.
+        # The total official website price after the price reduction.
         self.cheap_stand_amount = cheap_stand_amount
-        # Indicates whether to display the discount rate.
+        # Indicates whether the price reduction margin is displayed.
         self.is_show = is_show
-        # Original total official price.
+        # The original total price on the official website.
         self.original_stand_amount = original_stand_amount
 
     def validate(self):
@@ -457,13 +457,13 @@ class QueryPriceV1ResponseBodyDataComponentPrices(DaraModel):
         original_amount: float = None,
         trade_amount: float = None,
     ):
-        # Component name.
+        # The component name.
         self.component_name = component_name
-        # Order discount amount.
+        # The order discount amount.
         self.discount_amount = discount_amount
-        # Original price.
+        # The original price.
         self.original_amount = original_amount
-        # Final price = original price − discount amount.
+        # The final price, which is the original price minus the discount amount.
         self.trade_amount = trade_amount
 
     def validate(self):

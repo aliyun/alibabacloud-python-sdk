@@ -12,7 +12,7 @@ class IsolateLeaderRequest(DaraModel):
     ):
         # The instance ID.
         self.instance_id = instance_id
-        # Enable read/write splitting. The Leader FE node handles write requests, and other nodes handle read requests.
+        # Specifies whether to enable read/write splitting, where the Leader FE node processes write requests and other nodes process read requests.
         self.isolate_leader = isolate_leader
 
     def validate(self):

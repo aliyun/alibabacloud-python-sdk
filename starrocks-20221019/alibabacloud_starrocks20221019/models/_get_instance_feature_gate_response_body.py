@@ -123,17 +123,24 @@ class GetInstanceFeatureGateResponseBodyData(DaraModel):
         support_modify_timezone: bool = None,
         support_multi_az: bool = None,
         use_compute_node: bool = None,
+        kv_compute_group_unavailable_reason: str = None,
+        managed_kv_volume_sets: List[main_models.GetInstanceFeatureGateResponseBodyDataManagedKvVolumeSets] = None,
+        multimodal_compute_group_unavailable_reason: str = None,
         support_compaction_service: bool = None,
         support_compaction_service_white_list: bool = None,
+        support_kv_compute_group: bool = None,
         support_load_based_auto_scaling: bool = None,
+        support_multimodal_compute_group: bool = None,
+        support_split_kv_disks: bool = None,
+        supported_warehouse_types: List[str] = None,
     ):
-        # Indicates whether the restart process can be controlled from the console.
+        # Specifies whether controlling the restart process from the console is supported.
         self.console_control_restart = console_control_restart
-        # Indicates whether materialized view management is supported.
+        # Specifies whether managing materialized views is supported.
         self.enable_manage_mv = enable_manage_mv
-        # Indicates whether fully managed security groups are supported.
+        # Specifies whether fully managed security groups are supported.
         self.full_managed_security_group = full_managed_security_group
-        # Indicates whether mounting DLF meta tokens is supported.
+        # Specifies whether mounting DLF meta tokens is supported.
         self.mount_dlf_meta_token = mount_dlf_meta_token
         # The list of added configuration types.
         self.support_add_config_types = support_add_config_types
@@ -142,42 +149,60 @@ class GetInstanceFeatureGateResponseBodyData(DaraModel):
         # - **1**: Data backup is supported.
         # - **2**: Data backup is not supported.
         self.support_backup = support_backup
+        # Specifies whether instances with free compute resources can be converted to pay-as-you-go instances. A value of true indicates that the conversion is supported. A value of false indicates that the conversion is not supported.
         self.support_convert_compute_free_to_post_paid = support_convert_compute_free_to_post_paid
-        # Indicates whether agent creation is supported.
+        # Specifies whether creating agents is supported.
         self.support_create_agent = support_create_agent
-        # Indicates whether compute groups of non-standard specifications can be created.
+        # Specifies whether creating compute groups of instance types other than standard is supported.
         self.support_create_non_standard_node_group = support_create_non_standard_node_group
-        # Indicates whether elastic ephemeral disks are supported.
+        # Specifies whether elastic ephemeral disks are supported.
         self.support_eed = support_eed
-        # Indicates whether AI functions are supported.
+        # Specifies whether AI functions are supported.
         self.support_enable_ai = support_enable_ai
-        # Indicates whether SSL can be enabled.
+        # Specifies whether enabling SSL is supported.
         self.support_enable_ssl = support_enable_ssl
-        # Indicates whether fast restart is supported during configuration changes.
+        # Specifies whether fast restart is supported during configuration changes.
         self.support_fast_mode_modify_config = support_fast_mode_modify_config
-        # Indicates whether resources can be modified by using fast restart.
+        # Specifies whether modifying resources by using fast restart is supported.
         self.support_fast_mode_modify_resource = support_fast_mode_modify_resource
-        # Indicates whether fast restart is supported.
+        # Specifies whether fast restart is supported.
         self.support_fast_restart = support_fast_restart
-        # Indicates whether FE gateways are supported.
+        # Specifies whether FE gateways are supported.
         self.support_fe_gateway = support_fe_gateway
-        # Indicates whether custom domain names are supported.
+        # Specifies whether custom domain names are supported.
         self.support_host_alias = support_host_alias
-        # Indicates whether the time zone can be modified.
+        # Specifies whether modifying the time zone is supported.
         self.support_modify_timezone = support_modify_timezone
-        # Indicates whether multi-zone deployment of Observers is supported.
+        # Specifies whether deploying Observers across multiple zones is supported.
         self.support_multi_az = support_multi_az
-        # Indicates whether compute nodes are used.
+        # Specifies whether using compute nodes is supported.
         self.use_compute_node = use_compute_node
-        # Specifies whether the compaction service is supported.
+        # The reason code for why KV compute groups cannot be created. This parameter is empty if KV compute groups are supported.
+        self.kv_compute_group_unavailable_reason = kv_compute_group_unavailable_reason
+        # The list of reserved managed KV volume sets. This list is not returned in the current version.
+        self.managed_kv_volume_sets = managed_kv_volume_sets
+        # The reason code for why multimodal compute groups cannot be created. This parameter is empty if multimodal compute groups are supported.
+        self.multimodal_compute_group_unavailable_reason = multimodal_compute_group_unavailable_reason
+        # Specifies whether Compaction Service is supported.
         self.support_compaction_service = support_compaction_service
-        # Specifies whether the compaction service whitelist feature is supported.
+        # Specifies whether the Compaction Service whitelist feature is supported.
         self.support_compaction_service_white_list = support_compaction_service_white_list
-        # Specifies whether load-based auto scaling rules can be created. This is determined based on the featureEnabled field, the canary release status of the resource owner UID, and the mode, version, architecture, and plan. It does not indicate whether existing rules continue to be executed.
+        # Specifies whether the current instance supports creating KV compute groups.
+        self.support_kv_compute_group = support_kv_compute_group
+        # Specifies whether load-based auto scaling rules are supported.
         self.support_load_based_auto_scaling = support_load_based_auto_scaling
+        # Specifies whether the current instance supports creating multimodal compute groups.
+        self.support_multimodal_compute_group = support_multimodal_compute_group
+        # Specifies whether the software version of the current instance supports configuring separate data disks and write-ahead log disks for KV compute groups.
+        self.support_split_kv_disks = support_split_kv_disks
+        # The types of compute groups that can be created in the current DPI engine version.
+        self.supported_warehouse_types = supported_warehouse_types
 
     def validate(self):
-        pass
+        if self.managed_kv_volume_sets:
+            for v1 in self.managed_kv_volume_sets:
+                 if v1:
+                    v1.validate()
 
     def to_map(self):
         result = dict()
@@ -244,14 +269,37 @@ class GetInstanceFeatureGateResponseBodyData(DaraModel):
         if self.use_compute_node is not None:
             result['UseComputeNode'] = self.use_compute_node
 
+        if self.kv_compute_group_unavailable_reason is not None:
+            result['kvComputeGroupUnavailableReason'] = self.kv_compute_group_unavailable_reason
+
+        result['managedKvVolumeSets'] = []
+        if self.managed_kv_volume_sets is not None:
+            for k1 in self.managed_kv_volume_sets:
+                result['managedKvVolumeSets'].append(k1.to_map() if k1 else None)
+
+        if self.multimodal_compute_group_unavailable_reason is not None:
+            result['multimodalComputeGroupUnavailableReason'] = self.multimodal_compute_group_unavailable_reason
+
         if self.support_compaction_service is not None:
             result['supportCompactionService'] = self.support_compaction_service
 
         if self.support_compaction_service_white_list is not None:
             result['supportCompactionServiceWhiteList'] = self.support_compaction_service_white_list
 
+        if self.support_kv_compute_group is not None:
+            result['supportKvComputeGroup'] = self.support_kv_compute_group
+
         if self.support_load_based_auto_scaling is not None:
             result['supportLoadBasedAutoScaling'] = self.support_load_based_auto_scaling
+
+        if self.support_multimodal_compute_group is not None:
+            result['supportMultimodalComputeGroup'] = self.support_multimodal_compute_group
+
+        if self.support_split_kv_disks is not None:
+            result['supportSplitKvDisks'] = self.support_split_kv_disks
+
+        if self.supported_warehouse_types is not None:
+            result['supportedWarehouseTypes'] = self.supported_warehouse_types
 
         return result
 
@@ -317,14 +365,93 @@ class GetInstanceFeatureGateResponseBodyData(DaraModel):
         if m.get('UseComputeNode') is not None:
             self.use_compute_node = m.get('UseComputeNode')
 
+        if m.get('kvComputeGroupUnavailableReason') is not None:
+            self.kv_compute_group_unavailable_reason = m.get('kvComputeGroupUnavailableReason')
+
+        self.managed_kv_volume_sets = []
+        if m.get('managedKvVolumeSets') is not None:
+            for k1 in m.get('managedKvVolumeSets'):
+                temp_model = main_models.GetInstanceFeatureGateResponseBodyDataManagedKvVolumeSets()
+                self.managed_kv_volume_sets.append(temp_model.from_map(k1))
+
+        if m.get('multimodalComputeGroupUnavailableReason') is not None:
+            self.multimodal_compute_group_unavailable_reason = m.get('multimodalComputeGroupUnavailableReason')
+
         if m.get('supportCompactionService') is not None:
             self.support_compaction_service = m.get('supportCompactionService')
 
         if m.get('supportCompactionServiceWhiteList') is not None:
             self.support_compaction_service_white_list = m.get('supportCompactionServiceWhiteList')
 
+        if m.get('supportKvComputeGroup') is not None:
+            self.support_kv_compute_group = m.get('supportKvComputeGroup')
+
         if m.get('supportLoadBasedAutoScaling') is not None:
             self.support_load_based_auto_scaling = m.get('supportLoadBasedAutoScaling')
+
+        if m.get('supportMultimodalComputeGroup') is not None:
+            self.support_multimodal_compute_group = m.get('supportMultimodalComputeGroup')
+
+        if m.get('supportSplitKvDisks') is not None:
+            self.support_split_kv_disks = m.get('supportSplitKvDisks')
+
+        if m.get('supportedWarehouseTypes') is not None:
+            self.supported_warehouse_types = m.get('supportedWarehouseTypes')
+
+        return self
+
+class GetInstanceFeatureGateResponseBodyDataManagedKvVolumeSets(DaraModel):
+    def __init__(
+        self,
+        data_volume: str = None,
+        set_id: str = None,
+        wal_volume: str = None,
+        warehouse_name: str = None,
+    ):
+        # The name of the data storage volume in the volume set.
+        self.data_volume = data_volume
+        # The ID of the reserved volume set.
+        self.set_id = set_id
+        # The name of the write-ahead log storage volume in the volume set.
+        self.wal_volume = wal_volume
+        # The name of the compute group associated with the volume set.
+        self.warehouse_name = warehouse_name
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.data_volume is not None:
+            result['dataVolume'] = self.data_volume
+
+        if self.set_id is not None:
+            result['setId'] = self.set_id
+
+        if self.wal_volume is not None:
+            result['walVolume'] = self.wal_volume
+
+        if self.warehouse_name is not None:
+            result['warehouseName'] = self.warehouse_name
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('dataVolume') is not None:
+            self.data_volume = m.get('dataVolume')
+
+        if m.get('setId') is not None:
+            self.set_id = m.get('setId')
+
+        if m.get('walVolume') is not None:
+            self.wal_volume = m.get('walVolume')
+
+        if m.get('warehouseName') is not None:
+            self.warehouse_name = m.get('warehouseName')
 
         return self
 

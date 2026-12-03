@@ -145,7 +145,7 @@ class DescribeInstanceConfigsResponseBodyData(DaraModel):
         self.default_node_group = default_node_group
         # The default value of the configuration item.
         self.default_value = default_value
-        # The description of the configuration item\\"s feature.
+        # The description of the configuration item\"s feature.
         self.description = description
         # The English description of the configuration item.
         self.description_en = description_en
@@ -163,7 +163,7 @@ class DescribeInstanceConfigsResponseBodyData(DaraModel):
         self.unit = unit
         # The value range of the configuration item. An empty string is returned if no value range is available.
         self.value_range = value_range
-        # The data type of the configuration item\\"s value.
+        # The data type of the configuration item\"s value.
         self.value_type = value_type
 
     def validate(self):

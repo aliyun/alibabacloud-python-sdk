@@ -15,7 +15,7 @@ class ModifyNodeNumberResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The details of the permission verification failure.
+        # The details of the access denial.
         self.access_denied_detail = access_denied_detail
         # The order ID.
         self.data = data
@@ -27,7 +27,7 @@ class ModifyNodeNumberResponseBody(DaraModel):
         self.http_status_code = http_status_code
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):

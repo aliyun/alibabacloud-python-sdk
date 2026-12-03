@@ -8,20 +8,24 @@ class ModifyDiskSizeRequest(DaraModel):
     def __init__(
         self,
         auto_pay: bool = None,
+        disk_role: str = None,
         fast_mode: bool = None,
         instance_id: str = None,
         node_group_id: str = None,
         promotion_option_no: str = None,
         target: int = None,
+        wal_target: int = None,
     ):
-        # Specifies whether to automatically purchase (pay for) all products specified in the Products parameter.
-        # - true: Automatic payment.
-        # - false: No automatic payment.
+        # Specifies whether to automatically pay for all products specified in the Products parameter.
+        # - true: Enables automatic payment.
+        # - false: Disables automatic payment.
         self.auto_pay = auto_pay
-        # Specifies whether to use the fast restart mode for restart. Default value: false.
+        # The disk role to be adjusted for a dual-disk KV compute group. DATA indicates the data disk, and WAL indicates the write-ahead log (WAL) disk. Omit this parameter for a single-disk compute group.
+        self.disk_role = disk_role
+        # Specifies whether to restart in fast restart mode. Default value: false.
         # 
-        # - true: Restarts compute nodes in fast restart mode. Compute nodes are restarted in multiple batches. Nodes within a batch are restarted in parallel, and batches execute sequentially.
-        # - false: Restarts compute nodes in rolling restart mode.
+        # - true: Restarts the compute nodes in fast restart mode. The compute nodes are restarted in multiple batches. Nodes within a batch are restarted in parallel, and batches are executed sequentially.
+        # - false: Restarts the compute nodes in rolling restart mode.
         self.fast_mode = fast_mode
         # The instance ID.
         # 
@@ -37,6 +41,8 @@ class ModifyDiskSizeRequest(DaraModel):
         # 
         # This parameter is required.
         self.target = target
+        # The target capacity of a single WAL disk when you expand both the data disk and the WAL disk of a dual-disk KV compute group at the same time. Unit: GiB. In this case, set DiskRole to DATA and specify Target as the target capacity of the data disk. Both target capacities must be greater than the current capacities.
+        self.wal_target = wal_target
 
     def validate(self):
         pass
@@ -48,6 +54,9 @@ class ModifyDiskSizeRequest(DaraModel):
             result = _map
         if self.auto_pay is not None:
             result['AutoPay'] = self.auto_pay
+
+        if self.disk_role is not None:
+            result['DiskRole'] = self.disk_role
 
         if self.fast_mode is not None:
             result['FastMode'] = self.fast_mode
@@ -64,12 +73,18 @@ class ModifyDiskSizeRequest(DaraModel):
         if self.target is not None:
             result['Target'] = self.target
 
+        if self.wal_target is not None:
+            result['WalTarget'] = self.wal_target
+
         return result
 
     def from_map(self, m: dict = None):
         m = m or dict()
         if m.get('AutoPay') is not None:
             self.auto_pay = m.get('AutoPay')
+
+        if m.get('DiskRole') is not None:
+            self.disk_role = m.get('DiskRole')
 
         if m.get('FastMode') is not None:
             self.fast_mode = m.get('FastMode')
@@ -85,6 +100,9 @@ class ModifyDiskSizeRequest(DaraModel):
 
         if m.get('Target') is not None:
             self.target = m.get('Target')
+
+        if m.get('WalTarget') is not None:
+            self.wal_target = m.get('WalTarget')
 
         return self
 

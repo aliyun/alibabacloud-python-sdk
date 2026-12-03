@@ -10,11 +10,11 @@ class DeleteInnerIpWhitelistGroupRequest(DaraModel):
         inner_ip_whitelist_group_id: str = None,
         instance_id: str = None,
     ):
-        # Internal network whitelist group name.
+        # The name of the internal network whitelist group.
         # 
         # This parameter is required.
         self.inner_ip_whitelist_group_id = inner_ip_whitelist_group_id
-        # Instance ID.
+        # The instance ID.
         # 
         # This parameter is required.
         self.instance_id = instance_id

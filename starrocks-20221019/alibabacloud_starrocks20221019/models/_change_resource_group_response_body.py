@@ -15,9 +15,9 @@ class ChangeResourceGroupResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Details about the access denial.
+        # AccessDeniedDetail
         self.access_denied_detail = access_denied_detail
-        # Indicates whether the resource group was changed successfully.
+        # Indicates whether the resource group is changed successfully.
         self.data = data
         # The error code.
         self.err_code = err_code
@@ -25,9 +25,9 @@ class ChangeResourceGroupResponseBody(DaraModel):
         self.err_message = err_message
         # The HTTP status code.
         self.http_status_code = http_status_code
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):

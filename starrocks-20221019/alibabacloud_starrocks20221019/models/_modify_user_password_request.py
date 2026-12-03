@@ -12,7 +12,7 @@ class ModifyUserPasswordRequest(DaraModel):
     ):
         # The instance ID.
         self.instance_id = instance_id
-        # The client\\"s new password.
+        # The new password for the client.
         self.password = password
 
     def validate(self):

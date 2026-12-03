@@ -12,13 +12,13 @@ class CreateScalingRuleRequest(DaraModel):
         rule: str = None,
         trigger_type: str = None,
     ):
-        # The instance ID.
+        # The ID of the instance.
         self.instance_id = instance_id
-        # The compute group ID.
+        # The ID of the compute group.
         # 
         # This parameter is required.
         self.node_group_id = node_group_id
-        # The rule content.
+        # The content of the rule.
         # 
         # This parameter is required.
         self.rule = rule

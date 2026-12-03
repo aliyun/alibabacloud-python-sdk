@@ -11,6 +11,7 @@ class DescribeNodeGroupsRequest(DaraModel):
     def __init__(
         self,
         cluster_id: str = None,
+        include_storage_volume_ids: bool = None,
         page_number: int = None,
         page_size: int = None,
         component_type: str = None,
@@ -22,9 +23,11 @@ class DescribeNodeGroupsRequest(DaraModel):
     ):
         # The instance ID.
         self.cluster_id = cluster_id
-        # The page number for a paged query. Default value: 1.
+        # Specifies whether to query the IDs of storage volumes bound to a specified KV compute group. This parameter takes effect only when a single KV compute group is specified in NodeGroupIds.
+        self.include_storage_volume_ids = include_storage_volume_ids
+        # The page number for paging. Default value: 1.
         self.page_number = page_number
-        # The number of entries per page for a paged query. Default value: 10.
+        # The number of entries per page for paging. Default value: 10.
         self.page_size = page_size
         # The compute group type. Valid values:
         # 
@@ -59,7 +62,7 @@ class DescribeNodeGroupsRequest(DaraModel):
         # - UPGRADING: Upgrading.
         # - ENABLE_PUBLIC_NETWORK: Enabling public network access.
         # - DISABLE_PUBLIC_NETWORK: Disabling public network access.
-        # - SWITCH_AZ: Switching the zone.
+        # - SWITCH_AZ: Switching zones.
         # - DISABLE: Disabled.
         # - DELETING: Deleting.
         # - DELETED: Deleted.
@@ -80,6 +83,9 @@ class DescribeNodeGroupsRequest(DaraModel):
             result = _map
         if self.cluster_id is not None:
             result['ClusterId'] = self.cluster_id
+
+        if self.include_storage_volume_ids is not None:
+            result['IncludeStorageVolumeIds'] = self.include_storage_volume_ids
 
         if self.page_number is not None:
             result['PageNumber'] = self.page_number
@@ -113,6 +119,9 @@ class DescribeNodeGroupsRequest(DaraModel):
         m = m or dict()
         if m.get('ClusterId') is not None:
             self.cluster_id = m.get('ClusterId')
+
+        if m.get('IncludeStorageVolumeIds') is not None:
+            self.include_storage_volume_ids = m.get('IncludeStorageVolumeIds')
 
         if m.get('PageNumber') is not None:
             self.page_number = m.get('PageNumber')

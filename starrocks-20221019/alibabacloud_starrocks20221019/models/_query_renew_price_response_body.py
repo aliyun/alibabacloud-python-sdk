@@ -17,17 +17,17 @@ class QueryRenewPriceResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Response data.
+        # The returned data.
         self.data = data
-        # Error code.
+        # The error code.
         self.err_code = err_code
-        # Error message.
+        # The error message.
         self.err_message = err_message
-        # HTTP status code.
+        # The HTTP status code.
         self.http_status_code = http_status_code
-        # Request ID.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the request succeeded.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -102,25 +102,25 @@ class QueryRenewPriceResponseBodyData(DaraModel):
         stand_price: float = None,
         trade_amount: float = None,
     ):
-        # Billing instance ID. For the default compute group (FE compute group and default BE compute group), this value is the instance ID. Otherwise, it is the compute group ID.
+        # The instance ID corresponding to the bill. For the default compute groups, including the FE compute group and the default BE compute group, the value of this field is the instance ID. Otherwise, the value is the compute group ID.
         self.billing_instance_id = billing_instance_id
-        # Currency.
+        # The currency.
         self.currency = currency
-        # Total official price after discount.
+        # The total official price after the price reduction.
         self.depreciate_info = depreciate_info
-        # Discount amount = original amount − billable amount (including coupon discounts).
+        # The discount amount. The discount amount equals the original amount minus the payable amount, including coupon deductions.
         self.discount_amount = discount_amount
-        # Coupon ID.
+        # The coupon IDs.
         self.optional_promotions = optional_promotions
-        # Original amount = catalog price × usage.
+        # The original price. The original amount equals the list price × the billable usage.
         self.original_amount = original_amount
-        # Data structure of the response.
+        # The returned data structure.
         self.rules = rules
-        # Discounted price based on the official discount.
+        # The discounted price based on official website discounts.
         self.stand_discount_price = stand_discount_price
-        # Official discounted price.
+        # The official discount price.
         self.stand_price = stand_price
-        # Amount.
+        # The amount.
         self.trade_amount = trade_amount
 
     def validate(self):
@@ -224,11 +224,11 @@ class QueryRenewPriceResponseBodyDataRules(DaraModel):
         name: str = None,
         rule_desc_id: str = None,
     ):
-        # Resource count.
+        # The resource count.
         self.amount = amount
-        # Rule name.
+        # The rule name.
         self.name = name
-        # Rule ID.
+        # The rule ID.
         self.rule_desc_id = rule_desc_id
 
     def validate(self):
@@ -270,11 +270,11 @@ class QueryRenewPriceResponseBodyDataOptionalPromotions(DaraModel):
         promotion_name: str = None,
         promotion_option_no: str = None,
     ):
-        # Coupon description.
+        # The coupon description.
         self.promotion_desc = promotion_desc
-        # Coupon name.
+        # The coupon name.
         self.promotion_name = promotion_name
-        # Coupon ID.
+        # The coupon ID.
         self.promotion_option_no = promotion_option_no
 
     def validate(self):
@@ -317,13 +317,13 @@ class QueryRenewPriceResponseBodyDataDepreciateInfo(DaraModel):
         is_show: bool = None,
         original_stand_amount: float = None,
     ):
-        # Discount rate.
+        # The price reduction rate.
         self.cheap_rate = cheap_rate
-        # Total official price after discount.
+        # The total official price after the price reduction.
         self.cheap_stand_amount = cheap_stand_amount
-        # Indicates whether the discount amount is displayed.
+        # Indicates whether the price reduction margin is displayed.
         self.is_show = is_show
-        # Original total official price.
+        # The original total official price.
         self.original_stand_amount = original_stand_amount
 
     def validate(self):

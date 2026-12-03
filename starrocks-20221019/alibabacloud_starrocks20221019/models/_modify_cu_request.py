@@ -14,15 +14,13 @@ class ModifyCuRequest(DaraModel):
         promotion_option_no: str = None,
         target: int = None,
     ):
-        # Specifies whether to automatically pay for all products specified in the Products parameter. Valid values:
-        # - true: Enables automatic payment.
-        # - false: Disables automatic payment.
+        # Specifies whether to automatically purchase and pay for all products specified in the Products parameter.
+        # - true: Automatically pays.
+        # - false: Does not automatically pay.
         self.auto_pay = auto_pay
         # Specifies whether to restart in fast restart mode. Default value: false.
-        # 
-        # Valid values:
-        # - true: Restarts the compute nodes in fast restart mode. The compute nodes are restarted in multiple batches. Nodes within the same batch are restarted in parallel, and batches execute sequentially.
-        # - false: Restarts the compute nodes in rolling restart mode.
+        # - true: Restarts compute nodes in fast restart mode. Compute nodes are restarted in multiple batches. Nodes within the same batch are restarted in parallel, and batches execute sequentially.
+        # - false: Restarts compute nodes in rolling restart mode.
         self.fast_mode = fast_mode
         # The instance ID.
         # 

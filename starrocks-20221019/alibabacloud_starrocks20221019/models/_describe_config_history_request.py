@@ -17,7 +17,7 @@ class DescribeConfigHistoryRequest(DaraModel):
     ):
         # The effective status.
         self.effect_statuses = effect_statuses
-        # The end time of the modification history. The time is a UNIX timestamp in milliseconds.
+        # The end time of the modification history. The value is a UNIX timestamp in milliseconds.
         self.end_time = end_time
         # The instance ID.
         # 
@@ -29,7 +29,7 @@ class DescribeConfigHistoryRequest(DaraModel):
         self.page_number = page_number
         # The number of entries per page in a paging query. Default value: 10.
         self.page_size = page_size
-        # The start time of the modification history. The time is a UNIX timestamp in milliseconds.
+        # The start time of the modification history. The value is a UNIX timestamp in milliseconds.
         self.start_time = start_time
 
     def validate(self):

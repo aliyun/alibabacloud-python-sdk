@@ -14,11 +14,9 @@ class QueryUpgradableVersionsRequest(DaraModel):
         # 
         # This parameter is required.
         self.instance_id = instance_id
-        # Specifies whether to query the minor versions that you can upgrade to. Default value: true. Valid values:
-        # 
-        # - true: The minor versions that you can upgrade to.
-        # 
-        # - false: The major versions that you can upgrade to.
+        # Specifies whether to query the list of upgradable minor versions. Default value: true. Valid values:
+        # - true: Queries the list of upgradable minor versions.
+        # - false: Queries the list of upgradable major versions.
         self.minor = minor
 
     def validate(self):

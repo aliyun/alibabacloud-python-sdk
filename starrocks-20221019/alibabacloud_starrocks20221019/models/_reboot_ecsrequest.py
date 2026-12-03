@@ -15,7 +15,7 @@ class RebootECSRequest(DaraModel):
         self.event_id = event_id
         # The instance ID.
         self.instance_id = instance_id
-        # The reboot time for the instance.
+        # The restart time of the instance, specified as a UNIX timestamp in seconds.
         self.reboot_time = reboot_time
 
     def validate(self):

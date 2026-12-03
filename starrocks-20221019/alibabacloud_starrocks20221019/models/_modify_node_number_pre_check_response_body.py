@@ -16,7 +16,7 @@ class ModifyNodeNumberPreCheckResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The detailed information about the failed permission verification.
+        # The details of the failed permission check.
         self.access_denied_detail = access_denied_detail
         # The returned data.
         self.data = data

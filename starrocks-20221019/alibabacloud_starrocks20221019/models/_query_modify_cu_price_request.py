@@ -22,7 +22,7 @@ class QueryModifyCuPriceRequest(DaraModel):
         self.node_group_id = node_group_id
         # The coupon ID.
         self.promotion_option_no = promotion_option_no
-        # The target CU count.
+        # The target number of CUs.
         # 
         # This parameter is required.
         self.target = target

@@ -20,17 +20,17 @@ class QueryModifyDiskNumberPriceResponseBody(DaraModel):
     ):
         # AccessDeniedDetail
         self.access_denied_detail = access_denied_detail
-        # The ID of the order.
+        # The order ID.
         self.data = data
         # The error code.
         self.err_code = err_code
         # The error message.
         self.err_message = err_message
-        # The HTTP status code of the request.
+        # The HTTP status code.
         self.http_status_code = http_status_code
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the request succeeded.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -105,25 +105,25 @@ class QueryModifyDiskNumberPriceResponseBodyData(DaraModel):
         stand_price: float = None,
         trade_amount: float = None,
     ):
-        # The prices of components.
+        # The component prices.
         self.component_prices = component_prices
         # The currency.
         self.currency = currency
-        # The total official price after discount.
+        # The total official website price after the price reduction.
         self.depreciate_info = depreciate_info
-        # The discount amount = original amount − payable amount on the bill (including coupon deductions).
+        # The discount amount. Discount amount = Original amount - Payable amount (including coupon deductions).
         self.discount_amount = discount_amount
         # The coupon information.
         self.optional_promotions = optional_promotions
-        # The original amount = catalog price × usage.
+        # The original price. Original amount = List price × Billable usage.
         self.original_amount = original_amount
-        # The list of rules that match your request. Each item is a matching rule. Only matching rule information and the location of each matching rule are returned.
+        # The list of rule hits. Each item represents a rule. Only the hit rule information and the position information of the hit rules are returned.
         self.rules = rules
-        # The discounted price.
+        # The discount price.
         self.stand_discount_price = stand_discount_price
-        # The official discounted price.
+        # The official website discount price.
         self.stand_price = stand_price
-        # The final amount.
+        # The transaction amount.
         self.trade_amount = trade_amount
 
     def validate(self):
@@ -236,13 +236,13 @@ class QueryModifyDiskNumberPriceResponseBodyDataRules(DaraModel):
         name: str = None,
         rule_desc_id: str = None,
     ):
-        # The number of Elastic Compute Service (ECS) instances for which you want to query the price. Valid values: 1 to 1000. Default value: 1.
+        # The quantity used to query the price of bulk purchasing Elastic Computing Service servers with a specific configuration. Valid values: 1 to 1000.
         # 
         # Default value: 1.
         self.amount = amount
-        # The name of the rule.
+        # The rule name.
         self.name = name
-        # The ID of the rule.
+        # The rule ID.
         self.rule_desc_id = rule_desc_id
 
     def validate(self):
@@ -284,11 +284,11 @@ class QueryModifyDiskNumberPriceResponseBodyDataOptionalPromotions(DaraModel):
         promotion_name: str = None,
         promotion_option_no: str = None,
     ):
-        # The description of the coupon.
+        # The coupon description.
         self.promotion_desc = promotion_desc
-        # The name of the coupon.
+        # The coupon name.
         self.promotion_name = promotion_name
-        # The ID of the coupon.
+        # The coupon ID.
         self.promotion_option_no = promotion_option_no
 
     def validate(self):
@@ -331,13 +331,13 @@ class QueryModifyDiskNumberPriceResponseBodyDataDepreciateInfo(DaraModel):
         is_show: bool = None,
         original_stand_amount: float = None,
     ):
-        # The discount rate.
+        # The price reduction ratio.
         self.cheap_rate = cheap_rate
-        # The total official price after discount.
+        # The total official website price after the price reduction.
         self.cheap_stand_amount = cheap_stand_amount
-        # Indicates whether to show the discount amount.
+        # Indicates whether to display the price reduction margin.
         self.is_show = is_show
-        # The original total official price.
+        # The original total official website price.
         self.original_stand_amount = original_stand_amount
 
     def validate(self):
@@ -386,13 +386,13 @@ class QueryModifyDiskNumberPriceResponseBodyDataComponentPrices(DaraModel):
         original_amount: float = None,
         trade_amount: float = None,
     ):
-        # The name of the component.
+        # The component name.
         self.component_name = component_name
-        # The discount amount for the order.
+        # The order discount amount.
         self.discount_amount = discount_amount
-        # The original amount.
+        # The original price.
         self.original_amount = original_amount
-        # The final amount, which equals the original amount minus the discount.
+        # The final price, which is the original price minus the discount.
         self.trade_amount = trade_amount
 
     def validate(self):

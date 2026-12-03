@@ -15,7 +15,7 @@ class ModifyDiskPerformanceLevelResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The details of the access denial.
+        # The details of the permission check failure.
         self.access_denied_detail = access_denied_detail
         # The order ID.
         self.data = data

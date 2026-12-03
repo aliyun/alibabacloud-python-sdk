@@ -16,9 +16,9 @@ class ModifyCuPreCheckResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The details of the access denial.
+        # The details of the permission check failure.
         self.access_denied_detail = access_denied_detail
-        # The response data.
+        # The returned data.
         self.data = data
         # The error code.
         self.err_code = err_code
@@ -28,7 +28,7 @@ class ModifyCuPreCheckResponseBody(DaraModel):
         self.http_status_code = http_status_code
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -95,7 +95,7 @@ class ModifyCuPreCheckResponseBodyData(DaraModel):
         allow: bool = None,
         reason: str = None,
     ):
-        # Indicates whether the number of CUs can be modified.
+        # Indicates whether modifying the number of CUs is allowed.
         self.allow = allow
         # The reason why the number of CUs cannot be modified.
         self.reason = reason

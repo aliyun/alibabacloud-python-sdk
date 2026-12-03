@@ -26,11 +26,11 @@ class DescribeAvailableZonesResponseBody(DaraModel):
         self.err_code = err_code
         # The error message.
         self.err_message = err_message
-        # The HTTP request status code.
+        # The HTTP status code.
         self.http_status_code = http_status_code
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -97,9 +97,9 @@ class DescribeAvailableZonesResponseBodyData(DaraModel):
         official_available_zones: List[str] = None,
         trial_available_zones: List[str] = None,
     ):
-        # The official version.
+        # The official edition.
         self.official_available_zones = official_available_zones
-        # The trial version.
+        # The trial edition.
         self.trial_available_zones = trial_available_zones
 
     def validate(self):

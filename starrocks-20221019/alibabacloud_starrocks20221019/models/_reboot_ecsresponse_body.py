@@ -15,7 +15,7 @@ class RebootECSResponseBody(DaraModel):
         success: bool = None,
         total: int = None,
     ):
-        # Indicates whether the reboot succeeded.
+        # Indicates whether the restart is successful.
         self.data = data
         # The error code.
         self.err_code = err_code
@@ -25,7 +25,7 @@ class RebootECSResponseBody(DaraModel):
         self.http_status_code = http_status_code
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request succeeded.
+        # Indicates whether the request is successful.
         self.success = success
         # The total number of instances.
         self.total = total

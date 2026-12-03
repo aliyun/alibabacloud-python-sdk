@@ -15,7 +15,7 @@ class UpgradeVersionResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The details of the permission verification failure.
+        # The details of the access denial.
         self.access_denied_detail = access_denied_detail
         # The returned data.
         self.data = data
@@ -25,9 +25,9 @@ class UpgradeVersionResponseBody(DaraModel):
         self.err_message = err_message
         # The HTTP status code.
         self.http_status_code = http_status_code
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):

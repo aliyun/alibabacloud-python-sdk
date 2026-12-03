@@ -8,20 +8,23 @@ class ModifyDiskNumberRequest(DaraModel):
     def __init__(
         self,
         auto_pay: bool = None,
+        disk_role: str = None,
         fast_mode: bool = None,
         instance_id: str = None,
         node_group_id: str = None,
         promotion_option_no: str = None,
         target: int = None,
     ):
-        # Specifies whether to automatically purchase (pay for) all products specified in the Products parameter.
+        # Specifies whether to automatically pay for all products specified in the Products parameter.
         # - true: Automatic payment.
         # - false: No automatic payment.
         self.auto_pay = auto_pay
-        # Specifies whether to use the fast restart mode. Default value: false.
+        # The disk role to be adjusted for a dual-disk KV compute group. DATA indicates a data cloud disk, and WAL indicates a write-ahead log disk. Omit this parameter for a single-disk compute group.
+        self.disk_role = disk_role
+        # Specifies whether to restart in fast restart mode. Default value: false.
         # 
-        # - true: Restarts compute nodes in fast restart mode. Compute nodes are restarted in multiple batches. Nodes within a batch are restarted in parallel, and batches execute sequentially.
-        # - false: Restarts compute nodes in rolling restart mode.
+        # - true: Restarts the compute nodes in fast restart mode. The compute nodes are restarted in multiple batches. Nodes within a batch are restarted in parallel, and batches are executed sequentially.
+        # - false: Restarts the compute nodes in rolling restart mode.
         self.fast_mode = fast_mode
         # The instance ID.
         # 
@@ -49,6 +52,9 @@ class ModifyDiskNumberRequest(DaraModel):
         if self.auto_pay is not None:
             result['AutoPay'] = self.auto_pay
 
+        if self.disk_role is not None:
+            result['DiskRole'] = self.disk_role
+
         if self.fast_mode is not None:
             result['FastMode'] = self.fast_mode
 
@@ -70,6 +76,9 @@ class ModifyDiskNumberRequest(DaraModel):
         m = m or dict()
         if m.get('AutoPay') is not None:
             self.auto_pay = m.get('AutoPay')
+
+        if m.get('DiskRole') is not None:
+            self.disk_role = m.get('DiskRole')
 
         if m.get('FastMode') is not None:
             self.fast_mode = m.get('FastMode')

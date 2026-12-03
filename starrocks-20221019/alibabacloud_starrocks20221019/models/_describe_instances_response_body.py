@@ -132,28 +132,30 @@ class DescribeInstancesResponseBodyData(DaraModel):
         running_time: int = None,
         security_group_managed: bool = None,
         sg_id: str = None,
+        storage_volumes: List[main_models.DescribeInstancesResponseBodyDataStorageVolumes] = None,
         tags: List[main_models.DescribeInstancesResponseBodyDataTags] = None,
         v_switches: List[main_models.DescribeInstancesResponseBodyDataVSwitches] = None,
         version: str = None,
         version_lifecycle_status: str = None,
         vpc_id: str = None,
     ):
-        # The network access control list (ACL) ID.
+        # The network ACL ID.
         self.acl_id = acl_id
-        # The AI dedicated cluster ID. The ID has an af- prefix. This parameter is returned if an unreleased dedicated cluster exists, including those being created. If no dedicated cluster is created, this parameter is empty.
+        # The ID of the AI dedicated cluster. The ID is prefixed with af-. This parameter is returned if an unreleased dedicated cluster exists, including those being created. If no dedicated cluster is created, this parameter is empty.
         self.ai_function_cluster_id = ai_function_cluster_id
-        # The internal network endpoint of the AI dedicated cluster. The format is fe-{AiFunctionClusterId}-internal.starrocks.aliyuncs.com. This parameter is returned only after the dedicated cluster is created. If no dedicated cluster is created, this parameter is empty.
+        # The internal network connection endpoint of the AI dedicated cluster. The format is fe-{AiFunctionClusterId}-internal.starrocks.aliyuncs.com. This parameter is returned only after the dedicated cluster is created. If no dedicated cluster is created, this parameter is empty.
         self.ai_function_endpoint = ai_function_endpoint
         # The AI function billing instance ID.
         self.ai_function_instance_id = ai_function_instance_id
         # The instance architecture. Valid values:
         # 
-        # - onEci: Deployed based on Elastic Container Instance (ECI).
-        # - onECS: Deployed based on Elastic Compute Service (ECS).
-        # - onBareMetal: Deployed based on bare metal resource pools.
+        # - onEci: Deployed on ECI.
+        # - onECS: Deployed on ECS.
+        # - onBareMetal: Deployed on bare metal resource pools.
         self.architecture = architecture
-        # The time when the cluster was created.
+        # The time when the cluster was created. The value is a UNIX/POSIX timestamp in milliseconds (UTC).
         self.begin_time = begin_time
+        # Indicates whether the instance is free of charge for compute resources. A value of true indicates a free instance. A value of false indicates a regular paid instance.
         self.compute_free = compute_free
         # Indicates whether the AI center is enabled. Default value: false.
         self.enable_ai_function = enable_ai_function
@@ -167,9 +169,9 @@ class DescribeInstancesResponseBodyData(DaraModel):
         self.enabled_audit_loader = enabled_audit_loader
         # Indicates whether encryption is enabled.
         self.encrypted = encrypted
-        # The end-of-support date for the cluster version.
+        # The expiration date of the cluster version support. The date format is YYYY-MM-DD.
         self.eos_date = eos_date
-        # The expiration time of the cluster.
+        # The time when the cluster expires. The value is a UNIX/POSIX timestamp in milliseconds (UTC).
         self.expire_time = expire_time
         # The instance ID.
         self.instance_id = instance_id
@@ -178,16 +180,16 @@ class DescribeInstancesResponseBodyData(DaraModel):
         # The instance status. Valid values:
         # 
         # - not_init: Not initialized.
-        # - unpaid: Unpaid.
+        # - unpaid: Pending payment.
         # - paid: Paid.
         # - creating: Creating.
         # - creating_failed: Creation failed.
         # - created: Created.
         # - running: Running.
-        # - updating: Upgrading.
+        # - updating: Updating.
         # - agent_creating: Creating the agent.
         # - agent_scaling_up: Scaling up the agent.
-        # - modifying_config: Updating configurations.
+        # - modifying_config: Updating the configuration.
         # - scaling_out: Scaling out.
         # - restarting: Restarting.
         # - scaling_in: Scaling in.
@@ -199,8 +201,8 @@ class DescribeInstancesResponseBodyData(DaraModel):
         # - convert_from_trial_to_official: Converting the edition.
         # - migration_cluster_to_serverless: Migrating the cluster.
         # - modifying_timezone: Modifying the time zone.
-        # - switch_az: Switching the primary and secondary zones.
-        # - enabling: Recovering.
+        # - switch_az: Switching between primary and secondary zones.
+        # - enabling: Resuming.
         # - disable: Unavailable.
         # - actively_disabled: Unavailable.
         # - deleting: Deleting.
@@ -208,7 +210,7 @@ class DescribeInstancesResponseBodyData(DaraModel):
         # - deleted_with_error: Ended due to creation failure.
         # - deleted: Deleted.
         self.instance_status = instance_status
-        # Indicates whether read/write splitting is enabled. If enabled, the leader FE node processes write requests and other nodes process read requests.
+        # Indicates whether read/write splitting is enabled. If enabled, the Leader FE node processes write requests and other nodes process read requests.
         self.isolate_leader = isolate_leader
         # The KMS key ID.
         self.kms_key_id = kms_key_id
@@ -257,15 +259,17 @@ class DescribeInstancesResponseBodyData(DaraModel):
         # - shared_data: Shared-data.
         # - lakehouse: Lakehouse.
         self.run_mode = run_mode
-        # The running time of the cluster. Unit: seconds.
+        # The duration for which the cluster has been running. Unit: seconds.
         self.running_time = running_time
-        # Indicates whether the managed security group is used.
+        # Indicates whether it is a managed security group.
         self.security_group_managed = security_group_managed
         # The security group ID.
         self.sg_id = sg_id
+        # The list of storage volumes.
+        self.storage_volumes = storage_volumes
         # The tags bound to the instance.
         self.tags = tags
-        # The vSwitches.
+        # The list of vSwitches.
         self.v_switches = v_switches
         # The cluster version.
         self.version = version
@@ -275,6 +279,10 @@ class DescribeInstancesResponseBodyData(DaraModel):
         self.vpc_id = vpc_id
 
     def validate(self):
+        if self.storage_volumes:
+            for v1 in self.storage_volumes:
+                 if v1:
+                    v1.validate()
         if self.tags:
             for v1 in self.tags:
                  if v1:
@@ -384,6 +392,11 @@ class DescribeInstancesResponseBodyData(DaraModel):
 
         if self.sg_id is not None:
             result['SgId'] = self.sg_id
+
+        result['StorageVolumes'] = []
+        if self.storage_volumes is not None:
+            for k1 in self.storage_volumes:
+                result['StorageVolumes'].append(k1.to_map() if k1 else None)
 
         result['Tags'] = []
         if self.tags is not None:
@@ -504,6 +517,12 @@ class DescribeInstancesResponseBodyData(DaraModel):
         if m.get('SgId') is not None:
             self.sg_id = m.get('SgId')
 
+        self.storage_volumes = []
+        if m.get('StorageVolumes') is not None:
+            for k1 in m.get('StorageVolumes'):
+                temp_model = main_models.DescribeInstancesResponseBodyDataStorageVolumes()
+                self.storage_volumes.append(temp_model.from_map(k1))
+
         self.tags = []
         if m.get('Tags') is not None:
             for k1 in m.get('Tags'):
@@ -607,6 +626,34 @@ class DescribeInstancesResponseBodyDataTags(DaraModel):
 
         if m.get('Value') is not None:
             self.value = m.get('Value')
+
+        return self
+
+class DescribeInstancesResponseBodyDataStorageVolumes(DaraModel):
+    def __init__(
+        self,
+        name: str = None,
+    ):
+        # The name of the storage volume.
+        self.name = name
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.name is not None:
+            result['Name'] = self.name
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('Name') is not None:
+            self.name = m.get('Name')
 
         return self
 

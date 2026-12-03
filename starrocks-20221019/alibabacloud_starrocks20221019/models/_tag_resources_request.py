@@ -19,7 +19,7 @@ class TagResourcesRequest(DaraModel):
         # 
         # This parameter is required.
         self.region_id = region_id
-        # A list of resource IDs. The list can contain up to 50 IDs.
+        # The list of resource IDs. Up to 50 items are supported.
         # 
         # This parameter is required.
         self.resource_id = resource_id
@@ -27,7 +27,7 @@ class TagResourcesRequest(DaraModel):
         # 
         # This parameter is required.
         self.resource_type = resource_type
-        # A list of tags to add. The list can contain up to 20 tags.
+        # The list of tags to add. Up to 20 items are supported.
         # 
         # This parameter is required.
         self.tag = tag

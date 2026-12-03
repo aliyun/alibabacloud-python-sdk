@@ -11,15 +11,15 @@ class TogglePublicSlbRequest(DaraModel):
         gateway_id: str = None,
         instance_id: str = None,
     ):
-        # Is Internet-facing SLB enabled?
+        # Specifies whether to enable the Internet-facing SLB. Valid values:
         # 
-        # - Enable: true
+        # - true: Enabled.
         # 
-        # - Disable: false
+        # - false: Disabled.
         self.enable_public_slb = enable_public_slb
-        # Private gateway ID.
+        # The private gateway ID.
         self.gateway_id = gateway_id
-        # Instance ID.
+        # The instance ID.
         self.instance_id = instance_id
 
     def validate(self):

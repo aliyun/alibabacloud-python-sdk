@@ -306,12 +306,15 @@ from ._describe_inner_ip_whitelist_groups_response_body import DescribeInnerIpWh
 from ._describe_instance_configs_response_body import DescribeInstanceConfigsResponseBodyData
 from ._describe_instance_diagnosis_result_response_body import DescribeInstanceDiagnosisResultResponseBodyData
 from ._describe_instances_request import DescribeInstancesRequestTag
+from ._describe_instances_response_body import DescribeInstancesResponseBodyDataStorageVolumes
 from ._describe_instances_response_body import DescribeInstancesResponseBodyDataTags
 from ._describe_instances_response_body import DescribeInstancesResponseBodyDataVSwitches
 from ._describe_instances_response_body import DescribeInstancesResponseBodyData
 from ._describe_node_groups_request import DescribeNodeGroupsRequestTags
 from ._describe_node_groups_response_body import DescribeNodeGroupsResponseBodyDataNodeInfo
 from ._describe_node_groups_response_body import DescribeNodeGroupsResponseBodyDataTags
+from ._describe_node_groups_response_body import DescribeNodeGroupsResponseBodyDataPreferredScaleOutZone
+from ._describe_node_groups_response_body import DescribeNodeGroupsResponseBodyDataScaleOutZones
 from ._describe_node_groups_response_body import DescribeNodeGroupsResponseBodyData
 from ._describe_regions_response_body import DescribeRegionsResponseBodyData
 from ._describe_resource_constraints_response_body import DescribeResourceConstraintsResponseBodyDataBeNumber
@@ -334,6 +337,7 @@ from ._describe_time_trigger_scaling_rules_response_body import DescribeTimeTrig
 from ._describe_time_trigger_scaling_rules_response_body import DescribeTimeTriggerScalingRulesResponseBodyData
 from ._enable_multi_az_request import EnableMultiAzRequestObservers
 from ._enable_multi_az_response_body import EnableMultiAzResponseBodyData
+from ._get_instance_feature_gate_response_body import GetInstanceFeatureGateResponseBodyDataManagedKvVolumeSets
 from ._get_instance_feature_gate_response_body import GetInstanceFeatureGateResponseBodyData
 from ._get_node_group_feature_gate_response_body import GetNodeGroupFeatureGateResponseBodyData
 from ._list_gateway_response_body import ListGatewayResponseBodyData
@@ -718,12 +722,15 @@ __all__ = [
     DescribeInstanceConfigsResponseBodyData,
     DescribeInstanceDiagnosisResultResponseBodyData,
     DescribeInstancesRequestTag,
+    DescribeInstancesResponseBodyDataStorageVolumes,
     DescribeInstancesResponseBodyDataTags,
     DescribeInstancesResponseBodyDataVSwitches,
     DescribeInstancesResponseBodyData,
     DescribeNodeGroupsRequestTags,
     DescribeNodeGroupsResponseBodyDataNodeInfo,
     DescribeNodeGroupsResponseBodyDataTags,
+    DescribeNodeGroupsResponseBodyDataPreferredScaleOutZone,
+    DescribeNodeGroupsResponseBodyDataScaleOutZones,
     DescribeNodeGroupsResponseBodyData,
     DescribeRegionsResponseBodyData,
     DescribeResourceConstraintsResponseBodyDataBeNumber,
@@ -746,6 +753,7 @@ __all__ = [
     DescribeTimeTriggerScalingRulesResponseBodyData,
     EnableMultiAzRequestObservers,
     EnableMultiAzResponseBodyData,
+    GetInstanceFeatureGateResponseBodyDataManagedKvVolumeSets,
     GetInstanceFeatureGateResponseBodyData,
     GetNodeGroupFeatureGateResponseBodyData,
     ListGatewayResponseBodyData,

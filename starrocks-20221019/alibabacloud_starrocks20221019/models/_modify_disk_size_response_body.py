@@ -15,7 +15,7 @@ class ModifyDiskSizeResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The details of the permission verification failure.
+        # The details of the access denial.
         self.access_denied_detail = access_denied_detail
         # The order ID.
         self.data = data

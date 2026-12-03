@@ -26,9 +26,10 @@ class AddBackupPolicyRequest(DaraModel):
         # The minute.
         self.minute = minute
         # Specifies the execution type of the time rule. Valid values:
-        # - DAILY: Repeats daily.
-        # - WEEKLY: Repeats weekly.
-        # - MONTHLY: Repeats monthly.
+        # - Daily: Repeats daily.
+        # - Weekly: Repeats weekly.
+        # - Monthly: Repeats monthly.
+        # - Once: Executes only once.
         self.recurrence_type = recurrence_type
         # The values for the policy execution cycle.
         self.recurrence_values = recurrence_values

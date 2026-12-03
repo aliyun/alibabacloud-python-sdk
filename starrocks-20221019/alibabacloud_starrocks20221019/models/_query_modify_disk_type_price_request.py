@@ -13,21 +13,21 @@ class QueryModifyDiskTypePriceRequest(DaraModel):
         target_disk_type: str = None,
         target_performance_level: str = None,
     ):
-        # Instance ID.
+        # The instance ID.
         # 
         # This parameter is required.
         self.instance_id = instance_id
-        # Compute group ID.
+        # The compute group ID.
         # 
         # This parameter is required.
         self.node_group_id = node_group_id
-        # Coupon ID.
+        # The coupon ID.
         self.promotion_option_no = promotion_option_no
-        # Target disk type.
+        # The target disk type.
         # 
         # This parameter is required.
         self.target_disk_type = target_disk_type
-        # Target disk performance.
+        # The target disk performance level.
         # 
         # This parameter is required.
         self.target_performance_level = target_performance_level

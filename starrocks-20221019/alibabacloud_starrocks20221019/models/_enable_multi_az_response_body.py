@@ -18,17 +18,17 @@ class EnableMultiAzResponseBody(DaraModel):
     ):
         # AccessDeniedDetail
         self.access_denied_detail = access_denied_detail
-        # Order information.
+        # The order information.
         self.data = data
-        # Error code.
+        # The error code.
         self.err_code = err_code
-        # Error message.
+        # The error message.
         self.err_message = err_message
-        # HTTP request status code.
+        # The HTTP status code.
         self.http_status_code = http_status_code
-        # Request ID.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -95,9 +95,9 @@ class EnableMultiAzResponseBodyData(DaraModel):
         node_group_id: str = None,
         order_id: int = None,
     ):
-        # Compute group ID.
+        # The compute group ID.
         self.node_group_id = node_group_id
-        # Order ID.
+        # The order ID.
         self.order_id = order_id
 
     def validate(self):

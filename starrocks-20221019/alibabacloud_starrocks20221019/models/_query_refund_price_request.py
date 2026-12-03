@@ -10,9 +10,9 @@ class QueryRefundPriceRequest(DaraModel):
         billing_instance_ids: str = None,
         instance_id: str = None,
     ):
-        # A comma-separated list of instance IDs to cancel.
+        # The IDs of the instances to unsubscribe from. Separate multiple instance IDs with commas.
         self.billing_instance_ids = billing_instance_ids
-        # The instance ID. This field is deprecated.
+        # The instance ID. **[Deprecated]**
         self.instance_id = instance_id
 
     def validate(self):

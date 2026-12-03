@@ -10,11 +10,11 @@ class GetNodeGroupFeatureGateRequest(DaraModel):
         instance_id: str = None,
         node_group_id: str = None,
     ):
-        # Instance ID.
+        # The instance ID.
         # 
         # This parameter is required.
         self.instance_id = instance_id
-        # Compute group ID.
+        # The compute group ID.
         # 
         # This parameter is required.
         self.node_group_id = node_group_id

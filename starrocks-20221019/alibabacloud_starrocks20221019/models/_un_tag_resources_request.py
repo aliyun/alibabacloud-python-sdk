@@ -15,13 +15,13 @@ class UnTagResourcesRequest(DaraModel):
         resource_type: str = None,
         tag_key: List[str] = None,
     ):
-        # Specifies whether to remove all tags from the resources. This parameter is valid only when the TagKey parameter is left empty. The default value is false.
+        # Specifies whether to remove all tags. This parameter takes effect only when no tags are specified. Default value: false.
         self.all = all
         # The region ID.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # A list of resource IDs. The list can contain up to 50 resource IDs.
+        # The list of resource IDs. You can specify up to 50 resource IDs.
         # 
         # This parameter is required.
         self.resource_id = resource_id
@@ -29,7 +29,7 @@ class UnTagResourcesRequest(DaraModel):
         # 
         # This parameter is required.
         self.resource_type = resource_type
-        # A list of tag keys to remove. The list can contain up to 20 tag keys.
+        # The list of tag keys to be removed. You can specify up to 20 tag keys.
         self.tag_key = tag_key
 
     def validate(self):

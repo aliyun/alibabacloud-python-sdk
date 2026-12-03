@@ -1,3 +1,6 @@
+2026-12-03 Version: 1.6.7
+- Generated python 2022-10-19 for starrocks.
+
 2026-10-28 Version: 1.6.6
 - Generated python 2022-10-19 for starrocks.
 

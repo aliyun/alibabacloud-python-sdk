@@ -30,7 +30,7 @@ class QueryModifyNodeNumberPriceResponseBody(DaraModel):
         self.http_status_code = http_status_code
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -108,28 +108,25 @@ class QueryModifyNodeNumberPriceResponseBodyData(DaraModel):
         # The component prices.
         self.component_prices = component_prices
         # The currency. Valid values:
-        # 
-        # - CNY: Chinese Yuan.
-        # 
-        # - USD: US Dollar.
-        # 
-        # - JPY: Japanese Yen.
+        # - CNY: Chinese yuan
+        # - USD: US dollar
+        # - JPY: Japanese yen
         self.currency = currency
         # The price reduction ratio.
         self.depreciate_info = depreciate_info
-        # The discount amount is the difference between the original amount and the amount payable. The amount payable is the final cost after any coupon deductions.
+        # The discount amount, which is equal to the original price minus the payable amount on the bill (including the coupon deduction amount).
         self.discount_amount = discount_amount
         # The coupon information.
         self.optional_promotions = optional_promotions
-        # The original price. This is calculated as: List Price × Billable Usage.
+        # The original price, which is equal to the list price multiplied by the billable usage.
         self.original_amount = original_amount
         # The returned data structure.
         self.rules = rules
         # The discounted price based on the official website discount.
         self.stand_discount_price = stand_discount_price
-        # The official website discount price.
+        # The official discount price.
         self.stand_price = stand_price
-        # The payable amount.
+        # The transaction amount.
         self.trade_amount = trade_amount
 
     def validate(self):
@@ -242,7 +239,7 @@ class QueryModifyNodeNumberPriceResponseBodyDataRules(DaraModel):
         name: str = None,
         rule_desc_id: str = None,
     ):
-        # The price for purchasing a batch of Elastic Compute Service (ECS) instances with a specific configuration. Valid values: 1 to 1000.
+        # Queries the price for purchasing Elastic Computing Service servers of a specific configuration in bulk. Valid values: 1 to 1000.
         # 
         # Default value: 1.
         self.amount = amount
@@ -339,11 +336,11 @@ class QueryModifyNodeNumberPriceResponseBodyDataDepreciateInfo(DaraModel):
     ):
         # The price reduction ratio.
         self.cheap_rate = cheap_rate
-        # The total price on the official website after the price reduction.
+        # The total official website price after the price reduction.
         self.cheap_stand_amount = cheap_stand_amount
-        # Indicates whether to display the price reduction range.
+        # Indicates whether to display the price reduction margin.
         self.is_show = is_show
-        # The original total price on the official website.
+        # The original total official website price.
         self.original_stand_amount = original_stand_amount
 
     def validate(self):
@@ -394,7 +391,7 @@ class QueryModifyNodeNumberPriceResponseBodyDataComponentPrices(DaraModel):
     ):
         # The component name.
         self.component_name = component_name
-        # The discount.
+        # The discount amount.
         self.discount_amount = discount_amount
         # The original price of the order.
         self.original_amount = original_amount

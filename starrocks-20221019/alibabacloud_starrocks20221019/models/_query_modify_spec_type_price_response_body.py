@@ -18,7 +18,7 @@ class QueryModifySpecTypePriceResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Details about access denial.
+        # AccessDeniedDetail
         self.access_denied_detail = access_denied_detail
         # The returned data.
         self.data = data
@@ -30,7 +30,7 @@ class QueryModifySpecTypePriceResponseBody(DaraModel):
         self.http_status_code = http_status_code
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -109,21 +109,21 @@ class QueryModifySpecTypePriceResponseBodyData(DaraModel):
         self.component_prices = component_prices
         # The currency.
         self.currency = currency
-        # The name of the campaign.
+        # The promotion name.
         self.depreciate_info = depreciate_info
-        # The discount amount. Formula: Original amount - Payable amount on the bill. The payable amount includes the amount deducted by coupons.
+        # The discount amount, which equals the original price minus the payable amount on the bill (including the coupon deduction amount).
         self.discount_amount = discount_amount
         # The coupon information.
         self.optional_promotions = optional_promotions
-        # The original price. Formula: List price × Billed usage.
+        # The original price, which equals the list price multiplied by the billable usage.
         self.original_amount = original_amount
         # The price calculation rules.
         self.rules = rules
-        # The discounted price that is based on the official website discount.
+        # The discounted price based on the official website discount.
         self.stand_discount_price = stand_discount_price
         # The official website discount price.
         self.stand_price = stand_price
-        # The amount.
+        # The transaction amount.
         self.trade_amount = trade_amount
 
     def validate(self):
@@ -333,7 +333,7 @@ class QueryModifySpecTypePriceResponseBodyDataDepreciateInfo(DaraModel):
         self.cheap_rate = cheap_rate
         # The total official website price after the price reduction.
         self.cheap_stand_amount = cheap_stand_amount
-        # Indicates whether to display the price reduction.
+        # Indicates whether to display the price reduction margin.
         self.is_show = is_show
         # The original total official website price.
         self.original_stand_amount = original_stand_amount
@@ -390,7 +390,7 @@ class QueryModifySpecTypePriceResponseBodyDataComponentPrices(DaraModel):
         self.discount_amount = discount_amount
         # The original price.
         self.original_amount = original_amount
-        # The final price. The final price is the original price minus the discount.
+        # The final price, which is the original price minus the discount.
         self.trade_amount = trade_amount
 
     def validate(self):

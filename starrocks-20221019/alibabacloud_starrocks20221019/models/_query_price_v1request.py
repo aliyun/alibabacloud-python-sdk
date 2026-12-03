@@ -22,45 +22,44 @@ class QueryPriceV1Request(DaraModel):
         region_id: str = None,
         run_mode: str = None,
     ):
-        # Agent compute group.
+        # The agent compute group.
         self.agent_node_group = agent_node_group
-        # BE or CN compute group information.
+        # The backend (BE) or compute node (CN) compute groups.
         self.backend_node_groups = backend_node_groups
-        # Subscription duration. Valid only when PayType is prePaid.
+        # The subscription duration. This parameter is valid only when PayType is set to prePaid.
         self.duration = duration
-        # FE node group information.
+        # The frontend (FE) node groups.
         self.frontend_node_groups = frontend_node_groups
-        # Observer compute group information.
+        # The Observer compute groups.
         self.observer_node_groups = observer_node_groups
-        # Instance edition:
-        # 
-        # - Trial Edition (trial).
-        # 
-        # - Standard Edition (official).
+        # The instance edition. Valid values:
+        # <ul>
+        # <li>trial: Trial Edition.</li>
+        # <li>official: Standard Edition.</li>
+        # </ul>
         self.package_type = package_type
-        # Payment type:
-        # 
-        # 1. Subscription (prePaid).
-        # 
-        # 2. Pay-as-you-go (postPaid).
+        # The billing method. Valid values:
+        # <ol>
+        # <li>prePaid: subscription.</li>
+        # <li>postPaid: pay-as-you-go.</li>
+        # </ol>
         self.pay_type = pay_type
-        # Subscription duration unit:
-        # 
-        # - Month (Month)
-        # 
-        # - Year (Year)
-        # 
-        # Valid only when PayType is prePaid.
+        # The unit of the subscription duration. Valid values:
+        # <ul>
+        # <li>Month</li>
+        # <li>Year</li>
+        # </ul>
+        # This parameter is valid only when PayType is set to prePaid.
         self.pricing_cycle = pricing_cycle
-        # Coupon ID.
+        # The ID of the coupon.
         self.promotion_option_no = promotion_option_no
-        # Region ID.
+        # The region ID.
         self.region_id = region_id
-        # Cluster run mode:
-        # 
-        # - Shared-nothing (shared_nothing).
-        # 
-        # - Shared-data (shared_data).
+        # The running mode of the cluster. Valid values:
+        # <ul>
+        # <li>shared_nothing: shared-nothing architecture.</li>
+        # <li>shared_data: shared-data architecture.</li>
+        # </ul>
         self.run_mode = run_mode
 
     def validate(self):
@@ -183,19 +182,19 @@ class QueryPriceV1RequestObserverNodeGroups(DaraModel):
         storage_performance_level: str = None,
         storage_size: int = None,
     ):
-        # Number of CUs. A Compute Unit (CU) is the basic billing unit. One CU equals one vCPU plus 4 GiB of memory.
+        # The number of compute units (CUs). A CU is the basic metering unit of the service. 1 CU = 1 vCPU + 4 GiB of memory.
         self.cu = cu
-        # Number of disks.
+        # The number of disks.
         self.disk_number = disk_number
-        # Local SSD instance type. Do not set this field for Observer compute groups.
+        # The instance type of the local SSD. You do not need to set this parameter for Observer compute groups.
         self.local_storage_instance_type = local_storage_instance_type
-        # Number of nodes.
+        # The number of nodes.
         self.resident_node_number = resident_node_number
-        # Compute group specification type. Only standard is supported.
+        # The specification type of the compute group. Only the standard type is supported.
         self.spec_type = spec_type
-        # Disk performance level. Only pl1 is supported. Maximum random read/write IOPS per disk is 50,000.
+        # The performance level (PL) of the cloud disk. Only pl1 is supported, which provides a maximum of 50,000 random read/write IOPS per disk.
         self.storage_performance_level = storage_performance_level
-        # Storage size in GiB.
+        # The storage size. Unit: GiB.
         self.storage_size = storage_size
 
     def validate(self):
@@ -265,19 +264,19 @@ class QueryPriceV1RequestFrontendNodeGroups(DaraModel):
         storage_performance_level: str = None,
         storage_size: int = None,
     ):
-        # Number of CUs. A Compute Unit (CU) is the basic billing unit. One CU equals one vCPU plus 4 GiB of memory.
+        # The number of compute units (CUs). A CU is the basic metering unit of the service. 1 CU = 1 vCPU + 4 GiB of memory.
         self.cu = cu
-        # Number of disks.
+        # The number of disks.
         self.disk_number = disk_number
-        # Local SSD instance type. Do not set this field for FE compute groups.
+        # The instance type of the local SSD. You do not need to set this parameter for FE compute groups.
         self.local_storage_instance_type = local_storage_instance_type
-        # Number of nodes.
+        # The number of nodes.
         self.resident_node_number = resident_node_number
-        # Compute group specification type. Only standard is supported.
+        # The specification type of the compute group. Only the standard type is supported.
         self.spec_type = spec_type
-        # Disk performance level. Only pl1 is supported. Maximum random read/write IOPS per disk is 50,000.
+        # The performance level (PL) of the cloud disk. Only pl1 is supported, which provides a maximum of 50,000 random read/write IOPS per disk.
         self.storage_performance_level = storage_performance_level
-        # Storage size in GiB.
+        # The storage size. Unit: GiB.
         self.storage_size = storage_size
 
     def validate(self):
@@ -341,44 +340,53 @@ class QueryPriceV1RequestBackendNodeGroups(DaraModel):
         self,
         cu: str = None,
         disk_number: int = None,
+        disk_type: str = None,
         local_storage_instance_type: str = None,
+        node_group_name: str = None,
         resident_node_number: int = None,
         spec_type: str = None,
         storage_performance_level: str = None,
         storage_size: int = None,
+        wal_disk_number: int = None,
+        wal_storage_performance_level: str = None,
+        wal_storage_size: int = None,
+        warehouse_type: str = None,
     ):
-        # Number of CUs. A Compute Unit (CU) is the basic billing unit. One CU equals one vCPU plus 4 GiB of memory. For ramEnhanced instances, one CU equals one vCPU plus 8 GiB of memory.
+        # The number of CUs. A CU is the basic metering unit of the service. 1 CU = 1 vCPU + 4 GiB of memory. If SpecType is set to the memory-enhanced instance family, 1 CU = 1 vCPU + 8 GiB of memory.
         self.cu = cu
-        # Number of disks.
+        # The number of disks.
         self.disk_number = disk_number
-        # Local SSD instance type for the node group. This field applies only to ECS-based instances with specType set to localSSD or bigData.
+        # The disk type of the compute group. Set this parameter to essd for dual-disk KV compute groups.
+        self.disk_type = disk_type
+        # The instance type of the local SSD for the node group. This parameter is valid only when the instance is ECS-based and SpecType is set to localSSD or bigData.
         self.local_storage_instance_type = local_storage_instance_type
-        # Number of nodes.
+        # The name of the compute group. Use default_warehouse for the first compute group, and use unique names for other compute groups.
+        self.node_group_name = node_group_name
+        # The number of nodes.
         self.resident_node_number = resident_node_number
-        # Compute group specification type. Supported types include the following:
-        # 
+        # The specification type of the compute group. Valid values:
         # - standard: Standard Edition.
-        # 
-        # - localSSD: Local SSD.
-        # 
-        # - bigData: Large-storage Edition.
-        # 
-        # - ramEnhanced: Memory-enhanced instance family.
-        # 
-        # - networkEnhanced: Network-enhanced instance family.
+        # - localSSD: local SSD.
+        # - bigData: large-capacity storage.
+        # - ramEnhanced: memory-enhanced instance family.
+        # - networkEnhanced: network-enhanced.
         self.spec_type = spec_type
-        # Disk performance level. Supported values include the following:
-        # 
-        # - pl0: Maximum random read/write IOPS per disk is 10,000.
-        # 
-        # - pl1: Maximum random read/write IOPS per disk is 50,000.
-        # 
-        # - pl2: Maximum random read/write IOPS per disk is 100,000.
-        # 
-        # - pl3: Maximum random read/write IOPS per disk is 1,000,000.
+        # The performance level (PL) of the cloud disk. Valid values:
+        # - pl0: up to 10,000 random read/write IOPS per disk.
+        # - pl1: up to 50,000 random read/write IOPS per disk.
+        # - pl2: up to 100,000 random read/write IOPS per disk.
+        # - pl3: up to 1,000,000 random read/write IOPS per disk.
         self.storage_performance_level = storage_performance_level
-        # Storage size in GiB.
+        # The storage size. Unit: GiB.
         self.storage_size = storage_size
+        # The number of write-ahead log (WAL) disks per node in a dual-disk KV compute group. Specify this parameter only when the target version supports dual disks.
+        self.wal_disk_number = wal_disk_number
+        # The ESSD performance level of the WAL disks in a dual-disk KV compute group.
+        self.wal_storage_performance_level = wal_storage_performance_level
+        # The capacity of a single WAL disk in a dual-disk KV compute group. Unit: GiB.
+        self.wal_storage_size = wal_storage_size
+        # The type of the new compute group. If this parameter is not specified, the pricing is calculated based on the GENERAL type. KV indicates a row-store compute group.
+        self.warehouse_type = warehouse_type
 
     def validate(self):
         pass
@@ -394,8 +402,14 @@ class QueryPriceV1RequestBackendNodeGroups(DaraModel):
         if self.disk_number is not None:
             result['diskNumber'] = self.disk_number
 
+        if self.disk_type is not None:
+            result['diskType'] = self.disk_type
+
         if self.local_storage_instance_type is not None:
             result['localStorageInstanceType'] = self.local_storage_instance_type
+
+        if self.node_group_name is not None:
+            result['nodeGroupName'] = self.node_group_name
 
         if self.resident_node_number is not None:
             result['residentNodeNumber'] = self.resident_node_number
@@ -409,6 +423,18 @@ class QueryPriceV1RequestBackendNodeGroups(DaraModel):
         if self.storage_size is not None:
             result['storageSize'] = self.storage_size
 
+        if self.wal_disk_number is not None:
+            result['walDiskNumber'] = self.wal_disk_number
+
+        if self.wal_storage_performance_level is not None:
+            result['walStoragePerformanceLevel'] = self.wal_storage_performance_level
+
+        if self.wal_storage_size is not None:
+            result['walStorageSize'] = self.wal_storage_size
+
+        if self.warehouse_type is not None:
+            result['warehouseType'] = self.warehouse_type
+
         return result
 
     def from_map(self, m: dict = None):
@@ -419,8 +445,14 @@ class QueryPriceV1RequestBackendNodeGroups(DaraModel):
         if m.get('diskNumber') is not None:
             self.disk_number = m.get('diskNumber')
 
+        if m.get('diskType') is not None:
+            self.disk_type = m.get('diskType')
+
         if m.get('localStorageInstanceType') is not None:
             self.local_storage_instance_type = m.get('localStorageInstanceType')
+
+        if m.get('nodeGroupName') is not None:
+            self.node_group_name = m.get('nodeGroupName')
 
         if m.get('residentNodeNumber') is not None:
             self.resident_node_number = m.get('residentNodeNumber')
@@ -434,6 +466,18 @@ class QueryPriceV1RequestBackendNodeGroups(DaraModel):
         if m.get('storageSize') is not None:
             self.storage_size = m.get('storageSize')
 
+        if m.get('walDiskNumber') is not None:
+            self.wal_disk_number = m.get('walDiskNumber')
+
+        if m.get('walStoragePerformanceLevel') is not None:
+            self.wal_storage_performance_level = m.get('walStoragePerformanceLevel')
+
+        if m.get('walStorageSize') is not None:
+            self.wal_storage_size = m.get('walStorageSize')
+
+        if m.get('warehouseType') is not None:
+            self.warehouse_type = m.get('warehouseType')
+
         return self
 
 class QueryPriceV1RequestAgentNodeGroup(DaraModel):
@@ -441,7 +485,7 @@ class QueryPriceV1RequestAgentNodeGroup(DaraModel):
         self,
         cu: int = None,
     ):
-        # Number of CUs. A Compute Unit (CU) is the basic billing unit. One CU equals one vCPU plus 4 GiB of memory.
+        # The number of compute units (CUs). A CU is the basic metering unit of the service. 1 CU = 1 vCPU + 4 GiB of memory.
         self.cu = cu
 
     def validate(self):

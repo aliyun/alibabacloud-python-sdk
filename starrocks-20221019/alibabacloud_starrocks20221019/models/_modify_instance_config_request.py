@@ -21,27 +21,27 @@ class ModifyInstanceConfigRequest(DaraModel):
         fast_mode: bool = None,
         restart: bool = None,
     ):
-        # [Deprecated] List of configurations to add
+        # **[Deprecated]** The list of configurations to add.
         self.add_config_list = add_config_list
-        # Additional information
+        # The additional information.
         self.config_list = config_list
-        # [Deprecated] List of configurations to delete
+        # **[Deprecated]** The list of configurations to delete.
         self.delete_config_list = delete_config_list
-        # Sample ID
+        # The instance ID.
         # 
         # This parameter is required.
         self.instance_id = instance_id
-        # Reason for modification
+        # The reason for the modification.
         self.reason = reason
-        # Configurations to add
+        # The configurations to add.
         self.configs_to_add = configs_to_add
-        # Configurations to delete
+        # The configurations to delete.
         self.configs_to_delete = configs_to_delete
-        # Configurations to update
+        # The configurations to update.
         self.configs_to_update = configs_to_update
-        # Whether to restart quickly
+        # Specifies whether to perform a fast restart.
         self.fast_mode = fast_mode
-        # Whether to restart.
+        # Specifies whether to restart the instance.
         self.restart = restart
 
     def validate(self):

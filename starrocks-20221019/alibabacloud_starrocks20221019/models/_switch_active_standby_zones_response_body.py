@@ -15,9 +15,9 @@ class SwitchActiveStandbyZonesResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Details about access denial.
+        # AccessDeniedDetail
         self.access_denied_detail = access_denied_detail
-        # The version number of an available upgrade.
+        # Indicates whether the operation was successful.
         self.data = data
         # The error code.
         self.err_code = err_code

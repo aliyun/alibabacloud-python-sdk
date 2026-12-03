@@ -44,27 +44,27 @@ class CreateInstanceV1Request(DaraModel):
         vpc_id: str = None,
         zone_id: str = None,
     ):
-        # The password of the instance administrator.
+        # The administrator password of the instance.
         # 
         # This parameter is required.
         self.admin_password = admin_password
         # The agent compute group.
         self.agent_node_group = agent_node_group
         # Specifies whether automatic payment is enabled for all products specified in the Products parameter. Valid values:
-        # - true: Enables automatic payment.
-        # - false: Disables automatic payment.
+        # - true: Automatic payment.
+        # - false: No automatic payment.
         self.auto_pay = auto_pay
-        # Specifies whether to enable auto-renewal. This parameter takes effect only when PayType is set to PrePaid. Default value: false.
+        # Specifies whether to enable auto-renewal. This parameter is valid only when PayType is set to PrePaid. Default value: false.
         self.auto_renew = auto_renew
-        # The information about the BE or CN compute groups.
+        # The BE or CN compute group information.
         self.backend_node_groups = backend_node_groups
-        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that the value is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+        # The client token that is used to ensure the idempotence of the request. You can generate the token on your client, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
         self.client_token = client_token
         # The name of the DLF catalog.
         self.dlf_catalog_name = dlf_catalog_name
-        # The type of the DLF catalog, such as paimon or iceberg.
+        # The type of the DLF catalog. Valid values: paimon and iceberg.
         self.dlf_catalog_type = dlf_catalog_type
-        # The subscription duration. This parameter takes effect only when PayType is set to PrePaid.
+        # The subscription duration. This parameter is valid only when PayType is set to PrePaid.
         self.duration = duration
         # Specifies whether to enable the AI center. Default value: false.
         self.enable_ai_function = enable_ai_function
@@ -72,7 +72,7 @@ class CreateInstanceV1Request(DaraModel):
         self.enable_multi_az = enable_multi_az
         # Specifies whether to enable encryption.
         self.encrypted = encrypted
-        # The information about the FE node groups.
+        # The FE node group information.
         self.frontend_node_groups = frontend_node_groups
         # The gateway type. Generally, the value is Slb or Privatezone.
         self.gateway_type = gateway_type
@@ -96,7 +96,7 @@ class CreateInstanceV1Request(DaraModel):
         # 
         # This parameter is required.
         self.package_type = package_type
-        # The billing method of the instance. Valid values:
+        # The billing method. Valid values:
         # <ol>
         # <li>prePaid: subscription.</li>
         # <li>postPaid: pay-as-you-go.</li>
@@ -109,9 +109,9 @@ class CreateInstanceV1Request(DaraModel):
         # <li>Month</li>
         # <li>Year</li>
         # </ul>
-        # This parameter takes effect only when PayType is set to PrePaid.
+        # This parameter is valid only when PayType is set to PrePaid.
         self.pricing_cycle = pricing_cycle
-        # The RAM authentication type. A value of RS indicates a Resource Access Management (RAM) user, and a value of RR indicates a RAM role.
+        # The RAM authentication type. Valid values: RS for Resource Access Management (RAM) user and RR for RAM role.
         self.principal_type = principal_type
         # The coupon ID.
         self.promotion_option_no = promotion_option_no
@@ -131,7 +131,7 @@ class CreateInstanceV1Request(DaraModel):
         # 
         # This parameter is required.
         self.run_mode = run_mode
-        # The tags of the instance.
+        # The instance tags.
         self.tags = tags
         # The vSwitch and zone information.
         self.v_switches = v_switches
@@ -495,11 +495,11 @@ class CreateInstanceV1RequestObserverNodeGroups(DaraModel):
         storage_size: int = None,
         zone_id: str = None,
     ):
-        # The number of compute units (CUs). A CU is the basic metering unit of the service. 1 CU equals 1 vCPU and 4 GiB of memory.
+        # The number of compute units (CUs). A CU is the basic metering unit of the service. One CU equals one vCPU and 4 GiB of memory.
         self.cu = cu
-        # The number of disks.
+        # The number of cloud disks.
         self.disk_number = disk_number
-        # The instance specification for local SSDs. You do not need to specify this parameter for the Observer compute group.
+        # The instance type of the local SSD. You do not need to specify this parameter for the Observer compute group.
         self.local_storage_instance_type = local_storage_instance_type
         # The number of nodes.
         self.resident_node_number = resident_node_number
@@ -586,9 +586,9 @@ class CreateInstanceV1RequestFrontendNodeGroups(DaraModel):
         storage_size: int = None,
         zone_id: str = None,
     ):
-        # The number of compute units (CUs). A CU is the basic metering unit of the service. 1 CU equals 1 vCPU and 4 GiB of memory.
+        # The number of compute units (CUs). A CU is the basic metering unit of the service. One CU equals one vCPU and 4 GiB of memory.
         self.cu = cu
-        # The number of disks.
+        # The number of cloud disks.
         self.disk_number = disk_number
         # The local SSD instance type. You do not need to set this parameter for FE compute groups.
         self.local_storage_instance_type = local_storage_instance_type
@@ -596,7 +596,7 @@ class CreateInstanceV1RequestFrontendNodeGroups(DaraModel):
         self.resident_node_number = resident_node_number
         # The specification type of the compute group. Only standard is supported.
         self.spec_type = spec_type
-        # The performance level (PL) of the cloud disk. Only pl1 is supported, where a single disk delivers up to 50,000 random read/write IOPS.
+        # The performance level (PL) of the cloud disk. Only pl1 is supported. A single disk delivers up to 50,000 random read/write IOPS.
         self.storage_performance_level = storage_performance_level
         # The storage size. Unit: GiB.
         self.storage_size = storage_size
@@ -671,25 +671,32 @@ class CreateInstanceV1RequestBackendNodeGroups(DaraModel):
         cu: int = None,
         disk_number: int = None,
         local_storage_instance_type: str = None,
+        node_group_name: str = None,
         resident_node_number: int = None,
         spec_type: str = None,
         storage_performance_level: str = None,
         storage_size: int = None,
+        wal_disk_number: int = None,
+        wal_storage_performance_level: str = None,
+        wal_storage_size: int = None,
+        warehouse_type: str = None,
         zone_id: str = None,
     ):
-        # The number of CUs. A CU (Compute Unit) is the basic metering unit of the service. 1 CU equals 1 vCPU and 4 GiB of memory. If SpecType is set to the memory-enhanced instance family, 1 CU equals 1 vCPU and 8 GiB of memory.
+        # The number of compute units (CUs). A CU is the basic billing unit of the service. One CU equals one vCPU and 4 GiB of memory. If SpecType is set to the memory-enhanced instance family, one CU equals one vCPU and 8 GiB of memory.
         self.cu = cu
-        # The number of disks.
+        # The number of cloud disks.
         self.disk_number = disk_number
-        # The local SSD instance type of the node group. This parameter is valid only when the instance is based on ECS and SpecType is set to localSSD or bigData.
+        # The local SSD instance type of the node group. This parameter is valid only when the instance is ECS-based and SpecType is set to localSSD or bigData.
         self.local_storage_instance_type = local_storage_instance_type
+        # The name of the compute group. The name of the first compute group is fixed as default_warehouse and can be omitted. Other compute groups must have unique names.
+        self.node_group_name = node_group_name
         # The number of nodes.
         self.resident_node_number = resident_node_number
-        # The instance family category of the compute group. Valid values:
+        # The specification type of the compute group. Valid values:
         # 
         # - standard: Standard.
         # - localSSD: Local SSD.
-        # - bigData: Large storage.
+        # - bigData: Large-capacity storage.
         # - ramEnhanced: Memory-enhanced instance family.
         # - networkEnhanced: Network-enhanced.
         self.spec_type = spec_type
@@ -702,6 +709,14 @@ class CreateInstanceV1RequestBackendNodeGroups(DaraModel):
         self.storage_performance_level = storage_performance_level
         # The storage size. Unit: GiB.
         self.storage_size = storage_size
+        # The number of write-ahead log disks per node in a dual-disk KV compute group. Specify this parameter only when the target version supports dual disks.
+        self.wal_disk_number = wal_disk_number
+        # The ESSD performance level of the write-ahead log disks in a dual-disk KV compute group.
+        self.wal_storage_performance_level = wal_storage_performance_level
+        # The capacity of a single write-ahead log disk in a dual-disk KV compute group. Unit: GiB.
+        self.wal_storage_size = wal_storage_size
+        # The type of the initial compute group. Valid values: GENERAL, KV, OLAP_INTERNAL, OLAP_LAKE, MULTIMODAL_INTERNAL, and MULTIMODAL_LAKE. Default value: GENERAL.
+        self.warehouse_type = warehouse_type
         # The zone ID.
         self.zone_id = zone_id
 
@@ -722,6 +737,9 @@ class CreateInstanceV1RequestBackendNodeGroups(DaraModel):
         if self.local_storage_instance_type is not None:
             result['localStorageInstanceType'] = self.local_storage_instance_type
 
+        if self.node_group_name is not None:
+            result['nodeGroupName'] = self.node_group_name
+
         if self.resident_node_number is not None:
             result['residentNodeNumber'] = self.resident_node_number
 
@@ -733,6 +751,18 @@ class CreateInstanceV1RequestBackendNodeGroups(DaraModel):
 
         if self.storage_size is not None:
             result['storageSize'] = self.storage_size
+
+        if self.wal_disk_number is not None:
+            result['walDiskNumber'] = self.wal_disk_number
+
+        if self.wal_storage_performance_level is not None:
+            result['walStoragePerformanceLevel'] = self.wal_storage_performance_level
+
+        if self.wal_storage_size is not None:
+            result['walStorageSize'] = self.wal_storage_size
+
+        if self.warehouse_type is not None:
+            result['warehouseType'] = self.warehouse_type
 
         if self.zone_id is not None:
             result['zoneId'] = self.zone_id
@@ -750,6 +780,9 @@ class CreateInstanceV1RequestBackendNodeGroups(DaraModel):
         if m.get('localStorageInstanceType') is not None:
             self.local_storage_instance_type = m.get('localStorageInstanceType')
 
+        if m.get('nodeGroupName') is not None:
+            self.node_group_name = m.get('nodeGroupName')
+
         if m.get('residentNodeNumber') is not None:
             self.resident_node_number = m.get('residentNodeNumber')
 
@@ -762,6 +795,18 @@ class CreateInstanceV1RequestBackendNodeGroups(DaraModel):
         if m.get('storageSize') is not None:
             self.storage_size = m.get('storageSize')
 
+        if m.get('walDiskNumber') is not None:
+            self.wal_disk_number = m.get('walDiskNumber')
+
+        if m.get('walStoragePerformanceLevel') is not None:
+            self.wal_storage_performance_level = m.get('walStoragePerformanceLevel')
+
+        if m.get('walStorageSize') is not None:
+            self.wal_storage_size = m.get('walStorageSize')
+
+        if m.get('warehouseType') is not None:
+            self.warehouse_type = m.get('warehouseType')
+
         if m.get('zoneId') is not None:
             self.zone_id = m.get('zoneId')
 
@@ -772,7 +817,7 @@ class CreateInstanceV1RequestAgentNodeGroup(DaraModel):
         self,
         cu: int = None,
     ):
-        # The number of compute units (CUs). A CU is the basic metering unit of the service. 1 CU equals 1 vCPU and 4 GiB of memory.
+        # The number of compute units (CUs). A CU is the basic metering unit of the service. One CU equals one vCPU and 4 GiB of memory.
         self.cu = cu
 
     def validate(self):

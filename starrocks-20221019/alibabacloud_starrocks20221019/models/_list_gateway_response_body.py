@@ -111,7 +111,7 @@ class ListGatewayResponseBodyData(DaraModel):
         self.gateway_id = gateway_id
         # The gateway name.
         self.gateway_name = gateway_name
-        # The gateway type. Valid values are \\`Slb\\` and \\`Privatezone\\`.
+        # The gateway type. Valid values are \`Slb\` and \`Privatezone\`.
         self.gateway_type = gateway_type
         # The internal endpoint.
         self.internal_domain = internal_domain

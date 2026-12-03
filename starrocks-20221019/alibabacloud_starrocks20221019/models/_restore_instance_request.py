@@ -23,33 +23,33 @@ class RestoreInstanceRequest(DaraModel):
         v_switches: List[main_models.RestoreInstanceRequestVSwitches] = None,
         vpc_id: str = None,
     ):
-        # Cluster administrator password.
+        # The cluster administrator password.
         self.admin_password = admin_password
-        # Enable auto-renewal. This parameter applies only when PayType is prePaid. Default: false.
+        # Specifies whether to enable auto-renewal. This parameter is valid only when PayType is set to PrePaid. Default value: false.
         self.auto_renew = auto_renew
-        # Backup job ID.
+        # The backup task ID.
         self.backup_task_id = backup_task_id
-        # Subscription duration. This parameter applies only when PayType is prePaid.
+        # The subscription duration. This parameter is valid only when PayType is set to PrePaid.
         self.duration = duration
-        # Instance name.
+        # The instance name.
         self.instance_name = instance_name
-        # Payment type:
-        # prePaid for subscription
-        # postPaid for pay-as-you-go
+        # The billing method. Valid values:
+        # - prePaid: subscription.
+        # - postPaid: pay-as-you-go.
         self.pay_type = pay_type
-        # Billing cycle unit. This parameter applies only when PayType is prePaid.
-        # Month for monthly billing
-        # Year for yearly billing
+        # The unit of the billing cycle. This parameter is valid only when PayType is set to PrePaid. Valid values:
+        # - Month: month.
+        # - Year: year.
         self.pricing_cycle = pricing_cycle
-        # Region ID.
+        # The region ID.
         self.region_id = region_id
-        # Resource group ID.
+        # The resource group ID.
         self.resource_group_id = resource_group_id
-        # Tag struct.
+        # The tag struct.
         self.tags = tags
-        # VSwitch and zone information.
+        # The vSwitch and zone information.
         self.v_switches = v_switches
-        # VPC ID.
+        # vpc ID
         self.vpc_id = vpc_id
 
     def validate(self):
@@ -161,9 +161,9 @@ class RestoreInstanceRequestVSwitches(DaraModel):
         vsw_id: str = None,
         zone_id: str = None,
     ):
-        # VSwitch ID.
+        # The vSwitch ID.
         self.vsw_id = vsw_id
-        # Zone ID of the VSwitch.
+        # The zone ID of the vSwitch.
         self.zone_id = zone_id
 
     def validate(self):
@@ -198,9 +198,9 @@ class RestoreInstanceRequestTags(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # Tag key.
+        # The tag key.
         self.key = key
-        # Tag value.
+        # The tag value.
         self.value = value
 
     def validate(self):

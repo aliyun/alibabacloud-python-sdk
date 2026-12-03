@@ -15,9 +15,9 @@ class ModifyNodeNumberRequest(DaraModel):
         target: int = None,
         termination_grace_period_seconds: int = None,
     ):
-        # Specifies whether to automatically purchase (pay for) all products specified in the Products parameter. Valid values:
-        # - true: Automatic payment.
-        # - false: No automatic payment.
+        # Specifies whether automatic payment is enabled for all products specified in the Products parameter.
+        # - true: Enables automatic payment.
+        # - false: Disables automatic payment.
         self.auto_pay = auto_pay
         # The instance ID.
         # 
@@ -27,7 +27,7 @@ class ModifyNodeNumberRequest(DaraModel):
         # 
         # This parameter is required.
         self.node_group_id = node_group_id
-        # The decommission concurrency for BE scale-in scenarios in compute-storage coupled mode. Default value: 1.
+        # The number of concurrent decommission tasks during the scale-in of shared-nothing BE nodes. Default value: 1.
         self.parallelism = parallelism
         # The coupon ID.
         self.promotion_option_no = promotion_option_no
@@ -35,7 +35,7 @@ class ModifyNodeNumberRequest(DaraModel):
         # 
         # This parameter is required.
         self.target = target
-        # The wait time for running tasks to complete before dropping nodes during CN scale-in scenarios in compute-storage decoupled mode.
+        # The waiting period for running tasks to complete before dropping nodes during the scale-in of shared-data CN nodes.
         self.termination_grace_period_seconds = termination_grace_period_seconds
 
     def validate(self):

@@ -19,7 +19,7 @@ class ResourceSpec(DaraModel):
         self.cu = cu
         # The number of disk blocks.
         self.disk_number = disk_number
-        # Local SSD Instance Specification for the node group. This parameter is applicable only when the node group is based on ECS instances and the SpecType is set to \\"Local SSD / Large-capacity Storage\\"
+        # Local SSD Instance Specification for the node group. This parameter is applicable only when the node group is based on ECS instances and the SpecType is set to \"Local SSD / Large-capacity Storage\"
         self.local_storage_instance_type = local_storage_instance_type
         # The number of nodes.
         self.node_number = node_number

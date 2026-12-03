@@ -26,11 +26,11 @@ class QueryModifyDiskSizePriceResponseBody(DaraModel):
         self.err_code = err_code
         # The error message.
         self.err_message = err_message
-        # The HTTP request status code.
+        # The HTTP status code.
         self.http_status_code = http_status_code
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -108,28 +108,25 @@ class QueryModifyDiskSizePriceResponseBodyData(DaraModel):
         # The component prices.
         self.component_prices = component_prices
         # The currency. Valid values:
-        # 
         # - CNY: Chinese Yuan.
-        # 
         # - USD: US Dollar.
-        # 
         # - JPY: Japanese Yen.
         self.currency = currency
-        # Indicates whether to display the price reduction.
+        # Indicates whether the price reduction margin is displayed.
         self.depreciate_info = depreciate_info
-        # The discount amount. Discount amount = original amount - billable amount (including coupon deductions).
+        # The discount amount, which equals the original price minus the payable amount on the bill, including the amount deducted by coupons.
         self.discount_amount = discount_amount
         # The coupon information.
         self.optional_promotions = optional_promotions
-        # The original price. Original amount = catalog price × billing usage.
+        # The original price, which equals the list price multiplied by the billable usage.
         self.original_amount = original_amount
         # The price calculation rules.
         self.rules = rules
-        # The discounted price based on the official website discount.
+        # The discounted price based on official website discounts.
         self.stand_discount_price = stand_discount_price
         # The official website discount price.
         self.stand_price = stand_price
-        # The amount.
+        # The transaction amount.
         self.trade_amount = trade_amount
 
     def validate(self):
@@ -339,7 +336,7 @@ class QueryModifyDiskSizePriceResponseBodyDataDepreciateInfo(DaraModel):
         self.cheap_rate = cheap_rate
         # The total official website price after the price reduction.
         self.cheap_stand_amount = cheap_stand_amount
-        # Indicates whether to display the price reduction.
+        # Indicates whether the price reduction margin is displayed.
         self.is_show = is_show
         # The original total official website price.
         self.original_stand_amount = original_stand_amount
@@ -390,7 +387,7 @@ class QueryModifyDiskSizePriceResponseBodyDataComponentPrices(DaraModel):
         original_amount: float = None,
         trade_amount: float = None,
     ):
-        # The component name. Defaults to the component ID.
+        # The component name. The default value is the component ID.
         self.component_name = component_name
         # The order discount amount.
         self.discount_amount = discount_amount

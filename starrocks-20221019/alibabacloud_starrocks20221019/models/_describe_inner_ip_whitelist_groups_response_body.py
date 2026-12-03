@@ -21,13 +21,13 @@ class DescribeInnerIpWhitelistGroupsResponseBody(DaraModel):
         self.err_code = err_code
         # The error message.
         self.err_message = err_message
-        # The HTTP status code of the request.
+        # The HTTP status code.
         self.http_status_code = http_status_code
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
-        # List of devices.
+        # The list of devices.
         self.data = data
 
     def validate(self):

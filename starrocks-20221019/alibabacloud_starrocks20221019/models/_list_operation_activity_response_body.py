@@ -124,9 +124,11 @@ class ListOperationActivityResponseBodyData(DaraModel):
         # - COMPLETED
         # - RUNNING
         self.activity_status = activity_status
+        # The number of times the user manually retried the activity in the console.
         self.console_retry_count = console_retry_count
         # The end time of the activity.
         self.end_time = end_time
+        # The error message of the activity.
         self.err_message = err_message
         # The activity name.
         self.name = name

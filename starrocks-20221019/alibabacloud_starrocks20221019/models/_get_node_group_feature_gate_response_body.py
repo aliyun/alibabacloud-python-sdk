@@ -19,19 +19,19 @@ class GetNodeGroupFeatureGateResponseBody(DaraModel):
     ):
         # AccessDeniedDetail
         self.access_denied_detail = access_denied_detail
-        # Returned data.
+        # The returned data.
         self.data = data
-        # Error code.
+        # The error code.
         self.err_code = err_code
-        # Error message.
+        # The error message.
         self.err_message = err_message
-        # HTTP status code.
+        # The HTTP status code.
         self.http_status_code = http_status_code
-        # Request ID.
+        # The request ID.
         self.request_id = request_id
-        # Is the request successful?
+        # Indicates whether the request is successful.
         self.success = success
-        # Total number of instances.
+        # The total number of instances.
         self.total = total
 
     def validate(self):
@@ -106,13 +106,13 @@ class GetNodeGroupFeatureGateResponseBodyData(DaraModel):
         support_fast_restart: bool = None,
         support_modify_spec_type: bool = None,
     ):
-        # Node restart required after modifying disk size.
+        # Indicates whether nodes must be restarted after the disk size is modified.
         self.need_restart_after_modify_disk_size = need_restart_after_modify_disk_size
-        # Supports modifying resources with fast restart.
+        # Indicates whether resources can be modified by using fast restart.
         self.support_fast_mode_modify_resource = support_fast_mode_modify_resource
-        # Supports fast restart.
+        # Indicates whether fast restart is supported.
         self.support_fast_restart = support_fast_restart
-        # Supports modifying specification type.
+        # Indicates whether the specification type can be modified.
         self.support_modify_spec_type = support_modify_spec_type
 
     def validate(self):

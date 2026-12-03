@@ -18,7 +18,7 @@ class UpdatePublicNetworkStatusRequest(DaraModel):
         # 
         # This parameter is required.
         self.instance_id = instance_id
-        # The ID of the compute group.
+        # The compute group ID.
         self.node_group_id = node_group_id
         # Specifies whether to enable or disable Internet access.
         self.public_network_enabled = public_network_enabled

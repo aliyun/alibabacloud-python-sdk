@@ -30,7 +30,7 @@ class QueryEnableMultiAzPriceResponseBody(DaraModel):
         self.http_status_code = http_status_code
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -109,30 +109,27 @@ class QueryEnableMultiAzPriceResponseBodyData(DaraModel):
         # The component prices.
         self.component_prices = component_prices
         # The currency. Valid values:
-        # 
-        # - CNY: Chinese Yuan.
-        # 
-        # - USD: U.S. dollar.
-        # 
-        # - JPY: Japanese Yen.
+        # - CNY: Chinese yuan.
+        # - USD: US dollar.
+        # - JPY: Japanese yen.
         self.currency = currency
-        # The total official price after the price reduction.
+        # The total price on the official website after the price reduction.
         self.depreciate_info = depreciate_info
-        # The discount amount. This is the original amount minus the bill\\"s payable amount, which includes coupon deductions.
+        # The discount amount, which equals the original amount minus the payable amount on the bill, including the coupon deduction amount.
         self.discount_amount = discount_amount
         # The module ID.
         self.module_instance = module_instance
         # The coupon information.
         self.optional_promotions = optional_promotions
-        # The original price. This is the list price multiplied by the usage.
+        # The original amount, which equals the list price multiplied by the billable usage.
         self.original_amount = original_amount
         # The returned data structure.
         self.rules = rules
-        # The discounted price based on the official discount.
+        # The discount price based on the official website discount.
         self.stand_discount_price = stand_discount_price
-        # The official discounted price.
+        # The standard price on the official website.
         self.stand_price = stand_price
-        # The amount.
+        # The trade amount.
         self.trade_amount = trade_amount
 
     def validate(self):
@@ -353,11 +350,11 @@ class QueryEnableMultiAzPriceResponseBodyDataModuleInstance(DaraModel):
         stand_price: str = None,
         total_product_fee: str = None,
     ):
-        # The identifier of the billing module.
+        # The billing module identifier.
         self.module_code = module_code
         # The module name.
         self.module_name = module_name
-        # The discounted price.
+        # The discount price.
         self.stand_price = stand_price
         # The original price of the product.
         self.total_product_fee = total_product_fee
@@ -408,13 +405,13 @@ class QueryEnableMultiAzPriceResponseBodyDataDepreciateInfo(DaraModel):
         is_show: bool = None,
         original_stand_amount: float = None,
     ):
-        # The price reduction percentage.
+        # The price reduction ratio.
         self.cheap_rate = cheap_rate
-        # The total official price after the price reduction.
+        # The total price on the official website after the price reduction.
         self.cheap_stand_amount = cheap_stand_amount
-        # Indicates whether to show the price reduction.
+        # Indicates whether to display the price reduction margin.
         self.is_show = is_show
-        # The original total official price.
+        # The original total price on the official website.
         self.original_stand_amount = original_stand_amount
 
     def validate(self):
@@ -465,9 +462,9 @@ class QueryEnableMultiAzPriceResponseBodyDataComponentPrices(DaraModel):
     ):
         # The component name.
         self.component_name = component_name
-        # The discount amount for the order.
+        # The discount amount of the order.
         self.discount_amount = discount_amount
-        # The original price of the order.
+        # The original amount of the order.
         self.original_amount = original_amount
         # The final price, which is the original price minus the discount.
         self.trade_amount = trade_amount

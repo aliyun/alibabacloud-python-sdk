@@ -28,9 +28,9 @@ class DescribeBackupsRequest(DaraModel):
         self.region_id = region_id
         # The list of statuses.
         self.statuses = statuses
-        # The end time of the backup task query. The time is a UNIX timestamp in seconds.
+        # The end time of the backup task query. The time is a UNIX timestamp measured in seconds.
         self.time_period_end_time = time_period_end_time
-        # The start time of the backup task query. The time is a UNIX timestamp in seconds.
+        # The start time of the backup task query. The time is a UNIX timestamp measured in seconds.
         self.time_period_start_time = time_period_start_time
 
     def validate(self):

@@ -11,7 +11,7 @@ class DeleteBackupRequest(DaraModel):
         instance_id: str = None,
         region_id: str = None,
     ):
-        # The backup task ID.
+        # The ID of the backup task.
         # 
         # This parameter is required.
         self.backup_task_id = backup_task_id

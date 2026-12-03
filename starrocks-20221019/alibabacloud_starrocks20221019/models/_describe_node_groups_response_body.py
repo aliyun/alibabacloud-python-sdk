@@ -19,7 +19,7 @@ class DescribeNodeGroupsResponseBody(DaraModel):
         success: bool = None,
         total: int = None,
     ):
-        # The details of the permission check failure.
+        # The details of the access denial.
         self.access_denied_detail = access_denied_detail
         # The returned data.
         self.data = data
@@ -27,13 +27,13 @@ class DescribeNodeGroupsResponseBody(DaraModel):
         self.err_code = err_code
         # The error message.
         self.err_message = err_message
-        # The HTTP status code.
+        # The HTTP status code of the request.
         self.http_status_code = http_status_code
         # The request ID.
         self.request_id = request_id
         # Indicates whether the request is successful.
         self.success = success
-        # The total number of returned entries.
+        # The total number of query results.
         self.total = total
 
     def validate(self):
@@ -141,22 +141,29 @@ class DescribeNodeGroupsResponseBodyData(DaraModel):
         storage_size: int = None,
         tags: List[main_models.DescribeNodeGroupsResponseBodyDataTags] = None,
         target_elastic_node_number: int = None,
+        wal_disk_number: int = None,
+        wal_storage_performance_level: str = None,
+        wal_storage_size: int = None,
         zone_id: str = None,
+        data_storage_volume_id: str = None,
+        managed_kv_storage: bool = None,
+        preferred_scale_out_zone: main_models.DescribeNodeGroupsResponseBodyDataPreferredScaleOutZone = None,
+        scale_out_zones: List[main_models.DescribeNodeGroupsResponseBodyDataScaleOutZones] = None,
+        wal_storage_volume_id: str = None,
+        warehouse_type: str = None,
     ):
         # The account status. Valid values:
-        # 
         # - NORMAL: The account is in a normal state.
         # - OVERDUE: The account has an overdue payment.
         self.account_status = account_status
-        # The compute group architecture. Valid values:
-        # 
-        # - onEci: Deployed on ECI.
-        # - onECS: Deployed on ECS.
-        # - onBareMetal: Deployed on a bare metal resource pool.
+        # The architecture of the compute group. Valid values:
+        # - onEci: Deployed based on Elastic Container Instance (ECI).
+        # - onECS: Deployed based on Elastic Compute Service (ECS).
+        # - onBareMetal: Deployed based on a bare metal resource pool.
         self.architecture = architecture
-        # The creation time of the compute group. The value is a UNIX timestamp in milliseconds.
+        # The time when the compute group was created. The value is a UNIX timestamp in milliseconds.
         self.begin_time = begin_time
-        # The instance ID corresponding to the bill. For the default compute groups (the FE compute group and the default BE compute group), the value of this field is the instance ID. Otherwise, the value is the compute group ID.
+        # The ID of the instance associated with the bill. For the default compute groups (the FE compute group and the default BE compute group), the value is the instance ID. Otherwise, the value is the compute group ID.
         self.billing_instance_id = billing_instance_id
         # The commodity code.
         self.commodity_code = commodity_code
@@ -168,11 +175,11 @@ class DescribeNodeGroupsResponseBodyData(DaraModel):
         # - OBSERVER
         # - AGENT
         self.component_type = component_type
-        # The number of CUs. A CU (Compute Unit) is the basic metering unit of the service. 1 CU equals 1 vCPU and 4 GiB of memory. If SpecType is set to the memory-enhanced instance family, 1 CU equals 1 vCPU and 8 GiB of memory.
+        # The number of compute units (CUs). A CU is the basic metering unit of the service. One CU consists of one CPU core and 4 GiB of memory. When SpecType is set to memory-enhanced instance family, one CU consists of one CPU core and 8 GiB of memory.
         self.cu = cu
         # Indicates whether the compute group is the default compute group.
         self.default_group = default_group
-        # The compute group description.
+        # The description of the compute group.
         self.description = description
         # The number of disks.
         self.disk_number = disk_number
@@ -180,28 +187,28 @@ class DescribeNodeGroupsResponseBodyData(DaraModel):
         self.elastic_node_number = elastic_node_number
         # Indicates whether public network access is enabled.
         self.enable_public_network = enable_public_network
-        # The compute group endpoint.
+        # The endpoint of the compute group.
         self.endpoint = endpoint
-        # The expiration time of the compute group. The value is a UNIX timestamp in milliseconds.
+        # The time when the compute group expires. The value is a UNIX timestamp in milliseconds.
         self.expire_time = expire_time
         # The HTTP port of the compute group.
         self.http_port = http_port
         # The instance ID.
         self.instance_id = instance_id
-        # The local SSD instance specification of the node group. This value is valid only when the instance is based on ECS and SpecType is localSSD or bigData.
+        # The local SSD instance type of the node group. This value is valid only when the compute group is deployed based on ECS instances and SpecType is set to localSSD or bigData.
         self.local_storage_instance_type = local_storage_instance_type
-        # The ratio of memory size to the number of CUs. The value is 8 when SpecType is the memory-enhanced instance family, and 4 for other specification types.
+        # The ratio of memory size to the number of CUs. The value is 8 when SpecType is set to memory-enhanced instance family, and 4 for other specification types.
         self.memory_cpu_ratio = memory_cpu_ratio
         # The compute group ID.
         self.node_group_id = node_group_id
         # The compute group name.
         self.node_group_name = node_group_name
-        # The information about the nodes contained in the compute group.
+        # The information about the nodes in the compute group.
         self.node_info = node_info
         # The billing method. Valid values:
         # <ol>
-        # <li>Subscription (prePaid).</li>
-        # <li>Pay-as-you-go (postPaid).</li>
+        # <li>prePaid: subscription.</li>
+        # <li>postPaid: pay-as-you-go.</li>
         # </ol>
         self.pay_type = pay_type
         # The public IP address. This parameter has a value only when EnablePublicNetwork is set to true.
@@ -212,8 +219,7 @@ class DescribeNodeGroupsResponseBodyData(DaraModel):
         self.resident_node_number = resident_node_number
         # The running time of the compute group. Unit: seconds.
         self.running_time = running_time
-        # The compute group specification type. Valid values:
-        # 
+        # The specification type of the compute group. Valid values:
         # - standard: Standard Edition.
         # - localSSD: Local SSD.
         # - bigData: Large-capacity storage.
@@ -239,17 +245,16 @@ class DescribeNodeGroupsResponseBodyData(DaraModel):
         # - UPGRADING: Upgrading.
         # - ENABLE_PUBLIC_NETWORK: Enabling public network access.
         # - DISABLE_PUBLIC_NETWORK: Disabling public network access.
-        # - SWITCH_AZ: Switching the zone.
+        # - SWITCH_AZ: Switching zones.
         # - DISABLE: Disabled.
         # - DELETING: Deleting.
         # - DELETED: Deleted.
         self.status = status
         # The performance level (PL) of the cloud disk. Valid values:
-        # 
-        # - pl0: Up to 10,000 random read/write IOPS per disk.
-        # - pl1: Up to 50,000 random read/write IOPS per disk.
-        # - pl2: Up to 100,000 random read/write IOPS per disk.
-        # - pl3: Up to 1,000,000 random read/write IOPS per disk.
+        # - pl0: A single disk delivers up to 10,000 random read/write IOPS.
+        # - pl1: A single disk delivers up to 50,000 random read/write IOPS.
+        # - pl2: A single disk delivers up to 100,000 random read/write IOPS.
+        # - pl3: A single disk delivers up to 1,000,000 random read/write IOPS.
         self.storage_performance_level = storage_performance_level
         # The storage size. Unit: GiB.
         self.storage_size = storage_size
@@ -257,8 +262,26 @@ class DescribeNodeGroupsResponseBodyData(DaraModel):
         self.tags = tags
         # The target number of elastic nodes.
         self.target_elastic_node_number = target_elastic_node_number
+        # The number of WAL disks per node in a dual-disk KV compute group.
+        self.wal_disk_number = wal_disk_number
+        # The ESSD performance level of the WAL disks in a dual-disk KV compute group.
+        self.wal_storage_performance_level = wal_storage_performance_level
+        # The capacity of a single WAL disk in a dual-disk KV compute group. Unit: GiB.
+        self.wal_storage_size = wal_storage_size
         # The zone ID.
         self.zone_id = zone_id
+        # The ID of the data storage volume bound to the current KV compute group. This parameter is returned when you query a specific KV compute group and the request includes the storage volume ID.
+        self.data_storage_volume_id = data_storage_volume_id
+        # Indicates whether the compute group is associated with a managed KV storage volume.
+        self.managed_kv_storage = managed_kv_storage
+        # The preferred zone and vSwitch for scaling out the compute group.
+        self.preferred_scale_out_zone = preferred_scale_out_zone
+        # The list of zones and vSwitches available for scaling out the compute group.
+        self.scale_out_zones = scale_out_zones
+        # The ID of the WAL storage volume bound to the current KV compute group. This parameter is returned when you query a specific KV compute group and the request includes the storage volume ID.
+        self.wal_storage_volume_id = wal_storage_volume_id
+        # The type of the compute group. Valid values: GENERAL, KV, OLAP_INTERNAL, OLAP_LAKE, MULTIMODAL_INTERNAL, and MULTIMODAL_LAKE.
+        self.warehouse_type = warehouse_type
 
     def validate(self):
         if self.node_info:
@@ -267,6 +290,12 @@ class DescribeNodeGroupsResponseBodyData(DaraModel):
                     v1.validate()
         if self.tags:
             for v1 in self.tags:
+                 if v1:
+                    v1.validate()
+        if self.preferred_scale_out_zone:
+            self.preferred_scale_out_zone.validate()
+        if self.scale_out_zones:
+            for v1 in self.scale_out_zones:
                  if v1:
                     v1.validate()
 
@@ -375,8 +404,37 @@ class DescribeNodeGroupsResponseBodyData(DaraModel):
         if self.target_elastic_node_number is not None:
             result['TargetElasticNodeNumber'] = self.target_elastic_node_number
 
+        if self.wal_disk_number is not None:
+            result['WalDiskNumber'] = self.wal_disk_number
+
+        if self.wal_storage_performance_level is not None:
+            result['WalStoragePerformanceLevel'] = self.wal_storage_performance_level
+
+        if self.wal_storage_size is not None:
+            result['WalStorageSize'] = self.wal_storage_size
+
         if self.zone_id is not None:
             result['ZoneId'] = self.zone_id
+
+        if self.data_storage_volume_id is not None:
+            result['dataStorageVolumeId'] = self.data_storage_volume_id
+
+        if self.managed_kv_storage is not None:
+            result['managedKvStorage'] = self.managed_kv_storage
+
+        if self.preferred_scale_out_zone is not None:
+            result['preferredScaleOutZone'] = self.preferred_scale_out_zone.to_map()
+
+        result['scaleOutZones'] = []
+        if self.scale_out_zones is not None:
+            for k1 in self.scale_out_zones:
+                result['scaleOutZones'].append(k1.to_map() if k1 else None)
+
+        if self.wal_storage_volume_id is not None:
+            result['walStorageVolumeId'] = self.wal_storage_volume_id
+
+        if self.warehouse_type is not None:
+            result['warehouseType'] = self.warehouse_type
 
         return result
 
@@ -484,8 +542,113 @@ class DescribeNodeGroupsResponseBodyData(DaraModel):
         if m.get('TargetElasticNodeNumber') is not None:
             self.target_elastic_node_number = m.get('TargetElasticNodeNumber')
 
+        if m.get('WalDiskNumber') is not None:
+            self.wal_disk_number = m.get('WalDiskNumber')
+
+        if m.get('WalStoragePerformanceLevel') is not None:
+            self.wal_storage_performance_level = m.get('WalStoragePerformanceLevel')
+
+        if m.get('WalStorageSize') is not None:
+            self.wal_storage_size = m.get('WalStorageSize')
+
         if m.get('ZoneId') is not None:
             self.zone_id = m.get('ZoneId')
+
+        if m.get('dataStorageVolumeId') is not None:
+            self.data_storage_volume_id = m.get('dataStorageVolumeId')
+
+        if m.get('managedKvStorage') is not None:
+            self.managed_kv_storage = m.get('managedKvStorage')
+
+        if m.get('preferredScaleOutZone') is not None:
+            temp_model = main_models.DescribeNodeGroupsResponseBodyDataPreferredScaleOutZone()
+            self.preferred_scale_out_zone = temp_model.from_map(m.get('preferredScaleOutZone'))
+
+        self.scale_out_zones = []
+        if m.get('scaleOutZones') is not None:
+            for k1 in m.get('scaleOutZones'):
+                temp_model = main_models.DescribeNodeGroupsResponseBodyDataScaleOutZones()
+                self.scale_out_zones.append(temp_model.from_map(k1))
+
+        if m.get('walStorageVolumeId') is not None:
+            self.wal_storage_volume_id = m.get('walStorageVolumeId')
+
+        if m.get('warehouseType') is not None:
+            self.warehouse_type = m.get('warehouseType')
+
+        return self
+
+class DescribeNodeGroupsResponseBodyDataScaleOutZones(DaraModel):
+    def __init__(
+        self,
+        vsw_id: str = None,
+        zone_id: str = None,
+    ):
+        # The vSwitch ID.
+        self.vsw_id = vsw_id
+        # The zone ID.
+        self.zone_id = zone_id
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.vsw_id is not None:
+            result['vswId'] = self.vsw_id
+
+        if self.zone_id is not None:
+            result['zoneId'] = self.zone_id
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('vswId') is not None:
+            self.vsw_id = m.get('vswId')
+
+        if m.get('zoneId') is not None:
+            self.zone_id = m.get('zoneId')
+
+        return self
+
+class DescribeNodeGroupsResponseBodyDataPreferredScaleOutZone(DaraModel):
+    def __init__(
+        self,
+        vsw_id: str = None,
+        zone_id: str = None,
+    ):
+        # The vSwitch ID.
+        self.vsw_id = vsw_id
+        # The zone ID.
+        self.zone_id = zone_id
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.vsw_id is not None:
+            result['vswId'] = self.vsw_id
+
+        if self.zone_id is not None:
+            result['zoneId'] = self.zone_id
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('vswId') is not None:
+            self.vsw_id = m.get('vswId')
+
+        if m.get('zoneId') is not None:
+            self.zone_id = m.get('zoneId')
 
         return self
 

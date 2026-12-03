@@ -30,7 +30,7 @@ class DescribeBackupsResponseBody(DaraModel):
         self.request_id = request_id
         # Indicates whether the request is successful.
         self.success = success
-        # The total number of query results.
+        # The total number of entries returned.
         self.total = total
 
     def validate(self):
@@ -113,20 +113,20 @@ class DescribeBackupsResponseBodyData(DaraModel):
         status: str = None,
         sub_tasks: List[main_models.DescribeBackupsResponseBodyDataSubTasks] = None,
     ):
-        # The end time of the current backup. The time is a UNIX timestamp in milliseconds.
+        # The end time of the current backup. The time is a UNIX timestamp measured in milliseconds.
         self.backup_finished_time = backup_finished_time
-        # The start time of the current backup. The time is a UNIX timestamp in milliseconds.
+        # The start time of the current backup. The time is a UNIX timestamp measured in milliseconds.
         self.backup_start_time = backup_start_time
         # The backup task ID.
         self.backup_task_id = backup_task_id
         # The backup type. Valid values:
         # 
-        # - **0**: quick backup
-        # - **1**: consistent backup
+        # - **0**: quick backup.
+        # - **1**: consistent backup.
         self.backup_type = backup_type
         # The task description.
         self.description = description
-        # The expiration time of the backup data. The time is a UNIX timestamp in milliseconds.
+        # The expiration time of the backup data. The time is a UNIX timestamp measured in milliseconds.
         self.expire_time = expire_time
         # The instance ID.
         self.instance_id = instance_id
@@ -134,9 +134,9 @@ class DescribeBackupsResponseBodyData(DaraModel):
         self.instance_snapshot = instance_snapshot
         # The region ID.
         self.region_id = region_id
-        # The cloud disk size. Unit: GiB.
+        # The size of the cloud disk, in GiB.
         self.size = size
-        # The backup task status.
+        # The status of the backup task.
         self.status = status
         # The list of backup subtasks.
         self.sub_tasks = sub_tasks
@@ -254,15 +254,15 @@ class DescribeBackupsResponseBodyDataSubTasks(DaraModel):
         self.data_base = data_base
         # The snapshot ID.
         self.detail = detail
-        # The task end time. The time is a UNIX timestamp in seconds.
+        # The end time of the task. The time is a UNIX timestamp measured in seconds.
         self.finished_time = finished_time
         # The data size. Unit: GiB.
         self.size = size
         # The snapshot name.
         self.snapshot_name = snapshot_name
-        # The task start time. The time is a UNIX timestamp in seconds.
+        # The start time of the task. The time is a UNIX timestamp measured in seconds.
         self.start_time = start_time
-        # The backup task status.
+        # The status of the backup task.
         self.status = status
         # The table name.
         self.table = table
@@ -354,16 +354,17 @@ class DescribeBackupsResponseBodyDataInstanceSnapshot(DaraModel):
         # The resource group ID.
         self.resource_group_id = resource_group_id
         # The running mode of the cluster. Valid values:
-        # - shared_nothing: integrated storage and computing
-        # - shared_data: disaggregated storage and computing
+        # 
+        # - shared_nothing: integrated storage and computing.
+        # - shared_data: decoupled storage and computing.
         self.run_mode = run_mode
         # The specification type of the compute group. Valid values:
         # 
-        # - standard: standard edition
-        # - localSSD: local SSD
-        # - bigData: large-capacity storage
-        # - ramEnhanced: memory-enhanced instance family
-        # - networkEnhanced: network-enhanced
+        # - standard: Standard Edition.
+        # - localSSD: local SSD.
+        # - bigData: large-capacity storage.
+        # - ramEnhanced: memory-enhanced instance family.
+        # - networkEnhanced: network-enhanced.
         self.spec_type = spec_type
         # The tag information.
         self.tags = tags
@@ -512,7 +513,7 @@ class DescribeBackupsResponseBodyDataInstanceSnapshotNodeGroups(DaraModel):
         storage_performance_level: str = None,
         storage_size: int = None,
     ):
-        # The compute group type. Valid values:
+        # The type of the compute group. Valid values:
         # 
         # - FE
         # - BE
@@ -520,21 +521,21 @@ class DescribeBackupsResponseBodyDataInstanceSnapshotNodeGroups(DaraModel):
         # - OBSERVER
         # - AGENT
         self.component_type = component_type
-        # The number of CUs. A CU (compute unit) is the basic billing unit of the service. 1 CU = 1 vCPU + 4 GiB of memory. Only when SpecType is set to the memory-enhanced instance family, 1 CU = 1 vCPU + 8 GiB of memory.
+        # The number of CUs. A CU (compute unit) is the basic metering unit of the service. 1 CU equals 1 CPU core and 4 GiB of memory. If SpecType is set to the memory-enhanced instance family, 1 CU equals 1 CPU core and 8 GiB of memory.
         self.cu = cu
         # The number of disks.
         self.disk_number = disk_number
-        # The local SSD instance specification of the node group. This value is valid only when the instance is based on ECS and SpecType is set to local SSD or large-capacity storage.
+        # The instance specification of the local SSD for the node group. This value is valid only when the instance is ECS-based and SpecType is set to localSSD or bigData.
         self.local_storage_instance_type = local_storage_instance_type
         # The number of nodes.
         self.resident_node_number = resident_node_number
         # The specification type of the compute group. Valid values:
         # 
-        # - standard: standard edition
-        # - localSSD: local SSD
-        # - bigData: large-capacity storage
-        # - ramEnhanced: memory-enhanced instance family
-        # - networkEnhanced: network-enhanced
+        # - standard: Standard Edition.
+        # - localSSD: local SSD.
+        # - bigData: large-capacity storage.
+        # - ramEnhanced: memory-enhanced instance family.
+        # - networkEnhanced: network-enhanced.
         self.spec_type = spec_type
         # The performance level (PL) of the cloud disk. Valid values:
         # 

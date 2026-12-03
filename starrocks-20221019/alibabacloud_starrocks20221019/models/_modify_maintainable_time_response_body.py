@@ -15,19 +15,19 @@ class ModifyMaintainableTimeResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Details about the access denied error.
+        # The details of the permission check failure.
         self.access_denied_detail = access_denied_detail
-        # Indicates whether the maintenance window was updated successfully.
+        # Indicates whether the modification is successful.
         self.data = data
         # The error code.
         self.err_code = err_code
         # The error message.
         self.err_message = err_message
-        # The HTTP status code of the request.
+        # The HTTP status code.
         self.http_status_code = http_status_code
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the request succeeded.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):

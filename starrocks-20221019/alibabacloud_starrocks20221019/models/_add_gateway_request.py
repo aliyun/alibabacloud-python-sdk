@@ -13,9 +13,9 @@ class AddGatewayRequest(DaraModel):
     ):
         # The number of gateway nodes.
         self.fe_node_number = fe_node_number
-        # The alias for the private gateway.
+        # The alias of the private gateway.
         self.gateway_name = gateway_name
-        # The ID of the instance.
+        # The instance ID.
         self.instance_id = instance_id
 
     def validate(self):

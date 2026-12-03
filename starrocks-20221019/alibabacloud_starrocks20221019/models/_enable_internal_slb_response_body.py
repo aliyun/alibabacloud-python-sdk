@@ -14,7 +14,7 @@ class EnableInternalSlbResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Indicates whether the internal SLB was enabled. Valid values: true, false.
+        # The returned data.
         self.data = data
         # The error code.
         self.err_code = err_code
@@ -24,7 +24,7 @@ class EnableInternalSlbResponseBody(DaraModel):
         self.http_status_code = http_status_code
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values: true, false.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):

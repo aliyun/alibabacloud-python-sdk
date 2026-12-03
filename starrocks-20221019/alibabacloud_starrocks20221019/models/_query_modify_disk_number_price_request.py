@@ -7,20 +7,23 @@ from darabonba.model import DaraModel
 class QueryModifyDiskNumberPriceRequest(DaraModel):
     def __init__(
         self,
+        disk_role: str = None,
         instance_id: str = None,
         node_group_id: str = None,
         promotion_option_no: str = None,
         target: int = None,
     ):
-        # The ID of the instance.
+        # The disk role for which you want to query the price in a dual-disk KV compute group. DATA indicates a data disk, and WAL indicates a write-ahead log (WAL) disk. Omit this parameter for a single-disk compute group.
+        self.disk_role = disk_role
+        # The instance ID.
         # 
         # This parameter is required.
         self.instance_id = instance_id
-        # The ID of the compute group.
+        # The compute group ID.
         # 
         # This parameter is required.
         self.node_group_id = node_group_id
-        # The ID of the coupon.
+        # The coupon ID.
         self.promotion_option_no = promotion_option_no
         # The target number of nodes.
         # 
@@ -35,6 +38,9 @@ class QueryModifyDiskNumberPriceRequest(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.disk_role is not None:
+            result['DiskRole'] = self.disk_role
+
         if self.instance_id is not None:
             result['InstanceId'] = self.instance_id
 
@@ -51,6 +57,9 @@ class QueryModifyDiskNumberPriceRequest(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('DiskRole') is not None:
+            self.disk_role = m.get('DiskRole')
+
         if m.get('InstanceId') is not None:
             self.instance_id = m.get('InstanceId')
 

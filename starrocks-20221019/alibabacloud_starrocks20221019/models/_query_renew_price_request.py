@@ -13,23 +13,23 @@ class QueryRenewPriceRequest(DaraModel):
         pricing_cycle: str = None,
         promotion_option_no: str = None,
     ):
-        # List of billing instance IDs to renew. Separate multiple IDs with commas.
+        # The list of billing instance IDs to be renewed. Separate multiple billing instance IDs with commas.
         # 
         # This parameter is required.
         self.billing_instance_ids = billing_instance_ids
-        # Renewal period.
+        # The renewal period.
         # 
         # This parameter is required.
         self.duration = duration
-        # Instance ID.
+        # The instance ID.
         # 
         # This parameter is required.
         self.instance_id = instance_id
-        # Renewal unit.
+        # The renewal unit.
         # 
         # This parameter is required.
         self.pricing_cycle = pricing_cycle
-        # Coupon ID.
+        # The coupon ID.
         self.promotion_option_no = promotion_option_no
 
     def validate(self):

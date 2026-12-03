@@ -95,7 +95,7 @@ class ModifySpecTypePreCheckResponseBodyData(DaraModel):
         allow: bool = None,
         reason: str = None,
     ):
-        # Indicates whether the number of CUs can be modified.
+        # Indicates whether the number of compute units (CUs) can be modified.
         self.allow = allow
         # The reason why the number of CUs cannot be modified.
         self.reason = reason
