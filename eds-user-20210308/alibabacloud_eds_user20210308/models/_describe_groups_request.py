@@ -21,21 +21,21 @@ class DescribeGroupsRequest(DaraModel):
     ):
         # > This parameter is not publicly available.
         self.biz_type = biz_type
-        # The business channel.
+        # The channel.
         self.business_channel = business_channel
-        # Specifies whether to exclude user groups that are associated with logon policies.
+        # Specifies whether to exclude user groups that are associated with a logon policy.
         self.exclude_attached_login_policy_groups = exclude_attached_login_policy_groups
         # The ID of the user group.
         self.group_id = group_id
         # The name of the user group.
         self.group_name = group_name
-        # Filters user groups by the identity provider ID.
+        # The ID of the identity provider used to filter user groups.
         self.idp_id = idp_id
-        # Specifies the ID of the associated logon policy for filtering.
+        # The ID of the logon policy used to filter user groups.
         self.login_policy_id = login_policy_id
-        # The page number for paging in the paged query.
+        # The page number for paging in a paged query.
         self.page_number = page_number
-        # The number of entries per page for paging in the paged query Settings. Maximum value: 100. Default value: 10.
+        # The page size Settings for paging in a paged query. Maximum value: 100. Default value: 10.
         self.page_size = page_size
         # > This parameter is not publicly available.
         self.solution_id = solution_id

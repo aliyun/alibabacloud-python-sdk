@@ -11,11 +11,11 @@ class GetUsersCountRequest(DaraModel):
         business_channel: str = None,
         solution_id: str = None,
     ):
-        # > This parameter is not available.
+        # > This parameter is not available for public use.
         self.biz_type = biz_type
         # The business channel type.
         self.business_channel = business_channel
-        # > This parameter is currently not available.
+        # > This parameter is currently not available for public use.
         self.solution_id = solution_id
 
     def validate(self):

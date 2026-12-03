@@ -22,22 +22,22 @@ class DescribeResourceGroupsRequest(DaraModel):
     ):
         # The agent subtype of the DesktopAgent resource group. Valid values: JVSClaw and HermesAgent.
         self.agent_type = agent_type
-        # The IDs of the cloud platform resource groups.
+        # The cloud platform resource group IDs.
         self.aliyun_resource_group_ids = aliyun_resource_group_ids
         # The channel tag.
         self.business_channel = business_channel
-        # > This parameter is not publicly available.
+        # > This parameter is not available for public use.
         self.need_contain_resource_group_with_office_site = need_contain_resource_group_with_office_site
         # The page number.
         self.page_number = page_number
         # The number of entries per page.
         self.page_size = page_size
         # > Fixed value: AliyunConsole.
-        # > - For Wuying Enterprise Edition, set this parameter to AliyunConsole. Other platforms are not publicly available.
+        # > - For Wuying Workspace Enterprise Edition, always pass AliyunConsole. Other platforms are not currently available for public use.
         self.platform = platform
         # The resource classification in the resource group.
         self.resource_classification = resource_classification
-        # The IDs of the resource groups.
+        # The list of resource group IDs.
         self.resource_group_ids = resource_group_ids
         # The name of the resource group.
         self.resource_group_name = resource_group_name

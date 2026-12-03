@@ -28,7 +28,7 @@ class CreateResourceGroupRequest(DaraModel):
         self.platform = platform
         # The category of the resource.
         self.resource_classification = resource_classification
-        # The description of the resource group. This parameter is optional. The description can be up to 500 characters in length and is saved as-is.
+        # The description of the resource group. This parameter is optional. The description can be up to 500 characters in length and is saved as the original value.
         self.resource_group_description = resource_group_description
         # The name of the resource group.
         self.resource_group_name = resource_group_name

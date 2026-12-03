@@ -11,7 +11,7 @@ class ModifyUserPolicyBasicInfoRequest(DaraModel):
         name: str = None,
         policy_id: str = None,
     ):
-        # The channel.
+        # The business channel.
         self.business_channel = business_channel
         # The policy name.
         self.name = name

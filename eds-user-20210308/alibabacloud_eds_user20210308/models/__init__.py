@@ -5,12 +5,21 @@ from __future__ import annotations
 from ._group_resources import GroupResources
 from ._third_app import ThirdApp
 from ._wa_id_permissions import WaIdPermissions
+from ._attach_user_login_policy_user_groups_request import AttachUserLoginPolicyUserGroupsRequest
+from ._attach_user_login_policy_user_groups_response_body import AttachUserLoginPolicyUserGroupsResponseBody
+from ._attach_user_login_policy_user_groups_response import AttachUserLoginPolicyUserGroupsResponse
+from ._authorize_sase_request import AuthorizeSaseRequest
+from ._authorize_sase_response_body import AuthorizeSaseResponseBody
+from ._authorize_sase_response import AuthorizeSaseResponse
 from ._batch_set_desktop_manager_request import BatchSetDesktopManagerRequest
 from ._batch_set_desktop_manager_response_body import BatchSetDesktopManagerResponseBody
 from ._batch_set_desktop_manager_response import BatchSetDesktopManagerResponse
 from ._change_user_password_request import ChangeUserPasswordRequest
 from ._change_user_password_response_body import ChangeUserPasswordResponseBody
 from ._change_user_password_response import ChangeUserPasswordResponse
+from ._check_sase_permission_request import CheckSasePermissionRequest
+from ._check_sase_permission_response_body import CheckSasePermissionResponseBody
+from ._check_sase_permission_response import CheckSasePermissionResponse
 from ._check_used_property_request import CheckUsedPropertyRequest
 from ._check_used_property_response_body import CheckUsedPropertyResponseBody
 from ._check_used_property_response import CheckUsedPropertyResponse
@@ -35,9 +44,15 @@ from ._create_users_response import CreateUsersResponse
 from ._delete_resource_group_request import DeleteResourceGroupRequest
 from ._delete_resource_group_response_body import DeleteResourceGroupResponseBody
 from ._delete_resource_group_response import DeleteResourceGroupResponse
+from ._delete_saml_idp_metadata_request import DeleteSamlIdpMetadataRequest
+from ._delete_saml_idp_metadata_response_body import DeleteSamlIdpMetadataResponseBody
+from ._delete_saml_idp_metadata_response import DeleteSamlIdpMetadataResponse
 from ._delete_user_property_value_request import DeleteUserPropertyValueRequest
 from ._delete_user_property_value_response_body import DeleteUserPropertyValueResponseBody
 from ._delete_user_property_value_response import DeleteUserPropertyValueResponse
+from ._describe_bound_ram_users_request import DescribeBoundRamUsersRequest
+from ._describe_bound_ram_users_response_body import DescribeBoundRamUsersResponseBody
+from ._describe_bound_ram_users_response import DescribeBoundRamUsersResponse
 from ._describe_group_user_request import DescribeGroupUserRequest
 from ._describe_group_user_response_body import DescribeGroupUserResponseBody
 from ._describe_group_user_response import DescribeGroupUserResponse
@@ -57,6 +72,9 @@ from ._describe_orgs_response import DescribeOrgsResponse
 from ._describe_resource_groups_request import DescribeResourceGroupsRequest
 from ._describe_resource_groups_response_body import DescribeResourceGroupsResponseBody
 from ._describe_resource_groups_response import DescribeResourceGroupsResponse
+from ._describe_third_apps_request import DescribeThirdAppsRequest
+from ._describe_third_apps_response_body import DescribeThirdAppsResponseBody
+from ._describe_third_apps_response import DescribeThirdAppsResponse
 from ._describe_user_request import DescribeUserRequest
 from ._describe_user_response_body import DescribeUserResponseBody
 from ._describe_user_response import DescribeUserResponse
@@ -67,6 +85,9 @@ from ._describe_users_request import DescribeUsersRequest
 from ._describe_users_shrink_request import DescribeUsersShrinkRequest
 from ._describe_users_response_body import DescribeUsersResponseBody
 from ._describe_users_response import DescribeUsersResponse
+from ._detach_user_login_policy_user_groups_request import DetachUserLoginPolicyUserGroupsRequest
+from ._detach_user_login_policy_user_groups_response_body import DetachUserLoginPolicyUserGroupsResponseBody
+from ._detach_user_login_policy_user_groups_response import DetachUserLoginPolicyUserGroupsResponse
 from ._filter_users_request import FilterUsersRequest
 from ._filter_users_shrink_request import FilterUsersShrinkRequest
 from ._filter_users_response_body import FilterUsersResponseBody
@@ -77,6 +98,9 @@ from ._get_ad_users_count_response import GetAdUsersCountResponse
 from ._get_manager_info_by_auth_code_request import GetManagerInfoByAuthCodeRequest
 from ._get_manager_info_by_auth_code_response_body import GetManagerInfoByAuthCodeResponseBody
 from ._get_manager_info_by_auth_code_response import GetManagerInfoByAuthCodeResponse
+from ._get_tenant_password_strategy_request import GetTenantPasswordStrategyRequest
+from ._get_tenant_password_strategy_response_body import GetTenantPasswordStrategyResponseBody
+from ._get_tenant_password_strategy_response import GetTenantPasswordStrategyResponse
 from ._get_users_count_request import GetUsersCountRequest
 from ._get_users_count_response_body import GetUsersCountResponseBody
 from ._get_users_count_response import GetUsersCountResponse
@@ -98,12 +122,24 @@ from ._lock_users_response import LockUsersResponse
 from ._modify_group_request import ModifyGroupRequest
 from ._modify_group_response_body import ModifyGroupResponseBody
 from ._modify_group_response import ModifyGroupResponse
+from ._modify_idp_status_request import ModifyIdpStatusRequest
+from ._modify_idp_status_response_body import ModifyIdpStatusResponseBody
+from ._modify_idp_status_response import ModifyIdpStatusResponse
+from ._modify_login_method_status_request import ModifyLoginMethodStatusRequest
+from ._modify_login_method_status_response_body import ModifyLoginMethodStatusResponseBody
+from ._modify_login_method_status_response import ModifyLoginMethodStatusResponse
 from ._modify_org_request import ModifyOrgRequest
 from ._modify_org_response_body import ModifyOrgResponseBody
 from ._modify_org_response import ModifyOrgResponse
 from ._modify_user_request import ModifyUserRequest
 from ._modify_user_response_body import ModifyUserResponseBody
 from ._modify_user_response import ModifyUserResponse
+from ._modify_user_basic_info_request import ModifyUserBasicInfoRequest
+from ._modify_user_basic_info_response_body import ModifyUserBasicInfoResponseBody
+from ._modify_user_basic_info_response import ModifyUserBasicInfoResponse
+from ._modify_user_login_policy_order_request import ModifyUserLoginPolicyOrderRequest
+from ._modify_user_login_policy_order_response_body import ModifyUserLoginPolicyOrderResponseBody
+from ._modify_user_login_policy_order_response import ModifyUserLoginPolicyOrderResponse
 from ._modify_user_policy_basic_info_request import ModifyUserPolicyBasicInfoRequest
 from ._modify_user_policy_basic_info_response_body import ModifyUserPolicyBasicInfoResponseBody
 from ._modify_user_policy_basic_info_response import ModifyUserPolicyBasicInfoResponse
@@ -125,21 +161,36 @@ from ._remove_mfa_device_response import RemoveMfaDeviceResponse
 from ._remove_org_request import RemoveOrgRequest
 from ._remove_org_response_body import RemoveOrgResponseBody
 from ._remove_org_response import RemoveOrgResponse
+from ._remove_org_children_request import RemoveOrgChildrenRequest
+from ._remove_org_children_response_body import RemoveOrgChildrenResponseBody
+from ._remove_org_children_response import RemoveOrgChildrenResponse
 from ._remove_property_request import RemovePropertyRequest
 from ._remove_property_response_body import RemovePropertyResponseBody
 from ._remove_property_response import RemovePropertyResponse
+from ._remove_third_apps_request import RemoveThirdAppsRequest
+from ._remove_third_apps_response_body import RemoveThirdAppsResponseBody
+from ._remove_third_apps_response import RemoveThirdAppsResponse
 from ._remove_user_login_policies_request import RemoveUserLoginPoliciesRequest
 from ._remove_user_login_policies_response_body import RemoveUserLoginPoliciesResponseBody
 from ._remove_user_login_policies_response import RemoveUserLoginPoliciesResponse
 from ._remove_users_request import RemoveUsersRequest
 from ._remove_users_response_body import RemoveUsersResponseBody
 from ._remove_users_response import RemoveUsersResponse
+from ._remove_wa_ids_request import RemoveWaIdsRequest
+from ._remove_wa_ids_response_body import RemoveWaIdsResponseBody
+from ._remove_wa_ids_response import RemoveWaIdsResponse
 from ._reset_user_password_request import ResetUserPasswordRequest
 from ._reset_user_password_response_body import ResetUserPasswordResponseBody
 from ._reset_user_password_response import ResetUserPasswordResponse
+from ._set_manager_user_request import SetManagerUserRequest
+from ._set_manager_user_response_body import SetManagerUserResponseBody
+from ._set_manager_user_response import SetManagerUserResponse
 from ._set_user_property_value_request import SetUserPropertyValueRequest
 from ._set_user_property_value_response_body import SetUserPropertyValueResponseBody
 from ._set_user_property_value_response import SetUserPropertyValueResponse
+from ._switch_office_site_login_request import SwitchOfficeSiteLoginRequest
+from ._switch_office_site_login_response_body import SwitchOfficeSiteLoginResponseBody
+from ._switch_office_site_login_response import SwitchOfficeSiteLoginResponse
 from ._sync_all_edu_info_response_body import SyncAllEduInfoResponseBody
 from ._sync_all_edu_info_response import SyncAllEduInfoResponse
 from ._transfer_resources_into_group_request import TransferResourcesIntoGroupRequest
@@ -163,6 +214,9 @@ from ._user_batch_join_group_response import UserBatchJoinGroupResponse
 from ._user_batch_quit_group_request import UserBatchQuitGroupRequest
 from ._user_batch_quit_group_response_body import UserBatchQuitGroupResponseBody
 from ._user_batch_quit_group_response import UserBatchQuitGroupResponse
+from ._verify_resource_ownership_unique_request import VerifyResourceOwnershipUniqueRequest
+from ._verify_resource_ownership_unique_response_body import VerifyResourceOwnershipUniqueResponseBody
+from ._verify_resource_ownership_unique_response import VerifyResourceOwnershipUniqueResponse
 from ._third_app import ThirdAppOidcSsoConfigEndpoints
 from ._third_app import ThirdAppOidcSsoConfig
 from ._third_app import ThirdAppSecrets
@@ -231,17 +285,27 @@ from ._update_property_response_body import UpdatePropertyResponseBodyUpdateResu
 from ._update_property_response_body import UpdatePropertyResponseBodyUpdateResultSavePropertyValueModelSavePropertyValues
 from ._update_property_response_body import UpdatePropertyResponseBodyUpdateResultSavePropertyValueModel
 from ._update_property_response_body import UpdatePropertyResponseBodyUpdateResult
+from ._verify_resource_ownership_unique_response_body import VerifyResourceOwnershipUniqueResponseBodyResources
 
 __all__ = [
     GroupResources,
     ThirdApp,
     WaIdPermissions,
+    AttachUserLoginPolicyUserGroupsRequest,
+    AttachUserLoginPolicyUserGroupsResponseBody,
+    AttachUserLoginPolicyUserGroupsResponse,
+    AuthorizeSaseRequest,
+    AuthorizeSaseResponseBody,
+    AuthorizeSaseResponse,
     BatchSetDesktopManagerRequest,
     BatchSetDesktopManagerResponseBody,
     BatchSetDesktopManagerResponse,
     ChangeUserPasswordRequest,
     ChangeUserPasswordResponseBody,
     ChangeUserPasswordResponse,
+    CheckSasePermissionRequest,
+    CheckSasePermissionResponseBody,
+    CheckSasePermissionResponse,
     CheckUsedPropertyRequest,
     CheckUsedPropertyResponseBody,
     CheckUsedPropertyResponse,
@@ -266,9 +330,15 @@ __all__ = [
     DeleteResourceGroupRequest,
     DeleteResourceGroupResponseBody,
     DeleteResourceGroupResponse,
+    DeleteSamlIdpMetadataRequest,
+    DeleteSamlIdpMetadataResponseBody,
+    DeleteSamlIdpMetadataResponse,
     DeleteUserPropertyValueRequest,
     DeleteUserPropertyValueResponseBody,
     DeleteUserPropertyValueResponse,
+    DescribeBoundRamUsersRequest,
+    DescribeBoundRamUsersResponseBody,
+    DescribeBoundRamUsersResponse,
     DescribeGroupUserRequest,
     DescribeGroupUserResponseBody,
     DescribeGroupUserResponse,
@@ -288,6 +358,9 @@ __all__ = [
     DescribeResourceGroupsRequest,
     DescribeResourceGroupsResponseBody,
     DescribeResourceGroupsResponse,
+    DescribeThirdAppsRequest,
+    DescribeThirdAppsResponseBody,
+    DescribeThirdAppsResponse,
     DescribeUserRequest,
     DescribeUserResponseBody,
     DescribeUserResponse,
@@ -298,6 +371,9 @@ __all__ = [
     DescribeUsersShrinkRequest,
     DescribeUsersResponseBody,
     DescribeUsersResponse,
+    DetachUserLoginPolicyUserGroupsRequest,
+    DetachUserLoginPolicyUserGroupsResponseBody,
+    DetachUserLoginPolicyUserGroupsResponse,
     FilterUsersRequest,
     FilterUsersShrinkRequest,
     FilterUsersResponseBody,
@@ -308,6 +384,9 @@ __all__ = [
     GetManagerInfoByAuthCodeRequest,
     GetManagerInfoByAuthCodeResponseBody,
     GetManagerInfoByAuthCodeResponse,
+    GetTenantPasswordStrategyRequest,
+    GetTenantPasswordStrategyResponseBody,
+    GetTenantPasswordStrategyResponse,
     GetUsersCountRequest,
     GetUsersCountResponseBody,
     GetUsersCountResponse,
@@ -329,12 +408,24 @@ __all__ = [
     ModifyGroupRequest,
     ModifyGroupResponseBody,
     ModifyGroupResponse,
+    ModifyIdpStatusRequest,
+    ModifyIdpStatusResponseBody,
+    ModifyIdpStatusResponse,
+    ModifyLoginMethodStatusRequest,
+    ModifyLoginMethodStatusResponseBody,
+    ModifyLoginMethodStatusResponse,
     ModifyOrgRequest,
     ModifyOrgResponseBody,
     ModifyOrgResponse,
     ModifyUserRequest,
     ModifyUserResponseBody,
     ModifyUserResponse,
+    ModifyUserBasicInfoRequest,
+    ModifyUserBasicInfoResponseBody,
+    ModifyUserBasicInfoResponse,
+    ModifyUserLoginPolicyOrderRequest,
+    ModifyUserLoginPolicyOrderResponseBody,
+    ModifyUserLoginPolicyOrderResponse,
     ModifyUserPolicyBasicInfoRequest,
     ModifyUserPolicyBasicInfoResponseBody,
     ModifyUserPolicyBasicInfoResponse,
@@ -356,21 +447,36 @@ __all__ = [
     RemoveOrgRequest,
     RemoveOrgResponseBody,
     RemoveOrgResponse,
+    RemoveOrgChildrenRequest,
+    RemoveOrgChildrenResponseBody,
+    RemoveOrgChildrenResponse,
     RemovePropertyRequest,
     RemovePropertyResponseBody,
     RemovePropertyResponse,
+    RemoveThirdAppsRequest,
+    RemoveThirdAppsResponseBody,
+    RemoveThirdAppsResponse,
     RemoveUserLoginPoliciesRequest,
     RemoveUserLoginPoliciesResponseBody,
     RemoveUserLoginPoliciesResponse,
     RemoveUsersRequest,
     RemoveUsersResponseBody,
     RemoveUsersResponse,
+    RemoveWaIdsRequest,
+    RemoveWaIdsResponseBody,
+    RemoveWaIdsResponse,
     ResetUserPasswordRequest,
     ResetUserPasswordResponseBody,
     ResetUserPasswordResponse,
+    SetManagerUserRequest,
+    SetManagerUserResponseBody,
+    SetManagerUserResponse,
     SetUserPropertyValueRequest,
     SetUserPropertyValueResponseBody,
     SetUserPropertyValueResponse,
+    SwitchOfficeSiteLoginRequest,
+    SwitchOfficeSiteLoginResponseBody,
+    SwitchOfficeSiteLoginResponse,
     SyncAllEduInfoResponseBody,
     SyncAllEduInfoResponse,
     TransferResourcesIntoGroupRequest,
@@ -394,6 +500,9 @@ __all__ = [
     UserBatchQuitGroupRequest,
     UserBatchQuitGroupResponseBody,
     UserBatchQuitGroupResponse,
+    VerifyResourceOwnershipUniqueRequest,
+    VerifyResourceOwnershipUniqueResponseBody,
+    VerifyResourceOwnershipUniqueResponse,
     ThirdAppOidcSsoConfigEndpoints,
     ThirdAppOidcSsoConfig,
     ThirdAppSecrets,
@@ -461,5 +570,6 @@ __all__ = [
     UpdatePropertyResponseBodyUpdateResultSavePropertyValueModelFailedPropertyValues,
     UpdatePropertyResponseBodyUpdateResultSavePropertyValueModelSavePropertyValues,
     UpdatePropertyResponseBodyUpdateResultSavePropertyValueModel,
-    UpdatePropertyResponseBodyUpdateResult
+    UpdatePropertyResponseBodyUpdateResult,
+    VerifyResourceOwnershipUniqueResponseBodyResources
 ]

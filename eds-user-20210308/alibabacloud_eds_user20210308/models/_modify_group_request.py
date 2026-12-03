@@ -16,7 +16,7 @@ class ModifyGroupRequest(DaraModel):
         self.business_channel = business_channel
         # The new description of the user group.
         self.description = description
-        # The ID of the user group.
+        # The user group ID.
         # 
         # This parameter is required.
         self.group_id = group_id

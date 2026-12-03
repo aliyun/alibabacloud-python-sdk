@@ -14,7 +14,7 @@ class DescribeResourceGroupsResponseBody(DaraModel):
         resource_group: List[main_models.DescribeResourceGroupsResponseBodyResourceGroup] = None,
         total_count: str = None,
     ):
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
         # The list of resource group information.
         self.resource_group = resource_group
@@ -78,7 +78,7 @@ class DescribeResourceGroupsResponseBodyResourceGroup(DaraModel):
     ):
         # The agent subtype of the DesktopAgent resource group. Valid values: JVSClaw and HermesAgent.
         self.agent_type = agent_type
-        # The ID of the Alibaba Cloud resource group.
+        # The Alibaba Cloud resource group ID.
         self.aliyun_resource_group_id = aliyun_resource_group_id
         # The list of application rules associated with the resource group.
         self.app_rules = app_rules
@@ -94,11 +94,11 @@ class DescribeResourceGroupsResponseBodyResourceGroup(DaraModel):
         self.resource_count = resource_count
         # The description of the resource group. If not set, an empty string is returned.
         self.resource_group_description = resource_group_description
-        # The ID of the resource group.
+        # The resource group ID.
         self.resource_group_id = resource_group_id
         # The name of the resource group.
         self.resource_group_name = resource_group_name
-        # > The scheduled tasks associated with the resource group.
+        # > The associated scheduled tasks.
         # > - The associated scheduled tasks take effect on the cloud computers in the resource group. If a cloud computer in the resource group is already associated with another scheduled task, the task associated with the resource group takes precedence.
         self.timers = timers
 
@@ -217,15 +217,15 @@ class DescribeResourceGroupsResponseBodyResourceGroupTimers(DaraModel):
         timer_status: str = None,
         type: str = None,
     ):
-        # The association status between the scheduled task and the resource group.
+        # The binding status of the scheduled task and the resource group.
         self.bind_status = bind_status
-        # The ID of the scheduled task.
+        # The scheduled task ID.
         self.id = id
-        # The name of the scheduled task.
+        # The scheduled task name.
         self.name = name
         # The running status of the scheduled task.
         self.timer_status = timer_status
-        # The type of the scheduled task.
+        # The scheduled task type.
         self.type = type
 
     def validate(self):
@@ -279,9 +279,9 @@ class DescribeResourceGroupsResponseBodyResourceGroupPolicies(DaraModel):
         is_default: bool = None,
         name: str = None,
     ):
-        # The ID of the policy.
+        # The policy ID.
         self.id = id
-        # Specifies whether the policy is the default policy.
+        # Indicates whether the policy is the default policy.
         self.is_default = is_default
         # The policy name.
         self.name = name
@@ -325,11 +325,11 @@ class DescribeResourceGroupsResponseBodyResourceGroupAppRules(DaraModel):
         name: str = None,
         type: int = None,
     ):
-        # The ID of the application rule.
+        # The application rule ID.
         self.id = id
-        # The name of the application rule.
+        # The application rule name.
         self.name = name
-        # The type of the application rule.
+        # The application rule type.
         self.type = type
 
     def validate(self):

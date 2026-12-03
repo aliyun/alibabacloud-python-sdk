@@ -18,7 +18,7 @@ class DescribeGroupsResponseBody(DaraModel):
         self.count = count
         # The list of user groups.
         self.groups = groups
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):
@@ -79,11 +79,11 @@ class DescribeGroupsResponseBodyGroups(DaraModel):
         self.attached_login_policy = attached_login_policy
         # The list of allocated resources.
         self.authed_resources = authed_resources
-        # The creation time in the ISO 8601 standard in the UTC+08:00 time zone.
+        # The creation time in the ISO 8601 format in the UTC+08:00 time zone.
         self.create_time = create_time
         # The description of the user group.
         self.description = description
-        # Indicates whether approval is required for downloads.
+        # Specifies whether approval is required for downloads.
         self.download_need_approval = download_need_approval
         # The ID of the user group.
         self.group_id = group_id
@@ -91,7 +91,7 @@ class DescribeGroupsResponseBodyGroups(DaraModel):
         self.group_name = group_name
         # Specifies whether file approval is enabled.
         self.transfer_file_need_approval = transfer_file_need_approval
-        # Indicates whether approval is required for uploads.
+        # Specifies whether approval is required for uploads.
         self.upload_need_approval = upload_need_approval
         # The number of members in the user group.
         self.user_count = user_count

@@ -67,7 +67,7 @@ class InitTenantAliasResponseBodyAliasInfo(DaraModel):
         self.alias_editable = alias_editable
         # The source of the organization ID.
         self.alias_source_type = alias_source_type
-        # The time when editing is allowed, in the YYYY-MM-DD HH:mm:ss format.
+        # The time when editing is allowed. The format is YYYY-MM-DD HH:mm:ss.
         self.next_modify_time = next_modify_time
 
     def validate(self):

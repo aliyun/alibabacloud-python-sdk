@@ -34,30 +34,30 @@ class DescribeUsersRequest(DaraModel):
         self.end_user_ids = end_user_ids
         # The list of usernames (EndUserId) to be exactly excluded.
         self.exclude_end_user_ids = exclude_end_user_ids
-        # Excludes convenience users that belong to the specified user group.
+        # The ID of the user group used to exclude convenience users.
         self.exclude_group_id = exclude_group_id
-        # The fuzzy search string. This parameter supports matching usernames (EndUserId) and email addresses (Email). This field supports wildcards (*). For example, if you set this field to `a*m`, all results where the username or email address starts with `a` and ends with `m` are returned.
+        # The fuzzy search string, which supports matching usernames (EndUserId) and email addresses (Email). This field supports wildcards (*). For example, if you set this field to `a*m`, all results whose username or email address starts with `a` and ends with `m` are returned.
         self.filter = filter
-        # The mapping of fuzzy match conditions for user information. This parameter supports usernames, nicknames, mobile phone numbers, email addresses, remarks, and employee IDs.
+        # The fuzzy match condition map for user information, which supports usernames, nicknames, mobile phone numbers, email addresses, remarks, and employee IDs.
         self.filter_map = filter_map
-        # Filters users based on the allocation relationship of specified resources. The mapping key is the resource type.
+        # Filters users based on the assignment relationships of specified resources. The map key is the resource type.
         self.filter_with_assigned_resource = filter_with_assigned_resource
-        # Filters users based on whether cloud resources are allocated.
+        # Filters users based on whether cloud resources are assigned.
         self.filter_with_assigned_resources = filter_with_assigned_resources
-        # The user group ID for exact match. Queries the list of accounts that belong to the specified user group.
+        # The user group ID for exact match.
         self.group_id = group_id
         # Specifies whether to query users in sub-organizations.
         self.is_query_all_sub_orgs = is_query_all_sub_orgs
         # The number of entries to return on each page in a paging query.
+        # 
         # - Valid values: 1 to 500.
         # - Default value: 200.
         self.max_results = max_results
-        # The token for the next query. You do not need to specify this parameter for the first call.      
-        # If the results returned in a single call do not include all entries, a non-empty NextToken is returned. You can use the returned NextToken in subsequent calls to continue the query.
+        # The pagination token for the next query. You do not need to specify this parameter for the first call. If a query does not return all results, a non-empty NextToken is returned. You can use the returned NextToken to continue the query.
         self.next_token = next_token
-        # The organization ID for exact match. Queries the list of accounts that belong to the specified organization.
+        # The organization ID for exact match.
         self.org_id = org_id
-        # The extended information of users to query.
+        # The extended user information to query.
         self.show_extras = show_extras
         self.solution_id = solution_id
         # The status.

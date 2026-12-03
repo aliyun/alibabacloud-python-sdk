@@ -17,7 +17,7 @@ class DescribeUserLoginPoliciesRequest(DaraModel):
         self.business_channel = business_channel
         # The policy name.
         self.name = name
-        # The list of policy IDs. This is a filter condition for the query.
+        # The list of policy IDs used as a filter condition for the query.
         self.policy_ids = policy_ids
 
     def validate(self):

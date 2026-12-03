@@ -17,7 +17,7 @@ class DescribeGroupUserResponseBody(DaraModel):
     ):
         # > **[Deprecated]** This field is deprecated.
         self.groups = groups
-        # The token for the next query. If NextToken is empty, all results have been returned.
+        # The pagination token for the next query. An empty NextToken indicates that all results have been retrieved.
         self.next_token = next_token
         # The ID of the request.
         self.request_id = request_id
@@ -101,7 +101,7 @@ class DescribeGroupUserResponseBodyUsers(DaraModel):
         self.email = email
         # The username.
         self.end_user_id = end_user_id
-        # The time when the user was created.
+        # The creation time.
         self.gmt_created = gmt_created
         # The time when the member was added.
         self.gmt_join_group = gmt_join_group
@@ -109,7 +109,7 @@ class DescribeGroupUserResponseBodyUsers(DaraModel):
         self.job_number = job_number
         # The display name.
         self.nick_name = nick_name
-        # The mobile phone number.
+        # The phone number.
         self.phone = phone
         # The remarks of the user.
         self.remark = remark

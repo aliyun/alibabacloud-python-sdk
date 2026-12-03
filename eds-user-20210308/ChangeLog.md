@@ -1,3 +1,6 @@
+2026-12-03 Version: 2.4.0
+- Generated python 2021-03-08 for eds-user.
+
 2026-11-11 Version: 2.3.0
 - Generated python 2021-03-08 for eds-user.
 

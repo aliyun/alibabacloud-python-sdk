@@ -14,7 +14,7 @@ class FilterUsersResponseBody(DaraModel):
         request_id: str = None,
         users: List[main_models.FilterUsersResponseBodyUsers] = None,
     ):
-        # The token for the next query. If a query does not return all results, the returned NextToken is not empty. You can pass the returned NextToken in a subsequent query to continue the query.
+        # The token for the next query. If a query does not return all results, the returned NextToken is not empty. You can pass the returned NextToken in the next query to continue querying.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
@@ -89,9 +89,9 @@ class FilterUsersResponseBodyUsers(DaraModel):
     ):
         # The date when the account is automatically locked, in the YYYY-MM-DD format.
         self.auto_lock_time = auto_lock_time
-        # The number of cloud computers assigned to the user.
+        # The number of cloud desktops assigned to the user.
         self.desktop_count = desktop_count
-        # The number of cloud computer pools authorized for the user. This value is returned when `IncludeDesktopGroupCount` is set to `true`.
+        # The number of cloud desktop pools authorized for the user. This value is returned when `IncludeDesktopGroupCount` is set to `true`.
         self.desktop_group_count = desktop_group_count
         # The email address.
         self.email = email
@@ -113,7 +113,7 @@ class FilterUsersResponseBodyUsers(DaraModel):
         self.owner_type = owner_type
         # The password of the user account is valid permanently by default. You can use this parameter to set a password validity period of 30 to 365 days. After the password expires, the end user must change the password before logging on again.
         # 
-        # > This feature is currently in invitational preview. To use this feature, submit a ticket.
+        # > This feature is in invitational preview. To use this feature, submit a ticket to apply for activation.
         self.password_expire_days = password_expire_days
         # The remaining days of the password validity period for the account.
         self.password_expire_rest_days = password_expire_rest_days
@@ -121,17 +121,17 @@ class FilterUsersResponseBodyUsers(DaraModel):
         self.phone = phone
         # The user nickname.
         self.real_nick_name = real_nick_name
-        # The user remarks.
+        # The remarks for the user.
         self.remark = remark
         # The list of resource policies associated with the convenience user.
         self.resource_policy_list = resource_policy_list
         # The status of the convenience user.
         self.status = status
-        # The supported logon identity sources.
+        # The supported identity sources for logon.
         self.support_login_idps = support_login_idps
         # The collection of user properties.
         self.user_set_properties_models = user_set_properties_models
-        # 用户来源的企业身份源类型，由后端根据企业身份源自定义列的显隐配置决定是否查询。取值：DINGDING（钉钉）、FEISHU（飞书）、WECHAT（企业微信）、ENTRA_ID（Microsoft Entra ID）。列隐藏、未配置或无企业身份源关联时为空。
+        # The enterprise identity source type for the user source. The backend determines whether to query this field based on the display and hide configurations of the custom columns for the enterprise identity source. Valid values: DINGDING (DingTalk), FEISHU (Lark), WECHAT (WeCom), and ENTRA_ID (Microsoft Entra ID). This field is empty when the column is hidden, not configured, or not associated with an enterprise identity source.
         self.user_source = user_source
 
     def validate(self):
@@ -608,9 +608,9 @@ class FilterUsersResponseBodyUsersExternalInfo(DaraModel):
         external_name: str = None,
         job_number: str = None,
     ):
-        # The name of the external account associated with the user.
+        # The name of the account associated with the user.
         self.external_name = external_name
-        # The external account, student ID, or employee ID associated with the user.
+        # The account, student ID, or employee ID associated with the user.
         self.job_number = job_number
 
     def validate(self):

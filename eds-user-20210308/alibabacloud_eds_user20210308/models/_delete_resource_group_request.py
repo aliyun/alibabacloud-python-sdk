@@ -19,7 +19,7 @@ class DeleteResourceGroupRequest(DaraModel):
         # 
         # > If the `ResourceGroupIds` parameter is not empty, both parameters take effect.
         self.resource_group_id = resource_group_id
-        # The list of IDs of the resource groups to delete.
+        # The IDs of the resource groups to delete.
         # 
         # > If the `ResourceGroupIds` parameter is not empty, both parameters take effect.
         self.resource_group_ids = resource_group_ids

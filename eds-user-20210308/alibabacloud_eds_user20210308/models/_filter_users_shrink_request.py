@@ -34,13 +34,13 @@ class FilterUsersShrinkRequest(DaraModel):
         self.business_channel = business_channel
         # The list of usernames (EndUserIds) to exclude by exact match.
         self.exclude_end_user_ids = exclude_end_user_ids
-        # The fuzzy search string. This parameter supports matching the username (EndUserId) and email address (Email). Wildcards (*) are supported. For example, if you set this parameter to a*m, all results where the username or email address starts with a and ends with m are returned.
+        # The fuzzy search string. This parameter supports matching the username (EndUserId) and email address (Email). Wildcards (\*) are supported. For example, if you set this parameter to a*m, all results where the username or email address starts with a and ends with m are returned.
         self.filter = filter
-        # The fuzzy match condition mapping for user information. This parameter supports fields such as the username, remarks, phone number, email address, nickname, and employee ID.
+        # The mapping of fuzzy match conditions for user information. This parameter supports fields such as username, description, phone number, email address, nickname, and employee ID.
         self.filter_map_shrink = filter_map_shrink
-        # Specifies whether to return the number of cloud computers assigned to the user.
+        # Specifies whether to return the number of cloud desktops assigned to the user.
         self.include_desktop_count = include_desktop_count
-        # Specifies whether to return the number of cloud computer pools assigned to the user.
+        # Specifies whether to return the number of cloud desktop pools assigned to the user.
         self.include_desktop_group_count = include_desktop_group_count
         # The list of convenience account usernames to include in the query results.
         self.include_end_user_ids = include_end_user_ids
@@ -50,9 +50,9 @@ class FilterUsersShrinkRequest(DaraModel):
         self.include_support_idps = include_support_idps
         # Specifies whether to query all sub-organizations.
         self.is_query_all_sub_orgs = is_query_all_sub_orgs
-        # The number of entries per page in a paged query. If the value exceeds 100, it is automatically reset to 100.
+        # The number of entries to return per page. If the value is greater than 100, it is automatically reset to 100.
         self.max_results = max_results
-        # The token for the next query. You do not need to specify this parameter when you call this operation for the first time. If the response does not contain all results, a non-empty NextToken is returned. You can use the returned NextToken in subsequent queries to obtain the remaining results.
+        # The token for the next query. You do not need to specify this parameter for the first call. If the response does not contain all results, the returned NextToken is not empty. You can use the returned NextToken in subsequent queries to retrieve the remaining results.
         self.next_token = next_token
         # The supported sorting parameters.
         self.order_param_shrink = order_param_shrink
@@ -60,13 +60,13 @@ class FilterUsersShrinkRequest(DaraModel):
         self.org_id = org_id
         # The account activation type.
         self.owner_type = owner_type
-        # The list of user attributes for fuzzy queries.
+        # The list of user attributes to use for fuzzy search.
         self.property_filter_param = property_filter_param
         # The list of attribute names and attribute values.
         self.property_key_value_filter_param = property_key_value_filter_param
-        # The switch mapping for additional response information. This parameter controls whether to include desktop policy information.
+        # The mapping of switches for additional return information. This parameter controls whether to display desktop policy information.
         self.show_extras = show_extras
-        # The user status used to filter results.
+        # The status used to filter users.
         self.status = status
 
     def validate(self):

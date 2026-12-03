@@ -23,9 +23,9 @@ class DescribeGroupUserRequest(DaraModel):
         self.filter = filter
         # The ID of the user group.
         self.group_id = group_id
-        # The number of entries to return per page for paging in a paged query.
+        # The number of entries to return per page in a paging query.
         self.max_results = max_results
-        # The token for the next query. You can obtain the token from the response parameters of the previous call to this operation.
+        # The pagination token for the next query. You can obtain this token from the response parameters of the previous call to this operation.
         self.next_token = next_token
         # > This parameter is not publicly available.
         self.solution_id = solution_id

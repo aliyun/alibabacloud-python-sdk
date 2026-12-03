@@ -73,13 +73,13 @@ class DescribeUserResponseBodyUser(DaraModel):
         self.extras = extras
         # The creation time.
         self.gmt_create = gmt_create
-        # The display nickname of the convenience user.
+        # The display nickname of the convenience account.
         self.nick_name = nick_name
         # The list of organization IDs.
         self.org_ids = org_ids
         # The list of organizations.
         self.org_paths = org_paths
-        # The mobile phone number.
+        # The phone number.
         self.phone = phone
         # The user properties.
         self.properties = properties
