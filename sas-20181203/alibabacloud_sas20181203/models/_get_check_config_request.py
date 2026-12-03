@@ -7,10 +7,13 @@ from darabonba.model import DaraModel
 class GetCheckConfigRequest(DaraModel):
     def __init__(
         self,
+        config_id: str = None,
         resource_directory_account_id: int = None,
     ):
-        # The ID of the China account in the resource folder for member accounts.
-        # >Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        # The policy ID.
+        self.config_id = config_id
+        # The ID of the Alibaba Cloud account for the member account in the resource directory.
+        # > Call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
@@ -21,6 +24,9 @@ class GetCheckConfigRequest(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.config_id is not None:
+            result['ConfigId'] = self.config_id
+
         if self.resource_directory_account_id is not None:
             result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
 
@@ -28,6 +34,9 @@ class GetCheckConfigRequest(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('ConfigId') is not None:
+            self.config_id = m.get('ConfigId')
+
         if m.get('ResourceDirectoryAccountId') is not None:
             self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 

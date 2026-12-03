@@ -11,19 +11,20 @@ class DeleteCheckPolicyRequest(DaraModel):
         self,
         policy_ids: List[int] = None,
         policy_type: str = None,
+        resource_directory_account_id: int = None,
     ):
-        # Array of policies to delete
+        # The array of policies to delete.
         # 
         # This parameter is required.
         self.policy_ids = policy_ids
-        # Policy type for custom check rule:
-        # 
-        # *   **STANDARD**: Standard-level policy
-        # *   **REQUIREMENT**: Requirement-level policy
-        # *   **SECTION**: Section-level policy
+        # The policy type of the custom check item rule. Valid values:
+        # - **STANDARD**: standard
+        # - **REQUIREMENT**: requirement
+        # - **SECTION**: section
         # 
         # This parameter is required.
         self.policy_type = policy_type
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         pass
@@ -39,6 +40,9 @@ class DeleteCheckPolicyRequest(DaraModel):
         if self.policy_type is not None:
             result['PolicyType'] = self.policy_type
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -48,6 +52,9 @@ class DeleteCheckPolicyRequest(DaraModel):
 
         if m.get('PolicyType') is not None:
             self.policy_type = m.get('PolicyType')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

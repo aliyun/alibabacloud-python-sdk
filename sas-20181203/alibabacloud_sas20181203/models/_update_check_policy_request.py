@@ -11,30 +11,32 @@ class UpdateCheckPolicyRequest(DaraModel):
         policy_id: int = None,
         policy_show_name: str = None,
         policy_type: str = None,
+        resource_directory_account_id: int = None,
         type: str = None,
     ):
-        # ID of the associated parent policy.
+        # The ID of the associated parent policy.
         # 
-        # (The specific dependency hierarchy, from low to high, is Section -> Requirement -> Standard).
+        # (The dependency hierarchy from lowest to highest is section, requirement, and standard.)
         self.dependent_policy_id = dependent_policy_id
-        # ID of the custom policy.
-        # > You can obtain this parameter by calling the [ListCheckPolicies](~~ListCheckPolicies~~) API.
+        # The ID of the custom policy.
+        # >You can call the [ListCheckPolicies](~~ListCheckPolicies~~) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.policy_id = policy_id
-        # Name of the custom classification.
+        # The name of the custom classification.
         self.policy_show_name = policy_show_name
-        # Classification type of the custom check item rule:
-        # - **STANDARD**: Add to standard.
-        # - **REQUIREMENT**: Add to requirement.
-        # - **SECTION**: Add to section.
+        # The policy classification type of the custom check item rule. Valid values:
+        # - **STANDARD**: Adds an associated standard.
+        # - **REQUIREMENT**: Adds an associated requirement.
+        # - **SECTION**: Adds an associated section.
         # 
         # This parameter is required.
         self.policy_type = policy_type
-        # Name of the associated major policy category (required when PolicyType is STANDARD):
-        # - **AISPM**: AI Configuration Management (AISPM).
-        # - **RISK**: Security Risk.
-        # - **COMPLIANCE**: Compliance Risk.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The name of the associated policy category. This parameter is required when PolicyType is set to STANDARD. Valid values:
+        # - **AISPM**: AI configuration management (AISPM).
+        # - **RISK**: Security risk.
+        # - **COMPLIANCE**: Compliance risk.
         self.type = type
 
     def validate(self):
@@ -57,6 +59,9 @@ class UpdateCheckPolicyRequest(DaraModel):
         if self.policy_type is not None:
             result['PolicyType'] = self.policy_type
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.type is not None:
             result['Type'] = self.type
 
@@ -75,6 +80,9 @@ class UpdateCheckPolicyRequest(DaraModel):
 
         if m.get('PolicyType') is not None:
             self.policy_type = m.get('PolicyType')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Type') is not None:
             self.type = m.get('Type')

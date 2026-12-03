@@ -1,3 +1,6 @@
+2026-12-03 Version: 12.0.1
+- Generated python 2018-12-03 for Sas.
+
 2026-10-28 Version: 10.3.3
 - Generated python 2018-12-03 for Sas.
 

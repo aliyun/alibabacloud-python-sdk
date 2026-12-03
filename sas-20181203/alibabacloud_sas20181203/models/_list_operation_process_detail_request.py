@@ -13,25 +13,29 @@ class ListOperationProcessDetailRequest(DaraModel):
         end_time: int = None,
         lang: str = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
         start_time: int = None,
         status_codes: List[int] = None,
         task_ids: List[str] = None,
     ):
-        # The page number of the current page in a paged query. Default value: 1.
+        # The current page number for paging in a paged query. Default value: 1.
         self.current_page = current_page
         # The end time of the query based on the task completion time. Unit: milliseconds.
         self.end_time = end_time
         # The language of the request and response. Default value: **zh**. Valid values:
-        # - **zh**: Chinese
-        # - **en**: English
+        # - **zh**: Chinese.
+        # - **en**: English.
         self.lang = lang
         # The number of entries per page.
         self.page_size = page_size
+        # The ID of the Resource Directory member account (Alibaba Cloud account).
+        # > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
         # The start time of the query based on the task creation time. Unit: milliseconds.
         self.start_time = start_time
-        # The list of operation subtask status codes.
+        # The list of status codes for the operation subtasks.
         self.status_codes = status_codes
-        # The list of operation task IDs. You can call the ListOperationProcess operation to obtain valid values. This parameter is required. If this parameter is not specified, the API returns 400 CspmParamIllegal.
+        # The list of operation task IDs. You can obtain valid values by calling ListOperationProcess. This parameter is required. If it is not provided, the API returns a 400 CspmParamIllegal error.
         self.task_ids = task_ids
 
     def validate(self):
@@ -53,6 +57,9 @@ class ListOperationProcessDetailRequest(DaraModel):
 
         if self.page_size is not None:
             result['PageSize'] = self.page_size
+
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
 
         if self.start_time is not None:
             result['StartTime'] = self.start_time
@@ -78,6 +85,9 @@ class ListOperationProcessDetailRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('StartTime') is not None:
             self.start_time = m.get('StartTime')

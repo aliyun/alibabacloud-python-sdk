@@ -12,35 +12,40 @@ class ListCheckRuleRequest(DaraModel):
         check_id: int = None,
         check_name: str = None,
         current_page: int = None,
+        effect_status: str = None,
         lang: str = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
         rule_type: str = None,
         scope_type: str = None,
         task_sources: List[str] = None,
     ):
         # The ID of the check item.
         # 
-        # > You can call the [ListCheckResult](~~ListCheckResult~~) API to get the check item ID.
+        # > You can call the [ListCheckResult](~~ListCheckResult~~) operation to obtain the check item ID.
         self.check_id = check_id
         # The name of the check item.
         self.check_name = check_name
-        # The page number displayed in a paginated query.
+        # The page number of the current page returned for a paging query.
         self.current_page = current_page
-        # Set the language type for the request and response messages. The default is **zh**. Values:
+        # The effective status of the whitelist.
+        self.effect_status = effect_status
+        # The language of the request and response. Default value: **zh**. Valid values:
         # 
         # - zh: Chinese
         # - en: English
         self.lang = lang
-        # The number of check items displayed per page in a paginated query. The default value is **20**, indicating 20 check items per page.
+        # The number of check items to return on each page for a paging query. Default value: **20**.
         self.page_size = page_size
-        # The type of rule. Default is **WHITE**. Values:
-        # - **WHITE**: Add to whitelist
+        self.resource_directory_account_id = resource_directory_account_id
+        # The rule type. Default value: **WHITE**. Valid values:
+        # - **WHITE**: whitelist
         self.rule_type = rule_type
-        # The scope where the rule applies. Values:
-        # - **INSTNACE**: Instance
-        # - **ITEM**: Check item
+        # The effective scope of the rule. Valid values:
+        # - **INSTNACE**: instance
+        # - **ITEM**: check item
         self.scope_type = scope_type
-        # List of task sources.
+        # The list of task sources.
         self.task_sources = task_sources
 
     def validate(self):
@@ -60,11 +65,17 @@ class ListCheckRuleRequest(DaraModel):
         if self.current_page is not None:
             result['CurrentPage'] = self.current_page
 
+        if self.effect_status is not None:
+            result['EffectStatus'] = self.effect_status
+
         if self.lang is not None:
             result['Lang'] = self.lang
 
         if self.page_size is not None:
             result['PageSize'] = self.page_size
+
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
 
         if self.rule_type is not None:
             result['RuleType'] = self.rule_type
@@ -88,11 +99,17 @@ class ListCheckRuleRequest(DaraModel):
         if m.get('CurrentPage') is not None:
             self.current_page = m.get('CurrentPage')
 
+        if m.get('EffectStatus') is not None:
+            self.effect_status = m.get('EffectStatus')
+
         if m.get('Lang') is not None:
             self.lang = m.get('Lang')
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('RuleType') is not None:
             self.rule_type = m.get('RuleType')

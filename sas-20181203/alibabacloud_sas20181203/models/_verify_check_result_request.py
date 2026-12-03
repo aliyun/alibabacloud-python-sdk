@@ -12,17 +12,19 @@ class VerifyCheckResultRequest(DaraModel):
         check_ids: List[int] = None,
         force: bool = None,
         instance_ids: List[str] = None,
+        resource_directory_account_id: int = None,
         task_source: str = None,
     ):
         # The list of check item IDs.
         self.check_ids = check_ids
         # Specifies whether to forcibly execute the specified check item. Default value: false.
         # 
-        # - true: Forcibly executes the specified check item. Forcible execution bypasses frequency and quantity limits and directly initiates the check, which may result in repeated executions within a short period.
-        # - false (default): Does not forcibly execute the specified check item. This ensures that the same check item is executed only once within a short period.
+        # - true: Forcibly executes the specified check item. Forcible execution means that the check item is initiated directly without being subject to frequency or quantity limits, which may result in repeated executions of the same check within a short period of time.
+        # - false (default): Does not forcibly execute the specified check item. This ensures that the same check item is executed only once within a short period of time.
         self.force = force
-        # The list of instance IDs for the check item assets.
+        # The list of instance IDs for the assets of the check items.
         self.instance_ids = instance_ids
+        self.resource_directory_account_id = resource_directory_account_id
         # The source of the task. Valid values:
         # 
         # - **YAO_CHI**: ApsaraDB console.
@@ -45,6 +47,9 @@ class VerifyCheckResultRequest(DaraModel):
         if self.instance_ids is not None:
             result['InstanceIds'] = self.instance_ids
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.task_source is not None:
             result['TaskSource'] = self.task_source
 
@@ -60,6 +65,9 @@ class VerifyCheckResultRequest(DaraModel):
 
         if m.get('InstanceIds') is not None:
             self.instance_ids = m.get('InstanceIds')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('TaskSource') is not None:
             self.task_source = m.get('TaskSource')

@@ -17,16 +17,17 @@ class UpdateCheckItemShrinkRequest(DaraModel):
         instance_sub_type: str = None,
         instance_type: str = None,
         remark: str = None,
+        resource_directory_account_id: int = None,
         risk_level: str = None,
         section_ids: List[int] = None,
         solution_shrink: str = None,
         status: str = None,
         vendor: str = None,
     ):
-        # The help information for the check item.
+        # The help information of the check item.
         self.assist_info_shrink = assist_info_shrink
-        # The ID of the custom check item to update.
-        # > You can call the [ListCheckItems](~~ListCheckItems~~) operation to obtain this parameter.
+        # The ID of the custom check item to be updated.
+        # > You can call the [ListCheckItems](~~ListCheckItems~~) operation to retrieve this parameter.
         # 
         # This parameter is required.
         self.check_id = check_id
@@ -37,31 +38,32 @@ class UpdateCheckItemShrinkRequest(DaraModel):
         # The description of the check item.
         self.description_shrink = description_shrink
         # The asset subtype of the cloud service.
-        # > You can call the [ListCloudAssetSchemas](~~ListCloudAssetSchemas~~) operation to obtain this parameter.
+        # > You can call the [ListCloudAssetSchemas](~~ListCloudAssetSchemas~~) operation to retrieve this parameter.
         self.instance_sub_type = instance_sub_type
         # The asset type of the cloud service.
-        # > You can call the [ListCloudAssetSchemas](~~ListCloudAssetSchemas~~) operation to obtain this parameter.
+        # > You can call the [ListCloudAssetSchemas](~~ListCloudAssetSchemas~~) operation to retrieve this parameter.
         self.instance_type = instance_type
-        # The remarks.
+        # The remark.
         self.remark = remark
+        self.resource_directory_account_id = resource_directory_account_id
         # The risk level of the check item. Valid values:
-        # - **HIGH**: High.
-        # - **MEDIUM**: Medium.
-        # - **LOW**: Low.
+        # - **HIGH**: High-risk.
+        # - **MEDIUM**: Medium-risk.
+        # - **LOW**: Low-risk.
         self.risk_level = risk_level
-        # The IDs of the sections associated with the check item.
+        # The array of section IDs associated with the check item.
         self.section_ids = section_ids
-        # The solution information for the check item.
+        # The solution information of the check item.
         self.solution_shrink = solution_shrink
         # The status of the check item. Valid values:
-        # - **EDIT**: Being edited.
+        # - **EDIT**: Editing.
         # - **RELEASE**: Published.
         # 
-        # > - Changing the status from **Published** to **Being edited** purges all historical records.
-        # > - Only check items in the **Published** status can be used for checks.
+        # > - Changing the status from **RELEASE** to **EDIT** clears all history records.
+        # > - Only check items in the **RELEASE** status can be used for checks.
         self.status = status
         # The cloud asset vendor.
-        # > You can call the [ListCloudAssetSchemas](~~ListCloudAssetSchemas~~) operation to obtain the available vendors.
+        # > You can call the [ListCloudAssetSchemas](~~ListCloudAssetSchemas~~) operation to retrieve the available vendors.
         self.vendor = vendor
 
     def validate(self):
@@ -95,6 +97,9 @@ class UpdateCheckItemShrinkRequest(DaraModel):
 
         if self.remark is not None:
             result['Remark'] = self.remark
+
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
 
         if self.risk_level is not None:
             result['RiskLevel'] = self.risk_level
@@ -138,6 +143,9 @@ class UpdateCheckItemShrinkRequest(DaraModel):
 
         if m.get('Remark') is not None:
             self.remark = m.get('Remark')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('RiskLevel') is not None:
             self.risk_level = m.get('RiskLevel')

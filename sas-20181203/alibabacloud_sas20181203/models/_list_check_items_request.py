@@ -15,26 +15,27 @@ class ListCheckItemsRequest(DaraModel):
         current_page: int = None,
         lang: str = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
         statuses: List[str] = None,
     ):
         # The ID of the check item.
         self.check_id = check_id
         # The name of the custom check item.
         self.check_show_name = check_show_name
-        # The source type of the situational awareness check item.
+        # The source type of the Threat Detection Service check item.
         self.check_types = check_types
-        # Specifies the page number to display when performing a paginated query. The starting value is **1**, and the default value is **1**.
+        # The page number of the current page to return during a paged query. For paging, pages start from **1**. Default value: **1**.
         self.current_page = current_page
-        # The language type for requests and responses. The default value is **zh**. Values:
-        # 
-        # - **zh**: Chinese
-        # 
-        # - **en**: English
+        # The language of the request and response. Default value: **zh**. Valid values:
+        # - **zh**: Chinese.
+        # - **en**: English.
         self.lang = lang
-        # Specifies the maximum number of data entries to display per page when performing a paginated query. The default number of data entries displayed per page is 20, and if the PageSize parameter is empty, it will default to returning 20 data entries.
-        # 
-        # > It is recommended that the PageSize value is not left empty.
+        # The maximum number of entries to return on each page during a paged query. The default paging size is 20. If this parameter is left empty, 20 entries are returned by default.
+        # > Specify a value for this parameter.
         self.page_size = page_size
+        # The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
         # The status of the check item.
         self.statuses = statuses
 
@@ -64,6 +65,9 @@ class ListCheckItemsRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.statuses is not None:
             result['Statuses'] = self.statuses
 
@@ -88,6 +92,9 @@ class ListCheckItemsRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Statuses') is not None:
             self.statuses = m.get('Statuses')

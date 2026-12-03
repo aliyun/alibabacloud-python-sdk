@@ -12,28 +12,39 @@ class ModifyCheckRuleRequest(DaraModel):
         self,
         add_instance_list: List[main_models.ModifyCheckRuleRequestAddInstanceList] = None,
         delete_instance_list: List[main_models.ModifyCheckRuleRequestDeleteInstanceList] = None,
+        effect_end_time: int = None,
+        effect_start_time: int = None,
+        effect_type: str = None,
         remark: str = None,
+        resource_directory_account_id: int = None,
         rule_id: int = None,
         rule_type: str = None,
         scope_type: str = None,
     ):
-        # The list of instances to add in this rule update. If no instances need to be added, you do not need to specify this parameter.
+        # The list of instances to add for this rule update. If no instances need to be added, you do not need to specify this parameter.
         self.add_instance_list = add_instance_list
-        # The list of instances to delete in this rule update. If no instances need to be deleted, you do not need to specify this parameter.
+        # The list of instances to remove for this rule update. If no instances need to be removed, you do not need to specify this parameter.
         self.delete_instance_list = delete_instance_list
-        # The remarks.
+        # The whitelist effective end time.
+        self.effect_end_time = effect_end_time
+        # The whitelist effective start time.
+        self.effect_start_time = effect_start_time
+        # The whitelist effective mode.
+        self.effect_type = effect_type
+        # The remark.
         self.remark = remark
+        self.resource_directory_account_id = resource_directory_account_id
         # The rule ID.
-        # > You can call the [ListCheckRule](https://help.aliyun.com/document_detail/2590599.html) operation to obtain this parameter.
+        # > You can call the [ListCheckRule](https://help.aliyun.com/document_detail/2590599.html) operation to retrieve this parameter.
         # 
         # This parameter is required.
         self.rule_id = rule_id
         # The rule type. Default value: **WHITE**. Valid values:
-        # - **WHITE**: whitelist.
+        # - **WHITE**: Whitelist.
         self.rule_type = rule_type
-        # The scope of the rule. Valid values:
-        # - **INSTNACE**: instance
-        # - **ITEM**: check item.
+        # The effective scope of the rule. Valid values:
+        # - **INSTNACE**: Instance.
+        # - **ITEM**: Check item.
         self.scope_type = scope_type
 
     def validate(self):
@@ -61,8 +72,20 @@ class ModifyCheckRuleRequest(DaraModel):
             for k1 in self.delete_instance_list:
                 result['DeleteInstanceList'].append(k1.to_map() if k1 else None)
 
+        if self.effect_end_time is not None:
+            result['EffectEndTime'] = self.effect_end_time
+
+        if self.effect_start_time is not None:
+            result['EffectStartTime'] = self.effect_start_time
+
+        if self.effect_type is not None:
+            result['EffectType'] = self.effect_type
+
         if self.remark is not None:
             result['Remark'] = self.remark
+
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
 
         if self.rule_id is not None:
             result['RuleId'] = self.rule_id
@@ -89,8 +112,20 @@ class ModifyCheckRuleRequest(DaraModel):
                 temp_model = main_models.ModifyCheckRuleRequestDeleteInstanceList()
                 self.delete_instance_list.append(temp_model.from_map(k1))
 
+        if m.get('EffectEndTime') is not None:
+            self.effect_end_time = m.get('EffectEndTime')
+
+        if m.get('EffectStartTime') is not None:
+            self.effect_start_time = m.get('EffectStartTime')
+
+        if m.get('EffectType') is not None:
+            self.effect_type = m.get('EffectType')
+
         if m.get('Remark') is not None:
             self.remark = m.get('Remark')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('RuleId') is not None:
             self.rule_id = m.get('RuleId')

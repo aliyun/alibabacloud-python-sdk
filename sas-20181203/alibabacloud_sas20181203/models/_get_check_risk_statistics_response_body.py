@@ -17,11 +17,11 @@ class GetCheckRiskStatisticsResponseBody(DaraModel):
     ):
         # The number of risk scenarios.
         self.count = count
-        # An array consisting of the statistics on check items that are used in risk scenarios.
+        # The list of statistics information for check items in risk scenarios.
         self.data = data
-        # The ID of the request, which is used to locate and troubleshoot issues.
+        # The ID of the request.
         self.request_id = request_id
-        # Historical check item statistics.
+        # The historical statistics of check items.
         self.summary = summary
 
     def validate(self):
@@ -83,17 +83,17 @@ class GetCheckRiskStatisticsResponseBodySummary(DaraModel):
         risk_days: int = None,
         risk_warning_cnt: int = None,
     ):
-        # Check items handled today.
+        # The number of check items handled today.
         self.handled_check_today = handled_check_today
-        # A risk item exists.
+        # The total number of historically handled check items.
         self.handled_check_total = handled_check_total
-        # Total days since check items were handled.
+        # The number of days for which historically handled check items are counted.
         self.handled_days = handled_days
-        # Check items that failed to pass the check.
+        # The number of failed check items.
         self.risk_check_cnt = risk_check_cnt
-        # Days since check items failed.
+        # The number of days for which failed check items are counted.
         self.risk_days = risk_days
-        # Risks to be handled.
+        # The number of pending risks.
         self.risk_warning_cnt = risk_warning_cnt
 
     def validate(self):
@@ -157,17 +157,17 @@ class GetCheckRiskStatisticsResponseBodyData(DaraModel):
         sub_statistics: List[main_models.GetCheckRiskStatisticsResponseBodyDataSubStatistics] = None,
         total_count: int = None,
     ):
-        # The number of high-risk items.
+        # The number of high-risk check items.
         self.high_warning_count = high_warning_count
-        # The number of low-risk items.
+        # The number of low-risk check items.
         self.low_warning_count = low_warning_count
-        # The number of medium-risk items.
+        # The number of medium-risk check items.
         self.medium_warning_count = medium_warning_count
         # The number of passed check items.
         self.pass_count = pass_count
         # The name of the risk scenario.
         self.scene_name = scene_name
-        # The statistics on check items that are used in the risk scenario by baseline type.
+        # The list of statistics information for baseline categorization check items in the risk scenario.
         self.sub_statistics = sub_statistics
         # The total number of check items.
         self.total_count = total_count
@@ -247,19 +247,19 @@ class GetCheckRiskStatisticsResponseBodyDataSubStatistics(DaraModel):
         total_count: int = None,
         type_name: str = None,
     ):
-        # The name of the baseline type.
+        # The name of the baseline category.
         self.alias = alias
-        # The number of high-risk items.
+        # The number of high-risk check items.
         self.high_warning_count = high_warning_count
-        # The number of low-risk items.
+        # The number of low-risk check items.
         self.low_warning_count = low_warning_count
-        # The number of medium-risk items.
+        # The number of medium-risk check items.
         self.medium_warning_count = medium_warning_count
         # The number of passed check items.
         self.pass_count = pass_count
         # The total number of check items.
         self.total_count = total_count
-        # The baseline type.
+        # The baseline category.
         self.type_name = type_name
 
     def validate(self):

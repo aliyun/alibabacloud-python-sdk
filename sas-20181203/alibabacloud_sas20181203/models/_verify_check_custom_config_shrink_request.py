@@ -14,6 +14,7 @@ class VerifyCheckCustomConfigShrinkRequest(DaraModel):
         custom_check_config_shrink: str = None,
         custom_configs: List[main_models.VerifyCheckCustomConfigShrinkRequestCustomConfigs] = None,
         repair_configs: List[main_models.VerifyCheckCustomConfigShrinkRequestRepairConfigs] = None,
+        resource_directory_account_id: int = None,
         type: str = None,
     ):
         # The ID of the check item.
@@ -24,7 +25,8 @@ class VerifyCheckCustomConfigShrinkRequest(DaraModel):
         self.custom_configs = custom_configs
         # The repair parameters supported by the repair feature of the check item.
         self.repair_configs = repair_configs
-        # The validation type for Threat Detection Service parameters. Valid values:
+        self.resource_directory_account_id = resource_directory_account_id
+        # The parameter validation type for Threat Detection Service. Valid values:
         # - **REPAIR_CONFIG**: repair and custom parameter validation (default).
         # - **CHECK_ITEM_CONFIG**: custom check item validation.
         self.type = type
@@ -60,6 +62,9 @@ class VerifyCheckCustomConfigShrinkRequest(DaraModel):
             for k1 in self.repair_configs:
                 result['RepairConfigs'].append(k1.to_map() if k1 else None)
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.type is not None:
             result['Type'] = self.type
 
@@ -85,6 +90,9 @@ class VerifyCheckCustomConfigShrinkRequest(DaraModel):
                 temp_model = main_models.VerifyCheckCustomConfigShrinkRequestRepairConfigs()
                 self.repair_configs.append(temp_model.from_map(k1))
 
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
+
         if m.get('Type') is not None:
             self.type = m.get('Type')
 
@@ -98,11 +106,11 @@ class VerifyCheckCustomConfigShrinkRequestRepairConfigs(DaraModel):
         operation: str = None,
         value: str = None,
     ):
-        # The ID of the repair flow that corresponds to the repair operation.
+        # The ID of the repair flow corresponding to the repair operation.
         self.flow_id = flow_id
-        # The name of the repair parameter for the check item. The name is unique within the check item.
+        # The name of the repair parameter for the check item. The name is unique within the same check item.
         self.name = name
-        # The operation type of the custom configuration item for the check item. Set this parameter to DELETE only for deletion operations. You do not need to specify this parameter for creation or update operations.
+        # The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when deleting the item. Do not set this parameter when creating or updating the item.
         self.operation = operation
         # The user-configured value string of the repair configuration item for the check item.
         self.value = value
@@ -152,9 +160,9 @@ class VerifyCheckCustomConfigShrinkRequestCustomConfigs(DaraModel):
         operation: str = None,
         value: str = None,
     ):
-        # The name of the custom configuration item for the check item. The name is unique within the check item.
+        # The name of the custom configuration item for the check item. The name is unique within the same check item.
         self.name = name
-        # The operation type of the custom configuration item for the check item. Set this parameter to DELETE only for deletion operations. You do not need to specify this parameter for creation or update operations.
+        # The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when deleting the item. Do not set this parameter when creating or updating the item.
         self.operation = operation
         # The user-configured value string of the custom configuration item for the check item.
         self.value = value

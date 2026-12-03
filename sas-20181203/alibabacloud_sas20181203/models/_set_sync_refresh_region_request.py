@@ -11,20 +11,21 @@ class SetSyncRefreshRegionRequest(DaraModel):
         self,
         default_region: int = None,
         region_ids: List[str] = None,
+        resource_directory_account_id: int = None,
         vendor: str = None,
     ):
         # The access type of the multi-cloud site. Valid values:
-        # - **0**: no default site is configured, and you can select regions as needed.
-        # - **1**: the current site is already the default site.
+        # - **0**: No default site is configured. You can select this site.
+        # - **1**: The current site is already the default site.
         self.default_region = default_region
-        # The list of regions to be synchronized for the current site.
+        # The list of regions to synchronize for the current site.
         self.region_ids = region_ids
+        self.resource_directory_account_id = resource_directory_account_id
         # The cloud asset vendor. Valid values:
-        # 
-        # - **Tencent**: Tencent Cloud.
-        # - **HUAWEICLOUD**: Huawei Cloud.
-        # - **Azure**: Azure.
-        # - **AWS**: AWS.
+        # - **Tencent**: Tencent Cloud
+        # - **HUAWEICLOUD**: Huawei Cloud
+        # - **Azure**: Azure
+        # - **AWS**: AWS
         self.vendor = vendor
 
     def validate(self):
@@ -41,6 +42,9 @@ class SetSyncRefreshRegionRequest(DaraModel):
         if self.region_ids is not None:
             result['RegionIds'] = self.region_ids
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.vendor is not None:
             result['Vendor'] = self.vendor
 
@@ -53,6 +57,9 @@ class SetSyncRefreshRegionRequest(DaraModel):
 
         if m.get('RegionIds') is not None:
             self.region_ids = m.get('RegionIds')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Vendor') is not None:
             self.vendor = m.get('Vendor')

@@ -12,11 +12,15 @@ class ChangeAssetRefreshTaskConfigRequest(DaraModel):
         self,
         asset_refresh_configs: List[main_models.ChangeAssetRefreshTaskConfigRequestAssetRefreshConfigs] = None,
         region_id: str = None,
+        resource_directory_account_id: int = None,
     ):
         # The list of asset refresh configurations.
         self.asset_refresh_configs = asset_refresh_configs
-        # The region of the Security Center instance.
+        # The region ID of the Security Center instance.
         self.region_id = region_id
+        # The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         if self.asset_refresh_configs:
@@ -37,6 +41,9 @@ class ChangeAssetRefreshTaskConfigRequest(DaraModel):
         if self.region_id is not None:
             result['RegionId'] = self.region_id
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -49,6 +56,9 @@ class ChangeAssetRefreshTaskConfigRequest(DaraModel):
 
         if m.get('RegionId') is not None:
             self.region_id = m.get('RegionId')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 
@@ -64,7 +74,7 @@ class ChangeAssetRefreshTaskConfigRequestAssetRefreshConfigs(DaraModel):
         # The configuration type. Valid values:
         # - **0**: Host refresh task
         # - **1**: Cloud service refresh task
-        # - **2**: AccessKey scheduled check task
+        # - **2**: Scheduled AccessKey (AK) verification task
         self.refresh_config_type = refresh_config_type
         # The synchronization cycle. Valid values:
         # 
@@ -79,7 +89,7 @@ class ChangeAssetRefreshTaskConfigRequestAssetRefreshConfigs(DaraModel):
         #  - **1**: Enabled
         # - **0**: Disabled
         self.status = status
-        # The ID of the specified AccessKey record when you configure an AccessKey scheduled check task.
+        # The ID of the specified AccessKey (AK) record when a scheduled AK verification task is configured.
         self.target_id = target_id
         # The cloud asset vendor. Valid values:
         # 

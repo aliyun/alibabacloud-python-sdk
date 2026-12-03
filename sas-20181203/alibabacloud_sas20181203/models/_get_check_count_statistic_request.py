@@ -10,25 +10,25 @@ class GetCheckCountStatisticRequest(DaraModel):
     def __init__(
         self,
         lang: str = None,
+        resource_directory_account_id: int = None,
         statistic_type: str = None,
         task_sources: List[str] = None,
         vendors: List[str] = None,
     ):
-        # Language parameter
+        # The language parameter.
         self.lang = lang
-        # The type of the statistics. Valid values:
-        # 
-        # - **user**: the top five users that are granted excessive permissions.
-        # 
-        # - **role**: the top five roles that are granted excessive permissions.
-        # 
-        # - **instance**: the top five cloud services on which risks are detected.
-        # 
-        # - **host**: the top five servers on which baseline risks are detected.
+        # The ID of the member accounts of the resource folder (Alibaba Cloud account).
+        # > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The data statistics type. Valid values:
+        # - **user**: The top 5 over-authorized users.
+        # - **role**: The top 5 over-authorized roles.
+        # - **instance**: The top 5 risky cloud services.
+        # - **host**: The top 5 servers with baseline risks.
         self.statistic_type = statistic_type
-        # Task source.
+        # The task sources.
         self.task_sources = task_sources
-        # The cloud service providers.
+        # The list of cloud providers.
         self.vendors = vendors
 
     def validate(self):
@@ -41,6 +41,9 @@ class GetCheckCountStatisticRequest(DaraModel):
             result = _map
         if self.lang is not None:
             result['Lang'] = self.lang
+
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
 
         if self.statistic_type is not None:
             result['StatisticType'] = self.statistic_type
@@ -57,6 +60,9 @@ class GetCheckCountStatisticRequest(DaraModel):
         m = m or dict()
         if m.get('Lang') is not None:
             self.lang = m.get('Lang')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('StatisticType') is not None:
             self.statistic_type = m.get('StatisticType')

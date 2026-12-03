@@ -12,20 +12,21 @@ class RemoveCheckResultWhiteListRequest(DaraModel):
         check_group_id: str = None,
         check_ids: List[int] = None,
         instance_ids: List[str] = None,
+        resource_directory_account_id: int = None,
         rule_id: int = None,
         type: str = None,
     ):
-        # This parameter is deprecated.
+        # **[Deprecated]**.
         self.check_group_id = check_group_id
-        # The IDs of the check items.
+        # The list of check item IDs.
         self.check_ids = check_ids
-        # A set of cloud product instance IDs that require validation.
+        # The set of cloud service instance IDs to be verified.
         self.instance_ids = instance_ids
+        self.resource_directory_account_id = resource_directory_account_id
         # The ID of the whitelist rule.
-        # 
-        # >  You can call the [ListCheckResult](~~ListCheckResult~~) operation to query the IDs of whitelist rules.
+        # > You can call the [ListCheckResult](~~ListCheckResult~~) operation to obtain the whitelist rule ID.
         self.rule_id = rule_id
-        # This parameter is deprecated.
+        # **[Deprecated]**.
         self.type = type
 
     def validate(self):
@@ -45,6 +46,9 @@ class RemoveCheckResultWhiteListRequest(DaraModel):
         if self.instance_ids is not None:
             result['InstanceIds'] = self.instance_ids
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.rule_id is not None:
             result['RuleId'] = self.rule_id
 
@@ -63,6 +67,9 @@ class RemoveCheckResultWhiteListRequest(DaraModel):
 
         if m.get('InstanceIds') is not None:
             self.instance_ids = m.get('InstanceIds')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('RuleId') is not None:
             self.rule_id = m.get('RuleId')

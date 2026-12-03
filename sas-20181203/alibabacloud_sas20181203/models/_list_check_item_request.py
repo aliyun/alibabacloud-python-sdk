@@ -12,17 +12,19 @@ class ListCheckItemRequest(DaraModel):
         current_page: int = None,
         lang: str = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
         task_sources: List[str] = None,
     ):
-        # The page number from which query results are displayed. Default value: **1**, which means results start from page 1.
+        # The page number of the returned results. Default value: **1**.
         self.current_page = current_page
-        # The language type for requests and responses. Default value: **zh**. Valid values:
+        # The language of the request and response. Default value: **zh**. Valid values:
         # 
-        # - **zh**: Chinese
-        # - **en**: English
+        # - **zh**: Chinese.
+        # - **en**: English.
         self.lang = lang
-        # The maximum number of entries per page in a paged query. Default value: **20**.
+        # The maximum number of entries to display per page during paging in a paged query. Default value: **20**.
         self.page_size = page_size
+        self.resource_directory_account_id = resource_directory_account_id
         # The list of task sources.
         self.task_sources = task_sources
 
@@ -43,6 +45,9 @@ class ListCheckItemRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.task_sources is not None:
             result['TaskSources'] = self.task_sources
 
@@ -58,6 +63,9 @@ class ListCheckItemRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('TaskSources') is not None:
             self.task_sources = m.get('TaskSources')

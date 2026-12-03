@@ -18,7 +18,7 @@ class ListOperationProcessDetailResponseBody(DaraModel):
         self.page_info = page_info
         # The list of operation subtask information.
         self.process_details = process_details
-        # The request ID.
+        # The unique ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -88,20 +88,20 @@ class ListOperationProcessDetailResponseBodyProcessDetails(DaraModel):
         self.checks = checks
         # The timestamp when the task was created. Unit: milliseconds.
         self.create_time = create_time
-        # The operation subtask ID.
+        # The ID of the operation subtask.
         self.detail_task_id = detail_task_id
         # The timestamp when the operation subtask ended. Unit: milliseconds.
         self.end_time = end_time
         # The timestamp when the operation subtask started. Unit: milliseconds.
         self.start_time = start_time
-        # The operation subtask status code. Valid values:
+        # The status code of the operation subtask. Valid values:
         # - 0: Not started.
         # - 1: Checking.
-        # - 2: Succeeded.
+        # - 2: Successful.
         # - 3: Timed out.
         # - 4: Failed.
         self.status_code = status_code
-        # The operation subtask ID.
+        # The ID of the operation subtask.
         self.task_id = task_id
 
     def validate(self):
@@ -231,9 +231,9 @@ class ListOperationProcessDetailResponseBodyPageInfo(DaraModel):
         page_size: int = None,
         total_count: int = None,
     ):
-        # The number of entries on the current page.
+        # The number of entries returned on the current page.
         self.count = count
-        # The page number of the current page in a paged query.
+        # The page number of the current page for paging in a paged query.
         self.current_page = current_page
         # The number of entries per page.
         self.page_size = page_size

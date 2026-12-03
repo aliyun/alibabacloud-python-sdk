@@ -9,10 +9,12 @@ from darabonba.model import DaraModel
 class ListAssetSelectionSelectedTargetRequest(DaraModel):
     def __init__(
         self,
+        resource_directory_account_id: int = None,
         selection_key: str = None,
         target_list: List[str] = None,
     ):
-        # The unique identifier for the current asset selection.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The unique identifier for this asset selection.
         # 
         # This parameter is required.
         self.selection_key = selection_key
@@ -27,6 +29,9 @@ class ListAssetSelectionSelectedTargetRequest(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.selection_key is not None:
             result['SelectionKey'] = self.selection_key
 
@@ -37,6 +42,9 @@ class ListAssetSelectionSelectedTargetRequest(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
+
         if m.get('SelectionKey') is not None:
             self.selection_key = m.get('SelectionKey')
 

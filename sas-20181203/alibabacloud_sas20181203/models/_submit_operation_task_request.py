@@ -15,6 +15,7 @@ class SubmitOperationTaskRequest(DaraModel):
         operation_task_instances: List[main_models.SubmitOperationTaskRequestOperationTaskInstances] = None,
         relation_key: str = None,
         repair_temp_param: List[main_models.SubmitOperationTaskRequestRepairTempParam] = None,
+        resource_directory_account_id: int = None,
         type: str = None,
     ):
         # The ID of the check item.
@@ -34,6 +35,7 @@ class SubmitOperationTaskRequest(DaraModel):
         self.relation_key = relation_key
         # The temporary parameters required for the remediation task.
         self.repair_temp_param = repair_temp_param
+        self.resource_directory_account_id = resource_directory_account_id
         # The task type for the submitted task. Valid values:
         # - REPAIR: remediation task
         # - ROLLBACK: rollback task
@@ -75,6 +77,9 @@ class SubmitOperationTaskRequest(DaraModel):
             for k1 in self.repair_temp_param:
                 result['RepairTempParam'].append(k1.to_map() if k1 else None)
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.type is not None:
             result['Type'] = self.type
 
@@ -102,6 +107,9 @@ class SubmitOperationTaskRequest(DaraModel):
             for k1 in m.get('RepairTempParam'):
                 temp_model = main_models.SubmitOperationTaskRequestRepairTempParam()
                 self.repair_temp_param.append(temp_model.from_map(k1))
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Type') is not None:
             self.type = m.get('Type')

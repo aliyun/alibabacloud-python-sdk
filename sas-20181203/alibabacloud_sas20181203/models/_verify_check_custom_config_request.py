@@ -14,6 +14,7 @@ class VerifyCheckCustomConfigRequest(DaraModel):
         custom_check_config: main_models.VerifyCheckCustomConfigRequestCustomCheckConfig = None,
         custom_configs: List[main_models.VerifyCheckCustomConfigRequestCustomConfigs] = None,
         repair_configs: List[main_models.VerifyCheckCustomConfigRequestRepairConfigs] = None,
+        resource_directory_account_id: int = None,
         type: str = None,
     ):
         # The ID of the check item.
@@ -24,7 +25,8 @@ class VerifyCheckCustomConfigRequest(DaraModel):
         self.custom_configs = custom_configs
         # The repair parameters supported by the repair feature of the check item.
         self.repair_configs = repair_configs
-        # The validation type for Threat Detection Service parameters. Valid values:
+        self.resource_directory_account_id = resource_directory_account_id
+        # The parameter validation type for Threat Detection Service. Valid values:
         # - **REPAIR_CONFIG**: repair and custom parameter validation (default).
         # - **CHECK_ITEM_CONFIG**: custom check item validation.
         self.type = type
@@ -62,6 +64,9 @@ class VerifyCheckCustomConfigRequest(DaraModel):
             for k1 in self.repair_configs:
                 result['RepairConfigs'].append(k1.to_map() if k1 else None)
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.type is not None:
             result['Type'] = self.type
 
@@ -88,6 +93,9 @@ class VerifyCheckCustomConfigRequest(DaraModel):
                 temp_model = main_models.VerifyCheckCustomConfigRequestRepairConfigs()
                 self.repair_configs.append(temp_model.from_map(k1))
 
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
+
         if m.get('Type') is not None:
             self.type = m.get('Type')
 
@@ -101,11 +109,11 @@ class VerifyCheckCustomConfigRequestRepairConfigs(DaraModel):
         operation: str = None,
         value: str = None,
     ):
-        # The ID of the repair flow that corresponds to the repair operation.
+        # The ID of the repair flow corresponding to the repair operation.
         self.flow_id = flow_id
-        # The name of the repair parameter for the check item. The name is unique within the check item.
+        # The name of the repair parameter for the check item. The name is unique within the same check item.
         self.name = name
-        # The operation type of the custom configuration item for the check item. Set this parameter to DELETE only for deletion operations. You do not need to specify this parameter for creation or update operations.
+        # The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when deleting the item. Do not set this parameter when creating or updating the item.
         self.operation = operation
         # The user-configured value string of the repair configuration item for the check item.
         self.value = value
@@ -155,9 +163,9 @@ class VerifyCheckCustomConfigRequestCustomConfigs(DaraModel):
         operation: str = None,
         value: str = None,
     ):
-        # The name of the custom configuration item for the check item. The name is unique within the check item.
+        # The name of the custom configuration item for the check item. The name is unique within the same check item.
         self.name = name
-        # The operation type of the custom configuration item for the check item. Set this parameter to DELETE only for deletion operations. You do not need to specify this parameter for creation or update operations.
+        # The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when deleting the item. Do not set this parameter when creating or updating the item.
         self.operation = operation
         # The user-configured value string of the custom configuration item for the check item.
         self.value = value
@@ -203,42 +211,42 @@ class VerifyCheckCustomConfigRequestCustomCheckConfig(DaraModel):
         instance_type: str = None,
         vendor: str = None,
     ):
-        # The definition rule of the custom check item.
+        # The definition rule for the custom check item.
         self.check_rule = check_rule
-        # The asset instance on which you want to test the rule.
+        # The asset instance used to test the rule.
         self.cloud_asset_instance = cloud_asset_instance
         # The asset subtype of the cloud service.
         self.instance_sub_type = instance_sub_type
         # The asset type of the cloud service. Valid values:
         # 
-        # - **ECS**: server
-        # - **SLB**: load balancing
-        # - **RDS**: ApsaraDB RDS database
-        # - **MONGODB**: ApsaraDB for MongoDB database
-        # - **KVSTORE**: ApsaraDB for Redis database
-        # - **ACR**: ACR
-        # - **CSK**: CSK
-        # - **VPC**: VPC
-        # - **ACTIONTRAIL**: ActionTrail
-        # - **CDN**: CDN
-        # - **CAS**: Certificate Management Service (formerly SSL Certificates Service)
-        # - **RDC**: Apsara Devops
-        # - **RAM**: RAM
-        # - **DDOS**: distributed deny of service
-        # - **WAF**: WAF
-        # - **OSS**: access control
-        # - **POLARDB**: POLARDB
-        # - **POSTGRESQL**: PostgreSQL
-        # - **MSE**: MSE
-        # - **NAS**: NAS
-        # - **SDDP**: SDDP
-        # - **EIP**: EIP.
+        # - **ECS**: cloud server.
+        # - **SLB**: load balancing.
+        # - **RDS**: RDS database.
+        # - **MONGODB**: MongoDB database.
+        # - **KVSTORE**: Redis database.
+        # - **ACR**: Container Registry (ACR).
+        # - **CSK**: Container Service for Kubernetes (CSK).
+        # - **VPC**: Virtual Private Cloud (VPC).
+        # - **ACTIONTRAIL**: ActionTrail.
+        # - **CDN**: Content Delivery Network (CDN).
+        # - **CAS**: SSL Certificates Service.
+        # - **RDC**: Apsara Devops.
+        # - **RAM**: Resource Access Management (RAM).
+        # - **DDOS**: distributed denial of service.
+        # - **WAF**: Web Application Firewall (WAF).
+        # - **OSS**: Object Storage Service (OSS).
+        # - **POLARDB**: PolarDB.
+        # - **POSTGRESQL**: PostgreSQL.
+        # - **MSE**: Microservices Engine (MSE).
+        # - **NAS**: File Storage NAS.
+        # - **SDDP**: Sensitive Data Discovery and Protection (SDDP).
+        # - **EIP**: Elastic IP Address (EIP).
         self.instance_type = instance_type
         # The cloud asset vendor. Valid values:
-        # - **ALIYUN**: Alibaba Cloud
-        # - **Tencent**: Tencent Cloud
-        # - **HUAWEICLOUD**: Huawei Cloud
-        # - **Azure**: Microsoft Azure
+        # - **ALIYUN**: Alibaba Cloud.
+        # - **Tencent**: Tencent Cloud.
+        # - **HUAWEICLOUD**: Huawei Cloud.
+        # - **Azure**: Microsoft Azure.
         # - **AWS**: Amazon Web Services (AWS).
         self.vendor = vendor
 

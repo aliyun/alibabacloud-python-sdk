@@ -17,38 +17,38 @@ class ListCheckPoliciesRequest(DaraModel):
         policy_id: int = None,
         policy_show_name: str = None,
         policy_type: str = None,
+        resource_directory_account_id: int = None,
         type: str = None,
     ):
-        # The types of policies to be queried (default queries both custom and system predefined policies).
+        # The types of policies to query. By default, both custom and system predefined policies are queried.
         self.check_types = check_types
-        # Specifies the page number from which to start displaying the query results. The starting value is **1**. The default value is **1**, indicating that the display starts from the **1st** page.
+        # The page number of the page to return. Pages start from page **1**. Default value: **1**.
         self.current_page = current_page
-        # ID of the associated parent policy.
-        # 
-        # (The specific dependency relationship from low to high is: Section -> Requirement -> Standard)
+        # The ID of the associated parent policy. The dependency hierarchy from lowest to highest is section, requirement, and standard.
         self.dependent_policy_id = dependent_policy_id
-        # Language type for request and response messages, with a default value of **zh**. Possible values:
-        # - **zh**: Chinese
-        # - **en**: English
+        # The language of the request and response. Default value: **zh**. Valid values:
+        # - **zh**: Chinese.
+        # - **en**: English.
         self.lang = lang
-        # Number of check item information entries displayed per page during pagination. The default value is **50**, indicating 50 entries per page.
+        # The number of check item entries to return per page in a paging query. Default value: **50**.
         self.page_size = page_size
-        # ID of the newly added classification setting.
+        # The ID of the classification setting.
         self.policy_id = policy_id
-        # Name of the newly added classification setting.
+        # The name of the classification setting.
         self.policy_show_name = policy_show_name
-        # Policy type of the custom check item rule:
-        # - **STANDARD**: New standard
-        # - **REQUIREMENT**: New requirement
-        # - **SECTION**: New section
+        # The policy type of the custom check item rule. Valid values:
+        # - **STANDARD**: Standard.
+        # - **REQUIREMENT**: Requirement.
+        # - **SECTION**: Section.
         # 
         # This parameter is required.
         self.policy_type = policy_type
-        # Name of the associated major policy category (required when PolicyType is STANDARD):
-        # - **AISPM**: AI Configuration Management (AI-SPM)
-        # - **IDENTITY_PERMISSION**: Identity and Permission Management (CIEM)
-        # - **RISK**: Security Risk
-        # - **COMPLIANCE**: Compliance Risk
+        self.resource_directory_account_id = resource_directory_account_id
+        # The name of the associated policy category. This parameter is required when PolicyType is set to STANDARD. Valid values:
+        # - **AISPM**: AI configuration management (AI-SPM).
+        # - **IDENTITY_PERMISSION**: Identity and permission management (CIEM).
+        # - **RISK**: Security risk.
+        # - **COMPLIANCE**: Compliance risk.
         self.type = type
 
     def validate(self):
@@ -83,6 +83,9 @@ class ListCheckPoliciesRequest(DaraModel):
         if self.policy_type is not None:
             result['PolicyType'] = self.policy_type
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.type is not None:
             result['Type'] = self.type
 
@@ -113,6 +116,9 @@ class ListCheckPoliciesRequest(DaraModel):
 
         if m.get('PolicyType') is not None:
             self.policy_type = m.get('PolicyType')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('Type') is not None:
             self.type = m.get('Type')

@@ -10,22 +10,22 @@ class GetCheckDetailRequest(DaraModel):
         check_id: int = None,
         lang: str = None,
         region_id: str = None,
+        resource_directory_account_id: int = None,
     ):
         # The ID of the check item.
-        # 
-        # >  You can call the [ListCheckResult](~~ListCheckResult~~) operation to query the IDs of check items.
+        # > You can call the [ListCheckResult](~~ListCheckResult~~) operation to retrieve this data.
         # 
         # This parameter is required.
         self.check_id = check_id
-        # The language of the content within the request and response. Default value: **zh**. Valid values:
+        # Specifies the language type for the request and response messages. Default value: **zh**. Valid values:
         # 
-        # *   **zh**: Chinese.
-        # *   **en**: English.
+        # - **zh**: Chinese
+        # - **en**: English
         self.lang = lang
-        # The region ID of the instance.
-        # 
-        # >  You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the region ID.
+        # The ID of the region where the instance resides.
+        # > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to retrieve this data.
         self.region_id = region_id
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         pass
@@ -44,6 +44,9 @@ class GetCheckDetailRequest(DaraModel):
         if self.region_id is not None:
             result['RegionId'] = self.region_id
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -56,6 +59,9 @@ class GetCheckDetailRequest(DaraModel):
 
         if m.get('RegionId') is not None:
             self.region_id = m.get('RegionId')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         return self
 

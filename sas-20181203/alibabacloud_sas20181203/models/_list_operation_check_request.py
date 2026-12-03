@@ -14,28 +14,34 @@ class ListOperationCheckRequest(DaraModel):
         end_time: int = None,
         lang: str = None,
         operation_task_instances: List[main_models.ListOperationCheckRequestOperationTaskInstances] = None,
+        resource_directory_account_id: int = None,
         start_time: int = None,
         type: str = None,
     ):
-        # The check item ID.
+        # The ID of the check item.
         # > Call the [ListCheckResult](~~ListCheckResult~~) operation to obtain this parameter.
-        # This parameter is required. If you do not specify this parameter, the API returns a 400 error.
+        # This parameter is required. If this parameter is not provided, the operation returns the CspmParamIllegal (invalid parameter) error.
         self.check_id = check_id
-        # The timestamp of the task end time to query. Unit: milliseconds.
+        # The timestamp of the end time of the queried task, in milliseconds.
         self.end_time = end_time
         # The language of the request and response. Default value: zh. Valid values:
         # - **zh**: Chinese
         # - **en**: English
         self.lang = lang
-        # The information about the instances on which the operation is performed.
+        # The information about the instances to be operated.
+        # 
+        # > Each instance information must include Vendor, RegionId, and InstanceId. You must provide at least one instance. If no instance is provided or the value is empty, the operation returns the CspmParamIllegal (invalid parameter) error.
         # 
         # This parameter is required.
         self.operation_task_instances = operation_task_instances
-        # The timestamp of the task start time to query. Unit: milliseconds.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The timestamp of the start time of the queried task, in milliseconds.
         self.start_time = start_time
-        # The task type. Valid values:
-        # - **REPAIR**: fix task
+        # The type of the task. Valid values:
+        # - **REPAIR**: repair task
         # - **ROLLBACK**: rollback task
+        # 
+        # > If the value is invalid, the default value REPAIR is used.
         # 
         # This parameter is required.
         self.type = type
@@ -65,6 +71,9 @@ class ListOperationCheckRequest(DaraModel):
             for k1 in self.operation_task_instances:
                 result['OperationTaskInstances'].append(k1.to_map() if k1 else None)
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.start_time is not None:
             result['StartTime'] = self.start_time
 
@@ -90,6 +99,9 @@ class ListOperationCheckRequest(DaraModel):
                 temp_model = main_models.ListOperationCheckRequestOperationTaskInstances()
                 self.operation_task_instances.append(temp_model.from_map(k1))
 
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
+
         if m.get('StartTime') is not None:
             self.start_time = m.get('StartTime')
 
@@ -105,7 +117,7 @@ class ListOperationCheckRequestOperationTaskInstances(DaraModel):
         region_id: str = None,
         vendor: str = None,
     ):
-        # The cloud asset instance ID.
+        # The instance ID of the cloud asset.
         self.instance_id = instance_id
         # The region ID.
         self.region_id = region_id

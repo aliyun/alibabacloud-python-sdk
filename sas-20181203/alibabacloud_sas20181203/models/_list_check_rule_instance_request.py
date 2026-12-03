@@ -13,16 +13,18 @@ class ListCheckRuleInstanceRequest(DaraModel):
         current_page: int = None,
         instance_list: List[main_models.ListCheckRuleInstanceRequestInstanceList] = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
         rule_id: int = None,
     ):
-        # The page number to return when paging is used.
+        # The page number of the current page for a paged query.
         self.current_page = current_page
         # The list of instances.
         self.instance_list = instance_list
-        # The maximum number of entries to return per page when paging is used. Default value: **20**.
+        # The maximum number of entries to return on each page for a paged query. Default value: **20**.
         self.page_size = page_size
-        # The rule ID.
-        # > Call the [LisCheckRule](https://help.aliyun.com/document_detail/2590599.html) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The ID of the rule.
+        # > You can call the [LisCheckRule](https://help.aliyun.com/document_detail/2590599.html) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.rule_id = rule_id
@@ -49,6 +51,9 @@ class ListCheckRuleInstanceRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.rule_id is not None:
             result['RuleId'] = self.rule_id
 
@@ -68,6 +73,9 @@ class ListCheckRuleInstanceRequest(DaraModel):
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
 
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
+
         if m.get('RuleId') is not None:
             self.rule_id = m.get('RuleId')
 
@@ -80,10 +88,10 @@ class ListCheckRuleInstanceRequestInstanceList(DaraModel):
         region_id: str = None,
     ):
         # The instance ID of the asset.
-        # > Call the [ListCheckInstanceResult](~~ListCheckInstanceResult~~) operation to obtain this parameter.
+        # > You can invoke the [ListCheckInstanceResult](~~ListCheckInstanceResult~~) operation to obtain this parameter.
         self.instance_id = instance_id
         # The region where the asset resides.
-        # > Call the [ListCheckInstanceResult](~~ListCheckInstanceResult~~) operation to obtain this parameter.
+        # > You can call the [ListCheckInstanceResult](~~ListCheckInstanceResult~~) operation to obtain this parameter.
         self.region_id = region_id
 
     def validate(self):

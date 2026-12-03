@@ -16,6 +16,7 @@ class CreateCheckItemShrinkRequest(DaraModel):
         instance_sub_type: str = None,
         instance_type: str = None,
         remark: str = None,
+        resource_directory_account_id: int = None,
         risk_level: str = None,
         section_ids: List[int] = None,
         solution_shrink: str = None,
@@ -24,7 +25,7 @@ class CreateCheckItemShrinkRequest(DaraModel):
     ):
         # The help information of the check item.
         self.assist_info_shrink = assist_info_shrink
-        # The rule definition of the custom check item.
+        # The definition rule of the custom check item.
         # 
         # This parameter is required.
         self.check_rule = check_rule
@@ -46,6 +47,9 @@ class CreateCheckItemShrinkRequest(DaraModel):
         self.instance_type = instance_type
         # The remarks.
         self.remark = remark
+        # The ID of the member account in the resource directory. The member account is an Alibaba Cloud account.
+        # > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
         # The risk level of the check item. Valid values:
         # - **HIGH**: High risk.
         # - **MEDIUM**: Medium risk.
@@ -53,18 +57,18 @@ class CreateCheckItemShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.risk_level = risk_level
-        # The IDs of the sections associated with the check item.
+        # The array of section IDs associated with the check item.
         # 
         # This parameter is required.
         self.section_ids = section_ids
         # The solution information of the check item.
         self.solution_shrink = solution_shrink
         # The status of the check item. Valid values:
-        # - **EDIT**: Being edited.
+        # - **EDIT**: Editing.
         # - **RELEASE**: Published.
         # 
-        # > - Changing the status from **Published** to **Being edited** will purge all historical records.
-        # > - Only check items in the **Published** status can be used for checks.
+        # > - Changing the status from **Published** to **Editing** clears all historical records.
+        # > - You can use the check item to perform checks only when it is in the **Published** state.
         # 
         # This parameter is required.
         self.status = status
@@ -102,6 +106,9 @@ class CreateCheckItemShrinkRequest(DaraModel):
 
         if self.remark is not None:
             result['Remark'] = self.remark
+
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
 
         if self.risk_level is not None:
             result['RiskLevel'] = self.risk_level
@@ -142,6 +149,9 @@ class CreateCheckItemShrinkRequest(DaraModel):
 
         if m.get('Remark') is not None:
             self.remark = m.get('Remark')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('RiskLevel') is not None:
             self.risk_level = m.get('RiskLevel')

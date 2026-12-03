@@ -17,23 +17,23 @@ class PublicCreateImageScanTaskRequest(DaraModel):
         source_ip: str = None,
         tags: str = None,
     ):
-        # The SHA256 digest values of the images. Separate multiple SHA256 values with commas (,).
+        # The SHA-256 values of the image digests. Separate multiple SHA-256 values with commas (,).
         self.digests = digests
-        # The IDs of the Container Registry (ACR) instances. Separate multiple IDs with commas (,).
+        # The IDs of the ACR image repository instances. Separate multiple instance IDs with commas (,).
         self.instance_ids = instance_ids
         # The region IDs of the images. Separate multiple region IDs with commas (,).
         self.region_ids = region_ids
-        # The types of image registries. Separate multiple types with commas (,). Valid values:
+        # The types of image repositories. Separate multiple types with commas (,). Valid values:
         # 
         # - **acr**
         # - **harbor**
-        # - **quay**.
+        # - **quay**
         self.registry_types = registry_types
-        # The IDs of the image registries. Separate multiple IDs with commas (,).
+        # The IDs of the image repositories. Separate multiple image repository IDs with commas (,).
         self.repo_ids = repo_ids
-        # The names of the image registries. Separate multiple names with commas (,).
+        # The names of the image repositories. Separate multiple image repository names with commas (,).
         self.repo_names = repo_names
-        # The namespaces of the image registries. Separate multiple namespaces with commas (,).
+        # The namespaces of the image repositories. Separate multiple namespaces with commas (,).
         self.repo_namespaces = repo_namespaces
         # The IP address of the access source.
         self.source_ip = source_ip

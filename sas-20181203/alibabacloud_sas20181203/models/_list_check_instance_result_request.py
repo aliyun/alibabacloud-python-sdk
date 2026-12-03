@@ -17,32 +17,34 @@ class ListCheckInstanceResultRequest(DaraModel):
         lang: str = None,
         page_size: int = None,
         region_id_key: str = None,
+        resource_directory_account_id: int = None,
         sort_types: List[str] = None,
         statuses: List[str] = None,
     ):
-        # The check item ID.
+        # The ID of the check item.
         # 
         # This parameter is required.
         self.check_id = check_id
-        # The page number of the current page in a paged query. This parameter is used for paging.
+        # The page number of the current page returned for a paging query.
         self.current_page = current_page
         # The instance ID of the check item.
         self.instance_id_key = instance_id_key
-        # The collection of cloud service instance IDs to query.
+        # The instance IDs of the cloud services to query.
         self.instance_ids = instance_ids
-        # The instance name of the check item.
+        # The name of the instance for the check item.
         self.instance_name_key = instance_name_key
-        # The language type for the request and response messages. Default value: **zh**. Valid values:
+        # The language of the request and response. Default value: **zh**. Valid values:
         # - **zh**: Chinese
         # - **en**: English
         self.lang = lang
-        # The maximum number of entries per page in a paged query. Maximum value: 100. This parameter is used for paging.
+        # The maximum number of entries to return on each page for a paging query. Maximum value: 100.
         self.page_size = page_size
         # The region ID of the instance.
         self.region_id_key = region_id_key
-        # The list of sort types for the check item.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The sort types for the check items.
         self.sort_types = sort_types
-        # The collection of check item statuses.
+        # The statuses of the check items.
         self.statuses = statuses
 
     def validate(self):
@@ -77,6 +79,9 @@ class ListCheckInstanceResultRequest(DaraModel):
         if self.region_id_key is not None:
             result['RegionIdKey'] = self.region_id_key
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.sort_types is not None:
             result['SortTypes'] = self.sort_types
 
@@ -110,6 +115,9 @@ class ListCheckInstanceResultRequest(DaraModel):
 
         if m.get('RegionIdKey') is not None:
             self.region_id_key = m.get('RegionIdKey')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('SortTypes') is not None:
             self.sort_types = m.get('SortTypes')

@@ -14,6 +14,7 @@ class ChangeCheckCustomConfigRequest(DaraModel):
         custom_configs: List[main_models.ChangeCheckCustomConfigRequestCustomConfigs] = None,
         region_id: str = None,
         repair_configs: List[main_models.ChangeCheckCustomConfigRequestRepairConfigs] = None,
+        resource_directory_account_id: int = None,
     ):
         # The ID of the check item.
         # 
@@ -23,11 +24,14 @@ class ChangeCheckCustomConfigRequest(DaraModel):
         self.custom_configs = custom_configs
         # The region of the Security Center instance. Valid values:
         # 
-        # - **cn-hangzhou:** China
-        # - **ap-southeast-1:** Singapore
+        # - **cn-hangzhou**: China (Hangzhou)
+        # - **ap-southeast-1**: Singapore
         self.region_id = region_id
-        # The repair parameters supported by the repair feature of the check item.
+        # The repair parameters supported by the check item repair feature.
         self.repair_configs = repair_configs
+        # The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         if self.custom_configs:
@@ -60,6 +64,9 @@ class ChangeCheckCustomConfigRequest(DaraModel):
             for k1 in self.repair_configs:
                 result['RepairConfigs'].append(k1.to_map() if k1 else None)
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -82,6 +89,9 @@ class ChangeCheckCustomConfigRequest(DaraModel):
                 temp_model = main_models.ChangeCheckCustomConfigRequestRepairConfigs()
                 self.repair_configs.append(temp_model.from_map(k1))
 
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
+
         return self
 
 class ChangeCheckCustomConfigRequestRepairConfigs(DaraModel):
@@ -92,13 +102,13 @@ class ChangeCheckCustomConfigRequestRepairConfigs(DaraModel):
         operation: str = None,
         value: str = None,
     ):
-        # The ID of the repair flow used during the repair process.
+        # The ID of the repair flow corresponding to the repair operation.
         self.flow_id = flow_id
-        # The name of the repair parameter, which is unique within the check item.
+        # The name of the repair parameter for the check item. The name must be unique within the same check item.
         self.name = name
-        # The operation type of the custom configuration item. Set this parameter to DELETE only when deleting a configuration item. You do not need to specify this parameter for create or update operations.
+        # The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when you delete the item. You do not need to set this parameter when you create or update the item.
         self.operation = operation
-        # The user-configured value string of the repair configuration item.
+        # The user-configured string value of the repair configuration item for the check item.
         self.value = value
 
     def validate(self):
@@ -146,11 +156,11 @@ class ChangeCheckCustomConfigRequestCustomConfigs(DaraModel):
         operation: str = None,
         value: str = None,
     ):
-        # The name of the custom configuration item, which is unique within the check item.
+        # The name of the custom configuration item for the check item. The name must be unique within the same check item.
         self.name = name
-        # The operation type of the custom configuration item. Set this parameter to DELETE only when deleting a configuration item. You do not need to specify this parameter for create or update operations.
+        # The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when you delete the item. You do not need to set this parameter when you create or update the item.
         self.operation = operation
-        # The user-configured value string of the custom configuration item.
+        # The user-configured string value of the custom configuration item for the check item.
         self.value = value
 
     def validate(self):

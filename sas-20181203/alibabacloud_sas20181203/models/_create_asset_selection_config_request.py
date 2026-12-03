@@ -11,40 +11,47 @@ class CreateAssetSelectionConfigRequest(DaraModel):
         client_token: str = None,
         dry_run: bool = None,
         platform: str = None,
+        resource_directory_account_id: int = None,
         target_type: str = None,
     ):
         # The business type of the asset selection. Valid values:
         # 
-        # - **VIRUS_SCAN_CYCLE_CONFIG**: trojan scan configuration.
-        # - **VIRUS_SCAN_ONCE_TASK**: trojan scan one-time scan.
-        # - **AGENTLESS_MALICIOUS_WHITE_LIST_[ID]**: agentless detection alert whitelisting rule.
-        # - **AGENTLESS_VUL_WHITE_LIST_[ID]**: agentless detection vulnerability whitelisting rule.
-        # - **FILE_PROTECT_RULE_SWITCH_TYPE_[ID]**: core file protection.
+        # - **VIRUS_SCAN_CYCLE_CONFIG**: virus scan configuration
+        # - **VIRUS_SCAN_ONCE_TASK**: one-time virus scan task
+        # - **AGENTLESS_MALICIOUS_WHITE_LIST_[ID]**: agentless detection alert whitelist rule
+        # - **AGENTLESS_VUL_WHITE_LIST_[ID]**: agentless detection vulnerability whitelist rule
+        # - **FILE_PROTECT_RULE_SWITCH_TYPE_[ID]**: core file protection
         # 
         # This parameter is required.
         self.business_type = business_type
-        # The client token that is used to ensure the idempotence of the request. Use a different token for each request. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+        # The client token that is used to ensure the idempotence of the request. You can use different tokens for different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
         self.client_token = client_token
-        # Specifies whether to perform only a dry run, without performing the actual request. Valid values: true: performs only a dry run without performing the actual operation. false: performs the actual request. Default value: false.
+        # Specifies whether to only precheck the request. Valid values:
+        # - true: prechecks the request without performing the actual operation.
+        # - false: performs the actual operation.
+        # Default value: false.
         self.dry_run = dry_run
         # The operating system of the target asset. Valid values:
         # 
-        # - **all**: all operating systems.
-        # - **windows**: Windows operating system.
-        # - **linux**: Linux operating system.
-        # > If this parameter is left empty, the default value is determined based on the **BusinessType** value.
-        # >- **VIRUS_SCAN_CYCLE_CONFIG**: the value is **all**.
-        # >- **VIRUS_SCAN_ONCE_TASK**: the value is **all**.
-        # >- **AGENTLESS_MALICIOUS_WHITE_LIST_[ID]**: the value is **all**.
-        # >- **AGENTLESS_VUL_WHITE_LIST_[ID]**: the value is **all**.
-        # >- **FILE_PROTECT_RULE_SWITCH_TYPE_[ID]**: the value is **linux**.
+        # - **all**: all operating systems
+        # - **windows**: Windows operating system
+        # - **linux**: Linux operating system
+        # > If this parameter is left empty, the default value is matched based on the **BusinessType** parameter.
+        # >- **VIRUS_SCAN_CYCLE_CONFIG**: The value is **all**.
+        # >- **VIRUS_SCAN_ONCE_TASK**: The value is **all**.
+        # >- **AGENTLESS_MALICIOUS_WHITE_LIST_[ID]**: The value is **all**.
+        # >- **AGENTLESS_VUL_WHITE_LIST_[ID]**: The value is **all**.
+        # >- **FILE_PROTECT_RULE_SWITCH_TYPE_[ID]**: The value is **linux**.
         self.platform = platform
-        # The Asset Type of the target. Valid values:
+        # The Alibaba Cloud account ID of the member accounts in the resource folder.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The target Asset Type. Valid values:
         # 
-        # - **all_instance**: all servers.
-        # - **instance**: selected by server.
-        # - **group**: selected by group.
-        # - **vpc**: selected by VPC.
+        # - **all_instance**: all servers
+        # - **instance**: specific servers
+        # - **group**: specific groups
+        # - **vpc**: specific VPCs
         # 
         # This parameter is required.
         self.target_type = target_type
@@ -69,6 +76,9 @@ class CreateAssetSelectionConfigRequest(DaraModel):
         if self.platform is not None:
             result['Platform'] = self.platform
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.target_type is not None:
             result['TargetType'] = self.target_type
 
@@ -87,6 +97,9 @@ class CreateAssetSelectionConfigRequest(DaraModel):
 
         if m.get('Platform') is not None:
             self.platform = m.get('Platform')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('TargetType') is not None:
             self.target_type = m.get('TargetType')

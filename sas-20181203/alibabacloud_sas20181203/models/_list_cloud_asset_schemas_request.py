@@ -16,19 +16,23 @@ class ListCloudAssetSchemasRequest(DaraModel):
         data_names: List[str] = None,
         lang: str = None,
         page_size: int = None,
+        resource_directory_account_id: int = None,
     ):
-        # Whether to filter out attributes that can be associated with other assets.
+        # Specifies whether to filter properties that can be associated with other assets.
         self.associated_data_only = associated_data_only
-        # The types of cloud assets.
+        # The list of asset type information for cloud assets.
         self.cloud_asset_types = cloud_asset_types
-        # The number of the page to return. Default value: **1**.
+        # The page number of the current page in paging queries. Default value: **1**.
         self.current_page = current_page
-        # List of asset data names
+        # The list of asset data names.
         self.data_names = data_names
-        # The language type for requesting and receiving messages, with a default value of **zh**. The values can be: - **zh**: Chinese - **en**: English
+        # The language of the request and response. Default value: **zh**. Valid values:
+        # - **zh**: Chinese
+        # - **en**: English
         self.lang = lang
-        # The number of entries per page.
+        # The number of whitelist rules to display on each page in paging queries. Default value: **10**, which indicates that 10 whitelist rules are displayed on each page.
         self.page_size = page_size
+        self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):
         if self.cloud_asset_types:
@@ -61,6 +65,9 @@ class ListCloudAssetSchemasRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -86,6 +93,9 @@ class ListCloudAssetSchemasRequest(DaraModel):
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
 
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
+
         return self
 
 class ListCloudAssetSchemasRequestCloudAssetTypes(DaraModel):
@@ -95,145 +105,98 @@ class ListCloudAssetSchemasRequestCloudAssetTypes(DaraModel):
         asset_type: int = None,
         vendor: int = None,
     ):
-        # The subtype of the cloud service or asset. Valid values:
+        # The subtype of the cloud service asset. Format: Asset type - subtype. Valid values:
         # 
-        # *   **0**: ECS
-        # 
-        #     *   **0**: instance
-        #     *   **1**: disk (storage)
-        #     *   **2**: security group
-        # 
-        # *   **1**: SLB
-        # 
-        #     *   **0**: SLB
-        #     *   **1**: Application Load Balancer (ALB)
-        # 
-        # *   **3**: ApsaraDB RDS
-        # 
-        #     *   **0**: instance
-        # 
-        # *   **4**: MongoDB
-        # 
-        #     *   **0**: instance
-        # 
-        # *   **5**: Redis
-        # 
-        #     *   **0**: instance
-        # 
-        # *   **6**: Container Registry
-        # 
-        #     *   **1**: Enterprise Edition
-        #     *   **2**: Personal Edition
-        # 
-        # *   **8**: ACK
-        # 
-        #     *   **0**: cluster
-        # 
-        # *   **9**: VPC
-        # 
-        #     *   **0**: NAT gateway
-        #     *   **1**: Elastic IP address (EIP)
-        #     *   **2**: VPN
-        #     *   **3**: VPC Flow Logs
-        # 
-        # *   **11**: ActionTrail
-        # 
-        #     *   **0**: trail
-        # 
-        # *   **12**: CDN
-        # 
-        #     *   **0**: instance
-        # 
-        # *   **13**: Certificate Management Service (formerly SSL Certificates Service)
-        # 
-        #     *   **0**: certificate
-        # 
-        # *   **14**: Apsara Devops
-        # 
-        #     *   **0**: organization
-        # 
-        # *   **16**: Anti-DDoS
-        # 
-        #     *   **0**: instance
-        # 
-        # *   **17**: WAF
-        # 
-        #     *   **0**: domain name
-        # 
-        # *   **18**: OSS
-        # 
-        #     *   **0**: bucket
-        # 
-        # *   **19**: PolarDB
-        # 
-        #     *   **0**: cluster
-        # 
-        # *   **20**: ApsaraDB RDS for PostgreSQL
-        # 
-        #     *   **0**: instance
-        # 
-        # *   **21**: MSE
-        # 
-        #     *   **0**: cluster
-        # 
-        # *   **22**: NAS
-        # 
-        #     *   **0**: file system
-        # 
-        # *   **23**: DSC
-        # 
-        #     *   **0**: instance
-        # 
-        # *   **24**: EIP
-        # 
-        #     *   **0**: Anycast EIP
-        # 
-        # *   **25**: IDaaS EIAM
-        # 
-        #     *   **0**: instance
-        # 
-        # *   **26**: PolarDB-X
-        # 
-        #     *   **0**: instance
-        # 
-        # *   **27**: Elasticsearch
-        # 
-        #     *   **0**: instance
+        # - **0**: ECS server 
+        #     *  **1**: Cloud disk
+        #     *  **2**: Security group
+        #     *  **100**: Instance
+        # - **1**: load balancing
+        #     *  **0**: load balancing
+        #     *  **1**: Application Load Balancer (ALB)
+        # - **3**: ApsaraDB RDS
+        #     *  **0**: Instance
+        # - **4**: ApsaraDB for MongoDB
+        #     *  **0**: Instance
+        # - **5**: ApsaraDB Tair (Redis OSS-Compatible)
+        #     *  **0**: Instance
+        # - **6**: Container Registry
+        #     *  **1**: Enterprise Edition
+        #     *  **2**: Personal Edition
+        # - **8**: Container Service for Kubernetes
+        #     *  **0**: Cluster
+        # - **9**: Virtual Private Cloud (VPC)
+        #     *  **0**: NAT gateway
+        #     *  **1**: EIP
+        #     *  **2**: VPN
+        #     *  **3**: Flow log
+        # - **11**: ActionTrail
+        #     *  **0**: Trail
+        # - **12**: Alibaba Cloud CDN
+        #     *  **0**: Instance
+        # - **13**: Certificate Management Service
+        #     *  **0**: Certificate
+        # - **14**: Yunxiao
+        #     *  **0**: Organization
+        # - **16**: Anti-DDoS
+        #     *  **0**: Instance
+        # - **17**: Web Application Firewall (WAF)
+        #     *  **0**: Domain name
+        # - **18**: Object Storage Service (OSS)
+        #     *  **0**: Bucket
+        # - **19**: PolarDB
+        #     *  **0**: Cluster
+        # - **20**: ApsaraDB for PostgreSQL
+        #     *  **0**: Instance
+        # - **21**: Microservices Engine
+        #     *  **0**: Cluster
+        # - **22**: File Storage NAS
+        #     *  **0**: File system
+        # - **23**: Data Security Center
+        #     *  **0**: Instance
+        # - **24**: Elastic IP Address (EIP)
+        #     *  **0**: Anycast EIP
+        # - **25**: EIAM
+        #     *  **0**: Instance
+        # - **26**: PolarDB-X
+        #     *  **0**: Instance
+        # - **27**: Elasticsearch
+        #     *  **0**: Instance
         self.asset_sub_type = asset_sub_type
-        # The type of the asset. Valid values:
+        # The asset type. Valid values:
         # 
-        # *   **0**: Elastic Compute Service (ECS)
-        # *   **1**: Server Load Balancer (SLB)
-        # *   **3**: ApsaraDB RDS
-        # *   **4**: ApsaraDB for MongoDB (MongoDB)
-        # *   **5**: ApsaraDB for Redis (Redis)
-        # *   **6**: Container Registry
-        # *   **8**: Container Service for Kubernetes (ACK)
-        # *   **9**: Virtual Private Cloud (VPC)
-        # *   **11**: ActionTrail
-        # *   **12**: Alibaba Cloud CDN (CDN)
-        # *   **13**: Certificate Management Service (formerly SSL Certificates Service)
-        # *   **14**: Apsara Devops
-        # *   **16**: Anti-DDoS
-        # *   **17**: Web Application Firewall (WAF)
-        # *   **18**: Object Storage Service (OSS)
-        # *   **19**: PolarDB
-        # *   **20**: ApsaraDB RDS for PostgreSQL
-        # *   **21**: Microservices Engine (MSE)
-        # *   **22**: File Storage NAS (NAS)
-        # *   **23**: Data Security Center (DSC)
-        # *   **24**: Elastic IP Address (EIP)
-        # *   **25**: IDaaS EIAM
-        # *   **26**: PolarDB-X
-        # *   **27**: Elasticsearch
+        # - **0**: ECS server
+        # - **1**: load balancing
+        # - **3**: ApsaraDB RDS
+        # - **4**: ApsaraDB for MongoDB
+        # - **5**: ApsaraDB Tair (Redis OSS-Compatible)
+        # - **6**: Container Registry
+        # - **8**: Container Service for Kubernetes
+        # - **9**: Virtual Private Cloud (VPC)
+        # - **11**: ActionTrail
+        # - **12**: Alibaba Cloud CDN
+        # - **13**: Certificate Management Service
+        # - **14**: Yunxiao
+        # - **16**: Anti-DDoS
+        # - **17**: Web Application Firewall (WAF)
+        # - **18**: Object Storage Service (OSS)
+        # - **19**: PolarDB
+        # - **20**: ApsaraDB for PostgreSQL
+        # - **21**: Microservices Engine
+        # - **22**: File Storage NAS
+        # - **23**: Data Security Center
+        # - **24**: Elastic IP Address (EIP)
+        # - **25**: EIAM
+        # - **26**: PolarDB-X
+        # - **27**: Elasticsearch
         self.asset_type = asset_type
-        # The server type. Valid values:
+        # The server vendor. Valid values:
         # 
-        # *   **0**: a cloud asset provided by Alibaba Cloud
-        # *   **1**: a cloud asset outside Alibaba Cloud
-        # *   **2**: a cloud asset in a data center
-        # *   **3**, **4**, **5**, and **7**: a cloud asset provided by a third-party service provider
-        # *   **8**: a lightweight cloud asset
+        # - **0**: Alibaba Cloud
+        # - **1**: Off-cloud asset
+        # - **2**: IDC asset
+        # - **3**, **4**, **5**, **7**: Other cloud assets
+        # - **8**: Lightweight asset
         self.vendor = vendor
 
     def validate(self):

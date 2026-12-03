@@ -13,6 +13,7 @@ class ListCheckStandardRequest(DaraModel):
         instance_sub_types: List[str] = None,
         instance_types: List[str] = None,
         lang: str = None,
+        resource_directory_account_id: int = None,
         task_sources: List[str] = None,
         vendors: List[str] = None,
     ):
@@ -24,17 +25,18 @@ class ListCheckStandardRequest(DaraModel):
         self.instance_types = instance_types
         # The language of the request and response. Default value: **zh**. Valid values:
         # 
-        # - **zh**: Chinese.
-        # - **en**: English.
+        # - **zh**: Chinese
+        # - **en**: English
         self.lang = lang
+        self.resource_directory_account_id = resource_directory_account_id
         # The list of task sources.
         self.task_sources = task_sources
         # The list of cloud vendors. Valid values:
-        # - **ALIYUN**: Alibaba Cloud.
-        # - **TENCENT**: Tencent Cloud.
-        # - **HUAWEICLOUD**: Huawei Cloud.
-        # - **MICROSOFT**: Azure.
-        # - **AWS**: Amazon Web Services (AWS).
+        # - **ALIYUN**: Alibaba Cloud
+        # - **TENCENT**: Tencent Cloud
+        # - **HUAWEICLOUD**: Huawei Cloud
+        # - **MICROSOFT**: Azure
+        # - **AWS**: Amazon Web Services (AWS)
         self.vendors = vendors
 
     def validate(self):
@@ -57,6 +59,9 @@ class ListCheckStandardRequest(DaraModel):
         if self.lang is not None:
             result['Lang'] = self.lang
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.task_sources is not None:
             result['TaskSources'] = self.task_sources
 
@@ -78,6 +83,9 @@ class ListCheckStandardRequest(DaraModel):
 
         if m.get('Lang') is not None:
             self.lang = m.get('Lang')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('TaskSources') is not None:
             self.task_sources = m.get('TaskSources')

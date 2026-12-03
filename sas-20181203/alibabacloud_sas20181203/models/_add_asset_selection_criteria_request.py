@@ -14,22 +14,26 @@ class AddAssetSelectionCriteriaRequest(DaraModel):
         criteria: str = None,
         criteria_operation: str = None,
         dry_run: bool = None,
+        resource_directory_account_id: int = None,
         selection_key: str = None,
         target_operation_list: List[main_models.AddAssetSelectionCriteriaRequestTargetOperationList] = None,
     ):
-        # The client token that is used to ensure the idempotence of the request. Different requests must use different tokens. The token supports only ASCII characters and cannot exceed 64 characters in length.
+        # The client token that is used to ensure the idempotence of the request. Different requests must use different tokens. The token can contain only ASCII characters and cannot exceed 64 characters in length.
         self.client_token = client_token
-        # The conditions for searching assets. This parameter is in JSON format. Pay attention to the letter case when you specify this parameter.
-        # > You can search for assets by instance ID, instance name, VPC ID, region, public IP address, and other conditions. Call the [DescribeCriteria](~~DescribeCriteria~~) operation to query the supported search conditions.
+        # Specifies the conditions for searching assets. This parameter is in JSON format and is case-sensitive.
+        # > You can search for assets by using conditions such as the instance ID, instance name, VPC ID, region, and public IP address of the asset. You can call the [DescribeCriteria](~~DescribeCriteria~~) operation to query the supported search conditions.
         self.criteria = criteria
         # The operation type for the criteria. Valid values:
         # 
-        # - **add**: adds assets.
-        # - **del**: deletes assets.
+        # - **add**: Adds assets.
+        # - **del**: Deletes assets.
         self.criteria_operation = criteria_operation
-        # Specifies whether to perform only a dry run. true: performs only a dry run without executing the actual operation. false: performs the actual operation. Default value: false.
+        # Specifies whether to only precheck the request. A value of true indicates that only the request is checked and no actual operation is performed. A value of false indicates that the request is executed. Default value: false.
         self.dry_run = dry_run
-        # The unique identifier of the asset selection.
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The unique identifier for the current asset selection.
         # 
         # This parameter is required.
         self.selection_key = selection_key
@@ -59,6 +63,9 @@ class AddAssetSelectionCriteriaRequest(DaraModel):
         if self.dry_run is not None:
             result['DryRun'] = self.dry_run
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.selection_key is not None:
             result['SelectionKey'] = self.selection_key
 
@@ -83,6 +90,9 @@ class AddAssetSelectionCriteriaRequest(DaraModel):
         if m.get('DryRun') is not None:
             self.dry_run = m.get('DryRun')
 
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
+
         if m.get('SelectionKey') is not None:
             self.selection_key = m.get('SelectionKey')
 
@@ -104,10 +114,10 @@ class AddAssetSelectionCriteriaRequestTargetOperationList(DaraModel):
     ):
         # The operation type. Valid values:
         # 
-        # - **add**: Add.
-        # - **del**: Delete.
+        # - **add**: Adds.
+        # - **del**: Deletes.
         self.operation = operation
-        # The asset ID. If you select assets by server, set this parameter to the UUID of the server. If you select assets by group, set this parameter to the group ID. If you select assets by VPC, set this parameter to the VPC ID.
+        # The asset ID. If you select assets by machine, the value is the UUID of the machine. If you select assets by group, the value is the group ID. If you select assets by VPC, the value is the VPC ID.
         self.target = target
 
     def validate(self):
