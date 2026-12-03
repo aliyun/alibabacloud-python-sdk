@@ -1,3 +1,6 @@
+2026-12-03 Version: 3.9.6
+- Generated python 2020-04-07 for cas.
+
 2026-10-19 Version: 3.9.4
 - Update API ListDeploymentJob: add request parameters CertId.
 - Update API ListDeploymentJob: add request parameters InstanceId.

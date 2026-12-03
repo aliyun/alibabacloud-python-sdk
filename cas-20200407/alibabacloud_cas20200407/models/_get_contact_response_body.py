@@ -20,25 +20,25 @@ class GetContactResponseBody(DaraModel):
         webhook_list: List[str] = None,
         webhooks: str = None,
     ):
-        # The contact ID.
+        # The ID of the contact.
         self.contact_id = contact_id
         # The email address of the contact.
         self.email = email
         # Indicates whether the email address is verified.
         self.email_status = email_status
-        # The ID card number of the contact. This is required for the CFCA certificate brand and not required for other brands.
+        # The ID card number of the contact. This parameter is required for the CFCA certificate brand and is not required for other brands.
         self.id_card = id_card
         # The phone number of the contact.
         self.mobile = mobile
-        # Indicates whether the phone number is verified.
+        # Indicates whether the mobile phone number is verified.
         self.mobile_status = mobile_status
         # The name of the certificate contact.
         self.name = name
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
         # The webhook URLs of DingTalk, WeCom, or Lark chatbots, in list format.
         self.webhook_list = webhook_list
-        # The webhook URLs of DingTalk, WeCom, or Lark chatbots, in list format as a string.
+        # The webhook URLs of DingTalk, WeCom, or Lark chatbots, formatted as a string in list format.
         self.webhooks = webhooks
 
     def validate(self):

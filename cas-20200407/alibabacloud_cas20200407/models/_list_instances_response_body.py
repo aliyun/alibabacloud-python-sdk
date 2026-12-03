@@ -18,17 +18,17 @@ class ListInstancesResponseBody(DaraModel):
         show_size: int = None,
         total_count: int = None,
     ):
-        # The page number of the current page in a paging query.
+        # The current page number displayed during paging in a paged query.
         self.current_page = current_page
-        # The number of instances for which managed renewal is not enabled.
+        # The number of unmanaged instances.
         self.disable_reissue_count = disable_reissue_count
-        # The number of instances for which managed renewal is enabled.
+        # The number of managed instances.
         self.enable_reissue_count = enable_reissue_count
         # The list of instances.
         self.instance_list = instance_list
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # The number of records displayed per page.
+        # The number of records returned on each page.
         self.show_size = show_size
         # The total number of instances.
         self.total_count = total_count
@@ -101,6 +101,7 @@ class ListInstancesResponseBodyInstanceList(DaraModel):
     def __init__(
         self,
         auto_reissue: str = None,
+        auto_renewal_status: str = None,
         brand: str = None,
         cert_identifier: str = None,
         certificate_domain: str = None,
@@ -128,17 +129,21 @@ class ListInstancesResponseBodyInstanceList(DaraModel):
         version_type: str = None,
         wildcard_domain_count: int = None,
     ):
-        # Indicates whether automatic managed renewal is enabled. Valid values:
+        # Indicates whether automatic management is enabled. Valid values:
         # - enable: Enabled.
-        # - disable: Not enabled.
+        # - disable: Disabled.
         self.auto_reissue = auto_reissue
+        # The auto-renewal status. Valid values:
+        # - **enable**: Auto-renewal.
+        # - **disable**: Manual renewal. You will receive a notification in the console before the instance expires.
+        self.auto_renewal_status = auto_renewal_status
         # The CA brand. Valid values: WoSign, CFCA, DigiCert, GeoTrust, GlobalSign, vTrus, and Alibaba.
         self.brand = brand
-        # The global certificate ID, in the format of certificate ID + "-" + site region ID. This ID is commonly used across Alibaba Cloud services. Valid values:
-        # - For the China site: certificate ID + "-cn-hangzhou".
-        # - For the China site (Chinese): certificate ID + "-ap-southeast-1".
+        # The global certificate ID. The format is Certificate ID + "-" + Site region ID. It is commonly used in various Alibaba Cloud services.
+        # - For the China site, the format is Certificate ID + "-cn-hangzhou".
+        # - For the international site, the format is Certificate ID + "-ap-southeast-1".
         # 
-        # For example, if the certificate ID is 123, the CertIdentifier on the China site is "123-cn-hangzhou", and the CertIdentifier on the China site (Chinese) is "123-ap-southeast-1".
+        # For example, if the certificate ID is 123, the CertIdentifier for the China site is "123-cn-hangzhou", and for the international site, it is "123-ap-southeast-1".
         self.cert_identifier = cert_identifier
         # The domain name of the latest issued certificate.
         self.certificate_domain = certificate_domain
@@ -146,31 +151,33 @@ class ListInstancesResponseBodyInstanceList(DaraModel):
         self.certificate_id = certificate_id
         # The certificate name.
         self.certificate_name = certificate_name
-        # The end time of the latest certificate. The value is a UNIX timestamp in seconds. This value is empty if no certificate has been issued.
+        # The expiration time of the latest certificate. The value is a timestamp accurate to seconds. If the certificate is not issued, this parameter is empty.
         self.certificate_not_after = certificate_not_after
-        # The start time of the latest certificate. The value is a UNIX timestamp in seconds. This value is empty if no certificate has been issued.
+        # The start time of the latest certificate. The value is a timestamp accurate to seconds. If the certificate is not issued, this parameter is empty.
         self.certificate_not_before = certificate_not_before
-        # The revocation time of the latest certificate. The value is a UNIX timestamp in seconds.
+        # The revocation time of the latest certificate. The value is a timestamp accurate to seconds.
         self.certificate_revoke_time = certificate_revoke_time
-        # The status of the certificate. Valid values:
+        # The certificate status. Valid values:
         # - **issued**: Issued.
         # - **revoked**: Revoked.
-        # - **willExpire**: About to expire.
+        # - **willExpire**: Expiring soon.
         # - **expired**: Expired.
         self.certificate_status = certificate_status
-        # The type of the certificate. Valid values: DV, OV, and EV.
+        # The certificate type. Valid values: DV, OV, and EV.
         self.certificate_type = certificate_type
-        # The domain name attached to the certificate.
+        # The domain name bound to the certificate.
         self.domain = domain
-        # The number of exact-match domain names.
+        # The number of exact domain names.
         self.full_domain_count = full_domain_count
-        # The expiration time of the instance. The value is a UNIX timestamp in seconds. This value is empty if no certificate has been issued.
+        # The expiration time of the instance. The value is a timestamp accurate to seconds. If no certificate has been issued, this parameter is empty.
         self.instance_end_time = instance_end_time
         # The instance ID.
         self.instance_id = instance_id
-        # The start time of the instance. The value is a UNIX timestamp in seconds. This value is empty if no certificate has been issued.
+        # The start time of the instance. The value is a timestamp accurate to seconds. If no certificate has been issued, this parameter is empty.
         self.instance_start_time = instance_start_time
-        # The instance type. Valid values: BUY (official certificate) and TEST (test certificate).
+        # The instance type. Valid values:
+        # - BUY: Official certificate.
+        # - TEST: Test certificate.
         self.instance_type = instance_type
         # The certificate algorithm. Default value: RSA_2048. Valid values:
         # - **RSA_2048**
@@ -179,28 +186,28 @@ class ListInstancesResponseBodyInstanceList(DaraModel):
         # - **ECC_256**
         # - **SM2**
         self.key_algorithm = key_algorithm
-        # The end time when the instance was purchased. The value is a UNIX timestamp in seconds. This value is used to determine the purchase duration of the instance.
+        # The end time of the instance purchase. The value is a timestamp accurate to seconds. This parameter is used to determine the purchase duration of the instance.
         self.order_end_time = order_end_time
-        # The start time when the instance was purchased. The value is a UNIX timestamp in seconds. This value is used to determine the refund time limit.
+        # The start time of the instance purchase. The value is a timestamp accurate to seconds. This parameter is used to determine the refund time limit.
         self.order_start_time = order_start_time
         # The result returned by the CA during the last certificate operation.
         self.pending_result = pending_result
-        # The resource group ID.
+        # The ID of the resource group.
         self.resource_group_id = resource_group_id
-        # The purchased instance specification.
+        # The specifications of the purchased instance.
         self.spec = spec
         # The instance status. Valid values:
-        # - **inactive**: Pending use.
-        # - **pending**: Under review. The latest certificate commit is under review.
-        # - **willExpire**: The instance is about to expire.
-        # - **expired**: The instance has expired.
+        # - **inactive**: Pending.
+        # - **pending**: Under review. The latest certificate is submitted for review.
+        # - **willExpire**: Expiring soon.
+        # - **expired**: Expired.
         # - **refund**: Refunded.
         # - **normal**: Normal.
-        # - **closed**: Shutdown and unavailable.
+        # - **closed**: Closed. The instance cannot be used.
         self.status = status
-        # The deployment list of cloud services for the latest certificate.
+        # The list of cloud services where the latest certificate is deployed.
         self.using_product_list = using_product_list
-        # The version type. Valid values: basic (Basic Edition), standard (Standard Edition), professional (Professional Edition), and ultimate (Ultimate Edition).
+        # The edition. Valid values: basic, standard, professional, and ultimate.
         self.version_type = version_type
         # The number of wildcard domain names.
         self.wildcard_domain_count = wildcard_domain_count
@@ -215,6 +222,9 @@ class ListInstancesResponseBodyInstanceList(DaraModel):
             result = _map
         if self.auto_reissue is not None:
             result['AutoReissue'] = self.auto_reissue
+
+        if self.auto_renewal_status is not None:
+            result['AutoRenewalStatus'] = self.auto_renewal_status
 
         if self.brand is not None:
             result['Brand'] = self.brand
@@ -300,6 +310,9 @@ class ListInstancesResponseBodyInstanceList(DaraModel):
         m = m or dict()
         if m.get('AutoReissue') is not None:
             self.auto_reissue = m.get('AutoReissue')
+
+        if m.get('AutoRenewalStatus') is not None:
+            self.auto_renewal_status = m.get('AutoRenewalStatus')
 
         if m.get('Brand') is not None:
             self.brand = m.get('Brand')

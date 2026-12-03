@@ -14,6 +14,7 @@ class UploadUserCertificateRequest(DaraModel):
         client_token: str = None,
         encrypt_cert: str = None,
         encrypt_private_key: str = None,
+        instance_id: str = None,
         key: str = None,
         name: str = None,
         resource_group_id: str = None,
@@ -21,26 +22,28 @@ class UploadUserCertificateRequest(DaraModel):
         sign_private_key: str = None,
         tags: List[main_models.UploadUserCertificateRequestTags] = None,
     ):
-        # The content of the non-SM certificate in PEM format.
+        # The content of a non-ShangMi certificate in PEM format.
         self.cert = cert
-        # The client token used to ensure the idempotence of the request.
+        # The client token that is used to ensure the idempotence of the request.
         self.client_token = client_token
-        # The content of the SM encryption certificate in PEM format. This field is ignored if Cert and Key are not empty.
+        # The content of a ShangMi (SM) encryption certificate in PEM format. This parameter is ignored if Cert and Key are specified.
         self.encrypt_cert = encrypt_cert
-        # The private key of the SM encryption certificate in PEM format. This field is ignored if Cert and Key are not empty.
+        # The private key content of a ShangMi (SM) encryption certificate in PEM format. This parameter is ignored if Cert and Key are specified.
         self.encrypt_private_key = encrypt_private_key
-        # The private key of the non-SM certificate in PEM format.
+        # The identifier of the upload instance after certificate upload hosting is enabled.
+        self.instance_id = instance_id
+        # The private key content of a non-ShangMi certificate in PEM format.
         self.key = key
-        # The custom name of the certificate. Maximum length: 63 characters. Supports all character types, including letters, digits, and underscores.
+        # The custom certificate name. The maximum length is 63 characters. All character types are supported, including letters, digits, and underscores.
         # > Certificate names must be unique within the same account.
         # 
         # This parameter is required.
         self.name = name
-        # The resource group ID.
+        # The ID of the resource group.
         self.resource_group_id = resource_group_id
-        # The content of the SM signing certificate in PEM format. This field is ignored if Cert and Key are not empty.
+        # The content of a ShangMi (SM) signing certificate in PEM format. This parameter is ignored if Cert and Key are specified.
         self.sign_cert = sign_cert
-        # The private key of the SM signing certificate in PEM format. This field is ignored if Cert and Key are not empty.
+        # The private key content of a ShangMi (SM) signing certificate in PEM format. This parameter is ignored if Cert and Key are specified.
         self.sign_private_key = sign_private_key
         # The list of tags.
         self.tags = tags
@@ -67,6 +70,9 @@ class UploadUserCertificateRequest(DaraModel):
 
         if self.encrypt_private_key is not None:
             result['EncryptPrivateKey'] = self.encrypt_private_key
+
+        if self.instance_id is not None:
+            result['InstanceId'] = self.instance_id
 
         if self.key is not None:
             result['Key'] = self.key
@@ -103,6 +109,9 @@ class UploadUserCertificateRequest(DaraModel):
 
         if m.get('EncryptPrivateKey') is not None:
             self.encrypt_private_key = m.get('EncryptPrivateKey')
+
+        if m.get('InstanceId') is not None:
+            self.instance_id = m.get('InstanceId')
 
         if m.get('Key') is not None:
             self.key = m.get('Key')

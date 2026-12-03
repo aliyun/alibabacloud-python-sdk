@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Dict
 
 from alibabacloud_cas20200407 import models as main_models
+from alibabacloud_gateway_pop.client import Client as GatewayClientClient
 from alibabacloud_tea_openapi import utils_models as open_api_util_models
 from alibabacloud_tea_openapi.client import Client as OpenApiClient
 from alibabacloud_tea_openapi.utils import Utils
@@ -20,6 +21,9 @@ class Client(OpenApiClient):
         config: open_api_util_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'cas'
+        gateway_client = GatewayClientClient()
+        self._spi = gateway_client
         self._endpoint_rule = 'regional'
         self._endpoint_map = {
             'cn-hangzhou': 'cas.aliyuncs.com',
@@ -6578,6 +6582,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.auto_reissue):
             query['AutoReissue'] = request.auto_reissue
+        if not DaraCore.is_null(request.auto_renewal_status):
+            query['AutoRenewalStatus'] = request.auto_renewal_status
         if not DaraCore.is_null(request.certificate_name):
             query['CertificateName'] = request.certificate_name
         if not DaraCore.is_null(request.city):
@@ -6634,6 +6640,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.auto_reissue):
             query['AutoReissue'] = request.auto_reissue
+        if not DaraCore.is_null(request.auto_renewal_status):
+            query['AutoRenewalStatus'] = request.auto_renewal_status
         if not DaraCore.is_null(request.certificate_name):
             query['CertificateName'] = request.certificate_name
         if not DaraCore.is_null(request.city):
@@ -6948,6 +6956,8 @@ class Client(OpenApiClient):
             query['EncryptCert'] = request.encrypt_cert
         if not DaraCore.is_null(request.encrypt_private_key):
             query['EncryptPrivateKey'] = request.encrypt_private_key
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
         if not DaraCore.is_null(request.key):
             query['Key'] = request.key
         if not DaraCore.is_null(request.name):
@@ -6994,6 +7004,8 @@ class Client(OpenApiClient):
             query['EncryptCert'] = request.encrypt_cert
         if not DaraCore.is_null(request.encrypt_private_key):
             query['EncryptPrivateKey'] = request.encrypt_private_key
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
         if not DaraCore.is_null(request.key):
             query['Key'] = request.key
         if not DaraCore.is_null(request.name):

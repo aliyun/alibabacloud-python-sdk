@@ -17,17 +17,17 @@ class VerifyRequest(DaraModel):
     ):
         # The unique identifier of the certificate. To get this parameter, call the [ListCert](https://help.aliyun.com/document_detail/455806.html) operation.
         # 
-        # - The identifier for an SSL certificate is typically in the format \\`{Certificate ID}-cn-hangzhou\\`.
+        # - The identifier for an SSL certificate is typically in the format \`{Certificate ID}-cn-hangzhou\`.
         # 
-        # - For a PCA certificate, this is the value of the \\`Identifier\\` field.
+        # - For a PCA certificate, this is the value of the \`Identifier\` field.
         self.cert_identifier = cert_identifier
         # The custom identifier. This key must be unique.
         self.custom_identifier = custom_identifier
-        # The data to verify. The data must be Base64-encoded. For example, if the hexadecimal content of the data to sign is \\`[0x31, 0x32, 0x33, 0x34]\\`, the Base64-encoded value is \\`MTIzNA==\\`. If you set \\`MessageType\\` to \\`RAW\\`, the data size must be less than 4 KB. If the data to sign is larger than 4 KB, set \\`MessageType\\` to \\`DIGEST\\`. Then, set \\`Message\\` to the message digest, or hash, that you calculate locally. The hashing algorithm for the digest must be compatible with the signature algorithm:<br>
+        # The data to verify. The data must be Base64-encoded. For example, if the hexadecimal content of the data to sign is \`[0x31, 0x32, 0x33, 0x34]\`, the Base64-encoded value is \`MTIzNA==\`. If you set \`MessageType\` to \`RAW\`, the data size must be less than 4 KB. If the data to sign is larger than 4 KB, set \`MessageType\` to \`DIGEST\`. Then, set \`Message\` to the message digest, or hash, that you calculate locally. The hashing algorithm for the digest must be compatible with the signature algorithm:<br>
         # 
-        # - The hashing algorithm for \\`SHA256withRSA\\`, \\`SHA256withRSA/PSS\\`, and \\`SHA256withECDSA\\` is SHA-256.
+        # - The hashing algorithm for \`SHA256withRSA\`, \`SHA256withRSA/PSS\`, and \`SHA256withECDSA\` is SHA-256.
         # 
-        # - The hashing algorithm for \\`SM3withSM2\\` is SM3.
+        # - The hashing algorithm for \`SM3withSM2\` is SM3.
         # 
         # This parameter is required.
         self.message = message

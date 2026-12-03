@@ -18,11 +18,11 @@ class ListCompaniesResponseBody(DaraModel):
     ):
         # The list of companies.
         self.company_list = company_list
-        # Settings the page number of the current page in a paged query for paging. Default value: 1.
+        # The current page number during paging. Default value: 1.
         self.current_page = current_page
         # The request ID.
         self.request_id = request_id
-        # The number of certificates to display per page in a paged query. Default value: 10.
+        # The number of certificates to display on each page during paging. Default value: 10.
         self.show_size = show_size
         # The total number of search results.
         self.total_count = total_count
@@ -106,11 +106,11 @@ class ListCompaniesResponseBodyCompanyList(DaraModel):
         self.company_email = company_email
         # The company ID.
         self.company_id = company_id
-        # The name of the company or organization.
+        # The company or organization name.
         self.company_name = company_name
         # The company phone number.
         self.company_phone = company_phone
-        # The company code.
+        # The company type.
         self.company_type = company_type
         # The country code.
         self.country_code = country_code

@@ -14,7 +14,7 @@ class UpdateContactRequest(DaraModel):
         name: str = None,
         webhooks: str = None,
     ):
-        # The contact ID.
+        # The ID of the contact.
         # 
         # This parameter is required.
         self.contact_id = contact_id
@@ -26,7 +26,7 @@ class UpdateContactRequest(DaraModel):
         self.mobile = mobile
         # The name of the certificate contact.
         self.name = name
-        # The webhook URLs of DingTalk, WeCom, or Lark chatbots. The value is a string in list format.
+        # The webhook URLs for DingTalk, WeCom, or Lark bots, provided as a string in list format.
         self.webhooks = webhooks
 
     def validate(self):

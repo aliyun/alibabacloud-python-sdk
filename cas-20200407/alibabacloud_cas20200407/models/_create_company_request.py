@@ -24,7 +24,7 @@ class CreateCompanyRequest(DaraModel):
         # 
         # This parameter is required.
         self.city = city
-        # The address of the company.
+        # The company address.
         # 
         # This parameter is required.
         self.company_address = company_address
@@ -32,13 +32,13 @@ class CreateCompanyRequest(DaraModel):
         # 
         # This parameter is required.
         self.company_code = company_code
-        # The email address of the company.
+        # The company email address.
         self.company_email = company_email
         # The name of the company or organization.
         # 
         # This parameter is required.
         self.company_name = company_name
-        # The phone number of the company.
+        # The company phone number.
         # 
         # This parameter is required.
         self.company_phone = company_phone

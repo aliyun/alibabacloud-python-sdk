@@ -11,6 +11,7 @@ class UpdateInstanceRequest(DaraModel):
     def __init__(
         self,
         auto_reissue: str = None,
+        auto_renewal_status: str = None,
         certificate_name: str = None,
         city: str = None,
         company_id: int = None,
@@ -30,32 +31,37 @@ class UpdateInstanceRequest(DaraModel):
         # - enable: Enabled.
         # - disable: Disabled.
         self.auto_reissue = auto_reissue
+        # The auto-renewal status. Valid values:
+        # 
+        # - **enable**: Automatic renewal.
+        # - **disable**: Manual renewal. You are notified by internal messages before the instance expires.
+        self.auto_renewal_status = auto_renewal_status
         # The name of the instance. When a certificate is issued, this name is used as the default name of the certificate.
         self.certificate_name = certificate_name
-        # The city where the company or organization of the certificate purchaser is located. This field is required when generating a CSR for a DV certificate. Default value: Beijing.
+        # The city where the company or organization of the user who purchases the certificate is located. This field is required when generating a CSR for a DV certificate. Default value: Beijing.
         self.city = city
-        # The company information ID. This parameter is required for OV and EV certificates. Otherwise, you cannot call the ApplyCertificate operation to apply for a certificate.
+        # The ID of the company information. This parameter is required for OV and EV certificates. Otherwise, you cannot call the ApplyCertificate operation to apply for a certificate.
         self.company_id = company_id
-        # The list of contact IDs. If a contact already exists, you do not need to specify this parameter. If no contact has been configured, specify at least one contact ID. Otherwise, you cannot call the ApplyCertificate operation to apply for a certificate.
+        # The list of contact IDs. If contacts already exist, you do not need to specify this parameter. If no contacts are configured, you must specify at least one contact ID. Otherwise, you cannot call the ApplyCertificate operation to apply for a certificate later.
         self.contact_id_list = contact_id_list
-        # The country or region code of the certificate organization. For example, CN indicates China and US indicates the United States. This field is required when generating a CSR for a DV certificate. Default value: CN.
+        # The code of the country or region where the organization of the certificate is located. For example, CN indicates China, and US indicates the United States. This field is required when generating a CSR for a DV certificate. Default value: CN.
         self.country_code = country_code
-        # The CSR content. You can use OpenSSL or Keytool to generate a CSR. For more information, see [How do I create a CSR file?](https://help.aliyun.com/document_detail/42218.html).
+        # The content of the CSR. You can use OpenSSL or Keytool to generate a CSR. For more information, see [How to generate a CSR file](https://help.aliyun.com/document_detail/42218.html).
         self.csr = csr
-        # The domain name to which the certificate is bound. Requirements:
+        # The domain name to be bound to the certificate. Requirements:
         # 
-        # - You can specify a single domain name or a wildcard domain name (for example, `*.aliyundoc.com`).
-        # - You can specify multiple domain names. Separate multiple domain names with commas (,). Whether a free domain name is included is determined based on the first domain name.
+        # - You can specify a single domain name or a wildcard domain name (such as `*.aliyundoc.com`).
+        # - You can specify multiple domain names. Separate multiple domain names with commas (,). The first domain name determines whether a free domain name is provided.
         # 
         # >Notice:  
         # 
-        # When the certificate is bound to multiple domain names, this parameter is required. This parameter and the **Csr** parameter cannot both be empty. If you specify both this parameter and the **Csr** parameter, the **CN** field value in the **Csr** parameter is used as the domain name to which the certificate is bound.
+        # When you bind multiple domain names to a certificate, this parameter is required. This parameter and the **Csr** parameter cannot be empty at the same time. If you specify both this parameter and the **Csr** parameter, the value of the **CN** field in the **Csr** parameter is used as the domain name bound to the certificate.
         self.domain = domain
         # The method used to generate the certificate signing request (CSR). Default value: online. Valid values:
-        # - online: The system generates the CSR. The Csr parameter is ignored.
-        # - upload: You upload the CSR. The Csr parameter is required.
+        # - online: The system generates the CSR. In this case, the Csr parameter is ignored.
+        # - upload: You upload the CSR. In this case, the Csr parameter is required.
         self.generate_csr_method = generate_csr_method
-        # The ID of the instance.
+        # The ID of the instance. The instance must be purchased as a subscription instance in the Alibaba Cloud Management Console. The format is cas_dv-cn-XXX.
         # 
         # This parameter is required.
         self.instance_id = instance_id
@@ -72,9 +78,9 @@ class UpdateInstanceRequest(DaraModel):
         self.resource_group_id = resource_group_id
         # The list of tags.
         self.tags = tags
-        # The validation method for the certificate application. Valid values:
-        # - DNS: DNS validation, which uses TXT or CNAME records.
-        # - HTTP: File validation.
+        # The verification method for the certificate application. Valid values:
+        # - DNS: DNS verification, which uses TXT or CNAME records.
+        # - HTTP: File verification.
         self.validation_method = validation_method
 
     def validate(self):
@@ -90,6 +96,9 @@ class UpdateInstanceRequest(DaraModel):
             result = _map
         if self.auto_reissue is not None:
             result['AutoReissue'] = self.auto_reissue
+
+        if self.auto_renewal_status is not None:
+            result['AutoRenewalStatus'] = self.auto_renewal_status
 
         if self.certificate_name is not None:
             result['CertificateName'] = self.certificate_name
@@ -141,6 +150,9 @@ class UpdateInstanceRequest(DaraModel):
         m = m or dict()
         if m.get('AutoReissue') is not None:
             self.auto_reissue = m.get('AutoReissue')
+
+        if m.get('AutoRenewalStatus') is not None:
+            self.auto_renewal_status = m.get('AutoRenewalStatus')
 
         if m.get('CertificateName') is not None:
             self.certificate_name = m.get('CertificateName')
@@ -195,13 +207,13 @@ class UpdateInstanceRequestTags(DaraModel):
         tag_key: str = None,
         tag_value: str = None,
     ):
-        # The tag key of the instance. Valid values of N: **1** to **20**. If you specify this parameter, the value cannot be an empty string.
+        # The tag key of the instance. Valid values of N: **1** to **20**. If you specify this parameter, it cannot be an empty string.
         # 
-        # The tag key can be up to 64 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
+        # The tag key can be up to 64 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
         self.tag_key = tag_key
-        # The tag value of the instance. Valid values of N: **1** to **20**. If you specify this parameter, the value can be an empty string.
+        # The tag value of the instance. Valid values of N: **1** to **20**. If you specify this parameter, it can be an empty string.
         # 
-        # The tag value can be up to 128 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
+        # The tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
         self.tag_value = tag_value
 
     def validate(self):

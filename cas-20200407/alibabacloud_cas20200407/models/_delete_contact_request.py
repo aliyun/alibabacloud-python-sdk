@@ -9,7 +9,7 @@ class DeleteContactRequest(DaraModel):
         self,
         contact_id: int = None,
     ):
-        # The contact ID.
+        # The ID of the contact.
         # 
         # This parameter is required.
         self.contact_id = contact_id

@@ -15,9 +15,9 @@ class ListTagResourcesResponseBody(DaraModel):
         request_id: str = None,
         tag_resources: main_models.ListTagResourcesResponseBodyTagResources = None,
     ):
-        # The maximum number of entries to return. Default value: 20.
+        # The maximum number of results to return. Default value: 20.
         self.max_results = max_results
-        # The pagination token for the next query. If this parameter is empty, no more results exist.
+        # The token for the next query. An empty value indicates that no more results are available.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id

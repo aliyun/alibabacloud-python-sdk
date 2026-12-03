@@ -16,15 +16,15 @@ class GetCertificatePackageCountResponseBody(DaraModel):
     ):
         # The message notification quota.
         self.notice_count_detail = notice_count_detail
-        # The product details of certificate brands.
+        # The product details for certificate brands.
         self.product_count_list = product_count_list
         # The forwarding quota of the acceleration gateway.
         self.proxy_count_detail = proxy_count_detail
         # The ID of the request.
         self.request_id = request_id
-        # The total number of domain names bound to the certificates.
+        # The total number of domain names bound to certificates.
         self.total_count_detail = total_count_detail
-        # The usage of the hosting quota.
+        # The usage of the managed quota.
         self.trustee_count_detail = trustee_count_detail
 
     def validate(self):

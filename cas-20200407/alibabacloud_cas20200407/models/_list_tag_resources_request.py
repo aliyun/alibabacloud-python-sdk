@@ -17,21 +17,21 @@ class ListTagResourcesRequest(DaraModel):
         resource_type: str = None,
         tag: List[main_models.ListTagResourcesRequestTag] = None,
     ):
-        # The maximum number of entries to return. Default value: 20.
+        # The maximum number of results to return. Default value: 20.
         self.max_results = max_results
-        # The pagination token for the next query. If this parameter is empty, no more results exist.
+        # The token for the next query. An empty value indicates that no more results are available.
         self.next_token = next_token
         # The region ID.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The resource ID. ResourceId and Tag cannot both be empty. At least one of ResourceId.N or (Tag.N.Key, Tag.N.Value) must be specified.
+        # The resource ID. ResourceId and Tag cannot be both empty. At least one of ResourceId.N and the combination of Tag.N.Key and Tag.N.Value must be specified.
         self.resource_id = resource_id
         # The resource type. Default value: **instance**.
         # 
         # This parameter is required.
         self.resource_type = resource_type
-        # The information about instances and tags. ResourceId and Tag cannot both be empty. At least one of ResourceId.N or (Tag.N.Key, Tag.N.Value) must be specified.
+        # The information about the queried instances and tags. ResourceId and Tag cannot be both empty. At least one of ResourceId.N and the combination of Tag.N.Key and Tag.N.Value must be specified.
         self.tag = tag
 
     def validate(self):

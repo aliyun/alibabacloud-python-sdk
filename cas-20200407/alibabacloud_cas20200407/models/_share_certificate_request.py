@@ -14,7 +14,7 @@ class ShareCertificateRequest(DaraModel):
         # 
         # This parameter is required.
         self.certificate_id = certificate_id
-        # The UID of the user with whom the certificate is shared.
+        # The UID of the user who receives the shared certificate. The UID is the Alibaba Cloud account ID, not the PrincipalId of a RAM user. The target account must belong to the same company entity as the source account.
         # 
         # This parameter is required.
         self.target_user_id = target_user_id

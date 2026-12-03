@@ -12,13 +12,13 @@ class ListTrusteeOrderRequest(DaraModel):
         next_token: str = None,
         order_id: int = None,
     ):
-        # The certificate ID. You must specify either CertificateId or OrderId. Both cannot be empty at the same time.
+        # The certificate ID. You must specify either CertificateId or OrderId.
         self.certificate_id = certificate_id
-        # The maximum number of records to return in this request.
+        # The maximum number of results to return.
         self.max_results = max_results
-        # The token for the next query. If NextToken is empty, no more results are available.
+        # The pagination token for the next query. If this parameter is empty, no more results are available.
         self.next_token = next_token
-        # The order ID. You must specify either CertificateId or OrderId. Both cannot be empty at the same time.
+        # The order ID. You must specify either CertificateId or OrderId.
         self.order_id = order_id
 
     def validate(self):

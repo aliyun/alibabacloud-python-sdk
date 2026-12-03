@@ -24,17 +24,17 @@ class GetCompanyResponseBody(DaraModel):
     ):
         # The city.
         self.city = city
-        # The address of the company.
+        # The company address.
         self.company_address = company_address
         # The company code.
         self.company_code = company_code
-        # The email address of the company.
+        # The company email address.
         self.company_email = company_email
         # The company ID.
         self.company_id = company_id
         # The name of the company or organization.
         self.company_name = company_name
-        # The phone number of the company.
+        # The company phone number.
         self.company_phone = company_phone
         # The company type.
         self.company_type = company_type

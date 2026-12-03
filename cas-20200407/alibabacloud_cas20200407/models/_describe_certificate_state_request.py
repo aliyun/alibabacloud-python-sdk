@@ -9,9 +9,11 @@ class DescribeCertificateStateRequest(DaraModel):
         self,
         order_id: int = None,
     ):
-        # The ID of the certificate request order to query.
+        # The ID of the certificate application order to query.
         # 
-        # > You can call [ListUserCertificateOrder](https://help.aliyun.com/document_detail/455804.html) to obtain this ID.
+        # > You can obtain this ID by calling the [ListUserCertificateOrder](https://help.aliyun.com/document_detail/455804.html) operation.
+        # 
+        # You must first purchase a certificate resource plan in the console, create a certificate application by using CreateCertificateForPackageRequest, and then use ListUserCertificateOrder (OrderType=CPACK or BUY) to obtain the OrderId. Make sure to distinguish between OrderId and CertificateId.
         # 
         # This parameter is required.
         self.order_id = order_id

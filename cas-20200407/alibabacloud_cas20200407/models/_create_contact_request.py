@@ -25,7 +25,7 @@ class CreateContactRequest(DaraModel):
         # 
         # This parameter is required.
         self.name = name
-        # The webhook URLs of DingTalk, WeCom, or Lark chatbots. The value is a string in list format.
+        # The webhook URLs for DingTalk, WeCom, or Lark chatbots. The value is a string in list format.
         self.webhooks = webhooks
 
     def validate(self):

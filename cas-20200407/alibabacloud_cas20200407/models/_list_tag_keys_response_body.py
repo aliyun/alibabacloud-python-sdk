@@ -18,19 +18,19 @@ class ListTagKeysResponseBody(DaraModel):
         tag_keys: List[main_models.ListTagKeysResponseBodyTagKeys] = None,
         total_count: int = None,
     ):
-        # The page number of the current page displayed in a paged query.
+        # The page number of the current page for paging in a paged query.
         self.current_page = current_page
-        # The maximum number of entries returned in this query.
+        # The maximum number of results returned in the current request.
         self.max_results = max_results
-        # The token for the next query. An empty value of NextToken indicates that there is no next page.
+        # The token used to start the next query. An empty value indicates that no more results are available.
         self.next_token = next_token
-        # The maximum number of entries per page in a paged query.
+        # The maximum number of entries to return on each page for paging in a paged query.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
         # The list of tag keys.
         self.tag_keys = tag_keys
-        # The total number of entries in the list.
+        # The total number of entries.
         self.total_count = total_count
 
     def validate(self):

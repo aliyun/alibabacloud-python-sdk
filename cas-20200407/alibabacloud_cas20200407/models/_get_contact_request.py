@@ -9,7 +9,8 @@ class GetContactRequest(DaraModel):
         self,
         contact_id: int = None,
     ):
-        # The contact ID.
+        # The ID of the contact.
+        # This parameter is required. If this parameter is not specified, a MissingParameter (400) error is returned.
         # 
         # This parameter is required.
         self.contact_id = contact_id

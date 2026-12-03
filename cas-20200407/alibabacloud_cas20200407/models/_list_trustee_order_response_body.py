@@ -13,9 +13,9 @@ class ListTrusteeOrderResponseBody(DaraModel):
         total_count: int = None,
         trustee_order_list: str = None,
     ):
-        # The maximum number of records to return in this request.
+        # The maximum number of results to return.
         self.max_results = max_results
-        # The token for the next query. If NextToken is empty, no more results are available.
+        # The pagination token for the next query. If this parameter is empty, no more results are available.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id

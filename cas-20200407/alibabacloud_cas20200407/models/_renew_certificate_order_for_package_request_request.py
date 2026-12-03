@@ -79,11 +79,11 @@ class RenewCertificateOrderForPackageRequestRequestTags(DaraModel):
     ):
         # The tag key. You can specify at most 20 tag keys. The tag key cannot be an empty string.
         # 
-        # A tag key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http\\:// or https\\://.
+        # A tag key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http\:// or https\://.
         self.key = key
         # The value of the resource tag. A maximum of 20 tag values can be entered. If this value needs to be passed in, an empty string can be entered.
         # 
-        # A maximum of 128 characters are supported, it cannot start with \\"aliyun\\" or \\"acs:\\", and it cannot contain \\"http\\://\\" or \\"https\\://\\".
+        # A maximum of 128 characters are supported, it cannot start with \"aliyun\" or \"acs:\", and it cannot contain \"http\://\" or \"https\://\".
         self.value = value
 
     def validate(self):

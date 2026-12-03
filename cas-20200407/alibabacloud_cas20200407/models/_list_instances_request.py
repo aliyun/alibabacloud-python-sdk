@@ -20,42 +20,46 @@ class ListInstancesRequest(DaraModel):
         status: str = None,
         version_type: str = None,
     ):
-        # Specifies whether the instance is managed. Valid values: 1 (managed) and 0 (not managed).
+        # Specifies whether the instance is managed. Valid values:
+        # - 1: Managed.
+        # - 0: Unmanaged.
         self.auto_reissue_flag = auto_reissue_flag
         # The CA brand. Valid values: WoSign, CFCA, DigiCert, GeoTrust, GlobalSign, vTrus, and Alibaba.
         self.brand = brand
-        # The status of the certificate. Valid values:
+        # The certificate status. Valid values:
         # - **issued**: Issued.
         # - **revoked**: Revoked.
-        # - **willExpire**: About to expire.
+        # - **willExpire**: Expiring soon.
         # - **expired**: Expired.
         self.certificate_status = certificate_status
-        # The type of the certificate. Valid values: DV, OV, and EV.
+        # The certificate type. Valid values: DV, OV, and EV.
         self.certificate_type = certificate_type
-        # The page number of the current page in a paging query. Settings the current page number. Default value: **1**.
+        # The paging Settings for the current page number in a paged query. Default value: **1**.
         self.current_page = current_page
-        # The instance type. Valid values: BUY (official certificate) and TEST (test certificate).
+        # The instance type. Valid values:
+        # - BUY: Official certificate.
+        # - TEST: Test certificate.
         self.instance_type = instance_type
-        # The keyword for fuzzy search. Matches domain names, instance names, or corresponding resource IDs.
+        # The keyword for fuzzy search. It matches domain names, instance names, or corresponding resource IDs.
         self.keyword = keyword
-        # The resource group ID.
+        # The ID of the resource group.
         self.resource_group_id = resource_group_id
-        # Specifies whether to return only instances that meet server deployment conditions. Valid values:
-        # - 1: is.
-        # - 0: no.
+        # Specifies whether to return only instances that meet the server deployment conditions. Valid values:
+        # - 1: Yes.
+        # - 0: No.
         self.server_deploy_flag = server_deploy_flag
-        # The number of instances to display per page in a paging query. Settings the number of instances displayed per page. Default value: **10**. Maximum value: **100**.
+        # The paging Settings for the number of instances to return on each page in a paged query. Default value: **10**. Maximum value: **100**.
         self.show_size = show_size
         # The instance status. Valid values:
-        # - **inactive**: Pending use.
-        # - **pending**: Under review. The latest certificate is being submitted for review.
-        # - **willExpire**: The instance is about to expire.
-        # - **expired**: The instance has expired.
+        # - **inactive**: Pending.
+        # - **pending**: Under review. The latest certificate is submitted for review.
+        # - **willExpire**: Expiring soon.
+        # - **expired**: Expired.
         # - **refund**: Refunded.
         # - **normal**: Normal.
-        # - **closed**: Shutdown and unavailable.
+        # - **closed**: Closed. The instance cannot be used.
         self.status = status
-        # The version type. Valid values: basic (Basic Edition), standard (Standard Edition), professional (Professional Edition), and ultimate (Ultimate Edition).
+        # The edition. Valid values: basic, standard, professional, and ultimate.
         self.version_type = version_type
 
     def validate(self):

@@ -9,7 +9,7 @@ class DeleteCsrRequest(DaraModel):
         self,
         csr_id: int = None,
     ):
-        # The ID of the CSR.
+        # The CSR ID.
         # 
         # This parameter is required.
         self.csr_id = csr_id

@@ -10,9 +10,9 @@ class UpdateContactResponseBody(DaraModel):
         contact_id: int = None,
         request_id: str = None,
     ):
-        # The contact ID.
+        # The ID of the contact.
         self.contact_id = contact_id
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):

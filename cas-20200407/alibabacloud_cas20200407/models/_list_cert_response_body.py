@@ -108,7 +108,7 @@ class ListCertResponseBodyCertList(DaraModel):
         # 
         # - **SM2**: the SM2 algorithm
         self.algorithm = algorithm
-        # The start date of the certificate\\"s validity period. This value is a UNIX timestamp in milliseconds.
+        # The start date of the certificate\"s validity period. This value is a UNIX timestamp in milliseconds.
         self.before_date = before_date
         # The type of the certificate. Valid values:
         # 

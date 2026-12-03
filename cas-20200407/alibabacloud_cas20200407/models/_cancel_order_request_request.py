@@ -9,9 +9,10 @@ class CancelOrderRequestRequest(DaraModel):
         self,
         order_id: int = None,
     ):
-        # The ID of the certificate order to cancel.
+        # The order ID.
+        # > You can obtain this ID by calling [ListUserCertificateOrder](https://help.aliyun.com/document_detail/455804.html).
         # 
-        # > Obtain this ID by calling [ListUserCertificateOrder](https://help.aliyun.com/document_detail/455804.html).
+        # OrderId is the certificate application order ID, not CertificateId. Only orders in the CHECKING state can be withdrawn. To obtain a withdrawable order, you must first create a certificate application by calling CreateCertificateForPackageRequest, which requires a purchased certificate resource plan.
         # 
         # This parameter is required.
         self.order_id = order_id

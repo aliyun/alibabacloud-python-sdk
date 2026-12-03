@@ -13,25 +13,23 @@ class BatchUpdateNoticeStatusRequest(DaraModel):
         notice_status: str = None,
         source_ip: str = None,
     ):
-        # The list of primary key identifiers to be synchronized to Certificate Management Service. Separate multiple IDs with commas (,).
+        # The list of primary key identifiers to be synchronized to Certificate Service. Separate multiple IDs with commas (,).
         # 
         # This parameter is required.
         self.ids = ids
-        # The language type for the request and the received message. Valid values:
-        # 
+        # Specifies the language of the request and response. Valid values:
         # - **zh**: Chinese
-        # 
         # - **en**: English
         self.lang = lang
-        # The business code of message notification. The value is fixed as ssl.
+        # The business code for message notifications. The value is fixed to ssl.
         self.notice_biz = notice_biz
-        # Specifies whether to enable message notification.
-        # \\--enable: enables message notification.
-        # \\--disable: disables message notification.
+        # Specifies whether to enable message notifications. Valid values:
+        # - --enable: Enabled.
+        # - --disable: Disabled.
         # 
         # This parameter is required.
         self.notice_status = notice_status
-        # The source IP address of the request.
+        # Specifies the source IP address of the request.
         self.source_ip = source_ip
 
     def validate(self):

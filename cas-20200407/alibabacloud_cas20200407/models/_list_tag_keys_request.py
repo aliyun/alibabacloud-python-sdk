@@ -15,13 +15,13 @@ class ListTagKeysRequest(DaraModel):
         resource_group_id: str = None,
         resource_type: str = None,
     ):
-        # The page number of the current page displayed in a paged query.
+        # The page number of the current page for paging in a paged query.
         self.current_page = current_page
-        # The maximum number of entries in the result set. Default value: 20.
+        # The maximum number of results to return for a paged query. Default value: 20.
         self.max_results = max_results
-        # The token for the next query. An empty value of NextToken indicates that there is no next page.
+        # The token used to start the next query. An empty value indicates that no more results are available.
         self.next_token = next_token
-        # The maximum number of entries per page in a paged query.
+        # The maximum number of entries to return on each page for paging in a paged query.
         self.page_size = page_size
         # The region ID.
         # 
@@ -29,7 +29,7 @@ class ListTagKeysRequest(DaraModel):
         self.region_id = region_id
         # The resource group ID.
         self.resource_group_id = resource_group_id
-        # The resource type. The value is fixed as **instance**.
+        # The resource type. Set the value to **instance**.
         # 
         # This parameter is required.
         self.resource_type = resource_type

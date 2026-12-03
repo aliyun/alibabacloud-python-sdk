@@ -27,7 +27,7 @@ class TagResourcesRequest(DaraModel):
         # 
         # This parameter is required.
         self.resource_type = resource_type
-        # The tag information of the resource.
+        # The tags of the resource.
         self.tag = tag
 
     def validate(self):
@@ -82,9 +82,9 @@ class TagResourcesRequestTag(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The tag key. Valid values of n: 1 to 20, which specifies multiple tag keys. A maximum of 20 tag keys are supported. For example: tag.1.key, tag.2.key, ..., tag.20.key.
+        # The tag key. Valid values of N: 1 to 20. You can specify up to 20 tag keys. Example: tag.1.key, tag.2.key, ..., tag.20.key.
         self.key = key
-        # The tag value. Valid values of n: 1 to 20.
+        # The tag value. Valid values of N: 1 to 20.
         self.value = value
 
     def validate(self):

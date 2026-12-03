@@ -10,7 +10,7 @@ class CreateRollbackTaskRequest(DaraModel):
         job_id: int = None,
         worker_id: int = None,
     ):
-        # The ID of the deployment task.
+        # The ID of the deployment job.
         # 
         # This parameter is required.
         self.job_id = job_id
