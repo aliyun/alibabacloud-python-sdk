@@ -232,7 +232,7 @@ class ConnectionModels(DaraModel):
         model_type: str = None,
         tool_call: bool = None,
     ):
-        # The model\\"s display name.
+        # The model\"s display name.
         self.display_name = display_name
         # The model identifier.
         self.model = model

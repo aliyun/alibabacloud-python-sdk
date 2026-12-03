@@ -2,7 +2,7 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
-from typing import List, Dict, Any
+from typing import Dict, Any, List
 
 from alibabacloud_aiworkspace20210204 import models as main_models
 from darabonba.model import DaraModel
@@ -15,6 +15,7 @@ class CreateImageBuildRequest(DaraModel):
         build_config: main_models.CreateImageBuildRequestBuildConfig = None,
         image: main_models.CreateImageBuildRequestImage = None,
         image_build_job_name: str = None,
+        image_build_job_tags: Dict[str, Any] = None,
         overwrite_image_tag: bool = None,
         region_id: str = None,
         resource: main_models.CreateImageBuildRequestResource = None,
@@ -24,11 +25,11 @@ class CreateImageBuildRequest(DaraModel):
     ):
         # The idempotency parameter.
         self.client_token = client_token
-        # The visibility. Valid values:
+        # The visibility.
         # - **PUBLIC**: Public.
         # - **PRIVATE**: Private.
         self.accessibility = accessibility
-        # **The build configuration, which specifies the content of the Dockerfile to be built.**
+        # **The build configuration. Specifies the content of the Dockerfile to be built.**
         # 
         # This parameter is required.
         self.build_config = build_config
@@ -36,17 +37,19 @@ class CreateImageBuildRequest(DaraModel):
         # 
         # This parameter is required.
         self.image = image
-        # The name of the image build task.
+        # The name of the image build job.
         self.image_build_job_name = image_build_job_name
-        # Specifies whether to overwrite the existing image version in the image repository.
+        # The custom tags for the image build job.
+        self.image_build_job_tags = image_build_job_tags
+        # Specifies whether to overwrite an existing image version in the image repository.
         self.overwrite_image_tag = overwrite_image_tag
         # The region ID.
         self.region_id = region_id
-        # The resources used to run the task.
+        # The runtime resources for the task.
         # 
         # This parameter is required.
         self.resource = resource
-        # **The target registry configuration.**
+        # **The target image service configuration.**
         # 
         # This parameter is required.
         self.target_registry = target_registry
@@ -89,6 +92,9 @@ class CreateImageBuildRequest(DaraModel):
         if self.image_build_job_name is not None:
             result['ImageBuildJobName'] = self.image_build_job_name
 
+        if self.image_build_job_tags is not None:
+            result['ImageBuildJobTags'] = self.image_build_job_tags
+
         if self.overwrite_image_tag is not None:
             result['OverwriteImageTag'] = self.overwrite_image_tag
 
@@ -128,6 +134,9 @@ class CreateImageBuildRequest(DaraModel):
         if m.get('ImageBuildJobName') is not None:
             self.image_build_job_name = m.get('ImageBuildJobName')
 
+        if m.get('ImageBuildJobTags') is not None:
+            self.image_build_job_tags = m.get('ImageBuildJobTags')
+
         if m.get('OverwriteImageTag') is not None:
             self.overwrite_image_tag = m.get('OverwriteImageTag')
 
@@ -160,8 +169,8 @@ class CreateImageBuildRequestUserVpc(DaraModel):
         switch_id: str = None,
         vpc_id: str = None,
     ):
-        # The default routing of the network interface controller (NIC). Valid values:
-        # * eth1: Uses the user\\"s elastic network interfaces (ENIs) to access external networks through a private NAT gateway. For the configuration method, refer to [Configure a DSW instance to access the Internet through a private NAT gateway](https://www.alibabacloud.com/help/en/pai/user-guide/configure-a-dsw-instance-to-access-the-internet-through-a-private-nat-gateway).
+        # The default routing.
+        # * eth1: Uses the user elastic network interfaces (ENIs) as the network interface controller (NIC) to access external networks through a private NAT gateway. For the specific configuration method, refer to [Configure a DSW instance to access the Internet through a private NAT gateway](https://www.alibabacloud.com/help/en/pai/user-guide/configure-a-dsw-instance-to-access-the-internet-through-a-private-nat-gateway).
         self.default_route = default_route
         # The extended CIDR blocks.
         # * If the vSwitch ID is empty, this parameter is optional and the system automatically retrieves all CIDR blocks under the VPC.
@@ -171,7 +180,7 @@ class CreateImageBuildRequestUserVpc(DaraModel):
         self.security_group_id = security_group_id
         # The vSwitch ID. This parameter is optional.
         self.switch_id = switch_id
-        # The VPC ID. When the build task accesses a user\\"s Container Registry Enterprise Edition instance, you must specify a VPC that is added to the access control list of the instance.
+        # The VPC ID. When the build task accesses an ACR Enterprise Edition instance, you must specify a VPC that is added to the access control list of the ACR instance.
         self.vpc_id = vpc_id
 
     def validate(self):
@@ -224,9 +233,9 @@ class CreateImageBuildRequestTargetRegistry(DaraModel):
         instance_id: str = None,
         type: str = None,
     ):
-        # The registry instance ID. This parameter is required when you use Container Registry (ACR) as the image service.
+        # The image service instance ID. This parameter is required when you use ACR as the image service.
         self.instance_id = instance_id
-        # The registry type. Only Container Registry Enterprise Edition is supported as the target registry.
+        # Only ACR Enterprise Edition is supported as the target image service.
         # 
         # This parameter is required.
         self.type = type
@@ -265,11 +274,11 @@ class CreateImageBuildRequestResource(DaraModel):
         resource_id: str = None,
         resource_type: str = None,
     ):
-        # The pay-as-you-go resource specifications. This parameter is required when you use a public resource group.
+        # The pay-as-you-go resource specification. This parameter is required when you use a public resource group.
         self.ecs_spec = ecs_spec
         # The resource configuration. This parameter is required when you use subscription resources and must be left empty when you use a public resource group.
         self.resource_config = resource_config
-        # The resource quota ID. This parameter applies only to subscription resources and must not be specified when you use pay-as-you-go resources.
+        # The resource quota ID. This parameter applies only to subscription resources. Do not set this parameter when you use pay-as-you-go resources.
         self.resource_id = resource_id
         # The subscription resource type. Only Lingjun resources are supported. This parameter is required when you use subscription resources.
         self.resource_type = resource_type
@@ -363,7 +372,7 @@ class CreateImageBuildRequestImage(DaraModel):
         self.description = description
         # The image labels.
         self.labels = labels
-        # The image name. The naming rules are as follows:
+        # The naming rules are as follows:
         # * The name must be 1 to 50 characters in length.
         # * The name can contain lowercase letters, digits, and hyphens (-), and must start with a letter.
         # * The name must be unique within the same workspace.
@@ -479,7 +488,7 @@ class CreateImageBuildRequestBuildConfig(DaraModel):
         self.dockerfile = dockerfile
         # The Dockerfile path, which is a relative path to the mounted context path. Example: docker/Dockerfile. If the mount path is /mnt/data/, the file is located at /mnt/data/docker/Dockerfile.
         self.dockerfile_path = dockerfile_path
-        # The authentication information for private image repositories. You can specify the authentication information for an ACR image repository that does not belong to the current user. Format: {"user_registry_domain":{"Auth":"base64 encoded auth"}}.
+        # The authentication information for a private image registry. You can specify the authentication information for an ACR image registry that does not belong to the current user. Format: {"user_registry_domain":{"Auth":"base64 encoded auth"}}.
         self.registry_auths = registry_auths
 
     def validate(self):
@@ -552,9 +561,9 @@ class CreateImageBuildRequestBuildConfigDataSources(DaraModel):
         self.mount_access = mount_access
         # The mount path. Example: /mnt/data/.
         self.mount_path = mount_path
-        # The mount property for the custom dataset. Only OSS is supported. Example: {"fs.oss.download.thread.concurrency":"10"}.
+        # The custom mount property for the custom dataset. Only OSS is supported. Example: {"fs.oss.download.thread.concurrency":"10"}.
         self.options = options
-        # The storage path, including the endpoint. This parameter is mutually exclusive with DataSourceId. Example: OSS storage path oss://{bucket-name}.oss-{region}-internal.aliyuncs.com/{subPath}/.
+        # The storage path, including the endpoint. This parameter is mutually exclusive with DataSourceId. Example: oss://{bucket-name}.oss-{region}-internal.aliyuncs.com/{subPath}/.
         self.uri = uri
 
     def validate(self):

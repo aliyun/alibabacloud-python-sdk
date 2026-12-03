@@ -70,7 +70,7 @@ class UpdateConfigsRequestConfigs(DaraModel):
         self.config_key = config_key
         # The configuration value.
         # 
-        # - If ConfigKey is set to predefinedTags, the ConfigValue format is [{"Type":"Tag","Key":"Key1","Value":"{\\"Products\\":\\"DLC,DSW,EAS\\",\\"Values\\":\\"value1,value2,value3\\"}"}]. Products specifies which products use the preset tags.
+        # - If ConfigKey is set to predefinedTags, the ConfigValue format is [{"Type":"Tag","Key":"Key1","Value":"{\"Products\":\"DLC,DSW,EAS\",\"Values\":\"value1,value2,value3\"}"}]. Products specifies which products use the preset tags.
         self.config_value = config_value
         # The list of labels for the configuration item.
         self.labels = labels

@@ -25,17 +25,21 @@ class GetPermissionRequest(DaraModel):
         # - PUBLIC: All members of the current workspace can access the instance.
         # - PRIVATE: Only the creator can access the instance.
         self.accessibility = accessibility
+        # The AccessKey ID of the caller.
         self.caller_access_key_id = caller_access_key_id
+        # The security token of the caller.
         self.caller_security_token = caller_security_token
+        # The type of the caller.
         self.caller_type = caller_type
+        # The user ID of the caller.
         self.caller_uid = caller_uid
         # The Alibaba Cloud account UID of the creator of the workspace permission.
         self.creator = creator
         # The labels.
         self.labels = labels
         # The optional configurations. Separate multiple configurations with commas (,). Valid values:
-        # - ResourceEmpty: The resource is empty. If Resource is not specified, this value is empty.
-        # - DisableRam: Disables RAM checks.
+        # - ResourceEmpty: The resource is empty. If Resource is not set, it is empty.
+        # - DisableRam: RAM checks are not performed.
         self.option = option
         # The resource.
         self.resource = resource

@@ -125,12 +125,13 @@ class ListProductsResponseBodyProducts(DaraModel):
         product_id: str = None,
         purchase_url: str = None,
     ):
-        # Indicates whether the user has permission to purchase the product.
+        # Whether user has permission to purchase
         self.has_permission_to_purchase = has_permission_to_purchase
         # Indicates whether the product is purchased.
         self.is_purchased = is_purchased
-        # The product code.
+        # The commodity code.
         self.product_code = product_code
+        # The product ID.
         self.product_id = product_id
         # The purchase URL.
         self.purchase_url = purchase_url

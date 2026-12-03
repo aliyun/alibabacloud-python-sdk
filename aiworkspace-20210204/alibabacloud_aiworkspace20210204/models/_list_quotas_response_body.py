@@ -16,9 +16,9 @@ class ListQuotasResponseBody(DaraModel):
     ):
         # The list of resource quotas.
         self.quotas = quotas
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # The number of resource quotas that meet the filter condition.
+        # The number of resource quotas that meet the filter conditions.
         self.total_count = total_count
 
     def validate(self):
@@ -74,25 +74,20 @@ class ListQuotasResponseBodyQuotas(DaraModel):
     ):
         # The alias of the resource quota.
         self.display_name = display_name
-        # The quota ID.
+        # The ID of the quota.
         self.id = id
-        # The billing method. Valid values:
-        # 
+        # The billing mode. Valid values:
         # - isolate: subscription.
-        # 
         # - share: pay-as-you-go.
         self.mode = mode
-        # The quota name.
+        # The name of the quota.
         self.name = name
         # The product name. Valid values:
-        # 
-        # - PAI_isolate: a subscription PAI resource group (PAI CPU).
-        # 
-        # - PAI_share: a pay-as-you-go PAI resource group (PAI GPU).
+        # - PAI_isolate: PAI subscription resource group (PAI CPU).
+        # - PAI_share: PAI pay-as-you-go resource group (PAI GPU).
         self.product_code = product_code
-        # The type of the resource quota. Valid value:
-        # 
-        # PAI: a GPU resource group cluster of MaxCompute.
+        # The type of the resource quota. Valid values:
+        # - PAI: MaxCompute GPU resource group clusters.
         self.quota_type = quota_type
         # The list of specification descriptions.
         self.specs = specs
@@ -168,11 +163,11 @@ class ListQuotasResponseBodyQuotasSpecs(DaraModel):
         type: str = None,
         value: str = None,
     ):
-        # The specification name.
+        # The name of the specification.
         self.name = name
-        # The type. This parameter can be empty.
+        # The type. This field can be empty.
         self.type = type
-        # The specification value.
+        # The value of the specification.
         self.value = value
 
     def validate(self):

@@ -190,7 +190,7 @@ class CreateConnectionRequestModels(DaraModel):
         self.model_type = model_type
         # Specifies whether the model supports deep reasoning and can output the reasoning process as `reasoning_content`.
         self.support_reasoning = support_reasoning
-        # Specifies whether the model supports structured output in the OpenAI API\\"s JSON Schema format.
+        # Specifies whether the model supports structured output in the OpenAI API\"s JSON Schema format.
         self.support_response_schema = support_response_schema
         # Specifies whether the model supports visual understanding.
         self.support_vision = support_vision

@@ -11,10 +11,11 @@ class ListProductsRequest(DaraModel):
         service_codes: str = None,
         verbose: bool = None,
     ):
-        # The product codes, separated by commas.
+        # The comma-separated commodity codes.
         self.product_codes = product_codes
-        # The service codes, separated by commas.
+        # The comma-separated service codes.
         self.service_codes = service_codes
+        # Specifies whether to return detailed information. Default value: false.
         self.verbose = verbose
 
     def validate(self):

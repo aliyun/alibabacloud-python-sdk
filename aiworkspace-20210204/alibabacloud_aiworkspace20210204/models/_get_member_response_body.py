@@ -18,11 +18,14 @@ class GetMemberResponseBody(DaraModel):
         roles: List[str] = None,
         user_id: str = None,
     ):
-        # The account type of the member. Valid values: 1: primary account. 5: sub-account. 6: role account.
+        # The account type of the member. Valid values:
+        # - 1: Alibaba Cloud account.
+        # - 5: RAM user.
+        # - 6: RAM role.
         self.account_type = account_type
         # The display name of the member.
         self.display_name = display_name
-        # The creation time in UTC, in ISO 8601 format.
+        # The creation time in UTC. The time is in ISO 8601 format.
         self.gmt_create_time = gmt_create_time
         # The member ID.
         self.member_id = member_id
@@ -30,7 +33,7 @@ class GetMemberResponseBody(DaraModel):
         self.member_name = member_name
         # The request ID.
         self.request_id = request_id
-        # The list of roles.
+        # The roles.
         self.roles = roles
         # The user ID.
         self.user_id = user_id

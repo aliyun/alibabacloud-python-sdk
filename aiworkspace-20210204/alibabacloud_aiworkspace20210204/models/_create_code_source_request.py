@@ -22,20 +22,20 @@ class CreateCodeSourceRequest(DaraModel):
         # The visibility of the code configuration.
         self.accessibility = accessibility
         # The clone mode. Valid values:
-        # - 0 (default): creates a new subdirectory.
-        # - 1: tiles to the current directory.
+        # - 0: Create a subdirectory. This is the default value.
+        # - 1: Tile to the current directory.
         self.clone_type = clone_type
         # The code branch.
         self.code_branch = code_branch
-        # The CommitID of the code. CodeCommit takes priority over CodeBranch. If you specify CodeCommit, CodeBranch does not take effect.
+        # The commit ID of the code. CodeCommit has a higher priority than CodeBranch. If you specify CodeCommit, CodeBranch does not take effect.
         self.code_commit = code_commit
         # The URL of the code repository. This parameter is required.
         self.code_repo = code_repo
-        # The access token of the code repository.
+        # The access token for the code repository.
         self.code_repo_access_token = code_repo_access_token
-        # The username of the code repository.
+        # The username for the code repository.
         self.code_repo_user_name = code_repo_user_name
-        # The description of the code configuration, which helps distinguish different code configurations.
+        # The description of the code configuration. This helps you distinguish between different code configurations.
         self.description = description
         # The name of the code configuration.
         # 
@@ -43,7 +43,7 @@ class CreateCodeSourceRequest(DaraModel):
         self.display_name = display_name
         # The local mount directory for the code. This parameter is required.
         self.mount_path = mount_path
-        # The workspace ID. For information about how to obtain the workspace ID, see [ListWorkspaces](https://help.aliyun.com/document_detail/449124.html).
+        # The workspace ID. For more information about how to obtain the workspace ID, see [ListWorkspaces](https://help.aliyun.com/document_detail/449124.html).
         # 
         # This parameter is required.
         self.workspace_id = workspace_id

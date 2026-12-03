@@ -11,11 +11,11 @@ class UpdateDatasetJobRequest(DaraModel):
         description: str = None,
         workspace_id: str = None,
     ):
-        # The name of the dataset version.
+        # The dataset version name.
         self.dataset_version = dataset_version
-        # The description of the dataset job.
+        # The description of the dataset task.
         self.description = description
-        # The ID of the workspace. For more information about how to obtain a workspace ID, see [ListWorkspaces](https://help.aliyun.com/document_detail/449124.html).
+        # The workspace ID. You can obtain the workspace ID by calling the [ListWorkspaces](https://help.aliyun.com/document_detail/449124.html) operation.
         self.workspace_id = workspace_id
 
     def validate(self):

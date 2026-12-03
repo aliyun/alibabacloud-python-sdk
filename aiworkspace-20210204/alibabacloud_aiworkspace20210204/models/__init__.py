@@ -223,6 +223,9 @@ from ._get_experiment_response import GetExperimentResponse
 from ._get_image_request import GetImageRequest
 from ._get_image_response_body import GetImageResponseBody
 from ._get_image_response import GetImageResponse
+from ._get_image_build_request import GetImageBuildRequest
+from ._get_image_build_response_body import GetImageBuildResponseBody
+from ._get_image_build_response import GetImageBuildResponse
 from ._get_instance_job_request import GetInstanceJobRequest
 from ._get_instance_job_response_body import GetInstanceJobResponseBody
 from ._get_instance_job_response import GetInstanceJobResponse
@@ -453,6 +456,14 @@ from ._get_dataset_response_body import GetDatasetResponseBodySharingConfig
 from ._get_default_workspace_response_body import GetDefaultWorkspaceResponseBodyConditions
 from ._get_default_workspace_response_body import GetDefaultWorkspaceResponseBodyOwner
 from ._get_image_response_body import GetImageResponseBodyLabels
+from ._get_image_build_response_body import GetImageBuildResponseBodyBuildConfigDataSources
+from ._get_image_build_response_body import GetImageBuildResponseBodyBuildConfig
+from ._get_image_build_response_body import GetImageBuildResponseBodyImageLabels
+from ._get_image_build_response_body import GetImageBuildResponseBodyImage
+from ._get_image_build_response_body import GetImageBuildResponseBodyResourceResourceConfig
+from ._get_image_build_response_body import GetImageBuildResponseBodyResource
+from ._get_image_build_response_body import GetImageBuildResponseBodyTargetRegistry
+from ._get_image_build_response_body import GetImageBuildResponseBodyUserVpc
 from ._get_permission_response_body import GetPermissionResponseBodyPermissionRules
 from ._get_workspace_response_body import GetWorkspaceResponseBodyOwner
 from ._get_workspace_role_response_body import GetWorkspaceRoleResponseBodyModulePermissionsPermissionsPermissionRules
@@ -719,6 +730,9 @@ __all__ = [
     GetImageRequest,
     GetImageResponseBody,
     GetImageResponse,
+    GetImageBuildRequest,
+    GetImageBuildResponseBody,
+    GetImageBuildResponse,
     GetInstanceJobRequest,
     GetInstanceJobResponseBody,
     GetInstanceJobResponse,
@@ -949,6 +963,14 @@ __all__ = [
     GetDefaultWorkspaceResponseBodyConditions,
     GetDefaultWorkspaceResponseBodyOwner,
     GetImageResponseBodyLabels,
+    GetImageBuildResponseBodyBuildConfigDataSources,
+    GetImageBuildResponseBodyBuildConfig,
+    GetImageBuildResponseBodyImageLabels,
+    GetImageBuildResponseBodyImage,
+    GetImageBuildResponseBodyResourceResourceConfig,
+    GetImageBuildResponseBodyResource,
+    GetImageBuildResponseBodyTargetRegistry,
+    GetImageBuildResponseBodyUserVpc,
     GetPermissionResponseBodyPermissionRules,
     GetWorkspaceResponseBodyOwner,
     GetWorkspaceRoleResponseBodyModulePermissionsPermissionsPermissionRules,

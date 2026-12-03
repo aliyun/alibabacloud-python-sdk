@@ -13,9 +13,9 @@ class CreateProductOrdersRequest(DaraModel):
         auto_pay: bool = None,
         products: List[main_models.CreateProductOrdersRequestProducts] = None,
     ):
-        # Specifies whether automatic payment is applied to all products specified in the Products parameter. Valid values:
-        # - true: automatic payment
-        # - false: no automatic payment
+        # Specifies whether automatic payment is enabled for all products specified in the Products parameter. Valid values:
+        # - true: Enables automatic payment.
+        # - false: Disables automatic payment.
         self.auto_pay = auto_pay
         # The list of products to purchase, separated by commas.
         self.products = products
@@ -66,14 +66,14 @@ class CreateProductOrdersRequestProducts(DaraModel):
         product_code: str = None,
     ):
         # Specifies whether to enable auto-renewal. Valid values:
-        # - true: Auto-renewal is enabled.
-        # - false: Auto-renewal is disabled.
+        # - true: Enables auto-renewal.
+        # - false: Disables auto-renewal.
         self.auto_renew = auto_renew
         # The billing method. Currently, only POSTPAY is supported.
         self.charge_type = charge_type
         # The purchase duration. This parameter is used together with PricingCycle. Currently, only 1 is supported.
         self.duration = duration
-        # The list of instance property information.
+        # The list of instance properties.
         # - DataWorks_share:
         # [ {
         # "Code": "region",
@@ -89,7 +89,7 @@ class CreateProductOrdersRequestProducts(DaraModel):
         # {
         # "Code": "ord_time",
         # "Value": "1:Hour",
-        # "Name": "1 hour"
+        # "Name": "1 Hour"
         # }
         # ]
         # - PAI_share: None
@@ -123,14 +123,15 @@ class CreateProductOrdersRequestProducts(DaraModel):
         # The order type. Currently, only BUY is supported.
         self.order_type = order_type
         # The pricing unit. Valid values:
-        # - Month: Monthly pricing. Only DataWorks_share supports this value.
-        # - Hour: Hourly pricing. Only OSS_share and MaxCompute_share support this value.
+        # - Month: billed by month. Only DataWorks_share supports Month.
+        # - Hour: billed by hour. Only OSS_share and MaxCompute_share support Hour.
         self.pricing_cycle = pricing_cycle
         # The product code. Valid values:
-        # - DataWorks_share: Pay-as-you-go DataWorks.
-        # - MaxCompute_share: Pay-as-you-go MaxCompute.
-        # - PAI_share: Pay-as-you-go PAI.
-        # - OSS_share: Pay-as-you-go OSS.
+        # 
+        # - DataWorks_share: pay-as-you-go DataWorks.
+        # - MaxCompute_share: pay-as-you-go MaxCompute.
+        # - PAI_share: pay-as-you-go PAI.
+        # - OSS_share: pay-as-you-go OSS.
         self.product_code = product_code
 
     def validate(self):

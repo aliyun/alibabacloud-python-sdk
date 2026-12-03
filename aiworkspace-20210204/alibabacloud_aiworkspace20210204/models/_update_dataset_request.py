@@ -37,7 +37,7 @@ class UpdateDatasetRequest(DaraModel):
         # 
         # - To specify roles: ["PAI.AlgoOperator", "role-hiuwpd01ncrokkgp21"]
         # 
-        # - To specify all roles: ["\\*"]
+        # - To specify all roles: ["\*"]
         # 
         # - To specify only the dataset creator: []
         self.mount_access_read_write_role_id_list = mount_access_read_write_role_id_list

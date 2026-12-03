@@ -24,39 +24,39 @@ class GetCodeSourceResponseBody(DaraModel):
         user_id: str = None,
         workspace_id: str = None,
     ):
-        # The visibility of the code source configuration.
+        # The visibility of the code configuration.
         self.accessibility = accessibility
         # The clone mode. Valid values:
-        # - 0: Create a new subdirectory.
-        # - 1: Tile to the current directory.
+        # - 0: Creates a subdirectory.
+        # - 1: Tiles to the current directory.
         self.clone_type = clone_type
-        # The code repository branch.
+        # The branch of the code repository.
         self.code_branch = code_branch
-        # The code commit ID.
+        # The commit ID of the code.
         self.code_commit = code_commit
-        # The code repository URL.
+        # The URL of the code repository.
         self.code_repo = code_repo
-        # The access code repository token.
+        # The access code for the code repository.
         self.code_repo_access_token = code_repo_access_token
-        # The username of the code repository.
+        # The username for the code repository.
         self.code_repo_user_name = code_repo_user_name
-        # The code source configuration ID.
+        # The ID of the code source configuration.
         self.code_source_id = code_source_id
-        # The detailed description of the code source configuration.
+        # The detailed description of the code configuration.
         self.description = description
-        # The code source configuration name.
+        # The name of the code source configuration.
         self.display_name = display_name
-        # The creation time of the code source configuration. The time is in ISO 8601 format.
+        # The time when the code configuration was created. The time is in the ISO 8601 format.
         self.gmt_create_time = gmt_create_time
-        # The modification time of the code source configuration. The time is in ISO 8601 format.
+        # The time when the code configuration was updated. The time is in the ISO 8601 format.
         self.gmt_modify_time = gmt_modify_time
         # The local mount directory of the code.
         self.mount_path = mount_path
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # The creator ID of the code source configuration.
+        # The ID of the user who created the code source configuration.
         self.user_id = user_id
-        # The workspace ID.
+        # The ID of the workspace.
         self.workspace_id = workspace_id
 
     def validate(self):

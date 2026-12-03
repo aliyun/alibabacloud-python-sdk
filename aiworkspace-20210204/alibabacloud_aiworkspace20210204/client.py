@@ -1623,6 +1623,8 @@ class Client(OpenApiClient):
             body['Image'] = request.image
         if not DaraCore.is_null(request.image_build_job_name):
             body['ImageBuildJobName'] = request.image_build_job_name
+        if not DaraCore.is_null(request.image_build_job_tags):
+            body['ImageBuildJobTags'] = request.image_build_job_tags
         if not DaraCore.is_null(request.overwrite_image_tag):
             body['OverwriteImageTag'] = request.overwrite_image_tag
         if not DaraCore.is_null(request.region_id):
@@ -1675,6 +1677,8 @@ class Client(OpenApiClient):
             body['Image'] = request.image
         if not DaraCore.is_null(request.image_build_job_name):
             body['ImageBuildJobName'] = request.image_build_job_name
+        if not DaraCore.is_null(request.image_build_job_tags):
+            body['ImageBuildJobTags'] = request.image_build_job_tags
         if not DaraCore.is_null(request.overwrite_image_tag):
             body['OverwriteImageTag'] = request.overwrite_image_tag
         if not DaraCore.is_null(request.region_id):
@@ -5651,6 +5655,78 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.get_image_with_options_async(image_id, request, headers, runtime)
+
+    def get_image_build_with_options(
+        self,
+        image_build_id: str,
+        request: main_models.GetImageBuildRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetImageBuildResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetImageBuild',
+            version = '2021-02-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/imagebuilds/{DaraURL.percent_encode(image_build_id)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetImageBuildResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_image_build_with_options_async(
+        self,
+        image_build_id: str,
+        request: main_models.GetImageBuildRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetImageBuildResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetImageBuild',
+            version = '2021-02-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/imagebuilds/{DaraURL.percent_encode(image_build_id)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetImageBuildResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_image_build(
+        self,
+        image_build_id: str,
+        request: main_models.GetImageBuildRequest,
+    ) -> main_models.GetImageBuildResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_image_build_with_options(image_build_id, request, headers, runtime)
+
+    async def get_image_build_async(
+        self,
+        image_build_id: str,
+        request: main_models.GetImageBuildRequest,
+    ) -> main_models.GetImageBuildResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_image_build_with_options_async(image_build_id, request, headers, runtime)
 
     def get_instance_job_with_options(
         self,

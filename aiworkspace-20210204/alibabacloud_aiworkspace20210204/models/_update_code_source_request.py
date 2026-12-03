@@ -18,14 +18,14 @@ class UpdateCodeSourceRequest(DaraModel):
         mount_path: str = None,
     ):
         # The clone mode. Valid values:
-        # - 0 (default): Create a subdirectory.
-        # - 1: Tile to the current directory.
+        # - 0 (default): Creates a subdirectory.
+        # - 1: Tiles to the current directory.
         self.clone_type = clone_type
         # The name of the code branch.
         self.code_branch = code_branch
         # The commit ID of the code.
         self.code_commit = code_commit
-        # The URL of the code repository.
+        # The address of the code repository.
         self.code_repo = code_repo
         # The access token corresponding to the username.
         self.code_repo_access_token = code_repo_access_token
