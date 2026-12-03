@@ -6497,6 +6497,8 @@ class Client(OpenApiClient):
     ) -> main_models.SendRCSResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.fallback_strategy):
+            query['FallbackStrategy'] = request.fallback_strategy
         if not DaraCore.is_null(request.out_id):
             query['OutId'] = request.out_id
         if not DaraCore.is_null(request.phone_numbers):
@@ -6533,6 +6535,8 @@ class Client(OpenApiClient):
     ) -> main_models.SendRCSResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.fallback_strategy):
+            query['FallbackStrategy'] = request.fallback_strategy
         if not DaraCore.is_null(request.out_id):
             query['OutId'] = request.out_id
         if not DaraCore.is_null(request.phone_numbers):

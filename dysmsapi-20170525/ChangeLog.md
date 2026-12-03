@@ -1,3 +1,6 @@
+2026-12-03 Version: 5.0.1
+- Generated python 2017-05-25 for Dysmsapi.
+
 2026-12-03 Version: 5.0.0
 - Generated python 2017-05-25 for Dysmsapi.
 
