@@ -17,7 +17,7 @@ class ListVersionDistributionResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The status code. A value of 200 is returned if the call is successful. An error code is returned if the call fails.
+        # The status code. 200 is returned if the call is successful. An error code is returned if the call fails.
         self.code = code
         # The list of version distribution information.
         self.data = data
@@ -27,7 +27,7 @@ class ListVersionDistributionResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the call was successful.
+        # Indicates whether the call is successful.
         self.success = success
 
     def validate(self):
@@ -95,7 +95,7 @@ class ListVersionDistributionResponseBodyData(DaraModel):
         percentage: float = None,
         version: str = None,
     ):
-        # The number of terminals corresponding to this version.
+        # The number of endpoints that run this version.
         self.device_count = device_count
         # The version percentage. Valid values: 0 to 1.
         self.percentage = percentage

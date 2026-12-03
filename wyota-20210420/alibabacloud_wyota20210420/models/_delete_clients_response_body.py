@@ -13,11 +13,11 @@ class DeleteClientsResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The error code returned if the call failed.
+        # The error code returned when the call fails.
         self.code = code
         # The HTTP status code.
         self.http_status_code = http_status_code
-        # The error message returned if the call failed.
+        # The error message returned when the call fails.
         self.message = message
         # The request ID.
         self.request_id = request_id

@@ -15,13 +15,13 @@ class GetCustomResourceStatsResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The status code. 200 is returned if the call is successful. An error code is returned if the call fails.
+        # The status code. 200 is returned if the call is successful, and an error code is returned if the call fails.
         self.code = code
         # The custom resource statistics information.
         self.data = data
         # The HTTP status code.
         self.http_status_code = http_status_code
-        # The error message. This parameter is empty if the call is successful.
+        # The error message. This field is empty if the call is successful.
         self.message = message
         # The request ID.
         self.request_id = request_id
@@ -88,13 +88,13 @@ class GetCustomResourceStatsResponseBodyData(DaraModel):
         no_custom_resource_count: int = None,
         un_effective_count: int = None,
     ):
-        # The number of terminals with custom resources configured.
+        # The number of endpoints configured with custom resources.
         self.custom_resource_count = custom_resource_count
-        # The number of terminals on which custom resources have taken effect.
+        # The number of endpoints for which custom resources have taken effect.
         self.effective_count = effective_count
-        # The number of terminals without custom resources configured.
+        # The number of endpoints not configured with custom resources.
         self.no_custom_resource_count = no_custom_resource_count
-        # The number of terminals on which custom resources have not taken effect.
+        # The number of endpoints for which custom resources have not taken effect.
         self.un_effective_count = un_effective_count
 
     def validate(self):

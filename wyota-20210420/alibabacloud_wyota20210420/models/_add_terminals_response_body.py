@@ -87,9 +87,11 @@ class AddTerminalsResponseBodyData(DaraModel):
         self,
         error_code: str = None,
         serial_number: str = None,
+        uuid: str = None,
     ):
         self.error_code = error_code
         self.serial_number = serial_number
+        self.uuid = uuid
 
     def validate(self):
         pass
@@ -105,6 +107,9 @@ class AddTerminalsResponseBodyData(DaraModel):
         if self.serial_number is not None:
             result['SerialNumber'] = self.serial_number
 
+        if self.uuid is not None:
+            result['Uuid'] = self.uuid
+
         return result
 
     def from_map(self, m: dict = None):
@@ -114,6 +119,9 @@ class AddTerminalsResponseBodyData(DaraModel):
 
         if m.get('SerialNumber') is not None:
             self.serial_number = m.get('SerialNumber')
+
+        if m.get('Uuid') is not None:
+            self.uuid = m.get('Uuid')
 
         return self
 

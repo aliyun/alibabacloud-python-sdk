@@ -15,13 +15,13 @@ class GetTerminalCountResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The status code. 200 is returned if the call is successful. An error code is returned if the call fails.
+        # The status code. 200 indicates success, and an error code indicates failure.
         self.code = code
-        # The terminal count statistics information.
+        # The statistics information on the number of terminals.
         self.data = data
         # The HTTP status code.
         self.http_status_code = http_status_code
-        # The error message. This parameter is empty if the call is successful.
+        # The error message. This field is empty if the call is successful.
         self.message = message
         # The request ID.
         self.request_id = request_id
@@ -88,7 +88,7 @@ class GetTerminalCountResponseBodyData(DaraModel):
         not_in_manage_count: int = None,
         total_count: int = None,
     ):
-        # The number of hardware terminals that are bound to users. This parameter is returned only when ClientType is set to 1.
+        # The number of hardware terminals bound to users. This field is returned only when ClientType is set to 1.
         self.bind_user_count = bind_user_count
         # The number of managed terminals.
         self.in_manage_count = in_manage_count

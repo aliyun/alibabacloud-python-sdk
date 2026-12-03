@@ -10,16 +10,14 @@ class GetTerminalCountRequest(DaraModel):
         client_type: int = None,
     ):
         # The terminal type. Valid values:
-        # 
-        # - 1: hardware terminal.
-        # - 2: software terminal.
-        # - 3: secure browser plug-in.
-        # - 4: GuestOS application.
-        # - 5: DingTalk Wuying plug-in.
-        # - 6: cloud application component.
-        # - 7: Cloud Hub.
-        # - 8: H5.
-        # 
+        # - 1: hardware terminal
+        # - 2: software terminal
+        # - 3: secure browser plugin
+        # - 4: GuestOS application
+        # - 5: DingTalk Wuying plugin
+        # - 6: cloud application component
+        # - 7: Cloud Hub
+        # - 8: H5
         # Default value: 1.
         self.client_type = client_type
 

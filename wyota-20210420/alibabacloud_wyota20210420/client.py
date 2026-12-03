@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import Dict
 
+from alibabacloud_gateway_pop.client import Client as GatewayClientClient
 from alibabacloud_tea_openapi import utils_models as open_api_util_models
 from alibabacloud_tea_openapi.client import Client as OpenApiClient
 from alibabacloud_tea_openapi.utils import Utils
@@ -21,6 +22,9 @@ class Client(OpenApiClient):
         config: open_api_util_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'wyota'
+        gateway_client = GatewayClientClient()
+        self._spi = gateway_client
         self._endpoint_rule = 'regional'
         self.check_config(config)
         self._endpoint = self.get_endpoint('wyota', self._region_id, self._endpoint_rule, self._network, self._suffix, self._endpoint_map, self._endpoint)
@@ -369,6 +373,80 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.bind_password_free_login_user_with_options_async(request, runtime)
 
+    def close_feedback_issue_with_options(
+        self,
+        request: main_models.CloseFeedbackIssueRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CloseFeedbackIssueResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.close_reason):
+            body['CloseReason'] = request.close_reason
+        if not DaraCore.is_null(request.issue_id):
+            body['IssueId'] = request.issue_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CloseFeedbackIssue',
+            version = '2021-04-20',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CloseFeedbackIssueResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def close_feedback_issue_with_options_async(
+        self,
+        request: main_models.CloseFeedbackIssueRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CloseFeedbackIssueResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.close_reason):
+            body['CloseReason'] = request.close_reason
+        if not DaraCore.is_null(request.issue_id):
+            body['IssueId'] = request.issue_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CloseFeedbackIssue',
+            version = '2021-04-20',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CloseFeedbackIssueResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def close_feedback_issue(
+        self,
+        request: main_models.CloseFeedbackIssueRequest,
+    ) -> main_models.CloseFeedbackIssueResponse:
+        runtime = RuntimeOptions()
+        return self.close_feedback_issue_with_options(request, runtime)
+
+    async def close_feedback_issue_async(
+        self,
+        request: main_models.CloseFeedbackIssueRequest,
+    ) -> main_models.CloseFeedbackIssueResponse:
+        runtime = RuntimeOptions()
+        return await self.close_feedback_issue_with_options_async(request, runtime)
+
     def create_user_invitation_code_with_options(
         self,
         request: main_models.CreateUserInvitationCodeRequest,
@@ -536,6 +614,224 @@ class Client(OpenApiClient):
     ) -> main_models.DeleteClientsResponse:
         runtime = RuntimeOptions()
         return await self.delete_clients_with_options_async(request, runtime)
+
+    def delete_custom_resource_with_options(
+        self,
+        request: main_models.DeleteCustomResourceRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteCustomResourceResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.custom_resource_id):
+            body['CustomResourceId'] = request.custom_resource_id
+        if not DaraCore.is_null(request.main_biz_type):
+            body['MainBizType'] = request.main_biz_type
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteCustomResource',
+            version = '2021-04-20',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteCustomResourceResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def delete_custom_resource_with_options_async(
+        self,
+        request: main_models.DeleteCustomResourceRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteCustomResourceResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.custom_resource_id):
+            body['CustomResourceId'] = request.custom_resource_id
+        if not DaraCore.is_null(request.main_biz_type):
+            body['MainBizType'] = request.main_biz_type
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteCustomResource',
+            version = '2021-04-20',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteCustomResourceResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def delete_custom_resource(
+        self,
+        request: main_models.DeleteCustomResourceRequest,
+    ) -> main_models.DeleteCustomResourceResponse:
+        runtime = RuntimeOptions()
+        return self.delete_custom_resource_with_options(request, runtime)
+
+    async def delete_custom_resource_async(
+        self,
+        request: main_models.DeleteCustomResourceRequest,
+    ) -> main_models.DeleteCustomResourceResponse:
+        runtime = RuntimeOptions()
+        return await self.delete_custom_resource_with_options_async(request, runtime)
+
+    def delete_terminal_group_with_options(
+        self,
+        request: main_models.DeleteTerminalGroupRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteTerminalGroupResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.main_biz_type):
+            body['MainBizType'] = request.main_biz_type
+        if not DaraCore.is_null(request.terminal_group_id):
+            body['TerminalGroupId'] = request.terminal_group_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteTerminalGroup',
+            version = '2021-04-20',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteTerminalGroupResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def delete_terminal_group_with_options_async(
+        self,
+        request: main_models.DeleteTerminalGroupRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteTerminalGroupResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.main_biz_type):
+            body['MainBizType'] = request.main_biz_type
+        if not DaraCore.is_null(request.terminal_group_id):
+            body['TerminalGroupId'] = request.terminal_group_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteTerminalGroup',
+            version = '2021-04-20',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteTerminalGroupResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def delete_terminal_group(
+        self,
+        request: main_models.DeleteTerminalGroupRequest,
+    ) -> main_models.DeleteTerminalGroupResponse:
+        runtime = RuntimeOptions()
+        return self.delete_terminal_group_with_options(request, runtime)
+
+    async def delete_terminal_group_async(
+        self,
+        request: main_models.DeleteTerminalGroupRequest,
+    ) -> main_models.DeleteTerminalGroupResponse:
+        runtime = RuntimeOptions()
+        return await self.delete_terminal_group_with_options_async(request, runtime)
+
+    def delete_terminal_policy_with_options(
+        self,
+        request: main_models.DeleteTerminalPolicyRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteTerminalPolicyResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.terminal_policy_id):
+            body['TerminalPolicyId'] = request.terminal_policy_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteTerminalPolicy',
+            version = '2021-04-20',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteTerminalPolicyResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def delete_terminal_policy_with_options_async(
+        self,
+        request: main_models.DeleteTerminalPolicyRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteTerminalPolicyResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.terminal_policy_id):
+            body['TerminalPolicyId'] = request.terminal_policy_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteTerminalPolicy',
+            version = '2021-04-20',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteTerminalPolicyResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def delete_terminal_policy(
+        self,
+        request: main_models.DeleteTerminalPolicyRequest,
+    ) -> main_models.DeleteTerminalPolicyResponse:
+        runtime = RuntimeOptions()
+        return self.delete_terminal_policy_with_options(request, runtime)
+
+    async def delete_terminal_policy_async(
+        self,
+        request: main_models.DeleteTerminalPolicyRequest,
+    ) -> main_models.DeleteTerminalPolicyResponse:
+        runtime = RuntimeOptions()
+        return await self.delete_terminal_policy_with_options_async(request, runtime)
 
     def describe_clients_with_options(
         self,
@@ -1195,6 +1491,80 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.send_ops_message_to_terminals_with_options_async(request, runtime)
 
+    def set_location_info_with_options(
+        self,
+        request: main_models.SetLocationInfoRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.SetLocationInfoResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.location_info):
+            body['LocationInfo'] = request.location_info
+        if not DaraCore.is_null(request.serial_number):
+            body['SerialNumber'] = request.serial_number
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'SetLocationInfo',
+            version = '2021-04-20',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SetLocationInfoResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def set_location_info_with_options_async(
+        self,
+        request: main_models.SetLocationInfoRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.SetLocationInfoResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.location_info):
+            body['LocationInfo'] = request.location_info
+        if not DaraCore.is_null(request.serial_number):
+            body['SerialNumber'] = request.serial_number
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'SetLocationInfo',
+            version = '2021-04-20',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SetLocationInfoResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def set_location_info(
+        self,
+        request: main_models.SetLocationInfoRequest,
+    ) -> main_models.SetLocationInfoResponse:
+        runtime = RuntimeOptions()
+        return self.set_location_info_with_options(request, runtime)
+
+    async def set_location_info_async(
+        self,
+        request: main_models.SetLocationInfoRequest,
+    ) -> main_models.SetLocationInfoResponse:
+        runtime = RuntimeOptions()
+        return await self.set_location_info_with_options_async(request, runtime)
+
     def unbind_account_less_login_user_with_options(
         self,
         request: main_models.UnbindAccountLessLoginUserRequest,
@@ -1268,6 +1638,80 @@ class Client(OpenApiClient):
     ) -> main_models.UnbindAccountLessLoginUserResponse:
         runtime = RuntimeOptions()
         return await self.unbind_account_less_login_user_with_options_async(request, runtime)
+
+    def unbind_custom_domain_with_options(
+        self,
+        request: main_models.UnbindCustomDomainRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UnbindCustomDomainResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.custom_domain):
+            body['CustomDomain'] = request.custom_domain
+        if not DaraCore.is_null(request.main_biz_type):
+            body['MainBizType'] = request.main_biz_type
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UnbindCustomDomain',
+            version = '2021-04-20',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UnbindCustomDomainResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def unbind_custom_domain_with_options_async(
+        self,
+        request: main_models.UnbindCustomDomainRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UnbindCustomDomainResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.custom_domain):
+            body['CustomDomain'] = request.custom_domain
+        if not DaraCore.is_null(request.main_biz_type):
+            body['MainBizType'] = request.main_biz_type
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UnbindCustomDomain',
+            version = '2021-04-20',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UnbindCustomDomainResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def unbind_custom_domain(
+        self,
+        request: main_models.UnbindCustomDomainRequest,
+    ) -> main_models.UnbindCustomDomainResponse:
+        runtime = RuntimeOptions()
+        return self.unbind_custom_domain_with_options(request, runtime)
+
+    async def unbind_custom_domain_async(
+        self,
+        request: main_models.UnbindCustomDomainRequest,
+    ) -> main_models.UnbindCustomDomainResponse:
+        runtime = RuntimeOptions()
+        return await self.unbind_custom_domain_with_options_async(request, runtime)
 
     def unbind_password_free_login_user_with_options(
         self,

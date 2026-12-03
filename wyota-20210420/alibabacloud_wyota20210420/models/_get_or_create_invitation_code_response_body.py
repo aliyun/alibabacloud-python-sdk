@@ -87,11 +87,11 @@ class GetOrCreateInvitationCodeResponseBodyData(DaraModel):
         expire_time: str = None,
         expired: bool = None,
     ):
-        # The authentication code for device enrollment.
+        # The authentication code for device authentication.
         self.auth_code = auth_code
         # The expiration time of the compute group.
         self.expire_time = expire_time
-        # Indicates whether the invitation code has expired.
+        # Indicates whether the code has expired.
         self.expired = expired
 
     def validate(self):

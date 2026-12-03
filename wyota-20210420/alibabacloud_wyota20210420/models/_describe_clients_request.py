@@ -25,40 +25,37 @@ class DescribeClientsRequest(DaraModel):
         uuids: List[str] = None,
         with_bind_user: bool = None,
     ):
-        # The Alibaba Cloud account ID.
+        # aliuid
         self.caller_ali_uid = caller_ali_uid
         # The client type.
         # 
         # This parameter is required.
         self.client_type = client_type
-        # The custom task ID.
+        # The ID of the custom task.
         self.custom_resource_id = custom_resource_id
-        # The effective status of the custom task. Valid values:
-        # - true: effective.
-        # - false: ineffective.
-        # - null: all.
+        # The effective status of the custom task. Valid values: true (effective), false (invalid), and null (all).
         self.custom_resource_status = custom_resource_status
         # Specifies whether the client is managed.
         self.in_manage = in_manage
         # Specifies whether to include subgroups.
         self.include_sub_groups = include_sub_groups
-        # The maximum number of results to return.
+        # The maximum number of results.
         self.max_results = max_results
-        # The device model.
+        # The model.
         self.model = model
         # The token for the next page.
         self.next_token = next_token
-        # The soft client status.
+        # The status of the software client.
         self.online_status = online_status
-        # The soft client platform.
+        # The platform of the software client.
         self.platform = platform
-        # The fuzzy search parameter. Supports fuzzy search by SN, alias, or IP address. This parameter is incompatible with exact search parameters.
+        # The keyword for fuzzy search. You can search by SN, alias, or IP address. This parameter is incompatible with exact search parameters.
         self.search_keyword = search_keyword
         # The group ID.
         self.terminal_group_id = terminal_group_id
         # The UUIDs of the servers to query. Separate multiple UUIDs with commas (,).
         self.uuids = uuids
-        # Specifies whether to return bound users.
+        # Specifies whether to return the bound users.
         self.with_bind_user = with_bind_user
 
     def validate(self):

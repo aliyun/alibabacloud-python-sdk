@@ -14,12 +14,24 @@ from ._bind_account_less_login_user_response import BindAccountLessLoginUserResp
 from ._bind_password_free_login_user_request import BindPasswordFreeLoginUserRequest
 from ._bind_password_free_login_user_response_body import BindPasswordFreeLoginUserResponseBody
 from ._bind_password_free_login_user_response import BindPasswordFreeLoginUserResponse
+from ._close_feedback_issue_request import CloseFeedbackIssueRequest
+from ._close_feedback_issue_response_body import CloseFeedbackIssueResponseBody
+from ._close_feedback_issue_response import CloseFeedbackIssueResponse
 from ._create_user_invitation_code_request import CreateUserInvitationCodeRequest
 from ._create_user_invitation_code_response_body import CreateUserInvitationCodeResponseBody
 from ._create_user_invitation_code_response import CreateUserInvitationCodeResponse
 from ._delete_clients_request import DeleteClientsRequest
 from ._delete_clients_response_body import DeleteClientsResponseBody
 from ._delete_clients_response import DeleteClientsResponse
+from ._delete_custom_resource_request import DeleteCustomResourceRequest
+from ._delete_custom_resource_response_body import DeleteCustomResourceResponseBody
+from ._delete_custom_resource_response import DeleteCustomResourceResponse
+from ._delete_terminal_group_request import DeleteTerminalGroupRequest
+from ._delete_terminal_group_response_body import DeleteTerminalGroupResponseBody
+from ._delete_terminal_group_response import DeleteTerminalGroupResponse
+from ._delete_terminal_policy_request import DeleteTerminalPolicyRequest
+from ._delete_terminal_policy_response_body import DeleteTerminalPolicyResponseBody
+from ._delete_terminal_policy_response import DeleteTerminalPolicyResponse
 from ._describe_clients_request import DescribeClientsRequest
 from ._describe_clients_response_body import DescribeClientsResponseBody
 from ._describe_clients_response import DescribeClientsResponse
@@ -41,9 +53,15 @@ from ._list_version_distribution_response import ListVersionDistributionResponse
 from ._send_ops_message_to_terminals_request import SendOpsMessageToTerminalsRequest
 from ._send_ops_message_to_terminals_response_body import SendOpsMessageToTerminalsResponseBody
 from ._send_ops_message_to_terminals_response import SendOpsMessageToTerminalsResponse
+from ._set_location_info_request import SetLocationInfoRequest
+from ._set_location_info_response_body import SetLocationInfoResponseBody
+from ._set_location_info_response import SetLocationInfoResponse
 from ._unbind_account_less_login_user_request import UnbindAccountLessLoginUserRequest
 from ._unbind_account_less_login_user_response_body import UnbindAccountLessLoginUserResponseBody
 from ._unbind_account_less_login_user_response import UnbindAccountLessLoginUserResponse
+from ._unbind_custom_domain_request import UnbindCustomDomainRequest
+from ._unbind_custom_domain_response_body import UnbindCustomDomainResponseBody
+from ._unbind_custom_domain_response import UnbindCustomDomainResponse
 from ._unbind_password_free_login_user_request import UnbindPasswordFreeLoginUserRequest
 from ._unbind_password_free_login_user_response_body import UnbindPasswordFreeLoginUserResponseBody
 from ._unbind_password_free_login_user_response import UnbindPasswordFreeLoginUserResponse
@@ -73,12 +91,24 @@ __all__ = [
     BindPasswordFreeLoginUserRequest,
     BindPasswordFreeLoginUserResponseBody,
     BindPasswordFreeLoginUserResponse,
+    CloseFeedbackIssueRequest,
+    CloseFeedbackIssueResponseBody,
+    CloseFeedbackIssueResponse,
     CreateUserInvitationCodeRequest,
     CreateUserInvitationCodeResponseBody,
     CreateUserInvitationCodeResponse,
     DeleteClientsRequest,
     DeleteClientsResponseBody,
     DeleteClientsResponse,
+    DeleteCustomResourceRequest,
+    DeleteCustomResourceResponseBody,
+    DeleteCustomResourceResponse,
+    DeleteTerminalGroupRequest,
+    DeleteTerminalGroupResponseBody,
+    DeleteTerminalGroupResponse,
+    DeleteTerminalPolicyRequest,
+    DeleteTerminalPolicyResponseBody,
+    DeleteTerminalPolicyResponse,
     DescribeClientsRequest,
     DescribeClientsResponseBody,
     DescribeClientsResponse,
@@ -100,9 +130,15 @@ __all__ = [
     SendOpsMessageToTerminalsRequest,
     SendOpsMessageToTerminalsResponseBody,
     SendOpsMessageToTerminalsResponse,
+    SetLocationInfoRequest,
+    SetLocationInfoResponseBody,
+    SetLocationInfoResponse,
     UnbindAccountLessLoginUserRequest,
     UnbindAccountLessLoginUserResponseBody,
     UnbindAccountLessLoginUserResponse,
+    UnbindCustomDomainRequest,
+    UnbindCustomDomainResponseBody,
+    UnbindCustomDomainResponse,
     UnbindPasswordFreeLoginUserRequest,
     UnbindPasswordFreeLoginUserResponseBody,
     UnbindPasswordFreeLoginUserResponse,
