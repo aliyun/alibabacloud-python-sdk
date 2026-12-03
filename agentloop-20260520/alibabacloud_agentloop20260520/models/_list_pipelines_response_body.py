@@ -532,11 +532,13 @@ class ListPipelinesResponseBodyPipelinesSourceDataset(DaraModel):
         self,
         dataset: str = None,
         filter: str = None,
+        version: str = None,
     ):
         # The name of the source dataset.
         self.dataset = dataset
         # The filter conditions for the dataset.
         self.filter = filter
+        self.version = version
 
     def validate(self):
         pass
@@ -552,6 +554,9 @@ class ListPipelinesResponseBodyPipelinesSourceDataset(DaraModel):
         if self.filter is not None:
             result['filter'] = self.filter
 
+        if self.version is not None:
+            result['version'] = self.version
+
         return result
 
     def from_map(self, m: dict = None):
@@ -561,6 +566,9 @@ class ListPipelinesResponseBodyPipelinesSourceDataset(DaraModel):
 
         if m.get('filter') is not None:
             self.filter = m.get('filter')
+
+        if m.get('version') is not None:
+            self.version = m.get('version')
 
         return self
 

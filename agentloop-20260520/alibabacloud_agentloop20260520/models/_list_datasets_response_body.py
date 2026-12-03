@@ -16,13 +16,13 @@ class ListDatasetsResponseBody(DaraModel):
         request_id: str = None,
         total: int = None,
     ):
-        # The result set.
+        # The list of datasets on the current page.
         self.datasets = datasets
-        # The maximum number of entries returned for this request.
+        # The maximum number of entries to return for this request.
         self.max_results = max_results
         # The token for the next page of query results.
         # 
-        # If the total number of returned results exceeds the maxResults limit, the data is truncated. You can use nextToken to query the next page of data.
+        # If the total number of returned entries exceeds the maxResults limit, the data is truncated. You can use nextToken to query the next page of data.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
@@ -93,9 +93,9 @@ class ListDatasetsResponseBodyDatasets(DaraModel):
         region_id: str = None,
         update_time: str = None,
     ):
-        # The name of the agent workspace.
+        # The name of the AgentSpace.
         self.agent_space = agent_space
-        # The creation time.
+        # The time when the resource was created. The time follows the RFC 3339 format.
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
         self.create_time = create_time
@@ -103,13 +103,13 @@ class ListDatasetsResponseBodyDatasets(DaraModel):
         self.dataset_name = dataset_name
         # The description of the dataset.
         self.description = description
-        # Indicates whether the dataset is added to favorites.
+        # Indicates whether the dataset is favorited.
         self.is_favorite = is_favorite
         # The labels of the dataset.
         self.labels = labels
         # The region ID.
         self.region_id = region_id
-        # The update time.
+        # The time when the resource was last updated. The time follows the RFC 3339 format.
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
         self.update_time = update_time

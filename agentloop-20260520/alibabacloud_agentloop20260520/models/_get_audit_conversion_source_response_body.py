@@ -14,9 +14,9 @@ class GetAuditConversionSourceResponseBody(DaraModel):
         # 
         # This parameter is required.
         self.id = id
-        # Indicates whether the object is selected for the transformation list of the current type. Valid values:
-        # - true: The object is selected.
-        # - false: The object is not selected. This value is also returned when no audit configuration exists. It does not indicate whether the object is online or the task is healthy.
+        # Indicates whether the object is included in the transformation list of the current type. Valid values:
+        # - true: The object is included.
+        # - false: The object is not included. If no audit configuration exists, false is returned. This does not indicate whether the object is online or the task is healthy.
         # 
         # This parameter is required.
         self.selected = selected

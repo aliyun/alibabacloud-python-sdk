@@ -18,19 +18,19 @@ class AuditTaskState(DaraModel):
         task_id: str = None,
         version: int = None,
     ):
-        # The current expected sharing switch for the task.
+        # The expected sharing toggle of the task.
         self.enabled = enabled
-        # The runtime error, which is returned only when runtimeStatus is error.
+        # The runtime error, which is returned only when runtimeStatus is set to error.
         self.runtime_error = runtime_error
-        # The runtime status, which appears only when includeRuntimeStatus=true is requested. Valid values: pending, starting, stopping, running, stopped, missing, drifted, and error. The list and get operations do not return deleting.
+        # The runtime status, which is returned only when includeRuntimeStatus=true is specified in the request. Valid values: pending, starting, stopping, running, stopped, missing, drifted, and error. The deleting value is not returned in list or get operations.
         self.runtime_status = runtime_status
-        # The time when the remote status is checked. This field appears together with runtimeStatus.
+        # The time when the remote status was checked. This field is returned together with runtimeStatus.
         self.runtime_status_checked_at = runtime_status_checked_at
-        # The task details in JSON format.
+        # The specific JSON details of the task.
         self.task = task
         # The stable ID of the task, which must be equal to task.taskId.
         self.task_id = task_id
-        # The current execution configuration version of the task. The minimum value is 1. Starting or stopping the task does not increment this version.
+        # The current execution configuration version of the task. The minimum value is 1. Starting or stopping the task does not increase this version.
         self.version = version
 
     def validate(self):
@@ -102,7 +102,7 @@ class AuditTaskStateRuntimeError(DaraModel):
     ):
         # The error code, such as task_status_query_failed.
         self.code = code
-        # The error description.
+        # The error message.
         self.message = message
         # The ID of the status query request.
         self.request_id = request_id

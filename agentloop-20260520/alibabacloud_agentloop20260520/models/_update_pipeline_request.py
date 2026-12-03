@@ -19,11 +19,11 @@ class UpdatePipelineRequest(DaraModel):
     ):
         # The description of the pipeline, which helps business users understand its purpose.
         self.description = description
-        # The scheduling configuration is merged based on the saved scheduling method. The scheduling mode is determined by the configuration during creation. Update requests must omit executePolicy.mode. Even if the passed value is the same as the original configuration, a 400 InvalidParameter error is returned. For OSS pipelines, the entire executePolicy can be omitted.
+        # The execution policy is merged with the saved scheduling method. The scheduling mode is determined by the configuration during creation. Update requests must omit executePolicy.mode. Even if the passed value is the same as the original configuration, a 400 InvalidParameter error is returned. For OSS pipelines, the entire executePolicy can be omitted.
         self.execute_policy = execute_policy
         # The pipeline configuration for node orchestration. If provided, it overwrites the entire existing configuration.
         self.pipeline = pipeline
-        # The pipeline destination (data write destination). If specified, the entire destination configuration is overwritten.
+        # The pipeline destination (data write destination). If specified, the entire destination is overwritten.
         self.sink = sink
         # The data source of the pipeline. The OSS source is fixed after creation and can be omitted when updating an OSS pipeline. If provided, it must match the saved source. To change the source or processing chain, create a new OSS import.
         self.source = source
@@ -101,17 +101,17 @@ class UpdatePipelineRequestSource(DaraModel):
         trajectory: main_models.UpdatePipelineRequestSourceTrajectory = None,
         type: str = None,
     ):
-        # The Dataset datasource config under the current AgentSpace.
+        # The datasource config for the dataset in the current AgentSpace.
         self.dataset = dataset
         # The input fields and their types. For OSS sources, fields are inferred from the file structure. Omit this field for OSS sources.
         self.input_fields = input_fields
-        # The SLS Logstore datasource config.
+        # The datasource config for Simple Log Service (SLS) Logstore.
         self.logstore = logstore
-        # The OSS data source configuration. This can be omitted when updating an OSS pipeline. If provided, it must match the saved source configuration. When `source.type` is `oss`, the `format`, `region`, `roleArn`, and `uri` fields in `source.oss` are required. `formatOptions` can be omitted or passed as an empty object `{}`. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error.
+        # The source can be omitted when updating an OSS pipeline. If provided, it must match the saved source configuration. When `source.type` is `oss`, the `format`, `region`, `roleArn`, and `uri` parameters in `source.oss` are required. `formatOptions` can be omitted or passed as an empty object `{}`. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error.
         self.oss = oss
-        # The trajectory data configuration. This parameter is optional and takes effect only when the type is trace. It retrieves ATIF standard trajectory data from the trajectory cleaning service and extends it by feature.
+        # The trajectory data configuration. This parameter is optional and takes effect only when the type is trace. It obtains ATIF standard trajectory data from the trajectory scrubbing service and extends it based on features.
         self.trajectory = trajectory
-        # The data source type. Valid values: logstore, dataset, trace, and oss. The trace value indicates a trace signal-driven processing mode. The server validates the enum values.
+        # The type of the data source. Valid values: logstore, dataset, trace, and oss. The trace value indicates the trace signal-driven processing mode. The server validates the validity of the enum values.
         self.type = type
 
     def validate(self):
@@ -189,7 +189,7 @@ class UpdatePipelineRequestSourceTrajectory(DaraModel):
         self,
         enrich: main_models.UpdatePipelineRequestSourceTrajectoryEnrich = None,
     ):
-        # The trajectory enrichment configuration. It mounts trajectory data into the cleaning results by trace_id. When writing to a dataset, the data is stored in the fixed column agent_trajectory, where the column value is the trajectory JSON content.
+        # The trajectory enrichment configuration. It mounts trajectory data into the scrubbing results based on trace_id. When writing to a dataset, the data is stored in the fixed column agent_trajectory, where the column value is the trajectory JSON content.
         self.enrich = enrich
 
     def validate(self):
@@ -220,7 +220,7 @@ class UpdatePipelineRequestSourceTrajectoryEnrich(DaraModel):
         columns: List[str] = None,
         enabled: bool = None,
     ):
-        # The list of enrichment columns. This parameter is retained for compatibility. The current implementation outputs a fixed single column named agent_trajectory, and this parameter no longer affects the output.
+        # The list of enrichment columns. This parameter is retained for compatibility. The current implementation outputs a single fixed column named agent_trajectory, and this parameter no longer affects the output.
         self.columns = columns
         # Specifies whether to enable trajectory enrichment.
         self.enabled = enabled
@@ -339,11 +339,14 @@ class UpdatePipelineRequestSourceDataset(DaraModel):
         self,
         dataset: str = None,
         filter: str = None,
+        version: str = None,
     ):
         # The name of the source dataset.
         self.dataset = dataset
-        # The data filtering conditions for the dataset.
+        # The filter condition for the dataset data.
         self.filter = filter
+        # The version of the source dataset.
+        self.version = version
 
     def validate(self):
         pass
@@ -359,6 +362,9 @@ class UpdatePipelineRequestSourceDataset(DaraModel):
         if self.filter is not None:
             result['filter'] = self.filter
 
+        if self.version is not None:
+            result['version'] = self.version
+
         return result
 
     def from_map(self, m: dict = None):
@@ -368,6 +374,9 @@ class UpdatePipelineRequestSourceDataset(DaraModel):
 
         if m.get('filter') is not None:
             self.filter = m.get('filter')
+
+        if m.get('version') is not None:
+            self.version = m.get('version')
 
         return self
 
@@ -382,7 +391,7 @@ class UpdatePipelineRequestSink(DaraModel):
         self.condition = condition
         # The destination dataset configuration.
         self.dataset = dataset
-        # The destination type, such as Dataset.
+        # The destination type, such as dataset.
         self.type = type
 
     def validate(self):
@@ -721,7 +730,7 @@ class UpdatePipelineRequestPipeline(DaraModel):
         self,
         nodes: List[main_models.UpdatePipelineRequestPipelineNodes] = None,
     ):
-        # The list of nodes.
+        # The list of nodes. Only pipelines with a saved OSS source can pass an empty array, and it must match the saved processing chain.
         self.nodes = nodes
 
     def validate(self):
@@ -761,7 +770,7 @@ class UpdatePipelineRequestPipelineNodes(DaraModel):
     ):
         # The ID of the node.
         self.id = id
-        # The parameters of the node. This is a key-value structure that varies based on the node type.
+        # The parameters of the node. The parameters use a key-value structure and vary based on the node type.
         self.parameters = parameters
         # The type of the node.
         self.type = type
@@ -808,11 +817,9 @@ class UpdatePipelineRequestExecutePolicy(DaraModel):
     ):
         # The continuous execution configuration. This parameter is used when type is set to trace. The processing frequency is a fixed value managed by the server.
         self.continuous = continuous
-        # The scheduling mode is determined by the configuration during creation. Update requests must omit executePolicy.mode. Even if the passed value is the same as the original configuration, a 400 InvalidParameter error is returned.
-        # 
-        # The Scheduled example illustrates the scheduling modes that can be set during creation. You must omit mode when calling UpdatePipeline.
+        # The scheduling mode is determined by the configuration during creation. Update requests must omit executePolicy.mode. Even if the passed value is the same as the original configuration, a 400 InvalidParameter error is returned. The Scheduled example illustrates the scheduling modes that can be set during creation. You must omit mode when calling UpdatePipeline.
         self.mode = mode
-        # The configuration for one-time execution.
+        # The configuration for executing the pipeline only once.
         self.run_once = run_once
         # The timed scheduling configuration.
         self.scheduled = scheduled
@@ -869,7 +876,7 @@ class UpdatePipelineRequestExecutePolicyScheduled(DaraModel):
         from_time: int = None,
         interval: str = None,
     ):
-        # The start time of scheduling. The value is a UNIX timestamp in milliseconds.
+        # The scheduling start time. The value is a UNIX timestamp in milliseconds.
         self.from_time = from_time
         # The scheduling interval, such as 1h.
         self.interval = interval
@@ -942,7 +949,7 @@ class UpdatePipelineRequestExecutePolicyContinuous(DaraModel):
         self,
         from_time: int = None,
     ):
-        # The bootstrap start time. The value is a UNIX timestamp in seconds, which has the same precision as runOnce/scheduled.fromTime. Millisecond values greater than or equal to 1e12 are automatically converted. The cursor starts from this time aligned to the grid and catches up window by window. After catching up, it switches to minute intervals. By default, it starts from the current time and processes only incremental data.
+        # The bootstrap history start time. The value is a UNIX timestamp in seconds, which has the same precision as runOnce/scheduled.fromTime. Millisecond values greater than or equal to 1e12 are automatically converted. The cursor starts from this time aligned to the grid and catches up window by window. After catching up, it switches to minute intervals. By default, it starts from the current time and processes only incremental data.
         self.from_time = from_time
 
     def validate(self):

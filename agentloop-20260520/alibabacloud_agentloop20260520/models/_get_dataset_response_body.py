@@ -21,9 +21,9 @@ class GetDatasetResponseBody(DaraModel):
         schema: Dict[str, main_models.IndexKey] = None,
         update_time: str = None,
     ):
-        # The name of the agent workspace.
+        # The name of the agent space.
         self.agent_space = agent_space
-        # The creation time.
+        # The time when the resource was created, in RFC 3339 format.
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
         self.create_time = create_time
@@ -41,7 +41,7 @@ class GetDatasetResponseBody(DaraModel):
         self.request_id = request_id
         # The table schema of the dataset.
         self.schema = schema
-        # The update time.
+        # The time when the resource was last updated, in RFC 3339 format.
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
         self.update_time = update_time
