@@ -10,7 +10,8 @@ class ModifyDiskSpecResponseBody(DaraModel):
         order_id: str = None,
         request_id: str = None,
     ):
-        # The order ID. You can obtain the order ID on the <props="china">[Expenses and Costs > My Orders](https://billing-cost.console.aliyun.com/order/list) page.<props="intl">[Expenses and Costs > Order Management](https://usercenter2-intl.aliyun.com/order/list) page.
+        # The order ID. You can obtain the order ID on the <props="china">[Expenses and Costs > My Orders](https://billing-cost.console.aliyun.com/order/list) page.
+        # <props="intl">You can obtain the order ID on the [Expenses and Costs > Order Management](https://usercenter2-intl.aliyun.com/order/list) page.
         self.order_id = order_id
         # The ID of the request.
         self.request_id = request_id

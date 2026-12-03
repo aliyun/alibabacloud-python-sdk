@@ -13,7 +13,7 @@ class DescribeUserProfilePathRulesResponseBody(DaraModel):
         request_id: str = None,
         user_profile_path_rule: main_models.DescribeUserProfilePathRulesResponseBodyUserProfilePathRule = None,
     ):
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
         # The list of directory blacklists and whitelists.
         self.user_profile_path_rule = user_profile_path_rule
@@ -53,7 +53,7 @@ class DescribeUserProfilePathRulesResponseBodyUserProfilePathRule(DaraModel):
         rules: List[main_models.DescribeUserProfilePathRulesResponseBodyUserProfilePathRuleRules] = None,
         user_profile_rule_type: str = None,
     ):
-        # The ID of the desktop group.
+        # The desktop group ID.
         self.desktop_group_id = desktop_group_id
         # The list of directory rules.
         self.rules = rules

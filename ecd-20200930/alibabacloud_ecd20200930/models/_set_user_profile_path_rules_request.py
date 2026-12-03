@@ -21,9 +21,9 @@ class SetUserProfilePathRulesRequest(DaraModel):
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The list of folder blacklists and whitelists configurations.
+        # The folder blacklists and whitelists configuration list.
         self.user_profile_path_rule = user_profile_path_rule
-        # The directory type to be configured.
+        # The type of directory to configure.
         self.user_profile_rule_type = user_profile_rule_type
 
     def validate(self):

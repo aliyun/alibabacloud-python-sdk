@@ -12,6 +12,7 @@ class UnbindUserDesktopRequest(DaraModel):
         desktop_agent_ids: List[str] = None,
         desktop_group_id: str = None,
         desktop_ids: List[str] = None,
+        end_user_id: str = None,
         force: bool = None,
         reason: str = None,
         user_desktop_ids: List[str] = None,
@@ -19,6 +20,7 @@ class UnbindUserDesktopRequest(DaraModel):
         self.desktop_agent_ids = desktop_agent_ids
         self.desktop_group_id = desktop_group_id
         self.desktop_ids = desktop_ids
+        self.end_user_id = end_user_id
         self.force = force
         self.reason = reason
         self.user_desktop_ids = user_desktop_ids
@@ -39,6 +41,9 @@ class UnbindUserDesktopRequest(DaraModel):
 
         if self.desktop_ids is not None:
             result['DesktopIds'] = self.desktop_ids
+
+        if self.end_user_id is not None:
+            result['EndUserId'] = self.end_user_id
 
         if self.force is not None:
             result['Force'] = self.force
@@ -61,6 +66,9 @@ class UnbindUserDesktopRequest(DaraModel):
 
         if m.get('DesktopIds') is not None:
             self.desktop_ids = m.get('DesktopIds')
+
+        if m.get('EndUserId') is not None:
+            self.end_user_id = m.get('EndUserId')
 
         if m.get('Force') is not None:
             self.force = m.get('Force')

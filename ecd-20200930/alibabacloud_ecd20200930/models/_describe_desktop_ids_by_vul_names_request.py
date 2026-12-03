@@ -16,9 +16,9 @@ class DescribeDesktopIdsByVulNamesRequest(DaraModel):
         vul_name: List[str] = None,
     ):
         # The necessity level for vulnerability remediation, which indicates the urgency of the vulnerability. Valid values:
-        # - asap: high
-        # - later: medium
-        # - nntf: low
+        # - asap: High.
+        # - later: Medium.
+        # - nntf: Low.
         self.necessity = necessity
         # The workspace ID.
         # 
@@ -30,8 +30,8 @@ class DescribeDesktopIdsByVulNamesRequest(DaraModel):
         self.region_id = region_id
         # The vulnerability type. Valid values:
         # 
-        # - cve: Linux software vulnerability
-        # - sys: Windows system vulnerability
+        # - cve: Linux software vulnerability.
+        # - sys: Windows system vulnerability.
         # 
         # This parameter is required.
         self.type = type

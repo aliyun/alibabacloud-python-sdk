@@ -13,7 +13,7 @@ class GenerateSceneKeyResponseBody(DaraModel):
         request_id: str = None,
         scene_url: str = None,
     ):
-        # The Agent Gateway endpoint, which includes the cluster offset mapping port. This parameter is returned only for desktop scenarios.
+        # The Agent Gateway access address, which includes the cluster offset mapping port. This parameter is returned only for desktop scenarios.
         self.base_url = base_url
         # The expiration time of the key.
         self.expire_time = expire_time

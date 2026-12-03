@@ -18,9 +18,9 @@ class SetUserProfilePathRulesShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The list of folder blacklists and whitelists configurations.
+        # The folder blacklists and whitelists configuration list.
         self.user_profile_path_rule_shrink = user_profile_path_rule_shrink
-        # The directory type to be configured.
+        # The type of directory to configure.
         self.user_profile_rule_type = user_profile_rule_type
 
     def validate(self):

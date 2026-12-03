@@ -15,11 +15,11 @@ class ModifyCloudDriveServiceRequest(DaraModel):
         max_size: int = None,
         region_id: str = None,
     ):
-        # Specifies whether to allow logon to the cloud disk through a software client.
+        # Specifies whether to allow users to log on to the cloud disk by using a software client.
         self.allow_client_display = allow_client_display
         # Specifies whether to automatically create a personal space for a cloud disk user after the user is successfully added in user management.
         self.auto_create_user_enable = auto_create_user_enable
-        # The maximum size of the personal space for a user during the automatic creation of a cloud disk user, in bytes.
+        # The maximum personal space capacity for a user during the automatic creation of a cloud disk user, in bytes.
         self.auto_create_user_max_size = auto_create_user_max_size
         # The ID of the Wuying cloud disk.
         # 
@@ -27,7 +27,7 @@ class ModifyCloudDriveServiceRequest(DaraModel):
         self.cds_id = cds_id
         # The name of the Wuying cloud disk.
         self.cds_name = cds_name
-        # The maximum storage space of the cloud disk, in bytes.
+        # The maximum storage capacity of the cloud disk, in bytes.
         self.max_size = max_size
         # The region ID.
         # 

@@ -36,6 +36,9 @@ from ._apply_coordinate_privilege_response import ApplyCoordinatePrivilegeRespon
 from ._apply_coordination_for_monitoring_request import ApplyCoordinationForMonitoringRequest
 from ._apply_coordination_for_monitoring_response_body import ApplyCoordinationForMonitoringResponseBody
 from ._apply_coordination_for_monitoring_response import ApplyCoordinationForMonitoringResponse
+from ._approve_fota_image_update_request import ApproveFotaImageUpdateRequest
+from ._approve_fota_image_update_response_body import ApproveFotaImageUpdateResponseBody
+from ._approve_fota_image_update_response import ApproveFotaImageUpdateResponse
 from ._approve_fota_update_request import ApproveFotaUpdateRequest
 from ._approve_fota_update_response_body import ApproveFotaUpdateResponseBody
 from ._approve_fota_update_response import ApproveFotaUpdateResponse
@@ -72,6 +75,9 @@ from ._cancel_coordination_for_monitoring_response import CancelCoordinationForM
 from ._cancel_copy_image_request import CancelCopyImageRequest
 from ._cancel_copy_image_response_body import CancelCopyImageResponseBody
 from ._cancel_copy_image_response import CancelCopyImageResponse
+from ._check_user_tags_request import CheckUserTagsRequest
+from ._check_user_tags_response_body import CheckUserTagsResponseBody
+from ._check_user_tags_response import CheckUserTagsResponse
 from ._clone_center_policy_request import CloneCenterPolicyRequest
 from ._clone_center_policy_response_body import CloneCenterPolicyResponseBody
 from ._clone_center_policy_response import CloneCenterPolicyResponse
@@ -108,6 +114,9 @@ from ._create_auto_snapshot_policy_response import CreateAutoSnapshotPolicyRespo
 from ._create_bandwidth_resource_packages_request import CreateBandwidthResourcePackagesRequest
 from ._create_bandwidth_resource_packages_response_body import CreateBandwidthResourcePackagesResponseBody
 from ._create_bandwidth_resource_packages_response import CreateBandwidthResourcePackagesResponse
+from ._create_blind_watermark_bucket_request import CreateBlindWatermarkBucketRequest
+from ._create_blind_watermark_bucket_response_body import CreateBlindWatermarkBucketResponseBody
+from ._create_blind_watermark_bucket_response import CreateBlindWatermarkBucketResponse
 from ._create_bundle_request import CreateBundleRequest
 from ._create_bundle_response_body import CreateBundleResponseBody
 from ._create_bundle_response import CreateBundleResponse
@@ -172,6 +181,9 @@ from ._create_office_site_accelerator_response import CreateOfficeSiteAccelerato
 from ._create_policy_group_request import CreatePolicyGroupRequest
 from ._create_policy_group_response_body import CreatePolicyGroupResponseBody
 from ._create_policy_group_response import CreatePolicyGroupResponse
+from ._create_post_transfer_log_to_sls_request import CreatePostTransferLogToSlsRequest
+from ._create_post_transfer_log_to_sls_response_body import CreatePostTransferLogToSlsResponseBody
+from ._create_post_transfer_log_to_sls_response import CreatePostTransferLogToSlsResponse
 from ._create_qos_rule_request import CreateQosRuleRequest
 from ._create_qos_rule_response_body import CreateQosRuleResponseBody
 from ._create_qos_rule_response import CreateQosRuleResponse
@@ -184,6 +196,9 @@ from ._create_route_entry_response import CreateRouteEntryResponse
 from ._create_route_table_request import CreateRouteTableRequest
 from ._create_route_table_response_body import CreateRouteTableResponseBody
 from ._create_route_table_response import CreateRouteTableResponse
+from ._create_service_linked_role_request import CreateServiceLinkedRoleRequest
+from ._create_service_linked_role_response_body import CreateServiceLinkedRoleResponseBody
+from ._create_service_linked_role_response import CreateServiceLinkedRoleResponse
 from ._create_simple_office_site_request import CreateSimpleOfficeSiteRequest
 from ._create_simple_office_site_response_body import CreateSimpleOfficeSiteResponseBody
 from ._create_simple_office_site_response import CreateSimpleOfficeSiteResponse
@@ -199,6 +214,9 @@ from ._create_subnet_response import CreateSubnetResponse
 from ._create_template_request import CreateTemplateRequest
 from ._create_template_response_body import CreateTemplateResponseBody
 from ._create_template_response import CreateTemplateResponse
+from ._create_user_tags_request import CreateUserTagsRequest
+from ._create_user_tags_response_body import CreateUserTagsResponseBody
+from ._create_user_tags_response import CreateUserTagsResponse
 from ._create_virtual_bridge_request import CreateVirtualBridgeRequest
 from ._create_virtual_bridge_response_body import CreateVirtualBridgeResponseBody
 from ._create_virtual_bridge_response import CreateVirtualBridgeResponse
@@ -271,6 +289,9 @@ from ._delete_policy_groups_response import DeletePolicyGroupsResponse
 from ._delete_qos_rules_request import DeleteQosRulesRequest
 from ._delete_qos_rules_response_body import DeleteQosRulesResponseBody
 from ._delete_qos_rules_response import DeleteQosRulesResponse
+from ._delete_record_file_request import DeleteRecordFileRequest
+from ._delete_record_file_response_body import DeleteRecordFileResponseBody
+from ._delete_record_file_response import DeleteRecordFileResponse
 from ._delete_route_entry_request import DeleteRouteEntryRequest
 from ._delete_route_entry_response_body import DeleteRouteEntryResponseBody
 from ._delete_route_entry_response import DeleteRouteEntryResponse
@@ -289,6 +310,9 @@ from ._delete_subnet_response import DeleteSubnetResponse
 from ._delete_templates_request import DeleteTemplatesRequest
 from ._delete_templates_response_body import DeleteTemplatesResponseBody
 from ._delete_templates_response import DeleteTemplatesResponse
+from ._delete_user_tags_request import DeleteUserTagsRequest
+from ._delete_user_tags_response_body import DeleteUserTagsResponseBody
+from ._delete_user_tags_response import DeleteUserTagsResponse
 from ._delete_virtual_bridge_request import DeleteVirtualBridgeRequest
 from ._delete_virtual_bridge_response_body import DeleteVirtualBridgeResponseBody
 from ._delete_virtual_bridge_response import DeleteVirtualBridgeResponse
@@ -367,6 +391,9 @@ from ._describe_desktop_oversold_user_group_response import DescribeDesktopOvers
 from ._describe_desktop_sessions_request import DescribeDesktopSessionsRequest
 from ._describe_desktop_sessions_response_body import DescribeDesktopSessionsResponseBody
 from ._describe_desktop_sessions_response import DescribeDesktopSessionsResponse
+from ._describe_desktop_status_request import DescribeDesktopStatusRequest
+from ._describe_desktop_status_response_body import DescribeDesktopStatusResponseBody
+from ._describe_desktop_status_response import DescribeDesktopStatusResponse
 from ._describe_desktop_types_request import DescribeDesktopTypesRequest
 from ._describe_desktop_types_response_body import DescribeDesktopTypesResponseBody
 from ._describe_desktop_types_response import DescribeDesktopTypesResponse
@@ -388,6 +415,9 @@ from ._describe_drives_response import DescribeDrivesResponse
 from ._describe_ecd_report_tasks_request import DescribeEcdReportTasksRequest
 from ._describe_ecd_report_tasks_response_body import DescribeEcdReportTasksResponseBody
 from ._describe_ecd_report_tasks_response import DescribeEcdReportTasksResponse
+from ._describe_end_user_apply_coordinate_request import DescribeEndUserApplyCoordinateRequest
+from ._describe_end_user_apply_coordinate_response_body import DescribeEndUserApplyCoordinateResponseBody
+from ._describe_end_user_apply_coordinate_response import DescribeEndUserApplyCoordinateResponse
 from ._describe_flow_metric_request import DescribeFlowMetricRequest
 from ._describe_flow_metric_response_body import DescribeFlowMetricResponseBody
 from ._describe_flow_metric_response import DescribeFlowMetricResponse
@@ -532,6 +562,9 @@ from ._describe_user_connection_records_response import DescribeUserConnectionRe
 from ._describe_user_profile_path_rules_request import DescribeUserProfilePathRulesRequest
 from ._describe_user_profile_path_rules_response_body import DescribeUserProfilePathRulesResponseBody
 from ._describe_user_profile_path_rules_response import DescribeUserProfilePathRulesResponse
+from ._describe_user_sls_project_request import DescribeUserSlsProjectRequest
+from ._describe_user_sls_project_response_body import DescribeUserSlsProjectResponseBody
+from ._describe_user_sls_project_response import DescribeUserSlsProjectResponse
 from ._describe_users_in_group_request import DescribeUsersInGroupRequest
 from ._describe_users_in_group_response_body import DescribeUsersInGroupResponseBody
 from ._describe_users_in_group_response import DescribeUsersInGroupResponse
@@ -574,6 +607,9 @@ from ._dissociate_network_package_response import DissociateNetworkPackageRespon
 from ._download_cds_file_request import DownloadCdsFileRequest
 from ._download_cds_file_response_body import DownloadCdsFileResponseBody
 from ._download_cds_file_response import DownloadCdsFileResponse
+from ._enable_delivery_user_log_request import EnableDeliveryUserLogRequest
+from ._enable_delivery_user_log_response_body import EnableDeliveryUserLogResponseBody
+from ._enable_delivery_user_log_response import EnableDeliveryUserLogResponse
 from ._export_client_events_request import ExportClientEventsRequest
 from ._export_client_events_response_body import ExportClientEventsResponseBody
 from ._export_client_events_response import ExportClientEventsResponse
@@ -656,6 +692,9 @@ from ._migrate_desktops_response import MigrateDesktopsResponse
 from ._migrate_image_protocol_request import MigrateImageProtocolRequest
 from ._migrate_image_protocol_response_body import MigrateImageProtocolResponseBody
 from ._migrate_image_protocol_response import MigrateImageProtocolResponse
+from ._migrate_policy_group_request import MigratePolicyGroupRequest
+from ._migrate_policy_group_response_body import MigratePolicyGroupResponseBody
+from ._migrate_policy_group_response import MigratePolicyGroupResponse
 from ._modify_adconnector_directory_request import ModifyADConnectorDirectoryRequest
 from ._modify_adconnector_directory_response_body import ModifyADConnectorDirectoryResponseBody
 from ._modify_adconnector_directory_response import ModifyADConnectorDirectoryResponse
@@ -840,6 +879,9 @@ from ._query_history_usage_duration_rank_response import QueryHistoryUsageDurati
 from ._reboot_desktops_request import RebootDesktopsRequest
 from ._reboot_desktops_response_body import RebootDesktopsResponseBody
 from ._reboot_desktops_response import RebootDesktopsResponse
+from ._reboot_desktops_in_group_request import RebootDesktopsInGroupRequest
+from ._reboot_desktops_in_group_response_body import RebootDesktopsInGroupResponseBody
+from ._reboot_desktops_in_group_response import RebootDesktopsInGroupResponse
 from ._rebuild_desktops_request import RebuildDesktopsRequest
 from ._rebuild_desktops_response_body import RebuildDesktopsResponseBody
 from ._rebuild_desktops_response import RebuildDesktopsResponse
@@ -920,12 +962,21 @@ from ._set_user_profile_path_rules_response import SetUserProfilePathRulesRespon
 from ._start_desktops_request import StartDesktopsRequest
 from ._start_desktops_response_body import StartDesktopsResponseBody
 from ._start_desktops_response import StartDesktopsResponse
+from ._start_desktops_in_group_request import StartDesktopsInGroupRequest
+from ._start_desktops_in_group_response_body import StartDesktopsInGroupResponseBody
+from ._start_desktops_in_group_response import StartDesktopsInGroupResponse
 from ._stop_desktops_request import StopDesktopsRequest
 from ._stop_desktops_response_body import StopDesktopsResponseBody
 from ._stop_desktops_response import StopDesktopsResponse
+from ._stop_desktops_in_group_request import StopDesktopsInGroupRequest
+from ._stop_desktops_in_group_response_body import StopDesktopsInGroupResponseBody
+from ._stop_desktops_in_group_response import StopDesktopsInGroupResponse
 from ._stop_invocation_request import StopInvocationRequest
 from ._stop_invocation_response_body import StopInvocationResponseBody
 from ._stop_invocation_response import StopInvocationResponse
+from ._stop_post_user_audit_log_request import StopPostUserAuditLogRequest
+from ._stop_post_user_audit_log_response_body import StopPostUserAuditLogResponseBody
+from ._stop_post_user_audit_log_response import StopPostUserAuditLogResponse
 from ._tag_resources_request import TagResourcesRequest
 from ._tag_resources_response_body import TagResourcesResponseBody
 from ._tag_resources_response import TagResourcesResponse
@@ -947,6 +998,9 @@ from ._untag_resources_response import UntagResourcesResponse
 from ._update_fota_task_request import UpdateFotaTaskRequest
 from ._update_fota_task_response_body import UpdateFotaTaskResponseBody
 from ._update_fota_task_response import UpdateFotaTaskResponse
+from ._update_peripheral_driver_switch_status_request import UpdatePeripheralDriverSwitchStatusRequest
+from ._update_peripheral_driver_switch_status_response_body import UpdatePeripheralDriverSwitchStatusResponseBody
+from ._update_peripheral_driver_switch_status_response import UpdatePeripheralDriverSwitchStatusResponse
 from ._upload_image_request import UploadImageRequest
 from ._upload_image_response_body import UploadImageResponseBody
 from ._upload_image_response import UploadImageResponse
@@ -1085,6 +1139,8 @@ from ._describe_directories_response_body import DescribeDirectoriesResponseBody
 from ._describe_drives_response_body import DescribeDrivesResponseBodyDrivesDesktopGroups
 from ._describe_drives_response_body import DescribeDrivesResponseBodyDrives
 from ._describe_ecd_report_tasks_response_body import DescribeEcdReportTasksResponseBodyExportTaskList
+from ._describe_end_user_apply_coordinate_response_body import DescribeEndUserApplyCoordinateResponseBodyDesktopApplyCoordinateModels
+from ._describe_end_user_apply_coordinate_response_body import DescribeEndUserApplyCoordinateResponseBodyDesktopGroupApplyCoordinateModels
 from ._describe_forward_table_entries_response_body import DescribeForwardTableEntriesResponseBodyForwardTableEntries
 from ._describe_fota_pending_desktops_response_body import DescribeFotaPendingDesktopsResponseBodyFotaPendingDesktopsSessions
 from ._describe_fota_pending_desktops_response_body import DescribeFotaPendingDesktopsResponseBodyFotaPendingDesktops
@@ -1314,6 +1370,9 @@ __all__ = [
     ApplyCoordinationForMonitoringRequest,
     ApplyCoordinationForMonitoringResponseBody,
     ApplyCoordinationForMonitoringResponse,
+    ApproveFotaImageUpdateRequest,
+    ApproveFotaImageUpdateResponseBody,
+    ApproveFotaImageUpdateResponse,
     ApproveFotaUpdateRequest,
     ApproveFotaUpdateResponseBody,
     ApproveFotaUpdateResponse,
@@ -1350,6 +1409,9 @@ __all__ = [
     CancelCopyImageRequest,
     CancelCopyImageResponseBody,
     CancelCopyImageResponse,
+    CheckUserTagsRequest,
+    CheckUserTagsResponseBody,
+    CheckUserTagsResponse,
     CloneCenterPolicyRequest,
     CloneCenterPolicyResponseBody,
     CloneCenterPolicyResponse,
@@ -1386,6 +1448,9 @@ __all__ = [
     CreateBandwidthResourcePackagesRequest,
     CreateBandwidthResourcePackagesResponseBody,
     CreateBandwidthResourcePackagesResponse,
+    CreateBlindWatermarkBucketRequest,
+    CreateBlindWatermarkBucketResponseBody,
+    CreateBlindWatermarkBucketResponse,
     CreateBundleRequest,
     CreateBundleResponseBody,
     CreateBundleResponse,
@@ -1450,6 +1515,9 @@ __all__ = [
     CreatePolicyGroupRequest,
     CreatePolicyGroupResponseBody,
     CreatePolicyGroupResponse,
+    CreatePostTransferLogToSlsRequest,
+    CreatePostTransferLogToSlsResponseBody,
+    CreatePostTransferLogToSlsResponse,
     CreateQosRuleRequest,
     CreateQosRuleResponseBody,
     CreateQosRuleResponse,
@@ -1462,6 +1530,9 @@ __all__ = [
     CreateRouteTableRequest,
     CreateRouteTableResponseBody,
     CreateRouteTableResponse,
+    CreateServiceLinkedRoleRequest,
+    CreateServiceLinkedRoleResponseBody,
+    CreateServiceLinkedRoleResponse,
     CreateSimpleOfficeSiteRequest,
     CreateSimpleOfficeSiteResponseBody,
     CreateSimpleOfficeSiteResponse,
@@ -1477,6 +1548,9 @@ __all__ = [
     CreateTemplateRequest,
     CreateTemplateResponseBody,
     CreateTemplateResponse,
+    CreateUserTagsRequest,
+    CreateUserTagsResponseBody,
+    CreateUserTagsResponse,
     CreateVirtualBridgeRequest,
     CreateVirtualBridgeResponseBody,
     CreateVirtualBridgeResponse,
@@ -1549,6 +1623,9 @@ __all__ = [
     DeleteQosRulesRequest,
     DeleteQosRulesResponseBody,
     DeleteQosRulesResponse,
+    DeleteRecordFileRequest,
+    DeleteRecordFileResponseBody,
+    DeleteRecordFileResponse,
     DeleteRouteEntryRequest,
     DeleteRouteEntryResponseBody,
     DeleteRouteEntryResponse,
@@ -1567,6 +1644,9 @@ __all__ = [
     DeleteTemplatesRequest,
     DeleteTemplatesResponseBody,
     DeleteTemplatesResponse,
+    DeleteUserTagsRequest,
+    DeleteUserTagsResponseBody,
+    DeleteUserTagsResponse,
     DeleteVirtualBridgeRequest,
     DeleteVirtualBridgeResponseBody,
     DeleteVirtualBridgeResponse,
@@ -1645,6 +1725,9 @@ __all__ = [
     DescribeDesktopSessionsRequest,
     DescribeDesktopSessionsResponseBody,
     DescribeDesktopSessionsResponse,
+    DescribeDesktopStatusRequest,
+    DescribeDesktopStatusResponseBody,
+    DescribeDesktopStatusResponse,
     DescribeDesktopTypesRequest,
     DescribeDesktopTypesResponseBody,
     DescribeDesktopTypesResponse,
@@ -1666,6 +1749,9 @@ __all__ = [
     DescribeEcdReportTasksRequest,
     DescribeEcdReportTasksResponseBody,
     DescribeEcdReportTasksResponse,
+    DescribeEndUserApplyCoordinateRequest,
+    DescribeEndUserApplyCoordinateResponseBody,
+    DescribeEndUserApplyCoordinateResponse,
     DescribeFlowMetricRequest,
     DescribeFlowMetricResponseBody,
     DescribeFlowMetricResponse,
@@ -1810,6 +1896,9 @@ __all__ = [
     DescribeUserProfilePathRulesRequest,
     DescribeUserProfilePathRulesResponseBody,
     DescribeUserProfilePathRulesResponse,
+    DescribeUserSlsProjectRequest,
+    DescribeUserSlsProjectResponseBody,
+    DescribeUserSlsProjectResponse,
     DescribeUsersInGroupRequest,
     DescribeUsersInGroupResponseBody,
     DescribeUsersInGroupResponse,
@@ -1852,6 +1941,9 @@ __all__ = [
     DownloadCdsFileRequest,
     DownloadCdsFileResponseBody,
     DownloadCdsFileResponse,
+    EnableDeliveryUserLogRequest,
+    EnableDeliveryUserLogResponseBody,
+    EnableDeliveryUserLogResponse,
     ExportClientEventsRequest,
     ExportClientEventsResponseBody,
     ExportClientEventsResponse,
@@ -1934,6 +2026,9 @@ __all__ = [
     MigrateImageProtocolRequest,
     MigrateImageProtocolResponseBody,
     MigrateImageProtocolResponse,
+    MigratePolicyGroupRequest,
+    MigratePolicyGroupResponseBody,
+    MigratePolicyGroupResponse,
     ModifyADConnectorDirectoryRequest,
     ModifyADConnectorDirectoryResponseBody,
     ModifyADConnectorDirectoryResponse,
@@ -2118,6 +2213,9 @@ __all__ = [
     RebootDesktopsRequest,
     RebootDesktopsResponseBody,
     RebootDesktopsResponse,
+    RebootDesktopsInGroupRequest,
+    RebootDesktopsInGroupResponseBody,
+    RebootDesktopsInGroupResponse,
     RebuildDesktopsRequest,
     RebuildDesktopsResponseBody,
     RebuildDesktopsResponse,
@@ -2198,12 +2296,21 @@ __all__ = [
     StartDesktopsRequest,
     StartDesktopsResponseBody,
     StartDesktopsResponse,
+    StartDesktopsInGroupRequest,
+    StartDesktopsInGroupResponseBody,
+    StartDesktopsInGroupResponse,
     StopDesktopsRequest,
     StopDesktopsResponseBody,
     StopDesktopsResponse,
+    StopDesktopsInGroupRequest,
+    StopDesktopsInGroupResponseBody,
+    StopDesktopsInGroupResponse,
     StopInvocationRequest,
     StopInvocationResponseBody,
     StopInvocationResponse,
+    StopPostUserAuditLogRequest,
+    StopPostUserAuditLogResponseBody,
+    StopPostUserAuditLogResponse,
     TagResourcesRequest,
     TagResourcesResponseBody,
     TagResourcesResponse,
@@ -2225,6 +2332,9 @@ __all__ = [
     UpdateFotaTaskRequest,
     UpdateFotaTaskResponseBody,
     UpdateFotaTaskResponse,
+    UpdatePeripheralDriverSwitchStatusRequest,
+    UpdatePeripheralDriverSwitchStatusResponseBody,
+    UpdatePeripheralDriverSwitchStatusResponse,
     UploadImageRequest,
     UploadImageResponseBody,
     UploadImageResponse,
@@ -2363,6 +2473,8 @@ __all__ = [
     DescribeDrivesResponseBodyDrivesDesktopGroups,
     DescribeDrivesResponseBodyDrives,
     DescribeEcdReportTasksResponseBodyExportTaskList,
+    DescribeEndUserApplyCoordinateResponseBodyDesktopApplyCoordinateModels,
+    DescribeEndUserApplyCoordinateResponseBodyDesktopGroupApplyCoordinateModels,
     DescribeForwardTableEntriesResponseBodyForwardTableEntries,
     DescribeFotaPendingDesktopsResponseBodyFotaPendingDesktopsSessions,
     DescribeFotaPendingDesktopsResponseBodyFotaPendingDesktops,

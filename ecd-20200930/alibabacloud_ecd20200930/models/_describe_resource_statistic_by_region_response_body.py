@@ -97,13 +97,13 @@ class DescribeResourceStatisticByRegionResponseBodyStatisticRegionStatistics(Dar
         self.assigned_end_user_count = assigned_end_user_count
         # The number of connected users in the current region.
         self.connected_end_user_count = connected_end_user_count
-        # The number of cloud computers in the current region.
+        # The number of cloud desktops in the current region.
         self.desktop_count = desktop_count
         # The number of shared desktops in the current region.
         self.desktop_group_count = desktop_group_count
         # The number of network packages in the current region.
         self.network_package_count = network_package_count
-        # The number of policies in the current region.
+        # The number of policy groups in the current region.
         self.policy_group_count = policy_group_count
         # The region ID. You can call the [DescribeRegions](https://next.api.aliyun.com/document/ecd/2020-09-30/DescribeRegions) operation to query the list of regions supported by WUYING Workspace.
         self.region_id = region_id

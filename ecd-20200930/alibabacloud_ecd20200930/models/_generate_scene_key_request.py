@@ -12,11 +12,11 @@ class GenerateSceneKeyRequest(DaraModel):
         region_id: str = None,
         scene: str = None,
     ):
-        # The Cloud Desktop ID.
+        # The cloud desktop ID.
         # 
         # This parameter is required.
         self.desktop_id = desktop_id
-        # The validity period of the key, in hours. A value of 0 indicates that the key never expires. If this parameter is not specified, the default value on the server is used.
+        # The validity period of the key, in hours. A value of 0 indicates that the key does not expire. If this parameter is not specified, the default server value is used.
         self.expire_time = expire_time
         # The region ID.
         # 

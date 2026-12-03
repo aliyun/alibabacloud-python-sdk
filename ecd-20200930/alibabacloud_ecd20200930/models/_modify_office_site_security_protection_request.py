@@ -16,7 +16,7 @@ class ModifyOfficeSiteSecurityProtectionRequest(DaraModel):
         # 
         # This parameter is required.
         self.office_site_ids = office_site_ids
-        # The Network Security Protection Settings for the office network.
+        # The Network Security Protection Settings for an office network.
         # 
         # This parameter is required.
         self.security_protection = security_protection
