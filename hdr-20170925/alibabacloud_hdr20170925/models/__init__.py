@@ -1,0 +1,431 @@
+# -*- coding: utf-8 -*-
+# This file is auto-generated, don't edit it. Thanks.
+from __future__ import annotations
+
+from ._add_protection_entities_into_group_request import AddProtectionEntitiesIntoGroupRequest
+from ._add_protection_entities_into_group_response_body import AddProtectionEntitiesIntoGroupResponseBody
+from ._add_protection_entities_into_group_response import AddProtectionEntitiesIntoGroupResponse
+from ._change_recovery_point_request import ChangeRecoveryPointRequest
+from ._change_recovery_point_response_body import ChangeRecoveryPointResponseBody
+from ._change_recovery_point_response import ChangeRecoveryPointResponse
+from ._commit_failover_request import CommitFailoverRequest
+from ._commit_failover_response_body import CommitFailoverResponseBody
+from ._commit_failover_response import CommitFailoverResponse
+from ._create_dr_site_pair_request import CreateDrSitePairRequest
+from ._create_dr_site_pair_response_body import CreateDrSitePairResponseBody
+from ._create_dr_site_pair_response import CreateDrSitePairResponse
+from ._create_network_mapping_request import CreateNetworkMappingRequest
+from ._create_network_mapping_response_body import CreateNetworkMappingResponseBody
+from ._create_network_mapping_response import CreateNetworkMappingResponse
+from ._create_protection_group_request import CreateProtectionGroupRequest
+from ._create_protection_group_response_body import CreateProtectionGroupResponseBody
+from ._create_protection_group_response import CreateProtectionGroupResponse
+from ._create_recovery_plan_request import CreateRecoveryPlanRequest
+from ._create_recovery_plan_response_body import CreateRecoveryPlanResponseBody
+from ._create_recovery_plan_response import CreateRecoveryPlanResponse
+from ._create_security_group_mapping_request import CreateSecurityGroupMappingRequest
+from ._create_security_group_mapping_response_body import CreateSecurityGroupMappingResponseBody
+from ._create_security_group_mapping_response import CreateSecurityGroupMappingResponse
+from ._create_site_pair_request import CreateSitePairRequest
+from ._create_site_pair_response_body import CreateSitePairResponseBody
+from ._create_site_pair_response import CreateSitePairResponse
+from ._create_zone_mapping_request import CreateZoneMappingRequest
+from ._create_zone_mapping_response_body import CreateZoneMappingResponseBody
+from ._create_zone_mapping_response import CreateZoneMappingResponse
+from ._delete_dr_site_pair_request import DeleteDrSitePairRequest
+from ._delete_dr_site_pair_response_body import DeleteDrSitePairResponseBody
+from ._delete_dr_site_pair_response import DeleteDrSitePairResponse
+from ._delete_network_mapping_request import DeleteNetworkMappingRequest
+from ._delete_network_mapping_response_body import DeleteNetworkMappingResponseBody
+from ._delete_network_mapping_response import DeleteNetworkMappingResponse
+from ._delete_protection_group_request import DeleteProtectionGroupRequest
+from ._delete_protection_group_response_body import DeleteProtectionGroupResponseBody
+from ._delete_protection_group_response import DeleteProtectionGroupResponse
+from ._delete_recovery_plan_request import DeleteRecoveryPlanRequest
+from ._delete_recovery_plan_response_body import DeleteRecoveryPlanResponseBody
+from ._delete_recovery_plan_response import DeleteRecoveryPlanResponse
+from ._delete_security_group_mapping_request import DeleteSecurityGroupMappingRequest
+from ._delete_security_group_mapping_response_body import DeleteSecurityGroupMappingResponseBody
+from ._delete_security_group_mapping_response import DeleteSecurityGroupMappingResponse
+from ._delete_site_pair_request import DeleteSitePairRequest
+from ._delete_site_pair_response_body import DeleteSitePairResponseBody
+from ._delete_site_pair_response import DeleteSitePairResponse
+from ._delete_zone_mapping_request import DeleteZoneMappingRequest
+from ._delete_zone_mapping_response_body import DeleteZoneMappingResponseBody
+from ._delete_zone_mapping_response import DeleteZoneMappingResponse
+from ._describe_available_instance_types_request import DescribeAvailableInstanceTypesRequest
+from ._describe_available_instance_types_response_body import DescribeAvailableInstanceTypesResponseBody
+from ._describe_available_instance_types_response import DescribeAvailableInstanceTypesResponse
+from ._describe_dr_site_pairs_request import DescribeDrSitePairsRequest
+from ._describe_dr_site_pairs_response_body import DescribeDrSitePairsResponseBody
+from ._describe_dr_site_pairs_response import DescribeDrSitePairsResponse
+from ._describe_infrastructures_request import DescribeInfrastructuresRequest
+from ._describe_infrastructures_response_body import DescribeInfrastructuresResponseBody
+from ._describe_infrastructures_response import DescribeInfrastructuresResponse
+from ._describe_network_mappings_request import DescribeNetworkMappingsRequest
+from ._describe_network_mappings_response_body import DescribeNetworkMappingsResponseBody
+from ._describe_network_mappings_response import DescribeNetworkMappingsResponse
+from ._describe_protection_entities_request import DescribeProtectionEntitiesRequest
+from ._describe_protection_entities_response_body import DescribeProtectionEntitiesResponseBody
+from ._describe_protection_entities_response import DescribeProtectionEntitiesResponse
+from ._describe_protection_groups_request import DescribeProtectionGroupsRequest
+from ._describe_protection_groups_response_body import DescribeProtectionGroupsResponseBody
+from ._describe_protection_groups_response import DescribeProtectionGroupsResponse
+from ._describe_recovery_plan_request import DescribeRecoveryPlanRequest
+from ._describe_recovery_plan_response_body import DescribeRecoveryPlanResponseBody
+from ._describe_recovery_plan_response import DescribeRecoveryPlanResponse
+from ._describe_recovery_plans_request import DescribeRecoveryPlansRequest
+from ._describe_recovery_plans_response_body import DescribeRecoveryPlansResponseBody
+from ._describe_recovery_plans_response import DescribeRecoveryPlansResponse
+from ._describe_recovery_points_request import DescribeRecoveryPointsRequest
+from ._describe_recovery_points_response_body import DescribeRecoveryPointsResponseBody
+from ._describe_recovery_points_response import DescribeRecoveryPointsResponse
+from ._describe_server_request import DescribeServerRequest
+from ._describe_server_response_body import DescribeServerResponseBody
+from ._describe_server_response import DescribeServerResponse
+from ._describe_servers_request import DescribeServersRequest
+from ._describe_servers_response_body import DescribeServersResponseBody
+from ._describe_servers_response import DescribeServersResponse
+from ._describe_site_request import DescribeSiteRequest
+from ._describe_site_response_body import DescribeSiteResponseBody
+from ._describe_site_response import DescribeSiteResponse
+from ._describe_site_pair_request import DescribeSitePairRequest
+from ._describe_site_pair_response_body import DescribeSitePairResponseBody
+from ._describe_site_pair_response import DescribeSitePairResponse
+from ._describe_site_pair_security_group_mappings_request import DescribeSitePairSecurityGroupMappingsRequest
+from ._describe_site_pair_security_group_mappings_response_body import DescribeSitePairSecurityGroupMappingsResponseBody
+from ._describe_site_pair_security_group_mappings_response import DescribeSitePairSecurityGroupMappingsResponse
+from ._describe_site_pair_statistics_request import DescribeSitePairStatisticsRequest
+from ._describe_site_pair_statistics_response_body import DescribeSitePairStatisticsResponseBody
+from ._describe_site_pair_statistics_response import DescribeSitePairStatisticsResponse
+from ._describe_site_pairs_request import DescribeSitePairsRequest
+from ._describe_site_pairs_response_body import DescribeSitePairsResponseBody
+from ._describe_site_pairs_response import DescribeSitePairsResponse
+from ._describe_summary_request import DescribeSummaryRequest
+from ._describe_summary_response_body import DescribeSummaryResponseBody
+from ._describe_summary_response import DescribeSummaryResponse
+from ._describe_task_request import DescribeTaskRequest
+from ._describe_task_response_body import DescribeTaskResponseBody
+from ._describe_task_response import DescribeTaskResponse
+from ._describe_tasks_request import DescribeTasksRequest
+from ._describe_tasks_response_body import DescribeTasksResponseBody
+from ._describe_tasks_response import DescribeTasksResponse
+from ._describe_zone_mappings_request import DescribeZoneMappingsRequest
+from ._describe_zone_mappings_response_body import DescribeZoneMappingsResponseBody
+from ._describe_zone_mappings_response import DescribeZoneMappingsResponse
+from ._disable_replication_request import DisableReplicationRequest
+from ._disable_replication_response_body import DisableReplicationResponseBody
+from ._disable_replication_response import DisableReplicationResponse
+from ._enable_replication_request import EnableReplicationRequest
+from ._enable_replication_response_body import EnableReplicationResponseBody
+from ._enable_replication_response import EnableReplicationResponse
+from ._failback_request import FailbackRequest
+from ._failback_response_body import FailbackResponseBody
+from ._failback_response import FailbackResponse
+from ._forced_failover_request import ForcedFailoverRequest
+from ._forced_failover_response_body import ForcedFailoverResponseBody
+from ._forced_failover_response import ForcedFailoverResponse
+from ._register_servers_request import RegisterServersRequest
+from ._register_servers_response_body import RegisterServersResponseBody
+from ._register_servers_response import RegisterServersResponse
+from ._remove_protection_entities_from_group_request import RemoveProtectionEntitiesFromGroupRequest
+from ._remove_protection_entities_from_group_response_body import RemoveProtectionEntitiesFromGroupResponseBody
+from ._remove_protection_entities_from_group_response import RemoveProtectionEntitiesFromGroupResponse
+from ._reversed_disable_replication_request import ReversedDisableReplicationRequest
+from ._reversed_disable_replication_response_body import ReversedDisableReplicationResponseBody
+from ._reversed_disable_replication_response import ReversedDisableReplicationResponse
+from ._reversed_enable_replication_request import ReversedEnableReplicationRequest
+from ._reversed_enable_replication_response_body import ReversedEnableReplicationResponseBody
+from ._reversed_enable_replication_response import ReversedEnableReplicationResponse
+from ._reversed_register_server_request import ReversedRegisterServerRequest
+from ._reversed_register_server_response_body import ReversedRegisterServerResponseBody
+from ._reversed_register_server_response import ReversedRegisterServerResponse
+from ._test_cleanup_request import TestCleanupRequest
+from ._test_cleanup_response_body import TestCleanupResponseBody
+from ._test_cleanup_response import TestCleanupResponse
+from ._test_failover_request import TestFailoverRequest
+from ._test_failover_response_body import TestFailoverResponseBody
+from ._test_failover_response import TestFailoverResponse
+from ._trigger_reversed_register_request import TriggerReversedRegisterRequest
+from ._trigger_reversed_register_response_body import TriggerReversedRegisterResponseBody
+from ._trigger_reversed_register_response import TriggerReversedRegisterResponse
+from ._unregister_server_request import UnregisterServerRequest
+from ._unregister_server_response_body import UnregisterServerResponseBody
+from ._unregister_server_response import UnregisterServerResponse
+from ._update_dr_site_pair_request import UpdateDrSitePairRequest
+from ._update_dr_site_pair_response_body import UpdateDrSitePairResponseBody
+from ._update_dr_site_pair_response import UpdateDrSitePairResponse
+from ._update_network_mapping_request import UpdateNetworkMappingRequest
+from ._update_network_mapping_response_body import UpdateNetworkMappingResponseBody
+from ._update_network_mapping_response import UpdateNetworkMappingResponse
+from ._update_protection_group_request import UpdateProtectionGroupRequest
+from ._update_protection_group_response_body import UpdateProtectionGroupResponseBody
+from ._update_protection_group_response import UpdateProtectionGroupResponse
+from ._update_recovery_plan_request import UpdateRecoveryPlanRequest
+from ._update_recovery_plan_response_body import UpdateRecoveryPlanResponseBody
+from ._update_recovery_plan_response import UpdateRecoveryPlanResponse
+from ._update_security_group_mapping_request import UpdateSecurityGroupMappingRequest
+from ._update_security_group_mapping_response_body import UpdateSecurityGroupMappingResponseBody
+from ._update_security_group_mapping_response import UpdateSecurityGroupMappingResponse
+from ._describe_available_instance_types_response_body import DescribeAvailableInstanceTypesResponseBodyInstanceTypes
+from ._describe_dr_site_pairs_response_body import DescribeDrSitePairsResponseBodySitePairsSitePairPrimarySiteInfo
+from ._describe_dr_site_pairs_response_body import DescribeDrSitePairsResponseBodySitePairsSitePairSecondarySiteInfo
+from ._describe_dr_site_pairs_response_body import DescribeDrSitePairsResponseBodySitePairsSitePairStatistics
+from ._describe_dr_site_pairs_response_body import DescribeDrSitePairsResponseBodySitePairsSitePair
+from ._describe_dr_site_pairs_response_body import DescribeDrSitePairsResponseBodySitePairs
+from ._describe_infrastructures_response_body import DescribeInfrastructuresResponseBodyInfrastructuresInfrastructure
+from ._describe_infrastructures_response_body import DescribeInfrastructuresResponseBodyInfrastructures
+from ._describe_network_mappings_response_body import DescribeNetworkMappingsResponseBodyNetworkMappingsNetworkMapping
+from ._describe_network_mappings_response_body import DescribeNetworkMappingsResponseBodyNetworkMappings
+from ._describe_protection_entities_response_body import DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionEntityCdrExtendDTO
+from ._describe_protection_entities_response_body import DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionEntityEvents
+from ._describe_protection_entities_response_body import DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionEntityFailoverStrategy
+from ._describe_protection_entities_response_body import DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionEntityReplicationStrategy
+from ._describe_protection_entities_response_body import DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionEntity
+from ._describe_protection_entities_response_body import DescribeProtectionEntitiesResponseBodyProtectionEntities
+from ._describe_protection_groups_response_body import DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroupEvents
+from ._describe_protection_groups_response_body import DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup
+from ._describe_protection_groups_response_body import DescribeProtectionGroupsResponseBodyProtectionGroups
+from ._describe_recovery_plans_response_body import DescribeRecoveryPlansResponseBodyRecoveryPlansRecoveryPlan
+from ._describe_recovery_plans_response_body import DescribeRecoveryPlansResponseBodyRecoveryPlans
+from ._describe_recovery_points_response_body import DescribeRecoveryPointsResponseBodyRecoveryPointsRecoveryPoint
+from ._describe_recovery_points_response_body import DescribeRecoveryPointsResponseBodyRecoveryPoints
+from ._describe_servers_response_body import DescribeServersResponseBodyServersServer
+from ._describe_servers_response_body import DescribeServersResponseBodyServers
+from ._describe_site_pair_security_group_mappings_response_body import DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappingsSecurityGroupMapping
+from ._describe_site_pair_security_group_mappings_response_body import DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappings
+from ._describe_site_pair_statistics_response_body import DescribeSitePairStatisticsResponseBodyPrimarySiteGatewayInfo
+from ._describe_site_pair_statistics_response_body import DescribeSitePairStatisticsResponseBodyPrimarySiteServersServer
+from ._describe_site_pair_statistics_response_body import DescribeSitePairStatisticsResponseBodyPrimarySiteServers
+from ._describe_site_pair_statistics_response_body import DescribeSitePairStatisticsResponseBodySecondarySiteGatewayInfo
+from ._describe_site_pair_statistics_response_body import DescribeSitePairStatisticsResponseBodySecondarySiteServersServer
+from ._describe_site_pair_statistics_response_body import DescribeSitePairStatisticsResponseBodySecondarySiteServers
+from ._describe_site_pairs_response_body import DescribeSitePairsResponseBodySitePairsSitePairReplicationStatistics
+from ._describe_site_pairs_response_body import DescribeSitePairsResponseBodySitePairsSitePair
+from ._describe_site_pairs_response_body import DescribeSitePairsResponseBodySitePairs
+from ._describe_summary_response_body import DescribeSummaryResponseBodyReplicationDetailsCriticalServersCriticalServer
+from ._describe_summary_response_body import DescribeSummaryResponseBodyReplicationDetailsCriticalServers
+from ._describe_summary_response_body import DescribeSummaryResponseBodyReplicationDetailsNotApplicableServersNotApplicableServer
+from ._describe_summary_response_body import DescribeSummaryResponseBodyReplicationDetailsNotApplicableServers
+from ._describe_summary_response_body import DescribeSummaryResponseBodyReplicationDetailsWarningServersWarningServer
+from ._describe_summary_response_body import DescribeSummaryResponseBodyReplicationDetailsWarningServers
+from ._describe_summary_response_body import DescribeSummaryResponseBodyReplicationDetails
+from ._describe_tasks_response_body import DescribeTasksResponseBodyTasksTask
+from ._describe_tasks_response_body import DescribeTasksResponseBodyTasks
+from ._describe_zone_mappings_response_body import DescribeZoneMappingsResponseBodyZoneMappingsZoneMapping
+from ._describe_zone_mappings_response_body import DescribeZoneMappingsResponseBodyZoneMappings
+
+__all__ = [
+    AddProtectionEntitiesIntoGroupRequest,
+    AddProtectionEntitiesIntoGroupResponseBody,
+    AddProtectionEntitiesIntoGroupResponse,
+    ChangeRecoveryPointRequest,
+    ChangeRecoveryPointResponseBody,
+    ChangeRecoveryPointResponse,
+    CommitFailoverRequest,
+    CommitFailoverResponseBody,
+    CommitFailoverResponse,
+    CreateDrSitePairRequest,
+    CreateDrSitePairResponseBody,
+    CreateDrSitePairResponse,
+    CreateNetworkMappingRequest,
+    CreateNetworkMappingResponseBody,
+    CreateNetworkMappingResponse,
+    CreateProtectionGroupRequest,
+    CreateProtectionGroupResponseBody,
+    CreateProtectionGroupResponse,
+    CreateRecoveryPlanRequest,
+    CreateRecoveryPlanResponseBody,
+    CreateRecoveryPlanResponse,
+    CreateSecurityGroupMappingRequest,
+    CreateSecurityGroupMappingResponseBody,
+    CreateSecurityGroupMappingResponse,
+    CreateSitePairRequest,
+    CreateSitePairResponseBody,
+    CreateSitePairResponse,
+    CreateZoneMappingRequest,
+    CreateZoneMappingResponseBody,
+    CreateZoneMappingResponse,
+    DeleteDrSitePairRequest,
+    DeleteDrSitePairResponseBody,
+    DeleteDrSitePairResponse,
+    DeleteNetworkMappingRequest,
+    DeleteNetworkMappingResponseBody,
+    DeleteNetworkMappingResponse,
+    DeleteProtectionGroupRequest,
+    DeleteProtectionGroupResponseBody,
+    DeleteProtectionGroupResponse,
+    DeleteRecoveryPlanRequest,
+    DeleteRecoveryPlanResponseBody,
+    DeleteRecoveryPlanResponse,
+    DeleteSecurityGroupMappingRequest,
+    DeleteSecurityGroupMappingResponseBody,
+    DeleteSecurityGroupMappingResponse,
+    DeleteSitePairRequest,
+    DeleteSitePairResponseBody,
+    DeleteSitePairResponse,
+    DeleteZoneMappingRequest,
+    DeleteZoneMappingResponseBody,
+    DeleteZoneMappingResponse,
+    DescribeAvailableInstanceTypesRequest,
+    DescribeAvailableInstanceTypesResponseBody,
+    DescribeAvailableInstanceTypesResponse,
+    DescribeDrSitePairsRequest,
+    DescribeDrSitePairsResponseBody,
+    DescribeDrSitePairsResponse,
+    DescribeInfrastructuresRequest,
+    DescribeInfrastructuresResponseBody,
+    DescribeInfrastructuresResponse,
+    DescribeNetworkMappingsRequest,
+    DescribeNetworkMappingsResponseBody,
+    DescribeNetworkMappingsResponse,
+    DescribeProtectionEntitiesRequest,
+    DescribeProtectionEntitiesResponseBody,
+    DescribeProtectionEntitiesResponse,
+    DescribeProtectionGroupsRequest,
+    DescribeProtectionGroupsResponseBody,
+    DescribeProtectionGroupsResponse,
+    DescribeRecoveryPlanRequest,
+    DescribeRecoveryPlanResponseBody,
+    DescribeRecoveryPlanResponse,
+    DescribeRecoveryPlansRequest,
+    DescribeRecoveryPlansResponseBody,
+    DescribeRecoveryPlansResponse,
+    DescribeRecoveryPointsRequest,
+    DescribeRecoveryPointsResponseBody,
+    DescribeRecoveryPointsResponse,
+    DescribeServerRequest,
+    DescribeServerResponseBody,
+    DescribeServerResponse,
+    DescribeServersRequest,
+    DescribeServersResponseBody,
+    DescribeServersResponse,
+    DescribeSiteRequest,
+    DescribeSiteResponseBody,
+    DescribeSiteResponse,
+    DescribeSitePairRequest,
+    DescribeSitePairResponseBody,
+    DescribeSitePairResponse,
+    DescribeSitePairSecurityGroupMappingsRequest,
+    DescribeSitePairSecurityGroupMappingsResponseBody,
+    DescribeSitePairSecurityGroupMappingsResponse,
+    DescribeSitePairStatisticsRequest,
+    DescribeSitePairStatisticsResponseBody,
+    DescribeSitePairStatisticsResponse,
+    DescribeSitePairsRequest,
+    DescribeSitePairsResponseBody,
+    DescribeSitePairsResponse,
+    DescribeSummaryRequest,
+    DescribeSummaryResponseBody,
+    DescribeSummaryResponse,
+    DescribeTaskRequest,
+    DescribeTaskResponseBody,
+    DescribeTaskResponse,
+    DescribeTasksRequest,
+    DescribeTasksResponseBody,
+    DescribeTasksResponse,
+    DescribeZoneMappingsRequest,
+    DescribeZoneMappingsResponseBody,
+    DescribeZoneMappingsResponse,
+    DisableReplicationRequest,
+    DisableReplicationResponseBody,
+    DisableReplicationResponse,
+    EnableReplicationRequest,
+    EnableReplicationResponseBody,
+    EnableReplicationResponse,
+    FailbackRequest,
+    FailbackResponseBody,
+    FailbackResponse,
+    ForcedFailoverRequest,
+    ForcedFailoverResponseBody,
+    ForcedFailoverResponse,
+    RegisterServersRequest,
+    RegisterServersResponseBody,
+    RegisterServersResponse,
+    RemoveProtectionEntitiesFromGroupRequest,
+    RemoveProtectionEntitiesFromGroupResponseBody,
+    RemoveProtectionEntitiesFromGroupResponse,
+    ReversedDisableReplicationRequest,
+    ReversedDisableReplicationResponseBody,
+    ReversedDisableReplicationResponse,
+    ReversedEnableReplicationRequest,
+    ReversedEnableReplicationResponseBody,
+    ReversedEnableReplicationResponse,
+    ReversedRegisterServerRequest,
+    ReversedRegisterServerResponseBody,
+    ReversedRegisterServerResponse,
+    TestCleanupRequest,
+    TestCleanupResponseBody,
+    TestCleanupResponse,
+    TestFailoverRequest,
+    TestFailoverResponseBody,
+    TestFailoverResponse,
+    TriggerReversedRegisterRequest,
+    TriggerReversedRegisterResponseBody,
+    TriggerReversedRegisterResponse,
+    UnregisterServerRequest,
+    UnregisterServerResponseBody,
+    UnregisterServerResponse,
+    UpdateDrSitePairRequest,
+    UpdateDrSitePairResponseBody,
+    UpdateDrSitePairResponse,
+    UpdateNetworkMappingRequest,
+    UpdateNetworkMappingResponseBody,
+    UpdateNetworkMappingResponse,
+    UpdateProtectionGroupRequest,
+    UpdateProtectionGroupResponseBody,
+    UpdateProtectionGroupResponse,
+    UpdateRecoveryPlanRequest,
+    UpdateRecoveryPlanResponseBody,
+    UpdateRecoveryPlanResponse,
+    UpdateSecurityGroupMappingRequest,
+    UpdateSecurityGroupMappingResponseBody,
+    UpdateSecurityGroupMappingResponse,
+    DescribeAvailableInstanceTypesResponseBodyInstanceTypes,
+    DescribeDrSitePairsResponseBodySitePairsSitePairPrimarySiteInfo,
+    DescribeDrSitePairsResponseBodySitePairsSitePairSecondarySiteInfo,
+    DescribeDrSitePairsResponseBodySitePairsSitePairStatistics,
+    DescribeDrSitePairsResponseBodySitePairsSitePair,
+    DescribeDrSitePairsResponseBodySitePairs,
+    DescribeInfrastructuresResponseBodyInfrastructuresInfrastructure,
+    DescribeInfrastructuresResponseBodyInfrastructures,
+    DescribeNetworkMappingsResponseBodyNetworkMappingsNetworkMapping,
+    DescribeNetworkMappingsResponseBodyNetworkMappings,
+    DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionEntityCdrExtendDTO,
+    DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionEntityEvents,
+    DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionEntityFailoverStrategy,
+    DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionEntityReplicationStrategy,
+    DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionEntity,
+    DescribeProtectionEntitiesResponseBodyProtectionEntities,
+    DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroupEvents,
+    DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup,
+    DescribeProtectionGroupsResponseBodyProtectionGroups,
+    DescribeRecoveryPlansResponseBodyRecoveryPlansRecoveryPlan,
+    DescribeRecoveryPlansResponseBodyRecoveryPlans,
+    DescribeRecoveryPointsResponseBodyRecoveryPointsRecoveryPoint,
+    DescribeRecoveryPointsResponseBodyRecoveryPoints,
+    DescribeServersResponseBodyServersServer,
+    DescribeServersResponseBodyServers,
+    DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappingsSecurityGroupMapping,
+    DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappings,
+    DescribeSitePairStatisticsResponseBodyPrimarySiteGatewayInfo,
+    DescribeSitePairStatisticsResponseBodyPrimarySiteServersServer,
+    DescribeSitePairStatisticsResponseBodyPrimarySiteServers,
+    DescribeSitePairStatisticsResponseBodySecondarySiteGatewayInfo,
+    DescribeSitePairStatisticsResponseBodySecondarySiteServersServer,
+    DescribeSitePairStatisticsResponseBodySecondarySiteServers,
+    DescribeSitePairsResponseBodySitePairsSitePairReplicationStatistics,
+    DescribeSitePairsResponseBodySitePairsSitePair,
+    DescribeSitePairsResponseBodySitePairs,
+    DescribeSummaryResponseBodyReplicationDetailsCriticalServersCriticalServer,
+    DescribeSummaryResponseBodyReplicationDetailsCriticalServers,
+    DescribeSummaryResponseBodyReplicationDetailsNotApplicableServersNotApplicableServer,
+    DescribeSummaryResponseBodyReplicationDetailsNotApplicableServers,
+    DescribeSummaryResponseBodyReplicationDetailsWarningServersWarningServer,
+    DescribeSummaryResponseBodyReplicationDetailsWarningServers,
+    DescribeSummaryResponseBodyReplicationDetails,
+    DescribeTasksResponseBodyTasksTask,
+    DescribeTasksResponseBodyTasks,
+    DescribeZoneMappingsResponseBodyZoneMappingsZoneMapping,
+    DescribeZoneMappingsResponseBodyZoneMappings
+]
