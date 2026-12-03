@@ -21,52 +21,55 @@ class CreateChatappTemplateShrinkRequest(DaraModel):
         product_set_id: str = None,
         template_type: str = None,
     ):
-        # Specifies whether to allow Facebook to automatically change the template category (to improve the template approval rate). This property is valid only when TemplateType is set to WHATSAPP.
-        # >Notice: This property has been deprecated. WhatsApp no longer supports this property.</notice>
+        # Specifies whether to allow Facebook to automatically change the category of the template to improve the approval rate. This parameter is valid only when TemplateType is set to WHATSAPP.
         self.allow_category_change = allow_category_change
-        # WhatsApp template category. Valid values:
+        # The template category.
+        # <details>
+        # <summary>Valid values for WHATSAPP</summary>
+        #  
+        # - AUTHENTICATION
         # 
-        # - **UTILITY**: transaction-related.
+        # > The body must contain a verificationCode variable.
+        # - UTILITY
+        # - MARKETING
         # 
-        # - **MARKETING**: marketing.
+        # </details>
+        # <details>
+        # <summary>Valid values for VIBER</summary>
+        #  
+        # - AUTHENTICATION
         # 
-        # - **AUTHENTICATION**: identity verification.
+        # > The body must contain a pin variable.
+        # - UTILITY
+        # - MARKETING
         # 
-        # Viber template category. Valid values:
-        # 
-        # - **UTILITY**: transaction-related.
-        # 
-        # - **MARKETING**: marketing.
-        # 
-        # - **AUTHENTICATION**: identity verification.
+        # </details>
         # 
         # This parameter is required.
         self.category = category
-        # Specifies whether to pause template sending when a Utility template is changed to Marketing type. This property is valid only for WhatsApp templates.
+        # Specifies whether to pause sending the template when a utility template is changed to a marketing template.
         self.category_change_paused = category_change_paused
-        # The list of message template components.
-        # 
-        # > When Category=AUTHENTICATION, Components cannot contain nodes with Type=HEADER. When Type=BODY or FOOTER, the Text content must be empty.
+        # The template content.
         # 
         # This parameter is required.
         self.components_shrink = components_shrink
-        # The SpaceId of the ISV sub-customer or the direct customer instance ID.
+        # The SpaceId of the ISV sub-customer or the instance ID of the direct customer.
         self.cust_space_id = cust_space_id
-        # The ISV customer WabaId.
-        # 
-        # > Deprecated parameter. Use CustSpaceId instead.
+        # The WabaId of the ISV customer. This parameter will be deprecated. Use CustSpaceId instead.
         self.cust_waba_id = cust_waba_id
-        # The example for creating the template.
+        # The variables in key-value format.
         self.example_shrink = example_shrink
-        # The ISV verification code, used to verify whether the sub-account is authorized by the ISV.
+        # The ISV verification code used to verify whether the RAM user is authorized by the ISV.
         self.isv_code = isv_code
-        # The template language. For detailed language codes, see [Language codes](https://help.aliyun.com/document_detail/463420.html).
+        # The language.
         # 
         # This parameter is required.
         self.language = language
-        # The time-to-live (TTL) for template messages in WhatsApp.
-        # - AUTHENTICATION: valid values range from 30 to 900. 
-        # - UTILITY: valid values range from 30 to 43200.
+        # The validity period of the template message sent in WhatsApp.
+        # > Valid values:
+        # > - AUTHENTICATION: 30 to 900
+        # > - UTILITY: 30 to 43200
+        # > - MARKETING: 43200 to 2592000
         self.message_send_ttl_seconds = message_send_ttl_seconds
         # The template name.
         # 
@@ -74,11 +77,7 @@ class CreateChatappTemplateShrinkRequest(DaraModel):
         self.name = name
         # productSetId
         self.product_set_id = product_set_id
-        # The templatetype. Valid values:
-        # 
-        # - **WHATSAPP**
-        # 
-        # - **VIBER**
+        # The templatetype.
         # 
         # This parameter is required.
         self.template_type = template_type

@@ -19,11 +19,11 @@ class DeleteContactsShrinkRequest(DaraModel):
     ):
         # The business code.
         self.biz_code = biz_code
-        # The business extension information. Default value: an empty collection.
+        # The extended business information. Default value: an empty set.
         self.biz_extend_shrink = biz_extend_shrink
         # The contact details.
         self.contact_details = contact_details
-        # The contact name.
+        # The name of the contact.
         self.contact_name = contact_name
         # The country.
         self.country = country

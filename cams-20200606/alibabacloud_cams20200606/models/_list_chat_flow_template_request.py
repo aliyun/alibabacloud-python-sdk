@@ -20,12 +20,12 @@ class ListChatFlowTemplateRequest(DaraModel):
         # 
         # This parameter is required.
         self.biz_code = biz_code
-        # The search keyword. Used for fuzzy match of template names.
+        # The search keyword. This parameter is used to fuzzy match template names.
         self.keyword = keyword
         self.owner_id = owner_id
         # The page number.
         self.page_no = page_no
-        # The number of records per page.
+        # The number of entries per page.
         self.page_size = page_size
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id

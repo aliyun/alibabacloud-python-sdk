@@ -18,21 +18,25 @@ class QueryChatappPhoneNumbersResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Details about the access denial.
+        # The details of the access denial.
         self.access_denied_detail = access_denied_detail
         # The request status code.
         # 
-        # - A value of OK indicates that the request was successful.
+        # - A return value of OK indicates that the request is successful.
         # 
         # - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
         self.code = code
+        # The returned data.
         self.data = data
-        # The returned message.
+        # The message.
         self.message = message
         # The list of phone numbers.
         self.phone_numbers = phone_numbers
         # The request ID.
         self.request_id = request_id
+        # Indicates whether the call is successful. Valid values:
+        # - **true**: The call is successful.
+        # - **false**: The call fails.
         self.success = success
 
     def validate(self):
@@ -117,13 +121,15 @@ class QueryChatappPhoneNumbersResponseBodyPhoneNumbers(DaraModel):
         up_queue: str = None,
         verified_name: str = None,
     ):
+        # The calling configuration.
         self.calling_configure = calling_configure
-        # The verification status of the phone number.
+        # The code verification status of the phone number.
         self.code_verification_status = code_verification_status
+        # Indicates whether the phone number is verified.
         self.is_official = is_official
         # The messaging limit tier of the phone number.
         self.messaging_limit_tier = messaging_limit_tier
-        # The status of the name.
+        # The name status.
         self.name_status = name_status
         # The review status of the new name.
         self.new_name_status = new_name_status
@@ -131,17 +137,17 @@ class QueryChatappPhoneNumbersResponseBodyPhoneNumbers(DaraModel):
         self.phone_number = phone_number
         # The quality rating of the phone number.
         self.quality_rating = quality_rating
-        # The status of the phone number.
+        # The phone number status.
         self.status = status
-        # The callback URL for delivery receipts.
+        # The URL for status report notifications.
         self.status_callback_url = status_callback_url
-        # The queue for delivery receipts of mobile terminated messages.
+        # The queue for status report notifications.
         self.status_queue = status_queue
-        # The callback URL for mobile originated messages.
+        # The URL for inbound message notifications.
         self.up_callback_url = up_callback_url
-        # The queue for mobile originated messages.
+        # The inbound message notification queue.
         self.up_queue = up_queue
-        # The name used for the request.
+        # The applied name.
         self.verified_name = verified_name
 
     def validate(self):
@@ -251,8 +257,11 @@ class QueryChatappPhoneNumbersResponseBodyPhoneNumbersCallingConfigure(DaraModel
         calling_callback_url: str = None,
         max_talk_time: int = None,
     ):
+        # The calling feature configuration.
         self.calling = calling
+        # The calling callback URL.
         self.calling_callback_url = calling_callback_url
+        # The maximum talk time.
         self.max_talk_time = max_talk_time
 
     def validate(self):
@@ -295,7 +304,9 @@ class QueryChatappPhoneNumbersResponseBodyPhoneNumbersCallingConfigureCalling(Da
         call_hours: main_models.QueryChatappPhoneNumbersResponseBodyPhoneNumbersCallingConfigureCallingCallHours = None,
         status: str = None,
     ):
+        # The calling hours configuration.
         self.call_hours = call_hours
+        # The calling feature status.
         self.status = status
 
     def validate(self):
@@ -336,11 +347,17 @@ class QueryChatappPhoneNumbersResponseBodyPhoneNumbersCallingConfigureCallingCal
         timezone_id: str = None,
         weekly_operating_hours: List[main_models.QueryChatappPhoneNumbersResponseBodyPhoneNumbersCallingConfigureCallingCallHoursWeeklyOperatingHours] = None,
     ):
+        # The call icon visibility.
         self.call_icon_visibility = call_icon_visibility
+        # The callback permission status.
         self.callback_permission_status = callback_permission_status
+        # The holiday calling schedule.
         self.holiday_schedule = holiday_schedule
+        # The calling hours configuration status.
         self.status = status
+        # The time zone ID, such as Asia/Shanghai.
         self.timezone_id = timezone_id
+        # The weekly operating hours schedule.
         self.weekly_operating_hours = weekly_operating_hours
 
     def validate(self):
@@ -417,8 +434,11 @@ class QueryChatappPhoneNumbersResponseBodyPhoneNumbersCallingConfigureCallingCal
         day_of_week: str = None,
         open_time: str = None,
     ):
+        # The closing time in the HHmm format.
         self.close_time = close_time
+        # The day of the week.
         self.day_of_week = day_of_week
+        # The opening time in the HHmm format.
         self.open_time = open_time
 
     def validate(self):
@@ -460,8 +480,11 @@ class QueryChatappPhoneNumbersResponseBodyPhoneNumbersCallingConfigureCallingCal
         end_time: str = None,
         start_time: str = None,
     ):
+        # The date in the YYYY-MM-DD format.
         self.date = date
+        # The end time in the HHmm format.
         self.end_time = end_time
+        # The start time in the HHmm format.
         self.start_time = start_time
 
     def validate(self):

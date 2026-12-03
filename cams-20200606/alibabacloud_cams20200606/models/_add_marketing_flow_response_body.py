@@ -14,13 +14,13 @@ class AddMarketingFlowResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The details about the access denial.
+        # The access denial details.
         self.access_denied_detail = access_denied_detail
         # The status code.
         self.code = code
         # The returned data.
         self.data = data
-        # The message returned with the result.
+        # The message returned in the response.
         self.message = message
         # The request ID.
         self.request_id = request_id

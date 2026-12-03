@@ -16,25 +16,23 @@ class AddAuditViberOpenResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Detailed information about the access denial.
+        # The details of the access denial.
         self.access_denied_detail = access_denied_detail
-        # The response status code.
+        # The request status code.
         # 
-        # - `OK`: The request succeeded.
+        # - OK indicates that the request succeeded.
         # 
-        # - For other values, see [Error Codes](https://help.aliyun.com/document_detail/196974.html).
+        # - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
         self.code = code
-        # The response data.
+        # The returned data.
         self.data = data
-        # A message describing the result of the request.
+        # The error message.
         self.message = message
-        # The unique ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # Whether the request succeeded.
-        # 
-        # - **true**: The request succeeded.
-        # 
-        # - **false**: The request failed.
+        # Indicates whether the call was successful.
+        # - **true**: The call was successful.
+        # - **false**: The call failed.
         self.success = success
 
     def validate(self):

@@ -15,7 +15,7 @@ class CopyTemplateResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The details about the access denial.
+        # The access denial details.
         self.access_denied_detail = access_denied_detail
         # The status code.
         self.code = code

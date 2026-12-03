@@ -19,15 +19,15 @@ class ListChatGroupShrinkRequest(DaraModel):
         resource_owner_id: int = None,
         subject: str = None,
     ):
-        # The business phone number.
+        # The business number.
         # 
         # This parameter is required.
         self.business_number = business_number
         # The channel type. Valid values: **WHATSAPP**.
         # 
-        # > Only the WhatsApp channel type is supported.
+        # > Currently, only messages of the WhatsApp channel type are supported.
         self.channel_type = channel_type
-        # The SpaceId or instance ID of the ISV sub-customer. This is the channel ID, which can be viewed on the [Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement) page.
+        # The space ID or instance ID of the ISV sub-customer, which is the channel ID. You can view the channel ID on the [Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement) page.
         # 
         # This parameter is required.
         self.cust_space_id = cust_space_id
@@ -35,17 +35,17 @@ class ListChatGroupShrinkRequest(DaraModel):
         self.group_link = group_link
         # The group status. Valid values:
         # 
-        # - ACTIVE: In use.
+        # - ACTIVE: The group is in use.
         # 
-        # - INACTIVE: Not activated.
+        # - INACTIVE: The group is inactive.
         # 
-        # - SUSPENDED: Suspended.
+        # - SUSPENDED: The group is suspended.
         # 
-        # - CREATING: Being created.
+        # - CREATING: The group is being created.
         # 
-        # - DELETING: Being deleted.
+        # - DELETING: The group is being deleted.
         # 
-        # - UPDATING: Being updated.
+        # - UPDATING: The group is being updated.
         self.group_status = group_status
         # The Telegram group type.
         self.group_type = group_type

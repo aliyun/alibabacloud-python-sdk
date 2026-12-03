@@ -19,15 +19,15 @@ class GetChatappTemplateDetailRequest(DaraModel):
         self.cust_space_id = cust_space_id
         # The WabaId of the ISV customer.
         # 
-        # > Deprecated parameter. Use CustSpaceId instead.
+        # > This parameter is deprecated. Use CustSpaceId instead.
         self.cust_waba_id = cust_waba_id
-        # The ISV verification code, which is used to verify whether the sub-account is authorized by the ISV.
+        # The ISV verification code, which is used to verify whether the RAM user is authorized by the ISV.
         self.isv_code = isv_code
-        # The language of the template. For detailed language codes, see [Language codes](https://help.aliyun.com/document_detail/463420.html).
+        # The language of the template. For more information about language codes, see [Language codes](https://help.aliyun.com/document_detail/463420.html).
         # 
         # This parameter is required.
         self.language = language
-        # The code of the template.
+        # The template code.
         self.template_code = template_code
         # The name of the template.
         self.template_name = template_name

@@ -15,7 +15,7 @@ class QueryChatappBindWabaRequest(DaraModel):
     ):
         # The space ID of the ISV sub-customer.
         self.cust_space_id = cust_space_id
-        # The ISV verification code, used to verify that the sub-account is authorized.
+        # The ISV verification code used to verify whether the sub-account is authorized by the ISV.
         self.isv_code = isv_code
         self.owner_id = owner_id
         self.resource_owner_account = resource_owner_account

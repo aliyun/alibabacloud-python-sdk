@@ -14,24 +14,22 @@ class DeleteChatGroupParticipantsResponseBody(DaraModel):
         result: int = None,
         success: bool = None,
     ):
-        # Details about the access denial.
+        # The details of the access denial.
         self.access_denied_detail = access_denied_detail
-        # The status code. Valid values:
+        # The request status code. Valid values:
         # 
         # - OK: The request is successful.
         # 
-        # - For other error codes, see the [error code list](https://help.aliyun.com/document_detail/196974.html).
+        # - Other error codes: For more information, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
         self.code = code
-        # The response message.
+        # The error message.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # The number of rows affected.
+        # The number of affected rows.
         self.result = result
-        # Indicates whether the request was successful. Valid values:
-        # 
-        # - **true**: The call was successful.
-        # 
+        # Indicates whether the call is successful. Valid values:
+        # - **true**: The call is successful.
         # - **false**: The call failed.
         self.success = success
 

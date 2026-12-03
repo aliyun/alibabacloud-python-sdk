@@ -19,6 +19,7 @@ class CreateInstanceRequest(DaraModel):
         resource_group_id: str = None,
     ):
         # The channel type.
+        # >Notice: The Singapore site supports all channels. The Germany site currently supports only WhatsApp.</notice>
         # 
         # This parameter is required.
         self.channel_type = channel_type
@@ -26,21 +27,21 @@ class CreateInstanceRequest(DaraModel):
         self.contact_mail = contact_mail
         # The country code.
         self.country_id = country_id
-        # The ID of the Facebook Business Manager (BM).
+        # FacebookBmId
         self.facebook_bm_id = facebook_bm_id
-        # The description of the instance.
+        # The instance description.
         self.instance_description = instance_description
-        # The name of the instance.
+        # The instance name.
         # 
         # This parameter is required.
         self.instance_name = instance_name
-        # Specifies whether to confirm the audit.
+        # Specifies whether the audit is confirmed.
         self.is_confirm_audit = is_confirm_audit
-        # The URL of the ISV terms file.
+        # The name of the ISV/Client agreement file.
         self.isv_terms = isv_terms
-        # The office address of the business.
+        # The enterprise address.
         self.office_address = office_address
-        # The ID of the resource group that contains the instance.
+        # The ID of the resource group to which the instance belongs.
         self.resource_group_id = resource_group_id
 
     def validate(self):

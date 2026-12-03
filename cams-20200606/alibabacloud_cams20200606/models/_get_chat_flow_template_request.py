@@ -17,7 +17,7 @@ class GetChatFlowTemplateRequest(DaraModel):
         # 
         # This parameter is required.
         self.biz_code = biz_code
-        # The template ID. You can obtain the template ID by calling the [ListChatFlowTemplate](https://help.aliyun.com/document_detail/2937208.html) operation.
+        # The template ID. You can obtain the template ID by calling the [ListChatFlowTemplate](https://api.aliyun.com/document/cams/2020-06-06/ListChatFlowTemplate) operation.
         self.id = id
         self.owner_id = owner_id
         self.resource_owner_account = resource_owner_account

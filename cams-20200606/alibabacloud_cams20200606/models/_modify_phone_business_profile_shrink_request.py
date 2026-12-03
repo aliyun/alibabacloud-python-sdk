@@ -37,11 +37,11 @@ class ModifyPhoneBusinessProfileShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.phone_number = phone_number
-        # The profile picture URL.
+        # The URL of the profile picture.
         self.profile_picture_url = profile_picture_url
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The industry vertical.
+        # The industry.
         self.vertical = vertical
         # The websites.
         self.websites_shrink = websites_shrink

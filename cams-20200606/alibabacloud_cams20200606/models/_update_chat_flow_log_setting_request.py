@@ -14,9 +14,9 @@ class UpdateChatFlowLogSettingRequest(DaraModel):
         resource_owner_id: int = None,
         status: str = None,
     ):
-        # The flow code. You can view the flow code in the [Flow Builder](https://chatapp.console.aliyun.com/ChatFlowBuilder).
+        # The flow code. You can view the flow code in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder).
         self.flow_code = flow_code
-        # The unique ID of the setting. You can obtain this ID by calling the [ReadChatFlowLogSetting](https://help.aliyun.com/document_detail/2937212.html) operation.
+        # The unique ID of the settings. You can obtain the unique ID by calling the [ReadChatFlowLogSetting](https://api.aliyun.com/document/cams/2020-06-06/ReadChatFlowLogSetting) operation.
         self.id = id
         self.owner_id = owner_id
         self.resource_owner_account = resource_owner_account
@@ -24,9 +24,9 @@ class UpdateChatFlowLogSettingRequest(DaraModel):
         # The log enabling status. Valid values:
         # - ENABLED: Enables log writing.
         # 
-        # - DISABLED: Disables log writing but retains the Simple Log Service log instance.
+        # - DISABLED: Disables log writing and retains the Simple Log Service instance.
         # 
-        # - DELETED: Disables log writing and deletes the Simple Log Service log instance.
+        # - DELETED: Disables log writing and deletes the Simple Log Service instance.
         self.status = status
 
     def validate(self):

@@ -18,7 +18,7 @@ class ListFlowNodeGroupRequest(DaraModel):
         # 
         # This parameter is required.
         self.page_no = page_no
-        # The number of records per page.
+        # The number of entries per page.
         # 
         # This parameter is required.
         self.page_size = page_size

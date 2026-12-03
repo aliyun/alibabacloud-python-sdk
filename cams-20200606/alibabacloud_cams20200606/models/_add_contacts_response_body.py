@@ -14,7 +14,7 @@ class AddContactsResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The details about the access denial.
+        # The access denial details.
         self.access_denied_detail = access_denied_detail
         # The status code.
         self.code = code
@@ -24,7 +24,7 @@ class AddContactsResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the call was successful.
+        # Indicates whether the call was successful. Valid values:
         # - **true**: The call was successful.
         # - **false**: The call failed.
         self.success = success

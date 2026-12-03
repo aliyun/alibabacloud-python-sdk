@@ -16,21 +16,21 @@ class UpdateAuditRequestResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Access denied details.
+        # The details about the access denial.
         self.access_denied_detail = access_denied_detail
-        # Request status code.
+        # The request status code.
         # 
-        # - OK indicates a successful request.
+        # - OK indicates that the request was successful.
         # 
-        # - For other error codes, see [Error Codes](https://help.aliyun.com/document_detail/196974.html).
+        # - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
         self.code = code
-        # Returns the RequestNo.
+        # The request number (RequestNo).
         self.data = data
-        # Error message.
+        # The error message.
         self.message = message
-        # The ID of this API call request. Alibaba Cloud generates this unique identifier for the request. Use it to troubleshoot and locate issues.
+        # The ID of the request. Alibaba Cloud generates a unique ID for each request. You can use the ID to troubleshoot issues.
         self.request_id = request_id
-        # Indicates whether the operation was successful. Values:
+        # Indicates whether the operation was successful. Valid values:
         # 
         # - true: Successful.
         # 

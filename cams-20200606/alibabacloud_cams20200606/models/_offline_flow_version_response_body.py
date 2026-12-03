@@ -24,9 +24,9 @@ class OfflineFlowVersionResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # The response content.
+        # The returned data.
         self.response = response
-        # Indicates whether the operation was successful. Valid values:
+        # Specifies whether the operation is successful. Valid values:
         # 
         # - true: Successful.
         # 

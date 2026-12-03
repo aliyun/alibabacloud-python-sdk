@@ -24,26 +24,26 @@ class UpdateMarketingFLowShrinkRequest(DaraModel):
         resource_owner_id: int = None,
         start_date: str = None,
     ):
-        # The code of the campaign to modify.
+        # The code of the campaign to be updated.
         self.activity_code = activity_code
-        # The campaign description.
+        # The description of the campaign.
         self.activity_desc = activity_desc
-        # The ID of the campaign to modify.
+        # The ID of the campaign to be updated.
         self.activity_id = activity_id
-        # The campaign name.
+        # The name of the campaign.
         self.activity_name = activity_name
-        # The cron expression for timed scheduling.
+        # The cron expression for periodic scheduling.
         self.cron_expression = cron_expression
-        # The end time.
+        # The end time in the YYYY-MM-DD HH:mm:ss format.
         self.end_date = end_date
-        # The execution method. Set this parameter to 1 (cron).
+        # The execution method. Set the value to 1, which indicates cron.
         # 
         # This parameter is required.
         self.execution_type = execution_type
         self.owner_id = owner_id
-        # Specifies whether to use custom pass-through parameters.
+        # Specifies whether to pass custom parameters.
         self.param_flag = param_flag
-        # The custom pass-through parameters.
+        # The custom parameters.
         self.params_shrink = params_shrink
         # The code of the associated flow.
         self.related_flow_code = related_flow_code
@@ -53,7 +53,7 @@ class UpdateMarketingFLowShrinkRequest(DaraModel):
         self.related_group_id = related_group_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The start time.
+        # The start time in the YYYY-MM-DD HH:mm:ss format.
         self.start_date = start_date
 
     def validate(self):

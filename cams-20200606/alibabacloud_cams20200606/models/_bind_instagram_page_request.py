@@ -23,7 +23,7 @@ class BindInstagramPageRequest(DaraModel):
         # 
         # This parameter is required.
         self.page_id = page_id
-        # The region of the instance.
+        # The region ID of the instance.
         self.region_id = region_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id

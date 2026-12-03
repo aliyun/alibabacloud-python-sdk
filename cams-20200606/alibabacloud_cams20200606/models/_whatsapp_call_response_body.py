@@ -15,22 +15,22 @@ class WhatsappCallResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The details about the access denial.
+        # The details of the access denial.
         self.access_denied_detail = access_denied_detail
         # The request status code.
         # 
-        # - OK: The request was successful.
+        # - OK: The request is successful.
         # 
         # - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
         self.code = code
         # The error message.
         self.message = message
-        # The response result.
+        # The returned result.
         self.model = model
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the call was successful.
-        # - **true**: The call was successful.
+        # Indicates whether the call is successful.
+        # - **true**: The call is successful.
         # - **false**: The call failed.
         self.success = success
 

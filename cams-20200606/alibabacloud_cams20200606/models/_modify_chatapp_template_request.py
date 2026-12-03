@@ -24,43 +24,43 @@ class ModifyChatappTemplateRequest(DaraModel):
         template_name: str = None,
         template_type: str = None,
     ):
-        # The templatetype cannot be modified.
+        # The category of the template when you modify a Viber template. This parameter is invalid when you modify a WhatsApp template.
         self.category = category
-        # When a Utility template is changed to Marketing type, the template is paused for sending.
+        # Specifies whether to pause sending the template when a utility template is changed to a marketing template.
         self.category_change_paused = category_change_paused
         # The list of message template components.
         # 
-        # > When Category is AUTHENTICATION, Components cannot contain a node with Type set to HEADER. When Type is BODY/FOOTER, the Text content is empty and is automatically generated.
+        # > When Category is set to AUTHENTICATION, Components cannot contain nodes with Type set to HEADER. If Type is set to BODY or FOOTER, the Text content is left empty and automatically generated.
         # 
         # This parameter is required.
         self.components = components
-        # The SpaceId of the ISV sub-customer or the instance ID of the direct customer.
+        # The SpaceId of the ISV sub-customer or the instanceId of the direct customer.
         self.cust_space_id = cust_space_id
-        # The ISV customer WabaId.
-        # 
-        # > This parameter is deprecated. Use CustSpaceId instead.
+        # The WabaId of the ISV customer. This parameter is deprecated. Use CustSpaceId instead.
         self.cust_waba_id = cust_waba_id
-        # The example for creating a template.
+        # The variables in a key-value structure.
         self.example = example
-        # The ISV verification code used to verify whether the sub-account is authorized by the ISV.
+        # The ISV verification code used to verify whether the RAM user is authorized by the ISV.
         self.isv_code = isv_code
-        # The template language. For language codes, see [Language codes](https://help.aliyun.com/document_detail/463420.html).
+        # The language.
         # 
         # This parameter is required.
         self.language = language
-        # The validity period for sending template messages in WhatsApp.
-        # - AUTHENTICATION: valid values range from 30 to 900. 
-        # - UTILITY: valid values range from 30 to 43200.
+        # The time-to-live (TTL) for sending template messages in WhatsApp. Valid values:
+        # - AUTHENTICATION: 30 to 900.
+        # - UTILITY: 30 to 43200.
+        # - MARKETING: 43200 to 2592000.
         self.message_send_ttl_seconds = message_send_ttl_seconds
         # productSetId
         self.product_set_id = product_set_id
-        # The message template code.
+        # The code of the message template.
         self.template_code = template_code
-        # The template name.
+        # The name of the template.
         self.template_name = template_name
-        # The templatetype.
-        # 
-        # - **WHATSAPP**
+        # The templatetype to be modified. Valid values:
+        # - WHATSAPP
+        # - VIBER
+        # Default value: WHATSAPP.
         self.template_type = template_type
 
     def validate(self):
@@ -181,67 +181,45 @@ class ModifyChatappTemplateRequestComponents(DaraModel):
         type: str = None,
         url: str = None,
     ):
-        # Valid for WhatsApp templates when Category is AUTHENTICATION and Component Type is Body. Displays a prompt above the Body advising not to share the verification code with others.
+        # Specifies whether to display a prompt message above the body to remind users not to share the verification code with others. This parameter is valid only for WhatsApp templates where Category is set to Authentication and the component type is Body.
         self.add_secret_recommendation = add_secret_recommendation
-        # The list of buttons. Applicable only to **BUTTONS** components.
+        # The list of buttons. This parameter applies only to **BUTTONS** components.
         # 
-        # > WhatsApp button quantity rules:
-        # > - When Category is MARKETING/UTILITY, a maximum of 10 buttons are allowed.
-        # > - Only 1 PHONE_NUMBER button is allowed.
-        # > - A maximum of 2 URL buttons are allowed.
-        # > - QUICK_REPLY buttons cannot appear out of order with PHONE_NUMBER/URL buttons.
+        # > WhatsApp button limits
+        # > - For WhatsApp templates of the MARKETING or UTILITY type, a maximum of 10 buttons are allowed.
+        # > - Only one PHONE_NUMBER button is allowed.
+        # > - A maximum of two URL buttons are allowed.
+        # > - QUICK_REPLY buttons must not be mixed with PHONE_NUMBER or URL buttons.
         self.buttons = buttons
-        # The description.
-        # > A description can be added when Type is **HEADER** and Format is **IMAGE/DOCUMENT/VIDEO**.
+        # The caption. You can add a caption when Type is set to Header and Format is set to IMAGE, DOCUMENT, or VIDEO.
         self.caption = caption
-        # The list of Carousel template cards.
+        # The list of carousel template cards.
         self.cards = cards
-        # The validity period (in minutes) of the verification code for WhatsApp AUTHENTICATION templates. Valid only for WhatsApp messages when Category is AUTHENTICATION and Component Type is Footer. This information is displayed in the Footer position.
+        # The validity period of the verification code in minutes for WhatsApp authentication templates. This parameter is valid only for WhatsApp messages where Category is set to Authentication and Component Type is set to Footer. This information is displayed in the footer.
         self.code_expiration_minutes = code_expiration_minutes
-        # Invalid field.
+        # The duration of the Viber video message. Valid values: 0 to 600.
         self.duration = duration
-        # The file name.
-        # > Specifies the file name when Type is **HEADER** and Format is **DOCUMENT**.
+        # The file name. You can specify a file name when Type is set to Header and Format is set to DOCUMENT.
         self.file_name = file_name
-        # Invalid field.
+        # The file type of the Viber file message.
         self.file_type = file_type
-        # The media resource type.
-        # 
-        # - **TEXT**: text 
-        # 
-        # - **IMAGE**: image 
-        # 
-        # - **DOCUMENT**: document 
-        # 
-        # - **VIDEO**: video
+        # The format. Valid values:
+        # - TEXT: Text.
+        # - IMGAGE: Image.
+        # - DOCUMENT: Document.
+        # - VIDEO: Video.
         self.format = format
-        # Specifies whether the coupon code has an expiration time. This parameter is used when type is LIMITED_TIME_OFFER.
+        # Specifies whether the LTO template has an expiration time.
         self.has_expiration = has_expiration
         # The text of the message to be sent.
-        # 
-        # > When Category is AUTHENTICATION, this property value is empty.
         self.text = text
-        # Invalid field.
+        # The thumbnail URL for a Viber video message.
         self.thumb_url = thumb_url
-        # The component type.
-        # 
-        # - **BODY**
-        # 
-        # - **HEADER**
-        # 
-        # - **FOOTER**
-        # 
-        #  - **BUTTONS**
-        # 
-        # - **CAROUSEL**
-        # 
-        # - **LIMITED_TIME_OFFER**
-        # 
-        # > - For WhatsApp templates, the **BODY** component cannot exceed 1024 characters. The **HEADER** and **FOOTER** components cannot exceed 60 characters.
+        # The component type. Valid values: BODY, HEADER, FOOTER, and BUTTONS.
         # 
         # This parameter is required.
         self.type = type
-        # The media resource path.
+        # The media URL.
         self.url = url
 
     def validate(self):
@@ -364,7 +342,7 @@ class ModifyChatappTemplateRequestComponentsCards(DaraModel):
         self,
         card_components: List[main_models.ModifyChatappTemplateRequestComponentsCardsCardComponents] = None,
     ):
-        # The list of controls in a Carousel card.
+        # The list of components in the carousel card.
         # 
         # This parameter is required.
         self.card_components = card_components
@@ -406,27 +384,17 @@ class ModifyChatappTemplateRequestComponentsCardsCardComponents(DaraModel):
         type: str = None,
         url: str = None,
     ):
-        # The list of buttons. Applicable only to BUTTONS components. Each Carousel card can have a maximum of two buttons.
+        # The buttons in the carousel card. The button type, name, and order must be consistent across all cards. A maximum of two buttons are allowed per card.
         self.buttons = buttons
-        # The media resource type. Valid when Type is HEADER.
-        # 
-        # - **IMAGE**: image 
-        # 
-        # - **VIDEO**: video
+        # The format of the header in the carousel template. Only IMAGE and VIDEO are supported. The header must be consistent across all cards. Valid values: IMAGE (image) and VIDEO (video).
         self.format = format
-        # The BODY content in a Carousel card.
+        # The body content of the carousel card.
         self.text = text
-        # The component type. Valid values:
-        # 
-        # - **BODY**
-        # 
-        # - **HEADER**
-        # 
-        # - **BUTTONS**
+        # The component type. Valid values: BODY, HEADER, and BUTTONS.
         # 
         # This parameter is required.
         self.type = type
-        # The media resource path.
+        # The URL of the image or video in the header.
         self.url = url
 
     def validate(self):
@@ -494,23 +462,13 @@ class ModifyChatappTemplateRequestComponentsCardsCardComponentsButtons(DaraModel
         self.phone_number = phone_number
         # The button text.
         self.text = text
-        # The button type.
-        # 
-        # - **PHONE_NUMBER**: phone call button
-        # 
-        # - **URL**: web button
-        # 
-        # - **QUICK_REPLY**: quick reply button
+        # The button type of the carousel template. Valid values: URL, PHONE_NUMBER, and QUICK_REPLY.
         # 
         # This parameter is required.
         self.type = type
-        # The URL to visit when the button is clicked.
+        # The URL to be accessed when the button is clicked.
         self.url = url
-        # The URL type.
-        # 
-        # - **static**: static
-        # 
-        # - **dynamic**: dynamic
+        # The URL type. Valid values: static and dynamic.
         self.url_type = url_type
 
     def validate(self):
@@ -571,67 +529,42 @@ class ModifyChatappTemplateRequestComponentsButtons(DaraModel):
         signature_hash: str = None,
         supported_apps: List[main_models.ModifyChatappTemplateRequestComponentsButtonsSupportedApps] = None,
         text: str = None,
+        ttl_minutes: int = None,
         type: str = None,
         url: str = None,
         url_type: str = None,
     ):
-        # Required for WhatsApp templates when Category is AUTHENTICATION and Button Type is ONE_TAP/ZERO_TAP. The button text for the WhatsApp Autofill operation.
+        # The button text for the WhatsApp autofill operation. This parameter is required for WhatsApp templates where Category is set to Authentication and Button Type is set to ONE_TAP.
         self.autofill_text = autofill_text
-        # The coupon code value. Only letters and numbers are supported. You can pass in a variable such as $(couponCode) and provide the actual coupon code when sending the message.
+        # The coupon code.
         self.coupon_code = coupon_code
-        # The Flow data event type. Valid values:
-        # 
-        # - DATA_EXCHANGE: data exchange.
-        # 
-        # - NAVIGATE: navigation.
+        # The flow data event type. Valid values: NAVIGATE and DATA_EXCHANGE.
         self.flow_action = flow_action
-        # Flow ID。
+        # Flow id
         self.flow_id = flow_id
-        # Valid for WhatsApp templates when Category is Marketing and Button type is QUICK_REPLY. Indicates the button is a marketing opt-out button. If the customer clicks this button and send control is configured on ChatApp, subsequent Marketing messages will not be sent to the customer.
+        # Specifies whether the button is a marketing opt-out button. This parameter is valid only for WhatsApp templates where Category is set to Marketing and Button Type is set to QUICK_REPLY. If a customer clicks this button and send control operations are configured on the Chat App Message Service platform, subsequent marketing messages are not sent to the customer.
         self.is_opt_out = is_opt_out
-        # The navigate screen. Required when FlowAction is NAVIGATE.
+        # The navigation screen. This parameter is required when FlowAction is set to NAVIGATE.
         self.navigate_screen = navigate_screen
-        # Use the properties under SupportedApps instead.
+        # The package name of the application invoked by WhatsApp. This parameter is valid for WhatsApp templates where Category is set to Authentication and Button Type is set to ONE_TAP or ZERO_TAP.
         self.package_name = package_name
         # The phone number.
         self.phone_number = phone_number
-        # Use the properties under SupportedApps instead.
+        # The signature hash value of the application invoked by WhatsApp. This parameter is valid for WhatsApp templates where Category is set to Authentication and Button Type is set to ONE_TAP or ZERO_TAP.
         self.signature_hash = signature_hash
-        # The list of supported applications.
+        # The applications supported by the ONE_TAP or ZERO_TAP verification code.
         self.supported_apps = supported_apps
-        # The button text.
+        # The text of the message to be sent.
         self.text = text
-        # The button type.
-        # 
-        # - **PHONE_NUMBER**: phone call button
-        # 
-        # - **URL**: web button
-        # 
-        # - **QUICK_REPLY**: quick reply button
-        # 
-        # - **COPY_CODE**: copy verification code or coupon code
-        # 
-        # - **ONE_TAP**: autofill button for AUTHENTICATION templates
-        # 
-        # - **ZERO_TAP**: autofill button for AUTHENTICATION templates
-        # 
-        # - **MPM**: multi-product catalog
-        # 
-        # - **CATALOG**: catalog
-        # 
-        # - **FLOW**: open WhatsApp flow
-        # 
-        # > - For WhatsApp templates with Category set to AUTHENTICATION, only one button is allowed, and the type can only be COPY_CODE or ONE_TAP. When the type is COPY_CODE, Text is required. When the type is ONE_TAP, Text (displayed when the target application is not installed on the device, representing the copy verification code button name), SignatureHash, PackageName, and AutofillText are required.
+        # The validity period.
+        self.ttl_minutes = ttl_minutes
+        # The button type. Valid values: PHONE_NUMBER (phone number), URL (web page button), and QUICK_REPLY (quick reply).
         # 
         # This parameter is required.
         self.type = type
-        # The URL to visit when the button is clicked.
+        # The URL to be accessed when the button is clicked.
         self.url = url
-        # The URL type.
-        # 
-        # - **static**: static
-        # 
-        # - **dynamic**: dynamic
+        # The URL type. Valid values: static and dynamic.
         self.url_type = url_type
 
     def validate(self):
@@ -679,6 +612,9 @@ class ModifyChatappTemplateRequestComponentsButtons(DaraModel):
 
         if self.text is not None:
             result['Text'] = self.text
+
+        if self.ttl_minutes is not None:
+            result['TtlMinutes'] = self.ttl_minutes
 
         if self.type is not None:
             result['Type'] = self.type
@@ -729,6 +665,9 @@ class ModifyChatappTemplateRequestComponentsButtons(DaraModel):
         if m.get('Text') is not None:
             self.text = m.get('Text')
 
+        if m.get('TtlMinutes') is not None:
+            self.ttl_minutes = m.get('TtlMinutes')
+
         if m.get('Type') is not None:
             self.type = m.get('Type')
 
@@ -746,9 +685,9 @@ class ModifyChatappTemplateRequestComponentsButtonsSupportedApps(DaraModel):
         package_name: str = None,
         signature_hash: str = None,
     ):
-        # Required for WhatsApp templates when Category is AUTHENTICATION and Button Type is ONE_TAP/ZERO_TAP. The package name of the application invoked by WhatsApp.
+        # The package name of the application invoked by WhatsApp. This parameter is valid for WhatsApp templates where Category is set to Authentication and Button Type is set to ONE_TAP or ZERO_TAP.
         self.package_name = package_name
-        # Required for WhatsApp templates when Category is AUTHENTICATION and Button Type is ONE_TAP/ZERO_TAP. The signature hash value of the application invoked by WhatsApp.
+        # The signature hash value of the application invoked by WhatsApp. This parameter is valid for WhatsApp templates where Category is set to Authentication and Button Type is set to ONE_TAP or ZERO_TAP.
         self.signature_hash = signature_hash
 
     def validate(self):

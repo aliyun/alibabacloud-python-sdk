@@ -25,11 +25,11 @@ class UpdateConversationalAutomationShrinkRequest(DaraModel):
         # Specifies whether to enable the welcome message.
         self.enable_welcome_message = enable_welcome_message
         self.owner_id = owner_id
-        # The business phone number.
+        # The merchant phone number.
         # 
         # This parameter is required.
         self.phone_number = phone_number
-        # The list of conversation starters.
+        # The list of prompts.
         self.prompts_shrink = prompts_shrink
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id

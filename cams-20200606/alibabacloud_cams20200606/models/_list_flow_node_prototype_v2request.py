@@ -20,17 +20,17 @@ class ListFlowNodePrototypeV2Request(DaraModel):
         # 
         # This parameter is required.
         self.biz_code = biz_code
-        # The component group code. Valid values:
+        # The code of the component group. Valid values:
         # 
-        # - Messaging: messaging components.
+        # - Messaging: messaging components
         # 
-        # - Core: core components.
+        # - Core: core components
         # 
-        # - Intelligence: intelligent components.
+        # - Intelligence: intelligent components
         # 
-        # - Contact: contact management components.
+        # - Contact: contact management components
         self.group_code = group_code
-        # The search keyword. This parameter is used for fuzzy match based on the flow component name.
+        # The search keyword. This parameter is used to perform a fuzzy match based on the flow component name.
         self.keyword = keyword
         self.owner_id = owner_id
         # The current page number.

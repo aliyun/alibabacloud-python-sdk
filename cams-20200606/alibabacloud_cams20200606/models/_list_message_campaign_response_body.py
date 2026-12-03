@@ -18,11 +18,11 @@ class ListMessageCampaignResponseBody(DaraModel):
         success: bool = None,
         total: int = None,
     ):
-        # Details about the access denial.
+        # The access denial details.
         self.access_denied_detail = access_denied_detail
         # The request status code.
         # 
-        # - A value of OK indicates that the request was successful.
+        # - OK: The request was successful.
         # 
         # - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
         self.code = code
@@ -34,11 +34,11 @@ class ListMessageCampaignResponseBody(DaraModel):
         self.request_id = request_id
         # Indicates whether the operation was successful. Valid values:
         # 
-        # - true: successful.
+        # - true: The operation was successful.
         # 
-        # - false: failed.
+        # - false: The operation failed.
         self.success = success
-        # The total number of records.
+        # The total number of entries.
         self.total = total
 
     def validate(self):
@@ -117,21 +117,21 @@ class ListMessageCampaignResponseBodyData(DaraModel):
         page_id: str = None,
         status: str = None,
     ):
-        # The ID of the Meta ad account.
+        # The Meta ad account ID.
         self.ad_account_id = ad_account_id
         # The budget.
         self.budget = budget
         # The budget type.
         self.budget_type = budget_type
-        # The campaign ID.
+        # The budget ID.
         self.campaign_id = campaign_id
-        # The name of the campaign.
+        # The budget name.
         self.campaign_name = campaign_name
-        # The time when the campaign was created.
+        # The creation time.
         self.create_time = create_time
-        # The Page ID for Messenger.
+        # The Page ID of Messenger.
         self.page_id = page_id
-        # The status of the campaign.
+        # The budget status.
         self.status = status
 
     def validate(self):

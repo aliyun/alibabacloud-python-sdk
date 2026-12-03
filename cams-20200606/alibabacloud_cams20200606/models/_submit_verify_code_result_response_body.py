@@ -14,13 +14,13 @@ class SubmitVerifyCodeResultResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The access denied details.
+        # The access denial details.
         self.access_denied_detail = access_denied_detail
         # The request status code.
         # 
-        # - A value of `OK` indicates that the request was successful.
+        # - A return value of OK indicates that the request is successful.
         # 
-        # - See the [error code list](https://help.aliyun.com/document_detail/196974.html) for other error codes.
+        # - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
         self.code = code
         # The returned data.
         self.data = data
@@ -28,11 +28,11 @@ class SubmitVerifyCodeResultResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
+        # Indicates whether the operation is successful. Valid values:
         # 
-        # - true: The request was successful.
+        # - true: Successful.
         # 
-        # - false: The request failed.
+        # - false: Failed.
         self.success = success
 
     def validate(self):

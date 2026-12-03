@@ -22,12 +22,12 @@ class OfflineFlowVersionRequest(DaraModel):
         self.biz_code = biz_code
         # The business extension information. Default value: an empty collection.
         self.biz_extend = biz_extend
-        # The flow code. View it in the [flow editor](https://chatapp.console.aliyun.com/ChatFlowBuilder).
+        # The flow code. You can view it in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder).
         self.flow_code = flow_code
-        # The flow version. Click the flow name in the [flow editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) to enter the flow editor canvas page and view the flow version.
+        # The flow version. You can click the flow name in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) to go to the canvas page and view the flow version.
         self.flow_version = flow_version
         self.owner_id = owner_id
-        # The flow remark. View it in the [flow editor](https://chatapp.console.aliyun.com/ChatFlowBuilder).
+        # The flow remark. You can view the flow remark in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder).
         self.remark = remark
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id

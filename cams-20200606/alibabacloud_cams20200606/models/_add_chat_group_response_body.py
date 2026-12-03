@@ -14,25 +14,23 @@ class AddChatGroupResponseBody(DaraModel):
         success: bool = None,
         unique_code: str = None,
     ):
-        # Details of the access denial.
+        # The details of the access denial.
         self.access_denied_detail = access_denied_detail
-        # The response status code. Valid values:
+        # The status code of the request. Valid values:
         # 
-        # - `OK`: The request was successful.
+        # - OK: The request is successful.
         # 
-        # - For other error codes, see the [error code list](https://help.aliyun.com/document_detail/196974.html).
+        # - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
         self.code = code
-        # The response message.
+        # The error message.
         self.message = message
-        # The unique identifier for the request.
+        # The request ID.
         self.request_id = request_id
-        # Indicates if the API call succeeded. Valid values:
-        # 
-        # - **true**: The API call was successful.
-        # 
-        # - **false**: The API call failed.
+        # Indicates whether the call is successful. Valid values:
+        # - **true**: The call succeeded.
+        # - **false**: The call failed.
         self.success = success
-        # The unique request code.
+        # The unique code of the request.
         self.unique_code = unique_code
 
     def validate(self):

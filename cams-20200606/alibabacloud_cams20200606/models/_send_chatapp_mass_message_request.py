@@ -42,35 +42,35 @@ class SendChatappMassMessageRequest(DaraModel):
         # 
         # This parameter is required.
         self.channel_type = channel_type
-        # The ISV sub-customer SpaceId or direct customer instance ID. You can view it on the <props="china">[**Channel Management**](https://chatapp.console.aliyun.com/ChannelsManagement)<props="intl">[**Channel Management**](https://chatapp.console.alibabacloud.com/CustomerList) page.
+        # The space ID of the ISV sub-customer, or the instance ID for direct customers. You can view it on the <props="china">[**Channel Management**](https://chatapp.console.aliyun.com/ChannelsManagement)<props="intl">[**Channel Management**](https://chatapp.console.alibabacloud.com/CustomerList) page.
         self.cust_space_id = cust_space_id
-        # The ISV customer WABA ID. This parameter is deprecated. Use CustSpaceId instead, which is the direct customer instance ID. You can view it on the <props="china">[**Channel Management**](https://chatapp.console.aliyun.com/ChannelsManagement)<props="intl">[**Channel Management**](https://chatapp.console.alibabacloud.com/CustomerList) page.
+        # The WABA ID of the ISV customer. This parameter is deprecated. Use CustSpaceId instead, which is the instance ID for direct customers. You can view it on the <props="china">[**Channel Management**](https://chatapp.console.aliyun.com/ChannelsManagement)<props="intl">[**Channel Management**](https://chatapp.console.alibabacloud.com/CustomerList) page.
         self.cust_waba_id = cust_waba_id
-        # The custom fallback content. This parameter is for the China site (Chinese). China site users can ignore this parameter.
+        # The custom fallback content. This parameter applies to the international site only and can be ignored on the China site.
         self.fall_back_content = fall_back_content
-        # The fallback trigger time. This parameter is for the international site. China site users can ignore this parameter. <props="intl">If no delivery receipt is returned within the specified time, the fallback is triggered. If this parameter is not specified, the fallback is triggered only when the message fails to send or a failure status report is received. Unit: seconds. Minimum value: 60. Maximum value: 43200.
+        # The fallback trigger duration. This parameter applies to the international site only and can be ignored on the China site. <props="intl">If no delivery receipt is returned within the specified duration, a fallback is triggered. If this parameter is not set, the fallback is not triggered based on this duration — a fallback occurs only when the message fails to send or a failure status report is received. Unit: seconds. Minimum value: 60. Maximum value: 43200.
         self.fall_back_duration = fall_back_duration
-        # The fallback policy ID. This parameter is for the China site (Chinese). China site users can ignore this parameter. <props="intl">You can view the policy ID on the [**Fallback Policy**](https://chatapp.console.alibabacloud.com/FallbackStrategy) page.
+        # The fallback policy ID. This parameter applies to the international site only and can be ignored on the China site. <props="intl">You can view the policy ID on the [**Fallback Policy**](https://chatapp.console.alibabacloud.com/FallbackStrategy) page.
         self.fall_back_id = fall_back_id
-        # The fallback rule. This parameter is for the international site. China site users can ignore this parameter.
+        # The fallback rule. This parameter applies to the international site only and can be ignored on the China site.
         # <props="intl">Valid values:
-        # <props="intl">- **undelivered**: the fallback is triggered when the message cannot be delivered to the device. During sending, the template and parameters must pass validation. Blocked templates or blocked numbers are not validated. This rule is used by default if the parameter value is empty.
-        # <props="intl">- **sentFailed**: the fallback is triggered when validation of the template or template variables fails. Only channelType, type, messageType, to, and from (whether it exists) are strictly validated.
+        # <props="intl">- **undelivered**: triggers a fallback when the message cannot be delivered to the endpoint. During the sending phase, the template and parameters must pass validation. Checks for blocked templates or blocked phone numbers are not performed. If this parameter is left empty, this rule is used by default.
+        # <props="intl">- **sentFailed**: triggers a fallback when validation of the template, template variables, or other parameters fails. Only the following parameters are strictly validated: channelType, type, messageType, to, and from (whether they exist).
         self.fall_back_rule = fall_back_rule
-        # The sender phone number.
+        # The sender\"s phone number.
         # 
-        # - If ChannelType is **whatsapp**, this is the phone number registered and bindng with WhatsApp. You can view it on the <props="china">[**Channel Management**](https://chatapp.console.aliyun.com/ChannelsManagement)<props="intl">[**Channel Management**](https://chatapp.console.alibabacloud.com/CustomerList) > **Management** > **WABA Management** > **Phone Number Management** page.
-        # - If ChannelType is **messenger**, this is the Page ID. You can view it on the <props="china">[**Channel Management**](https://chatapp.console.aliyun.com/ChannelsManagement)<props="intl">[**Channel Management**](https://chatapp.console.alibabacloud.com/CustomerList) > **Management** > **Public Page** page.
-        # - If ChannelType is **instagram**, this is the Instagram professional Account ID. You can view it on the <props="china">[**Channel Management**](https://chatapp.console.aliyun.com/ChannelsManagement)<props="intl">[**Channel Management**](https://chatapp.console.alibabacloud.com/CustomerList) > **Management** > **Professional Account** page.
-        # <props="intl">- If ChannelType is **viber**, this is the Viber Service ID. You can view it on the [**Channel Management**](https://chatapp.console.alibabacloud.com/CustomerList) > **Management** > **Service ID Management** page.
+        # - If ChannelType is **whatsapp**, this is the phone number registered and bound to WhatsApp. You can view it on the <props="china">[**Channel Management**](https://chatapp.console.aliyun.com/ChannelsManagement)<props="intl">[**Channel Management**](https://chatapp.console.alibabacloud.com/CustomerList) > **Manage** > **WABA Management** > **Number Management** page.
+        # - If ChannelType is **messenger**, this is the Page ID of the public page. You can view it on the <props="china">[**Channel Management**](https://chatapp.console.aliyun.com/ChannelsManagement)<props="intl">[**Channel Management**](https://chatapp.console.alibabacloud.com/CustomerList) > **Manage** > **Public Pages** page.
+        # - If ChannelType is **instagram**, this is the Instagram professional account ID (Account ID). You can view it on the <props="china">[**Channel Management**](https://chatapp.console.aliyun.com/ChannelsManagement)<props="intl">[**Channel Management**](https://chatapp.console.alibabacloud.com/CustomerList) > **Manage** > **Professional Accounts** page.
+        # <props="intl">- If ChannelType is **viber**, this is the Viber service number ID (Service ID). You can view it on the [**Channel Management**](https://chatapp.console.alibabacloud.com/CustomerList) > **Manage** > **Service Number Management** page.
         # 
         # This parameter is required.
         self.from_ = from_
-        # The ISV verification code used to verify whether a RAM user is authorized by the ISV. This parameter is deprecated and can be ignored.
+        # The ISV verification code used to verify whether a sub-account is authorized by an ISV. This parameter is deprecated and can be ignored.
         self.isv_code = isv_code
-        # The Viber message type. This parameter is for the international site. China site users can ignore this parameter.
+        # The Viber message type. This parameter applies to the international site only and can be ignored on the China site.
         # <props="intl">Valid values:
-        # <props="intl">- **pormotion**: marketing or promotional messages.
+        # <props="intl">- **pormotion**: marketing and promotional messages.
         # <props="intl">- **transaction**: notification messages.
         self.label = label
         # The language. For a list of language codes, see [Language codes](https://help.aliyun.com/document_detail/463420.html).
@@ -82,15 +82,15 @@ class SendChatappMassMessageRequest(DaraModel):
         self.resource_owner_id = resource_owner_id
         # The list of recipient phone numbers.
         self.sender_list = sender_list
-        # The tag information. Custom tag information for Viber message sending.
+        # The tag information. Specifies a custom tag for Viber messages.
         self.tag = tag
         # The custom task ID.
         self.task_id = task_id
-        # The template code. You can view the template code on the <props="china">[**Channel Management**](https://chatapp.console.aliyun.com/ChannelsManagement)<props="intl">[**Channel Management**](https://chatapp.console.alibabacloud.com/CustomerList) > **Management** > **Template Design** page.
+        # The template code. You can view the template code on the <props="china">[**Channel Management**](https://chatapp.console.aliyun.com/ChannelsManagement)<props="intl">[**Channel Management**](https://chatapp.console.alibabacloud.com/CustomerList) > **Manage** > **Template Design** page.
         self.template_code = template_code
-        # The template name. You can view the template name on the <props="china">[**Channel Management**](https://chatapp.console.aliyun.com/ChannelsManagement)<props="intl">[**Channel Management**](https://chatapp.console.alibabacloud.com/CustomerList) > **Management** > **Template Design** page.
+        # The template name. You can view the template name on the <props="china">[**Channel Management**](https://chatapp.console.aliyun.com/ChannelsManagement)<props="intl">[**Channel Management**](https://chatapp.console.alibabacloud.com/CustomerList) > **Manage** > **Template Design** page.
         self.template_name = template_name
-        # The timeout period for Viber message sending. This parameter is for the international site. China site users can ignore this parameter. <props="intl">Unit: seconds. Valid values: 30 to 1209600.
+        # The timeout period for sending Viber messages. This parameter applies to the international site only and can be ignored on the China site. <props="intl">Unit: seconds. Valid values: 30 to 1209600.
         self.ttl = ttl
 
     def validate(self):
@@ -247,19 +247,20 @@ class SendChatappMassMessageRequestSenderList(DaraModel):
     ):
         # The Flow message object.
         self.flow_action = flow_action
-        # The list of button trigger message identifiers.
+        # The list of trigger message identifiers for buttons.
         self.payload = payload
-        # The product information. This parameter applies only to WhatsApp channels and refers to the product information you uploaded on Meta.
+        # The product information. This parameter applies only to the WhatsApp channel type and represents the product information you uploaded to Meta.
         self.product_action = product_action
+        # The recipient type, such as individual.
         self.recipient_type = recipient_type
         # The collection of template parameters.
         self.template_params = template_params
-        # The recipient phone number.
+        # The recipient\"s phone number.
         # 
-        # - If ChannelType is **whatsapp**, this is the phone number of the message recipient.
-        # - If ChannelType is **messenger**, this is the Page-Scoped User ID generated when the user interacts with the Facebook page.
-        # - If ChannelType is **instagram**, this is the Instagram User ID generated when the user interacts with the Instagram business or creator account.
-        # <props="intl">- If ChannelType is **viber**, this is the phone number of the message recipient.
+        # - If ChannelType is **whatsapp**, this is the recipient\"s phone number.
+        # - If ChannelType is **messenger**, this is the Page-Scoped User ID generated when the user interacts with a Facebook page message.
+        # - If ChannelType is **instagram**, this is the Instagram User ID generated when the user interacts with an Instagram business account or creator account.
+        # <props="intl">- If ChannelType is **viber**, this is the recipient\"s phone number.
         self.to = to
 
     def validate(self):
@@ -325,7 +326,7 @@ class SendChatappMassMessageRequestSenderListProductAction(DaraModel):
     ):
         # The list of product categories. A maximum of 10 categories and 30 products are supported.
         self.sections = sections
-        # The product catalog ID. You can obtain this ID by calling the [ListProductCatalog](https://help.aliyun.com/document_detail/2539783.html) operation.
+        # The product catalog ID. You can obtain it by calling the [ListProductCatalog](https://help.aliyun.com/document_detail/2539783.html) operation.
         self.thumbnail_product_retailer_id = thumbnail_product_retailer_id
 
     def validate(self):
@@ -370,7 +371,7 @@ class SendChatappMassMessageRequestSenderListProductActionSections(DaraModel):
     ):
         # The list of product information.
         self.product_items = product_items
-        # The category name. You can view it on the <props="china">[**Channel Management**](https://chatapp.console.aliyun.com/ChannelsManagement)<props="intl">[**Channel Management**](https://chatapp.console.alibabacloud.com/CustomerList) > **Management** > **Catalog Management** > **Product Management** page, or obtain it by calling the [ListProduct](https://help.aliyun.com/document_detail/2557786.html) operation.
+        # The category name. You can view it on the <props="china">[**Channel Management**](https://chatapp.console.aliyun.com/ChannelsManagement)<props="intl">[**Channel Management**](https://chatapp.console.alibabacloud.com/CustomerList) > **Manage** > **Catalog Management** > **Product Management** page, or obtain it by calling the [ListProduct](https://help.aliyun.com/document_detail/2557786.html) operation.
         self.title = title
 
     def validate(self):
@@ -412,7 +413,7 @@ class SendChatappMassMessageRequestSenderListProductActionSectionsProductItems(D
         self,
         product_retailer_id: str = None,
     ):
-        # The product ID. You can view it on the <props="china">[**Channel Management**](https://chatapp.console.aliyun.com/ChannelsManagement)<props="intl">[**Channel Management**](https://chatapp.console.alibabacloud.com/CustomerList) > **Management** > **Catalog Management** > **Product Management** page, or obtain it by calling the [ListProduct](https://help.aliyun.com/document_detail/2557786.html) operation.
+        # The product ID. You can view it on the <props="china">[**Channel Management**](https://chatapp.console.aliyun.com/ChannelsManagement)<props="intl">[**Channel Management**](https://chatapp.console.alibabacloud.com/CustomerList) > **Manage** > **Catalog Management** > **Product Management** page, or obtain it by calling the [ListProduct](https://help.aliyun.com/document_detail/2557786.html) operation.
         self.product_retailer_id = product_retailer_id
 
     def validate(self):
@@ -441,9 +442,9 @@ class SendChatappMassMessageRequestSenderListFlowAction(DaraModel):
         flow_action_data: Dict[str, Any] = None,
         flow_token: str = None,
     ):
-        # The collection of flow default parameters.
+        # The collection of default Flow parameters.
         self.flow_action_data = flow_action_data
-        # The custom flow token information.
+        # The custom Flow token information.
         self.flow_token = flow_token
 
     def validate(self):

@@ -25,9 +25,11 @@ class AddCustomAudienceUserRequest(DaraModel):
         # 
         # This parameter is required.
         self.ad_account_id = ad_account_id
-        # Indicates whether this is the last batch of data.
+        # The flag that indicates whether this is the last batch.
         self.batch_last_flag = batch_last_flag
-        # The space ID of the Independent Software Vendor (ISV) sub-customer or the instance ID of a direct customer.
+        # The SpaceId of the ISV sub-customer.
+        # 
+        # - The instance ID of the direct customer.
         # 
         # This parameter is required.
         self.cust_space_id = cust_space_id
@@ -35,16 +37,16 @@ class AddCustomAudienceUserRequest(DaraModel):
         # 
         # This parameter is required.
         self.custom_audience_id = custom_audience_id
-        # The estimated total number of users.
+        # The estimated number of phone numbers.
         self.estimated_num_total = estimated_num_total
         self.owner_id = owner_id
-        # The Page ID for Messenger.
+        # The PageId of Messenger.
         # 
         # This parameter is required.
         self.page_id = page_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # A list of users.
+        # The list of users.
         # 
         # This parameter is required.
         self.users = users

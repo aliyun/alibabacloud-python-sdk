@@ -14,21 +14,21 @@ class DeleteInstagramPageResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The details about the access denial.
+        # The details of the access denial.
         self.access_denied_detail = access_denied_detail
-        # The request status code.
+        # The status code of the request.
         # 
-        # - OK indicates that the request was successful.
+        # - A value of OK indicates that the request is successful.
         # 
-        # - For other error codes, refer to [Error codes](https://help.aliyun.com/document_detail/196974.html).
+        # - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
         self.code = code
         # The returned data.
         self.data = data
         # The response message.
         self.message = message
-        # The request ID, which is used to locate logs and troubleshoot issues.
+        # The ID of the request, which is used to locate logs and troubleshoot issues.
         self.request_id = request_id
-        # Indicates whether the operation was successful. Valid values:
+        # Indicates whether the operation is successful. Valid values:
         # 
         # - true: Successful.
         # 

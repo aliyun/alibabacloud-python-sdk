@@ -17,11 +17,11 @@ class ListChatGroupParticipantsResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The details about the access denial.
+        # The details of the access denial.
         self.access_denied_detail = access_denied_detail
         # The request status code. Valid values:
         # 
-        # - OK: The request was successful.
+        # - OK: The request is successful.
         # 
         # - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
         self.code = code
@@ -138,7 +138,7 @@ class ListChatGroupParticipantsResponseBodyDataList(DaraModel):
         self,
         participant_number: str = None,
     ):
-        # The group member number.
+        # The group member.
         self.participant_number = participant_number
 
     def validate(self):

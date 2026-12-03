@@ -17,7 +17,7 @@ class BindInstagramPageResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The details about the access denial.
+        # The details of the access denial.
         self.access_denied_detail = access_denied_detail
         # The status code.
         self.code = code
@@ -27,7 +27,7 @@ class BindInstagramPageResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the call was successful. Valid values:
+        # Indicates whether the call was successful.
         # - **true**: The call was successful.
         # - **false**: The call failed.
         self.success = success
@@ -102,7 +102,7 @@ class BindInstagramPageResponseBodyData(DaraModel):
         self.account_id = account_id
         # The connection status.
         self.connection_status = connection_status
-        # The current page ID.
+        # The page ID.
         self.page_id = page_id
         # The page name.
         self.page_name = page_name

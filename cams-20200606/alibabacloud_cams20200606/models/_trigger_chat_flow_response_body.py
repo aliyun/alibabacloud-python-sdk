@@ -16,7 +16,7 @@ class TriggerChatFlowResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Details about the access denied error.
+        # The details of the access denial.
         self.access_denied_detail = access_denied_detail
         # The status code.
         self.code = code
@@ -26,11 +26,9 @@ class TriggerChatFlowResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
-        # 
-        # - **true**: The request was successful.
-        # 
-        # - **false**: The request failed.
+        # Indicates whether the call was successful. Valid values:
+        # - **true**: The call was successful.
+        # - **false**: The call failed.
         self.success = success
 
     def validate(self):

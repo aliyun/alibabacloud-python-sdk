@@ -13,21 +13,21 @@ class SyncMessageCampaignResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The details about the access denial.
+        # The access denial details.
         self.access_denied_detail = access_denied_detail
-        # The status code of the request. A value of OK indicates that the request was successful.
+        # The request status code. Valid values:
         # 
-        # For other error codes, see Error Codes.
+        # - OK: The request is successful.
+        # 
+        # For other error codes, refer to the error code list.
         self.code = code
         # The error message.
         self.message = message
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the call was successful.
-        # 
-        # - **true**: The call was successful.
-        # 
-        # - **false**: The call failed.
+        # Indicates whether the call is successful. Valid values:
+        # - **true**: The call is successful.
+        # - **false**: The call fails.
         self.success = success
 
     def validate(self):

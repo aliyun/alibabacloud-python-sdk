@@ -30,26 +30,26 @@ class ListChatappTemplateRequest(DaraModel):
         # 
         # - **auditing**: Under review.
         # 
-        # - **unaudit**: Review suspended.
+        # - **unaudit**: Review paused.
         self.audit_status = audit_status
         # The category of the template.
         self.category = category
         # The code of the template.
         self.code = code
-        # The space ID of the ISV sub-customer, or the instance ID of a direct customer.
+        # The space ID of the ISV sub-customer or the instance ID of the direct customer.
         self.cust_space_id = cust_space_id
-        # The WabaId of the ISV customer.
+        # The WABA ID of the ISV customer.
         # 
-        # > This is a deprecated parameter. Use CustSpaceId instead.
+        # > **[Deprecated]** This parameter is deprecated. Use CustSpaceId instead.
         self.cust_waba_id = cust_waba_id
-        # The ISV verification code, which is used to verify whether the RAM user is authorized by the ISV.
+        # The verification code of the ISV, which is used to verify whether the RAM user is authorized by the ISV.
         self.isv_code = isv_code
         # The language of the template. For more information about language codes, see [Language codes](https://help.aliyun.com/document_detail/463420.html).
         self.language = language
         # The name of the template.
         self.name = name
         self.owner_id = owner_id
-        # The pagination settings.
+        # The pagination parameters.
         self.page = page
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
@@ -164,7 +164,7 @@ class ListChatappTemplateRequestPage(DaraModel):
         # 
         # This parameter is required.
         self.index = index
-        # The number of templates to query per page. Default value: 10.
+        # The number of templates to return per page. Default value: 10.
         # 
         # This parameter is required.
         self.size = size

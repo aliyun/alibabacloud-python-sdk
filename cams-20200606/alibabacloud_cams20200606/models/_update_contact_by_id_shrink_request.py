@@ -21,7 +21,7 @@ class UpdateContactByIdShrinkRequest(DaraModel):
     ):
         # The business code.
         self.biz_code = biz_code
-        # The business extension information. Default value: an empty collection.
+        # The extended business information. Default value: an empty set.
         self.biz_extend_shrink = biz_extend_shrink
         # The description of the contact.
         # 

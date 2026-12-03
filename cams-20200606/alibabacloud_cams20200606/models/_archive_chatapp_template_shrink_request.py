@@ -18,13 +18,13 @@ class ArchiveChatappTemplateShrinkRequest(DaraModel):
         self.archive_type = archive_type
         # The channel type. Valid values:
         # 
-        # - **WHATSAPP**.
+        # - **WHATSAPP**
         # 
-        # > Only the WhatsApp channel type is supported.
+        # > Currently, only the WhatsApp channel type is supported.
         # 
         # This parameter is required.
         self.channel_type = channel_type
-        # The space ID of the ISV sub-customer or the instance ID of the direct customer. You can view the Space ID on the <props="china">[Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement)<props="intl">[Channel Management](https://chatapp.console.alibabacloud.com/CustomerList) page.
+        # The space ID of the ISV sub-customer or the instance ID of the direct customer. You can view the space ID on the <props="china">[Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement)<props="intl">[Channel Management](https://chatapp.console.alibabacloud.com/CustomerList) page.
         # 
         # This parameter is required.
         self.cust_space_id = cust_space_id

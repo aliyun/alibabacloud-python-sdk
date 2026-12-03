@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Dict
 
 from alibabacloud_cams20200606 import models as main_models
+from alibabacloud_gateway_pop.client import Client as GatewayClientClient
 from alibabacloud_tea_openapi import utils_models as open_api_util_models
 from alibabacloud_tea_openapi.client import Client as OpenApiClient
 from alibabacloud_tea_openapi.utils import Utils
@@ -20,10 +21,10 @@ class Client(OpenApiClient):
         config: open_api_util_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'cams'
+        gateway_client = GatewayClientClient()
+        self._spi = gateway_client
         self._endpoint_rule = 'regional'
-        self._endpoint_map = {
-            'ap-southeast-1': 'cams.ap-southeast-1.aliyuncs.com'
-        }
         self.check_config(config)
         self._endpoint = self.get_endpoint('cams', self._region_id, self._endpoint_rule, self._network, self._suffix, self._endpoint_map, self._endpoint)
 
@@ -1490,6 +1491,8 @@ class Client(OpenApiClient):
     ) -> main_models.ChatappBindWabaResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.currency):
+            query['Currency'] = request.currency
         if not DaraCore.is_null(request.owner_id):
             query['OwnerId'] = request.owner_id
         if not DaraCore.is_null(request.resource_owner_account):
@@ -1524,6 +1527,8 @@ class Client(OpenApiClient):
     ) -> main_models.ChatappBindWabaResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.currency):
+            query['Currency'] = request.currency
         if not DaraCore.is_null(request.owner_id):
             query['OwnerId'] = request.owner_id
         if not DaraCore.is_null(request.resource_owner_account):
@@ -2285,6 +2290,8 @@ class Client(OpenApiClient):
             request.biz_extend_shrink = Utils.array_to_string_with_specified_style(tmp_req.biz_extend, 'BizExtend', 'json')
         if not DaraCore.is_null(tmp_req.life_cycle_extend_data):
             request.life_cycle_extend_data_shrink = Utils.array_to_string_with_specified_style(tmp_req.life_cycle_extend_data, 'LifeCycleExtendData', 'json')
+        if not DaraCore.is_null(tmp_req.life_cycle_extend_data_v2):
+            request.life_cycle_extend_data_v2shrink = Utils.array_to_string_with_specified_style(tmp_req.life_cycle_extend_data_v2, 'LifeCycleExtendDataV2', 'json')
         query = {}
         if not DaraCore.is_null(request.biz_code):
             query['BizCode'] = request.biz_code
@@ -2298,6 +2305,8 @@ class Client(OpenApiClient):
             query['FlowTriggerType'] = request.flow_trigger_type
         if not DaraCore.is_null(request.life_cycle_extend_data_shrink):
             query['LifeCycleExtendData'] = request.life_cycle_extend_data_shrink
+        if not DaraCore.is_null(request.life_cycle_extend_data_v2shrink):
+            query['LifeCycleExtendDataV2'] = request.life_cycle_extend_data_v2shrink
         if not DaraCore.is_null(request.owner_id):
             query['OwnerId'] = request.owner_id
         if not DaraCore.is_null(request.remark):
@@ -2339,6 +2348,8 @@ class Client(OpenApiClient):
             request.biz_extend_shrink = Utils.array_to_string_with_specified_style(tmp_req.biz_extend, 'BizExtend', 'json')
         if not DaraCore.is_null(tmp_req.life_cycle_extend_data):
             request.life_cycle_extend_data_shrink = Utils.array_to_string_with_specified_style(tmp_req.life_cycle_extend_data, 'LifeCycleExtendData', 'json')
+        if not DaraCore.is_null(tmp_req.life_cycle_extend_data_v2):
+            request.life_cycle_extend_data_v2shrink = Utils.array_to_string_with_specified_style(tmp_req.life_cycle_extend_data_v2, 'LifeCycleExtendDataV2', 'json')
         query = {}
         if not DaraCore.is_null(request.biz_code):
             query['BizCode'] = request.biz_code
@@ -2352,6 +2363,8 @@ class Client(OpenApiClient):
             query['FlowTriggerType'] = request.flow_trigger_type
         if not DaraCore.is_null(request.life_cycle_extend_data_shrink):
             query['LifeCycleExtendData'] = request.life_cycle_extend_data_shrink
+        if not DaraCore.is_null(request.life_cycle_extend_data_v2shrink):
+            query['LifeCycleExtendDataV2'] = request.life_cycle_extend_data_v2shrink
         if not DaraCore.is_null(request.owner_id):
             query['OwnerId'] = request.owner_id
         if not DaraCore.is_null(request.remark):
@@ -7683,6 +7696,80 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.get_group_exist_with_options_async(request, runtime)
 
+    def get_instagram_user_info_with_options(
+        self,
+        request: main_models.GetInstagramUserInfoRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetInstagramUserInfoResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.cust_space_id):
+            query['CustSpaceId'] = request.cust_space_id
+        if not DaraCore.is_null(request.query_id):
+            query['QueryId'] = request.query_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetInstagramUserInfo',
+            version = '2020-06-06',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetInstagramUserInfoResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_instagram_user_info_with_options_async(
+        self,
+        request: main_models.GetInstagramUserInfoRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetInstagramUserInfoResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.cust_space_id):
+            query['CustSpaceId'] = request.cust_space_id
+        if not DaraCore.is_null(request.query_id):
+            query['QueryId'] = request.query_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetInstagramUserInfo',
+            version = '2020-06-06',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetInstagramUserInfoResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_instagram_user_info(
+        self,
+        request: main_models.GetInstagramUserInfoRequest,
+    ) -> main_models.GetInstagramUserInfoResponse:
+        runtime = RuntimeOptions()
+        return self.get_instagram_user_info_with_options(request, runtime)
+
+    async def get_instagram_user_info_async(
+        self,
+        request: main_models.GetInstagramUserInfoRequest,
+    ) -> main_models.GetInstagramUserInfoResponse:
+        runtime = RuntimeOptions()
+        return await self.get_instagram_user_info_with_options_async(request, runtime)
+
     def get_message_campaign_insights_with_options(
         self,
         request: main_models.GetMessageCampaignInsightsRequest,
@@ -7776,6 +7863,80 @@ class Client(OpenApiClient):
     ) -> main_models.GetMessageCampaignInsightsResponse:
         runtime = RuntimeOptions()
         return await self.get_message_campaign_insights_with_options_async(request, runtime)
+
+    def get_messenger_user_info_with_options(
+        self,
+        request: main_models.GetMessengerUserInfoRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetMessengerUserInfoResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.cust_space_id):
+            query['CustSpaceId'] = request.cust_space_id
+        if not DaraCore.is_null(request.query_id):
+            query['QueryId'] = request.query_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetMessengerUserInfo',
+            version = '2020-06-06',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetMessengerUserInfoResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_messenger_user_info_with_options_async(
+        self,
+        request: main_models.GetMessengerUserInfoRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetMessengerUserInfoResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.cust_space_id):
+            query['CustSpaceId'] = request.cust_space_id
+        if not DaraCore.is_null(request.query_id):
+            query['QueryId'] = request.query_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetMessengerUserInfo',
+            version = '2020-06-06',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetMessengerUserInfoResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_messenger_user_info(
+        self,
+        request: main_models.GetMessengerUserInfoRequest,
+    ) -> main_models.GetMessengerUserInfoResponse:
+        runtime = RuntimeOptions()
+        return self.get_messenger_user_info_with_options(request, runtime)
+
+    async def get_messenger_user_info_async(
+        self,
+        request: main_models.GetMessengerUserInfoRequest,
+    ) -> main_models.GetMessengerUserInfoResponse:
+        runtime = RuntimeOptions()
+        return await self.get_messenger_user_info_with_options_async(request, runtime)
 
     def get_migration_verify_code_with_options(
         self,
@@ -9722,6 +9883,8 @@ class Client(OpenApiClient):
             query['EventAction'] = request.event_action
         if not DaraCore.is_null(request.group_message_id):
             query['GroupMessageId'] = request.group_message_id
+        if not DaraCore.is_null(request.message_item):
+            query['MessageItem'] = request.message_item
         if not DaraCore.is_null(request.message_status):
             query['MessageStatus'] = request.message_status
         if not DaraCore.is_null(request.owner_id):
@@ -9786,6 +9949,8 @@ class Client(OpenApiClient):
             query['EventAction'] = request.event_action
         if not DaraCore.is_null(request.group_message_id):
             query['GroupMessageId'] = request.group_message_id
+        if not DaraCore.is_null(request.message_item):
+            query['MessageItem'] = request.message_item
         if not DaraCore.is_null(request.message_status):
             query['MessageStatus'] = request.message_status
         if not DaraCore.is_null(request.owner_id):
@@ -16708,6 +16873,8 @@ class Client(OpenApiClient):
             query['CustSpaceId'] = request.cust_space_id
         if not DaraCore.is_null(request.owner_id):
             query['OwnerId'] = request.owner_id
+        if not DaraCore.is_null(request.recipient_type):
+            query['RecipientType'] = request.recipient_type
         if not DaraCore.is_null(request.resource_owner_account):
             query['ResourceOwnerAccount'] = request.resource_owner_account
         if not DaraCore.is_null(request.resource_owner_id):
@@ -16756,6 +16923,8 @@ class Client(OpenApiClient):
             query['CustSpaceId'] = request.cust_space_id
         if not DaraCore.is_null(request.owner_id):
             query['OwnerId'] = request.owner_id
+        if not DaraCore.is_null(request.recipient_type):
+            query['RecipientType'] = request.recipient_type
         if not DaraCore.is_null(request.resource_owner_account):
             query['ResourceOwnerAccount'] = request.resource_owner_account
         if not DaraCore.is_null(request.resource_owner_id):

@@ -16,13 +16,13 @@ class AddChatGroupInviteLinkResponseBody(DaraModel):
     ):
         # The details about the access denial.
         self.access_denied_detail = access_denied_detail
-        # The response code. Valid values:
+        # The status code of the request. Valid values:
         # 
-        # - OK: The request was successful.
+        # - OK: The request is successful.
         # 
         # - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
         self.code = code
-        # The invite link.
+        # The invitation link.
         self.invite_link = invite_link
         # The error message.
         self.message = message

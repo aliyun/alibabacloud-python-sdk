@@ -15,11 +15,11 @@ class ChatappBindWabaResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The access denied detail.
+        # The details of the access denial.
         self.access_denied_detail = access_denied_detail
         # The request status code.
         # 
-        # - OK indicates that the request was successful.
+        # - A value of OK indicates that the request is successful.
         # 
         # - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
         self.code = code
@@ -94,7 +94,7 @@ class ChatappBindWabaResponseBodyData(DaraModel):
     ):
         # The customer space ID.
         self.cust_space_id = cust_space_id
-        # waba Id。
+        # The WABA ID.
         self.waba_id = waba_id
 
     def validate(self):

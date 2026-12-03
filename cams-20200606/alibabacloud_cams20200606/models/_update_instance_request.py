@@ -17,17 +17,17 @@ class UpdateInstanceRequest(DaraModel):
         isv_terms: str = None,
         office_address: str = None,
     ):
-        # The contact email address.
+        # The email address of the contact.
         self.contact_mail = contact_mail
-        # The country code.
+        # The country code ID.
         # 
-        # > For a list of country codes, see [Country Codes](https://help.aliyun.com/document_detail/608210.html).
+        # > For detailed country codes, refer to [Country codes](https://help.aliyun.com/document_detail/608210.html).
         self.country_id = country_id
-        # The Facebook Business Manager ID.
+        # fb bmId
         self.facebook_bm_id = facebook_bm_id
         # The description of the instance.
         self.instance_description = instance_description
-        # The ID of the instance.
+        # The instance ID, which uniquely identifies the instance.
         # 
         # This parameter is required.
         self.instance_id = instance_id
@@ -35,11 +35,11 @@ class UpdateInstanceRequest(DaraModel):
         # 
         # This parameter is required.
         self.instance_name = instance_name
-        # Specifies whether to enable automatic audit confirmation.
+        # Specifies whether to automatically confirm.
         self.is_confirm_audit = is_confirm_audit
-        # The URL of the Independent Software Vendor (ISV) agreement file.
+        # The ISV/client agreement file name.
         self.isv_terms = isv_terms
-        # The company address.
+        # The enterprise address.
         self.office_address = office_address
 
     def validate(self):

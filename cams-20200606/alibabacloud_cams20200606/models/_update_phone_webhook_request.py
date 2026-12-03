@@ -17,7 +17,7 @@ class UpdatePhoneWebhookRequest(DaraModel):
         status_callback_url: str = None,
         up_callback_url: str = None,
     ):
-        # The SpaceId of the ISV sub-customer.
+        # The space ID of the ISV sub-customer.
         # 
         # This parameter is required.
         self.cust_space_id = cust_space_id
@@ -40,9 +40,9 @@ class UpdatePhoneWebhookRequest(DaraModel):
         self.queue_flag = queue_flag
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The callback URL for the HTTP-based status report.
+        # The callback URL for the status report API over HTTP.
         self.status_callback_url = status_callback_url
-        # The callback URL for the HTTP-based upstream message.
+        # The callback URL for the upstream message API over HTTP.
         self.up_callback_url = up_callback_url
 
     def validate(self):

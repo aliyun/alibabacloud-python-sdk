@@ -18,7 +18,7 @@ class ChatappMigrationRegisterRequest(DaraModel):
         # This parameter is required.
         self.cust_space_id = cust_space_id
         self.owner_id = owner_id
-        # The phone number.
+        # The mobile phone number.
         # 
         # This parameter is required.
         self.phone_number = phone_number

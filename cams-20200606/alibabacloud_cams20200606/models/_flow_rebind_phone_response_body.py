@@ -14,21 +14,21 @@ class FlowRebindPhoneResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The details about the access denial.
+        # The details of the access denial.
         self.access_denied_detail = access_denied_detail
         # The status code.
         self.code = code
         # The error message.
         self.message = message
-        # Indicates whether the operation was successful. Valid values:
+        # Indicates whether the returned result is successful. Valid values:
         # 
-        # - true: Successful.
+        # - true: Yes.
         # 
-        # - false: Failed.
+        # - false: No.
         self.model = model
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the operation was successful. Valid values:
+        # Indicates whether the operation is successful. Valid values:
         # 
         # - true: Successful.
         # 

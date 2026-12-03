@@ -27,7 +27,7 @@ class ListChatFlowRequest(DaraModel):
     ):
         # The business tenant code. Default value: ALICOM_OPAAS.
         self.biz_code = biz_code
-        # The business extension information. Default value: an empty collection.
+        # The business extension information. Default value: an empty set.
         self.biz_extend = biz_extend
         # flowCode
         self.flow_code = flow_code
@@ -40,7 +40,7 @@ class ListChatFlowRequest(DaraModel):
         # - TriggeredByViber
         # - TriggeredByMessenger
         self.flow_trigger_type = flow_trigger_type
-        # The search keyword. This parameter is used for fuzzy match of flow names.
+        # The search keyword. This parameter is used to perform a fuzzy match on flow names.
         self.keyword = keyword
         self.owner_id = owner_id
         # The page number.

@@ -18,6 +18,7 @@ class ListInstanceRequest(DaraModel):
         resource_group_id: str = None,
         submit_time: str = None,
     ):
+        # The binding ID.
         self.bind_id = bind_id
         # The channel type. Valid values:
         # 
@@ -28,20 +29,21 @@ class ListInstanceRequest(DaraModel):
         # 
         # <props="intl">- **viber**
         self.channel_type = channel_type
-        # The filter condition.
+        # The filter conditions.
         self.filter_str = filter_str
         # The instance ID. Only non-Alibaba Cloud hosts are supported.
         self.instance_id = instance_id
         # The instance name.
         self.instance_name = instance_name
+        # Specifies whether the instance is bound.
         self.is_bind = is_bind
         # The page number.
         self.page_index = page_index
-        # The number of records per page.
+        # The number of entries per page.
         self.page_size = page_size
-        # The ID of the enterprise resource group to which the instance belongs.
+        # The ID of the resource group to which the instance belongs.
         self.resource_group_id = resource_group_id
-        # The submit time.
+        # The submission time. The format is YYYY-MM-DD HH:mm:ss.
         self.submit_time = submit_time
 
     def validate(self):

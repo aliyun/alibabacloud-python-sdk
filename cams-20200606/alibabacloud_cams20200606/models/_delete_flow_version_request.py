@@ -21,9 +21,9 @@ class DeleteFlowVersionRequest(DaraModel):
         self.biz_code = biz_code
         # The business extension information. Default value: an empty collection.
         self.biz_extend = biz_extend
-        # The flow code. You can view the flow code in the [flow editor](https://chatapp.console.aliyun.com/ChatFlowBuilder).
+        # The flow code. You can view the flow code in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder).
         self.flow_code = flow_code
-        # The flow version. Click a flow name in the [flow editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) to go to the canvas page and view the flow version.
+        # The flow version. You can click the flow name in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) to go to the canvas page of the flow editor and view the flow version.
         self.flow_version = flow_version
         self.owner_id = owner_id
         self.resource_owner_account = resource_owner_account

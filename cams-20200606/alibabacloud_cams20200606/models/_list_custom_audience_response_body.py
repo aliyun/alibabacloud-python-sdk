@@ -18,11 +18,11 @@ class ListCustomAudienceResponseBody(DaraModel):
         success: bool = None,
         total: int = None,
     ):
-        # Details about the access denial.
+        # The details of the access denial.
         self.access_denied_detail = access_denied_detail
         # The request status code.
         # 
-        # - A value of OK indicates that the request was successful.
+        # - A value of OK indicates that the request is successful.
         # 
         # - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
         self.code = code
@@ -32,11 +32,9 @@ class ListCustomAudienceResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the API call was successful.
-        # 
-        # - **true**: successful.
-        # 
-        # - **false**: failed.
+        # Indicates whether the call is successful. Valid values:
+        # - **true**: The call is successful.
+        # - **false**: The call fails.
         self.success = success
         # The total number of records.
         self.total = total
@@ -122,7 +120,7 @@ class ListCustomAudienceResponseBodyData(DaraModel):
     ):
         # The Meta ad account ID.
         self.ad_account_id = ad_account_id
-        # The time when the audience was created.
+        # The creation time. The value is a UNIX timestamp in seconds.
         self.create_time = create_time
         # The ID of the custom audience.
         self.custom_audience_id = custom_audience_id
@@ -130,7 +128,7 @@ class ListCustomAudienceResponseBodyData(DaraModel):
         self.custom_audience_name = custom_audience_name
         # The description.
         self.description = description
-        # The Page ID for Messenger.
+        # The Page ID of Messenger.
         self.page_id = page_id
         # The status.
         self.status = status
@@ -138,9 +136,9 @@ class ListCustomAudienceResponseBodyData(DaraModel):
         self.token_total = token_total
         # The token type.
         self.token_type = token_type
-        # The time when the audience was last updated.
+        # The update time.
         self.update_time = update_time
-        # The upload type.
+        # The user upload type.
         self.upload_type = upload_type
 
     def validate(self):

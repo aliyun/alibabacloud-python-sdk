@@ -14,11 +14,11 @@ class DeleteChatGroupInviteLinkResponseBody(DaraModel):
         result: int = None,
         success: bool = None,
     ):
-        # The details about the access denial.
+        # The details of the access denial.
         self.access_denied_detail = access_denied_detail
-        # The response code. Valid values:
+        # The request status code. Valid values:
         # 
-        # - OK: The request was successful.
+        # - OK: The request is successful.
         # 
         # - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
         self.code = code
@@ -28,9 +28,9 @@ class DeleteChatGroupInviteLinkResponseBody(DaraModel):
         self.request_id = request_id
         # The number of affected rows.
         self.result = result
-        # Indicates whether the call was successful. Valid values:
-        # - **true**: The call was successful.
-        # - **false**: The call failed.
+        # Indicates whether the call is successful. Valid values:
+        # - **true**: The call is successful.
+        # - **false**: The call fails.
         self.success = success
 
     def validate(self):

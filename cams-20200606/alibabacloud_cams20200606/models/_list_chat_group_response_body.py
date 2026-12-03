@@ -17,23 +17,23 @@ class ListChatGroupResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The details about the access denial.
+        # The details of the access denial.
         self.access_denied_detail = access_denied_detail
         # The request status code. Valid values:
         # 
-        # - OK: The request was successful.
+        # - OK: The request is successful.
         # 
         # - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
         self.code = code
         # The returned data.
         self.data = data
-        # The prompt message. This parameter has a value when an exception is returned.
+        # The prompt message. This parameter is returned only when an exception occurs.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the call was successful. Valid values:
-        # - **true**: The call was successful.
-        # - **false**: The call failed.
+        # Indicates whether the call is successful. Valid values:
+        # - **true**: The call is successful.
+        # - **false**: The call fails.
         self.success = success
 
     def validate(self):
@@ -149,7 +149,7 @@ class ListChatGroupResponseBodyDataList(DaraModel):
         subject: str = None,
         total_participant_count: int = None,
     ):
-        # The business phone number.
+        # The business number.
         self.business_number = business_number
         # The role of the bot in the group.
         self.business_role = business_role

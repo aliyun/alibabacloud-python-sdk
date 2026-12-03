@@ -18,28 +18,28 @@ class ListMessageCampaignShrinkRequest(DaraModel):
         resource_owner_id: int = None,
         status: str = None,
     ):
-        # The ID of the Meta ad account.
+        # The Meta ad account ID.
         self.ad_account_id = ad_account_id
-        # The ID of the budget.
+        # The budget ID.
         self.campaign_id = campaign_id
-        # The name of the campaign.
+        # The budget name.
         self.campaign_name = campaign_name
-        # The Space ID of the ISV sub-customer or the instance ID of the direct customer. You can view this ID on the [Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement) page.
+        # The SpaceId or instance ID of the ISV sub-customer. This is the channel ID, which you can view on the [Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement) page.
         # 
         # This parameter is required.
         self.cust_space_id = cust_space_id
         self.owner_id = owner_id
-        # The pagination parameters.
+        # The pagination parameter object.
         # 
         # This parameter is required.
         self.page_shrink = page_shrink
-        # The Page ID for Messenger.
+        # The Page ID of Messenger.
         # 
         # This parameter is required.
         self.page_id = page_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The status of the budget.
+        # The budget status.
         self.status = status
 
     def validate(self):

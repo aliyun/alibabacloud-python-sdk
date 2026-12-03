@@ -19,22 +19,22 @@ class ListFlowVersionShrinkRequest(DaraModel):
     ):
         # The business tenant code. Default value: ALICOM_OPAAS.
         self.biz_code = biz_code
-        # The business extension information. Default value: an empty collection.
+        # The business extension information. Default value: an empty set.
         self.biz_extend_shrink = biz_extend_shrink
-        # The flow code. You can query the flow code on the [flow editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) page.
+        # The flow code. You can query the flow code in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder).
         self.flow_code = flow_code
         self.owner_id = owner_id
         # The current page number.
         self.page_no = page_no
-        # The number of records per page.
+        # The number of entries to return on each page.
         self.page_size = page_size
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The flow version status. Valid values:
-        # - DRAFT: draft.
-        # - DELETED: deleted.
-        # - ONLINE: online.
-        # - OFFLINE: offline.
+        # The status of the flow version. Valid values:
+        # - DRAFT: Draft.
+        # - DELETED: Deleted.
+        # - ONLINE: Online.
+        # - OFFLINE: Offline.
         self.status = status
 
     def validate(self):

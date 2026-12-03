@@ -14,12 +14,12 @@ class RequestWhatsappConversionApiShrinkRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # The space ID or instance ID of the customer.
+        # The customer Space ID or instance ID.
         # 
         # This parameter is required.
         self.cust_space_id = cust_space_id
         self.owner_id = owner_id
-        # The PageId of Meta.
+        # The Meta Page ID.
         # 
         # This parameter is required.
         self.page_id = page_id

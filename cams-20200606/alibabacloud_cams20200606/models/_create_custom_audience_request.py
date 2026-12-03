@@ -22,9 +22,7 @@ class CreateCustomAudienceRequest(DaraModel):
         # 
         # This parameter is required.
         self.ad_account_id = ad_account_id
-        # The Space ID of the ISV sub-customer, or the instance ID of the direct customer. View the Space ID on the
-        # 
-        # <props="china">[Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement)<props="intl">[Channel Management](https://chatapp.console.alibabacloud.com/CustomerList) page.
+        # The SpaceId or instance ID of the ISV sub-customer. This is the channel ID, which you can view on the <props="china">[Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement)<props="intl">[Channel Management](https://chatapp.console.alibabacloud.com/CustomerList) page.
         # 
         # This parameter is required.
         self.cust_space_id = cust_space_id
@@ -37,13 +35,13 @@ class CreateCustomAudienceRequest(DaraModel):
         # This parameter is required.
         self.name = name
         self.owner_id = owner_id
-        # The Page ID for Messenger.
+        # The Page ID of Messenger.
         # 
         # This parameter is required.
         self.page_id = page_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The upload method.
+        # The user upload type.
         # 
         # This parameter is required.
         self.upload_type = upload_type

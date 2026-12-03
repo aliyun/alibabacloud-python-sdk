@@ -17,7 +17,7 @@ class CreateChatFlowResponseBody(DaraModel):
         response: Dict[str, Any] = None,
         success: bool = None,
     ):
-        # The access denied details.
+        # The access denial details.
         self.access_denied_detail = access_denied_detail
         # The status code.
         self.code = code
@@ -29,7 +29,7 @@ class CreateChatFlowResponseBody(DaraModel):
         self.request_id = request_id
         # The response data.
         self.response = response
-        # Indicates whether the operation was successful. Valid values:
+        # Indicates whether the operation is successful. Valid values:
         # 
         # - true: Successful.
         # 

@@ -15,17 +15,19 @@ class CreateInstanceResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Details of the access denial.
+        # The details of the access denial.
         self.access_denied_detail = access_denied_detail
-        # The response code. A value of `OK` indicates that the request was successful.
+        # The status code. A value of 200 indicates success.
         self.code = code
-        # The returned data object.
+        # The returned data.
         self.data = data
-        # The error message returned if the request fails.
+        # The error message.
         self.message = message
-        # The unique ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful. A value of `true` indicates success and `false` indicates failure.
+        # Specifies whether the request is successful. Valid values:
+        # - true: The request is successful.
+        # - false: The request fails.
         self.success = success
 
     def validate(self):
@@ -92,15 +94,15 @@ class CreateInstanceResponseBodyData(DaraModel):
     ):
         # The channel type.
         self.channel_type = channel_type
-        # The description of the instance.
+        # The instance description.
         self.instance_description = instance_description
-        # The ID of the instance.
+        # The instance ID.
         self.instance_id = instance_id
-        # The name of the instance.
+        # The instance name.
         self.instance_name = instance_name
-        # The ID of the region where the resource is located.
+        # The region to which the resource belongs.
         self.resource_region_id = resource_region_id
-        # The time when the request was submitted.
+        # The submission time.
         self.submit_time = submit_time
 
     def validate(self):

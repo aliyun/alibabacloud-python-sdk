@@ -28,11 +28,11 @@ class UpdateConversationalAutomationRequest(DaraModel):
         # Specifies whether to enable the welcome message.
         self.enable_welcome_message = enable_welcome_message
         self.owner_id = owner_id
-        # The business phone number.
+        # The merchant phone number.
         # 
         # This parameter is required.
         self.phone_number = phone_number
-        # The list of conversation starters.
+        # The list of prompts.
         self.prompts = prompts
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
@@ -113,9 +113,9 @@ class UpdateConversationalAutomationRequestCommands(DaraModel):
         command_description: str = None,
         command_name: str = None,
     ):
-        # The command description.
+        # The description of the command.
         self.command_description = command_description
-        # The command name.
+        # The name of the command.
         self.command_name = command_name
 
     def validate(self):

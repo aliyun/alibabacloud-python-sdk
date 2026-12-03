@@ -12,13 +12,13 @@ class UpdatePhoneWebhookResponseBody(DaraModel):
         message: str = None,
         request_id: str = None,
     ):
-        # The access denied details.
+        # The details of the access denial.
         self.access_denied_detail = access_denied_detail
         # The request status code.
         # 
-        # - OK indicates that the request was successful.
+        # - OK: The request is successful.
         # 
-        # - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
+        # - Other error codes: For more information, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
         self.code = code
         # The prompt message. This parameter is returned when an exception occurs.
         self.message = message

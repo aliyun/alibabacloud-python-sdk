@@ -17,7 +17,7 @@ class ListAllGroupsRequest(DaraModel):
     ):
         # The business tenant code. Default value: ALICOM_OPAAS.
         self.biz_code = biz_code
-        # The business extension information. Default value: an empty collection.
+        # The business extension information. Default value: an empty set.
         self.biz_extend = biz_extend
         self.owner_id = owner_id
         self.resource_owner_account = resource_owner_account

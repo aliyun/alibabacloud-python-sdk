@@ -17,7 +17,7 @@ class BindMessengerPageResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The details about the access denial.
+        # The details of the access denial.
         self.access_denied_detail = access_denied_detail
         # The request status code.
         self.code = code
@@ -99,7 +99,7 @@ class BindMessengerPageResponseBodyData(DaraModel):
     ):
         # The connection status.
         self.connection_status = connection_status
-        # The current page ID.
+        # The current page number.
         self.page_id = page_id
         # The page name.
         self.page_name = page_name

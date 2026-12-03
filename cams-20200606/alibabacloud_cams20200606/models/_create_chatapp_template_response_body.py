@@ -15,11 +15,11 @@ class CreateChatappTemplateResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The access denied details.
+        # The details of the access denied error.
         self.access_denied_detail = access_denied_detail
         # The request status code.
         # 
-        # - OK indicates that the request was successful.
+        # - A value of OK indicates that the request is successful.
         # 
         # - For other error codes, see [Error codes](https://www.alibabacloud.com/help/zh/cams/latest/api-error-codes).
         self.code = code
@@ -29,6 +29,9 @@ class CreateChatappTemplateResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
+        # Indicates whether the call is successful. Valid values:
+        # - **true**: The call is successful.
+        # - **false**: The call fails.
         self.success = success
 
     def validate(self):

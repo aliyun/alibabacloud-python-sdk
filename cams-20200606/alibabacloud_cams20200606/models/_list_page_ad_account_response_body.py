@@ -17,13 +17,13 @@ class ListPageAdAccountResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The details about the access denial.
+        # The details of the access denial.
         self.access_denied_detail = access_denied_detail
         # The request status code.
         # 
-        # - OK indicates that the request was successful.
+        # - A value of OK indicates that the request is successful.
         # 
-        # - For other error codes, refer to [Error codes](https://help.aliyun.com/document_detail/196974.html).
+        # - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
         self.code = code
         # The returned data object.
         self.data = data
@@ -31,7 +31,7 @@ class ListPageAdAccountResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the operation was successful. Valid values:
+        # Indicates whether the operation is successful. Valid values:
         # 
         # - true: Successful.
         # 
@@ -110,7 +110,7 @@ class ListPageAdAccountResponseBodyData(DaraModel):
         self.ad_account_name = ad_account_name
         # The currency.
         self.currency = currency
-        # The PageId of Messenger.
+        # The Page ID of Messenger.
         self.page_id = page_id
 
     def validate(self):

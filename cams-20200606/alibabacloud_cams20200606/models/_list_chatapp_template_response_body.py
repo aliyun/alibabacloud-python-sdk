@@ -18,11 +18,11 @@ class ListChatappTemplateResponseBody(DaraModel):
         success: bool = None,
         total: int = None,
     ):
-        # The details about the access denial.
+        # The details of the access denial.
         self.access_denied_detail = access_denied_detail
-        # The response code.
+        # The status code of the request.
         # 
-        # - A value of OK indicates that the request was successful.
+        # - A value of OK indicates that the request is successful.
         # 
         # - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
         self.code = code
@@ -32,9 +32,9 @@ class ListChatappTemplateResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
-        # - **true**: The request was successful.
-        # - **false**: The request failed.
+        # Indicates whether the call was successful. Valid values:
+        # - **true**: The call was successful.
+        # - **false**: The call failed.
         self.success = success
         # The total number of records.
         self.total = total
@@ -123,29 +123,29 @@ class ListChatappTemplateResponseBodyListTemplate(DaraModel):
         # 
         # - **auditing**: Under review.
         # 
-        # - **unaudit**: Review suspended.
+        # - **unaudit**: Review paused.
         self.audit_status = audit_status
-        # The WhatsApp template category. Valid values:
+        # The categorization of the WhatsApp template. Valid values:
         # 
-        # - **UTILITY**: Transaction-related.
+        # - **UTILITY**: Transactional.
         # 
-        # - **MARKETING**: Marketing template.
+        # - **MARKETING**: Marketing.
         # 
-        # - **AUTHENTICATION**: Identity verification.
+        # - **AUTHENTICATION**: authenticate.
         # 
-        # Viber template category. Valid values:
+        # The categorization of Viber templates. Valid values:
         # 
-        # - **UTILITY**: Transaction-related.
+        # - **UTILITY**: Transactional.
         # 
-        # - **MARKETING**: Marketing template.
+        # - **MARKETING**: Marketing.
         # 
-        # - **AUTHENTICATION**: Identity verification.
+        # - **AUTHENTICATION**: authenticate.
         self.category = category
         # The language of the template. For more information about language codes, see [Language codes](https://help.aliyun.com/document_detail/463420.html).
         self.language = language
-        # The time when the template was last updated.
+        # The last modification time. The value is a UNIX timestamp in milliseconds.
         self.last_update_time = last_update_time
-        # The reason why the template was rejected during review.
+        # The reason why the template was rejected.
         self.reason = reason
         # The code of the template.
         self.template_code = template_code

@@ -16,7 +16,7 @@ class UpdateFlowJSONAssetResponseBody(DaraModel):
     ):
         # The details about the access denial.
         self.access_denied_detail = access_denied_detail
-        # The response code. OK indicates success.
+        # The response code. A value of OK indicates a successful call.
         self.code = code
         # The returned data.
         self.data = data
@@ -76,7 +76,7 @@ class UpdateFlowJSONAssetResponseBodyData(DaraModel):
         self,
         flow_id: str = None,
     ):
-        # Flow ID。
+        # The flow ID.
         self.flow_id = flow_id
 
     def validate(self):

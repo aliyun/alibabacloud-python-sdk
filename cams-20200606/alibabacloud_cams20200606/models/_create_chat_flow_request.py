@@ -15,6 +15,7 @@ class CreateChatFlowRequest(DaraModel):
         create_from_flow_version: str = None,
         flow_trigger_type: str = None,
         life_cycle_extend_data: Dict[str, str] = None,
+        life_cycle_extend_data_v2: Dict[str, Any] = None,
         owner_id: int = None,
         remark: str = None,
         resource_owner_account: str = None,
@@ -25,9 +26,9 @@ class CreateChatFlowRequest(DaraModel):
         self.biz_code = biz_code
         # The business extension information. Default value: an empty collection.
         self.biz_extend = biz_extend
-        # The source flowCode for creation.
+        # The source flow code.
         self.create_from_flow_code = create_from_flow_code
-        # The source flowVersion for creation.
+        # The source flow version.
         self.create_from_flow_version = create_from_flow_version
         # The flow trigger type. Valid values:
         #  - TriggeredManually
@@ -38,8 +39,10 @@ class CreateChatFlowRequest(DaraModel):
         self.flow_trigger_type = flow_trigger_type
         # The lifecycle extension input parameters.
         self.life_cycle_extend_data = life_cycle_extend_data
+        # The lifecycle extension input parameters.
+        self.life_cycle_extend_data_v2 = life_cycle_extend_data_v2
         self.owner_id = owner_id
-        # The flow remarks.
+        # The flow remark.
         self.remark = remark
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
@@ -71,6 +74,9 @@ class CreateChatFlowRequest(DaraModel):
 
         if self.life_cycle_extend_data is not None:
             result['LifeCycleExtendData'] = self.life_cycle_extend_data
+
+        if self.life_cycle_extend_data_v2 is not None:
+            result['LifeCycleExtendDataV2'] = self.life_cycle_extend_data_v2
 
         if self.owner_id is not None:
             result['OwnerId'] = self.owner_id
@@ -108,6 +114,9 @@ class CreateChatFlowRequest(DaraModel):
 
         if m.get('LifeCycleExtendData') is not None:
             self.life_cycle_extend_data = m.get('LifeCycleExtendData')
+
+        if m.get('LifeCycleExtendDataV2') is not None:
+            self.life_cycle_extend_data_v2 = m.get('LifeCycleExtendDataV2')
 
         if m.get('OwnerId') is not None:
             self.owner_id = m.get('OwnerId')

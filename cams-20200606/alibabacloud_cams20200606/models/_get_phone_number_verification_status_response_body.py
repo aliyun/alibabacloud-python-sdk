@@ -18,7 +18,7 @@ class GetPhoneNumberVerificationStatusResponseBody(DaraModel):
         self.access_denied_detail = access_denied_detail
         # The request status code.
         # 
-        # - OK: The request was successful.
+        # - OK: The request is successful.
         # 
         # - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
         self.code = code
@@ -89,7 +89,7 @@ class GetPhoneNumberVerificationStatusResponseBodyData(DaraModel):
         self.code_verification_status = code_verification_status
         # The phone number ID.
         self.id = id
-        # The phone number.
+        # The mobile phone number.
         self.phone_number = phone_number
 
     def validate(self):

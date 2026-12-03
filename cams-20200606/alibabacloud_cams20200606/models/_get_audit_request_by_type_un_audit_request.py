@@ -13,7 +13,7 @@ class GetAuditRequestByTypeUnAuditRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # The space ID of the ISV sub-customer or the instance ID of the direct customer. You can view the Space ID on the [China-China interconnection](https://chatapp.console.aliyun.com/CustomerList) page.
+        # The Space ID of the ISV sub-customer or the instance ID of the direct customer. You can view the Space ID on the [Channel Management](https://chatapp.console.aliyun.com/CustomerList) page.
         # 
         # This parameter is required.
         self.cust_space_id = cust_space_id

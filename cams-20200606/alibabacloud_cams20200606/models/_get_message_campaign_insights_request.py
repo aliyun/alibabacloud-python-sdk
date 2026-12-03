@@ -19,16 +19,16 @@ class GetMessageCampaignInsightsRequest(DaraModel):
         # 
         # This parameter is required.
         self.ad_account_id = ad_account_id
-        # The ID of the campaign.
+        # The budget ID.
         # 
         # This parameter is required.
         self.campaign_id = campaign_id
-        # The Space ID of the Independent Software Vendor (ISV) sub-customer or the instance ID of the direct customers. This is the channel ID. You can find the channel ID on the [Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement) page.
+        # The SpaceId or instance ID of the ISV sub-customer. This is the channel ID, which can be viewed on the [Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement) page.
         # 
         # This parameter is required.
         self.cust_space_id = cust_space_id
         self.owner_id = owner_id
-        # The Page ID.
+        # The page number.
         # 
         # This parameter is required.
         self.page_id = page_id

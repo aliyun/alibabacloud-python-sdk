@@ -21,7 +21,7 @@ class ListCustomAudienceRequest(DaraModel):
     ):
         # The Meta ad account ID.
         self.ad_account_id = ad_account_id
-        # The Space ID of the Independent Software Vendor (ISV) sub-customer or the instance ID of the direct customers. This is the channel ID. Find the ID on the <props="china">[Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement)<props="intl">[Channel Management](https://chatapp.console.alibabacloud.com/CustomerList) page.
+        # The SpaceId or instance ID of the ISV sub-customer. This is the channel ID, which you can view on the <props="china">[Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement)<props="intl">[Channel Management](https://chatapp.console.alibabacloud.com/CustomerList) page.
         # 
         # This parameter is required.
         self.cust_space_id = cust_space_id
@@ -30,11 +30,11 @@ class ListCustomAudienceRequest(DaraModel):
         # The name of the custom audience.
         self.custom_audience_name = custom_audience_name
         self.owner_id = owner_id
-        # The pagination settings.
+        # The pagination information.
         # 
         # This parameter is required.
         self.page = page
-        # The Page ID for Messenger.
+        # The Page ID of Messenger.
         # 
         # This parameter is required.
         self.page_id = page_id

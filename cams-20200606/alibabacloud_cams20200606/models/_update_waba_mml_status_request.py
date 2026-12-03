@@ -18,14 +18,14 @@ class UpdateWabaMmlStatusRequest(DaraModel):
         # 
         # This parameter is required.
         self.code = code
-        # The space ID or instance ID of the ISV sub-customer, which is the channel ID. You can view it on the [Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement) page.
+        # The SpaceId or instance ID of the ISV sub-customer. This is the channel ID, which can be viewed on the [Channels Management](https://chatapp.console.aliyun.com/ChannelsManagement) page.
         # 
         # This parameter is required.
         self.cust_space_id = cust_space_id
         self.owner_id = owner_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # waba Id。
+        # The WABA ID.
         # 
         # This parameter is required.
         self.waba_id = waba_id

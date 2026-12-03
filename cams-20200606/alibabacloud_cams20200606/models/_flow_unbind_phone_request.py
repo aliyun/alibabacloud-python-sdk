@@ -27,14 +27,14 @@ class FlowUnbindPhoneRequest(DaraModel):
         # 
         # <props="intl">- VIBER
         self.channel_type = channel_type
-        # The flow code. You can view the flow code on the [Flow Builder](https://chatapp.console.aliyun.com/ChatFlowBuilder) page.
+        # The flow code. You can view the flow code on the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) page.
         # 
         # This parameter is required.
         self.flow_code = flow_code
-        # The flow version. You can view the flow version by going to the [Flow Builder](https://chatapp.console.aliyun.com/ChatFlowBuilder) page, clicking the flow name, and entering the flow editor canvas page.
+        # The flow version. You can click the flow name on the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) page to go to the canvas page of the flow editor and view the flow version.
         self.flow_version = flow_version
         self.owner_id = owner_id
-        # The list of phone numbers, PageIds, AccountIds,<props="intl"> or ServiceIds under the channel instance.
+        # The list of phone numbers, PageIds, AccountIds<props="intl">, or ServiceIds under the channel instance.
         self.phone_numbers = phone_numbers
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id

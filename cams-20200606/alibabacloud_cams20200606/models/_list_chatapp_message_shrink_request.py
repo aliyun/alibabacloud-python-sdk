@@ -15,6 +15,7 @@ class ListChatappMessageShrinkRequest(DaraModel):
         end_time_str: str = None,
         event_action: str = None,
         group_message_id: str = None,
+        message_item: str = None,
         message_status: str = None,
         owner_id: int = None,
         page_shrink: str = None,
@@ -25,11 +26,11 @@ class ListChatappMessageShrinkRequest(DaraModel):
         template_code: str = None,
         user_number: str = None,
     ):
-        # The business phone number.
+        # The business number.
         # 
-        # - For WhatsApp channels, view the business phone number in the [**Channel Management**](https://chatapp.console.aliyun.com/CustomerList) > **Management** > **WABA Management** > **Phone Number Management** console.
+        # - For a WhatsApp channel, you can view the business number on the [**Channel Management**](https://chatapp.console.aliyun.com/CustomerList) > **Management** > **WABA Management** > **Number Management** page.
         # 
-        # <props="intl">- For Viber channels, view the Service ID in the [**Channel Management**](https://chatapp.console.aliyun.com/CustomerList) > **Management** > **Service Account Management** console.
+        # <props="intl">- For a Viber channel, you can view the Service ID on the [**Channel Management**](https://chatapp.console.aliyun.com/CustomerList) > **Management** > **Service Account Management** page.
         # 
         # This parameter is required.
         self.business_number = business_number
@@ -41,36 +42,39 @@ class ListChatappMessageShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.channel_type = channel_type
-        # The message receiving status of the user.
+        # The user reception status.
         self.client_accept_status = client_accept_status
-        # The space ID of the ISV sub-customer or the instance ID of the direct customer. View the Space ID in the [Channel Management](https://chatapp.console.aliyun.com/CustomerList) console.
+        # The space ID of the ISV sub-customer or the instance ID of the direct customer. You can view the space ID on the [Channel Management](https://chatapp.console.aliyun.com/CustomerList) page.
         # 
         # This parameter is required.
         self.cust_space_id = cust_space_id
-        # The end time. This value is a UNIX timestamp in milliseconds.
+        # The end time. The value is a timestamp in milliseconds.
         self.end_time = end_time
+        # The end time. Format: YYYY-MM-DD HH:mm:ss.
         self.end_time_str = end_time_str
         # The message type. Valid values:
-        # - DOWN: outbound message.
-        # - UP: inbound message.
+        # - DOWN: downstream message.
+        # - UP: upstream message.
         self.event_action = event_action
-        # The bulk message ID. View the bulk message ID in the [**Channel Management**](https://chatapp.console.alibabacloud.com/CustomerList) > **Management** > **Message List** > **Bulk Sending List** console.
+        # The batch message ID. You can view the batch message ID on the [**Channel Management**](https://chatapp.console.alibabacloud.com/CustomerList) > **Management** > **Message List** > **Batch Sending List** page.
         self.group_message_id = group_message_id
+        self.message_item = message_item
         # The message status.
         self.message_status = message_status
         self.owner_id = owner_id
-        # The pagination object.
+        # The pagination parameter object.
         # 
         # This parameter is required.
         self.page_shrink = page_shrink
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The start time. This value is a UNIX timestamp in milliseconds.
+        # The start time. The value is a timestamp in milliseconds.
         self.start_time = start_time
+        # The start time. Format: YYYY-MM-DD HH:mm:ss.
         self.start_time_str = start_time_str
-        # The template code. View the template code in the [**Channel Management**](https://chatapp.console.aliyun.com/CustomerList) > **Management** > **Template Design** console.
+        # The template code. You can view the template code on the [**Channel Management**](https://chatapp.console.aliyun.com/CustomerList) > **Management** > **Template Design** page.
         self.template_code = template_code
-        # The user phone number. This is the phone number that you imported when sending messages in the [**Channel Management**](https://chatapp.console.aliyun.com/CustomerList) > **Management** > **Message Sending** console.
+        # The user phone number. This refers to the user phone number that you imported when sending messages on the [**Channel Management**](https://chatapp.console.aliyun.com/CustomerList) > **Management** > **Message Sending** page.
         self.user_number = user_number
 
     def validate(self):
@@ -104,6 +108,9 @@ class ListChatappMessageShrinkRequest(DaraModel):
 
         if self.group_message_id is not None:
             result['GroupMessageId'] = self.group_message_id
+
+        if self.message_item is not None:
+            result['MessageItem'] = self.message_item
 
         if self.message_status is not None:
             result['MessageStatus'] = self.message_status
@@ -159,6 +166,9 @@ class ListChatappMessageShrinkRequest(DaraModel):
 
         if m.get('GroupMessageId') is not None:
             self.group_message_id = m.get('GroupMessageId')
+
+        if m.get('MessageItem') is not None:
+            self.message_item = m.get('MessageItem')
 
         if m.get('MessageStatus') is not None:
             self.message_status = m.get('MessageStatus')

@@ -17,7 +17,7 @@ class ListFlowNodePrototypeV2ResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The access denied details.
+        # The details of the access denial.
         self.access_denied_detail = access_denied_detail
         # The error code. For more information, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
         self.code = code
@@ -25,13 +25,13 @@ class ListFlowNodePrototypeV2ResponseBody(DaraModel):
         self.data = data
         # The error message.
         self.message = message
-        # The unique request ID.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the operation was successful. Valid values:
+        # Indicates whether the operation is successful. Valid values:
         # 
-        # - true: The operation was successful.
+        # - true: successful
         # 
-        # - false: The operation failed.
+        # - false: failed
         self.success = success
 
     def validate(self):
@@ -91,7 +91,7 @@ class ListFlowNodePrototypeV2ResponseBodyData(DaraModel):
         self,
         model: List[main_models.ListFlowNodePrototypeV2ResponseBodyDataModel] = None,
     ):
-        # The list of request result data.
+        # The list of result data.
         self.model = model
 
     def validate(self):
@@ -130,11 +130,11 @@ class ListFlowNodePrototypeV2ResponseBodyDataModel(DaraModel):
         public_extend: str = None,
         status: str = None,
     ):
-        # The component prototype code.
+        # The code of the component prototype.
         self.code = code
-        # The component group code.
+        # The code of the component group.
         self.group_code = group_code
-        # The public extension information. This is used by the frontend to display extended information of flow components. The value is a JSON string. The first parameter in the string represents the flow component title. The following section describes the other fields:
+        # The public extension information. This information is used to display the extension information of the flow component on the frontend. It is a string in JSON format. The first parameter in the string represents the title of the flow component. The other fields are described as follows:
         # 
         # - en: the English information of the flow component.
         # 
@@ -148,13 +148,13 @@ class ListFlowNodePrototypeV2ResponseBodyDataModel(DaraModel):
         # 
         # - style: the style of the flow component.
         # 
-        # - svg: the icon URL of the flow component.
+        # - svg: the URL of the flow component icon.
         # 
         # - icon: a deprecated field.
         # 
         # - bgcolor: the background color of the icon.
         self.public_extend = public_extend
-        # The component prototype status. Default value: NORMAL.
+        # The status of the component prototype. Default value: NORMAL (normal).
         self.status = status
 
     def validate(self):

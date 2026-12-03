@@ -19,16 +19,16 @@ class DeleteMessageCampaignRequest(DaraModel):
         # 
         # This parameter is required.
         self.ad_account_id = ad_account_id
-        # The campaign ID.
+        # The budget ID.
         # 
         # This parameter is required.
         self.campaign_id = campaign_id
-        # The space ID of an Independent Software Vendor (ISV) sub-customer or the instance ID of a direct customer.
+        # The Space ID of the ISV sub-customer or the instance ID of the direct customer.
         # 
         # This parameter is required.
         self.cust_space_id = cust_space_id
         self.owner_id = owner_id
-        # The Page ID of Messenger.
+        # The Messenger Page ID.
         # 
         # This parameter is required.
         self.page_id = page_id

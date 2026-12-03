@@ -18,15 +18,15 @@ class MoveContactToGroupShrinkRequest(DaraModel):
     ):
         # The business tenant code. Default value: ALICOM_OPAAS.
         self.biz_code = biz_code
-        # The business extension information. Default value: an empty collection.
+        # The business extension information. Default value: an empty set.
         self.biz_extend_shrink = biz_extend_shrink
-        # The list of contacts whose group associations are to be modified.
+        # The list of contacts whose groups are to be modified.
         # 
         # This parameter is required.
         self.contacts = contacts
-        # The list of existing group IDs to associate with.
+        # The list of existing group IDs to associate with the contacts.
         self.link_exist_groups = link_exist_groups
-        # The list of new group names to associate with.
+        # The list of new group names to associate with the contacts.
         self.link_new_groups = link_new_groups
         self.owner_id = owner_id
         self.resource_owner_account = resource_owner_account

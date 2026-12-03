@@ -22,7 +22,7 @@ class SyncMessengerSubscriptionTokenRequest(DaraModel):
         # The custom audience ID.
         self.custom_audience_id = custom_audience_id
         self.owner_id = owner_id
-        # The PageId of Messenger.
+        # The page ID of Messenger.
         # 
         # This parameter is required.
         self.page_id = page_id

@@ -15,20 +15,19 @@ class ModifyChatappTemplateResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The access denied details.
+        # The details of the access denial.
         self.access_denied_detail = access_denied_detail
-        # The response code.
-        # 
-        # - OK indicates that the request was successful.
-        # 
+        # The status code of the request.
+        # - A value of OK indicates that the request is successful.
         # - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
         self.code = code
         # The returned data.
         self.data = data
         # The error message.
         self.message = message
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -89,9 +88,9 @@ class ModifyChatappTemplateResponseBodyData(DaraModel):
         template_code: str = None,
         template_name: str = None,
     ):
-        # The template code.
+        # The code of the template.
         self.template_code = template_code
-        # The template name.
+        # The name of the template.
         self.template_name = template_name
 
     def validate(self):

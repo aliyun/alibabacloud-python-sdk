@@ -12,6 +12,7 @@ class WhatsappCallShrinkRequest(DaraModel):
         call_id: str = None,
         cust_space_id: str = None,
         owner_id: int = None,
+        recipient_type: str = None,
         resource_owner_account: str = None,
         resource_owner_id: int = None,
         session_shrink: str = None,
@@ -27,11 +28,13 @@ class WhatsappCallShrinkRequest(DaraModel):
         self.call_action = call_action
         # The call ID.
         self.call_id = call_id
-        # The space ID or instance ID of the ISV sub-customer. This is the channel ID, which can be viewed on the <props="china">[Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement)<props="intl">[Channel Management](https://chatapp.console.alibabacloud.com/CustomerList) page.
+        # The space ID or instance ID of the ISV sub-customer, which is the channel ID. You can view it on the <props="china">[Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement)<props="intl">[Channel Management](https://chatapp.console.alibabacloud.com/CustomerList) page.
         # 
         # This parameter is required.
         self.cust_space_id = cust_space_id
         self.owner_id = owner_id
+        # The recipient type.
+        self.recipient_type = recipient_type
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
         # The call negotiation information.
@@ -61,6 +64,9 @@ class WhatsappCallShrinkRequest(DaraModel):
 
         if self.owner_id is not None:
             result['OwnerId'] = self.owner_id
+
+        if self.recipient_type is not None:
+            result['RecipientType'] = self.recipient_type
 
         if self.resource_owner_account is not None:
             result['ResourceOwnerAccount'] = self.resource_owner_account
@@ -92,6 +98,9 @@ class WhatsappCallShrinkRequest(DaraModel):
 
         if m.get('OwnerId') is not None:
             self.owner_id = m.get('OwnerId')
+
+        if m.get('RecipientType') is not None:
+            self.recipient_type = m.get('RecipientType')
 
         if m.get('ResourceOwnerAccount') is not None:
             self.resource_owner_account = m.get('ResourceOwnerAccount')

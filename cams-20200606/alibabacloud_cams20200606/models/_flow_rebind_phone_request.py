@@ -21,7 +21,7 @@ class FlowRebindPhoneRequest(DaraModel):
         resource_owner_id: int = None,
         waba_id: str = None,
     ):
-        # The message channel code, which is the channel ID. You can view the channel ID in the [Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement) console.
+        # The message channel code, which is the channel ID. You can view the channel ID on the [Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement) page.
         self.channel_code = channel_code
         # The message channel type. Valid values:
         # 
@@ -35,24 +35,24 @@ class FlowRebindPhoneRequest(DaraModel):
         # 
         # This parameter is required.
         self.channel_type = channel_type
-        # The flow code. You can view this in the [Flow Builder](https://chatapp.console.aliyun.com/ChatFlowBuilder) console.
+        # The flow code. You can view it in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder).
         # 
         # This parameter is required.
         self.flow_code = flow_code
-        # The flow version. In the [Flow Builder](https://chatapp.console.aliyun.com/ChatFlowBuilder) console, click the flow name to open the flow editor canvas and view the flow version.
+        # The flow version. You can view the flow version by clicking the flow name in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) to go to the canvas page.
         self.flow_version = flow_version
-        # The multi-WABA binding configurations.
+        # The multi-WABA binding.
         self.multi_waba_phone_numbers = multi_waba_phone_numbers
         self.owner_id = owner_id
-        # The list of phone numbers, PageIds, or AccountIds<props="intl">, or ServiceIds under the channel instance.
+        # The list of phone numbers, PageIds, AccountIds<props="intl">, or ServiceIds under the channel instance.
         self.phone_numbers = phone_numbers
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The WABA account ID, PageId, or AccountId<props="intl">, or ServiceId.
+        # The WABA account ID, PageId, AccountId<props="intl">, or ServiceId.
         # 
-        # - If ChannelType is set to WHATSAPP, specify the WABA account ID. You can view the WABA account ID in Channel Management > Manage > WABA Management.
+        # - When the ChannelType parameter is set to WHATSAPP, specify the WABA account ID. You can view the WABA account ID on the Channel Management > Management > WABA Management page.
         # 
-        # - If ChannelType is not set to WHATSAPP, specify the PageId for MESSENGER, the AccountId for INSTAGRAM<props="intl">, or the ServiceId for VIBER.
+        # - When the ChannelType parameter is not set to WHATSAPP, specify the PageId for MESSENGER, the AccountId for INSTAGRAM<props="intl">, or the ServiceId for VIBER.
         self.waba_id = waba_id
 
     def validate(self):
@@ -146,7 +146,7 @@ class FlowRebindPhoneRequestMultiWabaPhoneNumbers(DaraModel):
     ):
         # The channel code.
         self.channel_code = channel_code
-        # The list of phone numbers.
+        # The phone number list.
         self.phone_numbers = phone_numbers
         # wabaId
         self.waba_id = waba_id

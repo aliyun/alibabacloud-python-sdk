@@ -20,20 +20,20 @@ class CreateMessengerPageShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.ad_account_ids_shrink = ad_account_ids_shrink
-        # The authorization code obtained after the embedded authorization is completed.
+        # The authorization code obtained after the embedding process is completed.
         # 
         # This parameter is required.
         self.authentication_code = authentication_code
-        # The Business platform ID.
+        # The ID of the Business platform.
         # 
         # This parameter is required.
         self.business_id = business_id
-        # The SpaceId of the ISV sub-customer or the instance ID of the direct customer.
+        # The space ID of the ISV sub-customer or the instance ID of the direct customer.
         # 
         # This parameter is required.
         self.cust_space_id = cust_space_id
         self.owner_id = owner_id
-        # The PageId of the messenger.
+        # The Page ID of the Messenger.
         # 
         # This parameter is required.
         self.page_id = page_id

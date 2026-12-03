@@ -28,21 +28,21 @@ class AddMarketingFlowRequest(DaraModel):
     ):
         # The description of the campaign.
         self.activity_desc = activity_desc
-        # The name of the node instance.
+        # The name of the node task instance.
         # 
         # This parameter is required.
         self.activity_name = activity_name
         # The business code.
         self.biz_code = biz_code
-        # The business extension information. Default value: an empty collection.
+        # The business extension information. Default value: an empty set.
         self.biz_extend = biz_extend
         # The cron expression.
         self.cron_expression = cron_expression
-        # The end time.
+        # The end time. Format: YYYY-MM-DD HH:mm:ss.
         self.end_date = end_date
-        # The trigger method of the baseline scan. Valid values:
+        # The trigger method for baseline scans. Valid values:
         # 
-        # - **Schedule**: Triggered by a periodic configuration task.
+        # - **Schedule**: Triggered by a scheduled task.
         # - **Manual**: Manually triggered.
         # 
         # This parameter is required.
@@ -60,7 +60,7 @@ class AddMarketingFlowRequest(DaraModel):
         self.related_group_id = related_group_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The start time.
+        # The start time. Format: YYYY-MM-DD HH:mm:ss.
         self.start_date = start_date
 
     def validate(self):

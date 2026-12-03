@@ -18,7 +18,7 @@ class GetGroupExistRequest(DaraModel):
     ):
         # The business tenant code. Default value: ALICOM_OPAAS.
         self.biz_code = biz_code
-        # The business extension information. Default value: "{}".
+        # The business extension information. Default value: {}.
         self.biz_extend = biz_extend
         # The group name.
         # 

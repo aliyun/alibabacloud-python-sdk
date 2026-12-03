@@ -92,13 +92,13 @@ class AddAddressRecoverSuspendRequestAuditRecord(DaraModel):
     ):
         # The reason for the application.
         self.apply_reason = apply_reason
-        # The list of destination countries for messages.
+        # The list of countries for the message destination.
         self.message_destination_country = message_destination_country
-        # The list of international destination countries for messages.
+        # The list of international countries for the message destination.
         self.message_destination_international_country = message_destination_international_country
-        # The recovery date.
+        # The recovery date in YYYY-MM-DD format.
         self.recovery_date = recovery_date
-        # The suspension date.
+        # The suspension date in YYYY-MM-DD format.
         self.suspension_date = suspension_date
 
     def validate(self):

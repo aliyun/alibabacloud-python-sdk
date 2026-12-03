@@ -12,11 +12,11 @@ class DeleteFlowResponseBody(DaraModel):
         message: str = None,
         request_id: str = None,
     ):
-        # The details of the permission verification failure.
+        # The details of the permission check failure.
         self.access_denied_detail = access_denied_detail
-        # The result. OK indicates success.
+        # The result code. A value of OK indicates a successful response.
         self.code = code
-        # The error description.
+        # The error message.
         self.message = message
         # The request ID.
         self.request_id = request_id

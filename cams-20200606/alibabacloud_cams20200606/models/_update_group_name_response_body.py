@@ -14,13 +14,13 @@ class UpdateGroupNameResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The details about the access denial.
+        # The details of the access denial.
         self.access_denied_detail = access_denied_detail
         # The request status code. Valid values:
         # 
-        # OK: The request was successful.
+        # - OK: The request is successful.
         # 
-        # For other error codes, see the error code list.
+        # - Other error codes: For more information, see Error codes.
         self.code = code
         # The returned data object.
         self.data = data
@@ -28,7 +28,7 @@ class UpdateGroupNameResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the operation was successful. Valid values:
+        # Indicates whether the operation is successful. Valid values:
         # 
         # - true: Successful.
         # 

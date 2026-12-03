@@ -17,7 +17,7 @@ class RemoveContactByIdRequest(DaraModel):
         # 
         # This parameter is required.
         self.contact_id = contact_id
-        # The contact group ID.
+        # The group ID.
         # 
         # This parameter is required.
         self.group_id = group_id

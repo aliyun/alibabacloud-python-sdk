@@ -16,11 +16,11 @@ class UpdateWabaMmlStatusResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The details about the access denial.
+        # The detailed reason for access denial.
         self.access_denied_detail = access_denied_detail
         # The request status code.
         # 
-        # - OK indicates that the request was successful.
+        # - A value of OK indicates that the request is successful.
         # 
         # - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
         self.code = code
@@ -30,11 +30,11 @@ class UpdateWabaMmlStatusResponseBody(DaraModel):
         self.model = model
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the operation was successful. Valid values:
+        # Specifies whether the operation is successful. Valid values:
         # 
-        # - true: Successful.
+        # - true: The operation is successful.
         # 
-        # - false: Failed.
+        # - false: The operation fails.
         self.success = success
 
     def validate(self):

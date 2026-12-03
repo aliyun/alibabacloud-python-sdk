@@ -14,7 +14,7 @@ class DeleteContactsResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The details of the permission check failure.
+        # The details of the access denial.
         self.access_denied_detail = access_denied_detail
         # The request status code.
         # 
@@ -28,7 +28,7 @@ class DeleteContactsResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the call was successful.
+        # Indicates whether the call was successful. Valid values:
         # - **true**: The call was successful.
         # - **false**: The call failed.
         self.success = success

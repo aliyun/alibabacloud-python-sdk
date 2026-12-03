@@ -21,7 +21,7 @@ class CreateMessageCampaignRequest(DaraModel):
         # 
         # This parameter is required.
         self.ad_account_id = ad_account_id
-        # The budget, in cents.
+        # The budget amount in cents.
         # 
         # This parameter is required.
         self.budget = budget
@@ -29,7 +29,7 @@ class CreateMessageCampaignRequest(DaraModel):
         # 
         # This parameter is required.
         self.budget_type = budget_type
-        # The space ID of an Independent Software Vendor (ISV) sub-customer or the instance ID of a direct customer.
+        # The space ID of the ISV sub-customer or the instance ID of the direct customer.
         # 
         # This parameter is required.
         self.cust_space_id = cust_space_id
@@ -38,7 +38,7 @@ class CreateMessageCampaignRequest(DaraModel):
         # This parameter is required.
         self.name = name
         self.owner_id = owner_id
-        # The Messenger Page ID.
+        # The page ID of Messenger.
         # 
         # This parameter is required.
         self.page_id = page_id

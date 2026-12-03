@@ -15,7 +15,7 @@ class DeleteChatGroupRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # The business phone number.
+        # The business number.
         # 
         # This parameter is required.
         self.business_number = business_number
@@ -23,9 +23,9 @@ class DeleteChatGroupRequest(DaraModel):
         # 
         # - **WHATSAPP**
         # 
-        # > Only the WhatsApp channel type is supported.
+        # > Currently, only WhatsApp channel messages are supported.
         self.channel_type = channel_type
-        # The space ID or instance ID of the ISV sub-customer, which is the channel ID. You can view it on the [Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement) page.
+        # The space ID or instance ID of the ISV sub-customer, which is the channel ID. You can view the channel ID on the [Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement) page.
         # 
         # This parameter is required.
         self.cust_space_id = cust_space_id

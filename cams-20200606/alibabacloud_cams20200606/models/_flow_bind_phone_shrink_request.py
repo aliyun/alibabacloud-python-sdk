@@ -18,7 +18,7 @@ class FlowBindPhoneShrinkRequest(DaraModel):
         resource_owner_id: int = None,
         waba_id: str = None,
     ):
-        # The message channel code, which is the channel ID. View the channel ID in the [Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement) page.
+        # The message channel code, which is the channel ID. You can view the channel ID on the [Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement) page.
         self.channel_code = channel_code
         # The message channel type. Valid values:
         # - INSTAGRAM
@@ -29,24 +29,24 @@ class FlowBindPhoneShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.channel_type = channel_type
-        # The flow code. View the flow code in the [Flow Builder](https://chatapp.console.aliyun.com/ChatFlowBuilder) page.
+        # The flow code. You can view the flow code in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder).
         # 
         # This parameter is required.
         self.flow_code = flow_code
-        # The flow version. Click the flow name in the [Flow Builder](https://chatapp.console.aliyun.com/ChatFlowBuilder) page to enter the flow builder canvas and view the flow version.
+        # The flow version. To view the flow version, click the flow name in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) to go to the canvas page.
         self.flow_version = flow_version
-        # The multi-WABA binding configuration.
+        # The multi-WABA binding.
         self.multi_waba_phone_numbers_shrink = multi_waba_phone_numbers_shrink
         self.owner_id = owner_id
-        # The list of phone numbers, PageIds, or AccountIds<props="intl">, or ServiceIds under the channel instance.
+        # The list of phone numbers, Page IDs, or account IDs<props="intl">, or service IDs under the channel instance.
         self.phone_numbers_shrink = phone_numbers_shrink
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The WABA account ID, PageId, or AccountId<props="intl">, or ServiceId.
+        # The WABA account ID, Page ID, or account ID<props="intl">, or service ID.
         # 
-        # - If the ChannelType parameter is set to WHATSAPP, specify the WABA account ID. View the WABA account ID in [**Channel Management**](https://chatapp.console.aliyun.com/ChannelsManagement) > **Manage** > **WABA Management**.
+        # - If the ChannelType parameter is set to WHATSAPP, specify the WABA account ID. You can view the WABA account ID by choosing [**Channel Management**](https://chatapp.console.aliyun.com/ChannelsManagement) > **Management** > **WABA Management**.
         # 
-        # - If the ChannelType parameter is not set to WHATSAPP, specify the PageId for MESSENGER, the AccountId for INSTAGRAM<props="intl">, or the ServiceId for VIBER.
+        # - If the ChannelType parameter is not set to WHATSAPP, specify the Page ID for MESSENGER, the account ID for INSTAGRAM<props="intl">, or the service ID for VIBER.
         self.waba_id = waba_id
 
     def validate(self):

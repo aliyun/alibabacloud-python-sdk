@@ -16,7 +16,7 @@ class DeleteFlowVersionResponseBody(DaraModel):
         response: Dict[str, Any] = None,
         success: bool = None,
     ):
-        # The detailed reason why access was denied.
+        # The details about the access denial.
         self.access_denied_detail = access_denied_detail
         # The status code.
         self.code = code
@@ -24,9 +24,9 @@ class DeleteFlowVersionResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # The response content.
+        # The response data.
         self.response = response
-        # Indicates whether the operation was successful. Valid values:
+        # Specifies whether the operation is successful. Valid values:
         # 
         # - true: Successful.
         # 

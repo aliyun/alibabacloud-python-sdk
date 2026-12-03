@@ -17,16 +17,16 @@ class ListMessengerSubscriptionTokenRequest(DaraModel):
         resource_owner_id: int = None,
         token_type: str = None,
     ):
-        # The space ID of the ISV sub-customer or the instance ID. View the ID on the [Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement) page.
+        # The SpaceId or instance ID of the ISV sub-customer. This is the channel ID, which can be viewed on the [Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement) page.
         # 
         # This parameter is required.
         self.cust_space_id = cust_space_id
         # The custom audience ID.
         self.custom_audience_id = custom_audience_id
-        # The number of entries to return. Valid values: 1 to 1000.
+        # The number of entries to query. Valid values: 1 to 1000.
         self.limit = limit
         self.owner_id = owner_id
-        # The page ID for Messenger.
+        # The Page ID of Messenger.
         # 
         # This parameter is required.
         self.page_id = page_id

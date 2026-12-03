@@ -17,7 +17,7 @@ class GetWhatsappHealthStatusRequest(DaraModel):
         template_code: str = None,
         waba_id: str = None,
     ):
-        # The space ID of the RAM user within the independent software vendor (ISV) account or the instance ID of the customer of Alibaba Cloud.
+        # The space ID of the ISV sub-customer or the instance ID of the direct customer.
         # 
         # This parameter is required.
         self.cust_space_id = cust_space_id
@@ -25,24 +25,16 @@ class GetWhatsappHealthStatusRequest(DaraModel):
         self.language = language
         # The node type.
         # 
-        # Valid values:
-        # 
-        # - template: message template
-        # 
-        # - phone: phone number
-        # 
-        # - waba: WhatsApp Business Account (WABA)
-        # 
         # This parameter is required.
         self.node_type = node_type
         self.owner_id = owner_id
-        # The phone number of the enterprise.
+        # The merchant phone number.
         self.phone_number = phone_number
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
         # The template code.
         self.template_code = template_code
-        # WabaId
+        # The WABA ID.
         self.waba_id = waba_id
 
     def validate(self):

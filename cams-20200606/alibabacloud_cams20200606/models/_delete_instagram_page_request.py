@@ -18,7 +18,7 @@ class DeleteInstagramPageRequest(DaraModel):
         # This parameter is required.
         self.instance_id = instance_id
         self.owner_id = owner_id
-        # The PageId of the Messenger page.
+        # The Messenger page ID.
         # 
         # This parameter is required.
         self.page_id = page_id

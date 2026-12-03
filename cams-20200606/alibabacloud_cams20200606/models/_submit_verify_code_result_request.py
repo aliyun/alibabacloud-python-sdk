@@ -15,7 +15,7 @@ class SubmitVerifyCodeResultRequest(DaraModel):
         # 
         # This parameter is required.
         self.message_id = message_id
-        # The verification result.
+        # The backfill result.
         # 
         # This parameter is required.
         self.result = result

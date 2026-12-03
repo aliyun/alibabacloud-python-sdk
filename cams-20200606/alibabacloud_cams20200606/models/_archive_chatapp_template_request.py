@@ -21,13 +21,13 @@ class ArchiveChatappTemplateRequest(DaraModel):
         self.archive_type = archive_type
         # The channel type. Valid values:
         # 
-        # - **WHATSAPP**.
+        # - **WHATSAPP**
         # 
-        # > Only the WhatsApp channel type is supported.
+        # > Currently, only the WhatsApp channel type is supported.
         # 
         # This parameter is required.
         self.channel_type = channel_type
-        # The space ID of the ISV sub-customer or the instance ID of the direct customer. You can view the Space ID on the <props="china">[Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement)<props="intl">[Channel Management](https://chatapp.console.alibabacloud.com/CustomerList) page.
+        # The space ID of the ISV sub-customer or the instance ID of the direct customer. You can view the space ID on the <props="china">[Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement)<props="intl">[Channel Management](https://chatapp.console.alibabacloud.com/CustomerList) page.
         # 
         # This parameter is required.
         self.cust_space_id = cust_space_id
@@ -88,11 +88,11 @@ class ArchiveChatappTemplateRequestTemplateList(DaraModel):
         language: str = None,
         template_code: str = None,
     ):
-        # The template language. For detailed language codes, see [Language codes](https://help.aliyun.com/document_detail/463420.html).
+        # The template language. For more information about language codes, see [Language codes](https://help.aliyun.com/document_detail/463420.html).
         # 
         # This parameter is required.
         self.language = language
-        # The template code. You can view the template code on the <props="china">[**Channel Management**](https://chatapp.console.aliyun.com/ChannelsManagement)<props="intl">[**Channel Management**](https://chatapp.console.alibabacloud.com/CustomerList) > **Management** > **Template Design** page.
+        # The template code. To view the template code, go to the <props="china">[**Channel Management**](https://chatapp.console.aliyun.com/ChannelsManagement)<props="intl">[**Channel Management**](https://chatapp.console.alibabacloud.com/CustomerList) page and choose **Manage** > **Template Design**.
         # 
         # This parameter is required.
         self.template_code = template_code

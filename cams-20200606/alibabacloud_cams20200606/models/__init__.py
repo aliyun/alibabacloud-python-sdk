@@ -268,9 +268,15 @@ from ._get_group_exist_request import GetGroupExistRequest
 from ._get_group_exist_shrink_request import GetGroupExistShrinkRequest
 from ._get_group_exist_response_body import GetGroupExistResponseBody
 from ._get_group_exist_response import GetGroupExistResponse
+from ._get_instagram_user_info_request import GetInstagramUserInfoRequest
+from ._get_instagram_user_info_response_body import GetInstagramUserInfoResponseBody
+from ._get_instagram_user_info_response import GetInstagramUserInfoResponse
 from ._get_message_campaign_insights_request import GetMessageCampaignInsightsRequest
 from ._get_message_campaign_insights_response_body import GetMessageCampaignInsightsResponseBody
 from ._get_message_campaign_insights_response import GetMessageCampaignInsightsResponse
+from ._get_messenger_user_info_request import GetMessengerUserInfoRequest
+from ._get_messenger_user_info_response_body import GetMessengerUserInfoResponseBody
+from ._get_messenger_user_info_response import GetMessengerUserInfoResponse
 from ._get_migration_verify_code_request import GetMigrationVerifyCodeRequest
 from ._get_migration_verify_code_response_body import GetMigrationVerifyCodeResponseBody
 from ._get_migration_verify_code_response import GetMigrationVerifyCodeResponse
@@ -640,7 +646,9 @@ from ._get_fb_messenger_pages_response_body import GetFbMessengerPagesResponseBo
 from ._get_flow_response_body import GetFlowResponseBodyData
 from ._get_flow_jsonassest_response_body import GetFlowJSONAssestResponseBodyData
 from ._get_flow_preview_url_response_body import GetFlowPreviewUrlResponseBodyData
+from ._get_instagram_user_info_response_body import GetInstagramUserInfoResponseBodyData
 from ._get_message_campaign_insights_response_body import GetMessageCampaignInsightsResponseBodyData
+from ._get_messenger_user_info_response_body import GetMessengerUserInfoResponseBodyData
 from ._get_migration_verify_code_response_body import GetMigrationVerifyCodeResponseBodyData
 from ._get_phone_encryption_public_key_response_body import GetPhoneEncryptionPublicKeyResponseBodyData
 from ._get_phone_number_verification_status_response_body import GetPhoneNumberVerificationStatusResponseBodyData
@@ -1004,9 +1012,15 @@ __all__ = [
     GetGroupExistShrinkRequest,
     GetGroupExistResponseBody,
     GetGroupExistResponse,
+    GetInstagramUserInfoRequest,
+    GetInstagramUserInfoResponseBody,
+    GetInstagramUserInfoResponse,
     GetMessageCampaignInsightsRequest,
     GetMessageCampaignInsightsResponseBody,
     GetMessageCampaignInsightsResponse,
+    GetMessengerUserInfoRequest,
+    GetMessengerUserInfoResponseBody,
+    GetMessengerUserInfoResponse,
     GetMigrationVerifyCodeRequest,
     GetMigrationVerifyCodeResponseBody,
     GetMigrationVerifyCodeResponse,
@@ -1376,7 +1390,9 @@ __all__ = [
     GetFlowResponseBodyData,
     GetFlowJSONAssestResponseBodyData,
     GetFlowPreviewUrlResponseBodyData,
+    GetInstagramUserInfoResponseBodyData,
     GetMessageCampaignInsightsResponseBodyData,
+    GetMessengerUserInfoResponseBodyData,
     GetMigrationVerifyCodeResponseBodyData,
     GetPhoneEncryptionPublicKeyResponseBodyData,
     GetPhoneNumberVerificationStatusResponseBodyData,

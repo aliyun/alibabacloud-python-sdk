@@ -30,11 +30,11 @@ class AddChatappPhoneNumberRequest(DaraModel):
         # This parameter is required.
         self.phone_number = phone_number
         # The pre-validated phone number.
-        # > This parameter is deprecated.
+        # > **[Deprecated]**
         self.pre_validate_id = pre_validate_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The display name of the phone number.
+        # The name of the phone number.
         # 
         # This parameter is required.
         self.verified_name = verified_name

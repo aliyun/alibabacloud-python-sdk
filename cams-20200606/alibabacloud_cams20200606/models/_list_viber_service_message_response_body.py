@@ -17,11 +17,11 @@ class ListViberServiceMessageResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The access denial details.
+        # The details of the access denial.
         self.access_denied_detail = access_denied_detail
         # The request status code.
         # 
-        # - OK indicates that the request was successful.
+        # - A value of OK indicates that the request is successful.
         # 
         # - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
         self.code = code
@@ -29,9 +29,9 @@ class ListViberServiceMessageResponseBody(DaraModel):
         self.data = data
         # The returned message.
         self.message = message
-        # The request ID. This is used for troubleshooting when an error occurs.
+        # The request ID. You can use this ID to troubleshoot issues when errors occur.
         self.request_id = request_id
-        # Indicates whether the operation was successful. Valid values:
+        # Indicates whether the operation is successful. Valid values:
         # 
         # - true: Successful.
         # 
@@ -110,11 +110,11 @@ class ListViberServiceMessageResponseBodyData(DaraModel):
     ):
         # The business account name.
         self.business_account_name = business_account_name
-        # The destination country or region ID.
+        # The ID of the destination country or region.
         self.destination_country_id = destination_country_id
-        # The destination country or region ID.
+        # The ID of the destination country or region.
         self.destination_international_country_id = destination_international_country_id
-        # The industry involved.
+        # The involved industry.
         self.industry_involved = industry_involved
         # The collection of destination countries or regions.
         self.message_destination_country = message_destination_country

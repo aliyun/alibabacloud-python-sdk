@@ -13,23 +13,23 @@ class AddCustomAudienceUserResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Details about the access denial.
+        # The details of the access denial.
         self.access_denied_detail = access_denied_detail
-        # The request status code.
+        # The status code of the request.
         # 
-        # - A value of OK indicates that the request was successful.
+        # - A value of OK indicates that the request is successful.
         # 
-        # - For more information, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
+        # - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
         self.code = code
         # The error message.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the operation was successful. Valid values:
+        # Indicates whether the operation is successful. Valid values:
         # 
-        # - true: The operation was successful.
+        # - true: The operation is successful.
         # 
-        # - false: The operation failed.
+        # - false: The operation fails.
         self.success = success
 
     def validate(self):

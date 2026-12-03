@@ -16,7 +16,7 @@ class CreateFlowVersionResponseBody(DaraModel):
         response: Dict[str, Any] = None,
         success: bool = None,
     ):
-        # The access denied details.
+        # The access denial details.
         self.access_denied_detail = access_denied_detail
         # The request status code.
         self.code = code
@@ -24,7 +24,7 @@ class CreateFlowVersionResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # The response content.
+        # The returned data.
         self.response = response
         # Indicates whether the operation was successful. Valid values:
         # 

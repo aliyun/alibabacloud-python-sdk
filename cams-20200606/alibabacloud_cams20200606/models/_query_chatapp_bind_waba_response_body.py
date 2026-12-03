@@ -17,25 +17,23 @@ class QueryChatappBindWabaResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The access denial details.
+        # The details of the access denial.
         self.access_denied_detail = access_denied_detail
         # The request status code.
         # 
-        # - A value of `OK` indicates the request was successful.
+        # - A value of OK indicates that the request is successful.
         # 
         # - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
         self.code = code
-        # The response data.
+        # The returned data.
         self.data = data
         # The error message.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful:
-        # 
-        # - `true`: The request was successful.
-        # 
-        # - `false`: The request failed.
+        # Indicates whether the call is successful. Valid values:
+        # - **true**: The call is successful.
+        # - **false**: The call fails.
         self.success = success
 
     def validate(self):
@@ -97,6 +95,7 @@ class QueryChatappBindWabaResponseBodyData(DaraModel):
         auth_international_rate_eligibility: Dict[str, Any] = None,
         business_id: str = None,
         business_name: str = None,
+        can_sync_template: bool = None,
         currency: str = None,
         id: str = None,
         is_on_biz_app: str = None,
@@ -105,26 +104,25 @@ class QueryChatappBindWabaResponseBodyData(DaraModel):
         name: str = None,
         primary_business_location: str = None,
     ):
-        # The account review status. Valid values:
-        # 
-        # - `PENDING`: The account is under review.
-        # 
-        # - `APPROVED`: The account is approved.
-        # 
-        # - `REJECTED`: The account is rejected.
-        # 
-        # - `DISABLED`: The account is disabled.
+        # The WABA review status. Valid values:
+        # - PENDING: Pending review.
+        # - APPROVED: Approved.
+        # - REJECTED: Rejected.
+        # - DISABLED: Disabled.
         self.account_review_status = account_review_status
-        # Details about the WABA account.
+        # The WABA-related information.
         self.auth_international_rate_eligibility = auth_international_rate_eligibility
-        # The Business platform ID.
+        # The ID of the Business platform.
         self.business_id = business_id
-        # The Business platform name.
+        # The name of the Business platform.
         self.business_name = business_name
+        # Indicates whether templates can be synchronized.
+        self.can_sync_template = can_sync_template
         # The currency.
         self.currency = currency
         # The WABA account ID.
         self.id = id
+        # Indicates whether the phone number is being used in the WhatsApp Business app.
         self.is_on_biz_app = is_on_biz_app
         # The MML status.
         self.marketing_message_lite_status = marketing_message_lite_status
@@ -132,7 +130,7 @@ class QueryChatappBindWabaResponseBodyData(DaraModel):
         self.message_template_namespace = message_template_namespace
         # The WABA account name.
         self.name = name
-        # The international rate capability qualification.
+        # The international rate capability eligibility.
         self.primary_business_location = primary_business_location
 
     def validate(self):
@@ -154,6 +152,9 @@ class QueryChatappBindWabaResponseBodyData(DaraModel):
 
         if self.business_name is not None:
             result['BusinessName'] = self.business_name
+
+        if self.can_sync_template is not None:
+            result['CanSyncTemplate'] = self.can_sync_template
 
         if self.currency is not None:
             result['Currency'] = self.currency
@@ -191,6 +192,9 @@ class QueryChatappBindWabaResponseBodyData(DaraModel):
 
         if m.get('BusinessName') is not None:
             self.business_name = m.get('BusinessName')
+
+        if m.get('CanSyncTemplate') is not None:
+            self.can_sync_template = m.get('CanSyncTemplate')
 
         if m.get('Currency') is not None:
             self.currency = m.get('Currency')

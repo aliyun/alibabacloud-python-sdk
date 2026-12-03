@@ -13,6 +13,7 @@ class CreateChatFlowShrinkRequest(DaraModel):
         create_from_flow_version: str = None,
         flow_trigger_type: str = None,
         life_cycle_extend_data_shrink: str = None,
+        life_cycle_extend_data_v2shrink: str = None,
         owner_id: int = None,
         remark: str = None,
         resource_owner_account: str = None,
@@ -23,9 +24,9 @@ class CreateChatFlowShrinkRequest(DaraModel):
         self.biz_code = biz_code
         # The business extension information. Default value: an empty collection.
         self.biz_extend_shrink = biz_extend_shrink
-        # The source flowCode for creation.
+        # The source flow code.
         self.create_from_flow_code = create_from_flow_code
-        # The source flowVersion for creation.
+        # The source flow version.
         self.create_from_flow_version = create_from_flow_version
         # The flow trigger type. Valid values:
         #  - TriggeredManually
@@ -36,8 +37,10 @@ class CreateChatFlowShrinkRequest(DaraModel):
         self.flow_trigger_type = flow_trigger_type
         # The lifecycle extension input parameters.
         self.life_cycle_extend_data_shrink = life_cycle_extend_data_shrink
+        # The lifecycle extension input parameters.
+        self.life_cycle_extend_data_v2shrink = life_cycle_extend_data_v2shrink
         self.owner_id = owner_id
-        # The flow remarks.
+        # The flow remark.
         self.remark = remark
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
@@ -69,6 +72,9 @@ class CreateChatFlowShrinkRequest(DaraModel):
 
         if self.life_cycle_extend_data_shrink is not None:
             result['LifeCycleExtendData'] = self.life_cycle_extend_data_shrink
+
+        if self.life_cycle_extend_data_v2shrink is not None:
+            result['LifeCycleExtendDataV2'] = self.life_cycle_extend_data_v2shrink
 
         if self.owner_id is not None:
             result['OwnerId'] = self.owner_id
@@ -106,6 +112,9 @@ class CreateChatFlowShrinkRequest(DaraModel):
 
         if m.get('LifeCycleExtendData') is not None:
             self.life_cycle_extend_data_shrink = m.get('LifeCycleExtendData')
+
+        if m.get('LifeCycleExtendDataV2') is not None:
+            self.life_cycle_extend_data_v2shrink = m.get('LifeCycleExtendDataV2')
 
         if m.get('OwnerId') is not None:
             self.owner_id = m.get('OwnerId')

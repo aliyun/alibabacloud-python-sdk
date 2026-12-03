@@ -22,14 +22,14 @@ class CreateChatFlowByImportRequest(DaraModel):
         self.biz_code = biz_code
         # The business extension information. Default value: an empty collection.
         self.biz_extend = biz_extend
-        # The imported flow DSL data, which is a JSON-formatted string. You can arrange flow components on the canvas in the flow orchestration console in advance, save the flow, and then click **Settings** > **Export** in the upper-right corner of the canvas to export a JSON data file for viewing.
+        # The imported flow DSL data, which is a JSON-formatted string. You can orchestrate the flow components on the canvas in the Flow Editor in advance, save the flow, and then click **Settings** > **Export** in the upper-right corner of the canvas to export and view it as a JSON data file.
         self.flow_view_model = flow_view_model
         self.owner_id = owner_id
-        # The flow remarks.
+        # The remark of the flow.
         self.remark = remark
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The flow title.
+        # The title of the flow.
         self.title = title
 
     def validate(self):

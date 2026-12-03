@@ -19,9 +19,9 @@ class ListChatappMessageResponseBody(DaraModel):
     ):
         # The access denied details.
         self.access_denied_detail = access_denied_detail
-        # The response code.
+        # The request status code.
         # 
-        # - OK: The request was successful.
+        # - OK: The request is successful.
         # 
         # - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
         self.code = code
@@ -31,9 +31,9 @@ class ListChatappMessageResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the call was successful. Valid values:
-        # - **true**: The call was successful.
-        # - **false**: The call failed.
+        # Indicates whether the call is successful. Valid values:
+        # - **true**: The call is successful.
+        # - **false**: The call fails.
         self.success = success
 
     def validate(self):
@@ -124,29 +124,29 @@ class ListChatappMessageResponseBodyData(DaraModel):
         unique_message_id: str = None,
         user_number: str = None,
     ):
-        # The business phone number.
+        # The business number.
         self.business_number = business_number
         # The channel type.
         self.channel_type = channel_type
-        # The name of the message receiving status.
+        # The name of the message reception status.
         self.client_accept_status_name = client_accept_status_name
         # The message read status.
         self.client_read_status = client_read_status
-        # The message read status name.
+        # The name of the message read status.
         self.client_read_status_name = client_read_status_name
         # The conversation ID.
         self.conversation_id = conversation_id
-        # The inbound or outbound message type.
+        # The upstream or downstream message type.
         self.event_action = event_action
-        # The name of the inbound or outbound message type. Valid values:
+        # The name of the upstream or downstream message. Valid values:
         # 
-        # - DOWN: outbound message.
+        # - DOWN: downstream message.
         # 
-        # - UP: inbound message.
+        # - UP: upstream message.
         self.event_action_name = event_action_name
         # The fallback content.
         self.fail_back_content = fail_back_content
-        # Indicates whether the message falls back to SMS. Valid values:
+        # Specifies whether the message falls back to SMS. Valid values:
         # 
         # - Y: Yes.
         # 
@@ -164,15 +164,15 @@ class ListChatappMessageResponseBodyData(DaraModel):
         self.message_source = message_source
         # The message status.
         self.message_status = message_status
-        # The message status name.
+        # The name of the message status.
         self.message_status_name = message_status_name
         # The message type.
         self.message_type = message_type
-        # The message type name.
+        # The name of the message type.
         self.message_type_name = message_type_name
         # The month of the message.
         self.month = month
-        # The sending time.
+        # The sending time in ISO 8601 format, including the time zone offset.
         self.send_time = send_time
         # The template code.
         self.template_code = template_code

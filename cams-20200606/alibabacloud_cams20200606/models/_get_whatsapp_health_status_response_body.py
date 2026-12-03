@@ -17,25 +17,23 @@ class GetWhatsappHealthStatusResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The details about the access denial.
+        # The access denial details.
         self.access_denied_detail = access_denied_detail
-        # The response code.
+        # The request status code.
         # 
-        # - The value OK indicates that the request was successful.
+        # - A return value of OK indicates that the request is successful.
         # 
-        # - For more information about other response codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
+        # - For other error codes, see [Error codes](https://www.alibabacloud.com/help/zh/cams/latest/api-error-codes).
         self.code = code
-        # The returned data.
+        # The response data.
         self.data = data
         # The error message.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the call was successful. Valid values:
-        # 
-        # - **true**
-        # 
-        # - **false**
+        # Indicates whether the call is successful.
+        # - **true**: The call is successful.
+        # - **false**: The call fails.
         self.success = success
 
     def validate(self):
@@ -96,9 +94,9 @@ class GetWhatsappHealthStatusResponseBodyData(DaraModel):
         can_send_message: str = None,
         entities: List[main_models.GetWhatsappHealthStatusResponseBodyDataEntities] = None,
     ):
-        # Indicates whether the messages can be sent.
+        # Specifies whether messages can be sent.
         self.can_send_message = can_send_message
-        # The queried entities.
+        # The retrieved entity data.
         self.entities = entities
 
     def validate(self):
@@ -147,21 +145,21 @@ class GetWhatsappHealthStatusResponseBodyDataEntities(DaraModel):
         template_code: str = None,
         waba_id: str = None,
     ):
-        # The Business Manager ID.
+        # The business platform ID.
         self.business_id = business_id
-        # Indicates whether the messages can be sent.
+        # Specifies whether messages can be sent.
         self.can_send_message = can_send_message
         # The entity type.
         self.entity_type = entity_type
-        # The reasons why the messages failed to be sent.
+        # The list of errors.
         self.errors = errors
         # The template language.
         self.language = language
-        # The phone number to which the messages are sent.
+        # The sender phone number.
         self.phone_number = phone_number
-        # The template code. This parameter is returned when the NodeType parameter is set to **template**.
+        # The template code. This field is required when NodeType is set to **template**.
         self.template_code = template_code
-        # The WABA ID. You can view the WABA ID in the Chat App Message Service console after you create the WABA.
+        # The WABA account ID. You can view the WABA ID in the [Chat App Message Service console](https://cams.console.aliyun.com/) after WABA registration is completed.
         self.waba_id = waba_id
 
     def validate(self):
@@ -243,9 +241,9 @@ class GetWhatsappHealthStatusResponseBodyDataEntitiesErrors(DaraModel):
     ):
         # The error code.
         self.error_code = error_code
-        # The description of the error.
+        # The error description.
         self.error_description = error_description
-        # The possible solution to the error.
+        # The possible solutions.
         self.possible_solution = possible_solution
 
     def validate(self):

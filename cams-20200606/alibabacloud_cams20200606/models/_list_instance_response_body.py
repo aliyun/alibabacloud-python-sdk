@@ -18,25 +18,25 @@ class ListInstanceResponseBody(DaraModel):
         success: bool = None,
         total_count: int = None,
     ):
-        # The details about the access denial.
+        # The access denial details.
         self.access_denied_detail = access_denied_detail
-        # The response code.
+        # The status code of the request.
         # 
-        # - OK indicates that the request was successful.
+        # - A value of OK indicates that the request is successful.
         # 
         # - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
         self.code = code
         # The returned data.
         self.data = data
-        # The response message.
+        # The message returned by the operation.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the call was successful. Valid values:
-        # - **true**: The call was successful.
-        # - **false**: The call failed.
+        # Indicates whether the call is successful. Valid values:
+        # - **true**: The call is successful.
+        # - **false**: The call fails.
         self.success = success
-        # The total number of records that meet the conditions.
+        # The total number of entries that meet the conditions.
         self.total_count = total_count
 
     def validate(self):
@@ -137,7 +137,7 @@ class ListInstanceResponseBodyData(DaraModel):
         self.instance_id = instance_id
         # The instance name.
         self.instance_name = instance_name
-        # The ISV/Client agreement file name.
+        # The name of the ISV or client agreement file.
         self.isv_terms = isv_terms
         # The enterprise address.
         self.office_address = office_address
@@ -147,7 +147,7 @@ class ListInstanceResponseBodyData(DaraModel):
         self.resource_region_id = resource_region_id
         # The status.
         self.state = state
-        # The submit time.
+        # The submission time. The format is YYYY-MM-DD HH:mm:ss.
         self.submit_time = submit_time
 
     def validate(self):

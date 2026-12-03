@@ -21,7 +21,7 @@ class ListProductCatalogResponseBody(DaraModel):
         self.access_denied_detail = access_denied_detail
         # The request status code.
         # 
-        # - OK indicates that the request was successful.
+        # - A value of OK indicates that the request is successful.
         # 
         # - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
         self.code = code
@@ -132,7 +132,7 @@ class ListProductCatalogResponseBodyModelPaging(DaraModel):
         self,
         cursors: main_models.ListProductCatalogResponseBodyModelPagingCursors = None,
     ):
-        # The cursor position for pagination.
+        # The pagination cursors.
         self.cursors = cursors
 
     def validate(self):
@@ -163,9 +163,9 @@ class ListProductCatalogResponseBodyModelPagingCursors(DaraModel):
         after: str = None,
         before: str = None,
     ):
-        # The position of the next record.
+        # The cursor for the next record.
         self.after = after
-        # The position of the previous record.
+        # The cursor for the previous record.
         self.before = before
 
     def validate(self):

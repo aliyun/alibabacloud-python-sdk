@@ -13,12 +13,12 @@ class SyncMessageCampaignRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # The ID of the Meta ad account.
+        # The Meta ad account ID.
         # 
         # This parameter is required.
         self.ad_account_id = ad_account_id
         self.owner_id = owner_id
-        # The ID of the Messenger page.
+        # The Messenger page ID.
         # 
         # This parameter is required.
         self.page_id = page_id

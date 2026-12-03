@@ -18,7 +18,7 @@ class SyncBusinessAppHistoryRequest(DaraModel):
         # This parameter is required.
         self.cust_space_id = cust_space_id
         self.owner_id = owner_id
-        # The phone number of the business.
+        # The phone number of the merchant.
         # 
         # This parameter is required.
         self.phone_number = phone_number

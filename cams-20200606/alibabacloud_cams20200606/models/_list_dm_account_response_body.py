@@ -20,9 +20,9 @@ class ListDmAccountResponseBody(DaraModel):
     ):
         # The details of the access denial.
         self.access_denied_detail = access_denied_detail
-        # The response status code. Valid values:
+        # The status code of the request. Valid values:
         # 
-        # - OK: The request was successful.
+        # - OK: The request is successful.
         # 
         # - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
         self.code = code
@@ -32,13 +32,13 @@ class ListDmAccountResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the operation was successful. Valid values:
+        # Indicates whether the operation is successful. Valid values:
         # 
-        # - true: Successful.
+        # - true: The operation is successful.
         # 
-        # - false: Failed.
+        # - false: The operation failed.
         self.success = success
-        # The total number of records.
+        # The total number of entries.
         self.total = total
 
     def validate(self):
@@ -115,14 +115,14 @@ class ListDmAccountResponseBodyData(DaraModel):
     ):
         # The account name.
         self.account_name = account_name
-        # The time when the account was created.
+        # The creation time. The value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
         # The ID of the email address.
         self.mail_address_id = mail_address_id
         # The type of the sender address. Valid values:
         # 
-        # - batch: batch emails
-        # - trigger: triggered emails
+        # - batch: batch email
+        # - trigger: triggered email
         self.sendtype = sendtype
 
     def validate(self):

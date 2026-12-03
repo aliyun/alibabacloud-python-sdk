@@ -13,7 +13,7 @@ class GetFbMessengerPagesRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # The token of the Meta public page.
+        # The token for the Meta public page.
         # 
         # This parameter is required.
         self.access_token = access_token

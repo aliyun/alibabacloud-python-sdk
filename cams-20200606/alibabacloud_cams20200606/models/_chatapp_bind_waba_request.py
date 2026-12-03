@@ -7,15 +7,18 @@ from darabonba.model import DaraModel
 class ChatappBindWabaRequest(DaraModel):
     def __init__(
         self,
+        currency: str = None,
         owner_id: int = None,
         resource_owner_account: str = None,
         resource_owner_id: int = None,
         waba_id: str = None,
     ):
+        # The currency type.
+        self.currency = currency
         self.owner_id = owner_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # waba Id。
+        # The WABA ID.
         # 
         # This parameter is required.
         self.waba_id = waba_id
@@ -28,6 +31,9 @@ class ChatappBindWabaRequest(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.currency is not None:
+            result['Currency'] = self.currency
+
         if self.owner_id is not None:
             result['OwnerId'] = self.owner_id
 
@@ -44,6 +50,9 @@ class ChatappBindWabaRequest(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('Currency') is not None:
+            self.currency = m.get('Currency')
+
         if m.get('OwnerId') is not None:
             self.owner_id = m.get('OwnerId')
 

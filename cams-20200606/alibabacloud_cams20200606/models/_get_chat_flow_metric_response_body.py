@@ -16,7 +16,7 @@ class GetChatFlowMetricResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The details about the access denial.
+        # The access denial details.
         self.access_denied_detail = access_denied_detail
         # The error code. For more information, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
         self.code = code
@@ -24,13 +24,13 @@ class GetChatFlowMetricResponseBody(DaraModel):
         self.data = data
         # The error message.
         self.message = message
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the operation was successful. Valid values:
+        # Indicates whether the operation is successful. Valid values:
         # 
-        # - true: successful.
+        # - true: successful
         # 
-        # - false: failed.
+        # - false: failed
         self.success = success
 
     def validate(self):

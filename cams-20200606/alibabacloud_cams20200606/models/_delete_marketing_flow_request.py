@@ -13,9 +13,9 @@ class DeleteMarketingFlowRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # The activity code. You can use the system-generated code or modify it to use a custom code.
+        # The campaign code. You can use the system-generated code or modify it to use a custom code.
         self.activity_code = activity_code
-        # The activity ID (deprecated).
+        # The campaign ID. This parameter is deprecated.
         self.activity_id = activity_id
         self.owner_id = owner_id
         self.resource_owner_account = resource_owner_account
