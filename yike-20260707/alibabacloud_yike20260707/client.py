@@ -660,6 +660,116 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.create_project_with_options_async(request, runtime)
 
+    def create_storyboard_with_options(
+        self,
+        request: main_models.CreateStoryboardRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateStoryboardResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.aspect_ratio):
+            query['AspectRatio'] = request.aspect_ratio
+        if not DaraCore.is_null(request.custom_params):
+            query['CustomParams'] = request.custom_params
+        if not DaraCore.is_null(request.language):
+            query['Language'] = request.language
+        if not DaraCore.is_null(request.name):
+            query['Name'] = request.name
+        if not DaraCore.is_null(request.resolution):
+            query['Resolution'] = request.resolution
+        if not DaraCore.is_null(request.script_type):
+            query['ScriptType'] = request.script_type
+        if not DaraCore.is_null(request.script_url):
+            query['ScriptUrl'] = request.script_url
+        if not DaraCore.is_null(request.storyboard_type):
+            query['StoryboardType'] = request.storyboard_type
+        if not DaraCore.is_null(request.style):
+            query['Style'] = request.style
+        if not DaraCore.is_null(request.user_data):
+            query['UserData'] = request.user_data
+        if not DaraCore.is_null(request.video_model):
+            query['VideoModel'] = request.video_model
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateStoryboard',
+            version = '2026-07-07',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateStoryboardResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_storyboard_with_options_async(
+        self,
+        request: main_models.CreateStoryboardRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateStoryboardResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.aspect_ratio):
+            query['AspectRatio'] = request.aspect_ratio
+        if not DaraCore.is_null(request.custom_params):
+            query['CustomParams'] = request.custom_params
+        if not DaraCore.is_null(request.language):
+            query['Language'] = request.language
+        if not DaraCore.is_null(request.name):
+            query['Name'] = request.name
+        if not DaraCore.is_null(request.resolution):
+            query['Resolution'] = request.resolution
+        if not DaraCore.is_null(request.script_type):
+            query['ScriptType'] = request.script_type
+        if not DaraCore.is_null(request.script_url):
+            query['ScriptUrl'] = request.script_url
+        if not DaraCore.is_null(request.storyboard_type):
+            query['StoryboardType'] = request.storyboard_type
+        if not DaraCore.is_null(request.style):
+            query['Style'] = request.style
+        if not DaraCore.is_null(request.user_data):
+            query['UserData'] = request.user_data
+        if not DaraCore.is_null(request.video_model):
+            query['VideoModel'] = request.video_model
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateStoryboard',
+            version = '2026-07-07',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateStoryboardResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_storyboard(
+        self,
+        request: main_models.CreateStoryboardRequest,
+    ) -> main_models.CreateStoryboardResponse:
+        runtime = RuntimeOptions()
+        return self.create_storyboard_with_options(request, runtime)
+
+    async def create_storyboard_async(
+        self,
+        request: main_models.CreateStoryboardRequest,
+    ) -> main_models.CreateStoryboardResponse:
+        runtime = RuntimeOptions()
+        return await self.create_storyboard_with_options_async(request, runtime)
+
     def create_upload_media_with_options(
         self,
         request: main_models.CreateUploadMediaRequest,
@@ -1802,11 +1912,11 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.get_project_with_options_async(request, runtime)
 
-    def get_remake_script_job_with_options(
+    def get_storyboard_task_status_with_options(
         self,
-        request: main_models.GetRemakeScriptJobRequest,
+        request: main_models.GetStoryboardTaskStatusRequest,
         runtime: RuntimeOptions,
-    ) -> main_models.GetRemakeScriptJobResponse:
+    ) -> main_models.GetStoryboardTaskStatusResponse:
         request.validate()
         query = {}
         if not DaraCore.is_null(request.job_id):
@@ -1815,7 +1925,7 @@ class Client(OpenApiClient):
             query = Utils.query(query)
         )
         params = open_api_util_models.Params(
-            action = 'GetRemakeScriptJob',
+            action = 'GetStoryboardTaskStatus',
             version = '2026-07-07',
             protocol = 'HTTPS',
             pathname = '/',
@@ -1826,15 +1936,15 @@ class Client(OpenApiClient):
             body_type = 'json'
         )
         return DaraCore.from_map(
-            main_models.GetRemakeScriptJobResponse(),
+            main_models.GetStoryboardTaskStatusResponse(),
             self.call_api(params, req, runtime)
         )
 
-    async def get_remake_script_job_with_options_async(
+    async def get_storyboard_task_status_with_options_async(
         self,
-        request: main_models.GetRemakeScriptJobRequest,
+        request: main_models.GetStoryboardTaskStatusRequest,
         runtime: RuntimeOptions,
-    ) -> main_models.GetRemakeScriptJobResponse:
+    ) -> main_models.GetStoryboardTaskStatusResponse:
         request.validate()
         query = {}
         if not DaraCore.is_null(request.job_id):
@@ -1843,7 +1953,7 @@ class Client(OpenApiClient):
             query = Utils.query(query)
         )
         params = open_api_util_models.Params(
-            action = 'GetRemakeScriptJob',
+            action = 'GetStoryboardTaskStatus',
             version = '2026-07-07',
             protocol = 'HTTPS',
             pathname = '/',
@@ -1854,23 +1964,23 @@ class Client(OpenApiClient):
             body_type = 'json'
         )
         return DaraCore.from_map(
-            main_models.GetRemakeScriptJobResponse(),
+            main_models.GetStoryboardTaskStatusResponse(),
             await self.call_api_async(params, req, runtime)
         )
 
-    def get_remake_script_job(
+    def get_storyboard_task_status(
         self,
-        request: main_models.GetRemakeScriptJobRequest,
-    ) -> main_models.GetRemakeScriptJobResponse:
+        request: main_models.GetStoryboardTaskStatusRequest,
+    ) -> main_models.GetStoryboardTaskStatusResponse:
         runtime = RuntimeOptions()
-        return self.get_remake_script_job_with_options(request, runtime)
+        return self.get_storyboard_task_status_with_options(request, runtime)
 
-    async def get_remake_script_job_async(
+    async def get_storyboard_task_status_async(
         self,
-        request: main_models.GetRemakeScriptJobRequest,
-    ) -> main_models.GetRemakeScriptJobResponse:
+        request: main_models.GetStoryboardTaskStatusRequest,
+    ) -> main_models.GetStoryboardTaskStatusResponse:
         runtime = RuntimeOptions()
-        return await self.get_remake_script_job_with_options_async(request, runtime)
+        return await self.get_storyboard_task_status_with_options_async(request, runtime)
 
     def get_video_character_replace_job_with_options(
         self,
@@ -2156,11 +2266,11 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.get_video_generation_job_with_options_async(request, runtime)
 
-    def get_video_remake_job_with_options(
+    def get_video_remake_render_job_with_options(
         self,
-        request: main_models.GetVideoRemakeJobRequest,
+        request: main_models.GetVideoRemakeRenderJobRequest,
         runtime: RuntimeOptions,
-    ) -> main_models.GetVideoRemakeJobResponse:
+    ) -> main_models.GetVideoRemakeRenderJobResponse:
         request.validate()
         query = {}
         if not DaraCore.is_null(request.job_id):
@@ -2169,7 +2279,7 @@ class Client(OpenApiClient):
             query = Utils.query(query)
         )
         params = open_api_util_models.Params(
-            action = 'GetVideoRemakeJob',
+            action = 'GetVideoRemakeRenderJob',
             version = '2026-07-07',
             protocol = 'HTTPS',
             pathname = '/',
@@ -2180,15 +2290,15 @@ class Client(OpenApiClient):
             body_type = 'json'
         )
         return DaraCore.from_map(
-            main_models.GetVideoRemakeJobResponse(),
+            main_models.GetVideoRemakeRenderJobResponse(),
             self.call_api(params, req, runtime)
         )
 
-    async def get_video_remake_job_with_options_async(
+    async def get_video_remake_render_job_with_options_async(
         self,
-        request: main_models.GetVideoRemakeJobRequest,
+        request: main_models.GetVideoRemakeRenderJobRequest,
         runtime: RuntimeOptions,
-    ) -> main_models.GetVideoRemakeJobResponse:
+    ) -> main_models.GetVideoRemakeRenderJobResponse:
         request.validate()
         query = {}
         if not DaraCore.is_null(request.job_id):
@@ -2197,7 +2307,7 @@ class Client(OpenApiClient):
             query = Utils.query(query)
         )
         params = open_api_util_models.Params(
-            action = 'GetVideoRemakeJob',
+            action = 'GetVideoRemakeRenderJob',
             version = '2026-07-07',
             protocol = 'HTTPS',
             pathname = '/',
@@ -2208,93 +2318,23 @@ class Client(OpenApiClient):
             body_type = 'json'
         )
         return DaraCore.from_map(
-            main_models.GetVideoRemakeJobResponse(),
+            main_models.GetVideoRemakeRenderJobResponse(),
             await self.call_api_async(params, req, runtime)
         )
 
-    def get_video_remake_job(
+    def get_video_remake_render_job(
         self,
-        request: main_models.GetVideoRemakeJobRequest,
-    ) -> main_models.GetVideoRemakeJobResponse:
+        request: main_models.GetVideoRemakeRenderJobRequest,
+    ) -> main_models.GetVideoRemakeRenderJobResponse:
         runtime = RuntimeOptions()
-        return self.get_video_remake_job_with_options(request, runtime)
+        return self.get_video_remake_render_job_with_options(request, runtime)
 
-    async def get_video_remake_job_async(
+    async def get_video_remake_render_job_async(
         self,
-        request: main_models.GetVideoRemakeJobRequest,
-    ) -> main_models.GetVideoRemakeJobResponse:
+        request: main_models.GetVideoRemakeRenderJobRequest,
+    ) -> main_models.GetVideoRemakeRenderJobResponse:
         runtime = RuntimeOptions()
-        return await self.get_video_remake_job_with_options_async(request, runtime)
-
-    def get_video_render_job_with_options(
-        self,
-        request: main_models.GetVideoRenderJobRequest,
-        runtime: RuntimeOptions,
-    ) -> main_models.GetVideoRenderJobResponse:
-        request.validate()
-        query = {}
-        if not DaraCore.is_null(request.job_id):
-            query['JobId'] = request.job_id
-        req = open_api_util_models.OpenApiRequest(
-            query = Utils.query(query)
-        )
-        params = open_api_util_models.Params(
-            action = 'GetVideoRenderJob',
-            version = '2026-07-07',
-            protocol = 'HTTPS',
-            pathname = '/',
-            method = 'POST',
-            auth_type = 'AK',
-            style = 'RPC',
-            req_body_type = 'formData',
-            body_type = 'json'
-        )
-        return DaraCore.from_map(
-            main_models.GetVideoRenderJobResponse(),
-            self.call_api(params, req, runtime)
-        )
-
-    async def get_video_render_job_with_options_async(
-        self,
-        request: main_models.GetVideoRenderJobRequest,
-        runtime: RuntimeOptions,
-    ) -> main_models.GetVideoRenderJobResponse:
-        request.validate()
-        query = {}
-        if not DaraCore.is_null(request.job_id):
-            query['JobId'] = request.job_id
-        req = open_api_util_models.OpenApiRequest(
-            query = Utils.query(query)
-        )
-        params = open_api_util_models.Params(
-            action = 'GetVideoRenderJob',
-            version = '2026-07-07',
-            protocol = 'HTTPS',
-            pathname = '/',
-            method = 'POST',
-            auth_type = 'AK',
-            style = 'RPC',
-            req_body_type = 'formData',
-            body_type = 'json'
-        )
-        return DaraCore.from_map(
-            main_models.GetVideoRenderJobResponse(),
-            await self.call_api_async(params, req, runtime)
-        )
-
-    def get_video_render_job(
-        self,
-        request: main_models.GetVideoRenderJobRequest,
-    ) -> main_models.GetVideoRenderJobResponse:
-        runtime = RuntimeOptions()
-        return self.get_video_render_job_with_options(request, runtime)
-
-    async def get_video_render_job_async(
-        self,
-        request: main_models.GetVideoRenderJobRequest,
-    ) -> main_models.GetVideoRenderJobResponse:
-        runtime = RuntimeOptions()
-        return await self.get_video_render_job_with_options_async(request, runtime)
+        return await self.get_video_remake_render_job_with_options_async(request, runtime)
 
     def get_video_translation_job_with_options(
         self,
@@ -3205,6 +3245,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.app_id):
             query['AppId'] = request.app_id
+        if not DaraCore.is_null(request.app_version):
+            query['AppVersion'] = request.app_version
         if not DaraCore.is_null(request.client_token):
             query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.user_data):
@@ -3241,6 +3283,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.app_id):
             query['AppId'] = request.app_id
+        if not DaraCore.is_null(request.app_version):
+            query['AppVersion'] = request.app_version
         if not DaraCore.is_null(request.client_token):
             query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.user_data):
@@ -3560,24 +3604,38 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.submit_media_comprehension_job_with_options_async(request, runtime)
 
-    def submit_remake_script_job_with_options(
+    def submit_storyboard_script_generate_with_options(
         self,
-        request: main_models.SubmitRemakeScriptJobRequest,
+        request: main_models.SubmitStoryboardScriptGenerateRequest,
         runtime: RuntimeOptions,
-    ) -> main_models.SubmitRemakeScriptJobResponse:
+    ) -> main_models.SubmitStoryboardScriptGenerateResponse:
         request.validate()
         query = {}
-        if not DaraCore.is_null(request.remake_params):
-            query['RemakeParams'] = request.remake_params
-        if not DaraCore.is_null(request.remake_type):
-            query['RemakeType'] = request.remake_type
-        if not DaraCore.is_null(request.user_data):
-            query['UserData'] = request.user_data
+        if not DaraCore.is_null(request.avatar_portrait):
+            query['AvatarPortrait'] = request.avatar_portrait
+        if not DaraCore.is_null(request.duration_target_seconds):
+            query['DurationTargetSeconds'] = request.duration_target_seconds
+        if not DaraCore.is_null(request.enable_avatar):
+            query['EnableAvatar'] = request.enable_avatar
+        if not DaraCore.is_null(request.overwrite_shots):
+            query['OverwriteShots'] = request.overwrite_shots
+        if not DaraCore.is_null(request.script_params):
+            query['ScriptParams'] = request.script_params
+        if not DaraCore.is_null(request.script_type):
+            query['ScriptType'] = request.script_type
+        if not DaraCore.is_null(request.storyboard_id):
+            query['StoryboardId'] = request.storyboard_id
+        if not DaraCore.is_null(request.text_content):
+            query['TextContent'] = request.text_content
+        if not DaraCore.is_null(request.text_type):
+            query['TextType'] = request.text_type
+        if not DaraCore.is_null(request.user_materials):
+            query['UserMaterials'] = request.user_materials
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
         params = open_api_util_models.Params(
-            action = 'SubmitRemakeScriptJob',
+            action = 'SubmitStoryboardScriptGenerate',
             version = '2026-07-07',
             protocol = 'HTTPS',
             pathname = '/',
@@ -3588,28 +3646,42 @@ class Client(OpenApiClient):
             body_type = 'json'
         )
         return DaraCore.from_map(
-            main_models.SubmitRemakeScriptJobResponse(),
+            main_models.SubmitStoryboardScriptGenerateResponse(),
             self.call_api(params, req, runtime)
         )
 
-    async def submit_remake_script_job_with_options_async(
+    async def submit_storyboard_script_generate_with_options_async(
         self,
-        request: main_models.SubmitRemakeScriptJobRequest,
+        request: main_models.SubmitStoryboardScriptGenerateRequest,
         runtime: RuntimeOptions,
-    ) -> main_models.SubmitRemakeScriptJobResponse:
+    ) -> main_models.SubmitStoryboardScriptGenerateResponse:
         request.validate()
         query = {}
-        if not DaraCore.is_null(request.remake_params):
-            query['RemakeParams'] = request.remake_params
-        if not DaraCore.is_null(request.remake_type):
-            query['RemakeType'] = request.remake_type
-        if not DaraCore.is_null(request.user_data):
-            query['UserData'] = request.user_data
+        if not DaraCore.is_null(request.avatar_portrait):
+            query['AvatarPortrait'] = request.avatar_portrait
+        if not DaraCore.is_null(request.duration_target_seconds):
+            query['DurationTargetSeconds'] = request.duration_target_seconds
+        if not DaraCore.is_null(request.enable_avatar):
+            query['EnableAvatar'] = request.enable_avatar
+        if not DaraCore.is_null(request.overwrite_shots):
+            query['OverwriteShots'] = request.overwrite_shots
+        if not DaraCore.is_null(request.script_params):
+            query['ScriptParams'] = request.script_params
+        if not DaraCore.is_null(request.script_type):
+            query['ScriptType'] = request.script_type
+        if not DaraCore.is_null(request.storyboard_id):
+            query['StoryboardId'] = request.storyboard_id
+        if not DaraCore.is_null(request.text_content):
+            query['TextContent'] = request.text_content
+        if not DaraCore.is_null(request.text_type):
+            query['TextType'] = request.text_type
+        if not DaraCore.is_null(request.user_materials):
+            query['UserMaterials'] = request.user_materials
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
         params = open_api_util_models.Params(
-            action = 'SubmitRemakeScriptJob',
+            action = 'SubmitStoryboardScriptGenerate',
             version = '2026-07-07',
             protocol = 'HTTPS',
             pathname = '/',
@@ -3620,23 +3692,23 @@ class Client(OpenApiClient):
             body_type = 'json'
         )
         return DaraCore.from_map(
-            main_models.SubmitRemakeScriptJobResponse(),
+            main_models.SubmitStoryboardScriptGenerateResponse(),
             await self.call_api_async(params, req, runtime)
         )
 
-    def submit_remake_script_job(
+    def submit_storyboard_script_generate(
         self,
-        request: main_models.SubmitRemakeScriptJobRequest,
-    ) -> main_models.SubmitRemakeScriptJobResponse:
+        request: main_models.SubmitStoryboardScriptGenerateRequest,
+    ) -> main_models.SubmitStoryboardScriptGenerateResponse:
         runtime = RuntimeOptions()
-        return self.submit_remake_script_job_with_options(request, runtime)
+        return self.submit_storyboard_script_generate_with_options(request, runtime)
 
-    async def submit_remake_script_job_async(
+    async def submit_storyboard_script_generate_async(
         self,
-        request: main_models.SubmitRemakeScriptJobRequest,
-    ) -> main_models.SubmitRemakeScriptJobResponse:
+        request: main_models.SubmitStoryboardScriptGenerateRequest,
+    ) -> main_models.SubmitStoryboardScriptGenerateResponse:
         runtime = RuntimeOptions()
-        return await self.submit_remake_script_job_with_options_async(request, runtime)
+        return await self.submit_storyboard_script_generate_with_options_async(request, runtime)
 
     def submit_video_character_replace_job_with_options(
         self,
@@ -4022,24 +4094,28 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.submit_video_generation_job_with_options_async(request, runtime)
 
-    def submit_video_remake_job_with_options(
+    def submit_video_remake_render_job_with_options(
         self,
-        request: main_models.SubmitVideoRemakeJobRequest,
+        request: main_models.SubmitVideoRemakeRenderJobRequest,
         runtime: RuntimeOptions,
-    ) -> main_models.SubmitVideoRemakeJobResponse:
+    ) -> main_models.SubmitVideoRemakeRenderJobResponse:
         request.validate()
         query = {}
         if not DaraCore.is_null(request.input):
             query['Input'] = request.input
         if not DaraCore.is_null(request.remake_params):
             query['RemakeParams'] = request.remake_params
+        if not DaraCore.is_null(request.remake_type):
+            query['RemakeType'] = request.remake_type
+        if not DaraCore.is_null(request.render_params):
+            query['RenderParams'] = request.render_params
         if not DaraCore.is_null(request.user_data):
             query['UserData'] = request.user_data
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
         params = open_api_util_models.Params(
-            action = 'SubmitVideoRemakeJob',
+            action = 'SubmitVideoRemakeRenderJob',
             version = '2026-07-07',
             protocol = 'HTTPS',
             pathname = '/',
@@ -4050,28 +4126,32 @@ class Client(OpenApiClient):
             body_type = 'json'
         )
         return DaraCore.from_map(
-            main_models.SubmitVideoRemakeJobResponse(),
+            main_models.SubmitVideoRemakeRenderJobResponse(),
             self.call_api(params, req, runtime)
         )
 
-    async def submit_video_remake_job_with_options_async(
+    async def submit_video_remake_render_job_with_options_async(
         self,
-        request: main_models.SubmitVideoRemakeJobRequest,
+        request: main_models.SubmitVideoRemakeRenderJobRequest,
         runtime: RuntimeOptions,
-    ) -> main_models.SubmitVideoRemakeJobResponse:
+    ) -> main_models.SubmitVideoRemakeRenderJobResponse:
         request.validate()
         query = {}
         if not DaraCore.is_null(request.input):
             query['Input'] = request.input
         if not DaraCore.is_null(request.remake_params):
             query['RemakeParams'] = request.remake_params
+        if not DaraCore.is_null(request.remake_type):
+            query['RemakeType'] = request.remake_type
+        if not DaraCore.is_null(request.render_params):
+            query['RenderParams'] = request.render_params
         if not DaraCore.is_null(request.user_data):
             query['UserData'] = request.user_data
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
         params = open_api_util_models.Params(
-            action = 'SubmitVideoRemakeJob',
+            action = 'SubmitVideoRemakeRenderJob',
             version = '2026-07-07',
             protocol = 'HTTPS',
             pathname = '/',
@@ -4082,101 +4162,23 @@ class Client(OpenApiClient):
             body_type = 'json'
         )
         return DaraCore.from_map(
-            main_models.SubmitVideoRemakeJobResponse(),
+            main_models.SubmitVideoRemakeRenderJobResponse(),
             await self.call_api_async(params, req, runtime)
         )
 
-    def submit_video_remake_job(
+    def submit_video_remake_render_job(
         self,
-        request: main_models.SubmitVideoRemakeJobRequest,
-    ) -> main_models.SubmitVideoRemakeJobResponse:
+        request: main_models.SubmitVideoRemakeRenderJobRequest,
+    ) -> main_models.SubmitVideoRemakeRenderJobResponse:
         runtime = RuntimeOptions()
-        return self.submit_video_remake_job_with_options(request, runtime)
+        return self.submit_video_remake_render_job_with_options(request, runtime)
 
-    async def submit_video_remake_job_async(
+    async def submit_video_remake_render_job_async(
         self,
-        request: main_models.SubmitVideoRemakeJobRequest,
-    ) -> main_models.SubmitVideoRemakeJobResponse:
+        request: main_models.SubmitVideoRemakeRenderJobRequest,
+    ) -> main_models.SubmitVideoRemakeRenderJobResponse:
         runtime = RuntimeOptions()
-        return await self.submit_video_remake_job_with_options_async(request, runtime)
-
-    def submit_video_render_job_with_options(
-        self,
-        request: main_models.SubmitVideoRenderJobRequest,
-        runtime: RuntimeOptions,
-    ) -> main_models.SubmitVideoRenderJobResponse:
-        request.validate()
-        query = {}
-        if not DaraCore.is_null(request.script):
-            query['Script'] = request.script
-        if not DaraCore.is_null(request.settings):
-            query['Settings'] = request.settings
-        if not DaraCore.is_null(request.user_data):
-            query['UserData'] = request.user_data
-        req = open_api_util_models.OpenApiRequest(
-            query = Utils.query(query)
-        )
-        params = open_api_util_models.Params(
-            action = 'SubmitVideoRenderJob',
-            version = '2026-07-07',
-            protocol = 'HTTPS',
-            pathname = '/',
-            method = 'POST',
-            auth_type = 'AK',
-            style = 'RPC',
-            req_body_type = 'formData',
-            body_type = 'json'
-        )
-        return DaraCore.from_map(
-            main_models.SubmitVideoRenderJobResponse(),
-            self.call_api(params, req, runtime)
-        )
-
-    async def submit_video_render_job_with_options_async(
-        self,
-        request: main_models.SubmitVideoRenderJobRequest,
-        runtime: RuntimeOptions,
-    ) -> main_models.SubmitVideoRenderJobResponse:
-        request.validate()
-        query = {}
-        if not DaraCore.is_null(request.script):
-            query['Script'] = request.script
-        if not DaraCore.is_null(request.settings):
-            query['Settings'] = request.settings
-        if not DaraCore.is_null(request.user_data):
-            query['UserData'] = request.user_data
-        req = open_api_util_models.OpenApiRequest(
-            query = Utils.query(query)
-        )
-        params = open_api_util_models.Params(
-            action = 'SubmitVideoRenderJob',
-            version = '2026-07-07',
-            protocol = 'HTTPS',
-            pathname = '/',
-            method = 'POST',
-            auth_type = 'AK',
-            style = 'RPC',
-            req_body_type = 'formData',
-            body_type = 'json'
-        )
-        return DaraCore.from_map(
-            main_models.SubmitVideoRenderJobResponse(),
-            await self.call_api_async(params, req, runtime)
-        )
-
-    def submit_video_render_job(
-        self,
-        request: main_models.SubmitVideoRenderJobRequest,
-    ) -> main_models.SubmitVideoRenderJobResponse:
-        runtime = RuntimeOptions()
-        return self.submit_video_render_job_with_options(request, runtime)
-
-    async def submit_video_render_job_async(
-        self,
-        request: main_models.SubmitVideoRenderJobRequest,
-    ) -> main_models.SubmitVideoRenderJobResponse:
-        runtime = RuntimeOptions()
-        return await self.submit_video_render_job_with_options_async(request, runtime)
+        return await self.submit_video_remake_render_job_with_options_async(request, runtime)
 
     def submit_video_translation_job_with_options(
         self,

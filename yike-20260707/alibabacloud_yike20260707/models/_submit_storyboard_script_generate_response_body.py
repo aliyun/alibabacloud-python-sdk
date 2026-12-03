@@ -4,16 +4,13 @@ from __future__ import annotations
 
 from darabonba.model import DaraModel
 
-class SubmitRemakeScriptJobResponseBody(DaraModel):
+class SubmitStoryboardScriptGenerateResponseBody(DaraModel):
     def __init__(
         self,
-        error_code: str = None,
         job_id: str = None,
         request_id: str = None,
     ):
-        # The business error code. This parameter is an empty string if the submission is successful.
-        self.error_code = error_code
-        # The task ID.
+        # The job ID.
         self.job_id = job_id
         # Id of the request
         self.request_id = request_id
@@ -26,9 +23,6 @@ class SubmitRemakeScriptJobResponseBody(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
-        if self.error_code is not None:
-            result['ErrorCode'] = self.error_code
-
         if self.job_id is not None:
             result['JobId'] = self.job_id
 
@@ -39,9 +33,6 @@ class SubmitRemakeScriptJobResponseBody(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
-        if m.get('ErrorCode') is not None:
-            self.error_code = m.get('ErrorCode')
-
         if m.get('JobId') is not None:
             self.job_id = m.get('JobId')
 

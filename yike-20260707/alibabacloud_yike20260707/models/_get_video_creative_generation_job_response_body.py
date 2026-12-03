@@ -19,7 +19,7 @@ class GetVideoCreativeGenerationJobResponseBody(DaraModel):
         request_id: str = None,
         user_data: str = None,
     ):
-        # The time when the job was created. The time is displayed in UTC in the yyyy-MM-dd\\"T\\"HH:mm:ss\\"Z\\" format.
+        # The time when the job was created. The time is displayed in UTC in the yyyy-MM-dd\"T\"HH:mm:ss\"Z\" format.
         self.create_time = create_time
         # The error code. This field is returned only when the job status is Failed.
         self.error_code = error_code

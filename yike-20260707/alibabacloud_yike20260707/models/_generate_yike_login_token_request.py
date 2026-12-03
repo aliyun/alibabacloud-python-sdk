@@ -23,7 +23,7 @@ class GenerateYikeLoginTokenRequest(DaraModel):
         # The nickname.
         # 
         # - Format check: The maximum length is 50 characters.
-        # - Special format check: Chinese and English characters, digits, and _ \\ / () ] [.
+        # - Special format check: Chinese and English characters, digits, and _ \ / () ] [.
         self.nick_name = nick_name
         # The role of the user in the project.
         self.production_auth = production_auth

@@ -8,15 +8,18 @@ class SubmitAIAppJobRequest(DaraModel):
     def __init__(
         self,
         app_id: str = None,
+        app_version: str = None,
         client_token: str = None,
         inputs: str = None,
         user_data: str = None,
     ):
         # The template ID.
         self.app_id = app_id
-        # Ensures the idempotence of the request. Generate a parameter value from your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters and can be up to 64 characters in length.
+        # The application version.
+        self.app_version = app_version
+        # Ensures the idempotence of the request. You can generate the value on the client side and ensure that it is unique across different requests. The ClientToken parameter supports only ASCII characters and can be up to 64 characters in length.
         self.client_token = client_token
-        # The task inputs.
+        # The task input.
         self.inputs = inputs
         # The custom fields.
         self.user_data = user_data
@@ -31,6 +34,9 @@ class SubmitAIAppJobRequest(DaraModel):
             result = _map
         if self.app_id is not None:
             result['AppId'] = self.app_id
+
+        if self.app_version is not None:
+            result['AppVersion'] = self.app_version
 
         if self.client_token is not None:
             result['ClientToken'] = self.client_token
@@ -47,6 +53,9 @@ class SubmitAIAppJobRequest(DaraModel):
         m = m or dict()
         if m.get('AppId') is not None:
             self.app_id = m.get('AppId')
+
+        if m.get('AppVersion') is not None:
+            self.app_version = m.get('AppVersion')
 
         if m.get('ClientToken') is not None:
             self.client_token = m.get('ClientToken')

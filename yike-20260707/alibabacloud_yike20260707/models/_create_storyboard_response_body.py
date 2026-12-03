@@ -4,19 +4,16 @@ from __future__ import annotations
 
 from darabonba.model import DaraModel
 
-class SubmitVideoRenderJobResponseBody(DaraModel):
+class CreateStoryboardResponseBody(DaraModel):
     def __init__(
         self,
-        error_code: str = None,
-        job_id: str = None,
         request_id: str = None,
+        storyboard_id: str = None,
     ):
-        # The error code. This parameter is returned when the job is in the Failed state.
-        self.error_code = error_code
-        # The job ID.
-        self.job_id = job_id
-        # The request ID.
+        # Id of the request
         self.request_id = request_id
+        # The storyboard ID.
+        self.storyboard_id = storyboard_id
 
     def validate(self):
         pass
@@ -26,27 +23,21 @@ class SubmitVideoRenderJobResponseBody(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
-        if self.error_code is not None:
-            result['ErrorCode'] = self.error_code
-
-        if self.job_id is not None:
-            result['JobId'] = self.job_id
-
         if self.request_id is not None:
             result['RequestId'] = self.request_id
+
+        if self.storyboard_id is not None:
+            result['StoryboardId'] = self.storyboard_id
 
         return result
 
     def from_map(self, m: dict = None):
         m = m or dict()
-        if m.get('ErrorCode') is not None:
-            self.error_code = m.get('ErrorCode')
-
-        if m.get('JobId') is not None:
-            self.job_id = m.get('JobId')
-
         if m.get('RequestId') is not None:
             self.request_id = m.get('RequestId')
+
+        if m.get('StoryboardId') is not None:
+            self.storyboard_id = m.get('StoryboardId')
 
         return self
 

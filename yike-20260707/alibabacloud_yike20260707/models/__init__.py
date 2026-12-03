@@ -26,6 +26,9 @@ from ._create_oss_upload_response import CreateOssUploadResponse
 from ._create_project_request import CreateProjectRequest
 from ._create_project_response_body import CreateProjectResponseBody
 from ._create_project_response import CreateProjectResponse
+from ._create_storyboard_request import CreateStoryboardRequest
+from ._create_storyboard_response_body import CreateStoryboardResponseBody
+from ._create_storyboard_response import CreateStoryboardResponse
 from ._create_upload_media_request import CreateUploadMediaRequest
 from ._create_upload_media_response_body import CreateUploadMediaResponseBody
 from ._create_upload_media_response import CreateUploadMediaResponse
@@ -71,9 +74,9 @@ from ._get_media_comprehension_job_response import GetMediaComprehensionJobRespo
 from ._get_project_request import GetProjectRequest
 from ._get_project_response_body import GetProjectResponseBody
 from ._get_project_response import GetProjectResponse
-from ._get_remake_script_job_request import GetRemakeScriptJobRequest
-from ._get_remake_script_job_response_body import GetRemakeScriptJobResponseBody
-from ._get_remake_script_job_response import GetRemakeScriptJobResponse
+from ._get_storyboard_task_status_request import GetStoryboardTaskStatusRequest
+from ._get_storyboard_task_status_response_body import GetStoryboardTaskStatusResponseBody
+from ._get_storyboard_task_status_response import GetStoryboardTaskStatusResponse
 from ._get_video_character_replace_job_request import GetVideoCharacterReplaceJobRequest
 from ._get_video_character_replace_job_response_body import GetVideoCharacterReplaceJobResponseBody
 from ._get_video_character_replace_job_response import GetVideoCharacterReplaceJobResponse
@@ -86,12 +89,9 @@ from ._get_video_detext_job_response import GetVideoDetextJobResponse
 from ._get_video_generation_job_request import GetVideoGenerationJobRequest
 from ._get_video_generation_job_response_body import GetVideoGenerationJobResponseBody
 from ._get_video_generation_job_response import GetVideoGenerationJobResponse
-from ._get_video_remake_job_request import GetVideoRemakeJobRequest
-from ._get_video_remake_job_response_body import GetVideoRemakeJobResponseBody
-from ._get_video_remake_job_response import GetVideoRemakeJobResponse
-from ._get_video_render_job_request import GetVideoRenderJobRequest
-from ._get_video_render_job_response_body import GetVideoRenderJobResponseBody
-from ._get_video_render_job_response import GetVideoRenderJobResponse
+from ._get_video_remake_render_job_request import GetVideoRemakeRenderJobRequest
+from ._get_video_remake_render_job_response_body import GetVideoRemakeRenderJobResponseBody
+from ._get_video_remake_render_job_response import GetVideoRemakeRenderJobResponse
 from ._get_video_translation_job_request import GetVideoTranslationJobRequest
 from ._get_video_translation_job_response_body import GetVideoTranslationJobResponseBody
 from ._get_video_translation_job_response import GetVideoTranslationJobResponse
@@ -137,9 +137,9 @@ from ._submit_image_generation_job_response import SubmitImageGenerationJobRespo
 from ._submit_media_comprehension_job_request import SubmitMediaComprehensionJobRequest
 from ._submit_media_comprehension_job_response_body import SubmitMediaComprehensionJobResponseBody
 from ._submit_media_comprehension_job_response import SubmitMediaComprehensionJobResponse
-from ._submit_remake_script_job_request import SubmitRemakeScriptJobRequest
-from ._submit_remake_script_job_response_body import SubmitRemakeScriptJobResponseBody
-from ._submit_remake_script_job_response import SubmitRemakeScriptJobResponse
+from ._submit_storyboard_script_generate_request import SubmitStoryboardScriptGenerateRequest
+from ._submit_storyboard_script_generate_response_body import SubmitStoryboardScriptGenerateResponseBody
+from ._submit_storyboard_script_generate_response import SubmitStoryboardScriptGenerateResponse
 from ._submit_video_character_replace_job_request import SubmitVideoCharacterReplaceJobRequest
 from ._submit_video_character_replace_job_response_body import SubmitVideoCharacterReplaceJobResponseBody
 from ._submit_video_character_replace_job_response import SubmitVideoCharacterReplaceJobResponse
@@ -152,12 +152,9 @@ from ._submit_video_detext_job_response import SubmitVideoDetextJobResponse
 from ._submit_video_generation_job_request import SubmitVideoGenerationJobRequest
 from ._submit_video_generation_job_response_body import SubmitVideoGenerationJobResponseBody
 from ._submit_video_generation_job_response import SubmitVideoGenerationJobResponse
-from ._submit_video_remake_job_request import SubmitVideoRemakeJobRequest
-from ._submit_video_remake_job_response_body import SubmitVideoRemakeJobResponseBody
-from ._submit_video_remake_job_response import SubmitVideoRemakeJobResponse
-from ._submit_video_render_job_request import SubmitVideoRenderJobRequest
-from ._submit_video_render_job_response_body import SubmitVideoRenderJobResponseBody
-from ._submit_video_render_job_response import SubmitVideoRenderJobResponse
+from ._submit_video_remake_render_job_request import SubmitVideoRemakeRenderJobRequest
+from ._submit_video_remake_render_job_response_body import SubmitVideoRemakeRenderJobResponseBody
+from ._submit_video_remake_render_job_response import SubmitVideoRemakeRenderJobResponse
 from ._submit_video_translation_job_request import SubmitVideoTranslationJobRequest
 from ._submit_video_translation_job_response_body import SubmitVideoTranslationJobResponseBody
 from ._submit_video_translation_job_response import SubmitVideoTranslationJobResponse
@@ -209,7 +206,8 @@ from ._get_media_response_body import GetMediaResponseBodyMediaInfo
 from ._get_media_comprehension_job_response_body import GetMediaComprehensionJobResponseBodyJob
 from ._get_media_comprehension_job_response_body import GetMediaComprehensionJobResponseBodyMediaComprehensionJob
 from ._get_project_response_body import GetProjectResponseBodyProject
-from ._get_remake_script_job_response_body import GetRemakeScriptJobResponseBodyJob
+from ._get_storyboard_task_status_response_body import GetStoryboardTaskStatusResponseBodyArtifacts
+from ._get_storyboard_task_status_response_body import GetStoryboardTaskStatusResponseBodyTasks
 from ._get_video_character_replace_job_response_body import GetVideoCharacterReplaceJobResponseBodyResultAudioResult
 from ._get_video_character_replace_job_response_body import GetVideoCharacterReplaceJobResponseBodyResultImageResult
 from ._get_video_character_replace_job_response_body import GetVideoCharacterReplaceJobResponseBodyResultVideoResult
@@ -217,9 +215,9 @@ from ._get_video_character_replace_job_response_body import GetVideoCharacterRep
 from ._get_video_creative_generation_job_response_body import GetVideoCreativeGenerationJobResponseBodyJobResult
 from ._get_video_detext_job_response_body import GetVideoDetextJobResponseBodyJob
 from ._get_video_generation_job_response_body import GetVideoGenerationJobResponseBodyVideoGenerationJob
-from ._get_video_remake_job_response_body import GetVideoRemakeJobResponseBodyJobJobResult
-from ._get_video_remake_job_response_body import GetVideoRemakeJobResponseBodyJob
-from ._get_video_render_job_response_body import GetVideoRenderJobResponseBodyJob
+from ._get_video_remake_render_job_response_body import GetVideoRemakeRenderJobResponseBodyJobJobResultOutput
+from ._get_video_remake_render_job_response_body import GetVideoRemakeRenderJobResponseBodyJobJobResult
+from ._get_video_remake_render_job_response_body import GetVideoRemakeRenderJobResponseBodyJob
 from ._get_video_translation_job_response_body import GetVideoTranslationJobResponseBodyJob
 from ._get_yike_account_credit_response_body import GetYikeAccountCreditResponseBodyCreditInfo
 from ._get_yike_account_credit_response_body import GetYikeAccountCreditResponseBodyMembershipInfo
@@ -261,6 +259,9 @@ __all__ = [
     CreateProjectRequest,
     CreateProjectResponseBody,
     CreateProjectResponse,
+    CreateStoryboardRequest,
+    CreateStoryboardResponseBody,
+    CreateStoryboardResponse,
     CreateUploadMediaRequest,
     CreateUploadMediaResponseBody,
     CreateUploadMediaResponse,
@@ -306,9 +307,9 @@ __all__ = [
     GetProjectRequest,
     GetProjectResponseBody,
     GetProjectResponse,
-    GetRemakeScriptJobRequest,
-    GetRemakeScriptJobResponseBody,
-    GetRemakeScriptJobResponse,
+    GetStoryboardTaskStatusRequest,
+    GetStoryboardTaskStatusResponseBody,
+    GetStoryboardTaskStatusResponse,
     GetVideoCharacterReplaceJobRequest,
     GetVideoCharacterReplaceJobResponseBody,
     GetVideoCharacterReplaceJobResponse,
@@ -321,12 +322,9 @@ __all__ = [
     GetVideoGenerationJobRequest,
     GetVideoGenerationJobResponseBody,
     GetVideoGenerationJobResponse,
-    GetVideoRemakeJobRequest,
-    GetVideoRemakeJobResponseBody,
-    GetVideoRemakeJobResponse,
-    GetVideoRenderJobRequest,
-    GetVideoRenderJobResponseBody,
-    GetVideoRenderJobResponse,
+    GetVideoRemakeRenderJobRequest,
+    GetVideoRemakeRenderJobResponseBody,
+    GetVideoRemakeRenderJobResponse,
     GetVideoTranslationJobRequest,
     GetVideoTranslationJobResponseBody,
     GetVideoTranslationJobResponse,
@@ -372,9 +370,9 @@ __all__ = [
     SubmitMediaComprehensionJobRequest,
     SubmitMediaComprehensionJobResponseBody,
     SubmitMediaComprehensionJobResponse,
-    SubmitRemakeScriptJobRequest,
-    SubmitRemakeScriptJobResponseBody,
-    SubmitRemakeScriptJobResponse,
+    SubmitStoryboardScriptGenerateRequest,
+    SubmitStoryboardScriptGenerateResponseBody,
+    SubmitStoryboardScriptGenerateResponse,
     SubmitVideoCharacterReplaceJobRequest,
     SubmitVideoCharacterReplaceJobResponseBody,
     SubmitVideoCharacterReplaceJobResponse,
@@ -387,12 +385,9 @@ __all__ = [
     SubmitVideoGenerationJobRequest,
     SubmitVideoGenerationJobResponseBody,
     SubmitVideoGenerationJobResponse,
-    SubmitVideoRemakeJobRequest,
-    SubmitVideoRemakeJobResponseBody,
-    SubmitVideoRemakeJobResponse,
-    SubmitVideoRenderJobRequest,
-    SubmitVideoRenderJobResponseBody,
-    SubmitVideoRenderJobResponse,
+    SubmitVideoRemakeRenderJobRequest,
+    SubmitVideoRemakeRenderJobResponseBody,
+    SubmitVideoRemakeRenderJobResponse,
     SubmitVideoTranslationJobRequest,
     SubmitVideoTranslationJobResponseBody,
     SubmitVideoTranslationJobResponse,
@@ -444,7 +439,8 @@ __all__ = [
     GetMediaComprehensionJobResponseBodyJob,
     GetMediaComprehensionJobResponseBodyMediaComprehensionJob,
     GetProjectResponseBodyProject,
-    GetRemakeScriptJobResponseBodyJob,
+    GetStoryboardTaskStatusResponseBodyArtifacts,
+    GetStoryboardTaskStatusResponseBodyTasks,
     GetVideoCharacterReplaceJobResponseBodyResultAudioResult,
     GetVideoCharacterReplaceJobResponseBodyResultImageResult,
     GetVideoCharacterReplaceJobResponseBodyResultVideoResult,
@@ -452,9 +448,9 @@ __all__ = [
     GetVideoCreativeGenerationJobResponseBodyJobResult,
     GetVideoDetextJobResponseBodyJob,
     GetVideoGenerationJobResponseBodyVideoGenerationJob,
-    GetVideoRemakeJobResponseBodyJobJobResult,
-    GetVideoRemakeJobResponseBodyJob,
-    GetVideoRenderJobResponseBodyJob,
+    GetVideoRemakeRenderJobResponseBodyJobJobResultOutput,
+    GetVideoRemakeRenderJobResponseBodyJobJobResult,
+    GetVideoRemakeRenderJobResponseBodyJob,
     GetVideoTranslationJobResponseBodyJob,
     GetYikeAccountCreditResponseBodyCreditInfo,
     GetYikeAccountCreditResponseBodyMembershipInfo,

@@ -14,7 +14,7 @@ class GetAIAppJobRequest(DaraModel):
         # 
         # This parameter is required.
         self.job_id = job_id
-        # Specifies whether to return only the task results. If you set this parameter to true, the response does not include the results of each node.
+        # Specifies whether to return only task results. If you set this parameter to true, the response does not include the results of each node.
         self.only_outputs = only_outputs
 
     def validate(self):

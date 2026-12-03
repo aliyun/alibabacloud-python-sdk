@@ -16,7 +16,7 @@ class GetAIAppJobResponseBody(DaraModel):
     ):
         # The task information.
         self.aiapp_job = aiapp_job
-        # The output assets.
+        # The output artifacts.
         self.artifacts = artifacts
         # The request ID.
         self.request_id = request_id
@@ -73,15 +73,15 @@ class GetAIAppJobResponseBodyArtifacts(DaraModel):
         type: str = None,
         url: str = None,
     ):
-        # The asset ID, which is the media asset ID obtained after registration.
+        # The artifact ID, which is the media asset ID obtained after registration.
         self.asset_id = asset_id
-        # The asset name.
+        # The name of the artifact.
         self.name = name
-        # The asset status.
+        # The status of the artifact.
         self.status = status
         # The asset type. Valid values: image, audio, video, document, and text.
         self.type = type
-        # The asset URL.
+        # The URL of the artifact.
         self.url = url
 
     def validate(self):
@@ -137,6 +137,7 @@ class GetAIAppJobResponseBodyAIAppJob(DaraModel):
         node_results: str = None,
         outputs: str = None,
         status: str = None,
+        usage: str = None,
         user_data: str = None,
         version: str = None,
     ):
@@ -157,7 +158,9 @@ class GetAIAppJobResponseBodyAIAppJob(DaraModel):
         # - failed: The task failed.
         # - stopped: The task is stopped.
         self.status = status
-        # The custom information.
+        # The token consumption of the LLM nodes in the workflow.
+        self.usage = usage
+        # The custom data.
         self.user_data = user_data
         # The application version.
         self.version = version
@@ -188,6 +191,9 @@ class GetAIAppJobResponseBodyAIAppJob(DaraModel):
         if self.status is not None:
             result['Status'] = self.status
 
+        if self.usage is not None:
+            result['Usage'] = self.usage
+
         if self.user_data is not None:
             result['UserData'] = self.user_data
 
@@ -215,6 +221,9 @@ class GetAIAppJobResponseBodyAIAppJob(DaraModel):
 
         if m.get('Status') is not None:
             self.status = m.get('Status')
+
+        if m.get('Usage') is not None:
+            self.usage = m.get('Usage')
 
         if m.get('UserData') is not None:
             self.user_data = m.get('UserData')

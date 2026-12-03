@@ -1,3 +1,19 @@
+2026-12-03 Version: 3.0.0
+- Support API CreateStoryboard.
+- Support API GetStoryboardTaskStatus.
+- Support API GetVideoRemakeRenderJob.
+- Support API SubmitStoryboardScriptGenerate.
+- Support API SubmitVideoRemakeRenderJob.
+- Delete API GetRemakeScriptJob.
+- Delete API GetVideoRemakeJob.
+- Delete API GetVideoRenderJob.
+- Delete API SubmitRemakeScriptJob.
+- Delete API SubmitVideoRemakeJob.
+- Delete API SubmitVideoRenderJob.
+- Update API GetAIAppJob: add response parameters Body.AIAppJob.Usage.
+- Update API SubmitAIAppJob: add request parameters AppVersion.
+
+
 2026-11-25 Version: 2.9.0
 - Generated python 2026-07-07 for Yike.
 

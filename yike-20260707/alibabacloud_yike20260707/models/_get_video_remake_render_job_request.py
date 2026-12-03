@@ -4,12 +4,12 @@ from __future__ import annotations
 
 from darabonba.model import DaraModel
 
-class GetVideoRemakeJobRequest(DaraModel):
+class GetVideoRemakeRenderJobRequest(DaraModel):
     def __init__(
         self,
         job_id: str = None,
     ):
-        # The task ID returned by SubmitVideoRemakeJob.
+        # Required. The job ID returned by SubmitVideoRemakeRenderJob.
         self.job_id = job_id
 
     def validate(self):
