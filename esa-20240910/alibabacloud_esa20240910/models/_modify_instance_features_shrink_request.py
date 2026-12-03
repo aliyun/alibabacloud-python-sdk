@@ -10,11 +10,11 @@ class ModifyInstanceFeaturesShrinkRequest(DaraModel):
         instance_id: str = None,
         site_features_shrink: str = None,
     ):
-        # The plan instance ID. You can call the [ListSites](https://help.aliyun.com/document_detail/2850189.html) operation to obtain the ID.
+        # Instance ID of the plan instance. You can obtain instance ID by calling the [ListSites](https://help.aliyun.com/document_detail/2850189.html) operation.
         # 
         # This parameter is required.
         self.instance_id = instance_id
-        # The list of site feature configurations.
+        # The list of site features.
         # 
         # This parameter is required.
         self.site_features_shrink = site_features_shrink

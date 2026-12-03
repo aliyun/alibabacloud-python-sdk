@@ -31,7 +31,7 @@ class AddUserBusinessFormRequest(DaraModel):
         # 
         # This parameter is required.
         self.position = position
-        # Additional remarks.
+        # The additional remarks.
         self.remark = remark
         # The username.
         # 

@@ -14,22 +14,21 @@ class ListOriginPoolsRequest(DaraModel):
         page_size: int = None,
         site_id: int = None,
     ):
-        # The match type for name-based queries. Valid values:
-        # - fuzzy: fuzzy search.
-        # - exact: exact search.
-        # Default value: exact.
+        # The match type for name-based queries. Default value: exact. Valid values:
+        # - fuzzy: Fuzzy search.
+        # - exact: Exact search.
         self.match_type = match_type
         # The name of the origin address pool.
         self.name = name
-        # The sort order. Supports ascending or descending order by ID. The ID is positively correlated with the creation time. Default value: descending order by ID. Valid values:
-        # - id: descending order by ID.
-        # - id: ascending order by ID.
+        # The sort order. Supports ascending or descending order by ID. Default value: descending order by ID. The ID is positively correlated with the creation time. Valid values:
+        # - id: Descending order by ID.
+        # - id: Ascending order by ID.
         self.order_by = order_by
         # The page number. Default value: 1.
         self.page_number = page_number
         # The number of entries per page. The value must be a positive integer. Maximum value: 500. If the value exceeds 500, it is reset to 500.
         self.page_size = page_size
-        # The site ID. You can call the [ListSites](~~ListSites~~) operation to obtain the site ID.
+        # The site ID. You can obtain the site ID by calling the [ListSites](~~ListSites~~) operation.
         # 
         # This parameter is required.
         self.site_id = site_id

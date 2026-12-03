@@ -15,7 +15,7 @@ class ListVersionsResponseBody(DaraModel):
     ):
         # The request ID.
         self.request_id = request_id
-        # The list of versions for the site.
+        # The list of site versions.
         self.site_version_list = site_version_list
 
     def validate(self):
@@ -64,11 +64,11 @@ class ListVersionsResponseBodySiteVersionList(DaraModel):
         status: str = None,
         update_time: str = None,
     ):
-        # The creation time. The time follows the ISO 8601 standard and includes a time zone offset. Example: 2024-06-15T17:41:27+08:00.
+        # The creation time in ISO 8601 format, including the time zone offset. Example: 2024-06-15T17:41:27+08:00.
         self.create_time = create_time
         # The description.
         self.description = description
-        # The list of environments for the site version. No environment is configured, or one or more environments are configured, such as the default environment and Environment 2.
+        # The list of environments for the site version. The list can be empty or contain one or more environments, such as the default environment and Environment 2.
         self.environment_name_list = environment_name_list
         # The parent version of the site version.
         self.parent_site_version = parent_site_version
@@ -84,7 +84,7 @@ class ListVersionsResponseBodySiteVersionList(DaraModel):
         # 
         # - **configure_faild**: Configuration failed.
         self.status = status
-        # The update time. The time follows the ISO 8601 standard and includes a time zone offset. Example: 2024-06-15T17:41:27+08:00.
+        # The update time in ISO 8601 format, including the time zone offset. Example: 2024-06-15T17:41:27+08:00.
         self.update_time = update_time
 
     def validate(self):

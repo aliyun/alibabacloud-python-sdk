@@ -12,7 +12,7 @@ class DescribeCacheReservePriceGapRequest(DaraModel):
     ):
         # The instance ID.
         self.instance_id = instance_id
-        # The requested cache size. Unit: GB.
+        # The requested cache size in GB.
         self.target_quota_gb = target_quota_gb
 
     def validate(self):

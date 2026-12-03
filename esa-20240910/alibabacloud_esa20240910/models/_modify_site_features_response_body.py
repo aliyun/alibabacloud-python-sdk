@@ -10,7 +10,7 @@ class ModifySiteFeaturesResponseBody(DaraModel):
         failed_features: str = None,
         request_id: str = None,
     ):
-        # The site feature information that failed to be cleared.
+        # The information about the site features that failed to be cleared.
         self.failed_features = failed_features
         # The request ID.
         self.request_id = request_id

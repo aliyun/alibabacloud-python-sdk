@@ -16,6 +16,7 @@ class GetRoutineBuildResponseBody(DaraModel):
         commit_message: str = None,
         create_time: str = None,
         environment_variables: Dict[str, str] = None,
+        file_name: str = None,
         git_account_id: int = None,
         id: int = None,
         install_command: str = None,
@@ -33,38 +34,39 @@ class GetRoutineBuildResponseBody(DaraModel):
         template_name: str = None,
         update_time: str = None,
     ):
-        # The static resource directory.
+        # The static assets directory.
         self.assets_directory = assets_directory
-        # The branch used for the build.
+        # The build branch.
         self.branch = branch
         # The build command.
         self.build_command = build_command
-        # The commit ID.
+        # The ID of the commit.
         self.commit_id = commit_id
         # The commit message.
         self.commit_message = commit_message
-        # The creation time. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        # The creation time. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
         self.create_time = create_time
         # The environment variables.
         self.environment_variables = environment_variables
+        # The name of the file uploaded for the build task.
+        self.file_name = file_name
         # The Git account ID.
         self.git_account_id = git_account_id
         # The ID of the ER build task.
         self.id = id
         # The install command.
         self.install_command = install_command
-        # Indicates whether the repository is private. Valid values:
-        # 
-        # - true: The repository is private.
-        # - false: The repository is not private.
+        # Specifies whether the repository is private. Valid values:
+        # - true: Yes.
+        # - false: No.
         self.is_private = is_private
-        # The Node.js version. Valid values: `22.x`, `20.x`, `18.x`, `16.x`, `14.x`, `12.x`.
+        # The Node.js version. Valid values: `22.x`, `20.x`, `18.x`, `16.x`, `14.x`, and `12.x`.
         self.node_version = node_version
-        # The pipeline ID in Yunxiao.
+        # The ID of the Yunxiao pipeline.
         self.pipeline_id = pipeline_id
-        # The build task ID in Yunxiao.
+        # The ID of the Yunxiao build task.
         self.pipeline_run_id = pipeline_run_id
-        # The production branch name.
+        # The name of the production branch.
         self.production_branch = production_branch
         # The repository name.
         self.repository = repository
@@ -72,22 +74,21 @@ class GetRoutineBuildResponseBody(DaraModel):
         self.request_id = request_id
         # The root directory.
         self.root_directory = root_directory
-        # The ER entry file path.
+        # The path to the ER entry file.
         self.routine_entry = routine_entry
-        # The ER name.
+        # The name of the ER.
         self.routine_name = routine_name
         # The status of the build task. Valid values:
-        # 
-        # - int: init
-        # - pending: preparing
-        # - building: building
-        # - succeed: build succeeded
-        # - failed: build failed
-        # - canceled: canceled
+        # - int: Initialized.
+        # - pending: Preparing.
+        # - building: Building.
+        # - succeed: Succeeded.
+        # - failed: Failed.
+        # - canceled: Canceled.
         self.status = status
         # The template name.
         self.template_name = template_name
-        # The modification time. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        # The update time. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
         self.update_time = update_time
 
     def validate(self):
@@ -118,6 +119,9 @@ class GetRoutineBuildResponseBody(DaraModel):
 
         if self.environment_variables is not None:
             result['EnvironmentVariables'] = self.environment_variables
+
+        if self.file_name is not None:
+            result['FileName'] = self.file_name
 
         if self.git_account_id is not None:
             result['GitAccountId'] = self.git_account_id
@@ -191,6 +195,9 @@ class GetRoutineBuildResponseBody(DaraModel):
 
         if m.get('EnvironmentVariables') is not None:
             self.environment_variables = m.get('EnvironmentVariables')
+
+        if m.get('FileName') is not None:
+            self.file_name = m.get('FileName')
 
         if m.get('GitAccountId') is not None:
             self.git_account_id = m.get('GitAccountId')

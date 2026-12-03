@@ -17,7 +17,7 @@ class ListBotInstancesResponseBody(DaraModel):
         total_count: int = None,
         total_page: int = None,
     ):
-        # The instances that meet the query conditions for the user.
+        # The instances that meet the specified conditions.
         self.instance_info = instance_info
         # The current page number, which is the same as the PageNumber request parameter.
         self.page_number = page_number
@@ -98,17 +98,17 @@ class ListBotInstancesResponseBodyInstanceInfo(DaraModel):
         site_instance_id: str = None,
         status: str = None,
     ):
-        # The bot protection edition. If this parameter is empty, no bot protection instance is purchased in the plan. If a value is returned, a bot protection instance is purchased in the plan. Valid values:
+        # The Bot management instance level. If this parameter is empty, no Bot management instance is purchased in the plan. If a value is returned, a Bot management instance is purchased in the plan. Valid values:
         # 
         # - enterprise_bot: Web edition.
         # 
         # - enterprise_bot_with_app: App edition.
         self.bot_instance_level = bot_instance_level
-        # The creation time of the instance. The time is displayed in UTC and formatted in accordance with the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
+        # The creation time of the instance. The time is displayed in UTC and formatted as yyyy-MM-ddTHH:mm:ssZ in accordance with ISO 8601.
         self.create_time = create_time
         # The instance ID.
         self.instance_id = instance_id
-        # The scheduled release time. The time is displayed in UTC and formatted in accordance with the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
+        # The scheduled release time. The time is displayed in UTC and formatted as yyyy-MM-ddTHH:mm:ssZ in accordance with ISO 8601.
         self.reserve_release_time = reserve_release_time
         # The ID of the associated site plan instance.
         self.site_instance_id = site_instance_id

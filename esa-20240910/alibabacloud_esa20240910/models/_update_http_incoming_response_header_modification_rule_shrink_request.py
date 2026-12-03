@@ -23,7 +23,7 @@ class UpdateHttpIncomingResponseHeaderModificationRuleShrinkRequest(DaraModel):
         self.response_header_modification_shrink = response_header_modification_shrink
         # The rule content, which uses a conditional expression to match user requests. This parameter is not required when adding a global configuration. There are two usage scenarios:
         # - Match all incoming requests: Set the value to true.
-        # - Match specified requests: Set the value to a custom expression, for example, (http.host eq \\"video.example.com\\").
+        # - Match specified requests: Set the value to a custom expression, for example, (http.host eq \"video.example.com\").
         self.rule = rule
         # The rule switch. This parameter is not required when adding a global configuration. Valid values:
         # 

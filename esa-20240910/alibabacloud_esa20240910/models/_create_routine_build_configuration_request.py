@@ -25,41 +25,41 @@ class CreateRoutineBuildConfigurationRequest(DaraModel):
         routine_name: str = None,
         template_name: str = None,
     ):
-        # The static resource directory.
+        # The static asset directory.
         self.assets_directory = assets_directory
-        # The branches that trigger a build. Set this parameter to * for all branches. To specify multiple branches, separate branch names with commas.
+        # The branches that trigger a build. Specify an asterisk (*) to include all branches, or separate multiple specific branch names with commas.
         self.build_branches = build_branches
         # The build command.
         self.build_command = build_command
         # The environment variables.
         self.environment_variables = environment_variables
-        # The Git account ID.
+        # The ID of the Git account.
         self.git_account_id = git_account_id
         # The Git platform. Valid values: github, gitee, and upload.
         self.git_platform = git_platform
-        # The install command.
+        # The installation command.
         self.install_command = install_command
         # Specifies whether the repository is private. Valid values:
-        # - true: The repository is private.
-        # - false: The repository is not private.
+        # - true: Yes.
+        # - false: No.
         self.is_private = is_private
-        # The Node.js version. Valid values: `22.x`, `20.x`, `18.x`, `16.x`, `14.x`, `12.x`.
+        # The Node.js version. Valid values: `22.x`, `20.x`, `18.x`, `16.x`, `14.x`, and `12.x`.
         # 
         # This parameter is required.
         self.node_version = node_version
-        # The production branch name.
+        # The name of the production branch.
         self.production_branch = production_branch
-        # The repository name.
+        # The name of the repository.
         self.repository = repository
         # The root directory.
         self.root_directory = root_directory
-        # The ER entry file path.
+        # The path to the Edge Routine entry file.
         self.routine_entry = routine_entry
-        # The ER name.
+        # The name of the Edge Routine.
         # 
         # This parameter is required.
         self.routine_name = routine_name
-        # The build template name.
+        # The name of the build template.
         self.template_name = template_name
 
     def validate(self):

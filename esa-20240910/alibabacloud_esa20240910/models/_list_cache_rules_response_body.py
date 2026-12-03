@@ -146,12 +146,12 @@ class ListCacheRulesResponseBodyConfigs(DaraModel):
         # - eligible_for_cache_reserve: requests are eligible for cache reserve.
         self.cache_reserve_eligibility = cache_reserve_eligibility
         # Specifies whether to check the presence of specified cookies when generating a cache key. If a specified cookie exists, its name is added to the cache key. Cookie names are not case-sensitive. You can specify multiple cookie names separated by spaces. Cookie names support the following characters:
-        # - Symbols: ! # $ % & \\" * + - . ^ _ ` | ~
+        # - Symbols: ! # $ % & \" * + - . ^ _ ` | ~
         # - Digits: 0-9
         # - Letters: lowercase letters a-z
         self.check_presence_cookie = check_presence_cookie
         # Specifies whether to check the presence of specified headers when generating a cache key. If a specified header exists, its name is added to the cache key. Header names are not case-sensitive. You can specify multiple header names separated by spaces. Header names support the following characters:
-        # - Symbols: ! # $ % & \\" * + - . ^ _ ` | ~
+        # - Symbols: ! # $ % & \" * + - . ^ _ ` | ~
         # - Digits: 0-9
         # - Letters: lowercase letters a-z
         self.check_presence_header = check_presence_header
@@ -176,12 +176,12 @@ class ListCacheRulesResponseBodyConfigs(DaraModel):
         # - You can set the cache TTL for multiple status codes. Separate multiple status codes with commas (,).
         self.edge_status_code_cache_ttl = edge_status_code_cache_ttl
         # The cookie names and their values to be included when generating a cache key. Cookie names are not case-sensitive. Separate multiple values with spaces. Cookie names support the following characters:
-        # - Symbols: ! # $ % & \\" * + - . ^ _ ` | ~
+        # - Symbols: ! # $ % & \" * + - . ^ _ ` | ~
         # - Digits: 0-9
         # - Letters: lowercase letters a-z
         self.include_cookie = include_cookie
         # The header names and their values to be included when generating a cache key. Header names are not case-sensitive. You can specify multiple values separated by spaces. Header names support the following characters:
-        # - Symbols: ! # $ % & \\" * + - . ^ _ ` | ~
+        # - Symbols: ! # $ % & \" * + - . ^ _ ` | ~
         # - Digits: 0-9
         # - Letters: lowercase letters a-z
         self.include_header = include_header

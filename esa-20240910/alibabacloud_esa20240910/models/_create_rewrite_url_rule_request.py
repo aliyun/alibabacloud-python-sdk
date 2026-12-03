@@ -32,7 +32,7 @@ class CreateRewriteUrlRuleRequest(DaraModel):
         self.rewrite_uri_type = rewrite_uri_type
         # The rule content, which uses conditional expressions to match user requests. This parameter does not need to be set when adding global configurations. There are two usage scenarios:
         # - Match all incoming requests: Set the value to true.
-        # - Match specified requests: Set the value to a custom expression, for example: (http.host eq \\"video.example.com\\").
+        # - Match specified requests: Set the value to a custom expression, for example: (http.host eq \"video.example.com\").
         self.rule = rule
         # The rule switch. This parameter does not need to be set when adding global configurations. Valid values:
         # - on: enabled.

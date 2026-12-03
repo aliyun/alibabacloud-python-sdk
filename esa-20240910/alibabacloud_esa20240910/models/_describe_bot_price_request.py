@@ -9,7 +9,7 @@ class DescribeBotPriceRequest(DaraModel):
         self,
         bot_instance_level: str = None,
     ):
-        # The bot instance type.
+        # The bot instance specifications.
         # 
         # This parameter is required.
         self.bot_instance_level = bot_instance_level

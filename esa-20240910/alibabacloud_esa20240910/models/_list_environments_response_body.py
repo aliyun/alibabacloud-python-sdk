@@ -65,9 +65,9 @@ class ListEnvironmentsResponseBodyEnvironmentList(DaraModel):
         site_version: int = None,
         update_time: str = None,
     ):
-        # The time when the environment was created. The time follows the ISO 8601 standard and is in UTC. Example: 2024-08-15T08:15:30Z.
+        # The creation time. The time is displayed in UTC and follows the ISO 8601 standard. Example: 2024-08-15T08:15:30Z.
         self.create_time = create_time
-        # The name of the environment.
+        # The environment name.
         self.environment_name = environment_name
         # Indicates whether the environment is the default environment.
         self.is_default = is_default
@@ -79,9 +79,9 @@ class ListEnvironmentsResponseBodyEnvironmentList(DaraModel):
         self.read_only = read_only
         # The environment rule.
         self.rule = rule
-        # The version number of the site.
+        # The site version number.
         self.site_version = site_version
-        # The time when the environment was updated. The time follows the ISO 8601 standard and is in UTC. Example: 2023-09-15T08:16:04Z.
+        # The update time. The time is displayed in UTC and follows the ISO 8601 standard. Example: 2023-09-15T08:16:04Z.
         self.update_time = update_time
 
     def validate(self):

@@ -1007,7 +1007,7 @@ class Client(OpenApiClient):
                 content_type = ''
             )
             oss_header = {
-                'host': Utils.get_endpoint(auth_response_body.get('Endpoint'), use_accelerate, self._endpoint_type),
+                'host': auth_response_body.get('Endpoint'),
                 'OSSAccessKeyId': auth_response_body.get('AccessKeyId'),
                 'policy': auth_response_body.get('EncodedPolicy'),
                 'Signature': auth_response_body.get('Signature'),
@@ -1015,7 +1015,7 @@ class Client(OpenApiClient):
                 'file': file_obj,
                 'success_action_status': '201'
             }
-            self._post_ossobject(auth_response_body.get('Bucket'), oss_header, runtime)
+            self._upload_ossobject(auth_response_body.get('Bucket'), oss_header, use_accelerate, runtime)
             batch_delete_kv_with_high_capacity_req.url = f"http://{auth_response_body.get('Bucket')}.{auth_response_body.get('Endpoint')}/{auth_response_body.get('ObjectKey')}"
         batch_delete_kv_with_high_capacity_resp = self.batch_delete_kv_with_high_capacity_with_options(batch_delete_kv_with_high_capacity_req, runtime)
         return batch_delete_kv_with_high_capacity_resp
@@ -1088,7 +1088,7 @@ class Client(OpenApiClient):
                 content_type = ''
             )
             oss_header = {
-                'host': Utils.get_endpoint(auth_response_body.get('Endpoint'), use_accelerate, self._endpoint_type),
+                'host': auth_response_body.get('Endpoint'),
                 'OSSAccessKeyId': auth_response_body.get('AccessKeyId'),
                 'policy': auth_response_body.get('EncodedPolicy'),
                 'Signature': auth_response_body.get('Signature'),
@@ -1096,7 +1096,7 @@ class Client(OpenApiClient):
                 'file': file_obj,
                 'success_action_status': '201'
             }
-            await self._post_ossobject_async(auth_response_body.get('Bucket'), oss_header, runtime)
+            await self._upload_ossobject_async(auth_response_body.get('Bucket'), oss_header, use_accelerate, runtime)
             batch_delete_kv_with_high_capacity_req.url = f"http://{auth_response_body.get('Bucket')}.{auth_response_body.get('Endpoint')}/{auth_response_body.get('ObjectKey')}"
         batch_delete_kv_with_high_capacity_resp = await self.batch_delete_kv_with_high_capacity_with_options_async(batch_delete_kv_with_high_capacity_req, runtime)
         return batch_delete_kv_with_high_capacity_resp
@@ -1431,7 +1431,7 @@ class Client(OpenApiClient):
                 content_type = ''
             )
             oss_header = {
-                'host': Utils.get_endpoint(auth_response_body.get('Endpoint'), use_accelerate, self._endpoint_type),
+                'host': auth_response_body.get('Endpoint'),
                 'OSSAccessKeyId': auth_response_body.get('AccessKeyId'),
                 'policy': auth_response_body.get('EncodedPolicy'),
                 'Signature': auth_response_body.get('Signature'),
@@ -1439,7 +1439,7 @@ class Client(OpenApiClient):
                 'file': file_obj,
                 'success_action_status': '201'
             }
-            self._post_ossobject(auth_response_body.get('Bucket'), oss_header, runtime)
+            self._upload_ossobject(auth_response_body.get('Bucket'), oss_header, use_accelerate, runtime)
             batch_put_kv_with_high_capacity_req.url = f"http://{auth_response_body.get('Bucket')}.{auth_response_body.get('Endpoint')}/{auth_response_body.get('ObjectKey')}"
         batch_put_kv_with_high_capacity_resp = self.batch_put_kv_with_high_capacity_with_options(batch_put_kv_with_high_capacity_req, runtime)
         return batch_put_kv_with_high_capacity_resp
@@ -1512,7 +1512,7 @@ class Client(OpenApiClient):
                 content_type = ''
             )
             oss_header = {
-                'host': Utils.get_endpoint(auth_response_body.get('Endpoint'), use_accelerate, self._endpoint_type),
+                'host': auth_response_body.get('Endpoint'),
                 'OSSAccessKeyId': auth_response_body.get('AccessKeyId'),
                 'policy': auth_response_body.get('EncodedPolicy'),
                 'Signature': auth_response_body.get('Signature'),
@@ -1520,7 +1520,7 @@ class Client(OpenApiClient):
                 'file': file_obj,
                 'success_action_status': '201'
             }
-            await self._post_ossobject_async(auth_response_body.get('Bucket'), oss_header, runtime)
+            await self._upload_ossobject_async(auth_response_body.get('Bucket'), oss_header, use_accelerate, runtime)
             batch_put_kv_with_high_capacity_req.url = f"http://{auth_response_body.get('Bucket')}.{auth_response_body.get('Endpoint')}/{auth_response_body.get('ObjectKey')}"
         batch_put_kv_with_high_capacity_resp = await self.batch_put_kv_with_high_capacity_with_options_async(batch_put_kv_with_high_capacity_req, runtime)
         return batch_put_kv_with_high_capacity_resp
@@ -6785,6 +6785,108 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.create_transport_layer_application_with_options_async(request, runtime)
 
+    def create_tunnel_route_with_options(
+        self,
+        tmp_req: main_models.CreateTunnelRouteRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateTunnelRouteResponse:
+        tmp_req.validate()
+        request = main_models.CreateTunnelRouteShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.v_switch_ids):
+            request.v_switch_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.v_switch_ids, 'VSwitchIds', 'json')
+        query = {}
+        if not DaraCore.is_null(request.description):
+            query['Description'] = request.description
+        if not DaraCore.is_null(request.endpoint):
+            query['Endpoint'] = request.endpoint
+        if not DaraCore.is_null(request.region):
+            query['Region'] = request.region
+        if not DaraCore.is_null(request.type):
+            query['Type'] = request.type
+        if not DaraCore.is_null(request.v_switch_ids_shrink):
+            query['VSwitchIds'] = request.v_switch_ids_shrink
+        if not DaraCore.is_null(request.vpc_id):
+            query['VpcId'] = request.vpc_id
+        if not DaraCore.is_null(request.vpc_tunnel_id):
+            query['VpcTunnelId'] = request.vpc_tunnel_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateTunnelRoute',
+            version = '2024-09-10',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateTunnelRouteResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_tunnel_route_with_options_async(
+        self,
+        tmp_req: main_models.CreateTunnelRouteRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateTunnelRouteResponse:
+        tmp_req.validate()
+        request = main_models.CreateTunnelRouteShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.v_switch_ids):
+            request.v_switch_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.v_switch_ids, 'VSwitchIds', 'json')
+        query = {}
+        if not DaraCore.is_null(request.description):
+            query['Description'] = request.description
+        if not DaraCore.is_null(request.endpoint):
+            query['Endpoint'] = request.endpoint
+        if not DaraCore.is_null(request.region):
+            query['Region'] = request.region
+        if not DaraCore.is_null(request.type):
+            query['Type'] = request.type
+        if not DaraCore.is_null(request.v_switch_ids_shrink):
+            query['VSwitchIds'] = request.v_switch_ids_shrink
+        if not DaraCore.is_null(request.vpc_id):
+            query['VpcId'] = request.vpc_id
+        if not DaraCore.is_null(request.vpc_tunnel_id):
+            query['VpcTunnelId'] = request.vpc_tunnel_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateTunnelRoute',
+            version = '2024-09-10',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateTunnelRouteResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_tunnel_route(
+        self,
+        request: main_models.CreateTunnelRouteRequest,
+    ) -> main_models.CreateTunnelRouteResponse:
+        runtime = RuntimeOptions()
+        return self.create_tunnel_route_with_options(request, runtime)
+
+    async def create_tunnel_route_async(
+        self,
+        request: main_models.CreateTunnelRouteRequest,
+    ) -> main_models.CreateTunnelRouteResponse:
+        runtime = RuntimeOptions()
+        return await self.create_tunnel_route_with_options_async(request, runtime)
+
     def create_url_observation_with_options(
         self,
         request: main_models.CreateUrlObservationRequest,
@@ -7232,6 +7334,92 @@ class Client(OpenApiClient):
     ) -> main_models.CreateVideoProcessingResponse:
         runtime = RuntimeOptions()
         return await self.create_video_processing_with_options_async(request, runtime)
+
+    def create_vpc_tunnel_with_options(
+        self,
+        tmp_req: main_models.CreateVpcTunnelRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateVpcTunnelResponse:
+        tmp_req.validate()
+        request = main_models.CreateVpcTunnelShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.routes):
+            request.routes_shrink = Utils.array_to_string_with_specified_style(tmp_req.routes, 'Routes', 'json')
+        query = {}
+        if not DaraCore.is_null(request.description):
+            query['Description'] = request.description
+        if not DaraCore.is_null(request.name):
+            query['Name'] = request.name
+        if not DaraCore.is_null(request.routes_shrink):
+            query['Routes'] = request.routes_shrink
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateVpcTunnel',
+            version = '2024-09-10',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateVpcTunnelResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_vpc_tunnel_with_options_async(
+        self,
+        tmp_req: main_models.CreateVpcTunnelRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateVpcTunnelResponse:
+        tmp_req.validate()
+        request = main_models.CreateVpcTunnelShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.routes):
+            request.routes_shrink = Utils.array_to_string_with_specified_style(tmp_req.routes, 'Routes', 'json')
+        query = {}
+        if not DaraCore.is_null(request.description):
+            query['Description'] = request.description
+        if not DaraCore.is_null(request.name):
+            query['Name'] = request.name
+        if not DaraCore.is_null(request.routes_shrink):
+            query['Routes'] = request.routes_shrink
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateVpcTunnel',
+            version = '2024-09-10',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateVpcTunnelResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_vpc_tunnel(
+        self,
+        request: main_models.CreateVpcTunnelRequest,
+    ) -> main_models.CreateVpcTunnelResponse:
+        runtime = RuntimeOptions()
+        return self.create_vpc_tunnel_with_options(request, runtime)
+
+    async def create_vpc_tunnel_async(
+        self,
+        request: main_models.CreateVpcTunnelRequest,
+    ) -> main_models.CreateVpcTunnelResponse:
+        runtime = RuntimeOptions()
+        return await self.create_vpc_tunnel_with_options_async(request, runtime)
 
     def create_waf_rule_with_options(
         self,
@@ -11489,6 +11677,76 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.delete_transport_layer_application_with_options_async(request, runtime)
 
+    def delete_tunnel_route_with_options(
+        self,
+        request: main_models.DeleteTunnelRouteRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteTunnelRouteResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.tunnel_route_id):
+            query['TunnelRouteId'] = request.tunnel_route_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteTunnelRoute',
+            version = '2024-09-10',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteTunnelRouteResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def delete_tunnel_route_with_options_async(
+        self,
+        request: main_models.DeleteTunnelRouteRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteTunnelRouteResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.tunnel_route_id):
+            query['TunnelRouteId'] = request.tunnel_route_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteTunnelRoute',
+            version = '2024-09-10',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteTunnelRouteResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def delete_tunnel_route(
+        self,
+        request: main_models.DeleteTunnelRouteRequest,
+    ) -> main_models.DeleteTunnelRouteResponse:
+        runtime = RuntimeOptions()
+        return self.delete_tunnel_route_with_options(request, runtime)
+
+    async def delete_tunnel_route_async(
+        self,
+        request: main_models.DeleteTunnelRouteRequest,
+    ) -> main_models.DeleteTunnelRouteResponse:
+        runtime = RuntimeOptions()
+        return await self.delete_tunnel_route_with_options_async(request, runtime)
+
     def delete_url_observation_with_options(
         self,
         request: main_models.DeleteUrlObservationRequest,
@@ -11858,6 +12116,76 @@ class Client(OpenApiClient):
     ) -> main_models.DeleteVideoProcessingResponse:
         runtime = RuntimeOptions()
         return await self.delete_video_processing_with_options_async(request, runtime)
+
+    def delete_vpc_tunnel_with_options(
+        self,
+        request: main_models.DeleteVpcTunnelRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteVpcTunnelResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.vpc_tunnel_id):
+            query['VpcTunnelId'] = request.vpc_tunnel_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteVpcTunnel',
+            version = '2024-09-10',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteVpcTunnelResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def delete_vpc_tunnel_with_options_async(
+        self,
+        request: main_models.DeleteVpcTunnelRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteVpcTunnelResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.vpc_tunnel_id):
+            query['VpcTunnelId'] = request.vpc_tunnel_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteVpcTunnel',
+            version = '2024-09-10',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteVpcTunnelResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def delete_vpc_tunnel(
+        self,
+        request: main_models.DeleteVpcTunnelRequest,
+    ) -> main_models.DeleteVpcTunnelResponse:
+        runtime = RuntimeOptions()
+        return self.delete_vpc_tunnel_with_options(request, runtime)
+
+    async def delete_vpc_tunnel_async(
+        self,
+        request: main_models.DeleteVpcTunnelRequest,
+    ) -> main_models.DeleteVpcTunnelResponse:
+        runtime = RuntimeOptions()
+        return await self.delete_vpc_tunnel_with_options_async(request, runtime)
 
     def delete_waf_rule_with_options(
         self,
@@ -14606,6 +14934,66 @@ class Client(OpenApiClient):
     ) -> main_models.DescribeSiteWafTopDataResponse:
         runtime = RuntimeOptions()
         return await self.describe_site_waf_top_data_with_options_async(request, runtime)
+
+    def describe_static_ipprice_with_options(
+        self,
+        request: main_models.DescribeStaticIPPriceRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeStaticIPPriceResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest()
+        params = open_api_util_models.Params(
+            action = 'DescribeStaticIPPrice',
+            version = '2024-09-10',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeStaticIPPriceResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def describe_static_ipprice_with_options_async(
+        self,
+        request: main_models.DescribeStaticIPPriceRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeStaticIPPriceResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest()
+        params = open_api_util_models.Params(
+            action = 'DescribeStaticIPPrice',
+            version = '2024-09-10',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeStaticIPPriceResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def describe_static_ipprice(
+        self,
+        request: main_models.DescribeStaticIPPriceRequest,
+    ) -> main_models.DescribeStaticIPPriceResponse:
+        runtime = RuntimeOptions()
+        return self.describe_static_ipprice_with_options(request, runtime)
+
+    async def describe_static_ipprice_async(
+        self,
+        request: main_models.DescribeStaticIPPriceRequest,
+    ) -> main_models.DescribeStaticIPPriceResponse:
+        runtime = RuntimeOptions()
+        return await self.describe_static_ipprice_with_options_async(request, runtime)
 
     def describe_trace_diagnose_report_with_options(
         self,
@@ -21661,6 +22049,76 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.get_transport_layer_application_with_options_async(request, runtime)
 
+    def get_tunnel_route_with_options(
+        self,
+        request: main_models.GetTunnelRouteRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetTunnelRouteResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.tunnel_route_id):
+            query['TunnelRouteId'] = request.tunnel_route_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetTunnelRoute',
+            version = '2024-09-10',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetTunnelRouteResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_tunnel_route_with_options_async(
+        self,
+        request: main_models.GetTunnelRouteRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetTunnelRouteResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.tunnel_route_id):
+            query['TunnelRouteId'] = request.tunnel_route_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetTunnelRoute',
+            version = '2024-09-10',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetTunnelRouteResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_tunnel_route(
+        self,
+        request: main_models.GetTunnelRouteRequest,
+    ) -> main_models.GetTunnelRouteResponse:
+        runtime = RuntimeOptions()
+        return self.get_tunnel_route_with_options(request, runtime)
+
+    async def get_tunnel_route_async(
+        self,
+        request: main_models.GetTunnelRouteRequest,
+    ) -> main_models.GetTunnelRouteResponse:
+        runtime = RuntimeOptions()
+        return await self.get_tunnel_route_with_options_async(request, runtime)
+
     def get_upload_task_with_options(
         self,
         request: main_models.GetUploadTaskRequest,
@@ -22076,6 +22534,76 @@ class Client(OpenApiClient):
     ) -> main_models.GetVideoProcessingResponse:
         runtime = RuntimeOptions()
         return await self.get_video_processing_with_options_async(request, runtime)
+
+    def get_vpc_tunnel_with_options(
+        self,
+        request: main_models.GetVpcTunnelRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetVpcTunnelResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.vpc_tunnel_id):
+            query['VpcTunnelId'] = request.vpc_tunnel_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetVpcTunnel',
+            version = '2024-09-10',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetVpcTunnelResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_vpc_tunnel_with_options_async(
+        self,
+        request: main_models.GetVpcTunnelRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetVpcTunnelResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.vpc_tunnel_id):
+            query['VpcTunnelId'] = request.vpc_tunnel_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetVpcTunnel',
+            version = '2024-09-10',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetVpcTunnelResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_vpc_tunnel(
+        self,
+        request: main_models.GetVpcTunnelRequest,
+    ) -> main_models.GetVpcTunnelResponse:
+        runtime = RuntimeOptions()
+        return self.get_vpc_tunnel_with_options(request, runtime)
+
+    async def get_vpc_tunnel_async(
+        self,
+        request: main_models.GetVpcTunnelRequest,
+    ) -> main_models.GetVpcTunnelResponse:
+        runtime = RuntimeOptions()
+        return await self.get_vpc_tunnel_with_options_async(request, runtime)
 
     def get_waf_bot_app_key_with_options(
         self,
@@ -27711,6 +28239,104 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.list_transport_layer_applications_with_options_async(request, runtime)
 
+    def list_tunnel_routes_with_options(
+        self,
+        request: main_models.ListTunnelRoutesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListTunnelRoutesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.page_number):
+            query['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.region):
+            query['Region'] = request.region
+        if not DaraCore.is_null(request.sort_by):
+            query['SortBy'] = request.sort_by
+        if not DaraCore.is_null(request.sort_order):
+            query['SortOrder'] = request.sort_order
+        if not DaraCore.is_null(request.status):
+            query['Status'] = request.status
+        if not DaraCore.is_null(request.type):
+            query['Type'] = request.type
+        if not DaraCore.is_null(request.vpc_tunnel_id):
+            query['VpcTunnelId'] = request.vpc_tunnel_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListTunnelRoutes',
+            version = '2024-09-10',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListTunnelRoutesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_tunnel_routes_with_options_async(
+        self,
+        request: main_models.ListTunnelRoutesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListTunnelRoutesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.page_number):
+            query['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.region):
+            query['Region'] = request.region
+        if not DaraCore.is_null(request.sort_by):
+            query['SortBy'] = request.sort_by
+        if not DaraCore.is_null(request.sort_order):
+            query['SortOrder'] = request.sort_order
+        if not DaraCore.is_null(request.status):
+            query['Status'] = request.status
+        if not DaraCore.is_null(request.type):
+            query['Type'] = request.type
+        if not DaraCore.is_null(request.vpc_tunnel_id):
+            query['VpcTunnelId'] = request.vpc_tunnel_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListTunnelRoutes',
+            version = '2024-09-10',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListTunnelRoutesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_tunnel_routes(
+        self,
+        request: main_models.ListTunnelRoutesRequest,
+    ) -> main_models.ListTunnelRoutesResponse:
+        runtime = RuntimeOptions()
+        return self.list_tunnel_routes_with_options(request, runtime)
+
+    async def list_tunnel_routes_async(
+        self,
+        request: main_models.ListTunnelRoutesRequest,
+    ) -> main_models.ListTunnelRoutesResponse:
+        runtime = RuntimeOptions()
+        return await self.list_tunnel_routes_with_options_async(request, runtime)
+
     def list_upload_tasks_with_options(
         self,
         request: main_models.ListUploadTasksRequest,
@@ -28322,6 +28948,96 @@ class Client(OpenApiClient):
     ) -> main_models.ListVideoProcessingsResponse:
         runtime = RuntimeOptions()
         return await self.list_video_processings_with_options_async(request, runtime)
+
+    def list_vpc_tunnels_with_options(
+        self,
+        request: main_models.ListVpcTunnelsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListVpcTunnelsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.name):
+            query['Name'] = request.name
+        if not DaraCore.is_null(request.page_number):
+            query['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.sort_by):
+            query['SortBy'] = request.sort_by
+        if not DaraCore.is_null(request.sort_order):
+            query['SortOrder'] = request.sort_order
+        if not DaraCore.is_null(request.status):
+            query['Status'] = request.status
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListVpcTunnels',
+            version = '2024-09-10',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListVpcTunnelsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_vpc_tunnels_with_options_async(
+        self,
+        request: main_models.ListVpcTunnelsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListVpcTunnelsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.name):
+            query['Name'] = request.name
+        if not DaraCore.is_null(request.page_number):
+            query['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.sort_by):
+            query['SortBy'] = request.sort_by
+        if not DaraCore.is_null(request.sort_order):
+            query['SortOrder'] = request.sort_order
+        if not DaraCore.is_null(request.status):
+            query['Status'] = request.status
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListVpcTunnels',
+            version = '2024-09-10',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListVpcTunnelsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_vpc_tunnels(
+        self,
+        request: main_models.ListVpcTunnelsRequest,
+    ) -> main_models.ListVpcTunnelsResponse:
+        runtime = RuntimeOptions()
+        return self.list_vpc_tunnels_with_options(request, runtime)
+
+    async def list_vpc_tunnels_async(
+        self,
+        request: main_models.ListVpcTunnelsRequest,
+    ) -> main_models.ListVpcTunnelsResponse:
+        runtime = RuntimeOptions()
+        return await self.list_vpc_tunnels_with_options_async(request, runtime)
 
     def list_waf_managed_rules_with_options(
         self,
@@ -30023,6 +30739,76 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.purchase_rate_plan_with_options_async(request, runtime)
 
+    def purchase_static_ipinstance_with_options(
+        self,
+        request: main_models.PurchaseStaticIPInstanceRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.PurchaseStaticIPInstanceResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.site_instance_id):
+            query['SiteInstanceId'] = request.site_instance_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'PurchaseStaticIPInstance',
+            version = '2024-09-10',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.PurchaseStaticIPInstanceResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def purchase_static_ipinstance_with_options_async(
+        self,
+        request: main_models.PurchaseStaticIPInstanceRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.PurchaseStaticIPInstanceResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.site_instance_id):
+            query['SiteInstanceId'] = request.site_instance_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'PurchaseStaticIPInstance',
+            version = '2024-09-10',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.PurchaseStaticIPInstanceResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def purchase_static_ipinstance(
+        self,
+        request: main_models.PurchaseStaticIPInstanceRequest,
+    ) -> main_models.PurchaseStaticIPInstanceResponse:
+        runtime = RuntimeOptions()
+        return self.purchase_static_ipinstance_with_options(request, runtime)
+
+    async def purchase_static_ipinstance_async(
+        self,
+        request: main_models.PurchaseStaticIPInstanceRequest,
+    ) -> main_models.PurchaseStaticIPInstanceResponse:
+        runtime = RuntimeOptions()
+        return await self.purchase_static_ipinstance_with_options_async(request, runtime)
+
     def purge_caches_with_options(
         self,
         tmp_req: main_models.PurgeCachesRequest,
@@ -30357,7 +31143,7 @@ class Client(OpenApiClient):
                 content_type = ''
             )
             oss_header = {
-                'host': Utils.get_endpoint(auth_response_body.get('Endpoint'), use_accelerate, self._endpoint_type),
+                'host': auth_response_body.get('Endpoint'),
                 'OSSAccessKeyId': auth_response_body.get('AccessKeyId'),
                 'policy': auth_response_body.get('EncodedPolicy'),
                 'Signature': auth_response_body.get('Signature'),
@@ -30365,7 +31151,7 @@ class Client(OpenApiClient):
                 'file': file_obj,
                 'success_action_status': '201'
             }
-            self._post_ossobject(auth_response_body.get('Bucket'), oss_header, runtime)
+            self._upload_ossobject(auth_response_body.get('Bucket'), oss_header, use_accelerate, runtime)
             put_kv_with_high_capacity_req.url = f"http://{auth_response_body.get('Bucket')}.{auth_response_body.get('Endpoint')}/{auth_response_body.get('ObjectKey')}"
         put_kv_with_high_capacity_resp = self.put_kv_with_high_capacity_with_options(put_kv_with_high_capacity_req, runtime)
         return put_kv_with_high_capacity_resp
@@ -30438,7 +31224,7 @@ class Client(OpenApiClient):
                 content_type = ''
             )
             oss_header = {
-                'host': Utils.get_endpoint(auth_response_body.get('Endpoint'), use_accelerate, self._endpoint_type),
+                'host': auth_response_body.get('Endpoint'),
                 'OSSAccessKeyId': auth_response_body.get('AccessKeyId'),
                 'policy': auth_response_body.get('EncodedPolicy'),
                 'Signature': auth_response_body.get('Signature'),
@@ -30446,7 +31232,7 @@ class Client(OpenApiClient):
                 'file': file_obj,
                 'success_action_status': '201'
             }
-            await self._post_ossobject_async(auth_response_body.get('Bucket'), oss_header, runtime)
+            await self._upload_ossobject_async(auth_response_body.get('Bucket'), oss_header, use_accelerate, runtime)
             put_kv_with_high_capacity_req.url = f"http://{auth_response_body.get('Bucket')}.{auth_response_body.get('Endpoint')}/{auth_response_body.get('ObjectKey')}"
         put_kv_with_high_capacity_resp = await self.put_kv_with_high_capacity_with_options_async(put_kv_with_high_capacity_req, runtime)
         return put_kv_with_high_capacity_resp
@@ -38167,6 +38953,80 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.update_transport_layer_application_with_options_async(request, runtime)
 
+    def update_tunnel_route_with_options(
+        self,
+        request: main_models.UpdateTunnelRouteRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateTunnelRouteResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.description):
+            query['Description'] = request.description
+        if not DaraCore.is_null(request.tunnel_route_id):
+            query['TunnelRouteId'] = request.tunnel_route_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateTunnelRoute',
+            version = '2024-09-10',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateTunnelRouteResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_tunnel_route_with_options_async(
+        self,
+        request: main_models.UpdateTunnelRouteRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateTunnelRouteResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.description):
+            query['Description'] = request.description
+        if not DaraCore.is_null(request.tunnel_route_id):
+            query['TunnelRouteId'] = request.tunnel_route_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateTunnelRoute',
+            version = '2024-09-10',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateTunnelRouteResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_tunnel_route(
+        self,
+        request: main_models.UpdateTunnelRouteRequest,
+    ) -> main_models.UpdateTunnelRouteResponse:
+        runtime = RuntimeOptions()
+        return self.update_tunnel_route_with_options(request, runtime)
+
+    async def update_tunnel_route_async(
+        self,
+        request: main_models.UpdateTunnelRouteRequest,
+    ) -> main_models.UpdateTunnelRouteResponse:
+        runtime = RuntimeOptions()
+        return await self.update_tunnel_route_with_options_async(request, runtime)
+
     def update_url_observation_with_options(
         self,
         request: main_models.UpdateUrlObservationRequest,
@@ -38710,6 +39570,80 @@ class Client(OpenApiClient):
     ) -> main_models.UpdateVideoProcessingResponse:
         runtime = RuntimeOptions()
         return await self.update_video_processing_with_options_async(request, runtime)
+
+    def update_vpc_tunnel_with_options(
+        self,
+        request: main_models.UpdateVpcTunnelRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateVpcTunnelResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.description):
+            query['Description'] = request.description
+        if not DaraCore.is_null(request.vpc_tunnel_id):
+            query['VpcTunnelId'] = request.vpc_tunnel_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateVpcTunnel',
+            version = '2024-09-10',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateVpcTunnelResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_vpc_tunnel_with_options_async(
+        self,
+        request: main_models.UpdateVpcTunnelRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateVpcTunnelResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.description):
+            query['Description'] = request.description
+        if not DaraCore.is_null(request.vpc_tunnel_id):
+            query['VpcTunnelId'] = request.vpc_tunnel_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateVpcTunnel',
+            version = '2024-09-10',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateVpcTunnelResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_vpc_tunnel(
+        self,
+        request: main_models.UpdateVpcTunnelRequest,
+    ) -> main_models.UpdateVpcTunnelResponse:
+        runtime = RuntimeOptions()
+        return self.update_vpc_tunnel_with_options(request, runtime)
+
+    async def update_vpc_tunnel_async(
+        self,
+        request: main_models.UpdateVpcTunnelRequest,
+    ) -> main_models.UpdateVpcTunnelResponse:
+        runtime = RuntimeOptions()
+        return await self.update_vpc_tunnel_with_options_async(request, runtime)
 
     def update_waf_rule_with_options(
         self,
@@ -39583,7 +40517,7 @@ class Client(OpenApiClient):
                 content_type = ''
             )
             oss_header = {
-                'host': Utils.get_endpoint(auth_response_body.get('Endpoint'), use_accelerate, self._endpoint_type),
+                'host': auth_response_body.get('Endpoint'),
                 'OSSAccessKeyId': auth_response_body.get('AccessKeyId'),
                 'policy': auth_response_body.get('EncodedPolicy'),
                 'Signature': auth_response_body.get('Signature'),
@@ -39591,7 +40525,7 @@ class Client(OpenApiClient):
                 'file': file_obj,
                 'success_action_status': '201'
             }
-            self._post_ossobject(auth_response_body.get('Bucket'), oss_header, runtime)
+            self._upload_ossobject(auth_response_body.get('Bucket'), oss_header, use_accelerate, runtime)
             upload_file_req.url = f"http://{auth_response_body.get('Bucket')}.{auth_response_body.get('Endpoint')}/{auth_response_body.get('ObjectKey')}"
         upload_file_resp = self.upload_file_with_options(upload_file_req, runtime)
         return upload_file_resp
@@ -39664,7 +40598,7 @@ class Client(OpenApiClient):
                 content_type = ''
             )
             oss_header = {
-                'host': Utils.get_endpoint(auth_response_body.get('Endpoint'), use_accelerate, self._endpoint_type),
+                'host': auth_response_body.get('Endpoint'),
                 'OSSAccessKeyId': auth_response_body.get('AccessKeyId'),
                 'policy': auth_response_body.get('EncodedPolicy'),
                 'Signature': auth_response_body.get('Signature'),
@@ -39672,7 +40606,7 @@ class Client(OpenApiClient):
                 'file': file_obj,
                 'success_action_status': '201'
             }
-            await self._post_ossobject_async(auth_response_body.get('Bucket'), oss_header, runtime)
+            await self._upload_ossobject_async(auth_response_body.get('Bucket'), oss_header, use_accelerate, runtime)
             upload_file_req.url = f"http://{auth_response_body.get('Bucket')}.{auth_response_body.get('Endpoint')}/{auth_response_body.get('ObjectKey')}"
         upload_file_resp = await self.upload_file_with_options_async(upload_file_req, runtime)
         return upload_file_resp
@@ -40066,3 +41000,29 @@ class Client(OpenApiClient):
     ) -> main_models.VerifySiteResponse:
         runtime = RuntimeOptions()
         return await self.verify_site_with_options_async(request, runtime)
+
+    def _upload_ossobject(
+        self,
+        bucket_name: str,
+        form: dict,
+        use_accelerate: bool,
+        runtime: RuntimeOptions,
+    ) -> dict:
+        oss_private_url = self.get_ossprivate_url(runtime)
+        if not DaraCore.is_null(oss_private_url) and oss_private_url != '':
+            return self.post_ossobject_with_url(oss_private_url, bucket_name, form, runtime)
+        form["host"] = Utils.get_endpoint(str(form.get("host")), use_accelerate, self._endpoint_type)
+        return self._post_ossobject(bucket_name, form, runtime)
+
+    async def _upload_ossobject_async(
+        self,
+        bucket_name: str,
+        form: dict,
+        use_accelerate: bool,
+        runtime: RuntimeOptions,
+    ) -> dict:
+        oss_private_url = self.get_ossprivate_url(runtime)
+        if not DaraCore.is_null(oss_private_url) and oss_private_url != '':
+            return await self.post_ossobject_with_url_async(oss_private_url, bucket_name, form, runtime)
+        form["host"] = Utils.get_endpoint(str(form.get("host")), use_accelerate, self._endpoint_type)
+        return await self._post_ossobject_async(bucket_name, form, runtime)

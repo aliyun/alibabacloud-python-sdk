@@ -12,16 +12,16 @@ class DeleteRoutineEnvironmentVariablesShrinkRequest(DaraModel):
         name: str = None,
     ):
         # The environment name. Valid values:
-        # - `staging`: the staging environment.
+        # - `staging`: the test environment.
         # - `production`: the production environment.
         # 
         # This parameter is required.
         self.env = env
-        # The keys of the environment variables to delete.
+        # The list of environment variable keys to delete.
         # 
         # This parameter is required.
         self.environment_variable_keys_shrink = environment_variable_keys_shrink
-        # The name of the routine.
+        # The name of the routine function.
         # 
         # This parameter is required.
         self.name = name

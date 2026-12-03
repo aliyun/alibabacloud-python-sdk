@@ -26,43 +26,48 @@ class UpdateLoadBalancerRequest(DaraModel):
         sub_region_pools: Any = None,
         ttl: int = None,
     ):
-        # The cross-pool back-to-origin configuration.
+        # The back-to-origin configuration across origin address pools.
         self.adaptive_routing = adaptive_routing
-        # The list of default pool IDs.
+        # The list of default address pool IDs.
         self.default_pools = default_pools
-        # The detailed description of the load balancing instance. This description facilitates management and identification.
+        # The detailed description of the load balancer, which facilitates management and identification.
         self.description = description
-        # Specifies whether the load balancing instance is enabled.
+        # Specifies whether the load balancer is enabled. Valid values:
         # 
         # - true: Enabled.
         # - false: Disabled.
         self.enabled = enabled
-        # The fallback pool ID. Traffic is routed to this pool when all other pools are unavailable.
+        # The fallback address pool ID. Traffic is routed to this pool when all other pools are unavailable.
         self.fallback_pool = fallback_pool
-        # The load balancing instance ID. You can invoke the [ListLoadBalancers](https://help.aliyun.com/document_detail/2868897.html) operation to obtain the load balancing instance ID.
+        # The load balancer ID. You can invoke the [ListLoadBalancers](https://help.aliyun.com/document_detail/2868897.html) operation to obtain the load balancer ID.
         # 
         # This parameter is required.
         self.id = id
-        # The monitor configuration for health checks.
+        # The monitor configuration, which is used for health checks.
         self.monitor = monitor
-        # The weighted round-robin configuration. This configuration controls the traffic distribution weights for different pools.
+        # The weighted round-robin configuration, which is used to control the traffic distribution weights of different address pools.
         self.random_steering = random_steering
-        # The pools that correspond to the primary regions.
+        # The address pools corresponding to the primary regions.
         self.region_pools = region_pools
-        # The list of rule configurations. This list is used to define behavior overrides under specific conditions.
+        # The list of rule configurations, which is used to define behavior overrides under specific conditions.
         self.rules = rules
-        # The session persistence policy. Valid values:
+        # The session persistence configuration. Valid values:
         # - off: Disabled.
         # - ip: Session persistence based on IP address.
         # - cookie: Session persistence based on cookie.
+        # - http_header: Session persistence based on HTTP header.
         self.session_affinity = session_affinity
         # The site ID. You can obtain the site ID by calling the [ListSites](~~ListSites~~) operation.
         # 
         # This parameter is required.
         self.site_id = site_id
-        # The load balancing policy.
+        # The load balancing policy. Valid values:
+        # 
+        # - geo: Geographic routing policy.
+        # - random: Weighted round-robin policy.
+        # - order: Active/standby policy.
         self.steering_policy = steering_policy
-        # The pools that correspond to the secondary regions. When multiple secondary regions share the same set of pools, you can concatenate multiple secondary regions with commas (,) to use as the key.
+        # The address pools corresponding to the secondary regions. When multiple secondary regions share the same set of address pools, you can concatenate multiple secondary regions with commas to use as the key.
         self.sub_region_pools = sub_region_pools
         # The time-to-live (TTL) value of the DNS record. Default value: 30. Valid values: 10 to 600.
         self.ttl = ttl
@@ -199,13 +204,13 @@ class UpdateLoadBalancerRequestRules(DaraModel):
         sequence: int = None,
         terminates: bool = None,
     ):
-        # The specified content to return in the response after a rule is matched.
+        # The specified content to be returned in the response after a rule is matched.
         self.fixed_response = fixed_response
-        # The load balancing configuration to modify for request rewriting after a rule is matched. The configured fields overwrite the corresponding fields in the load balancing instance configuration.
+        # The load balancing configuration modified for the corresponding request rewrite after a rule is matched. The configured fields override the corresponding fields in the load balancer configuration.
         self.overrides = overrides
-        # The rule content. This parameter uses conditional expressions to match user requests. This parameter is not required when you add a global configuration. Two scenarios are supported:
+        # The rule content, which uses a conditional expression to match user requests. This parameter is not required when you add a global configuration. This parameter applies to the following two scenarios:
         # - Match all incoming requests: Set the value to true.
-        # - Match specific requests: Set the value to a custom expression, such as (http.host eq \\"video.example.com\\").
+        # - Match specific requests: Set the value to a custom expression, such as (http.host eq "video.example.com").
         self.rule = rule
         # The rule switch. This parameter is not required when you add a global configuration. Valid values:
         # - on: Enabled.
@@ -213,9 +218,9 @@ class UpdateLoadBalancerRequestRules(DaraModel):
         self.rule_enable = rule_enable
         # The rule name. This parameter is not required when you add a global configuration.
         self.rule_name = rule_name
-        # The rule execution sequence. This parameter is optional. If you do not specify this parameter, rules are executed in the order they appear in the list. If you specify this parameter, the value must be an integer greater than 0. A larger value indicates a higher execution priority.
+        # The rule execution sequence. This parameter is optional. If you do not specify this parameter, rules are executed in the order they are listed. If you specify this parameter, the value must be an integer greater than 0. A larger value indicates a higher execution priority.
         self.sequence = sequence
-        # Specifies whether to stop executing subsequent rules.
+        # Specifies whether to stop executing subsequent rules. Valid values:
         # - true: Yes.
         # - false: No. This is the default value.
         self.terminates = terminates
@@ -339,7 +344,7 @@ class UpdateLoadBalancerRequestRandomSteering(DaraModel):
         default_weight: int = None,
         pool_weights: Dict[str, int] = None,
     ):
-        # The default round-robin weight for all pools that do not have a specific weight configured. Valid values: integers from 0 to 100.
+        # The default round-robin weight for all address pools that do not have a separately specified weight. Valid values: integers from 0 to 100.
         self.default_weight = default_weight
         # The weight configuration for each backend server pool. The key is the pool ID and the value is the weight coefficient. The weight coefficient indicates the proportion of relative traffic distribution.
         self.pool_weights = pool_weights
@@ -386,22 +391,22 @@ class UpdateLoadBalancerRequestMonitor(DaraModel):
         timeout: int = None,
         type: str = None,
     ):
-        # The number of consecutive failed probes required to consider the target unhealthy, such as 5.
+        # The number of consecutive failed probes required to determine a failed health check, such as 5.
         self.consecutive_down = consecutive_down
-        # The number of consecutive successful probes required to consider the target healthy, such as 3.
+        # The number of consecutive successful probes required to determine a successful health check, such as 3.
         self.consecutive_up = consecutive_up
-        # The expected status codes for a successful HTTP response, such as 200 and 202.
+        # The expected status codes, such as 200 and 202, which indicate successful HTTP responses.
         self.expected_codes = expected_codes
-        # Specifies whether to follow redirects.
+        # Specifies whether to follow redirects. Valid values:
         # 
         # - true: Yes.
         # - false: No.
         self.follow_redirects = follow_redirects
         # The monitor request header configuration.
         self.header = header
-        # The monitor interval, such as 60 seconds. This parameter specifies the check frequency.
+        # The monitor interval, such as 60 seconds, which specifies the check frequency.
         self.interval = interval
-        # The monitor request method, such as GET in the HTTP protocol.
+        # The monitor request method, such as GET, which is an HTTP method.
         self.method = method
         # The region where the probe nodes are located. Default value: Global. Valid values:
         # 
@@ -409,13 +414,21 @@ class UpdateLoadBalancerRequestMonitor(DaraModel):
         # - ChineseMainland: The Chinese mainland.
         # - OutsideChineseMainland: Global (excluding the Chinese mainland).
         self.monitoring_region = monitoring_region
-        # The health check path of the monitor, such as /healthcheck, which is the URI of the request.
+        # The monitor health check path, such as /healthcheck, which is the URI of the request.
         self.path = path
         # The origin server port.
         self.port = port
         # The health check timeout period, in seconds. Valid values: 1 to 10.
         self.timeout = timeout
-        # The monitor protocol type for health checks, such as HTTP. A value of off indicates that health checks are disabled.
+        # The monitor protocol type, such as HTTP, which is used for health checks. A value of off indicates that health checks are disabled. Valid values:
+        # 
+        # - TCP
+        # - UDP
+        # - SMTP
+        # - HTTPS
+        # - HTTP
+        # - ICMP Ping
+        # - off
         self.type = type
 
     def validate(self):
@@ -510,11 +523,12 @@ class UpdateLoadBalancerRequestAdaptiveRouting(DaraModel):
         failover_across_pools: bool = None,
         origin_level_retry: bool = None,
     ):
-        # Specifies whether to enable cross-pool back-to-origin routing.
+        # Specifies whether to route back-to-origin traffic across origin pools. Valid values:
         # 
         # - true: Yes.
         # - false: No.
         self.failover_across_pools = failover_across_pools
+        # Specifies whether to retry the next IP address if a back-to-origin request fails, the origin server is a domain name, and the domain name resolves to multiple IP addresses.
         self.origin_level_retry = origin_level_retry
 
     def validate(self):

@@ -15,7 +15,7 @@ class UpdateWaitingRoomRuleRequest(DaraModel):
     ):
         # The rule content. A conditional expression is used to match user requests. You do not need to specify this parameter when adding global Settings. Two scenarios are supported:
         # - Match all incoming requests: Set the value to true.
-        # - Match specific requests: Set the value to a custom expression, such as (http.host eq \\"video.example.com\\").
+        # - Match specific requests: Set the value to a custom expression, such as (http.host eq \"video.example.com\").
         # 
         # For the complete syntax of rule expressions, refer to
         # <props="china">https://www.alibabacloud.com/help/en/edge-security-acceleration/esa/user-guide/work-with-rules-engine/

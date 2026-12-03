@@ -13,11 +13,11 @@ class ModifyInstanceFeaturesRequest(DaraModel):
         instance_id: str = None,
         site_features: List[main_models.ModifyInstanceFeaturesRequestSiteFeatures] = None,
     ):
-        # The plan instance ID. You can call the [ListSites](https://help.aliyun.com/document_detail/2850189.html) operation to obtain the ID.
+        # Instance ID of the plan instance. You can obtain instance ID by calling the [ListSites](https://help.aliyun.com/document_detail/2850189.html) operation.
         # 
         # This parameter is required.
         self.instance_id = instance_id
-        # The list of site feature configurations.
+        # The list of site features.
         # 
         # This parameter is required.
         self.site_features = site_features
@@ -62,9 +62,11 @@ class ModifyInstanceFeaturesRequestSiteFeatures(DaraModel):
         features: str = None,
         site_id: int = None,
     ):
-        # The site feature configurations to modify.
+        # The site features to modify.
         self.features = features
-        # The site ID. You can call the [ListSites](https://help.aliyun.com/document_detail/2850189.html) operation to obtain the ID.
+        # The ID of the site. You can obtain the ID by calling the [ListSites](https://help.aliyun.com/document_detail/2850189.html) operation.
+        # 
+        # > You must specify SiteId when you call this operation. If you do not specify SiteId, the operation returns a 404 SiteNotFound error.
         self.site_id = site_id
 
     def validate(self):

@@ -75,7 +75,7 @@ class GetCacheRuleResponseBody(DaraModel):
         self.cache_reserve_eligibility = cache_reserve_eligibility
         # Specifies cookies whose presence is checked when generating a cache key. If a specified cookie exists in the request, its name (case-insensitive) is added to the cache key. Separate multiple cookie names with spaces. Cookie names can contain the following characters:
         # 
-        # - Symbols: ! # $ % & \\" \\* + - . ^ _ | \\~
+        # - Symbols: ! # $ % & \" \* + - . ^ _ | \~
         # 
         # - Digits: 0-9
         # 
@@ -83,7 +83,7 @@ class GetCacheRuleResponseBody(DaraModel):
         self.check_presence_cookie = check_presence_cookie
         # Specifies headers whose presence is checked when generating a cache key. If a specified header exists in the request, its name (case-insensitive) is added to the cache key. Separate multiple header names with spaces. Header names can contain the following characters:
         # 
-        # - Symbols: ! # $ % & \\" \\* + - . ^ _ | \\~
+        # - Symbols: ! # $ % & \" \* + - . ^ _ | \~
         # 
         # - Digits: 0-9
         # 
@@ -99,15 +99,15 @@ class GetCacheRuleResponseBody(DaraModel):
         self.config_type = config_type
         # The edge cache mode. Valid values:
         # 
-        # - `follow_origin`: Uses the origin server\\"s cache policy. If none is provided, the default policy applies.
+        # - `follow_origin`: Uses the origin server\"s cache policy. If none is provided, the default policy applies.
         # 
         # - `no_cache`: Does not cache content.
         # 
         # - `override_origin`: Overrides the origin cache policy.
         # 
-        # - `follow_origin_bypass`: Uses the origin server\\"s cache policy. If none is provided, content is not cached.
+        # - `follow_origin_bypass`: Uses the origin server\"s cache policy. If none is provided, content is not cached.
         # 
-        # - `follow_origin_override`: Uses the origin server\\"s cache policy. If none is provided, a custom cache TTL applies.
+        # - `follow_origin_override`: Uses the origin server\"s cache policy. If none is provided, a custom cache TTL applies.
         self.edge_cache_mode = edge_cache_mode
         # The edge cache TTL, in seconds.
         self.edge_cache_ttl = edge_cache_ttl
@@ -121,7 +121,7 @@ class GetCacheRuleResponseBody(DaraModel):
         self.edge_status_code_cache_ttl = edge_status_code_cache_ttl
         # Specifies the cookies to include in the cache key. Both the cookie names (case-insensitive) and their values are added to the key. Separate multiple cookie names with spaces. Cookie names can contain the following characters:
         # 
-        # - Symbols: ! # $ % & \\" \\* + - . ^ _ | \\~
+        # - Symbols: ! # $ % & \" \* + - . ^ _ | \~
         # 
         # - Digits: 0-9
         # 
@@ -129,7 +129,7 @@ class GetCacheRuleResponseBody(DaraModel):
         self.include_cookie = include_cookie
         # Specifies the headers to include in the cache key. Both the header names (case-insensitive) and their values are added to the key. Separate multiple header names with spaces. Header names can contain the following characters:
         # 
-        # - Symbols: ! # $ % & \\" \\* + - . ^ _ | \\~
+        # - Symbols: ! # $ % & \" \* + - . ^ _ | \~
         # 
         # - Digits: 0-9
         # 
@@ -189,19 +189,19 @@ class GetCacheRuleResponseBody(DaraModel):
         # 
         # - `off`: Disabled.
         self.sort_query_string_for_cache = sort_query_string_for_cache
-        # Specifies whether to include the client\\"s device type in the cache key. Valid values:
+        # Specifies whether to include the client\"s device type in the cache key. Valid values:
         # 
         # - `on`: Enabled.
         # 
         # - `off`: Disabled.
         self.user_device_type = user_device_type
-        # Specifies whether to include the client\\"s geographic location in the cache key. Valid values:
+        # Specifies whether to include the client\"s geographic location in the cache key. Valid values:
         # 
         # - `on`: Enabled.
         # 
         # - `off`: Disabled.
         self.user_geo = user_geo
-        # Specifies whether to include the client\\"s language in the cache key. Valid values:
+        # Specifies whether to include the client\"s language in the cache key. Valid values:
         # 
         # - `on`: Enabled.
         # 

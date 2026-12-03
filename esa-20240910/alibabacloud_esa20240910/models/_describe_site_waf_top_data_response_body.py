@@ -18,17 +18,17 @@ class DescribeSiteWafTopDataResponseBody(DaraModel):
     ):
         # The returned data.
         self.data = data
-        # The end of the time range for the returned data.
+        # The end time of the retrieved data.
         # 
-        # The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC+0.
+        # Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
         self.end_time = end_time
         # The request ID.
         self.request_id = request_id
-        # The sampling rate. Unit: %.
+        # The sampling rate, in percentage.
         self.sampling_rate = sampling_rate
-        # The beginning of the time range to query.
+        # The start time of the data to retrieve.
         # 
-        # Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC+0.
+        # Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
         self.start_time = start_time
 
     def validate(self):
@@ -94,7 +94,7 @@ class DescribeSiteWafTopDataResponseBodyData(DaraModel):
         self.detail_data = detail_data
         # The query dimensions.
         self.dimension_name = dimension_name
-        # The query metric value.
+        # The name of the query metric.
         self.field_name = field_name
 
     def validate(self):
@@ -143,7 +143,7 @@ class DescribeSiteWafTopDataResponseBodyDataDetailData(DaraModel):
         dimension_value: str = None,
         value: Any = None,
     ):
-        # The query dimension value.
+        # The value of the query dimension.
         self.dimension_value = dimension_value
         # The value.
         self.value = value

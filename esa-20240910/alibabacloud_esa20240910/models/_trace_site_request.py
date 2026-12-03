@@ -20,7 +20,7 @@ class TraceSiteRequest(DaraModel):
     ):
         # The HTTP request body.
         self.body = body
-        # The environment context. This parameter is optional.
+        # The context information. This parameter is optional.
         self.context = context
         # The cookie parameters.
         self.cookies = cookies
@@ -30,7 +30,7 @@ class TraceSiteRequest(DaraModel):
         self.method = method
         # The HTTP protocol.
         self.protocol = protocol
-        # The URL of the request.
+        # The request URL.
         # 
         # This parameter is required.
         self.url = url
@@ -120,9 +120,9 @@ class TraceSiteRequestHeaders(DaraModel):
         name: str = None,
         value: str = None,
     ):
-        # The HTTP request header name.
+        # The name of the HTTP request header.
         self.name = name
-        # The HTTP request header value.
+        # The value of the HTTP request header.
         self.value = value
 
     def validate(self):
@@ -157,9 +157,9 @@ class TraceSiteRequestCookies(DaraModel):
         name: str = None,
         value: str = None,
     ):
-        # The cookie name.
+        # The name of the cookie.
         self.name = name
-        # The cookie value.
+        # The value of the cookie.
         self.value = value
 
     def validate(self):
@@ -194,7 +194,7 @@ class TraceSiteRequestContext(DaraModel):
         geo_location: main_models.TraceSiteRequestContextGeoLocation = None,
         skip_challenge: bool = None,
     ):
-        # The simulated geolocation information.
+        # The simulated geographic location information.
         self.geo_location = geo_location
         # Specifies whether to skip the security challenge test.
         self.skip_challenge = skip_challenge
@@ -234,11 +234,11 @@ class TraceSiteRequestContextGeoLocation(DaraModel):
         isp_code: str = None,
         region_code: str = None,
     ):
-        # The country/region code.
+        # The country or region code.
         self.country_code = country_code
-        # The Internet service provider (ISP) code. This parameter is valid only when the country or region is the Chinese mainland.
+        # The ISP code. Valid only when the country or region is the Chinese mainland.
         self.isp_code = isp_code
-        # The region or province code. This parameter is valid only when the country or region is the Chinese mainland.
+        # The region or province code. Valid only when the country or region is the Chinese mainland.
         self.region_code = region_code
 
     def validate(self):
@@ -279,7 +279,7 @@ class TraceSiteRequestBody(DaraModel):
         json: Any = None,
         plain_text: str = None,
     ):
-        # The content in JSON format. If both JSON format content and plain text content are specified, the JSON format content takes precedence.
+        # The JSON-formatted content. If both JSON-formatted content and plain text content are specified, the JSON-formatted content takes precedence.
         self.json = json
         # The plain text content.
         self.plain_text = plain_text

@@ -19,7 +19,7 @@ class ListTraceTasksRequest(DaraModel):
     ):
         # The client IP address.
         self.client_ip = client_ip
-        # The diagnose ID.
+        # The diagnostic ID.
         self.diagnose_id = diagnose_id
         # The domain name to be diagnosed.
         self.domain_name = domain_name
@@ -27,13 +27,13 @@ class ListTraceTasksRequest(DaraModel):
         self.end_time = end_time
         # The page number. Default value: 1.
         self.page_number = page_number
-        # The number of entries per page. Valid values: any integer from 1 to 1000.
+        # The number of entries per page. Valid values: an integer from 1 to 1000.
         self.page_size = page_size
         # The start time. Time zone: UTC/GMT.
         self.start_time = start_time
         # The diagnostic task ID.
         self.task_id = task_id
-        # The trace ID of the diagnostic task.
+        # The diagnostic trace ID.
         self.trace_id = trace_id
 
     def validate(self):

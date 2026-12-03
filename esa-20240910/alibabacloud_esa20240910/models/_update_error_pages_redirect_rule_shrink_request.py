@@ -19,11 +19,11 @@ class UpdateErrorPagesRedirectRuleShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.config_id = config_id
-        # The error code redirect.
+        # The error code redirect configuration.
         self.error_pages_redirect_shrink = error_pages_redirect_shrink
-        # The rule content, which uses conditional expressions to match user requests. You do not need to specify this parameter when adding a global configuration. This parameter applies to the following scenarios:
+        # The rule content, which uses a conditional expression to match user requests. You do not need to specify this parameter when adding a global configuration. This parameter applies to the following scenarios:
         # - Match all incoming requests: Set the value to true.
-        # - Match specific requests: Set the value to a custom expression, such as (http.host eq \\"video.example.com\\").
+        # - Match specific requests: Set the value to a custom expression, such as (http.host eq "video.example.com").
         self.rule = rule
         # Specifies whether to enable the rule. You do not need to specify this parameter when adding a global configuration. Valid values:
         # - on: Enabled.

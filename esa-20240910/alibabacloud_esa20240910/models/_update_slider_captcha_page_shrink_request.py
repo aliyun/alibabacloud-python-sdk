@@ -26,7 +26,7 @@ class UpdateSliderCaptchaPageShrinkRequest(DaraModel):
         self.id = id
         # The name of the custom slider page.
         self.name = name
-        # The list of bound site IDs.
+        # The IDs of the bound sites.
         self.site_ids_shrink = site_ids_shrink
 
     def validate(self):

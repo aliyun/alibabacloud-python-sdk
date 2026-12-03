@@ -11,16 +11,18 @@ class SetHttpDDoSAttackRuleStatusRequest(DaraModel):
         site_id: int = None,
         status: str = None,
     ):
-        # The list of rule IDs to be operated on. Separate multiple IDs with commas (,).
-        # > You can obtain this parameter by calling the [DescribeHttpDDoSAttackRules](~~DescribeHttpDDoSAttackRules~~) operation.
+        # The IDs of the rules to be managed. Separate multiple IDs with commas (,).
+        # > You can call the [DescribeHttpDDoSAttackRules](~~DescribeHttpDDoSAttackRules~~) operation to obtain the rule IDs.
         # 
         # This parameter is required.
         self.rule_ids = rule_ids
-        # The site ID. You can obtain the site ID by calling the [ListSites](https://help.aliyun.com/document_detail/2850189.html) operation.
+        # The ID of the site. You can obtain the ID by calling the [ListSites](https://help.aliyun.com/document_detail/2850189.html) operation.
+        # 
+        # > The site must use the Enterprise Edition plan and pass the DDoS version check. Otherwise, the API returns the 403 SiteIdDDoSVersionCheckFailed error (DDoS version check failed for the site) or the 400 ErrSiteIdNoteEnterprise error (the site does not use the Enterprise Edition plan and cannot use this feature. Upgrade the site to the Enterprise Edition plan).
         # 
         # This parameter is required.
         self.site_id = site_id
-        # The rule status. Valid values:
+        # The status of the rule. Valid values:
         # 
         # - **on**: Enabled.
         # - **off**: Disabled.

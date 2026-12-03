@@ -13,17 +13,16 @@ class ListRoutineEnvironmentVariablesRequest(DaraModel):
         page_number: int = None,
         page_size: int = None,
     ):
-        # The environment name.
-        # 
+        # The name of the environment.
         # Valid values:
-        # - `production`: production environment
-        # - `staging`: staging environment
+        # - `production`: Production environment.
+        # - `staging`: Staging environment.
         # 
         # This parameter is required.
         self.env = env
-        # The keyword used to perform a case-insensitive fuzzy search on environment variable keys.
+        # The keyword used to perform a case-insensitive fuzzy search for environment variable keys and values.
         self.key_word = key_word
-        # The function name.
+        # The name of the function.
         # 
         # This parameter is required.
         self.name = name

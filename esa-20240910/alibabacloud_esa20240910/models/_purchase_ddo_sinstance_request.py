@@ -20,7 +20,7 @@ class PurchaseDDoSInstanceRequest(DaraModel):
         # 
         # This parameter is required.
         self.ddo_sburstable_domestic_protection = ddo_sburstable_domestic_protection
-        # The instance specifications for outside China.
+        # The instance specifications for regions outside China.
         # 
         # This parameter is required.
         self.ddo_sburstable_overseas_protection = ddo_sburstable_overseas_protection

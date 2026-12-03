@@ -22,37 +22,36 @@ class PurchaseRatePlanRequest(DaraModel):
     ):
         # The number of plans to purchase.
         self.amount = amount
-        # Specifies whether to enable automatic payment. Set this parameter to true when you directly call this operation.
+        # Specifies whether to enable automatic payment. Set this parameter to true when you directly call the operation.
         self.auto_pay = auto_pay
         # Specifies whether to enable auto-renewal. Valid values:
-        # - true: Auto-renewal is enabled.
-        # - false: Auto-renewal is disabled.
+        # - true: Enables auto-renewal.
+        # - false: Disables auto-renewal.
         self.auto_renew = auto_renew
         # The channel field.
         self.channel = channel
         # The billing method. Valid values:
-        # - PREPAY: subscription.
-        # - POSTPAY: pay-as-you-go.
-        # 
-        # Set this parameter to PREPAY when you directly call this operation.
+        # - PREPAY: Subscription.
+        # - POSTPAY: Pay-as-you-go.
+        # Set this parameter to PREPAY when you directly call the operation.
         self.charge_type = charge_type
         # The acceleration region. Valid values:
-        # - domestic: the Chinese mainland only.
-        # - global: global.
-        # - overseas: global (excluding the Chinese mainland).
+        # - domestic: The Chinese mainland only.
+        # - global: Global.
+        # - overseas: Global, excluding the Chinese mainland.
         self.coverage = coverage
         # The overage policy.
         self.overage_policy = overage_policy
-        # The purchase period, in months. This parameter is required when you directly call this operation.
+        # The subscription period. Unit: months. This parameter is required when you directly call the operation.
         self.period = period
-        # The plan code.
+        # The code of the plan.
         # 
         # China site
         # 
         # - Free Edition: entranceplan
-        # - Basic: basicplan
-        # - Standard: standardplan
-        # - Advanced: advancedplan
+        # - Basic Edition: basicplan
+        # - Standard Edition: standardplan
+        # - Advanced Edition: advancedplan
         # 
         # International site
         # 
@@ -60,14 +59,14 @@ class PurchaseRatePlanRequest(DaraModel):
         # - Pro: standardplan
         # - Premium: advancedpla
         self.plan_code = plan_code
-        # The plan name.
+        # The name of the plan.
         # 
         # China site
         # 
         # - Free Edition: entranceplan
-        # - Basic: basic
-        # - Standard: medium
-        # - Advanced: high
+        # - Basic Edition: basic
+        # - Standard Edition: medium
+        # - Advanced Edition: high
         # 
         # International site
         # 
@@ -75,9 +74,9 @@ class PurchaseRatePlanRequest(DaraModel):
         # - Pro: basicplan_intl
         # - Premium: vipplan_intl
         # 
-        # Note: For Enterprise Edition plans, the plan name is provided after backend configuration.
+        # Note: For Enterprise Edition plans, the plan name must be configured in the backend and then provided to the customer.
         self.plan_name = plan_name
-        # The site name.
+        # The name of the site.
         self.site_name = site_name
         # The site access type. Valid values:
         # - NS: NS access.

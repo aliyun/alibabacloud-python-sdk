@@ -110,7 +110,7 @@ class ListHttpRequestHeaderModificationRulesResponseBodyConfigs(DaraModel):
         self.request_header_modification = request_header_modification
         # The rule content, which uses conditional expressions to match user requests. You do not need to set this parameter when adding a global configuration. Two scenarios are supported:
         # - Match all incoming requests: Set the value to true.
-        # - Match specified requests: Set the value to a custom expression, such as (http.host eq \\"video.example.com\\").
+        # - Match specified requests: Set the value to a custom expression, such as (http.host eq \"video.example.com\").
         self.rule = rule
         # The rule switch. You do not need to set this parameter when adding a global configuration. Valid values:
         # - on: enabled.

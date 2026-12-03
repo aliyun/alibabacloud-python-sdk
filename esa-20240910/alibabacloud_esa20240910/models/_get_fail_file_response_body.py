@@ -10,7 +10,7 @@ class GetFailFileResponseBody(DaraModel):
         download_link: str = None,
         request_id: str = None,
     ):
-        # The download link for the failed task file.
+        # The download link for the files of the failed task.
         self.download_link = download_link
         # The request ID.
         self.request_id = request_id

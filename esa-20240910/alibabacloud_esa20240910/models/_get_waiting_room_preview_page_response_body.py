@@ -10,7 +10,7 @@ class GetWaitingRoomPreviewPageResponseBody(DaraModel):
         page_url: str = None,
         request_id: str = None,
     ):
-        # The waiting room preview page URL.
+        # The URL of the waiting room preview page.
         self.page_url = page_url
         # The request ID.
         self.request_id = request_id

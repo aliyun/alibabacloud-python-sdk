@@ -120,7 +120,6 @@ class ListAsyncTasksResponseBodyAsyncTasks(DaraModel):
         # The custom identifier set to associate with the task.
         self.task_key = task_key
         # The current status of the task. Valid values:
-        # 
         # - in_progress: The task is in progress.
         # - success: The task is completed.
         # - fail: The task failed.

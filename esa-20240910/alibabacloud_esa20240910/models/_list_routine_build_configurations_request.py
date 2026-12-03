@@ -9,7 +9,7 @@ class ListRoutineBuildConfigurationsRequest(DaraModel):
         self,
         routine_names: str = None,
     ):
-        # The list of ER routine names, separated by commas.
+        # The list of ER names, separated by commas.
         # 
         # This parameter is required.
         self.routine_names = routine_names

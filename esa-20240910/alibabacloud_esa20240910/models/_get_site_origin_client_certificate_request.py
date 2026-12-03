@@ -10,7 +10,7 @@ class GetSiteOriginClientCertificateRequest(DaraModel):
         id: str = None,
         site_id: int = None,
     ):
-        # The certificate ID.
+        # The certificate ID. You can call the UploadSiteOriginClientCertificate operation to upload an origin client certificate and obtain the ID from the response.
         # 
         # This parameter is required.
         self.id = id

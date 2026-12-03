@@ -17,11 +17,11 @@ class ApplyCertificateResponseBody(DaraModel):
     ):
         # The request ID.
         self.request_id = request_id
-        # The list of details for the free certificate applications.
+        # The list of free certificate application details.
         self.result = result
         # The site name.
         self.site_name = site_name
-        # The number of certificates applied for, which is the same as the number of specified domain names.
+        # The number of certificates applied for, which is equal to the number of domain names specified.
         self.total_count = total_count
 
     def validate(self):
@@ -77,7 +77,7 @@ class ApplyCertificateResponseBodyResult(DaraModel):
         id: str = None,
         status: str = None,
     ):
-        # The domain name of the certificate.
+        # The certificate domain name.
         self.domain = domain
         # The certificate ID.
         self.id = id

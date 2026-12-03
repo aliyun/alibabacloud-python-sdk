@@ -13,7 +13,7 @@ class PublishRoutineCodeVersionRequest(DaraModel):
     ):
         # The version number of the code to publish.
         self.code_version = code_version
-        # The environment name.
+        # The name of the environment.
         # 
         # This parameter is required.
         self.env = env

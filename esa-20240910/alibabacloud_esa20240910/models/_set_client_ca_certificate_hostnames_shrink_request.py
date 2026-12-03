@@ -11,7 +11,7 @@ class SetClientCaCertificateHostnamesShrinkRequest(DaraModel):
         id: str = None,
         site_id: int = None,
     ):
-        # A list of hostnames.
+        # The domain names.
         # 
         # This parameter is required.
         self.hostnames_shrink = hostnames_shrink

@@ -23,32 +23,33 @@ class ListPostpaidRatePlanInstancesRequest(DaraModel):
         # 
         # - false: Does not filter by this condition.
         self.check_remaining_site_quota = check_remaining_site_quota
-        # The instance ID, which is used to precisely query a single instance.
+        # The instance ID, used to precisely query a single instance.
         self.instance_id = instance_id
-        # The page number for paging. The value must be greater than or equal to 1.
+        # The page number for a paged query. The value must be greater than or equal to 1.
         self.page_number = page_number
-        # The page size for paging. Valid values: 1 to 500.
+        # The number of entries per page for a paged query. Valid values: 1 to 500.
         self.page_size = page_size
+        # The UID of the site plan owner. This parameter is not required by default and is only required when a cross-account shared site plan is used.
         self.resource_owner = resource_owner
-        # The field by which to sort the results. Valid values:
+        # Specifies the field by which to sort the results. Valid values:
         # 
         # - CreateTime: Sorts by creation time.
         self.sort_by = sort_by
         # The sort order. Valid values:
         # 
-        # - asc: Ascending order.
+        # * asc: Ascending order.
         # 
-        # - desc: Descending order.
+        # * desc: Descending order.
         self.sort_order = sort_order
         # The instance status. Valid values:
         # 
-        # - online: Normal.
+        # * online: Normal.
         # 
-        # - overdue: Overdue payment.
+        # * overdue: Overdue payment.
         # 
-        # - disable: Released.
+        # * disable: Released.
         self.status = status
-        # Specifies whether the instance has the Bot Management or Anti-DDoS add-on.
+        # Specifies whether Bot or DDoS protection is added to the instance.
         self.unrelated_type = unrelated_type
 
     def validate(self):

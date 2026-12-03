@@ -12,7 +12,7 @@ class CreateRoutineBuildConfigurationResponseBody(DaraModel):
     ):
         # The request ID.
         self.request_id = request_id
-        # The ER build configuration ID.
+        # The ID of the Edge Routine build configuration.
         self.routine_build_configuration_id = routine_build_configuration_id
 
     def validate(self):

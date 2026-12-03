@@ -108,9 +108,9 @@ class ListErrorPagesRedirectRulesResponseBodyConfigs(DaraModel):
         self.config_type = config_type
         # The error code redirection.
         self.error_pages_redirect = error_pages_redirect
-        # The rule content. Uses a conditional expression to match user requests. You do not need to set this parameter when adding a global configuration. Two scenarios are supported:
+        # The rule content, which uses a conditional expression to match user requests. You do not need to set this parameter when adding a global configuration. Two usage scenarios are available:
         # - Match all incoming requests: Set the value to true.
-        # - Match specific requests: Set the value to a custom expression, such as (http.host eq "video.example.com").
+        # - Match specific requests: Set the value to a custom expression, such as (http.host eq \"video.example.com\").
         self.rule = rule
         # The rule switch. You do not need to set this parameter when adding a global configuration. Valid values:
         # - on: Enabled.

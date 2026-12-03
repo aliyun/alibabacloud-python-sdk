@@ -10,7 +10,7 @@ class UpdateBotSpecRequest(DaraModel):
         bot_instance_level: str = None,
         instance_id: str = None,
     ):
-        # The bot instance specifications.
+        # The specifications of the bot instance.
         # 
         # This parameter is required.
         self.bot_instance_level = bot_instance_level

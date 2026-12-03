@@ -58,7 +58,7 @@ class ListRoutineBuildConfigurationsResponseBodyRoutineBuildConfigurations(DaraM
         latest_routine_build_task: main_models.ListRoutineBuildConfigurationsResponseBodyRoutineBuildConfigurationsLatestRoutineBuildTask = None,
         routine_build_configuration: main_models.ListRoutineBuildConfigurationsResponseBodyRoutineBuildConfigurationsRoutineBuildConfiguration = None,
     ):
-        # The latest ER build task information.
+        # The ER build task information.
         self.latest_routine_build_task = latest_routine_build_task
         # The ER build configuration information.
         self.routine_build_configuration = routine_build_configuration
@@ -111,7 +111,7 @@ class ListRoutineBuildConfigurationsResponseBodyRoutineBuildConfigurationsRoutin
         self.production_branch = production_branch
         # The repository name.
         self.repository = repository
-        # The ER routine name.
+        # The ER name.
         self.routine_name = routine_name
 
     def validate(self):
@@ -165,18 +165,17 @@ class ListRoutineBuildConfigurationsResponseBodyRoutineBuildConfigurationsLatest
         routine_name: str = None,
         status: str = None,
     ):
-        # The creation time, in ISO 8601 format (UTC), formatted as yyyy-MM-ddTHH:mm:ssZ.
+        # The creation time. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
         self.create_time = create_time
-        # The ER routine name.
+        # The ER name.
         self.routine_name = routine_name
         # The status of the build task. Valid values:
-        # 
-        # - int: Init.
-        # - pending: Pending.
-        # - building: Building.
-        # - succeed: Succeeded.
-        # - failed: Failed.
-        # - canceled: Canceled.
+        # - int: initialized
+        # - pending: preparing
+        # - building: building
+        # - succeed: succeeded
+        # - failed: failed
+        # - canceled: canceled
         self.status = status
 
     def validate(self):

@@ -9,7 +9,7 @@ class GetWaitingRoomPreviewPageRequest(DaraModel):
         self,
         custom_page_html: str = None,
     ):
-        # The custom waiting room page content. This parameter is required when the waiting room type is custom. The content must be URL-encoded.
+        # The custom content of the waiting room page. This parameter is required when the waiting room type is custom. The content must use Base64 encoding.
         # 
         # This parameter is required.
         self.custom_page_html = custom_page_html

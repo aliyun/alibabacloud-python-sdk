@@ -19,9 +19,9 @@ class ListPostpaidSitePlansResponseBody(DaraModel):
     ):
         # The page number. Default value: 1.
         self.page_number = page_number
-        # The page size. Default value: 20. Maximum value: 500. Valid values: any integer from 1 to 500.
+        # The number of entries per page. Default value: 20. Maximum value: 500. Valid values: any integer from 1 to 500.
         self.page_size = page_size
-        # The pay-as-you-go plan details.
+        # The details of the pay-as-you-go plan.
         self.plan_info = plan_info
         # The request ID.
         self.request_id = request_id
@@ -101,33 +101,33 @@ class ListPostpaidSitePlansResponseBodyPlanInfo(DaraModel):
         site_quota: str = None,
     ):
         # The billable methods of the plan. Valid values:
-        # - dps_month95: monthly 95th percentile billing method.
+        # - dps_month95: Monthly 95th percentile billing.
         self.billing_method = billing_method
         # The payment type. Valid values:
         # 
-        # - PREPAY: subscription.
-        # - POSTPAY: pay-as-you-go.
+        # - PREPAY: Subscription.
+        # - POSTPAY: Pay-as-you-go.
         self.billing_mode = billing_mode
-        # The acceleration regions to which sites can be added under the plan. Multiple values are separated by commas (,). Valid values:
+        # The acceleration regions for sites that can be added to the plan. Separate multiple values with commas (,). Valid values:
         # 
-        # - domestic: the Chinese mainland.
-        # - overseas: global (excluding the Chinese mainland).
-        # - global: global (including the Chinese mainland).
+        # - domestic: The Chinese mainland.
+        # - overseas: Global (excluding the Chinese mainland).
+        # - global: Global (including the Chinese mainland).
         self.coverages = coverages
-        # The name of the plan, which serves as a unique identifier in English.
+        # The name of the plan, which is uniquely identified in English.
         self.plan_name = plan_name
-        # The plan description.
+        # The description of the plan.
         self.plan_name_cn = plan_name_cn
         # The plan type of the plan instance. Valid values:
-        # - normal: fixed edition plan.
-        # - enterprise: enterprise edition plan.
+        # - normal: Fixed plan.
+        # - enterprise: Enterprise plan.
         self.plan_type = plan_type
-        # The sale status of the plan. Valid values for enterprise edition plans:
+        # The sales status of the plan. For Enterprise plans, valid values are:
         # 
-        # - saled: sold.
-        # - upgrading: specification change in progress.
+        # - saled: Sold.
+        # - upgrading: Upgrading or downgrading.
         self.sale_status = sale_status
-        # The site quantity quota.
+        # The quota for the number of sites.
         self.site_quota = site_quota
 
     def validate(self):

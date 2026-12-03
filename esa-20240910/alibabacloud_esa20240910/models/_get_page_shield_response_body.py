@@ -12,7 +12,7 @@ class GetPageShieldResponseBody(DaraModel):
         request_id: str = None,
         site_version: int = None,
     ):
-        # The switch status. Valid values:
+        # Indicates whether the feature is enabled. Valid values:
         # - on: Enabled.
         # - off: Disabled.
         self.enable = enable
@@ -20,7 +20,7 @@ class GetPageShieldResponseBody(DaraModel):
         self.report_uri = report_uri
         # The request ID.
         self.request_id = request_id
-        # The version number of the site. For sites with version management enabled, you can use this parameter to specify the site version on which the configuration takes effect. The default value is 0.
+        # The version number of the site. For a site with version management enabled, you can use this parameter to specify the site version to which the configuration applies. Default value: 0.
         self.site_version = site_version
 
     def validate(self):

@@ -13,9 +13,9 @@ class DescribeRatePlanPriceRequest(DaraModel):
     ):
         # The number of plans.
         self.amount = amount
-        # The purchase duration, in months.
+        # The subscription period, in months.
         self.period = period
-        # The plan name.
+        # The name of the plan.
         self.plan_name = plan_name
 
     def validate(self):

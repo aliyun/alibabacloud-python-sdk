@@ -126,7 +126,7 @@ class GetSiteResponseBodySiteModel(DaraModel):
         self.tags = tags
         # The time (in UTC) when the site was last updated, formatted in ISO 8601 (`yyyy-MM-ddTHH:mm:ssZ`).
         self.update_time = update_time
-        # Each key is a custom name server, and its value is a comma-separated list of the server\\"s IP addresses.
+        # Each key is a custom name server, and its value is a comma-separated list of the server\"s IP addresses.
         self.vanity_nslist = vanity_nslist
         # For sites onboarded via CNAME, you must configure this code as a TXT record.
         self.verify_code = verify_code

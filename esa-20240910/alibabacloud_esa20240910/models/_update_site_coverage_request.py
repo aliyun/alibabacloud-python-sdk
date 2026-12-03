@@ -11,15 +11,15 @@ class UpdateSiteCoverageRequest(DaraModel):
         site_id: int = None,
     ):
         # The target acceleration region. Valid values:
-        # - **domestic**: the Chinese mainland.
-        # - **global**: global.
-        # - **overseas**: global (excluding the Chinese mainland).
+        # - **domestic**: the Chinese mainland
+        # - **global**: global
+        # - **overseas**: global (excluding the Chinese mainland)
         # 
-        # <props="china">If you set this parameter to domestic or global, the site specified by SiteId must have an ICP filing.
+        # <props="china">If you set this parameter to domestic or global, the site specified by SiteId must have completed the ICP filing.
         # 
         # This parameter is required.
         self.coverage = coverage
-        # The ID of the site. You can call the [ListSites](https://help.aliyun.com/document_detail/2850189.html) operation to query the site ID.
+        # The ID of the site. You can call the [ListSites](https://help.aliyun.com/document_detail/2850189.html) operation to query the ID.
         # 
         # This parameter is required.
         self.site_id = site_id

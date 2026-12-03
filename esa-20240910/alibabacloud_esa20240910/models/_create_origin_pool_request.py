@@ -15,19 +15,18 @@ class CreateOriginPoolRequest(DaraModel):
         origins: List[main_models.CreateOriginPoolRequestOrigins] = None,
         site_id: int = None,
     ):
-        # Specifies whether the origin pool is enabled.
+        # Specifies whether the origin pool is enabled. Valid values:
         # 
-        # - `true`: enabled
-        # 
-        # - `false`: disabled
+        # - true: Enabled.
+        # - false: Disabled.
         self.enabled = enabled
         # The name of the origin pool. The name must be unique within a site.
         # 
         # This parameter is required.
         self.name = name
-        # The list of origins to add to the origin pool. Use an array to specify multiple origins.
+        # The origin servers added to the origin pool. Specify multiple origin servers as an array.
         self.origins = origins
-        # The site ID. To obtain this ID, call the [ListSites](https://help.aliyun.com/document_detail/2850189.html) operation.
+        # The site ID. You can call the [ListSites](https://help.aliyun.com/document_detail/2850189.html) operation to obtain the site ID.
         # 
         # This parameter is required.
         self.site_id = site_id
@@ -90,39 +89,34 @@ class CreateOriginPoolRequestOrigins(DaraModel):
         type: str = None,
         weight: int = None,
     ):
-        # The address of the origin. For example, www\\.example.com.
+        # The addresses of the origin server, such as www.example.com. If Type is set to tunnel_route, enter the decimal character string of an existing tunnel routing ID.
         self.address = address
-        # The authentication configuration for the origin. Required if the origin is an OSS or AWS S3 bucket that requires authentication.
+        # The authentication information. If the origin server is an OSS or S3 origin server that requires authentication, you must specify the authentication configuration.
         self.auth_conf = auth_conf
-        # Specifies whether the origin is enabled.
+        # Specifies whether the origin server is enabled. Valid values:
         # 
-        # - `true`: enabled
-        # 
-        # - `false`: disabled
+        # - true: Enabled.
+        # - false: Disabled.
         self.enabled = enabled
-        # The request header to include in back-to-origin requests. Only the `Host` header is supported.
+        # The request header included in back-to-origin requests. Only the Host header is supported.
         self.header = header
-        # The IP protocol version for back-to-origin requests. Valid values:
+        # The IP protocol version used for back-to-origin requests. Valid values:
         # 
-        # - `round_robin`: Default. Randomly selects an IPv4 or IPv6 origin.
-        # 
-        # - `ipv4_first`: Prioritizes IPv4 origins.
-        # 
-        # - `ipv6_first`: Prioritizes IPv6 origins.
-        # 
-        # - `follow`: Uses the same IP protocol version as the client\\"s request.
+        # - round_robin: the default policy. Randomly polls IPv4 or IPv6 origin servers.
+        # - ipv4_first: prioritizes IPv4 origin servers.
+        # - ipv6_first: prioritizes IPv6 origin servers.
+        # - follow: prioritizes the IP version used by the client.
         self.ip_version_policy = ip_version_policy
-        # The name of the origin. The name must be unique within the origin pool.
+        # The name of the origin server. The name must be unique within an origin pool.
         self.name = name
-        # The type of the origin. Valid values:
+        # The type of the origin server. Valid values:
         # 
-        # - `ip_domain`: An IP address or a domain name.
-        # 
-        # - `OSS`: An Alibaba Cloud OSS bucket.
-        # 
-        # - `S3`: An AWS S3 bucket.
+        # - ip_domain: an origin server specified by an IP address or a domain name.
+        # - OSS: an OSS origin server.
+        # - S3: an AWS S3 origin server.
+        # - tunnel_route: a tunnel route origin server. Set Address to an existing tunnel route ID. You do not need to specify InnerType and SourceInfo.
         self.type = type
-        # The weight of the origin. The value must be an integer from 0 to 100.
+        # The weight of the origin server. Valid values: integers from 0 to 100.
         self.weight = weight
 
     def validate(self):
@@ -202,19 +196,16 @@ class CreateOriginPoolRequestOriginsAuthConf(DaraModel):
         self.access_key = access_key
         # The authentication type. Valid values:
         # 
-        # - `public`: Public read/write. Use this for public OSS or AWS S3 buckets.
-        # 
-        # - `private_same_account`: Private authentication for an OSS bucket in the same Alibaba Cloud account.
-        # 
-        # - `private_cross_account`: Private authentication for an OSS bucket in a different Alibaba Cloud account.
-        # 
-        # - `private`: Private authentication for an AWS S3 bucket.
+        # - public: public read/write. Used when the origin server is an OSS or S3 origin server with public read/write access.
+        # - private_same_account: private access within the same account. Used when the origin server is an OSS origin server and the authentication type is private access within the same account.
+        # - private_cross_account: private access across accounts. Used when the origin server is an OSS origin server and the authentication type is private access across accounts.
+        # - private: private access. Used when the origin server is an S3 origin server and the authentication type is private access.
         self.auth_type = auth_type
-        # The region of the origin. Required for AWS S3 origins.
+        # The origin server region required when the origin server is AWS S3.
         self.region = region
         # The secret key required for private authentication.
         self.secret_key = secret_key
-        # The signature version. Required for AWS S3 origins.
+        # The signature version required when the origin server is AWS S3.
         self.version = version
 
     def validate(self):

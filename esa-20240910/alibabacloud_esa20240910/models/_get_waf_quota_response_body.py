@@ -64,7 +64,7 @@ class GetWafQuotaResponseBodyQuota(DaraModel):
         self.managed_rules_group = managed_rules_group
         # The quota information for custom response pages.
         self.page = page
-        # The quota information for scenario-specific protection rules.
+        # The quota information for scenario-specific protection.
         self.scene_policy = scene_policy
         # The quota information for slider CAPTCHA pages.
         self.slider_captcha_page = slider_captcha_page
@@ -142,7 +142,7 @@ class GetWafQuotaResponseBodyQuotaSliderCaptchaPage(DaraModel):
         enable: bool = None,
         number_total: main_models.WafQuotaInteger = None,
     ):
-        # Indicates whether slider CAPTCHA pages are enabled.
+        # The switch for slider CAPTCHA pages.
         self.enable = enable
         # The quantity quota for slider CAPTCHA pages.
         self.number_total = number_total
@@ -183,7 +183,7 @@ class GetWafQuotaResponseBodyQuotaScenePolicy(DaraModel):
     ):
         # Indicates whether the scenario-specific protection feature is enabled.
         self.enable = enable
-        # The total quantity quota for scenario-specific protection rules.
+        # The total quantity quota of allowed scenario-specific protection rules.
         self.number_total = number_total
 
     def validate(self):
@@ -221,11 +221,11 @@ class GetWafQuotaResponseBodyQuotaPage(DaraModel):
         enable: bool = None,
         number_total: main_models.WafQuotaInteger = None,
     ):
-        # The object that contains quota information for each Content-Type in custom response pages.
+        # The object that contains the quota information for each Content-Type in custom response pages.
         self.content_types = content_types
         # Indicates whether custom response pages are enabled.
         self.enable = enable
-        # The total quantity quota for custom response pages.
+        # The total quantity quota of allowed custom response pages.
         self.number_total = number_total
 
     def validate(self):
@@ -279,7 +279,7 @@ class GetWafQuotaResponseBodyQuotaManagedRulesGroup(DaraModel):
     ):
         # Indicates whether WAF managed rule groups are enabled.
         self.enable = enable
-        # The total quantity quota for WAF managed rule groups.
+        # The total quantity quota of allowed WAF managed rule groups.
         self.number_total = number_total
 
     def validate(self):
@@ -321,13 +321,13 @@ class GetWafQuotaResponseBodyQuotaList(DaraModel):
     ):
         # Indicates whether custom lists are enabled.
         self.enable = enable
-        # The object that contains quota information for each item type in custom lists.
+        # The object that contains the quota information for each item type in custom lists.
         self.items = items
-        # The quantity quota for items in each custom list.
+        # The quantity quota of allowed items in each custom list.
         self.number_items_per_list = number_items_per_list
-        # The total quantity quota for items across all custom lists.
+        # The total quantity quota of allowed items across all custom lists.
         self.number_items_total = number_items_total
-        # The total quantity quota for custom lists.
+        # The total quantity quota of allowed custom lists.
         self.number_total = number_total
 
     def validate(self):
@@ -399,7 +399,7 @@ class GetWafQuotaResponseBodyQuotaCaptcha(DaraModel):
     ):
         # Indicates whether CAPTCHA rules are enabled.
         self.enable = enable
-        # The total quantity quota for CAPTCHA rules.
+        # The total quantity quota of allowed CAPTCHA rules.
         self.number_total = number_total
 
     def validate(self):

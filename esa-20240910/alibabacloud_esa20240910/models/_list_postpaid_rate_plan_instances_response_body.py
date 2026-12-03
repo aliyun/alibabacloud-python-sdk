@@ -25,7 +25,7 @@ class ListPostpaidRatePlanInstancesResponseBody(DaraModel):
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
-        # The total number of entries.
+        # The total number of records.
         self.total_count = total_count
         # The total number of pages.
         self.total_page = total_page
@@ -107,33 +107,39 @@ class ListPostpaidRatePlanInstancesResponseBodyInstanceInfo(DaraModel):
         status: str = None,
     ):
         # The billing method. Valid values:
-        # - dps_month95: Monthly 95th percentile billing.
+        # - dps_month95: Monthly 95th Percentile.
         self.billing_method = billing_method
         # The billing mode. Valid values:
         # 
-        # - POSTPAY: Pay-as-you-go.
+        # * POSTPAY: Pay-as-you-go.
         self.billing_mode = billing_mode
-        # The acceleration regions for sites that can be bound to the instance. Multiple values are separated by commas (,). Valid values:
+        # The acceleration regions for sites that can be bound to the instance. Separate multiple values with commas (,). Valid values:
         # 
         # - domestic: The Chinese mainland.
         # - overseas: Global (excluding the Chinese mainland).
         # - global: Global (including the Chinese mainland).
         self.coverages = coverages
-        # The time when the instance was created. The time is displayed in UTC and formatted as yyyy-MM-ddTHH:mm:ssZ in accordance with the ISO 8601 standard.
+        # The time when the instance was created. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
         self.create_time = create_time
-        # The scheduled time for the specification change. The time is displayed in UTC and formatted as yyyy-MM-ddTHH:mm:ssZ in accordance with the ISO 8601 standard.
+        # The scheduled time for specification changes. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
         self.expected_update_time = expected_update_time
         # The instance ID.
         self.instance_id = instance_id
+        # The resource ownership owner ID.
         self.owner_id = owner_id
         # The English name of the plan.
         self.plan_name = plan_name
         # The Chinese name of the plan.
         self.plan_name_cn = plan_name_cn
-        # The plan type of the instance. Valid values:
-        # - normal: Standard plan.
+        # The plan type corresponding to the plan instance. Valid values:
+        # - normal: Fixed plan.
         # - enterprise: Enterprise plan.
         self.plan_type = plan_type
+        # The sharing type. Valid values:
+        # 
+        # - sharing: The current account has shared the plan instance with other accounts.
+        # - shared: Another account has shared the plan instance with the current account.
+        # - Empty: No sharing relationship.
         self.share_type = share_type
         # The site quota.
         self.site_quota = site_quota
@@ -264,7 +270,7 @@ class ListPostpaidRatePlanInstancesResponseBodyInstanceInfoSites(DaraModel):
         # - pending: The site is pending configuration.
         # - active: The site is activated.
         # - offline: The site is offline.
-        # - moved: The site is replaced.
+        # - moved: The site has been replaced.
         self.site_status = site_status
 
     def validate(self):

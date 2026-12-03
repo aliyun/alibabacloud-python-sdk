@@ -229,7 +229,7 @@ class GetLoadBalancerResponseBodyRules(DaraModel):
         self.overrides = overrides
         # The rule content, which uses conditional expressions to match user requests. This parameter is not required when you add a global configuration. Two scenarios are supported:
         # - Match all incoming requests: Set the value to true.
-        # - Match specific requests: Set the value to a custom expression, such as (http.host eq \\"video.example.com\\").
+        # - Match specific requests: Set the value to a custom expression, such as (http.host eq \"video.example.com\").
         self.rule = rule
         # The rule switch. This parameter is not required when you add a global configuration. Valid values:
         # - on: enabled.

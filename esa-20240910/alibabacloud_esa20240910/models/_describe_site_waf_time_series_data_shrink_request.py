@@ -13,9 +13,9 @@ class DescribeSiteWafTimeSeriesDataShrinkRequest(DaraModel):
         site_id: str = None,
         start_time: str = None,
     ):
-        # The end of the time range to query.
+        # The end time of the data to retrieve.
         # 
-        # Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC+0.
+        # Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
         # 
         # > The end time must be later than the start time.
         self.end_time = end_time
@@ -23,17 +23,17 @@ class DescribeSiteWafTimeSeriesDataShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.fields_shrink = fields_shrink
-        # The time granularity of the queried data. Unit: seconds.
+        # The time granularity of the queried data, in seconds.
         # 
-        # Based on the maximum time span of a single query, this parameter supports the values 60 (1 minute), 300 (5 minutes), 3600 (1 hour), and 86400 (1 day). For more information, see the **supported query time granularity** section above.
+        # Based on the maximum time span of a single query, this parameter supports the following values: 60 (1 minute), 300 (5 minutes), 3600 (1 hour), and 86400 (1 day). For more information, see **Supported time granularities** above.
         self.interval = interval
         # The site ID. You can call the [ListSites](~~ListSites~~) operation to obtain the site ID.
         # 
         # If this parameter is left empty, user-level data is queried.
         self.site_id = site_id
-        # The beginning of the time range to query.
+        # The start time of the data to retrieve.
         # 
-        # Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC+0.
+        # Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
         self.start_time = start_time
 
     def validate(self):

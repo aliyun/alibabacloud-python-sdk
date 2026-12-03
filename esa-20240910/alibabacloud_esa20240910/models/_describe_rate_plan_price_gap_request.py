@@ -12,11 +12,11 @@ class DescribeRatePlanPriceGapRequest(DaraModel):
         target_plan_code: str = None,
         target_plan_name: str = None,
     ):
-        # The target plan name. You can obtain this value from the [DescribeRatePlanPrice](~~DescribeRatePlanPrice~~) operation.
+        # The name of the target plan. You can obtain it by calling the [DescribeRatePlanPrice](~~DescribeRatePlanPrice~~) operation.
         self.instance_id = instance_id
-        # The specification change type. Valid values:
-        # - DOWNGRADE: downgrade.
-        # - UPGRADE: upgrade.
+        # The type of the specification change. Valid values:
+        # - DOWNGRADE: Downgrade.
+        # - UPGRADE: Upgrade.
         self.order_type = order_type
         # The code of the target plan for the specification change.
         self.target_plan_code = target_plan_code

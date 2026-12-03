@@ -29,7 +29,7 @@ class UpdateSliderCaptchaPageRequest(DaraModel):
         self.id = id
         # The name of the custom slider page.
         self.name = name
-        # The list of bound site IDs.
+        # The IDs of the bound sites.
         self.site_ids = site_ids
 
     def validate(self):
@@ -142,7 +142,7 @@ class UpdateSliderCaptchaPageRequestConfigsZh(DaraModel):
         # 
         # This parameter is required.
         self.show_request_id = show_request_id
-        # The color of the slider.
+        # The slider color.
         # 
         # This parameter is required.
         self.slider_color = slider_color
@@ -205,7 +205,7 @@ class UpdateSliderCaptchaPageRequestConfigsEn(DaraModel):
         # 
         # This parameter is required.
         self.show_request_id = show_request_id
-        # The color of the slider.
+        # The slider color.
         # 
         # This parameter is required.
         self.slider_color = slider_color

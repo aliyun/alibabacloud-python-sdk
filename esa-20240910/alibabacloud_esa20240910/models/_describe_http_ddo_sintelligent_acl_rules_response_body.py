@@ -90,19 +90,19 @@ class DescribeHttpDDoSIntelligentAclRulesResponseBodyRuleInfos(DaraModel):
         rule_id: int = None,
         rule_name: str = None,
     ):
-        # The mitigation action.
+        # The protection action.
         self.action = action
-        # The trigger condition of the rule.
+        # The rule trigger condition.
         self.condition = condition
-        # The ID of the mitigation rule used for log records.
+        # The protection rule ID used for log records.
         self.log_rule_id = log_rule_id
-        # The punishment duration. Unit: seconds.
+        # The block duration. Unit: seconds.
         self.punish_time = punish_time
-        # The name of the record.
+        # The record name.
         self.record_name = record_name
-        # The ID of the rule.
+        # The rule ID.
         self.rule_id = rule_id
-        # The name of the rule.
+        # The rule name.
         self.rule_name = rule_name
 
     def validate(self):

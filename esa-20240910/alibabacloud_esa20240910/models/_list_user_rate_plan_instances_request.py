@@ -28,10 +28,15 @@ class ListUserRatePlanInstancesRequest(DaraModel):
         self.check_remaining_site_quota = check_remaining_site_quota
         # Instance ID of the plan instance. You can obtain instance ID by calling the [ListSites](https://help.aliyun.com/document_detail/2850189.html) operation.
         self.instance_id = instance_id
+        # Specifies whether to filter site plan instances by sharing status. Valid values:
+        # 
+        # - `true`: Queries only shared site plan instances.
+        # - `false`: Queries only site plan instances owned by the current account.
+        # - If this parameter is not specified, all site plan instances are queried.
         self.is_shared = is_shared
-        # The page number Settings for paging in a paged query. Default value: **1**. Valid values: **1** to **100000**.
+        # The page number for a paged query. Default value: **1**. Valid values: **1** to **100000**.
         self.page_number = page_number
-        # The number of entries per page for paging in a paged query. Valid values: 1 to 500.
+        # The number of entries per page for a paged query. Valid values: 1 to 500.
         self.page_size = page_size
         # The name of the plan in English.
         self.plan_name_en = plan_name_en
@@ -40,33 +45,34 @@ class ListUserRatePlanInstancesRequest(DaraModel):
         # - normal: Fixed plan.
         # - enterprise: Enterprise plan.
         self.plan_type = plan_type
-        # Queries plan instances whose remaining validity period is within the specified number of days. The value must be a positive integer. Unit: days.
+        # The specified number of days to filter plan instances by their remaining validity period. Only positive integers are supported. Unit: days.
         self.remaining_expire_days = remaining_expire_days
+        # The UID of the owner of the site plan. By default, this parameter is not required. It is required only when a site plan is shared across accounts.
         self.resource_owner = resource_owner
-        # The sort field. By default, the instances are sorted by creation time. Valid values:
+        # The field by which to sort the results. By default, the results are sorted by creation time. Valid values:
         # 
-        # - **CreateTime**: The creation time.
-        # - **ExpireTime**: The expiration time.
+        # - **CreateTime**: Creation time.
+        # - **ExpireTime**: Expiration time.
         self.sort_by = sort_by
-        # The sort order. By default, the instances are sorted in descending order. Valid values:
+        # The sort order. By default, the results are sorted in descending order. Valid values:
         # 
         # - **asc**: Ascending order.
         # - **desc**: Descending order.
         self.sort_order = sort_order
-        # The instance status of the plan. Valid values:
-        # - **online**: The normal service status.
-        # - **offline**: The instance has expired but not overdue, and is in an inactive state.
-        # - **disable**: The released status.
-        # - **overdue**: The overdue payment status.
+        # The instance status. Valid values:
+        # - **online**: The instance is in normal service.
+        # - **offline**: The instance is expired but not overdue and is inactive.
+        # - **disable**: The instance is released.
+        # - **overdue**: The instance has an overdue payment.
         self.status = status
         # The subscription type of the plan. Valid values:
         # 
-        # - entranceplan: Free Edition (Chinese mainland).
-        # - entranceplan_intl: Free Edition (International).
-        # - basicplan: Basic Edition.
-        # - standardplan: Standard Edition.
-        # - advancedplan: Advanced Edition.
-        # - enterpriseplan: Enterprise Edition.
+        # - entranceplan: Free Edition (Chinese mainland)
+        # - entranceplan_intl: Free Edition (International)
+        # - basicplan: Basic Edition
+        # - standardplan: Standard Edition
+        # - advancedplan: Advanced Edition
+        # - enterpriseplan: Enterprise Edition
         self.subscribe_type = subscribe_type
 
     def validate(self):

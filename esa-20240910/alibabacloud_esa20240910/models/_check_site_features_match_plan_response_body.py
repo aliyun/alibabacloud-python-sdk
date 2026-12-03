@@ -16,9 +16,9 @@ class CheckSiteFeaturesMatchPlanResponseBody(DaraModel):
     ):
         # Indicates whether the features of the current site are compatible with the target instance.
         self.is_passed = is_passed
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # The information about site quotas that do not meet the requirements.
+        # The site quota information for incompatible quotas.
         self.un_passed_site_quotas = un_passed_site_quotas
 
     def validate(self):

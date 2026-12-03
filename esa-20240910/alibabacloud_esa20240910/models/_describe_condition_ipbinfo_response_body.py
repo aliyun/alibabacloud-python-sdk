@@ -57,7 +57,7 @@ class DescribeConditionIPBInfoResponseBodyDatas(DaraModel):
         self,
         value: str = None,
     ):
-        # The returned data details, including the name of the country, ISP, or region, and its corresponding identifier.
+        # The returned data details, including the name of the country, ISP, or region, and its corresponding identifier code.
         self.value = value
 
     def validate(self):

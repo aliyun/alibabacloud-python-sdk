@@ -241,6 +241,10 @@ from ._create_transport_layer_application_request import CreateTransportLayerApp
 from ._create_transport_layer_application_shrink_request import CreateTransportLayerApplicationShrinkRequest
 from ._create_transport_layer_application_response_body import CreateTransportLayerApplicationResponseBody
 from ._create_transport_layer_application_response import CreateTransportLayerApplicationResponse
+from ._create_tunnel_route_request import CreateTunnelRouteRequest
+from ._create_tunnel_route_shrink_request import CreateTunnelRouteShrinkRequest
+from ._create_tunnel_route_response_body import CreateTunnelRouteResponseBody
+from ._create_tunnel_route_response import CreateTunnelRouteResponse
 from ._create_url_observation_request import CreateUrlObservationRequest
 from ._create_url_observation_response_body import CreateUrlObservationResponseBody
 from ._create_url_observation_response import CreateUrlObservationResponse
@@ -255,6 +259,10 @@ from ._create_user_waf_ruleset_response import CreateUserWafRulesetResponse
 from ._create_video_processing_request import CreateVideoProcessingRequest
 from ._create_video_processing_response_body import CreateVideoProcessingResponseBody
 from ._create_video_processing_response import CreateVideoProcessingResponse
+from ._create_vpc_tunnel_request import CreateVpcTunnelRequest
+from ._create_vpc_tunnel_shrink_request import CreateVpcTunnelShrinkRequest
+from ._create_vpc_tunnel_response_body import CreateVpcTunnelResponseBody
+from ._create_vpc_tunnel_response import CreateVpcTunnelResponse
 from ._create_waf_rule_request import CreateWafRuleRequest
 from ._create_waf_rule_shrink_request import CreateWafRuleShrinkRequest
 from ._create_waf_rule_response_body import CreateWafRuleResponseBody
@@ -426,6 +434,9 @@ from ._delete_slider_captcha_page_response import DeleteSliderCaptchaPageRespons
 from ._delete_transport_layer_application_request import DeleteTransportLayerApplicationRequest
 from ._delete_transport_layer_application_response_body import DeleteTransportLayerApplicationResponseBody
 from ._delete_transport_layer_application_response import DeleteTransportLayerApplicationResponse
+from ._delete_tunnel_route_request import DeleteTunnelRouteRequest
+from ._delete_tunnel_route_response_body import DeleteTunnelRouteResponseBody
+from ._delete_tunnel_route_response import DeleteTunnelRouteResponse
 from ._delete_url_observation_request import DeleteUrlObservationRequest
 from ._delete_url_observation_response_body import DeleteUrlObservationResponseBody
 from ._delete_url_observation_response import DeleteUrlObservationResponse
@@ -441,6 +452,9 @@ from ._delete_version_response import DeleteVersionResponse
 from ._delete_video_processing_request import DeleteVideoProcessingRequest
 from ._delete_video_processing_response_body import DeleteVideoProcessingResponseBody
 from ._delete_video_processing_response import DeleteVideoProcessingResponse
+from ._delete_vpc_tunnel_request import DeleteVpcTunnelRequest
+from ._delete_vpc_tunnel_response_body import DeleteVpcTunnelResponseBody
+from ._delete_vpc_tunnel_response import DeleteVpcTunnelResponse
 from ._delete_waf_rule_request import DeleteWafRuleRequest
 from ._delete_waf_rule_response_body import DeleteWafRuleResponseBody
 from ._delete_waf_rule_response import DeleteWafRuleResponse
@@ -552,6 +566,9 @@ from ._describe_site_waf_top_data_request import DescribeSiteWafTopDataRequest
 from ._describe_site_waf_top_data_shrink_request import DescribeSiteWafTopDataShrinkRequest
 from ._describe_site_waf_top_data_response_body import DescribeSiteWafTopDataResponseBody
 from ._describe_site_waf_top_data_response import DescribeSiteWafTopDataResponse
+from ._describe_static_ipprice_request import DescribeStaticIPPriceRequest
+from ._describe_static_ipprice_response_body import DescribeStaticIPPriceResponseBody
+from ._describe_static_ipprice_response import DescribeStaticIPPriceResponse
 from ._describe_trace_diagnose_report_request import DescribeTraceDiagnoseReportRequest
 from ._describe_trace_diagnose_report_response_body import DescribeTraceDiagnoseReportResponseBody
 from ._describe_trace_diagnose_report_response import DescribeTraceDiagnoseReportResponse
@@ -858,6 +875,9 @@ from ._get_tiered_cache_response import GetTieredCacheResponse
 from ._get_transport_layer_application_request import GetTransportLayerApplicationRequest
 from ._get_transport_layer_application_response_body import GetTransportLayerApplicationResponseBody
 from ._get_transport_layer_application_response import GetTransportLayerApplicationResponse
+from ._get_tunnel_route_request import GetTunnelRouteRequest
+from ._get_tunnel_route_response_body import GetTunnelRouteResponseBody
+from ._get_tunnel_route_response import GetTunnelRouteResponse
 from ._get_upload_task_request import GetUploadTaskRequest
 from ._get_upload_task_response_body import GetUploadTaskResponseBody
 from ._get_upload_task_response import GetUploadTaskResponse
@@ -876,6 +896,9 @@ from ._get_user_waf_ruleset_response import GetUserWafRulesetResponse
 from ._get_video_processing_request import GetVideoProcessingRequest
 from ._get_video_processing_response_body import GetVideoProcessingResponseBody
 from ._get_video_processing_response import GetVideoProcessingResponse
+from ._get_vpc_tunnel_request import GetVpcTunnelRequest
+from ._get_vpc_tunnel_response_body import GetVpcTunnelResponseBody
+from ._get_vpc_tunnel_response import GetVpcTunnelResponse
 from ._get_waf_bot_app_key_response_body import GetWafBotAppKeyResponseBody
 from ._get_waf_bot_app_key_response import GetWafBotAppKeyResponse
 from ._get_waf_filter_request import GetWafFilterRequest
@@ -1111,6 +1134,9 @@ from ._list_trace_tasks_response import ListTraceTasksResponse
 from ._list_transport_layer_applications_request import ListTransportLayerApplicationsRequest
 from ._list_transport_layer_applications_response_body import ListTransportLayerApplicationsResponseBody
 from ._list_transport_layer_applications_response import ListTransportLayerApplicationsResponse
+from ._list_tunnel_routes_request import ListTunnelRoutesRequest
+from ._list_tunnel_routes_response_body import ListTunnelRoutesResponseBody
+from ._list_tunnel_routes_response import ListTunnelRoutesResponse
 from ._list_upload_tasks_request import ListUploadTasksRequest
 from ._list_upload_tasks_response_body import ListUploadTasksResponseBody
 from ._list_upload_tasks_response import ListUploadTasksResponse
@@ -1136,6 +1162,9 @@ from ._list_versions_response import ListVersionsResponse
 from ._list_video_processings_request import ListVideoProcessingsRequest
 from ._list_video_processings_response_body import ListVideoProcessingsResponseBody
 from ._list_video_processings_response import ListVideoProcessingsResponse
+from ._list_vpc_tunnels_request import ListVpcTunnelsRequest
+from ._list_vpc_tunnels_response_body import ListVpcTunnelsResponseBody
+from ._list_vpc_tunnels_response import ListVpcTunnelsResponse
 from ._list_waf_managed_rules_request import ListWafManagedRulesRequest
 from ._list_waf_managed_rules_shrink_request import ListWafManagedRulesShrinkRequest
 from ._list_waf_managed_rules_response_body import ListWafManagedRulesResponseBody
@@ -1203,6 +1232,9 @@ from ._purchase_ddo_sinstance_response import PurchaseDDoSInstanceResponse
 from ._purchase_rate_plan_request import PurchaseRatePlanRequest
 from ._purchase_rate_plan_response_body import PurchaseRatePlanResponseBody
 from ._purchase_rate_plan_response import PurchaseRatePlanResponse
+from ._purchase_static_ipinstance_request import PurchaseStaticIPInstanceRequest
+from ._purchase_static_ipinstance_response_body import PurchaseStaticIPInstanceResponseBody
+from ._purchase_static_ipinstance_response import PurchaseStaticIPInstanceResponse
 from ._purge_caches_request import PurgeCachesRequest
 from ._purge_caches_shrink_request import PurgeCachesShrinkRequest
 from ._purge_caches_response_body import PurgeCachesResponseBody
@@ -1492,6 +1524,9 @@ from ._update_transport_layer_application_request import UpdateTransportLayerApp
 from ._update_transport_layer_application_shrink_request import UpdateTransportLayerApplicationShrinkRequest
 from ._update_transport_layer_application_response_body import UpdateTransportLayerApplicationResponseBody
 from ._update_transport_layer_application_response import UpdateTransportLayerApplicationResponse
+from ._update_tunnel_route_request import UpdateTunnelRouteRequest
+from ._update_tunnel_route_response_body import UpdateTunnelRouteResponseBody
+from ._update_tunnel_route_response import UpdateTunnelRouteResponse
 from ._update_url_observation_request import UpdateUrlObservationRequest
 from ._update_url_observation_response_body import UpdateUrlObservationResponseBody
 from ._update_url_observation_response import UpdateUrlObservationResponse
@@ -1511,6 +1546,9 @@ from ._update_version_desc_response import UpdateVersionDescResponse
 from ._update_video_processing_request import UpdateVideoProcessingRequest
 from ._update_video_processing_response_body import UpdateVideoProcessingResponseBody
 from ._update_video_processing_response import UpdateVideoProcessingResponse
+from ._update_vpc_tunnel_request import UpdateVpcTunnelRequest
+from ._update_vpc_tunnel_response_body import UpdateVpcTunnelResponseBody
+from ._update_vpc_tunnel_response import UpdateVpcTunnelResponse
 from ._update_waf_rule_request import UpdateWafRuleRequest
 from ._update_waf_rule_shrink_request import UpdateWafRuleShrinkRequest
 from ._update_waf_rule_response_body import UpdateWafRuleResponseBody
@@ -1644,6 +1682,7 @@ from ._create_user_delivery_task_request import CreateUserDeliveryTaskRequestKaf
 from ._create_user_delivery_task_request import CreateUserDeliveryTaskRequestOssDelivery
 from ._create_user_delivery_task_request import CreateUserDeliveryTaskRequestS3Delivery
 from ._create_user_delivery_task_request import CreateUserDeliveryTaskRequestSlsDelivery
+from ._create_vpc_tunnel_request import CreateVpcTunnelRequestRoutes
 from ._create_waiting_room_request import CreateWaitingRoomRequestHostNameAndPath
 from ._describe_bot_price_response_body import DescribeBotPriceResponseBodyPriceModelRuleRuleList
 from ._describe_bot_price_response_body import DescribeBotPriceResponseBodyPriceModelRule
@@ -1695,6 +1734,9 @@ from ._describe_site_waf_time_series_data_response_body import DescribeSiteWafTi
 from ._describe_site_waf_top_data_request import DescribeSiteWafTopDataRequestFields
 from ._describe_site_waf_top_data_response_body import DescribeSiteWafTopDataResponseBodyDataDetailData
 from ._describe_site_waf_top_data_response_body import DescribeSiteWafTopDataResponseBodyData
+from ._describe_static_ipprice_response_body import DescribeStaticIPPriceResponseBodyPriceModelRuleRuleList
+from ._describe_static_ipprice_response_body import DescribeStaticIPPriceResponseBodyPriceModelRule
+from ._describe_static_ipprice_response_body import DescribeStaticIPPriceResponseBodyPriceModel
 from ._describe_trace_diagnose_report_response_body import DescribeTraceDiagnoseReportResponseBodyClientInfo
 from ._describe_trace_diagnose_report_response_body import DescribeTraceDiagnoseReportResponseBodyReport
 from ._describe_url_observation_data_response_body import DescribeUrlObservationDataResponseBodyUrlDetailData
@@ -1733,6 +1775,7 @@ from ._get_load_balancer_response_body import GetLoadBalancerResponseBodyRules
 from ._get_origin_ca_certificate_response_body import GetOriginCaCertificateResponseBodyResult
 from ._get_origin_client_certificate_response_body import GetOriginClientCertificateResponseBodyResult
 from ._get_origin_pool_response_body import GetOriginPoolResponseBodyOriginsAuthConf
+from ._get_origin_pool_response_body import GetOriginPoolResponseBodyOriginsSourceInfo
 from ._get_origin_pool_response_body import GetOriginPoolResponseBodyOrigins
 from ._get_origin_pool_response_body import GetOriginPoolResponseBodyReferencesDnsRecords
 from ._get_origin_pool_response_body import GetOriginPoolResponseBodyReferencesIPARecords
@@ -1779,8 +1822,15 @@ from ._get_slider_captcha_page_response_body import GetSliderCaptchaPageResponse
 from ._get_slider_captcha_page_response_body import GetSliderCaptchaPageResponseBodyConfigs
 from ._get_transport_layer_application_response_body import GetTransportLayerApplicationResponseBodyRules
 from ._get_transport_layer_application_response_body import GetTransportLayerApplicationResponseBodyStaticIpV4List
+from ._get_tunnel_route_response_body import GetTunnelRouteResponseBodyReferencesOriginPools
+from ._get_tunnel_route_response_body import GetTunnelRouteResponseBodyReferencesRecords
+from ._get_tunnel_route_response_body import GetTunnelRouteResponseBodyReferences
 from ._get_user_waf_ruleset_response_body import GetUserWafRulesetResponseBodyRulesetRules
 from ._get_user_waf_ruleset_response_body import GetUserWafRulesetResponseBodyRuleset
+from ._get_vpc_tunnel_response_body import GetVpcTunnelResponseBodyRoutesReferencesOriginPools
+from ._get_vpc_tunnel_response_body import GetVpcTunnelResponseBodyRoutesReferencesRecords
+from ._get_vpc_tunnel_response_body import GetVpcTunnelResponseBodyRoutesReferences
+from ._get_vpc_tunnel_response_body import GetVpcTunnelResponseBodyRoutes
 from ._get_waf_filter_response_body import GetWafFilterResponseBodyFilterFieldsLogicsValidator
 from ._get_waf_filter_response_body import GetWafFilterResponseBodyFilterFieldsLogics
 from ._get_waf_filter_response_body import GetWafFilterResponseBodyFilterFieldsSelectorData
@@ -1860,6 +1910,7 @@ from ._list_network_optimizations_response_body import ListNetworkOptimizationsR
 from ._list_origin_ca_certificates_response_body import ListOriginCaCertificatesResponseBodyResult
 from ._list_origin_client_certificates_response_body import ListOriginClientCertificatesResponseBodyResult
 from ._list_origin_pools_response_body import ListOriginPoolsResponseBodyOriginPoolsOriginsAuthConf
+from ._list_origin_pools_response_body import ListOriginPoolsResponseBodyOriginPoolsOriginsSourceInfo
 from ._list_origin_pools_response_body import ListOriginPoolsResponseBodyOriginPoolsOrigins
 from ._list_origin_pools_response_body import ListOriginPoolsResponseBodyOriginPoolsReferencesDnsRecords
 from ._list_origin_pools_response_body import ListOriginPoolsResponseBodyOriginPoolsReferencesIPARecords
@@ -1923,6 +1974,7 @@ from ._list_site_functions_response_body import ListSiteFunctionsResponseBodyCon
 from ._list_site_functions_response_body import ListSiteFunctionsResponseBodyConfigsSiteNameExclusive
 from ._list_site_functions_response_body import ListSiteFunctionsResponseBodyConfigsSitePause
 from ._list_site_functions_response_body import ListSiteFunctionsResponseBodyConfigsTieredCache
+from ._list_site_functions_response_body import ListSiteFunctionsResponseBodyConfigsURLAuthRules
 from ._list_site_functions_response_body import ListSiteFunctionsResponseBodyConfigsVideoProcessing
 from ._list_site_functions_response_body import ListSiteFunctionsResponseBodyConfigs
 from ._list_site_origin_client_certificates_response_body import ListSiteOriginClientCertificatesResponseBodyResult
@@ -1937,6 +1989,10 @@ from ._list_trace_tasks_response_body import ListTraceTasksResponseBodyList
 from ._list_transport_layer_applications_response_body import ListTransportLayerApplicationsResponseBodyApplicationsRules
 from ._list_transport_layer_applications_response_body import ListTransportLayerApplicationsResponseBodyApplicationsStaticIpV4List
 from ._list_transport_layer_applications_response_body import ListTransportLayerApplicationsResponseBodyApplications
+from ._list_tunnel_routes_response_body import ListTunnelRoutesResponseBodyTunnelRoutesReferencesOriginPools
+from ._list_tunnel_routes_response_body import ListTunnelRoutesResponseBodyTunnelRoutesReferencesRecords
+from ._list_tunnel_routes_response_body import ListTunnelRoutesResponseBodyTunnelRoutesReferences
+from ._list_tunnel_routes_response_body import ListTunnelRoutesResponseBodyTunnelRoutes
 from ._list_upload_tasks_response_body import ListUploadTasksResponseBodyTasks
 from ._list_url_observations_response_body import ListUrlObservationsResponseBodyConfigs
 from ._list_user_delivery_tasks_response_body import ListUserDeliveryTasksResponseBodyTasks
@@ -1947,6 +2003,11 @@ from ._list_user_waf_rulesets_request import ListUserWafRulesetsRequestQueryArgs
 from ._list_user_waf_rulesets_response_body import ListUserWafRulesetsResponseBodyRulesets
 from ._list_versions_response_body import ListVersionsResponseBodySiteVersionList
 from ._list_video_processings_response_body import ListVideoProcessingsResponseBodyConfigs
+from ._list_vpc_tunnels_response_body import ListVpcTunnelsResponseBodyVpcTunnelsRoutesReferencesOriginPools
+from ._list_vpc_tunnels_response_body import ListVpcTunnelsResponseBodyVpcTunnelsRoutesReferencesRecords
+from ._list_vpc_tunnels_response_body import ListVpcTunnelsResponseBodyVpcTunnelsRoutesReferences
+from ._list_vpc_tunnels_response_body import ListVpcTunnelsResponseBodyVpcTunnelsRoutes
+from ._list_vpc_tunnels_response_body import ListVpcTunnelsResponseBodyVpcTunnels
 from ._list_waf_managed_rules_request import ListWafManagedRulesRequestManagedRulesetManagedRules
 from ._list_waf_managed_rules_request import ListWafManagedRulesRequestManagedRuleset
 from ._list_waf_managed_rules_request import ListWafManagedRulesRequestQueryArgs
@@ -2237,6 +2298,10 @@ __all__ = [
     CreateTransportLayerApplicationShrinkRequest,
     CreateTransportLayerApplicationResponseBody,
     CreateTransportLayerApplicationResponse,
+    CreateTunnelRouteRequest,
+    CreateTunnelRouteShrinkRequest,
+    CreateTunnelRouteResponseBody,
+    CreateTunnelRouteResponse,
     CreateUrlObservationRequest,
     CreateUrlObservationResponseBody,
     CreateUrlObservationResponse,
@@ -2251,6 +2316,10 @@ __all__ = [
     CreateVideoProcessingRequest,
     CreateVideoProcessingResponseBody,
     CreateVideoProcessingResponse,
+    CreateVpcTunnelRequest,
+    CreateVpcTunnelShrinkRequest,
+    CreateVpcTunnelResponseBody,
+    CreateVpcTunnelResponse,
     CreateWafRuleRequest,
     CreateWafRuleShrinkRequest,
     CreateWafRuleResponseBody,
@@ -2422,6 +2491,9 @@ __all__ = [
     DeleteTransportLayerApplicationRequest,
     DeleteTransportLayerApplicationResponseBody,
     DeleteTransportLayerApplicationResponse,
+    DeleteTunnelRouteRequest,
+    DeleteTunnelRouteResponseBody,
+    DeleteTunnelRouteResponse,
     DeleteUrlObservationRequest,
     DeleteUrlObservationResponseBody,
     DeleteUrlObservationResponse,
@@ -2437,6 +2509,9 @@ __all__ = [
     DeleteVideoProcessingRequest,
     DeleteVideoProcessingResponseBody,
     DeleteVideoProcessingResponse,
+    DeleteVpcTunnelRequest,
+    DeleteVpcTunnelResponseBody,
+    DeleteVpcTunnelResponse,
     DeleteWafRuleRequest,
     DeleteWafRuleResponseBody,
     DeleteWafRuleResponse,
@@ -2548,6 +2623,9 @@ __all__ = [
     DescribeSiteWafTopDataShrinkRequest,
     DescribeSiteWafTopDataResponseBody,
     DescribeSiteWafTopDataResponse,
+    DescribeStaticIPPriceRequest,
+    DescribeStaticIPPriceResponseBody,
+    DescribeStaticIPPriceResponse,
     DescribeTraceDiagnoseReportRequest,
     DescribeTraceDiagnoseReportResponseBody,
     DescribeTraceDiagnoseReportResponse,
@@ -2854,6 +2932,9 @@ __all__ = [
     GetTransportLayerApplicationRequest,
     GetTransportLayerApplicationResponseBody,
     GetTransportLayerApplicationResponse,
+    GetTunnelRouteRequest,
+    GetTunnelRouteResponseBody,
+    GetTunnelRouteResponse,
     GetUploadTaskRequest,
     GetUploadTaskResponseBody,
     GetUploadTaskResponse,
@@ -2872,6 +2953,9 @@ __all__ = [
     GetVideoProcessingRequest,
     GetVideoProcessingResponseBody,
     GetVideoProcessingResponse,
+    GetVpcTunnelRequest,
+    GetVpcTunnelResponseBody,
+    GetVpcTunnelResponse,
     GetWafBotAppKeyResponseBody,
     GetWafBotAppKeyResponse,
     GetWafFilterRequest,
@@ -3107,6 +3191,9 @@ __all__ = [
     ListTransportLayerApplicationsRequest,
     ListTransportLayerApplicationsResponseBody,
     ListTransportLayerApplicationsResponse,
+    ListTunnelRoutesRequest,
+    ListTunnelRoutesResponseBody,
+    ListTunnelRoutesResponse,
     ListUploadTasksRequest,
     ListUploadTasksResponseBody,
     ListUploadTasksResponse,
@@ -3132,6 +3219,9 @@ __all__ = [
     ListVideoProcessingsRequest,
     ListVideoProcessingsResponseBody,
     ListVideoProcessingsResponse,
+    ListVpcTunnelsRequest,
+    ListVpcTunnelsResponseBody,
+    ListVpcTunnelsResponse,
     ListWafManagedRulesRequest,
     ListWafManagedRulesShrinkRequest,
     ListWafManagedRulesResponseBody,
@@ -3199,6 +3289,9 @@ __all__ = [
     PurchaseRatePlanRequest,
     PurchaseRatePlanResponseBody,
     PurchaseRatePlanResponse,
+    PurchaseStaticIPInstanceRequest,
+    PurchaseStaticIPInstanceResponseBody,
+    PurchaseStaticIPInstanceResponse,
     PurgeCachesRequest,
     PurgeCachesShrinkRequest,
     PurgeCachesResponseBody,
@@ -3488,6 +3581,9 @@ __all__ = [
     UpdateTransportLayerApplicationShrinkRequest,
     UpdateTransportLayerApplicationResponseBody,
     UpdateTransportLayerApplicationResponse,
+    UpdateTunnelRouteRequest,
+    UpdateTunnelRouteResponseBody,
+    UpdateTunnelRouteResponse,
     UpdateUrlObservationRequest,
     UpdateUrlObservationResponseBody,
     UpdateUrlObservationResponse,
@@ -3507,6 +3603,9 @@ __all__ = [
     UpdateVideoProcessingRequest,
     UpdateVideoProcessingResponseBody,
     UpdateVideoProcessingResponse,
+    UpdateVpcTunnelRequest,
+    UpdateVpcTunnelResponseBody,
+    UpdateVpcTunnelResponse,
     UpdateWafRuleRequest,
     UpdateWafRuleShrinkRequest,
     UpdateWafRuleResponseBody,
@@ -3640,6 +3739,7 @@ __all__ = [
     CreateUserDeliveryTaskRequestOssDelivery,
     CreateUserDeliveryTaskRequestS3Delivery,
     CreateUserDeliveryTaskRequestSlsDelivery,
+    CreateVpcTunnelRequestRoutes,
     CreateWaitingRoomRequestHostNameAndPath,
     DescribeBotPriceResponseBodyPriceModelRuleRuleList,
     DescribeBotPriceResponseBodyPriceModelRule,
@@ -3691,6 +3791,9 @@ __all__ = [
     DescribeSiteWafTopDataRequestFields,
     DescribeSiteWafTopDataResponseBodyDataDetailData,
     DescribeSiteWafTopDataResponseBodyData,
+    DescribeStaticIPPriceResponseBodyPriceModelRuleRuleList,
+    DescribeStaticIPPriceResponseBodyPriceModelRule,
+    DescribeStaticIPPriceResponseBodyPriceModel,
     DescribeTraceDiagnoseReportResponseBodyClientInfo,
     DescribeTraceDiagnoseReportResponseBodyReport,
     DescribeUrlObservationDataResponseBodyUrlDetailData,
@@ -3729,6 +3832,7 @@ __all__ = [
     GetOriginCaCertificateResponseBodyResult,
     GetOriginClientCertificateResponseBodyResult,
     GetOriginPoolResponseBodyOriginsAuthConf,
+    GetOriginPoolResponseBodyOriginsSourceInfo,
     GetOriginPoolResponseBodyOrigins,
     GetOriginPoolResponseBodyReferencesDnsRecords,
     GetOriginPoolResponseBodyReferencesIPARecords,
@@ -3775,8 +3879,15 @@ __all__ = [
     GetSliderCaptchaPageResponseBodyConfigs,
     GetTransportLayerApplicationResponseBodyRules,
     GetTransportLayerApplicationResponseBodyStaticIpV4List,
+    GetTunnelRouteResponseBodyReferencesOriginPools,
+    GetTunnelRouteResponseBodyReferencesRecords,
+    GetTunnelRouteResponseBodyReferences,
     GetUserWafRulesetResponseBodyRulesetRules,
     GetUserWafRulesetResponseBodyRuleset,
+    GetVpcTunnelResponseBodyRoutesReferencesOriginPools,
+    GetVpcTunnelResponseBodyRoutesReferencesRecords,
+    GetVpcTunnelResponseBodyRoutesReferences,
+    GetVpcTunnelResponseBodyRoutes,
     GetWafFilterResponseBodyFilterFieldsLogicsValidator,
     GetWafFilterResponseBodyFilterFieldsLogics,
     GetWafFilterResponseBodyFilterFieldsSelectorData,
@@ -3856,6 +3967,7 @@ __all__ = [
     ListOriginCaCertificatesResponseBodyResult,
     ListOriginClientCertificatesResponseBodyResult,
     ListOriginPoolsResponseBodyOriginPoolsOriginsAuthConf,
+    ListOriginPoolsResponseBodyOriginPoolsOriginsSourceInfo,
     ListOriginPoolsResponseBodyOriginPoolsOrigins,
     ListOriginPoolsResponseBodyOriginPoolsReferencesDnsRecords,
     ListOriginPoolsResponseBodyOriginPoolsReferencesIPARecords,
@@ -3919,6 +4031,7 @@ __all__ = [
     ListSiteFunctionsResponseBodyConfigsSiteNameExclusive,
     ListSiteFunctionsResponseBodyConfigsSitePause,
     ListSiteFunctionsResponseBodyConfigsTieredCache,
+    ListSiteFunctionsResponseBodyConfigsURLAuthRules,
     ListSiteFunctionsResponseBodyConfigsVideoProcessing,
     ListSiteFunctionsResponseBodyConfigs,
     ListSiteOriginClientCertificatesResponseBodyResult,
@@ -3933,6 +4046,10 @@ __all__ = [
     ListTransportLayerApplicationsResponseBodyApplicationsRules,
     ListTransportLayerApplicationsResponseBodyApplicationsStaticIpV4List,
     ListTransportLayerApplicationsResponseBodyApplications,
+    ListTunnelRoutesResponseBodyTunnelRoutesReferencesOriginPools,
+    ListTunnelRoutesResponseBodyTunnelRoutesReferencesRecords,
+    ListTunnelRoutesResponseBodyTunnelRoutesReferences,
+    ListTunnelRoutesResponseBodyTunnelRoutes,
     ListUploadTasksResponseBodyTasks,
     ListUrlObservationsResponseBodyConfigs,
     ListUserDeliveryTasksResponseBodyTasks,
@@ -3943,6 +4060,11 @@ __all__ = [
     ListUserWafRulesetsResponseBodyRulesets,
     ListVersionsResponseBodySiteVersionList,
     ListVideoProcessingsResponseBodyConfigs,
+    ListVpcTunnelsResponseBodyVpcTunnelsRoutesReferencesOriginPools,
+    ListVpcTunnelsResponseBodyVpcTunnelsRoutesReferencesRecords,
+    ListVpcTunnelsResponseBodyVpcTunnelsRoutesReferences,
+    ListVpcTunnelsResponseBodyVpcTunnelsRoutes,
+    ListVpcTunnelsResponseBodyVpcTunnels,
     ListWafManagedRulesRequestManagedRulesetManagedRules,
     ListWafManagedRulesRequestManagedRuleset,
     ListWafManagedRulesRequestQueryArgs,

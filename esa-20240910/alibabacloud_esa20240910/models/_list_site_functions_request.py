@@ -22,9 +22,9 @@ class ListSiteFunctionsRequest(DaraModel):
         # - global: Queries global configurations.
         # - rule: Queries rule configurations.
         # 
-        # This parameter is optional. If you do not specify this parameter, global and rule configurations are not distinguished. This parameter takes effect only when the FunctionName parameter is specified.
+        # This parameter is optional. If you do not specify this parameter, the system does not distinguish between global and rule configurations. This parameter takes effect only when the FunctionName parameter is specified.
         self.config_type = config_type
-        # The name of the feature function.
+        # The name of the function.
         self.function_name = function_name
         # The page number. Default value: 1.
         self.page_number = page_number
@@ -32,7 +32,7 @@ class ListSiteFunctionsRequest(DaraModel):
         self.page_size = page_size
         # The rule name. You can use this parameter to query the rule whose name matches the specified value. This parameter takes effect only when the FunctionName parameter is specified.
         self.rule_name = rule_name
-        # The site ID. You can obtain the site ID by calling the [ListSites](~~ListSites~~) operation.
+        # The site ID. You can call the [ListSites](~~ListSites~~) operation to obtain the site ID.
         # 
         # This parameter is required.
         self.site_id = site_id

@@ -10,6 +10,7 @@ class ReDoRoutineBuildResponseBody(DaraModel):
         pipe_line_run_id: int = None,
         request_id: str = None,
         routine_build_id: int = None,
+        status: str = None,
     ):
         # The ID of the build task in Yunxiao.
         self.pipe_line_run_id = pipe_line_run_id
@@ -17,6 +18,8 @@ class ReDoRoutineBuildResponseBody(DaraModel):
         self.request_id = request_id
         # The ID of the ER build task.
         self.routine_build_id = routine_build_id
+        # The status of the build task.
+        self.status = status
 
     def validate(self):
         pass
@@ -35,6 +38,9 @@ class ReDoRoutineBuildResponseBody(DaraModel):
         if self.routine_build_id is not None:
             result['RoutineBuildId'] = self.routine_build_id
 
+        if self.status is not None:
+            result['Status'] = self.status
+
         return result
 
     def from_map(self, m: dict = None):
@@ -47,6 +53,9 @@ class ReDoRoutineBuildResponseBody(DaraModel):
 
         if m.get('RoutineBuildId') is not None:
             self.routine_build_id = m.get('RoutineBuildId')
+
+        if m.get('Status') is not None:
+            self.status = m.get('Status')
 
         return self
 

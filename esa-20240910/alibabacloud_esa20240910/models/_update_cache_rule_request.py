@@ -73,7 +73,7 @@ class UpdateCacheRuleRequest(DaraModel):
         self.cache_reserve_eligibility = cache_reserve_eligibility
         # The cookies to check for. If a specified cookie is present in the request, its name (case-insensitive) is added to the cache key. Separate multiple cookies with spaces. Cookie names can contain the following characters:
         # 
-        # - Symbols: ! # $ % & \\" \\* + - . ^ _ | \\~
+        # - Symbols: ! # $ % & \" \* + - . ^ _ | \~
         # 
         # - Digits: 0-9
         # 
@@ -81,7 +81,7 @@ class UpdateCacheRuleRequest(DaraModel):
         self.check_presence_cookie = check_presence_cookie
         # The headers to check for. If a specified header is present in the request, its name (case-insensitive) is added to the cache key. Separate multiple headers with spaces. Header names can contain the following characters:
         # 
-        # - Symbols: ! # $ % & \\" \\* + - . ^ _ | \\~
+        # - Symbols: ! # $ % & \" \* + - . ^ _ | \~
         # 
         # - Digits: 0-9
         # 
@@ -93,7 +93,7 @@ class UpdateCacheRuleRequest(DaraModel):
         self.config_id = config_id
         # The cache mode for the edge node. Valid values:
         # 
-        # - `follow_origin`: Follows the origin server\\"s caching policy. If the origin server has no policy, the default policy is used.
+        # - `follow_origin`: Follows the origin server\"s caching policy. If the origin server has no policy, the default policy is used.
         # 
         # - `no_cache`: Does not cache content.
         # 
@@ -115,7 +115,7 @@ class UpdateCacheRuleRequest(DaraModel):
         self.edge_status_code_cache_ttl = edge_status_code_cache_ttl
         # The cookies to include in the cache key. Both the cookie names (case-insensitive) and their values are used. Separate multiple cookies with spaces. Cookie names can contain the following characters:
         # 
-        # - Symbols: ! # $ % & \\" \\* + - . ^ _ | \\~
+        # - Symbols: ! # $ % & \" \* + - . ^ _ | \~
         # 
         # - Digits: 0-9
         # 
@@ -123,7 +123,7 @@ class UpdateCacheRuleRequest(DaraModel):
         self.include_cookie = include_cookie
         # The headers to include in the cache key. Both the header names (case-insensitive) and their values are used. Separate multiple headers with spaces. Header names can contain the following characters:
         # 
-        # - Symbols: ! # $ % & \\" \\* + - . ^ _ | \\~
+        # - Symbols: ! # $ % & \" \* + - . ^ _ | \~
         # 
         # - Digits: 0-9
         # 
@@ -189,13 +189,13 @@ class UpdateCacheRuleRequest(DaraModel):
         # 
         # - `off`: Disables this feature.
         self.user_device_type = user_device_type
-        # Controls whether to include the client\\"s geographic location in the cache key. Valid values:
+        # Controls whether to include the client\"s geographic location in the cache key. Valid values:
         # 
         # - `on`: Enables this feature.
         # 
         # - `off`: Disables this feature.
         self.user_geo = user_geo
-        # Controls whether to include the client\\"s language in the cache key. Valid values:
+        # Controls whether to include the client\"s language in the cache key. Valid values:
         # 
         # - `on`: Enables this feature.
         # 

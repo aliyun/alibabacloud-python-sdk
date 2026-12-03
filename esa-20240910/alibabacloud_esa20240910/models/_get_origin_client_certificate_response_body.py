@@ -23,7 +23,7 @@ class GetOriginClientCertificateResponseBody(DaraModel):
         self.request_id = request_id
         # The certificate information.
         self.result = result
-        # The site ID, which can be obtained by calling the [ListSites](~~ListSites~~) operation.
+        # The site ID. You can call the [ListSites](~~ListSites~~) operation to obtain the site ID.
         self.site_id = site_id
         # The site name.
         self.site_name = site_name
@@ -104,25 +104,25 @@ class GetOriginClientCertificateResponseBodyResult(DaraModel):
     ):
         # The common name of the certificate.
         self.common_name = common_name
-        # The creation time. Format: YYYY-MM-DD HH:MM:SS, in the UTC/GMT time zone.
+        # The creation time. The time is in the YYYY-MM-DD HH:MM:SS format and in the UTC/GMT time zone.
         self.create_time = create_time
         # The SHA-256 fingerprint of the certificate.
         self.fingerprint_sha_256 = fingerprint_sha_256
-        # The list of associated domain names.
+        # The list of bound domain names.
         self.hostnames = hostnames
         # The certificate ID.
         self.id = id
-        # The certificate issue authority.
+        # The certificate issuer.
         self.issuer = issuer
         # The certificate name.
         self.name = name
-        # The end time of the certificate validity period. Format: YYYY-MM-DD HH:MM:SS, in the UTC/GMT time zone.
+        # The end time of the certificate validity period. The time is in the YYYY-MM-DD HH:MM:SS format and in the UTC/GMT time zone.
         self.not_after = not_after
-        # The start time of the certificate validity period. Format: YYYY-MM-DD HH:MM:SS, in the UTC/GMT time zone.
+        # The start time of the certificate validity period. The time is in the YYYY-MM-DD HH:MM:SS format and in the UTC/GMT time zone.
         self.not_before = not_before
         # The public key algorithm of the certificate.
         self.pubkey_algorithm = pubkey_algorithm
-        # The Subject Alternative Name (SAN) of the certificate.
+        # The subject alternative name (SAN) of the certificate.
         self.san = san
         # The certificate serial number.
         self.serial_number = serial_number
@@ -132,7 +132,7 @@ class GetOriginClientCertificateResponseBodyResult(DaraModel):
         self.status = status
         # The certificate type.
         self.type = type
-        # The update time. Format: YYYY-MM-DD HH:MM:SS, in the UTC/GMT time zone.
+        # The update time. The time is in the YYYY-MM-DD HH:MM:SS format and in the UTC/GMT time zone.
         self.update_time = update_time
 
     def validate(self):

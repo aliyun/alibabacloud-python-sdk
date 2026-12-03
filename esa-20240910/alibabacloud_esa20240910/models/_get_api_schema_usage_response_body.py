@@ -15,7 +15,7 @@ class GetApiSchemaUsageResponseBody(DaraModel):
         request_id: str = None,
         usages: List[main_models.GetApiSchemaUsageResponseBodyUsages] = None,
     ):
-        # The plan\\"s instance ID.
+        # The plan\"s instance ID.
         self.instance_id = instance_id
         # The total count of API schema files uploaded to the plan instance.
         self.instance_usage = instance_usage

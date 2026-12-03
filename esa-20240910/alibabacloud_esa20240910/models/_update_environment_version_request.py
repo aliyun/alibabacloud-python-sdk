@@ -15,11 +15,11 @@ class UpdateEnvironmentVersionRequest(DaraModel):
         # 
         # This parameter is required.
         self.environment_name = environment_name
-        # The site ID. You can call the [ListSites](~~ListSites~~) operation to obtain the site ID.
+        # The site ID. You can obtain the ID by calling the [ListSites](~~ListSites~~) operation.
         # 
         # This parameter is required.
         self.site_id = site_id
-        # The new site version number.
+        # The updated site version number.
         # 
         # This parameter is required.
         self.site_version = site_version

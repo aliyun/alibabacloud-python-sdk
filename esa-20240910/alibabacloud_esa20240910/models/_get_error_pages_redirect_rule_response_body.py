@@ -32,9 +32,9 @@ class GetErrorPagesRedirectRuleResponseBody(DaraModel):
         self.error_pages_redirect = error_pages_redirect
         # The request ID.
         self.request_id = request_id
-        # The rule content, which uses a conditional expression to match user requests. You do not need to set this parameter when adding a global configuration. Two scenarios are supported:
+        # The rule content. A conditional expression is used to match user requests. You do not need to set this parameter when adding a global configuration. Two scenarios are available:
         # - Match all incoming requests: Set the value to true.
-        # - Match specified requests: Set the value to a custom expression, such as (http.host eq "video.example.com").
+        # - Match specified requests: Set the value to a custom expression, such as (http.host eq \"video.example.com\").
         self.rule = rule
         # The rule switch. You do not need to set this parameter when adding a global configuration. Valid values:
         # - on: Enabled.
@@ -142,7 +142,7 @@ class GetErrorPagesRedirectRuleResponseBodyErrorPagesRedirect(DaraModel):
         # - 503
         # - 504
         self.status_code = status_code
-        # The target URL after redirection.
+        # The target URL address after redirection.
         self.target_url = target_url
 
     def validate(self):

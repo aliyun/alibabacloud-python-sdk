@@ -19,17 +19,17 @@ class DescribeUserResourcePackageRequest(DaraModel):
         self.instance_id = instance_id
         # The page number. Default value: 1.
         self.page_number = page_number
-        # The number of entries per page. Default value: 20.
+        # The number of entries to return on each page. Default value: 20.
         self.page_size = page_size
         self.security_token = security_token
         # The sorting field. Valid values:
-        # - startTime: the effective period of the instance.
-        # - endTime: the expiration time of the instance.
-        # - StartTime: the effective period of the instance.
-        # - EndTime: the expiration time of the instance.
-        # - default: no sorting field.
+        # - startTime: the effective period of the instance
+        # - endTime: the expiration time of the instance
+        # - StartTime: the effective period of the instance
+        # - EndTime: the expiration time of the instance
+        # - default: no sorting field
         self.sort_field = sort_field
-        # The sorting rule. Default value: desc. Valid values:
+        # The sorting collation. Default value: desc. Valid values:
         # - asc
         # - desc
         self.sort_rule = sort_rule

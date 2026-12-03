@@ -13,7 +13,7 @@ class DescribeCacheReservePriceResponseBody(DaraModel):
         price_model: main_models.DescribeCacheReservePriceResponseBodyPriceModel = None,
         request_id: str = None,
     ):
-        # The price information.
+        # The pricing information.
         self.price_model = price_model
         # The request ID.
         self.request_id = request_id
@@ -57,18 +57,18 @@ class DescribeCacheReservePriceResponseBodyPriceModel(DaraModel):
     ):
         # The currency. Valid values:
         # 
-        # - JPY: Japanese Yen.
+        # - JPY: Japanese yen
         # 
-        # - USD: US Dollar.
+        # - USD: US dollar
         # 
-        # - CNY: Chinese Yuan.
+        # - CNY: Chinese yuan
         self.currency = currency
-        # The discount amount of the order.
+        # The order discount amount.
         self.discount_price = discount_price
         # The final order price, which is the actual transaction price.
         self.price = price
         self.rule = rule
-        # The original order price. Original order price = actual transaction price + discount amount.
+        # The original order price, which equals the actual transaction price plus the discount amount.
         self.total_price = total_price
 
     def validate(self):

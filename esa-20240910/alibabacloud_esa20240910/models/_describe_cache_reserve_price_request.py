@@ -11,15 +11,15 @@ class DescribeCacheReservePriceRequest(DaraModel):
         period: int = None,
         quota_gb: int = None,
     ):
-        # The cache reserve region.
+        # The cache reservation region. Valid values:
         # 
         # - HK: Hong Kong (China)
         # 
-        # - CN: the Chinese mainland.
+        # - CN: the Chinese mainland
         self.cr_region = cr_region
-        # The purchase period. Unit: months.
+        # The subscription period. Unit: months.
         self.period = period
-        # The cache reserve specification. Unit: GB.
+        # The cache reservation capacity. Unit: GB.
         self.quota_gb = quota_gb
 
     def validate(self):

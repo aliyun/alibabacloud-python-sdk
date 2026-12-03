@@ -18,15 +18,15 @@ class UpdateOriginPoolRequest(DaraModel):
         # Specifies whether the origin address pool is enabled. Valid values:
         # 
         # - true: Enabled.
-        # - false: Not enabled.
+        # - false: Disabled.
         self.enabled = enabled
-        # The origin address pool ID. You can call the [ListOriginPools](~~ListOriginPools~~) operation to obtain the ID.
+        # The ID of the origin address pool. You can obtain the ID by calling the [ListOriginPools](~~ListOriginPools~~) operation.
         # 
         # This parameter is required.
         self.id = id
-        # The origin server information added to the origin address pool. Use an array to pass multiple origin servers.
+        # The information about the origin servers added to the origin address pool. Pass multiple origin servers as an array.
         self.origins = origins
-        # The site ID. You can call the [ListSites](~~ListSites~~) operation to obtain the ID.
+        # The ID of the site. You can obtain the ID by calling the [ListSites](~~ListSites~~) operation.
         # 
         # This parameter is required.
         self.site_id = site_id
@@ -89,32 +89,34 @@ class UpdateOriginPoolRequestOrigins(DaraModel):
         type: str = None,
         weight: int = None,
     ):
-        # The addresses of the origin server, such as www.example.com.
+        # The addresses of the origin server, such as www.example.com. If Type is set to tunnel_route, enter the decimal character string of an existing tunnel routing ID.
         self.address = address
-        # The authentication information. This parameter is required when the origin server is OSS, S3, or another origin server that requires authentication.
+        # The authentication information. If the origin server is an OSS or S3 origin server that requires authentication, you must specify the authentication configuration.
         self.auth_conf = auth_conf
         # Specifies whether the origin server is enabled. Valid values:
         # 
         # - true: Enabled.
-        # - false: Not enabled.
+        # - false: Disabled.
         self.enabled = enabled
         # The request header included in back-to-origin requests. Only Host is supported.
         self.header = header
         # The IP protocol version used for back-to-origin requests. Valid values:
-        # - round_robin: default policy. Randomly polls IPv4 or IPv6 origin servers.
-        # - ipv4_first: preferentially uses IPv4 origin servers.
-        # - ipv6_first: preferentially uses IPv6 origin servers.
-        # - follow: preferentially follows the IP version used by the client.
-        self.ip_version_policy = ip_version_policy
-        # The origin server name. The name must be unique within an origin address pool.
-        self.name = name
-        # The origin server type. Valid values:
         # 
-        # - ip_domain: an IP address or domain name-based origin server.
-        # - OSS: an OSS address-based origin server.
-        # - S3: an AWS S3 origin server.
+        # - round_robin: the default policy. Randomly polls IPv4 or IPv6 origin servers.
+        # - ipv4_first: prioritizes IPv4 origin servers.
+        # - ipv6_first: prioritizes IPv6 origin servers.
+        # - follow: follows the IP version used by the client.
+        self.ip_version_policy = ip_version_policy
+        # The name of the origin server. The name must be unique within an origin address pool.
+        self.name = name
+        # The type of the origin server. Valid values:
+        # 
+        # - ip_domain: IP address or domain name origin server.
+        # - OSS: OSS origin server.
+        # - S3: AWS S3 origin server.
+        # - tunnel_route: tunnel route origin server. Set Address to an existing tunnel route ID. You do not need to specify InnerType or SourceInfo.
         self.type = type
-        # The weight. The value is an integer from 0 to 100.
+        # The weight. Valid values: integers from 0 to 100.
         self.weight = weight
 
     def validate(self):
@@ -194,10 +196,10 @@ class UpdateOriginPoolRequestOriginsAuthConf(DaraModel):
         self.access_key = access_key
         # The authentication type. Valid values:
         # 
-        # - public: public read/write. Use this value when the origin server is OSS or S3 with public read/write access.
-        # - private_same_account: private same-account. Use this value when the origin server is OSS with same-account private authentication.
-        # - private_cross_account: private cross-account. Use this value when the origin server is OSS with cross-account private authentication.
-        # - private: Use this value when the origin server is S3 with private authentication.
+        # - public: public read/write. Used when the origin server is an OSS or S3 origin server with public read/write access.
+        # - private_same_account: private same-account. Used when the origin server is an OSS origin server and the authentication type is same-account private authentication.
+        # - private_cross_account: private cross-account. Used when the origin server is an OSS origin server and the authentication type is cross-account private authentication.
+        # - private: private. Used when the origin server is an S3 origin server and the authentication type is private.
         self.auth_type = auth_type
         # The region of the origin server required when the origin server is AWS S3.
         self.region = region

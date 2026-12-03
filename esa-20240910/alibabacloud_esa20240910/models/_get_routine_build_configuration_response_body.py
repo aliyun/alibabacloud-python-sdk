@@ -31,19 +31,19 @@ class GetRoutineBuildConfigurationResponseBody(DaraModel):
     ):
         # The static assets directory.
         self.assets_directory = assets_directory
-        # The branches that trigger builds. A value of * indicates all branches. Multiple specific branches are separated by commas.
+        # The branches that trigger the build. An asterisk (*) indicates all branches. Multiple specific branches are separated by commas.
         self.build_branches = build_branches
         # The build command.
         self.build_command = build_command
-        # The creation time, in ISO 8601 format using UTC time. Format: yyyy-MM-ddTHH:mm:ssZ.
+        # The creation time. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
         self.create_time = create_time
         # The environment variables.
         self.environment_variables = environment_variables
         # The Git account ID.
         self.git_account_id = git_account_id
         # The Git account type. Valid values:
-        # - User: individual account.
-        # - Organization: organization account.
+        # - User: Individual account.
+        # - Organization: Organization account.
         self.git_account_type = git_account_type
         # The Git platform.
         self.git_platform = git_platform
@@ -64,13 +64,13 @@ class GetRoutineBuildConfigurationResponseBody(DaraModel):
         self.request_id = request_id
         # The root directory.
         self.root_directory = root_directory
-        # The ER build configuration ID.
+        # The ID of the ER build configuration.
         self.routine_build_configuration_id = routine_build_configuration_id
-        # The ER entry file path.
+        # The path to the ER entry file.
         self.routine_entry = routine_entry
         # The ER name.
         self.routine_name = routine_name
-        # The modification time, in ISO 8601 format using UTC time. Format: yyyy-MM-ddTHH:mm:ssZ.
+        # The update time. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
         self.update_time = update_time
 
     def validate(self):

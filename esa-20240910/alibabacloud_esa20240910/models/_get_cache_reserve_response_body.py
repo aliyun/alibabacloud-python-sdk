@@ -13,7 +13,7 @@ class GetCacheReserveResponseBody(DaraModel):
     ):
         # The cache reserve instance ID.
         self.cache_reserve_instance_id = cache_reserve_instance_id
-        # The switch status. Valid values:
+        # Specifies whether the cache reserve feature is enabled. Valid values:
         # 
         # - **on**: Enabled.
         # - **off**: Disabled.

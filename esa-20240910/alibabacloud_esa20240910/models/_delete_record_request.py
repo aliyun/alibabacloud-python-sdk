@@ -10,7 +10,7 @@ class DeleteRecordRequest(DaraModel):
         record_id: int = None,
         security_token: str = None,
     ):
-        # The ID of the DNS record. You can get this ID by calling the [ListRecords](https://help.aliyun.com/document_detail/2850265.html) operation.
+        # The ID of the record. You can call [ListRecords](https://help.aliyun.com/document_detail/2850265.html) to obtain the ID.
         # 
         # This parameter is required.
         self.record_id = record_id

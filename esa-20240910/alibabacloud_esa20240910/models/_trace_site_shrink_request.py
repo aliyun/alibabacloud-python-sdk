@@ -17,7 +17,7 @@ class TraceSiteShrinkRequest(DaraModel):
     ):
         # The HTTP request body.
         self.body_shrink = body_shrink
-        # The environment context. This parameter is optional.
+        # The context information. This parameter is optional.
         self.context_shrink = context_shrink
         # The cookie parameters.
         self.cookies_shrink = cookies_shrink
@@ -27,7 +27,7 @@ class TraceSiteShrinkRequest(DaraModel):
         self.method = method
         # The HTTP protocol.
         self.protocol = protocol
-        # The URL of the request.
+        # The request URL.
         # 
         # This parameter is required.
         self.url = url

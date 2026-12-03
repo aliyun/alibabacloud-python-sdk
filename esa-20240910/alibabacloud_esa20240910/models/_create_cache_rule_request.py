@@ -73,7 +73,7 @@ class CreateCacheRuleRequest(DaraModel):
         self.cache_reserve_eligibility = cache_reserve_eligibility
         # Specifies the cookies to check for presence when generating a cache key. If a specified cookie is present in the request, its name (case-insensitive) is included in the cache key. To specify multiple cookies, separate their names with spaces. The cookie names can contain the following characters:
         # 
-        # - Symbols: ! # $ % & \\" \\* + - . ^ _ | \\~
+        # - Symbols: ! # $ % & \" \* + - . ^ _ | \~
         # 
         # - Digits: 0-9
         # 
@@ -81,7 +81,7 @@ class CreateCacheRuleRequest(DaraModel):
         self.check_presence_cookie = check_presence_cookie
         # Specifies the headers to check for presence when generating a cache key. If a specified header is present in the request, its name (case-insensitive) is included in the cache key. To specify multiple headers, separate their names with spaces. The header names can contain the following characters:
         # 
-        # - Symbols: ! # $ % & \\" \\* + - . ^ _ | \\~
+        # - Symbols: ! # $ % & \" \* + - . ^ _ | \~
         # 
         # - Digits: 0-9
         # 
@@ -111,7 +111,7 @@ class CreateCacheRuleRequest(DaraModel):
         self.edge_status_code_cache_ttl = edge_status_code_cache_ttl
         # The cookies to include in the cache key. Both the cookie names (case-insensitive) and their values are included. Separate multiple cookie names with spaces. The cookie names can contain the following characters:
         # 
-        # - Symbols: ! # $ % & \\" \\* + - . ^ _ | \\~
+        # - Symbols: ! # $ % & \" \* + - . ^ _ | \~
         # 
         # - Digits: 0-9
         # 
@@ -119,7 +119,7 @@ class CreateCacheRuleRequest(DaraModel):
         self.include_cookie = include_cookie
         # The headers to include in the cache key. Both the header names (case-insensitive) and their values are included. Separate multiple header names with spaces. The header names can contain the following characters:
         # 
-        # - Symbols: ! # $ % & \\" \\* + - . ^ _ | \\~
+        # - Symbols: ! # $ % & \" \* + - . ^ _ | \~
         # 
         # - Digits: 0-9
         # 
@@ -187,13 +187,13 @@ class CreateCacheRuleRequest(DaraModel):
         # 
         # - `off`: Does not include the client device type.
         self.user_device_type = user_device_type
-        # Specifies whether to include the client\\"s geographic location in the cache key. Valid values:
+        # Specifies whether to include the client\"s geographic location in the cache key. Valid values:
         # 
         # - `on`: Includes the geographic location.
         # 
         # - `off`: Does not include the geographic location.
         self.user_geo = user_geo
-        # Specifies whether to include the client\\"s language in the cache key. Valid values:
+        # Specifies whether to include the client\"s language in the cache key. Valid values:
         # 
         # - `on`: Includes the language.
         # 

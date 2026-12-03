@@ -12,7 +12,7 @@ class CreateEdgeContainerAppImageSecretRequest(DaraModel):
         registry: str = None,
         username: str = None,
     ):
-        # The application ID. You can call the [ListEdgeContainerApps](~~ListEdgeContainerApps~~) operation to retrieve the application ID.
+        # The application ID. You can call the [ListEdgeContainerApps](~~ListEdgeContainerApps~~) operation to obtain the application ID.
         # 
         # This parameter is required.
         self.app_id = app_id
@@ -20,7 +20,7 @@ class CreateEdgeContainerAppImageSecretRequest(DaraModel):
         # 
         # This parameter is required.
         self.password = password
-        # The address of the image registry.
+        # The image registry address.
         # 
         # This parameter is required.
         self.registry = registry

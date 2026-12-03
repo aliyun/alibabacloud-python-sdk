@@ -20,21 +20,21 @@ class DescribeSiteWafTimeSeriesDataResponseBody(DaraModel):
     ):
         # The returned data.
         self.data = data
-        # The end of the time range for the returned data.
+        # The end time of the data to retrieve.
         # 
-        # The time is in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is in UTC+0.
+        # Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
         self.end_time = end_time
-        # The data granularity. Unit: seconds.
+        # The data granularity, in seconds.
         self.interval = interval
         # The request ID.
         self.request_id = request_id
-        # The sampling rate. Unit: %.
+        # The sampling rate, in percentage.
         self.sampling_rate = sampling_rate
-        # The beginning of the time range to query.
+        # The start time of the data to retrieve.
         # 
-        # Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC+0.
+        # Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
         self.start_time = start_time
-        # The summarized data.
+        # The queried summary data.
         self.summarized_data = summarized_data
 
     def validate(self):
@@ -121,11 +121,11 @@ class DescribeSiteWafTimeSeriesDataResponseBodySummarizedData(DaraModel):
     ):
         # The aggregation method.
         self.agg_method = agg_method
-        # The summarized dimension name.
+        # The queried summary dimension.
         self.dimension_name = dimension_name
-        # The summarized dimension value.
+        # The value of the queried summary dimension.
         self.dimension_value = dimension_value
-        # The summarized metric name.
+        # The value of the queried summary metric.
         self.field_name = field_name
         # The aggregated value.
         self.value = value
@@ -184,11 +184,11 @@ class DescribeSiteWafTimeSeriesDataResponseBodyData(DaraModel):
     ):
         # The returned data.
         self.detail_data = detail_data
-        # The query dimensions.
+        # The query dimension.
         self.dimension_name = dimension_name
-        # The dimension value.
+        # The value of the query dimension.
         self.dimension_value = dimension_value
-        # The metric name.
+        # The value of the query metric.
         self.field_name = field_name
 
     def validate(self):
@@ -245,7 +245,7 @@ class DescribeSiteWafTimeSeriesDataResponseBodyDataDetailData(DaraModel):
     ):
         # The start time of the time slice.
         # 
-        # The time is in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is in UTC+0.
+        # Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
         self.time_stamp = time_stamp
         # The value.
         self.value = value

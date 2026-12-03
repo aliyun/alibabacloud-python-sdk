@@ -19,7 +19,7 @@ class TraceSiteResponseBody(DaraModel):
         self.request_id = request_id
         # The HTTP status code of the request.
         self.status_code = status_code
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
         # The trace information of the call chain.
         self.trace = trace
@@ -77,11 +77,11 @@ class TraceSiteResponseBodyTrace(DaraModel):
         step_module_name: str = None,
         trace: List[main_models.TraceSiteResponseBodyTraceTrace] = None,
     ):
-        # Indicates whether the module is matched. Valid values: true and false.
+        # Indicates whether the module is matched.
         self.matched = matched
         # The feature module.
         self.step_module_name = step_module_name
-        # The matching results of rules in the feature module.
+        # The matching result of rules in the feature module.
         self.trace = trace
 
     def validate(self):
@@ -143,13 +143,13 @@ class TraceSiteResponseBodyTraceTrace(DaraModel):
         type: str = None,
         value: str = None,
     ):
-        # The action to perform.
+        # The action performed.
         self.action = action
         # The configuration type.
         self.config_type = config_type
-        # The mitigation capability (China).
+        # The mitigation capability in the Chinese mainland.
         self.ddos_level_domestic = ddos_level_domestic
-        # The mitigation capability (global, excluding China).
+        # The mitigation capability outside the Chinese mainland.
         self.ddos_level_oversea = ddos_level_oversea
         # The environment.
         self.env_name = env_name
@@ -169,9 +169,9 @@ class TraceSiteResponseBodyTraceTrace(DaraModel):
         self.rule_name = rule_name
         # The version.
         self.site_version = site_version
-        # The security-related rule type.
+        # The type of the security-related rule.
         self.type = type
-        # The value specified in the IP access rule.
+        # The value configured for the IP access rule.
         self.value = value
 
     def validate(self):

@@ -62,25 +62,25 @@ class GetEdgeContainerAppVersionResponseBodyVersion(DaraModel):
     ):
         # The application ID.
         self.app_id = app_id
-        # The list of images to be deployed for this version.
+        # The list of images to be deployed for the version.
         self.containers = containers
-        # The creation time of the version. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        # The creation time of the version. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
         self.create_time = create_time
-        # The last publish time of the version. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        # The last release time of the version. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
         self.last_publish_time = last_publish_time
         # The version name.
         self.name = name
-        # The publish time. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        # The release time. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
         self.publish_time = publish_time
         # The remarks.
         self.remarks = remarks
         # The status of the current version. Valid values:
         # 
-        # - **created**: Created.
-        # - **failed**: Creation failed.
-        # - **creating**: Being created.
+        # - **created**: The version is created.
+        # - **failed**: The version fails to be created.
+        # - **creating**: The version is being created.
         self.status = status
-        # The last modification time of the version. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        # The last modification time of the version. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
         self.update_time = update_time
         # The ID of the created version.
         self.version_id = version_id
@@ -186,7 +186,7 @@ class GetEdgeContainerAppVersionResponseBodyVersionContainers(DaraModel):
     ):
         # The ACR image information.
         self.acrimage_info = acrimage_info
-        # The startup arguments.
+        # The startup parameters.
         self.args = args
         # The container startup command.
         self.command = command
@@ -194,7 +194,7 @@ class GetEdgeContainerAppVersionResponseBodyVersionContainers(DaraModel):
         self.env_variables = env_variables
         # The image address.
         self.image = image
-        # Indicates whether the image is an ACR image.
+        # Specifies whether the image is an ACR image.
         self.is_acrimage = is_acrimage
         # The version name.
         self.name = name
@@ -208,7 +208,7 @@ class GetEdgeContainerAppVersionResponseBodyVersionContainers(DaraModel):
         self.probe_type = probe_type
         # The specifications.
         self.spec = spec
-        # The container storage specifications.
+        # The storage specifications of the container.
         self.storage = storage
 
     def validate(self):
@@ -323,7 +323,7 @@ class GetEdgeContainerAppVersionResponseBodyVersionContainersProbeContent(DaraMo
         success_threshold: int = None,
         timeout_seconds: int = None,
     ):
-        # The probe execution command.
+        # The command to run the probe.
         self.command = command
         # The number of consecutive failed health checks for the container.
         self.failure_threshold = failure_threshold
@@ -343,7 +343,7 @@ class GetEdgeContainerAppVersionResponseBodyVersionContainersProbeContent(DaraMo
         self.scheme = scheme
         # The number of consecutive successful health checks.
         self.success_threshold = success_threshold
-        # The timeout period for the container health check. Unit: seconds. For example, 5 indicates a timeout of 5 seconds.
+        # The timeout period for the container health check. Unit: seconds. For example, 5 indicates a timeout period of 5 seconds.
         self.timeout_seconds = timeout_seconds
 
     def validate(self):
@@ -439,15 +439,15 @@ class GetEdgeContainerAppVersionResponseBodyVersionContainersACRImageInfo(DaraMo
         tag: str = None,
         tag_url: str = None,
     ):
-        # The ACR image domain name.
+        # The domain name of the ACR image.
         self.domain = domain
-        # The ACR site instance ID.
+        # The instance ID of the ACR site.
         self.instance_id = instance_id
-        # Indicates whether the image is an enterprise-level image.
+        # Specifies whether the image is an enterprise-level image.
         self.is_enterprise_registry = is_enterprise_registry
         # The region ID.
         self.region_id = region_id
-        # The image repository ID.
+        # The ID of the image repository.
         self.repo_id = repo_id
         # The name of the image repository.
         self.repo_name = repo_name
@@ -455,7 +455,7 @@ class GetEdgeContainerAppVersionResponseBodyVersionContainersACRImageInfo(DaraMo
         self.repo_namespace = repo_namespace
         # The tag value.
         self.tag = tag
-        # The ACR image tag URL.
+        # The URL of the ACR image tag.
         self.tag_url = tag_url
 
     def validate(self):

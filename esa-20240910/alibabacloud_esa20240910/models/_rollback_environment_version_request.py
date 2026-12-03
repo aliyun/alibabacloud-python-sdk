@@ -10,11 +10,11 @@ class RollbackEnvironmentVersionRequest(DaraModel):
         environment_name: str = None,
         site_id: int = None,
     ):
-        # The environment name.
+        # The name of the environment.
         # 
         # This parameter is required.
         self.environment_name = environment_name
-        # The site ID. You can call the [ListSites](~~ListSites~~) operation to obtain the site ID.
+        # The site ID. You can call the [ListSites](~~ListSites~~) operation to query the site ID.
         # 
         # This parameter is required.
         self.site_id = site_id

@@ -13,7 +13,7 @@ class DescribeRatePlanPriceGapResponseBody(DaraModel):
         price_model: main_models.DescribeRatePlanPriceGapResponseBodyPriceModel = None,
         request_id: str = None,
     ):
-        # The price information.
+        # The pricing information.
         self.price_model = price_model
         # The request ID.
         self.request_id = request_id
@@ -58,20 +58,20 @@ class DescribeRatePlanPriceGapResponseBodyPriceModel(DaraModel):
         total_price: float = None,
     ):
         # The currency. Valid values:
-        # - JPY: Japanese Yen.
-        # - USD: US Dollar.
-        # - CNY: Chinese Yuan.
+        # - JPY: Japanese yen.
+        # - USD: US dollar.
+        # - CNY: Chinese yuan.
         self.currency = currency
         # The discount amount of the order.
         self.discount_price = discount_price
         # The instance ID.
         self.instance_id = instance_id
-        # The final order price, which is the actual transaction price.
+        # The final price of the order, which is the actual transaction price.
         self.price = price
         self.rule = rule
-        # The target plan code.
+        # The code of the target plan.
         self.target_plan_code = target_plan_code
-        # The original order price. Original order price = actual transaction price + discount amount.
+        # The original price of the order, which is the sum of the actual transaction price and the discount amount.
         self.total_price = total_price
 
     def validate(self):

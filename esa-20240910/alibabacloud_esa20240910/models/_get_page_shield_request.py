@@ -10,11 +10,11 @@ class GetPageShieldRequest(DaraModel):
         site_id: int = None,
         site_version: int = None,
     ):
-        # The site ID. You can obtain the ID by calling [ListSites](~~ListSites~~).
+        # The ID of the site. You can call the [ListSites](~~ListSites~~) operation to obtain the ID.
         # 
         # This parameter is required.
         self.site_id = site_id
-        # The version number of the site. For sites with version management enabled, you can use this parameter to specify the site version on which the configuration takes effect. The default value is 0.
+        # The version number of the site. For a site with version management enabled, you can use this parameter to specify the site version to which the configuration applies. Default value: 0.
         self.site_version = site_version
 
     def validate(self):

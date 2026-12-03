@@ -13,7 +13,7 @@ class CloneVersionResponseBody(DaraModel):
     ):
         # The version number of the cloned version.
         self.clone_version = clone_version
-        # The version number that was cloned.
+        # The version number of the source version.
         self.origin_version = origin_version
         # The request ID.
         self.request_id = request_id

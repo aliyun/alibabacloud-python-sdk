@@ -22,10 +22,7 @@ class ApplyCertificateRequest(DaraModel):
         # 
         # This parameter is required.
         self.site_id = site_id
-        # The certificate type. Valid values:
-        # - lets_encrypt: Let\\"s Encrypt certificate
-        # - digicert_single: DigiCert single-domain certificate
-        # - digicert_wildcard: DigiCert wildcard certificate
+        # The certificate type. Valid values: lets_encrypt: Let\"s Encrypt certificate. digicert_single: DigiCert single-domain certificate. digicert_wildcard: DigiCert wildcard certificate.
         self.type = type
 
     def validate(self):

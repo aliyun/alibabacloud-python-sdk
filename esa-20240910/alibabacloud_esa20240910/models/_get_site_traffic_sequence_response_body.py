@@ -61,15 +61,15 @@ class GetSiteTrafficSequenceResponseBodyTrafficSequences(DaraModel):
         sequence_code: str = None,
         sequence_name: str = None,
     ):
-        # The list of site features associated with the traffic sequence.
+        # The list of site features corresponding to the traffic sequence.
         self.function_list = function_list
-        # The order of the current sequence in the entire traffic sequence.
+        # The order of the current sequence among all traffic sequences.
         self.order = order
-        # The traffic sequence routing.
+        # The route of the traffic sequence.
         self.router = router
         # The sequence code.
         self.sequence_code = sequence_code
-        # The sequence name.
+        # The name of the sequence.
         self.sequence_name = sequence_name
 
     def validate(self):
@@ -131,15 +131,15 @@ class GetSiteTrafficSequenceResponseBodyTrafficSequencesFunctionList(DaraModel):
         function_name: str = None,
         has_config: bool = None,
     ):
-        # The list of configurations for the site feature associated with the traffic sequence.
+        # The list of configurations for the site feature corresponding to the traffic sequence.
         # 
         # This parameter is required.
         self.configs = configs
-        # The feature name.
+        # The name of the feature.
         self.function_name = function_name
-        # Indicates whether the site has a corresponding configuration. Valid values:
-        # - true: The site has a corresponding configuration.
-        # - false: The site does not have a corresponding configuration.
+        # Specifies whether the site has the corresponding configuration. Valid values:
+        # - true: The site has the corresponding configuration.
+        # - false: The site does not have the corresponding configuration.
         self.has_config = has_config
 
     def validate(self):
@@ -191,8 +191,8 @@ class GetSiteTrafficSequenceResponseBodyTrafficSequencesFunctionListConfigs(Dara
         # The configuration ID.
         self.config_id = config_id
         # The configuration type. Valid values:
-        # - global: global configuration.
-        # - rule: rule configuration.
+        # - global: global configuration
+        # - rule: rule configuration
         self.config_type = config_type
 
     def validate(self):

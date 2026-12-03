@@ -15,7 +15,7 @@ class DescribeDDoSOverseasAttackCountResponseBody(DaraModel):
         self.request_id = request_id
         # The total number of attacks supported by the plan.
         self.total_count = total_count
-        # The number of attacks that have been used.
+        # The number of attacks used.
         self.used_count = used_count
 
     def validate(self):

@@ -15,11 +15,11 @@ class DescribeWafUsageDataResponseBody(DaraModel):
         start_time: str = None,
         usage_data: List[main_models.DescribeWafUsageDataResponseBodyUsageData] = None,
     ):
-        # The end of the time range for the returned data. The time is in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is in UTC+0.
+        # The end time of the retrieved data. The time is displayed in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is in UTC.
         self.end_time = end_time
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # The beginning of the time range to query. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC+0.
+        # The start time of the data to retrieve. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
         self.start_time = start_time
         # The returned data.
         self.usage_data = usage_data
@@ -79,17 +79,17 @@ class DescribeWafUsageDataResponseBodyUsageData(DaraModel):
         record_name: str = None,
         time_stamp: str = None,
     ):
-        # The number of requests with normal access.
+        # The number of normal access requests.
         self.access_count = access_count
         # The number of blocked requests.
         self.block_count = block_count
         # The number of observed requests.
         self.observe_count = observe_count
-        # The domain record name.
+        # The name of the domain name record.
         self.record_name = record_name
-        # The beginning of the time interval.
+        # The start time of the time slice.
         # 
-        # The time is in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is in UTC+0.
+        # The time is displayed in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is in UTC.
         self.time_stamp = time_stamp
 
     def validate(self):

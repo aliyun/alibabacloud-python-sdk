@@ -11,11 +11,11 @@ class CreateRoutineBuildRequest(DaraModel):
         branch: str = None,
         routine_name: str = None,
     ):
-        # The OSS object URL. This parameter is required in upload mode but is not required in git mode.
+        # The URL of the OSS object. This parameter is required in upload mode and not required in Git mode.
         self.artifact_url = artifact_url
-        # The name of the branch to build. This parameter is not required in upload mode but is required in git mode.
+        # The name of the branch to build. This parameter is required in Git mode and not required in upload mode.
         self.branch = branch
-        # The ER name.
+        # The name of the ER.
         # 
         # This parameter is required.
         self.routine_name = routine_name

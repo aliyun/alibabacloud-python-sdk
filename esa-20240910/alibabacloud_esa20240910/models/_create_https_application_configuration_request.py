@@ -117,7 +117,7 @@ class CreateHttpsApplicationConfigurationRequest(DaraModel):
         # 
         # This parameter is required.
         self.site_id = site_id
-        # The Site\\"s configuration Version. For Sites with version management enabled, this parameter specifies the Version to which the configuration applies. The default is 0.
+        # The Site\"s configuration Version. For Sites with version management enabled, this parameter specifies the Version to which the configuration applies. The default is 0.
         self.site_version = site_version
 
     def validate(self):

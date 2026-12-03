@@ -34,7 +34,7 @@ class GetRedirectRuleResponseBody(DaraModel):
         self.reserve_query_string = reserve_query_string
         # Rule content, using conditional expressions to match user requests. This parameter is not required when adding a global configuration. There are two usage scenarios:
         # - Match all incoming requests: Set the value to true
-        # - Match specific requests: Set the value to a custom expression, e.g., (http.host eq \\"video.example.com\\")
+        # - Match specific requests: Set the value to a custom expression, e.g., (http.host eq \"video.example.com\")
         self.rule = rule
         # Rule switch. This parameter is not required when adding a global configuration. Possible values:
         # - on: Enabled.

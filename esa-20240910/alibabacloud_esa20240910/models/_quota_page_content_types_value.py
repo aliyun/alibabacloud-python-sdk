@@ -11,9 +11,9 @@ class QuotaPageContentTypesValue(DaraModel):
         enable: bool = None,
         content_length: main_models.WafQuotaInteger = None,
     ):
-        # Indicates whether the corresponding Content-Type for custom response pages is enabled.
+        # The switch for the corresponding custom response page Content-Type.
         self.enable = enable
-        # The content length quota for the corresponding Content-Type in custom response pages.
+        # The content length quota for the corresponding custom response page Content-Type.
         self.content_length = content_length
 
     def validate(self):

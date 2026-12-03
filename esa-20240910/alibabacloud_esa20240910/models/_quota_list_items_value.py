@@ -11,9 +11,9 @@ class QuotaListItemsValue(DaraModel):
         enable: bool = None,
         value: main_models.WafQuotaString = None,
     ):
-        # Indicates whether the corresponding custom list item type is enabled.
+        # The switch for the corresponding custom list item type.
         self.enable = enable
-        # The format restriction for the corresponding item type in custom lists.
+        # The format limits for the corresponding custom list item type.
         self.value = value
 
     def validate(self):

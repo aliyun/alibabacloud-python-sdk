@@ -10,13 +10,16 @@ class CreateRoutineBuildResponseBody(DaraModel):
         pipe_line_run_id: int = None,
         request_id: str = None,
         routine_build_id: int = None,
+        status: str = None,
     ):
-        # The build ID in Apsara Devops.
+        # The build ID in Yunxiao.
         self.pipe_line_run_id = pipe_line_run_id
         # The request ID.
         self.request_id = request_id
-        # The ER build task ID.
+        # The ID of the ER build task.
         self.routine_build_id = routine_build_id
+        # The status of the build task.
+        self.status = status
 
     def validate(self):
         pass
@@ -35,6 +38,9 @@ class CreateRoutineBuildResponseBody(DaraModel):
         if self.routine_build_id is not None:
             result['RoutineBuildId'] = self.routine_build_id
 
+        if self.status is not None:
+            result['Status'] = self.status
+
         return result
 
     def from_map(self, m: dict = None):
@@ -47,6 +53,9 @@ class CreateRoutineBuildResponseBody(DaraModel):
 
         if m.get('RoutineBuildId') is not None:
             self.routine_build_id = m.get('RoutineBuildId')
+
+        if m.get('Status') is not None:
+            self.status = m.get('Status')
 
         return self
 

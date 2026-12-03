@@ -53,7 +53,7 @@ class BatchCreateRecordsResponseBodyRecordResultList(DaraModel):
         success: List[main_models.BatchCreateRecordsResponseBodyRecordResultListSuccess] = None,
         total_count: int = None,
     ):
-        # The list of failed records.
+        # The list of records that failed to be created. If the validation of the tunnel route origin server fails, the Description element returns VpcTunnel.FeatureNotEnabled, Record.TunnelRouteNotFound, Record.TunnelRouteStatusInvalid, or Record.TunnelRouteRegionUnmapped.
         self.failed = failed
         # The list of successful records.
         self.success = success
@@ -125,7 +125,7 @@ class BatchCreateRecordsResponseBodyRecordResultListSuccess(DaraModel):
         ttl: int = None,
     ):
         # The business scenario for record acceleration. Valid values:
-        # - **image_video**: images and videos.
+        # - **image_video**: videos and images.
         # - **api**: API operations.
         # - **web**: web pages.
         self.biz_name = biz_name
@@ -137,15 +137,15 @@ class BatchCreateRecordsResponseBodyRecordResultListSuccess(DaraModel):
         self.http_ports = http_ports
         # The HTTPS port. Port 443 is supported by default.
         self.https_ports = https_ports
-        # Specifies whether to enable proxy acceleration for the record. Only CNAME and A/AAAA records can enable proxy acceleration. Valid values:
+        # Specifies whether to enable proxy acceleration for the record. Only CNAME and A/AAAA records support proxy acceleration. Valid values:
         # - **true**: enables proxy acceleration.
         # - **false**: disables proxy acceleration.
         self.proxied = proxied
         # The record ID.
         self.record_id = record_id
-        # The record name.
+        # The name of the record.
         self.record_name = record_name
-        # The DNS record type, such as **A/AAAA**, **CNAME**, or **TXT**.
+        # The DNS record type, such as **A/AAAA, CNAME, or TXT**.
         self.record_type = record_type
         # The origin server type for CNAME records. This field is empty for other record types. Valid values:
         # - **OSS**: OSS origin server.
@@ -153,6 +153,7 @@ class BatchCreateRecordsResponseBodyRecordResultListSuccess(DaraModel):
         # - **LB**: Load balancing origin server.
         # - **OP**: Source IPAM pool origin server.
         # - **Domain**: Common domain name origin server.
+        # - **tunnel_route**: Tunnel routing origin server.
         self.source_type = source_type
         # The time-to-live (TTL) of the record, in seconds. A value of 1 indicates that the TTL is automatic.
         self.ttl = ttl
@@ -252,9 +253,11 @@ class BatchCreateRecordsResponseBodyRecordResultListSuccessData(DaraModel):
         priority: int = None,
         selector: int = None,
         tag: str = None,
+        tunnel_route_id: int = None,
         type: int = None,
         usage: int = None,
         value: str = None,
+        vpc_tunnel_id: int = None,
         weight: int = None,
     ):
         # The encryption algorithm used by the record. Valid values: **0** to **255**. This parameter applies to CERT and SSHFP records.
@@ -263,34 +266,39 @@ class BatchCreateRecordsResponseBodyRecordResultListSuccessData(DaraModel):
         self.certificate = certificate
         # The public key fingerprint of the record. This parameter applies to SSHFP records.
         self.fingerprint = fingerprint
-        # The flag of the record. Indicates the priority and processing method. This parameter applies to CAA records.
+        # The flag of the record. It indicates the priority and processing method, and applies to CAA records.
         self.flag = flag
         # The public key identifier of the record. Valid values: **0** to **65535**. This parameter applies to CERT records.
         self.key_tag = key_tag
-        # The algorithm policy used by the record to match or verify the certificate. Valid values: **0** to **255**. This parameter applies to SMIMEA and TLSA records.
+        # The algorithm policy used by the record to match or verify certificates. Valid values: **0** to **255**. This parameter applies to SMIMEA and TLSA records.
         self.matching_type = matching_type
         # The port of the record. Valid values: **0** to **65535**. This parameter applies only to SRV records.
         self.port = port
-        # The priority of the record. Valid values: **0** to **65535**. A smaller value indicates a higher priority. This parameter applies to MX, SRV, and URI records.
+        # The priority of the record. Valid values: **0 to 65535**. A smaller value indicates a higher priority. This parameter applies to MX, SRV, and URI records.
         self.priority = priority
         # The type of the certificate or public key used by the record. Valid values: **0** to **255**. This parameter applies to SMIMEA and TLSA records.
         self.selector = selector
-        # The tag of the CAA record. Indicates the specific type and purpose, such as issue, issuewild, or iodef.
+        # The tag of the CAA record, which indicates its specific type and purpose, such as issue, issuewild, or iodef.
         self.tag = tag
-        # The certificate type for CERT records or the public key type for SSHFP records.
+        # The ID of the referenced tunnel route. This parameter is returned only for records whose origin server type is tunnel_route.
+        self.tunnel_route_id = tunnel_route_id
+        # The certificate type for a CERT record or the public key type for an SSHFP record.
         self.type = type
         # The usage identifier of the record. Valid values: **0** to **255**. This parameter applies to SMIMEA and TLSA records.
         self.usage = usage
-        # The record value or partial content. This parameter is included in A/AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI records. It indicates different meanings in different record types:
-        # - **A/AAAA**: The IP address. Separate multiple IP addresses with commas (,). At least one IPv4 address is required.
+        # The record value or partial content. This parameter is included in A/AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI records. It has different meanings in different record types:
+        # 
+        # - **A/AAAA**: The IP address. If multiple IP addresses are specified, separate them with commas (,). At least one IPv4 address is required.
         # - **CNAME**: The target domain name.
         # - **NS**: The name server of the specified domain name.
-        # - **MX**: The valid domain name of the target mail server.
+        # - **MX**: The domain name of the valid target mail server.
         # - **TXT**: The valid text character string.
-        # - **CAA**: The valid domain name of the certificate issuing authority.
-        # - **SRV**: The valid domain name of the target host.
+        # - **CAA**: The domain name of the valid certificate issuing authority.
+        # - **SRV**: The domain name of the valid target host.
         # - **URI**: The valid URI string.
         self.value = value
+        # The ID of the parent VPC tunnel for the referenced tunnel route. This parameter is populated by the server and returned only for records whose origin server type is tunnel_route.
+        self.vpc_tunnel_id = vpc_tunnel_id
         # The weight of the record. Valid values: **0** to **65535**. This parameter applies to SRV and URI records.
         self.weight = weight
 
@@ -332,6 +340,9 @@ class BatchCreateRecordsResponseBodyRecordResultListSuccessData(DaraModel):
         if self.tag is not None:
             result['Tag'] = self.tag
 
+        if self.tunnel_route_id is not None:
+            result['TunnelRouteId'] = self.tunnel_route_id
+
         if self.type is not None:
             result['Type'] = self.type
 
@@ -340,6 +351,9 @@ class BatchCreateRecordsResponseBodyRecordResultListSuccessData(DaraModel):
 
         if self.value is not None:
             result['Value'] = self.value
+
+        if self.vpc_tunnel_id is not None:
+            result['VpcTunnelId'] = self.vpc_tunnel_id
 
         if self.weight is not None:
             result['Weight'] = self.weight
@@ -378,6 +392,9 @@ class BatchCreateRecordsResponseBodyRecordResultListSuccessData(DaraModel):
         if m.get('Tag') is not None:
             self.tag = m.get('Tag')
 
+        if m.get('TunnelRouteId') is not None:
+            self.tunnel_route_id = m.get('TunnelRouteId')
+
         if m.get('Type') is not None:
             self.type = m.get('Type')
 
@@ -386,6 +403,9 @@ class BatchCreateRecordsResponseBodyRecordResultListSuccessData(DaraModel):
 
         if m.get('Value') is not None:
             self.value = m.get('Value')
+
+        if m.get('VpcTunnelId') is not None:
+            self.vpc_tunnel_id = m.get('VpcTunnelId')
 
         if m.get('Weight') is not None:
             self.weight = m.get('Weight')
@@ -408,7 +428,7 @@ class BatchCreateRecordsResponseBodyRecordResultListFailed(DaraModel):
         ttl: int = None,
     ):
         # The business scenario for record acceleration. Valid values:
-        # - **image_video**: images and videos.
+        # - **image_video**: videos and images.
         # - **api**: API operations.
         # - **web**: web pages.
         self.biz_name = biz_name
@@ -421,14 +441,15 @@ class BatchCreateRecordsResponseBodyRecordResultListFailed(DaraModel):
         # The HTTPS port. Port 443 is supported by default.
         self.https_ports = https_ports
         # Specifies whether proxy acceleration is enabled for the record. Only CNAME and A/AAAA records support proxy acceleration. Valid values:
-        # - **true**: Enabled.
-        # - **false**: Disabled.
+        # 
+        # - **true**: Proxy acceleration is enabled.
+        # - **false**: Proxy acceleration is disabled.
         self.proxied = proxied
         # The ID of the created record.
         self.record_id = record_id
-        # The record name.
+        # The name of the record.
         self.record_name = record_name
-        # The DNS record type, such as **A/AAAA**, **CNAME**, or **TXT**.
+        # The DNS record type, such as **A/AAAA, CNAME, or TXT**.
         self.record_type = record_type
         # The origin server type for CNAME records. This field is empty for other record types. Valid values:
         # - **OSS**: OSS origin server.
@@ -436,6 +457,7 @@ class BatchCreateRecordsResponseBodyRecordResultListFailed(DaraModel):
         # - **LB**: Load balancing origin server.
         # - **OP**: Source IPAM pool origin server.
         # - **Domain**: Common domain name origin server.
+        # - **tunnel_route**: Tunnel routing origin server.
         self.source_type = source_type
         # The time-to-live (TTL) of the record, in seconds. A value of 1 indicates that the TTL is automatic.
         self.ttl = ttl
@@ -535,9 +557,11 @@ class BatchCreateRecordsResponseBodyRecordResultListFailedData(DaraModel):
         priority: int = None,
         selector: int = None,
         tag: str = None,
+        tunnel_route_id: int = None,
         type: int = None,
         usage: int = None,
         value: str = None,
+        vpc_tunnel_id: int = None,
         weight: int = None,
     ):
         # The encryption algorithm used by the record. Valid values: **0** to **255**. This parameter applies to CERT and SSHFP records.
@@ -546,34 +570,39 @@ class BatchCreateRecordsResponseBodyRecordResultListFailedData(DaraModel):
         self.certificate = certificate
         # The public key fingerprint of the record. This parameter applies to SSHFP records.
         self.fingerprint = fingerprint
-        # The flag of the record. Indicates the priority and processing method. This parameter applies to CAA records.
+        # The flag of the record. It indicates the priority and processing method, and applies to CAA records.
         self.flag = flag
         # The public key identifier of the record. Valid values: **0** to **65535**. This parameter applies to CERT records.
         self.key_tag = key_tag
-        # The algorithm policy used by the record to match or verify the certificate. Valid values: **0** to **255**. This parameter applies to SMIMEA and TLSA records.
+        # The algorithm policy used by the record to match or verify certificates. Valid values: **0** to **255**. This parameter applies to SMIMEA and TLSA records.
         self.matching_type = matching_type
-        # The port number of the record. This parameter is associated with SRV records and applies only to SRV records.
+        # The port number of the record, which is associated with SRV records. This parameter applies only to SRV records.
         self.port = port
-        # The priority of the record. Valid values: **0** to **65535**. A smaller value indicates a higher priority. This parameter applies to MX, SRV, and URI records.
+        # The priority of the record. Valid values: **0 to 65535**. A smaller value indicates a higher priority. This parameter applies to MX, SRV, and URI records.
         self.priority = priority
         # The type of the certificate or public key used by the record. Valid values: **0** to **255**. This parameter applies to SMIMEA and TLSA records.
         self.selector = selector
-        # The tag of the CAA record. Indicates the specific type and purpose, such as issue, issuewild, or iodef.
+        # The tag of the CAA record, which indicates its specific type and purpose, such as issue, issuewild, or iodef.
         self.tag = tag
-        # The certificate type for CERT records or the public key type for SSHFP records.
+        # The ID of the referenced tunnel route. This parameter is returned only for records whose origin server type is tunnel_route.
+        self.tunnel_route_id = tunnel_route_id
+        # The certificate type for a CERT record or the public key type for an SSHFP record.
         self.type = type
         # The usage identifier of the record. Valid values: **0** to **255**. This parameter applies to SMIMEA and TLSA records.
         self.usage = usage
-        # The record value or partial content. This parameter is included in A/AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI records. It indicates different meanings in different record types:
-        # - **A/AAAA**: The target IP address. Separate multiple IP addresses with half-width commas (,). At least one IPv4 address is required.
+        # The record value or partial content. This parameter is included in A/AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI records. It has different meanings in different record types:
+        # 
+        # - **A/AAAA**: The target IP address. If multiple IP addresses are specified, separate them with commas (,). At least one IPv4 address is required.
         # - **CNAME**: The target domain name.
         # - **NS**: The name server of the specified domain name.
-        # - **MX**: The valid domain name of the target mail server.
+        # - **MX**: The domain name of the valid target mail server.
         # - **TXT**: The valid text character string.
-        # - **CAA**: The valid domain name of the certificate issuing authority.
-        # - **SRV**: The valid domain name of the target host.
+        # - **CAA**: The domain name of the valid certificate issuing authority.
+        # - **SRV**: The domain name of the valid target host.
         # - **URI**: The valid URI string.
         self.value = value
+        # The ID of the parent VPC tunnel for the referenced tunnel route. This parameter is populated by the server and returned only for records whose origin server type is tunnel_route.
+        self.vpc_tunnel_id = vpc_tunnel_id
         # The weight of the record. This parameter applies to SRV and URI records.
         self.weight = weight
 
@@ -615,6 +644,9 @@ class BatchCreateRecordsResponseBodyRecordResultListFailedData(DaraModel):
         if self.tag is not None:
             result['Tag'] = self.tag
 
+        if self.tunnel_route_id is not None:
+            result['TunnelRouteId'] = self.tunnel_route_id
+
         if self.type is not None:
             result['Type'] = self.type
 
@@ -623,6 +655,9 @@ class BatchCreateRecordsResponseBodyRecordResultListFailedData(DaraModel):
 
         if self.value is not None:
             result['Value'] = self.value
+
+        if self.vpc_tunnel_id is not None:
+            result['VpcTunnelId'] = self.vpc_tunnel_id
 
         if self.weight is not None:
             result['Weight'] = self.weight
@@ -661,6 +696,9 @@ class BatchCreateRecordsResponseBodyRecordResultListFailedData(DaraModel):
         if m.get('Tag') is not None:
             self.tag = m.get('Tag')
 
+        if m.get('TunnelRouteId') is not None:
+            self.tunnel_route_id = m.get('TunnelRouteId')
+
         if m.get('Type') is not None:
             self.type = m.get('Type')
 
@@ -669,6 +707,9 @@ class BatchCreateRecordsResponseBodyRecordResultListFailedData(DaraModel):
 
         if m.get('Value') is not None:
             self.value = m.get('Value')
+
+        if m.get('VpcTunnelId') is not None:
+            self.vpc_tunnel_id = m.get('VpcTunnelId')
 
         if m.get('Weight') is not None:
             self.weight = m.get('Weight')

@@ -25,43 +25,48 @@ class UpdateLoadBalancerShrinkRequest(DaraModel):
         sub_region_pools: Any = None,
         ttl: int = None,
     ):
-        # The cross-pool back-to-origin configuration.
+        # The back-to-origin configuration across origin address pools.
         self.adaptive_routing_shrink = adaptive_routing_shrink
-        # The list of default pool IDs.
+        # The list of default address pool IDs.
         self.default_pools_shrink = default_pools_shrink
-        # The detailed description of the load balancing instance. This description facilitates management and identification.
+        # The detailed description of the load balancer, which facilitates management and identification.
         self.description = description
-        # Specifies whether the load balancing instance is enabled.
+        # Specifies whether the load balancer is enabled. Valid values:
         # 
         # - true: Enabled.
         # - false: Disabled.
         self.enabled = enabled
-        # The fallback pool ID. Traffic is routed to this pool when all other pools are unavailable.
+        # The fallback address pool ID. Traffic is routed to this pool when all other pools are unavailable.
         self.fallback_pool = fallback_pool
-        # The load balancing instance ID. You can invoke the [ListLoadBalancers](https://help.aliyun.com/document_detail/2868897.html) operation to obtain the load balancing instance ID.
+        # The load balancer ID. You can invoke the [ListLoadBalancers](https://help.aliyun.com/document_detail/2868897.html) operation to obtain the load balancer ID.
         # 
         # This parameter is required.
         self.id = id
-        # The monitor configuration for health checks.
+        # The monitor configuration, which is used for health checks.
         self.monitor_shrink = monitor_shrink
-        # The weighted round-robin configuration. This configuration controls the traffic distribution weights for different pools.
+        # The weighted round-robin configuration, which is used to control the traffic distribution weights of different address pools.
         self.random_steering_shrink = random_steering_shrink
-        # The pools that correspond to the primary regions.
+        # The address pools corresponding to the primary regions.
         self.region_pools = region_pools
-        # The list of rule configurations. This list is used to define behavior overrides under specific conditions.
+        # The list of rule configurations, which is used to define behavior overrides under specific conditions.
         self.rules_shrink = rules_shrink
-        # The session persistence policy. Valid values:
+        # The session persistence configuration. Valid values:
         # - off: Disabled.
         # - ip: Session persistence based on IP address.
         # - cookie: Session persistence based on cookie.
+        # - http_header: Session persistence based on HTTP header.
         self.session_affinity = session_affinity
         # The site ID. You can obtain the site ID by calling the [ListSites](~~ListSites~~) operation.
         # 
         # This parameter is required.
         self.site_id = site_id
-        # The load balancing policy.
+        # The load balancing policy. Valid values:
+        # 
+        # - geo: Geographic routing policy.
+        # - random: Weighted round-robin policy.
+        # - order: Active/standby policy.
         self.steering_policy = steering_policy
-        # The pools that correspond to the secondary regions. When multiple secondary regions share the same set of pools, you can concatenate multiple secondary regions with commas (,) to use as the key.
+        # The address pools corresponding to the secondary regions. When multiple secondary regions share the same set of address pools, you can concatenate multiple secondary regions with commas to use as the key.
         self.sub_region_pools = sub_region_pools
         # The time-to-live (TTL) value of the DNS record. Default value: 30. Valid values: 10 to 600.
         self.ttl = ttl

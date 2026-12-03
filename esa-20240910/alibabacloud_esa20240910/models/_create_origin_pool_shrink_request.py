@@ -12,19 +12,18 @@ class CreateOriginPoolShrinkRequest(DaraModel):
         origins_shrink: str = None,
         site_id: int = None,
     ):
-        # Specifies whether the origin pool is enabled.
+        # Specifies whether the origin pool is enabled. Valid values:
         # 
-        # - `true`: enabled
-        # 
-        # - `false`: disabled
+        # - true: Enabled.
+        # - false: Disabled.
         self.enabled = enabled
         # The name of the origin pool. The name must be unique within a site.
         # 
         # This parameter is required.
         self.name = name
-        # The list of origins to add to the origin pool. Use an array to specify multiple origins.
+        # The origin servers added to the origin pool. Specify multiple origin servers as an array.
         self.origins_shrink = origins_shrink
-        # The site ID. To obtain this ID, call the [ListSites](https://help.aliyun.com/document_detail/2850189.html) operation.
+        # The site ID. You can call the [ListSites](https://help.aliyun.com/document_detail/2850189.html) operation to obtain the site ID.
         # 
         # This parameter is required.
         self.site_id = site_id

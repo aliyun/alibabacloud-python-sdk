@@ -10,11 +10,11 @@ class CloneVersionRequest(DaraModel):
         site_id: int = None,
         site_version: int = None,
     ):
-        # The site ID. You can call the [ListSites](~~ListSites~~) operation to obtain the site ID.
+        # The ID of the site. You can obtain the ID by calling the [ListSites](~~ListSites~~) operation.
         # 
         # This parameter is required.
         self.site_id = site_id
-        # The site version number to be cloned.
+        # The version number of the source site version.
         # 
         # This parameter is required.
         self.site_version = site_version

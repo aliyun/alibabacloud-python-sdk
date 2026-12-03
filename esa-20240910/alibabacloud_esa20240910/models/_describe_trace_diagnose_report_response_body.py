@@ -31,46 +31,46 @@ class DescribeTraceDiagnoseReportResponseBody(DaraModel):
         self.client_addr = client_addr
         # The client information.
         self.client_info = client_info
-        # The client IP address.
+        # The IP address of the client.
         self.client_ip = client_ip
-        # The creation time. Format: yyyy-MM-dd HH:mm:ss. Time zone: UTC+8.
+        # The creation time. Format: yyyy-MM-dd HH:mm:ss. Time zone: +08:00.
         self.create_time = create_time
         # The diagnostic ID.
         self.diagnose_id = diagnose_id
-        # The diagnostic report link.
+        # The link to the diagnostic report.
         self.diagnose_report_link = diagnose_report_link
         # The diagnostic link.
         self.diagnose_url = diagnose_url
         # The diagnosed domain name.
         self.domain = domain
-        # The expiration time. The value is a UNIX timestamp. Unit: seconds.
+        # The expiration time. The value is a UNIX timestamp in seconds.
         self.expire_time = expire_time
-        # The remaining number of available diagnostic attempts.
+        # The number of remaining available diagnoses.
         self.remain_diagnose_times = remain_diagnose_times
-        # The diagnostic report details.
+        # The details of the diagnostic report.
         self.report = report
         # Id of the request
         self.request_id = request_id
-        # The report generation status.
+        # The report generation status. Valid values:
         # 
-        # 0: succeeded.
-        # 1: failed.
-        # 2: timed out.
-        # 3: running.
-        # 4: waiting.
+        # - 0: Succeeded.
+        # - 1: Failed.
+        # - 2: Timed out.
+        # - 3: Running.
+        # - 4: Pending.
         self.state = state
-        # The status of the diagnostic link.
+        # The status of the diagnostic link. Valid values:
         # 
-        # 1: active.
-        # 0: expired.
+        # - 1: Active.
+        # - 0: Expired.
         self.status = status
         # The task ID.
         self.task_id = task_id
-        # The time consumed to generate the report. Unit: seconds.
+        # The time consumed to generate the report, in seconds.
         self.time_consuming = time_consuming
         # The trace display link.
         self.trace_display_link = trace_display_link
-        # The diagnostic trace ID.
+        # The ID of the diagnostic trace.
         self.trace_id = trace_id
 
     def validate(self):
@@ -264,7 +264,7 @@ class DescribeTraceDiagnoseReportResponseBodyClientInfo(DaraModel):
     ):
         # The browser.
         self.browser_info = browser_info
-        # The operating system name.
+        # The name of the operating system.
         self.os = os
         # The version.
         self.ua_string = ua_string

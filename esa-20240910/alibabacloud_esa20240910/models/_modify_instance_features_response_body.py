@@ -10,7 +10,7 @@ class ModifyInstanceFeaturesResponseBody(DaraModel):
         failed_features: str = None,
         request_id: str = None,
     ):
-        # The site feature configurations that failed to be modified.
+        # The site features that failed to be modified.
         self.failed_features = failed_features
         # The request ID.
         self.request_id = request_id

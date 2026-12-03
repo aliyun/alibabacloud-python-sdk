@@ -21,12 +21,12 @@ class UpdateRecordRequest(DaraModel):
         ttl: int = None,
         type: str = None,
     ):
-        # The origin server authentication information for a CNAME record.
+        # The origin authentication information of the CNAME record.
         self.auth_conf = auth_conf
-        # The business scenario when record acceleration is enabled. This parameter is not required for records without acceleration enabled. Valid values:
-        # - **video_image**: Video and image.
-        # - **api**: API.
-        # - **web**: Web page.
+        # The business scenario when record acceleration is enabled. This parameter is not required for records that do not have acceleration enabled. Valid values:
+        # - **video_image**: videos and images.
+        # - **api**: API operations.
+        # - **web**: web pages.
         self.biz_name = biz_name
         # The description of the record.
         self.comment = comment
@@ -34,36 +34,37 @@ class UpdateRecordRequest(DaraModel):
         # 
         # This parameter is required.
         self.data = data
-        # The back-to-origin host policy. This parameter takes effect when the record type is CNAME and specifies the host header policy for back-to-origin requests. Valid values:
+        # The back-to-origin host policy. This parameter takes effect when the record type is CNAME. It specifies the host policy for back-to-origin requests. Valid values:
         # 
-        # - **follow_hostname**: Follows the host record.
-        # - **follow_origin_domain**: Follows the origin domain name.
+        # - **follow_hostname**: follows the host record.
+        # - **follow_origin_domain**: follows the origin domain name.
         self.host_policy = host_policy
         # The HTTP port. By default, port 80 is supported.
         self.http_ports = http_ports
         # The HTTPS port. By default, port 443 is supported.
         self.https_ports = https_ports
         # Specifies whether to enable proxy acceleration for the record. Only CNAME, A, and AAAA records support proxy acceleration. Valid values:
-        # - **true**: Enables proxy acceleration.
-        # - **false**: Disables proxy acceleration.
+        # - **true**: enables proxy acceleration.
+        # - **false**: disables proxy acceleration.
         self.proxied = proxied
         # The ID of the record. You can obtain the ID by calling the [ListRecords](https://help.aliyun.com/document_detail/2850265.html) operation.
         # 
         # This parameter is required.
         self.record_id = record_id
-        # The origin server type for a CNAME record. This parameter is required when you add a CNAME record. Valid values:
+        # The origin server type of the CNAME record. This parameter is required when you add a CNAME record. Valid values:
         # 
-        # - **OSS**: OSS origin server.
-        # - **S3**: S3 origin server.
-        # - **LB**: Load balancer origin server.
-        # - **OP**: Origin address pool origin server.
-        # - **Domain**: Common domain name origin server.
+        # - **OSS**: an OSS origin server.
+        # - **S3**: an S3 origin server.
+        # - **LB**: a load balancing origin server.
+        # - **OP**: an IPAM pool origin server.
+        # - **Domain**: a regular domain name origin server.
+        # - **tunnel_route**: a tunnel routing origin server. In this case, Type must be set to CNAME, Proxied must be set to true, and an existing tunnel routing must be specified by using Data.TunnelRouteId.
         # 
-        # If this parameter is not specified or is left empty, the default value is **Domain**, which indicates a common domain name origin server.
+        # If this parameter is not passed or is left empty, the default value is Domain, which indicates a regular domain name origin server.
         self.source_type = source_type
-        # The time-to-live (TTL) of the record, in seconds. Valid values: **30** to **86400**, or **1**. A value of 1 indicates that the TTL is automatic.
+        # The time-to-live (TTL) of the record, in seconds. Valid values: **30** to **86400**, or **1**. A value of 1 indicates that the TTL is automatically determined.
         self.ttl = ttl
-        # The DNS record type. Examples include A, AAAA, CNAME, and TXT.
+        # The DNS record type. Examples: A, AAAA, CNAME, and TXT.
         self.type = type
 
     def validate(self):
@@ -170,6 +171,7 @@ class UpdateRecordRequestData(DaraModel):
         priority: int = None,
         selector: int = None,
         tag: str = None,
+        tunnel_route_id: int = None,
         type: int = None,
         usage: int = None,
         value: str = None,
@@ -179,13 +181,13 @@ class UpdateRecordRequestData(DaraModel):
         self.algorithm = algorithm
         # The public key certificate information of the record. This parameter is required when you add CERT, SMIMEA, or TLSA records.
         self.certificate = certificate
-        # The public key fingerprint of the record. This parameter is required when you add an SSHFP record.
+        # The public key fingerprint value of the record. This parameter is required when you add an SSHFP record.
         self.fingerprint = fingerprint
         # The flag of the record. For a CAA record, the flag indicates its priority and processing method. Valid values: **0** to **255**. This parameter is required when you add a CAA record.
         self.flag = flag
         # The public key tag of the record. Valid values: **0** to **65535**. This parameter is required when you add a CERT record.
         self.key_tag = key_tag
-        # The algorithm policy used to match or verify the certificate. Valid values: **0** to **255**. This parameter is required when you add SMIMEA or TLSA records.
+        # The algorithm policy used by the record to match or verify the certificate. Valid values: **0** to **255**. This parameter is required when you add SMIMEA or TLSA records.
         self.matching_type = matching_type
         # The port of the record. Valid values: **0** to **65535**. This parameter is required when you add an SRV record.
         self.port = port
@@ -195,20 +197,24 @@ class UpdateRecordRequestData(DaraModel):
         self.selector = selector
         # The tag of the record. For a CAA record, the tag indicates its specific type and purpose. This parameter is required when you add a CAA record.
         self.tag = tag
-        # The certificate type for a CERT record, or the public key type for an SSHFP record. This parameter is required when you add CERT or SSHFP records.
+        # The ID of the referenced tunnel route. This parameter is required when SourceType is set to tunnel_route. In this case, Type must be set to CNAME, and Proxied must be set to true.
+        self.tunnel_route_id = tunnel_route_id
+        # The certificate type in a CERT record, or the public key type in an SSHFP record. This parameter is required when you add CERT or SSHFP records.
         self.type = type
         # The usage identifier of the record. Valid values: **0** to **255**. This parameter is required when you add SMIMEA or TLSA records.
         self.usage = usage
-        # The record value or partial content. This parameter is required when you add A, AAAA, CNAME, NS, MX, TXT, CAA, SRV, or URI records. The meaning of this parameter varies based on the record type:
+        # The record value or partial content. This parameter is required when you add A, AAAA, CNAME, NS, MX, TXT, CAA, SRV, or URI records. It has different meanings for different record types:
         # 
-        # - **A/AAAA**: The destination IP address. Separate multiple IP addresses with commas (,). At least one IPv4 address is required.
-        # - **CNAME**: The target domain name.
-        # - **NS**: The name server of the specified domain name.
-        # - **MX**: The valid domain name of the target mail server.
-        # - **TXT**: A valid text string.
-        # - **CAA**: The valid domain name of the certificate issuing authority.
-        # - **SRV**: The valid domain name of the target host.
-        # - **URI**: A valid URI string.
+        # - **A/AAAA**: the destination IP address. Separate multiple IP addresses with commas (,). At least one IPv4 address is required.
+        # - **CNAME**: the target domain name.
+        # - **NS**: the name server of the specified domain name.
+        # - **MX**: the valid domain name of the target mail server.
+        # - **TXT**: a valid character string.
+        # - **CAA**: the valid domain name of the certificate issuing authority.
+        # - **SRV**: the valid domain name of the target host.
+        # - **URI**: a valid URI string.
+        # 
+        # This parameter is not required when SourceType is set to tunnel_route. The server uses the CNAME of the referenced VPC tunnel as padding.
         self.value = value
         # The weight of the record. Valid values: **0** to **65535**. This parameter is required when you add SRV or URI records.
         self.weight = weight
@@ -250,6 +256,9 @@ class UpdateRecordRequestData(DaraModel):
 
         if self.tag is not None:
             result['Tag'] = self.tag
+
+        if self.tunnel_route_id is not None:
+            result['TunnelRouteId'] = self.tunnel_route_id
 
         if self.type is not None:
             result['Type'] = self.type
@@ -297,6 +306,9 @@ class UpdateRecordRequestData(DaraModel):
         if m.get('Tag') is not None:
             self.tag = m.get('Tag')
 
+        if m.get('TunnelRouteId') is not None:
+            self.tunnel_route_id = m.get('TunnelRouteId')
+
         if m.get('Type') is not None:
             self.type = m.get('Type')
 
@@ -320,25 +332,25 @@ class UpdateRecordRequestAuthConf(DaraModel):
         secret_key: str = None,
         version: str = None,
     ):
-        # The AccessKey of the account to which the origin server belongs. This parameter is required when the origin server type is OSS and the authentication type is private cross-account read, or when the origin server type is S3 and the authentication type is private read.
+        # The AccessKey of the account to which the origin server belongs. This parameter is required when the origin server type is OSS and the origin authentication type is private cross-account read, or when the origin server type is S3 and the origin authentication type is private read.
         self.access_key = access_key
-        # The origin server authentication type. Supported authentication types vary based on the origin server type, which is specified by the SourceType parameter in this operation. This parameter is required when the origin server type is OSS or S3. Valid values:
+        # The origin authentication type. Different origin server types support different authentication types. The origin server type refers to the SourceType parameter in this API operation. When the origin server type is OSS or S3, you must specify the origin authentication type. Valid values:
         # 
-        # - **public**: Public read. Select this value when the origin server type is OSS or S3 and the origin server allows public read access.
-        # - **private**: Private read. Select this value when the origin server type is S3 and the origin server allows private read access.
-        # - **private_same_account**: Private read within the same account. Select this value when the origin server type is OSS, the origin server and the current resource belong to the same Alibaba Cloud account, and the origin server allows private read access.
+        # - **public**: public read. Select this value when the origin server type is OSS or S3, and the origin server allows public read access.
+        # - **private**: private read. Select this value when the origin server type is S3, and the origin server allows private read access.
+        # - **private_same_account**: private read within the same account. Select this value when the origin server type is OSS, the origin server and the current resource belong to the same Alibaba Cloud account, and the origin server allows private read access.
         self.auth_type = auth_type
-        # The signature algorithm version. This parameter is required when the origin server type is S3 and the authentication type is private read. Valid values:
+        # The region to which the origin server belongs. This parameter is required when the origin server type is S3. You can obtain the region of the origin server from the official website of S3.
+        self.region = region
+        # The SecretKey of the account to which the origin server belongs. This parameter is required when the origin server type is OSS and the origin authentication type is private cross-account read, or when the origin server type is S3 and the origin authentication type is private read.
+        self.secret_key = secret_key
+        # The version of the signature algorithm. This parameter is required when the origin server type is S3 and the origin authentication type is private read. Valid values:
         # 
         # - **v2**
         # 
         # - **v4**
         # 
-        # If this parameter is not specified, the default value is **v4**.
-        self.region = region
-        # The secret key of the account to which the origin server belongs. This parameter is required when the origin server type is OSS and the authentication type is private cross-account read, or when the origin server type is S3 and the authentication type is private read.
-        self.secret_key = secret_key
-        # The region to which the origin server belongs. This parameter is required when the origin server type is S3. You can obtain the region of the origin server from the official website of S3.
+        # If this parameter is not passed, the default value is v4.
         self.version = version
 
     def validate(self):

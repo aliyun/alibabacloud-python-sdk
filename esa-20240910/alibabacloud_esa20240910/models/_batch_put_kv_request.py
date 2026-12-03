@@ -13,7 +13,7 @@ class BatchPutKvRequest(DaraModel):
         kv_list: List[main_models.BatchPutKvRequestKvList] = None,
         namespace: str = None,
     ):
-        # The list of key-value pairs to batch set. The total size cannot exceed 2 MB (2\\*1000\\*1000).
+        # The list of key-value pairs to batch set. The total size cannot exceed 2 MB (2\*1000\*1000).
         # 
         # This parameter is required.
         self.kv_list = kv_list

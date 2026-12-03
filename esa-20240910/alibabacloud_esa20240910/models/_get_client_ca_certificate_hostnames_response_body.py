@@ -17,13 +17,13 @@ class GetClientCaCertificateHostnamesResponseBody(DaraModel):
     ):
         # The domain names.
         self.hostnames = hostnames
-        # The client CA certificate ID.
+        # The ID of the client CA certificate.
         self.id = id
         # The request ID.
         self.request_id = request_id
-        # The site ID, which can be obtained by calling the [ListSites](~~ListSites~~) operation.
+        # The site ID. You can call the [ListSites](~~ListSites~~) operation to query the site ID.
         self.site_id = site_id
-        # The site name.
+        # The name of the site.
         self.site_name = site_name
 
     def validate(self):

@@ -19,14 +19,14 @@ class ListRecordsRequest(DaraModel):
         type: str = None,
     ):
         # The business scenario for record acceleration. This parameter is used as a filter condition for the query. Valid values:
-        # - **image_video**: images and videos
-        # - **api**: APIs
-        # - **web**: web pages
+        # - **image_video**: video and image
+        # - **api**: API
+        # - **web**: web page
         self.biz_name = biz_name
-        # Specifies whether a custom port is enabled for the record. Valid values:
+        # Specifies whether custom ports are enabled for the record. Valid values:
         # 
-        # - on: enabled
-        # - off: disabled
+        # - **on**: Custom ports are enabled.
+        # - **off**: Custom ports are disabled.
         self.custom_port = custom_port
         # The page number for paging. The value must be greater than or equal to 1. Default value: **1**.
         self.page_number = page_number
@@ -37,7 +37,7 @@ class ListRecordsRequest(DaraModel):
         # - **true**: Proxy acceleration is enabled.
         # - **false**: Proxy acceleration is disabled.
         self.proxied = proxied
-        # The search match mode for the record name. Default value: exact. Valid values:
+        # The search match mode for the record name. Default value: **exact**. Valid values:
         # 
         # - **prefix**: prefix match
         # - **suffix**: suffix match
@@ -54,8 +54,9 @@ class ListRecordsRequest(DaraModel):
         # - **OSS**: OSS origin server
         # - **S3**: S3 origin server
         # - **LB**: load balancing origin server
-        # - **OP**: IPAM pool origin server
-        # - **Domain**: regular domain name origin server
+        # - **OP**: origin IPAM pool
+        # - **Domain**: common domain name origin server
+        # - **tunnel_route**: tunnel routing origin server
         self.source_type = source_type
         # The DNS record type of the record. This parameter is used as a filter condition for the query.
         self.type = type

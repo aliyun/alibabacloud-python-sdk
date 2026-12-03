@@ -101,20 +101,20 @@ class ListOriginPoolsResponseBodyOriginPools(DaraModel):
         site_id: int = None,
     ):
         # Indicates whether the origin address pool is enabled. Valid values:
-        # - true: enabled.
-        # - false: disabled.
+        # - true: Enabled.
+        # - false: Disabled.
         self.enabled = enabled
-        # The origin address pool ID.
+        # The ID of the origin address pool.
         self.id = id
         # The name of the origin address pool. The name must be unique within a site.
         self.name = name
-        # The origin server information added to the origin address pool.
+        # The information about the origins added to the origin address pool.
         self.origins = origins
-        # The domain name allocated to the origin IPAM pool. It can be used as the addresses of the origin server for records under the site.
+        # The domain name allocated to the origin address pool. This domain name can be used as the origin address for records under the site.
         self.record_name = record_name
-        # The number of load balancing instances that reference this origin IPAM pool.
+        # The number of load balancers that reference the origin address pool.
         self.reference_lbcount = reference_lbcount
-        # The reference information of the origin IPAM pool. An origin IPAM pool is considered referenced when it is configured for load balancing or configured as an origin server in a record.
+        # The reference information of the origin address pool. An origin address pool is considered referenced when it is configured in a load balancer or configured as an origin for a record.
         self.references = references
         # The ID of the site to which the origin address pool belongs.
         self.site_id = site_id
@@ -199,11 +199,11 @@ class ListOriginPoolsResponseBodyOriginPoolsReferences(DaraModel):
         iparecords: List[main_models.ListOriginPoolsResponseBodyOriginPoolsReferencesIPARecords] = None,
         load_balancers: List[main_models.ListOriginPoolsResponseBodyOriginPoolsReferencesLoadBalancers] = None,
     ):
-        # The list of Layer 7 records that use this origin address pool as the origin server.
+        # The list of Layer 7 records that use this origin address pool as the origin.
         self.dns_records = dns_records
-        # The list of Layer 4 records that use this origin address pool as the origin server.
+        # The list of Layer 4 records that use this origin address pool as the origin.
         self.iparecords = iparecords
-        # The list of load balancing instances that use this origin IPAM pool.
+        # The list of load balancers that use this origin address pool.
         self.load_balancers = load_balancers
 
     def validate(self):
@@ -270,9 +270,9 @@ class ListOriginPoolsResponseBodyOriginPoolsReferencesLoadBalancers(DaraModel):
         id: int = None,
         name: str = None,
     ):
-        # The load balancing instance ID.
+        # The ID of the load balancer.
         self.id = id
-        # The name of the load balancing instance.
+        # The name of the load balancer.
         self.name = name
 
     def validate(self):
@@ -307,9 +307,9 @@ class ListOriginPoolsResponseBodyOriginPoolsReferencesIPARecords(DaraModel):
         id: int = None,
         name: str = None,
     ):
-        # The record ID.
+        # The ID of the record.
         self.id = id
-        # The record name.
+        # The name of the record.
         self.name = name
 
     def validate(self):
@@ -344,9 +344,9 @@ class ListOriginPoolsResponseBodyOriginPoolsReferencesDnsRecords(DaraModel):
         id: int = None,
         name: str = None,
     ):
-        # The record ID.
+        # The ID of the record.
         self.id = id
-        # The record name.
+        # The name of the record.
         self.name = name
 
     def validate(self):
@@ -383,35 +383,42 @@ class ListOriginPoolsResponseBodyOriginPoolsOrigins(DaraModel):
         enabled: bool = None,
         header: Any = None,
         id: int = None,
+        inner_type: str = None,
         ip_version_policy: str = None,
         name: str = None,
+        source_info: main_models.ListOriginPoolsResponseBodyOriginPoolsOriginsSourceInfo = None,
         type: str = None,
         weight: int = None,
     ):
-        # The addresses of the origin server, such as www.example.com.
+        # The address of the origin server, such as www.example.com. If Type is set to tunnel_route, this parameter indicates the ID of the referenced tunnel route.
         self.address = address
-        # The authentication information. If the origin server is an OSS or S3 origin server that requires authentication, you must provide the authentication configuration information.
+        # The authentication information. If the origin is an OSS or S3 origin that requires authentication, you must provide the authentication configuration.
         self.auth_conf = auth_conf
-        # Indicates whether the origin server is enabled. Valid values:
-        # - true: enabled.
-        # - false: disabled.
+        # Indicates whether the origin is enabled. Valid values:
+        # - true: Enabled.
+        # - false: Disabled.
         self.enabled = enabled
         # The request header included in back-to-origin requests. Only the Host header is supported.
         self.header = header
-        # The origin server ID.
+        # The ID of the origin.
         self.id = id
+        # The internal type of the origin. This field is read-only and generated by the server. If Type is set to tunnel_route, tunnel_route is returned.
+        self.inner_type = inner_type
         # The IP protocol version used for back-to-origin requests. Valid values:
-        # - round_robin: the default policy. Randomly polls IPv4 or IPv6 origin servers.
-        # - ipv4_first: prioritizes IPv4 origin servers.
-        # - ipv6_first: prioritizes IPv6 origin servers.
-        # - follow: prioritizes the IP version used by the client.
+        # - round_robin: The default policy. Randomly polls IPv4 or IPv6 origins.
+        # - ipv4_first: Prioritizes IPv4 origins.
+        # - ipv6_first: Prioritizes IPv6 origins.
+        # - follow: Prioritizes the IP version used by the client.
         self.ip_version_policy = ip_version_policy
-        # The origin server name.
+        # The name of the origin.
         self.name = name
-        # The origin server type. Valid values:
-        # - ip_domain: an origin server that uses an IP address or a domain name.
-        # - OSS: an OSS origin server.
-        # - S3: an AWS S3 origin server.
+        # The source information of the origin. This field is read-only. If Type is set to tunnel_route, the server queries and populates this field based on the tunnel route ID in Address. You do not need to specify this field when creating or updating an origin.
+        self.source_info = source_info
+        # The type of the origin. Valid values:
+        # - ip_domain: An origin that uses an IP address or a domain name.
+        # - OSS: An OSS origin.
+        # - S3: An AWS S3 origin.
+        # - tunnel_route: A tunnel route origin. For the actual cloud resource type, see SourceInfo.Type.
         self.type = type
         # The weight. The value must be an integer from 0 to 100.
         self.weight = weight
@@ -419,6 +426,8 @@ class ListOriginPoolsResponseBodyOriginPoolsOrigins(DaraModel):
     def validate(self):
         if self.auth_conf:
             self.auth_conf.validate()
+        if self.source_info:
+            self.source_info.validate()
 
     def to_map(self):
         result = dict()
@@ -440,11 +449,17 @@ class ListOriginPoolsResponseBodyOriginPoolsOrigins(DaraModel):
         if self.id is not None:
             result['Id'] = self.id
 
+        if self.inner_type is not None:
+            result['InnerType'] = self.inner_type
+
         if self.ip_version_policy is not None:
             result['IpVersionPolicy'] = self.ip_version_policy
 
         if self.name is not None:
             result['Name'] = self.name
+
+        if self.source_info is not None:
+            result['SourceInfo'] = self.source_info.to_map()
 
         if self.type is not None:
             result['Type'] = self.type
@@ -472,17 +487,106 @@ class ListOriginPoolsResponseBodyOriginPoolsOrigins(DaraModel):
         if m.get('Id') is not None:
             self.id = m.get('Id')
 
+        if m.get('InnerType') is not None:
+            self.inner_type = m.get('InnerType')
+
         if m.get('IpVersionPolicy') is not None:
             self.ip_version_policy = m.get('IpVersionPolicy')
 
         if m.get('Name') is not None:
             self.name = m.get('Name')
 
+        if m.get('SourceInfo') is not None:
+            temp_model = main_models.ListOriginPoolsResponseBodyOriginPoolsOriginsSourceInfo()
+            self.source_info = temp_model.from_map(m.get('SourceInfo'))
+
         if m.get('Type') is not None:
             self.type = m.get('Type')
 
         if m.get('Weight') is not None:
             self.weight = m.get('Weight')
+
+        return self
+
+class ListOriginPoolsResponseBodyOriginPoolsOriginsSourceInfo(DaraModel):
+    def __init__(
+        self,
+        endpoint: str = None,
+        region: str = None,
+        tunnel_route_id: int = None,
+        type: str = None,
+        v_switch_ids: List[str] = None,
+        vpc_id: str = None,
+        vpc_tunnel_id: int = None,
+    ):
+        # The identifier of the cloud resource for the tunnel route, such as the instance ID, bucket name, IP address, or domain name.
+        self.endpoint = endpoint
+        # The region where the cloud resource of the tunnel route is located.
+        self.region = region
+        # The ID of the referenced tunnel route.
+        self.tunnel_route_id = tunnel_route_id
+        # The cloud resource type of the tunnel route, such as ECS or NLB. This value is different from the tunnel_route value of the origin Type.
+        self.type = type
+        # The list of vSwitch IDs specified for the tunnel route. This field is empty if no vSwitch is specified.
+        self.v_switch_ids = v_switch_ids
+        # The ID of the VPC instance specified for the tunnel route. This parameter is empty if no VPC instance is specified.
+        self.vpc_id = vpc_id
+        # The ID of the VPC tunnel to which the tunnel route belongs.
+        self.vpc_tunnel_id = vpc_tunnel_id
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.endpoint is not None:
+            result['Endpoint'] = self.endpoint
+
+        if self.region is not None:
+            result['Region'] = self.region
+
+        if self.tunnel_route_id is not None:
+            result['TunnelRouteId'] = self.tunnel_route_id
+
+        if self.type is not None:
+            result['Type'] = self.type
+
+        if self.v_switch_ids is not None:
+            result['VSwitchIds'] = self.v_switch_ids
+
+        if self.vpc_id is not None:
+            result['VpcId'] = self.vpc_id
+
+        if self.vpc_tunnel_id is not None:
+            result['VpcTunnelId'] = self.vpc_tunnel_id
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('Endpoint') is not None:
+            self.endpoint = m.get('Endpoint')
+
+        if m.get('Region') is not None:
+            self.region = m.get('Region')
+
+        if m.get('TunnelRouteId') is not None:
+            self.tunnel_route_id = m.get('TunnelRouteId')
+
+        if m.get('Type') is not None:
+            self.type = m.get('Type')
+
+        if m.get('VSwitchIds') is not None:
+            self.v_switch_ids = m.get('VSwitchIds')
+
+        if m.get('VpcId') is not None:
+            self.vpc_id = m.get('VpcId')
+
+        if m.get('VpcTunnelId') is not None:
+            self.vpc_tunnel_id = m.get('VpcTunnelId')
 
         return self
 
@@ -498,16 +602,16 @@ class ListOriginPoolsResponseBodyOriginPoolsOriginsAuthConf(DaraModel):
         # The AccessKey required for private authentication.
         self.access_key = access_key
         # The authentication type. Valid values:
-        # - public: public read/write. Used when the origin server is an OSS or S3 origin server with public read/write permissions.
-        # - private_same_account: private within the same account. Used when the origin server is an OSS origin server and the authentication type is private authentication within the same account.
-        # - private_cross_account: private across accounts. Used when the origin server is an OSS origin server and the authentication type is private authentication across accounts.
-        # - private: private. Used when the origin server is an S3 origin server and the authentication type is private.
+        # - public: Public read/write. Used when the origin is an OSS or S3 origin with public read/write permissions.
+        # - private_same_account: Private same-account. Used when the origin is an OSS origin and the authentication type is same-account private authentication.
+        # - private_cross_account: Private cross-account. Used when the origin is an OSS origin and the authentication type is cross-account private authentication.
+        # - private: Private. Used when the origin is an S3 origin and the authentication type is private.
         self.auth_type = auth_type
-        # The region of the origin server required when the origin server is an AWS S3 origin server.
+        # The region of the origin required when the origin is an AWS S3 origin.
         self.region = region
         # The SecretKey required for private authentication.
         self.secret_key = secret_key
-        # The signature version required when the origin server is an AWS S3 origin server.
+        # The signature version required when the origin is an AWS S3 origin.
         self.version = version
 
     def validate(self):

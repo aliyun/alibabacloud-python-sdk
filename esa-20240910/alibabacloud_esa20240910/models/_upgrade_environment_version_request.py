@@ -10,11 +10,11 @@ class UpgradeEnvironmentVersionRequest(DaraModel):
         environment_name: str = None,
         site_id: int = None,
     ):
-        # The environment name. The version of this environment is upgraded and deployed to the environment with the next priority level.
+        # The name of the environment. The version of this environment is upgraded and deployed to the environment at the next priority level.
         # 
         # This parameter is required.
         self.environment_name = environment_name
-        # The site ID. You can call the [ListSites](~~ListSites~~) operation to obtain the site ID.
+        # The site ID. You can obtain the site ID by calling the [ListSites](~~ListSites~~) operation.
         # 
         # This parameter is required.
         self.site_id = site_id

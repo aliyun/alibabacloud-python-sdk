@@ -32,7 +32,7 @@ class UpdateImageTransformRequest(DaraModel):
         self.enable = enable
         # The rule content, which uses a conditional expression to match user requests. You do not need to set this parameter when adding a global configuration. Two scenarios are supported:
         # - Match all incoming requests: Set the value to true.
-        # - Match specified requests: Set the value to a custom expression, such as (http.host eq \\"video.example.com\\").
+        # - Match specified requests: Set the value to a custom expression, such as (http.host eq \"video.example.com\").
         self.rule = rule
         # The rule switch. You do not need to set this parameter when adding a global configuration. Valid values:
         # - on: Enabled.

@@ -14,12 +14,12 @@ class CheckSiteProjectNameResponseBody(DaraModel):
     ):
         # Indicates whether the project name can be added. Valid values:
         # 
-        # - **true**: The name can be added.
-        # - **false**: The name cannot be added.
+        # - **true**: The project name can be added.
+        # - **false**: The project name cannot be added.
         self.check = check
         # The description of the result.
         self.description = description
-        # The name of the real-time log project.
+        # The project name of the real-time log task.
         self.project_name = project_name
         # The request ID.
         self.request_id = request_id

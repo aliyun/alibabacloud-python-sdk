@@ -15,15 +15,15 @@ class UpdateOriginPoolShrinkRequest(DaraModel):
         # Specifies whether the origin address pool is enabled. Valid values:
         # 
         # - true: Enabled.
-        # - false: Not enabled.
+        # - false: Disabled.
         self.enabled = enabled
-        # The origin address pool ID. You can call the [ListOriginPools](~~ListOriginPools~~) operation to obtain the ID.
+        # The ID of the origin address pool. You can obtain the ID by calling the [ListOriginPools](~~ListOriginPools~~) operation.
         # 
         # This parameter is required.
         self.id = id
-        # The origin server information added to the origin address pool. Use an array to pass multiple origin servers.
+        # The information about the origin servers added to the origin address pool. Pass multiple origin servers as an array.
         self.origins_shrink = origins_shrink
-        # The site ID. You can call the [ListSites](~~ListSites~~) operation to obtain the ID.
+        # The ID of the site. You can obtain the ID by calling the [ListSites](~~ListSites~~) operation.
         # 
         # This parameter is required.
         self.site_id = site_id

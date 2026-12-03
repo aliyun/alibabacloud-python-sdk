@@ -10,9 +10,9 @@ class GetClientCaCertificateHostnamesRequest(DaraModel):
         id: str = None,
         site_id: int = None,
     ):
-        # The client CA certificate ID.
+        # The ID of the client CA certificate.
         self.id = id
-        # The site ID, which can be obtained by calling the [ListSites](~~ListSites~~) operation.
+        # The site ID. You can call the [ListSites](~~ListSites~~) operation to query the site ID.
         # 
         # This parameter is required.
         self.site_id = site_id

@@ -14,28 +14,28 @@ class DescribeWafUsageDataRequest(DaraModel):
         split_by: str = None,
         start_time: str = None,
     ):
-        # The end of the time range to query. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC+0.
+        # The end time of the data to retrieve. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
         # >The end time must be later than the start time.
         self.end_time = end_time
-        # The time granularity for the query data, in seconds.
+        # The time granularity of the queried data. Unit: seconds.
         # 
-        # The valid values vary based on the time range specified by **StartTime** and **EndTime**:
+        # The valid values vary based on the time span between **StartTime** and **EndTime**:
         # 
-        # - Less than 3 days: Valid values are **300**, **3600**, and **86400**. Default value: **300**.
+        # - Less than 3 days: **300**, **3600**, and **86400**. Default value: **300**.
         # 
-        # - 3 to 31 days (exclusive of 31 days): Valid values are **3600** and **86400**. Default value: **3600**.
+        # - 3 to 31 days: **3600** and **86400**. Default value: **3600**.
         # 
-        # - 31 days or more: The only valid value is **86400**. Default value: **86400**.
+        # - 31 days or more: **86400**. Default value: **86400**.
         self.interval = interval
-        # The domain record name. You can call the [ListSites](~~ListSites~~) operation to obtain the domain record name.
+        # The name of the domain name record. You can call the [ListSites](~~ListSites~~) operation to obtain the name of the domain name record.
         self.record_name = record_name
-        # The site ID. You can call the [ListSites](~~ListSites~~) operation to obtain the site ID.
+        # The ID of the site. You can call the [ListSites](~~ListSites~~) operation to obtain the site ID.
         self.site_id = site_id
         # The grouping key. You can set this parameter to **domain**.
         # 
-        # - **domain**: groups the data by domain name.
+        # - **domain**: The data is grouped by domain name.
         self.split_by = split_by
-        # The beginning of the time range to query. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC+0.
+        # The start time of the data to retrieve. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
         self.start_time = start_time
 
     def validate(self):

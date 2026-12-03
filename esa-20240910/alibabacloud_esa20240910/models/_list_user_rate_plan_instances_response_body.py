@@ -17,7 +17,7 @@ class ListUserRatePlanInstancesResponseBody(DaraModel):
         total_count: int = None,
         total_page: int = None,
     ):
-        # The plan instances that meet the conditions under the user.
+        # The plan instances that meet the query conditions under the user.
         self.instance_info = instance_info
         # The current page number, which is the same as the PageNumber request parameter.
         self.page_number = page_number
@@ -127,43 +127,44 @@ class ListUserRatePlanInstancesResponseBodyInstanceInfo(DaraModel):
         # - **PREPAY**: Subscription.
         # - **POSTPAY**: Pay-as-you-go.
         self.billing_mode = billing_mode
-        # If this parameter is empty, no bot protection instance is purchased for the plan. If a value is returned, a bot protection instance is purchased for the plan. Valid values:
+        # The level of the bot protection instance. If this parameter is empty, no bot protection instance is purchased for the plan. If a value is returned, a bot protection instance is purchased for the plan. Valid values:
         # 
         # - enterprise_bot: Web edition.
         # - enterprise_bot_with_app: App edition.
         self.bot_instance_level = bot_instance_level
-        # The prepaid number of bot requests in the plan. Unit: 10,000 requests.
+        # The prepaid bot requests in the plan. Unit: 10,000 requests.
         self.bot_request = bot_request
-        # The acceleration regions where the site can be bound. Multiple regions are separated by commas (,). Valid values:
+        # The acceleration areas where sites can be attached to this plan instance. Multiple areas are separated by commas (,). Valid values:
         # 
-        # - **domestic**: The Chinese mainland.
-        # - **overseas**: Global (excluding the Chinese mainland).
-        # - **global**: Global (including the Chinese mainland).
+        # - **domestic**: China or the Chinese mainland.
+        # - **overseas**: Global (excluding China or the Chinese mainland).
+        # - **global**: Global (including China or the Chinese mainland).
         self.coverages = coverages
-        # The creation time of the plan instance. The time is displayed in UTC and formatted in accordance with the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
+        # The creation time of the plan instance. The time is displayed in ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         self.create_time = create_time
         # The prepaid China network acceleration traffic in the plan. Unit: GB.
         self.crossborder_traffic = crossborder_traffic
-        # The specifications of the Anti-DDoS instance in the Chinese mainland for the plan.
+        # The burstable protection specifications of the Anti-DDoS instance in the Chinese mainland for the plan.
         self.ddos_burstable_domestic_protection = ddos_burstable_domestic_protection
-        # The specifications of the Anti-DDoS instance outside the Chinese mainland for the plan.
+        # The burstable protection specifications of the Anti-DDoS instance outside the Chinese mainland for the plan.
         self.ddos_burstable_overseas_protection = ddos_burstable_overseas_protection
-        # If this parameter is empty, no Anti-DDoS instance is purchased for the plan. If a value is returned, an Anti-DDoS instance is purchased for the plan, and the value is `esa_ddos_instance`.
+        # The level of the Anti-DDoS instance. If this parameter is empty, no Anti-DDoS instance is purchased for the plan. If a value is returned, an Anti-DDoS instance is purchased for the plan, and the value is `esa_ddos_instance`.
         self.ddos_instance_level = ddos_instance_level
         # The subscription duration of the plan instance. Unit: months.
         self.duration = duration
-        # The prepaid number of Edge Routine (ER) requests in the plan. Unit: 10,000 requests.
+        # The prepaid Edge Routine (ER) requests in the plan. Unit: 10,000 requests.
         self.edge_routine_rquest = edge_routine_rquest
-        # The prepaid number of WAF requests in the plan. Unit: 10,000 requests.
+        # The prepaid WAF requests in the plan. Unit: 10,000 requests.
         self.edge_waf_request = edge_waf_request
-        # The expiration time of the plan instance. The time is displayed in UTC and formatted in accordance with the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
+        # The expiration time of the plan instance. The time is displayed in ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         self.expire_time = expire_time
-        # The instance ID of the plan.
+        # The instance ID.
         self.instance_id = instance_id
         # The prepaid Layer 4 proxy traffic in the plan for the Chinese mainland. Unit: GB.
         self.layer_4traffic = layer_4traffic
         # The prepaid Layer 4 proxy traffic in the plan for regions outside the Chinese mainland. Unit: GB.
         self.layer_4traffic_intl = layer_4traffic_intl
+        # The ID of the resource ownership.
         self.owner_id = owner_id
         # The name of the plan corresponding to the plan instance.
         self.plan_name = plan_name
@@ -181,29 +182,35 @@ class ListUserRatePlanInstancesResponseBodyInstanceInfo(DaraModel):
         # - auto_renewal: Auto-renewal.
         # - not_renewal: Non-renewal.
         self.renewal_status = renewal_status
+        # The account ID of the owner of the site plan. If the plan instance is shared by another account to the current account, the account ID of the sharing party is returned. Otherwise, this parameter is empty.
         self.resource_owner = resource_owner
+        # The sharing type. Valid values:
+        # 
+        # - `sharing`: The current account has shared the plan instance with other accounts.
+        # - `shared`: Another account has shared the plan instance with the current account.
+        # - Empty: No sharing relationship.
         self.share_type = share_type
-        # The site quota under the plan instance.
+        # The site quota of the plan instance.
         self.site_quota = site_quota
         # The list of sites bound to the current plan instance.
         self.sites = sites
-        # The prepaid number of smart routing requests in the plan. Unit: 10,000 requests.
+        # The prepaid smart routing requests in the plan. Unit: 10,000 requests.
         self.smart_routing_request = smart_routing_request
-        # The prepaid number of HTTP requests in the plan. Unit: 10,000 requests.
+        # The prepaid HTTP requests in the plan. Unit: 10,000 requests.
         self.static_request = static_request
-        # The instance status of the plan. Valid values:
-        # - **online**: The normal service status.
-        # - **offline**: The instance has expired but not overdue, and is in an inactive state.
-        # - **disable**: The released status.
+        # The instance status. Valid values:
+        # - **online**: The instance is in normal service.
+        # - **offline**: The instance is expired but not overdue and is inactive.
+        # - **disable**: The instance is released.
         self.status = status
         # The subscription type of the plan. Valid values:
         # 
-        # - entranceplan: Free Edition (Chinese mainland).
-        # - entranceplan_intl: Free Edition (International).
-        # - basicplan: Basic Edition.
-        # - standardplan: Standard Edition.
-        # - advancedplan: Advanced Edition.
-        # - enterpriseplan: Enterprise Edition.
+        # - entranceplan: Free Edition (Chinese mainland)
+        # - entranceplan_intl: Free Edition (International)
+        # - basicplan: Basic Edition
+        # - standardplan: Standard Edition
+        # - advancedplan: Advanced Edition
+        # - enterpriseplan: Enterprise Edition
         self.subscribe_type = subscribe_type
 
     def validate(self):
@@ -424,7 +431,7 @@ class ListUserRatePlanInstancesResponseBodyInstanceInfoSites(DaraModel):
         # - **pending**: The site is pending configuration.
         # - **active**: The site is activated.
         # - **offline**: The site is offline.
-        # - **moved**: The site has been replaced.
+        # - **moved**: The site is replaced.
         self.site_status = site_status
 
     def validate(self):

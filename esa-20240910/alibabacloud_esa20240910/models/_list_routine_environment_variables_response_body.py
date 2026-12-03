@@ -19,11 +19,11 @@ class ListRoutineEnvironmentVariablesResponseBody(DaraModel):
     ):
         # The number of environment variables.
         self.count = count
-        # The environment variable dictionary.
+        # The dictionary of environment variables.
         self.environment_variables = environment_variables
         # The page number.
         self.page_number = page_number
-        # The page size.
+        # The number of entries per page.
         self.page_size = page_size
         # Id of the request
         self.request_id = request_id

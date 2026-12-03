@@ -10,13 +10,11 @@ class EnvironmentVariablesValue(DaraModel):
         type: str = None,
         value: str = None,
     ):
-        # The environment variable type.
-        # 
-        # Valid values:
-        # - `plain_text`: plain text
-        # - `secret_text`: encrypted text
+        # The type of the environment variable. Valid values:
+        # - `plain_text`: Plain text.
+        # - `secret_text`: Encrypted text.
         self.type = type
-        # The environment variable value.
+        # The value of the environment variable.
         self.value = value
 
     def validate(self):

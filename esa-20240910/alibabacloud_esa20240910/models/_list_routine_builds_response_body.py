@@ -98,6 +98,7 @@ class ListRoutineBuildsResponseBodyData(DaraModel):
         commit_message: str = None,
         create_time: str = None,
         environment_variables: Dict[str, str] = None,
+        file_name: str = None,
         git_account_id: int = None,
         git_account_name: str = None,
         install_command: str = None,
@@ -116,9 +117,9 @@ class ListRoutineBuildsResponseBodyData(DaraModel):
         update_time: str = None,
         user_id: int = None,
     ):
-        # The directory of static resources.
+        # The static resource directory.
         self.assets_directory = assets_directory
-        # The branch used for the build.
+        # The build branch.
         self.branch = branch
         # The build command.
         self.build_command = build_command
@@ -130,11 +131,13 @@ class ListRoutineBuildsResponseBodyData(DaraModel):
         self.create_time = create_time
         # The environment variables.
         self.environment_variables = environment_variables
-        # The ID of the Git account.
+        # The name of the file uploaded for the build task.
+        self.file_name = file_name
+        # The Git account ID.
         self.git_account_id = git_account_id
-        # The name of the Git account.
+        # The Git account name.
         self.git_account_name = git_account_name
-        # The installation command.
+        # The install command.
         self.install_command = install_command
         # Specifies whether the repository is private. Valid values:
         # 
@@ -172,7 +175,7 @@ class ListRoutineBuildsResponseBodyData(DaraModel):
         self.template_name = template_name
         # The update time. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         self.update_time = update_time
-        # The ID of the user.
+        # The user ID.
         self.user_id = user_id
 
     def validate(self):
@@ -203,6 +206,9 @@ class ListRoutineBuildsResponseBodyData(DaraModel):
 
         if self.environment_variables is not None:
             result['EnvironmentVariables'] = self.environment_variables
+
+        if self.file_name is not None:
+            result['FileName'] = self.file_name
 
         if self.git_account_id is not None:
             result['GitAccountId'] = self.git_account_id
@@ -279,6 +285,9 @@ class ListRoutineBuildsResponseBodyData(DaraModel):
 
         if m.get('EnvironmentVariables') is not None:
             self.environment_variables = m.get('EnvironmentVariables')
+
+        if m.get('FileName') is not None:
+            self.file_name = m.get('FileName')
 
         if m.get('GitAccountId') is not None:
             self.git_account_id = m.get('GitAccountId')

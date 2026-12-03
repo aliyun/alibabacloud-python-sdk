@@ -16,7 +16,7 @@ class ListRecordsResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The current page number. The value is the same as the PageNumber request parameter.
+        # The current page number, which is the same as the PageNumber request parameter.
         self.page_number = page_number
         # The number of entries returned per page.
         self.page_size = page_size
@@ -105,25 +105,25 @@ class ListRecordsResponseBodyRecords(DaraModel):
         # The origin server authentication information of the CNAME record.
         self.auth_conf = auth_conf
         # The business scenario for record acceleration. Valid values:
-        # - **image_video**: images and videos
-        # - **api**: APIs
-        # - **web**: web pages
+        # - **image_video**: video and image
+        # - **api**: API
+        # - **web**: web page
         self.biz_name = biz_name
-        # The description of the record.
+        # The comment of the record.
         self.comment = comment
-        # The creation time of the record. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
+        # The time when the record was created. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
         self.create_time = create_time
-        # Specifies whether a custom port is enabled for the record. Valid values:
+        # Specifies whether custom ports are enabled for the record. Valid values:
         # 
-        # - on: enabled
-        # - off: disabled
+        # - **on**: Custom ports are enabled.
+        # - **off**: Custom ports are disabled.
         self.custom_port = custom_port
         # The specific DNS information of the record. Different types of records contain different information.
         self.data = data
-        # The back-to-origin host policy. This policy takes effect when the record type is CNAME. Settings for the host policy in back-to-origin requests include two patterns:
+        # The back-to-origin host policy. This parameter takes effect when the record type is CNAME. It specifies the Settings for the host header in back-to-origin requests. Valid pattern values:
         # 
-        # - **follow_hostname**: follow the request host
-        # - **follow_origin_domain**: follow the Origin Domain Name
+        # - **follow_hostname**: Follow the request host.
+        # - **follow_origin_domain**: Follow the Origin Domain Name.
         self.host_policy = host_policy
         # The HTTP port. Port 80 is supported by default.
         self.http_ports = http_ports
@@ -134,7 +134,7 @@ class ListRecordsResponseBodyRecords(DaraModel):
         # - **true**: Proxy acceleration is enabled.
         # - **false**: Proxy acceleration is disabled.
         self.proxied = proxied
-        # The CNAME of the record. If the site is onboarded by using CNAME access, you must configure this CNAME value for the record.
+        # The CNAME of the record. When the site is accessed by using CNAME access, you must configure the CNAME value for the record.
         self.record_cname = record_cname
         # The record ID.
         self.record_id = record_id
@@ -145,12 +145,13 @@ class ListRecordsResponseBodyRecords(DaraModel):
         # - **OSS**: OSS origin server
         # - **S3**: S3 origin server
         # - **LB**: load balancing origin server
-        # - **OP**: IPAM pool origin server
-        # - **Domain**: regular domain name origin server
+        # - **OP**: origin IPAM pool
+        # - **Domain**: common domain name origin server
+        # - **tunnel_route**: tunnel routing origin server
         # 
-        # If this parameter is not specified or is left empty, the default value is Domain, which indicates a regular domain name origin server.
+        # If this parameter is not specified or is left empty, the default value is Domain, which indicates a common domain name origin server.
         self.record_source_type = record_source_type
-        # The DNS type of the record, such as **A/AAAA**, **CNAME**, or **TXT**.
+        # The DNS type of the record, such as **A**, **AAAA**, **CNAME**, or **TXT**.
         self.record_type = record_type
         # The ID of the site to which the record belongs.
         self.site_id = site_id
@@ -158,7 +159,7 @@ class ListRecordsResponseBodyRecords(DaraModel):
         self.site_name = site_name
         # The time-to-live (TTL) of the record, in seconds. A value of 1 indicates that the TTL is automatic.
         self.ttl = ttl
-        # The update time of the record. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
+        # The time when the record was updated. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
         self.update_time = update_time
 
     def validate(self):
@@ -299,6 +300,7 @@ class ListRecordsResponseBodyRecordsData(DaraModel):
         self,
         algorithm: int = None,
         certificate: str = None,
+        endpoint: str = None,
         fingerprint: str = None,
         flag: int = None,
         key_tag: int = None,
@@ -308,49 +310,57 @@ class ListRecordsResponseBodyRecordsData(DaraModel):
         selector: int = None,
         tag: str = None,
         tags: Dict[str, Any] = None,
+        tunnel_route_id: int = None,
         type: int = None,
         usage: int = None,
         value: str = None,
+        vpc_tunnel_id: int = None,
         weight: int = None,
     ):
-        # The encryption algorithm used by the record. Valid values: **0** to **255**. This parameter is exclusive to CERT and SSHFP records.
+        # The encryption algorithm used by the record. Valid values: **0** to **255**. This parameter is specific to CERT and SSHFP records.
         self.algorithm = algorithm
-        # The public key certificate information of the record. This parameter is exclusive to CERT, SMIMEA, and TLSA records.
+        # The public key certificate information of the record. This parameter is specific to CERT, SMIMEA, and TLSA records.
         self.certificate = certificate
-        # The public key fingerprint value of the record. This parameter is exclusive to SSHFP records.
+        # The cloud resource identifier of the referenced tunnel route, such as the instance ID, bucket name, IP address, or domain name. This field is populated by the server and is returned only for records whose origin server type is tunnel_route.
+        self.endpoint = endpoint
+        # The public key fingerprint value of the record. This parameter is specific to SSHFP records.
         self.fingerprint = fingerprint
-        # The flag of the record. For CAA records, the flag indicates the priority and processing method. Valid values: **0** to **255**. This parameter is exclusive to CAA records.
+        # The flag of the record. For CAA records, the flag indicates the priority and processing method. Valid values: **0** to **255**. This parameter is specific to CAA records.
         self.flag = flag
-        # The public key tag of the record. Valid values: **0** to **65535**. This parameter is exclusive to CERT records.
+        # The public key tag of the record. Valid values: **0** to **65535**. This parameter is specific to CERT records.
         self.key_tag = key_tag
-        # The algorithm policy used by the record to match or verify the certificate. Valid values: **0** to **255**. This parameter is exclusive to SMIMEA and TLSA records.
+        # The algorithm policy used by the record to match or verify the certificate. Valid values: **0** to **255**. This parameter is specific to SMIMEA and TLSA records.
         self.matching_type = matching_type
-        # The port of the record. Valid values: **0** to **65535**. This parameter is exclusive to SRV records.
+        # The port of the record. Valid values: **0** to **65535**. This parameter is specific to SRV records.
         self.port = port
-        # The priority of the record. Valid values: **0** to **65535**. A smaller value indicates a higher priority. This parameter is exclusive to MX, SRV, and URI records.
+        # The priority of the record. Valid values: **0** to **65535**. A smaller value indicates a higher priority. This parameter is specific to MX, SRV, and URI records.
         self.priority = priority
-        # The type of the certificate or public key used by the record. Valid values: **0** to **255**. This parameter is exclusive to SMIMEA and TLSA records.
+        # The type of the certificate or public key used by the record. Valid values: **0** to **255**. This parameter is specific to SMIMEA and TLSA records.
         self.selector = selector
-        # The tag of the record. For CAA records, the tag indicates the specific type and usage. This parameter is exclusive to CAA records.
+        # The tag of the record. For CAA records, the tag indicates the specific type and usage. This parameter is specific to CAA records.
         self.tag = tag
         # The tags of the record.
         self.tags = tags
+        # The ID of the referenced tunnel route. This field is returned only for records whose origin server type is tunnel_route.
+        self.tunnel_route_id = tunnel_route_id
         # The certificate type of the record in CERT records, or the public key type in SSHFP records.
         self.type = type
-        # The usage identifier of the record. Valid values: **0** to **255**. This parameter is exclusive to SMIMEA and TLSA records.
+        # The usage identifier of the record. Valid values: **0** to **255**. This parameter is specific to SMIMEA and TLSA records.
         self.usage = usage
-        # The record value or partial content. This parameter is included in A, AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI records. It indicates different meanings in different types of records:
+        # The record value or partial content. This parameter is included in A, AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI records. It has different meanings in different types of records:
         # 
         # - **A/AAAA**: The destination IP address. If multiple IP addresses are specified, separate them with commas (,). At least one IPv4 address is required.
         # - **CNAME**: The destination domain name.
-        # - **NS**: The name server of the specified domain name.
+        # - **NS**: The name server of the domain name.
         # - **MX**: The valid destination mail server domain name.
         # - **TXT**: The valid text string.
         # - **CAA**: The valid certification authority domain name.
         # - **SRV**: The valid destination host domain name.
         # - **URI**: The valid URI string.
         self.value = value
-        # The weight of the record. Valid values: **0** to **65535**. This parameter is exclusive to SRV and URI records.
+        # The parent VPC tunnel ID of the referenced tunnel route. This field is populated by the server and is returned only for records whose origin server type is tunnel_route.
+        self.vpc_tunnel_id = vpc_tunnel_id
+        # The weight of the record. Valid values: **0** to **65535**. This parameter is specific to SRV and URI records.
         self.weight = weight
 
     def validate(self):
@@ -366,6 +376,9 @@ class ListRecordsResponseBodyRecordsData(DaraModel):
 
         if self.certificate is not None:
             result['Certificate'] = self.certificate
+
+        if self.endpoint is not None:
+            result['Endpoint'] = self.endpoint
 
         if self.fingerprint is not None:
             result['Fingerprint'] = self.fingerprint
@@ -394,6 +407,9 @@ class ListRecordsResponseBodyRecordsData(DaraModel):
         if self.tags is not None:
             result['Tags'] = self.tags
 
+        if self.tunnel_route_id is not None:
+            result['TunnelRouteId'] = self.tunnel_route_id
+
         if self.type is not None:
             result['Type'] = self.type
 
@@ -402,6 +418,9 @@ class ListRecordsResponseBodyRecordsData(DaraModel):
 
         if self.value is not None:
             result['Value'] = self.value
+
+        if self.vpc_tunnel_id is not None:
+            result['VpcTunnelId'] = self.vpc_tunnel_id
 
         if self.weight is not None:
             result['Weight'] = self.weight
@@ -415,6 +434,9 @@ class ListRecordsResponseBodyRecordsData(DaraModel):
 
         if m.get('Certificate') is not None:
             self.certificate = m.get('Certificate')
+
+        if m.get('Endpoint') is not None:
+            self.endpoint = m.get('Endpoint')
 
         if m.get('Fingerprint') is not None:
             self.fingerprint = m.get('Fingerprint')
@@ -443,6 +465,9 @@ class ListRecordsResponseBodyRecordsData(DaraModel):
         if m.get('Tags') is not None:
             self.tags = m.get('Tags')
 
+        if m.get('TunnelRouteId') is not None:
+            self.tunnel_route_id = m.get('TunnelRouteId')
+
         if m.get('Type') is not None:
             self.type = m.get('Type')
 
@@ -451,6 +476,9 @@ class ListRecordsResponseBodyRecordsData(DaraModel):
 
         if m.get('Value') is not None:
             self.value = m.get('Value')
+
+        if m.get('VpcTunnelId') is not None:
+            self.vpc_tunnel_id = m.get('VpcTunnelId')
 
         if m.get('Weight') is not None:
             self.weight = m.get('Weight')
@@ -466,15 +494,15 @@ class ListRecordsResponseBodyRecordsAuthConf(DaraModel):
         secret_key: str = None,
         version: str = None,
     ):
-        # The AccessKey ID of the account to which the origin server belongs. This parameter is returned when the origin server type is OSS and the origin server authentication type is private read across accounts, or when the origin server type is S3 and the origin server authentication type is private read.
+        # The AccessKey of the account to which the origin server belongs. This parameter is returned when the origin server type is OSS and the origin server authentication type is private read across accounts, or when the origin server type is S3 and the origin server authentication type is private read.
         self.access_key = access_key
         # The origin server authentication type. Different origin server types support different authentication types. The origin server type refers to the SourceType parameter in this operation. When the origin server type is OSS or S3, you must specify the origin server authentication type. Valid values:
         # - **public**: Public read. This value is used when the origin server type is OSS or S3 and the origin server allows public read access.
         # - **private**: Private read. This value is used when the origin server type is S3 and the origin server allows private read access.
-        # - **private_same_account**: Private read within the same account. This value is used when the origin server type is OSS, the origin server and the current service are within the same Alibaba Cloud account, and the origin server allows private read access.
-        # - **private_cross_account**: Private read across accounts. This value is used when the origin server type is OSS, the origin server and the current service are within different Alibaba Cloud accounts, and the origin server allows private read access.
+        # - **private_same_account**: Private read within the same account. This value is used when the origin server type is OSS, the origin server and the current resource belong to the same Alibaba Cloud account, and the origin server allows private read access.
+        # - **private_cross_account**: Private read across accounts. This value is used when the origin server type is OSS, the origin server and the current resource belong to different Alibaba Cloud accounts, and the origin server allows private read access.
         self.auth_type = auth_type
-        # The region to which the origin server belongs. This parameter is returned when the origin server type is S3. You can obtain the region information from the official website of S3.
+        # The region to which the origin server belongs. This parameter is returned when the origin server type is S3. You can obtain the region of the origin server from the official website of S3.
         self.region = region
         # The AccessKey secret of the account to which the origin server belongs. This parameter is returned when the origin server type is OSS and the origin server authentication type is private read across accounts, or when the origin server type is S3 and the origin server authentication type is private read.
         self.secret_key = secret_key

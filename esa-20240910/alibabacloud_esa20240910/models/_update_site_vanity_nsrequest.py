@@ -14,7 +14,9 @@ class UpdateSiteVanityNSRequest(DaraModel):
         # 
         # This parameter is required.
         self.site_id = site_id
-        # The list of custom NS names. You can specify 2 to 5 custom NS names. Separate multiple names with commas (,).
+        # The list of custom name server names. You can specify 2 to 5 custom name server names. Separate multiple names with commas (,).
+        # 
+        # > Each name must be a fully qualified domain name that ends with a period, such as ns1.example.com.
         self.vanity_nslist = vanity_nslist
 
     def validate(self):

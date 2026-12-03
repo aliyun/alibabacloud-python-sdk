@@ -10,7 +10,7 @@ class CreateOriginPoolResponseBody(DaraModel):
         id: int = None,
         request_id: str = None,
     ):
-        # The origin pool ID.
+        # The ID of the newly created origin pool.
         self.id = id
         # The request ID.
         self.request_id = request_id

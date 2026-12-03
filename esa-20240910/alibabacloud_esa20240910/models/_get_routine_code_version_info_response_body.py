@@ -18,7 +18,7 @@ class GetRoutineCodeVersionInfoResponseBody(DaraModel):
         request_id: str = None,
         status: str = None,
     ):
-        # The build ID of the code.
+        # The ID of the code build.
         self.build_id = build_id
         # The description of the code version.
         self.code_description = code_description
@@ -26,13 +26,13 @@ class GetRoutineCodeVersionInfoResponseBody(DaraModel):
         self.code_version = code_version
         # The list of configuration items for the code version.
         self.conf_options = conf_options
-        # The time when the code version was created. The time follows the RFC 3339 standard in the UTC time zone.
+        # The creation time of the code version. The time follows the RFC 3339 standard and is displayed in UTC.
         self.create_time = create_time
-        # The extra information of the code version. The value is in JSON string format.
+        # The additional information about the code version. The value is a JSON string.
         self.extra_info = extra_info
-        # Indicates whether the code version contains Assets files.
+        # Indicates whether the code version contains asset files.
         self.has_assets = has_assets
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
         # The status of the code version.
         self.status = status

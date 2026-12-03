@@ -19,8 +19,8 @@ class ListErrorPagesRedirectRulesRequest(DaraModel):
         self.config_id = config_id
         # The configuration type. You can use this parameter to query global or rule configurations. Valid values:
         # 
-        # - global: Global configurations.
-        # - rule: Rule configurations.
+        # - global: Queries global configurations.
+        # - rule: Queries rule configurations.
         self.config_type = config_type
         # The page number. Default value: 1.
         self.page_number = page_number
@@ -28,7 +28,7 @@ class ListErrorPagesRedirectRulesRequest(DaraModel):
         self.page_size = page_size
         # The rule name.
         self.rule_name = rule_name
-        # The site ID. You can call the [ListSites](~~ListSites~~) operation to obtain the site ID.
+        # The site ID. You can obtain the site ID by calling the [ListSites](~~ListSites~~) operation.
         # 
         # This parameter is required.
         self.site_id = site_id

@@ -12,7 +12,7 @@ class UploadFileResponseBody(DaraModel):
     ):
         # The request ID.
         self.request_id = request_id
-        # The ID of the file upload task. You can use this ID to submit or query the task.
+        # The ID of the file upload task. You can use this ID to submit or query the task later.
         self.upload_id = upload_id
 
     def validate(self):
