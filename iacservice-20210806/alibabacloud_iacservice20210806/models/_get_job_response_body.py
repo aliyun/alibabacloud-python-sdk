@@ -70,13 +70,13 @@ class GetJobResponseBodyJob(DaraModel):
         task_type: str = None,
         terraform_provider_version: str = None,
     ):
-        # The full set of job parameters, including sensitive and non-sensitive parameters.
+        # All job parameters, including sensitive and non-sensitive parameters.
         self.all_parameters = all_parameters
-        # The list of assertion checks, applicable to scenario-based testing tasks.
+        # The list of assertion checks, which applies to scenario-based testing tasks.
         self.assert_check_detail = assert_check_detail
         # The job configuration.
         self.config = config
-        # The job creation time.
+        # The time when the job was created.
         self.create_time = create_time
         # The job description.
         self.description = description
@@ -94,35 +94,40 @@ class GetJobResponseBodyJob(DaraModel):
         self.job_id = job_id
         # The job type.
         self.job_type = job_type
-        # The runtime logs. Currently, the following log content (that is, the values of the key) can be returned:
+        # The runtime logs. The following log content (that is, the values of the key) can be returned:
+        # 
         # - tf-init.run.error.log
+        #  
         # - tf-init.plan.log
+        # 
         # - tf-plan.run.log
+        # 
         # - tf-apply.run.log
+        #  
         # - tf-init.apply.log
         self.log_file = log_file
         # The job output.
         self.output = output
-        # The change details of the Plan phase.
+        # The change details in the Plan phase.
         self.output_json_plan = output_json_plan
-        # The parameter collection.
+        # **[Deprecated]** The parameter set. This field contains only non-sensitive parameters and is deprecated. You can obtain all job parameters from the allParameters field.
         self.parameters = parameters
         # The job status. Valid values:
         # - Pending: The initial state after the job is created.
         # - PlanQueued: The state where the job is queued and waiting because no workflow is available after creation.
         # - Planning: The state where the job is in the Plan phase.
-        # - ConfigProactiveInProgress: The state where the compliance pre-check is in progress. This requires the compliance pre-check feature to be enabled for the account.
-        # - ConfigProactiveSuccess: The state where the compliance pre-check is successful. This requires the compliance pre-check feature to be enabled for the account.
+        # - ConfigProactiveInProgress: The state where the compliance precheck is in progress. This requires the compliance precheck feature to be enabled for the account.
+        # - ConfigProactiveSuccess: The state where the compliance precheck is successful. This requires the compliance precheck feature to be enabled for the account.
         # - Planned: The state where the job has completed the Plan phase.
         # - PlannedAndFinished: The final state where no differences are found after the Plan phase is completed.
         # - Confirmed: The state where the job is waiting for confirmation after the Plan phase is completed.
         # - ApplyQueued: The state where the job is queued and waiting because no workflow is available during execution.
         # - Applying: The state where the job is in the Apply phase.
         # - Applied: The final state where the job has completed the Apply phase.
-        # - Errored: The final state where an error occurs during job execution.
+        # - Errored: The final state where an error occurred during job execution.
         # - Canceled: The final state where the job execution is canceled.
         # - Discarded: The final state where the plan of the job is discarded.
-        # - ConfigProactiveFailure: The state where the compliance pre-check fails. This requires the compliance pre-check feature to be enabled for the account.
+        # - ConfigProactiveFailure: The state where the compliance precheck fails. This requires the compliance precheck feature to be enabled for the account.
         self.status = status
         # The job status details.
         self.status_detail = status_detail
@@ -310,7 +315,7 @@ class GetJobResponseBodyJobConfig(DaraModel):
     ):
         # Specifies whether to automatically execute the task.
         self.auto_apply = auto_apply
-        # Specifies whether this job performs a compliance pre-check.
+        # Specifies whether this job performs a compliance precheck.
         self.has_config_proactive = has_config_proactive
         # Specifies whether to destroy resources.
         self.is_destroy = is_destroy
@@ -443,7 +448,7 @@ class GetJobResponseBodyJobAllParameters(DaraModel):
     ):
         # The parameter name.
         self.name = name
-        # Specifies whether the parameter is confidential. Confidential parameters are hidden in API responses and console displays, and are stored in an encrypted manner.
+        # Specifies whether the parameter is confidential. Confidential parameters are hidden in API responses and console displays, and are encrypted for storage.
         self.secret = secret
         # The parameter value.
         self.value = value

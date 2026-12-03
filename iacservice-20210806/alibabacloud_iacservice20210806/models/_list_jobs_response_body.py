@@ -96,38 +96,36 @@ class ListJobsResponseBodyJobs(DaraModel):
     ):
         # The job configuration.
         self.config = config
-        # The time when the job was created, in UTC in the ISO 8601 format of YYYY-MM-DDTHH:mm:ssZ.
+        # The time when the job was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
         self.create_time = create_time
         # The job description.
         self.description = description
         # The execution duration.
         self.elapsed_time = elapsed_time
         # The execution type. Valid values:
-        # 
-        # - Manual: Manual execution (default).
+        # - Manual: Manual execution. This is the default value.
         # - Auto: Automatic execution.
         self.execute_type = execute_type
-        # Indicates whether the assertion check passed.
+        # Specifies whether the assertion check is passed.
         self.is_pass_assert_check = is_pass_assert_check
         # The job ID.
         self.job_id = job_id
         # The job status. Valid values:
-        # 
-        # - Pending: The initial status after the job is created.
-        # - PlanQueued: After the job is created, if no workflow is available, the job is queued.
+        # - Pending: The initial state after the job is created.
+        # - PlanQueued: The job is queued and waiting because no workflow is available after creation.
         # - Planning: The resource job is in the Plan execution phase.
-        # - ConfigProactiveInProgress: Compliance pre-check is in progress. The account must have the compliance pre-check feature enabled.
-        # - ConfigProactiveSuccess: Compliance pre-check succeeded. The account must have the compliance pre-check feature enabled.
-        # - Planned: The resource job has completed Plan execution.
-        # - PlannedAndFinished: After Plan execution is completed, no diff is found. This is a final status.
-        # - Confirmed: The resource job is waiting for confirmation after Plan execution is completed.
-        # - ApplyQueued: During job execution, if no workflow is available, the job is queued.
+        # - ConfigProactiveInProgress: The compliance pre-check is in progress. This requires the compliance pre-check feature to be enabled for the account.
+        # - ConfigProactiveSuccess: The compliance pre-check is successful. This requires the compliance pre-check feature to be enabled for the account.
+        # - Planned: The resource job has completed the Plan execution.
+        # - PlannedAndFinished: No differences are found after the Plan execution is completed. This is a final state.
+        # - Confirmed: The resource job is waiting for confirmation after the Plan execution is completed.
+        # - ApplyQueued: The job is queued and waiting because no workflow is available during execution.
         # - Applying: The resource job is in the Apply execution phase.
-        # - Applied: The resource job has completed Apply execution. This is a final status.
-        # - Errored: The job execution encountered an error. This is a final status.
-        # - Canceled: The job execution was canceled. This is a final status.
-        # - Discarded: The plan of the resource job was discarded. This is a final status.
-        # - ConfigProactiveFailure: Compliance pre-check failed. The account must have the compliance pre-check feature enabled.
+        # - Applied: The resource job has completed the Apply execution. This is a final state.
+        # - Errored: An error occurred during job execution. This is a final state.
+        # - Canceled: The job execution is canceled. This is a final state.
+        # - Discarded: The plan of the resource job is discarded. This is a final state.
+        # - ConfigProactiveFailure: The compliance pre-check fails. This requires the compliance pre-check feature to be enabled for the account.
         self.status = status
         # The status details.
         self.status_detail = status_detail
@@ -236,13 +234,13 @@ class ListJobsResponseBodyJobsConfig(DaraModel):
         resources_changed: str = None,
         sub_command: str = None,
     ):
-        # Indicates whether the job is a destroy job.
+        # Specifies whether the job is a destroy job.
         self.is_destroy = is_destroy
         # The template description.
         self.module_description = module_description
         # The template version.
         self.module_version = module_version
-        # The resource change content.
+        # The resource changes.
         self.resources_changed = resources_changed
         # The operation command.
         self.sub_command = sub_command

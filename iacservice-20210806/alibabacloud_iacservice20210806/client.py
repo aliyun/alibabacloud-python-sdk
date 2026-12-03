@@ -4175,6 +4175,82 @@ class Client(OpenApiClient):
         headers = {}
         return await self.get_module_version_with_options_async(module_id, module_version, request, headers, runtime)
 
+    def get_module_version_code_with_options(
+        self,
+        module_id: str,
+        module_version: str,
+        request: main_models.GetModuleVersionCodeRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetModuleVersionCodeResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetModuleVersionCode',
+            version = '2021-08-06',
+            protocol = 'HTTPS',
+            pathname = f'/modules/{DaraURL.percent_encode(module_id)}/versions/{DaraURL.percent_encode(module_version)}/code',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetModuleVersionCodeResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_module_version_code_with_options_async(
+        self,
+        module_id: str,
+        module_version: str,
+        request: main_models.GetModuleVersionCodeRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetModuleVersionCodeResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetModuleVersionCode',
+            version = '2021-08-06',
+            protocol = 'HTTPS',
+            pathname = f'/modules/{DaraURL.percent_encode(module_id)}/versions/{DaraURL.percent_encode(module_version)}/code',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetModuleVersionCodeResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_module_version_code(
+        self,
+        module_id: str,
+        module_version: str,
+        request: main_models.GetModuleVersionCodeRequest,
+    ) -> main_models.GetModuleVersionCodeResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_module_version_code_with_options(module_id, module_version, request, headers, runtime)
+
+    async def get_module_version_code_async(
+        self,
+        module_id: str,
+        module_version: str,
+        request: main_models.GetModuleVersionCodeRequest,
+    ) -> main_models.GetModuleVersionCodeResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_module_version_code_with_options_async(module_id, module_version, request, headers, runtime)
+
     def get_parameter_set_with_options(
         self,
         parameter_set_id: str,
@@ -9333,7 +9409,7 @@ class Client(OpenApiClient):
                 content_type = ''
             )
             oss_header = {
-                'host': Utils.get_endpoint(auth_response_body.get('Endpoint'), use_accelerate, self._endpoint_type),
+                'host': auth_response_body.get('Endpoint'),
                 'OSSAccessKeyId': auth_response_body.get('AccessKeyId'),
                 'policy': auth_response_body.get('EncodedPolicy'),
                 'Signature': auth_response_body.get('Signature'),
@@ -9341,7 +9417,7 @@ class Client(OpenApiClient):
                 'file': file_obj,
                 'success_action_status': '201'
             }
-            self._post_ossobject(auth_response_body.get('Bucket'), oss_header, runtime)
+            self._upload_ossobject(auth_response_body.get('Bucket'), oss_header, use_accelerate, runtime)
             upload_module_req.url = f"http://{auth_response_body.get('Bucket')}.{auth_response_body.get('Endpoint')}/{auth_response_body.get('ObjectKey')}"
         upload_module_resp = self.upload_module_with_options(resource_type, upload_module_req, headers, runtime)
         return upload_module_resp
@@ -9416,7 +9492,7 @@ class Client(OpenApiClient):
                 content_type = ''
             )
             oss_header = {
-                'host': Utils.get_endpoint(auth_response_body.get('Endpoint'), use_accelerate, self._endpoint_type),
+                'host': auth_response_body.get('Endpoint'),
                 'OSSAccessKeyId': auth_response_body.get('AccessKeyId'),
                 'policy': auth_response_body.get('EncodedPolicy'),
                 'Signature': auth_response_body.get('Signature'),
@@ -9424,7 +9500,7 @@ class Client(OpenApiClient):
                 'file': file_obj,
                 'success_action_status': '201'
             }
-            await self._post_ossobject_async(auth_response_body.get('Bucket'), oss_header, runtime)
+            await self._upload_ossobject_async(auth_response_body.get('Bucket'), oss_header, use_accelerate, runtime)
             upload_module_req.url = f"http://{auth_response_body.get('Bucket')}.{auth_response_body.get('Endpoint')}/{auth_response_body.get('ObjectKey')}"
         upload_module_resp = await self.upload_module_with_options_async(resource_type, upload_module_req, headers, runtime)
         return upload_module_resp
@@ -9614,3 +9690,29 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.validate_module_with_options_async(request, headers, runtime)
+
+    def _upload_ossobject(
+        self,
+        bucket_name: str,
+        form: dict,
+        use_accelerate: bool,
+        runtime: RuntimeOptions,
+    ) -> dict:
+        oss_private_url = self.get_ossprivate_url(runtime)
+        if not DaraCore.is_null(oss_private_url) and oss_private_url != '':
+            return self.post_ossobject_with_url(oss_private_url, bucket_name, form, runtime)
+        form["host"] = Utils.get_endpoint(str(form.get("host")), use_accelerate, self._endpoint_type)
+        return self._post_ossobject(bucket_name, form, runtime)
+
+    async def _upload_ossobject_async(
+        self,
+        bucket_name: str,
+        form: dict,
+        use_accelerate: bool,
+        runtime: RuntimeOptions,
+    ) -> dict:
+        oss_private_url = self.get_ossprivate_url(runtime)
+        if not DaraCore.is_null(oss_private_url) and oss_private_url != '':
+            return await self.post_ossobject_with_url_async(oss_private_url, bucket_name, form, runtime)
+        form["host"] = Utils.get_endpoint(str(form.get("host")), use_accelerate, self._endpoint_type)
+        return await self._post_ossobject_async(bucket_name, form, runtime)

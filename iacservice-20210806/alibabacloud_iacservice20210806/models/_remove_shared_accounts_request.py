@@ -21,7 +21,7 @@ class RemoveSharedAccountsRequest(DaraModel):
         # 
         # - If the type is Namespace, the value is the workspace name. 
         # 
-        # - If the type is RegistryModule, the value is \\<namespaceName>/\\<ModuleName>.
+        # - If the type is RegistryModule, the value is \<namespaceName>/\<ModuleName>.
         # 
         # This parameter is required.
         self.resource_id = resource_id

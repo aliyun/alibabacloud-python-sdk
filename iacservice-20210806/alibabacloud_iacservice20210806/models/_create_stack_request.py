@@ -19,29 +19,29 @@ class CreateStackRequest(DaraModel):
         source_path: str = None,
         working_directory: str = None,
     ):
-        # The idempotency token. Format: [0-9a-zA-Z-]{1,64}. A UUID is recommended.
+        # The idempotency token. Format: [0-9a-zA-Z-]{1,64}. We recommend that you use a UUID.
         # 
         # This parameter is required.
         self.client_token = client_token
-        # The description of the stack. The description can be up to 256 characters in length.
+        # The description of the stack. The description cannot exceed 256 characters in length.
         self.description = description
         # The name of the stack. The name must be 2 to 128 characters in length and can contain letters, digits, Chinese characters, hyphens (-), underscores (_), and periods (.). It cannot start or end with a hyphen, underscore, or period.
         self.name = name
         # The associated parameter sets.
         self.parameter_set_ids = parameter_set_ids
-        # The RAM role authorized for the task. This role is used to automatically resume the execution of scheduled tasks in auto-triggered or offline scenarios.
+        # The RAM role that is authorized for the task. This role is used to automatically resume the execution of scheduled tasks in auto-triggered or offline scenarios.
         self.ram_role = ram_role
         # Specifies whether to skip resource property validation for the provider. Default value: false.
         self.skip_property_validation = skip_property_validation
         # The source of the stack. Valid values:
         # - OSS: a template stored in Object Storage Service (OSS).
-        # - IAC_SERVICE_MODULE: a template created in the automation service console.
+        # - IAC_SERVICE_MODULE: a template created in the automation service desk.
         # 
         # This parameter is required.
         self.source = source
-        # The path of the source. The value can be up to 1,000 characters in length.
-        # - If the source is OSS, the value must be in the oss::<file URL> format and the file must be a ZIP file. Example: oss::https://terraform-pipeline.oss-eu-central-1.aliyuncs.com/code.zip.
-        # - If the source is IAC_SERVICE_MODULE, the value must be the template ID. Example: mod-xxxxx.
+        # The path of the configuration source. The value cannot exceed 1,000 characters in length.
+        # - If the source is OSS, the value is in the oss::<file URL> format and must point to a ZIP file. Example: oss::https://terraform-pipeline.oss-eu-central-1.aliyuncs.com/code.zip.
+        # - If the source is IAC_SERVICE_MODULE, the value is the template ID. Example: mod-xxxxx.
         self.source_path = source_path
         # The working directory where the configuration file is located. If the file is in the root directory, enter /. Examples: config/ or /.
         self.working_directory = working_directory

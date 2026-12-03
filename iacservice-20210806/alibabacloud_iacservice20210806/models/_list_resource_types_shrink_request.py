@@ -19,13 +19,13 @@ class ListResourceTypesShrinkRequest(DaraModel):
         terraform_provider_version: str = None,
         terraform_resource_types_shrink: str = None,
     ):
-        # The language of the response. Valid values:
+        # The language in which results are returned. Valid values:
         # - zh-CN: Chinese.
         # - en-US: English.
         # 
         # Default value: zh-CN.
         self.accept_language = accept_language
-        # The keyword for searching resource code or name. Fuzzy match is supported.
+        # The keyword used to search for resource codes or names. Fuzzy match is supported.
         self.keyword = keyword
         # The maximum number of entries per page. Valid values: 0 to 200. Default value: 100.
         self.max_results = max_results
@@ -34,14 +34,14 @@ class ListResourceTypesShrinkRequest(DaraModel):
         # The product code. Fuzzy match is supported.
         self.product = product
         # The order in which resource types are returned. Valid values:
-        # - Normal (default): returned in normal order.
-        # - Top: returned in order of popular access.
+        # - Normal: Returns resource types in the default order.
+        # - Top: Returns resource types sorted by access popularity.
         self.sort = sort
-        # The status list for filtering. Valid values:
-        # - Available
-        # - Deprecated
+        # The list of statuses used to filter resources. Valid values:
+        # - Available: Available.
+        # - Deprecated: Deprecated.
         self.status = status
-        # The product subcategory in Terraform.
+        # The subcategory of the product in Terraform.
         self.subcategory = subcategory
         # Specifies whether Terraformer is supported.
         self.support_terraformer = support_terraformer

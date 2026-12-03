@@ -16,15 +16,15 @@ class ListDetectConfigsResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # List of drift detection configurations
+        # The list of drift detection configurations.
         self.detect_configs = detect_configs
-        # Maximum number of records to retrieve in a single request.
+        # The maximum number of records to return at a time.
         self.max_results = max_results
-        # Paging nextToken.
+        # The pagination token.
         self.next_token = next_token
-        # ID of the request.
+        # Id of the request
         self.request_id = request_id
-        # Total number of records.
+        # The total number of records.
         self.total_count = total_count
 
     def validate(self):
@@ -91,24 +91,24 @@ class ListDetectConfigsResponseBodyDetectConfigs(DaraModel):
         enabled: bool = None,
         trigger_type: str = None,
     ):
-        # List of alerting addresses
+        # The list of alert addresses.
         self.alarm_configs = alarm_configs
-        # Creation Time.
+        # The creation time. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
         self.create_time = create_time
-        # Cron expression (UTC+8). Required when the trigger type is Cron.
+        # The cron expression in UTC+8. This parameter is required when the trigger type is Cron.
         self.cron_expression = cron_expression
-        # Description.
+        # The description.
         self.description = description
-        # Drift detection configuration ID
+        # The ID of the drift detection configuration.
         self.detect_config_id = detect_config_id
-        # Name of the drift detection configuration.
+        # The name of the drift detection configuration.
         self.detect_config_name = detect_config_name
-        # Whether drift detection is enabled.
+        # Specifies whether scheduled detection is enabled.
         self.enabled = enabled
-        # Trigger type  
+        # The trigger type. Valid values:
         # 
-        # - Manual: Execute manually  
-        # - Cron: Trigger on schedule
+        # - Manual: manual execution.
+        # - Cron: scheduled trigger.
         self.trigger_type = trigger_type
 
     def validate(self):
@@ -187,9 +187,9 @@ class ListDetectConfigsResponseBodyDetectConfigsAlarmConfigs(DaraModel):
         address: str = None,
         type: str = None,
     ):
-        # Alerting address.
+        # The alert address.
         self.address = address
-        # Alerting method. Currently only `cms` is supported.
+        # The alert channel. Only `cms` is supported.
         self.type = type
 
     def validate(self):

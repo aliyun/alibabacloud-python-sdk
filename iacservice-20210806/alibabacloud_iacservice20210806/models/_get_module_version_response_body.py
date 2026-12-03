@@ -72,12 +72,12 @@ class GetModuleVersionResponseBodyVersion(DaraModel):
         self.name = name
         # The source of the version. Valid values:
         # 
-        # - OSS: imported from OSS
-        # - Registry: created by using a template in the template center
-        # - ExportTask: referenced from a template exported by a resource export task
-        # - Upload: uploaded as a file
-        # - Shared: cloned from a shared template
-        # - Editor: edited online
+        # - OSS: imported from OSS.
+        # - Registry: created from a template in the template center.
+        # - ExportTask: referenced from a template exported by a resource export task.
+        # - Upload: uploaded as a file.
+        # - Shared: cloned from a shared template.
+        # - Editor: edited online.
         self.source = source
         # The path value of the version source.
         # 
@@ -85,14 +85,14 @@ class GetModuleVersionResponseBodyVersion(DaraModel):
         # - If the source is OSS, the value is in the oss::<File URL> format. Example: oss::https://terraform-pipeline.oss-eu-central-1.aliyuncs.com/code.zip.
         # - If the source is ExportTask, the value is in the <Export task ID>:<Exported version> format. Example: ex-3b6cb9fa4751afff298da723c24ac:v1.
         self.source_path = source_path
-        # The path value of the state file corresponding to the template. Currently, only OSS paths are supported. The value is in the oss::<OSS path of the file>/terraform.tfstate format.
+        # The path value of the state file corresponding to the template. This parameter is applicable only to OSS paths. The value is in the oss::<OSS path of the file>/terraform.tfstate format.
         self.state_path = state_path
         # The Terraform content.
         self.terraform_context = terraform_context
         # The version generation strategy. Valid values:
         # 
-        # - Manual: manually generated version (default)
-        # - SourcePathUpdated: a new version is generated when sourcePath is modified
+        # - Manual: manually generated version. This is the default value.
+        # - SourcePathUpdated: a new version is generated when sourcePath is modified.
         self.version_strategy = version_strategy
 
     def validate(self):

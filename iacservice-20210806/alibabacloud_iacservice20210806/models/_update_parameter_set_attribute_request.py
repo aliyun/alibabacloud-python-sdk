@@ -14,13 +14,13 @@ class UpdateParameterSetAttributeRequest(DaraModel):
         name: str = None,
         parameters: List[main_models.UpdateParameterSetAttributeRequestParameters] = None,
     ):
-        # The description of the parameter set. Maximum length: 1024 characters.
+        # The description of the parameter set. The maximum length is 1,024 characters.
         self.description = description
-        # The name of the parameter set. Maximum length: 128 characters.
+        # The name of the parameter set. The maximum length is 128 characters.
         # 
         # This parameter is required.
         self.name = name
-        # The parameter list.
+        # The list of parameters.
         self.parameters = parameters
 
     def validate(self):
@@ -66,25 +66,26 @@ class UpdateParameterSetAttributeRequest(DaraModel):
 class UpdateParameterSetAttributeRequestParameters(DaraModel):
     def __init__(
         self,
+        description: str = None,
         name: str = None,
         secret: bool = None,
         status: str = None,
         type: str = None,
         value: str = None,
     ):
-        # The parameter name.
+        # The description of the parameter.
+        self.description = description
+        # The name of the parameter.
         self.name = name
-        # Specifies whether the parameter is a secret parameter. Secret parameters are hidden in API responses and console displays, and are stored with encryption.
+        # Specifies whether the parameter is a secret parameter. Secret parameters are hidden in API responses and the console, and are stored in an encrypted manner.
         self.secret = secret
-        # The parameter set status. Valid values: 
-        # 
-        # HAS_VALUE (default): Defines a specific value. 
-        # 
-        # EXPLICIT_NULL: Explicitly set to null.
+        # The status of the parameter. Valid values:
+        # - HAS_VALUE: A specific value is defined. This is the default value.
+        # - EXPLICIT_NULL: The value is explicitly set to null.
         self.status = status
-        # The parameter type (string/number/bool/map(string)/list(string)).
+        # The type of the parameter. Valid values: string, number, bool, map(string), and list(string).
         self.type = type
-        # The parameter value. Use JSON for complex types.
+        # The value of the parameter. For complex types, use a JSON string.
         self.value = value
 
     def validate(self):
@@ -95,6 +96,9 @@ class UpdateParameterSetAttributeRequestParameters(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.description is not None:
+            result['description'] = self.description
+
         if self.name is not None:
             result['name'] = self.name
 
@@ -114,6 +118,9 @@ class UpdateParameterSetAttributeRequestParameters(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('description') is not None:
+            self.description = m.get('description')
+
         if m.get('name') is not None:
             self.name = m.get('name')
 

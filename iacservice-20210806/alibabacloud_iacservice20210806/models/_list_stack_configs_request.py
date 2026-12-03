@@ -12,9 +12,9 @@ class ListStackConfigsRequest(DaraModel):
         status: str = None,
         version: str = None,
     ):
-        # The maximum number of records to return for the current query. Default value: 20. Maximum value: 200.
+        # The maximum number of records to return in a single request. Default value: 20. Maximum value: 200.
         self.max_results = max_results
-        # The token that specifies the starting position for the query. If this parameter is left empty, the query starts from the beginning.
+        # The token that specifies the position from which the query starts. If this parameter is left empty, the query starts from the beginning.
         self.next_token = next_token
         # The status of the stack configuration. Valid values:
         # | Name | Description |
@@ -28,9 +28,9 @@ class ListStackConfigsRequest(DaraModel):
         # | Deleting | Deleting |
         # | Deleted | Deleted |
         # | DeleteFailed | Deletion failed |
-        # | DetectTriggered | Drift detection triggered successfully |
+        # | DetectTriggered | Drift detection triggered |
         self.status = status
-        # The version number of the stack configuration, such as v1. The initial value is v1. The version number increments each time the stack is updated or refreshed and the configuration is changed.
+        # The version number of the stack configuration, such as v1. The initial value is v1. The version number increments each time the stack is updated or refreshed and the configuration changes.
         self.version = version
 
     def validate(self):

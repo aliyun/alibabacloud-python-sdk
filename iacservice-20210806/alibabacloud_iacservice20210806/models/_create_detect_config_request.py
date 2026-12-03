@@ -18,25 +18,25 @@ class CreateDetectConfigRequest(DaraModel):
         enabled: bool = None,
         trigger_type: str = None,
     ):
-        # List of alerting addresses
+        # The list of alert addresses.
         self.alarm_configs = alarm_configs
-        # Idempotence token, format: `[0-9a-zA-Z-]{1,64}`. It is recommended to use a UUID.
+        # The idempotency token. Format: `[0-9a-zA-Z-]{1,64}`. Use a UUID.
         # 
         # This parameter is required.
         self.client_token = client_token
-        # Cron expression (UTC+8). Required when trigger type is `Cron`.
+        # The cron expression (UTC+8). Required when the trigger type is Cron.
         self.cron_expression = cron_expression
-        # Description, up to 256 characters in length.
+        # The description. The value cannot exceed 256 characters in length.
         self.description = description
-        # Detection configuration Name
+        # The name of the detection configuration.
         # 
         # This parameter is required.
         self.detect_config_name = detect_config_name
-        # Whether the Detection feature is Enabled. The default value is `true`.
+        # Specifies whether to enable the detection feature. Default value: true.
         self.enabled = enabled
-        # Trigger type  
-        # - Manual: Execute manually  
-        # - Cron: Trigger on a schedule
+        # The trigger type. Valid values:
+        # - Manual: manual execution
+        # - Cron: scheduled trigger
         self.trigger_type = trigger_type
 
     def validate(self):
@@ -111,9 +111,9 @@ class CreateDetectConfigRequestAlarmConfigs(DaraModel):
         address: str = None,
         type: str = None,
     ):
-        # Alerting address.
+        # The alert address.
         self.address = address
-        # Alerting method. Currently only `cms` is supported.
+        # The alert channel. Only cms is supported.
         self.type = type
 
     def validate(self):

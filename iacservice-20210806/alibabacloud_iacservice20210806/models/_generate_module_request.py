@@ -27,8 +27,8 @@ class GenerateModuleRequest(DaraModel):
         self.parameters = parameters
         # The region ID.
         self.region_id = region_id
-        # The syntax. Valid values:
-        # - hcl: Default value.
+        # The syntax.
+        # - hcl (default)
         self.syntax = syntax
         # The original Terraform HCL template content.
         self.template = template

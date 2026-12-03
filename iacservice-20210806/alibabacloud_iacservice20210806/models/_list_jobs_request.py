@@ -20,26 +20,24 @@ class ListJobsRequest(DaraModel):
         # The number of results returned per page. Default value: 20. Minimum value: 1. Maximum value: 100.
         self.page_size = page_size
         # The job status. Valid values:
-        # 
-        # - Pending: The initial status after the job is created.
-        # - PlanQueued: After the job is created, if no workflow is available, the job is queued.
+        # - Pending: The initial state after the job is created.
+        # - PlanQueued: The job is queued and waiting because no workflow is available after creation.
         # - Planning: The resource job is in the Plan execution phase.
-        # - ConfigProactiveInProgress: Compliance pre-check is in progress. The account must have the compliance pre-check feature enabled.
-        # - ConfigProactiveSuccess: Compliance pre-check succeeded. The account must have the compliance pre-check feature enabled.
-        # - Planned: The resource job has completed Plan execution.
-        # - PlannedAndFinished: After Plan execution is completed, no diff is found. This is a final status.
-        # - Confirmed: The resource job is waiting for confirmation after Plan execution is completed.
-        # - ApplyQueued: During job execution, if no workflow is available, the job is queued.
+        # - ConfigProactiveInProgress: The compliance pre-check is in progress. This requires the compliance pre-check feature to be enabled for the account.
+        # - ConfigProactiveSuccess: The compliance pre-check is successful. This requires the compliance pre-check feature to be enabled for the account.
+        # - Planned: The resource job has completed the Plan execution.
+        # - PlannedAndFinished: No differences are found after the Plan execution is completed. This is a final state.
+        # - Confirmed: The resource job is waiting for confirmation after the Plan execution is completed.
+        # - ApplyQueued: The job is queued and waiting because no workflow is available during execution.
         # - Applying: The resource job is in the Apply execution phase.
-        # - Applied: The resource job has completed Apply execution. This is a final status.
-        # - Errored: The job execution encountered an error. This is a final status.
-        # - Canceled: The job execution was canceled. This is a final status.
-        # - Discarded: The plan of the resource job was discarded. This is a final status.
-        # - ConfigProactiveFailure: Compliance pre-check failed. The account must have the compliance pre-check feature enabled.
+        # - Applied: The resource job has completed the Apply execution. This is a final state.
+        # - Errored: An error occurred during job execution. This is a final state.
+        # - Canceled: The job execution is canceled. This is a final state.
+        # - Discarded: The plan of the resource job is discarded. This is a final state.
+        # - ConfigProactiveFailure: The compliance pre-check fails. This requires the compliance pre-check feature to be enabled for the account.
         self.status = status
         # The task type. Valid values:
-        # 
-        # - Task: Regular task (default).
+        # - Task: Regular task. This is the default value.
         # - SceneTestingTask: Scenario-based testing task.
         self.task_type = task_type
 

@@ -10,7 +10,7 @@ class CreateParameterSetResponseBody(DaraModel):
         parameter_set_id: str = None,
         request_id: str = None,
     ):
-        # The parameter set ID.
+        # The ID of the parameter set.
         self.parameter_set_id = parameter_set_id
         # The request ID.
         self.request_id = request_id

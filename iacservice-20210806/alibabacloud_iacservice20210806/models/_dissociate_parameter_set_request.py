@@ -13,7 +13,7 @@ class DissociateParameterSetRequest(DaraModel):
         resource_id: str = None,
         resource_type: str = None,
     ):
-        # The list of parameter set IDs to be associated with the resource. Maximum length: 5.
+        # The list of parameter set IDs to associate with the resource. Maximum length: 5.
         # 
         # This parameter is required.
         self.parameter_set_ids = parameter_set_ids
@@ -23,10 +23,10 @@ class DissociateParameterSetRequest(DaraModel):
         self.resource_id = resource_id
         # The resource type. Valid values:
         # 
-        # - Module: template
-        # - ModuleVersion: template version
-        # - Task: task
-        # - Stack: stack
+        # - Module: template.
+        # - ModuleVersion: template version.
+        # - Task: task.
+        # - Stack: stack.
         # 
         # This parameter is required.
         self.resource_type = resource_type

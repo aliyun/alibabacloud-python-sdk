@@ -12,7 +12,7 @@ class CreateRegistryModuleResponseBody(DaraModel):
     ):
         # The request ID.
         self.request_id = request_id
-        # The template source, which is concatenated in the \\<namespaceName>/\\<ModuleName> format.
+        # The template source, which is concatenated in the \<namespaceName>/\<ModuleName> format.
         self.source = source
 
     def validate(self):

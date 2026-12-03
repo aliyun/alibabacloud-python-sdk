@@ -12,7 +12,7 @@ class JobStatusDetailValue(DaraModel):
         time_stamps: str = None,
         error_message: str = None,
     ):
-        # The remarks.
+        # The comment.
         self.comment = comment
         # The execution result.
         self.job_result = job_result

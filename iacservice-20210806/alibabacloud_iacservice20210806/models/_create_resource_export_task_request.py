@@ -196,7 +196,7 @@ class CreateResourceExportTaskRequestIncludeRules(DaraModel):
         # 
         # - ResourceType: required. The resource type. You can call the **ListResourceTypes** operation to query the supported resources. Example: ALIYUN::VPC::VPC.
         # - RegionId: required. The region to which the resource belongs. Only one region is supported. Example: cn-chengdu.
-        # - \\<ResourceType>:Id: the resource ID. Example: ALIYUN::VPC::VPC:Id.
+        # - \<ResourceType>:Id: the resource ID. Example: ALIYUN::VPC::VPC:Id.
         # - ResourceGroupId: the resource group ID. Example: rg-1234.
         # - ZoneId: the zone to which the resource belongs. Only one zone is supported. Example: cn-hangzhou-h.
         # 

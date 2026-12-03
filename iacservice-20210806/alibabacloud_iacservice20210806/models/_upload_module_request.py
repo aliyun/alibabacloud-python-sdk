@@ -23,7 +23,7 @@ class UploadModuleRequest(DaraModel):
         self.module_name = module_name
         # The workspace name. This parameter is valid and required when resourceType is set to RegistryModule.
         self.namespace_name = namespace_name
-        # The local zip file to upload. The file size cannot exceed 10 MB.
+        # The local ZIP file to upload. The file size cannot exceed 10 MB.
         self.url = url
 
     def validate(self):

@@ -12,7 +12,7 @@ class GetProviderDocumentResponseBody(DaraModel):
         request_id: str = None,
         terraform_resource_type: str = None,
     ):
-        # The Terraform provider resource document.
+        # The Terraform provider resource documentation.
         self.document = document
         # The Terraform provider version.
         self.provider_version = provider_version

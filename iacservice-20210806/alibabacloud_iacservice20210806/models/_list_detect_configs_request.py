@@ -11,11 +11,11 @@ class ListDetectConfigsRequest(DaraModel):
         max_results: int = None,
         next_token: str = None,
     ):
-        # Name of the drift detection configuration (fuzzy match).
+        # The name of the drift detection configuration. Fuzzy match is supported.
         self.detect_config_name = detect_config_name
-        # Maximum number of records to retrieve in a single request. Valid range: 1–200. Default value: 100.
+        # The maximum number of records to return at a time. Valid values: 1 to 200. Default value: 100.
         self.max_results = max_results
-        # Query credential (Token). Set this parameter to the NextToken value returned by the previous API call.
+        # The pagination token. Set the value to the NextToken value returned from the previous API call.
         self.next_token = next_token
 
     def validate(self):

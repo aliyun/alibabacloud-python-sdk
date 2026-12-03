@@ -56,15 +56,15 @@ class GetParameterSetResponseBodyParameterSet(DaraModel):
         parameters: List[main_models.GetParameterSetResponseBodyParameterSetParameters] = None,
         relation_list: List[main_models.GetParameterSetResponseBodyParameterSetRelationList] = None,
     ):
-        # The creation time in UTC, in the ISO 8601 format of YYYY-MM-DDTHH:mm:ssZ.
+        # The creation time, in UTC. The time follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
         self.create_time = create_time
-        # The description of the parameter set.
+        # The parameter set description.
         self.description = description
-        # The name of the parameter set.
+        # The parameter set name.
         self.name = name
         # The parameter set ID.
         self.parameter_set_id = parameter_set_id
-        # The parameters in the parameter set.
+        # The parameter set content.
         self.parameters = parameters
         # The association relationships.
         self.relation_list = relation_list
@@ -143,15 +143,15 @@ class GetParameterSetResponseBodyParameterSetRelationList(DaraModel):
         resource_id: str = None,
         resource_type: str = None,
     ):
-        # The creation time in UTC, in the ISO 8601 format of YYYY-MM-DDTHH:mm:ssZ.
+        # The creation time, in UTC. The time follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
         self.create_time = create_time
-        # The resource ID. When the resource type is ModuleVersion, the ID is composed of <moduleId>-<moduleversion>, such as mod-34535345df123fr-v3.
+        # The resource ID. If the resource type is ModuleVersion, the ID is a combination of <moduleId> and <moduleversion> separated by a hyphen, such as mod-34535345df123fr-v3.
         self.resource_id = resource_id
         # The resource type. Valid values:
         # 
-        # - Module: template.
-        # - ModuleVersion: template version.
-        # - Task: task.
+        # - Module: Template.
+        # - ModuleVersion: Template version.
+        # - Task: Node.
         self.resource_type = resource_type
 
     def validate(self):
@@ -189,24 +189,28 @@ class GetParameterSetResponseBodyParameterSetRelationList(DaraModel):
 class GetParameterSetResponseBodyParameterSetParameters(DaraModel):
     def __init__(
         self,
+        description: str = None,
         name: str = None,
         secret: bool = None,
         status: str = None,
         type: str = None,
         value: Any = None,
     ):
-        # The name of the parameter.
+        # The parameter description.
+        self.description = description
+        # The parameter name.
         self.name = name
-        # Specifies whether the parameter is secret. Secret parameters are hidden in API responses and console displays, and are stored with encryption.
+        # Specifies whether the parameter is a secret parameter. Secret parameters are hidden in API responses and the console, and are stored in an encrypted format.
         self.secret = secret
-        # The parameter set status. Valid values:
+        # The parameter status. Valid values:
         # 
         # - HAS_VALUE (default): A specific value is defined.
+        # 
         # - EXPLICIT_NULL: Explicitly set to null.
         self.status = status
-        # The type of the parameter (string/number/bool/map(string)/list(string)).
+        # The parameter type, such as string, number, bool, map(string), or list(string).
         self.type = type
-        # The value of the parameter.
+        # The parameter value.
         self.value = value
 
     def validate(self):
@@ -217,6 +221,9 @@ class GetParameterSetResponseBodyParameterSetParameters(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.description is not None:
+            result['description'] = self.description
+
         if self.name is not None:
             result['name'] = self.name
 
@@ -236,6 +243,9 @@ class GetParameterSetResponseBodyParameterSetParameters(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('description') is not None:
+            self.description = m.get('description')
+
         if m.get('name') is not None:
             self.name = m.get('name')
 

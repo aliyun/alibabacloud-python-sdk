@@ -16,7 +16,7 @@ class ListParameterSetRelationResponseBody(DaraModel):
     ):
         # The list of parameter sets.
         self.parameter_sets = parameter_sets
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
         # The total number of records.
         self.total_count = total_count
@@ -70,7 +70,7 @@ class ListParameterSetRelationResponseBodyParameterSets(DaraModel):
         parameter_set_id: str = None,
         parameters: Dict[str, str] = None,
     ):
-        # The time when the parameter set was created.
+        # The creation time. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
         self.create_time = create_time
         # The description.
         self.description = description

@@ -21,7 +21,10 @@ class GetStackExecutionResultResponseBody(DaraModel):
         self.stack_results = stack_results
         # The unique ID of the trigger.
         self.trigger_id = trigger_id
-        # The overall execution status of the current trigger task. Valid values: Waiting (Processing), Success (Succeeded), and Errored (Failed).
+        # The overall execution status of the current trigger task. Valid values:
+        # - Waiting: Processing.
+        # - Success: Processed successfully.
+        # - Errored: Processing failed.
         self.triggered_status = triggered_status
 
     def validate(self):
@@ -86,7 +89,7 @@ class GetStackExecutionResultResponseBodyStackResults(DaraModel):
         self.error_code = error_code
         # The error message.
         self.message = message
-        # The unique ID of the stack.
+        # The unique identifier of the stack.
         self.stack_id = stack_id
         # The name of the stack.
         self.stack_name = stack_name

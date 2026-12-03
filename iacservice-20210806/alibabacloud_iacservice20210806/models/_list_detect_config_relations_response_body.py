@@ -14,11 +14,11 @@ class ListDetectConfigRelationsResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # List of associations
+        # The list of associations.
         self.detect_config_relations = detect_config_relations
-        # ID of the request
+        # Id of the request
         self.request_id = request_id
-        # Total number of records.
+        # The total number of records.
         self.total_count = total_count
 
     def validate(self):
@@ -71,19 +71,18 @@ class ListDetectConfigRelationsResponseBodyDetectConfigRelations(DaraModel):
         target_name: str = None,
         target_type: str = None,
     ):
-        # Association time
+        # The time when the association was created. The time follows the ISO 8601 standard and includes a UTC time zone offset. The format is YYYY-MM-DDTHH:mm:ss.SSS+00:00.
         self.attach_date = attach_date
-        # Drift detection configuration ID
+        # The ID of the drift detection configuration.
         self.detect_config_id = detect_config_id
-        # Whether enabled
+        # Indicates whether the association is enabled.
         self.enabled = enabled
-        # Target ID. StackId or TaskId
+        # The ID of the associated target. The value is a stack ID or a task ID.
         self.target_id = target_id
-        # Target name
+        # The name of the associated target.
         self.target_name = target_name
-        # Target type  
-        # 
-        # - Task: orchestration job  
+        # The type of the associated target. Valid values:
+        # - Task: orchestration task
         # - Stack: resource stack
         self.target_type = target_type
 

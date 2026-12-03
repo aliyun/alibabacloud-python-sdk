@@ -18,7 +18,7 @@ class ListParameterSetsResponseBody(DaraModel):
     ):
         # The page number. Default value: 1.
         self.page_number = page_number
-        # The number of results returned per page. Default value: 20. Minimum value: 1. Maximum value: 200.
+        # The number of entries to return on each page. Default value: 20. Minimum value: 1. Maximum value: 200.
         self.page_size = page_size
         # The parameter sets.
         self.parameter_sets = parameter_sets
@@ -90,9 +90,9 @@ class ListParameterSetsResponseBodyParameterSets(DaraModel):
         parameters: List[main_models.ListParameterSetsResponseBodyParameterSetsParameters] = None,
         relation_list: List[main_models.ListParameterSetsResponseBodyParameterSetsRelationList] = None,
     ):
-        # The creation time in UTC, in the ISO 8601 format of YYYY-MM-DDTHH:mm:ssZ.
+        # The creation time. The time is displayed in UTC in the ISO 8601 format: YYYY-MM-DDTHH:mm:ssZ.
         self.create_time = create_time
-        # Indicates whether deletion protection is enabled.
+        # Specifies whether deletion protection is enabled.
         self.deletion_protection = deletion_protection
         # The description of the parameter set.
         self.description = description
@@ -100,9 +100,9 @@ class ListParameterSetsResponseBodyParameterSets(DaraModel):
         self.name = name
         # The ID of the parameter set.
         self.parameter_set_id = parameter_set_id
-        # The parameters in the parameter set.
+        # The content of the parameter set.
         self.parameters = parameters
-        # The associated resources.
+        # The association relationships.
         self.relation_list = relation_list
 
     def validate(self):
@@ -185,15 +185,15 @@ class ListParameterSetsResponseBodyParameterSetsRelationList(DaraModel):
         resource_id: str = None,
         resource_type: str = None,
     ):
-        # The creation time in UTC, in the ISO 8601 format of YYYY-MM-DDTHH:mm:ssZ.
+        # The creation time. The time is displayed in UTC in the ISO 8601 format: YYYY-MM-DDTHH:mm:ssZ.
         self.create_time = create_time
-        # The resource ID. When the resource type is ModuleVersion, the ID is composed of <moduleId>-<moduleversion>, such as mod-34535345df123fr-v3.
+        # The ID of the resource. If the resource type is ModuleVersion, the ID is concatenated in the <moduleId>-<moduleversion> format, such as mod-34535345df123fr-v3.
         self.resource_id = resource_id
-        # The resource type. Valid values:
+        # The type of the resource. Valid values:
         # 
-        # - Module: template.
-        # - ModuleVersion: template version.
-        # - Task: task.
+        # - Module: template
+        # - ModuleVersion: template version
+        # - Task: node
         self.resource_type = resource_type
 
     def validate(self):
@@ -231,23 +231,26 @@ class ListParameterSetsResponseBodyParameterSetsRelationList(DaraModel):
 class ListParameterSetsResponseBodyParameterSetsParameters(DaraModel):
     def __init__(
         self,
+        description: str = None,
         name: str = None,
         secret: bool = None,
         status: str = None,
         type: str = None,
         value: Any = None,
     ):
+        # The description of the parameter.
+        self.description = description
         # The name of the parameter.
         self.name = name
-        # Specifies whether the parameter is a secret parameter. Secret parameters are hidden in API responses and console displays, and are stored with encryption.
+        # Specifies whether the parameter is confidential. Confidential parameters are hidden in API responses and the console, and are encrypted for storage.
         self.secret = secret
-        # The parameter set status. Valid values:
+        # The status of the parameter. Valid values:
         # 
-        # - HAS_VALUE (default): A specific value is defined.
+        # - HAS_VALUE: A specific value is defined. This is the default value.
         # 
-        # - EXPLICIT_NULL: Explicitly set to null.
+        # - EXPLICIT_NULL: The value is explicitly set to null.
         self.status = status
-        # The parameter type (string/number/bool/map(string)/list(string)).
+        # The type of the parameter. Valid values: string, number, bool, map(string), and list(string).
         self.type = type
         # The value of the parameter.
         self.value = value
@@ -260,6 +263,9 @@ class ListParameterSetsResponseBodyParameterSetsParameters(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.description is not None:
+            result['description'] = self.description
+
         if self.name is not None:
             result['name'] = self.name
 
@@ -279,6 +285,9 @@ class ListParameterSetsResponseBodyParameterSetsParameters(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('description') is not None:
+            self.description = m.get('description')
+
         if m.get('name') is not None:
             self.name = m.get('name')
 

@@ -106,13 +106,13 @@ class ListResourceTypesResponseBodyResourceTypes(DaraModel):
         self.resource_detail_page_url = resource_detail_page_url
         # The URL of the resources page.
         self.resource_list_page_url = resource_list_page_url
-        # The Alibaba Cloud resource type in the format of ALIYUN::\\<cloud service>::\\<resource type>.
+        # The Alibaba Cloud resource type, in the format of ALIYUN::<cloud product>::<resource type>.
         self.resource_type = resource_type
         # The resource status.
         self.status = status
         # The version from which the resource status takes effect.
         self.status_start_version = status_start_version
-        # The product subcategory in Terraform.
+        # The subcategory of the product in Terraform.
         self.subcategory = subcategory
         # Specifies whether Terraformer is supported.
         self.support_terraformer = support_terraformer

@@ -10,9 +10,9 @@ class CreateDetectConfigResponseBody(DaraModel):
         detect_config_id: str = None,
         request_id: str = None,
     ):
-        # Drift detection configuration ID
+        # The ID of the drift detection configuration.
         self.detect_config_id = detect_config_id
-        # request ID
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):

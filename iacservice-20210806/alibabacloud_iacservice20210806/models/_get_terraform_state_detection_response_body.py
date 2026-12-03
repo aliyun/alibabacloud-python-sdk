@@ -62,15 +62,15 @@ class GetTerraformStateDetectionResponseBodyJob(DaraModel):
         self.drifted_resources = drifted_resources
         # The error message.
         self.error_message = error_message
-        # The job identifier. The format is <$stackId>:<$deploymentName> for stack tasks and <$TaskId> for tasks.
+        # The job identifier. For stack jobs, the format is <$stackId>:<$deploymentName>. For task jobs, the format is <$TaskId>.
         self.identifier = identifier
         # The job status. Valid values:
         # - Pending: The initial state after the job is created.
-        # - PlanQueued: The job is queued and waiting because no containers are available after creation.
+        # - PlanQueued: The state in which the job is queued and waiting because no containers are available after the job is created.
         # - Planning: The resource job is in the plan execution phase.
-        # - Planned: The resource job has completed plan execution.
-        # - PlannedAndFinished: The job is in the final state because no differences are found after plan execution.
-        # - Errored: The job has entered the final state due to an execution error.
+        # - Planned: The resource job has completed the plan execution.
+        # - PlannedAndFinished: The final state of the job when no differences are found after the plan is executed.
+        # - Errored: The final state of the job when an error occurs during execution.
         self.status = status
         # The job type.
         self.type = type
@@ -156,7 +156,7 @@ class GetTerraformStateDetectionResponseBodyJobDriftedResources(DaraModel):
         self.drifted_type = drifted_type
         # The Terraform resource ID.
         self.resource_id = resource_id
-        # The identifier of the resource in the Terraform template. The format is <$componetName>:<$resourceName> for stack tasks and <$resourceName> for tasks.
+        # The identifier of the resource in the Terraform template. For stack jobs, the format is <$componetName>:<$resourceName>. For task jobs, the format is <$resourceName>.
         self.resource_identifier = resource_identifier
 
     def validate(self):
@@ -268,7 +268,7 @@ class GetTerraformStateDetectionResponseBodyJobChangedResources(DaraModel):
         self.has_drift = has_drift
         # The Terraform resource ID.
         self.resource_id = resource_id
-        # The identifier of the resource in the Terraform template. The format is <$componetName>:<$resourceName> for stack tasks and <$resourceName> for tasks.
+        # The identifier of the resource in the Terraform template. For stack jobs, the format is <$componetName>:<$resourceName>. For task jobs, the format is <$resourceName>.
         self.resource_identifier = resource_identifier
 
     def validate(self):

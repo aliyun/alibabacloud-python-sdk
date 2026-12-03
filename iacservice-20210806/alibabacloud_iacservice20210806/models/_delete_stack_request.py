@@ -9,7 +9,7 @@ class DeleteStackRequest(DaraModel):
         self,
         clean_resources: bool = None,
     ):
-        # Specifies whether to synchronously clean up the resources managed by the stack. Default value: false.
+        # Specifies whether to clean up the resources managed by the stack. Default value: false.
         self.clean_resources = clean_resources
 
     def validate(self):

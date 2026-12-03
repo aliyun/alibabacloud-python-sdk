@@ -16,7 +16,7 @@ class ExecuteRegistryModuleRequest(DaraModel):
         # 
         # This parameter is required.
         self.client_token = client_token
-        # The set of parameters used by the template.
+        # The parameter set used by the template.
         self.parameters = parameters
 
     def validate(self):

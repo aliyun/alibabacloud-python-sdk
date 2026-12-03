@@ -142,6 +142,9 @@ from ._get_module_response import GetModuleResponse
 from ._get_module_version_request import GetModuleVersionRequest
 from ._get_module_version_response_body import GetModuleVersionResponseBody
 from ._get_module_version_response import GetModuleVersionResponse
+from ._get_module_version_code_request import GetModuleVersionCodeRequest
+from ._get_module_version_code_response_body import GetModuleVersionCodeResponseBody
+from ._get_module_version_code_response import GetModuleVersionCodeResponse
 from ._get_parameter_set_request import GetParameterSetRequest
 from ._get_parameter_set_response_body import GetParameterSetResponseBody
 from ._get_parameter_set_response import GetParameterSetResponse
@@ -585,6 +588,9 @@ __all__ = [
     GetModuleVersionRequest,
     GetModuleVersionResponseBody,
     GetModuleVersionResponse,
+    GetModuleVersionCodeRequest,
+    GetModuleVersionCodeResponseBody,
+    GetModuleVersionCodeResponse,
     GetParameterSetRequest,
     GetParameterSetResponseBody,
     GetParameterSetResponse,

@@ -12,13 +12,13 @@ class ListParameterSetsRequest(DaraModel):
         page_number: int = None,
         page_size: int = None,
     ):
-        # The keyword for exact match search. The search is case-insensitive.
+        # The keyword. The search is case-insensitive and performs an exact match.
         self.keyword = keyword
         # The key ID.
         self.kms_key_id = kms_key_id
         # The page number. Default value: 1.
         self.page_number = page_number
-        # The number of results returned per page. Default value: 20. Minimum value: 1. Maximum value: 200.
+        # The number of entries to return on each page. Default value: 20. Minimum value: 1. Maximum value: 200.
         self.page_size = page_size
 
     def validate(self):

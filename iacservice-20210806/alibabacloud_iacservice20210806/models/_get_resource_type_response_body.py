@@ -15,7 +15,7 @@ class GetResourceTypeResponseBody(DaraModel):
     ):
         # The request ID.
         self.request_id = request_id
-        # The detailed information about the resource type.
+        # The detailed information of the resource type.
         self.resource_type = resource_type
 
     def validate(self):
@@ -82,7 +82,7 @@ class GetResourceTypeResponseBodyResourceType(DaraModel):
         self.resource_detail_page_url = resource_detail_page_url
         # The URL of the resources page.
         self.resource_list_page_url = resource_list_page_url
-        # The Alibaba Cloud resource type, in the format of ALIYUN::<cloud service>::<resource type>.
+        # The Alibaba Cloud resource type, in the format of ALIYUN::<Cloud product>::<Resource type>.
         self.resource_type = resource_type
         # The resource status.
         self.status = status
@@ -90,7 +90,7 @@ class GetResourceTypeResponseBodyResourceType(DaraModel):
         self.status_start_version = status_start_version
         # The product category in Terraform.
         self.subcategory = subcategory
-        # Indicates whether export is supported.
+        # Specifies whether export is supported.
         self.support_exported = support_exported
         # The Terraform provider version.
         self.terraform_provider_version = terraform_provider_version
@@ -229,7 +229,7 @@ class GetResourceTypeResponseBodyResourceTypeOperations(DaraModel):
         self.api_name = api_name
         # The API version.
         self.api_version = api_version
-        # The operation type. Valid values: Write, Read.
+        # The operation type. Valid values: Write and Read.
         self.operation_type = operation_type
         # serviceCode
         self.service_code = service_code

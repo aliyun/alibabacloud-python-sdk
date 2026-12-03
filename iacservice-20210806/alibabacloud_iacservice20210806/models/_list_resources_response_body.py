@@ -20,7 +20,7 @@ class ListResourcesResponseBody(DaraModel):
         self.resources = resources
         # The page number. Default value: 1.
         self.page_number = page_number
-        # The number of results to return per page. Default value: 20. Minimum value: 1. Maximum value: 200.
+        # The number of entries to return per page. Default value: 20. Minimum value: 1. Maximum value: 200.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
@@ -115,7 +115,7 @@ class ListResourcesResponseBodyResources(DaraModel):
         self.property_variables = property_variables
         # The region ID.
         self.region_id = region_id
-        # The ARN of the resource.
+        # The resource ARN.
         self.resource_arn = resource_arn
         # The resource group ID.
         self.resource_group_id = resource_group_id

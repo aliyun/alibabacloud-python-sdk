@@ -11,13 +11,12 @@ class ListDetectConfigRelationsRequest(DaraModel):
         target_id: str = None,
         target_type: str = None,
     ):
-        # Drift detection configuration ID
+        # The ID of the drift detection configuration.
         self.detect_config_id = detect_config_id
-        # Target ID to associate. StackId or TaskId
+        # The ID of the associated target. The value is a stack ID or a task ID.
         self.target_id = target_id
-        # Type of the association target
-        # 
-        # - Task: orchestration Job  
+        # The type of the associated target. Valid values:
+        # - Task: orchestration task
         # - Stack: resource stack
         self.target_type = target_type
 

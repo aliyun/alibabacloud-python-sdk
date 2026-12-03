@@ -15,31 +15,31 @@ class ListStacksRequest(DaraModel):
         page_size: int = None,
         status: str = None,
     ):
-        # The keyword used to perform a fuzzy search by stack name.
+        # The keyword used for fuzzy search by stack name.
         self.keyword = keyword
-        # The key ID.
+        # The KMS key ID.
         self.kms_key_id = kms_key_id
         # The maximum number of results to return. Default value: 100. Maximum value: 200.
         self.max_results = max_results
-        # The pagination token. This parameter is empty if no more pages are available.
+        # The pagination token. This value is empty if there is no next page.
         self.next_token = next_token
         # The page number. Default value: 1.
         self.page_number = page_number
-        # The number of results returned per page. Default value: 20. Minimum value: 1. Maximum value: 200.
+        # The number of results to return per page. Default value: 20. Minimum value: 1. Maximum value: 200.
         self.page_size = page_size
         # The stack status.
         # | Name | Description |
         # |------|------|
-        # | Creating | Being created. |
-        # | Created | Created. |
-        # | Waiting | Waiting for deployment. |
-        # | Deploying | Being deployed. |
-        # | Deployed | Deployed. |
-        # | Errored | Deployment failed. |
-        # | Deleting | Being deleted. |
-        # | Deleted | Deleted. |
-        # | DeleteFailed | Deletion failed. |
-        # | DetectTriggered | Drift detection triggered. |
+        # | Creating | Creating |
+        # | Created | Created |
+        # | Waiting | Waiting for deployment |
+        # | Deploying | Deploying |
+        # | Deployed | Deployed |
+        # | Errored | Deployment failed |
+        # | Deleting | Deleting |
+        # | Deleted | Deleted |
+        # | DeleteFailed | Deletion failed |
+        # | DetectTriggered | Drift detection triggered successfully |
         self.status = status
 
     def validate(self):

@@ -18,9 +18,9 @@ class ListStackConfigsResponseBody(DaraModel):
     ):
         # The list of stack configurations.
         self.configs = configs
-        # The maximum number of records returned for the current request.
+        # The maximum number of records returned in the current request.
         self.max_results = max_results
-        # The token that indicates the position up to which the current call has read. An empty value indicates that all data has been read.
+        # The token that indicates the position to which the current call has read. If this parameter is empty, all data has been read.
         # 
         # This parameter is required.
         self.next_token = next_token
@@ -117,9 +117,9 @@ class ListStackConfigsResponseBodyConfigs(DaraModel):
         # | Deleting | Deleting |
         # | Deleted | Deleted |
         # | DeleteFailed | Deletion failed |
-        # | DetectTriggered | Drift detection triggered successfully |
+        # | DetectTriggered | Drift detection triggered |
         self.status = status
-        # The version number of the configuration, such as v1. The initial value is v1. The version number increments each time the stack is updated or refreshed and the configuration is changed.
+        # The version number of the configuration, such as v1. The initial value is v1. The version number increments each time the stack is updated or refreshed and the configuration changes.
         self.version = version
 
     def validate(self):
@@ -311,11 +311,11 @@ class ListStackConfigsResponseBodyConfigsDeploymentConfigPublishOutput(DaraModel
         self.description = description
         # The name of the output.
         self.name = name
-        # The actual output value after the stack is deployed.
+        # The actual output value after the stack deployment is completed.
         self.result = result
         # The type of the output, such as string or list(string).
         self.type = type
-        # The original definition of the output value. Currently, string or list(string) is supported. You can reference deployment outputs in the format of deployment.{DeploymentName}.{DeploymentOutputName}.
+        # The original definition of the output value. Currently, string and list(string) are supported. You can reference deployment outputs in the format of deployment.{DeploymentName}.{DeploymentOutputName}.
         self.value = value
 
     def validate(self):
@@ -477,7 +477,7 @@ class ListStackConfigsResponseBodyConfigsComponentConfigVariable(DaraModel):
         self.description = description
         # The name of the variable.
         self.name = name
-        # Specifies whether the parameter is sensitive. The values of sensitive parameters are invisible in both the console and API. Valid values:
+        # Specifies whether the parameter is sensitive. The values of sensitive parameters are invisible in both the console and API calls. Valid values:
         # - true: The parameter is sensitive.
         # - false: The parameter is not sensitive.
         self.sensitive = sensitive
