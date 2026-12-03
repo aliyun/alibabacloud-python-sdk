@@ -34,53 +34,53 @@ class CreateVpcRequest(DaraModel):
     ):
         # The CIDR block of the VPC.
         # 
-        # - We recommend that you use an IPv4 address specified in RFC 1918 as the primary IPv4 CIDR block of the VPC. The subnet mask must be 16 to 28 bits in length. Examples: 10.0.0.0/16, 172.16.0.0/16, and 192.168.0.0/16.
-        # - You can also use a custom CIDR block other than 100.64.0.0/10, 224.0.0.0/4, 127.0.0.0/8, 169.254.0.0/16, or their subnets as the primary IPv4 CIDR block of the virtual private cloud (VPC).
+        # - We recommend that you use the private IPv4 addresses specified in RFC 1918 as the primary IPv4 CIDR block of the VPC. The subnet mask must be 16 to 28 bits in length. Examples: 10.0.0.0/16, 172.16.0.0/16, and 192.168.0.0/16.
+        # - You can also use a custom CIDR block other than 100.64.0.0/10, 224.0.0.0/4, 127.0.0.0/8, 169.254.0.0/16, and their subnets as the primary IPv4 CIDR block of a virtual private cloud (VPC).
         self.cidr_block = cidr_block
         # The client token that is used to ensure the idempotence of the request.
         # 
-        # You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters.
+        # You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.
         # 
-        # > If you do not specify this parameter, the system automatically uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** may be different for each API request.
+        # > If you do not specify this parameter, the system automatically uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** of each API request is unique.
         self.client_token = client_token
         # The description of the VPC.
         # 
         # The description must be 1 to 256 characters in length and cannot start with `http://` or `https://`.
         self.description = description
         # Specifies whether to perform a dry run. Valid values:
-        # - **true**: performs a dry run without creating the VPC. The system checks the required parameters, request format, and service limits. If the request fails the dry run, an error message is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
-        # - **false** (default): performs a Normal request and sends the request. If the request passes the check, an HTTP 2xx status code is returned and the system proceeds to create a VPC.
+        # - **true**: performs a dry run and does not create a VPC. The system checks whether the required parameters are specified, the request format is valid, and the service limits are met. If the request fails the dry run, the system returns an error. If the request passes the dry run, the system returns the DryRunOperation error code.
+        # - **false** (default): sends a normal request. If the request passes the dry run, the system returns an HTTP 2xx status code and directly creates a VPC.
         self.dry_run = dry_run
         # Specifies whether to enable the DNS hostname feature. Valid values:
         # 
-        # - **false** (default): disabled.
-        # - **true**: enabled.
+        # - **false** (default): disables the DNS hostname feature.
+        # - **true**: enables the DNS hostname feature.
         self.enable_dns_hostname = enable_dns_hostname
         # Specifies whether to enable IPv6. Valid values:
         # 
-        # - **false** (default): disabled.
-        # - **true**: enabled.
+        # - **false** (default): disables IPv6.
+        # - **true**: enables IPv6.
         self.enable_ipv_6 = enable_ipv_6
-        # The subnet mask used to allocate a CIDR block from the IPAM pool to the VPC.
+        # The subnet mask of the IPv4 CIDR block to be allocated from the IPAM pool.
         # 
-        # > When you create a VPC by specifying an IPAM pool, you must specify at least one of CidrBlock or Ipv4CidrMask.
+        # > When you create a VPC by specifying an IPAM pool, you must specify at least one of the CidrBlock and Ipv4CidrMask parameters.
         self.ipv_4cidr_mask = ipv_4cidr_mask
         # The instance ID of the IPv4 IPAM pool.
         self.ipv_4ipam_pool_id = ipv_4ipam_pool_id
-        # The IPv6 CIDR block of the VPC. When you enable IPv6 for the VPC, the system will assign an IPv6 CIDR block. To specify an IPv6 CIDR block, you need to first invoke the [AllocateVpcIpv6Cidr](https://help.aliyun.com/document_detail/448916.html) operation to reserve the specified IPv6 CIDR block, and then pass it in.
+        # The IPv6 CIDR block of the VPC. When you enable IPv6 for the VPC, the system will assign an IPv6 CIDR block. To specify an IPv6 CIDR block, you must first call the [AllocateVpcIpv6Cidr](https://help.aliyun.com/document_detail/448916.html) operation to reserve the specified IPv6 CIDR block and pass it in.
         self.ipv_6cidr_block = ipv_6cidr_block
-        # The subnet mask used to add an IPv6 CIDR block to the VPC from the IPAM pool.
+        # The subnet mask of the IPv6 CIDR block to be added to the VPC from the IPAM pool.
         self.ipv_6cidr_mask = ipv_6cidr_mask
         # The instance ID of the IPv6 IPAM pool.
         self.ipv_6ipam_pool_id = ipv_6ipam_pool_id
-        # The type of the IPv6 CIDR block of the VPC. Valid values:
+        # The ISP of the IPv6 CIDR block of the VPC. Valid values:
         # 
         # - **BGP** (default): Alibaba Cloud BGP IPv6.
-        # - **ChinaMobile**: China Mobile (single ISP).
-        # - **ChinaUnicom**: China Unicom (single ISP).
-        # - **ChinaTelecom**: China Telecom (single ISP).
+        # - **ChinaMobile**: China Mobile (single line).
+        # - **ChinaUnicom**: China Unicom (single line).
+        # - **ChinaTelecom**: China Telecom (single line).
         # 
-        # > If your account is included in the China single-ISP bandwidth whitelist, you can set this parameter to **ChinaTelecom** (China Telecom), **ChinaUnicom** (China Unicom), or **ChinaMobile** (China Mobile).
+        # > If you are granted permissions to use single-line bandwidth, you can set this parameter to **ChinaTelecom**, **ChinaUnicom**, or **ChinaMobile**.
         self.ipv_6isp = ipv_6isp
         self.owner_account = owner_account
         self.owner_id = owner_id
@@ -90,7 +90,7 @@ class CreateVpcRequest(DaraModel):
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The resource group ID.
+        # The ID of the resource group.
         # 
         # For more information about resource groups, see [What is a resource group?](https://help.aliyun.com/document_detail/2381067.html).
         self.resource_group_id = resource_group_id
@@ -100,7 +100,7 @@ class CreateVpcRequest(DaraModel):
         self.tag = tag
         # The user CIDR block. Separate multiple CIDR blocks with commas (,). You can specify up to three CIDR blocks.
         # 
-        # For more information about user CIDR blocks, see the `What is a user CIDR block?` section in [virtual private cloud (VPC) FAQ](https://help.aliyun.com/document_detail/185311.html).
+        # For more information about user CIDR blocks, see the "What is a user CIDR block?" section in [Virtual Private Cloud (VPC) FAQ](https://help.aliyun.com/document_detail/185311.html).
         self.user_cidr = user_cidr
         # The name of the VPC.
         # 
@@ -261,13 +261,13 @@ class CreateVpcRequestTag(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The tag key of the resource. You can specify up to 20 tag keys. The tag key cannot be an empty string.
+        # The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot specify an empty string.
         # 
-        # The tag key can be up to 128 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
+        # A tag key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:` and cannot contain `http://` or `https://`.
         self.key = key
-        # The tag value of the resource. You can specify up to 20 tag values. The tag value can be an empty string.
+        # The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can specify an empty string.
         # 
-        # The tag value can be up to 128 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
+        # A tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:` and cannot contain `http://` or `https://`.
         self.value = value
 
     def validate(self):

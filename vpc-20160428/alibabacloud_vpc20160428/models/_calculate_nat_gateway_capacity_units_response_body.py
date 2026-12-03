@@ -12,7 +12,7 @@ class CalculateNatGatewayCapacityUnitsResponseBody(DaraModel):
         nat_gateway_performance_values: main_models.CalculateNatGatewayCapacityUnitsResponseBodyNatGatewayPerformanceValues = None,
         request_id: str = None,
     ):
-        # The details of the calculated equivalent reserved CUs.
+        # The details of the calculated equivalent resource reservation CUs.
         self.nat_gateway_capacity = nat_gateway_capacity
         # The details of the calculated equivalent resource reservation metrics.
         self.nat_gateway_performance_values = nat_gateway_performance_values

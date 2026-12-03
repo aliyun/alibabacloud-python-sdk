@@ -11,6 +11,7 @@ class DeleteRouteTargetGroupRequest(DaraModel):
     def __init__(
         self,
         client_token: str = None,
+        dry_run: bool = None,
         force_delete: bool = None,
         region_id: str = None,
         route_target_group_id: str = None,
@@ -18,18 +19,24 @@ class DeleteRouteTargetGroupRequest(DaraModel):
     ):
         # The client token that is used to ensure the idempotence of the request.
         # 
-        # The client generates the value. The value must be unique among different requests and cannot exceed 64 ASCII characters in length.
+        # You can use the client to generate the token. Make sure that the token is unique across different requests. The token can be up to 64 ASCII characters in length.
         # 
-        # > If you do not specify this parameter, the system uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** may vary for each API request.
+        # > If you do not specify this parameter, the system automatically uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** of each API request may be different.
         self.client_token = client_token
-        self.force_delete = force_delete
-        # The ID of the region where the resource group resides.
+        # Specifies whether to perform a dry run without actually executing the operation.
+        self.dry_run = dry_run
+        # Specifies whether to force delete the route target group. Valid values:
         # 
-        # You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the region ID.
+        # - **true**: force deletes the route target group. The route target group can be deleted even if it is referenced by a route entry. When the route target group is deleted, the route entries that point to the route target group are also deleted.
+        # - **false** (default): does not force delete the route target group. If the route target group is referenced by a route entry, it cannot be deleted, and the DependencyViolation.RouteEntry error is returned.
+        self.force_delete = force_delete
+        # The region ID of the resource group to be modified.
+        # 
+        # You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The instance ID of the routing target group.
+        # The routing target group instance ID.
         # 
         # This parameter is required.
         self.route_target_group_id = route_target_group_id
@@ -49,6 +56,9 @@ class DeleteRouteTargetGroupRequest(DaraModel):
             result = _map
         if self.client_token is not None:
             result['ClientToken'] = self.client_token
+
+        if self.dry_run is not None:
+            result['DryRun'] = self.dry_run
 
         if self.force_delete is not None:
             result['ForceDelete'] = self.force_delete
@@ -70,6 +80,9 @@ class DeleteRouteTargetGroupRequest(DaraModel):
         m = m or dict()
         if m.get('ClientToken') is not None:
             self.client_token = m.get('ClientToken')
+
+        if m.get('DryRun') is not None:
+            self.dry_run = m.get('DryRun')
 
         if m.get('ForceDelete') is not None:
             self.force_delete = m.get('ForceDelete')
@@ -94,13 +107,13 @@ class DeleteRouteTargetGroupRequestTag(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The tag key of the resource. You can specify up to 20 tag keys. The tag key cannot be an empty string.
+        # The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot specify an empty string.
         # 
-        # The tag key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+        # A tag key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
         self.key = key
-        # The tag value of the resource. You can specify up to 20 tag values. The tag value can be an empty string.
+        # The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can specify an empty string.
         # 
-        # The tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+        # A tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
         self.value = value
 
     def validate(self):

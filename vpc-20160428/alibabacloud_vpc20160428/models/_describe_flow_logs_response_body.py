@@ -20,7 +20,7 @@ class DescribeFlowLogsResponseBody(DaraModel):
         self.flow_logs = flow_logs
         # The page number.
         self.page_number = page_number
-        # The number of entries per page for paging in a paged query.
+        # The number of entries per page for a paging query.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id

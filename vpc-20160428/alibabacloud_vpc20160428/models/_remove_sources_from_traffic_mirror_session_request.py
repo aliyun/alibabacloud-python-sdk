@@ -21,29 +21,29 @@ class RemoveSourcesFromTrafficMirrorSessionRequest(DaraModel):
     ):
         # The client token that is used to ensure the idempotence of the request.
         # 
-        # The client generates the value. The value must be unique among different requests and cannot exceed 64 ASCII characters in length.
+        # You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
         # 
-        # > If you do not specify this parameter, the system uses the **RequestId** as the **ClientToken**. The **RequestId** may differ for each API request.
+        # > If you do not specify this parameter, the system automatically uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** of each API request may be different.
         self.client_token = client_token
-        # Specifies whether to perform a dry run. Valid values:
+        # Specifies whether to only precheck the request. Valid values:
         # 
-        # - **true**: performs a dry run without removing the traffic mirror sources. The system checks the required parameters, request format, and limits. If the request fails the check, an error message is returned. If the request passes the check, the `DryRunOperation` error code is returned.
+        # - **true**: prechecks the request without removing the traffic mirror sources. The system checks whether the required parameters are specified, the request format, and the limits. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the `DryRunOperation` error code is returned.
         # 
-        # - **false** (default): sends the request. After the request passes the check, the traffic mirror sources are removed.
+        # - **false** (default): sends the request. If the request passes the precheck, the traffic mirror sources are removed.
         self.dry_run = dry_run
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The region ID of the traffic mirror session. You can call [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) to query the most recent region list. For more information about the regions that support traffic mirroring, see [Traffic mirroring overview](https://help.aliyun.com/document_detail/207513.html).
+        # The region ID of the traffic mirror session. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the most recent region list. For more information about the regions that support traffic mirroring, see [Traffic mirroring overview](https://help.aliyun.com/document_detail/207513.html).
         # 
         # This parameter is required.
         self.region_id = region_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The instance ID of the traffic mirror session from which you want to delete traffic mirror sources.
+        # The instance ID of the traffic mirror session from which you want to delete the traffic mirror sources.
         # 
         # This parameter is required.
         self.traffic_mirror_session_id = traffic_mirror_session_id
-        # The instance ID of the traffic mirror source that you want to delete. The maximum value of **N** is **10**.
+        # The instance IDs of the traffic mirror sources that you want to delete. The maximum value of **N** is **10**.
         # 
         # This parameter is required.
         self.traffic_mirror_source_ids = traffic_mirror_source_ids

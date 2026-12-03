@@ -16,29 +16,29 @@ class ModifyVpcCidrBlockRequest(DaraModel):
     ):
         # The client token that is used to ensure the idempotence of the request.
         # 
-        # Generate a parameter value from your client and ensure that the value is unique among different requests. The ClientToken parameter supports only ASCII characters.
+        # You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.
         # 
-        # > If you do not specify this parameter, the system automatically uses the **RequestId** of the API request as the **ClientToken** identifier. The **RequestId** of each API request is different.
+        # > If you do not specify this parameter, the system automatically uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** of each API request is unique.
         self.client_token = client_token
-        # Specifies whether to perform only a dry run for this request. Valid values:
-        # - **true**: The system sends a check request and does not modify the CIDR block of the virtual private cloud (VPC). If the check fails, the system returns the corresponding error. If the check succeeds, the system returns the error code `DryRunOperation`.
-        # - **false** (default): The system sends a normal request. After the request passes the check, the system returns an HTTP 2xx status code and directly performs the modification.
+        # Specifies whether to perform only a dry run on the request. Valid values:
+        # - **true**: sends a dry run request and does not modify the CIDR block of the virtual private cloud (VPC). If the request fails the dry run, an error is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
+        # - **false** (default): sends a normal request. If the request passes the dry run, an HTTP 2xx status code is returned and the modification is performed.
         self.dry_run = dry_run
-        # The CIDR block of the VPC that you want to modify. Both primary and secondary CIDR blocks are supported.
+        # The original CIDR block of the VPC that you want to modify. Both primary and secondary CIDR blocks are supported.
         # 
         # This parameter is required.
         self.original_cidr_block = original_cidr_block
-        # The ID of the region where the VPC is deployed.
+        # The region ID of the VPC.
         # 
-        # You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the region ID.
+        # You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The target CIDR block of the VPC after the modification.
+        # The target CIDR block of the VPC.
         # 
         # This parameter is required.
         self.target_cidr_block = target_cidr_block
-        # The ID of the VPC that you want to modify.
+        # The ID of the VPC.
         # 
         # This parameter is required.
         self.vpc_id = vpc_id

@@ -1,3 +1,6 @@
+2026-12-03 Version: 7.4.2
+- Generated python 2016-04-28 for Vpc.
+
 2026-11-18 Version: 7.3.1
 - Generated python 2016-04-28 for Vpc.
 

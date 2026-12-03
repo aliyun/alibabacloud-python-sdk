@@ -37,16 +37,16 @@ class ModifyVirtualBorderRouterAttributeRequest(DaraModel):
         # 
         # - **VlanId**: the VLAN ID of the VBR instance.
         # - **CircuitCode**: the circuit encoding provided by the carrier for the Express Connect circuit.
-        # - **LocalGatewayIp**: the IP address of the VBR on the Alibaba Cloud side.
-        # - **PeerGatewayIp**: the IP address of the VBR on the customer side.
-        # - **PeeringSubnetMask**: the subnet mask of the IP addresses of the VBR on the Alibaba Cloud side and the customer side.
-        # - **LocalIpv6GatewayIp**: the IPv6 address of the VBR on the Alibaba Cloud side.
-        # - **PeerIpv6GatewayIp**: the IPv6 address of the VBR on the customer side.
-        # - **PeeringIpv6SubnetMask**: the subnet mask of the IPv6 addresses of the VBR on the Alibaba Cloud side and the customer side.
+        # - **LocalGatewayIp**: the IP address of the VBR instance on the Alibaba Cloud side.
+        # - **PeerGatewayIp**: the IP address of the VBR instance on the customer side.
+        # - **PeeringSubnetMask**: the subnet mask of the IP addresses of the VBR instance on the Alibaba Cloud side and the customer side.
+        # - **LocalIpv6GatewayIp**: the IPv6 address of the VBR instance on the Alibaba Cloud side.
+        # - **PeerIpv6GatewayIp**: the IPv6 address of the VBR instance on the customer side.
+        # - **PeeringIpv6SubnetMask**: the subnet mask of the IPv6 addresses of the VBR instance on the Alibaba Cloud side and the customer side.
         # - **ipv6Enable**: specifies whether to enable IPv6.
         # - **PhysicalConnectionId**: the instance ID of the Express Connect circuit.
         self.associated_physical_connections = associated_physical_connections
-        # The bandwidth value. Unit: Mbit/s.
+        # The bandwidth. Unit: Mbit/s.
         self.bandwidth = bandwidth
         # The circuit code provided by the carrier for the Express Connect circuit. 
         #           
@@ -54,19 +54,19 @@ class ModifyVirtualBorderRouterAttributeRequest(DaraModel):
         self.circuit_code = circuit_code
         # The client token that is used to ensure the idempotence of the request.
         # 
-        # You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.
+        # You can use the client to generate the value, but you must make sure that the value is unique among different requests. The client token can contain only ASCII characters.
         # 
         # > If you do not specify this parameter, the system automatically uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** of each API request is unique.
         self.client_token = client_token
         # The description of the VBR.
         # 
-        # The description must be 2 to 256 characters in length, and must start with a letter or a Chinese character. It cannot start with `http://` or `https://`.
+        # The description must be 2 to 256 characters in length. It must start with a letter or a Chinese character, and cannot start with `http://` or `https://`.
         self.description = description
         # The detection time multiplier, which is the maximum number of consecutive packet losses allowed by the receiver to detect whether the link is normal.
         # 
         # Valid values: **3** to **10**.
         self.detect_multiplier = detect_multiplier
-        # Specifies whether to enable IPv6.
+        # Specifies whether to enable IPv6. Valid values:
         # 
         # - **true**: enables IPv6.
         # 
@@ -80,14 +80,14 @@ class ModifyVirtualBorderRouterAttributeRequest(DaraModel):
         self.local_ipv_6gateway_ip = local_ipv_6gateway_ip
         # The interval at which BFD packets are received. Valid values: **200** to **1000**. Unit: milliseconds.
         self.min_rx_interval = min_rx_interval
-        # The send interval for Bidirectional Forwarding Detection (BFD) packets. Valid values: **200** to **1000**. Unit: milliseconds.
+        # Configures the send interval for Bidirectional Forwarding Detection (BFD) packets. Valid values: **200** to **1000**. Unit: milliseconds.
         self.min_tx_interval = min_tx_interval
         # The maximum transmission unit (MTU) value supported by the VBR. Valid values: 1500 and 8500.
-        # You can set this value only when the VBR is associated with an Express Connect Router (ECR). This value also affects all other VBRs and VPCs within the same ECR.
+        # You can set this value only when the VBR is associated with an Express Connect Router (ECR). This value also affects all other VBRs and VPCs in the same ECR.
         self.mtu = mtu
         # The name of the VBR.
         # 
-        # The name must be 2 to 128 characters in length, and must start with a letter or a Chinese character. It can contain digits, underscores (_), and hyphens (-). It cannot start with `http://` or `https://`.
+        # The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character, and can contain digits, underscores (_), and hyphens (-). It cannot start with `http://` or `https://`.
         self.name = name
         self.owner_account = owner_account
         self.owner_id = owner_id
@@ -99,7 +99,7 @@ class ModifyVirtualBorderRouterAttributeRequest(DaraModel):
         # 
         # - Only the owner of the VBR can specify or modify this property.
         # 
-        # - This parameter is required when you create a VBR for the owner of the Express Connect circuit. This parameter is not required when you create a VBR for another account.
+        # - This parameter is required when you create a VBR for the owner of the Express Connect circuit, and is not required when you create a VBR for another account.
         self.peer_ipv_6gateway_ip = peer_ipv_6gateway_ip
         # The subnet mask of the IPv6 addresses of the VBR on the Alibaba Cloud side and the customer side.
         # 
@@ -117,7 +117,7 @@ class ModifyVirtualBorderRouterAttributeRequest(DaraModel):
         self.region_id = region_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # Specifies whether to allow service access between data centers.
+        # Specifies whether to allow service access between data centers. Valid values:
         # 
         # - true: allows service access between data centers.
         # 

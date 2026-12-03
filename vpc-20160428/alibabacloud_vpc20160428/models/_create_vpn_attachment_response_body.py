@@ -15,13 +15,13 @@ class CreateVpnAttachmentResponseBody(DaraModel):
         success: bool = None,
         vpn_connection_id: str = None,
     ):
-        # The status code returned for the current task. **200** indicates that the task is successful.
+        # The status code returned by the current task. A value of **200** indicates that the task is successful.
         self.code = code
         # The timestamp when the IPsec-VPN connection was created. Unit: milliseconds.
         # 
-        # The timestamp follows the UNIX time format. It is the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970.
+        # The timestamp is in the UNIX timestamp format. It indicates the total number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC, to the time when the IPsec-VPN connection was created.
         self.create_time = create_time
-        # The message returned for the current task.
+        # The message returned by the current task.
         self.message = message
         # The name of the IPsec-VPN connection.
         self.name = name
@@ -32,7 +32,7 @@ class CreateVpnAttachmentResponseBody(DaraModel):
         # - **true**: The task is successfully executed.
         # - **false**: The task fails to be executed.
         self.success = success
-        # The ID of the IPsec-VPN connection.
+        # The IPsec-VPN connection ID.
         self.vpn_connection_id = vpn_connection_id
 
     def validate(self):

@@ -11,7 +11,7 @@ class CreateTrafficMirrorSessionResponseBody(DaraModel):
         resource_group_id: str = None,
         traffic_mirror_session_id: str = None,
     ):
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
         # The ID of the resource group to which the traffic mirroring belongs.
         self.resource_group_id = resource_group_id

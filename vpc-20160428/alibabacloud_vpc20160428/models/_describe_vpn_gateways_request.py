@@ -33,8 +33,8 @@ class DescribeVpnGatewaysRequest(DaraModel):
         # - **FinancialLocked**: locked due to overdue payment.
         self.business_status = business_status
         # The type of the VPN gateway. Valid values:
-        # - Traditional: a traditional VPN gateway that supports both IPsec-VPN and SSL-VPN features.
-        # - Enhanced.SiteToSite: an enhanced site-to-cloud VPN gateway that supports only the IPsec-VPN feature.
+        # - Traditional: traditional VPN gateway that covers IPsec and SSL features.
+        # - Enhanced.SiteToSite: enhanced site-to-cloud VPN that covers only IPsec features.
         self.gateway_type = gateway_type
         # Specifies whether to include pending order data. Valid values:
         # 
@@ -46,7 +46,7 @@ class DescribeVpnGatewaysRequest(DaraModel):
         self.owner_id = owner_id
         # The page number of the list. Default value: **1**.
         self.page_number = page_number
-        # The number of entries per page in a paged query. Valid values: **1** to **50**. Default value: **10**.
+        # The number of entries per page for paging queries. Valid values: **1** to **50**. Default value: **10**.
         self.page_size = page_size
         # The region ID of the VPN gateway. 
         # 

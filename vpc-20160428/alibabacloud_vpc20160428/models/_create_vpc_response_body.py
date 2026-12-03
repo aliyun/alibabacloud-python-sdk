@@ -15,11 +15,11 @@ class CreateVpcResponseBody(DaraModel):
     ):
         # The request ID.
         self.request_id = request_id
-        # The resource group ID.
+        # The ID of the resource group.
         self.resource_group_id = resource_group_id
-        # The ID of the route table that is automatically created when the VPC is created.
+        # The ID of the route table that is automatically created after you create a VPC.
         self.route_table_id = route_table_id
-        # The ID of the vRouter that is automatically created when the VPC is created.
+        # The ID of the vRouter that is automatically created after you create a VPC.
         self.vrouter_id = vrouter_id
         # The ID of the created VPC.
         self.vpc_id = vpc_id

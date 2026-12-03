@@ -16,17 +16,17 @@ class DescribeNatGatewayCapacityReservationResponseBody(DaraModel):
         nat_gateway_performance_values: main_models.DescribeNatGatewayCapacityReservationResponseBodyNatGatewayPerformanceValues = None,
         request_id: str = None,
     ):
-        # The resource reservation status.
+        # The capacity reservation status.
         self.capacity_reservation_status = capacity_reservation_status
-        # The remaining number of times that you can downgrade or cancel the resource reservation.
+        # The remaining number of times that you can downgrade or cancel the capacity reservation.
         self.decrease_requests_remaining = decrease_requests_remaining
-        # The time when the resource reservation was last modified.
+        # The time when the capacity reservation was last modified. The time is a UNIX timestamp in milliseconds, such as 1767323045000.
         self.last_modified_time = last_modified_time
         # The number of capacity units (CUs) reserved for the NAT gateway.
         self.nat_gateway_capacity = nat_gateway_capacity
         # The ID of the NAT gateway to query.
         self.nat_gateway_id = nat_gateway_id
-        # The performance metrics of the NAT gateway resource reservation.
+        # The performance metrics of the NAT gateway capacity reservation.
         self.nat_gateway_performance_values = nat_gateway_performance_values
         # Id of the request
         self.request_id = request_id
@@ -103,9 +103,9 @@ class DescribeNatGatewayCapacityReservationResponseBodyNatGatewayPerformanceValu
         pps: int = None,
         session_count: int = None,
     ):
-        # The bandwidth value. Unit: Gbit/s.
+        # The bandwidth value. Unit: Gbps.
         self.bandwidth = bandwidth
-        # The number of new connections per second.
+        # The number of new connections.
         self.cps = cps
         # The number of packets per second.
         self.pps = pps
@@ -186,11 +186,11 @@ class DescribeNatGatewayCapacityReservationResponseBodyCapacityReservationStatus
     ):
         # The reason for the processing failure.
         self.reason = reason
-        # The resource reservation status. Valid values:
+        # The capacity reservation status. Valid values:
         # 
-        # - pending: The reservation is in progress.
+        # - pending: The reservation is pending.
         # 
-        # - provisioned: The reservation is completed.
+        # - provisioned: The reservation is provisioned.
         # 
         # - failed: The reservation failed.
         # 

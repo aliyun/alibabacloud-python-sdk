@@ -208,6 +208,9 @@ from ._create_nat_ip_response import CreateNatIpResponse
 from ._create_nat_ip_cidr_request import CreateNatIpCidrRequest
 from ._create_nat_ip_cidr_response_body import CreateNatIpCidrResponseBody
 from ._create_nat_ip_cidr_response import CreateNatIpCidrResponse
+from ._create_nat_rate_limit_rule_request import CreateNatRateLimitRuleRequest
+from ._create_nat_rate_limit_rule_response_body import CreateNatRateLimitRuleResponseBody
+from ._create_nat_rate_limit_rule_response import CreateNatRateLimitRuleResponse
 from ._create_network_acl_request import CreateNetworkAclRequest
 from ._create_network_acl_response_body import CreateNetworkAclResponseBody
 from ._create_network_acl_response import CreateNetworkAclResponse
@@ -835,6 +838,9 @@ from ._list_nat_ip_cidrs_response import ListNatIpCidrsResponse
 from ._list_nat_ips_request import ListNatIpsRequest
 from ._list_nat_ips_response_body import ListNatIpsResponseBody
 from ._list_nat_ips_response import ListNatIpsResponse
+from ._list_nat_rate_limit_rules_request import ListNatRateLimitRulesRequest
+from ._list_nat_rate_limit_rules_response_body import ListNatRateLimitRulesResponseBody
+from ._list_nat_rate_limit_rules_response import ListNatRateLimitRulesResponse
 from ._list_physical_connection_features_request import ListPhysicalConnectionFeaturesRequest
 from ._list_physical_connection_features_response_body import ListPhysicalConnectionFeaturesResponseBody
 from ._list_physical_connection_features_response import ListPhysicalConnectionFeaturesResponse
@@ -1255,6 +1261,7 @@ from ._create_high_reliable_physical_connection_response_body import CreateHighR
 from ._create_ipv_4gateway_request import CreateIpv4GatewayRequestTag
 from ._create_ipv_6gateway_request import CreateIpv6GatewayRequestTag
 from ._create_nat_gateway_request import CreateNatGatewayRequestAccessMode
+from ._create_nat_gateway_request import CreateNatGatewayRequestIpv6Config
 from ._create_nat_gateway_request import CreateNatGatewayRequestTag
 from ._create_nat_gateway_shrink_request import CreateNatGatewayShrinkRequestTag
 from ._create_nat_gateway_response_body import CreateNatGatewayResponseBodyForwardTableIds
@@ -1432,6 +1439,7 @@ from ._describe_nat_gateways_response_body import DescribeNatGatewaysResponseBod
 from ._describe_nat_gateways_response_body import DescribeNatGatewaysResponseBodyNatGatewaysNatGatewayIpLists
 from ._describe_nat_gateways_response_body import DescribeNatGatewaysResponseBodyNatGatewaysNatGatewayIpPrefixListIpPrefixList
 from ._describe_nat_gateways_response_body import DescribeNatGatewaysResponseBodyNatGatewaysNatGatewayIpPrefixList
+from ._describe_nat_gateways_response_body import DescribeNatGatewaysResponseBodyNatGatewaysNatGatewayIpv6Config
 from ._describe_nat_gateways_response_body import DescribeNatGatewaysResponseBodyNatGatewaysNatGatewayNatGatewayPrivateInfo
 from ._describe_nat_gateways_response_body import DescribeNatGatewaysResponseBodyNatGatewaysNatGatewaySnatTableIds
 from ._describe_nat_gateways_response_body import DescribeNatGatewaysResponseBodyNatGatewaysNatGatewayTagsTag
@@ -1638,6 +1646,7 @@ from ._get_nat_gateway_attribute_response_body import GetNatGatewayAttributeResp
 from ._get_nat_gateway_attribute_response_body import GetNatGatewayAttributeResponseBodyForwardTable
 from ._get_nat_gateway_attribute_response_body import GetNatGatewayAttributeResponseBodyFullNatTable
 from ._get_nat_gateway_attribute_response_body import GetNatGatewayAttributeResponseBodyIpList
+from ._get_nat_gateway_attribute_response_body import GetNatGatewayAttributeResponseBodyIpv6Config
 from ._get_nat_gateway_attribute_response_body import GetNatGatewayAttributeResponseBodyLogDelivery
 from ._get_nat_gateway_attribute_response_body import GetNatGatewayAttributeResponseBodyPrivateInfo
 from ._get_nat_gateway_attribute_response_body import GetNatGatewayAttributeResponseBodySnatTable
@@ -1671,6 +1680,7 @@ from ._list_ipv_4gateways_response_body import ListIpv4GatewaysResponseBodyIpv4G
 from ._list_ipv_4gateways_response_body import ListIpv4GatewaysResponseBodyIpv4GatewayModels
 from ._list_nat_ip_cidrs_response_body import ListNatIpCidrsResponseBodyNatIpCidrs
 from ._list_nat_ips_response_body import ListNatIpsResponseBodyNatIps
+from ._list_nat_rate_limit_rules_response_body import ListNatRateLimitRulesResponseBodyRuleInfos
 from ._list_physical_connection_features_response_body import ListPhysicalConnectionFeaturesResponseBodyPhysicalConnectionFeatures
 from ._list_prefix_lists_request import ListPrefixListsRequestTags
 from ._list_prefix_lists_response_body import ListPrefixListsResponseBodyPrefixListsTags
@@ -1712,6 +1722,7 @@ from ._list_vpc_published_route_entries_response_body import ListVpcPublishedRou
 from ._list_vpn_certificate_associations_response_body import ListVpnCertificateAssociationsResponseBodyVpnCertificateRelations
 from ._modify_express_connect_traffic_qos_request import ModifyExpressConnectTrafficQosRequestAddInstanceList
 from ._modify_express_connect_traffic_qos_request import ModifyExpressConnectTrafficQosRequestRemoveInstanceList
+from ._modify_nat_gateway_attribute_request import ModifyNatGatewayAttributeRequestIpv6Config
 from ._modify_nat_gateway_attribute_request import ModifyNatGatewayAttributeRequestLogDelivery
 from ._modify_nat_gateway_capacity_reservation_request import ModifyNatGatewayCapacityReservationRequestNatGatewayCapacity
 from ._modify_nat_gateway_capacity_reservation_response_body import ModifyNatGatewayCapacityReservationResponseBodyCapacityReservationStatus
@@ -1972,6 +1983,9 @@ __all__ = [
     CreateNatIpCidrRequest,
     CreateNatIpCidrResponseBody,
     CreateNatIpCidrResponse,
+    CreateNatRateLimitRuleRequest,
+    CreateNatRateLimitRuleResponseBody,
+    CreateNatRateLimitRuleResponse,
     CreateNetworkAclRequest,
     CreateNetworkAclResponseBody,
     CreateNetworkAclResponse,
@@ -2599,6 +2613,9 @@ __all__ = [
     ListNatIpsRequest,
     ListNatIpsResponseBody,
     ListNatIpsResponse,
+    ListNatRateLimitRulesRequest,
+    ListNatRateLimitRulesResponseBody,
+    ListNatRateLimitRulesResponse,
     ListPhysicalConnectionFeaturesRequest,
     ListPhysicalConnectionFeaturesResponseBody,
     ListPhysicalConnectionFeaturesResponse,
@@ -3019,6 +3036,7 @@ __all__ = [
     CreateIpv4GatewayRequestTag,
     CreateIpv6GatewayRequestTag,
     CreateNatGatewayRequestAccessMode,
+    CreateNatGatewayRequestIpv6Config,
     CreateNatGatewayRequestTag,
     CreateNatGatewayShrinkRequestTag,
     CreateNatGatewayResponseBodyForwardTableIds,
@@ -3196,6 +3214,7 @@ __all__ = [
     DescribeNatGatewaysResponseBodyNatGatewaysNatGatewayIpLists,
     DescribeNatGatewaysResponseBodyNatGatewaysNatGatewayIpPrefixListIpPrefixList,
     DescribeNatGatewaysResponseBodyNatGatewaysNatGatewayIpPrefixList,
+    DescribeNatGatewaysResponseBodyNatGatewaysNatGatewayIpv6Config,
     DescribeNatGatewaysResponseBodyNatGatewaysNatGatewayNatGatewayPrivateInfo,
     DescribeNatGatewaysResponseBodyNatGatewaysNatGatewaySnatTableIds,
     DescribeNatGatewaysResponseBodyNatGatewaysNatGatewayTagsTag,
@@ -3402,6 +3421,7 @@ __all__ = [
     GetNatGatewayAttributeResponseBodyForwardTable,
     GetNatGatewayAttributeResponseBodyFullNatTable,
     GetNatGatewayAttributeResponseBodyIpList,
+    GetNatGatewayAttributeResponseBodyIpv6Config,
     GetNatGatewayAttributeResponseBodyLogDelivery,
     GetNatGatewayAttributeResponseBodyPrivateInfo,
     GetNatGatewayAttributeResponseBodySnatTable,
@@ -3435,6 +3455,7 @@ __all__ = [
     ListIpv4GatewaysResponseBodyIpv4GatewayModels,
     ListNatIpCidrsResponseBodyNatIpCidrs,
     ListNatIpsResponseBodyNatIps,
+    ListNatRateLimitRulesResponseBodyRuleInfos,
     ListPhysicalConnectionFeaturesResponseBodyPhysicalConnectionFeatures,
     ListPrefixListsRequestTags,
     ListPrefixListsResponseBodyPrefixListsTags,
@@ -3476,6 +3497,7 @@ __all__ = [
     ListVpnCertificateAssociationsResponseBodyVpnCertificateRelations,
     ModifyExpressConnectTrafficQosRequestAddInstanceList,
     ModifyExpressConnectTrafficQosRequestRemoveInstanceList,
+    ModifyNatGatewayAttributeRequestIpv6Config,
     ModifyNatGatewayAttributeRequestLogDelivery,
     ModifyNatGatewayCapacityReservationRequestNatGatewayCapacity,
     ModifyNatGatewayCapacityReservationResponseBodyCapacityReservationStatus,

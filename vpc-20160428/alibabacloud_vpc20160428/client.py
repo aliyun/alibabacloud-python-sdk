@@ -61,8 +61,7 @@ class Client(OpenApiClient):
             'cn-zhangjiakou-na62-a01': 'vpc.cn-zhangjiakou.aliyuncs.com',
             'cn-zhengzhou-nebula-1': 'vpc-nebula.cn-qingdao-nebula.aliyuncs.com',
             'eu-west-1-oxs': 'vpc-nebula.cn-shenzhen-cloudstone.aliyuncs.com',
-            'rus-west-1-pop': 'vpc.aliyuncs.com',
-            'cn-nanjing': 'vpc-smarthosting.cn-hangzhou-cloudstone.aliyuncs.com'
+            'rus-west-1-pop': 'vpc.aliyuncs.com'
         }
         self.check_config(config)
         self._endpoint = self.get_endpoint('vpc', self._region_id, self._endpoint_rule, self._network, self._suffix, self._endpoint_map, self._endpoint)
@@ -7291,6 +7290,8 @@ class Client(OpenApiClient):
         Utils.convert(tmp_req, request)
         if not DaraCore.is_null(tmp_req.access_mode):
             request.access_mode_shrink = Utils.array_to_string_with_specified_style(tmp_req.access_mode, 'AccessMode', 'json')
+        if not DaraCore.is_null(tmp_req.ipv_6config):
+            request.ipv_6config_shrink = Utils.array_to_string_with_specified_style(tmp_req.ipv_6config, 'Ipv6Config', 'json')
         query = {}
         if not DaraCore.is_null(request.access_mode_shrink):
             query['AccessMode'] = request.access_mode_shrink
@@ -7314,6 +7315,8 @@ class Client(OpenApiClient):
             query['InternetChargeType'] = request.internet_charge_type
         if not DaraCore.is_null(request.ipv_4prefix):
             query['Ipv4Prefix'] = request.ipv_4prefix
+        if not DaraCore.is_null(request.ipv_6config_shrink):
+            query['Ipv6Config'] = request.ipv_6config_shrink
         if not DaraCore.is_null(request.name):
             query['Name'] = request.name
         if not DaraCore.is_null(request.nat_ip):
@@ -7375,6 +7378,8 @@ class Client(OpenApiClient):
         Utils.convert(tmp_req, request)
         if not DaraCore.is_null(tmp_req.access_mode):
             request.access_mode_shrink = Utils.array_to_string_with_specified_style(tmp_req.access_mode, 'AccessMode', 'json')
+        if not DaraCore.is_null(tmp_req.ipv_6config):
+            request.ipv_6config_shrink = Utils.array_to_string_with_specified_style(tmp_req.ipv_6config, 'Ipv6Config', 'json')
         query = {}
         if not DaraCore.is_null(request.access_mode_shrink):
             query['AccessMode'] = request.access_mode_shrink
@@ -7398,6 +7403,8 @@ class Client(OpenApiClient):
             query['InternetChargeType'] = request.internet_charge_type
         if not DaraCore.is_null(request.ipv_4prefix):
             query['Ipv4Prefix'] = request.ipv_4prefix
+        if not DaraCore.is_null(request.ipv_6config_shrink):
+            query['Ipv6Config'] = request.ipv_6config_shrink
         if not DaraCore.is_null(request.name):
             query['Name'] = request.name
         if not DaraCore.is_null(request.nat_ip):
@@ -7702,6 +7709,112 @@ class Client(OpenApiClient):
     ) -> main_models.CreateNatIpCidrResponse:
         runtime = RuntimeOptions()
         return await self.create_nat_ip_cidr_with_options_async(request, runtime)
+
+    def create_nat_rate_limit_rule_with_options(
+        self,
+        request: main_models.CreateNatRateLimitRuleRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateNatRateLimitRuleResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.bandwidth_limit):
+            query['BandwidthLimit'] = request.bandwidth_limit
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
+        if not DaraCore.is_null(request.match_type):
+            query['MatchType'] = request.match_type
+        if not DaraCore.is_null(request.nat_gateway_id):
+            query['NatGatewayId'] = request.nat_gateway_id
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.rule_description):
+            query['RuleDescription'] = request.rule_description
+        if not DaraCore.is_null(request.rule_name):
+            query['RuleName'] = request.rule_name
+        if not DaraCore.is_null(request.source_cidrs):
+            query['SourceCIDRs'] = request.source_cidrs
+        if not DaraCore.is_null(request.tunnel_index):
+            query['TunnelIndex'] = request.tunnel_index
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateNatRateLimitRule',
+            version = '2016-04-28',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateNatRateLimitRuleResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_nat_rate_limit_rule_with_options_async(
+        self,
+        request: main_models.CreateNatRateLimitRuleRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateNatRateLimitRuleResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.bandwidth_limit):
+            query['BandwidthLimit'] = request.bandwidth_limit
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
+        if not DaraCore.is_null(request.match_type):
+            query['MatchType'] = request.match_type
+        if not DaraCore.is_null(request.nat_gateway_id):
+            query['NatGatewayId'] = request.nat_gateway_id
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.rule_description):
+            query['RuleDescription'] = request.rule_description
+        if not DaraCore.is_null(request.rule_name):
+            query['RuleName'] = request.rule_name
+        if not DaraCore.is_null(request.source_cidrs):
+            query['SourceCIDRs'] = request.source_cidrs
+        if not DaraCore.is_null(request.tunnel_index):
+            query['TunnelIndex'] = request.tunnel_index
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateNatRateLimitRule',
+            version = '2016-04-28',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateNatRateLimitRuleResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_nat_rate_limit_rule(
+        self,
+        request: main_models.CreateNatRateLimitRuleRequest,
+    ) -> main_models.CreateNatRateLimitRuleResponse:
+        runtime = RuntimeOptions()
+        return self.create_nat_rate_limit_rule_with_options(request, runtime)
+
+    async def create_nat_rate_limit_rule_async(
+        self,
+        request: main_models.CreateNatRateLimitRuleRequest,
+    ) -> main_models.CreateNatRateLimitRuleResponse:
+        runtime = RuntimeOptions()
+        return await self.create_nat_rate_limit_rule_with_options_async(request, runtime)
 
     def create_network_acl_with_options(
         self,
@@ -8666,6 +8779,10 @@ class Client(OpenApiClient):
             query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.config_mode):
             query['ConfigMode'] = request.config_mode
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
+        if not DaraCore.is_null(request.ip_version):
+            query['IpVersion'] = request.ip_version
         if not DaraCore.is_null(request.region_id):
             query['RegionId'] = request.region_id
         if not DaraCore.is_null(request.resource_group_id):
@@ -8710,6 +8827,10 @@ class Client(OpenApiClient):
             query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.config_mode):
             query['ConfigMode'] = request.config_mode
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
+        if not DaraCore.is_null(request.ip_version):
+            query['IpVersion'] = request.ip_version
         if not DaraCore.is_null(request.region_id):
             query['RegionId'] = request.region_id
         if not DaraCore.is_null(request.resource_group_id):
@@ -8956,6 +9077,8 @@ class Client(OpenApiClient):
             query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.eip_affinity):
             query['EipAffinity'] = request.eip_affinity
+        if not DaraCore.is_null(request.match_type):
+            query['MatchType'] = request.match_type
         if not DaraCore.is_null(request.network_interface_id):
             query['NetworkInterfaceId'] = request.network_interface_id
         if not DaraCore.is_null(request.owner_account):
@@ -9010,6 +9133,8 @@ class Client(OpenApiClient):
             query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.eip_affinity):
             query['EipAffinity'] = request.eip_affinity
+        if not DaraCore.is_null(request.match_type):
+            query['MatchType'] = request.match_type
         if not DaraCore.is_null(request.network_interface_id):
             query['NetworkInterfaceId'] = request.network_interface_id
         if not DaraCore.is_null(request.owner_account):
@@ -15338,6 +15463,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.client_token):
             query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.force_delete):
             query['ForceDelete'] = request.force_delete
         if not DaraCore.is_null(request.region_id):
@@ -15374,6 +15501,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.client_token):
             query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.force_delete):
             query['ForceDelete'] = request.force_delete
         if not DaraCore.is_null(request.region_id):
@@ -29757,6 +29886,108 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.list_nat_ips_with_options_async(request, runtime)
 
+    def list_nat_rate_limit_rules_with_options(
+        self,
+        request: main_models.ListNatRateLimitRulesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListNatRateLimitRulesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.nat_gateway_id):
+            query['NatGatewayId'] = request.nat_gateway_id
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.owner_id):
+            query['OwnerId'] = request.owner_id
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.rule_ids):
+            query['RuleIds'] = request.rule_ids
+        if not DaraCore.is_null(request.rule_name):
+            query['RuleName'] = request.rule_name
+        if not DaraCore.is_null(request.source_cidr):
+            query['SourceCIDR'] = request.source_cidr
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListNatRateLimitRules',
+            version = '2016-04-28',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListNatRateLimitRulesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_nat_rate_limit_rules_with_options_async(
+        self,
+        request: main_models.ListNatRateLimitRulesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListNatRateLimitRulesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.nat_gateway_id):
+            query['NatGatewayId'] = request.nat_gateway_id
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.owner_id):
+            query['OwnerId'] = request.owner_id
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.rule_ids):
+            query['RuleIds'] = request.rule_ids
+        if not DaraCore.is_null(request.rule_name):
+            query['RuleName'] = request.rule_name
+        if not DaraCore.is_null(request.source_cidr):
+            query['SourceCIDR'] = request.source_cidr
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListNatRateLimitRules',
+            version = '2016-04-28',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListNatRateLimitRulesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_nat_rate_limit_rules(
+        self,
+        request: main_models.ListNatRateLimitRulesRequest,
+    ) -> main_models.ListNatRateLimitRulesResponse:
+        runtime = RuntimeOptions()
+        return self.list_nat_rate_limit_rules_with_options(request, runtime)
+
+    async def list_nat_rate_limit_rules_async(
+        self,
+        request: main_models.ListNatRateLimitRulesRequest,
+    ) -> main_models.ListNatRateLimitRulesResponse:
+        runtime = RuntimeOptions()
+        return await self.list_nat_rate_limit_rules_with_options_async(request, runtime)
+
     def list_physical_connection_features_with_options(
         self,
         request: main_models.ListPhysicalConnectionFeaturesRequest,
@@ -30202,6 +30433,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.client_token):
             query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.ip_version):
+            query['IpVersion'] = request.ip_version
         if not DaraCore.is_null(request.max_results):
             query['MaxResults'] = request.max_results
         if not DaraCore.is_null(request.member_id):
@@ -30246,6 +30479,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.client_token):
             query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.ip_version):
+            query['IpVersion'] = request.ip_version
         if not DaraCore.is_null(request.max_results):
             query['MaxResults'] = request.max_results
         if not DaraCore.is_null(request.member_id):
@@ -34357,6 +34592,8 @@ class Client(OpenApiClient):
         tmp_req.validate()
         request = main_models.ModifyNatGatewayAttributeShrinkRequest()
         Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.ipv_6config):
+            request.ipv_6config_shrink = Utils.array_to_string_with_specified_style(tmp_req.ipv_6config, 'Ipv6Config', 'json')
         if not DaraCore.is_null(tmp_req.log_delivery):
             request.log_delivery_shrink = Utils.array_to_string_with_specified_style(tmp_req.log_delivery, 'LogDelivery', 'json')
         query = {}
@@ -34368,6 +34605,8 @@ class Client(OpenApiClient):
             query['EnableSessionLog'] = request.enable_session_log
         if not DaraCore.is_null(request.icmp_reply_enabled):
             query['IcmpReplyEnabled'] = request.icmp_reply_enabled
+        if not DaraCore.is_null(request.ipv_6config_shrink):
+            query['Ipv6Config'] = request.ipv_6config_shrink
         if not DaraCore.is_null(request.log_delivery_shrink):
             query['LogDelivery'] = request.log_delivery_shrink
         if not DaraCore.is_null(request.name):
@@ -34411,6 +34650,8 @@ class Client(OpenApiClient):
         tmp_req.validate()
         request = main_models.ModifyNatGatewayAttributeShrinkRequest()
         Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.ipv_6config):
+            request.ipv_6config_shrink = Utils.array_to_string_with_specified_style(tmp_req.ipv_6config, 'Ipv6Config', 'json')
         if not DaraCore.is_null(tmp_req.log_delivery):
             request.log_delivery_shrink = Utils.array_to_string_with_specified_style(tmp_req.log_delivery, 'LogDelivery', 'json')
         query = {}
@@ -34422,6 +34663,8 @@ class Client(OpenApiClient):
             query['EnableSessionLog'] = request.enable_session_log
         if not DaraCore.is_null(request.icmp_reply_enabled):
             query['IcmpReplyEnabled'] = request.icmp_reply_enabled
+        if not DaraCore.is_null(request.ipv_6config_shrink):
+            query['Ipv6Config'] = request.ipv_6config_shrink
         if not DaraCore.is_null(request.log_delivery_shrink):
             query['LogDelivery'] = request.log_delivery_shrink
         if not DaraCore.is_null(request.name):
@@ -36260,6 +36503,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.description):
             query['Description'] = request.description
+        if not DaraCore.is_null(request.enable_dns_64):
+            query['EnableDns64'] = request.enable_dns_64
         if not DaraCore.is_null(request.enable_ipv_6):
             query['EnableIPv6'] = request.enable_ipv_6
         if not DaraCore.is_null(request.ipv_6cidr_block):
@@ -36310,6 +36555,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.description):
             query['Description'] = request.description
+        if not DaraCore.is_null(request.enable_dns_64):
+            query['EnableDns64'] = request.enable_dns_64
         if not DaraCore.is_null(request.enable_ipv_6):
             query['EnableIPv6'] = request.enable_ipv_6
         if not DaraCore.is_null(request.ipv_6cidr_block):
@@ -40450,6 +40697,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.client_token):
             query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.region_id):
             query['RegionId'] = request.region_id
         if not DaraCore.is_null(request.route_target_group_id):
@@ -40484,6 +40733,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.client_token):
             query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.region_id):
             query['RegionId'] = request.region_id
         if not DaraCore.is_null(request.route_target_group_id):
@@ -42954,6 +43205,10 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.client_token):
             query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
+        if not DaraCore.is_null(request.ip_version):
+            query['IpVersion'] = request.ip_version
         if not DaraCore.is_null(request.region_id):
             query['RegionId'] = request.region_id
         if not DaraCore.is_null(request.route_target_group_description):
@@ -42992,6 +43247,10 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.client_token):
             query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
+        if not DaraCore.is_null(request.ip_version):
+            query['IpVersion'] = request.ip_version
         if not DaraCore.is_null(request.region_id):
             query['RegionId'] = request.region_id
         if not DaraCore.is_null(request.route_target_group_description):

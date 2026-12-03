@@ -10,7 +10,7 @@ class ModifyFlowLogAttributeResponseBody(DaraModel):
         request_id: str = None,
         success: str = None,
     ):
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
         # Indicates whether the operation is successful. Valid values:
         # 

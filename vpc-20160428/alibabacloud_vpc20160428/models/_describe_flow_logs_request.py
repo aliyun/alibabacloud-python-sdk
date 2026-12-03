@@ -46,13 +46,13 @@ class DescribeFlowLogsRequest(DaraModel):
         self.owner_id = owner_id
         # The page number. Default value: **1**.
         self.page_number = page_number
-        # The number of entries per page for paging in a paged query. Maximum value: **50**. Default value: **20**.
+        # The number of entries per page for a paging query. Maximum value: **50**. Default value: **20**.
         self.page_size = page_size
-        # The Log Service project that manages the captured traffic.
+        # The Simple Log Service project that manages the captured traffic.
         self.project_name = project_name
         # The region ID of the flow log.
         # 
-        # You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the region ID.
+        # You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to obtain the region ID.
         # 
         # This parameter is required.
         self.region_id = region_id
@@ -62,13 +62,13 @@ class DescribeFlowLogsRequest(DaraModel):
         self.resource_id = resource_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The resource type of the traffic to catch. Valid values:
+        # The type of the resource whose traffic you want to catch. Valid values:
         #           
         # - **NetworkInterface**: elastic network interface controller (NIC).
         #   
-        # - **VSwitch**: all elastic network interface controller (NIC) in a vSwitch.
+        # - **VSwitch**: all elastic network interface controller (NIC) instances in the vSwitch.
         #   
-        # - **VPC**: all elastic network interface controller (NIC) in a virtual private cloud (VPC).
+        # - **VPC**: all elastic network interface controller (NIC) instances in the virtual private cloud (VPC).
         self.resource_type = resource_type
         # The status of the flow log. Valid values:
         # 
@@ -80,13 +80,13 @@ class DescribeFlowLogsRequest(DaraModel):
         self.status = status
         # The list of tags.
         self.tags = tags
-        # The traffic type to catch. Valid values:
+        # The traffic type to collect. Valid values:
         #           
         # - **All**: all traffic.
         #   
-        # - **Allow**: traffic that access control allows.
+        # - **Allow**: traffic allowed by access control.
         #   
-        # - **Drop**: traffic that access control policies deny.
+        # - **Drop**: traffic that access control rules deny.
         self.traffic_type = traffic_type
         # The ID of the VPC for which you want to query flow logs.
         self.vpc_id = vpc_id
@@ -233,11 +233,11 @@ class DescribeFlowLogsRequestTags(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot specify an empty string.
+        # The tag key of the resource. You can specify up to 20 tag keys. The tag key cannot be an empty string.
         # 
         # A tag key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
         self.key = key
-        # The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can specify an empty string.
+        # The tag value of the resource. You can specify up to 20 tag values. The tag value can be an empty string.
         # 
         # A tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
         self.value = value
