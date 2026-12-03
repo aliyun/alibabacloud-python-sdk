@@ -44,23 +44,23 @@ class DescribeScalingGroupsRequest(DaraModel):
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The ID of the resource group to which the scaling groups to query belong.
+        # The ID of the resource group to which the scaling groups belong.
         # 
-        # > If no scaling group belongs to the specified resource group, an empty result is returned and no error is returned.
+        # > If no scaling group belongs to the specified resource group, an empty result is returned and no error is reported.
         self.resource_group_id = resource_group_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The IDs of the scaling groups to query.
+        # The IDs of the scaling groups to be queried.
         # 
-        # Invalid scaling group IDs are ignored in the response and no error is returned.
+        # Invalid scaling group IDs are ignored and no error is returned.
         self.scaling_group_ids = scaling_group_ids
         # The name of the scaling group.
         self.scaling_group_name = scaling_group_name
-        # The names of the scaling groups to query.
+        # The names of the scaling groups to be queried.
         # 
-        # Invalid scaling group names are ignored in the response and no error is returned.
+        # Invalid scaling group names are ignored and no error is returned.
         self.scaling_group_names = scaling_group_names
-        # The tags of the scaling group.
+        # The tags of the scaling groups.
         self.tags = tags
 
     def validate(self):

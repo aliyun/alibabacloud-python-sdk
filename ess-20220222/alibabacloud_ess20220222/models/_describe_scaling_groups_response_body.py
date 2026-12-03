@@ -22,7 +22,7 @@ class DescribeScalingGroupsResponseBody(DaraModel):
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
-        # The scaling groups.
+        # The collection of scaling group information.
         self.scaling_groups = scaling_groups
         # The total number of scaling groups.
         self.total_count = total_count
@@ -104,6 +104,7 @@ class DescribeScalingGroupsResponseBodyScalingGroups(DaraModel):
         health_check_type: str = None,
         health_check_types: List[str] = None,
         init_capacity: int = None,
+        instance_start_failure_policy: str = None,
         is_elastic_strength_in_alarm: bool = None,
         launch_template_id: str = None,
         launch_template_overrides: List[main_models.DescribeScalingGroupsResponseBodyScalingGroupsLaunchTemplateOverrides] = None,
@@ -151,35 +152,32 @@ class DescribeScalingGroupsResponseBodyScalingGroups(DaraModel):
         warm_pool_configuration: main_models.DescribeScalingGroupsResponseBodyScalingGroupsWarmPoolConfiguration = None,
         zone_shift_options: main_models.DescribeScalingGroupsResponseBodyScalingGroupsZoneShiftOptions = None,
     ):
-        # The number of ECS instances that have been added to the scaling group and are running normally.
+        # The number of ECS instances that have been added to the scaling group and are running properly.
         self.active_capacity = active_capacity
         # The ID of the active scaling configuration in the scaling group.
         self.active_scaling_configuration_id = active_scaling_configuration_id
         # The collection of information about Application Load Balancer (ALB) server groups.
         self.alb_server_groups = alb_server_groups
-        # The capacity allocation strategy, which determines how the scaling group selects available instance types to meet the capacity requirements. The capacity distribution strategy applies to both pay-as-you-go and spot capacity. This parameter takes effect only when the MultiAZPolicy parameter is set to COMPOSABLE. Valid values:
-        # 
+        # The capacity allocation policy, which determines how the scaling group selects available instance types to meet the capacity requirements. The capacity distribution policy applies to both pay-as-you-go and spot capacities. This parameter takes effect only when the MultiAZPolicy parameter is set to COMPOSABLE. Valid values:
         # - priority: Creates instances based on the order of the configured instance types.
         # - lowestPrice: Creates instances based on the unit vCPU price of the instance types in ascending order.
         self.allocation_strategy = allocation_strategy
-        # Specifies whether to enable automatic balancing for the scaling group. This parameter takes effect only when BalancedOnly is enabled for the zone balance scaling group. Valid values:
-        # - false: Automatic balancing for the scaling group is disabled.
-        # - true: Automatic balancing for the scaling group is enabled. The scaling group automatically detects the capacity across zones. If the capacity is unbalanced, the scaling group proactively scales in or out to rebalance the capacity across zones.
+        # Indicates whether to enable automatic rebalancing for the scaling group. This parameter takes effect only when BalancedOnly is enabled for zone balancing. Valid values:
+        # - false: Automatic rebalancing is disabled.
+        # - true: Automatic rebalancing is enabled. The scaling group automatically detects the capacity across zones. When the capacity is unbalanced, the scaling group proactively scales out or in to rebalance the capacity across zones.
         self.auto_rebalance = auto_rebalance
-        # Specifies whether the capacity of the scaling group is evenly distributed across multiple zones. This parameter takes effect only when the MultiAZPolicy parameter is set to COMPOSABLE. Valid values:
-        # 
+        # Indicates whether the capacity of the scaling group is evenly distributed across multiple zones. This parameter takes effect only when the MultiAZPolicy parameter is set to COMPOSABLE. Valid values:
         # - true: The capacity of the scaling group is evenly distributed across multiple zones.
         # - false: The capacity of the scaling group is not evenly distributed across multiple zones.
         self.az_balance = az_balance
-        # The zone balance mode. This parameter takes effect only when the zone balance mode is enabled. Valid values:
-        #  
-        # - BalancedBestEffort: If resource creation fails in a zone, the system falls back to other zones to ensure best-effort delivery of resources.
-        # 
-        # - BalancedOnly: If resource creation fails in a zone, the system does not fall back to other zones. The scale-out activity partially succeeds to avoid excessive imbalance of resources across different zones.
+        # The zone balancing mode. This parameter takes effect only when the zone balancing mode is enabled. Valid values:
+        # - BalancedBestEffort: When resource creation fails in a zone, the system falls back to other zones to ensure best-effort delivery of resources.
+        # - BalancedOnly: When resource creation fails in a zone, the system does not fall back to other zones. The scale-out activity partially succeeds to avoid excessive imbalance of resources across different zones.
         self.balance_mode = balance_mode
         # The capacity options.
         self.capacity_options = capacity_options
-        # Specifies whether to automatically create pay-as-you-go instances to meet the requirement for the number of ECS instances when the MultiAZPolicy parameter is set to COST_OPTIMIZED and spot instances cannot be created due to price or inventory issues. Valid values:
+        # Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the MultiAZPolicy parameter is set to COST_OPTIMIZED and the required number of spot instances cannot be created due to insufficient resources or price limits. Valid values:
+        # 
         # - true: Allowed.
         # - false: Not allowed.
         self.compensate_with_on_demand = compensate_with_on_demand
@@ -187,63 +185,68 @@ class DescribeScalingGroupsResponseBodyScalingGroups(DaraModel):
         self.creation_time = creation_time
         # > This parameter is not available.
         self.current_host_name = current_host_name
-        # The Alibaba Cloud Resource Name (ARN) of the Function Compute function for the custom scale-in policy. This parameter takes effect only when the first removal policy in RemovalPolicies is set to CustomPolicy.
+        # The Alibaba Cloud Resource Name (ARN) of the Function Compute function for the custom scale-in policy. This parameter takes effect only when the first removal policy configured in RemovalPolicies is CustomPolicy.
         self.custom_policy_arn = custom_policy_arn
         # The IDs of the ApsaraDB RDS instances associated with the scaling group.
         self.dbinstance_ids = dbinstance_ids
         # The list of databases associated with the scaling group.
         self.dbinstances = dbinstances
-        # The default cooldown time of the scaling group. During the cooldown time, the scaling group does not execute any other scaling activity. This parameter takes effect only for a scaling activity triggered by [CloudMonitor](https://help.aliyun.com/document_detail/35170.html) event-triggered tasks.
+        # The default cooldown time of the scaling group. During the cooldown time, the scaling group does not execute any other scaling activity. This parameter applies only to a scaling activity triggered by CloudMonitor event-triggered tasks.
         self.default_cooldown = default_cooldown
-        # The expected number of ECS instances in the scaling group. The scaling group automatically maintains the number of ECS instances at the expected number of instances.
+        # The expected number of instances in the scaling group. The scaling group automatically maintains the number of ECS instances at the expected number of instances.
         self.desired_capacity = desired_capacity
-        # Specifies whether the expected number of instances feature is enabled. Valid values:
+        # Indicates whether the expected number of instances feature is enabled. Valid values:
         # - true: The expected number of instances feature is enabled.
-        # - false: The expected number of instances feature is disabled.
+        # - false: The expected number of instances feature is not enabled.
         self.enable_desired_capacity = enable_desired_capacity
-        # Indicates whether deletion protection is enabled for the scaling group. Valid values:
+        # Specifies whether deletion protection is enabled for the scaling group. Valid values:
+        # 
         # - true: Deletion protection is enabled. The scaling group cannot be deleted.
         # - false: Deletion protection is disabled.
         self.group_deletion_protection = group_deletion_protection
         # The type of instances managed by the scaling group.
         self.group_type = group_type
         # The health check mode of the scaling group. Valid values:
-        # - NONE: No health check is performed.
-        # - ECS: Health checks are performed on instances in the scaling group. This value is used to enable instance health checks for both ECS and ECI scaling groups.
-        # - LOAD_BALANCER: The health status of instances is determined based on the health check results of load balancing (CLB load balancing is not supported).
-        self.health_check_type = health_check_type
-        # The health check mode of the scaling group. Valid values:
         # 
         # - NONE: No health check is performed.
-        # - ECS: Health checks are performed on instances in the scaling group. This value is used to enable instance health checks for both ECS and ECI scaling groups.
+        # - ECS: Health checks are performed on instances in the scaling group. This value applies to both ECS and ECI scaling groups.
         # - LOAD_BALANCER: The health status of instances is determined based on the load balancing health check results (the CLB load balancing type is not currently supported).
+        self.health_check_type = health_check_type
+        # The health check mode of the scaling group. Valid values:
+        # - NONE: No health check is performed.
+        # - ECS: Health checks are performed on instances in the scaling group. This value is used to enable instance health checks for both ECS and ECI scaling groups.
+        # - LOAD_BALANCER: The health status of instances is determined based on the health check results of load balancing. The CLB load balancing type is not supported.
         self.health_check_types = health_check_types
         # The number of instances in the initialization state before scale-out in the scaling group.
         self.init_capacity = init_capacity
+        # The handling policy for an instance when it fails to start during scale-out. Valid values:
+        # - release: Releases the instance that failed to start.
+        # - retain: Retains the instance that failed to start in the stopped state in the scaling group. The system will continue to attempt to start the instance during the next scale-out activity. Note: Stopped instances are counted towards the MaxSize of the scaling group. If the capacity of stopped instances reaches MaxSize, scale-out will not create new instances and will only attempt to start instances from the stopped state, which may cause continuous scale-out failures.
+        self.instance_start_failure_policy = instance_start_failure_policy
         # > This parameter is not available.
         self.is_elastic_strength_in_alarm = is_elastic_strength_in_alarm
         # The ID of the launch template used by the scaling group.
         self.launch_template_id = launch_template_id
-        # The instance type information that extends the launch template.
+        # The extended instance type information of the launch template.
         self.launch_template_overrides = launch_template_overrides
         # The version of the launch template used by the scaling group.
         self.launch_template_version = launch_template_version
         # The lifecycle state of the scaling group. Valid values:
+        # 
         # - Active: The scaling group is active. Only active scaling groups can accept requests to execute scaling rules and trigger a scaling activity.
-        # - Inactive: The scaling group is inactive. Inactive scaling groups do not receive any requests to execute scaling rules.
-        # - Deleting: The scaling group is being deleted. Scaling groups in the deleting state do not receive any requests to execute scaling rules, and their parameters cannot be modified.
+        # 
+        # - Inactive: The scaling group is inactive. Inactive scaling groups do not accept any requests to execute scaling rules.
+        # 
+        # - Deleting: The scaling group is being deleted. Scaling groups in the Deleting state do not accept any requests to execute scaling rules, and their parameters cannot be modified.
         self.lifecycle_state = lifecycle_state
-        # The list of load balancing configurations.
+        # The load balancing configurations.
         self.load_balancer_configs = load_balancer_configs
         # The list of IDs of the load balancing instances associated with the scaling group.
         self.load_balancer_ids = load_balancer_ids
         # The maximum lifetime of an instance in the scaling group. Unit: seconds.
-        # 
         # Valid values: 0 or [86400, Integer.maxValue]. A value of 0 indicates that the configured value of MaxInstanceLifetime is cleared, which means MaxInstanceLifetime is not configured.
-        # 
         # Default value: null.
-        # 
-        # >This parameter is not supported for scaling groups of the Elastic Container Instance (ECI) type or scaling groups that have the No Fees for Stopped Instances feature enabled.
+        # > This parameter is not supported for scaling groups of the Elastic Container Instance (ECI) type or scaling groups that have the no fees for stopped instances feature enabled.
         self.max_instance_lifetime = max_instance_lifetime
         # The maximum number of ECS instances in the scaling group.
         self.max_size = max_size
@@ -254,31 +257,34 @@ class DescribeScalingGroupsResponseBodyScalingGroups(DaraModel):
         # The ID of the CloudMonitor application group associated with the scaling group.
         self.monitor_group_id = monitor_group_id
         # The scale-out and scale-in policy for ECS instances in a multi-zone scaling group. Valid values:
-        # - PRIORITY: Scales out and scales in instances based on the vSwitches defined in VSwitchIds. If ECS instances cannot be created in the active zone of the vSwitch with the highest priority, the system automatically uses the vSwitch with the next highest priority to create ECS instances.
-        # - COST_OPTIMIZED: Attempts to create instances based on the unit price of vCPUs from low to high. When the scaling configuration specifies multiple instance types with the spot billing method, the system preferentially creates spot instances. You can use the CompensateWithOnDemand parameter to specify whether to automatically attempt to create pay-as-you-go instances when spot instances cannot be created due to inventory issues.
-        #     > COST_OPTIMIZED takes effect only when the scaling configuration specifies multiple instance types or uses spot instances.
-        # - BALANCE: Evenly allocates ECS instances across the active zones specified for the scaling group. If the distribution becomes unbalanced due to insufficient inventory, you can call the RebalanceInstance operation to balance the resources.
+        #          
+        # - PRIORITY: Scales instances based on the defined vSwitches (VSwitchIds). If ECS instances cannot be created in the zone of the vSwitch with the highest priority, the system automatically uses the vSwitch with the next highest priority to create ECS instances.
+        # 
+        # - COST_OPTIMIZED: Attempts to create instances based on the unit price of vCPUs from low to high. If the scaling configuration specifies multiple instance types that use the preemptible billing method, the system preferentially creates spot instances. You can use the CompensateWithOnDemand parameter to specify whether to automatically create pay-as-you-go instances when spot instances cannot be created due to insufficient resources.
+        #     > The COST_OPTIMIZED value takes effect only when the scaling configuration specifies multiple instance types or uses spot instances.
+        # 
+        # - BALANCE: Evenly allocates ECS instances across the zones specified by the scaling group. If instances are unevenly distributed across zones due to insufficient resources, you can call the RebalanceInstance operation to balance the resources.
         self.multi_azpolicy = multi_azpolicy
         # The minimum number of pay-as-you-go instances required in the scaling group. Valid values: 0 to 1000. When the number of pay-as-you-go instances in the scaling group is less than this value, the system preferentially creates pay-as-you-go instances.
         self.on_demand_base_capacity = on_demand_base_capacity
-        # The percentage of pay-as-you-go instances to be created when the scaling group exceeds the minimum number of pay-as-you-go instances specified by OnDemandBaseCapacity. Valid values: 0 to 100.
+        # The percentage of pay-as-you-go instances to be created when the number of instances exceeds the value of OnDemandBaseCapacity. Valid values: 0 to 100.
         self.on_demand_percentage_above_base_capacity = on_demand_percentage_above_base_capacity
-        # The number of ECS instances that are being added to the scaling group but have not completed the related configurations.
+        # The number of ECS instances that are being added to the scaling group but have not been configured.
         self.pending_capacity = pending_capacity
-        # The number of ECS instances that are in the pending wait state in the scaling group.
+        # The number of ECS instances that are in the Pending and Wait state in the scaling group.
         self.pending_wait_capacity = pending_wait_capacity
-        # The number of ECS instances that are in the protected state in the scaling group.
+        # The number of ECS instances that are in the Protected state in the scaling group.
         self.protected_capacity = protected_capacity
         # The ID of the region to which the scaling group belongs.
         self.region_id = region_id
         # The collection of policies for removing ECS instances from the scaling group. Valid values:
         # - OldestInstance: Removes the ECS instance that was created earliest.
-        # - NewestInstance: Removes the ECS instance that was created latest.
-        # - OldestScalingConfiguration: Removes the ECS instance that was created earliest based on the scaling configuration.
+        # - NewestInstance: Removes the ECS instance that was created most recently.
+        # - OldestScalingConfiguration: Removes the ECS instance that was created earliest by using the scaling configuration.
         self.removal_policies = removal_policies
         # The number of ECS instances that are being removed from the scaling group.
         self.removing_capacity = removing_capacity
-        # The number of ECS instances that are in the removing wait state in the scaling group.
+        # The number of ECS instances that are in the Removing and Wait state in the scaling group.
         self.removing_wait_capacity = removing_wait_capacity
         # The ID of the resource group to which the scaling group belongs.
         self.resource_group_id = resource_group_id
@@ -287,46 +293,50 @@ class DescribeScalingGroupsResponseBodyScalingGroups(DaraModel):
         # The name of the scaling group.
         self.scaling_group_name = scaling_group_name
         # The reclaim mode of the scaling group. Valid values:
-        # - recycle: The scaling group uses the shutdown and reclaim mode.
+        #          
+        # - recycle: The scaling group uses the shutdown reclaim mode.
         # - release: The scaling group uses the release mode.
         # - forcerelease: The scaling group uses the force release mode.
+        # 
         # For more information about the actions on removed instances, see [RemoveInstances](https://help.aliyun.com/document_detail/25955.html).
         self.scaling_policy = scaling_policy
         # The collection of information about load balancing server groups.
-        # > You can use this parameter to obtain the collection of information about ALB service groups, NLB server groups, and GWLB service groups associated with the scaling group.
+        # 
+        # > You can use this parameter to obtain the information about ALB service groups, NLB server groups, and GWLB service groups associated with the scaling group.
         # >
         self.server_groups = server_groups
-        # The spot capacity distribution strategy. You can use this parameter to separately specify the distribution strategy for spot capacity. This parameter takes effect only when the MultiAZPolicy parameter is set to COMPOSABLE. Valid values:
-        # 
+        # The spot capacity distribution policy. You can use this parameter to separately specify the distribution policy for spot capacity. This parameter takes effect only when the MultiAZPolicy parameter is set to COMPOSABLE. Valid values:
         # - priority: Creates instances based on the order of the configured instance types.
         # - lowestPrice: Creates instances based on the unit vCPU price of the instance types in ascending order.
-        # 
         # Default value: priority.
         self.spot_allocation_strategy = spot_allocation_strategy
         # The number of spot instances in the scaling group.
         self.spot_capacity = spot_capacity
-        # The number of available instance types specified. The scaling group evenly creates spot instances based on the most cost-effective instance types. Valid values: 0 to 10.
+        # The number of available instance types specified. The scaling group creates spot instances evenly across the specified instance types with the lowest cost. Valid values: 0 to 10.
         self.spot_instance_pools = spot_instance_pools
-        # Indicates whether the spot instance replacement feature is enabled. After this feature is enabled, when the scaling group receives a system message indicating that a spot instance will be reclaimed, the scaling group attempts to create a new instance to replace the spot instance to be reclaimed.
+        # Specifies whether to enable the spot instance replenishment feature. After this feature is enabled, when the scaling group receives a system message indicating that a spot instance will be reclaimed, the scaling group attempts to create a new instance to replace the spot instance to be reclaimed.
         self.spot_instance_remedy = spot_instance_remedy
-        # The number of instances that are in the standby state in the scaling group.
+        # The number of instances that are in the Standby state in the scaling group.
         self.standby_capacity = standby_capacity
         # The timeout period for waiting for an ECS instance to be stopped during the scale-in process. Unit: seconds.
         self.stop_instance_timeout = stop_instance_timeout
         # The number of instances in the scaling group that are in the economical mode.
         self.stopped_capacity = stopped_capacity
         # The suspended processes. If no process is suspended, an empty value is returned. Valid values:
+        # 
         # - ScaleIn: The scale-in process.
         # - ScaleOut: The scale-out process.
         # - HealthCheck: The health check process.
         # - AlarmNotification: The event-triggered task process.
         # - ScheduledAction: The scheduled task process.
         self.suspended_processes = suspended_processes
-        # Indicates whether Auto Scaling stops executing any scaling activity in the scaling group. Valid values:
-        # - true: Auto Scaling stops executing any scaling activity in the scaling group. This indicates that the scaling group has failed to execute scale-out or scale-in for more than seven consecutive days. You must modify the scaling group or scaling configuration to resume the execution of the scaling activity.
+        # Specifies whether Auto Scaling stops executing any scaling activity in the scaling group. Valid values:
+        # 
+        # - true: Auto Scaling stops executing any scaling activity in the scaling group. This indicates that the scaling group has failed to execute scale-out or scale-in for more than seven consecutive days. You must modify the scaling group or scaling configuration to recover the execution of the scaling activity.
+        # 
         # - false: Auto Scaling executes the scaling activity in the scaling group.
         self.system_suspended = system_suspended
-        # The tags of the scaling group.
+        # The tags of the scaling groups.
         self.tags = tags
         # The total weighted capacity of all ECS instances in the scaling group if instance type weights are configured. Otherwise, this parameter indicates the total number of ECS instances in the scaling group.
         self.total_capacity = total_capacity
@@ -336,7 +346,7 @@ class DescribeScalingGroupsResponseBodyScalingGroups(DaraModel):
         self.vserver_groups = vserver_groups
         # The ID of the vSwitch associated with the scaling group.
         self.v_switch_id = v_switch_id
-        # The collection of IDs of the vSwitches associated with the scaling group. If you use the VSwitchIds parameter, the VSwitchId parameter is ignored.
+        # The collection of IDs of the vSwitches associated with the scaling group. If you specify the VSwitchIds parameter, the VSwitchId parameter is ignored.
         self.v_switch_ids = v_switch_ids
         # The ID of the VPC to which the scaling group belongs.
         self.vpc_id = vpc_id
@@ -457,6 +467,9 @@ class DescribeScalingGroupsResponseBodyScalingGroups(DaraModel):
 
         if self.init_capacity is not None:
             result['InitCapacity'] = self.init_capacity
+
+        if self.instance_start_failure_policy is not None:
+            result['InstanceStartFailurePolicy'] = self.instance_start_failure_policy
 
         if self.is_elastic_strength_in_alarm is not None:
             result['IsElasticStrengthInAlarm'] = self.is_elastic_strength_in_alarm
@@ -683,6 +696,9 @@ class DescribeScalingGroupsResponseBodyScalingGroups(DaraModel):
         if m.get('InitCapacity') is not None:
             self.init_capacity = m.get('InitCapacity')
 
+        if m.get('InstanceStartFailurePolicy') is not None:
+            self.instance_start_failure_policy = m.get('InstanceStartFailurePolicy')
+
         if m.get('IsElasticStrengthInAlarm') is not None:
             self.is_elastic_strength_in_alarm = m.get('IsElasticStrengthInAlarm')
 
@@ -895,21 +911,18 @@ class DescribeScalingGroupsResponseBodyScalingGroupsZoneShiftOptionsZoneShiftPol
         scale_in_blocked_rule_types: List[str] = None,
         scale_out_in_healthy_zones_only: bool = None,
     ):
-        # The health check behavior in impaired zones. Valid values: 
-        # 
+        # The health check behavior in impaired zones. Valid values:
         # - ReplaceUnhealthy: Unhealthy instances in all zones are replaced normally.
         # - IgnoreUnhealthy: Unhealthy instances in impaired zones are not replaced. Healthy zones are not affected.
         self.impaired_zone_health_check_behavior = impaired_zone_health_check_behavior
-        # Blocks scale-in triggered by specified types of scaling rules. The blocking scope covers all zones under the scaling group, not just the impaired zones. This prevents false scale-in caused by seemingly improved monitoring metrics due to unreachable instances in impaired zones. Valid values: 
-        # 
-        # - StepScalingRule: Blocks scale-in triggered by step scaling rules. 
-        # - TargetTrackingScalingRule: Blocks scale-in triggered by target tracking scaling rules. 
-        # - None: No blocking.
+        # Blocks scale-in activities triggered by specified types of scaling rules. The blocking scope applies to all zones under the scaling group, not just the impaired zones. This prevents false scale-in activities caused by seemingly improved monitoring metrics due to unreachable instances in impaired zones. Valid values:
+        # - StepScalingRule: Blocks scale-in activities triggered by step scaling rules.
+        # - TargetTrackingScalingRule: Blocks scale-in activities triggered by target tracking scaling rules.
+        # - None: Does not block any scale-in activities.
         self.scale_in_blocked_rule_types = scale_in_blocked_rule_types
-        # Specifies whether scale-out creates instances only in healthy zones during the shift. Valid values: 
-        # 
-        # - true: Scale-out creates instances only in healthy zones and skips impaired zones. 
-        # - false: Scale-out is not restricted by zone and can create instances in any zone under the scaling group.
+        # Specifies whether to create instances only in healthy zones during scale-out when the shift is in effect. Valid values:
+        # - true: Instances are created only in healthy zones during scale-out. Impaired zones are skipped.
+        # - false: Zones are not restricted. Instances can be created in any zone under the scaling group during scale-out.
         self.scale_out_in_healthy_zones_only = scale_out_in_healthy_zones_only
 
     def validate(self):
@@ -957,16 +970,12 @@ class DescribeScalingGroupsResponseBodyScalingGroupsWarmPoolConfiguration(DaraMo
         # The instance reuse policy.
         self.instance_reuse_policy = instance_reuse_policy
         # The state of instances in the warm pool. Valid values:
-        # 
-        # - Running: The instances are in the running state. Scale-out is faster, but you are charged for the full cost of the instances.
-        # 
-        # - Stopped: The instances are in the economical mode. You are charged only for resources such as cloud disks, elastic IP addresses (EIPs), and snapshots of the instances. However, instance startup may fail during scale-out due to insufficient inventory.
+        # - Running: The instances are running. This state enables faster scale-out, but you are charged for the full cost of the instances.
+        # - Stopped: The instances are in economical mode. You are charged only for resources such as cloud disks, elastic IP addresses (EIPs), and snapshots of the instances. However, instance startup may fail due to insufficient inventory during scale-out.
         self.pool_state = pool_state
         # The status of the warm pool. Valid values:
-        # 
-        # - Active: Active.
-        # 
-        # - Deleting: Deleting.
+        # - Active: The warm pool is active.
+        # - Deleting: The warm pool is being deleted.
         self.status = status
 
     def validate(self):
@@ -1017,7 +1026,7 @@ class DescribeScalingGroupsResponseBodyScalingGroupsWarmPoolConfigurationInstanc
         self,
         reuse_on_scale_in: bool = None,
     ):
-        # Specifies whether instances are returned to the warm pool when the scaling group scales in.
+        # Specifies whether to add instances back to the warm pool during scale-in.
         self.reuse_on_scale_in = reuse_on_scale_in
 
     def validate(self):
@@ -1046,9 +1055,9 @@ class DescribeScalingGroupsResponseBodyScalingGroupsWarmPoolConfigurationCapacit
         desired_group_prepared_capacity: int = None,
         min_capacity: int = None,
     ):
-        # The expected number of pre-warmed instances to cover. The system maintains the sum of the current number of instances in the scaling group and the number of instances in the warm pool at this value.
+        # The expected number of instances covered by warming. The system maintains the sum of the current number of instances in the scaling group and the number of instances in the warm pool at this value.
         self.desired_group_prepared_capacity = desired_group_prepared_capacity
-        # The minimum number of instances in the warm pool. The system always retains no less than this number of pre-warmed instances in the warm pool to ensure rapid scale-out from the warm pool at any time.
+        # The minimum number of instances in the warm pool. The system always retains no less than this number of warmed instances in the warm pool to ensure rapid scale-out from the warm pool at any time.
         self.min_capacity = min_capacity
 
     def validate(self):
@@ -1085,7 +1094,7 @@ class DescribeScalingGroupsResponseBodyScalingGroupsVServerGroups(DaraModel):
     ):
         # The ID of the load balancing instance to which the backend server group belongs.
         self.load_balancer_id = load_balancer_id
-        # The attributes of the backend server group.
+        # The property of the backend server group.
         self.vserver_group_attributes = vserver_group_attributes
 
     def validate(self):
@@ -1131,7 +1140,7 @@ class DescribeScalingGroupsResponseBodyScalingGroupsVServerGroupsVServerGroupAtt
     ):
         # The port number used by the load balancing instance to provide services.
         self.port = port
-        # The attributes of the backend server group.
+        # The property of the backend server group.
         self.vserver_group_id = vserver_group_id
         # The weight of the backend server group.
         self.weight = weight
@@ -1175,10 +1184,9 @@ class DescribeScalingGroupsResponseBodyScalingGroupsTags(DaraModel):
         tag_key: str = None,
         tag_value: str = None,
     ):
-        # Specifies whether the tag is propagated. Valid values:
-        # - true: Tags on the scaling group are propagated only to newly created instances, but not to existing instances in the scaling group.
+        # Indicates whether the tag is a propagated tag. Valid values:
+        # - true: Tags on the scaling group are propagated only to newly created instances, but not to instances that are already running in the scaling group.
         # - false: Tags on the scaling group are not propagated to instances.
-        # 
         # Default value: false.
         self.propagate = propagate
         # The tag key of the scaling group.
@@ -1231,9 +1239,10 @@ class DescribeScalingGroupsResponseBodyScalingGroupsServerGroups(DaraModel):
         # The ID of the server group.
         self.server_group_id = server_group_id
         # The type of the server group. Valid values:
-        # - ALB: Application Load Balancer (ALB).
-        # - NLB: Network Load Balancer (NLB).
-        # - GWLB: Gateway Load Balancer (GWLB).
+        # 
+        # - ALB: Application Load Balancer (ALB), which provides load balancing.
+        # - NLB: Network Load Balancer (NLB), which provides load balancing.
+        # - GWLB: Gateway Load Balancer (GWLB), which provides load balancing.
         self.type = type
         # The weight of the ECS instance as a backend server after Auto Scaling adds the ECS instance to the server group.
         self.weight = weight
@@ -1282,7 +1291,7 @@ class DescribeScalingGroupsResponseBodyScalingGroupsLoadBalancerConfigs(DaraMode
         load_balancer_id: str = None,
         weight: int = None,
     ):
-        # The ID of the Classic Load Balancer (CLB) instance for load balancing.
+        # The ID of the load balancing CLB (formerly SLB) instance.
         self.load_balancer_id = load_balancer_id
         # The weight of the ECS instance as a backend server after Auto Scaling adds the ECS instance to the SLB server group. A higher weight indicates that more access requests are distributed to the ECS instance. If the weight is 0, the ECS instance does not receive access requests. Valid values: 0 to 100.
         self.weight = weight
@@ -1322,10 +1331,10 @@ class DescribeScalingGroupsResponseBodyScalingGroupsLaunchTemplateOverrides(Dara
     ):
         # The specified instance type, which overrides the instance type in the launch template.
         self.instance_type = instance_type
-        # The maximum hourly price for the instance type specified in the launch template override (namely LaunchTemplateOverride.InstanceType).
+        # The maximum spot price for the instance type specified by LaunchTemplateOverride.InstanceType that overrides the launch template.
         # > This parameter takes effect only when the LaunchTemplateId parameter is specified.
         self.spot_price_limit = spot_price_limit
-        # The weight of the specified instance type, which indicates the capacity of a single instance of this type in the scaling group. A higher weight indicates that fewer instances of this type are required to meet the expected capacity.
+        # The weight of the specified instance type, which indicates the capacity of a single instance of this type in the scaling group. A greater weight indicates that fewer instances of this type are required to meet the expected capacity.
         self.weighted_capacity = weighted_capacity
 
     def validate(self):
@@ -1371,7 +1380,7 @@ class DescribeScalingGroupsResponseBodyScalingGroupsDBInstances(DaraModel):
         self.dbinstance_id = dbinstance_id
         # The list of security group whitelists added to the database by the scaling group.
         self.security_group_ids = security_group_ids
-        # The type of the database. Valid values:
+        # The database type. Valid values:
         # - RDS
         # - Redis
         # - MongoDB
@@ -1418,24 +1427,19 @@ class DescribeScalingGroupsResponseBodyScalingGroupsCapacityOptions(DaraModel):
         price_comparison_mode: str = None,
         spot_auto_replace_on_demand: bool = None,
     ):
-        # Specifies whether to automatically create pay-as-you-go instances to meet the required number of ECS instances when the MultiAZPolicy parameter is set to COST_OPTIMIZED and sufficient spot instances cannot be created due to price or inventory reasons. Valid values:
-        # 
+        # Specifies whether to automatically attempt to create pay-as-you-go instances to meet the required number of ECS instances when the MultiAZPolicy parameter is set to COST_OPTIMIZED and sufficient spot instances cannot be created due to price or inventory reasons. Valid values:
         # - true: Allowed.
         # - false: Not allowed.
         self.compensate_with_on_demand = compensate_with_on_demand
-        # The minimum number of pay-as-you-go instances required in the scaling group. If the number of pay-as-you-go instances in the scaling group is less than this value, the system preferentially creates pay-as-you-go instances. Valid values: 0 to 1000.
+        # The minimum number of pay-as-you-go instances required in the scaling group. When the number of pay-as-you-go instances in the scaling group is less than this value, the system preferentially creates pay-as-you-go instances. Valid values: 0 to 1000.
         self.on_demand_base_capacity = on_demand_base_capacity
-        # The percentage of pay-as-you-go instances among the excess instances after the scaling group meets the minimum number of pay-as-you-go instances specified by OnDemandBaseCapacity. Valid values: 0 to 100.
+        # The percentage of pay-as-you-go instances in the excess instances after the scaling group meets the minimum number of pay-as-you-go instances specified by OnDemandBaseCapacity. Valid values: 0 to 100.
         self.on_demand_percentage_above_base_capacity = on_demand_percentage_above_base_capacity
-        # The price comparison mode of the cost optimization strategy for the scaling group. Valid values:
-        # - PricePerUnit: Compares prices based on the price per unit of capacity.
-        # 
-        #   The capacity of an instance in the scaling group is equal to the weight set for the instance type. The default weight is 1, which means one ECS instance occupies one unit of capacity.
-        # 
+        # The price comparison mode of the cost optimization policy for the scaling group. Valid values:
+        # - PricePerUnit: Compares prices based on the price per unit of capacity. The capacity of an instance in the scaling group is equal to the weight set for the instance type. The default weight is 1, which means one ECS instance occupies one unit of capacity.
         # - PricePerVCpu: Compares prices based on the price per vCPU.
         self.price_comparison_mode = price_comparison_mode
-        # Specifies whether to use spot instances to replace pay-as-you-go capacity when CompensateWithOnDemand is enabled and the percentage of pay-as-you-go instances exceeds the value of OnDemandPercentageAboveBaseCapacity. In common scenarios where CompensateWithOnDemand downgrades spot instances to pay-as-you-go instances due to spot inventory or price reasons, this feature attempts to use spot instances to replace the excess pay-as-you-go capacity to avoid long-term retention of pay-as-you-go instances. Valid values:
-        # 
+        # Specifies whether to attempt to use spot instances to replace pay-as-you-go capacity when CompensateWithOnDemand is enabled and the percentage of pay-as-you-go instances exceeds the OnDemandPercentageAboveBaseCapacity value. In common scenarios where CompensateWithOnDemand downgrades spot instances to pay-as-you-go instances due to spot inventory or price reasons, this feature attempts to use spot instances to replace the excess pay-as-you-go capacity to avoid long-term retention of pay-as-you-go instances. Valid values:
         # - true: Allowed.
         # - false: Not allowed.
         self.spot_auto_replace_on_demand = spot_auto_replace_on_demand

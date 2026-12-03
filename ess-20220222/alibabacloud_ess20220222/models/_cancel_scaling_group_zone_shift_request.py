@@ -11,9 +11,9 @@ class CancelScalingGroupZoneShiftRequest(DaraModel):
         region_id: str = None,
         scaling_group_id: str = None,
     ):
-        # The client token that is used to ensure the idempotence of the request. You can generate a unique value for this parameter on your client to ensure that the value is unique across different requests. The value can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see How to ensure idempotence.
+        # Ensures request idempotence. You can generate a parameter value from your client to ensure that the value is unique across different requests. The value can only contain ASCII characters and cannot exceed 64 characters in length. For more information, see How to ensure idempotence.
         self.client_token = client_token
-        # The ID of the region to which the scaling group belongs.
+        # The region ID of the scaling group.
         # 
         # This parameter is required.
         self.region_id = region_id

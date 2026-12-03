@@ -24,6 +24,7 @@ class ModifyScalingGroupRequest(DaraModel):
         group_deletion_protection: bool = None,
         health_check_type: str = None,
         health_check_types: List[str] = None,
+        instance_start_failure_policy: str = None,
         launch_template_id: str = None,
         launch_template_overrides: List[main_models.ModifyScalingGroupRequestLaunchTemplateOverrides] = None,
         launch_template_version: str = None,
@@ -54,37 +55,37 @@ class ModifyScalingGroupRequest(DaraModel):
         # 
         # - priority: creates instances in the order of the configured instance types.
         # 
-        # - lowestPrice: creates instances in ascending order of the vCPU unit price of the instance types.
+        # - lowestPrice: creates instances in ascending order of the vCPU unit prices of the instance types.
         # 
         # Default value: priority.
         self.allocation_strategy = allocation_strategy
-        # Specifies whether to enable automatic balancing for the scaling group. This parameter takes effect only when BalancedOnly is enabled for a zone-balanced scaling group. Valid values:
+        # Specifies whether to enable automatic balancing for the scaling group. This parameter takes effect only when BalancedOnly is enabled for the zone-balanced scaling group. Valid values:
         # - false: disables automatic balancing for the scaling group.
-        # - true: enables automatic balancing for the scaling group. The scaling group automatically detects the capacity across zones. If the capacity is unbalanced across zones, the scaling group proactively scales across zones to rebalance the capacity.
+        # - true: enables automatic balancing for the scaling group. The scaling group automatically detects the capacity across zones. If the capacity is unbalanced across zones, the scaling group proactively scales the capacity across zones to rebalance the capacity.
         # 
         # Default value: false.
         self.auto_rebalance = auto_rebalance
         # Specifies whether the capacity of the scaling group is evenly distributed across multiple zones. This parameter takes effect only when the MultiAZPolicy parameter is set to COMPOSABLE. Valid values:
-        # - true: The capacity of the scaling group is evenly distributed across multiple zones.
-        # - false: The capacity of the scaling group is not evenly distributed across multiple zones.
+        # - true: the capacity of the scaling group is evenly distributed across multiple zones.
+        # - false: the capacity of the scaling group is not evenly distributed across multiple zones.
         # 
         # Default value: false.
         self.az_balance = az_balance
         # The zone balancing mode. This parameter takes effect only when the zone balancing mode is enabled. Valid values:
         #  
-        # - BalancedBestEffort: If resource creation fails in a zone, the system degrades to other zones to ensure best-effort delivery of resources.
+        # - BalancedBestEffort: if resource creation fails in a zone, the system falls back to other zones to ensure best-effort delivery of resources.
         # 
-        # - BalancedOnly: If resource creation fails in a zone, the system does not degrade to other zones. The scale-out activity partially succeeds to avoid excessive imbalance of resources across different zones.
+        # - BalancedOnly: if resource creation fails in a zone, the system does not fall back to other zones. The scale-out activity partially succeeds to avoid excessive imbalance of resources across different zones.
         # 
         # Default value: BalancedBestEffort.
         self.balance_mode = balance_mode
         # The capacity options.
         self.capacity_options = capacity_options
-        # Specifies whether to automatically attempt to create pay-as-you-go instances to meet the required number of ECS instances if sufficient spot instances cannot be created due to price or inventory reasons when the MultiAZPolicy parameter of the CreateScalingGroup operation is set to COST_OPTIMIZED. Valid values:
+        # Specifies whether to automatically attempt to create pay-as-you-go instances to meet the required number of ECS instances if the required number of spot instances cannot be created due to price or inventory reasons when the MultiAZPolicy parameter of the CreateScalingGroup operation is set to COST_OPTIMIZED. Valid values:
         # 
-        # - true: allows the creation of pay-as-you-go instances.
+        # - true
         # 
-        # - false: does not allow the creation of pay-as-you-go instances.
+        # - false
         self.compensate_with_on_demand = compensate_with_on_demand
         # The Alibaba Cloud Resource Name (ARN) of the Function Compute function for the custom scale-in policy. This parameter takes effect only when the first removal policy configured in RemovalPolicies is CustomPolicy.
         self.custom_policy_arn = custom_policy_arn
@@ -92,16 +93,16 @@ class ModifyScalingGroupRequest(DaraModel):
         # 
         # During the cooldown time, the scaling group does not execute any other scaling activities. This applies only to scaling activities triggered by CloudMonitor event-triggered tasks.
         self.default_cooldown = default_cooldown
-        # The expected number of ECS instances or elastic container instances in the scaling group. The scaling group automatically maintains the number of ECS instances or elastic container instances at the expected number. Valid values: MinSize to MaxSize.
+        # The expected number of ECS instances or ECI instances in the scaling group. The scaling group automatically maintains the number of ECS instances or ECI instances at the expected number. Valid values: MinSize to MaxSize.
         # 
-        # > If the expected number of instances feature is disabled and then re-enabled, you must reset the DesiredCapacity value.
+        # > After the shutdown of the expected number of instances feature and its subsequent re-enabling, you must reset the DesiredCapacity settings.
         self.desired_capacity = desired_capacity
         # Specifies whether to disable the expected number of instances feature for the scaling group. Valid values:
         # 
         # - false: enables the expected number of instances feature.
         # - true: disables the expected number of instances feature.
         # 
-        # > You can change the Settings of this parameter to true (that is, shutdown the expected number of instances feature) only when no scaling activity is in progress in the scaling group. When you shutdown the expected number of instances feature, the current DesiredCapacity property of the scaling group is cleared, but the current number of instances in the scaling group remains unchanged.
+        # > You can set this parameter to true (namely, disable the expected number of instances feature for the scaling group) only when no scaling activity is in progress in the scaling group. When you disable the expected number of instances feature, the current DesiredCapacity property of the scaling group is also cleared, but the current number of instances in the scaling group remains unchanged.
         self.disable_desired_capacity = disable_desired_capacity
         # Specifies whether to enable deletion protection for the scaling group. Valid values:
         # 
@@ -111,17 +112,23 @@ class ModifyScalingGroupRequest(DaraModel):
         # The health check mode of the scaling group. Valid values:
         # 
         # - NONE: disables health checks.
-        # - ECS: performs health checks on instances in the scaling group. This value applies to both ECS and elastic container instance scaling groups.
+        # - ECS: performs health checks on the instances in the scaling group. Both ECS and ECI scaling groups use this value to enable instance health checks.
         # - LOAD_BALANCER: determines the health status of instances based on the health check results of load balancing. Classic Load Balancer (CLB) is not supported.
         # Default value: ECS.
         # 
-        # > To enable both instance health checks and load balancer health checks, use the HealthCheckTypes parameter.
+        # > To enable both instance health checks and SLB health checks, use the HealthCheckTypes parameter.
         self.health_check_type = health_check_type
         # The health check modes of the scaling group.
         # 
-        # > You can use this parameter to specify multiple values to enable multiple health check options. If the HealthCheckType parameter is configured, this parameter is ignored.
+        # > You can use this parameter to set multiple values and enable multiple health check options. If the HealthCheckType parameter is configured, this parameter is ignored.
         self.health_check_types = health_check_types
-        # The ID of the instance launch template, which is used to specify that the scaling group obtains launch configuration information from the instance launch template.
+        # The action to take when an instance fails to start during a scale-out activity in the scaling group. Valid values:
+        # - release (default): releases the instance that failed to start.
+        # - retain: retains the instance that failed to start in the stopped state in the scaling group. The system will continue to attempt to start it during the next scale-out activity. Note: Instances in the stopped state are counted towards the MaxSize of the scaling group. If the capacity of instances in the stopped state reaches MaxSize, the scale-out activity will not create new instances and will only start instances from the stopped state, which may cause continuous scale-out failures.
+        # 
+        # This parameter takes effect when ScalingPolicy is set to recycle or forcerecycle.
+        self.instance_start_failure_policy = instance_start_failure_policy
+        # The ID of the instance launch template, which is used to specify that the scaling group obtains the launch configuration information from the instance launch template.
         self.launch_template_id = launch_template_id
         # The extended instance type information of the launch template.
         self.launch_template_overrides = launch_template_overrides
@@ -133,45 +140,45 @@ class ModifyScalingGroupRequest(DaraModel):
         self.launch_template_version = launch_template_version
         # The maximum lifetime of an instance in the scaling group. Unit: seconds.
         # 
-        # Valid values: 0 or [86400, Integer.maxValue]. A value of 0 indicates that the configured value of MaxInstanceLifetime is cleared (that is, MaxInstanceLifetime is not configured).
+        # Valid values: 0 or `[86400, Integer.maxValue]`. A value of 0 indicates that the configured value of MaxInstanceLifetime is cleared (namely, MaxInstanceLifetime is not configured).
         # 
         # Default value: null.
         # 
-        # > This parameter cannot be configured for scaling groups of the elastic container instance type or scaling groups that have the no fees for stopped instances feature enabled.
+        # > This parameter cannot be configured for ECI scaling groups or scaling groups that have the No Fees for Stopped Instances feature enabled.
         self.max_instance_lifetime = max_instance_lifetime
-        # The maximum number of ECS instances or elastic container instances in the scaling group. If the number of ECS instances or elastic container instances in the scaling group exceeds the value of MaxSize, Auto Scaling automatically removes ECS instances or elastic container instances.
+        # The maximum number of ECS or ECI instances in the scaling group. If the number of ECS or ECI instances in the scaling group exceeds the value of MaxSize, Auto Scaling automatically removes ECS or ECI instances.
         # 
-        # <props="china">The value range of MaxSize varies based on the usage of Auto Scaling. Go to the [Quota Center](https://quotas.console.aliyun.com/products/ess/quotas) to view the quota value for the **maximum number of instances in a single scaling group**.
+        # <props="china">The valid values of MaxSize depend on your Auto Scaling usage. Go to the [Quota Center](https://quotas.console.aliyun.com/products/ess/quotas) to view the quota value for the **Maximum Number ECS instances in a Single Scaling Group**.
         # 
-        # <props="intl">The value range of MaxSize varies based on the usage of Auto Scaling. Go to the [Quota Center](https://quotas.console.aliyun.com/products/ess/quotas) to view the quota value for the **maximum number of instances in a single scaling group**.
+        # <props="intl">The valid values of MaxSize depend on your Auto Scaling usage. Go to the [Quota Center](https://quotas.console.aliyun.com/products/ess/quotas) to view the quota value for the **Maximum Number ECS instances in a Single Scaling Group**.
         # 
-        # <props="partner">The value range of MaxSize varies based on the usage of Auto Scaling. Go to the Quota Center to view the quota value for the **maximum number of instances in a single scaling group**.
+        # <props="partner">The valid values of MaxSize depend on your Auto Scaling usage. Go to the Quota Center to view the quota value for the **Maximum Number ECS instances in a Single Scaling Group**.
         # 
-        # For example, if the quota value for the **maximum number of instances in a single scaling group** is 2000, the value range of MaxSize is 0 to 2000.
+        # For example, if the quota value for the **Maximum Number ECS instances in a Single Scaling Group** is 2000, the valid values of MaxSize are 0 to 2000.
         self.max_size = max_size
-        # The minimum number of ECS instances or elastic container instances in the scaling group. If the number of ECS instances or elastic container instances in the scaling group is less than the value of MinSize, Auto Scaling initiates the automatic creation of ECS instances or elastic container instances.
+        # The minimum number of ECS instances or ECI instances in the scaling group. If the number of ECS instances or ECI instances in the scaling group is less than the value of MinSize, Auto Scaling performs automatic creation of ECS instances or ECI instances.
         # 
         # > The value of MinSize must be less than or equal to the value of MaxSize.
         self.min_size = min_size
         # The scaling policy for ECS instances in a multi-zone scaling group. Valid values:
         # 
-        # - PRIORITY: scales the scaling group based on the priorities of vSwitches (VSwitchIds.N). Auto Scaling preferentially attempts to scale the scaling group in the zone where the vSwitch with the highest priority resides. If the scaling fails, Auto Scaling automatically attempts to scale the scaling group in the zone where the vSwitch with the next highest priority resides.
+        # - PRIORITY: scales the capacity based on the priorities of vSwitches (VSwitchIds.N). Auto Scaling preferentially attempts to scale the capacity in the zone where the vSwitch with the highest priority resides. If the scaling fails, Auto Scaling automatically attempts to scale the capacity in the zone where the vSwitch with the next highest priority resides.
         # 
-        # - COST_OPTIMIZED: during scale-out, Auto Scaling attempts to create ECS instances in ascending order of vCPU unit price. During scale-in, Auto Scaling attempts to remove ECS instances in descending order of vCPU unit price. If the scaling configuration specifies multiple instance types that use the spot billing method, spot instances are preferentially created. You can use the CompensateWithOnDemand parameter to specify whether Auto Scaling automatically attempts to create pay-as-you-go instances when spot instances cannot be created.
+        # - COST_OPTIMIZED: during a scale-out activity, Auto Scaling attempts to create ECS instances in ascending order of vCPU unit prices. During a scale-in activity, Auto Scaling attempts to remove ECS instances in descending order of vCPU unit prices. When the scaling configuration specifies multiple instance types that use the spot billing method, spot instances are preferentially created. You can use the CompensateWithOnDemand parameter to specify whether Auto Scaling automatically attempts to create pay-as-you-go instances if spot instances cannot be created.
         # 
         # > COST_OPTIMIZED takes effect only when the scaling configuration specifies multiple instance types or uses spot instances.
         # 
-        # - BALANCE: evenly allocate ECS instances across the active zones specified for the scaling group. If the instances are unevenly distributed across zones due to insufficient inventory, you can call the RebalanceInstance operation to balance the resources.
+        # - BALANCE: evenly allocates ECS instances across the zones specified in the scaling group. If the instances are unevenly distributed across the zones due to insufficient inventory, you can call the RebalanceInstance operation to balance the resources.
         # 
         # - COMPOSABLE: a composite policy that allows you to combine the preceding scaling policies for ECS instances in a multi-zone scaling group based on your needs.
         self.multi_azpolicy = multi_azpolicy
         # The minimum number of pay-as-you-go instances required in the scaling group. Valid values: 0 to 1000. If the number of pay-as-you-go instances is less than this value, pay-as-you-go instances are preferentially created.
         # 
-        # Default value: 0 when the MultiAZPolicy parameter is set to COMPOSABLE.
+        # When the MultiAZPolicy parameter is set to COMPOSABLE, the default value is 0.
         self.on_demand_base_capacity = on_demand_base_capacity
-        # The percentage of pay-as-you-go instances among the extra instances that exceed the minimum number of pay-as-you-go instances specified by OnDemandBaseCapacity. Valid values: 0 to 100.
+        # The percentage of pay-as-you-go instances among the extra instances that exceed the minimum number of pay-as-you-go instances (OnDemandBaseCapacity) in the scaling group. Valid values: 0 to 100.
         # 
-        # Default value: 100 when the MultiAZPolicy parameter is set to COMPOSABLE.
+        # When the MultiAZPolicy parameter is set to COMPOSABLE, the default value is 100.
         self.on_demand_percentage_above_base_capacity = on_demand_percentage_above_base_capacity
         self.owner_account = owner_account
         self.owner_id = owner_id
@@ -189,50 +196,50 @@ class ModifyScalingGroupRequest(DaraModel):
         # 
         # This parameter is required.
         self.scaling_group_id = scaling_group_id
-        # The name of the scaling group. The name must be unique within a region. The name must be 2 to 64 characters in length and start with a letter, digit, or Chinese character. It can contain digits, underscores (_), hyphens (-), and periods (.).
+        # The name of the scaling group. The name must be unique within a region. The name must be 2 to 64 characters in length, and can contain digits, underscores (_), hyphens (-), and periods (.). It must start with a digit, a letter, or a Chinese character.
         self.scaling_group_name = scaling_group_name
-        # The revoke pattern of the scaling group. Valid values: 
+        # The reclaim mode of the scaling group. Valid values: 
         # 
-        # - recycle: The revoke pattern of the scaling group is shutdown and revoke pattern.  
-        # - release: The revoke pattern of the scaling group is release pattern.
-        # - forcerelease: The revoke pattern of the scaling group is forcible release pattern.
+        # - recycle: sets the reclaim mode of the scaling group to shutdown and reclaim mode.  
+        # - release: sets the reclaim mode of the scaling group to release mode.
+        # - forcerelease: sets the reclaim mode of the scaling group to forcible release mode.
         # 
-        #     > If you select forcerelease, the system forcibly releases instances in the Running state during scale-down activities. Forcibly releasing an instance is equivalent to a power-off operation, which erases temporary data in the memory and storage of the instance. The data cannot be recovered. Proceed with caution.
+        #     > If you select forcerelease, the system forcibly releases instances in the Running state during a scale-in activity. Forcibly releasing an instance is equivalent to a power-off operation, which erases temporary data in the memory and storage of the instance. The data cannot be recovered. Proceed with caution.
         # 
-        # - forcerecycle: The revoke pattern of the scaling group is forcible shutdown and revoke pattern.
+        # - forcerecycle: sets the reclaim mode of the scaling group to forcible shutdown and reclaim mode.
         # 
-        #     > If you select forcerecycle, the system forcibly shuts down instances in the Running state during scale-down activities. Forcible shutdown is equivalent to a power-off operation, which erases temporary data in the memory and storage of the instance. The data cannot be recovered. Proceed with caution.
+        #     > If you select forcerecycle, the system forcibly shuts down instances in the Running state during a scale-in activity. Forcibly shutting down an instance is equivalent to a power-off operation, which erases temporary data in the memory and storage of the instance. The data cannot be recovered. Proceed with caution.
         # 
-        # The ScalingPolicy parameter specifies the revoke pattern of the scaling group. However, the specific action when an instance is removed from the scaling group is determined by the RemovePolicy parameter of the RemoveInstances operation. For more information, see [RemoveInstances](https://help.aliyun.com/document_detail/25955.html).
+        # The ScalingPolicy parameter specifies the reclaim mode of the scaling group, but the specific action when an instance is removed from the scaling group is determined by the RemovePolicy parameter of the RemoveInstances operation. For more information, see [RemoveInstances](https://help.aliyun.com/document_detail/25955.html).
         self.scaling_policy = scaling_policy
-        # The spot capacity distribution policy. You can use this parameter to separately specify the distribution policy for spot capacity. This parameter takes effect only when the MultiAZPolicy parameter is set to COMPOSABLE. Valid values:
+        # The spot capacity distribution policy. You can use this parameter to separately specify the distribution policy for the spot capacity. This parameter takes effect only when the MultiAZPolicy parameter is set to COMPOSABLE. Valid values:
         # 
         # - priority: creates instances in the order of the configured instance types.
-        # - lowestPrice: creates instances in ascending order of the vCPU unit price of the instance types.
+        # - lowestPrice: creates instances in ascending order of the vCPU unit prices of the instance types.
         # 
         # Default value: priority.
         self.spot_allocation_strategy = spot_allocation_strategy
-        # The number of available instance types. The scaling group evenly creates spot instances across multiple instance types with the lowest cost. Valid values: 0 to 10.
+        # The number of available instance types. The scaling group evenly creates spot instances based on the most cost-effective instance types. Valid values: 0 to 10.
         # 
-        # Default value: 2 when the MultiAZPolicy parameter is set to COMPOSABLE.
+        # When the MultiAZPolicy parameter is set to COMPOSABLE, the default value is 2.
         self.spot_instance_pools = spot_instance_pools
         # Specifies whether to enable the spot instance replenishment feature. After this feature is enabled, when the scaling group receives a system message indicating that a spot instance will be reclaimed, the scaling group attempts to create a new instance to replace the spot instance to be reclaimed.
         self.spot_instance_remedy = spot_instance_remedy
-        # The timeout period for waiting for an ECS instance to be successfully stopped during the scale-in flow. Unit: seconds.
+        # The timeout period for waiting for an ECS instance to be successfully stopped during a scale-in process. Unit: seconds.
         # Valid values: 30 to 240.
         # 
-        # > - This parameter takes effect only in the scale-in flow when ScalingPolicy is set to the release pattern.  
-        # > - If the Settings of this parameter are configured, the system waits for a maximum of the StopInstanceTimeout period for the instance to be successfully stopped. After the timeout period elapses, the scale-in flow continues regardless of whether the instance is successfully stopped.  
-        # > - If the Settings of this parameter are not configured, the system waits for a long time for the instance to be successfully stopped. The scale-in flow continues only after the instance is successfully stopped. If the instance stop has failed, the scale-in flow will rollback and the scale-in has failed.
-        # > - A value of 0 indicates that the parameter settings of this parameter are canceled.
+        # > - This parameter takes effect only during a scale-in process when ScalingPolicy is set to release.  
+        # > - If this parameter is configured, the system waits for a maximum of the StopInstanceTimeout period for the instance to be successfully stopped. After the timeout period elapses, the scale-in process continues regardless of whether the instance is successfully stopped.  
+        # > - If this parameter is not configured, the system waits for a long time for the instance to be successfully stopped. The scale-in process continues only after the instance is successfully stopped. If the instance fails to be stopped, the scale-in process is rolled back, and the scale-in fails.
+        # > - A value of 0 indicates that the configuration of this parameter is canceled.
         self.stop_instance_timeout = stop_instance_timeout
         # The IDs of one or more vSwitches.
         # 
         # This parameter takes effect only when the network type of the scaling group is VPC. The VPC to which the specified vSwitches belong must be the same as the VPC to which the scaling group belongs.
         # 
-        # The vSwitches can reside in different zones. The priorities of vSwitches are sorted in ascending order of numbers. 1 indicates the highest priority. If ECS instances cannot be created in the zone where the vSwitch with a higher priority resides, the vSwitch with the next highest priority is automatically selected to create ECS instances.
+        # The vSwitches can belong to multiple zones. The priorities of the vSwitches are sorted in ascending order of numbers, where 1 indicates the highest priority. If ECS instances cannot be created in the zone where the vSwitch with the higher priority resides, the vSwitch with the next highest priority is automatically selected to create ECS instances.
         self.v_switch_ids = v_switch_ids
-        # The behavior policy of the scaling group during zone shift.
+        # The behavior policy of the scaling group during a zone shift.
         self.zone_shift_policy = zone_shift_policy
 
     def validate(self):
@@ -291,6 +298,9 @@ class ModifyScalingGroupRequest(DaraModel):
 
         if self.health_check_types is not None:
             result['HealthCheckTypes'] = self.health_check_types
+
+        if self.instance_start_failure_policy is not None:
+            result['InstanceStartFailurePolicy'] = self.instance_start_failure_policy
 
         if self.launch_template_id is not None:
             result['LaunchTemplateId'] = self.launch_template_id
@@ -410,6 +420,9 @@ class ModifyScalingGroupRequest(DaraModel):
         if m.get('HealthCheckTypes') is not None:
             self.health_check_types = m.get('HealthCheckTypes')
 
+        if m.get('InstanceStartFailurePolicy') is not None:
+            self.instance_start_failure_policy = m.get('InstanceStartFailurePolicy')
+
         if m.get('LaunchTemplateId') is not None:
             self.launch_template_id = m.get('LaunchTemplateId')
 
@@ -492,21 +505,21 @@ class ModifyScalingGroupRequestZoneShiftPolicy(DaraModel):
         scale_in_blocked_rule_types: List[str] = None,
         scale_out_in_healthy_zones_only: bool = None,
     ):
-        # The health check behavior in impaired zones. Valid values: 
+        # The health check behavior for impaired zones. Valid values: 
         # 
         # - ReplaceUnhealthy: normally replaces unhealthy instances in all zones. 
-        # - IgnoreUnhealthy: does not replace unhealthy instances in impaired zones. Healthy zones are not affected.
+        # - IgnoreUnhealthy: does not replace unhealthy instances in impaired zones, while healthy zones are not affected.
         self.impaired_zone_health_check_behavior = impaired_zone_health_check_behavior
-        # Blocks scale-in activities triggered by specified types of scaling rules. The blocking scope covers all zones under the scaling group, not just the impaired zones. This prevents false scale-in activities caused by fake improvements in monitoring metrics due to unreachable instances in impaired zones. Valid values: 
+        # Blocks scale-in activities triggered by specified types of scaling rules (the blocking scope covers all zones under the scaling group, not just impaired zones) to prevent false scale-in activities caused by falsely improved monitoring metrics due to unreachable instances in impaired zones. Valid values: 
         # 
         # - StepScalingRule: blocks scale-in activities triggered by step scaling rules. 
         # - TargetTrackingScalingRule: blocks scale-in activities triggered by target tracking scaling rules. 
-        # - None: does not block any scale-in activities.
+        # - None: does not block.
         self.scale_in_blocked_rule_types = scale_in_blocked_rule_types
-        # Specifies whether scale-out creates instances only in healthy zones during zone shift. Valid values: 
+        # Specifies whether scale-out activities create instances only in healthy zones during a zone shift. Valid values: 
         # 
-        # - true: creates instances only in healthy zones during scale-out and skips impaired zones. 
-        # - false: does not restrict zones, and scale-out can create instances in any zone under the scaling group.
+        # - true: scale-out activities create instances only in healthy zones (impaired zones are skipped). 
+        # - false: zones are not restricted, and scale-out activities can create instances in any zone under the scaling group.
         self.scale_out_in_healthy_zones_only = scale_out_in_healthy_zones_only
 
     def validate(self):
@@ -548,24 +561,24 @@ class ModifyScalingGroupRequestLaunchTemplateOverrides(DaraModel):
         spot_price_limit: float = None,
         weighted_capacity: int = None,
     ):
-        # When you need the scaling group to scale based on the instance type capacity, specify both this parameter and LaunchTemplateOverrides.WeightedCapacity.
+        # When you need the scaling group to scale based on the capacity of the instance type, specify both this parameter and LaunchTemplateOverrides.WeightedCapacity.
         # 
-        # This parameter is used to specify the instance type and overrides the instance type in the launch template.
+        # This parameter is used to specify the instance type, which overrides the instance type in the launch template.
         # 
         # > This parameter takes effect only when the LaunchTemplateId parameter is specified.
         # 
         # Valid values of InstanceType: available ECS instance types.
         self.instance_type = instance_type
-        # This parameter is used to specify the maximum hourly price for the instance type that overrides the launch template (that is, LaunchTemplateOverride.N.InstanceType). You can specify N values for this parameter to extend the launch template to support N instance types. Valid values of N: 1 to 20.
+        # This parameter is used to specify the maximum hourly price for the instance type that overrides the launch template (namely, LaunchTemplateOverride.N.InstanceType). You can specify N values for this parameter to extend the launch template to support N instance types. Valid values of N: 1 to 20.
         # > This parameter takes effect only when the LaunchTemplateId parameter is specified.
         self.spot_price_limit = spot_price_limit
-        # When you need the scaling group to scale based on the instance type capacity, specify this parameter after you specify LaunchTemplateOverrides.InstanceType. The two parameters correspond to each other.
+        # When you need the scaling group to scale based on the capacity of the instance type, specify this parameter after you specify LaunchTemplateOverrides.InstanceType. The two parameters correspond to each other.
         # 
         # This parameter is used to specify the weight of the instance type, which indicates the capacity that a single instance of the instance type represents in the scaling group.
         # 
         # A greater weight indicates that fewer instances of this instance type are required to meet the expected capacity.
         # 
-        # Because performance metrics such as the number of vCPUs and memory size vary with instance types, you can configure different weights for different instance types based on your needs.
+        # Because performance metrics such as the number of vCPUs and memory size vary among instance types, you can configure different weights for different instance types based on your needs.
         # 
         # Example:
         # 
@@ -577,7 +590,7 @@ class ModifyScalingGroupRequestLaunchTemplateOverrides(DaraModel):
         # 
         # To meet the expected capacity, the scaling group scales out two ecs.c5.xlarge instances.
         # 
-        # > During scale-out, the capacity of the scaling group cannot exceed the sum of the maximum capacity (MaxSize) and the maximum weight of the instance type.
+        # > During a scale-out activity, the capacity of the scaling group cannot exceed the sum of the maximum capacity (MaxSize) and the maximum weight of the instance type.
         # 
         # Valid values of WeightedCapacity: 1 to 500.
         self.weighted_capacity = weighted_capacity
@@ -623,32 +636,32 @@ class ModifyScalingGroupRequestCapacityOptions(DaraModel):
         price_comparison_mode: str = None,
         spot_auto_replace_on_demand: bool = None,
     ):
-        # Specifies whether to automatically attempt to create pay-as-you-go instances to meet the required number of ECS instances if sufficient spot instances cannot be created due to price or inventory reasons when the MultiAZPolicy parameter of the CreateScalingGroup operation is set to COST_OPTIMIZED. Valid values:
+        # Specifies whether to automatically attempt to create pay-as-you-go instances to meet the required number of ECS instances if the required number of spot instances cannot be created due to price or inventory reasons when the MultiAZPolicy parameter of the CreateScalingGroup operation is set to COST_OPTIMIZED. Valid values:
         # 
-        # - true: allows the creation of pay-as-you-go instances.
-        # - false: does not allow the creation of pay-as-you-go instances.
+        # - true
+        # - false
         self.compensate_with_on_demand = compensate_with_on_demand
         # The minimum number of pay-as-you-go instances required in the scaling group. If the number of pay-as-you-go instances in the scaling group is less than this value, the system preferentially creates pay-as-you-go instances. Valid values: 0 to 1000.
         # 
-        # Default value: 0 when the MultiAZPolicy parameter is set to COMPOSABLE.
+        # When the MultiAZPolicy parameter is set to COMPOSABLE, the default value is 0.
         self.on_demand_base_capacity = on_demand_base_capacity
-        # The percentage of pay-as-you-go instances among the extra instances that exceed the minimum number of pay-as-you-go instances specified by OnDemandBaseCapacity. Valid values: 0 to 100.
+        # The percentage of pay-as-you-go instances among the extra instances that exceed the minimum number of pay-as-you-go instances (OnDemandBaseCapacity) in the scaling group. Valid values: 0 to 100.
         # 
-        # Default value: 100 when the MultiAZPolicy parameter is set to COMPOSABLE.
+        # When the MultiAZPolicy parameter is set to COMPOSABLE, the default value is 100.
         self.on_demand_percentage_above_base_capacity = on_demand_percentage_above_base_capacity
         # The price comparison mode for the cost optimization policy of the scaling group. Valid values:
         # - PricePerUnit: compares prices based on the price per unit of capacity.
         # 
-        #   The capacity of an instance in the scaling group equals the weight configured for the instance type. The default weight is 1, which means one ECS instance occupies a capacity of 1.
+        #   The capacity of an instance in the scaling group is equal to the weight configured for the instance type. The default weight is 1, which means one ECS instance occupies a capacity of 1.
         # 
         # - PricePerVCpu: compares prices based on the price per vCPU.
         # 
         # Default value: PricePerUnit.
         self.price_comparison_mode = price_comparison_mode
-        # Specifies whether to attempt to use spot instances to replace pay-as-you-go capacity when the percentage of pay-as-you-go instances exceeds the OnDemandPercentageAboveBaseCapacity value after CompensateWithOnDemand is enabled. In common scenarios where CompensateWithOnDemand downgrades spot instances to pay-as-you-go instances due to spot inventory or price reasons, this feature attempts to use spot instances to replace the excess pay-as-you-go capacity to avoid long-term retention of pay-as-you-go instances. Valid values:
+        # Specifies whether to attempt to use spot instances to replace pay-as-you-go capacity when the percentage of pay-as-you-go instances exceeds the OnDemandPercentageAboveBaseCapacity value after CompensateWithOnDemand is enabled. In a common scenario where CompensateWithOnDemand downgrades spot instances to pay-as-you-go instances due to spot inventory or price reasons, this feature attempts to use spot instances to replace the excess pay-as-you-go capacity to avoid long-term retention of pay-as-you-go instances. Valid values:
         # 
-        # - true: allows the replacement.
-        # - false: does not allow the replacement.
+        # - true
+        # - false
         # 
         # Default value: false.
         self.spot_auto_replace_on_demand = spot_auto_replace_on_demand

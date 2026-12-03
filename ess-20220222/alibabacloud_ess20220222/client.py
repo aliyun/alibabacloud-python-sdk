@@ -2256,6 +2256,8 @@ class Client(OpenApiClient):
             query['HealthCheckTypes'] = request.health_check_types
         if not DaraCore.is_null(request.instance_id):
             query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.instance_start_failure_policy):
+            query['InstanceStartFailurePolicy'] = request.instance_start_failure_policy
         if not DaraCore.is_null(request.launch_template_id):
             query['LaunchTemplateId'] = request.launch_template_id
         if not DaraCore.is_null(request.launch_template_overrides):
@@ -2382,6 +2384,8 @@ class Client(OpenApiClient):
             query['HealthCheckTypes'] = request.health_check_types
         if not DaraCore.is_null(request.instance_id):
             query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.instance_start_failure_policy):
+            query['InstanceStartFailurePolicy'] = request.instance_start_failure_policy
         if not DaraCore.is_null(request.launch_template_id):
             query['LaunchTemplateId'] = request.launch_template_id
         if not DaraCore.is_null(request.launch_template_overrides):
@@ -8926,6 +8930,8 @@ class Client(OpenApiClient):
             query['HealthCheckType'] = request.health_check_type
         if not DaraCore.is_null(request.health_check_types):
             query['HealthCheckTypes'] = request.health_check_types
+        if not DaraCore.is_null(request.instance_start_failure_policy):
+            query['InstanceStartFailurePolicy'] = request.instance_start_failure_policy
         if not DaraCore.is_null(request.launch_template_id):
             query['LaunchTemplateId'] = request.launch_template_id
         if not DaraCore.is_null(request.launch_template_overrides):
@@ -9026,6 +9032,8 @@ class Client(OpenApiClient):
             query['HealthCheckType'] = request.health_check_type
         if not DaraCore.is_null(request.health_check_types):
             query['HealthCheckTypes'] = request.health_check_types
+        if not DaraCore.is_null(request.instance_start_failure_policy):
+            query['InstanceStartFailurePolicy'] = request.instance_start_failure_policy
         if not DaraCore.is_null(request.launch_template_id):
             query['LaunchTemplateId'] = request.launch_template_id
         if not DaraCore.is_null(request.launch_template_overrides):

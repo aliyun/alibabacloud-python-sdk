@@ -61,7 +61,7 @@ class DescribeScalingGroupDiagnoseDetailsResponseBodyDetails(DaraModel):
         status: str = None,
     ):
         # Item type for diagnostics. Possible values:
-        # - AccountArrearage: Checks if the user\\"s account is in arrears.
+        # - AccountArrearage: Checks if the user\"s account is in arrears.
         # - AccountNotEnoughBalance: Checks the account balance.
         # - ElasticStrength: Checks the inventory health of instance types corresponding to the scaling group configuration.
         # - VSwitch: Checks if the switch is available, for example, whether it has been deleted.
