@@ -1,3 +1,7 @@
+2026-12-03 Version: 1.1.5
+- Update API WebSearch: add request parameters SearchEngine.
+
+
 2026-12-02 Version: 1.1.4
 - Generated python 2026-04-01 for DtsAI.
 

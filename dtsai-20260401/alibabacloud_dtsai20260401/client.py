@@ -906,6 +906,8 @@ class Client(OpenApiClient):
             query['RegionId'] = request.region_id
         if not DaraCore.is_null(request.reserved_shrink):
             query['Reserved'] = request.reserved_shrink
+        if not DaraCore.is_null(request.search_engine):
+            query['SearchEngine'] = request.search_engine
         if not DaraCore.is_null(request.url_scope_domains):
             query['UrlScopeDomains'] = request.url_scope_domains
         if not DaraCore.is_null(request.url_scope_mode):
@@ -950,6 +952,8 @@ class Client(OpenApiClient):
             query['RegionId'] = request.region_id
         if not DaraCore.is_null(request.reserved_shrink):
             query['Reserved'] = request.reserved_shrink
+        if not DaraCore.is_null(request.search_engine):
+            query['SearchEngine'] = request.search_engine
         if not DaraCore.is_null(request.url_scope_domains):
             query['UrlScopeDomains'] = request.url_scope_domains
         if not DaraCore.is_null(request.url_scope_mode):

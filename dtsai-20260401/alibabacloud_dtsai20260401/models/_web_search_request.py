@@ -14,6 +14,7 @@ class WebSearchRequest(DaraModel):
         query: str = None,
         region_id: str = None,
         reserved: Dict[str, Any] = None,
+        search_engine: str = None,
         url_scope_domains: str = None,
         url_scope_mode: str = None,
     ):
@@ -29,11 +30,13 @@ class WebSearchRequest(DaraModel):
         # 
         # This parameter is required.
         self.region_id = region_id
-        # This parameter is reserved and does not need to be specified.
+        # Reserved for the system. You do not need to specify this parameter.
         self.reserved = reserved
+        # The search engine to use. A value of baidu specifies Baidu Search. If this parameter is omitted, the current default search policy of the service is used.
+        self.search_engine = search_engine
         # A comma-separated list of domain names. The list can contain up to 100 domain names and be up to 20,480 characters in length. Subdomains are included by default.
         self.url_scope_domains = url_scope_domains
-        # The domain name scope mode. Valid values: allowOnly and deny. You must specify both this parameter and UrlScopeDomains or omit both.
+        # The domain name scope mode. Valid values: allowOnly and deny. This parameter must be specified or omitted together with UrlScopeDomains.
         self.url_scope_mode = url_scope_mode
 
     def validate(self):
@@ -59,6 +62,9 @@ class WebSearchRequest(DaraModel):
         if self.reserved is not None:
             result['Reserved'] = self.reserved
 
+        if self.search_engine is not None:
+            result['SearchEngine'] = self.search_engine
+
         if self.url_scope_domains is not None:
             result['UrlScopeDomains'] = self.url_scope_domains
 
@@ -83,6 +89,9 @@ class WebSearchRequest(DaraModel):
 
         if m.get('Reserved') is not None:
             self.reserved = m.get('Reserved')
+
+        if m.get('SearchEngine') is not None:
+            self.search_engine = m.get('SearchEngine')
 
         if m.get('UrlScopeDomains') is not None:
             self.url_scope_domains = m.get('UrlScopeDomains')
