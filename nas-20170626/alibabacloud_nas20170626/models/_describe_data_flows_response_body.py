@@ -15,9 +15,9 @@ class DescribeDataFlowsResponseBody(DaraModel):
         request_id: str = None,
     ):
         self.data_flow_info = data_flow_info
-        # When the returned results of a request are truncated, you can use NextToken to initiate another request and obtain the remaining results.
+        # The pagination token. If the returned results are truncated, you can use NextToken to initiate another request to retrieve the remaining results.
         self.next_token = next_token
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):

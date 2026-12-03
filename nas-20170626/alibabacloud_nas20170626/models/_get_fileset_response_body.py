@@ -13,7 +13,7 @@ class GetFilesetResponseBody(DaraModel):
     ):
         # The data details.
         self.data = data
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -63,39 +63,39 @@ class GetFilesetResponseBodyData(DaraModel):
         # 
         # Format: `yyyy-MM-dd HH:mm:ss`.
         self.create_time = create_time
-        # The release protection property of the instance. Specifies whether the instance can be released from the console or by calling the [DeleteFileset](https://help.aliyun.com/document_detail/2402263.html) operation.
+        # The release protection property of the instance, which specifies whether the instance can be released from the console or by calling the [DeleteFileset](https://help.aliyun.com/document_detail/2402263.html) operation.
         # 
         # -   true: Release protection is enabled.
         # -   false (default): Release protection is disabled.
         # 
-        # > This property applies only to manual release operations and does not apply to system-initiated release operations.
+        # > This property only restricts manual release operations and does not take effect on system release operations.
         self.deletion_protection = deletion_protection
         # The description of the Fileset.
         self.description = description
-        # The file count usage.
-        # > Only CPFS for Lingjun 2.7.0 and later support this parameter.
+        # The number of used files.
+        # > This parameter is supported only by CPFS for Lingjun 2.7.0 and later.
         self.file_count_usage = file_count_usage
-        # The file system ID.
+        # The ID of the file system.
         # 
-        # - CPFS: The ID must start with `cpfs-`, such as cpfs-125487\\*\\*\\*\\*.
+        # - CPFS: The ID must start with `cpfs-`, such as cpfs-125487\*\*\*\*.
         # 
-        # - CPFS for Lingjun: The ID must start with `bmcpfs-`, such as bmcpfs-0015\\*\\*\\*\\*.
+        # - CPFS for Lingjun: The ID must start with `bmcpfs-`, such as bmcpfs-0015\*\*\*\*.
         self.file_system_id = file_system_id
         # The path of the Fileset in the CPFS file system.
         self.file_system_path = file_system_path
-        # The Fileset ID.
-        # > This parameter is required if the file system type is CPFS.
+        # The ID of the Fileset.
+        # > This parameter is required when the file system type is CPFS.
         self.fset_id = fset_id
         # The quota information.
-        # > Only CPFS for Lingjun 2.7.0 and later support this parameter.
+        # > This parameter is supported only by CPFS for Lingjun 2.7.0 and later.
         self.quota = quota
-        # The capacity usage. Unit: bytes.
-        # > Only CPFS for Lingjun 2.7.0 and later support this parameter.
+        # The used storage capacity. Unit: bytes.
+        # > This parameter is supported only by CPFS for Lingjun 2.7.0 and later.
         self.space_usage = space_usage
         # The status of the Fileset. Valid values:
         # 
         # - CREATING: The Fileset is being created.
-        # - CREATED: The Fileset is created and running as expected. 
+        # - CREATED: The Fileset is created and running normally. 
         # - RELEASING: The Fileset is being released.
         # - RELEASED: The Fileset is deleted.
         self.status = status
@@ -192,7 +192,7 @@ class GetFilesetResponseBodyDataQuota(DaraModel):
         file_count_limit: int = None,
         size_limit: int = None,
     ):
-        # The file count limit of the quota. Value range:
+        # The file count limit of the quota. Valid values:
         # 
         # - Minimum value: 10,000.
         # 
@@ -200,11 +200,11 @@ class GetFilesetResponseBodyDataQuota(DaraModel):
         self.file_count_limit = file_count_limit
         # The total capacity limit of the quota. Unit: bytes.
         # 
-        # Value range:
+        # Valid values:
         # 
         # - Minimum value: 10,737,418,240 (10 GiB).
         # 
-        # - Increment: 1,073,741,824 (1 GiB).
+        # - Step size: 1,073,741,824 (1 GiB).
         self.size_limit = size_limit
 
     def validate(self):

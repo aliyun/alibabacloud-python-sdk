@@ -14,38 +14,38 @@ class GetProtocolMountTargetRequest(DaraModel):
         next_token: str = None,
         protocol_service_id: str = None,
     ):
-        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but make sure that the token is unique among different requests.
+        # The client token that is used to ensure the idempotence of the request. You can generate the value on your client to ensure that the value is unique across different requests.
         # 
-        # The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
+        # The ClientToken parameter supports only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
         # 
-        # > If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId may vary for each API request.
+        # > If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId of each API request may be different.
         self.client_token = client_token
-        # The export directory ID of the protocol service. **Required**.
+        # The ID of the protocol service export directory. **Required**.
         # 
         # **How to obtain**:
         # - Call the [CreateProtocolMountTarget](https://www.alibabacloud.com/help/en/cpfs/cpfsonecs/developer-reference/api-nas-2017-06-26-createprotocolmounttarget-cpfs) operation to create an export directory and obtain the ExportId from the response.
-        # - Or call the [DescribeProtocolMountTarget](https://www.alibabacloud.com/help/en/cpfs/cpfsonecs/developer-reference/api-nas-2017-06-26-describeprotocolmounttarget-cpfs) operation to query the list of export directories and obtain the ExportId from the response.
+        # - Alternatively, call the [DescribeProtocolMountTarget](https://www.alibabacloud.com/help/en/cpfs/cpfsonecs/developer-reference/api-nas-2017-06-26-describeprotocolmounttarget-cpfs) operation to query the export directory list and obtain the ExportId from the response.
         # 
         # This parameter is required.
         self.export_id = export_id
-        # The file system ID.
+        # The ID of the file system.
         # 
-        # - CPFS: The ID must start with `cpfs-`, such as cpfs-125487\\*\\*\\*\\*.
+        # - CPFS: The ID must start with `cpfs-`, such as cpfs-125487\*\*\*\*.
         # 
-        # - CPFS for Lingjun: The ID must start with `bmcpfs-`, such as bmcpfs-0015\\*\\*\\*\\*.
-        # - CPFS SE: The ID must start with `cpfsse-`, such as cpfsse-022c71b134\\*\\*\\*\\*.
+        # - CPFS for Lingjun: The ID must start with `bmcpfs-`, such as bmcpfs-0015\*\*\*\*.
+        # - CPFS SE: The ID must start with `cpfsse-`, such as cpfsse-022c71b134\*\*\*\*.
         # 
         # This parameter is required.
         self.file_system_id = file_system_id
-        # The number of results returned per query.
+        # The maximum number of entries to return for a single request.
         # 
         # Valid values: 10 to 100. Default value: 20.
         self.max_results = max_results
-        # The pagination token that is used in the next request to retrieve a new page of results. If the return results are truncated, use NextToken to initiate another request to retrieve the content after the current truncation position.
+        # The next token. If the response is truncated, you can use NextToken to send another request to retrieve the remaining results.
         self.next_token = next_token
-        # The protocol service ID. **Required**.
+        # The ID of the protocol service. **Required**.
         # 
-        # **How to obtain**: Call the [DescribeProtocolService](https://www.alibabacloud.com/help/en/cpfs/cpfsonecs/developer-reference/api-nas-2017-06-26-describeprotocolservice-cpfs) operation to query the list of protocol services and obtain the ProtocolServiceId from the response.
+        # **How to obtain**: Call the [DescribeProtocolService](https://www.alibabacloud.com/help/en/cpfs/cpfsonecs/developer-reference/api-nas-2017-06-26-describeprotocolservice-cpfs) operation to query the protocol service list and obtain the ProtocolServiceId from the response.
         # 
         # This parameter is required.
         self.protocol_service_id = protocol_service_id

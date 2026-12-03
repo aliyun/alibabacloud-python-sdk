@@ -16,19 +16,19 @@ class DescribeAccessPointsRequest(DaraModel):
         next_token: str = None,
         tag: List[main_models.DescribeAccessPointsRequestTag] = None,
     ):
-        # The permission group name.
+        # The name of the permission group.
         # 
-        # This parameter is required if the file system is a General-purpose NAS file system.
+        # This parameter is required when the target file system is a General-purpose NAS file system.
         # 
         # Default permission group: DEFAULT_VPC_GROUP_NAME (the default permission group for VPCs).
         self.access_group = access_group
         # The file system ID.
         self.file_system_id = file_system_id
-        # The number of results for each query.
+        # The number of entries to return for each query.
         # 
         # Valid values: 10 to 100. Default value: 10.
         self.max_results = max_results
-        # The query token. Set the value to the NextToken value returned in the previous API call.
+        # The query token. Set the value to the NextToken value returned by the previous API call.
         self.next_token = next_token
         # The list of access point tags.
         self.tag = tag
@@ -96,18 +96,18 @@ class DescribeAccessPointsRequestTag(DaraModel):
         # Limits:
         # 
         # - Valid values of N: 1 to 20.
-        # - The tag key can be up to 128 characters in length.
-        # - The tag key cannot start with aliyun or acs:.
-        # - The tag key cannot contain http:// or https://.
+        # - It can be up to 128 characters in length.
+        # - It cannot start with aliyun or acs:.
+        # - It cannot contain http:// or https://.
         self.key = key
         # The tag value.
         # 
         # Limits:
         # 
         # - Valid values of N: 1 to 20.
-        # - The tag value can be up to 128 characters in length.
-        # - The tag value cannot start with aliyun or acs:.
-        # - The tag value cannot contain http:// or https://.
+        # - It can be up to 128 characters in length.
+        # - It cannot start with aliyun or acs:.
+        # - It cannot contain http:// or https://.
         self.value = value
 
     def validate(self):

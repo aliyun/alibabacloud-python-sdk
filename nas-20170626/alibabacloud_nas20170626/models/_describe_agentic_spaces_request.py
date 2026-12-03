@@ -25,7 +25,7 @@ class DescribeAgenticSpacesRequest(DaraModel):
         # 
         # Valid values: 10 to 100. Default value: 20.
         self.max_results = max_results
-        # The query token. Set the value to the NextToken value returned from the previous call.
+        # The query token. Set the value to the NextToken value returned from the previous API call.
         self.next_token = next_token
 
     def validate(self):

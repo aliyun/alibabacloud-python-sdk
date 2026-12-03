@@ -17,11 +17,12 @@ class DescribeRegionsRequest(DaraModel):
         # - all: all types
         # - standard: General-purpose NAS (default)
         # - extreme: Extreme NAS
-        # - cpfs: Cloud Parallel File Storage
+        # - cpfs: CPFS
+        # - bmcpfs: CPFS for Lingjun
         self.file_system_type = file_system_type
-        # The page number.
+        # The page number of the list.
         # 
-        # Default value: 1.
+        # Starting value (default value): 1.
         self.page_number = page_number
         # The number of regions per page in a paging query.
         # 

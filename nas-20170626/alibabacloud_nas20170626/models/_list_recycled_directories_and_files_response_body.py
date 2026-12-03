@@ -14,13 +14,13 @@ class ListRecycledDirectoriesAndFilesResponseBody(DaraModel):
         next_token: str = None,
         request_id: str = None,
     ):
-        # The collection of files or directories in the recycle bin.
+        # The collection of information about files or directories in the recycle bin.
         self.entries = entries
-        # The pagination token for the next page.
+        # The token for the next page.
         # 
-        # If a single query does not return all files and directories, a non-empty NextToken is returned. You can pass the correct NextToken in subsequent queries to continue retrieving results.
+        # If the query does not return all files and directories, a non-empty NextToken is returned. You can use the returned NextToken to continue the query.
         self.next_token = next_token
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -76,25 +76,25 @@ class ListRecycledDirectoriesAndFilesResponseBodyEntries(DaraModel):
         size: int = None,
         type: str = None,
     ):
-        # The most recent access time. The time follows the ISO 8601 standard in UTC. Format: yyyy-MM-ddTHH:mm:ssZ.
+        # The last access time. The time is displayed in UTC and formatted in accordance with the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
         self.atime = atime
-        # The most recent metadata modification time. The time follows the ISO 8601 standard in UTC. Format: yyyy-MM-ddTHH:mm:ssZ.
+        # The last modification time of the metadata. The time is displayed in UTC and formatted in accordance with the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
         self.ctime = ctime
-        # The time when the file or directory was deleted. The time follows the ISO 8601 standard in UTC. Format: yyyy-MM-ddTHH:mm:ssZ.
+        # The time when the file or directory was deleted. The time is displayed in UTC and formatted in accordance with the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
         self.delete_time = delete_time
         # The FileId of the file or directory.
         self.file_id = file_id
         # The inode of the file or directory.
         self.inode = inode
-        # The most recent modification time. The time follows the ISO 8601 standard in UTC. Format: yyyy-MM-ddTHH:mm:ssZ.
+        # The last modification time. The time is displayed in UTC and formatted in accordance with the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
         self.mtime = mtime
-        # The name of the file or directory before deletion.
+        # The name of the file or directory before it was deleted.
         self.name = name
-        # The file size. Unit: bytes.
+        # The size of the file. Unit: bytes.
         # 
-        # When Type is set to Directory, the value 0 is returned.
+        # If Type is set to Directory, 0 is returned.
         self.size = size
-        # The object type. Valid values:
+        # The returned object type. Valid values:
         # 
         # - File: file
         # - Directory: folder

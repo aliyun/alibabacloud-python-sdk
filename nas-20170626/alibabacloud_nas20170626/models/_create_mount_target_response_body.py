@@ -14,9 +14,9 @@ class CreateMountTargetResponseBody(DaraModel):
     ):
         # The IPv4 mount target.
         self.mount_target_domain = mount_target_domain
-        # The mount target information.
+        # The collection of mount target information.
         self.mount_target_extra = mount_target_extra
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -58,7 +58,7 @@ class CreateMountTargetResponseBodyMountTargetExtra(DaraModel):
         self,
         dual_stack_mount_target_domain: str = None,
     ):
-        # The IPv4 and IPv6 dual-stack mount target.
+        # The dual-stack mount target that supports both IPv4 and IPv6.
         self.dual_stack_mount_target_domain = dual_stack_mount_target_domain
 
     def validate(self):

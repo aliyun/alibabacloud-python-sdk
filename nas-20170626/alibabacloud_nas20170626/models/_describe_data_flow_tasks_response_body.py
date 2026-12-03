@@ -14,9 +14,9 @@ class DescribeDataFlowTasksResponseBody(DaraModel):
         request_id: str = None,
         task_info: main_models.DescribeDataFlowTasksResponseBodyTaskInfo = None,
     ):
-        # If the returned results are truncated, you can use NextToken to initiate a new request to retrieve the content after the truncation point.
+        # The token used to retrieve the next page of results when the returned results are truncated.
         self.next_token = next_token
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
         self.task_info = task_info
 
@@ -386,6 +386,7 @@ class DescribeDataFlowTasksResponseBodyTaskInfoTaskProgressStats(DaraModel):
         files_done: int = None,
         files_total: int = None,
         remain_time: int = None,
+        scan_finished: bool = None,
     ):
         self.actual_bytes = actual_bytes
         self.actual_files = actual_files
@@ -395,6 +396,7 @@ class DescribeDataFlowTasksResponseBodyTaskInfoTaskProgressStats(DaraModel):
         self.files_done = files_done
         self.files_total = files_total
         self.remain_time = remain_time
+        self.scan_finished = scan_finished
 
     def validate(self):
         pass
@@ -428,6 +430,9 @@ class DescribeDataFlowTasksResponseBodyTaskInfoTaskProgressStats(DaraModel):
         if self.remain_time is not None:
             result['RemainTime'] = self.remain_time
 
+        if self.scan_finished is not None:
+            result['ScanFinished'] = self.scan_finished
+
         return result
 
     def from_map(self, m: dict = None):
@@ -455,6 +460,9 @@ class DescribeDataFlowTasksResponseBodyTaskInfoTaskProgressStats(DaraModel):
 
         if m.get('RemainTime') is not None:
             self.remain_time = m.get('RemainTime')
+
+        if m.get('ScanFinished') is not None:
+            self.scan_finished = m.get('ScanFinished')
 
         return self
 

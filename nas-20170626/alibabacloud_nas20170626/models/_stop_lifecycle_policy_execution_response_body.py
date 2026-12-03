@@ -10,15 +10,15 @@ class StopLifecyclePolicyExecutionResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The request ID.
+        # The ID of the request.
         # 
-        # A request ID is returned regardless of whether the call is successful.
+        # A request ID is returned regardless of whether the API call succeeds.
         self.request_id = request_id
-        # The request status.
+        # The status of the request.
         # 
         # Valid values:
         # 
-        # - true: The request was successful.
+        # - true: The request succeeded.
         # - false: The request failed.
         self.success = success
 

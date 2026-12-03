@@ -92,11 +92,11 @@ class DescribeFilesystemsVscAttachInfoRequestRoleChain(DaraModel):
         role_arn: str = None,
         role_type: str = None,
     ):
-        # The UID of the Alibaba Cloud account (the primary account UID). This parameter specifies the Alibaba Cloud account for which the service assumes the role.
+        # The UID of the Alibaba Cloud account (the UID of the primary account), which specifies the Alibaba Cloud account for which the service assumes the role.
         self.assume_role_for = assume_role_for
         # The resource descriptor of the specified role. Format: acs:ram::$accountID:role/$roleName.
         self.role_arn = role_arn
-        # The role type. Valid values: service and user.
+        # The type of the role. Valid values: service and user.
         self.role_type = role_type
 
     def validate(self):

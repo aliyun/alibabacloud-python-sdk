@@ -18,9 +18,9 @@ class DescribeCpfsAccessPointsResponseBody(DaraModel):
     ):
         # The access point information.
         self.access_points = access_points
-        # The page number of the list.
+        # The page number.
         self.page_number = page_number
-        # The number of results per page.
+        # The number of entries returned per page.
         # Valid values: 1 to 100.                              
         # Default value: 10.
         self.page_size = page_size
@@ -95,17 +95,17 @@ class DescribeCpfsAccessPointsResponseBodyAccessPoints(DaraModel):
         status: str = None,
         tags: List[main_models.DescribeCpfsAccessPointsResponseBodyAccessPointsTags] = None,
     ):
-        # The Alibaba Cloud Resource Name (ARN) of the access point.
+        # The ARN of the access point.
         self.arn = arn
         # The access point ID.
         self.access_point_id = access_point_id
-        # The time when the access point was created. The time follows the ISO 8601 standard in UTC. Format: yyyy-MM-ddTHH:mm:ssZ.
+        # The time when the access point was created. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
         self.create_time = create_time
         # The description of the access point.
         self.description = description
         # The file system ID.
         self.file_system_id = file_system_id
-        # The time when the access point was last modified. The time follows the ISO 8601 standard in UTC. Format: yyyy-MM-ddTHH:mm:ssZ.
+        # The time when the access point was modified. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
         self.modify_time = modify_time
         # The region ID.
         self.region_id = region_id
@@ -115,14 +115,14 @@ class DescribeCpfsAccessPointsResponseBodyAccessPoints(DaraModel):
         # 
         # Valid values:
         # 
-        # - Active: available.
-        # - Inactive: unavailable.
-        # - Pending: being created.
-        # - Deleting: being deleted.
+        # - Active: The access point is available.
+        # - Inactive: The access point is unavailable.
+        # - Pending: The access point is being created.
+        # - Deleting: The access point is being deleted.
         # 
         # > You can mount the file system only when the status is Active.
         self.status = status
-        # The list of tags for the CPFS access point.
+        # The tags of the CPFS access point.
         self.tags = tags
 
     def validate(self):
@@ -259,9 +259,9 @@ class DescribeCpfsAccessPointsResponseBodyAccessPointsRootDirectory(DaraModel):
         # 
         # Valid values:
         # 
-        # - Unknown: the root path status is unknown.
-        # - NotExist: the root path does not exist. It may have been deleted by the user.
-        # - Ready: the root path status is normal.
+        # - Unknown: The status of the root path is unknown.
+        # - NotExist: The root path does not exist. It may have been deleted.
+        # - Ready: The root path is normal.
         self.root_path_status = root_path_status
 
     def validate(self):

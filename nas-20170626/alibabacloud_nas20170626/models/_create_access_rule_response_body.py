@@ -10,7 +10,7 @@ class CreateAccessRuleResponseBody(DaraModel):
         access_rule_id: str = None,
         request_id: str = None,
     ):
-        # The ID of the permission rule.
+        # The ID of the permission group rule.
         self.access_rule_id = access_rule_id
         # The request ID.
         self.request_id = request_id

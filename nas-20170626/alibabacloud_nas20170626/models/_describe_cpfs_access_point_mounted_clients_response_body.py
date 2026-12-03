@@ -18,9 +18,9 @@ class DescribeCpfsAccessPointMountedClientsResponseBody(DaraModel):
     ):
         # The clients mounted to the access point.
         self.mounted_client = mounted_client
-        # The page number of the list.
+        # The page number.
         self.page_number = page_number
-        # The number of entries per page. Valid values: 1 to 100. Default value: 10.
+        # The number of entries returned on each page. Valid values: 1 to 100. Default value: 10.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
@@ -86,9 +86,7 @@ class DescribeCpfsAccessPointMountedClientsResponseBodyMountedClient(DaraModel):
         client_id: str = None,
         client_ip: str = None,
     ):
-        # The type of the client mounted to the access point. Valid values:
-        # - vsc
-        # - tcp
+        # The channel type of the client mounted to the access point, such as vsc or tcp.
         self.channel_type = channel_type
         # The ID of the client mounted to the access point.
         self.client_id = client_id

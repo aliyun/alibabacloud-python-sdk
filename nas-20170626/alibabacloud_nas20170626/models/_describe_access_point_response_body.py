@@ -73,29 +73,29 @@ class DescribeAccessPointResponseBodyAccessPoint(DaraModel):
         v_switch_id: str = None,
         vpc_id: str = None,
     ):
-        # The access point ARN.
+        # The ARN of the access point.
         self.arn = arn
-        # The permission group name.
+        # The name of the permission group.
         self.access_group = access_group
         # The access point ID.
         self.access_point_id = access_point_id
-        # The access point name.
+        # The name of the access point.
         self.access_point_name = access_point_name
-        # AgenticSpace Id。
+        # The AgenticSpace ID.
         self.agentic_space_id = agentic_space_id
-        # The time when the access point was created. Format: Unix/POSIX timestamp.
+        # The creation time of the access point. Format: UNIX/POSIX timestamp.
         self.create_time = create_time
-        # The time when the access point was created. The time follows the ISO 8601 standard. Format: yyyy-MM-ddTHH:mm:ssZ.
+        # The creation time of the AgenticSpace. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
         self.create_time_utc = create_time_utc
-        # The access point domain name.
+        # The domain name of the access point.
         self.domain_name = domain_name
         # Indicates whether the RAM policy is enabled.
         self.enabled_ram = enabled_ram
         # The file system ID.
         self.file_system_id = file_system_id
-        # The time when the access point was last modified. Format: Unix/POSIX timestamp.
+        # The modification time of the access point. Format: UNIX/POSIX timestamp.
         self.modify_time = modify_time
-        # The time when the access point was last modified. The time follows the ISO 8601 standard. Format: yyyy-MM-ddTHH:mm:ssZ.
+        # The update time of the AgenticSpace. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
         self.modify_time_utc = modify_time_utc
         # The POSIX user.
         self.posix_user = posix_user
@@ -103,32 +103,26 @@ class DescribeAccessPointResponseBodyAccessPoint(DaraModel):
         self.region_id = region_id
         # The root directory.
         self.root_path = root_path
-        # The root directory creation permissions.
+        # The creation permissions for the root directory.
         self.root_path_permission = root_path_permission
-        # The current root directory status.
+        # The current status of the root directory. Valid values:
         # 
-        # Valid values:
-        # 
-        # - 0: The root path status is unknown.
-        # - 1: The root path does not exist. It may have been deleted by the user.
-        # - 2: The root path status is normal.
+        # - 0: The status of the root path is unknown.
+        # - 1: The root path does not exist and may have been deleted by the user.
+        # - 2: The status of the root path is normal.
         self.root_path_status = root_path_status
-        # The current access point status.
+        # The current status of the access point. Valid values:
         # 
-        # Valid values:
-        # 
-        # - Active: active
-        # - Inactive: inactive
-        # - Pending: being created
-        # - Deleting: being deleted
+        # - active: The access point is available.
+        # - inactive: The access point is unavailable.
+        # - pending: The access point is being created.
+        # - deleting: The access point is being deleted.
         self.status = status
-        # The list of access point tags.
+        # The list of tags for the access point.
         self.tags = tags
         # The vSwitch ID.
         self.v_switch_id = v_switch_id
-        # The VPC ID.
-        # 
-        # The VPC must be the same as the VPC of the Elastic Computing Service (ECS) server to be mounted.
+        # The VPC ID. The VPC must be the same as the VPC of the Elastic Computing Service (ECS) server to which the file system is to be mounted.
         self.vpc_id = vpc_id
 
     def validate(self):
@@ -329,9 +323,9 @@ class DescribeAccessPointResponseBodyAccessPointRootPathPermission(DaraModel):
         owner_user_id: int = None,
         permission: str = None,
     ):
-        # The file group ID.
+        # The ID of the owner user group.
         self.owner_group_id = owner_group_id
-        # The file owner ID.
+        # The ID of the owner user.
         self.owner_user_id = owner_user_id
         # The POSIX permissions.
         self.permission = permission
@@ -375,11 +369,11 @@ class DescribeAccessPointResponseBodyAccessPointPosixUser(DaraModel):
         posix_secondary_group_ids: List[int] = None,
         posix_user_id: int = None,
     ):
-        # The POSIX user group ID.
+        # The ID of the POSIX user group.
         self.posix_group_id = posix_group_id
-        # The secondary user group IDs.
+        # The IDs of the secondary user groups.
         self.posix_secondary_group_ids = posix_secondary_group_ids
-        # The POSIX user ID.
+        # The ID of the POSIX user.
         self.posix_user_id = posix_user_id
 
     def validate(self):

@@ -10,9 +10,9 @@ class CreateAgenticSpaceResponseBody(DaraModel):
         agentic_space_id: str = None,
         request_id: str = None,
     ):
-        # The Agentic space ID. This is a globally unique identifier assigned by the system after the Agentic space (an independent workspace allocated to a single agent end user in AgenticFS) is created.
+        # The ID of the Agentic space. The globally unique identifier assigned by the system after the Agentic space (an independent workspace allocated to a single agent end user in AgenticFS) is created.
         self.agentic_space_id = agentic_space_id
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):

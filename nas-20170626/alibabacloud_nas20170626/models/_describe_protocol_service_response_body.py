@@ -14,11 +14,11 @@ class DescribeProtocolServiceResponseBody(DaraModel):
         protocol_services: List[main_models.DescribeProtocolServiceResponseBodyProtocolServices] = None,
         request_id: str = None,
     ):
-        # The marker used to retrieve the remaining protocol services.
+        # The pagination token that is used to query the remaining protocol services.
         self.next_token = next_token
-        # The list of protocol service information.
+        # The list of protocol services.
         self.protocol_services = protocol_services
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -80,16 +80,16 @@ class DescribeProtocolServiceResponseBodyProtocolServices(DaraModel):
         v_switch_id: str = None,
         vpc_id: str = None,
     ):
-        # The time when the protocol service was created, in UTC.
+        # The time when the protocol service was created. The time is displayed in UTC.
         self.create_time = create_time
         # The description of the protocol service.
         # 
         # Limits:
         # - The description must be 2 to 128 characters in length.
         # - The description must start with a letter and cannot start with `http://` or `https://`.
-        # - The description can contain digits, colons (:), underscores (_), or hyphens (-).
+        # - The description can contain digits, colons (:), underscores (_), and hyphens (-).
         self.description = description
-        # The file system ID.
+        # The ID of the file system.
         self.file_system_id = file_system_id
         # The base throughput of the protocol node. Unit: MB/s.
         self.instance_base_throughput = instance_base_throughput
@@ -97,37 +97,37 @@ class DescribeProtocolServiceResponseBodyProtocolServices(DaraModel):
         self.instance_burst_throughput = instance_burst_throughput
         # The memory cache size of the protocol node. Unit: GiB.
         self.instance_ram = instance_ram
-        # The time when the protocol service was last modified, in UTC.
+        # The time when the protocol service was modified. The time is displayed in UTC.
         self.modify_time = modify_time
-        # The total number of CPFS directories and filesets exported in this protocol service.
+        # The total number of exported CPFS directories and filesets in the protocol service.
         self.mount_target_count = mount_target_count
-        # The protocol service ID.
+        # The ID of the protocol service.
         self.protocol_service_id = protocol_service_id
-        # The specification of the protocol service cluster.
-        # - Valid values: General
-        # - Default value: General
+        # The specifications of the protocol cluster.
+        # - Valid values: General.
+        # - Default value: General.
         self.protocol_spec = protocol_spec
         # The throughput of the protocol service. Unit: MB/s.
         self.protocol_throughput = protocol_throughput
         # The protocol type supported by the protocol service.
         # 
         # Valid values:
-        #  - NFS: The protocol service supports NFS protocol access.
+        #  - NFS: The protocol service supports access over the NFS protocol.
         self.protocol_type = protocol_type
         # The status of the protocol service.
         # 
         # Valid values:
         # - Creating: The protocol service is being created.
-        # - Starting: The protocol service is being started.
+        # - Starting: The protocol service is starting.
         # - Running: The protocol service is available.
         # - Updating: The protocol service is being updated.
         # - Deleting: The protocol service is being deleted.
-        # - Stopping: The protocol service is being stopped.
+        # - Stopping: The protocol service is stopping.
         # - Stopped: The protocol service is stopped.
         self.status = status
-        # The vSwitch ID associated with the protocol service.
+        # The ID of the vSwitch associated with the protocol service.
         self.v_switch_id = v_switch_id
-        # The VPC ID associated with the protocol service.
+        # The ID of the VPC associated with the protocol service.
         self.vpc_id = vpc_id
 
     def validate(self):

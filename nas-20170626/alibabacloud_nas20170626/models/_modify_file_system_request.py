@@ -13,22 +13,22 @@ class ModifyFileSystemRequest(DaraModel):
         file_system_id: str = None,
         options: main_models.ModifyFileSystemRequestOptions = None,
     ):
-        # The auto-scaling configuration.
+        # The automatic expansion configuration.
         self.auto_upgrade_config = auto_upgrade_config
         # The description of the file system.
         # 
         # Limits:
         # 
         # - The description must be 2 to 128 characters in length.
-        # - The description must start with a letter or Chinese character and cannot start with `http://` or `https://`.
-        # - The description can contain digits, colons (:), underscores (_), or hyphens (-).
+        # - It must start with a letter or a Chinese character, and cannot start with `http://` or `https://`.
+        # - It can contain digits, colons (:), underscores (_), and hyphens (-).
         self.description = description
-        # The file system ID.
+        # The ID of the file system.
         # 
         # - General-purpose NAS: `31a8e4****`.
         # 
-        # - Extreme NAS: The ID must start with `extreme-`, for example, `extreme-0015****`.
-        # - Cloud Parallel File Storage (CPFS): The ID must start with `cpfs-`, for example, `cpfs-125487****`.
+        # - Extreme NAS: must start with `extreme-`, such as `extreme-0015****`.
+        # - CPFS: must start with `cpfs-`, such as `cpfs-125487****`.
         # 
         # This parameter is required.
         self.file_system_id = file_system_id
@@ -85,15 +85,15 @@ class ModifyFileSystemRequestOptions(DaraModel):
         enable_oplock: bool = None,
         vsc_access_point_access_only: bool = None,
     ):
-        # Specifies whether to enable the SMB Access-Based Enumeration (ABE) feature.
+        # Specifies whether to enable the SMB ABE access control feature.
         self.enable_abe = enable_abe
         # Specifies whether to enable the OpLock feature.
         # Valid values:
         # - true: Enabled.
         # - false: Disabled.
-        # > Only file systems of the SMB Protocol Type are supported.
+        # > This parameter is supported only for file systems of the SMB Protocol Type.
         self.enable_oplock = enable_oplock
-        # Specifies whether the Lingjun VSC mount target supports only access point-based access.
+        # Specifies whether to enable AP-only access for VSC mount targets.
         self.vsc_access_point_access_only = vsc_access_point_access_only
 
     def validate(self):
@@ -136,13 +136,13 @@ class ModifyFileSystemRequestAutoUpgradeConfig(DaraModel):
         step: int = None,
         time: int = None,
     ):
-        # The capacity usage threshold.
+        # The capacity usage threshold. Valid values: 1 to 99.
         self.capacity_used_ratio = capacity_used_ratio
-        # Specifies whether to enable auto-scaling.
+        # Specifies whether to enable automatic expansion.
         self.enabled = enabled
-        # The scaling increment.
+        # The expansion step. The step must be a multiple of 100 GiB.
         self.step = step
-        # The duration.
+        # The duration. The minimum duration is 5 minutes, and the maximum duration is 24 hours. Unit: minutes.
         self.time = time
 
     def validate(self):

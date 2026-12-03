@@ -21,17 +21,15 @@ class DescribeLifecyclePolicyLogsResponseBody(DaraModel):
         self.lifecycle_policy_logs = lifecycle_policy_logs
         # The page number.
         self.page_number = page_number
-        # The number of log entries returned on each page.
+        # The number of entries per page.
         self.page_size = page_size
         # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the request is successful.
-        # 
-        # Valid values:
+        # Indicates whether the request is successful. Valid values:
         # - true: The request is successful.
         # - false: The request fails.
         self.success = success
-        # The total number of log entries.
+        # The total number of logs.
         self.total_count = total_count
 
     def validate(self):
@@ -110,22 +108,22 @@ class DescribeLifecyclePolicyLogsResponseBodyLifecyclePolicyLogs(DaraModel):
         self.delete_rules = delete_rules
         # The execution paths specified for the retrieval task.
         self.paths = paths
-        # The file data retrieval rules.
+        # The data retrieval rules for files.
         self.retrieve_rules = retrieve_rules
         # The status of the data retrieval task. Valid values:
-        # - PENDING: The task is being created.
-        # - RUNNING: The task is running.
-        # - STOPPED: The task is stopped.
-        # - FINISHED: The task is completed.
-        # - FAILED: The task fails.
+        # - PENDING: Creating
+        # - RUNNING: Running
+        # - STOPPED: Stopped
+        # - FINISHED: Finished
+        # - FAILED: Failed
         self.status = status
         # The tiered storage type. Valid values:
-        # - InfrequentAccess: IA storage class. This is the default value.
+        # - InfrequentAccess: IA storage class (default).
         # - Archive: Archive storage class.
         self.storage_type = storage_type
         # The task summary.
         self.summary = summary
-        # The file data transition rules.
+        # The data transition rules for files.
         self.transit_rules = transit_rules
 
     def validate(self):
@@ -222,15 +220,11 @@ class DescribeLifecyclePolicyLogsResponseBodyLifecyclePolicyLogsTransitRules(Dar
         attribute: str = None,
         threshold: str = None,
     ):
-        # The attribute of the rule.
-        # 
-        # Valid values:
-        # - Atime: The last access time of the file.
+        # The attribute of the rule. Valid values:
+        # - Atime: the last access time of the file.
         self.attribute = attribute
-        # The threshold of the rule.
-        # 
-        # Valid values:
-        # - If Attribute is set to Atime, the value indicates the number of days a file has not been accessed. Valid values: 1 to 365.
+        # The threshold of the rule. Valid values:
+        # - If Attribute is set to Atime, the value indicates the number of days that a file has not been accessed. Valid values: 1 to 365.
         self.threshold = threshold
 
     def validate(self):
@@ -266,7 +260,7 @@ class DescribeLifecyclePolicyLogsResponseBodyLifecyclePolicyLogsRetrieveRules(Da
         threshold: str = None,
     ):
         # The attribute of the rule. Valid values:
-        # - RetrieveType: The retrieval method.
+        # - RetrieveType: the retrieval method.
         self.attribute = attribute
         # The threshold of the rule. Valid values:
         # - RetrieveType:
@@ -306,15 +300,11 @@ class DescribeLifecyclePolicyLogsResponseBodyLifecyclePolicyLogsDeleteRules(Dara
         attribute: str = None,
         threshold: str = None,
     ):
-        # The attribute of the rule.
-        # 
-        # Valid values:
-        # - Atime: The last access time of the file.
+        # The attribute of the rule. Valid values:
+        # - Atime: the last access time of the file.
         self.attribute = attribute
-        # The threshold of the rule.
-        # 
-        # Valid values:
-        # - If Attribute is set to Atime, the value indicates the number of days a file has not been accessed. Valid values: 1 to 365.
+        # The threshold of the rule. Valid values:
+        # - If Attribute is set to Atime, the value indicates the number of days that a file has not been accessed. Valid values: 1 to 365.
         self.threshold = threshold
 
     def validate(self):

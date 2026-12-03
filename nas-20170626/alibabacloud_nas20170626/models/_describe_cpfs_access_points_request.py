@@ -21,15 +21,15 @@ class DescribeCpfsAccessPointsRequest(DaraModel):
         self.access_point_id = access_point_id
         # The file system ID.
         # 
-        # - CPFS: The ID must start with `cpfs-`, such as cpfs-099394bd928c****.
+        # - CPFS: The ID must start with `cpfs-`. Example: cpfs-099394bd928c****.
         # 
-        # - CPFS for Lingjun: The ID must start with `bmcpfs-`, such as bmcpfs-290w65p03ok64ya****.
+        # - CPFS for Lingjun: The ID must start with `bmcpfs-`. Example: bmcpfs-290w65p03ok64ya****.
         # 
         # This parameter is required.
         self.file_system_id = file_system_id
-        # The page number of the list.
+        # The page number.
         self.page_number = page_number
-        # The number of results per query.
+        # The number of entries to return on each page.
         # Valid values: 1 to 100.
         # Default value: 10.
         self.page_size = page_size
@@ -37,7 +37,7 @@ class DescribeCpfsAccessPointsRequest(DaraModel):
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The list of tags for the CPFS access point.
+        # The tags of the CPFS access point.
         self.tag = tag
 
     def validate(self):

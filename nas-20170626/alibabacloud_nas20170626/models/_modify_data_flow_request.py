@@ -43,9 +43,9 @@ class ModifyDataFlowRequest(DaraModel):
         self.dry_run = dry_run
         # The file system ID.
         # 
-        # - CPFS: The ID must start with `cpfs-`, such as cpfs-125487\\*\\*\\*\\*.
+        # - CPFS: The ID must start with `cpfs-`, such as cpfs-125487\*\*\*\*.
         # 
-        # - CPFS for Lingjun: The ID must start with `bmcpfs-`, such as bmcpfs-0015\\*\\*\\*\\*.
+        # - CPFS for Lingjun: The ID must start with `bmcpfs-`, such as bmcpfs-0015\*\*\*\*.
         # 
         # This parameter is required.
         self.file_system_id = file_system_id

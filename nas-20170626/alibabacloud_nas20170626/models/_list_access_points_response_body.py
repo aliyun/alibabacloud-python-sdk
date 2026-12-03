@@ -17,7 +17,7 @@ class ListAccessPointsResponseBody(DaraModel):
     ):
         # The access point information.
         self.access_points = access_points
-        # The query token. Set this parameter to the value of NextToken that was returned in the previous API call.
+        # The query token. The value is the NextToken parameter value returned by the previous API call.
         self.next_token = next_token
         # Id of the request
         # 
@@ -96,60 +96,56 @@ class ListAccessPointsResponseBodyAccessPoints(DaraModel):
         v_switch_id: str = None,
         vpc_id: str = None,
     ):
-        # The access point ARN.
+        # The ARN of the access point.
         self.arn = arn
-        # The permission group name.
+        # The name of the permission group.
         self.access_group = access_group
-        # The access point ID.
+        # The ID of the access point.
         self.access_point_id = access_point_id
-        # The access point name.
+        # The name of the access point.
         self.access_point_name = access_point_name
-        # AgenticSpace Id。
+        # The AgenticSpace ID.
         self.agentic_space_id = agentic_space_id
-        # The time when the access point was created. The time follows the ISO 8601 standard and is displayed in UTC. Format: yyyy-MM-ddTHH:mm:ssZ.
+        # The time when the access point was created. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
         self.create_time = create_time
-        # The time when the agentic space was created. The time follows the ISO 8601 standard. Format: yyyy-MM-ddTHH:mm:ssZ.
+        # The time when the Agentic space was created. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
         self.create_time_utc = create_time_utc
         # The domain name of the access point.
         self.domain_name = domain_name
-        # Indicates whether the RAM policy is enabled.
+        # Specifies whether the RAM policy is enabled.
         self.enabled_ram = enabled_ram
-        # The file system ID.
+        # The ID of the file system.
         self.file_system_id = file_system_id
-        # The time when the access point was last modified. The time follows the ISO 8601 standard and is displayed in UTC. Format: yyyy-MM-ddTHH:mm:ssZ.
+        # The time when the access point was modified. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
         self.modify_time = modify_time
-        # The time when the agentic space was last modified. The time follows the ISO 8601 standard. Format: yyyy-MM-ddTHH:mm:ssZ.
+        # The time when the Agentic space was updated. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
         self.modify_time_utc = modify_time_utc
         # The POSIX user.
         self.posix_user = posix_user
         # The root directory.
         self.root_path = root_path
-        # The root directory permission.
+        # The permissions of the root directory.
         self.root_path_permission = root_path_permission
-        # The current root directory status.
+        # The current status of the root directory. Valid values:
         # 
-        # Valid values:
-        # 
-        # - 0: The root path status is unknown.
+        # - 0: The status of the root path is unknown.
         # - 1: The root path does not exist. It may have been deleted by the user.
-        # - 2: The root path status is normal.
+        # - 2: The status of the root path is normal.
         self.root_path_status = root_path_status
-        # The current access point status.
+        # The current status of the access point. Valid values:
         # 
-        # Valid values:
+        # - active: The access point is available.
+        # - inactive: The access point is unavailable.
+        # - pending: The access point is being created.
+        # - deleting: The access point is being deleted.
         # 
-        # - Active: The access point is available.
-        # - Inactive: The access point is unavailable.
-        # - Pending: The access point is being created.
-        # - Deleting: The access point is being deleted.
-        # 
-        # > You can mount a file system only when the status is Active.
+        # > You can mount the file system only when the status is active.
         self.status = status
-        # The access point tag list.
+        # The list of tags for the access point.
         self.tags = tags
-        # The vSwitch ID.
+        # The ID of the vSwitch.
         self.v_switch_id = v_switch_id
-        # The VPC ID.
+        # The ID of the VPC.
         self.vpc_id = vpc_id
 
     def validate(self):
@@ -344,11 +340,11 @@ class ListAccessPointsResponseBodyAccessPointsRootPathPermission(DaraModel):
         owner_user_id: int = None,
         permission: str = None,
     ):
-        # The file group ID of the owner.
+        # The ID of the owner user group.
         self.owner_group_id = owner_group_id
-        # The user ID of the owner.
+        # The ID of the owner user.
         self.owner_user_id = owner_user_id
-        # The POSIX permission.
+        # The POSIX permissions.
         self.permission = permission
 
     def validate(self):
@@ -390,11 +386,11 @@ class ListAccessPointsResponseBodyAccessPointsPosixUser(DaraModel):
         posix_secondary_group_ids: List[int] = None,
         posix_user_id: int = None,
     ):
-        # The POSIX user group ID.
+        # The ID of the POSIX user group.
         self.posix_group_id = posix_group_id
-        # The secondary user group ID.
+        # The IDs of the secondary user groups.
         self.posix_secondary_group_ids = posix_secondary_group_ids
-        # The POSIX user ID.
+        # The ID of the POSIX user.
         self.posix_user_id = posix_user_id
 
     def validate(self):

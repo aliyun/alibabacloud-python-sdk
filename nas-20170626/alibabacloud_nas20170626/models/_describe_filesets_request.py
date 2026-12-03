@@ -19,33 +19,33 @@ class DescribeFilesetsRequest(DaraModel):
     ):
         # The file system ID.
         # 
-        # - CPFS: The ID must start with `cpfs-`, such as cpfs-099394bd928c\\*\\*\\*\\*.
+        # - CPFS: Must start with `cpfs-`, such as cpfs-099394bd928c****.
         # 
-        # - CPFS for Lingjun: The ID must start with `bmcpfs-`, such as bmcpfs-290w65p03ok64ya\\*\\*\\*\\*.
-        # > This operation supports only CPFS file systems (with the ID prefix cpfs-\\* or bmcpfs-\\*). General-purpose NAS and Extreme NAS file systems are not supported.
+        # - CPFS for Lingjun: Must start with `bmcpfs-`, such as bmcpfs-290w65p03ok64ya****.
+        # > This operation supports only CPFS file systems (with an ID prefix of cpfs-* or bmcpfs-*). Standard NAS and Extreme NAS file systems are not supported.
         # 
         # This parameter is required.
         self.file_system_id = file_system_id
-        # The filter key information for the filesets to query.
+        # The filter conditions for the filesets to query.
         self.filters = filters
-        # The number of results for each query.
+        # The maximum number of entries to return for a single request.
         # 
         # Valid values: 10 to 100. Default value: 20.
         self.max_results = max_results
-        # The pagination token that is used in the next request to retrieve a new page of results. If the return results are truncated, use NextToken to start a new request to retrieve the results after the truncation point.
+        # The pagination token. If the returned results are truncated, you can use this token to initiate another request to retrieve the remaining results.
         self.next_token = next_token
-        # The field used for sorting.
+        # The sort field.
         # 
-        # - FileCountLimit: the quota file count limit.
-        # - SizeLimit: the quota capacity limit.
-        # - FileCountUsage: the file count usage.
-        # - SpaceUsage: the capacity usage.
+        # - FileCountLimit: The file count limit of the quota.
+        # - SizeLimit: The capacity limit of the quota.
+        # - FileCountUsage: The file count usage.
+        # - SpaceUsage: The capacity usage.
         self.order_by_field = order_by_field
         # The sort order.
         # 
-        # - asc (default): ascending order, which sorts results from smallest to largest.
-        # - desc: descending order, which sorts results from largest to smallest.
-        # > This field takes effect only when the OrderByField parameter is specified.
+        # - asc (default): Ascending order. Results are sorted from smallest to largest.
+        # - desc: Descending order. Results are sorted from largest to smallest.
+        # > This parameter takes effect only when the OrderByField parameter is specified.
         self.sort_order = sort_order
 
     def validate(self):
@@ -114,18 +114,18 @@ class DescribeFilesetsRequestFilters(DaraModel):
     ):
         # The name of the filter key. Valid values:
         # 
-        # - FsetIds: filters by fileset ID.
-        # - FileSystemPath: filters by the path of the fileset in the CPFS file system.
-        # - Description: filters by the description of the fileset.
-        # - QuotaExists: filters by whether a quota exists.
+        # - FsetIds: Filters by fileset ID.
+        # - FileSystemPath: Filters by the path of the fileset in the CPFS file system.
+        # - Description: Filters by the description of the fileset.
+        # - QuotaExists: Filters by whether a quota exists.
         # > Only CPFS for Lingjun 2.7.0 and later support filtering by the QuotaExists parameter.
         self.key = key
-        # The value of the filter key. Wildcards are not supported for this parameter.
+        # The value of the filter key. This parameter does not support wildcards.
         # 
-        # - If Key is set to FsetIds, Value is set to a fileset ID. You can specify one or more fileset IDs, up to a maximum of 10. Separate multiple values with commas (,). Example: `fset-1902718ea0ae****` or `fset-1902718ea0ae****,fset-3212718ea0ae****`.
-        # - If Key is set to FileSystemPath, Value is set to the full path or a partial path of the fileset in the CPFS file system. The value must be 2 to 1,024 characters in length and encoded in UTF-8.
-        # - If Key is set to Description, Value is set to the full description or a partial description of the fileset.
-        # - If Key is set to QuotaExists, Value is set to true or false. If you leave this parameter empty, all filesets are returned.
+        # - When Key is set to FsetIds, Value is set to the fileset ID. You can specify one or more fileset IDs. You can specify up to 10 fileset IDs. Separate multiple values with commas (,). Example: `fset-1902718ea0ae****` or `fset-1902718ea0ae****,fset-3212718ea0ae****`.
+        # - When Key is set to FileSystemPath, Value is set to the path or a part of the path of the fileset in the CPFS file system. The value must be 2 to 1,024 characters in length and encoded in UTF-8.
+        # - When Key is set to Description, Value is set to the description or a part of the description of the fileset.
+        # - When Key is set to QuotaExists, Value is set to true or false. If you do not specify this parameter, all filesets are returned.
         self.value = value
 
     def validate(self):

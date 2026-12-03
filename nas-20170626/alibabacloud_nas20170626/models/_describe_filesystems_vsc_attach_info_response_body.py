@@ -24,7 +24,7 @@ class DescribeFilesystemsVscAttachInfoResponseBody(DaraModel):
         self.max_results = max_results
         # The query token. The value is the NextToken parameter value returned by the previous API call.
         self.next_token = next_token
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
         # The total number of association records.
         self.total_count = total_count

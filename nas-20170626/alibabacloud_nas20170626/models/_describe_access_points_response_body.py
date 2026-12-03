@@ -17,7 +17,7 @@ class DescribeAccessPointsResponseBody(DaraModel):
     ):
         # The access point information.
         self.access_points = access_points
-        # The query token. Set the value to the NextToken value returned in the previous API call.
+        # The query token. Set the value to the NextToken value returned by the previous API call.
         self.next_token = next_token
         # The request ID.
         # 
@@ -93,15 +93,15 @@ class DescribeAccessPointsResponseBodyAccessPoints(DaraModel):
         v_switch_id: str = None,
         vpc_id: str = None,
     ):
-        # The Alibaba Cloud Resource Name (ARN) of the access point.
+        # The ARN of the access point.
         self.arn = arn
-        # The permission group name.
+        # The name of the permission group.
         self.access_group = access_group
         # The access point ID.
         self.access_point_id = access_point_id
         # The access point name.
         self.access_point_name = access_point_name
-        # The time when the access point was created. Format: Unix/POSIX timestamp.
+        # The time when the access point was created. Format: UNIX/POSIX timestamp.
         self.create_time = create_time
         # The domain name of the access point.
         self.domain_name = domain_name
@@ -109,32 +109,32 @@ class DescribeAccessPointsResponseBodyAccessPoints(DaraModel):
         self.enabled_ram = enabled_ram
         # The file system ID.
         self.file_system_id = file_system_id
-        # The time when the access point was last modified. Format: Unix/POSIX timestamp.
+        # The time when the access point was modified. Format: UNIX/POSIX timestamp.
         self.modify_time = modify_time
         # The POSIX user.
         self.posix_user = posix_user
         # The root directory.
         self.root_path = root_path
-        # The root directory permissions.
+        # The permissions of the root directory.
         self.root_path_permission = root_path_permission
-        # The current root directory status.
+        # The current status of the root directory.
         # 
         # Valid values:
         # 
-        # - 0: The root path status is unknown.
+        # - 0: The status of the root path is unknown.
         # - 1: The root path does not exist. It may have been deleted by the user.
-        # - 2: The root path status is normal.
+        # - 2: The status of the root path is normal.
         self.root_path_status = root_path_status
-        # The current access point status.
+        # The current status of the access point.
         # 
         # Valid values:
         # 
-        # - Active: active.
-        # - Inactive: inactive.
-        # - Pending: being created.
-        # - Deleting: being deleted.
+        # - active: The access point is available.
+        # - inactive: The access point is unavailable.
+        # - pending: The access point is being created.
+        # - deleting: The access point is being deleted.
         # 
-        # > You can mount a file system only when the status is Active.
+        # > You can mount the file system only when the status is active.
         self.status = status
         # The list of access point tags.
         self.tags = tags
@@ -317,11 +317,11 @@ class DescribeAccessPointsResponseBodyAccessPointsRootPathPermission(DaraModel):
         owner_user_id: int = None,
         permission: str = None,
     ):
-        # The file group ID of the owner.
+        # The ID of the owner user group.
         self.owner_group_id = owner_group_id
-        # The user ID of the owner.
+        # The ID of the owner user.
         self.owner_user_id = owner_user_id
-        # The POSIX permission.
+        # The POSIX permissions.
         self.permission = permission
 
     def validate(self):
@@ -365,7 +365,7 @@ class DescribeAccessPointsResponseBodyAccessPointsPosixUser(DaraModel):
     ):
         # The POSIX user group ID.
         self.posix_group_id = posix_group_id
-        # The secondary user group ID.
+        # The secondary user group IDs.
         self.posix_secondary_group_ids = posix_secondary_group_ids
         # The POSIX user ID.
         self.posix_user_id = posix_user_id

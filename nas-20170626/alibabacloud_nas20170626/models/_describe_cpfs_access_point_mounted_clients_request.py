@@ -21,10 +21,9 @@ class DescribeCpfsAccessPointMountedClientsRequest(DaraModel):
         # 
         # This parameter is required.
         self.file_system_id = file_system_id
-        # The page number of the list.
+        # The page number.
         self.page_number = page_number
-        # The number of entries per page. Valid values: 1 to 100.
-        # Default value: 10.
+        # The number of entries to return on each page. Valid values: 1 to 100. Default value: 10.
         self.page_size = page_size
         # The region ID.
         # 

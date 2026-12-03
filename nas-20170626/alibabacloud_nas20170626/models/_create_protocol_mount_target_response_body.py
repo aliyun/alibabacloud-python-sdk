@@ -10,9 +10,9 @@ class CreateProtocolMountTargetResponseBody(DaraModel):
         export_id: str = None,
         request_id: str = None,
     ):
-        # The ID of the protocol service export directory.
+        # The ID of the export directory for the protocol service.
         self.export_id = export_id
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):

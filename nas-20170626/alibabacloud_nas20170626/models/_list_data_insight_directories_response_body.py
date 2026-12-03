@@ -16,13 +16,13 @@ class ListDataInsightDirectoriesResponseBody(DaraModel):
         next_token: str = None,
         request_id: str = None,
     ):
-        # The directory information.
+        # The collection of directory information.
         self.directory = directory
         # The file system ID.
         self.file_system_id = file_system_id
-        # The maximum number of directories returned.
+        # The maximum number of directories to return for the query.
         self.max_results = max_results
-        # The pagination token returned in this call.
+        # The query token returned by the current call.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
@@ -85,7 +85,7 @@ class ListDataInsightDirectoriesResponseBodyDirectory(DaraModel):
         inode: int = None,
         sub_directories: List[main_models.ListDataInsightDirectoriesResponseBodyDirectorySubDirectories] = None,
     ):
-        # The directory capacity.
+        # The capacity of the directory.
         self.dir_capacity = dir_capacity
         # The capacity of IA files.
         self.dir_capacity_offline = dir_capacity_offline
@@ -93,13 +93,13 @@ class ListDataInsightDirectoriesResponseBodyDirectory(DaraModel):
         self.dir_capacity_online = dir_capacity_online
         # The number of files.
         self.file_count = file_count
-        # The number of Infrequent Access (IA) files.
+        # The number of IA files.
         self.file_count_offline = file_count_offline
         # The number of standard files.
         self.file_count_online = file_count_online
         # The inode number of the directory.
         self.inode = inode
-        # The subdirectory information.
+        # The collection of subdirectory information.
         self.sub_directories = sub_directories
 
     def validate(self):
@@ -188,7 +188,7 @@ class ListDataInsightDirectoriesResponseBodyDirectorySubDirectories(DaraModel):
         last_access_time: str = None,
         updated_at: str = None,
     ):
-        # The time when the directory was created. The time follows the ISO 8601 standard in UTC. Format: yyyy-MM-ddTHH:mm:ssZ.
+        # The time when the directory was created. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
         self.created_at = created_at
         # The capacity of the subdirectory.
         self.dir_capacity = dir_capacity
@@ -196,9 +196,9 @@ class ListDataInsightDirectoriesResponseBodyDirectorySubDirectories(DaraModel):
         self.dir_capacity_offline = dir_capacity_offline
         # The capacity of standard files in the subdirectory.
         self.dir_capacity_online = dir_capacity_online
-        # The subdirectory level.
+        # The level of the subdirectory.
         self.dir_level = dir_level
-        # The subdirectory name.
+        # The name of the subdirectory.
         self.dir_name = dir_name
         # The number of files in the subdirectory.
         self.file_count = file_count
@@ -208,9 +208,9 @@ class ListDataInsightDirectoriesResponseBodyDirectorySubDirectories(DaraModel):
         self.file_count_online = file_count_online
         # The inode number of the subdirectory.
         self.inode = inode
-        # The time when the database directory data record was last updated. The time follows the ISO 8601 standard in UTC. Format: yyyy-MM-ddTHH:mm:ssZ.
+        # The update time of the database directory data record. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
         self.last_access_time = last_access_time
-        # The time when the directory was last accessed. The time follows the ISO 8601 standard in UTC. Format: yyyy-MM-ddTHH:mm:ssZ.
+        # The last access time of the directory. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
         self.updated_at = updated_at
 
     def validate(self):

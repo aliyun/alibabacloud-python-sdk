@@ -18,33 +18,33 @@ class CreateMountTargetRequest(DaraModel):
     ):
         # The name of the permission group.
         # 
-        # This parameter is required if the file system is a General-purpose NAS file system or an Extreme NAS file system.
+        # This parameter is required when the target file system is a General-purpose NAS file system or an Extreme NAS file system.
         # 
         # Default permission group: DEFAULT_VPC_GROUP_NAME (the default permission group for VPCs).
         self.access_group_name = access_group_name
-        # Specifies whether to check for existing mount targets. Only CPFS file systems are supported.
+        # Specifies whether to perform a dry run to check for existing mount targets. Only CPFS file systems are supported.
         # 
         # A dry run checks the validity of parameters and inventory without actually creating a mount target or incurring fees.
         # 
-        # - true: sends a dry run request without creating a mount target. The check items include required parameters, request format, business limits, and CPFS inventory. If the check fails, the corresponding error is returned. If the check passes, `200 HttpCode` is returned, but `MountTargetDomain` is empty.
-        # - false (default): sends a normal request and creates a mount target after the check passes.
+        # - true: Perform a dry run. No mount target is created. The system checks whether required parameters are specified, the request format, service limits, and CPFS inventory. If the dry run fails, the corresponding error is returned. If the dry run succeeds, the HTTP status code `200` is returned, but `MountTargetDomain` is empty.
+        # - false: Perform a standard request. If the check succeeds, a mount target is directly created. This is the default value.
         self.dry_run = dry_run
         # Specifies whether to create an IPv6 mount target.
         # 
         # Valid values:
         # 
-        # - true: creates an IPv6 mount target.
-        # - false (default): does not create an IPv6 mount target.
+        # - true: Create an IPv6 mount target.
+        # - false: Do not create an IPv6 mount target. This is the default value.
         # 
-        # > Currently, only Extreme NAS file systems in regions in the Chinese mainland support IPv6. The file system must have IPv6 enabled.
+        # > Currently, IPv6 is supported only for Extreme NAS file systems in regions in the Chinese mainland, and the IPv6 feature must be enabled for the file system.
         self.enable_ipv_6 = enable_ipv_6
-        # The file system ID.
+        # The ID of the file system.
         # 
-        # - General-purpose NAS: 31a8e4\\*\\*\\*\\*.
+        # - General-purpose NAS file system: 31a8e4\*\*\*\*.
         # 
-        # - Extreme NAS: must start with `extreme-`, such as extreme-0015\\*\\*\\*\\*.
+        # - Extreme NAS file system: The ID must start with `extreme-`, for example, extreme-0015\*\*\*\*.
         # 
-        # - Cloud Parallel File System (CPFS): must start with `cpfs-`, such as cpfs-125487\\*\\*\\*\\*.
+        # - Cloud Parallel File Storage (CPFS): The ID must start with `cpfs-`, for example, cpfs-125487\*\*\*\*.
         # 
         # This parameter is required.
         self.file_system_id = file_system_id
@@ -52,19 +52,19 @@ class CreateMountTargetRequest(DaraModel):
         # 
         # This parameter is required.
         self.network_type = network_type
-        # The security group ID.
+        # The ID of the security group.
         self.security_group_id = security_group_id
-        # The vSwitch ID.
+        # The ID of the vSwitch.
         # 
-        # This parameter is required and valid when the network type is VPC.
-        # For example:
-        # If NetworkType is set to VPC, VSwitchId is required.
+        # This parameter is required and valid only when the network type is VPC.
+        # Example:
+        # When NetworkType is set to VPC, VSwitchId is required.
         self.v_switch_id = v_switch_id
-        # The VPC ID.
+        # The ID of the VPC.
         # 
-        # This parameter is required and valid when the network type is VPC.
-        # For example:
-        # If NetworkType is set to VPC, VpcId is required.
+        # This parameter is required and valid only when the network type is VPC.
+        # Example:
+        # When NetworkType is set to VPC, VpcId is required.
         self.vpc_id = vpc_id
 
     def validate(self):

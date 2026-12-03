@@ -13,7 +13,7 @@ class CreateAccessPointResponseBody(DaraModel):
     ):
         # The access point.
         self.access_point = access_point
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):

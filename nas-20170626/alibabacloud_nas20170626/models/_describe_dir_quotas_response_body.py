@@ -16,13 +16,13 @@ class DescribeDirQuotasResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The collection of quota information for each directory.
+        # The quota information for each directory.
         self.dir_quota_infos = dir_quota_infos
         # The page number.
         self.page_number = page_number
-        # The number of directories on each page.
+        # The number of directories per page.
         self.page_size = page_size
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
         # The total number of directories.
         self.total_count = total_count
@@ -91,9 +91,11 @@ class DescribeDirQuotasResponseBodyDirQuotaInfos(DaraModel):
         self.dir_inode = dir_inode
         # The absolute path of the directory in the file system.
         self.path = path
-        # The statistical status of the directory. The value is Initializing during initialization and Normal when the status is normal.
+        # The statistical status of the directory. Valid values:
+        # - Initializing: The directory is being initialized.
+        # - Normal: The directory is in a normal state.
         self.status = status
-        # The collection of quota information for each user.
+        # The quota information for each user.
         self.user_quota_infos = user_quota_infos
 
     def validate(self):
@@ -154,23 +156,26 @@ class DescribeDirQuotasResponseBodyDirQuotaInfosUserQuotaInfos(DaraModel):
         user_id: str = None,
         user_type: str = None,
     ):
-        # The maximum number of files that the user can create in the directory.
+        # The limit on the number of files for the user in the directory.
         self.file_count_limit = file_count_limit
-        # The actual number of files owned by the user in the directory.
+        # The actual number of files for the user in the directory.
         self.file_count_real = file_count_real
-        # The quota type. Valid values: Accounting (statistical quota) and Enforcement (restrictive quota).
+        # The quota type. Valid values:
+        # - Accounting: statistical quota.
+        # - Enforcement: restriction quota.
         self.quota_type = quota_type
-        # The maximum total size of files that the user can store in the directory. Unit: GiB.
+        # The limit on the total size of files for the user in the directory. Unit: GiB.
         self.size_limit = size_limit
-        # The actual total size of files owned by the user in the directory. Unit: GiB.
+        # The actual total size of files for the user in the directory. Unit: GiB.
         self.size_real = size_real
-        # The actual total size of files owned by the user in the directory. Unit: bytes.
+        # The actual total size of files for the user in the directory. Unit: bytes.
         self.size_real_in_byte = size_real_in_byte
-        # The UID or GID to be restricted, depending on the value of UserType.
+        # The UID or GID to which the quota applies. The value depends on the UserType parameter.
         self.user_id = user_id
-        # The type of the UserId. Valid values: Uid, Gid, and AllUsers.
-        # - If the value is Uid or Gid, UserId has a return value.
-        # - If the value is AllUsers, UserId is empty.
+        # The type of the user ID. Valid values:
+        # - Uid: The user ID is a UID. If this value is returned, the UserId parameter has a value.
+        # - Gid: The user ID is a GID. If this value is returned, the UserId parameter has a value.
+        # - AllUsers: The quota applies to all users. If this value is returned, the UserId parameter is empty.
         self.user_type = user_type
 
     def validate(self):

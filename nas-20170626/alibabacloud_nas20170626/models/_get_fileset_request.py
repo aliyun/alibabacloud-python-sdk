@@ -10,16 +10,16 @@ class GetFilesetRequest(DaraModel):
         file_system_id: str = None,
         fset_id: str = None,
     ):
-        # The file system ID.
+        # The ID of the file system.
         # 
-        # - CPFS: The ID must start with `cpfs-`, such as cpfs-125487\\*\\*\\*\\*.
+        # - CPFS: The ID must start with `cpfs-`, such as cpfs-125487\*\*\*\*.
         # 
-        # - CPFS for Lingjun: The ID must start with `bmcpfs-`, such as bmcpfs-0015\\*\\*\\*\\*.
+        # - CPFS for Lingjun: The ID must start with `bmcpfs-`, such as bmcpfs-0015\*\*\*\*.
         # 
         # This parameter is required.
         self.file_system_id = file_system_id
-        # The Fileset ID.
-        # > This parameter is required if the file system type is CPFS.
+        # The ID of the Fileset.
+        # > This parameter is required when the file system type is CPFS.
         # 
         # This parameter is required.
         self.fset_id = fset_id

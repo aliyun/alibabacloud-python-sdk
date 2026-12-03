@@ -15,9 +15,9 @@ class DescribeAgenticSpacesResponseBody(DaraModel):
         request_id: str = None,
     ):
         self.agentic_spaces = agentic_spaces
-        # The query token. Set the value to the NextToken value returned from the previous call.
+        # The query token. Set the value to the NextToken value returned from the previous API call.
         self.next_token = next_token
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):

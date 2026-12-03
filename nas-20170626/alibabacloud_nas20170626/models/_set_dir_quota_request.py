@@ -7,6 +7,7 @@ from darabonba.model import DaraModel
 class SetDirQuotaRequest(DaraModel):
     def __init__(
         self,
+        dry_run: bool = None,
         file_count_limit: int = None,
         file_system_id: str = None,
         path: str = None,
@@ -15,6 +16,8 @@ class SetDirQuotaRequest(DaraModel):
         user_id: str = None,
         user_type: str = None,
     ):
+        # Specifies whether to perform a precheck on the request.
+        self.dry_run = dry_run
         # The maximum number of files in the directory.
         # 
         # This includes files, directories, and special files.
@@ -22,12 +25,12 @@ class SetDirQuotaRequest(DaraModel):
         # 
         # When QuotaType is set to Enforcement, you must specify at least one of SizeLimit and FileCountLimit.
         self.file_count_limit = file_count_limit
-        # The file system ID.
+        # The ID of the file system.
         # 
         # This parameter is required.
         self.file_system_id = file_system_id
         # The absolute path of the directory in the file system.
-        #  > - You can set a quota only for a directory that already exists in the NAS file system. The directory path for the quota is the absolute path in the NAS file system, not the local path on a compute node (such as an ECS instance or container).
+        #  > - Quotas can only be set for directories that have been created in a NAS file system. The quota path is the absolute path of the directory in the NAS file system, not a local path on a compute node (such as an ECS instance or container).
         #  > - Directories whose path names contain Chinese characters are not supported.
         # 
         # This parameter is required.
@@ -35,34 +38,34 @@ class SetDirQuotaRequest(DaraModel):
         # The quota type.
         # 
         # Valid values:
-        # - Accounting: statistical quota. Only tracks usage.
-        # - Enforcement: enforcement quota. When usage exceeds the limit, operations such as creating files or directories and appending data fail.
+        # - Accounting: accounting quota, which only tracks usage.
+        # - Enforcement: enforcement quota. If usage exceeds the limit, operations such as creating files or directories and appending data will fail.
         # 
         # This parameter is required.
         self.quota_type = quota_type
-        # The total capacity limit for files in the directory.
+        # The maximum total size of files in the directory.
         # 
-        # Unit: GiB.
+        # Unit: GiB
         # 
         # 
         # When QuotaType is set to Enforcement, you must specify at least one of SizeLimit and FileCountLimit.
         self.size_limit = size_limit
-        # The UID or GID to restrict.
+        # The Uid or Gid to be restricted.
         # 
-        # This parameter is required and valid only when UserType is set to Uid or Gid.
+        # Required and meaningful only when UserType is Uid or Gid.
         # 
         # Examples:
         # 
-        # - To restrict the user whose UID is 500, set UserType to Uid and UserId to 500.
-        # - To restrict the user group whose GID is 100, set UserType to Gid and UserId to 100.
+        # - To restrict the user with Uid=500, set UserType to Uid and UserId to 500.
+        # - To restrict the user group with Gid=100, set UserType to Gid and UserId to 100.
         self.user_id = user_id
         # The user type.
         # 
         # Valid values:
         # 
-        # - Uid: user ID.
-        # - Gid: user group ID.
-        # - AllUsers: all users.
+        # - Uid: user ID
+        # - Gid: group ID of the user
+        # - AllUsers: all users
         # 
         # This parameter is required.
         self.user_type = user_type
@@ -75,6 +78,9 @@ class SetDirQuotaRequest(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.dry_run is not None:
+            result['DryRun'] = self.dry_run
+
         if self.file_count_limit is not None:
             result['FileCountLimit'] = self.file_count_limit
 
@@ -100,6 +106,9 @@ class SetDirQuotaRequest(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('DryRun') is not None:
+            self.dry_run = m.get('DryRun')
+
         if m.get('FileCountLimit') is not None:
             self.file_count_limit = m.get('FileCountLimit')
 

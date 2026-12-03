@@ -14,11 +14,11 @@ class GetProtocolMountTargetResponseBody(DaraModel):
         protocol_mount_target: main_models.GetProtocolMountTargetResponseBodyProtocolMountTarget = None,
         request_id: str = None,
     ):
-        # The pagination token that is used in the next request to retrieve a new page of results. If the return results are truncated, use NextToken to initiate another request to retrieve the content after the current truncation position.
+        # The next token. If the response is truncated, you can use NextToken to send another request to retrieve the remaining results.
         self.next_token = next_token
-        # The export directory information of the protocol service.
+        # The information about the protocol service export directory.
         self.protocol_mount_target = protocol_mount_target
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -71,24 +71,24 @@ class GetProtocolMountTargetResponseBodyProtocolMountTarget(DaraModel):
         v_switch_ids: List[str] = None,
         vpc_id: str = None,
     ):
-        # The permission group name.
+        # The name of the permission group.
         # 
         # Default permission group: DEFAULT_VPC_GROUP_NAME.
         self.access_group_name = access_group_name
-        # The creation time.
-        # Format: yyyy-MM-dd HH:mm:ss
+        # The time when the export directory was created.
+        # Format: yyyy-MM-dd HH:mm:ss.
         self.create_time = create_time
-        # The description of the protocol service export.
+        # The description of the protocol service export directory.
         self.description = description
-        # The export directory ID.
+        # The ID of the export directory.
         self.export_id = export_id
-        # Fileset ID。
+        # The fileset ID.
         self.fset_id = fset_id
         # The path of the queried CPFS directory.
         # 
         # Format:
-        # - The path is 1 to 1,024 characters in length.
-        # - The path is encoded in UTF-8.
+        # - The path must be 1 to 1,024 characters in length.
+        # - The path must be encoded in UTF-8.
         # - The path must start and end with a forward slash (/). The root directory is `/`.
         self.path = path
         # The domain name of the protocol service export directory.
@@ -97,22 +97,22 @@ class GetProtocolMountTargetResponseBodyProtocolMountTarget(DaraModel):
         # 
         # Valid values:
         # 
-        # - NFS: NFS protocol.
-        # - SMB: SMB protocol.
-        # - cpfs: the protocol type supported by the CPFS file system.
+        # - NFS: NFS file protocol.
+        # - SMB: SMB file protocol.
+        # - cpfs: The protocol type supported by CPFS file systems.
         self.protocol_type = protocol_type
         # The status of the protocol service export directory. Valid values:
-        # - CREATING: Being created.
-        # - AVAILABLE: Available.
-        # - MODIFYING: Being modified.
-        # - DELETING: Being deleted.
-        # - STOPPING: Being stopped.
+        # - CREATING: The export directory is being created.
+        # - AVAILABLE: The export directory is available.
+        # - MODIFYING: The export directory is being modified.
+        # - DELETING: The export directory is being deleted.
+        # - STOPPING: The export directory is being stopped.
         self.status = status
-        # The vSwitch ID of the protocol service export.
+        # The ID of the vSwitch to which the protocol service export directory belongs.
         self.v_switch_id = v_switch_id
-        # The list of vSwitch IDs of the protocol service export.
+        # The IDs of the vSwitches to which the protocol service export directory belongs.
         self.v_switch_ids = v_switch_ids
-        # The VPC ID of the protocol service export.
+        # The ID of the VPC to which the protocol service export directory belongs.
         self.vpc_id = vpc_id
 
     def validate(self):

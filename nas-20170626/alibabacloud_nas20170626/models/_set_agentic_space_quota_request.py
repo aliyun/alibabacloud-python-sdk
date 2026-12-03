@@ -14,40 +14,40 @@ class SetAgenticSpaceQuotaRequest(DaraModel):
         file_system_id: str = None,
         size_limit: int = None,
     ):
-        # AgenticSpace Id。
+        # The AgenticSpace ID.
         # 
         # This parameter is required.
         self.agentic_space_id = agentic_space_id
-        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but make sure that the token is unique among different requests.
+        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, and you must ensure that the value is unique among different requests.
         # 
-        # The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
+        # The client token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [Ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
         # 
-        # > If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId may differ for each API request.
+        # > If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request may be different.
         self.client_token = client_token
-        # Specifies whether to perform a dry run for this request. A dry run checks parameter validity and dependencies without actually modifying the instance or incurring fees.
+        # Specifies whether to perform a dry run on the modification request. A dry run checks the validity of parameters and dependencies without actually modifying the instance or incurring fees.
         # 
         # Valid values:
         # 
-        # - true: Sends a dry run request without modifying the protocol service. The check items include required parameters, request format, and business dependency conditions. If the check fails, the corresponding error is returned. If the check succeeds, HTTP status code 200 is returned.
-        # - false (default): Sends a normal request. After the check succeeds, the protocol service is directly modified.
+        # - true: performs a dry run. The protocol service is not modified. The system checks whether required parameters are specified, the request format is valid, and business limits and dependencies are met. If the request fails the dry run, an error is returned. If the request passes the dry run, the HTTP status code 200 is returned.
+        # - false: performs a normal request. The protocol service is modified directly after the request passes the check. This is the default value.
         self.dry_run = dry_run
-        # The maximum number of files allowed by the quota. Valid values:
+        # The file count limit for the quota. Valid values:
         # 
         # - Minimum value: 10,000.
         # 
         # - Maximum value: 100,000,000.
         self.file_count_limit = file_count_limit
-        # The file system ID.
+        # The ID of the file system.
         # 
         # This parameter is required.
         self.file_system_id = file_system_id
-        # The total capacity limit of the quota. Unit: bytes.
+        # The total capacity limit for the quota. Unit: bytes.
         # 
         # Valid values:
         # 
         # - Minimum value: 10,737,418,240 (10 GiB).
         # - Maximum value: 1,099,511,627,776,000 (1,024,000 GiB).
-        # - Increment: 1,073,741,824 (1 GiB).
+        # - Step size: 1,073,741,824 (1 GiB).
         self.size_limit = size_limit
 
     def validate(self):

@@ -10,9 +10,9 @@ class CreateProtocolServiceResponseBody(DaraModel):
         protocol_service_id: str = None,
         request_id: str = None,
     ):
-        # The protocol service cluster ID.
+        # The ID of the protocol service cluster.
         self.protocol_service_id = protocol_service_id
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):

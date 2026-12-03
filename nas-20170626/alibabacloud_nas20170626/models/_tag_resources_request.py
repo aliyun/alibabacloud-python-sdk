@@ -10,23 +10,24 @@ from darabonba.model import DaraModel
 class TagResourcesRequest(DaraModel):
     def __init__(
         self,
+        dry_run: bool = None,
         resource_id: List[str] = None,
         resource_type: str = None,
         tag: List[main_models.TagResourcesRequestTag] = None,
     ):
-        # The resource IDs. Valid values of array length: 1 to 50.
+        # Specifies whether to perform a dry run on the request.
+        self.dry_run = dry_run
+        # The resource ID. Valid values: 1 to 50.
         # 
         # This parameter is required.
         self.resource_id = resource_id
-        # The resource type.
-        # 
-        # Valid values:
-        # - filesystem: file system.
-        # - accesspoint: access point.
+        # The resource type. Valid values:
+        # - filesystem: File system.
+        # - accesspoint: Access point.
         # 
         # This parameter is required.
         self.resource_type = resource_type
-        # The tags. Array length: 1 to 20. If the array contains multiple tag objects, the tag key (Key) must be unique.
+        # The tag array. Length: 1 to 20. If the array contains multiple tag objects, tag keys must be unique.
         # 
         # This parameter is required.
         self.tag = tag
@@ -42,6 +43,9 @@ class TagResourcesRequest(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.dry_run is not None:
+            result['DryRun'] = self.dry_run
+
         if self.resource_id is not None:
             result['ResourceId'] = self.resource_id
 
@@ -57,6 +61,9 @@ class TagResourcesRequest(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('DryRun') is not None:
+            self.dry_run = m.get('DryRun')
+
         if m.get('ResourceId') is not None:
             self.resource_id = m.get('ResourceId')
 
@@ -82,7 +89,7 @@ class TagResourcesRequestTag(DaraModel):
         # Limits:
         # 
         # - Cannot be empty or an empty string. 
-        # - Can be up to 128 characters in length.
+        # - Maximum length: 128 characters.
         # - Cannot start with `aliyun` or `acs:`.
         # - Cannot contain `http://` or `https://`.
         # 
@@ -92,7 +99,7 @@ class TagResourcesRequestTag(DaraModel):
         # 
         # Limits:
         # 
-        # - Can be up to 128 characters in length.
+        # - Maximum length: 128 characters.
         # - Cannot contain `http://` or `https://`.
         # 
         # This parameter is required.

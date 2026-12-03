@@ -10,7 +10,7 @@ class CreateFilesetResponseBody(DaraModel):
         fset_id: str = None,
         request_id: str = None,
     ):
-        # Fileset ID。
+        # The Fileset ID.
         self.fset_id = fset_id
         # The request ID.
         self.request_id = request_id

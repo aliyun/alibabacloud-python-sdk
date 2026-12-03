@@ -12,11 +12,8 @@ class StartLifecyclePolicyExecutionResponseBody(DaraModel):
     ):
         # The request ID.
         self.request_id = request_id
-        # The request status.
-        # 
-        # Valid values:
-        # 
-        # - true: The request was successful.
+        # The request status. Valid values:
+        # - true: The request succeeded.
         # - false: The request failed.
         self.success = success
 

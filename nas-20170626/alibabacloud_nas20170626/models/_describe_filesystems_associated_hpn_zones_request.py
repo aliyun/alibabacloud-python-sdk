@@ -13,10 +13,10 @@ class DescribeFilesystemsAssociatedHpnZonesRequest(DaraModel):
         filesystems: List[main_models.DescribeFilesystemsAssociatedHpnZonesRequestFilesystems] = None,
         region_id: str = None,
     ):
-        # The collection of file system IDs.
+        # The IDs of the file systems.
         # > The maximum number of elements in the collection must be less than or equal to 20.
         self.filesystems = filesystems
-        # The region ID of the file system.
+        # The ID of the region to which the file system belongs.
         # 
         # This parameter is required.
         self.region_id = region_id

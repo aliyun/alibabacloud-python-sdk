@@ -10,11 +10,11 @@ class DeleteAccessPointRequest(DaraModel):
         access_point_id: str = None,
         file_system_id: str = None,
     ):
-        # The access point ID.
+        # The ID of the access point.
         # 
         # This parameter is required.
         self.access_point_id = access_point_id
-        # The file system ID.
+        # The ID of the file system.
         # 
         # This parameter is required.
         self.file_system_id = file_system_id

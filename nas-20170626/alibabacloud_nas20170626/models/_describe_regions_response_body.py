@@ -18,12 +18,12 @@ class DescribeRegionsResponseBody(DaraModel):
     ):
         # The current page number.
         self.page_number = page_number
-        # The number of regions returned per page.
+        # The number of regions returned on each page.
         self.page_size = page_size
         self.regions = regions
         # The request ID.
         self.request_id = request_id
-        # The total number of regions returned.
+        # The number of regions returned.
         self.total_count = total_count
 
     def validate(self):

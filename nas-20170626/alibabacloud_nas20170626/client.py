@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import Dict
 
+from alibabacloud_gateway_pop.client import Client as GatewayClientClient
 from alibabacloud_nas20170626 import models as main_models
 from alibabacloud_tea_openapi import utils_models as open_api_util_models
 from alibabacloud_tea_openapi.client import Client as OpenApiClient
@@ -20,6 +21,9 @@ class Client(OpenApiClient):
         config: open_api_util_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'NAS'
+        gateway_client = GatewayClientClient()
+        self._spi = gateway_client
         self._endpoint_rule = 'regional'
         self._endpoint_map = {
             'cn-hangzhou-finance': 'nas.cn-hangzhou-dg-a01.aliyuncs.com',
@@ -2029,6 +2033,8 @@ class Client(OpenApiClient):
     ) -> main_models.CreateDirResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.file_system_id):
             query['FileSystemId'] = request.file_system_id
         if not DaraCore.is_null(request.owner_group_id):
@@ -2067,6 +2073,8 @@ class Client(OpenApiClient):
     ) -> main_models.CreateDirResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.file_system_id):
             query['FileSystemId'] = request.file_system_id
         if not DaraCore.is_null(request.owner_group_id):
@@ -3855,6 +3863,8 @@ class Client(OpenApiClient):
     ) -> main_models.DeleteFileSystemResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.file_system_id):
             query['FileSystemId'] = request.file_system_id
         req = open_api_util_models.OpenApiRequest(
@@ -3883,6 +3893,8 @@ class Client(OpenApiClient):
     ) -> main_models.DeleteFileSystemResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.file_system_id):
             query['FileSystemId'] = request.file_system_id
         req = open_api_util_models.OpenApiRequest(
@@ -4229,6 +4241,8 @@ class Client(OpenApiClient):
     ) -> main_models.DeleteMountTargetResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.file_system_id):
             query['FileSystemId'] = request.file_system_id
         if not DaraCore.is_null(request.mount_target_domain):
@@ -4259,6 +4273,8 @@ class Client(OpenApiClient):
     ) -> main_models.DeleteMountTargetResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.file_system_id):
             query['FileSystemId'] = request.file_system_id
         if not DaraCore.is_null(request.mount_target_domain):
@@ -6604,6 +6620,116 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.describe_nfs_acl_with_options_async(request, runtime)
 
+    def describe_price_with_options(
+        self,
+        request: main_models.DescribePriceRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribePriceResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.capacity):
+            query['Capacity'] = request.capacity
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
+        if not DaraCore.is_null(request.enable_lifecycle_rules):
+            query['EnableLifecycleRules'] = request.enable_lifecycle_rules
+        if not DaraCore.is_null(request.enable_recycle_bin):
+            query['EnableRecycleBin'] = request.enable_recycle_bin
+        if not DaraCore.is_null(request.encrypt_type):
+            query['EncryptType'] = request.encrypt_type
+        if not DaraCore.is_null(request.file_system_type):
+            query['FileSystemType'] = request.file_system_type
+        if not DaraCore.is_null(request.hpn_zone):
+            query['HpnZone'] = request.hpn_zone
+        if not DaraCore.is_null(request.protocol_type):
+            query['ProtocolType'] = request.protocol_type
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.storage_type):
+            query['StorageType'] = request.storage_type
+        if not DaraCore.is_null(request.zone_id):
+            query['ZoneId'] = request.zone_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribePrice',
+            version = '2017-06-26',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribePriceResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def describe_price_with_options_async(
+        self,
+        request: main_models.DescribePriceRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribePriceResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.capacity):
+            query['Capacity'] = request.capacity
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
+        if not DaraCore.is_null(request.enable_lifecycle_rules):
+            query['EnableLifecycleRules'] = request.enable_lifecycle_rules
+        if not DaraCore.is_null(request.enable_recycle_bin):
+            query['EnableRecycleBin'] = request.enable_recycle_bin
+        if not DaraCore.is_null(request.encrypt_type):
+            query['EncryptType'] = request.encrypt_type
+        if not DaraCore.is_null(request.file_system_type):
+            query['FileSystemType'] = request.file_system_type
+        if not DaraCore.is_null(request.hpn_zone):
+            query['HpnZone'] = request.hpn_zone
+        if not DaraCore.is_null(request.protocol_type):
+            query['ProtocolType'] = request.protocol_type
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.storage_type):
+            query['StorageType'] = request.storage_type
+        if not DaraCore.is_null(request.zone_id):
+            query['ZoneId'] = request.zone_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribePrice',
+            version = '2017-06-26',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribePriceResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def describe_price(
+        self,
+        request: main_models.DescribePriceRequest,
+    ) -> main_models.DescribePriceResponse:
+        runtime = RuntimeOptions()
+        return self.describe_price_with_options(request, runtime)
+
+    async def describe_price_async(
+        self,
+        request: main_models.DescribePriceRequest,
+    ) -> main_models.DescribePriceResponse:
+        runtime = RuntimeOptions()
+        return await self.describe_price_with_options_async(request, runtime)
+
     def describe_protocol_mount_target_with_options(
         self,
         request: main_models.DescribeProtocolMountTargetRequest,
@@ -7033,6 +7159,92 @@ class Client(OpenApiClient):
     ) -> main_models.DescribeSnapshotsResponse:
         runtime = RuntimeOptions()
         return await self.describe_snapshots_with_options_async(request, runtime)
+
+    def describe_specifications_with_options(
+        self,
+        request: main_models.DescribeSpecificationsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeSpecificationsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.file_system_type):
+            query['FileSystemType'] = request.file_system_type
+        if not DaraCore.is_null(request.protocol_type):
+            query['ProtocolType'] = request.protocol_type
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.storage_type):
+            query['StorageType'] = request.storage_type
+        if not DaraCore.is_null(request.zone_id):
+            query['ZoneId'] = request.zone_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeSpecifications',
+            version = '2017-06-26',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeSpecificationsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def describe_specifications_with_options_async(
+        self,
+        request: main_models.DescribeSpecificationsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeSpecificationsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.file_system_type):
+            query['FileSystemType'] = request.file_system_type
+        if not DaraCore.is_null(request.protocol_type):
+            query['ProtocolType'] = request.protocol_type
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.storage_type):
+            query['StorageType'] = request.storage_type
+        if not DaraCore.is_null(request.zone_id):
+            query['ZoneId'] = request.zone_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeSpecifications',
+            version = '2017-06-26',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeSpecificationsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def describe_specifications(
+        self,
+        request: main_models.DescribeSpecificationsRequest,
+    ) -> main_models.DescribeSpecificationsResponse:
+        runtime = RuntimeOptions()
+        return self.describe_specifications_with_options(request, runtime)
+
+    async def describe_specifications_async(
+        self,
+        request: main_models.DescribeSpecificationsRequest,
+    ) -> main_models.DescribeSpecificationsResponse:
+        runtime = RuntimeOptions()
+        return await self.describe_specifications_with_options_async(request, runtime)
 
     def describe_storage_packages_with_options(
         self,
@@ -10627,6 +10839,8 @@ class Client(OpenApiClient):
     ) -> main_models.SetDirQuotaResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.file_count_limit):
             query['FileCountLimit'] = request.file_count_limit
         if not DaraCore.is_null(request.file_system_id):
@@ -10667,6 +10881,8 @@ class Client(OpenApiClient):
     ) -> main_models.SetDirQuotaResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.file_count_limit):
             query['FileCountLimit'] = request.file_count_limit
         if not DaraCore.is_null(request.file_system_id):
@@ -11123,6 +11339,8 @@ class Client(OpenApiClient):
     ) -> main_models.TagResourcesResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.resource_id):
             query['ResourceId'] = request.resource_id
         if not DaraCore.is_null(request.resource_type):
@@ -11155,6 +11373,8 @@ class Client(OpenApiClient):
     ) -> main_models.TagResourcesResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.resource_id):
             query['ResourceId'] = request.resource_id
         if not DaraCore.is_null(request.resource_type):

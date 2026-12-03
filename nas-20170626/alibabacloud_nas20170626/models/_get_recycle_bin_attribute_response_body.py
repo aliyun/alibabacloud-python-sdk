@@ -11,9 +11,9 @@ class GetRecycleBinAttributeResponseBody(DaraModel):
         recycle_bin_attribute: main_models.GetRecycleBinAttributeResponseBodyRecycleBinAttribute = None,
         request_id: str = None,
     ):
-        # The recycle bin description.
+        # The attributes of the recycle bin.
         self.recycle_bin_attribute = recycle_bin_attribute
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -54,21 +54,17 @@ class GetRecycleBinAttributeResponseBodyRecycleBinAttribute(DaraModel):
         size: int = None,
         status: str = None,
     ):
-        # The storage usage of archived data in the recycle bin. Unit: bytes.
+        # The storage usage of archive data in the recycle bin. Unit: bytes.
         self.archive_size = archive_size
-        # The time when the recycle bin was enabled. The time follows the ISO 8601 standard in UTC. Format: yyyy-MM-ddTHH:mm:ssZ.
+        # The time when the recycle bin was enabled. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
         self.enable_time = enable_time
-        # The retention period of files in the recycle bin. Unit: days.
-        # 
-        # If the recycle bin is disabled, this parameter returns 0.
+        # The retention period of files in the recycle bin. Unit: days. If the recycle bin is disabled, this parameter returns 0.
         self.reserved_days = reserved_days
-        # The storage usage of IA storage class data in the recycle bin. Unit: bytes.
+        # The storage usage of IA data in the recycle bin. Unit: bytes.
         self.secondary_size = secondary_size
         # The storage usage of files in the recycle bin. Unit: bytes.
         self.size = size
-        # The recycle bin status.
-        # 
-        # Valid values:
+        # The status of the recycle bin. Valid values:
         # 
         # - Enable: The recycle bin is enabled.
         # - Disable: The recycle bin is disabled.

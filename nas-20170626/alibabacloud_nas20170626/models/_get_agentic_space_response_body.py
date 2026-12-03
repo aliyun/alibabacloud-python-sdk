@@ -11,9 +11,9 @@ class GetAgenticSpaceResponseBody(DaraModel):
         agentic_space: main_models.GetAgenticSpaceResponseBodyAgenticSpace = None,
         request_id: str = None,
     ):
-        # The AgenticSpace information.
+        # The Agentic space information.
         self.agentic_space = agentic_space
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -59,30 +59,32 @@ class GetAgenticSpaceResponseBodyAgenticSpace(DaraModel):
         status: str = None,
         update_time_utc: str = None,
     ):
-        # AgenticSpace Id。
+        # The AgenticSpace ID.
         self.agentic_space_id = agentic_space_id
         # The zone ID.
         self.azone = azone
-        # The time when the AgenticSpace was created.
-        # The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
+        # The time when the Agentic space was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
         self.create_time_utc = create_time_utc
-        # AgenticSpace Description。
+        # The description of the AgenticSpace.
         self.description = description
-        # The file count usage.
+        # The number of files used.
         self.file_count_usage = file_count_usage
-        # The file system ID.
+        # The ID of the file system.
         self.file_system_id = file_system_id
-        # The absolute file path.
+        # The absolute path of the file.
         self.file_system_path = file_system_path
         # The quota information.
         self.quota = quota
-        # The capacity usage. Unit: bytes.
+        # The used capacity. Unit: bytes.
         self.space_usage = space_usage
-        # The status of the AgenticSpace. Valid values:
-        # - Running
+        # The status of the Agentic space. Valid values:
+        # - Running: The space is running.
+        # - Deleted: The space is deleted.
+        # - Creating: The space is being created.
+        # - Deleting: The space is being deleted.
+        # - CreateFailed: The space failed to be created.
         self.status = status
-        # The time when the AgenticSpace was last updated.
-        # The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
+        # The time when the Agentic space was updated. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
         self.update_time_utc = update_time_utc
 
     def validate(self):
@@ -184,8 +186,8 @@ class GetAgenticSpaceResponseBodyAgenticSpaceQuota(DaraModel):
         # Valid values:
         # 
         # - Minimum value: 10,737,418,240 (10 GiB).
-        # - Maximum value: 1,099,511,627,776,000 (1024000 GiB).
-        # - Step: 1,073,741,824 (1 GiB).
+        # - Maximum value: 1,099,511,627,776,000 (1,024,000 GiB).
+        # - Step size: 1,073,741,824 (1 GiB).
         self.size_limit = size_limit
 
     def validate(self):

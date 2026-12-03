@@ -34,8 +34,8 @@ class UpgradeFileSystemRequest(DaraModel):
         self.dry_run = dry_run
         # The file system ID.
         # 
-        # - Extreme NAS: The ID must start with `extreme-`, for example, extreme-0015\\*\\*\\*\\*.
-        # - CPFS: The ID must start with `cpfs-`, for example, cpfs-125487\\*\\*\\*\\*.
+        # - Extreme NAS: The ID must start with `extreme-`, for example, extreme-0015\*\*\*\*.
+        # - CPFS: The ID must start with `cpfs-`, for example, cpfs-125487\*\*\*\*.
         # 
         # This parameter is required.
         self.file_system_id = file_system_id

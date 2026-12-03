@@ -9,7 +9,7 @@ class CancelRecycleBinJobRequest(DaraModel):
         self,
         job_id: str = None,
     ):
-        # The ID of the task that you want to cancel.
+        # The ID of the task to be cancelled.
         # 
         # You can call the [ListRecycleBinJobs](https://help.aliyun.com/document_detail/2412172.html) operation to query the task ID.
         # 

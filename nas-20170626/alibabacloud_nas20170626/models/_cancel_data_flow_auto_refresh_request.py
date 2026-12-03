@@ -13,38 +13,38 @@ class CancelDataFlowAutoRefreshRequest(DaraModel):
         file_system_id: str = None,
         refresh_path: str = None,
     ):
-        # Ensures the idempotence of the request. Generate a unique parameter value from your client to ensure that the value is unique among different requests.
+        # The client token that is used to ensure the idempotence of the request. You can generate the value on your client and ensure that the value is unique across different requests.
         # 
-        # The value of ClientToken can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
+        # The client token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
         # 
-        # > If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId may vary for each API request.
+        # > If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request may be different.
         self.client_token = client_token
-        # The data flow ID.
+        # The ID of the data flow.
         # 
         # This parameter is required.
         self.data_flow_id = data_flow_id
-        # Specifies whether to perform a dry run for this request.
+        # Specifies whether to perform a dry run on this request.
         # 
-        # A dry run checks parameter validity and resource availability without actually creating the instance or incurring fees.
+        # A dry run checks parameter validity and resource availability. It does not actually perform the operation or incur fees.
         # 
         # Valid values:
         # 
-        # - true: Sends a dry run request without creating the data flow. The dry run checks whether required parameters are specified, whether the request format is valid, and whether business dependencies are met. If the check fails, the corresponding error is returned. If the check succeeds, HTTP status code 200 is returned, but DataFlowId is empty.
-        # - false (default): Sends a normal request. After the check succeeds, the instance is directly created.
+        # - true: performs a dry run without performing the operation. The system checks whether required parameters are specified, whether the request format is valid, and whether business limits are met. If the request fails the dry run, an error is returned. If the request passes the dry run, HTTP status code 200 is returned, but DataFlowId is empty.
+        # - false (default): sends a regular request. If the request passes the check, the operation is performed.
         self.dry_run = dry_run
-        # The file system ID.
+        # The ID of the file system.
         # 
         # This parameter is required.
         self.file_system_id = file_system_id
-        # The directory for which you want to cancel the automatic update configuration.
+        # The directory for which you want to cancel the auto-update configuration.
         # 
         # Limits:
         # 
-        # - The length must be 2 to 1,024 characters.
+        # - The value must be 2 to 1,024 characters in length.
         # - The value must be encoded in UTF-8.
         # - The value must start and end with a forward slash (/).
         # 
-        # > The directory must be an existing directory in CPFS and must be in a fileset for which data flow is enabled.
+        # > The directory must already exist in the CPFS file system and must be located in a Fileset for which the data flow feature is enabled.
         # 
         # This parameter is required.
         self.refresh_path = refresh_path
