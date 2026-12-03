@@ -1,3 +1,7 @@
+2026-12-03 Version: 1.8.0
+- Support API ListCallDetailRecords.
+
+
 2026-11-17 Version: 1.7.0
 - Support API BeginSession.
 - Support API BeginTrialSession.

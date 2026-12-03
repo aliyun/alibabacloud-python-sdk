@@ -849,8 +849,8 @@ class CreateScriptVersionRequestInteractionConfigTransitionConfig(DaraModel):
         self.ai_phrase_prompt = ai_phrase_prompt
         # The list of fixed transition phrases.
         self.fixed_phrase_list = fixed_phrase_list
-        # The method for generating transition phrases. Valid values:\\
-        # - aiGenerated: AI-generated.\\
+        # The method for generating transition phrases. Valid values:\
+        # - aiGenerated: AI-generated.\
         # - fixedPhrase: Fixed phrase.
         self.phrase_source = phrase_source
         # Specifies whether to enable transition phrases.
@@ -908,8 +908,8 @@ class CreateScriptVersionRequestInteractionConfigSilenceDetectionConfig(DaraMode
         self.max_repeats = max_repeats
         # The silence prompt.
         self.prompt = prompt
-        # The silence timeout in milliseconds.\\
-        # If the user remains silent beyond this value, the silence timeout prompt is played.\\
+        # The silence timeout in milliseconds.\
+        # If the user remains silent beyond this value, the silence timeout prompt is played.\
         # Valid values: 2000 to 10000.
         self.timeout = timeout
 
@@ -1053,10 +1053,10 @@ class CreateScriptVersionRequestInteractionConfigEndConversationConfigTriggers(D
         self.closing_statement = closing_statement
         # The list of custom interception keywords.
         self.keywords = keywords
-        # The trigger type. Valid values:\\
-        # - TurnLimit: Maximum interaction turns.\\
-        # - IntelligentVoiceAssistant: Intelligent voice assistant.\\
-        # - InteractiveVoiceResponse: Extension transfer.\\
+        # The trigger type. Valid values:\
+        # - TurnLimit: Maximum interaction turns.\
+        # - IntelligentVoiceAssistant: Intelligent voice assistant.\
+        # - InteractiveVoiceResponse: Extension transfer.\
         # - KeyWords: Custom interception.
         self.trigger_type = trigger_type
         # The maximum number of interaction turns before hanging up. Valid values: 0 to 100. A value of 0 indicates that the turn limit is disabled.

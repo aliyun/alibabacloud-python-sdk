@@ -319,20 +319,20 @@ class UpdateScriptVersionRequestSynthesizerConfig(DaraModel):
         self.nls_access_type = nls_access_type
         # The TTS engine.
         self.nls_engine = nls_engine
-        # The pitch.\\
-        # Valid values: -500 to 500.\\
+        # The pitch.\
+        # Valid values: -500 to 500.\
         # Default value: 0.
         self.pitch_rate = pitch_rate
         # The TTS correction dictionary.
         self.pron_rules = pron_rules
-        # The speech rate.\\
-        # Valid values: -500 to 500.\\
+        # The speech rate.\
+        # Valid values: -500 to 500.\
         # Default value: 0.
         self.speech_rate = speech_rate
         # The voice.
         self.voice = voice
-        # The volume.\\
-        # Valid values: 0 to 100.\\
+        # The volume.\
+        # Valid values: 0 to 100.\
         # Default value: 50.
         self.volume = volume
 
@@ -493,20 +493,20 @@ class UpdateScriptVersionRequestScriptProfile(DaraModel):
         nlu_access_type: str = None,
         omni_model: bool = None,
     ):
-        # The AgentKey of the chatbot.\\
+        # The AgentKey of the chatbot.\
         # This parameter is required when NluEngine is set to BEEBOT for the current scenario.
         self.agent_key = agent_key
         # The dialogue agent configuration.
         self.agent_profile = agent_profile
-        # The chatbot type.\\
+        # The chatbot type.\
         # This parameter is required when NluEngine is set to BEEBOT for the current scenario.
         self.builder_type = builder_type
-        # The chatbot ID.\\
+        # The chatbot ID.\
         # This parameter is required when NluEngine is set to BEEBOT for the current scenario.
         self.chatbot_id = chatbot_id
         # The Function Compute configuration.
         self.function_meta = function_meta
-        # The dialogue model.\\
+        # The dialogue model.\
         # This parameter is required when NluEngine is set to PROMPTS for the current scenario.
         self.model = model
         # The associated configuration.
@@ -629,19 +629,19 @@ class UpdateScriptVersionRequestScriptProfileFunctionMeta(DaraModel):
         http_trigger_url: str = None,
         region_id: str = None,
     ):
-        # The ID of the function service.\\
+        # The ID of the function service.\
         # This parameter is required when NluEngine is set to FUNCTION for the current scenario.
         self.function_id = function_id
-        # The function service name.\\
+        # The function service name.\
         # This parameter is required when NluEngine is set to FUNCTION for the current scenario.
         self.function_name = function_name
-        # The name of the function trigger.\\
+        # The name of the function trigger.\
         # This parameter is required when NluEngine is set to FUNCTION for the current scenario.
         self.http_trigger_name = http_trigger_name
-        # The URL of the function trigger.\\
+        # The URL of the function trigger.\
         # This parameter is required when NluEngine is set to FUNCTION for the current scenario.
         self.http_trigger_url = http_trigger_url
-        # The region where the function service resides.\\
+        # The region where the function service resides.\
         # This parameter is required when NluEngine is set to FUNCTION for the current scenario.
         self.region_id = region_id
 
@@ -788,7 +788,7 @@ class UpdateScriptVersionRequestInteractionConfig(DaraModel):
         self.barge_in_config = barge_in_config
         # The hang-up configuration.
         self.end_conversation_config = end_conversation_config
-        # The delay before playing the initial greeting after the call is connected.\\
+        # The delay before playing the initial greeting after the call is connected.\
         # Unit: milliseconds.
         self.initial_greeting_delay_milliseconds = initial_greeting_delay_milliseconds
         # The silence detection configuration.
@@ -869,7 +869,7 @@ class UpdateScriptVersionRequestInteractionConfigTransitionConfig(DaraModel):
         self.ai_phrase_prompt = ai_phrase_prompt
         # The list of fixed transition phrases.
         self.fixed_phrase_list = fixed_phrase_list
-        # The method for generating transition phrases.\\ Valid values:\\ aiGenerated: model-generated.\\ fixedPhrase: fixed phrase.
+        # The method for generating transition phrases.\ Valid values:\ aiGenerated: model-generated.\ fixedPhrase: fixed phrase.
         self.phrase_source = phrase_source
         # Specifies whether to enable transition phrases.
         self.transition_switch = transition_switch
@@ -922,11 +922,11 @@ class UpdateScriptVersionRequestInteractionConfigSilenceDetectionConfig(DaraMode
     ):
         # The list of operations to execute during continuous silence.
         self.fallback_control_params_list = fallback_control_params_list
-        # The maximum number of continuous silence rounds before hanging up.\\ This parameter takes effect when NluEngine is set to PROMPTS in the current scenario.
+        # The maximum number of continuous silence rounds before hanging up.\ This parameter takes effect when NluEngine is set to PROMPTS in the current scenario.
         self.max_repeats = max_repeats
         # The silence prompt.
         self.prompt = prompt
-        # The silence timeout period in milliseconds.\\ When the user remains silent beyond the specified value, the silence timeout script is played.\\ Valid values: 2000 to 10000.
+        # The silence timeout period in milliseconds.\ When the user remains silent beyond the specified value, the silence timeout script is played.\ Valid values: 2000 to 10000.
         self.timeout = timeout
 
     def validate(self):
@@ -1069,10 +1069,10 @@ class UpdateScriptVersionRequestInteractionConfigEndConversationConfigTriggers(D
         self.closing_statement = closing_statement
         # The list of custom interception keywords.
         self.keywords = keywords
-        # The trigger type. Valid values:\\
-        # TurnLimit: Maximum number of interaction turns.\\
-        # IntelligentVoiceAssistant: Intelligent voice assistant.\\
-        # InteractiveVoiceResponse: Extension number transfer.\\
+        # The trigger type. Valid values:\
+        # TurnLimit: Maximum number of interaction turns.\
+        # IntelligentVoiceAssistant: Intelligent voice assistant.\
+        # InteractiveVoiceResponse: Extension number transfer.\
         # KeyWords: Custom interception.
         self.trigger_type = trigger_type
         # The maximum number of interaction turns before the hang-up action is executed. Valid values: 0 to 100. A value of 0 indicates that the hang-up action is not triggered when the turn limit is exceeded.

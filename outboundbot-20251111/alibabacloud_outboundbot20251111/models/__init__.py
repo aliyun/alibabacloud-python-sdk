@@ -132,6 +132,10 @@ from ._get_trial_data_channel_credential_response import GetTrialDataChannelCred
 from ._list_asr_models_request import ListAsrModelsRequest
 from ._list_asr_models_response_body import ListAsrModelsResponseBody
 from ._list_asr_models_response import ListAsrModelsResponse
+from ._list_call_detail_records_request import ListCallDetailRecordsRequest
+from ._list_call_detail_records_shrink_request import ListCallDetailRecordsShrinkRequest
+from ._list_call_detail_records_response_body import ListCallDetailRecordsResponseBody
+from ._list_call_detail_records_response import ListCallDetailRecordsResponse
 from ._list_campaigns_request import ListCampaignsRequest
 from ._list_campaigns_response_body import ListCampaignsResponseBody
 from ._list_campaigns_response import ListCampaignsResponse
@@ -306,6 +310,11 @@ from ._get_trial_access_channel_response_body import GetTrialAccessChannelRespon
 from ._get_trial_access_channel_response_body import GetTrialAccessChannelResponseBodyData
 from ._get_trial_data_channel_credential_response_body import GetTrialDataChannelCredentialResponseBodyData
 from ._list_asr_models_response_body import ListAsrModelsResponseBodyData
+from ._list_call_detail_records_response_body import ListCallDetailRecordsResponseBodyDataListLabels
+from ._list_call_detail_records_response_body import ListCallDetailRecordsResponseBodyDataListSystemCallVariables
+from ._list_call_detail_records_response_body import ListCallDetailRecordsResponseBodyDataListTranscripts
+from ._list_call_detail_records_response_body import ListCallDetailRecordsResponseBodyDataList
+from ._list_call_detail_records_response_body import ListCallDetailRecordsResponseBodyData
 from ._list_campaigns_response_body import ListCampaignsResponseBodyDataList
 from ._list_campaigns_response_body import ListCampaignsResponseBodyData
 from ._list_cases_response_body import ListCasesResponseBodyDataListLabels
@@ -500,6 +509,10 @@ __all__ = [
     ListAsrModelsRequest,
     ListAsrModelsResponseBody,
     ListAsrModelsResponse,
+    ListCallDetailRecordsRequest,
+    ListCallDetailRecordsShrinkRequest,
+    ListCallDetailRecordsResponseBody,
+    ListCallDetailRecordsResponse,
     ListCampaignsRequest,
     ListCampaignsResponseBody,
     ListCampaignsResponse,
@@ -674,6 +687,11 @@ __all__ = [
     GetTrialAccessChannelResponseBodyData,
     GetTrialDataChannelCredentialResponseBodyData,
     ListAsrModelsResponseBodyData,
+    ListCallDetailRecordsResponseBodyDataListLabels,
+    ListCallDetailRecordsResponseBodyDataListSystemCallVariables,
+    ListCallDetailRecordsResponseBodyDataListTranscripts,
+    ListCallDetailRecordsResponseBodyDataList,
+    ListCallDetailRecordsResponseBodyData,
     ListCampaignsResponseBodyDataList,
     ListCampaignsResponseBodyData,
     ListCasesResponseBodyDataListLabels,

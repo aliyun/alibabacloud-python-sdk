@@ -3612,6 +3612,176 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.list_asr_models_with_options_async(request, runtime)
 
+    def list_call_detail_records_with_options(
+        self,
+        tmp_req: main_models.ListCallDetailRecordsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListCallDetailRecordsResponse:
+        tmp_req.validate()
+        request = main_models.ListCallDetailRecordsShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.disposition_codes):
+            request.disposition_codes_shrink = Utils.array_to_string_with_specified_style(tmp_req.disposition_codes, 'DispositionCodes', 'json')
+        if not DaraCore.is_null(tmp_req.disposition_reasons):
+            request.disposition_reasons_shrink = Utils.array_to_string_with_specified_style(tmp_req.disposition_reasons, 'DispositionReasons', 'json')
+        if not DaraCore.is_null(tmp_req.label_search):
+            request.label_search_shrink = Utils.array_to_string_with_specified_style(tmp_req.label_search, 'LabelSearch', 'json')
+        if not DaraCore.is_null(tmp_req.session_ids):
+            request.session_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.session_ids, 'SessionIds', 'json')
+        query = {}
+        if not DaraCore.is_null(request.access_channel_id):
+            query['AccessChannelId'] = request.access_channel_id
+        if not DaraCore.is_null(request.access_channel_type):
+            query['AccessChannelType'] = request.access_channel_type
+        if not DaraCore.is_null(request.callee):
+            query['Callee'] = request.callee
+        if not DaraCore.is_null(request.caller):
+            query['Caller'] = request.caller
+        if not DaraCore.is_null(request.case_id):
+            query['CaseId'] = request.case_id
+        if not DaraCore.is_null(request.disposition_codes_shrink):
+            query['DispositionCodes'] = request.disposition_codes_shrink
+        if not DaraCore.is_null(request.disposition_reasons_shrink):
+            query['DispositionReasons'] = request.disposition_reasons_shrink
+        if not DaraCore.is_null(request.draft_version):
+            query['DraftVersion'] = request.draft_version
+        if not DaraCore.is_null(request.end_time):
+            query['EndTime'] = request.end_time
+        if not DaraCore.is_null(request.include_transcripts):
+            query['IncludeTranscripts'] = request.include_transcripts
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.label_search_shrink):
+            query['LabelSearch'] = request.label_search_shrink
+        if not DaraCore.is_null(request.max_talk_turns):
+            query['MaxTalkTurns'] = request.max_talk_turns
+        if not DaraCore.is_null(request.min_talk_turns):
+            query['MinTalkTurns'] = request.min_talk_turns
+        if not DaraCore.is_null(request.page_number):
+            query['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.product_code):
+            query['ProductCode'] = request.product_code
+        if not DaraCore.is_null(request.script_id):
+            query['ScriptId'] = request.script_id
+        if not DaraCore.is_null(request.session_ids_shrink):
+            query['SessionIds'] = request.session_ids_shrink
+        if not DaraCore.is_null(request.start_time):
+            query['StartTime'] = request.start_time
+        if not DaraCore.is_null(request.task_completed):
+            query['TaskCompleted'] = request.task_completed
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListCallDetailRecords',
+            version = '2025-11-11',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListCallDetailRecordsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_call_detail_records_with_options_async(
+        self,
+        tmp_req: main_models.ListCallDetailRecordsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListCallDetailRecordsResponse:
+        tmp_req.validate()
+        request = main_models.ListCallDetailRecordsShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.disposition_codes):
+            request.disposition_codes_shrink = Utils.array_to_string_with_specified_style(tmp_req.disposition_codes, 'DispositionCodes', 'json')
+        if not DaraCore.is_null(tmp_req.disposition_reasons):
+            request.disposition_reasons_shrink = Utils.array_to_string_with_specified_style(tmp_req.disposition_reasons, 'DispositionReasons', 'json')
+        if not DaraCore.is_null(tmp_req.label_search):
+            request.label_search_shrink = Utils.array_to_string_with_specified_style(tmp_req.label_search, 'LabelSearch', 'json')
+        if not DaraCore.is_null(tmp_req.session_ids):
+            request.session_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.session_ids, 'SessionIds', 'json')
+        query = {}
+        if not DaraCore.is_null(request.access_channel_id):
+            query['AccessChannelId'] = request.access_channel_id
+        if not DaraCore.is_null(request.access_channel_type):
+            query['AccessChannelType'] = request.access_channel_type
+        if not DaraCore.is_null(request.callee):
+            query['Callee'] = request.callee
+        if not DaraCore.is_null(request.caller):
+            query['Caller'] = request.caller
+        if not DaraCore.is_null(request.case_id):
+            query['CaseId'] = request.case_id
+        if not DaraCore.is_null(request.disposition_codes_shrink):
+            query['DispositionCodes'] = request.disposition_codes_shrink
+        if not DaraCore.is_null(request.disposition_reasons_shrink):
+            query['DispositionReasons'] = request.disposition_reasons_shrink
+        if not DaraCore.is_null(request.draft_version):
+            query['DraftVersion'] = request.draft_version
+        if not DaraCore.is_null(request.end_time):
+            query['EndTime'] = request.end_time
+        if not DaraCore.is_null(request.include_transcripts):
+            query['IncludeTranscripts'] = request.include_transcripts
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.label_search_shrink):
+            query['LabelSearch'] = request.label_search_shrink
+        if not DaraCore.is_null(request.max_talk_turns):
+            query['MaxTalkTurns'] = request.max_talk_turns
+        if not DaraCore.is_null(request.min_talk_turns):
+            query['MinTalkTurns'] = request.min_talk_turns
+        if not DaraCore.is_null(request.page_number):
+            query['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.product_code):
+            query['ProductCode'] = request.product_code
+        if not DaraCore.is_null(request.script_id):
+            query['ScriptId'] = request.script_id
+        if not DaraCore.is_null(request.session_ids_shrink):
+            query['SessionIds'] = request.session_ids_shrink
+        if not DaraCore.is_null(request.start_time):
+            query['StartTime'] = request.start_time
+        if not DaraCore.is_null(request.task_completed):
+            query['TaskCompleted'] = request.task_completed
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListCallDetailRecords',
+            version = '2025-11-11',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListCallDetailRecordsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_call_detail_records(
+        self,
+        request: main_models.ListCallDetailRecordsRequest,
+    ) -> main_models.ListCallDetailRecordsResponse:
+        runtime = RuntimeOptions()
+        return self.list_call_detail_records_with_options(request, runtime)
+
+    async def list_call_detail_records_async(
+        self,
+        request: main_models.ListCallDetailRecordsRequest,
+    ) -> main_models.ListCallDetailRecordsResponse:
+        runtime = RuntimeOptions()
+        return await self.list_call_detail_records_with_options_async(request, runtime)
+
     def list_campaigns_with_options(
         self,
         request: main_models.ListCampaignsRequest,

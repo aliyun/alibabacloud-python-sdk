@@ -109,16 +109,16 @@ class ListSystemConfigsResponseBodyData(DaraModel):
     ):
         # The creation time, in millisecond-level timestamp.
         self.created_time = created_time
-        # The system configuration name.\\
-        # callableTime: the outbound job window.\\
+        # The system configuration name.\
+        # callableTime: the outbound job window.\
         # calleeDailyAttemptLimit: the maximum number of daily calls to a single callee number.
         self.name = name
-        # The configuration type ID.\\
-        # If ObjectType is set to INSTANCE, this parameter specifies the instance ID.\\
+        # The configuration type ID.\
+        # If ObjectType is set to INSTANCE, this parameter specifies the instance ID.\
         # If ObjectType is set to TENANT, this parameter specifies the tenant ID.
         self.object_id = object_id
-        # The configuration type.\\
-        # INSTANCE: instance-level.\\
+        # The configuration type.\
+        # INSTANCE: instance-level.\
         # TENANT: tenant-level.
         self.object_type = object_type
         # The update time, in millisecond-level timestamp.
