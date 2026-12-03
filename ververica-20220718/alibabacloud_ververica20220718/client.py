@@ -429,6 +429,108 @@ class Client(OpenApiClient):
         headers = main_models.ChatAiAgentHeaders()
         return await self.chat_ai_agent_with_options_async(namespace, request, headers, runtime)
 
+    def create_custom_role_with_options(
+        self,
+        namespace: str,
+        request: main_models.CreateCustomRoleRequest,
+        headers: main_models.CreateCustomRoleHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateCustomRoleResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.denied_policy_ids):
+            body['deniedPolicyIds'] = request.denied_policy_ids
+        if not DaraCore.is_null(request.description):
+            body['description'] = request.description
+        if not DaraCore.is_null(request.policy_ids):
+            body['policyIds'] = request.policy_ids
+        if not DaraCore.is_null(request.role_name):
+            body['roleName'] = request.role_name
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.workspace):
+            real_headers['workspace'] = str(headers.workspace)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateCustomRole',
+            version = '2022-07-18',
+            protocol = 'HTTPS',
+            pathname = f'/gateway/v2/namespaces/{DaraURL.percent_encode(namespace)}/rbac/custom-role/full',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateCustomRoleResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_custom_role_with_options_async(
+        self,
+        namespace: str,
+        request: main_models.CreateCustomRoleRequest,
+        headers: main_models.CreateCustomRoleHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateCustomRoleResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.denied_policy_ids):
+            body['deniedPolicyIds'] = request.denied_policy_ids
+        if not DaraCore.is_null(request.description):
+            body['description'] = request.description
+        if not DaraCore.is_null(request.policy_ids):
+            body['policyIds'] = request.policy_ids
+        if not DaraCore.is_null(request.role_name):
+            body['roleName'] = request.role_name
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.workspace):
+            real_headers['workspace'] = str(headers.workspace)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateCustomRole',
+            version = '2022-07-18',
+            protocol = 'HTTPS',
+            pathname = f'/gateway/v2/namespaces/{DaraURL.percent_encode(namespace)}/rbac/custom-role/full',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateCustomRoleResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_custom_role(
+        self,
+        namespace: str,
+        request: main_models.CreateCustomRoleRequest,
+    ) -> main_models.CreateCustomRoleResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.CreateCustomRoleHeaders()
+        return self.create_custom_role_with_options(namespace, request, headers, runtime)
+
+    async def create_custom_role_async(
+        self,
+        namespace: str,
+        request: main_models.CreateCustomRoleRequest,
+    ) -> main_models.CreateCustomRoleResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.CreateCustomRoleHeaders()
+        return await self.create_custom_role_with_options_async(namespace, request, headers, runtime)
+
     def create_deployment_with_options(
         self,
         namespace: str,
@@ -1547,6 +1649,92 @@ class Client(OpenApiClient):
         headers = main_models.DeleteCustomConnectorHeaders()
         return await self.delete_custom_connector_with_options_async(namespace, connector_name, headers, runtime)
 
+    def delete_custom_role_with_options(
+        self,
+        namespace: str,
+        role_id: str,
+        request: main_models.DeleteCustomRoleRequest,
+        headers: main_models.DeleteCustomRoleHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteCustomRoleResponse:
+        request.validate()
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.workspace):
+            real_headers['workspace'] = str(headers.workspace)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteCustomRole',
+            version = '2022-07-18',
+            protocol = 'HTTPS',
+            pathname = f'/gateway/v2/namespaces/{DaraURL.percent_encode(namespace)}/rbac/custom-role/{DaraURL.percent_encode(role_id)}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteCustomRoleResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def delete_custom_role_with_options_async(
+        self,
+        namespace: str,
+        role_id: str,
+        request: main_models.DeleteCustomRoleRequest,
+        headers: main_models.DeleteCustomRoleHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteCustomRoleResponse:
+        request.validate()
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.workspace):
+            real_headers['workspace'] = str(headers.workspace)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteCustomRole',
+            version = '2022-07-18',
+            protocol = 'HTTPS',
+            pathname = f'/gateway/v2/namespaces/{DaraURL.percent_encode(namespace)}/rbac/custom-role/{DaraURL.percent_encode(role_id)}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteCustomRoleResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def delete_custom_role(
+        self,
+        namespace: str,
+        role_id: str,
+        request: main_models.DeleteCustomRoleRequest,
+    ) -> main_models.DeleteCustomRoleResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.DeleteCustomRoleHeaders()
+        return self.delete_custom_role_with_options(namespace, role_id, request, headers, runtime)
+
+    async def delete_custom_role_async(
+        self,
+        namespace: str,
+        role_id: str,
+        request: main_models.DeleteCustomRoleRequest,
+    ) -> main_models.DeleteCustomRoleResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.DeleteCustomRoleHeaders()
+        return await self.delete_custom_role_with_options_async(namespace, role_id, request, headers, runtime)
+
     def delete_deployment_with_options(
         self,
         namespace: str,
@@ -2036,6 +2224,92 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = main_models.DeleteJobHeaders()
         return await self.delete_job_with_options_async(namespace, job_id, headers, runtime)
+
+    def delete_latest_job_with_options(
+        self,
+        namespace: str,
+        deployment_id: str,
+        request: main_models.DeleteLatestJobRequest,
+        headers: main_models.DeleteLatestJobHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteLatestJobResponse:
+        request.validate()
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.workspace):
+            real_headers['workspace'] = str(headers.workspace)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteLatestJob',
+            version = '2022-07-18',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/namespaces/{DaraURL.percent_encode(namespace)}/deployments/{DaraURL.percent_encode(deployment_id)}/latest-job',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteLatestJobResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def delete_latest_job_with_options_async(
+        self,
+        namespace: str,
+        deployment_id: str,
+        request: main_models.DeleteLatestJobRequest,
+        headers: main_models.DeleteLatestJobHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteLatestJobResponse:
+        request.validate()
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.workspace):
+            real_headers['workspace'] = str(headers.workspace)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteLatestJob',
+            version = '2022-07-18',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/namespaces/{DaraURL.percent_encode(namespace)}/deployments/{DaraURL.percent_encode(deployment_id)}/latest-job',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteLatestJobResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def delete_latest_job(
+        self,
+        namespace: str,
+        deployment_id: str,
+        request: main_models.DeleteLatestJobRequest,
+    ) -> main_models.DeleteLatestJobResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.DeleteLatestJobHeaders()
+        return self.delete_latest_job_with_options(namespace, deployment_id, request, headers, runtime)
+
+    async def delete_latest_job_async(
+        self,
+        namespace: str,
+        deployment_id: str,
+        request: main_models.DeleteLatestJobRequest,
+    ) -> main_models.DeleteLatestJobResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.DeleteLatestJobHeaders()
+        return await self.delete_latest_job_with_options_async(namespace, deployment_id, request, headers, runtime)
 
     def delete_member_with_options(
         self,
@@ -2785,6 +3059,92 @@ class Client(OpenApiClient):
         headers = main_models.DeployDeploymentDraftAsyncHeaders()
         return await self.deploy_deployment_draft_async_with_options_async(namespace, request, headers, runtime)
 
+    def describe_custom_role_with_options(
+        self,
+        namespace: str,
+        role_id: str,
+        request: main_models.DescribeCustomRoleRequest,
+        headers: main_models.DescribeCustomRoleHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeCustomRoleResponse:
+        request.validate()
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.workspace):
+            real_headers['workspace'] = str(headers.workspace)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeCustomRole',
+            version = '2022-07-18',
+            protocol = 'HTTPS',
+            pathname = f'/gateway/v2/namespaces/{DaraURL.percent_encode(namespace)}/rbac/custom-role/{DaraURL.percent_encode(role_id)}/full',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeCustomRoleResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def describe_custom_role_with_options_async(
+        self,
+        namespace: str,
+        role_id: str,
+        request: main_models.DescribeCustomRoleRequest,
+        headers: main_models.DescribeCustomRoleHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeCustomRoleResponse:
+        request.validate()
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.workspace):
+            real_headers['workspace'] = str(headers.workspace)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeCustomRole',
+            version = '2022-07-18',
+            protocol = 'HTTPS',
+            pathname = f'/gateway/v2/namespaces/{DaraURL.percent_encode(namespace)}/rbac/custom-role/{DaraURL.percent_encode(role_id)}/full',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeCustomRoleResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def describe_custom_role(
+        self,
+        namespace: str,
+        role_id: str,
+        request: main_models.DescribeCustomRoleRequest,
+    ) -> main_models.DescribeCustomRoleResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.DescribeCustomRoleHeaders()
+        return self.describe_custom_role_with_options(namespace, role_id, request, headers, runtime)
+
+    async def describe_custom_role_async(
+        self,
+        namespace: str,
+        role_id: str,
+        request: main_models.DescribeCustomRoleRequest,
+    ) -> main_models.DescribeCustomRoleResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.DescribeCustomRoleHeaders()
+        return await self.describe_custom_role_with_options_async(namespace, role_id, request, headers, runtime)
+
     def execute_sql_statement_with_options(
         self,
         namespace: str,
@@ -2868,6 +3228,88 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = main_models.ExecuteSqlStatementHeaders()
         return await self.execute_sql_statement_with_options_async(namespace, request, headers, runtime)
+
+    def fetch_git_with_options(
+        self,
+        namespace: str,
+        request: main_models.FetchGitRequest,
+        headers: main_models.FetchGitHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.FetchGitResponse:
+        request.validate()
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.workspace):
+            real_headers['workspace'] = str(headers.workspace)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers
+        )
+        params = open_api_util_models.Params(
+            action = 'FetchGit',
+            version = '2022-07-18',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/namespaces/{DaraURL.percent_encode(namespace)}/git-operations/fetch',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.FetchGitResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def fetch_git_with_options_async(
+        self,
+        namespace: str,
+        request: main_models.FetchGitRequest,
+        headers: main_models.FetchGitHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.FetchGitResponse:
+        request.validate()
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.workspace):
+            real_headers['workspace'] = str(headers.workspace)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers
+        )
+        params = open_api_util_models.Params(
+            action = 'FetchGit',
+            version = '2022-07-18',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/namespaces/{DaraURL.percent_encode(namespace)}/git-operations/fetch',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.FetchGitResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def fetch_git(
+        self,
+        namespace: str,
+        request: main_models.FetchGitRequest,
+    ) -> main_models.FetchGitResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.FetchGitHeaders()
+        return self.fetch_git_with_options(namespace, request, headers, runtime)
+
+    async def fetch_git_async(
+        self,
+        namespace: str,
+        request: main_models.FetchGitRequest,
+    ) -> main_models.FetchGitResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.FetchGitHeaders()
+        return await self.fetch_git_with_options_async(namespace, request, headers, runtime)
 
     def fetch_sql_execution_result_with_options(
         self,
@@ -3238,6 +3680,104 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = main_models.GenerateResourcePlanWithFlinkConfAsyncHeaders()
         return await self.generate_resource_plan_with_flink_conf_async_with_options_async(namespace, deployment_id, request, headers, runtime)
+
+    def get_ai_function_result_with_options(
+        self,
+        namespace: str,
+        function_name: str,
+        request_id: str,
+        request: main_models.GetAiFunctionResultRequest,
+        headers: main_models.GetAiFunctionResultHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAiFunctionResultResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dt):
+            query['dt'] = request.dt
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.workspace):
+            real_headers['workspace'] = str(headers.workspace)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetAiFunctionResult',
+            version = '2022-07-18',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/namespaces/{DaraURL.percent_encode(namespace)}/aifunction/{DaraURL.percent_encode(function_name)}/results/{DaraURL.percent_encode(request_id)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAiFunctionResultResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_ai_function_result_with_options_async(
+        self,
+        namespace: str,
+        function_name: str,
+        request_id: str,
+        request: main_models.GetAiFunctionResultRequest,
+        headers: main_models.GetAiFunctionResultHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAiFunctionResultResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dt):
+            query['dt'] = request.dt
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.workspace):
+            real_headers['workspace'] = str(headers.workspace)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetAiFunctionResult',
+            version = '2022-07-18',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/namespaces/{DaraURL.percent_encode(namespace)}/aifunction/{DaraURL.percent_encode(function_name)}/results/{DaraURL.percent_encode(request_id)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAiFunctionResultResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_ai_function_result(
+        self,
+        namespace: str,
+        function_name: str,
+        request_id: str,
+        request: main_models.GetAiFunctionResultRequest,
+    ) -> main_models.GetAiFunctionResultResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.GetAiFunctionResultHeaders()
+        return self.get_ai_function_result_with_options(namespace, function_name, request_id, request, headers, runtime)
+
+    async def get_ai_function_result_async(
+        self,
+        namespace: str,
+        function_name: str,
+        request_id: str,
+        request: main_models.GetAiFunctionResultRequest,
+    ) -> main_models.GetAiFunctionResultResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.GetAiFunctionResultHeaders()
+        return await self.get_ai_function_result_with_options_async(namespace, function_name, request_id, request, headers, runtime)
 
     def get_applied_scheduled_plan_with_options(
         self,
@@ -4515,6 +5055,174 @@ class Client(OpenApiClient):
         headers = main_models.GetGenerateResourcePlanResultHeaders()
         return await self.get_generate_resource_plan_result_with_options_async(namespace, ticket_id, headers, runtime)
 
+    def get_git_status_async_with_options(
+        self,
+        namespace: str,
+        request: main_models.GetGitStatusAsyncRequest,
+        headers: main_models.GetGitStatusAsyncHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetGitStatusAsyncResponse:
+        request.validate()
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.workspace):
+            real_headers['workspace'] = str(headers.workspace)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetGitStatusAsync',
+            version = '2022-07-18',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/namespaces/{DaraURL.percent_encode(namespace)}/git-operations/async-status',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetGitStatusAsyncResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_git_status_async_with_options_async(
+        self,
+        namespace: str,
+        request: main_models.GetGitStatusAsyncRequest,
+        headers: main_models.GetGitStatusAsyncHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetGitStatusAsyncResponse:
+        request.validate()
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.workspace):
+            real_headers['workspace'] = str(headers.workspace)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetGitStatusAsync',
+            version = '2022-07-18',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/namespaces/{DaraURL.percent_encode(namespace)}/git-operations/async-status',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetGitStatusAsyncResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_git_status_async(
+        self,
+        namespace: str,
+        request: main_models.GetGitStatusAsyncRequest,
+    ) -> main_models.GetGitStatusAsyncResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.GetGitStatusAsyncHeaders()
+        return self.get_git_status_async_with_options(namespace, request, headers, runtime)
+
+    async def get_git_status_async_async(
+        self,
+        namespace: str,
+        request: main_models.GetGitStatusAsyncRequest,
+    ) -> main_models.GetGitStatusAsyncResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.GetGitStatusAsyncHeaders()
+        return await self.get_git_status_async_with_options_async(namespace, request, headers, runtime)
+
+    def get_git_status_result_with_options(
+        self,
+        namespace: str,
+        ticket_id: str,
+        request: main_models.GetGitStatusResultRequest,
+        headers: main_models.GetGitStatusResultHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetGitStatusResultResponse:
+        request.validate()
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.workspace):
+            real_headers['workspace'] = str(headers.workspace)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetGitStatusResult',
+            version = '2022-07-18',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/namespaces/{DaraURL.percent_encode(namespace)}/git-operations/async-status/tickets/{DaraURL.percent_encode(ticket_id)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetGitStatusResultResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_git_status_result_with_options_async(
+        self,
+        namespace: str,
+        ticket_id: str,
+        request: main_models.GetGitStatusResultRequest,
+        headers: main_models.GetGitStatusResultHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetGitStatusResultResponse:
+        request.validate()
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.workspace):
+            real_headers['workspace'] = str(headers.workspace)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetGitStatusResult',
+            version = '2022-07-18',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/namespaces/{DaraURL.percent_encode(namespace)}/git-operations/async-status/tickets/{DaraURL.percent_encode(ticket_id)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetGitStatusResultResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_git_status_result(
+        self,
+        namespace: str,
+        ticket_id: str,
+        request: main_models.GetGitStatusResultRequest,
+    ) -> main_models.GetGitStatusResultResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.GetGitStatusResultHeaders()
+        return self.get_git_status_result_with_options(namespace, ticket_id, request, headers, runtime)
+
+    async def get_git_status_result_async(
+        self,
+        namespace: str,
+        ticket_id: str,
+        request: main_models.GetGitStatusResultRequest,
+    ) -> main_models.GetGitStatusResultResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.GetGitStatusResultHeaders()
+        return await self.get_git_status_result_with_options_async(namespace, ticket_id, request, headers, runtime)
+
     def get_hot_update_job_result_with_options(
         self,
         namespace: str,
@@ -4758,6 +5466,92 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = main_models.GetJobDiagnosisHeaders()
         return await self.get_job_diagnosis_with_options_async(namespace, deployment_id, job_id, headers, runtime)
+
+    def get_latest_job_with_options(
+        self,
+        namespace: str,
+        deployment_id: str,
+        request: main_models.GetLatestJobRequest,
+        headers: main_models.GetLatestJobHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetLatestJobResponse:
+        request.validate()
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.workspace):
+            real_headers['workspace'] = str(headers.workspace)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetLatestJob',
+            version = '2022-07-18',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/namespaces/{DaraURL.percent_encode(namespace)}/deployments/{DaraURL.percent_encode(deployment_id)}/latest-job',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetLatestJobResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_latest_job_with_options_async(
+        self,
+        namespace: str,
+        deployment_id: str,
+        request: main_models.GetLatestJobRequest,
+        headers: main_models.GetLatestJobHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetLatestJobResponse:
+        request.validate()
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.workspace):
+            real_headers['workspace'] = str(headers.workspace)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetLatestJob',
+            version = '2022-07-18',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/namespaces/{DaraURL.percent_encode(namespace)}/deployments/{DaraURL.percent_encode(deployment_id)}/latest-job',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetLatestJobResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_latest_job(
+        self,
+        namespace: str,
+        deployment_id: str,
+        request: main_models.GetLatestJobRequest,
+    ) -> main_models.GetLatestJobResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.GetLatestJobHeaders()
+        return self.get_latest_job_with_options(namespace, deployment_id, request, headers, runtime)
+
+    async def get_latest_job_async(
+        self,
+        namespace: str,
+        deployment_id: str,
+        request: main_models.GetLatestJobRequest,
+    ) -> main_models.GetLatestJobResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.GetLatestJobHeaders()
+        return await self.get_latest_job_with_options_async(namespace, deployment_id, request, headers, runtime)
 
     def get_latest_job_start_log_with_options(
         self,
@@ -5268,6 +6062,264 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = main_models.GetPreSignedUrlForPutObjectHeaders()
         return await self.get_pre_signed_url_for_put_object_with_options_async(namespace, request, headers, runtime)
+
+    def get_pull_git_result_with_options(
+        self,
+        namespace: str,
+        ticket_id: str,
+        request: main_models.GetPullGitResultRequest,
+        headers: main_models.GetPullGitResultHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetPullGitResultResponse:
+        request.validate()
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.workspace):
+            real_headers['workspace'] = str(headers.workspace)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetPullGitResult',
+            version = '2022-07-18',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/namespaces/{DaraURL.percent_encode(namespace)}/git-operations/async-pull/tickets/{DaraURL.percent_encode(ticket_id)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetPullGitResultResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_pull_git_result_with_options_async(
+        self,
+        namespace: str,
+        ticket_id: str,
+        request: main_models.GetPullGitResultRequest,
+        headers: main_models.GetPullGitResultHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetPullGitResultResponse:
+        request.validate()
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.workspace):
+            real_headers['workspace'] = str(headers.workspace)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetPullGitResult',
+            version = '2022-07-18',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/namespaces/{DaraURL.percent_encode(namespace)}/git-operations/async-pull/tickets/{DaraURL.percent_encode(ticket_id)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetPullGitResultResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_pull_git_result(
+        self,
+        namespace: str,
+        ticket_id: str,
+        request: main_models.GetPullGitResultRequest,
+    ) -> main_models.GetPullGitResultResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.GetPullGitResultHeaders()
+        return self.get_pull_git_result_with_options(namespace, ticket_id, request, headers, runtime)
+
+    async def get_pull_git_result_async(
+        self,
+        namespace: str,
+        ticket_id: str,
+        request: main_models.GetPullGitResultRequest,
+    ) -> main_models.GetPullGitResultResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.GetPullGitResultHeaders()
+        return await self.get_pull_git_result_with_options_async(namespace, ticket_id, request, headers, runtime)
+
+    def get_push_git_result_with_options(
+        self,
+        namespace: str,
+        ticket_id: str,
+        request: main_models.GetPushGitResultRequest,
+        headers: main_models.GetPushGitResultHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetPushGitResultResponse:
+        request.validate()
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.workspace):
+            real_headers['workspace'] = str(headers.workspace)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetPushGitResult',
+            version = '2022-07-18',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/namespaces/{DaraURL.percent_encode(namespace)}/git-operations/async-push/tickets/{DaraURL.percent_encode(ticket_id)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetPushGitResultResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_push_git_result_with_options_async(
+        self,
+        namespace: str,
+        ticket_id: str,
+        request: main_models.GetPushGitResultRequest,
+        headers: main_models.GetPushGitResultHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetPushGitResultResponse:
+        request.validate()
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.workspace):
+            real_headers['workspace'] = str(headers.workspace)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetPushGitResult',
+            version = '2022-07-18',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/namespaces/{DaraURL.percent_encode(namespace)}/git-operations/async-push/tickets/{DaraURL.percent_encode(ticket_id)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetPushGitResultResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_push_git_result(
+        self,
+        namespace: str,
+        ticket_id: str,
+        request: main_models.GetPushGitResultRequest,
+    ) -> main_models.GetPushGitResultResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.GetPushGitResultHeaders()
+        return self.get_push_git_result_with_options(namespace, ticket_id, request, headers, runtime)
+
+    async def get_push_git_result_async(
+        self,
+        namespace: str,
+        ticket_id: str,
+        request: main_models.GetPushGitResultRequest,
+    ) -> main_models.GetPushGitResultResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.GetPushGitResultHeaders()
+        return await self.get_push_git_result_with_options_async(namespace, ticket_id, request, headers, runtime)
+
+    def get_resolve_git_conflict_result_with_options(
+        self,
+        namespace: str,
+        ticket_id: str,
+        request: main_models.GetResolveGitConflictResultRequest,
+        headers: main_models.GetResolveGitConflictResultHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetResolveGitConflictResultResponse:
+        request.validate()
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.workspace):
+            real_headers['workspace'] = str(headers.workspace)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetResolveGitConflictResult',
+            version = '2022-07-18',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/namespaces/{DaraURL.percent_encode(namespace)}/git-operations/async-resolve-conflict/tickets/{DaraURL.percent_encode(ticket_id)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetResolveGitConflictResultResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_resolve_git_conflict_result_with_options_async(
+        self,
+        namespace: str,
+        ticket_id: str,
+        request: main_models.GetResolveGitConflictResultRequest,
+        headers: main_models.GetResolveGitConflictResultHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetResolveGitConflictResultResponse:
+        request.validate()
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.workspace):
+            real_headers['workspace'] = str(headers.workspace)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetResolveGitConflictResult',
+            version = '2022-07-18',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/namespaces/{DaraURL.percent_encode(namespace)}/git-operations/async-resolve-conflict/tickets/{DaraURL.percent_encode(ticket_id)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetResolveGitConflictResultResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_resolve_git_conflict_result(
+        self,
+        namespace: str,
+        ticket_id: str,
+        request: main_models.GetResolveGitConflictResultRequest,
+    ) -> main_models.GetResolveGitConflictResultResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.GetResolveGitConflictResultHeaders()
+        return self.get_resolve_git_conflict_result_with_options(namespace, ticket_id, request, headers, runtime)
+
+    async def get_resolve_git_conflict_result_async(
+        self,
+        namespace: str,
+        ticket_id: str,
+        request: main_models.GetResolveGitConflictResultRequest,
+    ) -> main_models.GetResolveGitConflictResultResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.GetResolveGitConflictResultHeaders()
+        return await self.get_resolve_git_conflict_result_with_options_async(namespace, ticket_id, request, headers, runtime)
 
     def get_savepoint_with_options(
         self,
@@ -5863,6 +6915,104 @@ class Client(OpenApiClient):
         headers = main_models.HotUpdateJobHeaders()
         return await self.hot_update_job_with_options_async(namespace, job_id, headers, runtime)
 
+    def invoke_ai_function_async_with_options(
+        self,
+        namespace: str,
+        function_name: str,
+        request: main_models.InvokeAiFunctionAsyncRequest,
+        headers: main_models.InvokeAiFunctionAsyncHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.InvokeAiFunctionAsyncResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.function_version):
+            body['functionVersion'] = request.function_version
+        if not DaraCore.is_null(request.inputs):
+            body['inputs'] = request.inputs
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.workspace):
+            real_headers['workspace'] = str(headers.workspace)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'InvokeAiFunctionAsync',
+            version = '2022-07-18',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/namespaces/{DaraURL.percent_encode(namespace)}/aifunction/{DaraURL.percent_encode(function_name)}/async-invoke',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.InvokeAiFunctionAsyncResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def invoke_ai_function_async_with_options_async(
+        self,
+        namespace: str,
+        function_name: str,
+        request: main_models.InvokeAiFunctionAsyncRequest,
+        headers: main_models.InvokeAiFunctionAsyncHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.InvokeAiFunctionAsyncResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.function_version):
+            body['functionVersion'] = request.function_version
+        if not DaraCore.is_null(request.inputs):
+            body['inputs'] = request.inputs
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.workspace):
+            real_headers['workspace'] = str(headers.workspace)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'InvokeAiFunctionAsync',
+            version = '2022-07-18',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/namespaces/{DaraURL.percent_encode(namespace)}/aifunction/{DaraURL.percent_encode(function_name)}/async-invoke',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.InvokeAiFunctionAsyncResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def invoke_ai_function_async(
+        self,
+        namespace: str,
+        function_name: str,
+        request: main_models.InvokeAiFunctionAsyncRequest,
+    ) -> main_models.InvokeAiFunctionAsyncResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.InvokeAiFunctionAsyncHeaders()
+        return self.invoke_ai_function_async_with_options(namespace, function_name, request, headers, runtime)
+
+    async def invoke_ai_function_async_async(
+        self,
+        namespace: str,
+        function_name: str,
+        request: main_models.InvokeAiFunctionAsyncRequest,
+    ) -> main_models.InvokeAiFunctionAsyncResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.InvokeAiFunctionAsyncHeaders()
+        return await self.invoke_ai_function_async_with_options_async(namespace, function_name, request, headers, runtime)
+
     def list_autopilot_tuning_histories_with_options(
         self,
         namespace: str,
@@ -6048,6 +7198,88 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = main_models.ListCustomConnectorsHeaders()
         return await self.list_custom_connectors_with_options_async(namespace, headers, runtime)
+
+    def list_custom_roles_with_options(
+        self,
+        namespace: str,
+        request: main_models.ListCustomRolesRequest,
+        headers: main_models.ListCustomRolesHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListCustomRolesResponse:
+        request.validate()
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.workspace):
+            real_headers['workspace'] = str(headers.workspace)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers
+        )
+        params = open_api_util_models.Params(
+            action = 'ListCustomRoles',
+            version = '2022-07-18',
+            protocol = 'HTTPS',
+            pathname = f'/gateway/v2/namespaces/{DaraURL.percent_encode(namespace)}/rbac/custom-role',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListCustomRolesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_custom_roles_with_options_async(
+        self,
+        namespace: str,
+        request: main_models.ListCustomRolesRequest,
+        headers: main_models.ListCustomRolesHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListCustomRolesResponse:
+        request.validate()
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.workspace):
+            real_headers['workspace'] = str(headers.workspace)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers
+        )
+        params = open_api_util_models.Params(
+            action = 'ListCustomRoles',
+            version = '2022-07-18',
+            protocol = 'HTTPS',
+            pathname = f'/gateway/v2/namespaces/{DaraURL.percent_encode(namespace)}/rbac/custom-role',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListCustomRolesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_custom_roles(
+        self,
+        namespace: str,
+        request: main_models.ListCustomRolesRequest,
+    ) -> main_models.ListCustomRolesResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.ListCustomRolesHeaders()
+        return self.list_custom_roles_with_options(namespace, request, headers, runtime)
+
+    async def list_custom_roles_async(
+        self,
+        namespace: str,
+        request: main_models.ListCustomRolesRequest,
+    ) -> main_models.ListCustomRolesResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.ListCustomRolesHeaders()
+        return await self.list_custom_roles_with_options_async(namespace, request, headers, runtime)
 
     def list_deployment_drafts_with_options(
         self,
@@ -6837,6 +8069,84 @@ class Client(OpenApiClient):
         headers = main_models.ListPatrolReportsHeaders()
         return await self.list_patrol_reports_with_options_async(namespace, request, headers, runtime)
 
+    def list_policies_with_options(
+        self,
+        request: main_models.ListPoliciesRequest,
+        headers: main_models.ListPoliciesHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListPoliciesResponse:
+        request.validate()
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.workspace):
+            real_headers['workspace'] = str(headers.workspace)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers
+        )
+        params = open_api_util_models.Params(
+            action = 'ListPolicies',
+            version = '2022-07-18',
+            protocol = 'HTTPS',
+            pathname = f'/gateway/v2/rbac/policies',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListPoliciesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_policies_with_options_async(
+        self,
+        request: main_models.ListPoliciesRequest,
+        headers: main_models.ListPoliciesHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListPoliciesResponse:
+        request.validate()
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.workspace):
+            real_headers['workspace'] = str(headers.workspace)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers
+        )
+        params = open_api_util_models.Params(
+            action = 'ListPolicies',
+            version = '2022-07-18',
+            protocol = 'HTTPS',
+            pathname = f'/gateway/v2/rbac/policies',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListPoliciesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_policies(
+        self,
+        request: main_models.ListPoliciesRequest,
+    ) -> main_models.ListPoliciesResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.ListPoliciesHeaders()
+        return self.list_policies_with_options(request, headers, runtime)
+
+    async def list_policies_async(
+        self,
+        request: main_models.ListPoliciesRequest,
+    ) -> main_models.ListPoliciesResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.ListPoliciesHeaders()
+        return await self.list_policies_with_options_async(request, headers, runtime)
+
     def list_savepoints_with_options(
         self,
         namespace: str,
@@ -7207,6 +8517,100 @@ class Client(OpenApiClient):
         headers = main_models.ListSessionClustersHeaders()
         return await self.list_session_clusters_with_options_async(namespace, headers, runtime)
 
+    def list_sql_files_with_options(
+        self,
+        namespace: str,
+        request: main_models.ListSqlFilesRequest,
+        headers: main_models.ListSqlFilesHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListSqlFilesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.fuzzy_sql_file_name):
+            query['fuzzySqlFileName'] = request.fuzzy_sql_file_name
+        if not DaraCore.is_null(request.parent_id):
+            query['parentId'] = request.parent_id
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.workspace):
+            real_headers['workspace'] = str(headers.workspace)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListSqlFiles',
+            version = '2022-07-18',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/namespaces/{DaraURL.percent_encode(namespace)}/sql-file',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListSqlFilesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_sql_files_with_options_async(
+        self,
+        namespace: str,
+        request: main_models.ListSqlFilesRequest,
+        headers: main_models.ListSqlFilesHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListSqlFilesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.fuzzy_sql_file_name):
+            query['fuzzySqlFileName'] = request.fuzzy_sql_file_name
+        if not DaraCore.is_null(request.parent_id):
+            query['parentId'] = request.parent_id
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.workspace):
+            real_headers['workspace'] = str(headers.workspace)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListSqlFiles',
+            version = '2022-07-18',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/namespaces/{DaraURL.percent_encode(namespace)}/sql-file',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListSqlFilesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_sql_files(
+        self,
+        namespace: str,
+        request: main_models.ListSqlFilesRequest,
+    ) -> main_models.ListSqlFilesResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.ListSqlFilesHeaders()
+        return self.list_sql_files_with_options(namespace, request, headers, runtime)
+
+    async def list_sql_files_async(
+        self,
+        namespace: str,
+        request: main_models.ListSqlFilesRequest,
+    ) -> main_models.ListSqlFilesResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.ListSqlFilesHeaders()
+        return await self.list_sql_files_with_options_async(namespace, request, headers, runtime)
+
     def list_uploaded_artifacts_with_options(
         self,
         namespace: str,
@@ -7382,6 +8786,178 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = main_models.ListVariablesHeaders()
         return await self.list_variables_with_options_async(namespace, request, headers, runtime)
+
+    def pull_git_async_with_options(
+        self,
+        namespace: str,
+        request: main_models.PullGitAsyncRequest,
+        headers: main_models.PullGitAsyncHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.PullGitAsyncResponse:
+        request.validate()
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.workspace):
+            real_headers['workspace'] = str(headers.workspace)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers
+        )
+        params = open_api_util_models.Params(
+            action = 'PullGitAsync',
+            version = '2022-07-18',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/namespaces/{DaraURL.percent_encode(namespace)}/git-operations/async-pull',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.PullGitAsyncResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def pull_git_async_with_options_async(
+        self,
+        namespace: str,
+        request: main_models.PullGitAsyncRequest,
+        headers: main_models.PullGitAsyncHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.PullGitAsyncResponse:
+        request.validate()
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.workspace):
+            real_headers['workspace'] = str(headers.workspace)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers
+        )
+        params = open_api_util_models.Params(
+            action = 'PullGitAsync',
+            version = '2022-07-18',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/namespaces/{DaraURL.percent_encode(namespace)}/git-operations/async-pull',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.PullGitAsyncResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def pull_git_async(
+        self,
+        namespace: str,
+        request: main_models.PullGitAsyncRequest,
+    ) -> main_models.PullGitAsyncResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.PullGitAsyncHeaders()
+        return self.pull_git_async_with_options(namespace, request, headers, runtime)
+
+    async def pull_git_async_async(
+        self,
+        namespace: str,
+        request: main_models.PullGitAsyncRequest,
+    ) -> main_models.PullGitAsyncResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.PullGitAsyncHeaders()
+        return await self.pull_git_async_with_options_async(namespace, request, headers, runtime)
+
+    def push_git_async_with_options(
+        self,
+        namespace: str,
+        request: main_models.PushGitAsyncRequest,
+        headers: main_models.PushGitAsyncHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.PushGitAsyncResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.commit_message):
+            body['commitMessage'] = request.commit_message
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.workspace):
+            real_headers['workspace'] = str(headers.workspace)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'PushGitAsync',
+            version = '2022-07-18',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/namespaces/{DaraURL.percent_encode(namespace)}/git-operations/async-push',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.PushGitAsyncResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def push_git_async_with_options_async(
+        self,
+        namespace: str,
+        request: main_models.PushGitAsyncRequest,
+        headers: main_models.PushGitAsyncHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.PushGitAsyncResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.commit_message):
+            body['commitMessage'] = request.commit_message
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.workspace):
+            real_headers['workspace'] = str(headers.workspace)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'PushGitAsync',
+            version = '2022-07-18',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/namespaces/{DaraURL.percent_encode(namespace)}/git-operations/async-push',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.PushGitAsyncResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def push_git_async(
+        self,
+        namespace: str,
+        request: main_models.PushGitAsyncRequest,
+    ) -> main_models.PushGitAsyncResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.PushGitAsyncHeaders()
+        return self.push_git_async_with_options(namespace, request, headers, runtime)
+
+    async def push_git_async_async(
+        self,
+        namespace: str,
+        request: main_models.PushGitAsyncRequest,
+    ) -> main_models.PushGitAsyncResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.PushGitAsyncHeaders()
+        return await self.push_git_async_with_options_async(namespace, request, headers, runtime)
 
     def register_custom_connector_with_options(
         self,
@@ -7570,6 +9146,100 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = main_models.RegisterUdfFunctionHeaders()
         return await self.register_udf_function_with_options_async(namespace, request, headers, runtime)
+
+    def resolve_git_conflict_async_with_options(
+        self,
+        namespace: str,
+        request: main_models.ResolveGitConflictAsyncRequest,
+        headers: main_models.ResolveGitConflictAsyncHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.ResolveGitConflictAsyncResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.conflicts):
+            body['conflicts'] = request.conflicts
+        if not DaraCore.is_null(request.latest_commit_id):
+            body['latestCommitId'] = request.latest_commit_id
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.workspace):
+            real_headers['workspace'] = str(headers.workspace)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ResolveGitConflictAsync',
+            version = '2022-07-18',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/namespaces/{DaraURL.percent_encode(namespace)}/git-operations/async-resolve-conflict',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ResolveGitConflictAsyncResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def resolve_git_conflict_async_with_options_async(
+        self,
+        namespace: str,
+        request: main_models.ResolveGitConflictAsyncRequest,
+        headers: main_models.ResolveGitConflictAsyncHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.ResolveGitConflictAsyncResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.conflicts):
+            body['conflicts'] = request.conflicts
+        if not DaraCore.is_null(request.latest_commit_id):
+            body['latestCommitId'] = request.latest_commit_id
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.workspace):
+            real_headers['workspace'] = str(headers.workspace)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ResolveGitConflictAsync',
+            version = '2022-07-18',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/namespaces/{DaraURL.percent_encode(namespace)}/git-operations/async-resolve-conflict',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ResolveGitConflictAsyncResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def resolve_git_conflict_async(
+        self,
+        namespace: str,
+        request: main_models.ResolveGitConflictAsyncRequest,
+    ) -> main_models.ResolveGitConflictAsyncResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.ResolveGitConflictAsyncHeaders()
+        return self.resolve_git_conflict_async_with_options(namespace, request, headers, runtime)
+
+    async def resolve_git_conflict_async_async(
+        self,
+        namespace: str,
+        request: main_models.ResolveGitConflictAsyncRequest,
+    ) -> main_models.ResolveGitConflictAsyncResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.ResolveGitConflictAsyncHeaders()
+        return await self.resolve_git_conflict_async_with_options_async(namespace, request, headers, runtime)
 
     def start_job_with_options(
         self,
@@ -8071,6 +9741,94 @@ class Client(OpenApiClient):
         headers = main_models.StopJobHeaders()
         return await self.stop_job_with_options_async(namespace, job_id, request, headers, runtime)
 
+    def stop_latest_job_with_options(
+        self,
+        namespace: str,
+        deployment_id: str,
+        request: main_models.StopLatestJobRequest,
+        headers: main_models.StopLatestJobHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.StopLatestJobResponse:
+        request.validate()
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.workspace):
+            real_headers['workspace'] = str(headers.workspace)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers,
+            body = Utils.parse_to_map(request.body)
+        )
+        params = open_api_util_models.Params(
+            action = 'StopLatestJob',
+            version = '2022-07-18',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/namespaces/{DaraURL.percent_encode(namespace)}/deployments/{DaraURL.percent_encode(deployment_id)}/latest-job/stop',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.StopLatestJobResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def stop_latest_job_with_options_async(
+        self,
+        namespace: str,
+        deployment_id: str,
+        request: main_models.StopLatestJobRequest,
+        headers: main_models.StopLatestJobHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.StopLatestJobResponse:
+        request.validate()
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.workspace):
+            real_headers['workspace'] = str(headers.workspace)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers,
+            body = Utils.parse_to_map(request.body)
+        )
+        params = open_api_util_models.Params(
+            action = 'StopLatestJob',
+            version = '2022-07-18',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/namespaces/{DaraURL.percent_encode(namespace)}/deployments/{DaraURL.percent_encode(deployment_id)}/latest-job/stop',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.StopLatestJobResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def stop_latest_job(
+        self,
+        namespace: str,
+        deployment_id: str,
+        request: main_models.StopLatestJobRequest,
+    ) -> main_models.StopLatestJobResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.StopLatestJobHeaders()
+        return self.stop_latest_job_with_options(namespace, deployment_id, request, headers, runtime)
+
+    async def stop_latest_job_async(
+        self,
+        namespace: str,
+        deployment_id: str,
+        request: main_models.StopLatestJobRequest,
+    ) -> main_models.StopLatestJobResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.StopLatestJobHeaders()
+        return await self.stop_latest_job_with_options_async(namespace, deployment_id, request, headers, runtime)
+
     def stop_session_cluster_with_options(
         self,
         namespace: str,
@@ -8520,6 +10278,108 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = main_models.UpdateAutopilotPolicyHeaders()
         return await self.update_autopilot_policy_with_options_async(namespace, deployment_id, request, headers, runtime)
+
+    def update_custom_role_with_options(
+        self,
+        namespace: str,
+        role_id: str,
+        request: main_models.UpdateCustomRoleRequest,
+        headers: main_models.UpdateCustomRoleHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateCustomRoleResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.denied_policy_ids):
+            body['deniedPolicyIds'] = request.denied_policy_ids
+        if not DaraCore.is_null(request.description):
+            body['description'] = request.description
+        if not DaraCore.is_null(request.policy_ids):
+            body['policyIds'] = request.policy_ids
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.workspace):
+            real_headers['workspace'] = str(headers.workspace)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateCustomRole',
+            version = '2022-07-18',
+            protocol = 'HTTPS',
+            pathname = f'/gateway/v2/namespaces/{DaraURL.percent_encode(namespace)}/rbac/custom-role/{DaraURL.percent_encode(role_id)}/full',
+            method = 'PUT',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateCustomRoleResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_custom_role_with_options_async(
+        self,
+        namespace: str,
+        role_id: str,
+        request: main_models.UpdateCustomRoleRequest,
+        headers: main_models.UpdateCustomRoleHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateCustomRoleResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.denied_policy_ids):
+            body['deniedPolicyIds'] = request.denied_policy_ids
+        if not DaraCore.is_null(request.description):
+            body['description'] = request.description
+        if not DaraCore.is_null(request.policy_ids):
+            body['policyIds'] = request.policy_ids
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.workspace):
+            real_headers['workspace'] = str(headers.workspace)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateCustomRole',
+            version = '2022-07-18',
+            protocol = 'HTTPS',
+            pathname = f'/gateway/v2/namespaces/{DaraURL.percent_encode(namespace)}/rbac/custom-role/{DaraURL.percent_encode(role_id)}/full',
+            method = 'PUT',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateCustomRoleResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_custom_role(
+        self,
+        namespace: str,
+        role_id: str,
+        request: main_models.UpdateCustomRoleRequest,
+    ) -> main_models.UpdateCustomRoleResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.UpdateCustomRoleHeaders()
+        return self.update_custom_role_with_options(namespace, role_id, request, headers, runtime)
+
+    async def update_custom_role_async(
+        self,
+        namespace: str,
+        role_id: str,
+        request: main_models.UpdateCustomRoleRequest,
+    ) -> main_models.UpdateCustomRoleResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.UpdateCustomRoleHeaders()
+        return await self.update_custom_role_with_options_async(namespace, role_id, request, headers, runtime)
 
     def update_deployment_with_options(
         self,

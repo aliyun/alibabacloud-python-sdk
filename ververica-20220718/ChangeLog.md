@@ -1,3 +1,6 @@
+2026-12-03 Version: 1.16.1
+- Generated python 2022-07-18 for ververica.
+
 2026-11-30 Version: 1.15.0
 - Support API ListUploadedArtifacts.
 

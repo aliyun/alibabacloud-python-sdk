@@ -16,8 +16,12 @@ from ._brief_resource_setting import BriefResourceSetting
 from ._catalog import Catalog
 from ._cdc_yaml_artifact import CdcYamlArtifact
 from ._cell import Cell
+from ._conflict import Conflict
 from ._connector import Connector
 from ._create_udf_artifact_result import CreateUdfArtifactResult
+from ._custom_role import CustomRole
+from ._custom_role_brief import CustomRoleBrief
+from ._custom_role_detail import CustomRoleDetail
 from ._database import Database
 from ._delete_udf_artifact_result import DeleteUdfArtifactResult
 from ._deployment import Deployment
@@ -76,6 +80,7 @@ from ._periodic_scheduling_policy import PeriodicSchedulingPolicy
 from ._primary_key import PrimaryKey
 from ._property import Property
 from ._python_artifact import PythonArtifact
+from ._rbac_policy import RbacPolicy
 from ._relation import Relation
 from ._rescale_job_param import RescaleJobParam
 from ._resource import Resource
@@ -126,6 +131,7 @@ from ._validate_statement_result import ValidateStatementResult
 from ._validation_error_details import ValidationErrorDetails
 from ._variable import Variable
 from ._watermark_spec import WatermarkSpec
+from ._data_diffs_value import DataDiffsValue
 from ._apply_scheduled_plan_headers import ApplyScheduledPlanHeaders
 from ._apply_scheduled_plan_response_body import ApplyScheduledPlanResponseBody
 from ._apply_scheduled_plan_response import ApplyScheduledPlanResponse
@@ -137,6 +143,10 @@ from ._chat_ai_agent_headers import ChatAiAgentHeaders
 from ._chat_ai_agent_request import ChatAiAgentRequest
 from ._chat_ai_agent_response_body import ChatAiAgentResponseBody
 from ._chat_ai_agent_response import ChatAiAgentResponse
+from ._create_custom_role_headers import CreateCustomRoleHeaders
+from ._create_custom_role_request import CreateCustomRoleRequest
+from ._create_custom_role_response_body import CreateCustomRoleResponseBody
+from ._create_custom_role_response import CreateCustomRoleResponse
 from ._create_deployment_headers import CreateDeploymentHeaders
 from ._create_deployment_request import CreateDeploymentRequest
 from ._create_deployment_response_body import CreateDeploymentResponseBody
@@ -188,6 +198,10 @@ from ._create_variable_response import CreateVariableResponse
 from ._delete_custom_connector_headers import DeleteCustomConnectorHeaders
 from ._delete_custom_connector_response_body import DeleteCustomConnectorResponseBody
 from ._delete_custom_connector_response import DeleteCustomConnectorResponse
+from ._delete_custom_role_headers import DeleteCustomRoleHeaders
+from ._delete_custom_role_request import DeleteCustomRoleRequest
+from ._delete_custom_role_response_body import DeleteCustomRoleResponseBody
+from ._delete_custom_role_response import DeleteCustomRoleResponse
 from ._delete_deployment_headers import DeleteDeploymentHeaders
 from ._delete_deployment_response_body import DeleteDeploymentResponseBody
 from ._delete_deployment_response import DeleteDeploymentResponse
@@ -207,6 +221,10 @@ from ._delete_folder_response import DeleteFolderResponse
 from ._delete_job_headers import DeleteJobHeaders
 from ._delete_job_response_body import DeleteJobResponseBody
 from ._delete_job_response import DeleteJobResponse
+from ._delete_latest_job_headers import DeleteLatestJobHeaders
+from ._delete_latest_job_request import DeleteLatestJobRequest
+from ._delete_latest_job_response_body import DeleteLatestJobResponseBody
+from ._delete_latest_job_response import DeleteLatestJobResponse
 from ._delete_member_headers import DeleteMemberHeaders
 from ._delete_member_response_body import DeleteMemberResponseBody
 from ._delete_member_response import DeleteMemberResponse
@@ -237,10 +255,18 @@ from ._deploy_deployment_draft_async_headers import DeployDeploymentDraftAsyncHe
 from ._deploy_deployment_draft_async_request import DeployDeploymentDraftAsyncRequest
 from ._deploy_deployment_draft_async_response_body import DeployDeploymentDraftAsyncResponseBody
 from ._deploy_deployment_draft_async_response import DeployDeploymentDraftAsyncResponse
+from ._describe_custom_role_headers import DescribeCustomRoleHeaders
+from ._describe_custom_role_request import DescribeCustomRoleRequest
+from ._describe_custom_role_response_body import DescribeCustomRoleResponseBody
+from ._describe_custom_role_response import DescribeCustomRoleResponse
 from ._execute_sql_statement_headers import ExecuteSqlStatementHeaders
 from ._execute_sql_statement_request import ExecuteSqlStatementRequest
 from ._execute_sql_statement_response_body import ExecuteSqlStatementResponseBody
 from ._execute_sql_statement_response import ExecuteSqlStatementResponse
+from ._fetch_git_headers import FetchGitHeaders
+from ._fetch_git_request import FetchGitRequest
+from ._fetch_git_response_body import FetchGitResponseBody
+from ._fetch_git_response import FetchGitResponse
 from ._fetch_sql_execution_result_headers import FetchSqlExecutionResultHeaders
 from ._fetch_sql_execution_result_request import FetchSqlExecutionResultRequest
 from ._fetch_sql_execution_result_response_body import FetchSqlExecutionResultResponseBody
@@ -257,6 +283,10 @@ from ._generate_resource_plan_with_flink_conf_async_headers import GenerateResou
 from ._generate_resource_plan_with_flink_conf_async_request import GenerateResourcePlanWithFlinkConfAsyncRequest
 from ._generate_resource_plan_with_flink_conf_async_response_body import GenerateResourcePlanWithFlinkConfAsyncResponseBody
 from ._generate_resource_plan_with_flink_conf_async_response import GenerateResourcePlanWithFlinkConfAsyncResponse
+from ._get_ai_function_result_headers import GetAiFunctionResultHeaders
+from ._get_ai_function_result_request import GetAiFunctionResultRequest
+from ._get_ai_function_result_response_body import GetAiFunctionResultResponseBody
+from ._get_ai_function_result_response import GetAiFunctionResultResponse
 from ._get_applied_scheduled_plan_headers import GetAppliedScheduledPlanHeaders
 from ._get_applied_scheduled_plan_request import GetAppliedScheduledPlanRequest
 from ._get_applied_scheduled_plan_response_body import GetAppliedScheduledPlanResponseBody
@@ -309,6 +339,14 @@ from ._get_folder_response import GetFolderResponse
 from ._get_generate_resource_plan_result_headers import GetGenerateResourcePlanResultHeaders
 from ._get_generate_resource_plan_result_response_body import GetGenerateResourcePlanResultResponseBody
 from ._get_generate_resource_plan_result_response import GetGenerateResourcePlanResultResponse
+from ._get_git_status_async_headers import GetGitStatusAsyncHeaders
+from ._get_git_status_async_request import GetGitStatusAsyncRequest
+from ._get_git_status_async_response_body import GetGitStatusAsyncResponseBody
+from ._get_git_status_async_response import GetGitStatusAsyncResponse
+from ._get_git_status_result_headers import GetGitStatusResultHeaders
+from ._get_git_status_result_request import GetGitStatusResultRequest
+from ._get_git_status_result_response_body import GetGitStatusResultResponseBody
+from ._get_git_status_result_response import GetGitStatusResultResponse
 from ._get_hot_update_job_result_headers import GetHotUpdateJobResultHeaders
 from ._get_hot_update_job_result_response_body import GetHotUpdateJobResultResponseBody
 from ._get_hot_update_job_result_response import GetHotUpdateJobResultResponse
@@ -318,6 +356,10 @@ from ._get_job_response import GetJobResponse
 from ._get_job_diagnosis_headers import GetJobDiagnosisHeaders
 from ._get_job_diagnosis_response_body import GetJobDiagnosisResponseBody
 from ._get_job_diagnosis_response import GetJobDiagnosisResponse
+from ._get_latest_job_headers import GetLatestJobHeaders
+from ._get_latest_job_request import GetLatestJobRequest
+from ._get_latest_job_response_body import GetLatestJobResponseBody
+from ._get_latest_job_response import GetLatestJobResponse
 from ._get_latest_job_start_log_headers import GetLatestJobStartLogHeaders
 from ._get_latest_job_start_log_response_body import GetLatestJobStartLogResponseBody
 from ._get_latest_job_start_log_response import GetLatestJobStartLogResponse
@@ -340,6 +382,18 @@ from ._get_pre_signed_url_for_put_object_headers import GetPreSignedUrlForPutObj
 from ._get_pre_signed_url_for_put_object_request import GetPreSignedUrlForPutObjectRequest
 from ._get_pre_signed_url_for_put_object_response_body import GetPreSignedUrlForPutObjectResponseBody
 from ._get_pre_signed_url_for_put_object_response import GetPreSignedUrlForPutObjectResponse
+from ._get_pull_git_result_headers import GetPullGitResultHeaders
+from ._get_pull_git_result_request import GetPullGitResultRequest
+from ._get_pull_git_result_response_body import GetPullGitResultResponseBody
+from ._get_pull_git_result_response import GetPullGitResultResponse
+from ._get_push_git_result_headers import GetPushGitResultHeaders
+from ._get_push_git_result_request import GetPushGitResultRequest
+from ._get_push_git_result_response_body import GetPushGitResultResponseBody
+from ._get_push_git_result_response import GetPushGitResultResponse
+from ._get_resolve_git_conflict_result_headers import GetResolveGitConflictResultHeaders
+from ._get_resolve_git_conflict_result_request import GetResolveGitConflictResultRequest
+from ._get_resolve_git_conflict_result_response_body import GetResolveGitConflictResultResponseBody
+from ._get_resolve_git_conflict_result_response import GetResolveGitConflictResultResponse
 from ._get_savepoint_headers import GetSavepointHeaders
 from ._get_savepoint_response_body import GetSavepointResponseBody
 from ._get_savepoint_response import GetSavepointResponse
@@ -364,6 +418,10 @@ from ._get_validate_deployment_draft_result_response import GetValidateDeploymen
 from ._hot_update_job_headers import HotUpdateJobHeaders
 from ._hot_update_job_response_body import HotUpdateJobResponseBody
 from ._hot_update_job_response import HotUpdateJobResponse
+from ._invoke_ai_function_async_headers import InvokeAiFunctionAsyncHeaders
+from ._invoke_ai_function_async_request import InvokeAiFunctionAsyncRequest
+from ._invoke_ai_function_async_response_body import InvokeAiFunctionAsyncResponseBody
+from ._invoke_ai_function_async_response import InvokeAiFunctionAsyncResponse
 from ._list_autopilot_tuning_histories_headers import ListAutopilotTuningHistoriesHeaders
 from ._list_autopilot_tuning_histories_request import ListAutopilotTuningHistoriesRequest
 from ._list_autopilot_tuning_histories_response_body import ListAutopilotTuningHistoriesResponseBody
@@ -371,6 +429,10 @@ from ._list_autopilot_tuning_histories_response import ListAutopilotTuningHistor
 from ._list_custom_connectors_headers import ListCustomConnectorsHeaders
 from ._list_custom_connectors_response_body import ListCustomConnectorsResponseBody
 from ._list_custom_connectors_response import ListCustomConnectorsResponse
+from ._list_custom_roles_headers import ListCustomRolesHeaders
+from ._list_custom_roles_request import ListCustomRolesRequest
+from ._list_custom_roles_response_body import ListCustomRolesResponseBody
+from ._list_custom_roles_response import ListCustomRolesResponse
 from ._list_deployment_drafts_headers import ListDeploymentDraftsHeaders
 from ._list_deployment_drafts_request import ListDeploymentDraftsRequest
 from ._list_deployment_drafts_response_body import ListDeploymentDraftsResponseBody
@@ -401,6 +463,10 @@ from ._list_patrol_reports_headers import ListPatrolReportsHeaders
 from ._list_patrol_reports_request import ListPatrolReportsRequest
 from ._list_patrol_reports_response_body import ListPatrolReportsResponseBody
 from ._list_patrol_reports_response import ListPatrolReportsResponse
+from ._list_policies_headers import ListPoliciesHeaders
+from ._list_policies_request import ListPoliciesRequest
+from ._list_policies_response_body import ListPoliciesResponseBody
+from ._list_policies_response import ListPoliciesResponse
 from ._list_savepoints_headers import ListSavepointsHeaders
 from ._list_savepoints_request import ListSavepointsRequest
 from ._list_savepoints_response_body import ListSavepointsResponseBody
@@ -416,6 +482,10 @@ from ._list_scheduled_plan_executed_history_response import ListScheduledPlanExe
 from ._list_session_clusters_headers import ListSessionClustersHeaders
 from ._list_session_clusters_response_body import ListSessionClustersResponseBody
 from ._list_session_clusters_response import ListSessionClustersResponse
+from ._list_sql_files_headers import ListSqlFilesHeaders
+from ._list_sql_files_request import ListSqlFilesRequest
+from ._list_sql_files_response_body import ListSqlFilesResponseBody
+from ._list_sql_files_response import ListSqlFilesResponse
 from ._list_uploaded_artifacts_headers import ListUploadedArtifactsHeaders
 from ._list_uploaded_artifacts_request import ListUploadedArtifactsRequest
 from ._list_uploaded_artifacts_response_body import ListUploadedArtifactsResponseBody
@@ -424,6 +494,14 @@ from ._list_variables_headers import ListVariablesHeaders
 from ._list_variables_request import ListVariablesRequest
 from ._list_variables_response_body import ListVariablesResponseBody
 from ._list_variables_response import ListVariablesResponse
+from ._pull_git_async_headers import PullGitAsyncHeaders
+from ._pull_git_async_request import PullGitAsyncRequest
+from ._pull_git_async_response_body import PullGitAsyncResponseBody
+from ._pull_git_async_response import PullGitAsyncResponse
+from ._push_git_async_headers import PushGitAsyncHeaders
+from ._push_git_async_request import PushGitAsyncRequest
+from ._push_git_async_response_body import PushGitAsyncResponseBody
+from ._push_git_async_response import PushGitAsyncResponse
 from ._register_custom_connector_headers import RegisterCustomConnectorHeaders
 from ._register_custom_connector_request import RegisterCustomConnectorRequest
 from ._register_custom_connector_response_body import RegisterCustomConnectorResponseBody
@@ -432,6 +510,10 @@ from ._register_udf_function_headers import RegisterUdfFunctionHeaders
 from ._register_udf_function_request import RegisterUdfFunctionRequest
 from ._register_udf_function_response_body import RegisterUdfFunctionResponseBody
 from ._register_udf_function_response import RegisterUdfFunctionResponse
+from ._resolve_git_conflict_async_headers import ResolveGitConflictAsyncHeaders
+from ._resolve_git_conflict_async_request import ResolveGitConflictAsyncRequest
+from ._resolve_git_conflict_async_response_body import ResolveGitConflictAsyncResponseBody
+from ._resolve_git_conflict_async_response import ResolveGitConflictAsyncResponse
 from ._start_job_headers import StartJobHeaders
 from ._start_job_request import StartJobRequest
 from ._start_job_response_body import StartJobResponseBody
@@ -454,6 +536,10 @@ from ._stop_job_headers import StopJobHeaders
 from ._stop_job_request import StopJobRequest
 from ._stop_job_response_body import StopJobResponseBody
 from ._stop_job_response import StopJobResponse
+from ._stop_latest_job_headers import StopLatestJobHeaders
+from ._stop_latest_job_request import StopLatestJobRequest
+from ._stop_latest_job_response_body import StopLatestJobResponseBody
+from ._stop_latest_job_response import StopLatestJobResponse
 from ._stop_session_cluster_headers import StopSessionClusterHeaders
 from ._stop_session_cluster_response_body import StopSessionClusterResponseBody
 from ._stop_session_cluster_response import StopSessionClusterResponse
@@ -473,6 +559,10 @@ from ._update_autopilot_policy_headers import UpdateAutopilotPolicyHeaders
 from ._update_autopilot_policy_request import UpdateAutopilotPolicyRequest
 from ._update_autopilot_policy_response_body import UpdateAutopilotPolicyResponseBody
 from ._update_autopilot_policy_response import UpdateAutopilotPolicyResponse
+from ._update_custom_role_headers import UpdateCustomRoleHeaders
+from ._update_custom_role_request import UpdateCustomRoleRequest
+from ._update_custom_role_response_body import UpdateCustomRoleResponseBody
+from ._update_custom_role_response import UpdateCustomRoleResponse
 from ._update_deployment_headers import UpdateDeploymentHeaders
 from ._update_deployment_request import UpdateDeploymentRequest
 from ._update_deployment_response_body import UpdateDeploymentResponseBody
@@ -546,6 +636,10 @@ from ._autopilot_policy import AutopilotPolicyScaleUpRulesSlotBusyScaleUpRule
 from ._autopilot_policy import AutopilotPolicyScaleUpRules
 from ._autopilot_policy import AutopilotPolicySilentPeriodConfigSilentPeriods
 from ._autopilot_policy import AutopilotPolicySilentPeriodConfig
+from ._custom_role import CustomRoleDeniedPolicies
+from ._custom_role import CustomRolePolicies
+from ._custom_role_detail import CustomRoleDetailDeniedPolicies
+from ._custom_role_detail import CustomRoleDetailPolicies
 from ._tuning_history import TuningHistoryNewResourceSetting
 from ._tuning_history import TuningHistoryOldResourceSetting
 from ._chat_ai_agent_request import ChatAiAgentRequestHitlDecisions
@@ -554,8 +648,12 @@ from ._chat_ai_agent_request import ChatAiAgentRequestRefs
 from ._chat_ai_agent_response_body import ChatAiAgentResponseBodyItems
 from ._chat_ai_agent_response_body import ChatAiAgentResponseBodyUsage
 from ._deploy_deployment_draft_async_response_body import DeployDeploymentDraftAsyncResponseBodyData
+from ._fetch_git_response_body import FetchGitResponseBodyData
 from ._generate_resource_plan_with_flink_conf_async_response_body import GenerateResourcePlanWithFlinkConfAsyncResponseBodyData
+from ._get_ai_function_result_response_body import GetAiFunctionResultResponseBodyData
 from ._get_autopilot_policy_response_body import GetAutopilotPolicyResponseBodyData
+from ._get_git_status_async_response_body import GetGitStatusAsyncResponseBodyData
+from ._get_git_status_result_response_body import GetGitStatusResultResponseBodyData
 from ._get_patrol_config_response_body import GetPatrolConfigResponseBodyDataScopeConfig
 from ._get_patrol_config_response_body import GetPatrolConfigResponseBodyData
 from ._get_patrol_report_detail_response_body import GetPatrolReportDetailResponseBodyDataOverviewProblemSummary
@@ -564,12 +662,21 @@ from ._get_patrol_report_detail_response_body import GetPatrolReportDetailRespon
 from ._get_patrol_report_detail_response_body import GetPatrolReportDetailResponseBodyDataScopeConfig
 from ._get_patrol_report_detail_response_body import GetPatrolReportDetailResponseBodyDataUnhealthyJobs
 from ._get_patrol_report_detail_response_body import GetPatrolReportDetailResponseBodyData
+from ._get_pull_git_result_response_body import GetPullGitResultResponseBodyDataApplyChangeDataErrors
+from ._get_pull_git_result_response_body import GetPullGitResultResponseBodyData
+from ._get_push_git_result_response_body import GetPushGitResultResponseBodyData
+from ._get_resolve_git_conflict_result_response_body import GetResolveGitConflictResultResponseBodyDataApplyChangeDataErrors
+from ._get_resolve_git_conflict_result_response_body import GetResolveGitConflictResultResponseBodyData
+from ._invoke_ai_function_async_response_body import InvokeAiFunctionAsyncResponseBodyData
 from ._list_autopilot_tuning_histories_response_body import ListAutopilotTuningHistoriesResponseBodyData
 from ._list_editable_namespace_response_body import ListEditableNamespaceResponseBodyData
 from ._list_patrol_reports_response_body import ListPatrolReportsResponseBodyDataItemsScopeConfig
 from ._list_patrol_reports_response_body import ListPatrolReportsResponseBodyDataItems
 from ._list_patrol_reports_response_body import ListPatrolReportsResponseBodyData
 from ._list_uploaded_artifacts_response_body import ListUploadedArtifactsResponseBodyData
+from ._pull_git_async_response_body import PullGitAsyncResponseBodyData
+from ._push_git_async_response_body import PushGitAsyncResponseBodyData
+from ._resolve_git_conflict_async_response_body import ResolveGitConflictAsyncResponseBodyData
 from ._stop_sql_execution_response_body import StopSqlExecutionResponseBodyData
 from ._trigger_patrol_request import TriggerPatrolRequestScopeConfig
 from ._trigger_patrol_response_body import TriggerPatrolResponseBodyData
@@ -594,8 +701,12 @@ __all__ = [
     Catalog,
     CdcYamlArtifact,
     Cell,
+    Conflict,
     Connector,
     CreateUdfArtifactResult,
+    CustomRole,
+    CustomRoleBrief,
+    CustomRoleDetail,
     Database,
     DeleteUdfArtifactResult,
     Deployment,
@@ -654,6 +765,7 @@ __all__ = [
     PrimaryKey,
     Property,
     PythonArtifact,
+    RbacPolicy,
     Relation,
     RescaleJobParam,
     Resource,
@@ -704,6 +816,7 @@ __all__ = [
     ValidationErrorDetails,
     Variable,
     WatermarkSpec,
+    DataDiffsValue,
     ApplyScheduledPlanHeaders,
     ApplyScheduledPlanResponseBody,
     ApplyScheduledPlanResponse,
@@ -715,6 +828,10 @@ __all__ = [
     ChatAiAgentRequest,
     ChatAiAgentResponseBody,
     ChatAiAgentResponse,
+    CreateCustomRoleHeaders,
+    CreateCustomRoleRequest,
+    CreateCustomRoleResponseBody,
+    CreateCustomRoleResponse,
     CreateDeploymentHeaders,
     CreateDeploymentRequest,
     CreateDeploymentResponseBody,
@@ -766,6 +883,10 @@ __all__ = [
     DeleteCustomConnectorHeaders,
     DeleteCustomConnectorResponseBody,
     DeleteCustomConnectorResponse,
+    DeleteCustomRoleHeaders,
+    DeleteCustomRoleRequest,
+    DeleteCustomRoleResponseBody,
+    DeleteCustomRoleResponse,
     DeleteDeploymentHeaders,
     DeleteDeploymentResponseBody,
     DeleteDeploymentResponse,
@@ -785,6 +906,10 @@ __all__ = [
     DeleteJobHeaders,
     DeleteJobResponseBody,
     DeleteJobResponse,
+    DeleteLatestJobHeaders,
+    DeleteLatestJobRequest,
+    DeleteLatestJobResponseBody,
+    DeleteLatestJobResponse,
     DeleteMemberHeaders,
     DeleteMemberResponseBody,
     DeleteMemberResponse,
@@ -815,10 +940,18 @@ __all__ = [
     DeployDeploymentDraftAsyncRequest,
     DeployDeploymentDraftAsyncResponseBody,
     DeployDeploymentDraftAsyncResponse,
+    DescribeCustomRoleHeaders,
+    DescribeCustomRoleRequest,
+    DescribeCustomRoleResponseBody,
+    DescribeCustomRoleResponse,
     ExecuteSqlStatementHeaders,
     ExecuteSqlStatementRequest,
     ExecuteSqlStatementResponseBody,
     ExecuteSqlStatementResponse,
+    FetchGitHeaders,
+    FetchGitRequest,
+    FetchGitResponseBody,
+    FetchGitResponse,
     FetchSqlExecutionResultHeaders,
     FetchSqlExecutionResultRequest,
     FetchSqlExecutionResultResponseBody,
@@ -835,6 +968,10 @@ __all__ = [
     GenerateResourcePlanWithFlinkConfAsyncRequest,
     GenerateResourcePlanWithFlinkConfAsyncResponseBody,
     GenerateResourcePlanWithFlinkConfAsyncResponse,
+    GetAiFunctionResultHeaders,
+    GetAiFunctionResultRequest,
+    GetAiFunctionResultResponseBody,
+    GetAiFunctionResultResponse,
     GetAppliedScheduledPlanHeaders,
     GetAppliedScheduledPlanRequest,
     GetAppliedScheduledPlanResponseBody,
@@ -887,6 +1024,14 @@ __all__ = [
     GetGenerateResourcePlanResultHeaders,
     GetGenerateResourcePlanResultResponseBody,
     GetGenerateResourcePlanResultResponse,
+    GetGitStatusAsyncHeaders,
+    GetGitStatusAsyncRequest,
+    GetGitStatusAsyncResponseBody,
+    GetGitStatusAsyncResponse,
+    GetGitStatusResultHeaders,
+    GetGitStatusResultRequest,
+    GetGitStatusResultResponseBody,
+    GetGitStatusResultResponse,
     GetHotUpdateJobResultHeaders,
     GetHotUpdateJobResultResponseBody,
     GetHotUpdateJobResultResponse,
@@ -896,6 +1041,10 @@ __all__ = [
     GetJobDiagnosisHeaders,
     GetJobDiagnosisResponseBody,
     GetJobDiagnosisResponse,
+    GetLatestJobHeaders,
+    GetLatestJobRequest,
+    GetLatestJobResponseBody,
+    GetLatestJobResponse,
     GetLatestJobStartLogHeaders,
     GetLatestJobStartLogResponseBody,
     GetLatestJobStartLogResponse,
@@ -918,6 +1067,18 @@ __all__ = [
     GetPreSignedUrlForPutObjectRequest,
     GetPreSignedUrlForPutObjectResponseBody,
     GetPreSignedUrlForPutObjectResponse,
+    GetPullGitResultHeaders,
+    GetPullGitResultRequest,
+    GetPullGitResultResponseBody,
+    GetPullGitResultResponse,
+    GetPushGitResultHeaders,
+    GetPushGitResultRequest,
+    GetPushGitResultResponseBody,
+    GetPushGitResultResponse,
+    GetResolveGitConflictResultHeaders,
+    GetResolveGitConflictResultRequest,
+    GetResolveGitConflictResultResponseBody,
+    GetResolveGitConflictResultResponse,
     GetSavepointHeaders,
     GetSavepointResponseBody,
     GetSavepointResponse,
@@ -942,6 +1103,10 @@ __all__ = [
     HotUpdateJobHeaders,
     HotUpdateJobResponseBody,
     HotUpdateJobResponse,
+    InvokeAiFunctionAsyncHeaders,
+    InvokeAiFunctionAsyncRequest,
+    InvokeAiFunctionAsyncResponseBody,
+    InvokeAiFunctionAsyncResponse,
     ListAutopilotTuningHistoriesHeaders,
     ListAutopilotTuningHistoriesRequest,
     ListAutopilotTuningHistoriesResponseBody,
@@ -949,6 +1114,10 @@ __all__ = [
     ListCustomConnectorsHeaders,
     ListCustomConnectorsResponseBody,
     ListCustomConnectorsResponse,
+    ListCustomRolesHeaders,
+    ListCustomRolesRequest,
+    ListCustomRolesResponseBody,
+    ListCustomRolesResponse,
     ListDeploymentDraftsHeaders,
     ListDeploymentDraftsRequest,
     ListDeploymentDraftsResponseBody,
@@ -979,6 +1148,10 @@ __all__ = [
     ListPatrolReportsRequest,
     ListPatrolReportsResponseBody,
     ListPatrolReportsResponse,
+    ListPoliciesHeaders,
+    ListPoliciesRequest,
+    ListPoliciesResponseBody,
+    ListPoliciesResponse,
     ListSavepointsHeaders,
     ListSavepointsRequest,
     ListSavepointsResponseBody,
@@ -994,6 +1167,10 @@ __all__ = [
     ListSessionClustersHeaders,
     ListSessionClustersResponseBody,
     ListSessionClustersResponse,
+    ListSqlFilesHeaders,
+    ListSqlFilesRequest,
+    ListSqlFilesResponseBody,
+    ListSqlFilesResponse,
     ListUploadedArtifactsHeaders,
     ListUploadedArtifactsRequest,
     ListUploadedArtifactsResponseBody,
@@ -1002,6 +1179,14 @@ __all__ = [
     ListVariablesRequest,
     ListVariablesResponseBody,
     ListVariablesResponse,
+    PullGitAsyncHeaders,
+    PullGitAsyncRequest,
+    PullGitAsyncResponseBody,
+    PullGitAsyncResponse,
+    PushGitAsyncHeaders,
+    PushGitAsyncRequest,
+    PushGitAsyncResponseBody,
+    PushGitAsyncResponse,
     RegisterCustomConnectorHeaders,
     RegisterCustomConnectorRequest,
     RegisterCustomConnectorResponseBody,
@@ -1010,6 +1195,10 @@ __all__ = [
     RegisterUdfFunctionRequest,
     RegisterUdfFunctionResponseBody,
     RegisterUdfFunctionResponse,
+    ResolveGitConflictAsyncHeaders,
+    ResolveGitConflictAsyncRequest,
+    ResolveGitConflictAsyncResponseBody,
+    ResolveGitConflictAsyncResponse,
     StartJobHeaders,
     StartJobRequest,
     StartJobResponseBody,
@@ -1032,6 +1221,10 @@ __all__ = [
     StopJobRequest,
     StopJobResponseBody,
     StopJobResponse,
+    StopLatestJobHeaders,
+    StopLatestJobRequest,
+    StopLatestJobResponseBody,
+    StopLatestJobResponse,
     StopSessionClusterHeaders,
     StopSessionClusterResponseBody,
     StopSessionClusterResponse,
@@ -1051,6 +1244,10 @@ __all__ = [
     UpdateAutopilotPolicyRequest,
     UpdateAutopilotPolicyResponseBody,
     UpdateAutopilotPolicyResponse,
+    UpdateCustomRoleHeaders,
+    UpdateCustomRoleRequest,
+    UpdateCustomRoleResponseBody,
+    UpdateCustomRoleResponse,
     UpdateDeploymentHeaders,
     UpdateDeploymentRequest,
     UpdateDeploymentResponseBody,
@@ -1124,6 +1321,10 @@ __all__ = [
     AutopilotPolicyScaleUpRules,
     AutopilotPolicySilentPeriodConfigSilentPeriods,
     AutopilotPolicySilentPeriodConfig,
+    CustomRoleDeniedPolicies,
+    CustomRolePolicies,
+    CustomRoleDetailDeniedPolicies,
+    CustomRoleDetailPolicies,
     TuningHistoryNewResourceSetting,
     TuningHistoryOldResourceSetting,
     ChatAiAgentRequestHitlDecisions,
@@ -1132,8 +1333,12 @@ __all__ = [
     ChatAiAgentResponseBodyItems,
     ChatAiAgentResponseBodyUsage,
     DeployDeploymentDraftAsyncResponseBodyData,
+    FetchGitResponseBodyData,
     GenerateResourcePlanWithFlinkConfAsyncResponseBodyData,
+    GetAiFunctionResultResponseBodyData,
     GetAutopilotPolicyResponseBodyData,
+    GetGitStatusAsyncResponseBodyData,
+    GetGitStatusResultResponseBodyData,
     GetPatrolConfigResponseBodyDataScopeConfig,
     GetPatrolConfigResponseBodyData,
     GetPatrolReportDetailResponseBodyDataOverviewProblemSummary,
@@ -1142,12 +1347,21 @@ __all__ = [
     GetPatrolReportDetailResponseBodyDataScopeConfig,
     GetPatrolReportDetailResponseBodyDataUnhealthyJobs,
     GetPatrolReportDetailResponseBodyData,
+    GetPullGitResultResponseBodyDataApplyChangeDataErrors,
+    GetPullGitResultResponseBodyData,
+    GetPushGitResultResponseBodyData,
+    GetResolveGitConflictResultResponseBodyDataApplyChangeDataErrors,
+    GetResolveGitConflictResultResponseBodyData,
+    InvokeAiFunctionAsyncResponseBodyData,
     ListAutopilotTuningHistoriesResponseBodyData,
     ListEditableNamespaceResponseBodyData,
     ListPatrolReportsResponseBodyDataItemsScopeConfig,
     ListPatrolReportsResponseBodyDataItems,
     ListPatrolReportsResponseBodyData,
     ListUploadedArtifactsResponseBodyData,
+    PullGitAsyncResponseBodyData,
+    PushGitAsyncResponseBodyData,
+    ResolveGitConflictAsyncResponseBodyData,
     StopSqlExecutionResponseBodyData,
     TriggerPatrolRequestScopeConfig,
     TriggerPatrolResponseBodyData,
