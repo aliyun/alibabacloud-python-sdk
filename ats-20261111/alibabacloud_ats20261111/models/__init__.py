@@ -1,0 +1,379 @@
+# -*- coding: utf-8 -*-
+# This file is auto-generated, don't edit it. Thanks.
+from __future__ import annotations
+
+from ._cancel_session_run_request import CancelSessionRunRequest
+from ._cancel_session_run_response_body import CancelSessionRunResponseBody
+from ._cancel_session_run_response import CancelSessionRunResponse
+from ._complete_upload_request import CompleteUploadRequest
+from ._complete_upload_response_body import CompleteUploadResponseBody
+from ._complete_upload_response import CompleteUploadResponse
+from ._create_knowledge_file_request import CreateKnowledgeFileRequest
+from ._create_knowledge_file_response_body import CreateKnowledgeFileResponseBody
+from ._create_knowledge_file_response import CreateKnowledgeFileResponse
+from ._create_session_request import CreateSessionRequest
+from ._create_session_response_body import CreateSessionResponseBody
+from ._create_session_response import CreateSessionResponse
+from ._create_upload_request import CreateUploadRequest
+from ._create_upload_shrink_request import CreateUploadShrinkRequest
+from ._create_upload_response_body import CreateUploadResponseBody
+from ._create_upload_response import CreateUploadResponse
+from ._create_workspace_request import CreateWorkspaceRequest
+from ._create_workspace_shrink_request import CreateWorkspaceShrinkRequest
+from ._create_workspace_response_body import CreateWorkspaceResponseBody
+from ._create_workspace_response import CreateWorkspaceResponse
+from ._delete_session_request import DeleteSessionRequest
+from ._delete_session_response_body import DeleteSessionResponseBody
+from ._delete_session_response import DeleteSessionResponse
+from ._get_knowledge_file_request import GetKnowledgeFileRequest
+from ._get_knowledge_file_response_body import GetKnowledgeFileResponseBody
+from ._get_knowledge_file_response import GetKnowledgeFileResponse
+from ._get_report_request import GetReportRequest
+from ._get_report_shrink_request import GetReportShrinkRequest
+from ._get_report_response_body import GetReportResponseBody
+from ._get_report_response import GetReportResponse
+from ._get_session_request import GetSessionRequest
+from ._get_session_response_body import GetSessionResponseBody
+from ._get_session_response import GetSessionResponse
+from ._get_session_run_event_stream_request import GetSessionRunEventStreamRequest
+from ._get_session_run_event_stream_response_body import GetSessionRunEventStreamResponseBody
+from ._get_session_run_event_stream_response import GetSessionRunEventStreamResponse
+from ._get_test_object_request import GetTestObjectRequest
+from ._get_test_object_shrink_request import GetTestObjectShrinkRequest
+from ._get_test_object_response_body import GetTestObjectResponseBody
+from ._get_test_object_response import GetTestObjectResponse
+from ._get_testing_task_request import GetTestingTaskRequest
+from ._get_testing_task_response_body import GetTestingTaskResponseBody
+from ._get_testing_task_response import GetTestingTaskResponse
+from ._get_workspace_request import GetWorkspaceRequest
+from ._get_workspace_response_body import GetWorkspaceResponseBody
+from ._get_workspace_response import GetWorkspaceResponse
+from ._list_knowledge_bases_request import ListKnowledgeBasesRequest
+from ._list_knowledge_bases_response_body import ListKnowledgeBasesResponseBody
+from ._list_knowledge_bases_response import ListKnowledgeBasesResponse
+from ._list_knowledge_files_request import ListKnowledgeFilesRequest
+from ._list_knowledge_files_response_body import ListKnowledgeFilesResponseBody
+from ._list_knowledge_files_response import ListKnowledgeFilesResponse
+from ._list_session_messages_request import ListSessionMessagesRequest
+from ._list_session_messages_response_body import ListSessionMessagesResponseBody
+from ._list_session_messages_response import ListSessionMessagesResponse
+from ._list_sessions_request import ListSessionsRequest
+from ._list_sessions_response_body import ListSessionsResponseBody
+from ._list_sessions_response import ListSessionsResponse
+from ._list_test_objects_request import ListTestObjectsRequest
+from ._list_test_objects_response_body import ListTestObjectsResponseBody
+from ._list_test_objects_response import ListTestObjectsResponse
+from ._list_workspaces_request import ListWorkspacesRequest
+from ._list_workspaces_response_body import ListWorkspacesResponseBody
+from ._list_workspaces_response import ListWorkspacesResponse
+from ._start_session_run_request import StartSessionRunRequest
+from ._start_session_run_shrink_request import StartSessionRunShrinkRequest
+from ._start_session_run_response_body import StartSessionRunResponseBody
+from ._start_session_run_response import StartSessionRunResponse
+from ._submit_session_run_input_request import SubmitSessionRunInputRequest
+from ._submit_session_run_input_shrink_request import SubmitSessionRunInputShrinkRequest
+from ._submit_session_run_input_response_body import SubmitSessionRunInputResponseBody
+from ._submit_session_run_input_response import SubmitSessionRunInputResponse
+from ._update_session_request import UpdateSessionRequest
+from ._update_session_response_body import UpdateSessionResponseBody
+from ._update_session_response import UpdateSessionResponse
+from ._cancel_session_run_response_body import CancelSessionRunResponseBodyData
+from ._complete_upload_response_body import CompleteUploadResponseBodyDataError
+from ._complete_upload_response_body import CompleteUploadResponseBodyDataMaterialRef
+from ._complete_upload_response_body import CompleteUploadResponseBodyData
+from ._create_knowledge_file_response_body import CreateKnowledgeFileResponseBodyData
+from ._create_session_response_body import CreateSessionResponseBodyData
+from ._create_upload_request import CreateUploadRequestTargetRef
+from ._create_upload_response_body import CreateUploadResponseBodyData
+from ._create_workspace_request import CreateWorkspaceRequestProbeTargets
+from ._create_workspace_response_body import CreateWorkspaceResponseBodyDataTestNetworkAffectedTasks
+from ._create_workspace_response_body import CreateWorkspaceResponseBodyDataTestNetworkProbeTargetsLatestAttempt
+from ._create_workspace_response_body import CreateWorkspaceResponseBodyDataTestNetworkProbeTargets
+from ._create_workspace_response_body import CreateWorkspaceResponseBodyDataTestNetworkSwitches
+from ._create_workspace_response_body import CreateWorkspaceResponseBodyDataTestNetwork
+from ._create_workspace_response_body import CreateWorkspaceResponseBodyData
+from ._delete_session_response_body import DeleteSessionResponseBodyData
+from ._get_knowledge_file_response_body import GetKnowledgeFileResponseBodyData
+from ._get_report_request import GetReportRequestTaskRef
+from ._get_report_response_body import GetReportResponseBodyDataTaskRef
+from ._get_report_response_body import GetReportResponseBodyData
+from ._get_session_response_body import GetSessionResponseBodyDataCapabilitiesObjectTypes
+from ._get_session_response_body import GetSessionResponseBodyDataCapabilities
+from ._get_session_response_body import GetSessionResponseBodyDataMessagesRuntimeInput
+from ._get_session_response_body import GetSessionResponseBodyDataMessages
+from ._get_session_response_body import GetSessionResponseBodyDataPendingInterruptAuthorizationScope
+from ._get_session_response_body import GetSessionResponseBodyDataPendingInterruptBusinessTaskRef
+from ._get_session_response_body import GetSessionResponseBodyDataPendingInterruptExecutionStrategy
+from ._get_session_response_body import GetSessionResponseBodyDataPendingInterruptTargetTaskRef
+from ._get_session_response_body import GetSessionResponseBodyDataPendingInterrupt
+from ._get_session_response_body import GetSessionResponseBodyDataRequestedRunBusinessTaskRefs
+from ._get_session_response_body import GetSessionResponseBodyDataRequestedRunTaskRefs
+from ._get_session_response_body import GetSessionResponseBodyDataRequestedRun
+from ._get_session_response_body import GetSessionResponseBodyDataResourceRefsAttachments
+from ._get_session_response_body import GetSessionResponseBodyDataResourceRefsKnowledgeRefs
+from ._get_session_response_body import GetSessionResponseBodyDataResourceRefsTestObjectRefs
+from ._get_session_response_body import GetSessionResponseBodyDataResourceRefs
+from ._get_session_response_body import GetSessionResponseBodyDataTasksBusinessTaskRef
+from ._get_session_response_body import GetSessionResponseBodyDataTasksTaskRef
+from ._get_session_response_body import GetSessionResponseBodyDataTasks
+from ._get_session_response_body import GetSessionResponseBodyData
+from ._get_session_run_event_stream_response_body import GetSessionRunEventStreamResponseBodyEventMessagesMetadataRuntimeInput
+from ._get_session_run_event_stream_response_body import GetSessionRunEventStreamResponseBodyEventMessagesMetadata
+from ._get_session_run_event_stream_response_body import GetSessionRunEventStreamResponseBodyEventMessages
+from ._get_session_run_event_stream_response_body import GetSessionRunEventStreamResponseBodyEventOutcome
+from ._get_session_run_event_stream_response_body import GetSessionRunEventStreamResponseBodyEventSnapshotPendingInterruptAuthorizationScope
+from ._get_session_run_event_stream_response_body import GetSessionRunEventStreamResponseBodyEventSnapshotPendingInterruptBusinessTaskRef
+from ._get_session_run_event_stream_response_body import GetSessionRunEventStreamResponseBodyEventSnapshotPendingInterruptExecutionStrategy
+from ._get_session_run_event_stream_response_body import GetSessionRunEventStreamResponseBodyEventSnapshotPendingInterruptTargetTaskRef
+from ._get_session_run_event_stream_response_body import GetSessionRunEventStreamResponseBodyEventSnapshotPendingInterrupt
+from ._get_session_run_event_stream_response_body import GetSessionRunEventStreamResponseBodyEventSnapshot
+from ._get_session_run_event_stream_response_body import GetSessionRunEventStreamResponseBodyEventValue
+from ._get_session_run_event_stream_response_body import GetSessionRunEventStreamResponseBodyEvent
+from ._get_test_object_request import GetTestObjectRequestTestObjectRef
+from ._get_test_object_response_body import GetTestObjectResponseBodyDataAccessConfigs
+from ._get_test_object_response_body import GetTestObjectResponseBodyDataCapabilities
+from ._get_test_object_response_body import GetTestObjectResponseBodyDataExecutionTargetRef
+from ._get_test_object_response_body import GetTestObjectResponseBodyDataKnowledgeRefs
+from ._get_test_object_response_body import GetTestObjectResponseBodyDataTestObjectRef
+from ._get_test_object_response_body import GetTestObjectResponseBodyData
+from ._get_testing_task_response_body import GetTestingTaskResponseBodyDataReadyScope
+from ._get_testing_task_response_body import GetTestingTaskResponseBodyDataReportRefsTaskRef
+from ._get_testing_task_response_body import GetTestingTaskResponseBodyDataReportRefs
+from ._get_testing_task_response_body import GetTestingTaskResponseBodyData
+from ._get_workspace_response_body import GetWorkspaceResponseBodyDataCapabilitiesObjectTypes
+from ._get_workspace_response_body import GetWorkspaceResponseBodyDataCapabilities
+from ._get_workspace_response_body import GetWorkspaceResponseBodyDataLimits
+from ._get_workspace_response_body import GetWorkspaceResponseBodyDataPrivateNetworkSetup
+from ._get_workspace_response_body import GetWorkspaceResponseBodyDataTestNetworkAffectedTasks
+from ._get_workspace_response_body import GetWorkspaceResponseBodyDataTestNetworkProbeTargetsLatestAttempt
+from ._get_workspace_response_body import GetWorkspaceResponseBodyDataTestNetworkProbeTargets
+from ._get_workspace_response_body import GetWorkspaceResponseBodyDataTestNetworkSwitches
+from ._get_workspace_response_body import GetWorkspaceResponseBodyDataTestNetwork
+from ._get_workspace_response_body import GetWorkspaceResponseBodyData
+from ._list_knowledge_bases_response_body import ListKnowledgeBasesResponseBodyDataItems
+from ._list_knowledge_bases_response_body import ListKnowledgeBasesResponseBodyData
+from ._list_knowledge_files_response_body import ListKnowledgeFilesResponseBodyDataItems
+from ._list_knowledge_files_response_body import ListKnowledgeFilesResponseBodyData
+from ._list_session_messages_response_body import ListSessionMessagesResponseBodyDataItemsRuntimeInput
+from ._list_session_messages_response_body import ListSessionMessagesResponseBodyDataItems
+from ._list_session_messages_response_body import ListSessionMessagesResponseBodyData
+from ._list_sessions_response_body import ListSessionsResponseBodyDataItems
+from ._list_sessions_response_body import ListSessionsResponseBodyData
+from ._list_test_objects_response_body import ListTestObjectsResponseBodyDataItemsCapabilities
+from ._list_test_objects_response_body import ListTestObjectsResponseBodyDataItemsTestObjectRef
+from ._list_test_objects_response_body import ListTestObjectsResponseBodyDataItems
+from ._list_test_objects_response_body import ListTestObjectsResponseBodyData
+from ._list_workspaces_response_body import ListWorkspacesResponseBodyDataItems
+from ._list_workspaces_response_body import ListWorkspacesResponseBodyData
+from ._start_session_run_request import StartSessionRunRequestMessage
+from ._start_session_run_request import StartSessionRunRequestResourcesAttachments
+from ._start_session_run_request import StartSessionRunRequestResourcesKnowledgeRefs
+from ._start_session_run_request import StartSessionRunRequestResourcesTestObjectRefs
+from ._start_session_run_request import StartSessionRunRequestResources
+from ._start_session_run_request import StartSessionRunRequestResumeTargetTaskRef
+from ._start_session_run_request import StartSessionRunRequestResume
+from ._start_session_run_response_body import StartSessionRunResponseBodyEventMessagesMetadataRuntimeInput
+from ._start_session_run_response_body import StartSessionRunResponseBodyEventMessagesMetadata
+from ._start_session_run_response_body import StartSessionRunResponseBodyEventMessages
+from ._start_session_run_response_body import StartSessionRunResponseBodyEventOutcome
+from ._start_session_run_response_body import StartSessionRunResponseBodyEventSnapshotPendingInterruptAuthorizationScope
+from ._start_session_run_response_body import StartSessionRunResponseBodyEventSnapshotPendingInterruptBusinessTaskRef
+from ._start_session_run_response_body import StartSessionRunResponseBodyEventSnapshotPendingInterruptExecutionStrategy
+from ._start_session_run_response_body import StartSessionRunResponseBodyEventSnapshotPendingInterruptTargetTaskRef
+from ._start_session_run_response_body import StartSessionRunResponseBodyEventSnapshotPendingInterrupt
+from ._start_session_run_response_body import StartSessionRunResponseBodyEventSnapshot
+from ._start_session_run_response_body import StartSessionRunResponseBodyEventValue
+from ._start_session_run_response_body import StartSessionRunResponseBodyEvent
+from ._submit_session_run_input_request import SubmitSessionRunInputRequestKnowledgeRefs
+from ._submit_session_run_input_request import SubmitSessionRunInputRequestMessage
+from ._submit_session_run_input_response_body import SubmitSessionRunInputResponseBodyData
+from ._update_session_response_body import UpdateSessionResponseBodyData
+
+__all__ = [
+    CancelSessionRunRequest,
+    CancelSessionRunResponseBody,
+    CancelSessionRunResponse,
+    CompleteUploadRequest,
+    CompleteUploadResponseBody,
+    CompleteUploadResponse,
+    CreateKnowledgeFileRequest,
+    CreateKnowledgeFileResponseBody,
+    CreateKnowledgeFileResponse,
+    CreateSessionRequest,
+    CreateSessionResponseBody,
+    CreateSessionResponse,
+    CreateUploadRequest,
+    CreateUploadShrinkRequest,
+    CreateUploadResponseBody,
+    CreateUploadResponse,
+    CreateWorkspaceRequest,
+    CreateWorkspaceShrinkRequest,
+    CreateWorkspaceResponseBody,
+    CreateWorkspaceResponse,
+    DeleteSessionRequest,
+    DeleteSessionResponseBody,
+    DeleteSessionResponse,
+    GetKnowledgeFileRequest,
+    GetKnowledgeFileResponseBody,
+    GetKnowledgeFileResponse,
+    GetReportRequest,
+    GetReportShrinkRequest,
+    GetReportResponseBody,
+    GetReportResponse,
+    GetSessionRequest,
+    GetSessionResponseBody,
+    GetSessionResponse,
+    GetSessionRunEventStreamRequest,
+    GetSessionRunEventStreamResponseBody,
+    GetSessionRunEventStreamResponse,
+    GetTestObjectRequest,
+    GetTestObjectShrinkRequest,
+    GetTestObjectResponseBody,
+    GetTestObjectResponse,
+    GetTestingTaskRequest,
+    GetTestingTaskResponseBody,
+    GetTestingTaskResponse,
+    GetWorkspaceRequest,
+    GetWorkspaceResponseBody,
+    GetWorkspaceResponse,
+    ListKnowledgeBasesRequest,
+    ListKnowledgeBasesResponseBody,
+    ListKnowledgeBasesResponse,
+    ListKnowledgeFilesRequest,
+    ListKnowledgeFilesResponseBody,
+    ListKnowledgeFilesResponse,
+    ListSessionMessagesRequest,
+    ListSessionMessagesResponseBody,
+    ListSessionMessagesResponse,
+    ListSessionsRequest,
+    ListSessionsResponseBody,
+    ListSessionsResponse,
+    ListTestObjectsRequest,
+    ListTestObjectsResponseBody,
+    ListTestObjectsResponse,
+    ListWorkspacesRequest,
+    ListWorkspacesResponseBody,
+    ListWorkspacesResponse,
+    StartSessionRunRequest,
+    StartSessionRunShrinkRequest,
+    StartSessionRunResponseBody,
+    StartSessionRunResponse,
+    SubmitSessionRunInputRequest,
+    SubmitSessionRunInputShrinkRequest,
+    SubmitSessionRunInputResponseBody,
+    SubmitSessionRunInputResponse,
+    UpdateSessionRequest,
+    UpdateSessionResponseBody,
+    UpdateSessionResponse,
+    CancelSessionRunResponseBodyData,
+    CompleteUploadResponseBodyDataError,
+    CompleteUploadResponseBodyDataMaterialRef,
+    CompleteUploadResponseBodyData,
+    CreateKnowledgeFileResponseBodyData,
+    CreateSessionResponseBodyData,
+    CreateUploadRequestTargetRef,
+    CreateUploadResponseBodyData,
+    CreateWorkspaceRequestProbeTargets,
+    CreateWorkspaceResponseBodyDataTestNetworkAffectedTasks,
+    CreateWorkspaceResponseBodyDataTestNetworkProbeTargetsLatestAttempt,
+    CreateWorkspaceResponseBodyDataTestNetworkProbeTargets,
+    CreateWorkspaceResponseBodyDataTestNetworkSwitches,
+    CreateWorkspaceResponseBodyDataTestNetwork,
+    CreateWorkspaceResponseBodyData,
+    DeleteSessionResponseBodyData,
+    GetKnowledgeFileResponseBodyData,
+    GetReportRequestTaskRef,
+    GetReportResponseBodyDataTaskRef,
+    GetReportResponseBodyData,
+    GetSessionResponseBodyDataCapabilitiesObjectTypes,
+    GetSessionResponseBodyDataCapabilities,
+    GetSessionResponseBodyDataMessagesRuntimeInput,
+    GetSessionResponseBodyDataMessages,
+    GetSessionResponseBodyDataPendingInterruptAuthorizationScope,
+    GetSessionResponseBodyDataPendingInterruptBusinessTaskRef,
+    GetSessionResponseBodyDataPendingInterruptExecutionStrategy,
+    GetSessionResponseBodyDataPendingInterruptTargetTaskRef,
+    GetSessionResponseBodyDataPendingInterrupt,
+    GetSessionResponseBodyDataRequestedRunBusinessTaskRefs,
+    GetSessionResponseBodyDataRequestedRunTaskRefs,
+    GetSessionResponseBodyDataRequestedRun,
+    GetSessionResponseBodyDataResourceRefsAttachments,
+    GetSessionResponseBodyDataResourceRefsKnowledgeRefs,
+    GetSessionResponseBodyDataResourceRefsTestObjectRefs,
+    GetSessionResponseBodyDataResourceRefs,
+    GetSessionResponseBodyDataTasksBusinessTaskRef,
+    GetSessionResponseBodyDataTasksTaskRef,
+    GetSessionResponseBodyDataTasks,
+    GetSessionResponseBodyData,
+    GetSessionRunEventStreamResponseBodyEventMessagesMetadataRuntimeInput,
+    GetSessionRunEventStreamResponseBodyEventMessagesMetadata,
+    GetSessionRunEventStreamResponseBodyEventMessages,
+    GetSessionRunEventStreamResponseBodyEventOutcome,
+    GetSessionRunEventStreamResponseBodyEventSnapshotPendingInterruptAuthorizationScope,
+    GetSessionRunEventStreamResponseBodyEventSnapshotPendingInterruptBusinessTaskRef,
+    GetSessionRunEventStreamResponseBodyEventSnapshotPendingInterruptExecutionStrategy,
+    GetSessionRunEventStreamResponseBodyEventSnapshotPendingInterruptTargetTaskRef,
+    GetSessionRunEventStreamResponseBodyEventSnapshotPendingInterrupt,
+    GetSessionRunEventStreamResponseBodyEventSnapshot,
+    GetSessionRunEventStreamResponseBodyEventValue,
+    GetSessionRunEventStreamResponseBodyEvent,
+    GetTestObjectRequestTestObjectRef,
+    GetTestObjectResponseBodyDataAccessConfigs,
+    GetTestObjectResponseBodyDataCapabilities,
+    GetTestObjectResponseBodyDataExecutionTargetRef,
+    GetTestObjectResponseBodyDataKnowledgeRefs,
+    GetTestObjectResponseBodyDataTestObjectRef,
+    GetTestObjectResponseBodyData,
+    GetTestingTaskResponseBodyDataReadyScope,
+    GetTestingTaskResponseBodyDataReportRefsTaskRef,
+    GetTestingTaskResponseBodyDataReportRefs,
+    GetTestingTaskResponseBodyData,
+    GetWorkspaceResponseBodyDataCapabilitiesObjectTypes,
+    GetWorkspaceResponseBodyDataCapabilities,
+    GetWorkspaceResponseBodyDataLimits,
+    GetWorkspaceResponseBodyDataPrivateNetworkSetup,
+    GetWorkspaceResponseBodyDataTestNetworkAffectedTasks,
+    GetWorkspaceResponseBodyDataTestNetworkProbeTargetsLatestAttempt,
+    GetWorkspaceResponseBodyDataTestNetworkProbeTargets,
+    GetWorkspaceResponseBodyDataTestNetworkSwitches,
+    GetWorkspaceResponseBodyDataTestNetwork,
+    GetWorkspaceResponseBodyData,
+    ListKnowledgeBasesResponseBodyDataItems,
+    ListKnowledgeBasesResponseBodyData,
+    ListKnowledgeFilesResponseBodyDataItems,
+    ListKnowledgeFilesResponseBodyData,
+    ListSessionMessagesResponseBodyDataItemsRuntimeInput,
+    ListSessionMessagesResponseBodyDataItems,
+    ListSessionMessagesResponseBodyData,
+    ListSessionsResponseBodyDataItems,
+    ListSessionsResponseBodyData,
+    ListTestObjectsResponseBodyDataItemsCapabilities,
+    ListTestObjectsResponseBodyDataItemsTestObjectRef,
+    ListTestObjectsResponseBodyDataItems,
+    ListTestObjectsResponseBodyData,
+    ListWorkspacesResponseBodyDataItems,
+    ListWorkspacesResponseBodyData,
+    StartSessionRunRequestMessage,
+    StartSessionRunRequestResourcesAttachments,
+    StartSessionRunRequestResourcesKnowledgeRefs,
+    StartSessionRunRequestResourcesTestObjectRefs,
+    StartSessionRunRequestResources,
+    StartSessionRunRequestResumeTargetTaskRef,
+    StartSessionRunRequestResume,
+    StartSessionRunResponseBodyEventMessagesMetadataRuntimeInput,
+    StartSessionRunResponseBodyEventMessagesMetadata,
+    StartSessionRunResponseBodyEventMessages,
+    StartSessionRunResponseBodyEventOutcome,
+    StartSessionRunResponseBodyEventSnapshotPendingInterruptAuthorizationScope,
+    StartSessionRunResponseBodyEventSnapshotPendingInterruptBusinessTaskRef,
+    StartSessionRunResponseBodyEventSnapshotPendingInterruptExecutionStrategy,
+    StartSessionRunResponseBodyEventSnapshotPendingInterruptTargetTaskRef,
+    StartSessionRunResponseBodyEventSnapshotPendingInterrupt,
+    StartSessionRunResponseBodyEventSnapshot,
+    StartSessionRunResponseBodyEventValue,
+    StartSessionRunResponseBodyEvent,
+    SubmitSessionRunInputRequestKnowledgeRefs,
+    SubmitSessionRunInputRequestMessage,
+    SubmitSessionRunInputResponseBodyData,
+    UpdateSessionResponseBodyData
+]
