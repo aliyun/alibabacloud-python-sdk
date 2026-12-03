@@ -16,7 +16,7 @@ class ListJobInfosResponseBody(DaraModel):
     ):
         # The response data.
         self.data = data
-        # Indicates whether the request is successful. If the value is not null and is not 200, the request failed.
+        # Indicates whether the request is successful. If the value is not empty and is not 200, the request failed.
         self.http_code = http_code
         # The request ID.
         self.request_id = request_id
@@ -69,7 +69,7 @@ class ListJobInfosResponseBodyData(DaraModel):
         self.page_number = page_number
         # The number of entries per page.
         self.page_size = page_size
-        # The total number of returned entries.
+        # The total number of returned results.
         self.total_count = total_count
 
     def validate(self):
@@ -161,13 +161,13 @@ class ListJobInfosResponseBodyDataJobInfoList(DaraModel):
         self.cu_snapshot = cu_snapshot
         # The total CU usage.
         self.cu_usage = cu_usage
-        # The end time of the execution. The value is a UNIX timestamp in seconds.
+        # The end time of the job. The value is a UNIX timestamp in seconds.
         self.end_at_time = end_at_time
         # The DataWorks node ID.
         self.ext_node_id = ext_node_id
         # The name of the external scheduling platform that submitted the job.
         self.ext_node_name = ext_node_name
-        # The person in charge of the execution.
+        # The execution owner.
         self.ext_node_on_duty = ext_node_on_duty
         # The upstream platform.
         self.ext_plant_from = ext_plant_from
@@ -197,9 +197,9 @@ class ListJobInfosResponseBodyDataJobInfoList(DaraModel):
         self.region = region
         # The role assumption used to commit the job.
         self.role_session_name = role_session_name
-        # The start time of the job execution. The value is a UNIX timestamp in seconds.
+        # The start time of the job. The value is a UNIX timestamp in seconds.
         self.running_at_time = running_at_time
-        # The execution duration. Unit: seconds.
+        # The running time. Unit: seconds.
         self.running_time = running_time
         # The intelligent diagnosis results.
         self.scene_results = scene_results
@@ -217,7 +217,7 @@ class ListJobInfosResponseBodyDataJobInfoList(DaraModel):
         self.task_name = task_name
         # The tenant ID.
         self.tenant_id = tenant_id
-        # The total execution duration.
+        # The total running time.
         self.total_time = total_time
         # The waiting time. Unit: seconds.
         self.waiting_time = waiting_time

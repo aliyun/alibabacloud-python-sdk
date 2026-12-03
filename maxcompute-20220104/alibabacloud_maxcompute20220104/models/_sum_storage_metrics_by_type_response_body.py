@@ -14,14 +14,14 @@ class SumStorageMetricsByTypeResponseBody(DaraModel):
         http_code: int = None,
         request_id: str = None,
     ):
-        # The response data.
+        # The returned data.
         self.data = data
         # The HTTP status code.
         # - 1xx: Informational response. The request has been received and is being processed.
-        # - 2xx: Success. The request has been successfully received, understood, and accepted by the server.
-        # - 3xx: Redirection. The request is redirected. Further action is required to complete the request.
-        # - 4xx: Client error. The request contains invalid parameters, bad syntax, or specific request conditions cannot be fulfilled.
-        # - 5xx: Server error. The server cannot fulfill the request due to other reasons.
+        # - 2xx: Success. The request action has been successfully received, understood, and accepted by the server.
+        # - 3xx: Redirection. The request has been redirected, and further action is required to complete the request.
+        # - 4xx: Client error. The request contains invalid parameters, bad syntax, or specific request conditions cannot be met.
+        # - 5xx: Server error. The server is unable to fulfill the request due to other reasons.
         self.http_code = http_code
         # The request ID.
         self.request_id = request_id
@@ -144,9 +144,9 @@ class SumStorageMetricsByTypeResponseBodyDataDailyStorageMetrics(DaraModel):
         unit: str = None,
         usage: float = None,
     ):
-        # The statistics date. Format: yyyyMMdd.
+        # The statistical date. The format is yyyyMMdd.
         self.date_time = date_time
-        # The storage usage percentage.
+        # The percentage of storage usage.
         self.percentage = percentage
         # The storage type. Valid values:
         # - Storage: standard storage.

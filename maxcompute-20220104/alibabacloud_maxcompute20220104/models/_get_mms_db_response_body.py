@@ -11,9 +11,9 @@ class GetMmsDbResponseBody(DaraModel):
         data: main_models.GetMmsDbResponseBodyData = None,
         request_id: str = None,
     ):
-        # The data returned.
+        # The response data.
         self.data = data
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -72,35 +72,35 @@ class GetMmsDbResponseBodyData(DaraModel):
         tables_part_done: int = None,
         updated: bool = None,
     ):
-        # The database description.
+        # The description of the database.
         self.description = description
-        # The MaxCompute schema corresponding to the source database. If the destination MaxCompute project does not enable the schema layer, this value is null. By default, this value matches the source database name.
+        # The MaxCompute schema that corresponds to the source database. If the schema layer is not enabled for the destination MaxCompute project, this value is null. By default, this value is the same as the name of the source database.
         self.dst_name = dst_name
         # The name of the destination MaxCompute project.
         self.dst_project_name = dst_project_name
-        # Other information stored in JSON format.
+        # The additional information stored in JSON format.
         self.extra = extra
-        # The database ID.
+        # The ID of the database.
         self.id = id
-        # The last DDL time.
+        # last ddl time
         self.last_ddl_time = last_ddl_time
         # The storage location of the database.
         self.location = location
-        # The database name.
+        # The name of the database.
         self.name = name
         # The number of rows in the database.
         self.num_rows = num_rows
-        # The database owner.
+        # The owner of the database.
         self.owner = owner
         # The number of partitions.
         self.partitions = partitions
-        # The partitions that are being migrated.
+        # The partitions being migrated.
         self.partitions_doing = partitions_doing
-        # The number of partitions whose migration is complete.
+        # The partitions that have been migrated.
         self.partitions_done = partitions_done
-        # The partitions that failed during migration.
+        # The partitions that failed to migrate.
         self.partitions_failed = partitions_failed
-        # The size of the database in bytes.
+        # The size of the database data, in bytes.
         self.size = size
         # The ID of the data source.
         self.source_id = source_id
@@ -110,15 +110,15 @@ class GetMmsDbResponseBodyData(DaraModel):
         self.status = status
         # The number of tables.
         self.tables = tables
-        # The tables that are being migrated.
+        # The tables being migrated.
         self.tables_doing = tables_doing
-        # Tables for which migration has completed
+        # The tables that have been migrated.
         self.tables_done = tables_done
         # The tables that failed to migrate.
         self.tables_failed = tables_failed
-        # The tables whose migration is partially complete.
+        # The tables that are partially migrated.
         self.tables_part_done = tables_part_done
-        # Indicates whether the metadata is updated.
+        # Indicates whether the metadata has been updated.
         self.updated = updated
 
     def validate(self):

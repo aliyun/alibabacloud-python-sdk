@@ -149,7 +149,7 @@ class ListComputeMetricsByInstanceResponseBodyDataInstanceComputeMetrics(DaraMod
         self.signature = signature
         # The specification type. Valid values:
         # - OdpsStandard: the pay-as-you-go billing method Standard Edition.
-        # - OdpsSpot: the pay-as-you-go billing method Off-peak Edition.
+        # - OdpsSpot: the pay-as-you-go billing method Spot Edition.
         self.spec_code = spec_code
         # The job submit time. This value is a UNIX timestamp in milliseconds.
         self.submit_time = submit_time
@@ -163,9 +163,9 @@ class ListComputeMetricsByInstanceResponseBodyDataInstanceComputeMetrics(DaraMod
         # 
         # - MapReduce: metering data of MapReduce jobs.
         # 
-        # - spark: metering data of Spark jobs.
+        # - Spark: metering data of Spark jobs.
         # 
-        # - mars: metering data of Mars jobs.
+        # - Mars: metering data of Mars jobs.
         self.type = type
         # The unit of compute usage.
         self.unit = unit

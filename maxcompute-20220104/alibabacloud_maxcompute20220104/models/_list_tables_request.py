@@ -13,15 +13,15 @@ class ListTablesRequest(DaraModel):
         schema_name: str = None,
         type: str = None,
     ):
-        # Specifies the marker after which the returned list begins.
+        # Specifies the marker from which results are returned in alphabetical order.
         self.marker = marker
-        # The maximum number of entries to return on each page.
+        # The maximum number of results to return per page.
         self.max_item = max_item
-        # The names of the returned resources. The names must start with the value specified by the prefix parameter. If the prefix parameter is set to a, the names of the returned resources must start with a.
+        # Specifies the prefix for the returned resource names. Only resources whose names start with the specified prefix are returned. For example, if the prefix is a, all returned resource names start with a.
         self.prefix = prefix
-        # The name of the schema.
+        # The schema name.
         self.schema_name = schema_name
-        # The type of the table.
+        # The table type.
         self.type = type
 
     def validate(self):

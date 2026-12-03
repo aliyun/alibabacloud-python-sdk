@@ -18,15 +18,14 @@ class GetStorageSizeSummaryResponseBody(DaraModel):
     ):
         # The returned data.
         self.data = data
-        # The business error code or an empty value.
-        # 
+        # The business error code or a null value.
         # - If success is false, a business error code is returned.
-        # 
-        # - If success is true, an empty value is returned.
+        #  
+        # - If success is true, a null value is returned.
         self.error_code = error_code
-        # The description of the error.
+        # The error message.
         self.error_msg = error_msg
-        # Indicates whether the business is successful. If this parameter is not empty and the value is not 200, the business fails.
+        # Indicates whether the operation is successful. If the value is not empty and is not 200, the operation failed.
         self.http_code = http_code
         # The request ID.
         self.request_id = request_id
@@ -85,28 +84,21 @@ class GetStorageSizeSummaryResponseBodyData(DaraModel):
         unit: Dict[str, str] = None,
         value: Dict[str, float] = None,
     ):
-        # The date of statistics.
+        # The statistical date.
+        # The format is YYYYMMDD.
         self.date = date
-        # The timestamp of the last data update.
+        # The timestamp when the data was last updated.
         self.timestamp = timestamp
-        # The unit of the storage metric usage. It includes:
-        # 
+        # The unit of the storage metric usage, including:
         # - lowFreqStorage
-        # 
         # - standardStorage
-        # 
         # - longTermStorage
-        # 
         # - totalStorage
         self.unit = unit
-        # The storage metrics. It includes:
-        # 
+        # The storage metrics, including:
         # - lowFreqStorage
-        # 
         # - standardStorage
-        # 
         # - longTermStorage
-        # 
         # - totalStorage
         self.value = value
 

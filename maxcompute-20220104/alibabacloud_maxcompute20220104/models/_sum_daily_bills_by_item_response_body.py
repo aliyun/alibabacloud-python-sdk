@@ -14,11 +14,16 @@ class SumDailyBillsByItemResponseBody(DaraModel):
         http_code: int = None,
         request_id: str = None,
     ):
-        # The response data.
+        # The returned data.
         self.data = data
-        # The HTTP status code.
+        # The HTTP status code. Valid values:
+        # - 1xx: informational response. The request was received and is being processed.
+        # - 2xx: success. The request was successfully received, understood, and accepted by the server.
+        # - 3xx: redirection. The request was redirected and further action is required to complete it.
+        # - 4xx: client error. The request contains bad syntax, invalid parameters, or cannot be fulfilled.
+        # - 5xx: server error. The server failed to fulfill the request due to other reasons.
         self.http_code = http_code
-        # The unique identifier for the request.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):
@@ -63,13 +68,13 @@ class SumDailyBillsByItemResponseBodyData(DaraModel):
         page_size: int = None,
         total_count: int = None,
     ):
-        # An array of item-level cost summaries.
+        # The summary information of billable items.
         self.item_summary_bills = item_summary_bills
         # The current page number.
         self.page_number = page_number
-        # The number of entries per page.
+        # The number of records per page.
         self.page_size = page_size
-        # The total number of entries returned.
+        # The total number of records.
         self.total_count = total_count
 
     def validate(self):
@@ -128,17 +133,19 @@ class SumDailyBillsByItemResponseBodyDataItemSummaryBills(DaraModel):
         spec_code: str = None,
         total_cost: str = None,
     ):
-        # The currency of the cost.
+        # The currency.
         self.currency = currency
-        # An array of daily cost summaries for the item.
+        # The summary information of daily bills.
         self.daily_sum_bills = daily_sum_bills
-        # The name of the billable item.
+        # The item name. If the billable item type is PROJECT, this parameter indicates the instance name. If the billable item type is FEE_ITEM, the value may be DRStorage, ComputationSql, Storage, or others. If the value represents the total sum, the default value $sum is used.
         self.item_name = item_name
-        # The item\\"s percentage of the total cost.
+        # The percentage of the cost in the current total cost. The value does not include the percent sign.
         self.percentage = percentage
-        # The specification code of the item.
+        # The specification type. Valid values:
+        # - OdpsStandard: pay-as-you-go Standard Edition
+        # - OdpsPlusStandard: subscription
         self.spec_code = spec_code
-        # The total cost of the item.
+        # The total cost of the following billable items.
         self.total_cost = total_cost
 
     def validate(self):
@@ -207,13 +214,13 @@ class SumDailyBillsByItemResponseBodyDataItemSummaryBillsDailySumBills(DaraModel
         date_time: str = None,
         item_bills: List[main_models.SumDailyBillsByItemResponseBodyDataItemSummaryBillsDailySumBillsItemBills] = None,
     ):
-        # The cost for the day.
+        # The cost information.
         self.cost = cost
-        # The currency of the cost.
+        # The currency.
         self.currency = currency
-        # The date. Format: YYYYMMDD.
+        # The statistics date. The format is yyyyMMdd.
         self.date_time = date_time
-        # An array of detailed bills for the item on the specified day.
+        # The list of billable items.
         self.item_bills = item_bills
 
     def validate(self):
@@ -270,13 +277,13 @@ class SumDailyBillsByItemResponseBodyDataItemSummaryBillsDailySumBillsItemBills(
         item_name: str = None,
         percentage: float = None,
     ):
-        # The cost of the item.
+        # The cost.
         self.cost = cost
-        # The currency of the cost.
+        # The currency.
         self.currency = currency
-        # The name of the billable item.
+        # The value is empty.
         self.item_name = item_name
-        # The item\\"s percentage of the daily total cost.
+        # The percentage of the cost in the current total cost. The value does not include the percent sign.
         self.percentage = percentage
 
     def validate(self):

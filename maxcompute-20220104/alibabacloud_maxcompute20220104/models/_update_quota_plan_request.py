@@ -11,11 +11,11 @@ class UpdateQuotaPlanRequest(DaraModel):
         region: str = None,
         tenant_id: str = None,
     ):
-        # The request body parameters.
+        # The JSON object that contains the plan name and quota configurations. Each item in quota.subQuotaInfoList must include the nickName of the secondary quota. If the request body contains a tenant ID or region ID, it must match the tenant ID and region ID of the current request. Replace the quota and CU values in the example with the current configurations of the target plan.
         self.body = body
-        # The ID of the region.
+        # The region ID.
         self.region = region
-        # The ID of the tenant.
+        # The tenant ID.
         self.tenant_id = tenant_id
 
     def validate(self):

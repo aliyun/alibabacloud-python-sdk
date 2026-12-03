@@ -51,7 +51,7 @@ class ListProjectUsersResponseBodyData(DaraModel):
         self,
         users: List[main_models.ListProjectUsersResponseBodyDataUsers] = None,
     ):
-        # An array that contains users.
+        # The list of users.
         self.users = users
 
     def validate(self):
@@ -87,7 +87,7 @@ class ListProjectUsersResponseBodyDataUsers(DaraModel):
         self,
         name: str = None,
     ):
-        # The name of the user.
+        # The username.
         self.name = name
 
     def validate(self):

@@ -16,13 +16,13 @@ class QueryTunnelMetricDetailResponseBody(DaraModel):
         http_code: int = None,
         request_id: str = None,
     ):
-        # The response data.
+        # The returned data.
         self.data = data
         # The error code.
         self.error_code = error_code
         # The error message.
         self.error_msg = error_msg
-        # The HTTP status code.
+        # The HTTP status code returned.
         self.http_code = http_code
         # The request ID.
         self.request_id = request_id
@@ -81,7 +81,7 @@ class QueryTunnelMetricDetailResponseBodyData(DaraModel):
     ):
         # The metric values.
         self.metrics = metrics
-        # The metric name.
+        # The name of the observation metric.
         self.name = name
 
     def validate(self):
@@ -124,9 +124,9 @@ class QueryTunnelMetricDetailResponseBodyDataMetrics(DaraModel):
         metric: Dict[str, str] = None,
         value: Dict[str, Any] = None,
     ):
-        # The metric metadata.
+        # The metric metadata information.
         self.metric = metric
-        # The metric\\"s numerical values.
+        # The metric value information.
         self.value = value
 
     def validate(self):

@@ -14,13 +14,13 @@ class SumStorageMetricsByTypeRequest(DaraModel):
         start_date: int = None,
         stats_type: str = None,
     ):
-        # The end time of the statistical period. This parameter is required. Unit: milliseconds (UNIX timestamp).
+        # The end time of the statistical period. The value is a millisecond-level timestamp. This parameter is required.
         self.end_date = end_date
-        # The instance name.
+        # The instance names.
         self.project_names = project_names
-        # The start time of the statistical period. This parameter is required. Unit: milliseconds (UNIX timestamp).
+        # The start time of the statistical period. The value is a millisecond-level timestamp. This parameter is required.
         self.start_date = start_date
-        # The statistics type. Valid values:
+        # The statistical type. Valid values:
         # - PROJECT: instance.
         # - STORAGE_TYPE: storage type.
         self.stats_type = stats_type

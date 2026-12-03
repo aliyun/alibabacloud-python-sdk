@@ -16,10 +16,12 @@ class GetStorageSummaryComparedRequest(DaraModel):
         tenant_id: str = None,
     ):
         # The start date.
+        # The format is YYYYMMDD.
         # 
         # This parameter is required.
         self.begin_date = begin_date
         # The end date.
+        # The format is YYYYMMDD.
         # 
         # This parameter is required.
         self.end_date = end_date
@@ -27,7 +29,7 @@ class GetStorageSummaryComparedRequest(DaraModel):
         self.projects = projects
         # The region ID.
         self.region = region
-        # The tenant ID. You can log on to the MaxCompute console and choose **Tenant Property** in the navigation pane on the left to view the tenant ID.
+        # The tenant ID. To view the tenant ID, log on to the MaxCompute console and choose **Tenant Management** > **Tenant Properties** in the left-side navigation pane.
         self.tenant_id = tenant_id
 
     def validate(self):

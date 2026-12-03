@@ -34,9 +34,9 @@ class ListJobSnapshotInfosRequest(DaraModel):
         # The upstream node IDs.
         self.ext_node_id_list = ext_node_id_list
         # The start timestamp.
-        # > This parameter is invalid. The end timestamp specifies the snapshot time to query.
+        # > This parameter is invalid. The end timestamp is the snapshot time that you want to view.
         self.from_ = from_
-        # The job instance Id.
+        # The job instance IDs.
         self.instance_id_list = instance_id_list
         # The list of job owners.
         self.job_owner_list = job_owner_list

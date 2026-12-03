@@ -10,12 +10,12 @@ class GetTableInfoRequest(DaraModel):
         schema_name: str = None,
         type: str = None,
     ):
-        # The name of the schema to which the table or view to be queried belongs.
+        # The name of the schema to which the table or view belongs.
         self.schema_name = schema_name
-        # The type of the table or view to be queried. Valid values:
+        # The type of the table or view. Valid values:
         # - **internal**: Internal table.
         # - **external**: External table.
-        # - **view**: View.
+        # - **virtualView**: View.
         # - **materializedView**: <props="china">[Materialized view](https://www.alibabacloud.com/help/en/maxcompute/user-guide/materialized-view-operations)
         # <props="intl">[Materialized view](https://www.alibabacloud.com/help/maxcompute/user-guide/materialized-view-operations).
         self.type = type

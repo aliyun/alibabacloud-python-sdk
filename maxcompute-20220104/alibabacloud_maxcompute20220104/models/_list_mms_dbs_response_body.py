@@ -58,7 +58,7 @@ class ListMmsDbsResponseBodyData(DaraModel):
         self.object_list = object_list
         # The page number.
         self.page_num = page_num
-        # The number of entries per page.
+        # The page size.
         self.page_size = page_size
         # The total number of records.
         self.total = total
@@ -146,7 +146,7 @@ class ListMmsDbsResponseBodyDataObjectList(DaraModel):
         self.deleted = deleted
         # The description of the database.
         self.description = description
-        # The MaxCompute schema that corresponds to the source database. If the schema layer is not enabled for the destination MaxCompute project, this value is null. By default, this value is the same as the name of the source database.
+        # The MaxCompute schema corresponding to the source database. If the schema layer is not enabled for the destination MaxCompute project, this value is null. The default value is the same as the source database name.
         self.dst_name = dst_name
         # The name of the destination MaxCompute project.
         self.dst_project_name = dst_project_name

@@ -13,17 +13,17 @@ class UpdateProjectModelTierResponseBody(DaraModel):
         http_code: int = None,
         request_id: str = None,
     ):
-        # The data returned.
+        # The returned data.
         self.data = data
-        # - If the request fails, an error code is returned.
-        # 
-        # - If the request is successful, this parameter is empty.
+        # - The business error code returned when success is false.
+        #  
+        # - An empty value returned when success is true.
         self.error_code = error_code
         # The error message.
         self.error_msg = error_msg
-        # Indicates whether the operation was successful. A value other than 200 indicates that the operation failed.
+        # Indicates whether the operation is successful. If the value is not empty and is not 200, the operation failed.
         self.http_code = http_code
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):

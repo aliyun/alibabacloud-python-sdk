@@ -11,7 +11,7 @@ class UpdateMmsDbRequest(DaraModel):
         dst_project_name: str = None,
         status: str = None,
     ):
-        # The name of the destination schema in MaxCompute.
+        # The MaxCompute schema that corresponds to the source database.
         self.dst_name = dst_name
         # The name of the destination MaxCompute project.
         self.dst_project_name = dst_project_name

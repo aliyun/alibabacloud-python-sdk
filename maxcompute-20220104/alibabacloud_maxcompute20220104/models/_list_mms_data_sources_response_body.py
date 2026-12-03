@@ -176,9 +176,9 @@ class ListMmsDataSourcesResponseBodyDataObjectList(DaraModel):
         # The ID of the metadata synchronization task.
         self.scan_id = scan_id
         # The status of the metadata update task. Valid values:
-        # - DOING: The task is running.
-        # - DONE: The task succeeded.
-        # - FAILED: The task failed.
+        # - DOING: Running.
+        # - DONE: Successful.
+        # - FAILED: Failed.
         self.scan_status = scan_status
         # The status of the data source.
         self.status = status
@@ -401,7 +401,7 @@ class ListMmsDataSourcesResponseBodyDataObjectListConfig(DaraModel):
         self.place_holder = place_holder
         # Specifies whether the configuration is required.
         self.required = required
-        # The specific file type when the type is file, such as .keytab.
+        # The subtype of the configuration. When the type is file, the subType specifies the specific file type, such as .keytab.
         self.sub_type = sub_type
         # The type of the configuration. Valid values: boolean, int, map, string, password, and file.
         self.type = type

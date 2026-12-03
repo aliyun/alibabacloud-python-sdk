@@ -49,7 +49,7 @@ class CreateMmsJobResponseBodyData(DaraModel):
         self,
         async_task_id: int = None,
     ):
-        # The ID of the asynchronous task that is created for the migration job.
+        # The ID of the asynchronous task for creating the migration job.
         self.async_task_id = async_task_id
 
     def validate(self):

@@ -50,9 +50,9 @@ class UpdateMmsDataSourceResponseBodyData(DaraModel):
         async_task_id: int = None,
         source_id: int = None,
     ):
-        # The ID of the asynchronous task. When you test the data source configuration, this ID is used to obtain the test result.
+        # The ID of the asynchronous task. This ID is used to obtain the test result when testing the data source configuration.
         self.async_task_id = async_task_id
-        # The ID of the data source.
+        # The data source ID.
         self.source_id = source_id
 
     def validate(self):

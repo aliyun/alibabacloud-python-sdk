@@ -32,7 +32,7 @@ class ListJobInfosRequest(DaraModel):
         region: str = None,
         tenant_id: str = None,
     ):
-        # Specifies whether to sort the results in ascending order.
+        # The sort order.
         self.asc_order = asc_order
         # The upstream node IDs.
         self.ext_node_id_list = ext_node_id_list
@@ -42,9 +42,9 @@ class ListJobInfosRequest(DaraModel):
         # 
         # This parameter is required.
         self.from_ = from_
-        # The job instance Id.
+        # The job instance IDs.
         self.instance_id_list = instance_id_list
-        # The list of job owners.
+        # The job owners.
         self.job_owner_list = job_owner_list
         # The job priorities.
         self.priority_list = priority_list
@@ -52,7 +52,7 @@ class ListJobInfosRequest(DaraModel):
         self.project_list = project_list
         # The quota nickname.
         self.quota_nickname = quota_nickname
-        # The intelligent diagnostics tags.
+        # The intelligent diagnosis tags.
         self.scene_tag_list = scene_tag_list
         # The job signatures.
         self.signature_list = signature_list
@@ -74,7 +74,7 @@ class ListJobInfosRequest(DaraModel):
         self.order_column = order_column
         # The page number.
         self.page_number = page_number
-        # The number of entries to return on each page.
+        # The number of entries per page.
         self.page_size = page_size
         # The region ID.
         self.region = region

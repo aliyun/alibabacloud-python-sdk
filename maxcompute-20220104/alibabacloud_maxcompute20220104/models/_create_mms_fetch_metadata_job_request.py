@@ -12,9 +12,9 @@ class CreateMmsFetchMetadataJobRequest(DaraModel):
         db_name: str = None,
         table_names: List[str] = None,
     ):
-        # Updates metadata for the specified source database, schema, or dataset.
+        # Updates the metadata of the specified source database, schema, or dataset.
         self.db_name = db_name
-        # Updates metadata for the specified source tables.
+        # Specifies the source tables whose metadata you want to update.
         self.table_names = table_names
 
     def validate(self):

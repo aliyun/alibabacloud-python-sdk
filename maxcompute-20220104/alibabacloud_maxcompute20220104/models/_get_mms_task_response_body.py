@@ -69,7 +69,7 @@ class GetMmsTaskResponseBodyData(DaraModel):
         table_id: int = None,
         type: str = None,
     ):
-        # The creation time of the task.
+        # The creation time of the node. The format is YYYY-MM-DD HH:mm:ss. The time zone is consistent with the default time zone of the JVM in the server runtime environment.
         self.create_time = create_time
         # The source database ID.
         self.db_id = db_id
@@ -79,7 +79,7 @@ class GetMmsTaskResponseBodyData(DaraModel):
         self.dst_schema_name = dst_schema_name
         # The destination MaxCompute table.
         self.dst_table_name = dst_table_name
-        # The end time of the task.
+        # The end time. The format is YYYY-MM-DD HH:mm:ss. The time zone is consistent with the default time zone of the JVM in the server runtime environment.
         self.end_time = end_time
         # The migration task ID.
         self.id = id
@@ -87,9 +87,9 @@ class GetMmsTaskResponseBodyData(DaraModel):
         self.job_id = job_id
         # The migration job name.
         self.job_name = job_name
-        # The number of times the task has been retried.
+        # The number of retries.
         self.retried_times = retried_times
-        # Indicates if the task is running.
+        # Indicates whether the task is running.
         self.running = running
         # The data source ID.
         self.source_id = source_id
@@ -97,15 +97,15 @@ class GetMmsTaskResponseBodyData(DaraModel):
         self.source_name = source_name
         # The source database name.
         self.src_db_name = src_db_name
-        # The name of the source schema. This refers to the schema in a Layer 3 namespace.
+        # The source schema name in the three-level namespace.
         self.src_schema_name = src_schema_name
         # The source table name.
         self.src_table_name = src_table_name
-        # The start time of the task.
+        # The start time. The format is YYYY-MM-DD HH:mm:ss. The time zone is consistent with the default time zone of the JVM in the server runtime environment.
         self.start_time = start_time
         # The migration task status.
         self.status = status
-        # Indicates if the task is stopped.
+        # Indicates whether the task is stopped.
         self.stopped = stopped
         # The source table ID.
         self.table_id = table_id

@@ -16,23 +16,18 @@ class ListStorageTablesInfoResponseBody(DaraModel):
         http_code: int = None,
         request_id: str = None,
     ):
-        # The data returned.
+        # The response data.
         self.data = data
         # The error code.
         self.error_code = error_code
         # The error message.
         self.error_msg = error_msg
         # The HTTP status code.
-        # 
-        # - 1xx: informational response. The request is received and is being processed.
-        # 
-        # - 2xx: success. The request is successfully received, understood, and accepted by the server.
-        # 
-        # - 3xx: redirection. The request is redirected, and further actions are required to complete the request.
-        # 
-        # - 4xx: client error. The request contains invalid request parameters and syntaxes, or specific request conditions cannot be met.
-        # 
-        # - 5xx: server error. The server cannot meet requirements due to other reasons.
+        # - 1xx: Informational. The request was received and is being processed.
+        # - 2xx: Success. The request was successfully received, understood, and accepted by the server.
+        # - 3xx: Redirection. The request was redirected, and further action is required to complete it.
+        # - 4xx: Client error. The request contains bad syntax, invalid parameters, or cannot be fulfilled.
+        # - 5xx: Server error. The server failed to fulfill the request due to an internal error.
         self.http_code = http_code
         # The request ID.
         self.request_id = request_id
@@ -92,15 +87,15 @@ class ListStorageTablesInfoResponseBodyData(DaraModel):
         storage_table_info_list: List[main_models.ListStorageTablesInfoResponseBodyDataStorageTableInfoList] = None,
         total_count: int = None,
     ):
-        # The date on which the statistics are collected.
+        # The statistical snapshot date corresponding to the results on the current page. The format is yyyyMMdd.
         self.date = date
         # The page number.
         self.page_number = page_number
         # The number of entries per page.
         self.page_size = page_size
-        # The table storage information.
+        # The table storage details on the current page. An empty list is returned if no matching results are found.
         self.storage_table_info_list = storage_table_info_list
-        # The total number of entries returned.
+        # The total number of returned results.
         self.total_count = total_count
 
     def validate(self):
@@ -182,71 +177,58 @@ class ListStorageTablesInfoResponseBodyDataStorageTableInfoList(DaraModel):
         total_storage_file_count: int = None,
         total_storage_unit: str = None,
     ):
-        # The date on which the statistics are collected. This value is not returned.
+        # The statistical date. This field is not returned. The format is YYYYMMDD.
         self.date = date
         # Indicates whether the table is a partitioned table.
         self.is_partitioned = is_partitioned
-        # The time when the table was last accessed. This value is returned when the table is a non-partitioned table.
-        # 
-        # > The data collection method is upgraded from July 2023. If the data is not accessed after the upgrade or is accessed by using ALGO jobs or the direct read method of Hologres, the last access time cannot be collected.
+        # The last time the table data was accessed. This field is returned only for non-partitioned tables.
+        # > The collection of this data has been gradually upgraded since July 2023. If the table has not been accessed after the upgrade, or if it was accessed through ALGO jobs or Hologres direct read, the last_access_time cannot be collected.
         self.last_access_time = last_access_time
-        # The storage usage at the long-term storage tier.
+        # The long-term storage usage.
         self.long_term_storage = long_term_storage
-        # The number of long-term storage files.
+        # The number of files in long-term storage.
         self.long_term_storage_file_count = long_term_storage_file_count
-        # The unit of the storage usage at the long-term storage tier.
+        # The unit of long-term storage usage.
         self.long_term_storage_unit = long_term_storage_unit
-        # The storage usage at the low-frequency tier.
+        # The infrequent access storage usage.
         self.low_freq_storage = low_freq_storage
-        # The number of low-frequency storage files.
+        # The number of files in infrequent access storage.
         self.low_freq_storage_file_count = low_freq_storage_file_count
-        # The unit of the storage usage at the low-frequency storage tier.
+        # The unit of infrequent access storage usage.
         self.low_freq_storage_unit = low_freq_storage_unit
-        # The project name.
+        # The name of the project.
         self.project_name = project_name
-        # The change rate of the total storage usage compared with that of the recent {$recentDays} days.
+        # The total storage change rate. It is calculated by using the following formula: (Storage usage on the statistical date - Storage usage in the historical snapshot) / Storage usage in the historical snapshot. A decimal value is returned. For example, 0.25 indicates a 25% increase. A null value is returned if the historical snapshot does not exist or the storage usage is 0.
         self.rate = rate
-        # The schema name.
+        # The name of the schema.
         self.schema_name = schema_name
-        # The storage usage at the standard storage tier.
+        # The standard storage usage.
         self.standard_storage = standard_storage
-        # The number of standard storage files.
+        # The number of files in standard storage.
         self.standard_storage_file_count = standard_storage_file_count
-        # The unit of the storage usage at the standard storage tier.
+        # The unit of standard storage usage.
         self.standard_storage_unit = standard_storage_unit
-        # The table storage type.
-        # 
-        # - standard
-        # 
-        # - lowfrequency
-        # 
-        # - longterm
-        # 
-        # - unknown: This value is returned when the table is a partitioned table. You can call the ListStoragePartitionsInfo operation to query the storage type of each partition.
+        # The storage type of the table. Valid values:
+        # - standard: standard storage
+        # - lowfrequency: infrequent access storage
+        # - longterm: long-term storage
+        # - unknown: returned when the table is a partitioned table. You must call ListStoragePartitionsInfo to query the storage type of each partition.
         self.storage_type = storage_type
-        # The table name.
+        # The name of the table.
         self.table_name = table_name
         # The access frequency.
-        # 
-        # >
-        # 
-        # - Access behaviors include:
-        # 
-        # - The table is used as the input table of an SQL task.
-        # 
-        # - The table is downloaded by Tunnel.
-        # 
-        # - The table is read by calling the Storage API. The partition granularity of the partitioned table is not available. Each time an access operation is performed, the access frequency is incremented by 1.
-        # 
-        # - The data collection method is upgraded from July 2023. If the data is not accessed after the upgrade or is accessed by using ALGO jobs or the direct read method of Hologres, the access frequency cannot be collected.
+        # > - Access behaviors include:
+        # >> - The table is used as an input table in SQL computing tasks.
+        # >> - The table is downloaded through Tunnel.
+        # >> - The table is read by calling the Read operation of StorageAPI (partition-level data for partitioned tables is not currently available). The access frequency increases by 1 for each additional access.
+        # > - The statistics for this data have been gradually upgraded since July 2023. If the table has not been accessed after the upgrade, or if it was accessed through ALGO jobs or Hologres direct read, the access frequency cannot be calculated.
         self.total_frequency = total_frequency
         # The total amount of accessed data.
-        # 
-        # > The amount of data that is read by all access behaviors.
+        # > The total volume of data read by all access behaviors.
         self.total_input_amount = total_input_amount
         # The unit of the total amount of accessed data.
         self.total_input_amount_unit = total_input_amount_unit
-        # The total storage usage. For a partitioned table, this parameter indicates the sum of the storage usage of all partitions. If the storage types of partitions are different, the value is the sum of the storage usage of each storage type.
+        # The total storage usage. For a partitioned table, this is the sum of the storage usage of all partitions. If the partitions have different storage types, this is the sum of the storage usage of all types.
         self.total_storage = total_storage
         # The total number of files.
         self.total_storage_file_count = total_storage_file_count

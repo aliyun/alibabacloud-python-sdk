@@ -14,7 +14,7 @@ class SumBillsResponseBody(DaraModel):
         http_code: int = None,
         request_id: str = None,
     ):
-        # The returned result.
+        # The response data.
         self.data = data
         # The HTTP status code.
         self.http_code = http_code
@@ -62,11 +62,11 @@ class SumBillsResponseBodyData(DaraModel):
         item_bills: List[main_models.SumBillsResponseBodyDataItemBills] = None,
         total_cost: str = None,
     ):
-        # The currency used for all cost values.
+        # The currency. This is a fixed value.
         self.currency = currency
-        # A list of billable items.
+        # The list of billable items.
         self.item_bills = item_bills
-        # The total cost of all returned billable items.
+        # The total cost of the billable items.
         self.total_cost = total_cost
 
     def validate(self):
@@ -121,9 +121,9 @@ class SumBillsResponseBodyDataItemBills(DaraModel):
         self.cost = cost
         # The currency.
         self.currency = currency
-        # The item name. When the request\\"s `statsType` is `PROJECT`, this is the instance name. When `statsType` is `FEE_ITEM`, this is the billable item type (for example, `DRStorage`, `ComputationSql`, or `Storage`).
+        # The item name. If the billable item type is PROJECT, this field indicates the instance name. If the billable item type is FEE_ITEM, the value can be DRStorage, ComputationSql, Storage, or other values.
         self.item_name = item_name
-        # The percentage of the total cost that this item represents. The value does not include a percent sign (%).
+        # The percentage of the cost relative to the total cost. The value does not include the percent sign.
         self.percentage = percentage
 
     def validate(self):

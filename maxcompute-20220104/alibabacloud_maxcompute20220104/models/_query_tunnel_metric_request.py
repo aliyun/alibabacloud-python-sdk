@@ -20,41 +20,41 @@ class QueryTunnelMetricRequest(DaraModel):
         start_time: int = None,
         strategy: str = None,
     ):
-        # A list of HTTP status codes for requests.
+        # The list of HTTP status codes of the requests.
         self.code_list = code_list
-        # A list of grouping criteria.
+        # The list of grouping criteria.
         self.group_list = group_list
-        # A list of operation types.
+        # The list of operation types.
         self.operation_list = operation_list
         # The name of the project.
         self.project = project
-        # The nickname of the level-2 Tunnel quota.
+        # The nickname of the Tunnel level-2 quota.
         # 
-        # The nickname of a shared quota is `default`.
+        # The nickname of a shared quota is default.
         # 
-        # The format of a dedicated quota nickname is `quotaNickname#subQuotaNickname`.
+        # The nickname of an exclusive quota is in the format of quotaNickname#subQuotaNickname.
         self.quota_nickname = quota_nickname
-        # A list of table names.
+        # The list of table names.
         # 
-        # The tables belong to a project. Therefore, if `tableList` is not empty, `project` cannot be empty.
+        # Tables belong to a project. Therefore, if tableList is not empty, project cannot be empty.
         self.table_list = table_list
-        # The maximum number of data entries to return.
+        # The limit on the number of data records.
         # 
-        # This parameter takes effect when the grouping criterion includes `table` or `ip`.
+        # This parameter takes effect when the grouping criterion includes table or ip.
         # 
-        # The default value is 10. The maximum value is 100.
+        # Default value: 10. Maximum value: 100.
         self.top_n = top_n
-        # The end of the time range for the query.
+        # The end time of the query time range. The value is a UNIX timestamp in seconds.
         # 
         # This parameter is required.
         self.end_time = end_time
-        # The start of the time range for the query.
+        # The start time of the query time range. The value is a UNIX timestamp in seconds.
         # 
         # This parameter is required.
         self.start_time = start_time
-        # The data aggregation policy. The default value is `max`.
+        # The data aggregation strategy. Default value: max.
         # 
-        # Data is collected at a frequency of 1 minute. If you query data over a long time range, the automatic step size for data display may exceed 1 minute. In this case, metrics are aggregated. This parameter specifies the aggregation logic.
+        # The data collection frequency is 1 minute. When the query time range is large, the adaptive step size for data display exceeds 1 minute, and the metrics are aggregated. This parameter specifies the data aggregation logic.
         self.strategy = strategy
 
     def validate(self):

@@ -16,25 +16,20 @@ class GetComputeEffectivePlanResponseBody(DaraModel):
         http_code: int = None,
         request_id: str = None,
     ):
-        # The data returned.
+        # The response data.
         self.data = data
         # The error code.
         self.error_code = error_code
         # The error message.
         self.error_msg = error_msg
         # The HTTP status code.
-        # 
-        # - 1xx: informational response. The request is received and is being processed.
-        # 
-        # - 2xx: success. The request is successfully received, understood, and accepted by the server.
-        # 
-        # - 3xx: redirection. The request is redirected, and further actions are required to complete the request.
-        # 
-        # - 4xx: client error. The request contains invalid request parameters or syntaxes, or specific request conditions cannot be met.
-        # 
-        # - 5xx: server error. The server cannot meet requirements due to other reasons.
+        # - 1xx: Informational - The request has been received and is being processed.
+        # - 2xx: Success - The request action has been successfully received, understood, and accepted by the server.
+        # - 3xx: Redirection - The request has been redirected, and further action is required to complete the request.
+        # - 4xx: Client error - The request contains incorrect parameters or syntax, or specific request conditions cannot be met.
+        # - 5xx: Server error - The server is unable to fulfill the request due to other reasons.
         self.http_code = http_code
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):
@@ -91,15 +86,13 @@ class GetComputeEffectivePlanResponseBodyData(DaraModel):
         name: str = None,
         quota: main_models.GetComputeEffectivePlanResponseBodyDataQuota = None,
     ):
-        # The time when the quota plan was created.
+        # The creation time of the plan. The example is a Unix timestamp in milliseconds represented as a string.
         self.create_time = create_time
-        # Whether it is currently effective.
-        # 
-        # > A Quota plan that has taken effect cannot be deleted, i.e., isEffective=true
+        # Indicates whether the plan is effective.
         self.is_effective = is_effective
         # The name of the quota plan.
         self.name = name
-        # The details of the quota.
+        # The quota attributes.
         self.quota = quota
 
     def validate(self):
@@ -159,11 +152,11 @@ class GetComputeEffectivePlanResponseBodyDataQuota(DaraModel):
         type: str = None,
         version: str = None,
     ):
-        # The ID of the cluster.
+        # The cluster ID.
         self.cluster = cluster
-        # The time when the level-1 quota was created.
+        # The creation time. A Unix timestamp in milliseconds is used.
         self.create_time = create_time
-        # The ID of the Alibaba Cloud account that is used to create the resource.
+        # The UID of the Alibaba Cloud account of the creator.
         self.creator_id = creator_id
         # The ID of the level-1 quota.
         self.id = id
@@ -171,17 +164,17 @@ class GetComputeEffectivePlanResponseBodyDataQuota(DaraModel):
         self.name = name
         # The nickname of the level-1 quota.
         self.nick_name = nick_name
-        # The description of the level-2 quota.
+        # The compute unit (CU) parameter of the level-1 quota.
         self.parameter = parameter
         # The region ID.
         self.region_id = region_id
-        # The status of the resource.
+        # The resource status.
         self.status = status
-        # The list of subquotas.
+        # The list of level-2 quotas.
         self.sub_quota_info_list = sub_quota_info_list
-        # The ID of the tenant.
+        # The tenant ID.
         self.tenant_id = tenant_id
-        # The type of quota.
+        # The quota type.
         self.type = type
         # The version number.
         self.version = version
@@ -302,11 +295,11 @@ class GetComputeEffectivePlanResponseBodyDataQuotaSubQuotaInfoList(DaraModel):
         type: str = None,
         version: str = None,
     ):
-        # The ID of the cluster.
+        # The cluster ID.
         self.cluster = cluster
-        # The time when the resource was created.
+        # The creation time. A Unix timestamp in milliseconds is used.
         self.create_time = create_time
-        # The ID of the Alibaba Cloud account that is used to create the resource.
+        # The ID of the creator.
         self.creator_id = creator_id
         # The ID of the level-2 quota.
         self.id = id
@@ -314,15 +307,15 @@ class GetComputeEffectivePlanResponseBodyDataQuotaSubQuotaInfoList(DaraModel):
         self.name = name
         # The nickname of the level-2 quota.
         self.nick_name = nick_name
-        # The description of the level-2 quota.
+        # The quota configuration parameters.
         self.parameter = parameter
         # The region ID.
         self.region_id = region_id
-        # Resource status.
+        # The resource status.
         self.status = status
-        # The ID of the tenant.
+        # The tenant ID.
         self.tenant_id = tenant_id
-        # The type of quota.
+        # The quota type.
         self.type = type
         # The version number.
         self.version = version

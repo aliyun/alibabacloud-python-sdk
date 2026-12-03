@@ -1,3 +1,24 @@
+2026-12-03 Version: 8.0.0
+- Support API CancelAgentChat.
+- Support API ChatSse.
+- Support API GetConversationMessages.
+- Support API GetMmsNetworkBandwidth.
+- Support API GetProgress.
+- Support API GetSpeed.
+- Support API ListArtifacts.
+- Support API ListConversations.
+- Support API QueryDataAnalysisGraph.
+- Support API RespondAgentAction.
+- Delete API ListTunnelQuotaTimer.
+- Delete API UpdateTunnelQuotaTimer.
+- Update API GetComputeQuotaPlan: add response parameters Body.data.quota.parameter.autoScaleCPULimit.
+- Update API GetComputeQuotaPlan: add response parameters Body.data.quota.subQuotaInfoList.$.parameter.autoScaleCPULimit.
+- Update API ListComputeQuotaPlan: add response parameters Body.data.planList.$.quota.parameter.autoScaleCPULimit.
+- Update API ListComputeQuotaPlan: add response parameters Body.data.planList.$.quota.subQuotaInfoList.$.parameter.autoScaleCPULimit.
+- Update API UpdateComputeQuotaPlan: add request parameters body.quota.parameter.autoScaleCPULimit.
+- Update API UpdateComputeQuotaPlan: add request parameters body.quota.subQuotaInfoList.$.parameter.autoScaleCPULimit.
+
+
 2026-10-13 Version: 7.2.0
 - Support API GetLogviewDownloadUrl.
 

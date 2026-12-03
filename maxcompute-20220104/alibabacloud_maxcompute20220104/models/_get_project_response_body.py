@@ -16,18 +16,18 @@ class GetProjectResponseBody(DaraModel):
         http_code: int = None,
         request_id: str = None,
     ):
-        # The response data.
+        # The response result.
         self.data = data
         # The error code.
         self.error_code = error_code
         # The error message.
         self.error_msg = error_msg
         # The HTTP status code.
-        # - 1xx: Informational response - The request has been received and is being processed.
-        # - 2xx: Success - The request has been successfully received, understood, and accepted by the server.
-        # - 3xx: Redirection - The request has been redirected. Further action is required to complete the request.
-        # - 4xx: Client error - The request contains invalid parameters, syntax errors, or specific request conditions that cannot be met.
-        # - 5xx: Server error - The server cannot fulfill the request due to other reasons.
+        # - 1xx: Informational response. The request was received and is being processed.
+        # - 2xx: Success. The request was successfully received, understood, and accepted by the server.
+        # - 3xx: Redirection. The request was redirected, and further action is required to complete it.
+        # - 4xx: Client error. The request contains invalid parameters or bad syntax, or cannot be fulfilled.
+        # - 5xx: Server error. The server failed to fulfill the request due to other reasons.
         self.http_code = http_code
         # The request ID.
         self.request_id = request_id
@@ -100,41 +100,37 @@ class GetProjectResponseBodyData(DaraModel):
     ):
         # The project description.
         self.comment = comment
-        # The total storage size.
-        # Views the current storage size of the project. This storage size is consistent with the metering standard, which is the logical storage size after data is collected and compressed at the project level.
+        # The total storage capacity. The current storage size of the project. This storage size is consistent with the billing metric, which represents the logical storage size after collection and compression at the project level.
         self.cost_storage = cost_storage
-        # The creation time.
+        # The creation time. The value is a UNIX timestamp in milliseconds.
         self.created_time = created_time
-        # The default computing quota.
-        # Used for compute resource allocation. If no computing quota is specified, jobs initiated by this project consume resources from the default quota. For more information about compute resource usage, see <props="china">[Compute resources - Quota usage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/use-of-computing-resources)
-        # <props="intl">[Compute resources - Quota usage](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/use-of-computing-resources).
+        # The default compute quota. This quota is used to allocate compute resources. If no compute quota is specified, jobs initiated by this project consume the default quota resources. For more information about compute resources, see <props="china">[Use of compute resources](https://www.alibabacloud.com/help/en/maxcompute/user-guide/use-of-computing-resources)<props="intl">[Use of compute resources](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/use-of-computing-resources).
         self.default_quota = default_quota
-        # The IP whitelist.
+        # The IP address whitelist.
         self.ip_white_list = ip_white_list
-        # The project name.
+        # The name of the project.
         self.name = name
         # The account information of the project owner.
         self.owner = owner
-        # The billing method of the default computing quota.
+        # The billing method of the default compute quota.
         self.product_type = product_type
         # The basic properties of the project.
         self.properties = properties
         # The region ID.
         self.region_id = region_id
-        # The instance ID and billing type of the default computing quota.
+        # The instance ID and billing method of the default compute quota.
         self.sale_tag = sale_tag
-        # The security properties.
+        # The permission properties.
         self.security_properties = security_properties
         # The project status. Valid values:
         # - **AVAILABLE**: Normal.
         # - **READONLY**: Read-only.
         # - **FROZEN**: Frozen.
-        # - **DELETING**: Being deleted.
+        # - **DELETING**: Deleting.
         self.status = status
-        # The list of members with the `Super_Administrator` role in the project.
+        # The list of members in the Super_Administrator role of the project.
         self.super_admins = super_admins
-        # Indicates whether schema-based storage is supported.
-        # MaxCompute supports schemas, which are objects under a project and above tables, resources, and UDFs, used to categorize tables, resources, and UDFs. A project can contain multiple schemas. For more information, see <props="china">[Schema operations](https://www.alibabacloud.com/help/en/maxcompute/user-guide/schema-related-operations)
+        # Indicates whether schema-based storage is supported. MaxCompute supports schemas, which reside under projects and categorize objects such as tables, resources, and UDFs. A project can contain multiple schemas. For more information, see <props="china">[Schema operations](https://www.alibabacloud.com/help/en/maxcompute/user-guide/schema-related-operations)
         # <props="intl">[Schema operations](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/schema-related-operations).
         self.three_tier_model = three_tier_model
         # The project type. Valid values:
@@ -275,26 +271,23 @@ class GetProjectResponseBodyDataSecurityProperties(DaraModel):
         using_acl: bool = None,
         using_policy: bool = None,
     ):
-        # Specifies whether the <props="china">[Download permission control](https://www.alibabacloud.com/help/en/maxcompute/user-guide/download-control)
-        # <props="intl">[Download permission control](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/label-based-access-control) feature is enabled. This feature is disabled by default.
+        # Specifies whether to use the <props="china">[download control](https://www.alibabacloud.com/help/en/maxcompute/user-guide/download-control)<props="intl">[download control](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/label-based-access-control) feature. By default, this feature is disabled.
         self.enable_download_privilege = enable_download_privilege
-        # Specifies whether to enable IAM permissions.
+        # Specifies whether to enable IAM permissions. Valid values:
+        # - true: Enabled.
+        # - false: Disabled.
         self.enable_namespace_privilege = enable_namespace_privilege
-        # Specifies whether the <props="china">[Label-based access control](https://www.alibabacloud.com/help/en/maxcompute/user-guide/label-based-access-control)
-        # <props="intl">[Label-based access control](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/label-based-access-control) feature is enabled. This feature is disabled by default.
+        # Specifies whether to use the <props="china">[label-based access control](https://www.alibabacloud.com/help/en/maxcompute/user-guide/label-based-access-control)<props="intl">[label-based access control](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/label-based-access-control) feature. By default, this feature is disabled.
         self.label_security = label_security
-        # Specifies whether object creators are allowed to have access permissions on the objects they create. This is enabled by default.
+        # Specifies whether to allow object creators to have access permissions on the objects. By default, this is allowed.
         self.object_creator_has_access_permission = object_creator_has_access_permission
-        # Specifies whether object creators are allowed to have grant permissions on the objects they create. This is enabled by default.
+        # Specifies whether to allow object creators to have authorization permissions on the objects. By default, this is allowed.
         self.object_creator_has_grant_permission = object_creator_has_grant_permission
-        # The <props="china">[data protection](https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/project-data-protection)
-        # <props="intl">[data protection](https://www.alibabacloud.com/help/zh/maxcompute/security-and-compliance/project-data-protection) properties.
+        # The <props="china">[project data protection](https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/project-data-protection)<props="intl">[project data protection](https://www.alibabacloud.com/help/zh/maxcompute/security-and-compliance/project-data-protection) properties.
         self.project_protection = project_protection
-        # Specifies whether the <props="china">[ACL-based access control](https://www.alibabacloud.com/help/en/maxcompute/user-guide/acl-based-access-control)
-        # <props="intl">[ACL-based access control](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/acl-based-access-control) feature is enabled. This feature is enabled by default.
+        # Specifies whether to use the <props="china">[ACL-based access control](https://www.alibabacloud.com/help/en/maxcompute/user-guide/acl-based-access-control)<props="intl">[ACL-based access control](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/acl-based-access-control) feature. By default, this feature is enabled.
         self.using_acl = using_acl
-        # Specifies whether the <props="china">[Policy-based access control](https://www.alibabacloud.com/help/en/maxcompute/user-guide/policy-based-access-control-1)
-        # <props="intl">[Policy-based access control](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/policy-based-access-control-1) feature is enabled. This feature is enabled by default.
+        # Specifies whether to use the <props="china">[policy-based access control](https://www.alibabacloud.com/help/en/maxcompute/user-guide/policy-based-access-control-1)<props="intl">[policy-based access control](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/policy-based-access-control-1) feature. By default, this feature is enabled.
         self.using_policy = using_policy
 
     def validate(self):
@@ -367,10 +360,9 @@ class GetProjectResponseBodyDataSecurityPropertiesProjectProtection(DaraModel):
         exception_policy: str = None,
         protected: bool = None,
     ):
-        # If project data protection is enabled, you can set exceptions or trusted projects to allow specified users to export data of specified objects to specified projects. All scenarios described in the exception policy can override the data protection mechanism.
+        # If project data protection is enabled, you can configure exceptions or trusted projects to allow specified users to transfer data of specified objects to specified projects. All scenarios described in the exception policy can bypass the data protection mechanism.
         self.exception_policy = exception_policy
-        # Indicates the enabling status of the <props="china">[data protection](https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/project-data-protection)
-        # <props="intl">[data protection](https://www.alibabacloud.com/help/zh/maxcompute/security-and-compliance/project-data-protection) mechanism for the project, which prohibits or allows the data stream to flow out of the project. This is disabled by default.
+        # The enabling status of the <props="china">[project data protection](https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/project-data-protection)<props="intl">[project data protection](https://www.alibabacloud.com/help/zh/maxcompute/security-and-compliance/project-data-protection) mechanism for the project, which prohibits or allows the data stream to flow out of the project. By default, this mechanism is disabled.
         self.protected = protected
 
     def validate(self):
@@ -405,9 +397,9 @@ class GetProjectResponseBodyDataSaleTag(DaraModel):
         resource_id: str = None,
         resource_type: str = None,
     ):
-        # The instance ID of the default computing quota.
+        # The instance ID of the default compute quota.
         self.resource_id = resource_id
-        # The billing type of the default computing quota.
+        # The billing method of the default compute quota.
         self.resource_type = resource_type
 
     def validate(self):
@@ -463,59 +455,53 @@ class GetProjectResponseBodyDataProperties(DaraModel):
     ):
         # Specifies whether full table scans are allowed in the project. Full table scans consume a large amount of resources. To improve processing efficiency, this feature is disabled by default.
         self.allow_full_scan = allow_full_scan
+        # The quota for automatic materialized views, in GB.
         self.auto_mv_quota_gb = auto_mv_quota_gb
-        # The parent group of the data transfer EPS resource group attached to the project. You can ignore this parameter.
+        # The parent group of the data transfer service resource group bound to the project. You can ignore this field.
         self.elder_tunnel_quota = elder_tunnel_quota
+        # Specifies whether to enable automatic materialized views.
         self.enable_auto_mv = enable_auto_mv
+        # Specifies whether to enable data masking.
         self.enable_data_masking = enable_data_masking
-        # Specifies whether the Decimal data type of MaxCompute 2.0 is enabled for the project.
+        # Specifies whether to enable the DECIMAL data type of MaxCompute 2.0 for the project.
         self.enable_decimal_2 = enable_decimal_2
+        # Specifies whether to enable disaster recovery.
         self.enable_dr = enable_dr
-        # Specifies whether to forcibly enable external table caching.
+        # Specifies whether to forcibly enable the external table cache.
         self.enable_fdc_cache_force = enable_fdc_cache_force
-        # Specifies whether <props="china">[tiered storage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/tiered-storage)
-        # <props="intl">[tiered storage](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/tiered-storage) is enabled.
+        # Specifies whether to enable <props="china">[tiered storage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/tiered-storage)<props="intl">[tiered storage](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/tiered-storage).
         self.enable_tiered_storage = enable_tiered_storage
-        # Specifies whether data transfer EPS resource group routing is enabled.
-        # - true: Data transfer tasks submitted by this project use the bound data transfer EPS resource group by default.
-        # - false: Data transfer tasks submitted by this project use the shared data transfer EPS resource group by default.
+        # Specifies whether to enable routing for the data transfer EPS resource group. Valid values:
+        # - true: Data transfer tasks submitted by default in this project use the bound data transfer EPS resource group.
+        # - false: Data transfer tasks submitted by default in this project use the shared data transfer EPS resource group.
         self.enable_tunnel_quota_route = enable_tunnel_quota_route
         # The storage encryption properties.
         self.encryption = encryption
-        # The external project properties.
+        # The properties of the external project.
         self.external_project_properties = external_project_properties
         # The external table cache quota.
         self.fdc_quota = fdc_quota
-        # The number of days that backup data is retained. During this period, you can restore the current version to any backed-up data version.
-        # Valid values: 0 to 30. Default value: 1. A value of 0 indicates that the backup feature is disabled.
+        # The retention period of backup data, in days. During this period, you can restore the current version to any backed-up data version. Valid values: 0 to 30. Default value: 1. A value of 0 indicates that the backup feature is disabled.
         self.retention_days = retention_days
-        # The maximum threshold for a single SQL statement.
-        # Unit: scan volume (GB) × complexity.
+        # The maximum consumption threshold for a single SQL statement. Unit: scanned data volume (GB) × complexity.
         self.sql_metering_max = sql_metering_max
-        # The <props="china">[tiered storage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/tiered-storage)
-        # <props="intl">[tiered storage](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/tiered-storage) information.
+        # The <props="china">[tiered storage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/tiered-storage)<props="intl">[tiered storage](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/tiered-storage) information.
         self.storage_tier_info = storage_tier_info
-        # The lifecycle properties of the table.
+        # The lifecycle properties of tables.
         self.table_lifecycle = table_lifecycle
-        # The <props="china">[tiered storage lifecycle rules](https://www.alibabacloud.com/help/en/maxcompute/user-guide/tiered-storage#f61fc9db76nna)
-        # <props="intl">[tiered storage lifecycle rules](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/tiered-storage#f61fc9db76nna) properties. After configuration, the system automatically triggers storage tier conversion based on these rules.
+        # The <props="china">[tiered storage lifecycle rules](https://www.alibabacloud.com/help/en/maxcompute/user-guide/tiered-storage#f61fc9db76nna)<props="intl">[tiered storage lifecycle rules](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/tiered-storage#f61fc9db76nna) properties. After configuration, the system automatically triggers the conversion of tiered storage types based on these rules.
         self.table_lifecycle_config = table_lifecycle_config
-        # The project time zone, which is the `odps.sql.timezone` property.
+        # The time zone of the project, which is the odps.sql.timezone property.
         self.timezone = timezone
-        # The <props="china">[data transfer service](https://www.alibabacloud.com/help/en/maxcompute/user-guide/overview-of-dts)
-        # <props="intl">[data transfer service](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/overview-of-dts) resource group bound to the project.
-        # 
-        # - Default (shared data transfer EPS resource group): The project is not allowed to use a data transfer service (subscription) resource group. Regardless of the default data transfer EPS resource group setting, data transfer tasks submitted by this project automatically use the Default resource group.
-        # 
-        # - Data transfer service (subscription) resource group: The project is allowed to use a data transfer service (subscription) resource group.
+        # The <props="china">[data transfer service](https://www.alibabacloud.com/help/en/maxcompute/user-guide/overview-of-dts)<props="intl">[data transfer service](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/overview-of-dts) resource group bound to the project. Valid values:
+        # - Default (shared data transfer EPS resource group): The project is not allowed to use subscription data transfer EPS resource groups. Regardless of the default data transfer EPS resource group configuration, data transfer tasks submitted by default in this project automatically use the Default resource group.
+        # - Subscription data transfer EPS resource group: The project is allowed to use subscription data transfer EPS resource groups.
         self.tunnel_quota = tunnel_quota
-        # The data type version. Valid values:
-        # - **1**: version 1.0
-        # - **2**: version 2.0
-        # - **hive**: Hive-compatible type
-        # 
-        # For differences among the three data type versions, see <props="china">[Data type editions](https://www.alibabacloud.com/help/en/maxcompute/user-guide/data-type-editions)
-        # <props="intl">[Data type editions](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/data-type-editions).
+        # The data type edition. Valid values:
+        # - **1**: MaxCompute V1.0 data type edition.
+        # - **2**: MaxCompute V2.0 data type edition.
+        # - **hive**: Hive-compatible data type edition.
+        # For more information about the differences among the three data type editions, see <props="china">[Data type editions](https://www.alibabacloud.com/help/en/maxcompute/user-guide/data-type-editions)<props="intl">[Data type editions](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/data-type-editions).
         self.type_system = type_system
 
     def validate(self):
@@ -721,13 +707,12 @@ class GetProjectResponseBodyDataPropertiesTableLifecycleConfigTierToLowFrequency
         days_after_last_modification_greater_than: int = None,
         days_after_last_tier_modification_greater_than: int = None,
     ):
-        # The number of days after the last access time of the data before the setting is automatically applied. This corresponds to the `LastAccessTime` of the table or partition.
-        # 
+        # The number of days after the last data access time before the setting is automatically applied. This corresponds to the LastAccessTime of the table or partition.
         # > If the LastAccessTime of the table or partition is empty:
-        # > - For tables or partitions created before October 1, 2023, the calculation defaults to 2023.10.01 00:00:00 in the UTC+0 time zone.
-        # > - For tables or partitions created after October 1, 2023, if the data has not been accessed, the calculation is based on the CreateTime.
+        # > - For tables or partitions created before October 1, 2023, the calculation defaults to 00:00:00 on October 1, 2023, in the UTC+0 time zone.
+        # > - For tables or partitions created after October 1, 2023, if the data has never been accessed, the calculation is based on the CreateTime.
         self.days_after_last_access_greater_than = days_after_last_access_greater_than
-        # The number of days after the last modification time of the data before the setting is automatically applied. This corresponds to the `LastModifiedTime` of the table or partition.
+        # The number of days after the last data modification time before the setting is automatically applied. This corresponds to the LastModifiedTime of the table or partition.
         self.days_after_last_modification_greater_than = days_after_last_modification_greater_than
         # The number of days since the last storage tier conversion.
         self.days_after_last_tier_modification_greater_than = days_after_last_tier_modification_greater_than
@@ -771,13 +756,12 @@ class GetProjectResponseBodyDataPropertiesTableLifecycleConfigTierToLongterm(Dar
         days_after_last_modification_greater_than: int = None,
         days_after_last_tier_modification_greater_than: int = None,
     ):
-        # The number of days after the last access time of the data before the setting is automatically applied. This corresponds to the `LastAccessTime` of the table or partition.
-        # 
+        # The number of days after the last data access time before the setting is automatically applied. This corresponds to the LastAccessTime of the table or partition.
         # > If the LastAccessTime of the table or partition is empty:
-        # > - For tables or partitions created before October 1, 2023, the calculation defaults to 2023.10.01 00:00:00 in the UTC+0 time zone.
-        # > - For tables or partitions created after October 1, 2023, if the data has not been accessed, the calculation is based on the CreateTime.
+        # > - For tables or partitions created before October 1, 2023, the calculation defaults to 00:00:00 on October 1, 2023, in the UTC+0 time zone.
+        # > - For tables or partitions created after October 1, 2023, if the data has never been accessed, the calculation is based on the CreateTime.
         self.days_after_last_access_greater_than = days_after_last_access_greater_than
-        # The number of days after the last modification time of the data before the setting is automatically applied. This corresponds to the `LastModifiedTime` of the table or partition.
+        # The number of days after the last data modification time before the setting is automatically applied. This corresponds to the LastModifiedTime of the table or partition.
         self.days_after_last_modification_greater_than = days_after_last_modification_greater_than
         # The number of days since the last storage tier conversion.
         self.days_after_last_tier_modification_greater_than = days_after_last_tier_modification_greater_than
@@ -821,11 +805,11 @@ class GetProjectResponseBodyDataPropertiesTableLifecycle(DaraModel):
         value: str = None,
     ):
         # The lifecycle type. Valid values:
-        # - **mandatory**: The Lifecycle clause is required. You must set the lifecycle of the table.
-        # - **optional**: The Lifecycle clause is optional when you create a table. If the lifecycle is not set, the table is permanently valid.
-        # - **inherit**: If the lifecycle is not set when you create a table, the lifecycle of the table is the value of odps.table.lifecycle.value.
+        # - **mandatory**: The LIFECYCLE clause is required. You must specify a lifecycle for the table.
+        # - **optional**: The LIFECYCLE clause is optional when you create a table. If you do not specify a lifecycle for the table, the table remains valid permanently.
+        # - **inherit**: If you do not specify a lifecycle when you create a table, the lifecycle of the table is set to the value of odps.table.lifecycle.value.
         self.type = type
-        # The lifecycle of the table. Unit: days. Valid values: 1 to 37231. Default value: 37231.
+        # The lifecycle of the table, in days. Valid values: 1 to 37231. Default value: 37231.
         self.value = value
 
     def validate(self):
@@ -865,8 +849,7 @@ class GetProjectResponseBodyDataPropertiesStorageTierInfo(DaraModel):
         self.project_backup_size = project_backup_size
         # The total storage usage.
         self.project_total_size = project_total_size
-        # The <props="china">[tiered storage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/tiered-storage)
-        # <props="intl">[tiered storage](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/tiered-storage) information.
+        # The <props="china">[tiered storage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/tiered-storage)<props="intl">[tiered storage](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/tiered-storage) information.
         self.storage_tier_size = storage_tier_size
 
     def validate(self):
@@ -959,12 +942,15 @@ class GetProjectResponseBodyDataPropertiesExternalProjectProperties(DaraModel):
         table_format: str = None,
         warehouse: str = None,
     ):
+        # The ID of the external data catalog.
         self.external_catalog_id = external_catalog_id
+        # The name of the external server.
         self.foreign_server_name = foreign_server_name
+        # The external server type.
         self.foreign_server_type = foreign_server_type
-        # Indicates whether this is a <props="china">[Data Lakehouse Solution 2.0](https://www.alibabacloud.com/help/en/maxcompute/user-guide/lake-warehouse-integrated-2-0-use-guide)
-        # <props="intl">[Data Lakehouse Solution 2.0](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/lake-warehouse-integrated-2-0-use-guide) external project.
+        # Specifies whether the project is a <props="china">[Data Lakehouse Solution 2.0](https://www.alibabacloud.com/help/en/maxcompute/user-guide/lake-warehouse-integrated-2-0-use-guide)<props="intl">[Data Lakehouse Solution 2.0](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/lake-warehouse-integrated-2-0-use-guide) external project.
         self.is_external_catalog_bound = is_external_catalog_bound
+        # The table format of the external project.
         self.table_format = table_format
         self.warehouse = warehouse
 
@@ -1025,13 +1011,11 @@ class GetProjectResponseBodyDataPropertiesEncryption(DaraModel):
         enable: bool = None,
         key: str = None,
     ):
-        # The data encryption algorithm. The supported encryption algorithms include AES256, AESCTR, and RC4.
+        # The data encryption algorithm supported by the key. Valid values: AES256, AESCTR, and RC4.
         self.algorithm = algorithm
-        # Specifies whether data encryption is enabled for the project. For more information about data encryption, see
-        # <props="china">[Storage encryption](https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/storage-encryption)
-        # <props="intl">[Storage encryption](https://www.alibabacloud.com/help/zh/maxcompute/security-and-compliance/storage-encryption).
+        # Specifies whether to enable data encryption for the project. For more information about data encryption, see <props="china">[Storage encryption](https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/storage-encryption)<props="intl">[Storage encryption](https://www.alibabacloud.com/help/zh/maxcompute/security-and-compliance/storage-encryption).
         self.enable = enable
-        # The type of key used for data encryption, including the default key (MaxCompute Default Key) and Bring Your Own Key (BYOK). The default key (MaxCompute Default Key) is a default key created internally by MaxCompute.
+        # The type of key used for data encryption. Valid values: MaxCompute Default Key and BYOK. The MaxCompute Default Key is a default key created internally by MaxCompute. BYOK stands for Bring Your Own Key.
         self.key = key
 
     def validate(self):
@@ -1072,12 +1056,11 @@ class GetProjectResponseBodyDataIpWhiteList(DaraModel):
         ip_list: str = None,
         vpc_ip_list: str = None,
     ):
-        # The IP whitelist for the Internet and cloud service interconnection network.
-        # 
-        # > If only the Internet and cloud service interconnection network IP whitelist is configured, access from the Internet and cloud service interconnection network is restricted by the configuration, and all VPC network access is prohibited.
+        # The IP address whitelist for the Internet and cloud service interconnection network.
+        # > If you configure only the IP address whitelist for the Internet and cloud service interconnection network, access from the Internet and cloud service interconnection network is restricted by the configuration, and all access from VPCs is prohibited.
         self.ip_list = ip_list
-        # The IP whitelist for VPC networks.
-        # > If only the VPC network IP whitelist is configured, VPC network access is restricted by the configuration, and all access from the Internet and cloud service interconnection network is prohibited.
+        # The IP address whitelist for VPCs.
+        # > If you configure only the IP address whitelist for VPCs, access from VPCs is restricted by the configuration, and all access from the Internet and cloud service interconnection network is prohibited.
         self.vpc_ip_list = vpc_ip_list
 
     def validate(self):

@@ -11,7 +11,7 @@ class CreateQuotaResponseBody(DaraModel):
         data: main_models.CreateQuotaResponseBodyData = None,
         request_id: str = None,
     ):
-        # The response parameters.
+        # The response data.
         self.data = data
         # The request ID.
         self.request_id = request_id

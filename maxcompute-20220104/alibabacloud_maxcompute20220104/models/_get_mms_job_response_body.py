@@ -69,7 +69,7 @@ class GetMmsJobResponseBodyData(DaraModel):
     ):
         # The configuration of the migration job.
         self.config = config
-        # The creation time in the format of YYYY-MM-DD HH:mm:ss.
+        # The creation time in the YYYY-MM-DD HH:mm:ss format.
         self.create_time = create_time
         # The source database ID.
         self.db_id = db_id
@@ -77,7 +77,7 @@ class GetMmsJobResponseBodyData(DaraModel):
         self.dst_db_name = dst_db_name
         # The destination MaxCompute schema.
         self.dst_schema_name = dst_schema_name
-        # The expected migration completion time. A smaller eta value indicates a higher priority for the migration task.
+        # The expected migration completion time. Note: A smaller ETA value indicates a higher priority for the migration task.
         self.eta = eta
         # The migration job ID.
         self.id = id
@@ -89,17 +89,17 @@ class GetMmsJobResponseBodyData(DaraModel):
         self.source_name = source_name
         # The source database name.
         self.src_db_name = src_db_name
-        # The source schema name in a three-level namespace.
+        # The source schema name, which is the schema in the three-level namespace.
         self.src_schema_name = src_schema_name
         # The migration task status.
         self.status = status
-        # Indicates whether the job is stopped.
+        # Indicates whether the migration job is stopped.
         self.stopped = stopped
         # The number of completed migration tasks.
         self.task_done = task_done
         # The number of migration tasks included.
         self.task_num = task_num
-        # The migration scope. Valid values: Database, Tables, Partitions.
+        # The migration scope.
         self.type = type
 
     def validate(self):
@@ -237,29 +237,29 @@ class GetMmsJobResponseBodyDataConfig(DaraModel):
         task_type: str = None,
         tunnel_quota: str = None,
     ):
-        # The column name mapping in the format of {source column name: destination column name}.
+        # The mapping between source column names and destination column names.
         self.column_mapping = column_mapping
-        # Specifies whether to enable verification. The current verification method executes SELECT COUNT on both the source and destination to compare row counts.
+        # Specifies whether to enable verification. Currently, the verification method executes a SELECT COUNT statement on both the source and destination to compare the number of rows.
         self.enable_verification = enable_verification
-        # Specifies whether to enable incremental migration. Only new partitions or modified partitions are migrated. Modified partitions are re-migrated.
+        # The incremental migration configuration. When enabled, only new or changed partitions are migrated. Note that changed partitions are migrated again.
         self.increment = increment
-        # The additional configuration information.
+        # Other configuration information.
         self.others = others
-        # The partition filter expressions. Specifies the partition filter expression for a given table.
+        # The partition filter expressions. This parameter configures the partition filter expression for a specified table.
         self.partition_filters = partition_filters
-        # The list of partition IDs of the tables to migrate. This parameter takes effect when type is set to Partitions.
+        # The list of partition IDs of the tables to be migrated. This parameter is used when type is set to Partitions.
         self.partitions = partitions
         # Depcreated
         self.schema_only = schema_only
-        # The list of tables to exclude from migration. This parameter takes effect when type is set to Database.
+        # The list of tables to be excluded from migration. This parameter is used when type is set to Database.
         self.table_black_list = table_black_list
-        # The mapping from source table names to destination table names.
+        # The mapping between source table names and destination table names.
         self.table_mapping = table_mapping
-        # The list of tables to migrate. This parameter takes effect when type is set to Database. If tableWhiteList is not specified, all tables in the corresponding database are migrated.
+        # The list of tables to be migrated. This parameter is used when type is set to Database. If tableWhiteList is not specified, all tables in the corresponding database are migrated.
         self.table_white_list = table_white_list
-        # The list of table names to migrate. This parameter takes effect when type is set to Tables.
+        # The list of table names to be migrated. This parameter is used when type is set to Tables.
         self.tables = tables
-        # **[Deprecated]** Valid values: MOCK, HIVE (hive udtf task), HIVE_DATAX (hive datax task), COPY_TASK (ODPS Copy Task), ODPS_INSERT_OVERWRITE (ODPS simple insert overwrite task), MC2MC_VERIFY, OSS, HIVE_OSS, HIVE_SPARK, BIGQUERY.
+        # **[Deprecated]** The task type. Valid values: MOCK, HIVE (Hive UDTF task), HIVE_DATAX (Hive DataX task), COPY_TASK (ODPS copy task), ODPS_INSERT_OVERWRITE (ODPS simple insert overwrite task), MC2MC_VERIFY, OSS, HIVE_OSS, HIVE_SPARK, and BIGQUERY.
         self.task_type = task_type
         # Depcreated
         self.tunnel_quota = tunnel_quota

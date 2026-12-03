@@ -25,9 +25,9 @@ class ListJobSnapshotInfosResponseBody(DaraModel):
         # The HTTP status code.
         # - 1xx: Informational. The request was received and is being processed.
         # - 2xx: Success. The request was successfully received, understood, and accepted by the server.
-        # - 3xx: Redirection. The request was redirected, and further action is required to complete it.
-        # - 4xx: Client error. The request contains invalid parameters, bad syntax, or specific request conditions cannot be met.
-        # - 5xx: Server error. The server failed to fulfill the request due to other reasons.
+        # - 3xx: Redirection. The request was redirected, and further action is required to complete the request.
+        # - 4xx: Client Error. The request contains invalid parameters, bad syntax, or specific request conditions cannot be met.
+        # - 5xx: Server Error. The server failed to fulfill the request due to other reasons.
         self.http_code = http_code
         # The request ID.
         self.request_id = request_id
@@ -176,18 +176,19 @@ class ListJobSnapshotInfosResponseBodyDataJobInfoList(DaraModel):
         total_time: int = None,
         waiting_time: int = None,
     ):
-        # The requested CPU resources of the job at the snapshot time. Unit: Core.
+        # The CPU request of the job at the snapshot time. Unit: Core.
         self.cpu_request = cpu_request
         # The CPU usage of the job at the snapshot time. Unit: Core.
         self.cpu_usage = cpu_usage
-        # The CPU fulfillment rate of the job at the snapshot time, which is calculated as CPU usage divided by requested CPU resources.
+        # The CPU fulfillment rate of the job at the snapshot time, which is calculated by dividing the CPU usage by the CPU request.
         self.cpu_usage_to_request_ratio = cpu_usage_to_request_ratio
         # The upstream node IDs.
         self.ext_node_id = ext_node_id
-        # The account ID of the task owner.
+        # The task owner account ID.
         self.ext_node_on_duty = ext_node_on_duty
         # The upstream platform.
         self.ext_plant_from = ext_plant_from
+        # The identifier of the external platform from which the job was submitted, such as DataWorks.
         self.ext_platform_id = ext_platform_id
         # The job ID.
         self.instance_id = instance_id
@@ -199,15 +200,15 @@ class ListJobSnapshotInfosResponseBodyDataJobInfoList(DaraModel):
         self.max_cpu_pct = max_cpu_pct
         # Ignore this parameter.
         self.max_memory_pct = max_memory_pct
-        # The requested memory resources of the job at the snapshot time. Unit: MB.
+        # The memory request of the job at the snapshot time. Unit: MB.
         self.memory_request = memory_request
         # The memory usage of the job at the snapshot time. Unit: MB.
         self.memory_usage = memory_usage
-        # The memory fulfillment rate of the job at the snapshot time, which is calculated as memory usage divided by requested memory resources.
+        # The memory fulfillment rate of the job at the snapshot time, which is calculated by dividing the memory usage by the memory request.
         self.memory_usage_to_request_ratio = memory_usage_to_request_ratio
-        # The CPU usage ratio of a subscription job at the snapshot time, which is calculated as CPU usage divided by the sum of reserved CPU and elastic reserved CPU. This parameter is not returned for pay-as-you-go jobs.
+        # The CPU usage ratio of a subscription job at the snapshot time, which is calculated by dividing the CPU usage by the sum of reserved CPU and elastic reserved CPU. This parameter is not available for pay-as-you-go jobs.
         self.min_cpu_pct = min_cpu_pct
-        # The memory usage ratio of a subscription job at the observation time, which is calculated as memory usage divided by the sum of reserved memory and elastic reserved memory. This parameter is not returned for pay-as-you-go jobs.
+        # The memory usage ratio of a subscription job at the observation time, which is calculated by dividing the memory usage by the sum of reserved memory and elastic reserved memory. This parameter is not available for pay-as-you-go jobs.
         self.min_memory_pct = min_memory_pct
         # The job priorities.
         self.priority = priority
@@ -219,26 +220,26 @@ class ListJobSnapshotInfosResponseBodyDataJobInfoList(DaraModel):
         self.quota_type = quota_type
         # The region ID.
         self.region = region
-        # The time when the job started running.
+        # The time when the job started to run.
         # > The time when the job obtained the first compute resource. The value is a UNIX timestamp in seconds.
         self.running_at_time = running_at_time
-        # The running duration, which is the time from when the job started running to the snapshot time. If the job has not started running, this parameter is empty. Unit: s.
+        # The running duration, which is the time from the start time to the snapshot time. If the job has not started, this parameter is empty. Unit: s.
         self.running_time = running_time
         # The SQL job signatures.
         self.signature = signature
-        # The snapshot time. The value is a UNIX timestamp, Unit: s.
+        # The snapshot time. The value is a UNIX timestamp in seconds.
         self.snapshot_time = snapshot_time
         # The job status.
         # 
-        # > The status of a job in a snapshot is always running.
+        # > The status of a snapshot job is always running.
         self.status = status
-        # The time when the job was submitted. The value is a UNIX timestamp, Unit: s.
+        # The time when the job was submitted. The value is a UNIX timestamp in seconds.
         self.submitted_at_time = submitted_at_time
         # The tenant ID.
         self.tenant_id = tenant_id
-        # The total duration, which is the time from when the job was submitted to the snapshot time. Unit: s.
+        # The total duration, which is the time from the submission time to the snapshot time. Unit: s.
         self.total_time = total_time
-        # The waiting duration, which is the time from when the job was submitted to when it started running. If the job has not started running, the value is the time from when the job was submitted to the snapshot time. Unit: s.
+        # The waiting duration, which is the time from the submission time to the start time of the job. If the job has not started, this is the time from the submission time to the snapshot time. Unit: s.
         self.waiting_time = waiting_time
 
     def validate(self):

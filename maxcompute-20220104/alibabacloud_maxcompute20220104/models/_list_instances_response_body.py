@@ -14,9 +14,9 @@ class ListInstancesResponseBody(DaraModel):
         http_code: int = None,
         request_id: str = None,
     ):
-        # The returned data.
+        # The returned result.
         self.data = data
-        # Indicates whether the request was successful. If the value of this parameter is not 200, the request failed.
+        # Indicates whether the operation is successful. If the value is not null and is not 200, the operation failed.
         self.http_code = http_code
         # The request ID.
         self.request_id = request_id

@@ -17,14 +17,19 @@ class ListQuotasRequest(DaraModel):
     ):
         # The billing method.
         self.billing_type = billing_type
-        # The marker after which the results are returned in alphabetical order.
+        # Specifies the marker after which results are returned in alphabetical order.
         self.marker = marker
-        # The maximum number of items to return.
+        # The maximum number of results to return.
         self.max_item = max_item
+        # The quota type. Default value: odps. Valid values:
+        # - ODPS: compute quota.
+        # - TUNNEL: Data Transfer Service quota.
         self.product_id = product_id
+        # The region ID.
         self.region = region
-        # The billing tags used to filter quota objects. Billing tags are created by users for cloud products.
+        # Filters quotas by billing tags. Billing tags are created by users for cloud resources.
         self.sale_tags = sale_tags
+        # The tenant ID.
         self.tenant_id = tenant_id
 
     def validate(self):

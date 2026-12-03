@@ -11,9 +11,9 @@ class CreateMmsFetchMetadataJobResponseBody(DaraModel):
         data: main_models.CreateMmsFetchMetadataJobResponseBodyData = None,
         request_id: str = None,
     ):
-        # The returned result.
+        # The returned data.
         self.data = data
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -49,7 +49,7 @@ class CreateMmsFetchMetadataJobResponseBodyData(DaraModel):
         self,
         scan_id: int = None,
     ):
-        # The ID of the asynchronous task that syncs metadata.
+        # The ID of the asynchronous task for synchronizing metadata.
         self.scan_id = scan_id
 
     def validate(self):

@@ -17,11 +17,11 @@ class ListQuotasResponseBody(DaraModel):
         quota_info_list: List[main_models.ListQuotasResponseBodyQuotaInfoList] = None,
         request_id: str = None,
     ):
-        # The pagination token. This operation supports only sequential pagination. A non-empty NextToken value indicates that more data is available. Pass the NextToken value as a parameter in the next request to retrieve the next page.
+        # The pagination token. This operation supports only sequential pagination. If the returned NextToken value is not empty, it indicates that more data is available. Pass the NextToken value as a parameter in the next request to retrieve the next page.
         self.next_token = next_token
         # The returned data.
         self.data = data
-        # The marker after which the results are returned in alphabetical order.
+        # Specifies the marker after which results are returned in alphabetical order.
         self.marker = marker
         # The maximum number of results returned per page.
         self.max_item = max_item
@@ -132,7 +132,7 @@ class ListQuotasResponseBodyQuotaInfoList(DaraModel):
         self.nick_name = nick_name
         # The description of the quota.
         self.parameter = parameter
-        # The ID of the parent resource.
+        # The parent resource ID.
         self.parent_id = parent_id
         # The region ID.
         self.region_id = region_id
@@ -148,7 +148,7 @@ class ListQuotasResponseBodyQuotaInfoList(DaraModel):
         self.tag = tag
         # The tenant ID.
         self.tenant_id = tenant_id
-        # Corresponds to the resourceSystemType field of the control cluster.
+        # The resourceSystemType field of the control cluster.
         self.type = type
         # The version.
         self.version = version
@@ -336,15 +336,15 @@ class ListQuotasResponseBodyQuotaInfoListSubQuotaInfoList(DaraModel):
         self.create_time = create_time
         # The UID of the Alibaba Cloud account that created the resource.
         self.creator_id = creator_id
-        # The ID of the secondary quota.
+        # The secondary quota ID.
         self.id = id
-        # The name of the secondary quota.
+        # The secondary quota name.
         self.name = name
-        # The alias of the secondary quota.
+        # The secondary quota alias.
         self.nick_name = nick_name
         # The description of the quota.
         self.parameter = parameter
-        # The ID of the parent resource.
+        # The parent resource ID.
         self.parent_id = parent_id
         # The region ID.
         self.region_id = region_id
@@ -358,7 +358,7 @@ class ListQuotasResponseBodyQuotaInfoListSubQuotaInfoList(DaraModel):
         self.tag = tag
         # The tenant ID.
         self.tenant_id = tenant_id
-        # Corresponds to the resourceSystemType field of the control cluster.
+        # The resourceSystemType field of the control cluster.
         self.type = type
         # The version.
         self.version = version
@@ -504,15 +504,15 @@ class ListQuotasResponseBodyQuotaInfoListSubQuotaInfoListScheduleInfo(DaraModel)
     ):
         # The quota plan that takes effect according to the schedule.
         self.curr_plan = curr_plan
-        # The time when currPlan is scheduled. The time is in HHmm format. For example, 0800 indicates 08:00.
+        # The time when currPlan is scheduled. The format is HHmm. For example, 0800 indicates 08:00.
         self.curr_time = curr_time
         # The quota plan that will take effect according to the schedule.
         self.next_plan = next_plan
-        # The time when next_plan is scheduled. The time is in HHmm format. For example, 0800 indicates 08:00.
+        # The time when nextPlan is scheduled. The format is HHmm. For example, 0800 indicates 08:00.
         self.next_time = next_time
-        # The quota plan that takes effect immediately. This parameter is not empty if the user triggers immediate effect and the plan is different from curr_plan.
+        # The quota plan that takes effect immediately. This field is not empty if the user triggers immediate effect and the plan is different from currPlan.
         self.once_plan = once_plan
-        # The time when the immediate effect is triggered. The time is in HHmm format. For example, 0800 indicates 08:00.
+        # The time when the immediate effect is triggered. The format is HHmm. For example, 0800 indicates 08:00.
         self.once_time = once_time
         # The name of the operator.
         self.operator_name = operator_name
@@ -634,28 +634,33 @@ class ListQuotasResponseBodyQuotaInfoListSubQuotaInfoListParameter(DaraModel):
         single_job_culimit: int = None,
         slot_num: int = None,
     ):
+        # The number of pay-as-you-go concurrent slots in the secondary data transfer EPS resource group.
         self.adhoc_slot = adhoc_slot
+        # The CPU upper limit for automatic scaling.
         self.auto_scale_cpulimit = auto_scale_cpulimit
         # The number of elastic reserved CUs.
         self.elastic_reserved_cu = elastic_reserved_cu
-        # Specifies whether priority is enabled.
+        # Specifies whether to enable priority.
         self.enable_priority = enable_priority
-        # Specifies whether the quota is exclusive.
+        # Specifies whether the resources are exclusive.
         self.force_reserved_min = force_reserved_min
         # The upper limit of reserved CUs.
         # 
         # This parameter is required.
         self.max_cu = max_cu
+        # The upper limit of GPU resources in the secondary compute resource group. Unit: GU.
         self.max_gu = max_gu
-        # The minimum number of reserved CUs.
+        # The guaranteed amount of reserved CUs.
         # 
         # This parameter is required.
         self.min_cu = min_cu
+        # The guaranteed amount of GPU resources in the secondary compute resource group. Unit: GU.
         self.min_gu = min_gu
         # The scheduling policy.
         self.scheduler_type = scheduler_type
-        # The CU limit for a single job.
+        # The CU upper limit for a single job.
         self.single_job_culimit = single_job_culimit
+        # The total number of concurrent slots in the secondary data transfer EPS resource group.
         self.slot_num = slot_num
 
     def validate(self):
@@ -752,8 +757,8 @@ class ListQuotasResponseBodyQuotaInfoListSubQuotaInfoListBillingPolicy(DaraModel
         order_id: str = None,
     ):
         # The billing method. Valid values:
-        # - subscription: subscription quota.
-        # - payasyougo: pay-as-you-go quota.
+        # - subscription: Subscription quota.
+        # - payasyougo: Pay-as-you-go quota.
         self.billing_method = billing_method
         # The order specification.
         self.odps_spec_code = odps_spec_code
@@ -806,15 +811,15 @@ class ListQuotasResponseBodyQuotaInfoListScheduleInfo(DaraModel):
     ):
         # The quota plan that takes effect according to the schedule.
         self.curr_plan = curr_plan
-        # The time when currPlan is scheduled. The time is in HHmm format. For example, 0800 indicates 08:00.
+        # The time when currPlan is scheduled. The format is HHmm. For example, 0800 indicates 08:00.
         self.curr_time = curr_time
         # The quota plan that will take effect according to the schedule.
         self.next_plan = next_plan
-        # The time when next_plan is scheduled. The time is in HHmm format. For example, 0800 indicates 08:00.
+        # The time when nextPlan is scheduled. The format is HHmm. For example, 0800 indicates 08:00.
         self.next_time = next_time
-        # The quota plan that takes effect immediately. This parameter is not empty if the user triggers immediate effect and the plan is different from curr_plan.
+        # The quota plan that takes effect immediately. This field is not empty if the user triggers immediate effect and the plan is different from currPlan.
         self.once_plan = once_plan
-        # The time when the immediate effect is triggered. The time is in HHmm format. For example, 0800 indicates 08:00.
+        # The time when the immediate effect is triggered. The format is HHmm. For example, 0800 indicates 08:00.
         self.once_time = once_time
         # The name of the operator.
         self.operator_name = operator_name
@@ -928,8 +933,8 @@ class ListQuotasResponseBodyQuotaInfoListBillingPolicy(DaraModel):
         order_id: str = None,
     ):
         # The billing method. Valid values:
-        # - subscription: subscription quota.
-        # - payasyougo: pay-as-you-go quota.
+        # - subscription: Subscription quota.
+        # - payasyougo: Pay-as-you-go quota.
         self.billing_method = billing_method
         # The order specification.
         self.odps_spec_code = odps_spec_code
@@ -1013,9 +1018,9 @@ class ListQuotasResponseBodyData(DaraModel):
         max_item: int = None,
         quota_info_list: List[main_models.ListQuotasResponseBodyDataQuotaInfoList] = None,
     ):
-        # The pagination token. This operation supports only sequential pagination. A non-empty NextToken value indicates that more data is available. Pass the NextToken value as a parameter in the next request to retrieve the next page.
+        # The pagination token. This operation supports only sequential pagination. If the returned NextToken value is not empty, it indicates that more data is available. Pass the NextToken value as a parameter in the next request to retrieve the next page.
         self.next_token = next_token
-        # The marker after which the results are returned in alphabetical order.
+        # Specifies the marker after which results are returned in alphabetical order.
         self.marker = marker
         # The maximum number of results returned per page.
         self.max_item = max_item
@@ -1097,7 +1102,7 @@ class ListQuotasResponseBodyDataQuotaInfoList(DaraModel):
         self.billing_policy = billing_policy
         # The cluster ID.
         self.cluster = cluster
-        # The time when the resource was created. The time follows the ISO 8601 standard in UTC.
+        # The time when the resource was created. The value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
         # The UID of the Alibaba Cloud account that created the resource.
         self.creator_id = creator_id
@@ -1115,7 +1120,7 @@ class ListQuotasResponseBodyDataQuotaInfoList(DaraModel):
         self.region_id = region_id
         # The identifier of the MaxCompute quota object. This identifier is consistent with the identifier in Alibaba Cloud billing and is used in tagging scenarios.
         self.sale_tag = sale_tag
-        # The time-sharing information.
+        # The schedule information.
         self.schedule_info = schedule_info
         # The resource status.
         self.status = status
@@ -1125,7 +1130,7 @@ class ListQuotasResponseBodyDataQuotaInfoList(DaraModel):
         self.tag = tag
         # The tenant ID.
         self.tenant_id = tenant_id
-        # Corresponds to the resourceSystemType field of the control cluster.
+        # The resourceSystemType field of the control cluster.
         self.type = type
         # The version.
         self.version = version
@@ -1309,25 +1314,25 @@ class ListQuotasResponseBodyDataQuotaInfoListSubQuotaInfoList(DaraModel):
         self.billing_policy = billing_policy
         # The cluster ID.
         self.cluster = cluster
-        # The time when the resource was created. The time follows the ISO 8601 standard in UTC.
+        # The time when the resource was created. The value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
         # The UID of the Alibaba Cloud account that created the resource.
         self.creator_id = creator_id
-        # The ID of the secondary quota.
+        # The secondary quota ID.
         self.id = id
-        # The name of the secondary quota.
+        # The secondary quota name.
         self.name = name
-        # The nickname of the secondary quota.
+        # The nickname of the sub-quota.
         self.nick_name = nick_name
         # The description of the quota.
         self.parameter = parameter
-        # The ID of the parent resource.
+        # The parent resource ID.
         self.parent_id = parent_id
         # The region ID.
         self.region_id = region_id
         # The identifier of the MaxCompute quota object. This identifier is consistent with the identifier in Alibaba Cloud billing and is used in tagging scenarios.
         self.sale_tag = sale_tag
-        # The time-sharing information.
+        # The schedule information.
         self.schedule_info = schedule_info
         # The resource status.
         self.status = status
@@ -1335,7 +1340,7 @@ class ListQuotasResponseBodyDataQuotaInfoListSubQuotaInfoList(DaraModel):
         self.tag = tag
         # The tenant ID.
         self.tenant_id = tenant_id
-        # Corresponds to the resourceSystemType field of the control cluster.
+        # The resourceSystemType field of the control cluster.
         self.type = type
         # The version number.
         self.version = version
@@ -1481,15 +1486,15 @@ class ListQuotasResponseBodyDataQuotaInfoListSubQuotaInfoListScheduleInfo(DaraMo
     ):
         # The quota plan that takes effect according to the schedule.
         self.curr_plan = curr_plan
-        # The time when currPlan is scheduled. The time is in HHmm format. For example, 0800 indicates 08:00.
+        # The time when currPlan is scheduled. The format is HHmm. For example, 0800 indicates 08:00.
         self.curr_time = curr_time
         # The quota plan that will take effect according to the schedule.
         self.next_plan = next_plan
-        # The time when next_plan is scheduled. The time is in HHmm format. For example, 0800 indicates 08:00.
+        # The time when nextPlan is scheduled. The format is HHmm. For example, 0800 indicates 08:00.
         self.next_time = next_time
-        # The quota plan that takes effect immediately. This parameter is not empty if the user triggers immediate effect and the plan is different from curr_plan.
+        # The quota plan that takes effect immediately. This field is not empty if the user triggers immediate effect and the plan is different from currPlan.
         self.once_plan = once_plan
-        # The time when the immediate effect is triggered. The time is in HHmm format. For example, 0800 indicates 08:00.
+        # The time when the immediate effect is triggered. The format is HHmm. For example, 0800 indicates 08:00.
         self.once_time = once_time
         # The name of the operator.
         self.operator_name = operator_name
@@ -1611,28 +1616,33 @@ class ListQuotasResponseBodyDataQuotaInfoListSubQuotaInfoListParameter(DaraModel
         single_job_culimit: int = None,
         slot_num: int = None,
     ):
+        # The number of pay-as-you-go concurrent slots for the secondary Data Transmission Service EPS resource group.
         self.adhoc_slot = adhoc_slot
+        # The CPU upper limit for automatic scaling.
         self.auto_scale_cpulimit = auto_scale_cpulimit
         # The number of elastic reserved CUs.
         self.elastic_reserved_cu = elastic_reserved_cu
-        # Specifies whether priority is enabled.
+        # Specifies whether to enable priority.
         self.enable_priority = enable_priority
-        # Specifies whether the quota is exclusive.
+        # Specifies whether the resources are exclusive.
         self.force_reserved_min = force_reserved_min
         # The upper limit of reserved CUs.
         # 
         # This parameter is required.
         self.max_cu = max_cu
+        # The upper limit of GPU resources for the secondary compute resource group, in GU.
         self.max_gu = max_gu
-        # The minimum number of reserved CUs.
+        # The guaranteed amount of reserved CUs.
         # 
         # This parameter is required.
         self.min_cu = min_cu
+        # The guaranteed amount of GPU resources for the secondary compute resource group, in GU.
         self.min_gu = min_gu
         # The scheduling policy.
         self.scheduler_type = scheduler_type
-        # The CU limit for a single job.
+        # The CU upper limit for a single job.
         self.single_job_culimit = single_job_culimit
+        # The total number of concurrent slots for the secondary Data Transmission Service EPS resource group.
         self.slot_num = slot_num
 
     def validate(self):
@@ -1729,8 +1739,8 @@ class ListQuotasResponseBodyDataQuotaInfoListSubQuotaInfoListBillingPolicy(DaraM
         order_id: str = None,
     ):
         # The billing method. Valid values:
-        # - subscription: indicates a subscription quota.
-        # - payasyougo: indicates a pay-as-you-go quota.
+        # - subscription: subscription quota
+        # - payasyougo: pay-as-you-go quota
         self.billing_method = billing_method
         # The order specification.
         self.odps_spec_code = odps_spec_code
@@ -1783,15 +1793,15 @@ class ListQuotasResponseBodyDataQuotaInfoListScheduleInfo(DaraModel):
     ):
         # The quota plan that takes effect according to the schedule.
         self.curr_plan = curr_plan
-        # The time when currPlan is scheduled. The time is in HHmm format. For example, 0800 indicates 08:00.
+        # The time when currPlan is scheduled. The format is HHmm. For example, 0800 indicates 08:00.
         self.curr_time = curr_time
         # The quota plan that will take effect according to the schedule.
         self.next_plan = next_plan
-        # The time when next_plan is scheduled. The time is in HHmm format. For example, 0800 indicates 08:00.
+        # The time when nextPlan is scheduled. The format is HHmm. For example, 0800 indicates 08:00.
         self.next_time = next_time
-        # The quota plan that takes effect immediately. This parameter is not empty if the user triggers immediate effect and the plan is different from curr_plan.
+        # The quota plan that takes effect immediately. This field is not empty if the user triggers immediate effect and the plan is different from currPlan.
         self.once_plan = once_plan
-        # The time when the immediate effect is triggered. The time is in HHmm format. For example, 0800 indicates 08:00.
+        # The time when the immediate effect is triggered. The format is HHmm. For example, 0800 indicates 08:00.
         self.once_time = once_time
         # The name of the operator.
         self.operator_name = operator_name
@@ -1905,8 +1915,8 @@ class ListQuotasResponseBodyDataQuotaInfoListBillingPolicy(DaraModel):
         order_id: str = None,
     ):
         # The billing method. Valid values:
-        # - subscription: subscription quota.
-        # - payasyougo: pay-as-you-go quota.
+        # - subscription: Subscription quota.
+        # - payasyougo: Pay-as-you-go quota.
         self.billing_method = billing_method
         # The order specification.
         self.odps_spec_code = odps_spec_code

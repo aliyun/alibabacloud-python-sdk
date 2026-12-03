@@ -10,9 +10,9 @@ class ListQuotasPlansRequest(DaraModel):
         region: str = None,
         tenant_id: str = None,
     ):
-        # The ID of the region.
+        # The destination region ID. If Settings are not specified, the contextual region of the current invoke is used.
         self.region = region
-        # The ID of the tenant.
+        # The tenant ID. If Settings are not specified, the contextual tenant of the current invoke is used.
         self.tenant_id = tenant_id
 
     def validate(self):

@@ -10,7 +10,7 @@ class DeleteRoleResponseBody(DaraModel):
         data: str = None,
         request_id: str = None,
     ):
-        # The returned data. A value of `success` indicates that the operation succeeded.
+        # The returned data.
         self.data = data
         # The request ID.
         self.request_id = request_id

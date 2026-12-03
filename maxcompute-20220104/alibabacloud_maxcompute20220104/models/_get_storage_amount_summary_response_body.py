@@ -18,14 +18,14 @@ class GetStorageAmountSummaryResponseBody(DaraModel):
     ):
         # The returned data.
         self.data = data
-        # The business error code, or an empty value.
+        # The business error code or a null value.
         # - If success is false, a business error code is returned.
         #  
-        # - If success is true, an empty value is returned.
+        # - If success is true, a null value is returned.
         self.error_code = error_code
         # The error message.
         self.error_msg = error_msg
-        # The HTTP status code that indicates whether the business request was successful. A non-empty value other than 200 indicates a business processing failure.
+        # Indicates whether the operation is successful. If the value is not empty and is not 200, the operation failed.
         self.http_code = http_code
         # The request ID.
         self.request_id = request_id
@@ -84,13 +84,13 @@ class GetStorageAmountSummaryResponseBodyData(DaraModel):
         unit: Dict[str, str] = None,
         value: Dict[str, int] = None,
     ):
-        # The date for statistics collection, in the YYYYMMdd format.
+        # The statistical date in the YYYYMMdd format.
         self.date = date
-        # The timestamp. This API operation does not return this field.
+        # The timestamp. This API does not return this data.
         self.timestamp = timestamp
-        # The unit of the storage metric. This API operation does not return this field.
+        # The unit of the storage metric. This API does not return this data.
         self.unit = unit
-        # The storage metrics. Valid values:
+        # The storage metrics, including:
         # - projectAmount
         # - schemaAmount
         # - tableAmount

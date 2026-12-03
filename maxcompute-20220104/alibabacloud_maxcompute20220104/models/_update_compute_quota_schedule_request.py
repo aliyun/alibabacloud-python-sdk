@@ -16,8 +16,7 @@ class UpdateComputeQuotaScheduleRequest(DaraModel):
         # The request body parameters.
         self.body = body
         # The time zone.
-        # 
-        # > The default value is UTC+8.
+        # > Default value: UTC+8.
         self.schedule_timezone = schedule_timezone
 
     def validate(self):
@@ -61,17 +60,14 @@ class UpdateComputeQuotaScheduleRequestBody(DaraModel):
         plan: str = None,
         type: str = None,
     ):
-        # The condition for the plan to take effect.
+        # The effective condition value.
         self.condition = condition
         # The name of the quota plan.
         # 
         # This parameter is required.
         self.plan = plan
         # The type.
-        # 
-        # >Notice: 
-        # 
-        # Only daily is supported.
+        # >Notice: Currently, only daily is supported.</notice>
         # 
         # This parameter is required.
         self.type = type
@@ -115,7 +111,7 @@ class UpdateComputeQuotaScheduleRequestBodyCondition(DaraModel):
         self,
         at: str = None,
     ):
-        # The time when the plan takes effect.
+        # The effective period.
         # 
         # This parameter is required.
         self.at = at

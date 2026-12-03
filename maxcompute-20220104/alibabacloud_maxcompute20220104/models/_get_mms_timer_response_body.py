@@ -13,9 +13,9 @@ class GetMmsTimerResponseBody(DaraModel):
         data: main_models.GetMmsTimerResponseBodyData = None,
         request_id: str = None,
     ):
-        # The data returned.
+        # The returned data.
         self.data = data
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -64,7 +64,8 @@ class GetMmsTimerResponseBodyData(DaraModel):
     ):
         # The configuration of the migration job.
         self.config = config
-        # The creation time of the scheduled task. This is a Unix timestamp in milliseconds.
+        # The time when the task was created.
+        # The value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
         # The ID of the source database.
         self.db_id = db_id
@@ -72,19 +73,20 @@ class GetMmsTimerResponseBodyData(DaraModel):
         self.id = id
         # The name of the scheduled task.
         self.name = name
-        # The scheduling type of the scheduled task. Valid values: `Daily` and `Hourly`.
+        # The scheduling type of the scheduled task.
         self.schedule_type = schedule_type
         # The ID of the data source.
         self.source_id = source_id
         # The name of the source database.
         self.src_db_name = src_db_name
-        # Indicates whether the scheduled task is stopped.
+        # Specifies whether the task is stopped.
         self.stopped = stopped
-        # The type of the scheduled task.
+        # The type of the migration job, which determines the scope of objects to be migrated when the scheduled task is executed.
         self.type = type
-        # The last update time of the scheduled task, in ISO 8601 format.
+        # The latest update time of the scheduled task.
+        # The time is displayed in ISO 8601 format in UTC, such as YYYY-MM-DDThh:mm:ssZ.
         self.update_time = update_time
-        # The scheduling time. If `scheduleType` is `Daily`, the value is in the `HH:MM` format. If `scheduleType` is `Hourly`, the value is in the `MM` format.
+        # The value of the scheduling parameter for the scheduled task. When scheduleType is set to Daily, specify the hour and minute for daily execution in the 24-hour format, such as 09:30. When scheduleType is set to Hourly, specify the minute for hourly execution, with a value ranging from 0 to 59. The matching is performed based on the default time zone of the server JVM.
         self.value = value
 
     def validate(self):
@@ -190,27 +192,27 @@ class GetMmsTimerResponseBodyDataConfig(DaraModel):
         table_white_list: List[str] = None,
         tables: List[str] = None,
     ):
-        # A map of source column names to destination column names.
+        # The mapping of source column names to destination column names.
         self.column_mapping = column_mapping
-        # Whether to migrate table data.
+        # Specifies whether to migrate table data.
         self.enable_data_migration = enable_data_migration
-        # Whether to migrate the table schema.
+        # Specifies whether to migrate the table schema.
         self.enable_schema_migration = enable_schema_migration
-        # Whether to enable verification. The system performs verification by running a `SELECT COUNT(*)` query on both the source and destination to compare the row count.
+        # Specifies whether to enable verification. Currently, the verification method is to execute SELECT COUNT on the source and destination to compare the number of rows.
         self.enable_verification = enable_verification
-        # Other configurations.
+        # Other configuration information.
         self.others = others
-        # A map of table names to their corresponding partition filter expressions.
+        # The partition filter expression. This parameter configures the partition filter expression for a specified table.
         self.partition_filters = partition_filters
-        # If `type` is set to `Partitions`, this parameter specifies a list of partition IDs to migrate.
+        # When type is set to Partitions, this parameter specifies the list of partition IDs for the tables to be migrated.
         self.partitions = partitions
-        # If `type` is set to `Database`, this parameter specifies a table deny list. Tables on this list are excluded from the migration.
+        # When type is set to Database, this parameter specifies the tables to be excluded from migration.
         self.table_black_list = table_black_list
-        # A map of source table names to destination table names.
+        # The mapping from the source table name to the destination table name.
         self.table_mapping = table_mapping
-        # If `type` is set to `Database`, this parameter specifies a table allowlist. If this parameter is not specified, all tables in the database are migrated.
+        # When type is set to Database, this parameter specifies the list of tables to be migrated. If tableWhiteList is not specified, all tables in the corresponding database are migrated.
         self.table_white_list = table_white_list
-        # If `type` is set to `Tables`, this parameter specifies a list of table names to migrate.
+        # When type is set to Tables, this parameter specifies the list of names of the tables to be migrated.
         self.tables = tables
 
     def validate(self):

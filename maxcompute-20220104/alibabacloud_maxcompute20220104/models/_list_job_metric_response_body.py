@@ -16,18 +16,18 @@ class ListJobMetricResponseBody(DaraModel):
         http_code: int = None,
         request_id: str = None,
     ):
-        # The response data.
+        # The returned result.
         self.data = data
         # The error code.
         self.error_code = error_code
         # The error message.
         self.error_msg = error_msg
         # The HTTP status code.
-        # - 1xx: Informational response. The request was received and is being processed.
-        # - 2xx: Success. The request action was successfully received, understood, and accepted by the server.
-        # - 3xx: Redirection. The request was redirected, and further action is required to complete it.
-        # - 4xx: Client error. The request contains invalid parameters, bad syntax, or cannot be fulfilled due to specific request conditions.
-        # - 5xx: Server error. The server failed to fulfill the request due to other reasons.
+        # - 1xx: Informational. The request was received and is being processed.
+        # - 2xx: Success. The request was successfully received, understood, and accepted.
+        # - 3xx: Redirection. Further action is required to complete the request.
+        # - 4xx: Client error. The request contains bad syntax or cannot be fulfilled.
+        # - 5xx: Server error. The server failed to fulfill the request.
         self.http_code = http_code
         # The request ID.
         self.request_id = request_id
@@ -147,9 +147,9 @@ class ListJobMetricResponseBodyDataMetrics(DaraModel):
         metric: Dict[str, str] = None,
         values: List[List[float]] = None,
     ):
-        # The metric-related information.
+        # The metric information.
         self.metric = metric
-        # The metric value information.
+        # The metric values.
         self.values = values
 
     def validate(self):

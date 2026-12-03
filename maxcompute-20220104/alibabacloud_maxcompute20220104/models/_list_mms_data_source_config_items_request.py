@@ -10,7 +10,7 @@ class ListMmsDataSourceConfigItemsRequest(DaraModel):
         lang: str = None,
         source_type: str = None,
     ):
-        # The language for the descriptions of the configuration items. Defaults to Chinese (`zh_CN`).
+        # Specifies the language for the configuration item descriptions. Default value: Chinese.
         self.lang = lang
         # The data source type.
         # 

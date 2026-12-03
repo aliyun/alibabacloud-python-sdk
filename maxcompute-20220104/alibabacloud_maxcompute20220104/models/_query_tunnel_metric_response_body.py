@@ -22,7 +22,7 @@ class QueryTunnelMetricResponseBody(DaraModel):
         self.error_code = error_code
         # The error message.
         self.error_msg = error_msg
-        # Indicates whether the operation was successful. If this parameter is not empty and the value is not 200, the operation failed.
+        # Indicates whether the request is successful. If the value is not empty and is not 200, the request fails.
         self.http_code = http_code
         # The request ID.
         self.request_id = request_id
@@ -81,11 +81,11 @@ class QueryTunnelMetricResponseBodyData(DaraModel):
         name: str = None,
         period: int = None,
     ):
-        # The category of the metric.
+        # The category to which the observation metric belongs.
         self.category = category
         # The metric values.
         self.metrics = metrics
-        # The name of the metric.
+        # The name of the observation metric.
         self.name = name
         # The step size of the monitoring data.
         self.period = period
@@ -142,9 +142,9 @@ class QueryTunnelMetricResponseBodyDataMetrics(DaraModel):
         metric: Dict[str, str] = None,
         values: List[List[float]] = None,
     ):
-        # The metadata of the metric.
+        # The metadata information of the metric.
         self.metric = metric
-        # A list of metric values.
+        # The list of metric values.
         self.values = values
 
     def validate(self):

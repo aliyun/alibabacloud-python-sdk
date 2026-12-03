@@ -13,11 +13,11 @@ class UpdateComputeQuotaPlanRequest(DaraModel):
         name: str = None,
         quota: main_models.UpdateComputeQuotaPlanRequestQuota = None,
     ):
-        # The name of quota plan.
+        # The name of the quota plan.
         # 
         # This parameter is required.
         self.name = name
-        # The parameters of quota plan.
+        # The quota properties.
         self.quota = quota
 
     def validate(self):
@@ -54,7 +54,7 @@ class UpdateComputeQuotaPlanRequestQuota(DaraModel):
         parameter: main_models.UpdateComputeQuotaPlanRequestQuotaParameter = None,
         sub_quota_info_list: List[main_models.UpdateComputeQuotaPlanRequestQuotaSubQuotaInfoList] = None,
     ):
-        # The parameters of level-1 quota.
+        # The properties of the level-1 quota.
         self.parameter = parameter
         # The list of level-2 quotas.
         self.sub_quota_info_list = sub_quota_info_list
@@ -106,7 +106,7 @@ class UpdateComputeQuotaPlanRequestQuotaSubQuotaInfoList(DaraModel):
         # 
         # This parameter is required.
         self.nick_name = nick_name
-        # The parameters of the level-2 quota.
+        # The properties of the level-2 quota.
         self.parameter = parameter
 
     def validate(self):
@@ -140,27 +140,30 @@ class UpdateComputeQuotaPlanRequestQuotaSubQuotaInfoList(DaraModel):
 class UpdateComputeQuotaPlanRequestQuotaSubQuotaInfoListParameter(DaraModel):
     def __init__(
         self,
+        auto_scale_cpulimit: int = None,
         elastic_reserved_cu: int = None,
         max_cu: int = None,
         min_cu: int = None,
     ):
-        # The value of elastic Reserved CUs.
-        # 
-        # > The total number of elastically reserved CUs in all the level-2 quotas is equal to the number of elastically reserved CUs in the level-1 quota.
+        # The auto-scaling upper limit for general-purpose CPU computing of the level-2 quota, in CUs. The value must be a non-negative integer and cannot exceed the auto-scaling upper limit of the level-1 quota. A value of 0 indicates that auto-scaling is disabled. If you do not specify this parameter when you call the UpdateComputeQuotaPlan operation, the original value of the plan is retained. If the upper limit is not configured, it is treated as 0 during validation. Therefore, if the level-1 upper limit is 0 or not configured, the upper limit of the level-2 quota for general-purpose CPU computing cannot be a positive number.
+        self.auto_scale_cpulimit = auto_scale_cpulimit
+        # The number of elastic reserved CUs.
+        # > 
+        # > - The ElasticReservedCU of the level-2 quota must be greater than or equal to 0. 
+        # > - The sum of the ElasticReservedCU of all level-2 quotas must be equal to the ElasticReservedCU of the level-1 quota.
         # 
         # This parameter is required.
         self.elastic_reserved_cu = elastic_reserved_cu
-        # The value of maxCU in Reserved CUs.
-        # 
-        # > The value of maxCU must be less than or equal to the value of maxCU in the level-1 quota that you purchased.
+        # The upper limit of reserved CUs.
+        # > 
+        # > - The maxCU of the level-2 quota cannot exceed the maxCU of the level-1 quota.
         # 
         # This parameter is required.
         self.max_cu = max_cu
-        # The value of minCU in Reserved CUs.
-        # 
-        # > - The total value of minCU in all the level-2 quotas is equal to the value of minCU in the level-1 quota.
-        # >
-        # > - The value of minCU must be less than or equal to the value of maxCU in the level-2 quota and less than or equal to the value of minCU in the level-1 quota that you purchased.
+        # The guaranteed number of reserved CUs.
+        # > 
+        # > - The sum of the minCU of all level-2 quotas must be equal to the minCU of the level-1 quota.
+        # > - The minCU of the level-2 quota cannot exceed its own maxCU.
         # 
         # This parameter is required.
         self.min_cu = min_cu
@@ -173,6 +176,9 @@ class UpdateComputeQuotaPlanRequestQuotaSubQuotaInfoListParameter(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.auto_scale_cpulimit is not None:
+            result['autoScaleCPULimit'] = self.auto_scale_cpulimit
+
         if self.elastic_reserved_cu is not None:
             result['elasticReservedCU'] = self.elastic_reserved_cu
 
@@ -186,6 +192,9 @@ class UpdateComputeQuotaPlanRequestQuotaSubQuotaInfoListParameter(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('autoScaleCPULimit') is not None:
+            self.auto_scale_cpulimit = m.get('autoScaleCPULimit')
+
         if m.get('elasticReservedCU') is not None:
             self.elastic_reserved_cu = m.get('elasticReservedCU')
 
@@ -200,11 +209,16 @@ class UpdateComputeQuotaPlanRequestQuotaSubQuotaInfoListParameter(DaraModel):
 class UpdateComputeQuotaPlanRequestQuotaParameter(DaraModel):
     def __init__(
         self,
+        auto_scale_cpulimit: int = None,
         elastic_reserved_cu: int = None,
     ):
-        # The value of elastic Reserved CUs in the level-1 quota.
-        # 
-        # > The default value is 0. The maximum value of this parameter must be equal to the number of subscription-based reserved CUs and cannot exceed 10,000 CUs.
+        # The auto-scaling upper limit for general-purpose CPU computing of the level-1 quota, in CUs. The value must be a non-negative integer and cannot exceed the maxCU of the level-1 quota. A value of 0 indicates that auto-scaling is disabled. If you do not specify this parameter when you call the UpdateComputeQuotaPlan operation, the original value of the plan is retained. The auto-scaling upper limit of a level-2 quota for general-purpose CPU computing cannot exceed this value. If the upper limit is not configured, it is treated as 0 during validation. If you change the level-1 upper limit to 0, you must also explicitly set the upper limit to 0 in the same request for all level-2 quotas for general-purpose CPU computing that originally had a positive upper limit.
+        self.auto_scale_cpulimit = auto_scale_cpulimit
+        # The number of elastic reserved CUs for the level-1 quota.
+        # > 
+        # > - The ElasticReservedCU of the level-1 quota must be a multiple of 50.
+        # > - The ElasticReservedCU of the level-1 quota must be greater than or equal to 0.
+        # > - The ElasticReservedCU of the level-1 quota must be less than or equal to the MaxCU of the level-1 quota.
         # 
         # This parameter is required.
         self.elastic_reserved_cu = elastic_reserved_cu
@@ -217,6 +231,9 @@ class UpdateComputeQuotaPlanRequestQuotaParameter(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.auto_scale_cpulimit is not None:
+            result['autoScaleCPULimit'] = self.auto_scale_cpulimit
+
         if self.elastic_reserved_cu is not None:
             result['elasticReservedCU'] = self.elastic_reserved_cu
 
@@ -224,6 +241,9 @@ class UpdateComputeQuotaPlanRequestQuotaParameter(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('autoScaleCPULimit') is not None:
+            self.auto_scale_cpulimit = m.get('autoScaleCPULimit')
+
         if m.get('elasticReservedCU') is not None:
             self.elastic_reserved_cu = m.get('elasticReservedCU')
 

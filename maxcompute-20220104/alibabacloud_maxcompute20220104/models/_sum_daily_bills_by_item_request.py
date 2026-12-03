@@ -17,12 +17,21 @@ class SumDailyBillsByItemRequest(DaraModel):
         stats_type: str = None,
         types: List[str] = None,
     ):
+        # The end time of the time period for cost analysis. The value is a millisecond-level timestamp. This parameter is required.
         self.end_date = end_date
+        # The page number.
         self.page_number = page_number
+        # The number of entries to return on each page. Default value: 10.
         self.page_size = page_size
+        # The list of instance names.
         self.project_names = project_names
+        # The start time of the time period for cost analysis. The value is a millisecond-level timestamp. This parameter is required.
         self.start_date = start_date
+        # The statistics type. Valid values:
+        # - PROJECT: instance
+        # - FEE_ITEM: billable item
         self.stats_type = stats_type
+        # The list of billable item types.
         self.types = types
 
     def validate(self):

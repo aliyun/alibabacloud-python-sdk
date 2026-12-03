@@ -13,7 +13,7 @@ class ListMmsDataSourceConfigItemsResponseBody(DaraModel):
         data: List[main_models.ListMmsDataSourceConfigItemsResponseBodyData] = None,
         request_id: str = None,
     ):
-        # A list of configuration items.
+        # The returned data.
         self.data = data
         # The request ID.
         self.request_id = request_id
@@ -69,25 +69,25 @@ class ListMmsDataSourceConfigItemsResponseBodyData(DaraModel):
     ):
         # The description of the configuration item.
         self.desc = desc
-        # The enumerated values for the configuration item.
+        # The enumerated values for the configuration value.
         self.enums = enums
-        # The group to which the configuration item belongs.
+        # The configuration group.
         self.group = group
         # The key of the configuration item.
         self.key = key
         # The name of the configuration item.
         self.name = name
-        # The placeholder for the configuration value.
+        # The sample value of the configuration item.
         self.place_holder = place_holder
         # Indicates whether the configuration item is required.
         self.required = required
-        # The sub-items of the configuration item.
+        # The child configuration items.
         self.sub_items = sub_items
-        # The file type. This parameter is valid only when `type` is `file`. For example, .keytab.
+        # The specific file type when the type is file, such as .keytab.
         self.sub_type = sub_type
         # The data type of the configuration item.
         self.type = type
-        # The value of the configuration item.
+        # The configuration value.
         self.value = value
 
     def validate(self):

@@ -14,19 +14,14 @@ class ListComputeMetricsBySignatureResponseBody(DaraModel):
         http_code: int = None,
         request_id: str = None,
     ):
-        # The data payload of the response.
+        # The response data.
         self.data = data
-        # The HTTP status code.
-        # 
-        # - `1xx`: Informational - The server has received the request and is processing it.
-        # 
-        # - `2xx`: Success - The server successfully received, understood, and accepted the request.
-        # 
-        # - `3xx`: Redirection - Further action is required to complete the request.
-        # 
-        # - `4xx`: Client Error - The request contains invalid syntax or cannot be fulfilled.
-        # 
-        # - `5xx`: Server Error - The server failed to fulfill a valid request.
+        # The HTTP status code. Valid values:
+        # - 1xx: Informational response. The request was received and is being processed.
+        # - 2xx: Success. The request was successfully received, understood, and accepted by the server.
+        # - 3xx: Redirection. The request was redirected, and further action is required to complete the request.
+        # - 4xx: Client error. The request contains invalid parameters, bad syntax, or cannot be fulfilled.
+        # - 5xx: Server error. The server failed to fulfill the request.
         self.http_code = http_code
         # The request ID.
         self.request_id = request_id
@@ -75,11 +70,11 @@ class ListComputeMetricsBySignatureResponseBodyData(DaraModel):
     ):
         # The current page number.
         self.page_number = page_number
-        # The number of entries on the current page.
+        # The number of entries per page.
         self.page_size = page_size
-        # An array containing the compute metrics for each signature.
+        # The list of signature-level statistics.
         self.signature_compute_metrics = signature_compute_metrics
-        # The total number of entries that match the query.
+        # The total number of returned entries.
         self.total_count = total_count
 
     def validate(self):
@@ -137,15 +132,15 @@ class ListComputeMetricsBySignatureResponseBodyDataSignatureComputeMetrics(DaraM
         unit: str = None,
         usage: float = None,
     ):
-        # A list of instances.
+        # The list of instances.
         self.instances = instances
-        # A list of project names.
+        # The list of instance names.
         self.project_names = project_names
-        # The signature of the SQL job.
+        # The SQL job signature.
         self.signature = signature
         # The unit of compute usage.
         self.unit = unit
-        # The compute usage.
+        # The usage.
         self.usage = usage
 
     def validate(self):
@@ -207,11 +202,11 @@ class ListComputeMetricsBySignatureResponseBodyDataSignatureComputeMetricsInstan
         instance_id: str = None,
         start_time: int = None,
     ):
-        # The end time of the instance.
+        # The end time of the job execution. The value is a UNIX timestamp in milliseconds.
         self.end_time = end_time
         # The instance ID.
         self.instance_id = instance_id
-        # The start time of the instance.
+        # The start time of the job execution. The value is a UNIX timestamp in milliseconds.
         self.start_time = start_time
 
     def validate(self):

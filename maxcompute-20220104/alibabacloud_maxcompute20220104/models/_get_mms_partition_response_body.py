@@ -65,21 +65,21 @@ class GetMmsPartitionResponseBodyData(DaraModel):
         updated: bool = None,
         value: str = None,
     ):
-        # The ID of the database that contains the partition. The name for this metadata layer depends on the data source. For example, it is a Dataset in BigQuery, a Database in Hive, or a Schema in Databricks and MaxCompute.
+        # The ID of the database where the partition resides. The metadata hierarchy name for "database" varies across different data sources. For example, it corresponds to Dataset in BigQuery, Database in Hive, Schema in Databricks, and Schema in MaxCompute.
         self.db_id = db_id
-        # The name of the database. The name for this metadata layer depends on the data source. For example, it is a Dataset in BigQuery, a Database in Hive, or a Schema in Databricks and MaxCompute.
+        # The database name. The metadata hierarchy name for "database" varies across different data sources. For example, it corresponds to Dataset in BigQuery, Database in Hive, Schema in Databricks, and Schema in MaxCompute.
         self.db_name = db_name
-        # The name of the destination MaxCompute project.
+        # The destination MaxCompute project name.
         self.dst_project_name = dst_project_name
-        # The name of the destination MaxCompute schema. This parameter is null if the destination MaxCompute project does not use a schema layer.
+        # The destination MaxCompute schema name. This value is null if the schema layer is not enabled for the destination MaxCompute project.
         self.dst_schema_name = dst_schema_name
-        # The name of the destination MaxCompute table.
+        # The destination MaxCompute table.
         self.dst_table_name = dst_table_name
-        # The value of the destination MaxCompute partition. By default, this value is the same as the source partition value.
+        # The destination MaxCompute partition value. By default, this value is the same as the source partition value.
         self.dst_value = dst_value
         # The partition ID.
         self.id = id
-        # The time of the last DDL operation.
+        # lastDdlTime
         self.last_ddl_time = last_ddl_time
         # The number of rows.
         self.num_rows = num_rows

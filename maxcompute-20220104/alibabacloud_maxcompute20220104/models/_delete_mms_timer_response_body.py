@@ -10,7 +10,7 @@ class DeleteMmsTimerResponseBody(DaraModel):
         data: int = None,
         request_id: str = None,
     ):
-        # The ID of the deleted timer.
+        # The ID of the deleted data source.
         self.data = data
         # The request ID.
         self.request_id = request_id

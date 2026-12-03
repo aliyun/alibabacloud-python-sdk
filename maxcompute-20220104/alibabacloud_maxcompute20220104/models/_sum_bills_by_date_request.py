@@ -15,15 +15,15 @@ class SumBillsByDateRequest(DaraModel):
         stats_type: str = None,
         top_n: int = None,
     ):
-        # The end time of the cost statistics period.
+        # The end time of the billing statistical period. The value is a UNIX timestamp in milliseconds.
         self.end_date = end_date
-        # A list of instance names. In this context, an instance is a MaxCompute project.
+        # The list of instance names.
         self.project_names = project_names
-        # The start time of the cost statistics period.
+        # The start time of the billing statistical period. The value is a UNIX timestamp in milliseconds.
         self.start_date = start_date
-        # The statistics type. Valid values: `PROJECT` (by instance) and `FEE_ITEM` (by billable item).
+        # The statistics type. Valid values: PROJECT (instance) and FEE_ITEM (billing item).
         self.stats_type = stats_type
-        # The number of top results to return, sorted by cost.
+        # The number of top items to return after sorting by cost.
         self.top_n = top_n
 
     def validate(self):

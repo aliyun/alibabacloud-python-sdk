@@ -15,7 +15,7 @@ class ListUsersResponseBody(DaraModel):
     ):
         # The returned data.
         self.data = data
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):
@@ -54,13 +54,13 @@ class ListUsersResponseBodyData(DaraModel):
         total_count: int = None,
         users: List[main_models.ListUsersResponseBodyDataUsers] = None,
     ):
-        # The page number of the returned page.
+        # The current page number.
         self.page_number = page_number
-        # The number of entries returned per page.
+        # The number of entries displayed on each page.
         self.page_size = page_size
-        # The total number of returned entries.
+        # The total number of returned results.
         self.total_count = total_count
-        # The users.
+        # The list of users.
         self.users = users
 
     def validate(self):
@@ -118,15 +118,15 @@ class ListUsersResponseBodyDataUsers(DaraModel):
         display_name: str = None,
         tenant_id: str = None,
     ):
-        # The ID of the Alibaba Cloud account.
+        # The account ID.
         self.account_id = account_id
-        # The username of the account.
+        # The account name.
         self.account_name = account_name
-        # The type of the account.
+        # The account type.
         self.account_type = account_type
         # The display name.
         self.display_name = display_name
-        # The ID of the tenant.
+        # The tenant ID.
         self.tenant_id = tenant_id
 
     def validate(self):

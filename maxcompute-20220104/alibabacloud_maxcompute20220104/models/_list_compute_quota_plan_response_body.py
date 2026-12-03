@@ -116,7 +116,7 @@ class ListComputeQuotaPlanResponseBodyDataPlanList(DaraModel):
         name: str = None,
         quota: main_models.ListComputeQuotaPlanResponseBodyDataPlanListQuota = None,
     ):
-        # The time when the plan was created.
+        # The creation time. The value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
         # The name of the quota plan.
         self.name = name
@@ -176,9 +176,9 @@ class ListComputeQuotaPlanResponseBodyDataPlanListQuota(DaraModel):
     ):
         # The cluster ID.
         self.cluster = cluster
-        # The time when the quota was created.
+        # The creation time. The value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
-        # The creator of the resource. This is the UID of an Alibaba Cloud account.
+        # The UID of the Alibaba Cloud account that created the resource.
         self.creator_id = creator_id
         # The ID of the level-1 quota.
         self.id = id
@@ -196,7 +196,7 @@ class ListComputeQuotaPlanResponseBodyDataPlanListQuota(DaraModel):
         self.sub_quota_info_list = sub_quota_info_list
         # The tenant ID.
         self.tenant_id = tenant_id
-        # This corresponds to the resourceSystemType field of the control cluster.
+        # The resourceSystemType field of the corresponding control cluster.
         self.type = type
         # The version.
         self.version = version
@@ -322,9 +322,9 @@ class ListComputeQuotaPlanResponseBodyDataPlanListQuotaSubQuotaInfoList(DaraMode
     ):
         # The cluster ID.
         self.cluster = cluster
-        # The time when the quota was created.
+        # The creation time. The value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
-        # The creator of the resource. This is the UID of an Alibaba Cloud account.
+        # The UID of the Alibaba Cloud account that created the resource.
         self.creator_id = creator_id
         # The ID of the level-2 quota.
         self.id = id
@@ -436,12 +436,18 @@ class ListComputeQuotaPlanResponseBodyDataPlanListQuotaSubQuotaInfoList(DaraMode
 class ListComputeQuotaPlanResponseBodyDataPlanListQuotaSubQuotaInfoListParameter(DaraModel):
     def __init__(
         self,
+        auto_scale_cpulimit: int = None,
         elastic_reserved_cu: int = None,
         max_cu: int = None,
         min_cu: int = None,
     ):
+        # The auto-scaling upper limit in CUs for general-purpose CPU computing of the level-2 quota. The value must be a non-negative integer and cannot exceed the auto-scaling upper limit of the level-1 quota. A value of 0 indicates that auto-scaling is disabled. When you call the UpdateComputeQuotaPlan operation, if you do not specify this parameter, the original value of the plan is retained. During validation, an unconfigured upper limit is treated as 0. Therefore, if the level-1 upper limit is 0 or unconfigured, the upper limit for the level-2 quota for general-purpose CPU computing cannot be a positive number.
+        self.auto_scale_cpulimit = auto_scale_cpulimit
+        # The number of elastic reserved CUs.
         self.elastic_reserved_cu = elastic_reserved_cu
+        # The maximum number of CUs.
         self.max_cu = max_cu
+        # The minimum number of CUs.
         self.min_cu = min_cu
 
     def validate(self):
@@ -452,6 +458,9 @@ class ListComputeQuotaPlanResponseBodyDataPlanListQuotaSubQuotaInfoListParameter
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.auto_scale_cpulimit is not None:
+            result['autoScaleCPULimit'] = self.auto_scale_cpulimit
+
         if self.elastic_reserved_cu is not None:
             result['elasticReservedCU'] = self.elastic_reserved_cu
 
@@ -465,6 +474,9 @@ class ListComputeQuotaPlanResponseBodyDataPlanListQuotaSubQuotaInfoListParameter
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('autoScaleCPULimit') is not None:
+            self.auto_scale_cpulimit = m.get('autoScaleCPULimit')
+
         if m.get('elasticReservedCU') is not None:
             self.elastic_reserved_cu = m.get('elasticReservedCU')
 
@@ -479,12 +491,18 @@ class ListComputeQuotaPlanResponseBodyDataPlanListQuotaSubQuotaInfoListParameter
 class ListComputeQuotaPlanResponseBodyDataPlanListQuotaParameter(DaraModel):
     def __init__(
         self,
+        auto_scale_cpulimit: int = None,
         elastic_reserved_cu: int = None,
         max_cu: int = None,
         min_cu: int = None,
     ):
+        # The auto-scaling upper limit in compute units (CUs) for general-purpose CPU computing of the level-1 quota. The value must be a non-negative integer and cannot exceed the maxCU of the level-1 quota. A value of 0 indicates that auto-scaling is disabled. When you call the UpdateComputeQuotaPlan operation, if you do not specify this parameter, the original value of the plan is retained. The auto-scaling upper limit for general-purpose CPU computing of a level-2 quota cannot exceed this value. During validation, an unconfigured upper limit is treated as 0. If you change the level-1 upper limit to 0, you must also explicitly set the upper limit to 0 in the same request for all level-2 quotas for general-purpose CPU computing that originally had a positive upper limit.
+        self.auto_scale_cpulimit = auto_scale_cpulimit
+        # The number of elastic reserved CUs.
         self.elastic_reserved_cu = elastic_reserved_cu
+        # The maximum number of CUs.
         self.max_cu = max_cu
+        # The minimum number of CUs.
         self.min_cu = min_cu
 
     def validate(self):
@@ -495,6 +513,9 @@ class ListComputeQuotaPlanResponseBodyDataPlanListQuotaParameter(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.auto_scale_cpulimit is not None:
+            result['autoScaleCPULimit'] = self.auto_scale_cpulimit
+
         if self.elastic_reserved_cu is not None:
             result['elasticReservedCU'] = self.elastic_reserved_cu
 
@@ -508,6 +529,9 @@ class ListComputeQuotaPlanResponseBodyDataPlanListQuotaParameter(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('autoScaleCPULimit') is not None:
+            self.auto_scale_cpulimit = m.get('autoScaleCPULimit')
+
         if m.get('elasticReservedCU') is not None:
             self.elastic_reserved_cu = m.get('elasticReservedCU')
 

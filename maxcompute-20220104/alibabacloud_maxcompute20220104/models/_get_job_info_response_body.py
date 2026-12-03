@@ -16,23 +16,18 @@ class GetJobInfoResponseBody(DaraModel):
         http_code: int = None,
         request_id: str = None,
     ):
-        # The returned data.
+        # The response data.
         self.data = data
         # The error code.
         self.error_code = error_code
         # The error message.
         self.error_msg = error_msg
         # The HTTP status code.
-        # 
-        # - 1xx: informational. The request is received and being processed.
-        # 
-        # - 2xx: success. The request was received, understood, and accepted.
-        # 
-        # - 3xx: redirection. Further action is required to complete the request.
-        # 
-        # - 4xx: client error. The request contains invalid parameters or syntax, or a precondition cannot be met.
-        # 
-        # - 5xx: server error. The server failed to fulfill the request.
+        # - 1xx: Informational response. The request was received and is being processed.
+        # - 2xx: Success. The request was successfully received, understood, and accepted by the server.
+        # - 3xx: Redirection. The request was redirected and further action is required to complete it.
+        # - 4xx: Client error. The request contains invalid parameters or bad syntax, or the specific request conditions cannot be met.
+        # - 5xx: Server error. The server failed to fulfill the request for other reasons.
         self.http_code = http_code
         # The request ID.
         self.request_id = request_id
@@ -112,13 +107,13 @@ class GetJobInfoResponseBodyData(DaraModel):
         total_time: int = None,
         waiting_time: int = None,
     ):
-        # The resources consumed by the job. Returned only for completed jobs. Unit: 100\\*Core\\*s.
+        # The compute unit (CU) hours consumed by the job. This value is available only for completed jobs.
         self.cu_usage = cu_usage
-        # The end time of the job.
+        # The time when the job finished running. The value is a UNIX timestamp in seconds.
         self.end_at_time = end_at_time
-        # The ID of the ancestor node.
+        # The upstream node ID.
         self.ext_node_id = ext_node_id
-        # The Alibaba Cloud account ID of the task owner.
+        # The account ID of the task owner.
         self.ext_node_on_duty = ext_node_on_duty
         # The upstream platform.
         self.ext_plant_from = ext_plant_from
@@ -128,39 +123,39 @@ class GetJobInfoResponseBodyData(DaraModel):
         self.instance_id = instance_id
         # The job owner.
         self.job_owner = job_owner
-        # The job lifecycle substatuses.
+        # The list of sub-statuses in the job lifecycle.
         self.job_sub_status_list = job_sub_status_list
         # The job type.
         self.job_type = job_type
-        # The memory consumed by the job. Returned only for completed jobs. Unit: MB\\*s.
+        # The memory hours consumed by the job. This value is available only for completed jobs.
         self.memory_usage = memory_usage
         # The job priority.
         self.priority = priority
         # The project name.
         self.project = project
-        # The nickname of the computing quota used by the job.
+        # The nickname of the compute quota used by the job.
         self.quota_nickname = quota_nickname
         # The quota type.
         self.quota_type = quota_type
         # The region ID.
         self.region = region
-        # The time when the job received its first computing resources. For short-lived or resource-free jobs (such as DDL jobs), the submission time is used instead.
+        # The time when the job started running, specifically when it obtained the first compute resource. For jobs with a very short running time or those that do not consume compute resources, such as DDL statements, the job submission time is used instead.
         self.running_at_time = running_at_time
-        # The duration from job start to job end.
+        # The running duration from job execution start to completion. Unit: seconds.
         self.running_time = running_time
         # The intelligent diagnostics results.
         self.scene_results = scene_results
-        # The SQL job signature. Use this value to locate all instances where an SQL statement was executed.
+        # The SQL job signature. You can use this signature to query the instances of each SQL execution.
         self.signature = signature
         # The job status.
         self.status = status
-        # The time when the job was submitted.
+        # The time when the job was submitted. The value is a UNIX timestamp in seconds.
         self.submitted_at_time = submitted_at_time
         # The tenant ID.
         self.tenant_id = tenant_id
-        # The total duration from job submission to termination.
+        # The total running duration from job submission to completion. Unit: seconds.
         self.total_time = total_time
-        # The duration from job submission to execution start.
+        # The waiting duration from job submission to execution start. Unit: seconds.
         self.waiting_time = waiting_time
 
     def validate(self):
@@ -354,17 +349,17 @@ class GetJobInfoResponseBodyDataSceneResults(DaraModel):
         summary: str = None,
         type: str = None,
     ):
-        # The intelligent diagnostics result description.
+        # The details of the intelligent diagnostics result.
         self.description = description
-        # Node information for data skew or data expansion diagnostics. Returned only when the scenario is data skew or data expansion.
+        # The node information for data skew and data bloat. This parameter is returned only when the diagnostics scenario is data skew or data bloat.
         self.params = params
-        # The intelligent diagnostics scenario.
+        # The scenario of the intelligent diagnostics result.
         self.scene = scene
-        # The intelligent diagnostics result tag.
+        # The tag of the intelligent diagnostics result.
         self.scene_tag = scene_tag
-        # The intelligent diagnostics result summary.
+        # The brief description of the intelligent diagnostics result.
         self.summary = summary
-        # The intelligent diagnostics result type.
+        # The type of the intelligent diagnostics result.
         self.type = type
 
     def validate(self):
@@ -424,11 +419,11 @@ class GetJobInfoResponseBodyDataJobSubStatusList(DaraModel):
         description: str = None,
         start_time: str = None,
     ):
-        # The substatus code.
+        # The code of the sub-status.
         self.code = code
-        # The description of the substatus.
+        # The description of the sub-status.
         self.description = description
-        # The start time of the substatus.
+        # The start time of the sub-status. The time is displayed in years, months, days, hours, minutes, and seconds, including six decimal places for seconds and a numeric time zone offset relative to UTC, such as +0800.
         self.start_time = start_time
 
     def validate(self):

@@ -60,9 +60,9 @@ class GetMmsAsyncTaskResponseBodyData(DaraModel):
         status: str = None,
         type: str = None,
     ):
-        # The creation time. The time is in the YYYY-MM-DD HH:mm:ss format.
+        # The creation time. The format is YYYY-MM-DD HH:mm:ss.
         self.create_time = create_time
-        # The end time of the execution. The time is in the YYYY-MM-DD HH:mm:ss format.
+        # The end time of the execution. The format is YYYY-MM-DD HH:mm:ss.
         self.end_time = end_time
         # The error message.
         self.error_msg = error_msg
@@ -78,7 +78,7 @@ class GetMmsAsyncTaskResponseBodyData(DaraModel):
         self.running = running
         # The ID of the data source.
         self.source_id = source_id
-        # The start time of the execution. The time is in the YYYY-MM-DD HH:mm:ss format.
+        # The start time of the execution. The format is YYYY-MM-DD HH:mm:ss.
         self.start_time = start_time
         # The status of the asynchronous task.
         self.status = status

@@ -26,21 +26,21 @@ class ListMmsPartitionsShrinkRequest(DaraModel):
         self.db_id = db_id
         # The database name.
         self.db_name = db_name
-        # The maximum lastDdlTime value.
+        # The maximum value of lastDdlTime.
         self.last_ddl_time_end = last_ddl_time_end
-        # The minimum lastDdlTime value.
+        # The minimum value of lastDdlTime.
         self.last_ddl_time_start = last_ddl_time_start
-        # The page number to return.
+        # The page number.
         self.page_num = page_num
-        # The number of entries to return per page.
+        # The page size.
         self.page_size = page_size
         # The migration status.
         self.status_shrink = status_shrink
-        # The ID of the table that contains the partition.
+        # The ID of the table to which the partition belongs.
         self.table_id = table_id
         # The table name.
         self.table_name = table_name
-        # Filters partitions whose metadata has been updated.
+        # Filters partitions with updated metadata.
         self.updated = updated
         # The partition value.
         self.value = value
@@ -142,7 +142,7 @@ class ListMmsPartitionsShrinkRequestSorter(DaraModel):
     ):
         # Sorts by lastDdlTime.
         self.last_ddl_time = last_ddl_time
-        # Sorts by number of rows.
+        # Sorts by the number of rows.
         self.num_rows = num_rows
         # Sorts by data size.
         self.size = size

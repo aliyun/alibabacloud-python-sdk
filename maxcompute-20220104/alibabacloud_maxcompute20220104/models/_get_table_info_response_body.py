@@ -13,7 +13,7 @@ class GetTableInfoResponseBody(DaraModel):
         data: main_models.GetTableInfoResponseBodyData = None,
         request_id: str = None,
     ):
-        # The response result.
+        # The response data.
         self.data = data
         # The request ID.
         self.request_id = request_id
@@ -83,49 +83,49 @@ class GetTableInfoResponseBodyData(DaraModel):
         type: str = None,
         view_text: str = None,
     ):
-        # Indicates whether automatic refresh of the materialized view is enabled. This parameter is returned only when the type is materialized view.
+        # Specifies whether automatic refresh is enabled for the materialized view. This parameter is returned only for materialized views.
         self.auto_refresh_enabled = auto_refresh_enabled
-        # The clustering properties. This parameter is returned only when the table type is clustered table.
+        # The clustering properties. This parameter is returned only for clustered tables.
         self.cluster_info = cluster_info
         # The table comment.
         self.comment = comment
         # The DDL statement used to create the table.
         self.create_table_ddl = create_table_ddl
-        # The creation time. The time is in ISO 8601 format and in the UTC time zone.
+        # The creation time. The value is a UNIX timestamp in milliseconds.
         self.creation_time = creation_time
         # The display name.
         self.display_name = display_name
         # The number of files.
         self.file_num = file_num
-        # Indicates whether the table is an external table. This parameter is returned only when the type is table.
+        # Indicates whether the object is an external table. This parameter is returned only for tables.
         self.is_external_table = is_external_table
-        # Indicates whether the data in the materialized view is invalid due to changes in the source table data. This parameter is returned only when the type is materialized view.
+        # Indicates whether the data of the materialized view is invalid due to changes in the source table data. This parameter is returned only for materialized views.
         self.is_outdated = is_outdated
-        # The time when the data of the table or view was last accessed. This parameter is returned only when the table is a non-partitioned table.
-        # > This data has been gradually collected since July 2023. If the table has not been accessed after the upgrade, or if it is accessed through ALGO jobs or Hologres direct read, the last_access_time cannot be collected.
+        # The last data access time of the table or view. This parameter is returned only for non-partitioned tables.
+        # > This data has been collected gradually since July 2023. The last_access_time cannot be collected if the table has not been accessed after the upgrade, or if it is accessed through ALGO jobs or Hologres direct reads.
         self.last_access_time = last_access_time
-        # The time when the DDL statement of the table or view was last modified.
+        # The last DDL modification time of the table or view.
         self.last_ddltime = last_ddltime
-        # The time when the data of the table or view was last modified. The time is in ISO 8601 format and in the UTC time zone.
+        # The last data modification time of the table or view. The value is a UNIX timestamp in milliseconds.
         self.last_modified_time = last_modified_time
-        # The lifecycle in days.
+        # The lifecycle, in days.
         self.lifecycle = lifecycle
-        # The external table location. This parameter is returned only when the type is external table.
+        # The external table location. This parameter is returned only for external tables.
         self.location = location
-        # Indicates whether the table is a <props="china">[materialized view](https://www.alibabacloud.com/help/en/maxcompute/user-guide/materialized-view-operations)
+        # Indicates whether the object is a <props="china">[materialized view](https://www.alibabacloud.com/help/en/maxcompute/user-guide/materialized-view-operations)
         # <props="intl">[materialized view](https://www.alibabacloud.com/help/maxcompute/user-guide/materialized-view-operations).
         self.materialized_view = materialized_view
         # The name of the table or view.
         self.name = name
         # The column information.
         self.native_columns = native_columns
-        # The ARN of AliyunODPSDefaultRole in RAM. This parameter is returned only when the type is external table.
+        # The ARN of AliyunODPSDefaultRole in RAM. This parameter is returned only for external tables.
         self.odps_properties_rolearn = odps_properties_rolearn
-        # Indicates whether to ignore the header. This parameter is returned only when the type is external table.
+        # Specifies whether to ignore the header. This parameter is returned only for external tables.
         self.odps_sql_text_option_flush_header = odps_sql_text_option_flush_header
-        # The number of header lines to ignore. This parameter is returned only when the type is external table.
+        # The number of header lines to ignore. This parameter is returned only for external tables.
         self.odps_text_option_header_lines_count = odps_text_option_header_lines_count
-        # The account information of the owner of the table or view.
+        # The owner account of the table or view.
         self.owner = owner
         # The partition column information. This parameter is returned only for partitioned tables.
         self.partition_columns = partition_columns
@@ -133,29 +133,29 @@ class GetTableInfoResponseBodyData(DaraModel):
         self.physical_size = physical_size
         # The name of the project to which the table or view belongs.
         self.project_name = project_name
-        # Indicates whether query rewrite through the materialized view is allowed. This parameter is returned only when the type is materialized view.
+        # Specifies whether query rewrite through the materialized view is allowed. This parameter is returned only for materialized views.
         self.rewrite_enabled = rewrite_enabled
         # The name of the schema to which the table or view belongs.
         self.schema = schema
-        # The data size of the table. If the table is a non-partitioned table, the value is the data size of the table. If the table is a partitioned table, the system does not calculate the data size of the table, and the value is NULL. The PARTITIONS view contains the data size of each partition in the partitioned table. Unit: bytes.
+        # The data size of the table. For a non-partitioned table, the value is the data size of the table. For a partitioned table, the system does not calculate the data size of the table, and the value is NULL. The PARTITIONS view contains the data size of each partition in a partitioned table. Unit: bytes.
         self.size = size
-        # The external table parser. This parameter is returned only when the type is external table.
+        # The external table parser. This parameter is returned only for external tables.
         self.storage_handler = storage_handler
         # The sensitivity level label of the table. For more information, see <props="china">[Label-based access control](https://www.alibabacloud.com/help/en/maxcompute/user-guide/label-based-access-control)
         # <props="intl">[Label-based access control](https://www.alibabacloud.com/help/maxcompute/user-guide/label-based-access-control).
         self.table_label = table_label
-        # The name of the Tablestore table to be accessed. This parameter is returned only when the type is external table.
+        # The name of the Tablestore table to be accessed. This parameter is returned only for external tables.
         self.tablesotre_table_name = tablesotre_table_name
-        # The columns of the Tablestore table to be accessed by MaxCompute, including the primary key columns and attribute columns. This parameter is returned only when the type is external table.
+        # The columns of the Tablestore table to be accessed by MaxCompute, including primary key columns and attribute columns. This parameter is returned only for external tables.
         self.tablestore_columns_mapping = tablestore_columns_mapping
         # The type of the table or view. Valid values:
         # - **internal**: Internal table.
         # - **external**: External table.
-        # - **view**: View.
+        # - **virtualView**: View.
         # - **materializedView**: <props="china">[Materialized view](https://www.alibabacloud.com/help/en/maxcompute/user-guide/materialized-view-operations)
         # <props="intl">[Materialized view](https://www.alibabacloud.com/help/maxcompute/user-guide/materialized-view-operations).
         self.type = type
-        # The statement used to create the view. This parameter is returned only when the type is view.
+        # The statement used to create the view. This parameter is returned only for views.
         self.view_text = view_text
 
     def validate(self):

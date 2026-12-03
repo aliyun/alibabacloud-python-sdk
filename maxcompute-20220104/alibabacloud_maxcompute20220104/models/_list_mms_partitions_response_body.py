@@ -13,7 +13,7 @@ class ListMmsPartitionsResponseBody(DaraModel):
         data: main_models.ListMmsPartitionsResponseBodyData = None,
         request_id: str = None,
     ):
-        # The returned data.
+        # The data.
         self.data = data
         # The request ID.
         self.request_id = request_id
@@ -54,11 +54,11 @@ class ListMmsPartitionsResponseBodyData(DaraModel):
         page_size: int = None,
         total: int = None,
     ):
-        # The list of partitions.
+        # The list of returned partitions.
         self.object_list = object_list
         # The page number.
         self.page_num = page_num
-        # The number of entries per page.
+        # The page size.
         self.page_size = page_size
         # The total number of partitions.
         self.total = total
@@ -130,21 +130,21 @@ class ListMmsPartitionsResponseBodyDataObjectList(DaraModel):
         updated: bool = None,
         value: str = None,
     ):
-        # The ID of the database that contains the partition. The term "database" refers to different metadata layers across data sources. For example, it maps to Dataset in BigQuery, Database in Hive, Schema in Databricks, and Schema in MaxCompute.
+        # The ID of the database to which the partition belongs. The metadata hierarchy name for "database" varies across different data sources. For example, it corresponds to Dataset in BigQuery, Database in Hive, Schema in Databricks, and Schema in MaxCompute.
         self.db_id = db_id
-        # The database name. The term "database" refers to different metadata layers across data sources. For example, it maps to Dataset in BigQuery, Database in Hive, Schema in Databricks, and Schema in MaxCompute.
+        # The database name. The metadata hierarchy name for "database" varies across different data sources. For example, it corresponds to Dataset in BigQuery, Database in Hive, Schema in Databricks, and Schema in MaxCompute.
         self.db_name = db_name
-        # The destination MaxCompute project name.
+        # The name of the destination MaxCompute project.
         self.dst_project_name = dst_project_name
-        # The destination MaxCompute schema name. This field is empty for MaxCompute projects that do not use schemas.
+        # The name of the destination MaxCompute schema. This value is empty for MaxCompute projects where the schema feature is not enabled.
         self.dst_schema_name = dst_schema_name
-        # The destination MaxCompute table name.
+        # The name of the destination MaxCompute table.
         self.dst_table_name = dst_table_name
-        # The destination MaxCompute partition value. By default, this matches the source partition value.
+        # The destination MaxCompute partition value. By default, this value is the same as the source partition value.
         self.dst_value = dst_value
         # The partition ID.
         self.id = id
-        # The time when the DDL was last changed.
+        # lastDdlTime
         self.last_ddl_time = last_ddl_time
         # The number of rows.
         self.num_rows = num_rows

@@ -10,9 +10,9 @@ class GetLogviewDownloadUrlRequest(DaraModel):
         use_vpc_endpoint: bool = None,
     ):
         # Specifies whether to use the OSS VPC endpoint to generate the download link. Valid values:
-        # - false: Uses the default OSS endpoint.
-        # - true: Uses the OSS VPC endpoint configured on the server. The download client must have network access to this endpoint.
-        # Default value: false. If this parameter is set to true and no OSS VPC endpoint is configured on the server, link generation fails and does not automatically fall back.
+        # - false: The default OSS endpoint is used.
+        # - true: The OSS VPC endpoint configured on the server is used. The download client must have network access to this endpoint.
+        # Default value: false. If this parameter is set to true and the server does not have an OSS VPC endpoint configured, link generation fails and does not automatically fall back.
         self.use_vpc_endpoint = use_vpc_endpoint
 
     def validate(self):

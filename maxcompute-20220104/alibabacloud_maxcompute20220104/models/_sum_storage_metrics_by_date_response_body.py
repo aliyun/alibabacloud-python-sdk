@@ -14,19 +14,14 @@ class SumStorageMetricsByDateResponseBody(DaraModel):
         http_code: int = None,
         request_id: str = None,
     ):
-        # The returned data.
+        # The returned result.
         self.data = data
         # The HTTP status code.
-        # 
-        # - 1xx: Informational. The request is received and the process is continuing.
-        # 
-        # - 2xx: Success. The request is successfully received, understood, and accepted.
-        # 
-        # - 3xx: Redirection. Further action needs to be taken to complete the request.
-        # 
-        # - 4xx: Client Error. The request contains bad syntax or cannot be fulfilled.
-        # 
-        # - 5xx: Server Error. The server fails to fulfill an apparently valid request.
+        # - 1xx: Informational response. The request is received and is being processed.
+        # - 2xx: Success. The request action is successfully received, understood, and accepted by the server.
+        # - 3xx: Redirection. The request is redirected, and further action is required to complete the request.
+        # - 4xx: Client error. The request contains incorrect parameters, bad syntax, or specific request conditions cannot be met.
+        # - 5xx: Server error. The server cannot fulfill the request due to other reasons.
         self.http_code = http_code
         # The request ID.
         self.request_id = request_id
@@ -80,21 +75,18 @@ class SumStorageMetricsByDateResponseBodyData(DaraModel):
         unit: str = None,
         usage: str = None,
     ):
-        # The date of the statistics. The format is yyyyMMdd.
+        # The statistics date. The format is yyyyMMdd.
         self.date_time = date_time
-        # The list of storage usage of a specified type.
+        # The list of storage usage for the specified type.
         self.item_storage_metrics = item_storage_metrics
         # The storage type. Valid values:
-        # 
-        # - Storage: Standard.
-        # 
-        # - LowFreqStorage: Infrequent Access (IA).
-        # 
-        # - ColdStorage: Archive.
+        # - Storage: Standard storage.
+        # - LowFreqStorage: Low-frequency storage.
+        # - ColdStorage: Long-term storage.
         self.storage_type = storage_type
-        # The unit of the total storage.
+        # The unit of the total storage usage.
         self.unit = unit
-        # The total storage.
+        # The total storage usage.
         self.usage = usage
 
     def validate(self):
@@ -156,7 +148,7 @@ class SumStorageMetricsByDateResponseBodyDataItemStorageMetrics(DaraModel):
         percentage: float = None,
         usage: str = None,
     ):
-        # If the type is PROJECT, this parameter indicates the project name. If the type is STORAGE_TYPE, this parameter indicates the storage type.
+        # The item name. If the specified type is PROJECT, this parameter indicates the project name. If the specified type is STORAGE_TYPE, this parameter indicates the storage type.
         self.item_name = item_name
         # The percentage of the storage usage.
         self.percentage = percentage

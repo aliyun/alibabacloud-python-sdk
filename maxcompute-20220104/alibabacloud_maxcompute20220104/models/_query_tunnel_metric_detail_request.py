@@ -21,35 +21,35 @@ class QueryTunnelMetricDetailRequest(DaraModel):
         end_time: int = None,
         start_time: int = None,
     ):
-        # Specifies whether to sort the results in ascending order. If you set this parameter to `true`, the results are sorted in ascending order. If you set this to `false` or leave it unspecified, the results are sorted in descending order.
+        # Specifies whether to sort in ascending order.
         self.asc_order = asc_order
-        # A list of error codes to filter the results.
+        # The list of error codes.
         self.code_list = code_list
-        # The list of grouping dimensions.
+        # The list of grouping criteria.
         self.group_list = group_list
-        # The maximum number of entries to return. Default: 10. Maximum: 100.
+        # The maximum number of query results to return. Default value: 10. Maximum value: 100.
         self.limit = limit
-        # A list of operation types.
+        # The list of operation types.
         self.operation_list = operation_list
         # The sort column.
         self.order_column = order_column
         # The name of the project.
         self.project = project
-        # The nickname of the level-2 tunnel quota.
+        # The nickname of the Tunnel level-2 quota.
         # 
-        # The nickname for a shared quota is `default`.
+        # The nickname of a shared quota is default.
         # 
-        # For an exclusive quota, the nickname is in the `quotaNickname#subQuotaNickname` format.
+        # The nickname of an exclusive quota is in the format of quotaNickname#subQuotaNickname.
         self.quota_nickname = quota_nickname
-        # A list of table names.
+        # The list of table names.
         # 
-        # The `project` parameter is required if you specify a list of tables. All tables must belong to the specified project.
+        # Tables belong to a project. Therefore, if tableList is not empty, project cannot be empty.
         self.table_list = table_list
-        # The end of the query time range. This is a Unix timestamp in seconds.
+        # The end time of the query time range. The value is a UNIX timestamp in seconds.
         # 
         # This parameter is required.
         self.end_time = end_time
-        # The start of the query time range. This is a Unix timestamp in seconds.
+        # The start time of the query time range. The value is a UNIX timestamp in seconds.
         # 
         # This parameter is required.
         self.start_time = start_time

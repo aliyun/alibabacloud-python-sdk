@@ -71,11 +71,11 @@ class ListMmsTaskLogsResponseBodyData(DaraModel):
         self.id = id
         # The result of the migration task operation.
         self.msg = msg
-        # The ID of the data source.
+        # The data source ID.
         self.source_id = source_id
-        # The status of the migration task.
+        # The migration task status.
         self.status = status
-        # The ID of the migration task.
+        # The migration task ID.
         self.task_id = task_id
 
     def validate(self):

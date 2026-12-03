@@ -13,9 +13,9 @@ class CreateQuotaPlanRequest(DaraModel):
     ):
         # The request body parameters.
         self.body = body
-        # The ID of the region.
+        # The region ID.
         self.region = region
-        # The ID of the tenant.
+        # The tenant ID.
         self.tenant_id = tenant_id
 
     def validate(self):

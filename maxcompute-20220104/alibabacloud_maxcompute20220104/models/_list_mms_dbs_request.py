@@ -18,7 +18,7 @@ class ListMmsDbsRequest(DaraModel):
         self.name = name
         # The page number.
         self.page_num = page_num
-        # The number of entries per page.
+        # The number of records per page.
         self.page_size = page_size
         # The sorting conditions.
         self.sorter = sorter

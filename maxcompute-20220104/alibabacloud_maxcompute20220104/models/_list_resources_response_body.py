@@ -13,7 +13,7 @@ class ListResourcesResponseBody(DaraModel):
         data: main_models.ListResourcesResponseBodyData = None,
         request_id: str = None,
     ):
-        # The returned data.
+        # The response data.
         self.data = data
         # The request ID.
         self.request_id = request_id
@@ -119,11 +119,11 @@ class ListResourcesResponseBodyDataResources(DaraModel):
         self.comment = comment
         # The Base64-encoded 128-bit MD5 hash of the HTTP request body.
         self.content_md5 = content_md5
-        # The creation time in ISO 8601 format in the UTC time zone.
+        # The creation time. The value is a UNIX timestamp in milliseconds.
         self.creation_time = creation_time
         # The display name.
         self.display_name = display_name
-        # The last modification time in ISO 8601 format in the UTC time zone.
+        # The time when the resource was last modified. The value is a UNIX timestamp in milliseconds.
         self.last_modified_time = last_modified_time
         # The user who last updated the resource.
         self.last_updator = last_updator
@@ -133,9 +133,9 @@ class ListResourcesResponseBodyDataResources(DaraModel):
         self.owner = owner
         # The schema to which the resource belongs.
         self.schema = schema
-        # The size of the resource.
+        # The size.
         self.size = size
-        # The resource type.
+        # The type of the resource.
         self.type = type
 
     def validate(self):

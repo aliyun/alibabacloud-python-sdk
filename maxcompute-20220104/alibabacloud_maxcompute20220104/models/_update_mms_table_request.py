@@ -12,11 +12,11 @@ class UpdateMmsTableRequest(DaraModel):
         dst_schema_name: str = None,
         status: str = None,
     ):
-        # The name of the destination MaxCompute table. If you do not specify this parameter, the source table name is used.
+        # The name of the destination MaxCompute table. By default, the name is the same as the original table name.
         self.dst_name = dst_name
         # The name of the destination MaxCompute project.
         self.dst_project_name = dst_project_name
-        # The schema of the destination MaxCompute project.
+        # The destination MaxCompute schema.
         self.dst_schema_name = dst_schema_name
         # The migration status.
         self.status = status

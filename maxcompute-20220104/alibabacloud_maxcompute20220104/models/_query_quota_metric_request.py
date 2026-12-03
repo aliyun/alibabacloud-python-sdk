@@ -15,12 +15,13 @@ class QueryQuotaMetricRequest(DaraModel):
         start_time: int = None,
         strategy: str = None,
     ):
-        # The fixed interval in seconds. By default, this parameter is empty, which indicates that the adaptive interval policy of the system is used.
-        # - Adaptive interval policy: The interval is 60 seconds if the query time range is within 6 hours, 300 seconds if within 24 hours, 900 seconds if within 72 hours, and 1800 seconds if exceeding 72 hours.
+        # The fixed interval in seconds. By default, this parameter is empty, which indicates that the system adaptive interval policy is used.
+        # - Adaptive interval policy: The interval is 60 seconds for a query time range within 6 hours, 300 seconds for within 24 hours, 900 seconds for within 72 hours, and 1800 seconds for more than 72 hours.
         # - Specified interval: Only 60, 300, and 900 are supported. The query time range must be within 72 hours.
         self.interval = interval
         # The nickname of the level-1 quota. This parameter is required.
         self.nickname = nickname
+        # The name of the sub-metric to query. This parameter is required when metric is set to gpu or job. To query the number of job requests, set metric to job and subMetric to request_count.
         self.sub_metric = sub_metric
         # The nickname of the level-2 quota.
         self.sub_quota_nickname = sub_quota_nickname

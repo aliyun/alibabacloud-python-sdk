@@ -7,12 +7,12 @@ from typing import Dict
 from alibabacloud_maxcompute20220104 import models as main_models
 from darabonba.model import DaraModel
 
-class ListTunnelQuotaTimerResponse(DaraModel):
+class ListArtifactsResponse(DaraModel):
     def __init__(
         self,
         headers: Dict[str, str] = None,
         status_code: int = None,
-        body: main_models.ListTunnelQuotaTimerResponseBody = None,
+        body: main_models.ListArtifactsResponseBody = None,
     ):
         self.headers = headers
         self.status_code = status_code
@@ -47,7 +47,7 @@ class ListTunnelQuotaTimerResponse(DaraModel):
             self.status_code = m.get('statusCode')
 
         if m.get('body') is not None:
-            temp_model = main_models.ListTunnelQuotaTimerResponseBody()
+            temp_model = main_models.ListArtifactsResponseBody()
             self.body = temp_model.from_map(m.get('body'))
 
         return self

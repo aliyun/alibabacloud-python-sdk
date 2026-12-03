@@ -14,13 +14,15 @@ class SumComputeMetricsByUsageRequest(DaraModel):
         start_date: int = None,
         usage_type: str = None,
     ):
-        # The end timestamp for the query, in milliseconds.
+        # The end time for statistics collection. This parameter is required and must be a millisecond-level timestamp.
         self.end_date = end_date
-        # The project names.
+        # The list of instance names.
         self.project_names = project_names
-        # The start timestamp for the query, in milliseconds.
+        # The start time for statistics collection. This parameter is required and must be a millisecond-level timestamp.
         self.start_date = start_date
-        # The usage type. Valid values: `CU` (CU usage) and `SCAN` (scanned data volume).
+        # The usage type. Valid values:
+        # - CU: CU-hour usage.
+        # - SCAN: Scan-based usage.
         self.usage_type = usage_type
 
     def validate(self):

@@ -32,45 +32,45 @@ class CreateMmsJobRequest(DaraModel):
         tables: List[str] = None,
         task_type: str = None,
     ):
-        # {Source column name: Destination column name}
+        # The mapping between source column names and destination column names.
         self.column_mapping = column_mapping
-        # The destination MaxCompute project.
+        # The name of the destination MaxCompute project.
         self.dst_db_name = dst_db_name
-        # The destination MaxCompute schema.
+        # The name of the destination MaxCompute schema.
         self.dst_schema_name = dst_schema_name
-        # Specifies whether to migrate table data.
+        # Specifies whether to migrate the table data.
         self.enable_data_migration = enable_data_migration
-        # Specifies whether to migrate table schemas.
+        # Specifies whether to migrate the table schema.
         self.enable_schema_migration = enable_schema_migration
-        # Specifies whether to enable data verification. The current verification method is to execute SELECT COUNT(\\*) on the source and destination to compare the number of rows.
+        # Specifies whether to enable verification. Currently, verification is performed by executing SELECT COUNT on both the source and destination to compare the number of rows.
         self.enable_verification = enable_verification
-        # The expected completion time of the migration. Note: A smaller eta value gives the migration task higher priority.
+        # The expected completion time of the migration. Note: A smaller ETA value indicates a higher priority for the migration task.
         self.eta = eta
-        # Specifies whether to perform an incremental migration. In an incremental migration, only new or changed partitions are migrated. Note that changed partitions are re-migrated.
+        # Incremental migration: migrates only new or changed partitions. Note that changed partitions are re-migrated.
         self.increment = increment
         # The name of the migration job.
         self.name = name
         # Other configuration information.
         self.others = others
-        # {Table name: Partition filter expression}
+        # The partition filter expressions mapped by table name.
         self.partition_filters = partition_filters
         # The list of partition IDs.
         self.partitions = partitions
         # Specifies whether to migrate only metadata.
         self.schema_only = schema_only
-        # The ID of the data source.
+        # The data source ID.
         self.source_id = source_id
         # The name of the data source.
         self.source_name = source_name
         # The name of the source database.
         self.src_db_name = src_db_name
-        # The name of the source schema. This is the schema in a Layer 3 namespace.
+        # The name of the source schema in the three-level namespace.
         self.src_schema_name = src_schema_name
-        # The blacklist of tables.
+        # The table blacklist.
         self.table_black_list = table_black_list
-        # {Source table: Destination table}
+        # The mapping between source tables and destination tables.
         self.table_mapping = table_mapping
-        # The whitelist of tables. Note: If you configure both a whitelist and a blacklist, only the blacklist takes effect.
+        # The table whitelist. Note: If both a whitelist and a blacklist are specified, only the blacklist takes effect.
         self.table_white_list = table_white_list
         # The list of table names.
         self.tables = tables

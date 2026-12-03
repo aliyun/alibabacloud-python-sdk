@@ -15,7 +15,7 @@ class GetQuotaPlanResponseBody(DaraModel):
     ):
         # The returned data.
         self.data = data
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):
@@ -53,11 +53,11 @@ class GetQuotaPlanResponseBodyData(DaraModel):
         name: str = None,
         quota: main_models.GetQuotaPlanResponseBodyDataQuota = None,
     ):
-        # The time when the quota plan was created.
+        # The plan creation time. The example uses the ISO 8601 format in the UTC time zone.
         self.create_time = create_time
-        # The name of the quota plan.
+        # The quota plan name.
         self.name = name
-        # The details of the quota.
+        # The quota details.
         self.quota = quota
 
     def validate(self):
@@ -115,37 +115,37 @@ class GetQuotaPlanResponseBodyDataQuota(DaraModel):
         type: str = None,
         version: str = None,
     ):
-        # The information of the order.
+        # The order information.
         self.billing_policy = billing_policy
-        # The ID of the cluster.
+        # The cluster ID.
         self.cluster = cluster
-        # The time when the quota plan was created.
+        # The resource creation time. The time is a UNIX timestamp in milliseconds.
         self.create_time = create_time
-        # The ID of the Alibaba Cloud account that is used to create the resource.
+        # The resource creator. The value is the UID of the Alibaba Cloud account.
         self.creator_id = creator_id
-        # The ID of the quota.
+        # quota ID
         self.id = id
-        # The name of the quota.
+        # The quota name.
         self.name = name
-        # The alias of the quota.
+        # The quota alias.
         self.nick_name = nick_name
         # The description of the quota.
         self.parameter = parameter
-        # The ID of the parent resource.
+        # The parent resource ID.
         self.parent_id = parent_id
-        # The ID of the region.
+        # The region ID.
         self.region_id = region_id
-        # The information of the scheduling plan.
+        # The time-sharing information.
         self.schedule_info = schedule_info
-        # The status of the resource.
+        # The resource status.
         self.status = status
-        # The information of the level-2 quota.
+        # The sub-quota information.
         self.sub_quota_info_list = sub_quota_info_list
-        # The tag of the resource for the quota.
+        # The resource tags of the quota.
         self.tag = tag
-        # The ID of the tenant.
+        # The tenant ID.
         self.tenant_id = tenant_id
-        # The type of the resource system. This parameter corresponds to the resourceSystemType parameter of the cluster.
+        # The resourceSystemType field of the control cluster.
         self.type = type
         # The version number.
         self.version = version
@@ -300,35 +300,35 @@ class GetQuotaPlanResponseBodyDataQuotaSubQuotaInfoList(DaraModel):
         type: str = None,
         version: str = None,
     ):
-        # The information of the order.
+        # The order information.
         self.billing_policy = billing_policy
-        # The ID of the cluster.
+        # The cluster ID.
         self.cluster = cluster
-        # The time when the resource was created.
+        # The resource creation time. The time is a UNIX timestamp in milliseconds.
         self.create_time = create_time
-        # The ID of the user who created the quota plan.
+        # The creator ID.
         self.creator_id = creator_id
-        # The ID of the level-2 quota.
+        # The sub-quota ID.
         self.id = id
-        # The name of the level-2 quota.
+        # The sub-quota name.
         self.name = name
-        # The alias of the level-2 quota.
+        # The sub-quota alias.
         self.nick_name = nick_name
         # The description of the quota.
         self.parameter = parameter
-        # The ID of the parent resource.
+        # The parent resource ID.
         self.parent_id = parent_id
-        # The ID of the region.
+        # The region ID.
         self.region_id = region_id
-        # The information of the scheduling plan.
+        # The time-sharing information.
         self.schedule_info = schedule_info
-        # The status of the resource.
+        # The resource status.
         self.status = status
-        # The tag of the resource for the quota.
+        # The resource tags of the quota.
         self.tag = tag
-        # The ID of the tenant.
+        # The tenant ID.
         self.tenant_id = tenant_id
-        # The type of the resource system. This parameter corresponds to the resourceSystemType parameter of the cluster.
+        # The resourceSystemType field of the control cluster.
         self.type = type
         # The version number.
         self.version = version
@@ -459,19 +459,19 @@ class GetQuotaPlanResponseBodyDataQuotaSubQuotaInfoListScheduleInfo(DaraModel):
         once_time: str = None,
         operator_name: str = None,
     ):
-        # The quota plan that takes effect based on the scheduling plan.
+        # The quota plan that takes effect according to the schedule.
         self.curr_plan = curr_plan
-        # The time when the current quota plan is scheduled.
+        # The schedule time of the current plan in the HH:mm:ss format (24-hour clock).
         self.curr_time = curr_time
-        # The next quota plan that will take effect based on the scheduling plan.
+        # The quota plan that will take effect.
         self.next_plan = next_plan
-        # The time when the next quota plan is scheduled.
+        # The schedule time of the next plan in the HH:mm:ss format (24-hour clock).
         self.next_time = next_time
-        # If the quota plan that immediately takes effect is different from the current quota plan, this parameter is not empty.
+        # The immediate plan. This parameter is not empty if the user triggers a plan to take effect immediately and it is different from the current plan.
         self.once_plan = once_plan
-        # The time when the quota plan immediately takes effect.
+        # The trigger time of the immediate plan in the HH:mm:ss format (24-hour clock).
         self.once_time = once_time
-        # The name of the operator.
+        # The operator name.
         self.operator_name = operator_name
 
     def validate(self):
@@ -537,15 +537,13 @@ class GetQuotaPlanResponseBodyDataQuotaSubQuotaInfoListBillingPolicy(DaraModel):
         odps_spec_code: str = None,
         order_id: str = None,
     ):
-        # The billing method of the quota. Valid values:
-        # 
-        # - subscription: a subscription quota.
-        # 
-        # - payasyougo: a pay-as-you-go quota.
+        # The billing method. Valid values:
+        # - subscription: Indicates a prepaid quota.
+        # - payasyougo: Indicates a pay-as-you-go quota.
         self.billing_method = billing_method
-        # The specifications of the order.
+        # The order specifications.
         self.odps_spec_code = odps_spec_code
-        # The ID of the order.
+        # The order ID.
         self.order_id = order_id
 
     def validate(self):
@@ -591,19 +589,19 @@ class GetQuotaPlanResponseBodyDataQuotaScheduleInfo(DaraModel):
         once_time: str = None,
         operator_name: str = None,
     ):
-        # The quota plan that takes effect based on the scheduling plan.
+        # The quota plan that takes effect according to the schedule.
         self.curr_plan = curr_plan
-        # The time when the current quota plan is scheduled.
+        # The schedule time of the current plan in the HH:mm:ss format (24-hour clock).
         self.curr_time = curr_time
-        # The next quota plan that will take effect based on the scheduling plan.
+        # The quota plan that will take effect according to the schedule.
         self.next_plan = next_plan
-        # The time when the next quota plan is scheduled.
+        # The schedule time of the next plan in the HH:mm:ss format (24-hour clock).
         self.next_time = next_time
-        # If the quota plan that immediately takes effect is different from the current quota plan, this parameter is not empty.
+        # The immediate plan. This parameter is not empty if the user triggers a plan to take effect immediately and it is different from the current plan.
         self.once_plan = once_plan
-        # The time when the quota plan immediately takes effect.
+        # The trigger time of the immediate plan in the HH:mm:ss format (24-hour clock).
         self.once_time = once_time
-        # The name of the operator.
+        # The operator name.
         self.operator_name = operator_name
 
     def validate(self):
@@ -669,15 +667,13 @@ class GetQuotaPlanResponseBodyDataQuotaBillingPolicy(DaraModel):
         odps_spec_code: str = None,
         order_id: str = None,
     ):
-        # The billing method of the quota. Valid values:
-        # 
-        # - subscription: a subscription quota.
-        # 
-        # - payasyougo: a pay-as-you-go quota.
+        # The billing method. Valid values:
+        # - subscription: Indicates a prepaid quota.
+        # - payasyougo: Indicates a pay-as-you-go quota.
         self.billing_method = billing_method
-        # The specifications of the order.
+        # The order specifications.
         self.odps_spec_code = odps_spec_code
-        # The ID of the order.
+        # The order ID.
         self.order_id = order_id
 
     def validate(self):

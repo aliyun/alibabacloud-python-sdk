@@ -11,7 +11,7 @@ class KillJobsRequest(DaraModel):
         region: str = None,
         tenant_id: str = None,
     ):
-        # The list of jobs to terminate. The instanceId is obtained from the job instance ID returned by ListJobInfos, and the projectName is obtained from the project name returned by ListProjects.
+        # The JSON array where each item contains an instanceId and a projectName. The instanceId is the instance ID returned by ListJobInfos, and the projectName is the name of the project to which the instance belongs.
         self.body = body
         # The region ID.
         self.region = region

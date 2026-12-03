@@ -2,8 +2,9 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
-from typing import Dict
+from typing import Dict, Generator, AsyncGenerator
 
+from alibabacloud_gateway_pop.client import Client as GatewayClientClient
 from alibabacloud_maxcompute20220104 import models as main_models
 from alibabacloud_tea_openapi import utils_models as open_api_util_models
 from alibabacloud_tea_openapi.client import Client as OpenApiClient
@@ -21,6 +22,9 @@ class Client(OpenApiClient):
         config: open_api_util_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'MaxCompute'
+        gateway_client = GatewayClientClient()
+        self._spi = gateway_client
         self._endpoint_rule = 'regional'
         self._endpoint_map = {
             'ap-northeast-1': 'maxcompute.aliyuncs.com',
@@ -166,6 +170,368 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.apply_compute_quota_plan_with_options_async(nickname, plan_name, headers, runtime)
+
+    def cancel_agent_chat_with_options(
+        self,
+        request: main_models.CancelAgentChatRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CancelAgentChatResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.agent_type):
+            body['agentType'] = request.agent_type
+        if not DaraCore.is_null(request.conversation_id):
+            body['conversationId'] = request.conversation_id
+        if not DaraCore.is_null(request.expected_turn_id):
+            body['expectedTurnId'] = request.expected_turn_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CancelAgentChat',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/ai/chat/cancel',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CancelAgentChatResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def cancel_agent_chat_with_options_async(
+        self,
+        request: main_models.CancelAgentChatRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CancelAgentChatResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.agent_type):
+            body['agentType'] = request.agent_type
+        if not DaraCore.is_null(request.conversation_id):
+            body['conversationId'] = request.conversation_id
+        if not DaraCore.is_null(request.expected_turn_id):
+            body['expectedTurnId'] = request.expected_turn_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CancelAgentChat',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/ai/chat/cancel',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CancelAgentChatResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def cancel_agent_chat(
+        self,
+        request: main_models.CancelAgentChatRequest,
+    ) -> main_models.CancelAgentChatResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.cancel_agent_chat_with_options(request, headers, runtime)
+
+    async def cancel_agent_chat_async(
+        self,
+        request: main_models.CancelAgentChatRequest,
+    ) -> main_models.CancelAgentChatResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.cancel_agent_chat_with_options_async(request, headers, runtime)
+
+    def chat_sse_with_sse(
+        self,
+        request: main_models.ChatSseRequest,
+        headers: main_models.ChatSseHeaders,
+        runtime: RuntimeOptions,
+    ) -> Generator[main_models.ChatSseResponse, None, None]:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.agent_type):
+            query['agentType'] = request.agent_type
+        if not DaraCore.is_null(request.analysis_mode):
+            query['analysisMode'] = request.analysis_mode
+        if not DaraCore.is_null(request.analysis_run_id):
+            query['analysisRunId'] = request.analysis_run_id
+        if not DaraCore.is_null(request.chat_id):
+            query['chatId'] = request.chat_id
+        if not DaraCore.is_null(request.command_id):
+            query['commandId'] = request.command_id
+        if not DaraCore.is_null(request.dashboard_context):
+            query['dashboardContext'] = request.dashboard_context
+        if not DaraCore.is_null(request.project_name):
+            query['projectName'] = request.project_name
+        if not DaraCore.is_null(request.project_schema_model):
+            query['projectSchemaModel'] = request.project_schema_model
+        if not DaraCore.is_null(request.prompt):
+            query['prompt'] = request.prompt
+        if not DaraCore.is_null(request.report_on_completion):
+            query['reportOnCompletion'] = request.report_on_completion
+        if not DaraCore.is_null(request.schema_name):
+            query['schemaName'] = request.schema_name
+        if not DaraCore.is_null(request.semantic_pack_id):
+            query['semanticPackId'] = request.semantic_pack_id
+        if not DaraCore.is_null(request.source):
+            query['source'] = request.source
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.ak_proven):
+            real_headers['AkProven'] = str(headers.ak_proven)
+        if not DaraCore.is_null(headers.x_acs_accept_language):
+            real_headers['x-acs-accept-language'] = str(headers.x_acs_accept_language)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ChatSse',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/ai/chat/sse',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'string'
+        )
+        sse_resp = self.call_sseapi(params, req, runtime)
+        for resp in sse_resp:
+            if not DaraCore.is_null(resp.event) and not DaraCore.is_null(resp.event.data):
+                data = resp.event.data
+                yield  DaraCore.from_map(
+                    main_models.ChatSseResponse(),
+                    {
+                    'statusCode': resp.status_code,
+                    'headers': resp.headers,
+                    'id': resp.event.id,
+                    'event': resp.event.event,
+                    'body': data
+                })
+
+    async def chat_sse_with_sse_async(
+        self,
+        request: main_models.ChatSseRequest,
+        headers: main_models.ChatSseHeaders,
+        runtime: RuntimeOptions,
+    ) -> AsyncGenerator[main_models.ChatSseResponse, None, None]:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.agent_type):
+            query['agentType'] = request.agent_type
+        if not DaraCore.is_null(request.analysis_mode):
+            query['analysisMode'] = request.analysis_mode
+        if not DaraCore.is_null(request.analysis_run_id):
+            query['analysisRunId'] = request.analysis_run_id
+        if not DaraCore.is_null(request.chat_id):
+            query['chatId'] = request.chat_id
+        if not DaraCore.is_null(request.command_id):
+            query['commandId'] = request.command_id
+        if not DaraCore.is_null(request.dashboard_context):
+            query['dashboardContext'] = request.dashboard_context
+        if not DaraCore.is_null(request.project_name):
+            query['projectName'] = request.project_name
+        if not DaraCore.is_null(request.project_schema_model):
+            query['projectSchemaModel'] = request.project_schema_model
+        if not DaraCore.is_null(request.prompt):
+            query['prompt'] = request.prompt
+        if not DaraCore.is_null(request.report_on_completion):
+            query['reportOnCompletion'] = request.report_on_completion
+        if not DaraCore.is_null(request.schema_name):
+            query['schemaName'] = request.schema_name
+        if not DaraCore.is_null(request.semantic_pack_id):
+            query['semanticPackId'] = request.semantic_pack_id
+        if not DaraCore.is_null(request.source):
+            query['source'] = request.source
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.ak_proven):
+            real_headers['AkProven'] = str(headers.ak_proven)
+        if not DaraCore.is_null(headers.x_acs_accept_language):
+            real_headers['x-acs-accept-language'] = str(headers.x_acs_accept_language)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ChatSse',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/ai/chat/sse',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'string'
+        )
+        sse_resp = self.call_sseapi_async(params, req, runtime)
+        async for resp in sse_resp:
+            if not DaraCore.is_null(resp.event) and not DaraCore.is_null(resp.event.data):
+                data = resp.event.data
+                yield  DaraCore.from_map(
+                    main_models.ChatSseResponse(),
+                    {
+                    'statusCode': resp.status_code,
+                    'headers': resp.headers,
+                    'id': resp.event.id,
+                    'event': resp.event.event,
+                    'body': data
+                })
+
+    def chat_sse_with_options(
+        self,
+        request: main_models.ChatSseRequest,
+        headers: main_models.ChatSseHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.ChatSseResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.agent_type):
+            query['agentType'] = request.agent_type
+        if not DaraCore.is_null(request.analysis_mode):
+            query['analysisMode'] = request.analysis_mode
+        if not DaraCore.is_null(request.analysis_run_id):
+            query['analysisRunId'] = request.analysis_run_id
+        if not DaraCore.is_null(request.chat_id):
+            query['chatId'] = request.chat_id
+        if not DaraCore.is_null(request.command_id):
+            query['commandId'] = request.command_id
+        if not DaraCore.is_null(request.dashboard_context):
+            query['dashboardContext'] = request.dashboard_context
+        if not DaraCore.is_null(request.project_name):
+            query['projectName'] = request.project_name
+        if not DaraCore.is_null(request.project_schema_model):
+            query['projectSchemaModel'] = request.project_schema_model
+        if not DaraCore.is_null(request.prompt):
+            query['prompt'] = request.prompt
+        if not DaraCore.is_null(request.report_on_completion):
+            query['reportOnCompletion'] = request.report_on_completion
+        if not DaraCore.is_null(request.schema_name):
+            query['schemaName'] = request.schema_name
+        if not DaraCore.is_null(request.semantic_pack_id):
+            query['semanticPackId'] = request.semantic_pack_id
+        if not DaraCore.is_null(request.source):
+            query['source'] = request.source
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.ak_proven):
+            real_headers['AkProven'] = str(headers.ak_proven)
+        if not DaraCore.is_null(headers.x_acs_accept_language):
+            real_headers['x-acs-accept-language'] = str(headers.x_acs_accept_language)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ChatSse',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/ai/chat/sse',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'string'
+        )
+        return DaraCore.from_map(
+            main_models.ChatSseResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def chat_sse_with_options_async(
+        self,
+        request: main_models.ChatSseRequest,
+        headers: main_models.ChatSseHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.ChatSseResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.agent_type):
+            query['agentType'] = request.agent_type
+        if not DaraCore.is_null(request.analysis_mode):
+            query['analysisMode'] = request.analysis_mode
+        if not DaraCore.is_null(request.analysis_run_id):
+            query['analysisRunId'] = request.analysis_run_id
+        if not DaraCore.is_null(request.chat_id):
+            query['chatId'] = request.chat_id
+        if not DaraCore.is_null(request.command_id):
+            query['commandId'] = request.command_id
+        if not DaraCore.is_null(request.dashboard_context):
+            query['dashboardContext'] = request.dashboard_context
+        if not DaraCore.is_null(request.project_name):
+            query['projectName'] = request.project_name
+        if not DaraCore.is_null(request.project_schema_model):
+            query['projectSchemaModel'] = request.project_schema_model
+        if not DaraCore.is_null(request.prompt):
+            query['prompt'] = request.prompt
+        if not DaraCore.is_null(request.report_on_completion):
+            query['reportOnCompletion'] = request.report_on_completion
+        if not DaraCore.is_null(request.schema_name):
+            query['schemaName'] = request.schema_name
+        if not DaraCore.is_null(request.semantic_pack_id):
+            query['semanticPackId'] = request.semantic_pack_id
+        if not DaraCore.is_null(request.source):
+            query['source'] = request.source
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.ak_proven):
+            real_headers['AkProven'] = str(headers.ak_proven)
+        if not DaraCore.is_null(headers.x_acs_accept_language):
+            real_headers['x-acs-accept-language'] = str(headers.x_acs_accept_language)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ChatSse',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/ai/chat/sse',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'string'
+        )
+        return DaraCore.from_map(
+            main_models.ChatSseResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def chat_sse(
+        self,
+        request: main_models.ChatSseRequest,
+    ) -> main_models.ChatSseResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.ChatSseHeaders()
+        return self.chat_sse_with_options(request, headers, runtime)
+
+    async def chat_sse_async(
+        self,
+        request: main_models.ChatSseRequest,
+    ) -> main_models.ChatSseResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.ChatSseHeaders()
+        return await self.chat_sse_with_options_async(request, headers, runtime)
 
     def create_compute_quota_plan_with_options(
         self,
@@ -1863,6 +2229,94 @@ class Client(OpenApiClient):
         headers = {}
         return await self.get_compute_quota_schedule_with_options_async(nickname, request, headers, runtime)
 
+    def get_conversation_messages_with_options(
+        self,
+        conversation_id: str,
+        request: main_models.GetConversationMessagesRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetConversationMessagesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        if not DaraCore.is_null(request.refresh_runs):
+            query['refreshRuns'] = request.refresh_runs
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetConversationMessages',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/ai/conversations/{DaraURL.percent_encode(conversation_id)}/messages',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetConversationMessagesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_conversation_messages_with_options_async(
+        self,
+        conversation_id: str,
+        request: main_models.GetConversationMessagesRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetConversationMessagesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        if not DaraCore.is_null(request.refresh_runs):
+            query['refreshRuns'] = request.refresh_runs
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetConversationMessages',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/ai/conversations/{DaraURL.percent_encode(conversation_id)}/messages',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetConversationMessagesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_conversation_messages(
+        self,
+        conversation_id: str,
+        request: main_models.GetConversationMessagesRequest,
+    ) -> main_models.GetConversationMessagesResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_conversation_messages_with_options(conversation_id, request, headers, runtime)
+
+    async def get_conversation_messages_async(
+        self,
+        conversation_id: str,
+        request: main_models.GetConversationMessagesRequest,
+    ) -> main_models.GetConversationMessagesResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_conversation_messages_with_options_async(conversation_id, request, headers, runtime)
+
     def get_job_info_with_options(
         self,
         instance_id: str,
@@ -2481,6 +2935,90 @@ class Client(OpenApiClient):
         headers = {}
         return await self.get_mms_job_with_options_async(source_id, job_id, headers, runtime)
 
+    def get_mms_network_bandwidth_with_options(
+        self,
+        request: main_models.GetMmsNetworkBandwidthRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetMmsNetworkBandwidthResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.end_time):
+            query['endTime'] = request.end_time
+        if not DaraCore.is_null(request.networklink):
+            query['networklink'] = request.networklink
+        if not DaraCore.is_null(request.start_time):
+            query['startTime'] = request.start_time
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetMmsNetworkBandwidth',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/mms/observation/networkBandwidth',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetMmsNetworkBandwidthResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_mms_network_bandwidth_with_options_async(
+        self,
+        request: main_models.GetMmsNetworkBandwidthRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetMmsNetworkBandwidthResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.end_time):
+            query['endTime'] = request.end_time
+        if not DaraCore.is_null(request.networklink):
+            query['networklink'] = request.networklink
+        if not DaraCore.is_null(request.start_time):
+            query['startTime'] = request.start_time
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetMmsNetworkBandwidth',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/mms/observation/networkBandwidth',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetMmsNetworkBandwidthResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_mms_network_bandwidth(
+        self,
+        request: main_models.GetMmsNetworkBandwidthRequest,
+    ) -> main_models.GetMmsNetworkBandwidthResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_mms_network_bandwidth_with_options(request, headers, runtime)
+
+    async def get_mms_network_bandwidth_async(
+        self,
+        request: main_models.GetMmsNetworkBandwidthRequest,
+    ) -> main_models.GetMmsNetworkBandwidthResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_mms_network_bandwidth_with_options_async(request, headers, runtime)
+
     def get_mms_partition_with_options(
         self,
         source_id: str,
@@ -2844,6 +3382,86 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.get_package_with_options_async(project_name, package_name, request, headers, runtime)
+
+    def get_progress_with_options(
+        self,
+        request: main_models.GetProgressRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetProgressResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.page_num):
+            query['pageNum'] = request.page_num
+        if not DaraCore.is_null(request.page_size):
+            query['pageSize'] = request.page_size
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetProgress',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/mms/observation/progress',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetProgressResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_progress_with_options_async(
+        self,
+        request: main_models.GetProgressRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetProgressResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.page_num):
+            query['pageNum'] = request.page_num
+        if not DaraCore.is_null(request.page_size):
+            query['pageSize'] = request.page_size
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetProgress',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/mms/observation/progress',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetProgressResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_progress(
+        self,
+        request: main_models.GetProgressRequest,
+    ) -> main_models.GetProgressResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_progress_with_options(request, headers, runtime)
+
+    async def get_progress_async(
+        self,
+        request: main_models.GetProgressRequest,
+    ) -> main_models.GetProgressResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_progress_with_options_async(request, headers, runtime)
 
     def get_project_with_options(
         self,
@@ -3661,6 +4279,90 @@ class Client(OpenApiClient):
         headers = {}
         return await self.get_running_jobs_with_options_async(request, headers, runtime)
 
+    def get_speed_with_options(
+        self,
+        request: main_models.GetSpeedRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetSpeedResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.end):
+            query['end'] = request.end
+        if not DaraCore.is_null(request.interval):
+            query['interval'] = request.interval
+        if not DaraCore.is_null(request.start):
+            query['start'] = request.start
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetSpeed',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/mms/observation/speed',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetSpeedResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_speed_with_options_async(
+        self,
+        request: main_models.GetSpeedRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetSpeedResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.end):
+            query['end'] = request.end
+        if not DaraCore.is_null(request.interval):
+            query['interval'] = request.interval
+        if not DaraCore.is_null(request.start):
+            query['start'] = request.start
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetSpeed',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/mms/observation/speed',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetSpeedResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_speed(
+        self,
+        request: main_models.GetSpeedRequest,
+    ) -> main_models.GetSpeedResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_speed_with_options(request, headers, runtime)
+
+    async def get_speed_async(
+        self,
+        request: main_models.GetSpeedRequest,
+    ) -> main_models.GetSpeedResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_speed_with_options_async(request, headers, runtime)
+
     def get_storage_amount_summary_with_options(
         self,
         request: main_models.GetStorageAmountSummaryRequest,
@@ -4169,6 +4871,106 @@ class Client(OpenApiClient):
         headers = {}
         return await self.kill_jobs_with_options_async(request, headers, runtime)
 
+    def list_artifacts_with_options(
+        self,
+        request: main_models.ListArtifactsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListArtifactsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.archived):
+            query['archived'] = request.archived
+        if not DaraCore.is_null(request.conversation_id):
+            query['conversationId'] = request.conversation_id
+        if not DaraCore.is_null(request.managed_only):
+            query['managedOnly'] = request.managed_only
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        if not DaraCore.is_null(request.search):
+            query['search'] = request.search
+        if not DaraCore.is_null(request.type):
+            query['type'] = request.type
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListArtifacts',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/ai/artifacts',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListArtifactsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_artifacts_with_options_async(
+        self,
+        request: main_models.ListArtifactsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListArtifactsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.archived):
+            query['archived'] = request.archived
+        if not DaraCore.is_null(request.conversation_id):
+            query['conversationId'] = request.conversation_id
+        if not DaraCore.is_null(request.managed_only):
+            query['managedOnly'] = request.managed_only
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        if not DaraCore.is_null(request.search):
+            query['search'] = request.search
+        if not DaraCore.is_null(request.type):
+            query['type'] = request.type
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListArtifacts',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/ai/artifacts',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListArtifactsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_artifacts(
+        self,
+        request: main_models.ListArtifactsRequest,
+    ) -> main_models.ListArtifactsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_artifacts_with_options(request, headers, runtime)
+
+    async def list_artifacts_async(
+        self,
+        request: main_models.ListArtifactsRequest,
+    ) -> main_models.ListArtifactsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_artifacts_with_options_async(request, headers, runtime)
+
     def list_compute_metrics_by_instance_with_options(
         self,
         request: main_models.ListComputeMetricsByInstanceRequest,
@@ -4454,6 +5256,102 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.list_compute_quota_plan_with_options_async(nickname, headers, runtime)
+
+    def list_conversations_with_options(
+        self,
+        request: main_models.ListConversationsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListConversationsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.agent_type):
+            query['agentType'] = request.agent_type
+        if not DaraCore.is_null(request.conversation_id):
+            query['conversationId'] = request.conversation_id
+        if not DaraCore.is_null(request.keyword):
+            query['keyword'] = request.keyword
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        if not DaraCore.is_null(request.status):
+            query['status'] = request.status
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListConversations',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/ai/conversations',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListConversationsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_conversations_with_options_async(
+        self,
+        request: main_models.ListConversationsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListConversationsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.agent_type):
+            query['agentType'] = request.agent_type
+        if not DaraCore.is_null(request.conversation_id):
+            query['conversationId'] = request.conversation_id
+        if not DaraCore.is_null(request.keyword):
+            query['keyword'] = request.keyword
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        if not DaraCore.is_null(request.status):
+            query['status'] = request.status
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListConversations',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/ai/conversations',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListConversationsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_conversations(
+        self,
+        request: main_models.ListConversationsRequest,
+    ) -> main_models.ListConversationsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_conversations_with_options(request, headers, runtime)
+
+    async def list_conversations_async(
+        self,
+        request: main_models.ListConversationsRequest,
+    ) -> main_models.ListConversationsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_conversations_with_options_async(request, headers, runtime)
 
     def list_functions_with_options(
         self,
@@ -7155,72 +8053,6 @@ class Client(OpenApiClient):
         headers = {}
         return await self.list_tables_with_options_async(project_name, request, headers, runtime)
 
-    def list_tunnel_quota_timer_with_options(
-        self,
-        nickname: str,
-        headers: Dict[str, str],
-        runtime: RuntimeOptions,
-    ) -> main_models.ListTunnelQuotaTimerResponse:
-        req = open_api_util_models.OpenApiRequest(
-            headers = headers
-        )
-        params = open_api_util_models.Params(
-            action = 'ListTunnelQuotaTimer',
-            version = '2022-01-04',
-            protocol = 'HTTPS',
-            pathname = f'/api/v1/tunnel/{DaraURL.percent_encode(nickname)}/timers',
-            method = 'GET',
-            auth_type = 'AK',
-            style = 'ROA',
-            req_body_type = 'json',
-            body_type = 'json'
-        )
-        return DaraCore.from_map(
-            main_models.ListTunnelQuotaTimerResponse(),
-            self.call_api(params, req, runtime)
-        )
-
-    async def list_tunnel_quota_timer_with_options_async(
-        self,
-        nickname: str,
-        headers: Dict[str, str],
-        runtime: RuntimeOptions,
-    ) -> main_models.ListTunnelQuotaTimerResponse:
-        req = open_api_util_models.OpenApiRequest(
-            headers = headers
-        )
-        params = open_api_util_models.Params(
-            action = 'ListTunnelQuotaTimer',
-            version = '2022-01-04',
-            protocol = 'HTTPS',
-            pathname = f'/api/v1/tunnel/{DaraURL.percent_encode(nickname)}/timers',
-            method = 'GET',
-            auth_type = 'AK',
-            style = 'ROA',
-            req_body_type = 'json',
-            body_type = 'json'
-        )
-        return DaraCore.from_map(
-            main_models.ListTunnelQuotaTimerResponse(),
-            await self.call_api_async(params, req, runtime)
-        )
-
-    def list_tunnel_quota_timer(
-        self,
-        nickname: str,
-    ) -> main_models.ListTunnelQuotaTimerResponse:
-        runtime = RuntimeOptions()
-        headers = {}
-        return self.list_tunnel_quota_timer_with_options(nickname, headers, runtime)
-
-    async def list_tunnel_quota_timer_async(
-        self,
-        nickname: str,
-    ) -> main_models.ListTunnelQuotaTimerResponse:
-        runtime = RuntimeOptions()
-        headers = {}
-        return await self.list_tunnel_quota_timer_with_options_async(nickname, headers, runtime)
-
     def list_users_with_options(
         self,
         request: main_models.ListUsersRequest,
@@ -7370,6 +8202,190 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.list_users_by_role_with_options_async(project_name, role_name, headers, runtime)
+
+    def query_data_analysis_graph_with_options(
+        self,
+        request: main_models.QueryDataAnalysisGraphRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.QueryDataAnalysisGraphResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.datasource_id):
+            body['datasourceId'] = request.datasource_id
+        if not DaraCore.is_null(request.datasource_name):
+            body['datasourceName'] = request.datasource_name
+        if not DaraCore.is_null(request.datasource_type):
+            body['datasourceType'] = request.datasource_type
+        if not DaraCore.is_null(request.direction):
+            body['direction'] = request.direction
+        if not DaraCore.is_null(request.domain):
+            body['domain'] = request.domain
+        if not DaraCore.is_null(request.domain_roots_only):
+            body['domainRootsOnly'] = request.domain_roots_only
+        if not DaraCore.is_null(request.hops):
+            body['hops'] = request.hops
+        if not DaraCore.is_null(request.key):
+            body['key'] = request.key
+        if not DaraCore.is_null(request.label):
+            body['label'] = request.label
+        if not DaraCore.is_null(request.limit):
+            body['limit'] = request.limit
+        if not DaraCore.is_null(request.match_mode):
+            body['matchMode'] = request.match_mode
+        if not DaraCore.is_null(request.max_edges):
+            body['maxEdges'] = request.max_edges
+        if not DaraCore.is_null(request.max_nodes):
+            body['maxNodes'] = request.max_nodes
+        if not DaraCore.is_null(request.max_task_roots):
+            body['maxTaskRoots'] = request.max_task_roots
+        if not DaraCore.is_null(request.operation):
+            body['operation'] = request.operation
+        if not DaraCore.is_null(request.page):
+            body['page'] = request.page
+        if not DaraCore.is_null(request.query):
+            body['query'] = request.query
+        if not DaraCore.is_null(request.relation_type):
+            body['relationType'] = request.relation_type
+        if not DaraCore.is_null(request.scope):
+            body['scope'] = request.scope
+        if not DaraCore.is_null(request.size):
+            body['size'] = request.size
+        if not DaraCore.is_null(request.skeleton):
+            body['skeleton'] = request.skeleton
+        if not DaraCore.is_null(request.source_key):
+            body['sourceKey'] = request.source_key
+        if not DaraCore.is_null(request.target_key):
+            body['targetKey'] = request.target_key
+        if not DaraCore.is_null(request.task_roots):
+            body['taskRoots'] = request.task_roots
+        if not DaraCore.is_null(request.usage_filter):
+            body['usageFilter'] = request.usage_filter
+        if not DaraCore.is_null(request.view):
+            body['view'] = request.view
+        if not DaraCore.is_null(request.zone):
+            body['zone'] = request.zone
+        if not DaraCore.is_null(request.zone_mode):
+            body['zoneMode'] = request.zone_mode
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'QueryDataAnalysisGraph',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/ai/data-graphs/global-graph',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.QueryDataAnalysisGraphResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def query_data_analysis_graph_with_options_async(
+        self,
+        request: main_models.QueryDataAnalysisGraphRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.QueryDataAnalysisGraphResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.datasource_id):
+            body['datasourceId'] = request.datasource_id
+        if not DaraCore.is_null(request.datasource_name):
+            body['datasourceName'] = request.datasource_name
+        if not DaraCore.is_null(request.datasource_type):
+            body['datasourceType'] = request.datasource_type
+        if not DaraCore.is_null(request.direction):
+            body['direction'] = request.direction
+        if not DaraCore.is_null(request.domain):
+            body['domain'] = request.domain
+        if not DaraCore.is_null(request.domain_roots_only):
+            body['domainRootsOnly'] = request.domain_roots_only
+        if not DaraCore.is_null(request.hops):
+            body['hops'] = request.hops
+        if not DaraCore.is_null(request.key):
+            body['key'] = request.key
+        if not DaraCore.is_null(request.label):
+            body['label'] = request.label
+        if not DaraCore.is_null(request.limit):
+            body['limit'] = request.limit
+        if not DaraCore.is_null(request.match_mode):
+            body['matchMode'] = request.match_mode
+        if not DaraCore.is_null(request.max_edges):
+            body['maxEdges'] = request.max_edges
+        if not DaraCore.is_null(request.max_nodes):
+            body['maxNodes'] = request.max_nodes
+        if not DaraCore.is_null(request.max_task_roots):
+            body['maxTaskRoots'] = request.max_task_roots
+        if not DaraCore.is_null(request.operation):
+            body['operation'] = request.operation
+        if not DaraCore.is_null(request.page):
+            body['page'] = request.page
+        if not DaraCore.is_null(request.query):
+            body['query'] = request.query
+        if not DaraCore.is_null(request.relation_type):
+            body['relationType'] = request.relation_type
+        if not DaraCore.is_null(request.scope):
+            body['scope'] = request.scope
+        if not DaraCore.is_null(request.size):
+            body['size'] = request.size
+        if not DaraCore.is_null(request.skeleton):
+            body['skeleton'] = request.skeleton
+        if not DaraCore.is_null(request.source_key):
+            body['sourceKey'] = request.source_key
+        if not DaraCore.is_null(request.target_key):
+            body['targetKey'] = request.target_key
+        if not DaraCore.is_null(request.task_roots):
+            body['taskRoots'] = request.task_roots
+        if not DaraCore.is_null(request.usage_filter):
+            body['usageFilter'] = request.usage_filter
+        if not DaraCore.is_null(request.view):
+            body['view'] = request.view
+        if not DaraCore.is_null(request.zone):
+            body['zone'] = request.zone
+        if not DaraCore.is_null(request.zone_mode):
+            body['zoneMode'] = request.zone_mode
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'QueryDataAnalysisGraph',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/ai/data-graphs/global-graph',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.QueryDataAnalysisGraphResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def query_data_analysis_graph(
+        self,
+        request: main_models.QueryDataAnalysisGraphRequest,
+    ) -> main_models.QueryDataAnalysisGraphResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.query_data_analysis_graph_with_options(request, headers, runtime)
+
+    async def query_data_analysis_graph_async(
+        self,
+        request: main_models.QueryDataAnalysisGraphRequest,
+    ) -> main_models.QueryDataAnalysisGraphResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.query_data_analysis_graph_with_options_async(request, headers, runtime)
 
     def query_quota_with_options(
         self,
@@ -7910,6 +8926,110 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.query_tunnel_metric_detail_with_options_async(metric, request, headers, runtime)
+
+    def respond_agent_action_with_options(
+        self,
+        request: main_models.RespondAgentActionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.RespondAgentActionResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.action_id):
+            body['actionId'] = request.action_id
+        if not DaraCore.is_null(request.action_kind):
+            body['actionKind'] = request.action_kind
+        if not DaraCore.is_null(request.agent_type):
+            body['agentType'] = request.agent_type
+        if not DaraCore.is_null(request.conversation_id):
+            body['conversationId'] = request.conversation_id
+        if not DaraCore.is_null(request.decision):
+            body['decision'] = request.decision
+        if not DaraCore.is_null(request.free_text):
+            body['freeText'] = request.free_text
+        if not DaraCore.is_null(request.option_ids):
+            body['optionIds'] = request.option_ids
+        if not DaraCore.is_null(request.response_text):
+            body['responseText'] = request.response_text
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'RespondAgentAction',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/ai/chat/respond',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.RespondAgentActionResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def respond_agent_action_with_options_async(
+        self,
+        request: main_models.RespondAgentActionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.RespondAgentActionResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.action_id):
+            body['actionId'] = request.action_id
+        if not DaraCore.is_null(request.action_kind):
+            body['actionKind'] = request.action_kind
+        if not DaraCore.is_null(request.agent_type):
+            body['agentType'] = request.agent_type
+        if not DaraCore.is_null(request.conversation_id):
+            body['conversationId'] = request.conversation_id
+        if not DaraCore.is_null(request.decision):
+            body['decision'] = request.decision
+        if not DaraCore.is_null(request.free_text):
+            body['freeText'] = request.free_text
+        if not DaraCore.is_null(request.option_ids):
+            body['optionIds'] = request.option_ids
+        if not DaraCore.is_null(request.response_text):
+            body['responseText'] = request.response_text
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'RespondAgentAction',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/ai/chat/respond',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.RespondAgentActionResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def respond_agent_action(
+        self,
+        request: main_models.RespondAgentActionRequest,
+    ) -> main_models.RespondAgentActionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.respond_agent_action_with_options(request, headers, runtime)
+
+    async def respond_agent_action_async(
+        self,
+        request: main_models.RespondAgentActionRequest,
+    ) -> main_models.RespondAgentActionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.respond_agent_action_with_options_async(request, headers, runtime)
 
     def retry_mms_job_with_options(
         self,
@@ -10188,88 +11308,6 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.update_quota_schedule_with_options_async(nickname, request, headers, runtime)
-
-    def update_tunnel_quota_timer_with_options(
-        self,
-        nickname: str,
-        request: main_models.UpdateTunnelQuotaTimerRequest,
-        headers: Dict[str, str],
-        runtime: RuntimeOptions,
-    ) -> main_models.UpdateTunnelQuotaTimerResponse:
-        request.validate()
-        query = {}
-        if not DaraCore.is_null(request.timezone):
-            query['timezone'] = request.timezone
-        req = open_api_util_models.OpenApiRequest(
-            headers = headers,
-            query = Utils.query(query),
-            body = Utils.to_array(request.body)
-        )
-        params = open_api_util_models.Params(
-            action = 'UpdateTunnelQuotaTimer',
-            version = '2022-01-04',
-            protocol = 'HTTPS',
-            pathname = f'/api/v1/tunnel/{DaraURL.percent_encode(nickname)}/timers',
-            method = 'PUT',
-            auth_type = 'AK',
-            style = 'ROA',
-            req_body_type = 'json',
-            body_type = 'json'
-        )
-        return DaraCore.from_map(
-            main_models.UpdateTunnelQuotaTimerResponse(),
-            self.call_api(params, req, runtime)
-        )
-
-    async def update_tunnel_quota_timer_with_options_async(
-        self,
-        nickname: str,
-        request: main_models.UpdateTunnelQuotaTimerRequest,
-        headers: Dict[str, str],
-        runtime: RuntimeOptions,
-    ) -> main_models.UpdateTunnelQuotaTimerResponse:
-        request.validate()
-        query = {}
-        if not DaraCore.is_null(request.timezone):
-            query['timezone'] = request.timezone
-        req = open_api_util_models.OpenApiRequest(
-            headers = headers,
-            query = Utils.query(query),
-            body = Utils.to_array(request.body)
-        )
-        params = open_api_util_models.Params(
-            action = 'UpdateTunnelQuotaTimer',
-            version = '2022-01-04',
-            protocol = 'HTTPS',
-            pathname = f'/api/v1/tunnel/{DaraURL.percent_encode(nickname)}/timers',
-            method = 'PUT',
-            auth_type = 'AK',
-            style = 'ROA',
-            req_body_type = 'json',
-            body_type = 'json'
-        )
-        return DaraCore.from_map(
-            main_models.UpdateTunnelQuotaTimerResponse(),
-            await self.call_api_async(params, req, runtime)
-        )
-
-    def update_tunnel_quota_timer(
-        self,
-        nickname: str,
-        request: main_models.UpdateTunnelQuotaTimerRequest,
-    ) -> main_models.UpdateTunnelQuotaTimerResponse:
-        runtime = RuntimeOptions()
-        headers = {}
-        return self.update_tunnel_quota_timer_with_options(nickname, request, headers, runtime)
-
-    async def update_tunnel_quota_timer_async(
-        self,
-        nickname: str,
-        request: main_models.UpdateTunnelQuotaTimerRequest,
-    ) -> main_models.UpdateTunnelQuotaTimerResponse:
-        runtime = RuntimeOptions()
-        headers = {}
-        return await self.update_tunnel_quota_timer_with_options_async(nickname, request, headers, runtime)
 
     def update_users_to_role_with_options(
         self,

@@ -15,7 +15,7 @@ class ListUsersByRoleResponseBody(DaraModel):
     ):
         # The returned data.
         self.data = data
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):
@@ -51,7 +51,7 @@ class ListUsersByRoleResponseBodyData(DaraModel):
         self,
         users: List[main_models.ListUsersByRoleResponseBodyDataUsers] = None,
     ):
-        # The users.
+        # The list of users.
         self.users = users
 
     def validate(self):

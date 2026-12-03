@@ -56,21 +56,21 @@ class GetMmsFetchMetadataJobResponseBodyData(DaraModel):
         start_time: str = None,
         status: str = None,
     ):
-        # The time when metadata synchronization ended.
+        # The time when the metadata synchronization ended. The format is YYYY-MM-DD HH:mm:ss, and the time zone is the same as the default time zone of the JVM in the server runtime environment.
         self.end_time = end_time
         # The error message.
         self.error_msg = error_msg
         # The ID of the asynchronous task.
         self.id = id
-        # The progress of metadata synchronization. Valid values: 1 to 10000.
+        # The metadata synchronization progress. Valid values: 1 to 10000.
         self.progress = progress
-        # The result of metadata synchronization.
+        # The metadata synchronization result.
         self.result = result
         # The data source ID.
         self.source_id = source_id
-        # The time when metadata synchronization started.
+        # The time when the metadata synchronization started. The format is YYYY-MM-DD HH:mm:ss, and the time zone is the same as the default time zone of the JVM in the server runtime environment.
         self.start_time = start_time
-        # The status of the asynchronous task for metadata synchronization.
+        # The status of the asynchronous node for metadata synchronization.
         self.status = status
 
     def validate(self):

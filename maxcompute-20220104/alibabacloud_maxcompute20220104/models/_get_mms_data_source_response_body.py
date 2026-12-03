@@ -13,7 +13,7 @@ class GetMmsDataSourceResponseBody(DaraModel):
         data: main_models.GetMmsDataSourceResponseBodyData = None,
         request_id: str = None,
     ):
-        # The data returned.
+        # The response data.
         self.data = data
         # The request ID.
         self.request_id = request_id
@@ -74,35 +74,35 @@ class GetMmsDataSourceResponseBodyData(DaraModel):
         tables_part_done_num: int = None,
         type: str = None,
     ):
-        # Indicates whether the data source instance or its associated agent is started.
+        # Specifies whether the data source instance or the associated agent is online.
         self.agent_is_online = agent_is_online
-        # The configurations of the data source.
+        # The configurations related to the data source.
         self.config = config
-        # The time when the data source was created.
+        # The creation time of the data source. The format is YYYY-MM-DD HH:mm:ss. The time zone is consistent with the default time zone of the JVM in the server runtime environment.
         self.create_time = create_time
         # The number of databases in the data source.
         self.db_num = db_num
-        # The default MaxCompute destination project name.
+        # The name of the default MaxCompute destination project.
         self.dst_project = dst_project
         # The list of destination MaxCompute projects.
         self.dst_projects = dst_projects
-        # The reason why the data source instance failed to be started or shut down. This parameter is returned only when the status is START_FAILED or STOP_FAILED.
+        # The reason why the data source instance failed to start or stop when the status is START_FAILED or STOP_FAILED.
         self.err_msg = err_msg
-        # The ID of the data source.
+        # The data source ID.
         self.id = id
-        # The last time when the metadata was synchronized.
+        # The latest metadata synchronization time. The format is YYYY-MM-DD HH:mm:ss. The time zone is consistent with the default time zone of the JVM in the server runtime environment.
         self.last_update_time = last_update_time
         # The name of the data source.
         self.name = name
-        # The ID of the MaxCompute network connectivity, which is the region ID.
+        # The mapping of the MaxCompute network connectivity ID to the region ID.
         self.networklink = networklink
         # The number of partitions in the data source.
         self.partition_num = partition_num
         # The number of partitions being migrated.
         self.partitions_doing_num = partitions_doing_num
-        # The number of partitions that are migrated.
+        # The number of partitions that have been migrated.
         self.partitions_done_num = partitions_done_num
-        # The number of partitions that failed to be migrated.
+        # The number of partitions that failed to migrate.
         self.partitions_failed_num = partitions_failed_num
         # The region ID.
         self.region = region
@@ -114,13 +114,13 @@ class GetMmsDataSourceResponseBodyData(DaraModel):
         self.table_num = table_num
         # The number of tables being migrated.
         self.tables_doing_num = tables_doing_num
-        # The number of tables that are migrated.
+        # The number of tables that have been migrated.
         self.tables_done_num = tables_done_num
-        # The number of tables that failed to be migrated.
+        # The number of tables that failed to migrate.
         self.tables_failed_num = tables_failed_num
         # The number of tables that are partially migrated.
         self.tables_part_done_num = tables_part_done_num
-        # The type of the data source.
+        # The data source type.
         self.type = type
 
     def validate(self):
@@ -304,27 +304,27 @@ class GetMmsDataSourceResponseBodyDataConfig(DaraModel):
         type: str = None,
         value: Any = None,
     ):
-        # The description of the configuration.
+        # The configuration description.
         self.desc = desc
-        # The enumeration values of the configuration.
+        # The enumerated values of the configuration.
         self.enums = enums
         # The configuration group.
         self.group = group
         # The English identifier of the configuration.
         self.key = key
-        # The name of the configuration.
+        # The configuration name.
         self.name = name
-        # The example value of the configuration.
+        # The placeholder text for the configuration input.
         self.place_holder = place_holder
         # Specifies whether the configuration is required.
         self.required = required
-        # Child configuration items. Some configuration items depend on the values of other configuration items. These dependent configurations are considered child items of the configurations they depend on.
+        # The sub-items of the configuration. Some configuration items depend on the values of other configuration items. These dependent configurations are represented as sub-items of the items they depend on.
         self.sub_items = sub_items
-        # If the type is file, this parameter specifies the file type, such as .keytab.
+        # The specific file type when the type is file, such as .keytab.
         self.sub_type = sub_type
-        # The type of the configuration. Valid values: boolean, int, map, string, password, and file.
+        # The configuration type. Valid values: boolean, int, map, string, password, and file.
         self.type = type
-        # The value of the configuration.
+        # The configuration value.
         self.value = value
 
     def validate(self):

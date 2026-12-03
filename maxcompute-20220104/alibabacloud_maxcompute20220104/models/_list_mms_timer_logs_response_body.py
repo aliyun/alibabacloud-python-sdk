@@ -13,7 +13,7 @@ class ListMmsTimerLogsResponseBody(DaraModel):
         data: main_models.ListMmsTimerLogsResponseBodyData = None,
         request_id: str = None,
     ):
-        # The returned data.
+        # The response data.
         self.data = data
         # The request ID.
         self.request_id = request_id
@@ -123,7 +123,7 @@ class ListMmsTimerLogsResponseBodyDataObjectList(DaraModel):
         self.action = action
         # The time when the log was created. The format is YYYY-MM-DD HH:mm:ss.
         self.create_time = create_time
-        # The ID of the asynchronous task created by the scheduled task to create a migration job.
+        # The asynchronous task ID of the migration job created by the scheduled task
         self.id = id
         # The log information of the migration job created by the scheduled task.
         self.msg = msg

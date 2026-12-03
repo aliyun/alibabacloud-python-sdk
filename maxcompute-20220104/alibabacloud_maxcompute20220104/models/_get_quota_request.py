@@ -13,9 +13,13 @@ class GetQuotaRequest(DaraModel):
         tenant_id: str = None,
     ):
         self.ak_proven = ak_proven
-        # Specifies whether to include submodules. Valid values: -true: includes submodules. -false (default): does not include submodules.
+        # Specifies whether to include submodules. Valid values:
+        # - true: Includes submodules.
+        # - false: Does not include submodules. This is the default value.
         self.mock = mock
+        # The region.
         self.region = region
+        # The tenant ID.
         self.tenant_id = tenant_id
 
     def validate(self):

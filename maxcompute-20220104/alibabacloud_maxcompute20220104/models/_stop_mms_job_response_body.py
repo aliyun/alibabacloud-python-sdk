@@ -10,9 +10,9 @@ class StopMmsJobResponseBody(DaraModel):
         data: int = None,
         request_id: str = None,
     ):
-        # The data migration ID.
+        # The ID of the data migration.
         self.data = data
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):

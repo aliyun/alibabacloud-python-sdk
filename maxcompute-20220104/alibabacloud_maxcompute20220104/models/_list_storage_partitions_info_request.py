@@ -22,7 +22,7 @@ class ListStoragePartitionsInfoRequest(DaraModel):
     ):
         # Specifies whether to sort the results in ascending order.
         self.asc_order = asc_order
-        # The statistical date at the day level. Specify the time parameter in the YYYYMMdd format.
+        # The statistical date at the day level. Specify the date in the YYYYMMdd format.
         # 
         # This parameter is required.
         self.date = date
@@ -32,15 +32,15 @@ class ListStoragePartitionsInfoRequest(DaraModel):
         self.page_number = page_number
         # The number of entries to return on each page. Default value: 10.
         self.page_size = page_size
-        # The partition name for fuzzy matching.
+        # The partition name prefix for fuzzy matching.
         self.partition_prefix = partition_prefix
         # The region ID.
         self.region = region
-        # The name of the schema.
+        # The schema to which the table belongs.
         self.schema = schema
         # The tenant ID. You can view the tenant ID by logging on to the MaxCompute console and choosing **Tenant Management** > **Tenant Properties** in the left-side navigation pane.
         self.tenant_id = tenant_id
-        # The storage types.
+        # The storage type.
         self.types = types
 
     def validate(self):

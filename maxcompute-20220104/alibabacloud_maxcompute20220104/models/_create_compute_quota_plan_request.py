@@ -13,11 +13,11 @@ class CreateComputeQuotaPlanRequest(DaraModel):
         name: str = None,
         quota: main_models.CreateComputeQuotaPlanRequestQuota = None,
     ):
-        # The name of quota plan.
+        # The name of the new plan. The name must be unique among all plans under the same level-1 quota.
         # 
         # This parameter is required.
         self.name = name
-        # The parameters of quota plan.
+        # The level-1 quota configuration corresponding to the plan. The parameter field is used to specify the elastic reserved CUs for the level-1 quota.
         self.quota = quota
 
     def validate(self):
@@ -54,9 +54,9 @@ class CreateComputeQuotaPlanRequestQuota(DaraModel):
         parameter: main_models.CreateComputeQuotaPlanRequestQuotaParameter = None,
         sub_quota_info_list: List[main_models.CreateComputeQuotaPlanRequestQuotaSubQuotaInfoList] = None,
     ):
-        # The parameters of level-1 quota.
+        # The elastic reserved CU value for the level-1 quota.
         self.parameter = parameter
-        # The list of level-2 quotas.
+        # The complete list of CU configurations for existing level-2 quotas in this plan. The nicknames and the number of level-2 quotas must match the current list under the level-1 quota.
         self.sub_quota_info_list = sub_quota_info_list
 
     def validate(self):
@@ -102,11 +102,11 @@ class CreateComputeQuotaPlanRequestQuotaSubQuotaInfoList(DaraModel):
         nick_name: str = None,
         parameter: main_models.CreateComputeQuotaPlanRequestQuotaSubQuotaInfoListParameter = None,
     ):
-        # The nickname of the level-2 quota.
+        # The nickname of the existing level-2 quota. This nickname is used to match the configuration. No new level-2 quotas are created when the plan is created.
         # 
         # This parameter is required.
         self.nick_name = nick_name
-        # The parameters of the level-2 quota.
+        # The CU configuration for the level-2 quota.
         self.parameter = parameter
 
     def validate(self):
@@ -144,23 +144,22 @@ class CreateComputeQuotaPlanRequestQuotaSubQuotaInfoListParameter(DaraModel):
         max_cu: int = None,
         min_cu: int = None,
     ):
-        # The value of elastic Reserved CUs.
-        # 
-        # > The total number of elastically reserved CUs in all the level-2 quotas is equal to the number of elastically reserved CUs in the level-1 quota.
+        # The elastic reserved CU value.
+        # > 
+        # > - The sum of elasticReservedCU for all level-2 quotas cannot exceed the elasticReservedCU of the level-1 quota.
         # 
         # This parameter is required.
         self.elastic_reserved_cu = elastic_reserved_cu
-        # The value of maxCU in Reserved CUs.
-        # 
-        # > The value of maxCU must be less than or equal to the value of maxCU in the level-1 quota that you purchased.
+        # The upper limit of reserved CUs.
+        # > 
+        # > - The maxCU of a level-2 quota cannot exceed the maxCU of the level-1 quota.
         # 
         # This parameter is required.
         self.max_cu = max_cu
-        # The value of minCU in Reserved CUs.
-        # 
-        # > - The total value of minCU in all the level-2 quotas is equal to the value of minCU in the level-1 quota.
-        # >
-        # > - The value of minCU must be less than or equal to the value of maxCU in the level-2 quota and less than or equal to the value of minCU in the level-1 quota that you purchased.
+        # The guaranteed reserved CUs.
+        # > 
+        # > - The minCU of a level-2 quota cannot exceed its own maxCU.
+        # > - The sum of minCU for all level-2 quotas cannot exceed the minCU of the level-1 quota.
         # 
         # This parameter is required.
         self.min_cu = min_cu
@@ -197,16 +196,12 @@ class CreateComputeQuotaPlanRequestQuotaSubQuotaInfoListParameter(DaraModel):
 
         return self
 
-
-
 class CreateComputeQuotaPlanRequestQuotaParameter(DaraModel):
     def __init__(
         self,
         elastic_reserved_cu: int = None,
     ):
-        # The value of elastic Reserved CUs in the level-1 quota.
-        # 
-        # > The default value is 0. The maximum value of this parameter must be equal to the number of subscription-based reserved CUs and cannot exceed 10,000 CUs.
+        # The elastic reserved CU value.
         # 
         # This parameter is required.
         self.elastic_reserved_cu = elastic_reserved_cu

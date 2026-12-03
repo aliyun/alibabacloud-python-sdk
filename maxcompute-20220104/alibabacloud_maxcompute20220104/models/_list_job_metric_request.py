@@ -18,13 +18,11 @@ class ListJobMetricRequest(DaraModel):
         end_time: int = None,
         start_time: int = None,
     ):
-        # The grouping basis.
-        # 
-        # > Valid values:
-        # > - project: grouping and aggregation by project
-        # > - quota: grouping and aggregation by quota
-        # > - type: grouping and aggregation by job type
-        # > - status: grouping and aggregation by job status
+        # The grouping criterion. Valid values:
+        # - project: grouping and aggregation by project
+        # - quota: grouping and aggregation by quota
+        # - type: grouping and aggregation by job type
+        # - status: grouping and aggregation by job status
         self.group = group
         # The metric information.
         self.metric = metric
@@ -32,7 +30,7 @@ class ListJobMetricRequest(DaraModel):
         self.period = period
         # The list of MaxCompute project names used for filtering.
         self.project = project
-        # The list of compute quota nicknames used for filtering.
+        # The list of compute quota nicknames used for filtering jobs.
         self.quota = quota
         # The metric type.
         self.type = type

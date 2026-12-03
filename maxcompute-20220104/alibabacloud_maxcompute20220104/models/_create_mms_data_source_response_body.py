@@ -49,7 +49,7 @@ class CreateMmsDataSourceResponseBodyData(DaraModel):
         self,
         data_source_id: int = None,
     ):
-        # The data source ID.
+        # The ID of the data source.
         self.data_source_id = data_source_id
 
     def validate(self):

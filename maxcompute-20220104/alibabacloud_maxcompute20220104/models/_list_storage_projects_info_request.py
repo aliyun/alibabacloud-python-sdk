@@ -19,7 +19,7 @@ class ListStorageProjectsInfoRequest(DaraModel):
     ):
         # Specifies whether to sort the results in ascending order.
         self.asc_order = asc_order
-        # The statistical date, in the YYYYMMdd format. Data is collected on a daily basis.
+        # The statistical date. The granularity is day. Specify the time parameter in the `YYYYMMdd` format.
         # 
         # This parameter is required.
         self.date = date
@@ -36,7 +36,7 @@ class ListStorageProjectsInfoRequest(DaraModel):
         self.page_size = page_size
         # The prefix of the MaxCompute project name.
         self.project_prefix = project_prefix
-        # The number of days used for comparison.
+        # The number of days for year-over-year comparison.
         self.recent_days = recent_days
         # The region ID.
         self.region = region

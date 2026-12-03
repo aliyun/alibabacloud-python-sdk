@@ -81,21 +81,21 @@ class GetMmsTableResponseBodyData(DaraModel):
         self.db_id = db_id
         # The database name.
         self.db_name = db_name
-        # The destination MaxCompute table name. By default, this name matches the original table name.
+        # The name of the destination MaxCompute table. By default, this name is the same as the source table name.
         self.dst_name = dst_name
-        # The destination MaxCompute project name.
+        # The name of the destination MaxCompute project.
         self.dst_project_name = dst_project_name
-        # The destination MaxCompute schema name. This value is null if the destination MaxCompute project does not enable the schema layer.
+        # The name of the destination MaxCompute schema. If the schema layer is not enabled for the destination MaxCompute project, this value is null.
         self.dst_schema_name = dst_schema_name
         # Other information stored in JSON format.
         self.extra = extra
-        # Indicates whether the table is a partitioned table.
+        # Specifies whether the table is a partitioned table.
         self.has_partitions = has_partitions
-        # The table ID.
+        # table ID
         self.id = id
-        # The input format.
+        # inputFormat
         self.input_format = input_format
-        # The last DDL time.
+        # lastDdlTime
         self.last_ddl_time = last_ddl_time
         # The storage location of the table.
         self.location = location
@@ -103,21 +103,21 @@ class GetMmsTableResponseBodyData(DaraModel):
         self.name = name
         # The number of rows.
         self.num_rows = num_rows
-        # The output format.
+        # outputFormat
         self.output_format = output_format
-        # The owner of the table.
+        # The table owner.
         self.owner = owner
         # The number of partitions.
         self.partitions = partitions
-        # The number of partitions that are being migrated.
+        # The number of partitions being migrated.
         self.partitions_doing = partitions_doing
-        # The number of partitions that are migrated.
+        # The number of partitions that have been migrated.
         self.partitions_done = partitions_done
         # The number of partitions that failed to be migrated.
         self.partitions_failed = partitions_failed
         # The table schema.
         self.schema = schema
-        # The serializer/deserializer (SerDe).
+        # serde
         self.serde = serde
         # The data size in bytes.
         self.size = size
@@ -129,7 +129,7 @@ class GetMmsTableResponseBodyData(DaraModel):
         self.status = status
         # The table type.
         self.type = type
-        # Indicates whether the metadata is updated.
+        # Specifies whether the metadata is updated.
         self.updated = updated
 
     def validate(self):
@@ -318,13 +318,13 @@ class GetMmsTableResponseBodyDataSchema(DaraModel):
         name: str = None,
         partitions: List[main_models.GetMmsTableResponseBodyDataSchemaPartitions] = None,
     ):
-        # All common columns.
+        # All regular columns.
         self.columns = columns
-        # The comment of the table.
+        # The table comment.
         self.comment = comment
         # The table name.
         self.name = name
-        # All partition key columns.
+        # All partition columns.
         self.partitions = partitions
 
     def validate(self):
@@ -391,15 +391,15 @@ class GetMmsTableResponseBodyDataSchemaPartitions(DaraModel):
         nullable: bool = None,
         type: str = None,
     ):
-        # The comment of the column.
+        # The column comment.
         self.comment = comment
         # The default value of the column.
         self.default_value = default_value
         # The column name.
         self.name = name
-        # Indicates whether the column can be null.
+        # Specifies whether the column is nullable.
         self.nullable = nullable
-        # The data type of the column.
+        # The column type.
         self.type = type
 
     def validate(self):
@@ -455,15 +455,15 @@ class GetMmsTableResponseBodyDataSchemaColumns(DaraModel):
         nullable: bool = None,
         type: str = None,
     ):
-        # The comment of the column.
+        # The column comment.
         self.comment = comment
         # The default value of the column.
         self.default_value = default_value
         # The column name.
         self.name = name
-        # Indicates whether the column can be null.
+        # Specifies whether the column is nullable.
         self.nullable = nullable
-        # The data type of the column.
+        # The column type.
         self.type = type
 
     def validate(self):

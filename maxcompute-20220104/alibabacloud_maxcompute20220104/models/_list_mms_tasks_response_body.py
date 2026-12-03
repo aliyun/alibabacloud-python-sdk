@@ -134,7 +134,7 @@ class ListMmsTasksResponseBodyDataObjectList(DaraModel):
         table_id: int = None,
         type: str = None,
     ):
-        # The task creation time. The format is YYYY-MM-DD HH:mm:ss.
+        # The task creation time. Format: YYYY-MM-DD HH:mm:ss.
         self.create_time = create_time
         # The source database ID.
         self.db_id = db_id
@@ -144,7 +144,7 @@ class ListMmsTasksResponseBodyDataObjectList(DaraModel):
         self.dst_schema_name = dst_schema_name
         # The destination MaxCompute table.
         self.dst_table_name = dst_table_name
-        # The end time. The format is YYYY-MM-DD HH:mm:ss.
+        # The end time. Format: YYYY-MM-DD HH:mm:ss.
         self.end_time = end_time
         # The migration task ID.
         self.id = id
@@ -162,11 +162,11 @@ class ListMmsTasksResponseBodyDataObjectList(DaraModel):
         self.source_name = source_name
         # The source database name.
         self.src_db_name = src_db_name
-        # The source schema name. This is the schema in the three-level namespace.
+        # The source schema name in the three-level namespace.
         self.src_schema_name = src_schema_name
         # The source table name.
         self.src_table_name = src_table_name
-        # The start time. The format is YYYY-MM-DD HH:mm:ss.
+        # The start time. Format: YYYY-MM-DD HH:mm:ss.
         self.start_time = start_time
         # The migration task status.
         self.status = status

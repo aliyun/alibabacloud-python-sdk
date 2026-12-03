@@ -15,7 +15,7 @@ class ListRolesResponseBody(DaraModel):
     ):
         # The returned data.
         self.data = data
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):
@@ -51,7 +51,7 @@ class ListRolesResponseBodyData(DaraModel):
         self,
         roles: List[main_models.ListRolesResponseBodyDataRoles] = None,
     ):
-        # The MaxCompute project-level roles.
+        # The list of roles.
         self.roles = roles
 
     def validate(self):
@@ -90,11 +90,11 @@ class ListRolesResponseBodyDataRoles(DaraModel):
         policy: str = None,
         type: str = None,
     ):
-        # The ACL-based permissions that are granted to the role.
+        # The ACL authorization information of the role.
         self.acl = acl
         # The name of the role.
         self.name = name
-        # The policy that is attached to the role.
+        # The policy authorization information of the role.
         self.policy = policy
         # The type of the role.
         self.type = type
@@ -149,17 +149,17 @@ class ListRolesResponseBodyDataRolesAcl(DaraModel):
         resource: List[main_models.ListRolesResponseBodyDataRolesAclResource] = None,
         table: List[main_models.ListRolesResponseBodyDataRolesAclTable] = None,
     ):
-        # The function.
+        # The functions.
         self.function = function
-        # The instance.
+        # The instances.
         self.instance = instance
-        # The package.
+        # Package
         self.package = package
-        # The project.
+        # The projects.
         self.project = project
-        # The resource.
+        # The resources.
         self.resource = resource
-        # The table.
+        # The tables.
         self.table = table
 
     def validate(self):
@@ -271,7 +271,7 @@ class ListRolesResponseBodyDataRolesAclTable(DaraModel):
         actions: List[str] = None,
         name: str = None,
     ):
-        # The operations that were performed on the table.
+        # The operations on the table.
         self.actions = actions
         # The name of the table.
         self.name = name
@@ -308,7 +308,7 @@ class ListRolesResponseBodyDataRolesAclResource(DaraModel):
         actions: List[str] = None,
         name: str = None,
     ):
-        # The operations that were performed on the resource.
+        # The operations on the resource.
         self.actions = actions
         # The name of the resource.
         self.name = name
@@ -345,7 +345,7 @@ class ListRolesResponseBodyDataRolesAclProject(DaraModel):
         actions: List[str] = None,
         name: str = None,
     ):
-        # The operations that were performed on the project.
+        # The operations on the project.
         self.actions = actions
         # The name of the MaxCompute project.
         self.name = name
@@ -382,7 +382,7 @@ class ListRolesResponseBodyDataRolesAclPackage(DaraModel):
         actions: List[str] = None,
         name: str = None,
     ):
-        # The operations that were performed on the package.
+        # The operations on the package.
         self.actions = actions
         # The name of the package.
         self.name = name
@@ -419,7 +419,7 @@ class ListRolesResponseBodyDataRolesAclInstance(DaraModel):
         actions: List[str] = None,
         name: str = None,
     ):
-        # The operations that were performed on the instance.
+        # The operations on the instance.
         self.actions = actions
         # The name of the instance.
         self.name = name
@@ -456,7 +456,7 @@ class ListRolesResponseBodyDataRolesAclFunction(DaraModel):
         actions: List[str] = None,
         name: str = None,
     ):
-        # The operations that were performed on the function.
+        # The operations on the function.
         self.actions = actions
         # The name of the function.
         self.name = name

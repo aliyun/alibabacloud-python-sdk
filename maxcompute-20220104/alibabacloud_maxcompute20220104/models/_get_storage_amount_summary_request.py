@@ -11,7 +11,7 @@ class GetStorageAmountSummaryRequest(DaraModel):
         region: str = None,
         tenant_id: str = None,
     ):
-        # The date for statistics collection. The value is at the day level and must be in the YYYYMMdd format.
+        # The statistical date at the day level. Specify the time parameter in the YYYYMMdd format.
         self.date = date
         # The region ID.
         self.region = region

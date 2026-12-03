@@ -11,9 +11,9 @@ class KillJobsResponseBody(DaraModel):
         http_code: int = None,
         request_id: str = None,
     ):
-        # The returned data.
+        # Returns success if the operation is successful.
         self.data = data
-        # Indicates whether the operation was successful. If the value is not empty and is not 200, the operation failed.
+        # Indicates whether the operation is successful. If the value is not empty and is not 200, the operation failed.
         self.http_code = http_code
         # The request ID.
         self.request_id = request_id
