@@ -1,3 +1,6 @@
+2026-12-03 Version: 1.1.3
+- Generated python 2019-06-01 for smc.
+
 2025-09-17 Version: 1.1.2
 - Update API DescribeReplicationJobs: add response parameters Body.ReplicationJobs.$.WorkgroupId.
 
