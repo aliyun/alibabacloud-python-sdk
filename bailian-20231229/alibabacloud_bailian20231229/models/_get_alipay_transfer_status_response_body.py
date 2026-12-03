@@ -61,39 +61,39 @@ class GetAlipayTransferStatusResponseBodyData(DaraModel):
         trans_amount: str = None,
         wallet_item_code: str = None,
     ):
-        # The sub-account ID (ignored by the API).
+        # The ID of the sub-account. This field is ignored by the API.
         self.account_id = account_id
-        # The payment details (ignored by the API).
+        # The payment details. This field is ignored by the API.
         self.alipay_order_detail = alipay_order_detail
-        # The Alipay order ID.
+        # The ID of the Alipay order.
         self.alipay_order_id = alipay_order_id
-        # The code associated with the tipping.
+        # The code corresponding to the tipping.
         self.code = code
-        # The creator (ignored by the API).
+        # The creator. This field is ignored by the API.
         self.creator = creator
-        # The primary account ID (ignored by the API).
+        # The ID of the primary account. This field is ignored by the API.
         self.main_account_id = main_account_id
-        # The modifier (ignored by the API).
+        # The modifier. This field is ignored by the API.
         self.modifier = modifier
-        # The tipping link (ignored by the API).
+        # The tipping link. This field is ignored by the API.
         self.qr_url = qr_url
-        # The ownership status of the tipping application.
+        # The ownership status of the tipped application.
         self.scope = scope
         # The tipping status. Valid values:
-        # - 1: Succeeded.
+        # - 1: Success.
         # - 0: Deleted.
-        # - 2: Pending tipping.
+        # - 2: Pending.
         # - 3: Canceled.
         # - 4: Refunded.
         # - 5: Closed.
         # - 6: Failed.
         # - 7: Disputed or abnormal.
         self.status = status
-        # The transfer title.
+        # The title of the transfer.
         self.title = title
-        # The total order amount. Unit: CNY.
+        # The total amount of the order, in CNY.
         self.trans_amount = trans_amount
-        # The Alipay product wallet code.
+        # The code of the Alipay commodity wallet.
         self.wallet_item_code = wallet_item_code
 
     def validate(self):

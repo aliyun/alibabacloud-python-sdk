@@ -17,17 +17,17 @@ class ApplyTempStorageLeaseResponseBody(DaraModel):
         status: str = None,
         success: bool = None,
     ):
-        # The status code.
+        # The error status code.
         self.code = code
-        # The returned data fields.
+        # The business data field.
         self.data = data
         # The error message.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # The HTTP status code returned.
+        # The status code returned by the API operation.
         self.status = status
-        # Indicates whether the request was successful.
+        # Indicates whether the API operation is successful.
         self.success = success
 
     def validate(self):
@@ -88,9 +88,9 @@ class ApplyTempStorageLeaseResponseBodyData(DaraModel):
         param: main_models.ApplyTempStorageLeaseResponseBodyDataParam = None,
         temp_storage_lease_id: str = None,
     ):
-        # HTTP parameters used for uploading the file.
+        # The HTTP parameters used to upload the file.
         self.param = param
-        # Unique lease ID. This parameter is required when retrieving the uploaded file within the application later.
+        # The unique ID of the lease. This parameter is required when you retrieve the uploaded file in the application.
         self.temp_storage_lease_id = temp_storage_lease_id
 
     def validate(self):
@@ -128,11 +128,13 @@ class ApplyTempStorageLeaseResponseBodyDataParam(DaraModel):
         method: str = None,
         url: str = None,
     ):
-        # K-V fields to be included in the Header; both Key and Value are strings.
+        # The key-value pairs to be included in the HTTP header. Both keys and values are strings.
         self.headers = headers
-        # HTTP method for the call. Valid values: PUT POST
+        # The HTTP method. Valid values:
+        # - PUT
+        # - POST
         self.method = method
-        # Authorized URL for the file upload.
+        # The authorized URL for uploading the file.
         self.url = url
 
     def validate(self):

@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Dict
 
 from alibabacloud_bailian20231229 import models as main_models
+from alibabacloud_gateway_pop.client import Client as GatewayClientClient
 from alibabacloud_tea_openapi import utils_models as open_api_util_models
 from alibabacloud_tea_openapi.client import Client as OpenApiClient
 from alibabacloud_tea_openapi.utils import Utils
@@ -21,6 +22,9 @@ class Client(OpenApiClient):
         config: open_api_util_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'bailian'
+        gateway_client = GatewayClientClient()
+        self._spi = gateway_client
         self._endpoint_rule = 'regional'
         self.check_config(config)
         self._endpoint = self.get_endpoint('bailian', self._region_id, self._endpoint_rule, self._network, self._suffix, self._endpoint_map, self._endpoint)
@@ -3784,6 +3788,90 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.list_chunks_with_options_async(workspace_id, request, headers, runtime)
+
+    def list_connector_2instance_with_options(
+        self,
+        workspace_id: str,
+        request: main_models.ListConnector2InstanceRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListConnector2InstanceResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListConnector2Instance',
+            version = '2023-12-29',
+            protocol = 'HTTPS',
+            pathname = f'/{DaraURL.percent_encode(workspace_id)}/connector2/instance',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListConnector2InstanceResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_connector_2instance_with_options_async(
+        self,
+        workspace_id: str,
+        request: main_models.ListConnector2InstanceRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListConnector2InstanceResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListConnector2Instance',
+            version = '2023-12-29',
+            protocol = 'HTTPS',
+            pathname = f'/{DaraURL.percent_encode(workspace_id)}/connector2/instance',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListConnector2InstanceResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_connector_2instance(
+        self,
+        workspace_id: str,
+        request: main_models.ListConnector2InstanceRequest,
+    ) -> main_models.ListConnector2InstanceResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_connector_2instance_with_options(workspace_id, request, headers, runtime)
+
+    async def list_connector_2instance_async(
+        self,
+        workspace_id: str,
+        request: main_models.ListConnector2InstanceRequest,
+    ) -> main_models.ListConnector2InstanceResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_connector_2instance_with_options_async(workspace_id, request, headers, runtime)
 
     def list_file_with_options(
         self,

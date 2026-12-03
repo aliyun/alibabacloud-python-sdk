@@ -16,27 +16,24 @@ class ListChunksRequest(DaraModel):
         page_num: int = None,
         page_size: int = None,
     ):
-        # An array of field names used to filter non-private fields (those not prefixed with an underscore _) in the Metadata field returned by this operation. By default, Fields is empty, and all non-private fields in Metadata are returned. To return only specific non-private fields in Metadata, such as title, pass title in this parameter.
+        # Fields is an array of field names used to filter non-private fields (prefixed with an underscore) in the Metadata field returned by this operation. By default, if Fields is empty, all non-private fields in the Metadata field are returned. If you want the returned Metadata field to contain only specific non-private fields, such as title, pass title here.
         # 
         # Default value: empty.
         self.fields = fields
         # <props="china">
         # 
-        # The file ID, which is the `FileId` returned by the **AddFile** operation. This field is not required for data query or image Q&A knowledge bases. This field is required for document search or audio/video search knowledge bases. You can also obtain the file ID by clicking the ID icon next to the file name on the Files tab of [Application Data](https://bailian.console.aliyun.com/?tab=app#/data-center). You can use the file ID to filter the returned chunks. Default value: empty.
+        # The file ID, which is the FileId returned by the **AddFile** operation. You do not need to pass this field for data query or image Q&A knowledge bases. You must pass this field for document search or audio/video search knowledge bases. You can also obtain the file ID by going to the **Files** tab on the [Application Data](https://bailian.console.aliyun.com/?tab=app#/data-center) page and clicking the ID icon next to the file name. You can use the file ID to filter the returned chunks. Default value: empty.
         # 
         # 
         # 
         # 
         # <props="intl">
         # 
-        # The file ID, which is the `FileId` returned by the **AddFile** operation. This field is not required for data query or image Q&A knowledge bases. This field is required for document search knowledge bases. You can also obtain the file ID by clicking the ID icon next to the file name on the Files tab of
-        # [Application Data](https://modelstudio.console.alibabacloud.com/?tab=app#/data-center). You can use the file ID to filter the returned chunks. Default value: empty.
-        # 
-        # .
+        # The file ID, which is the FileId returned by the **AddFile** operation. You do not need to pass this field for data query or image Q&A knowledge bases. You must pass this field for document search knowledge bases. You can also obtain the file ID by going to the **Files** tab on the [Application Data](https://modelstudio.console.alibabacloud.com/?tab=app#/data-center) page and clicking the ID icon next to the file name. You can use the file ID to filter the returned chunks. Default value: empty.
         self.file_id = file_id
-        # The file ID field in the legacy Model Studio SDK. The usage and default value are identical to those of the `FileId` field. If you are using the following versions (or later) of the Model Studio SDK, use the `FileId` field instead. If you are using the SWIFT Model Studio SDK, continue to use this field.
+        # This field is the file ID field in the legacy Alibaba Cloud Model Studio SDK. Its usage and default value are exactly the same as those of the FileId field. If you use the Alibaba Cloud Model Studio SDK of the following versions or later, we recommend that you use the FileId field to specify the file ID. If you use the Swift Alibaba Cloud Model Studio SDK, continue to use this field.
         # 
-        # - Java (async): 1.0.18
+        # - Java (asynchronous): 1.0.18
         # - Java: 1.10.2
         # - TypeScript: 1.10.2
         # - Go: 1.10.2
@@ -45,15 +42,15 @@ class ListChunksRequest(DaraModel):
         # - C#: 1.10.2
         # - C++: 1.10.17
         # 
-        # > **How to check the Model Studio SDK version**: Visit the <props="china">[Model Studio SDK center](https://api.aliyun.com/api-tools/sdk/bailian?version=2023-12-29)<props="intl">[Model Studio SDK center](https://api.alibabacloud.com/api-tools/sdk/bailian?version=2023-12-29), click "**Install**" in the left-side navigation pane, set the API version to "**2023-12-29**", select your programming language, and then click "**History Versions**" to view the version.
+        # > **How to check the Alibaba Cloud Model Studio SDK version**: Go to the <props="china">[Alibaba Cloud Model Studio SDK Center](https://api.aliyun.com/api-tools/sdk/bailian?version=2023-12-29)<props="intl">[Alibaba Cloud Model Studio SDK Center](https://api.alibabacloud.com/api-tools/sdk/bailian?version=2023-12-29), click **Install** in the left-side navigation pane, select **2023-12-29** for the API version, select your programming language, and then click **Historical Versions**.
         self.filed = filed
-        # The knowledge base ID, which is the `Data.Id` returned by the **CreateIndex** operation.
+        # The knowledge base ID, which is the Data.Id returned by the **CreateIndex** operation.
         # 
         # This parameter is required.
         self.index_id = index_id
-        # The page number to query. Minimum value: 1. Default value: 1.
+        # The page number to query. Pages start from 1. Default value: 1.
         self.page_num = page_num
-        # The number of text chunks to display per page in a paged query. Maximum value: 100. Default value: 10.
+        # Specifies the number of text chunks to display per page in a paging query. Maximum value: 100. Default value: 10.
         self.page_size = page_size
 
     def validate(self):

@@ -231,7 +231,7 @@ class ListIndicesResponseBodyDataIndices(DaraModel):
         # - gte-rerank: gte-rerank reranking.
         self.rerank_model_name = rerank_model_name
         # The sentence separator. If multiple separators are used, they are separated by |. Valid values:
-        # - \\
+        # - \
         # : line break
         # - ，: Chinese comma
         # - ,: English comma

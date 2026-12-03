@@ -12,7 +12,7 @@ class ListMemoryNodesRequest(DaraModel):
     ):
         # The maximum number of results to return.
         self.max_results = max_results
-        # The pagination token returned from a previous request. If specified, the query results are paginated based on the previous request.
+        # The pagination token returned by the previous request. If you specify this parameter, the current query results are paginated based on the results of the previous request.
         self.next_token = next_token
 
     def validate(self):

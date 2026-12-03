@@ -12,7 +12,7 @@ class GetAlipayTransferStatusRequest(DaraModel):
     ):
         # The tipping code returned by the Alipay tipping link request.
         self.code = code
-        # The Bailian workspace ID.
+        # The ID of the Model Studio workspace.
         self.workspace_id = workspace_id
 
     def validate(self):

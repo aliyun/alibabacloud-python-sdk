@@ -10,9 +10,9 @@ class CreateMemoryNodeResponseBody(DaraModel):
         memory_node_id: str = None,
         request_id: str = None,
     ):
-        # The memory node ID.
+        # The ID of the memory snippet.
         self.memory_node_id = memory_node_id
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):

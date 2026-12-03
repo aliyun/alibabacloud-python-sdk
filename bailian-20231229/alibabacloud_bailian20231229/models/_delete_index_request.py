@@ -9,7 +9,7 @@ class DeleteIndexRequest(DaraModel):
         self,
         index_id: str = None,
     ):
-        # The knowledge base ID, which is the `Data.Id` returned by the **CreateIndex** operation.
+        # The knowledge base ID, which is the Data.Id returned by the **CreateIndex** operation.
         # 
         # This parameter is required.
         self.index_id = index_id

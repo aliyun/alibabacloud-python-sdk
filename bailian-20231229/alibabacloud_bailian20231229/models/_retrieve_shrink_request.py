@@ -23,8 +23,8 @@ class RetrieveShrinkRequest(DaraModel):
         search_filters_shrink: str = None,
         sparse_similarity_top_k: int = None,
     ):
-        # The top K value for AISearch. The system generates a vector for the input text and retrieves the top K text chunks in the knowledge base that are most similar to the vector representation. Valid values: 0 to 100.
-        # The sum of DenseSimilarityTopK and SparseSimilarityTopK must be less than or equal to 200.
+        # The top K value for AISearch. The system generates a vector for the input text to retrieve the top K text chunks in the knowledge base that are most similar to the vector representation. Valid values: 0 to 100.
+        # The sum of `DenseSimilarityTopK` and `SparseSimilarityTopK` must be less than or equal to 200.
         # 
         # Default value: 100.
         self.dense_similarity_top_k = dense_similarity_top_k
@@ -34,17 +34,17 @@ class RetrieveShrinkRequest(DaraModel):
         # 
         # Default value: true.
         self.enable_reranking = enable_reranking
-        # Specifies whether to enable <props="china">[multi-turn conversation rewriting](https://help.aliyun.com/model-studio/use-cases/rag-optimization#b7031e2ad6cji)<props="intl">[multi-turn conversation rewriting](https://www.alibabacloud.com/help/model-studio/use-cases/rag-optimization#b7031e2ad6cji).
-        # Valid values:
+        # Specifies whether to enable <props="china">[multi-turn conversation rewriting](https://help.aliyun.com/model-studio/use-cases/rag-optimization#b7031e2ad6cji)<props="intl">[multi-turn conversation rewriting](https://www.alibabacloud.com/help/model-studio/use-cases/rag-optimization#b7031e2ad6cji). Valid values:
         # - true: Enabled.
         # - false: Disabled.
         # 
         # Default value: false.
         self.enable_rewrite = enable_rewrite
+        # The optional extended information, which includes the uniqueId string field.
         self.extra_shrink = extra_shrink
-        # The URLs of the images passed in the query.
+        # Supports passing image URLs when asking a question.
         self.images_shrink = images_shrink
-        # The ID of the knowledge base, which is the Data.Id returned by the CreateIndex operation.
+        # The ID of the knowledge base, which is the `Data.Id` returned by the **CreateIndex** operation.
         # 
         # > - Make sure that the corresponding knowledge base is created and not deleted.
         # 
@@ -52,15 +52,15 @@ class RetrieveShrinkRequest(DaraModel):
         self.index_id = index_id
         # The input text, which is the original input prompt. The length and characters of Query are not limited.
         self.query = query
-        # <props="china">[Multi-turn conversation rewriting](https://help.aliyun.com/model-studio/use-cases/rag-optimization#b7031e2ad6cji)<props="intl">[Multi-turn conversation rewriting](https://www.alibabacloud.com/help/model-studio/use-cases/rag-optimization#b7031e2ad6cji) allows you to pass in your own managed conversation history. This parameter takes effect only when EnableRewrite is set to **true**. Otherwise, it does not take effect even if you specify it.
+        # <props="china">[Multi-turn conversation rewriting](https://help.aliyun.com/model-studio/use-cases/rag-optimization#b7031e2ad6cji)<props="intl">[Multi-turn conversation rewriting](https://www.alibabacloud.com/help/model-studio/use-cases/rag-optimization#b7031e2ad6cji) allows you to pass in your own managed conversation history. This takes effect only when EnableRewrite is set to **true**. Otherwise, it does not take effect even if it is passed.
         self.query_history_shrink = query_history_shrink
         # The reranking configuration.
         self.rerank_shrink = rerank_shrink
-        # The similarity threshold. This threshold specifies the minimum similarity score allowed for recalled text chunks and is used to filter the text chunks returned by the ranking model. Only text chunks with a score greater than this value are recalled. Valid values: 0.01 to 1.00. This parameter has a higher priority than the similarity threshold configured for the knowledge base.
+        # The similarity threshold. This threshold specifies the minimum similarity score allowed for recalled text chunks. It is used to filter the text chunks returned by the ranking model, meaning that only text chunks with a score exceeding this value are recalled. Valid values: 0.01 to 1.00. This parameter takes precedence over the similarity threshold configured for the knowledge base.
         # 
         # If no specific value is specified, the similarity threshold configured for the knowledge base is used by default.
         self.rerank_min_score = rerank_min_score
-        # The top N text chunks to return after reranking. Valid values: 1 to 20. Default value: 5.
+        # The top N returned data after reranking. Valid values: 1 to 20. Default value: 5.
         self.rerank_top_n = rerank_top_n
         # The multi-turn conversation rewriting configuration.
         self.rewrite_shrink = rewrite_shrink
@@ -70,12 +70,11 @@ class RetrieveShrinkRequest(DaraModel):
         # 
         # Default value: false.
         self.save_retriever_history = save_retriever_history
-        # The personalized retrieval conditions, such as tags, configured by using SearchFilter to filter semantic retrieval results and exclude information irrelevant to the query.
-        # The filtering logic takes effect when the is_displayed_chunk_content parameter is set to true. For more information, see [Knowledge base SearchFilters](https://help.aliyun.com/document_detail/2869641.html).
+        # Supports setting personalized retrieval conditions (such as tags) through SearchFilter to filter semantic retrieval results and exclude information irrelevant to the query.
+        # Set the is_displayed_chunk_content parameter to true to enable the filtering logic. For more information, see [Knowledge base SearchFilters](https://help.aliyun.com/document_detail/2869641.html).
         self.search_filters_shrink = search_filters_shrink
-        # The top K value for keyword retrieval. The system retrieves chunks from the knowledge base that are an exact match for the keywords in the input text. This helps you filter out irrelevant text chunks and provides more accurate results.
-        # Valid values: 0 to 100.
-        # The sum of DenseSimilarityTopK and SparseSimilarityTopK must be less than or equal to 200.
+        # The top K value to retrieve by keyword, which searches the knowledge base to retrieve chunks that are an exact match for the keywords in the input text. This helps you filter out irrelevant text chunks and provide more accurate results. Valid values: 0 to 100.
+        # The sum of `DenseSimilarityTopK` and `SparseSimilarityTopK` must be less than or equal to 200.
         # 
         # Default value: 100.
         self.sparse_similarity_top_k = sparse_similarity_top_k

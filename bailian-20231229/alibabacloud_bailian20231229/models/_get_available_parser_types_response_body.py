@@ -19,7 +19,7 @@ class GetAvailableParserTypesResponseBody(DaraModel):
     ):
         # The error code returned.
         self.code = code
-        # The business data returned upon a successful request.
+        # The business data returned when the request succeeds.
         self.data = data
         # The error message.
         self.message = message
@@ -92,7 +92,7 @@ class GetAvailableParserTypesResponseBodyData(DaraModel):
     ):
         # The file type, which is the same as the FileType input parameter.
         self.file_type = file_type
-        # The list of parsers supported for the specified file type.
+        # The list of parsers supported by the current file type.
         self.parser_list = parser_list
 
     def validate(self):
@@ -138,10 +138,10 @@ class GetAvailableParserTypesResponseBodyDataParserList(DaraModel):
         # The display name of the parsing method.
         self.display_name = display_name
         # The parser code. Valid values:
-        # - DOCMIND: Intelligent Document Parsing.
-        # - DOCMIND_DIGITAL: Electronic Document Parsing.
-        # - DOCMIND_LLM_VERSION: LLM-based Document Parsing.
-        # - DASH_QWEN_VL_PARSER: Qwen-VL Parsing.
+        # - DOCMIND: Intelligent document parsing.
+        # - DOCMIND_DIGITAL: Electronic document parsing.
+        # - DOCMIND_LLM_VERSION: LLM-based document parsing.
+        # - DASH_QWEN_VL_PARSER: Qwen-VL parsing.
         self.parser = parser
 
     def validate(self):

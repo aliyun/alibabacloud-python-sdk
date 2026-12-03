@@ -10,11 +10,11 @@ class CreatePromptTemplateRequest(DaraModel):
         content: str = None,
         name: str = None,
     ):
-        # Prompt template content.
+        # The prompt template content.
         # 
         # This parameter is required.
         self.content = content
-        # Template name.
+        # The template name.
         # 
         # This parameter is required.
         self.name = name

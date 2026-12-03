@@ -17,12 +17,12 @@ class AddChunkShrinkRequest(DaraModel):
         self.pipeline_id = pipeline_id
         # The file ID.
         self.data_id = data_id
-        # The chunk content to insert, passed as key-value pairs. For document search knowledge bases, use the following fixed key list:
-        # - content (**String**): **Required**. The body content of the chunk.
+        # The content information of the inserted chunks, passed in as key-value pairs. Document search knowledge bases use a fixed list of keys:
+        # - content (**String**): **Required**. The text content of the chunk.
         # - title (**String**): **Optional**. The title of the chunk.
-        # - image_urls (**Array**): **Optional**. Image URLs included in the chunk. A maximum of 10 images are supported.
+        # - image_urls (**Array**): **Optional**. The image URLs included in the chunk. A maximum of 10 images are supported.
         # 
-        # For data query and image Q&A knowledge bases, the keys are not fixed and are determined by the data source spreadsheet of the knowledge base. The key is the Excel column header, and the value is the corresponding column value.
+        # For data query and image question answering knowledge bases, the keys are not fixed and are determined by the data source table of the knowledge base. The key is the Excel column header, and the value is the value of the corresponding column.
         self.field_shrink = field_shrink
 
     def validate(self):

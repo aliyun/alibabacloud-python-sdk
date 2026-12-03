@@ -13,7 +13,7 @@ class DeleteIndexResponseBody(DaraModel):
         status: str = None,
         success: bool = None,
     ):
-        # The error code.
+        # The error status code.
         self.code = code
         # The error message.
         self.message = message
@@ -21,9 +21,9 @@ class DeleteIndexResponseBody(DaraModel):
         self.request_id = request_id
         # The status code returned by the operation.
         self.status = status
-        # Indicates whether the operation was successful. Valid values:
-        # - true: The call was successful.
-        # - false: The call failed.
+        # Indicates whether the operation is successful. Valid values:
+        # - true: The operation is successful.
+        # - false: The operation failed.
         self.success = success
 
     def validate(self):

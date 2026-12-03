@@ -17,7 +17,7 @@ class UpdateIndexResponseBody(DaraModel):
     ):
         # The status code.
         self.code = code
-        # The data field returned by the operation.
+        # The business data field.
         self.data = data
         # The error message.
         self.message = message
@@ -25,11 +25,11 @@ class UpdateIndexResponseBody(DaraModel):
         self.request_id = request_id
         # The status code returned by the operation.
         self.status = status
-        # Indicates whether the call was successful. Valid values:
+        # Indicates whether the operation is successful. Valid values:
         # 
-        # true: The call was successful.
+        # - true: Successful.
         # 
-        # false: The call failed.
+        # - false: Failed.
         self.success = success
 
     def validate(self):

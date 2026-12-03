@@ -19,7 +19,7 @@ class DeleteIndexDocumentResponseBody(DaraModel):
     ):
         # The error code.
         self.code = code
-        # The business data field returned by the operation.
+        # The business data field.
         self.data = data
         # The error message.
         self.message = message
@@ -27,9 +27,9 @@ class DeleteIndexDocumentResponseBody(DaraModel):
         self.request_id = request_id
         # The status code returned by the operation.
         self.status = status
-        # Indicates whether the operation was successful. Valid values:
-        # - true: The operation was successful.
-        # - false: The operation failed.
+        # Indicates whether the call was successful. Valid values:
+        # - true: The call was successful.
+        # - false: The call failed.
         self.success = success
 
     def validate(self):
@@ -89,7 +89,7 @@ class DeleteIndexDocumentResponseBodyData(DaraModel):
         self,
         deleted_document: List[str] = None,
     ):
-        # The list of successfully deleted file IDs.
+        # The list of IDs of the files that were successfully deleted.
         self.deleted_document = deleted_document
 
     def validate(self):

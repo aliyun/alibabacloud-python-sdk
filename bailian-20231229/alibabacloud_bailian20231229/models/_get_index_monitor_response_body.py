@@ -20,63 +20,59 @@ class GetIndexMonitorResponseBody(DaraModel):
         self.code = code
         # The core data object of the response.
         # 
-        # **pipelineCommercialType** (String): The edition of the knowledge base.
+        # **pipelineCommercialType** (String): The knowledge base edition.
         # 
-        # - standard: Standard Edition
+        # - standard: Standard Edition.
         # 
-        # - enterprise: Ultimate Edition
+        # - enterprise: Ultimate Edition.
         # 
         # **storageMonitorData** (Object): The storage monitoring data of the knowledge base.
         # 
-        # - indexStorageLimit (Number): The index storage limit of the knowledge base, in GB.
+        # - indexStorageLimit (Number): The index storage quota of the knowledge base, in GB.
         # 
         # - indexStorageUsage (Number): The current index storage usage of the knowledge base, in GB.
         # 
-        # **pipelineCommercialCu** (Integer): The number of RCU for the Ultimate Edition knowledge base. For example: 2.
+        # **pipelineCommercialCu** (Integer): The RCU of the Ultimate Edition knowledge base, such as 2.
         # 
-        # **qpsMonitorData** (Object): The aggregated retrieval monitoring data for the knowledge base over the entire query period.
+        # **qpsMonitorData** (Object): The retrieve (QPS) aggregation monitoring data of the knowledge base over the entire query period.
         # 
-        # - peakQps (Integer): The peak QPS over the entire time period.
+        # - peakQps (Integer): The peak QPS over the entire period.
         # 
-        # - totalRequests (Integer): The total number of requests over the entire time period.
+        # - totalRequests (Integer): The total number of requests over the entire period.
         # 
-        # - avgQpsOfActiveSeconds (Number): The average QPS during active seconds over the entire time period. Active seconds are seconds in which calls were made.
+        # - avgQpsOfActiveSeconds (Number): The average QPS of all active seconds (seconds with invoke operations) over the entire period.
         # 
-        # - monitorData (Array): An array of detailed monitoring data broken down by time window. Each object in the array represents the performance statistics for a single time window.
+        # - monitorData (Array): The detailed monitoring data array divided by time windows. Each object in the array represents the statistics information of a time window.
         # 
-        #   <details>
         # 
-        #   <summary>
+        #     <details>
+        #     <summary>Sub property</summary>
+        #     
+        #     - successData (Object): The statistics information of successful requests within the window.
         # 
-        #   Sub-properties
+        #     - limitData (Object): The statistics information of throttled requests within the window.
         # 
-        #   </summary>
+        #     - failData (Object): The statistics information of failed invoke operations within the window.
         # 
-        #   - successData (Object): The statistics for successful requests within this window.
+        #     - peakQpsInWindowRange (Integer): The total peak QPS (successful + throttled + failed) within the window.
         # 
-        #   - limitData (Object): The statistics for rate-limited requests within this window.
+        #     - totalRequests (Integer): The total number of requests (successful + throttled + failed) within the window.
         # 
-        #   - failData (Object): The statistics for failed calls within this window.
+        #     - windowRange (Integer): The start time of the time window (UNIX timestamp in seconds).
         # 
-        #   - peakQpsInWindowRange (Integer): The total peak QPS within this window (successful + rate-limited + failed).
+        #     - windowRangeEnd (Integer): The end time of the time window (UNIX timestamp in seconds).
         # 
-        #   - totalRequests (Integer): The total number of requests within this window (successful + rate-limited + failed).
+        #     - avgQpsOfActiveSeconds (Number): The average QPS of active seconds within the window.
         # 
-        #   - windowRange (Integer): The start time of the time window (UNIX timestamp in seconds).
+        #     **The internal structures of successData, limitData, and failData are identical, as follows:**
         # 
-        #   - windowRangeEnd (Integer): The end time of the time window (UNIX timestamp in seconds).
+        #     - peakQpsInWindowRange (Integer): The peak QPS for the corresponding status.
         # 
-        #   - avgQpsOfActiveSeconds (Number): The average QPS during active seconds within this window.
+        #     - totalRequests (Integer): The total number of requests for the corresponding status.
         # 
-        #   **The successData, limitData, and failData objects have the same internal structure, as described below:**
+        #     - avgQpsOfActiveSeconds (Number): The average QPS of active seconds for the corresponding status.
         # 
-        #   - peakQpsInWindowRange (Integer): The peak QPS for the corresponding status.
-        # 
-        #   - totalRequests (Integer): The total number of requests for the corresponding status.
-        # 
-        #   - avgQpsOfActiveSeconds (Number): The average QPS during active seconds for the corresponding status.
-        # 
-        #   </details>
+        #     </details>
         self.data = data
         # The status message.
         self.message = message
@@ -84,7 +80,7 @@ class GetIndexMonitorResponseBody(DaraModel):
         self.request_id = request_id
         # The status code returned by the operation.
         self.status = status
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):

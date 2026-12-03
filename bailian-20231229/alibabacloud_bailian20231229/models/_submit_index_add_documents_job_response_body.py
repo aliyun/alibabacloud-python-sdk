@@ -17,18 +17,18 @@ class SubmitIndexAddDocumentsJobResponseBody(DaraModel):
     ):
         # The error code.
         self.code = code
-        # The business data returned by the operation.
+        # The business fields returned in the response.
         self.data = data
         # The error message.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # The status code returned by the operation.
+        # The status code returned in the response.
         self.status = status
-        # Indicates whether the operation was successful. Valid values:
+        # Indicates whether the operation is successful. Valid values:
         # 
-        # - true: Successful.
-        # - false: Failed.
+        # - true: successful
+        # - false: failed
         self.success = success
 
     def validate(self):
@@ -88,7 +88,7 @@ class SubmitIndexAddDocumentsJobResponseBodyData(DaraModel):
         self,
         id: str = None,
     ):
-        # The task ID, also known as `JobId`.
+        # The task ID, also known as JobId.
         self.id = id
 
     def validate(self):

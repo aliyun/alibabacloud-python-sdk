@@ -9,7 +9,7 @@ class UpdateMemoryNodeRequest(DaraModel):
         self,
         content: str = None,
     ):
-        # The memory fragment content.
+        # The content of the memory snippet.
         # 
         # This parameter is required.
         self.content = content

@@ -15,21 +15,19 @@ class GetConnectorResponseBody(DaraModel):
         status: str = None,
         success: bool = None,
     ):
-        # The result code.
+        # The error code.
         self.code = code
-        # The returned data.
+        # The business data field.
         self.data = data
         # The error message.
         self.message = message
-        # The request ID.
+        # Id of the request
         self.request_id = request_id
-        # The status code of the response.
+        # The status code returned by the operation.
         self.status = status
-        # Indicates whether the request was successful. The valid values are:
-        # 
-        # - `true`: The call was successful.
-        # 
-        # - `false`: The call failed.
+        # Indicates whether the call was successful. Valid values:
+        # - true: Successful. 
+        # - false: Failed.
         self.success = success
 
     def validate(self):

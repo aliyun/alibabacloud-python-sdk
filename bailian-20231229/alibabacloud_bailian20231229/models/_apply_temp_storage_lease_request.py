@@ -10,7 +10,7 @@ class ApplyTempStorageLeaseRequest(DaraModel):
         file_name: str = None,
         size_in_bytes: int = None,
     ):
-        # The file name, including the file extension.
+        # The name of the file, which must include the file name extension.
         # 
         # This parameter is required.
         self.file_name = file_name

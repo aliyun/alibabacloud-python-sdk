@@ -10,9 +10,9 @@ class GetAlipayUrlRequest(DaraModel):
         app_id: str = None,
         workspace_id: str = None,
     ):
-        # The ID of the Bailian application.
+        # The ID of the Model Studio application.
         self.app_id = app_id
-        # The ID of the Bailian workspace.
+        # The ID of the Model Studio workspace.
         self.workspace_id = workspace_id
 
     def validate(self):

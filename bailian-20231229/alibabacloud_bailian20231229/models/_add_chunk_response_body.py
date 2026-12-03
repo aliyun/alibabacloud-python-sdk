@@ -16,7 +16,7 @@ class AddChunkResponseBody(DaraModel):
     ):
         # The error status code.
         self.code = code
-        # The business data returned upon a successful request.
+        # The business data returned when the request is successful.
         self.data = data
         # The error message.
         self.message = message
@@ -24,7 +24,7 @@ class AddChunkResponseBody(DaraModel):
         self.request_id = request_id
         # The status code returned by the operation.
         self.status = status
-        # Indicates whether the operation was successful.
+        # Indicates whether the operation is successful.
         self.success = success
 
     def validate(self):

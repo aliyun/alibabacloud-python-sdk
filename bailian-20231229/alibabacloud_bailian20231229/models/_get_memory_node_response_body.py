@@ -13,7 +13,7 @@ class GetMemoryNodeResponseBody(DaraModel):
         request_id: str = None,
         workspace_id: str = None,
     ):
-        # The content of the memory fragment.
+        # The memory fragment content.
         self.content = content
         # The long-term memory ID.
         self.memory_id = memory_id

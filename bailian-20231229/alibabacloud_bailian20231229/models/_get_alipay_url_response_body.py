@@ -52,7 +52,7 @@ class GetAlipayUrlResponseBodyData(DaraModel):
     ):
         # The tipping code used to query the tipping status.
         self.code = code
-        # The generated tipping URL.
+        # The generated tipping link.
         self.qr_url = qr_url
 
     def validate(self):

@@ -10,7 +10,7 @@ class DeleteChunkShrinkRequest(DaraModel):
         chunk_ids_shrink: str = None,
         pipeline_id: str = None,
     ):
-        # The list of text chunk IDs to delete. A maximum of 10 text chunk IDs can be passed in a single request.
+        # The list of text chunks to delete. You can specify up to 10 text chunk IDs in a single call.
         # 
         # This parameter is required.
         self.chunk_ids_shrink = chunk_ids_shrink

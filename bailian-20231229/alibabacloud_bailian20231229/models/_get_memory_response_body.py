@@ -16,7 +16,7 @@ class GetMemoryResponseBody(DaraModel):
         self.description = description
         # The ID of the long-term memory.
         self.memory_id = memory_id
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
         # The ID of the workspace to which the long-term memory belongs.
         self.workspace_id = workspace_id

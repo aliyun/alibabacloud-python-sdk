@@ -16,7 +16,7 @@ class DeleteIndexDocumentRequest(DaraModel):
         # 
         # This parameter is required.
         self.document_ids = document_ids
-        # The knowledge base ID, which is the `Data.Id` returned by the **CreateIndex** operation.
+        # The knowledge base ID, which is the Data.Id value returned by the CreateIndex operation.
         # 
         # This parameter is required.
         self.index_id = index_id

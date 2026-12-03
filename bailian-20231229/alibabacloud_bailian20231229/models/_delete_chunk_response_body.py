@@ -14,9 +14,9 @@ class DeleteChunkResponseBody(DaraModel):
         status: str = None,
         success: bool = None,
     ):
-        # The error status code.
+        # The error code.
         self.code = code
-        # The business data returned when the request succeeds.
+        # The business data returned upon a successful request.
         self.data = data
         # The error message.
         self.message = message
@@ -24,10 +24,10 @@ class DeleteChunkResponseBody(DaraModel):
         self.request_id = request_id
         # The status code returned by the operation.
         self.status = status
-        # Indicates whether the operation was successful. Valid values:
+        # Indicates whether the call was successful. Valid values:
         # 
-        # - true: The operation was successful.
-        # - false: The operation failed.
+        # - true: The call was successful.
+        # - false: The call failed.
         self.success = success
 
     def validate(self):

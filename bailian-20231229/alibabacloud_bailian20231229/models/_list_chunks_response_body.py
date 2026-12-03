@@ -17,9 +17,9 @@ class ListChunksResponseBody(DaraModel):
         status: str = None,
         success: bool = None,
     ):
-        # The error status code.
+        # The error code.
         self.code = code
-        # The business data returned by the operation.
+        # The response data.
         self.data = data
         # The error message.
         self.message = message
@@ -27,9 +27,9 @@ class ListChunksResponseBody(DaraModel):
         self.request_id = request_id
         # The status code returned by the operation.
         self.status = status
-        # Indicates whether the operation was successful. Valid values:
-        # - true: Successful.
-        # - false: Failed.
+        # Indicates whether the operation is successful. Valid values:
+        # - true: The operation is successful.
+        # - false: The operation fails.
         self.success = success
 
     def validate(self):
@@ -140,24 +140,22 @@ class ListChunksResponseBodyDataNodes(DaraModel):
         # 
         # The metadata map of the text chunk.
         # 
-        # > The `file_path` field in the metadata map of document search knowledge bases is meaningless. Do not use it in your business code.
+        # > The file_path field in the metadata map of a document search knowledge base is meaningless. Do not use it in your business code.
         # 
-        # > When retrieving a document search knowledge base, if a chunk contains an image, the image is returned through the `image_url` field in the metadata map, along with an expiration time.
+        # > When you retrieve a document search knowledge base, if a chunk contains an image, the image URL is returned in the image_url field of the metadata map, along with an expiration time.
         # 
-        # > When retrieving an audio/video search knowledge base, if a chunk contains audio, the audio is returned through the `audio_url` field in the metadata map, along with an expiration time.
+        # > When you retrieve an audio/video search knowledge base, if a chunk contains audio, the audio URL is returned in the audio_url field of the metadata map, along with an expiration time.
         # 
-        # > When retrieving an audio/video search knowledge base, if a chunk contains video, the video is returned through the `video_url` field in the metadata map, along with an expiration time.
+        # > When you retrieve an audio/video search knowledge base, if a chunk contains a video, the video URL is returned in the video_url field of the metadata map, along with an expiration time.
         # 
         # 
         # <props="intl">
         # 
         # The metadata map of the text chunk.
         # 
-        # > The `file_path` field in the metadata map of document search knowledge bases is meaningless. Do not use it in your business code.
+        # > The file_path field in the metadata map of a document search knowledge base is meaningless. Do not use it in your business code.
         # 
-        # > When retrieving a document search knowledge base, if a chunk contains an image, the image is returned through the `image_url` field in the metadata map, along with an expiration time.
-        # 
-        # .
+        # > When you retrieve a document search knowledge base, if a chunk contains an image, the image URL is returned in the image_url field of the metadata map, along with an expiration time.
         self.metadata = metadata
         # The similarity score of the text chunk.
         self.score = score

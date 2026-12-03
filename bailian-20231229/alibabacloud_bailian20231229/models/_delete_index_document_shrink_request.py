@@ -14,7 +14,7 @@ class DeleteIndexDocumentShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.document_ids_shrink = document_ids_shrink
-        # The knowledge base ID, which is the `Data.Id` returned by the **CreateIndex** operation.
+        # The knowledge base ID, which is the Data.Id value returned by the CreateIndex operation.
         # 
         # This parameter is required.
         self.index_id = index_id

@@ -137,6 +137,9 @@ from ._list_category_response import ListCategoryResponse
 from ._list_chunks_request import ListChunksRequest
 from ._list_chunks_response_body import ListChunksResponseBody
 from ._list_chunks_response import ListChunksResponse
+from ._list_connector_2instance_request import ListConnector2InstanceRequest
+from ._list_connector_2instance_response_body import ListConnector2InstanceResponseBody
+from ._list_connector_2instance_response import ListConnector2InstanceResponse
 from ._list_file_request import ListFileRequest
 from ._list_file_shrink_request import ListFileShrinkRequest
 from ._list_file_response_body import ListFileResponseBody
@@ -268,6 +271,8 @@ from ._list_category_response_body import ListCategoryResponseBodyDataCategoryLi
 from ._list_category_response_body import ListCategoryResponseBodyData
 from ._list_chunks_response_body import ListChunksResponseBodyDataNodes
 from ._list_chunks_response_body import ListChunksResponseBodyData
+from ._list_connector_2instance_response_body import ListConnector2InstanceResponseBodyDataInstanceList
+from ._list_connector_2instance_response_body import ListConnector2InstanceResponseBodyData
 from ._list_file_response_body import ListFileResponseBodyDataFileList
 from ._list_file_response_body import ListFileResponseBodyData
 from ._list_index_documents_response_body import ListIndexDocumentsResponseBodyDataDocuments
@@ -458,6 +463,9 @@ __all__ = [
     ListChunksRequest,
     ListChunksResponseBody,
     ListChunksResponse,
+    ListConnector2InstanceRequest,
+    ListConnector2InstanceResponseBody,
+    ListConnector2InstanceResponse,
     ListFileRequest,
     ListFileShrinkRequest,
     ListFileResponseBody,
@@ -589,6 +597,8 @@ __all__ = [
     ListCategoryResponseBodyData,
     ListChunksResponseBodyDataNodes,
     ListChunksResponseBodyData,
+    ListConnector2InstanceResponseBodyDataInstanceList,
+    ListConnector2InstanceResponseBodyData,
     ListFileResponseBodyDataFileList,
     ListFileResponseBodyData,
     ListIndexDocumentsResponseBodyDataDocuments,
