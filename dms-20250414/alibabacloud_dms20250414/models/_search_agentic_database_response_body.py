@@ -20,20 +20,20 @@ class SearchAgenticDatabaseResponseBody(DaraModel):
     ):
         # The list of databases.
         self.data = data
-        # The error code. This parameter is returned when a request exception occurs.
+        # The error code. This parameter is returned when an exception occurs.
         self.error_code = error_code
         # The error message. This parameter is returned when the call fails.
         self.error_message = error_message
-        # The maximum number of entries returned per page in the current query.
+        # The maximum number of entries returned per page in this query.
         self.max_results = max_results
         # The token for the next query. An empty value indicates that no more data is available. If the value is not empty, use it as the NextToken parameter in the next request to query the next page.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
+        # Indicates whether the request is successful. Valid values:
         # 
-        # - **true**: The request was successful.
-        # - **false**: The request failed.
+        # - **true**: The request is successful.
+        # - **false**: The request fails.
         self.success = success
 
     def validate(self):

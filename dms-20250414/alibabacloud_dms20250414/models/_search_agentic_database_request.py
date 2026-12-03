@@ -16,15 +16,15 @@ class SearchAgenticDatabaseRequest(DaraModel):
     ):
         # The UUID of the catalog that limits the search scope. If you do not specify this parameter, the search is performed across all catalogs.
         self.catalog_uuid = catalog_uuid
-        # The database type. This parameter filters the results exactly by the database type of the data source associated with the catalog. The value is the uppercase name of the database type, such as MYSQL.
+        # The database type. This parameter filters the results by the database type of the data source associated with the catalog. The value must be an uppercase database type name, such as MYSQL.
         self.db_type = db_type
-        # The environment type. This parameter filters the results exactly by the environment of the associated data source. Valid values: product, pre, dev, test, sit, uat, pet, and stag.
+        # The environment type. This parameter filters the results by the environment of the associated data source. Valid values: product, pre, dev, test, sit, uat, pet, stag.
         self.env_type = env_type
         # The maximum number of entries to return per page.
         self.max_results = max_results
         # The token for the next query. You do not need to specify this parameter for the first query. When you query the next page, set this parameter to the NextToken value returned from the previous query.
         self.next_token = next_token
-        # The search keyword. It matches the name, fully qualified name, and search name of the database, as well as the name or data source alias of the associated catalog.
+        # The search keyword. This parameter matches the name, fully qualified name, and search name of the database, as well as the name or data source alias of the associated catalog.
         self.search_key = search_key
 
     def validate(self):

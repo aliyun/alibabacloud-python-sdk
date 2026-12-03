@@ -20,11 +20,11 @@ class ListAgenticDatabaseResponseBody(DaraModel):
     ):
         # The list of databases.
         self.data = data
-        # The error code returned when a request exception occurs.
+        # The error code returned when an exception occurs.
         self.error_code = error_code
         # The error message returned when the call fails.
         self.error_message = error_message
-        # The maximum number of entries returned per page in the current query.
+        # The maximum number of entries returned per page in this query.
         self.max_results = max_results
         # The token for the next query. An empty value indicates that no more data is available. If the value is not empty, use it as the NextToken parameter in the next request to query the next page.
         self.next_token = next_token

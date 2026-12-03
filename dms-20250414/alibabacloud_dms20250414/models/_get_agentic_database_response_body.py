@@ -14,17 +14,17 @@ class GetAgenticDatabaseResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The database details.
+        # The details of the database.
         self.data = data
-        # The error code returned when an exception occurs during the request.
+        # The error code returned when an exception occurs.
         self.error_code = error_code
-        # The error message returned when the API call fails.
+        # The error message returned when the call fails.
         self.error_message = error_message
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
+        # Indicates whether the request is successful. Valid values:
         # 
-        # - **true**: The request was successful.
+        # - **true**: The request is successful.
         # - **false**: The request failed.
         self.success = success
 

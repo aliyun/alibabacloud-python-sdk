@@ -1,3 +1,6 @@
+2026-12-03 Version: 5.0.1
+- Generated python 2025-04-14 for Dms.
+
 2026-11-26 Version: 5.0.0
 - Delete API BatchCreateDataLakePartitions.
 - Update API CreateAirflow: add request parameters EnableLineage.

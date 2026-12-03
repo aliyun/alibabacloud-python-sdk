@@ -457,12 +457,22 @@ class CreateCustomAgentRequestKnowledgeConfigList(DaraModel):
 class CreateCustomAgentRequestExecutionConfig(DaraModel):
     def __init__(
         self,
+        clarification_tendency: float = None,
         forbidden_append_data_source: bool = None,
         skip_ask_human: bool = None,
         skip_plan: bool = None,
         skip_sql_confirm: bool = None,
         skip_web_report_confirm: bool = None,
     ):
+        # The tendency of the agent to ask follow-up questions to clarify requirements. **This parameter takes effect only when SkipAskHuman is set to false and SkipPlan is set to false**. Valid values: [0, 1].
+        # 
+        # The following are descriptions of some tendency values:
+        # - 0.0: Do not ask questions at all. The agent does not ask the user any questions, skips confirmation after generating the plan, and executes it directly.
+        # - 0.1: Confirm the plan only. The agent confirms the generated plan only once and does not ask additional questions about requirements or details.
+        # - 0.4: Ask questions when the task is blocked. The agent handles the task autonomously by default and asks questions only when the task cannot proceed or be completed.
+        # - 0.7: Ask questions when key criteria are uncertain. The agent proactively asks questions when there are critical ambiguities in the goals, scope, business criteria, or acceptance criteria.
+        # - 1.0: Fully align throughout the process. The agent proactively clarifies requirements during planning and execution, and continuously confirms when encountering important ambiguities, assumptions, or solution branches.
+        self.clarification_tendency = clarification_tendency
         # Specifies whether to prohibit appending data sources in the session.
         self.forbidden_append_data_source = forbidden_append_data_source
         # Specifies whether to disable user inquiries during the process.
@@ -482,6 +492,9 @@ class CreateCustomAgentRequestExecutionConfig(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.clarification_tendency is not None:
+            result['ClarificationTendency'] = self.clarification_tendency
+
         if self.forbidden_append_data_source is not None:
             result['ForbiddenAppendDataSource'] = self.forbidden_append_data_source
 
@@ -501,6 +514,9 @@ class CreateCustomAgentRequestExecutionConfig(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('ClarificationTendency') is not None:
+            self.clarification_tendency = m.get('ClarificationTendency')
+
         if m.get('ForbiddenAppendDataSource') is not None:
             self.forbidden_append_data_source = m.get('ForbiddenAppendDataSource')
 
