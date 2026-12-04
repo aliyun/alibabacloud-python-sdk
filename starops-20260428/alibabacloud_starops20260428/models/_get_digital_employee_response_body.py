@@ -33,11 +33,11 @@ class GetDigitalEmployeeResponseBody(DaraModel):
         self.attributes = attributes
         # The channel type.
         self.channel = channel
-        # The creation time in RFC 3339 format. The time zone is UTC.
+        # The creation time in RFC 3339 format and the UTC time zone.
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
         self.create_time = create_time
-        # The default rules of the digital employee.
+        # The default rule of the digital employee.
         self.default_rule = default_rule
         # The description of the digital employee.
         self.description = description
@@ -49,7 +49,7 @@ class GetDigitalEmployeeResponseBody(DaraModel):
         self.knowledges = knowledges
         # The name of the digital employee.
         self.name = name
-        # The region ID of the resource.
+        # The resource property field that represents the region ID.
         self.region_id = region_id
         # The request ID.
         self.request_id = request_id
@@ -59,13 +59,13 @@ class GetDigitalEmployeeResponseBody(DaraModel):
         self.role_arn = role_arn
         # The sandbox network ACL policy configuration for the digital employee.
         self.sandbox_network_policy = sandbox_network_policy
-        # The status of the digital employee. Valid values: 0 (normal) and 1 (disabled).
+        # The status of the digital employee. Valid values: 0: Normal. 1: Disabled.
         self.status = status
         # The tags.
         self.tags = tags
         # The tool policy.
         self.tool_policy = tool_policy
-        # The update time in RFC 3339 format. The time zone is UTC.
+        # The update time in RFC 3339 format and the UTC time zone.
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
         self.update_time = update_time
@@ -216,7 +216,7 @@ class GetDigitalEmployeeResponseBodyToolPolicy(DaraModel):
         global_: main_models.GetDigitalEmployeeResponseBodyToolPolicyGlobal = None,
         hooks: List[main_models.Hook] = None,
     ):
-        # The security policy configuration for Alibaba Cloud CLI tool invocation.
+        # The security policy configuration for Aliyun CLI tool invocation.
         self.aliyun = aliyun
         # The global auto-pass configuration for the digital employee.
         self.global_ = global_
@@ -315,11 +315,11 @@ class GetDigitalEmployeeResponseBodyToolPolicyAliyun(DaraModel):
     ):
         # The auto-pass policy. Each entry is a RAM action string in the format of product:ApiName, product:Prefix*, or product:*. If an operation matches the policy, it is automatically allowed without manual confirmation. If this parameter is empty or not configured, built-in read-only actions (Get*, List*, and Describe*) are automatically allowed. Unmatched operations require manual confirmation (HIL).
         self.auto_pass_policy = auto_pass_policy
-        # The explicit deny policy, which has the highest priority. Each entry is a RAM action string in the format of product:ApiName, product:Prefix*, or product:*. If this parameter is empty or not configured, no operations are explicitly denied. If a STAROps operation matches the policy, it is directly denied. The POP side provides a secondary fallback.
+        # The explicit deny policy, which has the highest priority. Each entry is a RAM action string in the format of product:ApiName, product:Prefix*, or product:*. If this parameter is empty or not configured, no operations are actively denied. If a STAROps operation matches the policy, it is directly denied. The POP side provides a secondary fallback mechanism.
         self.deny_policy = deny_policy
         # Specifies whether the policy is enabled.
         self.enable = enable
-        # The list of policy statements for Alibaba Cloud CLI tools.
+        # The list of Aliyun CLI tool policy statements.
         self.statements = statements
 
     def validate(self):

@@ -25,13 +25,13 @@ class ListDigitalEmployeesRequest(DaraModel):
         self.display_name = display_name
         # The type of the digital employee.
         self.employee_type = employee_type
-        # The number of entries to return per page. Default value: 20. Maximum value: 100.
+        # The number of entries per page. Default value: 20. Maximum value: 100.
         self.max_results = max_results
         # The name of the digital employee.
         self.name = name
         # The token for the next query.
         self.next_token = next_token
-        # The resource group ID.
+        # The ID of the resource group.
         self.resource_group_id = resource_group_id
         # The tags.
         self.tags = tags

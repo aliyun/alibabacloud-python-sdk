@@ -638,6 +638,202 @@ class Client(OpenApiClient):
         headers = {}
         return await self.create_mcp_service_with_options_async(name, request, headers, runtime)
 
+    def create_satellite_with_options(
+        self,
+        name: str,
+        request: main_models.CreateSatelliteRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateSatelliteResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.description):
+            body['description'] = request.description
+        if not DaraCore.is_null(request.satellite_name):
+            body['satelliteName'] = request.satellite_name
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateSatellite',
+            version = '2026-04-28',
+            protocol = 'HTTPS',
+            pathname = f'/digitalEmployee/{DaraURL.percent_encode(name)}/satellites',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateSatelliteResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_satellite_with_options_async(
+        self,
+        name: str,
+        request: main_models.CreateSatelliteRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateSatelliteResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.description):
+            body['description'] = request.description
+        if not DaraCore.is_null(request.satellite_name):
+            body['satelliteName'] = request.satellite_name
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateSatellite',
+            version = '2026-04-28',
+            protocol = 'HTTPS',
+            pathname = f'/digitalEmployee/{DaraURL.percent_encode(name)}/satellites',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateSatelliteResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_satellite(
+        self,
+        name: str,
+        request: main_models.CreateSatelliteRequest,
+    ) -> main_models.CreateSatelliteResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.create_satellite_with_options(name, request, headers, runtime)
+
+    async def create_satellite_async(
+        self,
+        name: str,
+        request: main_models.CreateSatelliteRequest,
+    ) -> main_models.CreateSatelliteResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.create_satellite_with_options_async(name, request, headers, runtime)
+
+    def create_satellite_extension_with_options(
+        self,
+        name: str,
+        satellite_id: str,
+        request: main_models.CreateSatelliteExtensionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateSatelliteExtensionResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.default_tool_mode):
+            body['defaultToolMode'] = request.default_tool_mode
+        if not DaraCore.is_null(request.description):
+            body['description'] = request.description
+        if not DaraCore.is_null(request.display_name):
+            body['displayName'] = request.display_name
+        if not DaraCore.is_null(request.enabled):
+            body['enabled'] = request.enabled
+        if not DaraCore.is_null(request.extension_name):
+            body['extensionName'] = request.extension_name
+        if not DaraCore.is_null(request.mcp):
+            body['mcp'] = request.mcp
+        if not DaraCore.is_null(request.tool_policies):
+            body['toolPolicies'] = request.tool_policies
+        if not DaraCore.is_null(request.type):
+            body['type'] = request.type
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateSatelliteExtension',
+            version = '2026-04-28',
+            protocol = 'HTTPS',
+            pathname = f'/digitalEmployee/{DaraURL.percent_encode(name)}/satellites/{DaraURL.percent_encode(satellite_id)}/extensions',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateSatelliteExtensionResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_satellite_extension_with_options_async(
+        self,
+        name: str,
+        satellite_id: str,
+        request: main_models.CreateSatelliteExtensionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateSatelliteExtensionResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.default_tool_mode):
+            body['defaultToolMode'] = request.default_tool_mode
+        if not DaraCore.is_null(request.description):
+            body['description'] = request.description
+        if not DaraCore.is_null(request.display_name):
+            body['displayName'] = request.display_name
+        if not DaraCore.is_null(request.enabled):
+            body['enabled'] = request.enabled
+        if not DaraCore.is_null(request.extension_name):
+            body['extensionName'] = request.extension_name
+        if not DaraCore.is_null(request.mcp):
+            body['mcp'] = request.mcp
+        if not DaraCore.is_null(request.tool_policies):
+            body['toolPolicies'] = request.tool_policies
+        if not DaraCore.is_null(request.type):
+            body['type'] = request.type
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateSatelliteExtension',
+            version = '2026-04-28',
+            protocol = 'HTTPS',
+            pathname = f'/digitalEmployee/{DaraURL.percent_encode(name)}/satellites/{DaraURL.percent_encode(satellite_id)}/extensions',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateSatelliteExtensionResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_satellite_extension(
+        self,
+        name: str,
+        satellite_id: str,
+        request: main_models.CreateSatelliteExtensionRequest,
+    ) -> main_models.CreateSatelliteExtensionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.create_satellite_extension_with_options(name, satellite_id, request, headers, runtime)
+
+    async def create_satellite_extension_async(
+        self,
+        name: str,
+        satellite_id: str,
+        request: main_models.CreateSatelliteExtensionRequest,
+    ) -> main_models.CreateSatelliteExtensionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.create_satellite_extension_with_options_async(name, satellite_id, request, headers, runtime)
+
     def create_thread_with_options(
         self,
         name: str,
@@ -1106,6 +1302,162 @@ class Client(OpenApiClient):
         headers = {}
         return await self.delete_mcp_service_with_options_async(name, mcp_service_name, request, headers, runtime)
 
+    def delete_satellite_with_options(
+        self,
+        name: str,
+        satellite_id: str,
+        request: main_models.DeleteSatelliteRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteSatelliteResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteSatellite',
+            version = '2026-04-28',
+            protocol = 'HTTPS',
+            pathname = f'/digitalEmployee/{DaraURL.percent_encode(name)}/satellites/{DaraURL.percent_encode(satellite_id)}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteSatelliteResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def delete_satellite_with_options_async(
+        self,
+        name: str,
+        satellite_id: str,
+        request: main_models.DeleteSatelliteRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteSatelliteResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteSatellite',
+            version = '2026-04-28',
+            protocol = 'HTTPS',
+            pathname = f'/digitalEmployee/{DaraURL.percent_encode(name)}/satellites/{DaraURL.percent_encode(satellite_id)}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteSatelliteResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def delete_satellite(
+        self,
+        name: str,
+        satellite_id: str,
+        request: main_models.DeleteSatelliteRequest,
+    ) -> main_models.DeleteSatelliteResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.delete_satellite_with_options(name, satellite_id, request, headers, runtime)
+
+    async def delete_satellite_async(
+        self,
+        name: str,
+        satellite_id: str,
+        request: main_models.DeleteSatelliteRequest,
+    ) -> main_models.DeleteSatelliteResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.delete_satellite_with_options_async(name, satellite_id, request, headers, runtime)
+
+    def delete_satellite_extension_with_options(
+        self,
+        name: str,
+        satellite_id: str,
+        extension_name: str,
+        request: main_models.DeleteSatelliteExtensionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteSatelliteExtensionResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteSatelliteExtension',
+            version = '2026-04-28',
+            protocol = 'HTTPS',
+            pathname = f'/digitalEmployee/{DaraURL.percent_encode(name)}/satellites/{DaraURL.percent_encode(satellite_id)}/extension/{DaraURL.percent_encode(extension_name)}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteSatelliteExtensionResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def delete_satellite_extension_with_options_async(
+        self,
+        name: str,
+        satellite_id: str,
+        extension_name: str,
+        request: main_models.DeleteSatelliteExtensionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteSatelliteExtensionResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteSatelliteExtension',
+            version = '2026-04-28',
+            protocol = 'HTTPS',
+            pathname = f'/digitalEmployee/{DaraURL.percent_encode(name)}/satellites/{DaraURL.percent_encode(satellite_id)}/extension/{DaraURL.percent_encode(extension_name)}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteSatelliteExtensionResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def delete_satellite_extension(
+        self,
+        name: str,
+        satellite_id: str,
+        extension_name: str,
+        request: main_models.DeleteSatelliteExtensionRequest,
+    ) -> main_models.DeleteSatelliteExtensionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.delete_satellite_extension_with_options(name, satellite_id, extension_name, request, headers, runtime)
+
+    async def delete_satellite_extension_async(
+        self,
+        name: str,
+        satellite_id: str,
+        extension_name: str,
+        request: main_models.DeleteSatelliteExtensionRequest,
+    ) -> main_models.DeleteSatelliteExtensionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.delete_satellite_extension_with_options_async(name, satellite_id, extension_name, request, headers, runtime)
+
     def delete_thread_with_options(
         self,
         name: str,
@@ -1261,6 +1613,94 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.fetch_remote_mcp_tools_with_options_async(request, headers, runtime)
+
+    def fetch_satellite_extension_tools_with_options(
+        self,
+        name: str,
+        satellite_id: str,
+        request: main_models.FetchSatelliteExtensionToolsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.FetchSatelliteExtensionToolsResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.mcp):
+            body['mcp'] = request.mcp
+        if not DaraCore.is_null(request.type):
+            body['type'] = request.type
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'FetchSatelliteExtensionTools',
+            version = '2026-04-28',
+            protocol = 'HTTPS',
+            pathname = f'/digitalEmployee/{DaraURL.percent_encode(name)}/satellites/{DaraURL.percent_encode(satellite_id)}/extensionTools',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.FetchSatelliteExtensionToolsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def fetch_satellite_extension_tools_with_options_async(
+        self,
+        name: str,
+        satellite_id: str,
+        request: main_models.FetchSatelliteExtensionToolsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.FetchSatelliteExtensionToolsResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.mcp):
+            body['mcp'] = request.mcp
+        if not DaraCore.is_null(request.type):
+            body['type'] = request.type
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'FetchSatelliteExtensionTools',
+            version = '2026-04-28',
+            protocol = 'HTTPS',
+            pathname = f'/digitalEmployee/{DaraURL.percent_encode(name)}/satellites/{DaraURL.percent_encode(satellite_id)}/extensionTools',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.FetchSatelliteExtensionToolsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def fetch_satellite_extension_tools(
+        self,
+        name: str,
+        satellite_id: str,
+        request: main_models.FetchSatelliteExtensionToolsRequest,
+    ) -> main_models.FetchSatelliteExtensionToolsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.fetch_satellite_extension_tools_with_options(name, satellite_id, request, headers, runtime)
+
+    async def fetch_satellite_extension_tools_async(
+        self,
+        name: str,
+        satellite_id: str,
+        request: main_models.FetchSatelliteExtensionToolsRequest,
+    ) -> main_models.FetchSatelliteExtensionToolsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.fetch_satellite_extension_tools_with_options_async(name, satellite_id, request, headers, runtime)
 
     def get_artifact_with_options(
         self,
@@ -1829,6 +2269,162 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.get_mcp_service_with_options_async(name, mcp_service_name, request, headers, runtime)
+
+    def get_satellite_with_options(
+        self,
+        name: str,
+        satellite_id: str,
+        request: main_models.GetSatelliteRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetSatelliteResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetSatellite',
+            version = '2026-04-28',
+            protocol = 'HTTPS',
+            pathname = f'/digitalEmployee/{DaraURL.percent_encode(name)}/satellites/{DaraURL.percent_encode(satellite_id)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetSatelliteResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_satellite_with_options_async(
+        self,
+        name: str,
+        satellite_id: str,
+        request: main_models.GetSatelliteRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetSatelliteResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetSatellite',
+            version = '2026-04-28',
+            protocol = 'HTTPS',
+            pathname = f'/digitalEmployee/{DaraURL.percent_encode(name)}/satellites/{DaraURL.percent_encode(satellite_id)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetSatelliteResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_satellite(
+        self,
+        name: str,
+        satellite_id: str,
+        request: main_models.GetSatelliteRequest,
+    ) -> main_models.GetSatelliteResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_satellite_with_options(name, satellite_id, request, headers, runtime)
+
+    async def get_satellite_async(
+        self,
+        name: str,
+        satellite_id: str,
+        request: main_models.GetSatelliteRequest,
+    ) -> main_models.GetSatelliteResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_satellite_with_options_async(name, satellite_id, request, headers, runtime)
+
+    def get_satellite_extension_with_options(
+        self,
+        name: str,
+        satellite_id: str,
+        extension_name: str,
+        request: main_models.GetSatelliteExtensionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetSatelliteExtensionResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetSatelliteExtension',
+            version = '2026-04-28',
+            protocol = 'HTTPS',
+            pathname = f'/digitalEmployee/{DaraURL.percent_encode(name)}/satellites/{DaraURL.percent_encode(satellite_id)}/extension/{DaraURL.percent_encode(extension_name)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetSatelliteExtensionResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_satellite_extension_with_options_async(
+        self,
+        name: str,
+        satellite_id: str,
+        extension_name: str,
+        request: main_models.GetSatelliteExtensionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetSatelliteExtensionResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetSatelliteExtension',
+            version = '2026-04-28',
+            protocol = 'HTTPS',
+            pathname = f'/digitalEmployee/{DaraURL.percent_encode(name)}/satellites/{DaraURL.percent_encode(satellite_id)}/extension/{DaraURL.percent_encode(extension_name)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetSatelliteExtensionResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_satellite_extension(
+        self,
+        name: str,
+        satellite_id: str,
+        extension_name: str,
+        request: main_models.GetSatelliteExtensionRequest,
+    ) -> main_models.GetSatelliteExtensionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_satellite_extension_with_options(name, satellite_id, extension_name, request, headers, runtime)
+
+    async def get_satellite_extension_async(
+        self,
+        name: str,
+        satellite_id: str,
+        extension_name: str,
+        request: main_models.GetSatelliteExtensionRequest,
+    ) -> main_models.GetSatelliteExtensionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_satellite_extension_with_options_async(name, satellite_id, extension_name, request, headers, runtime)
 
     def get_thread_with_options(
         self,
@@ -2442,6 +3038,254 @@ class Client(OpenApiClient):
         headers = {}
         return await self.list_mcp_services_with_options_async(name, request, headers, runtime)
 
+    def list_satellite_extensions_with_options(
+        self,
+        name: str,
+        satellite_id: str,
+        request: main_models.ListSatelliteExtensionsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListSatelliteExtensionsResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'ListSatelliteExtensions',
+            version = '2026-04-28',
+            protocol = 'HTTPS',
+            pathname = f'/digitalEmployee/{DaraURL.percent_encode(name)}/satellites/{DaraURL.percent_encode(satellite_id)}/extensions',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListSatelliteExtensionsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_satellite_extensions_with_options_async(
+        self,
+        name: str,
+        satellite_id: str,
+        request: main_models.ListSatelliteExtensionsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListSatelliteExtensionsResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'ListSatelliteExtensions',
+            version = '2026-04-28',
+            protocol = 'HTTPS',
+            pathname = f'/digitalEmployee/{DaraURL.percent_encode(name)}/satellites/{DaraURL.percent_encode(satellite_id)}/extensions',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListSatelliteExtensionsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_satellite_extensions(
+        self,
+        name: str,
+        satellite_id: str,
+        request: main_models.ListSatelliteExtensionsRequest,
+    ) -> main_models.ListSatelliteExtensionsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_satellite_extensions_with_options(name, satellite_id, request, headers, runtime)
+
+    async def list_satellite_extensions_async(
+        self,
+        name: str,
+        satellite_id: str,
+        request: main_models.ListSatelliteExtensionsRequest,
+    ) -> main_models.ListSatelliteExtensionsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_satellite_extensions_with_options_async(name, satellite_id, request, headers, runtime)
+
+    def list_satellite_machines_with_options(
+        self,
+        name: str,
+        satellite_id: str,
+        request: main_models.ListSatelliteMachinesRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListSatelliteMachinesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListSatelliteMachines',
+            version = '2026-04-28',
+            protocol = 'HTTPS',
+            pathname = f'/digitalEmployee/{DaraURL.percent_encode(name)}/satellites/{DaraURL.percent_encode(satellite_id)}/machines',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListSatelliteMachinesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_satellite_machines_with_options_async(
+        self,
+        name: str,
+        satellite_id: str,
+        request: main_models.ListSatelliteMachinesRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListSatelliteMachinesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListSatelliteMachines',
+            version = '2026-04-28',
+            protocol = 'HTTPS',
+            pathname = f'/digitalEmployee/{DaraURL.percent_encode(name)}/satellites/{DaraURL.percent_encode(satellite_id)}/machines',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListSatelliteMachinesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_satellite_machines(
+        self,
+        name: str,
+        satellite_id: str,
+        request: main_models.ListSatelliteMachinesRequest,
+    ) -> main_models.ListSatelliteMachinesResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_satellite_machines_with_options(name, satellite_id, request, headers, runtime)
+
+    async def list_satellite_machines_async(
+        self,
+        name: str,
+        satellite_id: str,
+        request: main_models.ListSatelliteMachinesRequest,
+    ) -> main_models.ListSatelliteMachinesResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_satellite_machines_with_options_async(name, satellite_id, request, headers, runtime)
+
+    def list_satellites_with_options(
+        self,
+        name: str,
+        request: main_models.ListSatellitesRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListSatellitesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListSatellites',
+            version = '2026-04-28',
+            protocol = 'HTTPS',
+            pathname = f'/digitalEmployee/{DaraURL.percent_encode(name)}/satellites',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListSatellitesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_satellites_with_options_async(
+        self,
+        name: str,
+        request: main_models.ListSatellitesRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListSatellitesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListSatellites',
+            version = '2026-04-28',
+            protocol = 'HTTPS',
+            pathname = f'/digitalEmployee/{DaraURL.percent_encode(name)}/satellites',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListSatellitesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_satellites(
+        self,
+        name: str,
+        request: main_models.ListSatellitesRequest,
+    ) -> main_models.ListSatellitesResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_satellites_with_options(name, request, headers, runtime)
+
+    async def list_satellites_async(
+        self,
+        name: str,
+        request: main_models.ListSatellitesRequest,
+    ) -> main_models.ListSatellitesResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_satellites_with_options_async(name, request, headers, runtime)
+
     def list_threads_with_options(
         self,
         name: str,
@@ -2549,6 +3393,166 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.list_threads_with_options_async(name, request, headers, runtime)
+
+    def recheck_satellite_extension_with_options(
+        self,
+        name: str,
+        satellite_id: str,
+        extension_name: str,
+        request: main_models.RecheckSatelliteExtensionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.RecheckSatelliteExtensionResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'RecheckSatelliteExtension',
+            version = '2026-04-28',
+            protocol = 'HTTPS',
+            pathname = f'/digitalEmployee/{DaraURL.percent_encode(name)}/satellites/{DaraURL.percent_encode(satellite_id)}/extension/{DaraURL.percent_encode(extension_name)}/recheck',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.RecheckSatelliteExtensionResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def recheck_satellite_extension_with_options_async(
+        self,
+        name: str,
+        satellite_id: str,
+        extension_name: str,
+        request: main_models.RecheckSatelliteExtensionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.RecheckSatelliteExtensionResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'RecheckSatelliteExtension',
+            version = '2026-04-28',
+            protocol = 'HTTPS',
+            pathname = f'/digitalEmployee/{DaraURL.percent_encode(name)}/satellites/{DaraURL.percent_encode(satellite_id)}/extension/{DaraURL.percent_encode(extension_name)}/recheck',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.RecheckSatelliteExtensionResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def recheck_satellite_extension(
+        self,
+        name: str,
+        satellite_id: str,
+        extension_name: str,
+        request: main_models.RecheckSatelliteExtensionRequest,
+    ) -> main_models.RecheckSatelliteExtensionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.recheck_satellite_extension_with_options(name, satellite_id, extension_name, request, headers, runtime)
+
+    async def recheck_satellite_extension_async(
+        self,
+        name: str,
+        satellite_id: str,
+        extension_name: str,
+        request: main_models.RecheckSatelliteExtensionRequest,
+    ) -> main_models.RecheckSatelliteExtensionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.recheck_satellite_extension_with_options_async(name, satellite_id, extension_name, request, headers, runtime)
+
+    def unbind_satellite_machine_with_options(
+        self,
+        name: str,
+        satellite_id: str,
+        machine_id: str,
+        request: main_models.UnbindSatelliteMachineRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UnbindSatelliteMachineResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'UnbindSatelliteMachine',
+            version = '2026-04-28',
+            protocol = 'HTTPS',
+            pathname = f'/digitalEmployee/{DaraURL.percent_encode(name)}/satellites/{DaraURL.percent_encode(satellite_id)}/machine/{DaraURL.percent_encode(machine_id)}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UnbindSatelliteMachineResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def unbind_satellite_machine_with_options_async(
+        self,
+        name: str,
+        satellite_id: str,
+        machine_id: str,
+        request: main_models.UnbindSatelliteMachineRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UnbindSatelliteMachineResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'UnbindSatelliteMachine',
+            version = '2026-04-28',
+            protocol = 'HTTPS',
+            pathname = f'/digitalEmployee/{DaraURL.percent_encode(name)}/satellites/{DaraURL.percent_encode(satellite_id)}/machine/{DaraURL.percent_encode(machine_id)}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UnbindSatelliteMachineResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def unbind_satellite_machine(
+        self,
+        name: str,
+        satellite_id: str,
+        machine_id: str,
+        request: main_models.UnbindSatelliteMachineRequest,
+    ) -> main_models.UnbindSatelliteMachineResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.unbind_satellite_machine_with_options(name, satellite_id, machine_id, request, headers, runtime)
+
+    async def unbind_satellite_machine_async(
+        self,
+        name: str,
+        satellite_id: str,
+        machine_id: str,
+        request: main_models.UnbindSatelliteMachineRequest,
+    ) -> main_models.UnbindSatelliteMachineResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.unbind_satellite_machine_with_options_async(name, satellite_id, machine_id, request, headers, runtime)
 
     def update_digital_employee_with_options(
         self,
@@ -2941,6 +3945,210 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.update_mcp_service_with_options_async(name, mcp_service_name, request, headers, runtime)
+
+    def update_satellite_with_options(
+        self,
+        name: str,
+        satellite_id: str,
+        request: main_models.UpdateSatelliteRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateSatelliteResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.description):
+            body['description'] = request.description
+        if not DaraCore.is_null(request.satellite_name):
+            body['satelliteName'] = request.satellite_name
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateSatellite',
+            version = '2026-04-28',
+            protocol = 'HTTPS',
+            pathname = f'/digitalEmployee/{DaraURL.percent_encode(name)}/satellites/{DaraURL.percent_encode(satellite_id)}',
+            method = 'PUT',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateSatelliteResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_satellite_with_options_async(
+        self,
+        name: str,
+        satellite_id: str,
+        request: main_models.UpdateSatelliteRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateSatelliteResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.description):
+            body['description'] = request.description
+        if not DaraCore.is_null(request.satellite_name):
+            body['satelliteName'] = request.satellite_name
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateSatellite',
+            version = '2026-04-28',
+            protocol = 'HTTPS',
+            pathname = f'/digitalEmployee/{DaraURL.percent_encode(name)}/satellites/{DaraURL.percent_encode(satellite_id)}',
+            method = 'PUT',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateSatelliteResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_satellite(
+        self,
+        name: str,
+        satellite_id: str,
+        request: main_models.UpdateSatelliteRequest,
+    ) -> main_models.UpdateSatelliteResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.update_satellite_with_options(name, satellite_id, request, headers, runtime)
+
+    async def update_satellite_async(
+        self,
+        name: str,
+        satellite_id: str,
+        request: main_models.UpdateSatelliteRequest,
+    ) -> main_models.UpdateSatelliteResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.update_satellite_with_options_async(name, satellite_id, request, headers, runtime)
+
+    def update_satellite_extension_with_options(
+        self,
+        name: str,
+        satellite_id: str,
+        extension_name: str,
+        request: main_models.UpdateSatelliteExtensionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateSatelliteExtensionResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.default_tool_mode):
+            body['defaultToolMode'] = request.default_tool_mode
+        if not DaraCore.is_null(request.description):
+            body['description'] = request.description
+        if not DaraCore.is_null(request.display_name):
+            body['displayName'] = request.display_name
+        if not DaraCore.is_null(request.enabled):
+            body['enabled'] = request.enabled
+        if not DaraCore.is_null(request.extension_name):
+            body['extensionName'] = request.extension_name
+        if not DaraCore.is_null(request.mcp):
+            body['mcp'] = request.mcp
+        if not DaraCore.is_null(request.tool_policies):
+            body['toolPolicies'] = request.tool_policies
+        if not DaraCore.is_null(request.type):
+            body['type'] = request.type
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateSatelliteExtension',
+            version = '2026-04-28',
+            protocol = 'HTTPS',
+            pathname = f'/digitalEmployee/{DaraURL.percent_encode(name)}/satellites/{DaraURL.percent_encode(satellite_id)}/extension/{DaraURL.percent_encode(extension_name)}',
+            method = 'PUT',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateSatelliteExtensionResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_satellite_extension_with_options_async(
+        self,
+        name: str,
+        satellite_id: str,
+        extension_name: str,
+        request: main_models.UpdateSatelliteExtensionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateSatelliteExtensionResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.default_tool_mode):
+            body['defaultToolMode'] = request.default_tool_mode
+        if not DaraCore.is_null(request.description):
+            body['description'] = request.description
+        if not DaraCore.is_null(request.display_name):
+            body['displayName'] = request.display_name
+        if not DaraCore.is_null(request.enabled):
+            body['enabled'] = request.enabled
+        if not DaraCore.is_null(request.extension_name):
+            body['extensionName'] = request.extension_name
+        if not DaraCore.is_null(request.mcp):
+            body['mcp'] = request.mcp
+        if not DaraCore.is_null(request.tool_policies):
+            body['toolPolicies'] = request.tool_policies
+        if not DaraCore.is_null(request.type):
+            body['type'] = request.type
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateSatelliteExtension',
+            version = '2026-04-28',
+            protocol = 'HTTPS',
+            pathname = f'/digitalEmployee/{DaraURL.percent_encode(name)}/satellites/{DaraURL.percent_encode(satellite_id)}/extension/{DaraURL.percent_encode(extension_name)}',
+            method = 'PUT',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateSatelliteExtensionResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_satellite_extension(
+        self,
+        name: str,
+        satellite_id: str,
+        extension_name: str,
+        request: main_models.UpdateSatelliteExtensionRequest,
+    ) -> main_models.UpdateSatelliteExtensionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.update_satellite_extension_with_options(name, satellite_id, extension_name, request, headers, runtime)
+
+    async def update_satellite_extension_async(
+        self,
+        name: str,
+        satellite_id: str,
+        extension_name: str,
+        request: main_models.UpdateSatelliteExtensionRequest,
+    ) -> main_models.UpdateSatelliteExtensionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.update_satellite_extension_with_options_async(name, satellite_id, extension_name, request, headers, runtime)
 
     def update_thread_with_options(
         self,

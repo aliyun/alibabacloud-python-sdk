@@ -18,7 +18,7 @@ class ListDigitalEmployeesResponseBody(DaraModel):
     ):
         # The list of digital employees.
         self.digital_employees = digital_employees
-        # The maximum number of results returned.
+        # The maximum number of returned results.
         self.max_results = max_results
         # The token for the next query.
         self.next_token = next_token
@@ -101,7 +101,7 @@ class ListDigitalEmployeesResponseBodyDigitalEmployees(DaraModel):
         self.attributes = attributes
         # The channel type.
         self.channel = channel
-        # The creation time in RFC 3339 format. The time zone is UTC.
+        # The creation time, in RFC 3339 format. The time zone is UTC.
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
         self.create_time = create_time
@@ -117,15 +117,15 @@ class ListDigitalEmployeesResponseBodyDigitalEmployees(DaraModel):
         self.knowledges = knowledges
         # The name of the digital employee.
         self.name = name
-        # The resource group ID.
+        # The ID of the resource group.
         self.resource_group_id = resource_group_id
         # The ARN of the RAM role.
         self.role_arn = role_arn
-        # The status of the digital employee. Valid values: 0: Normal. 1: Disabled.
+        # The status of the digital employee.
         self.status = status
         # The tags.
         self.tags = tags
-        # The update time in RFC 3339 format. The time zone is UTC.
+        # The update time, in RFC 3339 format. The time zone is UTC.
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
         self.update_time = update_time
@@ -294,11 +294,11 @@ class ListDigitalEmployeesResponseBodyDigitalEmployeesKnowledgesBailian(DaraMode
     ):
         # The attributes of the knowledge base.
         self.attributes = attributes
-        # The Model Studio index ID.
+        # The ID of the Model Studio index.
         self.index_id = index_id
         # The region of the knowledge base.
         self.region = region
-        # The Model Studio workspace ID.
+        # The ID of the Model Studio workspace.
         self.workspace_id = workspace_id
 
     def validate(self):

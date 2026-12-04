@@ -21,13 +21,13 @@ class ListThreadsResponseBody(DaraModel):
         self.max_results = max_results
         # The pagination token.
         self.next_token = next_token
-        # Id of the request
+        # The request ID.
         self.request_id = request_id
-        # The session ID.
+        # The thread ID.
         self.thread_id = thread_id
         # The sessions.
         self.threads = threads
-        # The total number of sessions.
+        # The total number of entries.
         self.total = total
 
     def validate(self):
@@ -103,19 +103,19 @@ class ListThreadsResponseBodyThreads(DaraModel):
     ):
         # The properties.
         self.attributes = attributes
-        # The creation time in RFC 3339 format, including the time zone offset.
+        # The creation time. The time follows the RFC 3339 standard and includes the time zone offset.
         self.create_time = create_time
         # The name of the digital employee.
         self.digital_employee_name = digital_employee_name
         # The session status.
         self.status = status
-        # The session ID.
+        # The thread ID.
         self.thread_id = thread_id
         # The session title.
         self.title = title
-        # The update time in RFC 3339 format, including the time zone offset.
+        # The update time. The time follows the RFC 3339 standard and includes the time zone offset.
         self.update_time = update_time
-        # The session properties.
+        # The session variables.
         self.variables = variables
         # The version number.
         self.version = version
@@ -196,7 +196,7 @@ class ListThreadsResponseBodyThreadsVariables(DaraModel):
         project: str = None,
         workspace: str = None,
     ):
-        # SLS project。
+        # The SLS project.
         self.project = project
         # The workspace.
         self.workspace = workspace

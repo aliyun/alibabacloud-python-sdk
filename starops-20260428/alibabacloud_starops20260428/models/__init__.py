@@ -11,6 +11,7 @@ from ._connector_info import ConnectorInfo
 from ._connector_runtime import ConnectorRuntime
 from ._connector_update_input import ConnectorUpdateInput
 from ._hook import Hook
+from ._mission_connector_target import MissionConnectorTarget
 from ._tag import Tag
 from ._create_artifact_upload_token_request import CreateArtifactUploadTokenRequest
 from ._create_artifact_upload_token_response_body import CreateArtifactUploadTokenResponseBody
@@ -27,6 +28,12 @@ from ._create_digital_employee_skill_response import CreateDigitalEmployeeSkillR
 from ._create_mcp_service_request import CreateMcpServiceRequest
 from ._create_mcp_service_response_body import CreateMcpServiceResponseBody
 from ._create_mcp_service_response import CreateMcpServiceResponse
+from ._create_satellite_request import CreateSatelliteRequest
+from ._create_satellite_response_body import CreateSatelliteResponseBody
+from ._create_satellite_response import CreateSatelliteResponse
+from ._create_satellite_extension_request import CreateSatelliteExtensionRequest
+from ._create_satellite_extension_response_body import CreateSatelliteExtensionResponseBody
+from ._create_satellite_extension_response import CreateSatelliteExtensionResponse
 from ._create_thread_request import CreateThreadRequest
 from ._create_thread_response_body import CreateThreadResponseBody
 from ._create_thread_response import CreateThreadResponse
@@ -45,12 +52,21 @@ from ._delete_digital_employee_umodel_common_schema_ref_response import DeleteDi
 from ._delete_mcp_service_request import DeleteMcpServiceRequest
 from ._delete_mcp_service_response_body import DeleteMcpServiceResponseBody
 from ._delete_mcp_service_response import DeleteMcpServiceResponse
+from ._delete_satellite_request import DeleteSatelliteRequest
+from ._delete_satellite_response_body import DeleteSatelliteResponseBody
+from ._delete_satellite_response import DeleteSatelliteResponse
+from ._delete_satellite_extension_request import DeleteSatelliteExtensionRequest
+from ._delete_satellite_extension_response_body import DeleteSatelliteExtensionResponseBody
+from ._delete_satellite_extension_response import DeleteSatelliteExtensionResponse
 from ._delete_thread_request import DeleteThreadRequest
 from ._delete_thread_response_body import DeleteThreadResponseBody
 from ._delete_thread_response import DeleteThreadResponse
 from ._fetch_remote_mcp_tools_request import FetchRemoteMcpToolsRequest
 from ._fetch_remote_mcp_tools_response_body import FetchRemoteMcpToolsResponseBody
 from ._fetch_remote_mcp_tools_response import FetchRemoteMcpToolsResponse
+from ._fetch_satellite_extension_tools_request import FetchSatelliteExtensionToolsRequest
+from ._fetch_satellite_extension_tools_response_body import FetchSatelliteExtensionToolsResponseBody
+from ._fetch_satellite_extension_tools_response import FetchSatelliteExtensionToolsResponse
 from ._get_artifact_request import GetArtifactRequest
 from ._get_artifact_response import GetArtifactResponse
 from ._get_artifact_download_url_request import GetArtifactDownloadUrlRequest
@@ -71,6 +87,12 @@ from ._get_digital_employee_umodel_response import GetDigitalEmployeeUmodelRespo
 from ._get_mcp_service_request import GetMcpServiceRequest
 from ._get_mcp_service_response_body import GetMcpServiceResponseBody
 from ._get_mcp_service_response import GetMcpServiceResponse
+from ._get_satellite_request import GetSatelliteRequest
+from ._get_satellite_response_body import GetSatelliteResponseBody
+from ._get_satellite_response import GetSatelliteResponse
+from ._get_satellite_extension_request import GetSatelliteExtensionRequest
+from ._get_satellite_extension_response_body import GetSatelliteExtensionResponseBody
+from ._get_satellite_extension_response import GetSatelliteExtensionResponse
 from ._get_thread_request import GetThreadRequest
 from ._get_thread_response_body import GetThreadResponseBody
 from ._get_thread_response import GetThreadResponse
@@ -93,10 +115,25 @@ from ._list_digital_employees_response import ListDigitalEmployeesResponse
 from ._list_mcp_services_request import ListMcpServicesRequest
 from ._list_mcp_services_response_body import ListMcpServicesResponseBody
 from ._list_mcp_services_response import ListMcpServicesResponse
+from ._list_satellite_extensions_request import ListSatelliteExtensionsRequest
+from ._list_satellite_extensions_response_body import ListSatelliteExtensionsResponseBody
+from ._list_satellite_extensions_response import ListSatelliteExtensionsResponse
+from ._list_satellite_machines_request import ListSatelliteMachinesRequest
+from ._list_satellite_machines_response_body import ListSatelliteMachinesResponseBody
+from ._list_satellite_machines_response import ListSatelliteMachinesResponse
+from ._list_satellites_request import ListSatellitesRequest
+from ._list_satellites_response_body import ListSatellitesResponseBody
+from ._list_satellites_response import ListSatellitesResponse
 from ._list_threads_request import ListThreadsRequest
 from ._list_threads_shrink_request import ListThreadsShrinkRequest
 from ._list_threads_response_body import ListThreadsResponseBody
 from ._list_threads_response import ListThreadsResponse
+from ._recheck_satellite_extension_request import RecheckSatelliteExtensionRequest
+from ._recheck_satellite_extension_response_body import RecheckSatelliteExtensionResponseBody
+from ._recheck_satellite_extension_response import RecheckSatelliteExtensionResponse
+from ._unbind_satellite_machine_request import UnbindSatelliteMachineRequest
+from ._unbind_satellite_machine_response_body import UnbindSatelliteMachineResponseBody
+from ._unbind_satellite_machine_response import UnbindSatelliteMachineResponse
 from ._update_digital_employee_request import UpdateDigitalEmployeeRequest
 from ._update_digital_employee_response_body import UpdateDigitalEmployeeResponseBody
 from ._update_digital_employee_response import UpdateDigitalEmployeeResponse
@@ -109,6 +146,12 @@ from ._update_digital_employee_umodel_response import UpdateDigitalEmployeeUmode
 from ._update_mcp_service_request import UpdateMcpServiceRequest
 from ._update_mcp_service_response_body import UpdateMcpServiceResponseBody
 from ._update_mcp_service_response import UpdateMcpServiceResponse
+from ._update_satellite_request import UpdateSatelliteRequest
+from ._update_satellite_response_body import UpdateSatelliteResponseBody
+from ._update_satellite_response import UpdateSatelliteResponse
+from ._update_satellite_extension_request import UpdateSatelliteExtensionRequest
+from ._update_satellite_extension_response_body import UpdateSatelliteExtensionResponseBody
+from ._update_satellite_extension_response import UpdateSatelliteExtensionResponse
 from ._update_thread_request import UpdateThreadRequest
 from ._update_thread_response_body import UpdateThreadResponseBody
 from ._update_thread_response import UpdateThreadResponse
@@ -148,10 +191,24 @@ from ._create_mcp_service_request import CreateMcpServiceRequestConnectionAuth
 from ._create_mcp_service_request import CreateMcpServiceRequestConnection
 from ._create_mcp_service_request import CreateMcpServiceRequestNetwork
 from ._create_mcp_service_request import CreateMcpServiceRequestTools
+from ._create_satellite_response_body import CreateSatelliteResponseBodySatellite
+from ._create_satellite_extension_request import CreateSatelliteExtensionRequestMcpAuth
+from ._create_satellite_extension_request import CreateSatelliteExtensionRequestMcp
+from ._create_satellite_extension_request import CreateSatelliteExtensionRequestToolPolicies
+from ._create_satellite_extension_response_body import CreateSatelliteExtensionResponseBodyExtensionMcpAuth
+from ._create_satellite_extension_response_body import CreateSatelliteExtensionResponseBodyExtensionMcp
+from ._create_satellite_extension_response_body import CreateSatelliteExtensionResponseBodyExtensionToolPolicies
+from ._create_satellite_extension_response_body import CreateSatelliteExtensionResponseBodyExtension
 from ._create_thread_request import CreateThreadRequestVariables
 from ._fetch_remote_mcp_tools_request import FetchRemoteMcpToolsRequestConnectionAuth
 from ._fetch_remote_mcp_tools_request import FetchRemoteMcpToolsRequestConnection
 from ._fetch_remote_mcp_tools_request import FetchRemoteMcpToolsRequestNetwork
+from ._fetch_satellite_extension_tools_request import FetchSatelliteExtensionToolsRequestMcpAuth
+from ._fetch_satellite_extension_tools_request import FetchSatelliteExtensionToolsRequestMcp
+from ._fetch_satellite_extension_tools_response_body import FetchSatelliteExtensionToolsResponseBodyMcpServerInfo
+from ._fetch_satellite_extension_tools_response_body import FetchSatelliteExtensionToolsResponseBodyMcp
+from ._fetch_satellite_extension_tools_response_body import FetchSatelliteExtensionToolsResponseBodySkippedTools
+from ._fetch_satellite_extension_tools_response_body import FetchSatelliteExtensionToolsResponseBodyTools
 from ._get_digital_employee_response_body import GetDigitalEmployeeResponseBodyKnowledgesBailian
 from ._get_digital_employee_response_body import GetDigitalEmployeeResponseBodyKnowledges
 from ._get_digital_employee_response_body import GetDigitalEmployeeResponseBodySandboxNetworkPolicy
@@ -168,6 +225,16 @@ from ._get_mcp_service_response_body import GetMcpServiceResponseBodyMcpServiceC
 from ._get_mcp_service_response_body import GetMcpServiceResponseBodyMcpServiceNetwork
 from ._get_mcp_service_response_body import GetMcpServiceResponseBodyMcpServiceTools
 from ._get_mcp_service_response_body import GetMcpServiceResponseBodyMcpService
+from ._get_satellite_response_body import GetSatelliteResponseBodySatellite
+from ._get_satellite_extension_response_body import GetSatelliteExtensionResponseBodyExtensionMcpAuth
+from ._get_satellite_extension_response_body import GetSatelliteExtensionResponseBodyExtensionMcp
+from ._get_satellite_extension_response_body import GetSatelliteExtensionResponseBodyExtensionStateMcpServerInfo
+from ._get_satellite_extension_response_body import GetSatelliteExtensionResponseBodyExtensionStateMcp
+from ._get_satellite_extension_response_body import GetSatelliteExtensionResponseBodyExtensionStateSkippedTools
+from ._get_satellite_extension_response_body import GetSatelliteExtensionResponseBodyExtensionStateTools
+from ._get_satellite_extension_response_body import GetSatelliteExtensionResponseBodyExtensionState
+from ._get_satellite_extension_response_body import GetSatelliteExtensionResponseBodyExtensionToolPolicies
+from ._get_satellite_extension_response_body import GetSatelliteExtensionResponseBodyExtension
 from ._get_thread_response_body import GetThreadResponseBodyVariables
 from ._get_thread_data_response_body import GetThreadDataResponseBodyDataMessages
 from ._get_thread_data_response_body import GetThreadDataResponseBodyData
@@ -183,6 +250,17 @@ from ._list_mcp_services_response_body import ListMcpServicesResponseBodyMcpServ
 from ._list_mcp_services_response_body import ListMcpServicesResponseBodyMcpServicesMcpServiceListTools
 from ._list_mcp_services_response_body import ListMcpServicesResponseBodyMcpServicesMcpServiceList
 from ._list_mcp_services_response_body import ListMcpServicesResponseBodyMcpServices
+from ._list_satellite_extensions_response_body import ListSatelliteExtensionsResponseBodyExtensionsMcpAuth
+from ._list_satellite_extensions_response_body import ListSatelliteExtensionsResponseBodyExtensionsMcp
+from ._list_satellite_extensions_response_body import ListSatelliteExtensionsResponseBodyExtensionsStateMcpServerInfo
+from ._list_satellite_extensions_response_body import ListSatelliteExtensionsResponseBodyExtensionsStateMcp
+from ._list_satellite_extensions_response_body import ListSatelliteExtensionsResponseBodyExtensionsStateSkippedTools
+from ._list_satellite_extensions_response_body import ListSatelliteExtensionsResponseBodyExtensionsStateTools
+from ._list_satellite_extensions_response_body import ListSatelliteExtensionsResponseBodyExtensionsState
+from ._list_satellite_extensions_response_body import ListSatelliteExtensionsResponseBodyExtensionsToolPolicies
+from ._list_satellite_extensions_response_body import ListSatelliteExtensionsResponseBodyExtensions
+from ._list_satellite_machines_response_body import ListSatelliteMachinesResponseBodyMachines
+from ._list_satellites_response_body import ListSatellitesResponseBodySatellites
 from ._list_threads_request import ListThreadsRequestFilter
 from ._list_threads_response_body import ListThreadsResponseBodyThreadsVariables
 from ._list_threads_response_body import ListThreadsResponseBodyThreads
@@ -198,6 +276,14 @@ from ._update_mcp_service_request import UpdateMcpServiceRequestConnectionAuth
 from ._update_mcp_service_request import UpdateMcpServiceRequestConnection
 from ._update_mcp_service_request import UpdateMcpServiceRequestNetwork
 from ._update_mcp_service_request import UpdateMcpServiceRequestTools
+from ._update_satellite_response_body import UpdateSatelliteResponseBodySatellite
+from ._update_satellite_extension_request import UpdateSatelliteExtensionRequestMcpAuth
+from ._update_satellite_extension_request import UpdateSatelliteExtensionRequestMcp
+from ._update_satellite_extension_request import UpdateSatelliteExtensionRequestToolPolicies
+from ._update_satellite_extension_response_body import UpdateSatelliteExtensionResponseBodyExtensionMcpAuth
+from ._update_satellite_extension_response_body import UpdateSatelliteExtensionResponseBodyExtensionMcp
+from ._update_satellite_extension_response_body import UpdateSatelliteExtensionResponseBodyExtensionToolPolicies
+from ._update_satellite_extension_response_body import UpdateSatelliteExtensionResponseBodyExtension
 
 __all__ = [
     AutoPassPolicy,
@@ -209,6 +295,7 @@ __all__ = [
     ConnectorRuntime,
     ConnectorUpdateInput,
     Hook,
+    MissionConnectorTarget,
     Tag,
     CreateArtifactUploadTokenRequest,
     CreateArtifactUploadTokenResponseBody,
@@ -225,6 +312,12 @@ __all__ = [
     CreateMcpServiceRequest,
     CreateMcpServiceResponseBody,
     CreateMcpServiceResponse,
+    CreateSatelliteRequest,
+    CreateSatelliteResponseBody,
+    CreateSatelliteResponse,
+    CreateSatelliteExtensionRequest,
+    CreateSatelliteExtensionResponseBody,
+    CreateSatelliteExtensionResponse,
     CreateThreadRequest,
     CreateThreadResponseBody,
     CreateThreadResponse,
@@ -243,12 +336,21 @@ __all__ = [
     DeleteMcpServiceRequest,
     DeleteMcpServiceResponseBody,
     DeleteMcpServiceResponse,
+    DeleteSatelliteRequest,
+    DeleteSatelliteResponseBody,
+    DeleteSatelliteResponse,
+    DeleteSatelliteExtensionRequest,
+    DeleteSatelliteExtensionResponseBody,
+    DeleteSatelliteExtensionResponse,
     DeleteThreadRequest,
     DeleteThreadResponseBody,
     DeleteThreadResponse,
     FetchRemoteMcpToolsRequest,
     FetchRemoteMcpToolsResponseBody,
     FetchRemoteMcpToolsResponse,
+    FetchSatelliteExtensionToolsRequest,
+    FetchSatelliteExtensionToolsResponseBody,
+    FetchSatelliteExtensionToolsResponse,
     GetArtifactRequest,
     GetArtifactResponse,
     GetArtifactDownloadUrlRequest,
@@ -269,6 +371,12 @@ __all__ = [
     GetMcpServiceRequest,
     GetMcpServiceResponseBody,
     GetMcpServiceResponse,
+    GetSatelliteRequest,
+    GetSatelliteResponseBody,
+    GetSatelliteResponse,
+    GetSatelliteExtensionRequest,
+    GetSatelliteExtensionResponseBody,
+    GetSatelliteExtensionResponse,
     GetThreadRequest,
     GetThreadResponseBody,
     GetThreadResponse,
@@ -291,10 +399,25 @@ __all__ = [
     ListMcpServicesRequest,
     ListMcpServicesResponseBody,
     ListMcpServicesResponse,
+    ListSatelliteExtensionsRequest,
+    ListSatelliteExtensionsResponseBody,
+    ListSatelliteExtensionsResponse,
+    ListSatelliteMachinesRequest,
+    ListSatelliteMachinesResponseBody,
+    ListSatelliteMachinesResponse,
+    ListSatellitesRequest,
+    ListSatellitesResponseBody,
+    ListSatellitesResponse,
     ListThreadsRequest,
     ListThreadsShrinkRequest,
     ListThreadsResponseBody,
     ListThreadsResponse,
+    RecheckSatelliteExtensionRequest,
+    RecheckSatelliteExtensionResponseBody,
+    RecheckSatelliteExtensionResponse,
+    UnbindSatelliteMachineRequest,
+    UnbindSatelliteMachineResponseBody,
+    UnbindSatelliteMachineResponse,
     UpdateDigitalEmployeeRequest,
     UpdateDigitalEmployeeResponseBody,
     UpdateDigitalEmployeeResponse,
@@ -307,6 +430,12 @@ __all__ = [
     UpdateMcpServiceRequest,
     UpdateMcpServiceResponseBody,
     UpdateMcpServiceResponse,
+    UpdateSatelliteRequest,
+    UpdateSatelliteResponseBody,
+    UpdateSatelliteResponse,
+    UpdateSatelliteExtensionRequest,
+    UpdateSatelliteExtensionResponseBody,
+    UpdateSatelliteExtensionResponse,
     UpdateThreadRequest,
     UpdateThreadResponseBody,
     UpdateThreadResponse,
@@ -346,10 +475,24 @@ __all__ = [
     CreateMcpServiceRequestConnection,
     CreateMcpServiceRequestNetwork,
     CreateMcpServiceRequestTools,
+    CreateSatelliteResponseBodySatellite,
+    CreateSatelliteExtensionRequestMcpAuth,
+    CreateSatelliteExtensionRequestMcp,
+    CreateSatelliteExtensionRequestToolPolicies,
+    CreateSatelliteExtensionResponseBodyExtensionMcpAuth,
+    CreateSatelliteExtensionResponseBodyExtensionMcp,
+    CreateSatelliteExtensionResponseBodyExtensionToolPolicies,
+    CreateSatelliteExtensionResponseBodyExtension,
     CreateThreadRequestVariables,
     FetchRemoteMcpToolsRequestConnectionAuth,
     FetchRemoteMcpToolsRequestConnection,
     FetchRemoteMcpToolsRequestNetwork,
+    FetchSatelliteExtensionToolsRequestMcpAuth,
+    FetchSatelliteExtensionToolsRequestMcp,
+    FetchSatelliteExtensionToolsResponseBodyMcpServerInfo,
+    FetchSatelliteExtensionToolsResponseBodyMcp,
+    FetchSatelliteExtensionToolsResponseBodySkippedTools,
+    FetchSatelliteExtensionToolsResponseBodyTools,
     GetDigitalEmployeeResponseBodyKnowledgesBailian,
     GetDigitalEmployeeResponseBodyKnowledges,
     GetDigitalEmployeeResponseBodySandboxNetworkPolicy,
@@ -366,6 +509,16 @@ __all__ = [
     GetMcpServiceResponseBodyMcpServiceNetwork,
     GetMcpServiceResponseBodyMcpServiceTools,
     GetMcpServiceResponseBodyMcpService,
+    GetSatelliteResponseBodySatellite,
+    GetSatelliteExtensionResponseBodyExtensionMcpAuth,
+    GetSatelliteExtensionResponseBodyExtensionMcp,
+    GetSatelliteExtensionResponseBodyExtensionStateMcpServerInfo,
+    GetSatelliteExtensionResponseBodyExtensionStateMcp,
+    GetSatelliteExtensionResponseBodyExtensionStateSkippedTools,
+    GetSatelliteExtensionResponseBodyExtensionStateTools,
+    GetSatelliteExtensionResponseBodyExtensionState,
+    GetSatelliteExtensionResponseBodyExtensionToolPolicies,
+    GetSatelliteExtensionResponseBodyExtension,
     GetThreadResponseBodyVariables,
     GetThreadDataResponseBodyDataMessages,
     GetThreadDataResponseBodyData,
@@ -381,6 +534,17 @@ __all__ = [
     ListMcpServicesResponseBodyMcpServicesMcpServiceListTools,
     ListMcpServicesResponseBodyMcpServicesMcpServiceList,
     ListMcpServicesResponseBodyMcpServices,
+    ListSatelliteExtensionsResponseBodyExtensionsMcpAuth,
+    ListSatelliteExtensionsResponseBodyExtensionsMcp,
+    ListSatelliteExtensionsResponseBodyExtensionsStateMcpServerInfo,
+    ListSatelliteExtensionsResponseBodyExtensionsStateMcp,
+    ListSatelliteExtensionsResponseBodyExtensionsStateSkippedTools,
+    ListSatelliteExtensionsResponseBodyExtensionsStateTools,
+    ListSatelliteExtensionsResponseBodyExtensionsState,
+    ListSatelliteExtensionsResponseBodyExtensionsToolPolicies,
+    ListSatelliteExtensionsResponseBodyExtensions,
+    ListSatelliteMachinesResponseBodyMachines,
+    ListSatellitesResponseBodySatellites,
     ListThreadsRequestFilter,
     ListThreadsResponseBodyThreadsVariables,
     ListThreadsResponseBodyThreads,
@@ -395,5 +559,13 @@ __all__ = [
     UpdateMcpServiceRequestConnectionAuth,
     UpdateMcpServiceRequestConnection,
     UpdateMcpServiceRequestNetwork,
-    UpdateMcpServiceRequestTools
+    UpdateMcpServiceRequestTools,
+    UpdateSatelliteResponseBodySatellite,
+    UpdateSatelliteExtensionRequestMcpAuth,
+    UpdateSatelliteExtensionRequestMcp,
+    UpdateSatelliteExtensionRequestToolPolicies,
+    UpdateSatelliteExtensionResponseBodyExtensionMcpAuth,
+    UpdateSatelliteExtensionResponseBodyExtensionMcp,
+    UpdateSatelliteExtensionResponseBodyExtensionToolPolicies,
+    UpdateSatelliteExtensionResponseBodyExtension
 ]

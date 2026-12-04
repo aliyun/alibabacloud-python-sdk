@@ -1,0 +1,241 @@
+# -*- coding: utf-8 -*-
+# This file is auto-generated, don't edit it. Thanks.
+from __future__ import annotations
+
+from typing import List, Dict
+
+from alibabacloud_starops20260428 import models as main_models
+from darabonba.model import DaraModel
+
+class CreateSatelliteExtensionRequest(DaraModel):
+    def __init__(
+        self,
+        default_tool_mode: str = None,
+        description: str = None,
+        display_name: str = None,
+        enabled: bool = None,
+        extension_name: str = None,
+        mcp: main_models.CreateSatelliteExtensionRequestMcp = None,
+        tool_policies: List[main_models.CreateSatelliteExtensionRequestToolPolicies] = None,
+        type: str = None,
+    ):
+        # The mode used for tools not listed in toolPolicies, including tools added later by the MCP server. Valid values: auto (automatic execution), hil (manual confirmation required before each execution), and disabled (unavailable). Default value: disabled.
+        self.default_tool_mode = default_tool_mode
+        # The description of the extension. The description cannot exceed 1,024 bytes in length. Default value: an empty string.
+        self.description = description
+        # The display name. The name cannot exceed 512 bytes in length. Default value: an empty string.
+        self.display_name = display_name
+        # Specifies whether to enable the extension. Default value: true. If this parameter is set to false, the machine stops the extension.
+        self.enabled = enabled
+        # The name of the extension. The name must be unique within the same environment agent. It must start with a lowercase letter and can contain only lowercase letters, digits, and hyphens (-). The name cannot exceed 32 characters in length. The name cannot be modified after creation.
+        # 
+        # This parameter is required.
+        self.extension_name = extension_name
+        # The connection configuration of the MCP server. This parameter is required when type is set to mcp. Only HTTP connections (Streamable HTTP or HTTP+SSE) are supported. The protocol version and transport method are automatically identified. Only the url, headers, and auth fields can be included.
+        self.mcp = mcp
+        # The mode settings for individual tools. A maximum of 256 items are allowed. The list can include tools that are not in the current tool catalog.
+        self.tool_policies = tool_policies
+        # The type of the extension. Only mcp is supported. The type cannot be modified after creation.
+        # 
+        # This parameter is required.
+        self.type = type
+
+    def validate(self):
+        if self.mcp:
+            self.mcp.validate()
+        if self.tool_policies:
+            for v1 in self.tool_policies:
+                 if v1:
+                    v1.validate()
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.default_tool_mode is not None:
+            result['defaultToolMode'] = self.default_tool_mode
+
+        if self.description is not None:
+            result['description'] = self.description
+
+        if self.display_name is not None:
+            result['displayName'] = self.display_name
+
+        if self.enabled is not None:
+            result['enabled'] = self.enabled
+
+        if self.extension_name is not None:
+            result['extensionName'] = self.extension_name
+
+        if self.mcp is not None:
+            result['mcp'] = self.mcp.to_map()
+
+        result['toolPolicies'] = []
+        if self.tool_policies is not None:
+            for k1 in self.tool_policies:
+                result['toolPolicies'].append(k1.to_map() if k1 else None)
+
+        if self.type is not None:
+            result['type'] = self.type
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('defaultToolMode') is not None:
+            self.default_tool_mode = m.get('defaultToolMode')
+
+        if m.get('description') is not None:
+            self.description = m.get('description')
+
+        if m.get('displayName') is not None:
+            self.display_name = m.get('displayName')
+
+        if m.get('enabled') is not None:
+            self.enabled = m.get('enabled')
+
+        if m.get('extensionName') is not None:
+            self.extension_name = m.get('extensionName')
+
+        if m.get('mcp') is not None:
+            temp_model = main_models.CreateSatelliteExtensionRequestMcp()
+            self.mcp = temp_model.from_map(m.get('mcp'))
+
+        self.tool_policies = []
+        if m.get('toolPolicies') is not None:
+            for k1 in m.get('toolPolicies'):
+                temp_model = main_models.CreateSatelliteExtensionRequestToolPolicies()
+                self.tool_policies.append(temp_model.from_map(k1))
+
+        if m.get('type') is not None:
+            self.type = m.get('type')
+
+        return self
+
+class CreateSatelliteExtensionRequestToolPolicies(DaraModel):
+    def __init__(
+        self,
+        mode: str = None,
+        tool_name: str = None,
+    ):
+        # The mode of the tool. Valid values: auto (automatic execution), hil (manual confirmation required before each execution), and disabled (unavailable).
+        # 
+        # This parameter is required.
+        self.mode = mode
+        # The name of the tool, which is obtained from the tool catalog returned by FetchSatelliteExtensionTools. The name cannot be empty, cannot exceed 256 bytes in length, and cannot contain control characters. The name must be unique within the list.
+        # 
+        # This parameter is required.
+        self.tool_name = tool_name
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.mode is not None:
+            result['mode'] = self.mode
+
+        if self.tool_name is not None:
+            result['toolName'] = self.tool_name
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('mode') is not None:
+            self.mode = m.get('mode')
+
+        if m.get('toolName') is not None:
+            self.tool_name = m.get('toolName')
+
+        return self
+
+class CreateSatelliteExtensionRequestMcp(DaraModel):
+    def __init__(
+        self,
+        auth: main_models.CreateSatelliteExtensionRequestMcpAuth = None,
+        headers: Dict[str, str] = None,
+        url: str = None,
+    ):
+        # The authentication configuration for accessing the MCP server. No authentication is performed if this parameter is not passed or if type is an empty string. If this parameter is configured at the same time as Authorization in headers, the authentication information generated by this field takes precedence.
+        self.auth = auth
+        # The additional request headers used when connecting to the MCP server. The key is the header name and the value is the header value. The name must conform to the HTTP token syntax, is case-insensitive, and cannot be repeated. A maximum of 16 headers are allowed, excluding Authorization. A single name cannot exceed 64 bytes, and a single value cannot exceed 4 KiB. The total size of the name and value cannot exceed 8 KiB, including Authorization. You cannot set the Host, Content-Length, Content-Type, Accept, Connection, Transfer-Encoding, Mcp-Session-Id, MCP-Protocol-Version, Mcp-Method, and Mcp-Name headers, or any headers that start with Mcp-Param-.
+        self.headers = headers
+        # The URL of the MCP server. This parameter is required when type is set to mcp. The URL must be an absolute URL that starts with http:// or https:// in lowercase. It cannot exceed 2,048 bytes in length and cannot contain user information (user:pass@) or fragments (#). Credentials must be placed in auth or headers.
+        self.url = url
+
+    def validate(self):
+        if self.auth:
+            self.auth.validate()
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.auth is not None:
+            result['auth'] = self.auth.to_map()
+
+        if self.headers is not None:
+            result['headers'] = self.headers
+
+        if self.url is not None:
+            result['url'] = self.url
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('auth') is not None:
+            temp_model = main_models.CreateSatelliteExtensionRequestMcpAuth()
+            self.auth = temp_model.from_map(m.get('auth'))
+
+        if m.get('headers') is not None:
+            self.headers = m.get('headers')
+
+        if m.get('url') is not None:
+            self.url = m.get('url')
+
+        return self
+
+class CreateSatelliteExtensionRequestMcpAuth(DaraModel):
+    def __init__(
+        self,
+        key_info: Dict[str, str] = None,
+        type: str = None,
+    ):
+        # The authentication information. Keys must be unique. When type is set to bearer, this parameter must include a token. The token cannot be empty, consist only of whitespace characters, or contain control characters. The token can include or omit the Bearer prefix. When type is set to basic, this parameter must include a username and a password. The username cannot be empty or contain colons (:) or control characters. The password cannot be empty or consist only of whitespace characters. Other keys are not used for authentication and are saved and returned as-is.
+        self.key_info = key_info
+        # The authentication method. Valid values: bearer and basic. The value is case-insensitive. No authentication is performed when the value is an empty string. In this case, keyInfo must be empty.
+        self.type = type
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.key_info is not None:
+            result['keyInfo'] = self.key_info
+
+        if self.type is not None:
+            result['type'] = self.type
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('keyInfo') is not None:
+            self.key_info = m.get('keyInfo')
+
+        if m.get('type') is not None:
+            self.type = m.get('type')
+
+        return self
+

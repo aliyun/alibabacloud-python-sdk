@@ -9,7 +9,7 @@ class GetArtifactRequest(DaraModel):
         self,
         artifact_path: str = None,
     ):
-        # The path to the artifact.
+        # The artifact path.
         # 
         # This parameter is required.
         self.artifact_path = artifact_path

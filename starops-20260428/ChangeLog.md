@@ -1,3 +1,20 @@
+2026-12-04 Version: 1.5.0
+- Support API CreateSatellite.
+- Support API CreateSatelliteExtension.
+- Support API DeleteSatellite.
+- Support API DeleteSatelliteExtension.
+- Support API FetchSatelliteExtensionTools.
+- Support API GetSatellite.
+- Support API GetSatelliteExtension.
+- Support API ListSatelliteExtensions.
+- Support API ListSatelliteMachines.
+- Support API ListSatellites.
+- Support API RecheckSatelliteExtension.
+- Support API UnbindSatelliteMachine.
+- Support API UpdateSatellite.
+- Support API UpdateSatelliteExtension.
+
+
 2026-11-18 Version: 1.4.5
 - Generated python 2026-04-28 for STAROps.
 

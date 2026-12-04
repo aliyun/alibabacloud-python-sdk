@@ -17,9 +17,9 @@ class ListThreadsRequest(DaraModel):
         status: str = None,
         thread_id: str = None,
     ):
-        # The filter conditions for the query. If this parameter is not specified, all topics under the instance are queried.
+        # The filter conditions for the query. If you do not specify this parameter, all threads under the instance are queried.
         self.filter = filter
-        # Specifies whether to include threads created by mission.
+        # Specifies whether to include threads created by missions.
         self.include_mission = include_mission
         # The maximum number of results to return. Maximum value: 200.
         self.max_results = max_results
@@ -27,7 +27,7 @@ class ListThreadsRequest(DaraModel):
         self.next_token = next_token
         # The session status.
         self.status = status
-        # The session ID.
+        # The thread ID.
         self.thread_id = thread_id
 
     def validate(self):
@@ -98,7 +98,7 @@ class ListThreadsRequestFilter(DaraModel):
         # 
         # This parameter is required.
         self.key = key
-        # The value to set.
+        # The filter value.
         # 
         # This parameter is required.
         self.value = value
