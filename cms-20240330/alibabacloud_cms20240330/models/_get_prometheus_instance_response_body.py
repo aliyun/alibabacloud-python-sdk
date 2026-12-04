@@ -15,7 +15,7 @@ class GetPrometheusInstanceResponseBody(DaraModel):
     ):
         # The Prometheus instance details.
         self.prometheus_instance = prometheus_instance
-        # The unique request ID.
+        # The unique identifier of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -92,18 +92,17 @@ class GetPrometheusInstanceResponseBodyPrometheusInstance(DaraModel):
         version: str = None,
         workspace: str = None,
     ):
-        # The access type. Valid values:
-        # readWrite, readOnly, httpReadOnly
+        # The access type. Valid values: readWrite, readOnly, and httpReadOnly.
         self.access_type = access_type
-        # The number of days to automatically archive and retain data after the storage expires. A value of 0 indicates that data is not archived, and a value of 3650 indicates permanent retention.
+        # The number of days to automatically archive data after the storage period expires. A value of 0 indicates that data is not archived. A value of 3650 indicates that data is permanently archived.
         self.archive_duration = archive_duration
         # The authentication-free read policy. IP CIDR blocks and VPC IDs are supported.
         self.auth_free_read_policy = auth_free_read_policy
         # The authentication-free write policy. IP CIDR blocks and VPC IDs are supported.
         self.auth_free_write_policy = auth_free_write_policy
-        # The authentication token string.
+        # The authentication token.
         self.auth_token = auth_token
-        # The time when the instance was created. The time is displayed in UTC+0 in the yyyy-MM-ddTHH:mmZ format.
+        # The time when the instance was created. The time is displayed in UTC+0 format: yyyy-MM-ddTHH:mmZ.
         self.create_time = create_time
         # Specifies whether authentication-free read is enabled.
         self.enable_auth_free_read = enable_auth_free_read
@@ -113,11 +112,11 @@ class GetPrometheusInstanceResponseBodyPrometheusInstance(DaraModel):
         self.enable_auth_token = enable_auth_token
         # The extended information.
         self.extra_info = extra_info
-        # The URL of the visualization dashboard directory.
+        # The URL of the dashboard directory.
         self.folder_url = folder_url
-        # The instance ID of the attached managed Grafana instance.
+        # The instance ID of the attached Managed Service for Grafana instance.
         self.grafana_instance_id = grafana_instance_id
-        # The name of the bound managed Grafana instance.
+        # The name of the bound Managed Service for Grafana instance.
         self.grafana_instance_name = grafana_instance_name
         # The public HTTP endpoint.
         self.http_api_inter_url = http_api_inter_url
@@ -128,8 +127,8 @@ class GetPrometheusInstanceResponseBodyPrometheusInstance(DaraModel):
         # The Prometheus instance type.
         self.instance_type = instance_type
         # The billing method. Valid values:
-        # POSTPAY: Pay-as-you-go based on the number of reported metrics.
-        # POSTPAY_GB: Pay-as-you-go based on the volume of written metrics.
+        # - POSTPAY: pay-as-you-go based on the number of reported metrics.
+        # - POSTPAY_GB: pay-as-you-go based on the volume of written metrics.
         self.payment_type = payment_type
         # The time when the billing method of the instance was updated. The time is in UTC format.
         self.payment_type_update_time = payment_type_update_time
@@ -147,21 +146,21 @@ class GetPrometheusInstanceResponseBodyPrometheusInstance(DaraModel):
         self.push_gateway_intra_url = push_gateway_intra_url
         # The region ID.
         self.region_id = region_id
-        # The public read endpoint.
+        # The public remote read endpoint.
         self.remote_read_inter_url = remote_read_inter_url
-        # The internal RemoteRead endpoint.
+        # The internal remote read endpoint.
         self.remote_read_internal_url = remote_read_internal_url
-        # The private read endpoint.
+        # The private remote read endpoint.
         self.remote_read_intra_url = remote_read_intra_url
-        # The public write endpoint.
+        # The public remote write endpoint.
         self.remote_write_inter_url = remote_write_inter_url
-        # The internal RemoteWrite endpoint.
+        # The internal remote write endpoint.
         self.remote_write_internal_url = remote_write_internal_url
-        # The private write endpoint.
+        # The private remote write endpoint.
         self.remote_write_intra_url = remote_write_intra_url
         # The resource group ID.
         self.resource_group_id = resource_group_id
-        # The resource type. Fixed value: PrometheusInstance.
+        # The resource type. The value is fixed as PrometheusInstance.
         self.resource_type = resource_type
         # The instance status.
         self.status = status

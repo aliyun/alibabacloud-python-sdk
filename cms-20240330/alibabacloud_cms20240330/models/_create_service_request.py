@@ -19,6 +19,7 @@ class CreateServiceRequest(DaraModel):
         service_status: str = None,
         service_type: str = None,
         tags: List[main_models.CreateServiceRequestTags] = None,
+        dry_run: bool = None,
     ):
         # The extended attributes.
         self.attributes = attributes
@@ -42,6 +43,8 @@ class CreateServiceRequest(DaraModel):
         self.service_type = service_type
         # The tag array.
         self.tags = tags
+        # Specifies whether to perform a dry run. Valid values: true: performs a dry run. The system checks the request but does not perform actual operations. false: sends a normal request. Default value: false.
+        self.dry_run = dry_run
 
     def validate(self):
         if self.tags:
@@ -83,6 +86,9 @@ class CreateServiceRequest(DaraModel):
             for k1 in self.tags:
                 result['tags'].append(k1.to_map() if k1 else None)
 
+        if self.dry_run is not None:
+            result['dryRun'] = self.dry_run
+
         return result
 
     def from_map(self, m: dict = None):
@@ -116,6 +122,9 @@ class CreateServiceRequest(DaraModel):
             for k1 in m.get('tags'):
                 temp_model = main_models.CreateServiceRequestTags()
                 self.tags.append(temp_model.from_map(k1))
+
+        if m.get('dryRun') is not None:
+            self.dry_run = m.get('dryRun')
 
         return self
 

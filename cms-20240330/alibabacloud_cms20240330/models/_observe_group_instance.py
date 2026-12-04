@@ -23,31 +23,31 @@ class ObserveGroupInstance(DaraModel):
         tags: Dict[str, str] = None,
         user_id: str = None,
     ):
-        # 实体分类（由 entityType 适配）。
+        # The entity category adapted from entityType.
         self.category = category
-        # 监控维度键值对。
+        # The key-value pairs of the monitoring dimensions.
         self.dimension = dimension
-        # 实体域（如 acs）。
+        # The entity domain, such as acs.
         self.entity_domain = entity_domain
-        # UModel 实体 ID，与实体域和类型共同标识成员。
+        # The UModel entity ID, which corresponds to the __entity_id__ field of the entity and identifies a member of the observation group together with entityDomain and entityType.
         self.entity_id = entity_id
-        # 实体角色，main 为主实体、related 为关联子实体。
+        # The role of the entity in the observation group. main indicates the primary entity directly matched by the management rule. related indicates the child entity managed through associations.
         self.entity_role = entity_role
-        # 实体类型（如 acs.ecs.instance）。
+        # The entity type, such as acs.ecs.instance.
         self.entity_type = entity_type
-        # 所属观测分组 ID。
+        # The ID of the observation group to which the entity belongs.
         self.group_id = group_id
-        # 实例 ID。
+        # The instance ID.
         self.instance_id = instance_id
-        # 实例名称。
+        # The instance name.
         self.instance_name = instance_name
-        # 实例所属地域 ID。
+        # The ID of the region to which the instance belongs.
         self.region_id = region_id
-        # 实例所属资源组 ID。
+        # The ID of the resource group to which the instance belongs.
         self.resource_group_id = resource_group_id
-        # 实例标签键值对。
+        # The key-value pairs of the instance tags.
         self.tags = tags
-        # 实例归属的用户 UID。
+        # The UID of the user that owns the instance.
         self.user_id = user_id
 
     def validate(self):

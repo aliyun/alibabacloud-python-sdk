@@ -23,6 +23,7 @@ from ._alert_rule_send import AlertRuleSend
 from ._alert_rule_sls_query_join import AlertRuleSlsQueryJoin
 from ._alert_rule_template import AlertRuleTemplate
 from ._alert_rule_template_apply_record import AlertRuleTemplateApplyRecord
+from ._alert_rule_template_body import AlertRuleTemplateBody
 from ._alert_rule_time_span import AlertRuleTimeSpan
 from ._alert_rule_v2 import AlertRuleV2
 from ._apm_composite_compare_config import ApmCompositeCompareConfig
@@ -120,6 +121,7 @@ from ._metric_set_named_query_entry import MetricSetNamedQueryEntry
 from ._metric_set_trigger_composite_expression import MetricSetTriggerCompositeExpression
 from ._metric_set_trigger_simple_expression import MetricSetTriggerSimpleExpression
 from ._migration_status_filter import MigrationStatusFilter
+from ._mission_connector_target import MissionConnectorTarget
 from ._model_parameters import ModelParameters
 from ._notification_channels_filter import NotificationChannelsFilter
 from ._notify_channel import NotifyChannel
@@ -374,6 +376,9 @@ from ._delete_dataset_response import DeleteDatasetResponse
 from ._delete_delivery_task_request import DeleteDeliveryTaskRequest
 from ._delete_delivery_task_response_body import DeleteDeliveryTaskResponseBody
 from ._delete_delivery_task_response import DeleteDeliveryTaskResponse
+from ._delete_entity_portrait_request import DeleteEntityPortraitRequest
+from ._delete_entity_portrait_response_body import DeleteEntityPortraitResponseBody
+from ._delete_entity_portrait_response import DeleteEntityPortraitResponse
 from ._delete_entity_store_request import DeleteEntityStoreRequest
 from ._delete_entity_store_response_body import DeleteEntityStoreResponseBody
 from ._delete_entity_store_response import DeleteEntityStoreResponse
@@ -411,6 +416,9 @@ from ._delete_prometheus_view_response import DeletePrometheusViewResponse
 from ._delete_prometheus_virtual_instance_request import DeletePrometheusVirtualInstanceRequest
 from ._delete_prometheus_virtual_instance_response_body import DeletePrometheusVirtualInstanceResponseBody
 from ._delete_prometheus_virtual_instance_response import DeletePrometheusVirtualInstanceResponse
+from ._delete_rum_symbol_files_request import DeleteRumSymbolFilesRequest
+from ._delete_rum_symbol_files_response_body import DeleteRumSymbolFilesResponseBody
+from ._delete_rum_symbol_files_response import DeleteRumSymbolFilesResponse
 from ._delete_service_request import DeleteServiceRequest
 from ._delete_service_response_body import DeleteServiceResponseBody
 from ._delete_service_response import DeleteServiceResponse
@@ -509,6 +517,15 @@ from ._get_dataset_response import GetDatasetResponse
 from ._get_delivery_task_request import GetDeliveryTaskRequest
 from ._get_delivery_task_response_body import GetDeliveryTaskResponseBody
 from ._get_delivery_task_response import GetDeliveryTaskResponse
+from ._get_entity_portrait_request import GetEntityPortraitRequest
+from ._get_entity_portrait_response_body import GetEntityPortraitResponseBody
+from ._get_entity_portrait_response import GetEntityPortraitResponse
+from ._get_entity_portrait_graph_request import GetEntityPortraitGraphRequest
+from ._get_entity_portrait_graph_response_body import GetEntityPortraitGraphResponseBody
+from ._get_entity_portrait_graph_response import GetEntityPortraitGraphResponse
+from ._get_entity_portrait_status_request import GetEntityPortraitStatusRequest
+from ._get_entity_portrait_status_response_body import GetEntityPortraitStatusResponseBody
+from ._get_entity_portrait_status_response import GetEntityPortraitStatusResponse
 from ._get_entity_store_request import GetEntityStoreRequest
 from ._get_entity_store_response_body import GetEntityStoreResponseBody
 from ._get_entity_store_response import GetEntityStoreResponse
@@ -555,6 +572,15 @@ from ._get_prometheus_user_setting_response import GetPrometheusUserSettingRespo
 from ._get_prometheus_view_request import GetPrometheusViewRequest
 from ._get_prometheus_view_response_body import GetPrometheusViewResponseBody
 from ._get_prometheus_view_response import GetPrometheusViewResponse
+from ._get_rum_symbol_file_params_request import GetRumSymbolFileParamsRequest
+from ._get_rum_symbol_file_params_response_body import GetRumSymbolFileParamsResponseBody
+from ._get_rum_symbol_file_params_response import GetRumSymbolFileParamsResponse
+from ._get_rum_symbol_files_request import GetRumSymbolFilesRequest
+from ._get_rum_symbol_files_response_body import GetRumSymbolFilesResponseBody
+from ._get_rum_symbol_files_response import GetRumSymbolFilesResponse
+from ._get_rum_symbolic_stack_request import GetRumSymbolicStackRequest
+from ._get_rum_symbolic_stack_response_body import GetRumSymbolicStackResponseBody
+from ._get_rum_symbolic_stack_response import GetRumSymbolicStackResponse
 from ._get_service_request import GetServiceRequest
 from ._get_service_response_body import GetServiceResponseBody
 from ._get_service_response import GetServiceResponse
@@ -739,6 +765,12 @@ from ._put_workspace_response import PutWorkspaceResponse
 from ._query_alert_rules_request import QueryAlertRulesRequest
 from ._query_alert_rules_shrink_request import QueryAlertRulesShrinkRequest
 from ._query_alert_rules_response import QueryAlertRulesResponse
+from ._query_entity_portrait_request import QueryEntityPortraitRequest
+from ._query_entity_portrait_response_body import QueryEntityPortraitResponseBody
+from ._query_entity_portrait_response import QueryEntityPortraitResponse
+from ._reflect_entity_portrait_request import ReflectEntityPortraitRequest
+from ._reflect_entity_portrait_response_body import ReflectEntityPortraitResponseBody
+from ._reflect_entity_portrait_response import ReflectEntityPortraitResponse
 from ._resend_verify_activate_request import ResendVerifyActivateRequest
 from ._resend_verify_activate_response_body import ResendVerifyActivateResponseBody
 from ._resend_verify_activate_response import ResendVerifyActivateResponse
@@ -853,6 +885,9 @@ from ._upsert_umodel_data_response import UpsertUmodelDataResponse
 from ._view_oncall_schedule_request import ViewOncallScheduleRequest
 from ._view_oncall_schedule_response_body import ViewOncallScheduleResponseBody
 from ._view_oncall_schedule_response import ViewOncallScheduleResponse
+from ._write_entity_portrait_request import WriteEntityPortraitRequest
+from ._write_entity_portrait_response_body import WriteEntityPortraitResponseBody
+from ._write_entity_portrait_response import WriteEntityPortraitResponse
 from ._addon_meta import AddonMetaDashboards
 from ._addon_meta import AddonMetaEnvironmentsCommonSchemaRefs
 from ._addon_meta import AddonMetaEnvironmentsDependencies
@@ -1133,6 +1168,11 @@ from ._get_delivery_task_response_body import GetDeliveryTaskResponseBodyDeliver
 from ._get_delivery_task_response_body import GetDeliveryTaskResponseBodyDeliveryTaskSinkList
 from ._get_delivery_task_response_body import GetDeliveryTaskResponseBodyDeliveryTaskTags
 from ._get_delivery_task_response_body import GetDeliveryTaskResponseBodyDeliveryTask
+from ._get_entity_portrait_response_body import GetEntityPortraitResponseBodySectionsSourceDocuments
+from ._get_entity_portrait_response_body import GetEntityPortraitResponseBodySections
+from ._get_entity_portrait_graph_response_body import GetEntityPortraitGraphResponseBodyEdges
+from ._get_entity_portrait_graph_response_body import GetEntityPortraitGraphResponseBodyNodes
+from ._get_entity_portrait_status_response_body import GetEntityPortraitStatusResponseBodyDimensions
 from ._get_entity_store_data_response_body import GetEntityStoreDataResponseBodyResponseStatusStatusItem
 from ._get_entity_store_data_response_body import GetEntityStoreDataResponseBodyResponseStatus
 from ._get_integration_policy_response_body import GetIntegrationPolicyResponseBodyPolicyBindResource
@@ -1168,6 +1208,7 @@ from ._get_prometheus_instance_response_body import GetPrometheusInstanceRespons
 from ._get_prometheus_view_response_body import GetPrometheusViewResponseBodyPrometheusViewPrometheusInstances
 from ._get_prometheus_view_response_body import GetPrometheusViewResponseBodyPrometheusViewTags
 from ._get_prometheus_view_response_body import GetPrometheusViewResponseBodyPrometheusView
+from ._get_rum_symbol_files_response_body import GetRumSymbolFilesResponseBodyFiles
 from ._get_service_response_body import GetServiceResponseBodyServiceTags
 from ._get_service_response_body import GetServiceResponseBodyService
 from ._get_service_observability_response_body import GetServiceObservabilityResponseBodyEntryPointInfo
@@ -1329,6 +1370,8 @@ from ._preview_data_pipeline_response_body import PreviewDataPipelineResponseBod
 from ._preview_notify_template_request import PreviewNotifyTemplateRequestTemplates
 from ._preview_notify_template_response_body import PreviewNotifyTemplateResponseBodyData
 from ._put_workspace_request import PutWorkspaceRequestTags
+from ._query_entity_portrait_response_body import QueryEntityPortraitResponseBodyItems
+from ._reflect_entity_portrait_response_body import ReflectEntityPortraitResponseBodyCitations
 from ._search_memories_response_body import SearchMemoriesResponseBodyRelations
 from ._search_memories_response_body import SearchMemoriesResponseBodyResults
 from ._update_agg_task_group_request import UpdateAggTaskGroupRequestTags
@@ -1439,6 +1482,7 @@ __all__ = [
     AlertRuleSlsQueryJoin,
     AlertRuleTemplate,
     AlertRuleTemplateApplyRecord,
+    AlertRuleTemplateBody,
     AlertRuleTimeSpan,
     AlertRuleV2,
     ApmCompositeCompareConfig,
@@ -1536,6 +1580,7 @@ __all__ = [
     MetricSetTriggerCompositeExpression,
     MetricSetTriggerSimpleExpression,
     MigrationStatusFilter,
+    MissionConnectorTarget,
     ModelParameters,
     NotificationChannelsFilter,
     NotifyChannel,
@@ -1790,6 +1835,9 @@ __all__ = [
     DeleteDeliveryTaskRequest,
     DeleteDeliveryTaskResponseBody,
     DeleteDeliveryTaskResponse,
+    DeleteEntityPortraitRequest,
+    DeleteEntityPortraitResponseBody,
+    DeleteEntityPortraitResponse,
     DeleteEntityStoreRequest,
     DeleteEntityStoreResponseBody,
     DeleteEntityStoreResponse,
@@ -1827,6 +1875,9 @@ __all__ = [
     DeletePrometheusVirtualInstanceRequest,
     DeletePrometheusVirtualInstanceResponseBody,
     DeletePrometheusVirtualInstanceResponse,
+    DeleteRumSymbolFilesRequest,
+    DeleteRumSymbolFilesResponseBody,
+    DeleteRumSymbolFilesResponse,
     DeleteServiceRequest,
     DeleteServiceResponseBody,
     DeleteServiceResponse,
@@ -1925,6 +1976,15 @@ __all__ = [
     GetDeliveryTaskRequest,
     GetDeliveryTaskResponseBody,
     GetDeliveryTaskResponse,
+    GetEntityPortraitRequest,
+    GetEntityPortraitResponseBody,
+    GetEntityPortraitResponse,
+    GetEntityPortraitGraphRequest,
+    GetEntityPortraitGraphResponseBody,
+    GetEntityPortraitGraphResponse,
+    GetEntityPortraitStatusRequest,
+    GetEntityPortraitStatusResponseBody,
+    GetEntityPortraitStatusResponse,
     GetEntityStoreRequest,
     GetEntityStoreResponseBody,
     GetEntityStoreResponse,
@@ -1971,6 +2031,15 @@ __all__ = [
     GetPrometheusViewRequest,
     GetPrometheusViewResponseBody,
     GetPrometheusViewResponse,
+    GetRumSymbolFileParamsRequest,
+    GetRumSymbolFileParamsResponseBody,
+    GetRumSymbolFileParamsResponse,
+    GetRumSymbolFilesRequest,
+    GetRumSymbolFilesResponseBody,
+    GetRumSymbolFilesResponse,
+    GetRumSymbolicStackRequest,
+    GetRumSymbolicStackResponseBody,
+    GetRumSymbolicStackResponse,
     GetServiceRequest,
     GetServiceResponseBody,
     GetServiceResponse,
@@ -2155,6 +2224,12 @@ __all__ = [
     QueryAlertRulesRequest,
     QueryAlertRulesShrinkRequest,
     QueryAlertRulesResponse,
+    QueryEntityPortraitRequest,
+    QueryEntityPortraitResponseBody,
+    QueryEntityPortraitResponse,
+    ReflectEntityPortraitRequest,
+    ReflectEntityPortraitResponseBody,
+    ReflectEntityPortraitResponse,
     ResendVerifyActivateRequest,
     ResendVerifyActivateResponseBody,
     ResendVerifyActivateResponse,
@@ -2269,6 +2344,9 @@ __all__ = [
     ViewOncallScheduleRequest,
     ViewOncallScheduleResponseBody,
     ViewOncallScheduleResponse,
+    WriteEntityPortraitRequest,
+    WriteEntityPortraitResponseBody,
+    WriteEntityPortraitResponse,
     AddonMetaDashboards,
     AddonMetaEnvironmentsCommonSchemaRefs,
     AddonMetaEnvironmentsDependencies,
@@ -2549,6 +2627,11 @@ __all__ = [
     GetDeliveryTaskResponseBodyDeliveryTaskSinkList,
     GetDeliveryTaskResponseBodyDeliveryTaskTags,
     GetDeliveryTaskResponseBodyDeliveryTask,
+    GetEntityPortraitResponseBodySectionsSourceDocuments,
+    GetEntityPortraitResponseBodySections,
+    GetEntityPortraitGraphResponseBodyEdges,
+    GetEntityPortraitGraphResponseBodyNodes,
+    GetEntityPortraitStatusResponseBodyDimensions,
     GetEntityStoreDataResponseBodyResponseStatusStatusItem,
     GetEntityStoreDataResponseBodyResponseStatus,
     GetIntegrationPolicyResponseBodyPolicyBindResource,
@@ -2584,6 +2667,7 @@ __all__ = [
     GetPrometheusViewResponseBodyPrometheusViewPrometheusInstances,
     GetPrometheusViewResponseBodyPrometheusViewTags,
     GetPrometheusViewResponseBodyPrometheusView,
+    GetRumSymbolFilesResponseBodyFiles,
     GetServiceResponseBodyServiceTags,
     GetServiceResponseBodyService,
     GetServiceObservabilityResponseBodyEntryPointInfo,
@@ -2745,6 +2829,8 @@ __all__ = [
     PreviewNotifyTemplateRequestTemplates,
     PreviewNotifyTemplateResponseBodyData,
     PutWorkspaceRequestTags,
+    QueryEntityPortraitResponseBodyItems,
+    ReflectEntityPortraitResponseBodyCitations,
     SearchMemoriesResponseBodyRelations,
     SearchMemoriesResponseBodyResults,
     UpdateAggTaskGroupRequestTags,

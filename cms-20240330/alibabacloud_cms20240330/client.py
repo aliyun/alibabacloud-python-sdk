@@ -2937,6 +2937,9 @@ class Client(OpenApiClient):
         runtime: RuntimeOptions,
     ) -> main_models.CreateServiceResponse:
         request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dry_run):
+            query['dryRun'] = request.dry_run
         body = {}
         if not DaraCore.is_null(request.attributes):
             body['attributes'] = request.attributes
@@ -2958,6 +2961,7 @@ class Client(OpenApiClient):
             body['tags'] = request.tags
         req = open_api_util_models.OpenApiRequest(
             headers = headers,
+            query = Utils.query(query),
             body = Utils.parse_to_map(body)
         )
         params = open_api_util_models.Params(
@@ -2984,6 +2988,9 @@ class Client(OpenApiClient):
         runtime: RuntimeOptions,
     ) -> main_models.CreateServiceResponse:
         request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dry_run):
+            query['dryRun'] = request.dry_run
         body = {}
         if not DaraCore.is_null(request.attributes):
             body['attributes'] = request.attributes
@@ -3005,6 +3012,7 @@ class Client(OpenApiClient):
             body['tags'] = request.tags
         req = open_api_util_models.OpenApiRequest(
             headers = headers,
+            query = Utils.query(query),
             body = Utils.parse_to_map(body)
         )
         params = open_api_util_models.Params(
@@ -3050,8 +3058,12 @@ class Client(OpenApiClient):
         runtime: RuntimeOptions,
     ) -> main_models.CreateServiceObservabilityResponse:
         request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dry_run):
+            query['dryRun'] = request.dry_run
         req = open_api_util_models.OpenApiRequest(
-            headers = headers
+            headers = headers,
+            query = Utils.query(query)
         )
         params = open_api_util_models.Params(
             action = 'CreateServiceObservability',
@@ -3078,8 +3090,12 @@ class Client(OpenApiClient):
         runtime: RuntimeOptions,
     ) -> main_models.CreateServiceObservabilityResponse:
         request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dry_run):
+            query['dryRun'] = request.dry_run
         req = open_api_util_models.OpenApiRequest(
-            headers = headers
+            headers = headers,
+            query = Utils.query(query)
         )
         params = open_api_util_models.Params(
             action = 'CreateServiceObservability',
@@ -4893,6 +4909,94 @@ class Client(OpenApiClient):
         headers = {}
         return await self.delete_delivery_task_with_options_async(task_id, request, headers, runtime)
 
+    def delete_entity_portrait_with_options(
+        self,
+        workspace: str,
+        entity_type: str,
+        entity_id: str,
+        dimension: str,
+        doc_slug: str,
+        request: main_models.DeleteEntityPortraitRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteEntityPortraitResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteEntityPortrait',
+            version = '2024-03-30',
+            protocol = 'HTTPS',
+            pathname = f'/v1/workspaces/{DaraURL.percent_encode(workspace)}/entities/{DaraURL.percent_encode(entity_type)}/{DaraURL.percent_encode(entity_id)}/portrait/{DaraURL.percent_encode(dimension)}/{DaraURL.percent_encode(doc_slug)}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteEntityPortraitResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def delete_entity_portrait_with_options_async(
+        self,
+        workspace: str,
+        entity_type: str,
+        entity_id: str,
+        dimension: str,
+        doc_slug: str,
+        request: main_models.DeleteEntityPortraitRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteEntityPortraitResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteEntityPortrait',
+            version = '2024-03-30',
+            protocol = 'HTTPS',
+            pathname = f'/v1/workspaces/{DaraURL.percent_encode(workspace)}/entities/{DaraURL.percent_encode(entity_type)}/{DaraURL.percent_encode(entity_id)}/portrait/{DaraURL.percent_encode(dimension)}/{DaraURL.percent_encode(doc_slug)}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteEntityPortraitResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def delete_entity_portrait(
+        self,
+        workspace: str,
+        entity_type: str,
+        entity_id: str,
+        dimension: str,
+        doc_slug: str,
+        request: main_models.DeleteEntityPortraitRequest,
+    ) -> main_models.DeleteEntityPortraitResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.delete_entity_portrait_with_options(workspace, entity_type, entity_id, dimension, doc_slug, request, headers, runtime)
+
+    async def delete_entity_portrait_async(
+        self,
+        workspace: str,
+        entity_type: str,
+        entity_id: str,
+        dimension: str,
+        doc_slug: str,
+        request: main_models.DeleteEntityPortraitRequest,
+    ) -> main_models.DeleteEntityPortraitResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.delete_entity_portrait_with_options_async(workspace, entity_type, entity_id, dimension, doc_slug, request, headers, runtime)
+
     def delete_entity_store_with_options(
         self,
         workspace_name: str,
@@ -5833,6 +5937,90 @@ class Client(OpenApiClient):
         headers = {}
         return await self.delete_prometheus_virtual_instance_with_options_async(prometheus_instance_id, request, headers, runtime)
 
+    def delete_rum_symbol_files_with_options(
+        self,
+        request: main_models.DeleteRumSymbolFilesRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteRumSymbolFilesResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.file_paths):
+            body['filePaths'] = request.file_paths
+        if not DaraCore.is_null(request.service_id):
+            body['serviceId'] = request.service_id
+        if not DaraCore.is_null(request.workspace):
+            body['workspace'] = request.workspace
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteRumSymbolFiles',
+            version = '2024-03-30',
+            protocol = 'HTTPS',
+            pathname = f'/rum/symbolFiles/delete',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteRumSymbolFilesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def delete_rum_symbol_files_with_options_async(
+        self,
+        request: main_models.DeleteRumSymbolFilesRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteRumSymbolFilesResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.file_paths):
+            body['filePaths'] = request.file_paths
+        if not DaraCore.is_null(request.service_id):
+            body['serviceId'] = request.service_id
+        if not DaraCore.is_null(request.workspace):
+            body['workspace'] = request.workspace
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteRumSymbolFiles',
+            version = '2024-03-30',
+            protocol = 'HTTPS',
+            pathname = f'/rum/symbolFiles/delete',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteRumSymbolFilesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def delete_rum_symbol_files(
+        self,
+        request: main_models.DeleteRumSymbolFilesRequest,
+    ) -> main_models.DeleteRumSymbolFilesResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.delete_rum_symbol_files_with_options(request, headers, runtime)
+
+    async def delete_rum_symbol_files_async(
+        self,
+        request: main_models.DeleteRumSymbolFilesRequest,
+    ) -> main_models.DeleteRumSymbolFilesResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.delete_rum_symbol_files_with_options_async(request, headers, runtime)
+
     def delete_service_with_options(
         self,
         workspace: str,
@@ -5842,8 +6030,12 @@ class Client(OpenApiClient):
         runtime: RuntimeOptions,
     ) -> main_models.DeleteServiceResponse:
         request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dry_run):
+            query['dryRun'] = request.dry_run
         req = open_api_util_models.OpenApiRequest(
-            headers = headers
+            headers = headers,
+            query = Utils.query(query)
         )
         params = open_api_util_models.Params(
             action = 'DeleteService',
@@ -5870,8 +6062,12 @@ class Client(OpenApiClient):
         runtime: RuntimeOptions,
     ) -> main_models.DeleteServiceResponse:
         request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dry_run):
+            query['dryRun'] = request.dry_run
         req = open_api_util_models.OpenApiRequest(
-            headers = headers
+            headers = headers,
+            query = Utils.query(query)
         )
         params = open_api_util_models.Params(
             action = 'DeleteService',
@@ -8495,6 +8691,274 @@ class Client(OpenApiClient):
         headers = {}
         return await self.get_delivery_task_with_options_async(task_id, request, headers, runtime)
 
+    def get_entity_portrait_with_options(
+        self,
+        workspace: str,
+        entity_type: str,
+        entity_id: str,
+        request: main_models.GetEntityPortraitRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetEntityPortraitResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dims):
+            query['dims'] = request.dims
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetEntityPortrait',
+            version = '2024-03-30',
+            protocol = 'HTTPS',
+            pathname = f'/v1/workspaces/{DaraURL.percent_encode(workspace)}/entities/{DaraURL.percent_encode(entity_type)}/{DaraURL.percent_encode(entity_id)}/portrait',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetEntityPortraitResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_entity_portrait_with_options_async(
+        self,
+        workspace: str,
+        entity_type: str,
+        entity_id: str,
+        request: main_models.GetEntityPortraitRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetEntityPortraitResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dims):
+            query['dims'] = request.dims
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetEntityPortrait',
+            version = '2024-03-30',
+            protocol = 'HTTPS',
+            pathname = f'/v1/workspaces/{DaraURL.percent_encode(workspace)}/entities/{DaraURL.percent_encode(entity_type)}/{DaraURL.percent_encode(entity_id)}/portrait',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetEntityPortraitResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_entity_portrait(
+        self,
+        workspace: str,
+        entity_type: str,
+        entity_id: str,
+        request: main_models.GetEntityPortraitRequest,
+    ) -> main_models.GetEntityPortraitResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_entity_portrait_with_options(workspace, entity_type, entity_id, request, headers, runtime)
+
+    async def get_entity_portrait_async(
+        self,
+        workspace: str,
+        entity_type: str,
+        entity_id: str,
+        request: main_models.GetEntityPortraitRequest,
+    ) -> main_models.GetEntityPortraitResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_entity_portrait_with_options_async(workspace, entity_type, entity_id, request, headers, runtime)
+
+    def get_entity_portrait_graph_with_options(
+        self,
+        workspace: str,
+        entity_type: str,
+        entity_id: str,
+        request: main_models.GetEntityPortraitGraphRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetEntityPortraitGraphResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dimension):
+            query['dimension'] = request.dimension
+        if not DaraCore.is_null(request.fact_type):
+            query['factType'] = request.fact_type
+        if not DaraCore.is_null(request.limit):
+            query['limit'] = request.limit
+        if not DaraCore.is_null(request.q):
+            query['q'] = request.q
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetEntityPortraitGraph',
+            version = '2024-03-30',
+            protocol = 'HTTPS',
+            pathname = f'/v1/workspaces/{DaraURL.percent_encode(workspace)}/entities/{DaraURL.percent_encode(entity_type)}/{DaraURL.percent_encode(entity_id)}/portrait/graph',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetEntityPortraitGraphResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_entity_portrait_graph_with_options_async(
+        self,
+        workspace: str,
+        entity_type: str,
+        entity_id: str,
+        request: main_models.GetEntityPortraitGraphRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetEntityPortraitGraphResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dimension):
+            query['dimension'] = request.dimension
+        if not DaraCore.is_null(request.fact_type):
+            query['factType'] = request.fact_type
+        if not DaraCore.is_null(request.limit):
+            query['limit'] = request.limit
+        if not DaraCore.is_null(request.q):
+            query['q'] = request.q
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetEntityPortraitGraph',
+            version = '2024-03-30',
+            protocol = 'HTTPS',
+            pathname = f'/v1/workspaces/{DaraURL.percent_encode(workspace)}/entities/{DaraURL.percent_encode(entity_type)}/{DaraURL.percent_encode(entity_id)}/portrait/graph',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetEntityPortraitGraphResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_entity_portrait_graph(
+        self,
+        workspace: str,
+        entity_type: str,
+        entity_id: str,
+        request: main_models.GetEntityPortraitGraphRequest,
+    ) -> main_models.GetEntityPortraitGraphResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_entity_portrait_graph_with_options(workspace, entity_type, entity_id, request, headers, runtime)
+
+    async def get_entity_portrait_graph_async(
+        self,
+        workspace: str,
+        entity_type: str,
+        entity_id: str,
+        request: main_models.GetEntityPortraitGraphRequest,
+    ) -> main_models.GetEntityPortraitGraphResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_entity_portrait_graph_with_options_async(workspace, entity_type, entity_id, request, headers, runtime)
+
+    def get_entity_portrait_status_with_options(
+        self,
+        workspace: str,
+        entity_type: str,
+        entity_id: str,
+        request: main_models.GetEntityPortraitStatusRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetEntityPortraitStatusResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetEntityPortraitStatus',
+            version = '2024-03-30',
+            protocol = 'HTTPS',
+            pathname = f'/v1/workspaces/{DaraURL.percent_encode(workspace)}/entities/{DaraURL.percent_encode(entity_type)}/{DaraURL.percent_encode(entity_id)}/portrait/status',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetEntityPortraitStatusResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_entity_portrait_status_with_options_async(
+        self,
+        workspace: str,
+        entity_type: str,
+        entity_id: str,
+        request: main_models.GetEntityPortraitStatusRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetEntityPortraitStatusResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetEntityPortraitStatus',
+            version = '2024-03-30',
+            protocol = 'HTTPS',
+            pathname = f'/v1/workspaces/{DaraURL.percent_encode(workspace)}/entities/{DaraURL.percent_encode(entity_type)}/{DaraURL.percent_encode(entity_id)}/portrait/status',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetEntityPortraitStatusResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_entity_portrait_status(
+        self,
+        workspace: str,
+        entity_type: str,
+        entity_id: str,
+        request: main_models.GetEntityPortraitStatusRequest,
+    ) -> main_models.GetEntityPortraitStatusResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_entity_portrait_status_with_options(workspace, entity_type, entity_id, request, headers, runtime)
+
+    async def get_entity_portrait_status_async(
+        self,
+        workspace: str,
+        entity_type: str,
+        entity_id: str,
+        request: main_models.GetEntityPortraitStatusRequest,
+    ) -> main_models.GetEntityPortraitStatusResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_entity_portrait_status_with_options_async(workspace, entity_type, entity_id, request, headers, runtime)
+
     def get_entity_store_with_options(
         self,
         workspace_name: str,
@@ -9712,6 +10176,310 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.get_prometheus_view_with_options_async(prometheus_view_id, request, headers, runtime)
+
+    def get_rum_symbol_file_params_with_options(
+        self,
+        request: main_models.GetRumSymbolFileParamsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetRumSymbolFileParamsResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.debug_id):
+            body['debugId'] = request.debug_id
+        if not DaraCore.is_null(request.file_kind):
+            body['fileKind'] = request.file_kind
+        if not DaraCore.is_null(request.file_name):
+            body['fileName'] = request.file_name
+        if not DaraCore.is_null(request.service_id):
+            body['serviceId'] = request.service_id
+        if not DaraCore.is_null(request.version):
+            body['version'] = request.version
+        if not DaraCore.is_null(request.workspace):
+            body['workspace'] = request.workspace
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetRumSymbolFileParams',
+            version = '2024-03-30',
+            protocol = 'HTTPS',
+            pathname = f'/rum/symbolFile/upload/policies',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetRumSymbolFileParamsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_rum_symbol_file_params_with_options_async(
+        self,
+        request: main_models.GetRumSymbolFileParamsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetRumSymbolFileParamsResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.debug_id):
+            body['debugId'] = request.debug_id
+        if not DaraCore.is_null(request.file_kind):
+            body['fileKind'] = request.file_kind
+        if not DaraCore.is_null(request.file_name):
+            body['fileName'] = request.file_name
+        if not DaraCore.is_null(request.service_id):
+            body['serviceId'] = request.service_id
+        if not DaraCore.is_null(request.version):
+            body['version'] = request.version
+        if not DaraCore.is_null(request.workspace):
+            body['workspace'] = request.workspace
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetRumSymbolFileParams',
+            version = '2024-03-30',
+            protocol = 'HTTPS',
+            pathname = f'/rum/symbolFile/upload/policies',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetRumSymbolFileParamsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_rum_symbol_file_params(
+        self,
+        request: main_models.GetRumSymbolFileParamsRequest,
+    ) -> main_models.GetRumSymbolFileParamsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_rum_symbol_file_params_with_options(request, headers, runtime)
+
+    async def get_rum_symbol_file_params_async(
+        self,
+        request: main_models.GetRumSymbolFileParamsRequest,
+    ) -> main_models.GetRumSymbolFileParamsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_rum_symbol_file_params_with_options_async(request, headers, runtime)
+
+    def get_rum_symbol_files_with_options(
+        self,
+        request: main_models.GetRumSymbolFilesRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetRumSymbolFilesResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.artifact_type):
+            body['artifactType'] = request.artifact_type
+        if not DaraCore.is_null(request.keywords):
+            body['keywords'] = request.keywords
+        if not DaraCore.is_null(request.next_token):
+            body['nextToken'] = request.next_token
+        if not DaraCore.is_null(request.page_size):
+            body['pageSize'] = request.page_size
+        if not DaraCore.is_null(request.platform):
+            body['platform'] = request.platform
+        if not DaraCore.is_null(request.service_id):
+            body['serviceId'] = request.service_id
+        if not DaraCore.is_null(request.version):
+            body['version'] = request.version
+        if not DaraCore.is_null(request.workspace):
+            body['workspace'] = request.workspace
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetRumSymbolFiles',
+            version = '2024-03-30',
+            protocol = 'HTTPS',
+            pathname = f'/rum/symbolFiles/query',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetRumSymbolFilesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_rum_symbol_files_with_options_async(
+        self,
+        request: main_models.GetRumSymbolFilesRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetRumSymbolFilesResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.artifact_type):
+            body['artifactType'] = request.artifact_type
+        if not DaraCore.is_null(request.keywords):
+            body['keywords'] = request.keywords
+        if not DaraCore.is_null(request.next_token):
+            body['nextToken'] = request.next_token
+        if not DaraCore.is_null(request.page_size):
+            body['pageSize'] = request.page_size
+        if not DaraCore.is_null(request.platform):
+            body['platform'] = request.platform
+        if not DaraCore.is_null(request.service_id):
+            body['serviceId'] = request.service_id
+        if not DaraCore.is_null(request.version):
+            body['version'] = request.version
+        if not DaraCore.is_null(request.workspace):
+            body['workspace'] = request.workspace
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetRumSymbolFiles',
+            version = '2024-03-30',
+            protocol = 'HTTPS',
+            pathname = f'/rum/symbolFiles/query',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetRumSymbolFilesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_rum_symbol_files(
+        self,
+        request: main_models.GetRumSymbolFilesRequest,
+    ) -> main_models.GetRumSymbolFilesResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_rum_symbol_files_with_options(request, headers, runtime)
+
+    async def get_rum_symbol_files_async(
+        self,
+        request: main_models.GetRumSymbolFilesRequest,
+    ) -> main_models.GetRumSymbolFilesResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_rum_symbol_files_with_options_async(request, headers, runtime)
+
+    def get_rum_symbolic_stack_with_options(
+        self,
+        request: main_models.GetRumSymbolicStackRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetRumSymbolicStackResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.file_info):
+            body['fileInfo'] = request.file_info
+        if not DaraCore.is_null(request.images):
+            body['images'] = request.images
+        if not DaraCore.is_null(request.pid):
+            body['pid'] = request.pid
+        if not DaraCore.is_null(request.service_id):
+            body['serviceId'] = request.service_id
+        if not DaraCore.is_null(request.stack):
+            body['stack'] = request.stack
+        if not DaraCore.is_null(request.stack_type):
+            body['stackType'] = request.stack_type
+        if not DaraCore.is_null(request.thread_id):
+            body['threadId'] = request.thread_id
+        if not DaraCore.is_null(request.workspace):
+            body['workspace'] = request.workspace
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetRumSymbolicStack',
+            version = '2024-03-30',
+            protocol = 'HTTPS',
+            pathname = f'/rum/symbolic',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetRumSymbolicStackResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_rum_symbolic_stack_with_options_async(
+        self,
+        request: main_models.GetRumSymbolicStackRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetRumSymbolicStackResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.file_info):
+            body['fileInfo'] = request.file_info
+        if not DaraCore.is_null(request.images):
+            body['images'] = request.images
+        if not DaraCore.is_null(request.pid):
+            body['pid'] = request.pid
+        if not DaraCore.is_null(request.service_id):
+            body['serviceId'] = request.service_id
+        if not DaraCore.is_null(request.stack):
+            body['stack'] = request.stack
+        if not DaraCore.is_null(request.stack_type):
+            body['stackType'] = request.stack_type
+        if not DaraCore.is_null(request.thread_id):
+            body['threadId'] = request.thread_id
+        if not DaraCore.is_null(request.workspace):
+            body['workspace'] = request.workspace
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetRumSymbolicStack',
+            version = '2024-03-30',
+            protocol = 'HTTPS',
+            pathname = f'/rum/symbolic',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetRumSymbolicStackResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_rum_symbolic_stack(
+        self,
+        request: main_models.GetRumSymbolicStackRequest,
+    ) -> main_models.GetRumSymbolicStackResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_rum_symbolic_stack_with_options(request, headers, runtime)
+
+    async def get_rum_symbolic_stack_async(
+        self,
+        request: main_models.GetRumSymbolicStackRequest,
+    ) -> main_models.GetRumSymbolicStackResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_rum_symbolic_stack_with_options_async(request, headers, runtime)
 
     def get_service_with_options(
         self,
@@ -15153,6 +15921,214 @@ class Client(OpenApiClient):
         headers = {}
         return await self.query_alert_rules_with_options_async(request, headers, runtime)
 
+    def query_entity_portrait_with_options(
+        self,
+        workspace: str,
+        entity_type: str,
+        entity_id: str,
+        request: main_models.QueryEntityPortraitRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.QueryEntityPortraitResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.dimension):
+            body['dimension'] = request.dimension
+        if not DaraCore.is_null(request.lookback_days):
+            body['lookbackDays'] = request.lookback_days
+        if not DaraCore.is_null(request.need_raw_evidence):
+            body['needRawEvidence'] = request.need_raw_evidence
+        if not DaraCore.is_null(request.strict_time_filter):
+            body['strictTimeFilter'] = request.strict_time_filter
+        if not DaraCore.is_null(request.symptom):
+            body['symptom'] = request.symptom
+        if not DaraCore.is_null(request.token_budget):
+            body['tokenBudget'] = request.token_budget
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'QueryEntityPortrait',
+            version = '2024-03-30',
+            protocol = 'HTTPS',
+            pathname = f'/v1/workspaces/{DaraURL.percent_encode(workspace)}/entities/{DaraURL.percent_encode(entity_type)}/{DaraURL.percent_encode(entity_id)}/portrait/query',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.QueryEntityPortraitResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def query_entity_portrait_with_options_async(
+        self,
+        workspace: str,
+        entity_type: str,
+        entity_id: str,
+        request: main_models.QueryEntityPortraitRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.QueryEntityPortraitResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.dimension):
+            body['dimension'] = request.dimension
+        if not DaraCore.is_null(request.lookback_days):
+            body['lookbackDays'] = request.lookback_days
+        if not DaraCore.is_null(request.need_raw_evidence):
+            body['needRawEvidence'] = request.need_raw_evidence
+        if not DaraCore.is_null(request.strict_time_filter):
+            body['strictTimeFilter'] = request.strict_time_filter
+        if not DaraCore.is_null(request.symptom):
+            body['symptom'] = request.symptom
+        if not DaraCore.is_null(request.token_budget):
+            body['tokenBudget'] = request.token_budget
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'QueryEntityPortrait',
+            version = '2024-03-30',
+            protocol = 'HTTPS',
+            pathname = f'/v1/workspaces/{DaraURL.percent_encode(workspace)}/entities/{DaraURL.percent_encode(entity_type)}/{DaraURL.percent_encode(entity_id)}/portrait/query',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.QueryEntityPortraitResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def query_entity_portrait(
+        self,
+        workspace: str,
+        entity_type: str,
+        entity_id: str,
+        request: main_models.QueryEntityPortraitRequest,
+    ) -> main_models.QueryEntityPortraitResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.query_entity_portrait_with_options(workspace, entity_type, entity_id, request, headers, runtime)
+
+    async def query_entity_portrait_async(
+        self,
+        workspace: str,
+        entity_type: str,
+        entity_id: str,
+        request: main_models.QueryEntityPortraitRequest,
+    ) -> main_models.QueryEntityPortraitResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.query_entity_portrait_with_options_async(workspace, entity_type, entity_id, request, headers, runtime)
+
+    def reflect_entity_portrait_with_options(
+        self,
+        workspace: str,
+        entity_type: str,
+        entity_id: str,
+        request: main_models.ReflectEntityPortraitRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ReflectEntityPortraitResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.dimension):
+            body['dimension'] = request.dimension
+        if not DaraCore.is_null(request.max_tokens):
+            body['maxTokens'] = request.max_tokens
+        if not DaraCore.is_null(request.question):
+            body['question'] = request.question
+        if not DaraCore.is_null(request.response_schema):
+            body['responseSchema'] = request.response_schema
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ReflectEntityPortrait',
+            version = '2024-03-30',
+            protocol = 'HTTPS',
+            pathname = f'/v1/workspaces/{DaraURL.percent_encode(workspace)}/entities/{DaraURL.percent_encode(entity_type)}/{DaraURL.percent_encode(entity_id)}/portrait/reflect',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ReflectEntityPortraitResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def reflect_entity_portrait_with_options_async(
+        self,
+        workspace: str,
+        entity_type: str,
+        entity_id: str,
+        request: main_models.ReflectEntityPortraitRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ReflectEntityPortraitResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.dimension):
+            body['dimension'] = request.dimension
+        if not DaraCore.is_null(request.max_tokens):
+            body['maxTokens'] = request.max_tokens
+        if not DaraCore.is_null(request.question):
+            body['question'] = request.question
+        if not DaraCore.is_null(request.response_schema):
+            body['responseSchema'] = request.response_schema
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ReflectEntityPortrait',
+            version = '2024-03-30',
+            protocol = 'HTTPS',
+            pathname = f'/v1/workspaces/{DaraURL.percent_encode(workspace)}/entities/{DaraURL.percent_encode(entity_type)}/{DaraURL.percent_encode(entity_id)}/portrait/reflect',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ReflectEntityPortraitResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def reflect_entity_portrait(
+        self,
+        workspace: str,
+        entity_type: str,
+        entity_id: str,
+        request: main_models.ReflectEntityPortraitRequest,
+    ) -> main_models.ReflectEntityPortraitResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.reflect_entity_portrait_with_options(workspace, entity_type, entity_id, request, headers, runtime)
+
+    async def reflect_entity_portrait_async(
+        self,
+        workspace: str,
+        entity_type: str,
+        entity_id: str,
+        request: main_models.ReflectEntityPortraitRequest,
+    ) -> main_models.ReflectEntityPortraitResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.reflect_entity_portrait_with_options_async(workspace, entity_type, entity_id, request, headers, runtime)
+
     def resend_verify_activate_with_options(
         self,
         contact_id: str,
@@ -18184,6 +19160,9 @@ class Client(OpenApiClient):
         runtime: RuntimeOptions,
     ) -> main_models.UpdateServiceResponse:
         request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dry_run):
+            query['dryRun'] = request.dry_run
         body = {}
         if not DaraCore.is_null(request.attributes):
             body['attributes'] = request.attributes
@@ -18195,6 +19174,7 @@ class Client(OpenApiClient):
             body['serviceStatus'] = request.service_status
         req = open_api_util_models.OpenApiRequest(
             headers = headers,
+            query = Utils.query(query),
             body = Utils.parse_to_map(body)
         )
         params = open_api_util_models.Params(
@@ -18222,6 +19202,9 @@ class Client(OpenApiClient):
         runtime: RuntimeOptions,
     ) -> main_models.UpdateServiceResponse:
         request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dry_run):
+            query['dryRun'] = request.dry_run
         body = {}
         if not DaraCore.is_null(request.attributes):
             body['attributes'] = request.attributes
@@ -18233,6 +19216,7 @@ class Client(OpenApiClient):
             body['serviceStatus'] = request.service_status
         req = open_api_util_models.OpenApiRequest(
             headers = headers,
+            query = Utils.query(query),
             body = Utils.parse_to_map(body)
         )
         params = open_api_util_models.Params(
@@ -18784,3 +19768,119 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.view_oncall_schedule_with_options_async(oncall_schedule_id, request, headers, runtime)
+
+    def write_entity_portrait_with_options(
+        self,
+        workspace: str,
+        entity_type: str,
+        entity_id: str,
+        request: main_models.WriteEntityPortraitRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.WriteEntityPortraitResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.content):
+            body['content'] = request.content
+        if not DaraCore.is_null(request.dimension):
+            body['dimension'] = request.dimension
+        if not DaraCore.is_null(request.doc_slug):
+            body['docSlug'] = request.doc_slug
+        if not DaraCore.is_null(request.kind):
+            body['kind'] = request.kind
+        if not DaraCore.is_null(request.occurred_at):
+            body['occurredAt'] = request.occurred_at
+        if not DaraCore.is_null(request.source):
+            body['source'] = request.source
+        if not DaraCore.is_null(request.sync_ingest):
+            body['syncIngest'] = request.sync_ingest
+        if not DaraCore.is_null(request.title):
+            body['title'] = request.title
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'WriteEntityPortrait',
+            version = '2024-03-30',
+            protocol = 'HTTPS',
+            pathname = f'/v1/workspaces/{DaraURL.percent_encode(workspace)}/entities/{DaraURL.percent_encode(entity_type)}/{DaraURL.percent_encode(entity_id)}/portrait',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.WriteEntityPortraitResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def write_entity_portrait_with_options_async(
+        self,
+        workspace: str,
+        entity_type: str,
+        entity_id: str,
+        request: main_models.WriteEntityPortraitRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.WriteEntityPortraitResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.content):
+            body['content'] = request.content
+        if not DaraCore.is_null(request.dimension):
+            body['dimension'] = request.dimension
+        if not DaraCore.is_null(request.doc_slug):
+            body['docSlug'] = request.doc_slug
+        if not DaraCore.is_null(request.kind):
+            body['kind'] = request.kind
+        if not DaraCore.is_null(request.occurred_at):
+            body['occurredAt'] = request.occurred_at
+        if not DaraCore.is_null(request.source):
+            body['source'] = request.source
+        if not DaraCore.is_null(request.sync_ingest):
+            body['syncIngest'] = request.sync_ingest
+        if not DaraCore.is_null(request.title):
+            body['title'] = request.title
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'WriteEntityPortrait',
+            version = '2024-03-30',
+            protocol = 'HTTPS',
+            pathname = f'/v1/workspaces/{DaraURL.percent_encode(workspace)}/entities/{DaraURL.percent_encode(entity_type)}/{DaraURL.percent_encode(entity_id)}/portrait',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.WriteEntityPortraitResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def write_entity_portrait(
+        self,
+        workspace: str,
+        entity_type: str,
+        entity_id: str,
+        request: main_models.WriteEntityPortraitRequest,
+    ) -> main_models.WriteEntityPortraitResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.write_entity_portrait_with_options(workspace, entity_type, entity_id, request, headers, runtime)
+
+    async def write_entity_portrait_async(
+        self,
+        workspace: str,
+        entity_type: str,
+        entity_id: str,
+        request: main_models.WriteEntityPortraitRequest,
+    ) -> main_models.WriteEntityPortraitResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.write_entity_portrait_with_options_async(workspace, entity_type, entity_id, request, headers, runtime)

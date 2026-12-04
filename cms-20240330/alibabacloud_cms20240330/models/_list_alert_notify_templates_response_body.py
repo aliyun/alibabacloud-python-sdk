@@ -94,7 +94,7 @@ class ListAlertNotifyTemplatesResponseBodyAlertNotifyTemplates(DaraModel):
         self.alert_notify_template_name = alert_notify_template_name
         # The template syntax type. Currently, the template syntax is fixed to GO and uses the Go template syntax.
         self.program_lang = program_lang
-        # The multilingual notification templates. The key is the language code: zh (Chinese) or en (English). The value is the template configuration object for the language. When a notification is sent, the corresponding template is selected based on the recipient\\"s language. The content format varies by type: Markdown for DING, WEIXIN, and FEISHU; HTML for EMAIL; plain text for SMS, CALL, and SLACK; and JSON for CUSTOM.
+        # The multilingual notification templates. The key is the language code: zh (Chinese) or en (English). The value is the template configuration object for the language. When a notification is sent, the corresponding template is selected based on the recipient\"s language. The content format varies by type: Markdown for DING, WEIXIN, and FEISHU; HTML for EMAIL; plain text for SMS, CALL, and SLACK; and JSON for CUSTOM.
         self.templates = templates
         # The notification channel type. Valid values:
         # - DING

@@ -12,10 +12,10 @@ class UntagResourcesShrinkRequest(DaraModel):
         resource_type: str = None,
         tag_key_shrink: str = None,
     ):
-        # Specifies whether to unbind all tags from the specified resource. Valid values:
-        # - true: Unbinds all tags.
-        # - false: Does not unbind all tags.
-        # Default value: false.
+        # Specifies whether to remove all tags from the specified resource. Valid values:
+        # 
+        # - false: No. This is the default value.
+        # - true: Yes.
         self.all = all
         # The list of resource IDs.
         # 
@@ -25,7 +25,9 @@ class UntagResourcesShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.resource_type = resource_type
-        # The tag keys. You can unbind up to 20 tag keys.
+        # The tag keys.
+        # 
+        # You can remove up to 20 tag keys.
         self.tag_key_shrink = tag_key_shrink
 
     def validate(self):

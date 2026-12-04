@@ -11,8 +11,9 @@ class UpdateServiceRequest(DaraModel):
         description: str = None,
         display_name: str = None,
         service_status: str = None,
+        dry_run: bool = None,
     ):
-        # The extended properties.
+        # The extended attributes.
         self.attributes = attributes
         # The service description. This parameter is valid only when serviceType is set to RUM.
         self.description = description
@@ -20,6 +21,8 @@ class UpdateServiceRequest(DaraModel):
         self.display_name = display_name
         # The service status. This parameter is valid only when serviceType is set to RUM.
         self.service_status = service_status
+        # Specifies whether to perform a dry run of the request. Valid values: true: sends a check request and does not perform the actual operation. false: sends a normal request. Default value: false.
+        self.dry_run = dry_run
 
     def validate(self):
         pass
@@ -41,6 +44,9 @@ class UpdateServiceRequest(DaraModel):
         if self.service_status is not None:
             result['serviceStatus'] = self.service_status
 
+        if self.dry_run is not None:
+            result['dryRun'] = self.dry_run
+
         return result
 
     def from_map(self, m: dict = None):
@@ -56,6 +62,9 @@ class UpdateServiceRequest(DaraModel):
 
         if m.get('serviceStatus') is not None:
             self.service_status = m.get('serviceStatus')
+
+        if m.get('dryRun') is not None:
+            self.dry_run = m.get('dryRun')
 
         return self
 

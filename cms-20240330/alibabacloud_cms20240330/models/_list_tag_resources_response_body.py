@@ -17,7 +17,7 @@ class ListTagResourcesResponseBody(DaraModel):
     ):
         # The maximum number of results to return. Maximum value: 200.
         self.max_results = max_results
-        # The token that is used to start the next query.
+        # The token used to start the next query.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id

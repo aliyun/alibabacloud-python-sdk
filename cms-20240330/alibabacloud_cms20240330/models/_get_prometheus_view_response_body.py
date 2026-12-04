@@ -79,21 +79,21 @@ class GetPrometheusViewResponseBodyPrometheusView(DaraModel):
         version: str = None,
         workspace: str = None,
     ):
-        # The authentication-free read policy. IP CIDR blocks and VPC IDs are supported.
+        # The password-free read policy, which supports CIDR blocks and VPC IDs.
         self.auth_free_read_policy = auth_free_read_policy
-        # The authentication token string.
+        # The auth token string.
         self.auth_token = auth_token
-        # The time when the instance was created. The time is in UTC+0 and in the yyyy-MM-ddTHH:mmZ format.
+        # The time when the instance was created. The time is displayed in UTC+0 in the yyyy-MM-ddTHH:mmZ format.
         self.create_time = create_time
-        # Indicates whether authentication-free read is enabled.
+        # Specifies whether password-free read is enabled.
         self.enable_auth_free_read = enable_auth_free_read
-        # Indicates whether the authentication token is enabled.
+        # Specifies whether the auth token is enabled.
         self.enable_auth_token = enable_auth_token
-        # The dashboard URL.
+        # The URL of the observability dashboard.
         self.folder_url = folder_url
         # The instance ID of the attached managed Grafana instance.
         self.grafana_instance_id = grafana_instance_id
-        # The name of the associated managed Grafana instance.
+        # The name of the associated Managed Service for Grafana instance.
         self.grafana_instance_name = grafana_instance_name
         # The public HTTP URL.
         self.http_api_inter_url = http_api_inter_url
@@ -101,9 +101,9 @@ class GetPrometheusViewResponseBodyPrometheusView(DaraModel):
         self.http_api_internal_url = http_api_internal_url
         # The internal HTTP URL.
         self.http_api_intra_url = http_api_intra_url
-        # The instance type. The value is fixed as prom-view.
+        # The instance type. Fixed value: prom-view.
         self.instance_type = instance_type
-        # The billing type. The value is currently fixed as FREE.
+        # The billing method. Fixed value: FREE.
         self.payment_type = payment_type
         # The product to which the Prometheus instance belongs.
         self.product = product
@@ -115,17 +115,17 @@ class GetPrometheusViewResponseBodyPrometheusView(DaraModel):
         self.prometheus_view_name = prometheus_view_name
         # The region ID.
         self.region_id = region_id
-        # The public URL for remote read.
+        # The public URL for Remote Read.
         self.remote_read_inter_url = remote_read_inter_url
-        # The internal endpoint for remote read.
+        # The internal URL for Remote Read.
         self.remote_read_internal_url = remote_read_internal_url
-        # The internal URL for remote read.
+        # The internal URL for Remote Read.
         self.remote_read_intra_url = remote_read_intra_url
         # The resource group ID.
         self.resource_group_id = resource_group_id
-        # The resource type. The value is fixed as PrometheusView.
+        # The resource type. Fixed value: PrometheusView.
         self.resource_type = resource_type
-        # The status of the backend data storage.
+        # The backend data storage status.
         self.status = status
         # The supported authentication types.
         self.support_auth_types = support_auth_types
@@ -349,7 +349,7 @@ class GetPrometheusViewResponseBodyPrometheusViewTags(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The integration key of PagerDuty.
+        # The integration key for PagerDuty.
         self.key = key
         # The tag value.
         self.value = value
