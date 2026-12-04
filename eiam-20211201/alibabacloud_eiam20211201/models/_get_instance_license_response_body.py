@@ -11,7 +11,7 @@ class GetInstanceLicenseResponseBody(DaraModel):
         license: main_models.GetInstanceLicenseResponseBodyLicense = None,
         request_id: str = None,
     ):
-        # The returned result.
+        # The license information.
         self.license = license
         # The request ID.
         self.request_id = request_id
@@ -74,11 +74,11 @@ class GetInstanceLicenseResponseBodyLicense(DaraModel):
         self.license_create_time = license_create_time
         # The unique identifier of the license.
         self.license_id = license_id
-        # The license status.
+        # The status of the license.
         self.license_status = license_status
         # The purchase channel of the license.
         self.purchase_channel = purchase_channel
-        # The unique identifier of the external product corresponding to the license.
+        # The unique identifier of the external commodity corresponding to the license.
         self.purchase_instance_id = purchase_instance_id
         # The start date of the license validity period. The value is a UNIX timestamp.
         self.start_time = start_time
@@ -177,6 +177,7 @@ class GetInstanceLicenseResponseBodyLicenseInstanceLicenseDetail(DaraModel):
     def __init__(
         self,
         conditional_access_policy_license_status: str = None,
+        identity_gateway_license_status: str = None,
         m_2m_application_license_status: str = None,
         m_2m_application_quota: int = None,
         mim_application_license_status: str = None,
@@ -190,6 +191,8 @@ class GetInstanceLicenseResponseBodyLicenseInstanceLicenseDetail(DaraModel):
     ):
         # The conditional access license status.
         self.conditional_access_policy_license_status = conditional_access_policy_license_status
+        # 一级identity_gateway模块状态，enabled表示已开通，disabled表示未开通。
+        self.identity_gateway_license_status = identity_gateway_license_status
         # The M2M license status.
         self.m_2m_application_license_status = m_2m_application_license_status
         # The M2M application quota of the license.
@@ -198,15 +201,15 @@ class GetInstanceLicenseResponseBodyLicenseInstanceLicenseDetail(DaraModel):
         self.mim_application_license_status = mim_application_license_status
         # The network access endpoint quota of the license.
         self.network_access_endpoint_quota = network_access_endpoint_quota
-        # The base quota of monthly active PAM users included in the plan, excluding additional purchases. The value is 0 if PAM is not activated.
+        # The base quota of monthly active users for PAM.
         self.pam_active_user_base_quota = pam_active_user_base_quota
-        # The number of additionally purchased monthly active PAM users. The value is 0 if no additional users are purchased or PAM is not activated.
+        # The additional quota of monthly active users purchased for PAM.
         self.pam_active_user_purchased_quota = pam_active_user_purchased_quota
-        # Specifies whether pay-as-you-go billing for monthly PAM overages is enabled. Returns false if PAM is not activated or elastic billing is disabled.
+        # Specifies whether elastic billing for PAM is enabled.
         self.pam_elastic_billing_enabled = pam_elastic_billing_enabled
         # The Privileged Access Management (PAM) license status.
         self.pam_license_status = pam_license_status
-        # The number of active subscription users.
+        # The number of active users in the subscription plan.
         self.prepaid_active_user_number = prepaid_active_user_number
         # The user quota of the license.
         self.user_quota = user_quota
@@ -221,6 +224,9 @@ class GetInstanceLicenseResponseBodyLicenseInstanceLicenseDetail(DaraModel):
             result = _map
         if self.conditional_access_policy_license_status is not None:
             result['ConditionalAccessPolicyLicenseStatus'] = self.conditional_access_policy_license_status
+
+        if self.identity_gateway_license_status is not None:
+            result['IdentityGatewayLicenseStatus'] = self.identity_gateway_license_status
 
         if self.m_2m_application_license_status is not None:
             result['M2mApplicationLicenseStatus'] = self.m_2m_application_license_status
@@ -258,6 +264,9 @@ class GetInstanceLicenseResponseBodyLicenseInstanceLicenseDetail(DaraModel):
         m = m or dict()
         if m.get('ConditionalAccessPolicyLicenseStatus') is not None:
             self.conditional_access_policy_license_status = m.get('ConditionalAccessPolicyLicenseStatus')
+
+        if m.get('IdentityGatewayLicenseStatus') is not None:
+            self.identity_gateway_license_status = m.get('IdentityGatewayLicenseStatus')
 
         if m.get('M2mApplicationLicenseStatus') is not None:
             self.m_2m_application_license_status = m.get('M2mApplicationLicenseStatus')

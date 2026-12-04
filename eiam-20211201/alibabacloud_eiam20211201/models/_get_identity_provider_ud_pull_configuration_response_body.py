@@ -60,17 +60,13 @@ class GetIdentityProviderUdPullConfigurationResponseBodyUdPullConfiguration(Dara
         ud_sync_scope_config: main_models.GetIdentityProviderUdPullConfigurationResponseBodyUdPullConfigurationUdSyncScopeConfig = None,
     ):
         # The group synchronization status. Valid values:
-        # 
         # - disabled: Disabled.
-        # 
         # - enabled: Enabled.
         self.group_sync_status = group_sync_status
         # The identity provider ID.
         self.identity_provider_id = identity_provider_id
-        # The incremental callback status, which specifies whether to process incremental callback data from the IdP. Valid values:
-        # 
+        # The incremental callback status, which indicates whether to process incremental callback data from the IdP. Valid values:
         # - disabled: Disabled.
-        # 
         # - enabled: Enabled.
         self.incremental_callback_status = incremental_callback_status
         # The instance ID.
@@ -79,10 +75,8 @@ class GetIdentityProviderUdPullConfigurationResponseBodyUdPullConfiguration(Dara
         self.ldap_ud_pull_config = ldap_ud_pull_config
         # The periodic synchronization configuration.
         self.periodic_sync_config = periodic_sync_config
-        # The periodic verification status, which specifies whether to periodically verify data differences between IDaaS and the identity provider. Valid values:
-        # 
+        # The periodic verification status, which indicates whether to periodically verify data differences between IDaaS and the identity provider. Valid values:
         # - disabled: Disabled.
-        # 
         # - enabled: Enabled.
         self.periodic_sync_status = periodic_sync_status
         # The inbound synchronization protection rule configuration.
@@ -175,9 +169,9 @@ class GetIdentityProviderUdPullConfigurationResponseBodyUdPullConfigurationUdSyn
         source_scopes: List[str] = None,
         target_scope: str = None,
     ):
-        # The list of source scope nodes.
+        # The list of source synchronization nodes.
         self.source_scopes = source_scopes
-        # The target scope node.
+        # The target synchronization node.
         self.target_scope = target_scope
 
     def validate(self):
@@ -215,7 +209,7 @@ class GetIdentityProviderUdPullConfigurationResponseBodyUdPullConfigurationPullP
     ):
         # The threshold for the number of deleted groups. If the number of deleted groups exceeds this value, the synchronization task is terminated.
         self.group_deleted_threshold = group_deleted_threshold
-        # The threshold for the number of deleted organizational units. If the number of deleted organizational units exceeds this value, the synchronization task is terminated.
+        # The threshold for the number of deleted organizations. If the number of deleted organizations exceeds this value, the synchronization task is terminated.
         self.organizational_unit_deleted_threshold = organizational_unit_deleted_threshold
         # The threshold for the number of deleted accounts. If the number of deleted users exceeds this value, the synchronization task is terminated.
         self.user_deleted_threshold = user_deleted_threshold
@@ -261,9 +255,9 @@ class GetIdentityProviderUdPullConfigurationResponseBodyUdPullConfigurationPerio
     ):
         # The cron expression.
         self.periodic_sync_cron = periodic_sync_cron
-        # The execution time points. For example, [3, 5] indicates that the task runs once between 3:00 and 4:00 and once between 5:00 and 6:00.
+        # The execution time points. For example, [3, 5] indicates that the task is executed once from 03:00 to 04:00 and once from 05:00 to 06:00.
         self.periodic_sync_times = periodic_sync_times
-        # The periodic synchronization type.
+        # The type.
         self.periodic_sync_type = periodic_sync_type
 
     def validate(self):
@@ -308,17 +302,17 @@ class GetIdentityProviderUdPullConfigurationResponseBodyUdPullConfigurationLdapU
         user_object_class: str = None,
         user_object_class_custom_filter: str = None,
     ):
-        # The group member attribute name.
+        # The group member identifier.
         self.group_member_attribute_name = group_member_attribute_name
-        # The group ObjectClass.
+        # The group object class.
         self.group_object_class = group_object_class
-        # The custom filter for groups.
+        # The custom group filter.
         self.group_object_class_custom_filter = group_object_class_custom_filter
-        # The organization ObjectClass.
+        # The organization object class.
         self.organization_unit_object_class = organization_unit_object_class
-        # The user ObjectClass.
+        # The user object class.
         self.user_object_class = user_object_class
-        # The custom filter for users.
+        # The custom user filter.
         self.user_object_class_custom_filter = user_object_class_custom_filter
 
     def validate(self):

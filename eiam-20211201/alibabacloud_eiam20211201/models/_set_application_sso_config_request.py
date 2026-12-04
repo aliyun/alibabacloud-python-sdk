@@ -126,7 +126,7 @@ class SetApplicationSsoConfigRequestSamlSsoConfig(DaraModel):
         self.assertion_signed = assertion_signed
         # The configuration of additional user attributes included in the SAML assertion.
         self.attribute_statements = attribute_statements
-        # The default RelayState value. When a user\\"s single sign-on (SSO) logon request is initiated by EIAM, the SAML response provided by EIAM specifies the RelayState as this value.
+        # The default RelayState value. When a user\"s single sign-on (SSO) logon request is initiated by EIAM, the SAML response provided by EIAM specifies the RelayState as this value.
         self.default_relay_state = default_relay_state
         # The entity ID that represents the identity provider (IdP) in the SAML protocol. Both URL and URN formats are supported.
         self.id_pentity_id = id_pentity_id

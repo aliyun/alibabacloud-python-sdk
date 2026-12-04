@@ -21,7 +21,7 @@ class ListCloudAccountResourcesRequest(DaraModel):
         self.cloud_account_id = cloud_account_id
         # Filters resources by entity type. Valid values: ram_policy.
         self.cloud_account_resource_entity_type = cloud_account_resource_entity_type
-        # Fuzzy matches the resource name. This is equivalent to LIKE \\"%value%\\".
+        # Fuzzy matches the resource name. This is equivalent to LIKE \"%value%\".
         self.cloud_account_resource_name_contains = cloud_account_resource_name_contains
         # Matches resources by the prefix of the resource name.
         self.cloud_account_resource_name_prefix = cloud_account_resource_name_prefix

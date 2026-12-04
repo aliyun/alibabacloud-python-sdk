@@ -13,7 +13,7 @@ class GetApplicationResponseBody(DaraModel):
         application: main_models.GetApplicationResponseBodyApplication = None,
         request_id: str = None,
     ):
-        # The returned application information.
+        # The application information.
         self.application = application
         # The request ID.
         self.request_id = request_id
@@ -55,6 +55,7 @@ class GetApplicationResponseBodyApplication(DaraModel):
         application_identity_type: str = None,
         application_name: str = None,
         application_owner: main_models.GetApplicationResponseBodyApplicationApplicationOwner = None,
+        application_scene_type: str = None,
         application_source_type: str = None,
         application_template_id: str = None,
         application_visibility: List[str] = None,
@@ -78,29 +79,31 @@ class GetApplicationResponseBodyApplication(DaraModel):
         status: str = None,
         update_time: int = None,
     ):
-        # The Developer API feature status of the application. Valid values:
+        # The status of the Developer API feature for the application. Valid values:
         # - enabled: Enabled.
         # - disabled: Disabled.
         self.api_invoke_status = api_invoke_status
-        # The application creation type.
+        # The creation type of the application.
         self.application_creation_type = application_creation_type
         # The application ID.
         self.application_id = application_id
-        # The application identity type. Valid values:
+        # The identity type of the application. Valid values:
         # - application: Application.
         # - agent: Agent.
         self.application_identity_type = application_identity_type
-        # The application name.
+        # The name of the application.
         self.application_name = application_name
-        # The application owner.
+        # The owner of the application.
         self.application_owner = application_owner
-        # The source from which the application was created. Valid values:
+        # The common scenarios. A value of standard indicates a standard application, and a value of model_service indicates a model service application. For existing applications, standard is returned.
+        self.application_scene_type = application_scene_type
+        # The source from which the application is created. Valid values:
         # - urn:alibaba:idaas:app:source:template: Application template.
         # - urn:alibaba:idaas:app:source:standard: Standard protocol.
         self.application_source_type = application_source_type
-        # The application template ID associated during creation. This value is returned only when the application was created from an application template.
+        # The ID of the application template associated during creation. This value is returned only when the application is created from an application template.
         self.application_template_id = application_template_id
-        # The application visibility.
+        # The visibility of the application.
         self.application_visibility = application_visibility
         # The access authorization type of the application. Valid values:
         # - authorize_required: Explicit authorization is required for access.
@@ -108,36 +111,36 @@ class GetApplicationResponseBodyApplication(DaraModel):
         self.authorization_type = authorization_type
         # The client ID of the application.
         self.client_id = client_id
-        # The time when the application was created, in UNIX timestamp format. Unit: milliseconds.
+        # The time when the application was created. The value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
-        # The list of application custom fields.
+        # The list of extended fields for the application.
         self.custom_fields = custom_fields
-        # Indicates whether the custom Subject field in the token is enabled. After this feature is enabled, the issued Access Token changes from <clientId> to <clientId>:<client.activeSubjectUrn>, where client.activeSubjectUrn is configured in the attribute mapping of the federated identity credential of the application.
+        # Indicates whether the Subject field in the custom token is enabled. After this feature is enabled, the issued access token changes from <clientld> to <clientld>:<client.activeSubjectUrn>, where client.activeSubjectUrn is configured in the attribute mapping of the federated credential for the application.
         self.custom_subject_status = custom_subject_status
-        # The application description.
+        # The description of the application.
         self.description = description
-        # The features supported by the application, returned as a JSON array string. Valid values:
+        # The features supported by the application. The value is returned as a JSON array string. Valid values:
         # - sso: Single sign-on.
         # - provision: Account synchronization.
-        # - api_invoke: API access.
+        # - api_invoke: API publication.
         self.features = features
         # The instance ID.
         self.instance_id = instance_id
         # The URL of the application logo.
         self.logo_url = logo_url
-        # The M2MClient status.
+        # The status of the M2M client.
         self.m_2mclient_status = m_2mclient_status
-        # The ServiceCode of the cloud service that manages the application template.
+        # The service code of the cloud service that manages the application template.
         self.managed_service_code = managed_service_code
-        # The unique identifier of the ResourceServer, corresponding to the ResourceServer audience.
+        # The unique identifier of the resource server, which corresponds to the audience of the resource server.
         self.resource_server_identifier = resource_server_identifier
-        # The resource server source type.
+        # The source type of the resource server.
         self.resource_server_source_type = resource_server_source_type
-        # The ResourceServer status.
+        # The status of the resource server.
         self.resource_server_status = resource_server_status
         # Indicates whether the application template is managed by a cloud service.
         self.service_managed = service_managed
-        # The list of capabilities configured through smart configuration.
+        # The list of smart configuration capabilities.
         self.smart_config_capabilities = smart_config_capabilities
         # The single sign-on protocol. Valid values:
         # - saml2: SAML 2.0 protocol.
@@ -145,11 +148,11 @@ class GetApplicationResponseBodyApplication(DaraModel):
         # - oauth2/m2m: OAuth 2.0 protocol.
         # - oidc+oauth2/m2m: OpenID Connect and OAuth 2.0 protocols.
         self.sso_type = sso_type
-        # The application status. Valid values:
+        # The status of the application. Valid values:
         # - enabled: Enabled.
         # - disabled: Disabled.
         self.status = status
-        # The time when the application was last updated, in UNIX timestamp format. Unit: milliseconds.
+        # The time when the application was last updated. The value is a UNIX timestamp in milliseconds.
         self.update_time = update_time
 
     def validate(self):
@@ -182,6 +185,9 @@ class GetApplicationResponseBodyApplication(DaraModel):
 
         if self.application_owner is not None:
             result['ApplicationOwner'] = self.application_owner.to_map()
+
+        if self.application_scene_type is not None:
+            result['ApplicationSceneType'] = self.application_scene_type
 
         if self.application_source_type is not None:
             result['ApplicationSourceType'] = self.application_source_type
@@ -274,6 +280,9 @@ class GetApplicationResponseBodyApplication(DaraModel):
             temp_model = main_models.GetApplicationResponseBodyApplicationApplicationOwner()
             self.application_owner = temp_model.from_map(m.get('ApplicationOwner'))
 
+        if m.get('ApplicationSceneType') is not None:
+            self.application_scene_type = m.get('ApplicationSceneType')
+
         if m.get('ApplicationSourceType') is not None:
             self.application_source_type = m.get('ApplicationSourceType')
 
@@ -351,9 +360,9 @@ class GetApplicationResponseBodyApplicationCustomFields(DaraModel):
         field_name: str = None,
         field_value: str = None,
     ):
-        # The identifier of the application custom field.
+        # The identifier of the extended field for the application.
         self.field_name = field_name
-        # The value of the application custom field. When FieldName is set to agentType, valid values are bailian, pai, dify, and volcano. When FieldName is set to agentExternalId, enter the corresponding value.
+        # The value of the extended field for the application. If FieldName is set to agentType, valid values are bailian, pai, dify, and volcano. If FieldName is set to agentExternalId, enter the relevant value.
         self.field_value = field_value
 
     def validate(self):

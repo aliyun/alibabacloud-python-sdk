@@ -1,3 +1,6 @@
+2026-12-04 Version: 3.2.3
+- Generated python 2021-12-01 for Eiam.
+
 2026-11-18 Version: 3.2.2
 - Update API GetInstanceLicense: add response parameters Body.License.InstanceLicenseDetail.PamActiveUserBaseQuota.
 - Update API GetInstanceLicense: add response parameters Body.License.InstanceLicenseDetail.PamActiveUserPurchasedQuota.

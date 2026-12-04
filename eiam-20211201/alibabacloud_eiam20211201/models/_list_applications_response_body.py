@@ -18,7 +18,7 @@ class ListApplicationsResponseBody(DaraModel):
         self.applications = applications
         # The request ID.
         self.request_id = request_id
-        # The total number of items in the list.
+        # The total number of entries in the list.
         self.total_count = total_count
 
     def validate(self):
@@ -68,6 +68,7 @@ class ListApplicationsResponseBodyApplications(DaraModel):
         application_id: str = None,
         application_identity_type: str = None,
         application_name: str = None,
+        application_scene_type: str = None,
         application_source_type: str = None,
         application_template_id: str = None,
         client_id: str = None,
@@ -93,9 +94,11 @@ class ListApplicationsResponseBodyApplications(DaraModel):
         self.application_identity_type = application_identity_type
         # The name of the application.
         self.application_name = application_name
+        # The common scenarios. A value of standard indicates a standard application, and a value of model_service indicates a model service application. For existing applications, standard is returned.
+        self.application_scene_type = application_scene_type
         # The source from which the application is created. Valid values:
-        # - urn:alibaba:idaas:app:source:template: application template
-        # - urn:alibaba:idaas:app:source:standard: standard protocol
+        # - urn:alibaba:idaas:app:source:template: application template.
+        # - urn:alibaba:idaas:app:source:standard: standard protocol.
         self.application_source_type = application_source_type
         # The ID of the application template.
         self.application_template_id = application_template_id
@@ -105,20 +108,20 @@ class ListApplicationsResponseBodyApplications(DaraModel):
         self.create_time = create_time
         # The description of the application.
         self.description = description
-        # The features supported by the application, returned as a JSON array string. Valid values:
-        # - sso: single sign-on
-        # - slo: single logout
-        # - provision: account synchronization
-        # - api_invoke: API publication 
-        # - m2m_client: M2M client
-        # - resource_server: resource server
-        # - other: other
+        # The features supported by the application. The value is returned as a JSON array string. Valid values:
+        # - sso: single sign-on.
+        # - slo: single logout.
+        # - provision: account synchronization.
+        # - api_invoke: API publication. 
+        # - m2m_client: M2M client capability.
+        # - resource_server: API service capability.
+        # - other: fallback.
         self.features = features
         # The instance ID.
         self.instance_id = instance_id
         # The URL of the application logo.
         self.logo_url = logo_url
-        # The service code of the cloud service that manages the application template.
+        # The ServiceCode of the cloud service that manages the application template.
         self.managed_service_code = managed_service_code
         # The unique identifier of the resource server.
         self.resource_server_identifier = resource_server_identifier
@@ -129,15 +132,15 @@ class ListApplicationsResponseBodyApplications(DaraModel):
         # Specifies whether the application template is managed by a cloud service.
         self.service_managed = service_managed
         # The single sign-on (SSO) protocol. Valid values:
-        # - saml2: SAML 2.0 protocol
-        # - oidc: OpenID Connect protocol
-        # - oauth2/m2m: OAuth 2.0 protocol
-        # - oidc+oauth2/m2m: OpenID Connect and OAuth 2.0 protocols
+        # - saml2: SAML 2.0 protocol.
+        # - oidc: OpenID Connect protocol.
+        # - oauth2/m2m: OAuth 2.0 protocol.
+        # - oidc+oauth2/m2m: OpenID Connect and OAuth 2.0 protocols.
         self.sso_type = sso_type
         # The status of the application. Valid values:
-        # - enabled: enabled
-        # - disabled: disabled
-        # - deleted: soft deleted
+        # - enabled: enabled.
+        # - disabled: disabled.
+        # - deleted: soft deleted.
         self.status = status
         # The time when the application was last updated. The value is a UNIX timestamp in milliseconds.
         self.update_time = update_time
@@ -161,6 +164,9 @@ class ListApplicationsResponseBodyApplications(DaraModel):
 
         if self.application_name is not None:
             result['ApplicationName'] = self.application_name
+
+        if self.application_scene_type is not None:
+            result['ApplicationSceneType'] = self.application_scene_type
 
         if self.application_source_type is not None:
             result['ApplicationSourceType'] = self.application_source_type
@@ -225,6 +231,9 @@ class ListApplicationsResponseBodyApplications(DaraModel):
 
         if m.get('ApplicationName') is not None:
             self.application_name = m.get('ApplicationName')
+
+        if m.get('ApplicationSceneType') is not None:
+            self.application_scene_type = m.get('ApplicationSceneType')
 
         if m.get('ApplicationSourceType') is not None:
             self.application_source_type = m.get('ApplicationSourceType')

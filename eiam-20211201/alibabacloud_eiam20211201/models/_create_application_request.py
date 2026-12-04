@@ -13,6 +13,7 @@ class CreateApplicationRequest(DaraModel):
         application_identity_type: str = None,
         application_name: str = None,
         application_owner: main_models.CreateApplicationRequestApplicationOwner = None,
+        application_scene_type: str = None,
         application_source_type: str = None,
         application_template_id: str = None,
         custom_fields: List[main_models.CreateApplicationRequestCustomFields] = None,
@@ -22,24 +23,26 @@ class CreateApplicationRequest(DaraModel):
         sso_type: str = None,
     ):
         # The application identity type. Default value: application. Valid values:
-        # - application: application.
-        # - agent: agent.
+        # - application: application
+        # - agent: agent
         self.application_identity_type = application_identity_type
         # The application name.
         # 
         # This parameter is required.
         self.application_name = application_name
-        # The application owner.
+        # The owner of the application.
         self.application_owner = application_owner
+        # Common scenarios. Valid values: standard and model_service. Default value: standard. Unknown values are processed as standard. The model_service value requires the application identity to be application, the protocol to be oauth2 or m2m, and M2M to be enabled.
+        self.application_scene_type = application_scene_type
         # The source from which the application is created. Valid values:
-        # - urn:alibaba:idaas:app:source:template: application template.
-        # - urn:alibaba:idaas:app:source:standard: standard protocol.
+        # - urn:alibaba:idaas:app:source:template: application template
+        # - urn:alibaba:idaas:app:source:standard: standard protocol
         # 
         # This parameter is required.
         self.application_source_type = application_source_type
-        # The application template ID. This parameter is required when the ApplicationSourceType parameter is set to urn:alibaba:idaas:app:source:template.
+        # The ID of the application template. This parameter is required when the ApplicationSourceType parameter is set to urn:alibaba:idaas:app:source:template.
         self.application_template_id = application_template_id
-        # The list of application extension fields.
+        # The list of extended fields for the application.
         self.custom_fields = custom_fields
         # The application description.
         self.description = description
@@ -49,9 +52,9 @@ class CreateApplicationRequest(DaraModel):
         self.instance_id = instance_id
         # The URL of the application logo.
         self.logo_url = logo_url
-        # The single sign-on (SSO) protocol. Valid values:
-        # - saml2: SAML 2.0 protocol.
-        # - oidc: OpenID Connect protocol.
+        # The single sign-on protocol. Valid values:
+        # - saml2: SAML 2.0 protocol
+        # - oidc: OpenID Connect protocol
         # 
         # This parameter is required.
         self.sso_type = sso_type
@@ -77,6 +80,9 @@ class CreateApplicationRequest(DaraModel):
 
         if self.application_owner is not None:
             result['ApplicationOwner'] = self.application_owner.to_map()
+
+        if self.application_scene_type is not None:
+            result['ApplicationSceneType'] = self.application_scene_type
 
         if self.application_source_type is not None:
             result['ApplicationSourceType'] = self.application_source_type
@@ -115,6 +121,9 @@ class CreateApplicationRequest(DaraModel):
             temp_model = main_models.CreateApplicationRequestApplicationOwner()
             self.application_owner = temp_model.from_map(m.get('ApplicationOwner'))
 
+        if m.get('ApplicationSceneType') is not None:
+            self.application_scene_type = m.get('ApplicationSceneType')
+
         if m.get('ApplicationSourceType') is not None:
             self.application_source_type = m.get('ApplicationSourceType')
 
@@ -147,9 +156,9 @@ class CreateApplicationRequestCustomFields(DaraModel):
         field_name: str = None,
         field_value: str = None,
     ):
-        # The identifier of the application extension field.
+        # The identifier of the extended field.
         self.field_name = field_name
-        # The value of the application extension field. When FieldName is set to agentType, valid values are bailian, pai, dify, and volcano. When FieldName is set to agentExternalId, enter the relevant value.
+        # The value of the application extension field. If FieldName is set to agentType, valid values are bailian, pai, dify, and volcano. If FieldName is set to agentExternalId, enter the corresponding value.
         self.field_value = field_value
 
     def validate(self):
@@ -184,7 +193,7 @@ class CreateApplicationRequestApplicationOwner(DaraModel):
         group_ids: List[str] = None,
         user_ids: List[str] = None,
     ):
-        # The list of group IDs.
+        # The list of user group IDs.
         self.group_ids = group_ids
         # The list of user IDs.
         self.user_ids = user_ids

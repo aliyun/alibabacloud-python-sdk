@@ -85,7 +85,7 @@ class SetPasswordComplexityConfigurationRequestPasswordComplexityRules(DaraModel
         # 
         # - inclusion_lower_case: The password must contain lowercase letters.
         # 
-        # - inclusion_special_case: The password must contain special characters. The special characters are \\`( @ % + \\ / \\" ! # $ ^ ? : , ( ) { } [ ] \\~ - _ . )\\`.
+        # - inclusion_special_case: The password must contain special characters. The special characters are \`( @ % + \ / \" ! # $ ^ ? : , ( ) { } [ ] \~ - _ . )\`.
         # 
         # - inclusion_number: The password must contain digits.
         # 

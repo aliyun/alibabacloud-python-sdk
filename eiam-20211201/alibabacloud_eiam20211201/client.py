@@ -1717,6 +1717,8 @@ class Client(OpenApiClient):
             query['ApplicationName'] = request.application_name
         if not DaraCore.is_null(request.application_owner):
             query['ApplicationOwner'] = request.application_owner
+        if not DaraCore.is_null(request.application_scene_type):
+            query['ApplicationSceneType'] = request.application_scene_type
         if not DaraCore.is_null(request.application_source_type):
             query['ApplicationSourceType'] = request.application_source_type
         if not DaraCore.is_null(request.application_template_id):
@@ -1763,6 +1765,8 @@ class Client(OpenApiClient):
             query['ApplicationName'] = request.application_name
         if not DaraCore.is_null(request.application_owner):
             query['ApplicationOwner'] = request.application_owner
+        if not DaraCore.is_null(request.application_scene_type):
+            query['ApplicationSceneType'] = request.application_scene_type
         if not DaraCore.is_null(request.application_source_type):
             query['ApplicationSourceType'] = request.application_source_type
         if not DaraCore.is_null(request.application_template_id):
