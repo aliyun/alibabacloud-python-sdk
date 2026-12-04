@@ -16,15 +16,15 @@ class SearchImageByFilterResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The product description information returned.
+        # The description information of all returned products.
         self.auctions = auctions
-        # The error code.
-        # - 0: success.
-        # - Non-zero: failure.
+        # The error code. Valid values:
+        # - 0: The request is successful.
+        # - Non-zero: The request fails.
         self.code = code
         # The error message.
         self.msg = msg
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
         # Indicates whether the request is successful.
         self.success = success
@@ -99,27 +99,27 @@ class SearchImageByFilterResponseBodyAuctions(DaraModel):
     ):
         # The image category.
         self.category_id = category_id
-        # The user-defined content.
+        # The custom content.
         self.custom_content = custom_content
-        # The integer type attribute.
+        # The integer attribute.
         self.int_attr = int_attr
-        # The integer type attribute.
+        # The integer attribute.
         self.int_attr_2 = int_attr_2
-        # The integer type attribute.
+        # The integer attribute.
         self.int_attr_3 = int_attr_3
-        # The integer type attribute.
+        # The integer attribute.
         self.int_attr_4 = int_attr_4
         # The image name.
         self.pic_name = pic_name
         # The product ID.
         self.product_id = product_id
-        # The string type attribute.
+        # The string attribute.
         self.str_attr = str_attr
-        # The string type attribute.
+        # The string attribute.
         self.str_attr_2 = str_attr_2
-        # The string type attribute.
+        # The string attribute.
         self.str_attr_3 = str_attr_3
-        # The string type attribute.
+        # The string attribute.
         self.str_attr_4 = str_attr_4
 
     def validate(self):

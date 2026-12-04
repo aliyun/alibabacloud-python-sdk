@@ -18,17 +18,17 @@ class SearchImageByPicResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The descriptions of all returned products.
+        # The description information of all returned products.
         self.auctions = auctions
         # The error code.
-        # - 0: successful.
-        # - Non-zero: failed.
+        # - 0: Success.
+        # - Non-zero: Failure.
         self.code = code
-        # The overview of the search results.
+        # The summary of the search results.
         self.head = head
         # The error message.
         self.msg = msg
-        # The information such as category prediction and subject identification results.
+        # The information such as the category prediction and subject identification results.
         self.pic_info = pic_info
         # The request ID.
         self.request_id = request_id
@@ -115,12 +115,12 @@ class SearchImageByPicResponseBodyPicInfo(DaraModel):
     ):
         # The information about all categories supported by the system.
         self.all_categories = all_categories
-        # The category prediction result. If the category is specified in the request, the value specified in the request is used.
+        # The category prediction result. If a category is specified in the request, the specified category is used.
         self.category_id = category_id
         # The collection of subject identification results.
-        # > You must upgrade to V3.1.1 to use this feature.
+        # > To use this field, you must upgrade the SDK to V3.1.1.
         self.multi_region = multi_region
-        # The subject identification result. The subject region of the image, in the format of x1,x2,y1,y2, where x1,y1 is the upper-left point and x2,y2 is the lower-right point. If the subject region is specified in the request, the value specified in the request is used.
+        # The subject identification result. The subject area of the image. The format is x1,x2,y1,y2, where x1,y1 represents the upper-left corner and x2,y2 represents the lower-right corner. If a subject area is specified in the request, the specified subject area is used.
         self.region = region
 
     def validate(self):
@@ -183,7 +183,7 @@ class SearchImageByPicResponseBodyPicInfoMultiRegion(DaraModel):
         self,
         region: str = None,
     ):
-        # The subject identification result. The subject region of the image, in the format of x1,x2,y1,y2, where x1,y1 is the upper-left point and x2,y2 is the lower-right point. If the subject region is specified in the request, the value specified in the request is used.
+        # The subject identification result. The subject area of the image. The format is x1,x2,y1,y2, where x1,y1 represents the upper-left corner and x2,y2 represents the lower-right corner. If a subject area is specified in the request, the specified subject area is used.
         self.region = region
 
     def validate(self):
@@ -250,11 +250,12 @@ class SearchImageByPicResponseBodyHead(DaraModel):
         docs_return: int = None,
         search_time: int = None,
     ):
-        # The number of results returned.
+        # The number of returned results.
         self.docs_found = docs_found
-        # The number of results matched in the instance.
+        # The number of matched results in the instance.
+        # > - **[Deprecated]** This field is deprecated.
         self.docs_return = docs_return
-        # The search duration, in milliseconds.
+        # The time taken for the search, in milliseconds.
         self.search_time = search_time
 
     def validate(self):
@@ -309,36 +310,36 @@ class SearchImageByPicResponseBodyAuctions(DaraModel):
     ):
         # The image category.
         self.category_id = category_id
-        # The user-defined content.
+        # The custom content.
         self.custom_content = custom_content
-        # The integer type attribute.
+        # The integer attribute.
         self.int_attr = int_attr
-        # The integer type attribute.
+        # The integer attribute.
         self.int_attr_2 = int_attr_2
-        # The integer type attribute.
+        # The integer attribute.
         self.int_attr_3 = int_attr_3
-        # The integer type attribute.
+        # The integer attribute.
         self.int_attr_4 = int_attr_4
         # The image name.
         self.pic_name = pic_name
         # The product ID.
         self.product_id = product_id
         # The image similarity score. Valid values: 0 to 1.
-        # > You must upgrade to V3.1.1 to use this feature.
+        # > To use this field, you must upgrade the SDK to V3.1.1.
         self.score = score
         # The system scoring information.
-        # > - This field is deprecated. Use Score instead. 
-        # - SortExprValues is a semicolon-separated tuple. The first value indicates the relevance score of the image. A higher value indicates higher relevance to the query image. The scoring varies depending on the algorithm model.
-        # - When the category is 0 to 2, the value range of SortExprValues is 0 to 7.33136443711219e+24.
-        # - For other category values, the value range of SortExprValues is 0 to 5.37633353624177e+24. This score reaches its maximum when two images are identical.
+        # > - **[Deprecated]** This field is deprecated. We recommend that you use Score. 
+        # - SortExprValues is a semicolon-separated tuple. The first value indicates the relevance score of the image. A larger value indicates a higher relevance to the queried image. This varies based on the algorithm model.
+        # - If the category is 0 to 2, the value range of SortExprValues is 0 to 7.33136443711219e+24.
+        # - If the category is other values, the value range of SortExprValues is 0 to 5.37633353624177e+24. The score reaches the maximum value when the two images are exactly the same.
         self.sort_expr_values = sort_expr_values
-        # The string type attribute.
+        # The string attribute.
         self.str_attr = str_attr
-        # The string type attribute.
+        # The string attribute.
         self.str_attr_2 = str_attr_2
-        # The string type attribute.
+        # The string attribute.
         self.str_attr_3 = str_attr_3
-        # The string type attribute.
+        # The string attribute.
         self.str_attr_4 = str_attr_4
 
     def validate(self):

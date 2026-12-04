@@ -12,11 +12,11 @@ class IncreaseInstanceResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The returned result of the task.
+        # The task execution result.
         self.data = data
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -59,12 +59,12 @@ class IncreaseInstanceResponseBodyData(DaraModel):
         id: str = None,
         increment_status: str = None,
     ):
-        # The task ID.
+        # The ID of the task.
         self.id = id
         # The status of the batch task. Valid values:
         # - PROCESSING: The task is being processed.
         # - FAIL: The task failed.
-        # - SUCCESS: The task is complete.
+        # - SUCCESS: The task is completed.
         self.increment_status = increment_status
 
     def validate(self):

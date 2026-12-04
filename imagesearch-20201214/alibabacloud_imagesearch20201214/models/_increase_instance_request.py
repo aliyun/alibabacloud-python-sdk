@@ -13,21 +13,21 @@ class IncreaseInstanceRequest(DaraModel):
         path: str = None,
     ):
         # The name of the bucket.
-        # > Only a bucket in the same region as the instance is supported.
+        # > Only buckets in the same region as the instance are supported.
         # 
         # This parameter is required.
         self.bucket_name = bucket_name
         # The callback URL of the task.
         self.callback_address = callback_address
-        # The name of the Image Search instance. The name can be up to 20 characters in length.
-        # If you have purchased an Image Search instance, log on to the [Image Search console](https://imagesearch.console.aliyun.com/) to view the instance name.
+        # The name of the Image Search instance. The name can contain up to 20 characters.
+        # If you have already purchased an Image Search instance, log on to the [Image Search console](https://imagesearch.console.aliyun.com/) to view the instance name.
         # If you have not purchased an Image Search instance, refer to [Activate the service](https://help.aliyun.com/document_detail/179178.html) and [Create an instance](https://help.aliyun.com/document_detail/66569.html).
-        # >The instance name is not the instance ID. Make sure that you distinguish between the two.
+        # > The instance name is different from the instance ID. Make sure to distinguish between them.
         # 
         # This parameter is required.
         self.instance_name = instance_name
-        # The absolute path of the increment.meta file in OSS. The path must start with a forward slash (/) and must not end with a forward slash (/).
-        # > Prepare the increment.meta file in advance. For more information, see [Batch operations](https://help.aliyun.com/document_detail/66580.html).
+        # The absolute path of the increment.meta file in OSS. The path must start with a forward slash (/) and must not end with a forward slash.
+        # > You must prepare the increment.meta file in advance. For more information, see [Batch operations](https://help.aliyun.com/document_detail/66580.html).
         # 
         # This parameter is required.
         self.path = path

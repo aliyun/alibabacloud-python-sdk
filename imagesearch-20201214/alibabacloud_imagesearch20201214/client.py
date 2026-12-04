@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import Dict
 
+from alibabacloud_gateway_pop.client import Client as GatewayClientClient
 from alibabacloud_imagesearch20201214 import models as main_models
 from alibabacloud_tea_openapi import exceptions as open_api_exceptions
 from alibabacloud_tea_openapi import utils_models as open_api_util_models
@@ -29,19 +30,10 @@ class Client(OpenApiClient):
         config: open_api_util_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'ImageSearch'
+        gateway_client = GatewayClientClient()
+        self._spi = gateway_client
         self._endpoint_rule = 'regional'
-        self._endpoint_map = {
-            'eu-central-1': 'imagesearch.eu-central-1.aliyuncs.com',
-            'cn-shenzhen': 'imagesearch.cn-shenzhen.aliyuncs.com',
-            'cn-shanghai': 'imagesearch.cn-shanghai.aliyuncs.com',
-            'cn-hongkong': 'imagesearch.cn-hongkong.aliyuncs.com',
-            'cn-hangzhou': 'imagesearch.cn-hangzhou.aliyuncs.com',
-            'cn-beijing': 'imagesearch.cn-beijing.aliyuncs.com',
-            'ap-southeast-2': 'imagesearch.ap-southeast-2.aliyuncs.com',
-            'ap-southeast-1': 'imagesearch.ap-southeast-1.aliyuncs.com',
-            'ap-south-1': 'imagesearch.ap-south-1.aliyuncs.com',
-            'ap-northeast-1': 'imagesearch.ap-northeast-1.aliyuncs.com'
-        }
         self.check_config(config)
         self._endpoint = self.get_endpoint('imagesearch', self._region_id, self._endpoint_rule, self._network, self._suffix, self._endpoint_map, self._endpoint)
 
@@ -415,7 +407,7 @@ class Client(OpenApiClient):
                 content_type = ''
             )
             oss_header = {
-                'host': Utils.get_endpoint(auth_response_body.get('Endpoint'), use_accelerate, self._endpoint_type),
+                'host': auth_response_body.get('Endpoint'),
                 'OSSAccessKeyId': auth_response_body.get('AccessKeyId'),
                 'policy': auth_response_body.get('EncodedPolicy'),
                 'Signature': auth_response_body.get('Signature'),
@@ -423,7 +415,7 @@ class Client(OpenApiClient):
                 'file': file_obj,
                 'success_action_status': '201'
             }
-            self._post_ossobject(auth_response_body.get('Bucket'), oss_header, runtime)
+            self._upload_ossobject(auth_response_body.get('Bucket'), oss_header, use_accelerate, runtime)
             add_image_req.pic_content = f"http://{auth_response_body.get('Bucket')}.{auth_response_body.get('Endpoint')}/{auth_response_body.get('ObjectKey')}"
         add_image_resp = self.add_image_with_options(add_image_req, runtime)
         return add_image_resp
@@ -496,7 +488,7 @@ class Client(OpenApiClient):
                 content_type = ''
             )
             oss_header = {
-                'host': Utils.get_endpoint(auth_response_body.get('Endpoint'), use_accelerate, self._endpoint_type),
+                'host': auth_response_body.get('Endpoint'),
                 'OSSAccessKeyId': auth_response_body.get('AccessKeyId'),
                 'policy': auth_response_body.get('EncodedPolicy'),
                 'Signature': auth_response_body.get('Signature'),
@@ -504,7 +496,7 @@ class Client(OpenApiClient):
                 'file': file_obj,
                 'success_action_status': '201'
             }
-            await self._post_ossobject_async(auth_response_body.get('Bucket'), oss_header, runtime)
+            await self._upload_ossobject_async(auth_response_body.get('Bucket'), oss_header, use_accelerate, runtime)
             add_image_req.pic_content = f"http://{auth_response_body.get('Bucket')}.{auth_response_body.get('Endpoint')}/{auth_response_body.get('ObjectKey')}"
         add_image_resp = await self.add_image_with_options_async(add_image_req, runtime)
         return add_image_resp
@@ -733,7 +725,7 @@ class Client(OpenApiClient):
                 content_type = ''
             )
             oss_header = {
-                'host': Utils.get_endpoint(auth_response_body.get('Endpoint'), use_accelerate, self._endpoint_type),
+                'host': auth_response_body.get('Endpoint'),
                 'OSSAccessKeyId': auth_response_body.get('AccessKeyId'),
                 'policy': auth_response_body.get('EncodedPolicy'),
                 'Signature': auth_response_body.get('Signature'),
@@ -741,7 +733,7 @@ class Client(OpenApiClient):
                 'file': file_obj,
                 'success_action_status': '201'
             }
-            self._post_ossobject(auth_response_body.get('Bucket'), oss_header, runtime)
+            self._upload_ossobject(auth_response_body.get('Bucket'), oss_header, use_accelerate, runtime)
             compare_similar_by_image_req.primary_pic_content = f"http://{auth_response_body.get('Bucket')}.{auth_response_body.get('Endpoint')}/{auth_response_body.get('ObjectKey')}"
         if not DaraCore.is_null(request.secondary_pic_content_object):
             auth_response = auth_client.call_api(auth_params, auth_req, runtime)
@@ -754,7 +746,7 @@ class Client(OpenApiClient):
                 content_type = ''
             )
             oss_header = {
-                'host': Utils.get_endpoint(auth_response_body.get('Endpoint'), use_accelerate, self._endpoint_type),
+                'host': auth_response_body.get('Endpoint'),
                 'OSSAccessKeyId': auth_response_body.get('AccessKeyId'),
                 'policy': auth_response_body.get('EncodedPolicy'),
                 'Signature': auth_response_body.get('Signature'),
@@ -762,7 +754,7 @@ class Client(OpenApiClient):
                 'file': file_obj,
                 'success_action_status': '201'
             }
-            self._post_ossobject(auth_response_body.get('Bucket'), oss_header, runtime)
+            self._upload_ossobject(auth_response_body.get('Bucket'), oss_header, use_accelerate, runtime)
             compare_similar_by_image_req.secondary_pic_content = f"http://{auth_response_body.get('Bucket')}.{auth_response_body.get('Endpoint')}/{auth_response_body.get('ObjectKey')}"
         compare_similar_by_image_resp = self.compare_similar_by_image_with_options(compare_similar_by_image_req, runtime)
         return compare_similar_by_image_resp
@@ -835,7 +827,7 @@ class Client(OpenApiClient):
                 content_type = ''
             )
             oss_header = {
-                'host': Utils.get_endpoint(auth_response_body.get('Endpoint'), use_accelerate, self._endpoint_type),
+                'host': auth_response_body.get('Endpoint'),
                 'OSSAccessKeyId': auth_response_body.get('AccessKeyId'),
                 'policy': auth_response_body.get('EncodedPolicy'),
                 'Signature': auth_response_body.get('Signature'),
@@ -843,7 +835,7 @@ class Client(OpenApiClient):
                 'file': file_obj,
                 'success_action_status': '201'
             }
-            await self._post_ossobject_async(auth_response_body.get('Bucket'), oss_header, runtime)
+            await self._upload_ossobject_async(auth_response_body.get('Bucket'), oss_header, use_accelerate, runtime)
             compare_similar_by_image_req.primary_pic_content = f"http://{auth_response_body.get('Bucket')}.{auth_response_body.get('Endpoint')}/{auth_response_body.get('ObjectKey')}"
         if not DaraCore.is_null(request.secondary_pic_content_object):
             auth_response = await auth_client.call_api_async(auth_params, auth_req, runtime)
@@ -856,7 +848,7 @@ class Client(OpenApiClient):
                 content_type = ''
             )
             oss_header = {
-                'host': Utils.get_endpoint(auth_response_body.get('Endpoint'), use_accelerate, self._endpoint_type),
+                'host': auth_response_body.get('Endpoint'),
                 'OSSAccessKeyId': auth_response_body.get('AccessKeyId'),
                 'policy': auth_response_body.get('EncodedPolicy'),
                 'Signature': auth_response_body.get('Signature'),
@@ -864,7 +856,7 @@ class Client(OpenApiClient):
                 'file': file_obj,
                 'success_action_status': '201'
             }
-            await self._post_ossobject_async(auth_response_body.get('Bucket'), oss_header, runtime)
+            await self._upload_ossobject_async(auth_response_body.get('Bucket'), oss_header, use_accelerate, runtime)
             compare_similar_by_image_req.secondary_pic_content = f"http://{auth_response_body.get('Bucket')}.{auth_response_body.get('Endpoint')}/{auth_response_body.get('ObjectKey')}"
         compare_similar_by_image_resp = await self.compare_similar_by_image_with_options_async(compare_similar_by_image_req, runtime)
         return compare_similar_by_image_resp
@@ -1715,7 +1707,7 @@ class Client(OpenApiClient):
                 content_type = ''
             )
             oss_header = {
-                'host': Utils.get_endpoint(auth_response_body.get('Endpoint'), use_accelerate, self._endpoint_type),
+                'host': auth_response_body.get('Endpoint'),
                 'OSSAccessKeyId': auth_response_body.get('AccessKeyId'),
                 'policy': auth_response_body.get('EncodedPolicy'),
                 'Signature': auth_response_body.get('Signature'),
@@ -1723,7 +1715,7 @@ class Client(OpenApiClient):
                 'file': file_obj,
                 'success_action_status': '201'
             }
-            self._post_ossobject(auth_response_body.get('Bucket'), oss_header, runtime)
+            self._upload_ossobject(auth_response_body.get('Bucket'), oss_header, use_accelerate, runtime)
             search_image_by_pic_req.pic_content = f"http://{auth_response_body.get('Bucket')}.{auth_response_body.get('Endpoint')}/{auth_response_body.get('ObjectKey')}"
         search_image_by_pic_resp = self.search_image_by_pic_with_options(search_image_by_pic_req, runtime)
         return search_image_by_pic_resp
@@ -1796,7 +1788,7 @@ class Client(OpenApiClient):
                 content_type = ''
             )
             oss_header = {
-                'host': Utils.get_endpoint(auth_response_body.get('Endpoint'), use_accelerate, self._endpoint_type),
+                'host': auth_response_body.get('Endpoint'),
                 'OSSAccessKeyId': auth_response_body.get('AccessKeyId'),
                 'policy': auth_response_body.get('EncodedPolicy'),
                 'Signature': auth_response_body.get('Signature'),
@@ -1804,7 +1796,7 @@ class Client(OpenApiClient):
                 'file': file_obj,
                 'success_action_status': '201'
             }
-            await self._post_ossobject_async(auth_response_body.get('Bucket'), oss_header, runtime)
+            await self._upload_ossobject_async(auth_response_body.get('Bucket'), oss_header, use_accelerate, runtime)
             search_image_by_pic_req.pic_content = f"http://{auth_response_body.get('Bucket')}.{auth_response_body.get('Endpoint')}/{auth_response_body.get('ObjectKey')}"
         search_image_by_pic_resp = await self.search_image_by_pic_with_options_async(search_image_by_pic_req, runtime)
         return search_image_by_pic_resp
@@ -2024,3 +2016,29 @@ class Client(OpenApiClient):
     ) -> main_models.UpdateImageResponse:
         runtime = RuntimeOptions()
         return await self.update_image_with_options_async(request, runtime)
+
+    def _upload_ossobject(
+        self,
+        bucket_name: str,
+        form: dict,
+        use_accelerate: bool,
+        runtime: RuntimeOptions,
+    ) -> dict:
+        oss_private_url = self.get_ossprivate_url(runtime)
+        if not DaraCore.is_null(oss_private_url) and oss_private_url != '':
+            return self.post_ossobject_with_url(oss_private_url, bucket_name, form, runtime)
+        form["host"] = Utils.get_endpoint(str(form.get("host")), use_accelerate, self._endpoint_type)
+        return self._post_ossobject(bucket_name, form, runtime)
+
+    async def _upload_ossobject_async(
+        self,
+        bucket_name: str,
+        form: dict,
+        use_accelerate: bool,
+        runtime: RuntimeOptions,
+    ) -> dict:
+        oss_private_url = self.get_ossprivate_url(runtime)
+        if not DaraCore.is_null(oss_private_url) and oss_private_url != '':
+            return await self.post_ossobject_with_url_async(oss_private_url, bucket_name, form, runtime)
+        form["host"] = Utils.get_endpoint(str(form.get("host")), use_accelerate, self._endpoint_type)
+        return await self._post_ossobject_async(bucket_name, form, runtime)

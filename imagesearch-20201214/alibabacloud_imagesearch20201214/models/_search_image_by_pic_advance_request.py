@@ -23,33 +23,31 @@ class SearchImageByPicAdvanceRequest(DaraModel):
         # The product category. For more information, see [Category reference](https://help.aliyun.com/document_detail/179184.html).
         #  - For product image search, if you specify a category, the specified category is used. If you do not specify a category, the system predicts the category. You can obtain the predicted category from the response.
         # <props="china">
-        #  - For fabric, trademark, generic furniture, and industrial hardware image search, the system sets the category to 88888888 regardless of whether you specify a category.
+        #  - For fabric, trademark, generic furniture and home, and industrial hardware image search, the system sets the category to 88888888 regardless of whether you specify a category.
         # 
         # <props="intl">
         #  - For generic image search, the system sets the category to 88888888 regardless of whether you specify a category.
-        # .
         self.category_id = category_id
         # Specifies whether to perform subject identification. Default value: true.
-        #  - If this parameter is set to true, the system performs subject identification and searches based on the identified subject. You can obtain the subject identification result from the response.
-        #  - If this parameter is set to false, the system does not perform subject identification and searches based on the entire image.
+        #  - If you set this parameter to true, the system performs subject identification and searches for images based on the identified subject. You can obtain the subject identification result from the response.
+        #  - If you set this parameter to false, the system does not perform subject identification and searches for images based on the entire image.
         # <props="china">
-        # - For fabric image search, this parameter is ignored and the system searches based on the entire image.
-        # .
+        # - For fabric image search, this parameter is ignored, and the system searches for images based on the entire image.
         self.crop = crop
-        # Specifies whether to deduplicate results based on the ProductId field during the search. If this parameter is set to true, deduplication is performed.
+        # Specifies whether to deduplicate data based on the ProductId field during the search.
         self.distinct_product_id = distinct_product_id
-        # The filter condition. The int_attr field supports the following operators: in, not in, greater than (>), greater than or equal to (>=), less than (<), less than or equal to (<=), and equal to (=). The str_attr field supports the following operators: in, not in, equal to (=), and not equal to (!=). Multiple conditions can be connected by using AND and OR.
+        # The filter condition. The int_attr field supports the following operators: in, not in, greater than (>), greater than or equal to (>=), less than (<), less than or equal to (<=), and equal to (=). The str_attr field supports the following operators: in, not in, equal to (=), and not equal to (!=). You can use AND and OR to connect multiple conditions.
         # Examples:
-        # - int_attr >= 100.
-        # - str_attr != "value1".
-        # - int_attr = 1000 AND str_attr = "value1".
+        # - int_attr >= 100
+        # - str_attr != "value1"
+        # - int_attr = 1000 AND str_attr = "value1"
         # 
-        # >A maximum of 4096 characters are supported.
+        # > The filter condition can be up to 4,096 characters in length.
         self.filter = filter
         # The name of the Image Search instance. The name can be up to 20 characters in length.
-        # If you have purchased an Image Search instance, log on to the [Image Search console](https://imagesearch.console.aliyun.com/) to view the instance name.
-        # If you have not purchased an Image Search instance, see [Activate the service](https://help.aliyun.com/document_detail/179178.html) and [Create an instance](https://help.aliyun.com/document_detail/66569.html).
-        # >The instance name is not the instance ID. Make sure that you distinguish between them.
+        # If you have purchased an Image Search instance, you can log on to the [Image Search console](https://imagesearch.console.aliyun.com/) to view the instance name.
+        # If you have not purchased an Image Search instance, refer to [Activate the service](https://help.aliyun.com/document_detail/179178.html) and [Create an instance](https://help.aliyun.com/document_detail/66569.html).
+        # > The instance name is different from the instance ID. Make sure to distinguish between them.
         # 
         # This parameter is required.
         self.instance_name = instance_name
@@ -57,36 +55,35 @@ class SearchImageByPicAdvanceRequest(DaraModel):
         self.num = num
         # The image content.
         #  - The image size cannot exceed 4 MB.
-        #  - Image formats: PNG, JPG, JPEG, BMP, GIF, WEBP, TIFF, and PPM.
-        #  - The transmission wait time cannot exceed 5 seconds.
+        #  - Supported image formats: PNG, JPG, JPEG, BMP, GIF, WEBP, TIFF, and PPM.
+        #  - The transmission timeout period cannot exceed 5 seconds.
         # <props="china">
-        #  - For product image search, generic image search, furniture image search, and industrial hardware image search, the image width and height must be greater than or equal to 100 px and less than or equal to 4096 px.
-        # For trademark image search, the image width and height must be greater than or equal to 200 px and less than 4096 px.
-        # For fabric image search, the image width and height must be greater than or equal to 448 px and less than or equal to 4096 px.
+        #  - If the service type is product image search, generic image search, furniture and home image search, or industrial hardware image search, the image width and height must be between 100 and 4,096 pixels.
+        # If the service type is trademark image search, the image width and height must be between 200 and 4,096 pixels.
+        # If the service type is fabric image search, the image width and height must be between 448 and 4,096 pixels.
         # 
         # <props="intl">
-        #  - For product image search and generic image search, the image width and height must be greater than or equal to 100 px and less than or equal to 4096 px.
+        #  - If the service type is product image search or generic image search, the image width and height must be between 100 and 4,096 pixels.
         # 
         # - The image cannot contain rotation information.
         # 
-        # > - **Call by using the SDK:**
-        #   - If you use the V3 SDK, you do not need to specify the PicContent field. The SDK encapsulates this field as PicContentObject and automatically converts it to Base64 encoding. For specific examples, see [Java SDK](https://help.aliyun.com/document_detail/179188.html).
-        #   - The SDK does not support directly passing an image URL. The V3 SDK provides an alternative method to upload images by URL. For specific examples, see [Java SDK](https://help.aliyun.com/document_detail/179188.html).
-        # - **Call by using the Alibaba Cloud OpenAPI platform:**
-        #   - If you use the **2019-03-25** version, set the **PicContent** field to the **Base64**-encoded string of the image.
-        #   - If you use the **2020-12-14** version, click the upload button in the **PicContent** field to upload the image.
+        # > - **Call the operation by using an SDK:**
+        #   - If you use the V3 SDK, you do not need to specify the PicContent parameter. The SDK encapsulates this parameter into the PicContentObject parameter and automatically converts it to Base64 encoding. For specific examples, refer to [Java SDK](https://help.aliyun.com/document_detail/179188.html).
+        #   - The SDK does not support passing an image URL directly. The V3 SDK provides an alternative method to upload an image by URL. For specific examples, refer to [Java SDK](https://help.aliyun.com/document_detail/179188.html).
+        # - **Call the operation by using the Alibaba Cloud OpenAPI portal:**
+        #   - If you use the **2019-03-25** version, enter the **Base64** encoding of the image in the **PicContent** parameter.
+        #   - If you use the **2020-12-14** version, click to upload the image directly in the **PicContent** parameter.
         # 
         # This parameter is required.
         self.pic_content_object = pic_content_object
-        # The subject region of the image, in the format of `x1,x2,y1,y2`, where `x1,y1` is the upper-left point and `x2,y2` is the lower-right point.
-        # > - If you specify Region, the system searches based on the specified Region regardless of the value of the Crop parameter.
+        # The subject area of the image. The format is `x1,x2,y1,y2`, where `x1,y1` represents the upper-left corner and `x2,y2` represents the lower-right corner.
+        # > - If you specify the Region parameter, the system searches for images based on the specified region regardless of the value of the Crop parameter.
         # <props="china">
-        # - For fabric image search, this parameter is ignored and the system searches based on the entire image.
-        # .
+        # - For fabric image search, this parameter is ignored, and the system searches for images based on the entire image.
         self.region = region
-        # The similarity score threshold. After you specify this threshold, only images with a similarity score greater than or equal to the threshold are returned. Valid values: 0.00 to 1.00. Up to two decimal places are supported. Default value: 0.00.
+        # The similarity score threshold. If you specify this parameter, only the information about images whose similarity scores are greater than or equal to the threshold is returned. Valid values: 0.00 to 1.00. The value can be accurate to two decimal places. Default value: 0.00.
         self.score_threshold = score_threshold
-        # The start position of the results to return. Valid values: 0 to 499. Default value: 0.
+        # The starting position of the results to return. Valid values: 0 to 499. Default value: 0.
         self.start = start
 
     def validate(self):

@@ -12,9 +12,9 @@ class DumpMetaResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The returned result of the task execution.
+        # The task execution result.
         self.data = data
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
         # Indicates whether the request is successful.
         self.success = success
@@ -64,7 +64,7 @@ class DumpMetaResponseBodyData(DaraModel):
         # - FAIL: The task failed.
         # - SUCCESS: The task is completed.
         self.dump_meta_status = dump_meta_status
-        # The task ID.
+        # The ID of the task.
         self.id = id
 
     def validate(self):

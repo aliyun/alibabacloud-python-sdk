@@ -16,7 +16,7 @@ class DetailResponseBody(DaraModel):
         self.instance = instance
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -65,18 +65,27 @@ class DetailResponseBodyInstance(DaraModel):
         utc_create: str = None,
         utc_expire_time: str = None,
     ):
-        # The maximum image capacity of the plan. Unit: 10,000.
+        # The capacity of the service plan. Unit: 10,000.
         self.capacity = capacity
         # The instance name.
         self.name = name
-        # The QPS of the plan.
+        # The QPS of the service plan.
         self.qps = qps
         # The region information.
         self.region = region
         # The Image Search model.
         # 
-        # <props="intl">Valid values: 0: product image search. 1: generic image search.
-        # <props="china">Valid values: 0: product image search. 1: generic image search. 2: fabric search. 3 and 7: trademark search. 4: copyright search. 5: furniture search. 6: hardware search..
+        # <props="intl">Valid values:
+        # - 0: product image search.
+        # - 1: generic image search.
+        # <props="china">Valid values:
+        # - 0: product image search.
+        # - 1: generic image search.
+        # - 2: fabric search.
+        # - 3 and 7: trademark search.
+        # - 4: copyright search.
+        # - 5: furniture search.
+        # - 6: hardware search.
         self.service_type = service_type
         # The number of images.
         self.total_count = total_count

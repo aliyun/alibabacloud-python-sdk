@@ -13,9 +13,9 @@ class IncreaseListResponseBody(DaraModel):
         data: main_models.IncreaseListResponseBodyData = None,
         request_id: str = None,
     ):
-        # The batch task information.
+        # The returned batch task information.
         self.data = data
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -55,9 +55,9 @@ class IncreaseListResponseBodyData(DaraModel):
         total_count: int = None,
     ):
         self.increments = increments
-        # The current page number.
+        # The current page number of the returned results.
         self.page_number = page_number
-        # The number of entries returned.
+        # The number of returned entries.
         self.page_size = page_size
         # The total number of tasks.
         self.total_count = total_count

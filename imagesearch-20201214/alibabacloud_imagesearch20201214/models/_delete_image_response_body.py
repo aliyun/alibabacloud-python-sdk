@@ -16,9 +16,9 @@ class DeleteImageResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The error code. Valid values:
-        # - 0: success.
-        # - Non-zero value: failure.
+        # The error code.
+        # - 0: Success.
+        # - Non-zero: Failure.
         self.code = code
         # The deletion result.
         self.data = data
@@ -26,7 +26,7 @@ class DeleteImageResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -80,7 +80,7 @@ class DeleteImageResponseBodyData(DaraModel):
         self,
         pic_names: List[str] = None,
     ):
-        # The deleted PicName.
+        # The names of the deleted images.
         self.pic_names = pic_names
 
     def validate(self):

@@ -18,21 +18,21 @@ class SearchImageByNameResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The descriptions of all returned products.
+        # The description information of all returned products.
         self.auctions = auctions
         # The error code. Valid values:
-        # - 0: success.
-        # - Non-zero: failure.
+        # - 0: Success.
+        # - Non-zero: Failure.
         self.code = code
-        # The overview of the search results.
+        # The summary of the search results.
         self.head = head
         # The error message.
         self.msg = msg
-        # The information such as category prediction and subject identification results.
+        # The information such as the category prediction and subject identification results.
         self.pic_info = pic_info
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -113,15 +113,15 @@ class SearchImageByNameResponseBodyPicInfo(DaraModel):
         multi_region: List[main_models.SearchImageByNameResponseBodyPicInfoMultiRegion] = None,
         region: str = None,
     ):
-        # The information about all categories supported by the system.
+        # All category information supported by the system.
         self.all_categories = all_categories
         # The category prediction result.
-        # If the user specifies a category in the request, the specified category is used.
+        # If a category is specified in the request, the specified category is used.
         self.category_id = category_id
-        # The subject identification collection.
+        # The subject identification set.
         self.multi_region = multi_region
         # The subject identification result.
-        # The subject region of the image, in the format of x1,x2,y1,y2, where x1,y1 is the upper-left point and x2,y2 is the lower-right point. If the user specifies a subject region in the request, the specified region is used.
+        # The subject area of the image, in the format of x1,x2,y1,y2. x1,y1 represents the upper-left corner, and x2,y2 represents the lower-right corner. If a subject area is specified in the request, the specified subject area is used.
         self.region = region
 
     def validate(self):
@@ -185,7 +185,7 @@ class SearchImageByNameResponseBodyPicInfoMultiRegion(DaraModel):
         region: str = None,
     ):
         # The subject identification result.
-        # The subject region of the image, in the format of x1,x2,y1,y2, where x1,y1 is the upper-left point and x2,y2 is the lower-right point. If the user specifies a subject region in the request, the specified region is used.
+        # The subject area of the image, in the format of x1,x2,y1,y2. x1,y1 represents the upper-left corner, and x2,y2 represents the lower-right corner. If a subject area is specified in the request, the specified subject area is used.
         self.region = region
 
     def validate(self):
@@ -252,9 +252,10 @@ class SearchImageByNameResponseBodyHead(DaraModel):
         docs_return: int = None,
         search_time: int = None,
     ):
-        # The number of results returned.
+        # The number of returned results.
         self.docs_found = docs_found
         # The number of matched results in the instance.
+        # > - **[Deprecated]**
         self.docs_return = docs_return
         # The search duration, in milliseconds.
         self.search_time = search_time
@@ -311,36 +312,36 @@ class SearchImageByNameResponseBodyAuctions(DaraModel):
     ):
         # The image category.
         self.category_id = category_id
-        # The custom content defined by the user.
+        # The custom content.
         self.custom_content = custom_content
         # The integer attribute.
         self.int_attr = int_attr
         # The integer attribute.
         self.int_attr_2 = int_attr_2
-        # The integer attribute. This field can be used for filtering during queries and is returned in query results.
+        # The integer attribute. You can use this attribute to filter data during queries. This field is returned in the response.
         self.int_attr_3 = int_attr_3
-        # The integer attribute. This field can be used for filtering during queries and is returned in query results.
+        # The integer attribute. You can use this attribute to filter data during queries. This field is returned in the response.
         self.int_attr_4 = int_attr_4
         # The image name.
         self.pic_name = pic_name
         # The product ID.
         self.product_id = product_id
         # The image similarity score. Valid values: 0 to 1.
-        # > You must upgrade to V3.1.1 or later to use this field.
+        # > To use this parameter, upgrade the instance to V3.1.1 or later.
         self.score = score
         # The system scoring information.
-        # > - This field is deprecated. Use Score instead.
-        # - SortExprValues is a semicolon-separated pair. The first value indicates the relevance score of the image. A higher value indicates higher relevance to the query image. The scoring varies depending on the algorithm model.
+        # > - **[Deprecated]** Use the Score parameter instead.
+        # - SortExprValues is a semicolon-separated tuple. The first value indicates the relevance score of the image. A larger value indicates a higher relevance to the queried image. This varies based on the algorithm model.
         # - When the category is 0 to 2, the value range of SortExprValues is 0 to 7.33136443711219e+24.
-        # - For other category values, the value range of SortExprValues is 0 to 5.37633353624177e+24. This score reaches its maximum when two images are identical.
+        # - When the category is other values, the value range of SortExprValues is 0 to 5.37633353624177e+24. The score reaches the maximum value when two images are identical.
         self.sort_expr_values = sort_expr_values
         # The string attribute.
         self.str_attr = str_attr
         # The string attribute.
         self.str_attr_2 = str_attr_2
-        # The string attribute. The maximum length is 128 characters. This field can be used for filtering during queries and is returned in query results.
+        # The string attribute, which can be up to 128 characters in length. You can use this attribute to filter data during queries. This field is returned in the response.
         self.str_attr_3 = str_attr_3
-        # The string attribute. The maximum length is 128 characters. This field can be used for filtering during queries and is returned in query results.
+        # The string attribute, which can be up to 128 characters in length. You can use this attribute to filter data during queries. This field is returned in the response.
         self.str_attr_4 = str_attr_4
 
     def validate(self):

@@ -15,19 +15,19 @@ class CheckImageExistsResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Description information of all returned products.
+        # The description of all returned products.
         self.auctions = auctions
-        # Error code.  
-        # - 0: Succeeded.  
-        # - Non-zero: Failed.
+        # The error code. Valid values:
+        # - 0: success.
+        # - Non-0: failure.
         self.code = code
         # Indicates whether the image exists.
         self.exists = exists
-        # Error message.
+        # The error message.
         self.msg = msg
-        # Request ID.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the request succeeded.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -98,29 +98,29 @@ class CheckImageExistsResponseBodyAuctions(DaraModel):
         str_attr_3: str = None,
         str_attr_4: str = None,
     ):
-        # Image category.
+        # The image category.
         self.category_id = category_id
-        # User-defined content.
+        # The custom content.
         self.custom_content = custom_content
-        # Integer-type property.
+        # The integer attribute.
         self.int_attr = int_attr
-        # Integer-type property.
+        # The integer attribute.
         self.int_attr_2 = int_attr_2
-        # Integer-type property.
+        # The integer attribute.
         self.int_attr_3 = int_attr_3
-        # Integer-type property.
+        # The integer attribute.
         self.int_attr_4 = int_attr_4
-        # Image name.
+        # The image name.
         self.pic_name = pic_name
-        # Product ID.
+        # The product ID.
         self.product_id = product_id
-        # String-type property.
+        # The string attribute.
         self.str_attr = str_attr
-        # String-type property.
+        # The string attribute.
         self.str_attr_2 = str_attr_2
-        # String-type property.
+        # The string attribute.
         self.str_attr_3 = str_attr_3
-        # String-type property.
+        # The string attribute.
         self.str_attr_4 = str_attr_4
 
     def validate(self):

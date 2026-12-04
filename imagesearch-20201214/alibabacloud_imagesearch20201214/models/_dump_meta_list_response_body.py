@@ -15,7 +15,7 @@ class DumpMetaListResponseBody(DaraModel):
     ):
         # The metadata export information.
         self.data = data
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -54,11 +54,11 @@ class DumpMetaListResponseBodyData(DaraModel):
         page_size: int = None,
         total_count: int = None,
     ):
-        # The collection of metadata export tasks.
+        # The metadata export tasks.
         self.dump_meta_list = dump_meta_list
         # The current page number.
         self.page_number = page_number
-        # The number of entries returned.
+        # The number of entries returned on each page.
         self.page_size = page_size
         # The total number of tasks.
         self.total_count = total_count
@@ -122,23 +122,23 @@ class DumpMetaListResponseBodyDataDumpMetaList(DaraModel):
     ):
         # The error code. Valid values:
         # 
-        # - 0: Succeeded.
-        # - Non-zero: Failed.
+        # - 0: The task is successful.
+        # - Non-zero: The task failed.
         self.code = code
-        # The task ID.
+        # The ID of the task.
         self.id = id
-        # The URL for downloading the result. The URL is valid for two hours.
+        # The download URL of the result. The URL is valid for 2 hours.
         self.meta_url = meta_url
         # The error message.
         self.msg = msg
-        # The task status. Valid values:
+        # The status of the task. Valid values:
         # - PROCESSING: The task is being processed.
         # - FAIL: The task failed.
         # - SUCCESS: The task is completed.
         self.status = status
         # The time when the task was created. Unit: milliseconds.
         self.utc_create = utc_create
-        # The time when the task was last updated. Unit: milliseconds.
+        # The time when the task was updated. Unit: milliseconds.
         self.utc_modified = utc_modified
 
     def validate(self):

@@ -18,11 +18,11 @@ class AddImageResponseBody(DaraModel):
     ):
         # The error code.
         # 
-        # - 0: success.
-        # - Non-zero: failure.
+        # - 0: The request is successful.
+        # - Non-zero: The request failed.
         self.code = code
         # The error message.
-        # > No data is returned for successful requests. Error messages are returned for failed requests.
+        # > No data is returned for a successful request. An error message is returned for a failed request.
         self.message = message
         # The category prediction and subject identification results.
         self.pic_info = pic_info
@@ -85,14 +85,14 @@ class AddImageResponseBodyPicInfo(DaraModel):
         multi_region: List[main_models.AddImageResponseBodyPicInfoMultiRegion] = None,
         region: str = None,
     ):
-        # The information about all categories supported by the system.
+        # All categories supported by the system.
         self.all_categories = all_categories
-        # The category prediction result. If the user specifies a category in the request, the specified category is used.
+        # The category prediction result. If a category is specified in the request, the specified category is used.
         self.category_id = category_id
         # The collection of subject identification results.
-        # > Upgrade to V3.1.1 or later to use this feature.
+        # > You must upgrade the SDK to V3.1.1 or later to use this parameter.
         self.multi_region = multi_region
-        # The subject identification result. The subject region of the image, in the format of `x1,x2,y1,y2`, where `x1,y1` is the upper-left point and `x2,y2` is the lower-right point. If the user specifies a subject region in the request, the specified region is used.
+        # The subject identification result. The subject area of the image. The format is `x1,x2,y1,y2`, where `x1,y1` specifies the upper-left corner and `x2,y2` specifies the lower-right corner. If a subject area is specified in the request, the specified subject area is used.
         self.region = region
 
     def validate(self):
@@ -155,7 +155,7 @@ class AddImageResponseBodyPicInfoMultiRegion(DaraModel):
         self,
         region: str = None,
     ):
-        # The subject identification result. The subject region of the image, in the format of x1,x2,y1,y2, where x1,y1 is the upper-left point and x2,y2 is the lower-right point. If the user specifies a subject region in the request, the specified region is used.
+        # The subject identification result. The subject area of the image. The format is x1,x2,y1,y2, where x1,y1 specifies the upper-left corner and x2,y2 specifies the lower-right corner. If a subject area is specified in the request, the specified subject area is used.
         self.region = region
 
     def validate(self):
