@@ -1,3 +1,7 @@
+2026-12-04 Version: 3.17.4
+- Update API ListCasCertificates: add request parameters DomainName.
+
+
 2026-12-03 Version: 3.17.3
 - Generated python 2024-09-10 for ESA.
 

@@ -102,7 +102,7 @@ class ListCasCertificatesResponseBodyCertificates(DaraModel):
         self.name = name
         # The expiration time of the certificate.
         self.not_after = not_after
-        # The region where the certificate is located. Valid values: **cn-hangzhou** and **ap-southeast-1**.
+        # The region where the certificate resides. Valid values: **cn-hangzhou** and **ap-southeast-1**.
         self.region = region
 
     def validate(self):

@@ -7,16 +7,19 @@ from darabonba.model import DaraModel
 class ListCasCertificatesRequest(DaraModel):
     def __init__(
         self,
+        domain_name: str = None,
         page_number: int = None,
         page_size: int = None,
         search_keyword: str = None,
         security_token: str = None,
     ):
-        # The current page number. Default value: **1**.
+        # The domain name.
+        self.domain_name = domain_name
+        # The page number. Default value: **1**.
         self.page_number = page_number
-        # The number of entries per page. Valid values: an integer from 1 to 1000.
+        # The number of entries per page. Valid values: any integer from 1 to 1000.
         self.page_size = page_size
-        # The keyword used to perform a fuzzy match on certificate names.
+        # The keyword used for a fuzzy match on certificate names.
         self.search_keyword = search_keyword
         self.security_token = security_token
 
@@ -28,6 +31,9 @@ class ListCasCertificatesRequest(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.domain_name is not None:
+            result['DomainName'] = self.domain_name
+
         if self.page_number is not None:
             result['PageNumber'] = self.page_number
 
@@ -44,6 +50,9 @@ class ListCasCertificatesRequest(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('DomainName') is not None:
+            self.domain_name = m.get('DomainName')
+
         if m.get('PageNumber') is not None:
             self.page_number = m.get('PageNumber')
 
