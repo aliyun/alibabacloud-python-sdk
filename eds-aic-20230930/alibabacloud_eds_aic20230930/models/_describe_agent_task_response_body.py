@@ -82,6 +82,7 @@ class DescribeAgentTaskResponseBody(DaraModel):
 class DescribeAgentTaskResponseBodyTasks(DaraModel):
     def __init__(
         self,
+        agent_id: str = None,
         artifact_count: int = None,
         artifacts: List[main_models.DescribeAgentTaskResponseBodyTasksArtifacts] = None,
         current_status: str = None,
@@ -96,18 +97,31 @@ class DescribeAgentTaskResponseBodyTasks(DaraModel):
         task_result: str = None,
         user_prompt: str = None,
     ):
+        # The ID of the custom agent bound to the task. An empty string is returned if no binding record exists for existing tasks.
+        self.agent_id = agent_id
         # The number of task artifacts.
         self.artifact_count = artifact_count
         # The list of uploaded task artifacts.
         self.artifacts = artifacts
         # The current status of the task. Valid values:
+        # 
         # - PENDING: The task is being created.
+        # 
         # - RUNNING: The task is running.
+        # 
         # - COMPLETED: The task is completed.
+        # 
         # - FAILED: The task failed.
+        # 
         # - TIMEOUT: The task execution timed out.
         self.current_status = current_status
-        # The source of the digest. Valid values: PROMPT_AUTO (automatically generated), RESULT_AUTO (refined from the result), and USER (edited by the user).
+        # The source of the digest. Valid values:
+        # 
+        # - PROMPT_AUTO: Automatically generated.
+        # 
+        # - RESULT_AUTO: Refined from the result.
+        # 
+        # - USER: Edited by the user.
         self.digest_source = digest_source
         # The ID of the mobile node.
         self.instance_id = instance_id
@@ -117,15 +131,15 @@ class DescribeAgentTaskResponseBodyTasks(DaraModel):
         self.running_at = running_at
         # The number of executed steps.
         self.steps = steps
-        # The task digest text, up to 25 characters in length.
+        # The digest text of the task, with a maximum of 25 characters.
         self.task_digest = task_digest
-        # The duration of the task. This field is returned only when CurrentStatus is FAILED or COMPLETED.
+        # The time consumed by the task. This field is returned only when CurrentStatus is FAILED or COMPLETED.
         self.task_duration = task_duration
         # The globally unique task ID.
         self.task_id = task_id
         # The task result (desired state) of the node. This field is returned only when CurrentStatus is COMPLETED or FAILED.
         self.task_result = task_result
-        # The user prompt in natural language that instructs the agent to perform operations.
+        # The user instruction in natural language based on which the agent performs operations.
         self.user_prompt = user_prompt
 
     def validate(self):
@@ -139,6 +153,9 @@ class DescribeAgentTaskResponseBodyTasks(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.agent_id is not None:
+            result['AgentId'] = self.agent_id
+
         if self.artifact_count is not None:
             result['ArtifactCount'] = self.artifact_count
 
@@ -184,6 +201,9 @@ class DescribeAgentTaskResponseBodyTasks(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('AgentId') is not None:
+            self.agent_id = m.get('AgentId')
+
         if m.get('ArtifactCount') is not None:
             self.artifact_count = m.get('ArtifactCount')
 
@@ -241,11 +261,11 @@ class DescribeAgentTaskResponseBodyTasksArtifacts(DaraModel):
         self.content_type = content_type
         # The presigned OSS download URL.
         self.download_url = download_url
-        # The file name.
+        # The name of the file.
         self.name = name
-        # The file size in bytes.
+        # The size of the file, in bytes.
         self.size = size
-        # The upload time in ISO 8601 format.
+        # The time when the artifact was uploaded, in ISO 8601 format.
         self.updated_time = updated_time
 
     def validate(self):

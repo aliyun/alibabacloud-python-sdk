@@ -21,25 +21,25 @@ class RunAgentTaskShrinkRequest(DaraModel):
         timeout_seconds: int = None,
         user_prompt: str = None,
     ):
-        # The region ID of the Mobile node.
+        # The region ID of the mobile node.
         self.biz_region_id = biz_region_id
-        # The list of Mobile node IDs. A single request supports up to 100 nodes.
+        # The list of mobile node IDs. A single request supports up to 100 nodes.
         self.instance_ids = instance_ids
         # The maximum number of execution steps for the task to prevent infinite loops. Valid values: 50 to 1000. Default value: 50.
         self.max_steps = max_steps
-        # The run configuration that contains the runtime parameters, such as skills, for the current task.
+        # The runtime configuration that contains the runtime parameters for the current task, such as skills.
         self.run_config_shrink = run_config_shrink
-        # Specifies whether to write the task artifacts to the user\"s Object Storage Service (OSS) bucket.
+        # Specifies whether to write the task artifacts to your OSS.
         self.save_artifacts = save_artifacts
-        # The scheduling plan ID. If you specify this parameter, execution records are associated with the corresponding scheduled task to facilitate query aggregation by scheduling dimension.
+        # The scheduling plan ID. If specified, the execution record is associated with the corresponding scheduled task to facilitate aggregation by scheduling dimension.
         self.schedule_id = schedule_id
-        # The Targets array. Each element is an object that contains InstanceId and SessionId.
+        # The target array. Each element is an object that contains InstanceId and SessionId.
         self.targets = targets
-        # The task configuration ID used to trigger a task with the specified configuration.
+        # The task configuration ID. This ID is used to trigger a task with the specified configuration.
         self.task_config_id = task_config_id
-        # The timeout period of the task in seconds. Valid values: 300 to 3600. Default value: 3600.
+        # The task timeout period in seconds. Valid values: 300 to 3600. Default value: 3600.
         self.timeout_seconds = timeout_seconds
-        # The user prompt in natural language based on which the agent performs operations.
+        # The user prompt in natural language. The agent performs operations based on this prompt.
         self.user_prompt = user_prompt
 
     def validate(self):
@@ -130,7 +130,7 @@ class RunAgentTaskShrinkRequestTargets(DaraModel):
         instance_id: str = None,
         session_id: str = None,
     ):
-        # The Mobile node ID, such as acp-xxx.
+        # The mobile node ID, such as acp-xxx.
         self.instance_id = instance_id
         # The session ID. Tasks with the same session ID share the context, such as ses-260702-21b****.
         self.session_id = session_id

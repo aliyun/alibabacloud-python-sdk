@@ -20,11 +20,11 @@ class DescribeScheduledTasksResponseBody(DaraModel):
     ):
         # The API status code.
         self.code = code
-        # The maximum number of entries to return in this request.
+        # The maximum number of results to return.
         self.max_results = max_results
         # The message returned by the API.
         self.message = message
-        # The token that specifies the starting position for the current read operation. An empty value indicates that the read operation starts from the beginning.
+        # The token that specifies the starting position for the query. Leave this parameter empty to start from the beginning.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
@@ -100,6 +100,7 @@ class DescribeScheduledTasksResponseBody(DaraModel):
 class DescribeScheduledTasksResponseBodyTasks(DaraModel):
     def __init__(
         self,
+        agent_id: str = None,
         cron_expression: str = None,
         gmt_create: str = None,
         gmt_modified: str = None,
@@ -116,13 +117,15 @@ class DescribeScheduledTasksResponseBodyTasks(DaraModel):
         user_prompt: str = None,
         version: int = None,
     ):
+        # The agent ID configured for the scheduled task. An empty string is returned if no agent ID is configured for existing tasks.
+        self.agent_id = agent_id
         # The cron expression.
         self.cron_expression = cron_expression
         # The creation time.
         self.gmt_create = gmt_create
         # The update time.
         self.gmt_modified = gmt_modified
-        # The list of bound instance IDs.
+        # The list of associated instance IDs.
         self.instance_ids = instance_ids
         # The last execution time.
         self.last_execution_at = last_execution_at
@@ -156,6 +159,9 @@ class DescribeScheduledTasksResponseBodyTasks(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.agent_id is not None:
+            result['AgentId'] = self.agent_id
+
         if self.cron_expression is not None:
             result['CronExpression'] = self.cron_expression
 
@@ -205,6 +211,9 @@ class DescribeScheduledTasksResponseBodyTasks(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('AgentId') is not None:
+            self.agent_id = m.get('AgentId')
+
         if m.get('CronExpression') is not None:
             self.cron_expression = m.get('CronExpression')
 

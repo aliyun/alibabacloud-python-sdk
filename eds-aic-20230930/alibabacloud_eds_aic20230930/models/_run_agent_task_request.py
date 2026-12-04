@@ -21,25 +21,25 @@ class RunAgentTaskRequest(DaraModel):
         timeout_seconds: int = None,
         user_prompt: str = None,
     ):
-        # The region ID of the Mobile node.
+        # The region ID of the mobile node.
         self.biz_region_id = biz_region_id
-        # The list of Mobile node IDs. A single request supports up to 100 nodes.
+        # The list of mobile node IDs. A single request supports up to 100 nodes.
         self.instance_ids = instance_ids
         # The maximum number of execution steps for the task to prevent infinite loops. Valid values: 50 to 1000. Default value: 50.
         self.max_steps = max_steps
-        # The run configuration that contains the runtime parameters, such as skills, for the current task.
+        # The runtime configuration that contains the runtime parameters for the current task, such as skills.
         self.run_config = run_config
-        # Specifies whether to write the task artifacts to the user\"s Object Storage Service (OSS) bucket.
+        # Specifies whether to write the task artifacts to your OSS.
         self.save_artifacts = save_artifacts
-        # The scheduling plan ID. If you specify this parameter, execution records are associated with the corresponding scheduled task to facilitate query aggregation by scheduling dimension.
+        # The scheduling plan ID. If specified, the execution record is associated with the corresponding scheduled task to facilitate aggregation by scheduling dimension.
         self.schedule_id = schedule_id
-        # The Targets array. Each element is an object that contains InstanceId and SessionId.
+        # The target array. Each element is an object that contains InstanceId and SessionId.
         self.targets = targets
-        # The task configuration ID used to trigger a task with the specified configuration.
+        # The task configuration ID. This ID is used to trigger a task with the specified configuration.
         self.task_config_id = task_config_id
-        # The timeout period of the task in seconds. Valid values: 300 to 3600. Default value: 3600.
+        # The task timeout period in seconds. Valid values: 300 to 3600. Default value: 3600.
         self.timeout_seconds = timeout_seconds
-        # The user prompt in natural language based on which the agent performs operations.
+        # The user prompt in natural language. The agent performs operations based on this prompt.
         self.user_prompt = user_prompt
 
     def validate(self):
@@ -133,7 +133,7 @@ class RunAgentTaskRequestTargets(DaraModel):
         instance_id: str = None,
         session_id: str = None,
     ):
-        # The Mobile node ID, such as acp-xxx.
+        # The mobile node ID, such as acp-xxx.
         self.instance_id = instance_id
         # The session ID. Tasks with the same session ID share the context, such as ses-260702-21b****.
         self.session_id = session_id
@@ -167,9 +167,15 @@ class RunAgentTaskRequestTargets(DaraModel):
 class RunAgentTaskRequestRunConfig(DaraModel):
     def __init__(
         self,
+        agent_id: str = None,
+        model_id: str = None,
         skills: List[str] = None,
     ):
-        # The list of skill IDs. You can specify up to 10 skill IDs. Only the first skill ID is passed through when the command is delivered. All skill IDs are stored in the task_skill_relation table for reverse lookup.
+        # The custom agent ID. This parameter specifies the agent that executes the current task. If you do not specify this parameter, the agent parsed from the session or task configuration is used.
+        self.agent_id = agent_id
+        # The model code. This parameter specifies the model used for the current task. If you do not specify this parameter, the model bound to the agent is used.
+        self.model_id = model_id
+        # The list of skill IDs. You can specify up to 10 skill IDs. Only the first skill ID is passed through when the command is issued. All skill IDs are stored in the task_skill_relation table for reverse lookup.
         self.skills = skills
 
     def validate(self):
@@ -180,6 +186,12 @@ class RunAgentTaskRequestRunConfig(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.agent_id is not None:
+            result['AgentId'] = self.agent_id
+
+        if self.model_id is not None:
+            result['ModelId'] = self.model_id
+
         if self.skills is not None:
             result['Skills'] = self.skills
 
@@ -187,6 +199,12 @@ class RunAgentTaskRequestRunConfig(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('AgentId') is not None:
+            self.agent_id = m.get('AgentId')
+
+        if m.get('ModelId') is not None:
+            self.model_id = m.get('ModelId')
+
         if m.get('Skills') is not None:
             self.skills = m.get('Skills')
 

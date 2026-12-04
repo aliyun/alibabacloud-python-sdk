@@ -18,19 +18,19 @@ class DescribeScheduledTaskExecutionsResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The status code of the operation.
+        # The status code of the API operation.
         self.code = code
         # The list of task execution records.
         self.executions = executions
-        # The maximum number of results returned in this request.
+        # The maximum number of entries read in the current request.
         self.max_results = max_results
-        # The response message.
+        # The message returned by the API operation.
         self.message = message
-        # The pagination token for the next page.
+        # The token for the next page.
         self.next_token = next_token
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # The number of results returned.
+        # The number of entries returned in the current request.
         self.total_count = total_count
 
     def validate(self):
@@ -100,6 +100,7 @@ class DescribeScheduledTaskExecutionsResponseBody(DaraModel):
 class DescribeScheduledTaskExecutionsResponseBodyExecutions(DaraModel):
     def __init__(
         self,
+        agent_id: str = None,
         artifact_count: int = None,
         artifacts: List[main_models.DescribeScheduledTaskExecutionsResponseBodyExecutionsArtifacts] = None,
         completed_at: str = None,
@@ -110,10 +111,14 @@ class DescribeScheduledTaskExecutionsResponseBodyExecutions(DaraModel):
         instance_id: str = None,
         output: str = None,
         scheduled_id: str = None,
+        session_id: str = None,
         started_at: str = None,
         status: str = None,
+        task_digest: str = None,
         task_id: str = None,
     ):
+        # The ID of the agent pinned for the current execution. This value is an empty string for historical records.
+        self.agent_id = agent_id
         # The number of task artifacts.
         self.artifact_count = artifact_count
         # The list of uploaded task artifacts.
@@ -134,10 +139,14 @@ class DescribeScheduledTaskExecutionsResponseBodyExecutions(DaraModel):
         self.output = output
         # The ID of the scheduled task.
         self.scheduled_id = scheduled_id
+        # The ID of the session. Multiple executions within the same session share the context.
+        self.session_id = session_id
         # The start time.
         self.started_at = started_at
         # The execution status.
         self.status = status
+        # The task digest.
+        self.task_digest = task_digest
         # The ID of the scheduled task execution record.
         self.task_id = task_id
 
@@ -152,6 +161,9 @@ class DescribeScheduledTaskExecutionsResponseBodyExecutions(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.agent_id is not None:
+            result['AgentId'] = self.agent_id
+
         if self.artifact_count is not None:
             result['ArtifactCount'] = self.artifact_count
 
@@ -184,11 +196,17 @@ class DescribeScheduledTaskExecutionsResponseBodyExecutions(DaraModel):
         if self.scheduled_id is not None:
             result['ScheduledId'] = self.scheduled_id
 
+        if self.session_id is not None:
+            result['SessionId'] = self.session_id
+
         if self.started_at is not None:
             result['StartedAt'] = self.started_at
 
         if self.status is not None:
             result['Status'] = self.status
+
+        if self.task_digest is not None:
+            result['TaskDigest'] = self.task_digest
 
         if self.task_id is not None:
             result['TaskId'] = self.task_id
@@ -197,6 +215,9 @@ class DescribeScheduledTaskExecutionsResponseBodyExecutions(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('AgentId') is not None:
+            self.agent_id = m.get('AgentId')
+
         if m.get('ArtifactCount') is not None:
             self.artifact_count = m.get('ArtifactCount')
 
@@ -230,11 +251,17 @@ class DescribeScheduledTaskExecutionsResponseBodyExecutions(DaraModel):
         if m.get('ScheduledId') is not None:
             self.scheduled_id = m.get('ScheduledId')
 
+        if m.get('SessionId') is not None:
+            self.session_id = m.get('SessionId')
+
         if m.get('StartedAt') is not None:
             self.started_at = m.get('StartedAt')
 
         if m.get('Status') is not None:
             self.status = m.get('Status')
+
+        if m.get('TaskDigest') is not None:
+            self.task_digest = m.get('TaskDigest')
 
         if m.get('TaskId') is not None:
             self.task_id = m.get('TaskId')
@@ -252,13 +279,13 @@ class DescribeScheduledTaskExecutionsResponseBodyExecutionsArtifacts(DaraModel):
     ):
         # The MIME type.
         self.content_type = content_type
-        # The OSS pre-signed download URL.
+        # The presigned OSS download URL.
         self.download_url = download_url
-        # The file name.
+        # The name of the file.
         self.name = name
-        # The file size in bytes.
+        # The size of the file in bytes.
         self.size = size
-        # The upload time in ISO 8601 format.
+        # The upload time in ISO-8601 format.
         self.updated_time = updated_time
 
     def validate(self):

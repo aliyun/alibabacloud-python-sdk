@@ -24,15 +24,15 @@ class DescribeCloudPhoneNodesRequest(DaraModel):
         status: str = None,
         tags: List[main_models.DescribeCloudPhoneNodesRequestTags] = None,
     ):
-        # The instance ID of the bandwidth plan.
+        # The bandwidth plan instance ID.
         self.bandwidth_package_id = bandwidth_package_id
         # The region ID.
         self.biz_region_id = biz_region_id
-        # The billing method. Only the subscription billing method is supported.
+        # The billing method. Currently, only subscription is supported.
         self.charge_type = charge_type
         # The maximum number of entries to return per page in a paging query. Maximum value: 100. Default value: 20.
         self.max_results = max_results
-        # The pagination token for the next query. If a query does not return all results, the returned NextToken is not empty. You can use the returned NextToken in a subsequent query to obtain more results.
+        # The pagination token for the next query. If a query does not return all results, the returned NextToken is not empty. You can use the returned NextToken in a subsequent query to retrieve more results.
         self.next_token = next_token
         # The IDs of the cloud phone matrices.
         self.node_ids = node_ids
@@ -42,13 +42,13 @@ class DescribeCloudPhoneNodesRequest(DaraModel):
         self.node_name_list = node_name_list
         # The specifications of the cloud phone matrix.
         self.server_type = server_type
-        # The field used for sorting. A value of CreationTime indicates the creation time, and a value of ExpiredTime indicates the expiration time.
+        # The sort field. A value of CreationTime indicates the creation time, and a value of ExpiredTime indicates the expiration time.
         self.sort_key = sort_key
         # The sort order. A value of ASC indicates ascending order, and a value of DESC indicates descending order.
         self.sort_type = sort_type
         # The status of the cloud phone matrix.
         self.status = status
-        # The tags of the node.
+        # The node tags.
         self.tags = tags
 
     def validate(self):

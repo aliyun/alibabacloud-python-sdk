@@ -16,11 +16,11 @@ class RunAgentTaskResponseBody(DaraModel):
         request_id: str = None,
         tasks: List[main_models.RunAgentTaskResponseBodyTasks] = None,
     ):
-        # The status code of the API operation.
+        # The status code.
         self.code = code
         # The number of tasks.
         self.count = count
-        # The message returned by the API operation.
+        # The message returned by the API.
         self.message = message
         # The unique ID of the request.
         self.request_id = request_id
@@ -95,7 +95,7 @@ class RunAgentTaskResponseBodyTasks(DaraModel):
         # - COMPLETED: The task is completed.
         # - FAILED: The task failed.
         # - TIMEOUT: The task execution timed out.
-        # - CALL_FOR_USER: Waiting for user action.
+        # - CALL_FOR_USER: Waiting for user operations.
         # - PAUSING: The task is being paused.
         # - PAUSED: The task is paused.
         # - CANCELLING: The task is being canceled.
@@ -103,7 +103,7 @@ class RunAgentTaskResponseBodyTasks(DaraModel):
         # - STOPPED: The task is stopped.
         # - TIMEOUT: The task timed out.
         self.current_status = current_status
-        # The Mobile node ID.
+        # The mobile node ID.
         self.instance_id = instance_id
         # The time when the task was created, in ISO 8601 format.
         self.running_at = running_at
@@ -111,7 +111,7 @@ class RunAgentTaskResponseBodyTasks(DaraModel):
         self.session_id = session_id
         # The globally unique task ID.
         self.task_id = task_id
-        # The user prompt in natural language based on which the agent performs operations.
+        # The user prompt in natural language. The agent performs operations based on this prompt.
         self.user_prompt = user_prompt
 
     def validate(self):

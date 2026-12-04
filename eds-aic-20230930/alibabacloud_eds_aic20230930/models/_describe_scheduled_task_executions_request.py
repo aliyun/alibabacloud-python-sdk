@@ -15,19 +15,19 @@ class DescribeScheduledTaskExecutionsRequest(DaraModel):
         start_time: str = None,
         status: str = None,
     ):
-        # The end time of the time range in ISO 8601 format.
+        # The end time of the time range in ISO-8601 format.
         self.end_time = end_time
         # The instance ID.
         self.instance_id = instance_id
-        # The maximum number of results to return per request. Default value: 20. Maximum value: 100.
+        # The maximum number of entries to return per request. Default value: 20. Maximum value: 100.
         self.max_results = max_results
-        # The pagination token. Leave this parameter empty for the first request.
+        # The pagination token. Do not specify this parameter for the first request.
         self.next_token = next_token
         # The ID of the scheduled task.
         # 
         # This parameter is required.
         self.scheduled_id = scheduled_id
-        # The start time of the time range in ISO 8601 format.
+        # The start time of the time range in ISO-8601 format.
         self.start_time = start_time
         # The status of the scheduled task.
         self.status = status

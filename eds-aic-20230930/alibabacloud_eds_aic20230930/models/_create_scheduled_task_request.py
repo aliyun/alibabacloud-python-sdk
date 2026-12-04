@@ -29,7 +29,7 @@ class CreateScheduledTaskRequest(DaraModel):
         self.max_executions = max_executions
         # The run configuration.
         self.run_config = run_config
-        # The task name.
+        # The name of the task.
         # 
         # This parameter is required.
         self.task_name = task_name
@@ -93,16 +93,19 @@ class CreateScheduledTaskRequest(DaraModel):
 class CreateScheduledTaskRequestRunConfig(DaraModel):
     def __init__(
         self,
+        agent_id: str = None,
         extra_params: str = None,
         max_steps: int = None,
         skills: List[str] = None,
         timeout_seconds: int = None,
     ):
+        # The custom agent ID. This parameter specifies the agent to use for each trigger. If you do not specify this parameter, the official mobile_use_agent is used by default.
+        self.agent_id = agent_id
         # The JSON string of extended parameters.
         self.extra_params = extra_params
         # The maximum number of execution steps.
         self.max_steps = max_steps
-        # The list of skill IDs. You can specify up to 1 skill ID. The value is written to aim_task_config.run_config when the scheduled task is created, and read when the callback is delivered.
+        # The list of skill IDs. You can specify up to 1 skill ID. The value is written to aim_task_config.run_config when the scheduled task is created and read when the callback is delivered.
         self.skills = skills
         # The timeout period in seconds.
         self.timeout_seconds = timeout_seconds
@@ -115,6 +118,9 @@ class CreateScheduledTaskRequestRunConfig(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.agent_id is not None:
+            result['AgentId'] = self.agent_id
+
         if self.extra_params is not None:
             result['ExtraParams'] = self.extra_params
 
@@ -131,6 +137,9 @@ class CreateScheduledTaskRequestRunConfig(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('AgentId') is not None:
+            self.agent_id = m.get('AgentId')
+
         if m.get('ExtraParams') is not None:
             self.extra_params = m.get('ExtraParams')
 

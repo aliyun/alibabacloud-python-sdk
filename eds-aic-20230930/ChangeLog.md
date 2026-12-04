@@ -1,3 +1,15 @@
+2026-12-04 Version: 4.38.5
+- Update API CreateScheduledTask: add request parameters RunConfig.AgentId.
+- Update API DescribeAgentTask: add response parameters Body.Tasks.$.AgentId.
+- Update API DescribeScheduledTaskExecutions: add response parameters Body.Executions.$.AgentId.
+- Update API DescribeScheduledTaskExecutions: add response parameters Body.Executions.$.SessionId.
+- Update API DescribeScheduledTaskExecutions: add response parameters Body.Executions.$.TaskDigest.
+- Update API DescribeScheduledTasks: add response parameters Body.Tasks.$.AgentId.
+- Update API ModifyScheduledTask: add request parameters RunConfig.AgentId.
+- Update API RunAgentTask: add request parameters RunConfig.AgentId.
+- Update API RunAgentTask: add request parameters RunConfig.ModelId.
+
+
 2026-12-04 Version: 4.38.4
 - Update API CreateMobileAgentPackage: add request parameters CloudPhoneType.
 

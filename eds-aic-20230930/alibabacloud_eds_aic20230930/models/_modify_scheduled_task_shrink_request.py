@@ -28,7 +28,7 @@ class ModifyScheduledTaskShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.scheduled_id = scheduled_id
-        # The status of the task. Valid values: ACTIVE, DISABLED.
+        # The status switch. Valid values: ACTIVE, DISABLED.
         self.status = status
         # The name of the task.
         self.task_name = task_name

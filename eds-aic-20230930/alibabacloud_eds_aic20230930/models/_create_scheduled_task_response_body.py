@@ -18,7 +18,7 @@ class CreateScheduledTaskResponseBody(DaraModel):
     ):
         # The API status code.
         self.code = code
-        # The message returned by the API operation.
+        # The message returned by the API.
         self.message = message
         # The request ID.
         self.request_id = request_id

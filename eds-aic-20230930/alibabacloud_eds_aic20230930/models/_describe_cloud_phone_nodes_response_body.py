@@ -16,7 +16,7 @@ class DescribeCloudPhoneNodesResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The maximum number of entries per page in a paging query.
+        # The maximum number of entries per page for a paged query.
         self.max_results = max_results
         # Indicates whether a token for the next query is available. Valid values:
         # - If **NextToken** is empty, no next query is available.
@@ -26,7 +26,7 @@ class DescribeCloudPhoneNodesResponseBody(DaraModel):
         self.node_model = node_model
         # The request ID.
         self.request_id = request_id
-        # The total number of entries.
+        # The total count.
         self.total_count = total_count
 
     def validate(self):
@@ -117,15 +117,15 @@ class DescribeCloudPhoneNodesResponseBodyNodeModel(DaraModel):
         # The ID of the bandwidth plan.
         self.bandwidth_package_id = bandwidth_package_id
         # The status of the bandwidth plan. Valid values:
-        # - 0: Initialized.
-        # - 1: Normal.
-        # - 2: Deleted.
+        # - 0: initializing
+        # - 1: normal
+        # - 2: deleted
         self.bandwidth_package_status = bandwidth_package_status
         # The bandwidth type.
         self.bandwidth_package_type = bandwidth_package_type
         # The array of tag information.
         self.biz_tags = biz_tags
-        # The order source. A value of CLOUDPHONE indicates an AI cloud phone.
+        # The source of the order. A value of CLOUDPHONE indicates an AI cloud phone.
         self.channel = channel
         # The billing method.
         self.charge_type = charge_type
@@ -151,11 +151,11 @@ class DescribeCloudPhoneNodesResponseBodyNodeModel(DaraModel):
         self.node_id = node_id
         # The name of the cloud phone matrix.
         self.node_name = node_name
-        # The ID of the package.
+        # The ID of the plan.
         self.package_id = package_id
-        # The number of instances provisioned under the cloud phone matrix.
+        # The number of instances in the cloud phone matrix.
         self.phone_count = phone_count
-        # The dedicated internal storage information.
+        # The independent device storage information.
         self.phone_data_info = phone_data_info
         # The region ID.
         self.region_id = region_id
@@ -165,7 +165,7 @@ class DescribeCloudPhoneNodesResponseBodyNodeModel(DaraModel):
         self.resolution_width = resolution_width
         # The specifications of the cloud phone matrix.
         self.server_type = server_type
-        # The size of the shared internal storage. Unit: GiB.
+        # The size of the shared device storage. Unit: GiB.
         self.share_data_volume = share_data_volume
         # The status of the cloud phone matrix.
         self.status = status
@@ -436,9 +436,9 @@ class DescribeCloudPhoneNodesResponseBodyNodeModelPhoneDataInfo(DaraModel):
         phone_data_id: str = None,
         phone_data_volume: int = None,
     ):
-        # The ID of the dedicated internal storage.
+        # The ID of the independent device storage.
         self.phone_data_id = phone_data_id
-        # The storage capacity of the dedicated internal storage. Unit: GiB.
+        # The storage capacity of the independent device storage. Unit: GiB.
         self.phone_data_volume = phone_data_volume
 
     def validate(self):

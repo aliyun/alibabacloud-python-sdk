@@ -20,9 +20,9 @@ class DescribeScheduledTasksRequest(DaraModel):
     ):
         # The list of instance IDs.
         self.instance_ids = instance_ids
-        # The maximum number of entries to return in this request.
+        # The maximum number of results to return.
         self.max_results = max_results
-        # The token that specifies the starting position for the current read operation. An empty value indicates that the read operation starts from the beginning.
+        # The token that specifies the starting position for the query. Leave this parameter empty to start from the beginning.
         self.next_token = next_token
         # The page number. Default value: 1.
         self.page_number = page_number

@@ -29,7 +29,7 @@ class ModifyScheduledTaskRequest(DaraModel):
         # 
         # This parameter is required.
         self.scheduled_id = scheduled_id
-        # The status of the task. Valid values: ACTIVE, DISABLED.
+        # The status switch. Valid values: ACTIVE, DISABLED.
         self.status = status
         # The name of the task.
         self.task_name = task_name
@@ -107,16 +107,19 @@ class ModifyScheduledTaskRequest(DaraModel):
 class ModifyScheduledTaskRequestRunConfig(DaraModel):
     def __init__(
         self,
+        agent_id: str = None,
         extra_params: str = None,
         max_steps: int = None,
         skills: List[str] = None,
         timeout_seconds: int = None,
     ):
+        # The custom agent ID. After modification, the value overwrites run_config and changes the agent that executes the scheduled task.
+        self.agent_id = agent_id
         # The JSON string of extended parameters.
         self.extra_params = extra_params
         # The maximum number of execution steps.
         self.max_steps = max_steps
-        # The list of skill IDs. You can specify at most one skill ID. After modification, the value overwrites the aim_task_config.run_config parameter.
+        # The list of skill IDs. A maximum of one skill ID is supported. After modification, the value overwrites aim_task_config.run_config.
         self.skills = skills
         # The timeout period in seconds.
         self.timeout_seconds = timeout_seconds
@@ -129,6 +132,9 @@ class ModifyScheduledTaskRequestRunConfig(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.agent_id is not None:
+            result['AgentId'] = self.agent_id
+
         if self.extra_params is not None:
             result['ExtraParams'] = self.extra_params
 
@@ -145,6 +151,9 @@ class ModifyScheduledTaskRequestRunConfig(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('AgentId') is not None:
+            self.agent_id = m.get('AgentId')
+
         if m.get('ExtraParams') is not None:
             self.extra_params = m.get('ExtraParams')
 
