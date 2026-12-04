@@ -58,19 +58,19 @@ class DescribeAclCheckResponseBodyCheckRecord(DaraModel):
         record_assessment_detail: str = None,
         task_id: str = None,
     ):
-        # The total number of access control list (ACL) policies at the time of the check.
+        # The total number of access control policies at the time of the check.
         self.acl_total_count = acl_total_count
-        # The list of ACL check results.
+        # The list of access control policy check results.
         self.acls = acls
-        # The name of the ACL check.
+        # The name of the access control policy check.
         self.check_name = check_name
-        # The description of the ACL check item.
+        # The description of the access control policy check item.
         self.description = description
         # The timestamp of the last check. Unit: seconds.
         self.last_check_time = last_check_time
         # The risk level.
         self.level = level
-        # The assessment details of the ACL check.
+        # The assessment details of the access control policy check.
         self.record_assessment_detail = record_assessment_detail
         # The task ID.
         self.task_id = task_id
@@ -151,17 +151,49 @@ class DescribeAclCheckResponseBodyCheckRecordAcls(DaraModel):
         acl: main_models.DescribeAclCheckResponseBodyCheckRecordAclsAcl = None,
         acl_assessment_detail: str = None,
         acl_status: str = None,
+        action_type: str = None,
+        error_message: str = None,
+        process_end_time: int = None,
+        process_status: str = None,
+        recommend_options: List[main_models.DescribeAclCheckResponseBodyCheckRecordAclsRecommendOptions] = None,
     ):
-        # The ACL check result.
+        # The access control policy check result.
         self.acl = acl
-        # The assessment details of the ACL policy.
+        # The assessment details of the access control policy.
         self.acl_assessment_detail = acl_assessment_detail
-        # The ACL check status.
+        # The check status of the access control policy.
         self.acl_status = acl_status
+        # The action taken for rules that are being processed or have been processed. Valid values:
+        # - CreateRule: Creates a policy.
+        # - DeleteRule: Deletes a policy.
+        # - DisableRule: Disables a policy.
+        # - ModifyRule: Modifies a policy.
+        # - ModifyAddressGroup: Modifies an IP address or domain name address book.
+        # - ModifyPortGroup: Modifies a port address book.
+        self.action_type = action_type
+        # The error message.
+        self.error_message = error_message
+        # The time when the processing was completed.
+        self.process_end_time = process_end_time
+        # The processing status. Valid values:
+        # 
+        # 1. Pending: unprocessed.
+        # 2. Success: processed.
+        # 3. Processing: being processed.
+        # 4. Ignored: ignored.
+        # 5. Failed: failed to process.
+        # 6. PendingOrFailed: unprocessed or failed to process.
+        self.process_status = process_status
+        # The recommended options.
+        self.recommend_options = recommend_options
 
     def validate(self):
         if self.acl:
             self.acl.validate()
+        if self.recommend_options:
+            for v1 in self.recommend_options:
+                 if v1:
+                    v1.validate()
 
     def to_map(self):
         result = dict()
@@ -177,6 +209,23 @@ class DescribeAclCheckResponseBodyCheckRecordAcls(DaraModel):
         if self.acl_status is not None:
             result['AclStatus'] = self.acl_status
 
+        if self.action_type is not None:
+            result['ActionType'] = self.action_type
+
+        if self.error_message is not None:
+            result['ErrorMessage'] = self.error_message
+
+        if self.process_end_time is not None:
+            result['ProcessEndTime'] = self.process_end_time
+
+        if self.process_status is not None:
+            result['ProcessStatus'] = self.process_status
+
+        result['RecommendOptions'] = []
+        if self.recommend_options is not None:
+            for k1 in self.recommend_options:
+                result['RecommendOptions'].append(k1.to_map() if k1 else None)
+
         return result
 
     def from_map(self, m: dict = None):
@@ -190,6 +239,290 @@ class DescribeAclCheckResponseBodyCheckRecordAcls(DaraModel):
 
         if m.get('AclStatus') is not None:
             self.acl_status = m.get('AclStatus')
+
+        if m.get('ActionType') is not None:
+            self.action_type = m.get('ActionType')
+
+        if m.get('ErrorMessage') is not None:
+            self.error_message = m.get('ErrorMessage')
+
+        if m.get('ProcessEndTime') is not None:
+            self.process_end_time = m.get('ProcessEndTime')
+
+        if m.get('ProcessStatus') is not None:
+            self.process_status = m.get('ProcessStatus')
+
+        self.recommend_options = []
+        if m.get('RecommendOptions') is not None:
+            for k1 in m.get('RecommendOptions'):
+                temp_model = main_models.DescribeAclCheckResponseBodyCheckRecordAclsRecommendOptions()
+                self.recommend_options.append(temp_model.from_map(k1))
+
+        return self
+
+class DescribeAclCheckResponseBodyCheckRecordAclsRecommendOptions(DaraModel):
+    def __init__(
+        self,
+        action_type: str = None,
+        recommend_content: main_models.DescribeAclCheckResponseBodyCheckRecordAclsRecommendOptionsRecommendContent = None,
+    ):
+        # The recommended action. Valid values:
+        # - CreateRule: Creates a policy.
+        # - DeleteRule: Deletes a policy.
+        # - DisableRule: Disables a policy.
+        # - ModifyRule: Modifies a policy.
+        # - ModifyAddressGroup: Modifies an IP address or domain name address book.
+        # - ModifyPortGroup: Modifies a port address book.
+        self.action_type = action_type
+        # The recommended content.
+        self.recommend_content = recommend_content
+
+    def validate(self):
+        if self.recommend_content:
+            self.recommend_content.validate()
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.action_type is not None:
+            result['ActionType'] = self.action_type
+
+        if self.recommend_content is not None:
+            result['RecommendContent'] = self.recommend_content.to_map()
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('ActionType') is not None:
+            self.action_type = m.get('ActionType')
+
+        if m.get('RecommendContent') is not None:
+            temp_model = main_models.DescribeAclCheckResponseBodyCheckRecordAclsRecommendOptionsRecommendContent()
+            self.recommend_content = temp_model.from_map(m.get('RecommendContent'))
+
+        return self
+
+class DescribeAclCheckResponseBodyCheckRecordAclsRecommendOptionsRecommendContent(DaraModel):
+    def __init__(
+        self,
+        acl_action: str = None,
+        addresses: List[main_models.DescribeAclCheckResponseBodyCheckRecordAclsRecommendOptionsRecommendContentAddresses] = None,
+        application_name_list: List[str] = None,
+        description: str = None,
+        dest_port: str = None,
+        dest_port_group: str = None,
+        dest_port_type: str = None,
+        destination: str = None,
+        destination_type: str = None,
+        order: int = None,
+        proto: str = None,
+        release: str = None,
+        source: str = None,
+        source_type: str = None,
+    ):
+        # The action that Cloud Firewall performs on traffic in the access control policy. Valid values:
+        # - accept: Allows the traffic.
+        # - drop: Denies the traffic.
+        # - log: Monitors the traffic.
+        self.acl_action = acl_action
+        # The address books.
+        self.addresses = addresses
+        # The list of application types supported by the access control policy.
+        self.application_name_list = application_name_list
+        # The description of the rule.
+        self.description = description
+        # The destination port of traffic in the access control policy. Valid values:
+        # - If the protocol type is ICMP, DestPort is left empty.
+        # > Access control on destination ports is not supported when the protocol type is ICMP.
+        # - If the protocol type is TCP, UDP, or ANY, and the destination port type (DestPortType) is group, DestPort is left empty.
+        # > If you set the destination port type to group (destination port address book), you do not need to specify a destination port number. All ports managed by the access control policy are included in the destination port address book.
+        # - If the protocol type is TCP, UDP, or ANY, and the destination port type (DestPortType) is port, DestPort is the destination port number.
+        self.dest_port = dest_port
+        # The name of the destination port address book for traffic in the access control policy.
+        # > If DestPortType is set to group, you must specify the name of the destination port address book.
+        self.dest_port_group = dest_port_group
+        # The destination port type of traffic in the access control policy. Valid values:
+        # - port: Port.
+        # - group: Port address book.
+        self.dest_port_type = dest_port_type
+        # The destination address in the access control policy.
+        # If DestinationType is set to net, Destination is the destination CIDR block. Example: 1.2.XX.XX/24.
+        # If DestinationType is set to group, Destination is the name of the destination address book. Example: db_group.
+        # If DestinationType is set to domain, Destination is the destination domain name. Example: *.aliyuncs.com.
+        # If DestinationType is set to location, Destination is the destination region. Example: ["BJ11", "ZB"].
+        self.destination = destination
+        # The destination address type in the access control policy. Valid values:
+        # - net: Destination CIDR block.
+        # - group: Destination address book.
+        # - domain: Destination domain name.
+        # - location: Destination region.
+        self.destination_type = destination_type
+        # The priority of the access control policy. The priority value starts from 1 and increments sequentially. A smaller value indicates a higher priority.
+        self.order = order
+        # The protocol type of traffic in the access control policy. Valid values:
+        # - ANY (any protocol)
+        # - TCP
+        # - UDP
+        # - ICMP
+        self.proto = proto
+        # Specifies whether the access control policy is enabled. By default, a policy is enabled after it is created. Valid values:
+        # - true: The access control policy is enabled.
+        # - false: The access control policy is not enabled.
+        self.release = release
+        # The source address in the access control policy. 
+        # If SourceType is set to net, Source is the source CIDR block. Example: 1.1.XX.XX/24.
+        # If SourceType is set to group, Source is the name of the source address book. Example: db_group.
+        # If SourceType is set to location, Source is the source region. Example: ["BJ11", "ZB"].
+        self.source = source
+        # The source address type in the access control policy. Valid values:
+        # - net: Source CIDR block.
+        # - group: Source address book.
+        # - location: Source region.
+        self.source_type = source_type
+
+    def validate(self):
+        if self.addresses:
+            for v1 in self.addresses:
+                 if v1:
+                    v1.validate()
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.acl_action is not None:
+            result['AclAction'] = self.acl_action
+
+        result['Addresses'] = []
+        if self.addresses is not None:
+            for k1 in self.addresses:
+                result['Addresses'].append(k1.to_map() if k1 else None)
+
+        if self.application_name_list is not None:
+            result['ApplicationNameList'] = self.application_name_list
+
+        if self.description is not None:
+            result['Description'] = self.description
+
+        if self.dest_port is not None:
+            result['DestPort'] = self.dest_port
+
+        if self.dest_port_group is not None:
+            result['DestPortGroup'] = self.dest_port_group
+
+        if self.dest_port_type is not None:
+            result['DestPortType'] = self.dest_port_type
+
+        if self.destination is not None:
+            result['Destination'] = self.destination
+
+        if self.destination_type is not None:
+            result['DestinationType'] = self.destination_type
+
+        if self.order is not None:
+            result['Order'] = self.order
+
+        if self.proto is not None:
+            result['Proto'] = self.proto
+
+        if self.release is not None:
+            result['Release'] = self.release
+
+        if self.source is not None:
+            result['Source'] = self.source
+
+        if self.source_type is not None:
+            result['SourceType'] = self.source_type
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('AclAction') is not None:
+            self.acl_action = m.get('AclAction')
+
+        self.addresses = []
+        if m.get('Addresses') is not None:
+            for k1 in m.get('Addresses'):
+                temp_model = main_models.DescribeAclCheckResponseBodyCheckRecordAclsRecommendOptionsRecommendContentAddresses()
+                self.addresses.append(temp_model.from_map(k1))
+
+        if m.get('ApplicationNameList') is not None:
+            self.application_name_list = m.get('ApplicationNameList')
+
+        if m.get('Description') is not None:
+            self.description = m.get('Description')
+
+        if m.get('DestPort') is not None:
+            self.dest_port = m.get('DestPort')
+
+        if m.get('DestPortGroup') is not None:
+            self.dest_port_group = m.get('DestPortGroup')
+
+        if m.get('DestPortType') is not None:
+            self.dest_port_type = m.get('DestPortType')
+
+        if m.get('Destination') is not None:
+            self.destination = m.get('Destination')
+
+        if m.get('DestinationType') is not None:
+            self.destination_type = m.get('DestinationType')
+
+        if m.get('Order') is not None:
+            self.order = m.get('Order')
+
+        if m.get('Proto') is not None:
+            self.proto = m.get('Proto')
+
+        if m.get('Release') is not None:
+            self.release = m.get('Release')
+
+        if m.get('Source') is not None:
+            self.source = m.get('Source')
+
+        if m.get('SourceType') is not None:
+            self.source_type = m.get('SourceType')
+
+        return self
+
+class DescribeAclCheckResponseBodyCheckRecordAclsRecommendOptionsRecommendContentAddresses(DaraModel):
+    def __init__(
+        self,
+        address: str = None,
+        note: str = None,
+    ):
+        # The address in the address book.
+        self.address = address
+        # The description of the address.
+        self.note = note
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.address is not None:
+            result['Address'] = self.address
+
+        if self.note is not None:
+            result['Note'] = self.note
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('Address') is not None:
+            self.address = m.get('Address')
+
+        if m.get('Note') is not None:
+            self.note = m.get('Note')
 
         return self
 
@@ -252,15 +585,15 @@ class DescribeAclCheckResponseBodyCheckRecordAclsAcl(DaraModel):
         # - **drop**: blocks the traffic.
         # - **log**: monitors the traffic.
         self.acl_action = acl_action
-        # The unique ID of the access control policy.
+        # The UUID of the access control policy.
         self.acl_uuid = acl_uuid
         # The address information in the address book.
         self.address_list = address_list
         # The number of addresses in the address book.
         self.address_list_count = address_list_count
-        # The list of addresses and description notes.
+        # The list of addresses and notes.
         self.addresses = addresses
-        # The ID of the application for the traffic in the access control policy.
+        # The ID of the application in the access control policy.
         self.application_id = application_id
         # The application types supported by the access control policies of VPC border firewalls. Use ApplicationNameList. Valid values:
         # 
@@ -277,7 +610,7 @@ class DescribeAclCheckResponseBodyCheckRecordAclsAcl(DaraModel):
         # - **MongoDB**
         # - **Memcache**
         # - **SSL**
-        # - **ANY**: all application types.
+        # - **ANY**: all application types of the access control policy.
         self.application_name = application_name
         # The list of application types supported by the access control policy. Valid values:
         # - **FTP**
@@ -304,25 +637,25 @@ class DescribeAclCheckResponseBodyCheckRecordAclsAcl(DaraModel):
         self.description = description
         # The destination port of the traffic in the access control policy.
         self.dest_port = dest_port
-        # The type of the destination port for traffic access in the access control policy. Valid values:
+        # The type of the destination port in the access control policy. Valid values:
         # - **port**: port.
         # - **group**: port address book.
         self.dest_port_group = dest_port_group
         # The ports in the destination port address book.
         self.dest_port_group_ports = dest_port_group_ports
-        # The type of the destination port for traffic access in the access control policy. Valid values:
+        # The type of the destination port in the access control policy. Valid values:
         # - **port**: port.
         # - **group**: port address book.
         self.dest_port_type = dest_port_type
-        # The destination address in the access control policy. Fuzzy match is supported. The value varies based on the destination type (DestinationType).
+        # The destination address in the access control policy. Fuzzy match is supported. The value of this parameter varies based on the destination type.
         # 
-        # - If DestinationType is set to `net`, the destination address is a CIDR block. Example: 10.0.3.0/24.
+        # - If DestinationType is net, the destination address is an IP address block in CIDR format. Example: 10.0.3.0/24.
         # 
-        # - If DestinationType is set to `domain`, the destination address is a domain name. Example: aliyun.
+        # - If DestinationType is domain, the destination address is a domain name. Example: aliyun.
         # 
-        # - If DestinationType is set to `group`, the destination address is the name of an address book. Example: db_group.
+        # - If DestinationType is group, the destination address is the name of an address book. Example: db_group.
         # 
-        # - If DestinationType is set to `location`, the destination address is an area name. For more information about area positional encoding, see AddControlPolicy. Example: ["BJ11", "ZB"].
+        # - If DestinationType is location, the destination address is the area name (for specific area positional encoding, see AddControlPolicy). Example: ["BJ11", "ZB"].
         # 
         # > If you do not specify this parameter, destination addresses of all types are queried.
         self.destination = destination
@@ -332,7 +665,7 @@ class DescribeAclCheckResponseBodyCheckRecordAclsAcl(DaraModel):
         # 
         # - **ip**: IP address book, which contains one or more CIDR blocks.
         # 
-        # - **tag**: ECS tag-based address book, which contains the IP addresses of one or more ECS tags.
+        # - **tag**: ECS tag-based address book, which contains the IP addresses of one or more ECS instances that have specific tags.
         # 
         # - **domain**: domain name address book, which contains one or more domain names.
         # 
@@ -349,21 +682,21 @@ class DescribeAclCheckResponseBodyCheckRecordAclsAcl(DaraModel):
         self.destination_type = destination_type
         # The traffic direction on the Internet. Valid values:
         # 
-        # - **in**: access control for inbound traffic.
-        # - **out**: access control for outbound traffic.
+        # - **in**: inbound traffic access control.
+        # - **out**: outbound traffic access control.
         self.direction = direction
         # The DNS resolution result.
         self.dns_result = dns_result
         # The timestamp of the DNS resolution. The value is a UNIX timestamp measured in seconds.
         self.dns_result_time = dns_result_time
-        # The domain name resolution method of the access control policy. Valid values:
+        # The domain name resolution mode of the access control policy. Valid values:
         # 
         # * **FQDN**: FQDN-based resolution.
         # * **DNS**: DNS-based dynamic resolution.
         # * **FQDN_AND_DNS**: FQDN- and DNS-based dynamic resolution.
         self.domain_resolve_type = domain_resolve_type
-        # The end time of the policy validity period for the access control policy. The value is a UNIX timestamp measured in seconds. The time must be on the hour or half-hour, and must be at least 30 minutes later than the start time.
-        # > If RepeatType is set to Permanent, EndTime is empty. If RepeatType is set to None, Daily, Weekly, or Monthly, EndTime must be specified.
+        # The end time of the policy validity period for the access control policy. The value is a UNIX timestamp measured in seconds. The time must be on the hour or half-hour and must be at least 30 minutes later than the start time.
+        # > If RepeatType is set to Permanent, EndTime is empty. If RepeatType is set to None, Daily, Weekly, or Monthly, EndTime is required.
         self.end_time = end_time
         # The name of the address book.
         self.group_name = group_name
@@ -381,13 +714,13 @@ class DescribeAclCheckResponseBodyCheckRecordAclsAcl(DaraModel):
         # 
         # - **threat**: threat intelligence address book.
         self.group_type = group_type
-        # The unique ID of the address book.
+        # The UUID of the address book.
         # 
-        # To delete an address book for access control, you must provide the unique ID of the address book. You can call the [DescribeAddressBook](https://help.aliyun.com/document_detail/138869.html) operation to obtain the ID.
+        # To delete an address book for access control, you must provide the UUID of the address book. You can call the [DescribeAddressBook](https://help.aliyun.com/document_detail/138869.html) operation to obtain the UUID.
         self.group_uuid = group_uuid
         # The UNIX timestamp of the latest hit. The value is a UNIX timestamp measured in seconds.
         self.hit_last_time = hit_last_time
-        # The number of hits for the access control policy.
+        # The number of hits of the access control policy.
         self.hit_times = hit_times
         # The IP address version. Valid values:
         # 
@@ -422,12 +755,12 @@ class DescribeAclCheckResponseBodyCheckRecordAclsAcl(DaraModel):
         # > If RepeatType is set to Weekly, valid values are 0 to 6. A week starts on Sunday.
         # > If RepeatType is set to Monthly, valid values are 1 to 31.
         self.repeat_days = repeat_days
-        # The recurrence end time of the policy validity period for the access control policy. Example: 23:30. The time must be on the hour or half-hour, and must be at least 30 minutes later than the recurrence start time.
-        # > If RepeatType is set to Permanent or None, RepeatEndTime is empty. If RepeatType is set to Daily, Weekly, or Monthly, RepeatEndTime must be specified.
+        # The recurrence end time of the policy validity period for the access control policy. Example: 23:30. The time must be on the hour or half-hour and must be at least 30 minutes later than the recurrence start time.
+        # > If RepeatType is set to Permanent or None, RepeatEndTime is empty. If RepeatType is set to Daily, Weekly, or Monthly, RepeatEndTime is required.
         # > The time is in the HH:mm format (24-hour clock). Examples: 08:00 and 23:30.
         self.repeat_end_time = repeat_end_time
-        # The recurrence start time of the policy validity period for the access control policy. Example: 08:00. The time must be on the hour or half-hour, and must be at least 30 minutes earlier than the recurrence end time.
-        # > If RepeatType is set to Permanent or None, RepeatStartTime is empty. If RepeatType is set to Daily, Weekly, or Monthly, RepeatStartTime must be specified.
+        # The recurrence start time of the policy validity period for the access control policy. Example: 08:00. The time must be on the hour or half-hour and must be at least 30 minutes earlier than the recurrence end time.
+        # > If RepeatType is set to Permanent or None, RepeatStartTime is empty. If RepeatType is set to Daily, Weekly, or Monthly, RepeatStartTime is required.
         # > The time is in the HH:mm format (24-hour clock). Examples: 08:00 and 23:30.
         self.repeat_start_time = repeat_start_time
         # The recurrence type of the policy validity period for the access control policy. Valid values:
@@ -439,9 +772,9 @@ class DescribeAclCheckResponseBodyCheckRecordAclsAcl(DaraModel):
         self.repeat_type = repeat_type
         # The source address in the access control policy. Valid values:
         # 
-        # - If **SourceType** is set to `net`, the source address is a CIDR block. Example: 192.0.XX.XX/24.
-        # - If **SourceType** is set to `group`, the source address is the name of the source address book. Example: db_group.
-        # - If **SourceType** is set to `location`, the source address is an area. For more information about area positional encoding, see [AddControlPolicy](https://help.aliyun.com/document_detail/138867.html). Example: ["BJ11", "ZB"].
+        # - If SourceType is net, the source address is an IP address block in CIDR format. Example: 192.0.XX.XX/24.
+        # - If SourceType is group, the source address is the name of a source address book. Example: db_group.
+        # - If SourceType is location, the source address is an area (for specific area positional encoding, see [AddControlPolicy](https://help.aliyun.com/document_detail/138867.html)). Example: ["BJ11", "ZB"\].
         self.source = source
         # The CIDR blocks in the source address book of the access control policy.
         self.source_group_cidrs = source_group_cidrs
@@ -449,7 +782,7 @@ class DescribeAclCheckResponseBodyCheckRecordAclsAcl(DaraModel):
         # 
         # - **ip**: IP address book, which contains one or more CIDR blocks.
         # 
-        # - **tag**: ECS tag-based address book, which contains the IP addresses of one or more ECS tags.
+        # - **tag**: ECS tag-based address book, which contains the IP addresses of one or more ECS instances that have specific tags.
         # 
         # - **domain**: domain name address book, which contains one or more domain names.
         # 
@@ -463,8 +796,7 @@ class DescribeAclCheckResponseBodyCheckRecordAclsAcl(DaraModel):
         # - **group**: source address book.
         # - **location**: source location.
         self.source_type = source_type
-        # The number of access control policy quotas consumed. This value is the sum of the quotas consumed by each policy.
-        # Number of quotas consumed by a single policy = Number of source addresses (CIDR blocks or locations) × Number of destination addresses (CIDR blocks, locations, or domain names) × Number of port ranges × Number of applications.
+        # The quota consumed by the access control policy, which is the sum of the quota consumed by each policy. Quota consumed by a single policy = Number of source addresses (number of CIDR blocks or locations) × Number of destination addresses (number of CIDR blocks, locations, or domain names) × Number of port ranges × Number of applications.
         self.spread_cnt = spread_cnt
         # The start time of the query. The value is a UNIX timestamp measured in seconds.
         self.start_time = start_time
@@ -472,9 +804,9 @@ class DescribeAclCheckResponseBodyCheckRecordAclsAcl(DaraModel):
         self.tag_list = tag_list
         # The relationship between multiple ECS labels. Valid values:
         # 
-        # - **and**: The logical AND relation is used. The public IP addresses of Elastic Compute Service (ECS) instances that match all specified labels are added to the address book.
+        # - **and**: The logical AND relation is used. Only the public IP addresses of Elastic Compute Service (ECS) instances that match multiple labels at the same time are added to the address book.
         # 
-        # - **or**: The logical OR relation is used. The public IP addresses of Elastic Compute Service (ECS) instances that match any of the specified labels are added to the address book.
+        # - **or**: The logical OR relation is used. The public IP addresses of Elastic Compute Service (ECS) instances that match any of the labels are added to the address book.
         self.tag_relation = tag_relation
         # The instance ID of the VPC border firewall.
         self.vpc_firewall_id = vpc_firewall_id
@@ -849,7 +1181,7 @@ class DescribeAclCheckResponseBodyCheckRecordAclsAclAddresses(DaraModel):
     ):
         # The address information in the address book.
         self.address = address
-        # The description note.
+        # The note.
         self.note = note
 
     def validate(self):

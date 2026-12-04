@@ -14,7 +14,7 @@ class DescribeAclChecksRequest(DaraModel):
         # 
         # This parameter is required.
         self.acl_type = acl_type
-        # The language.
+        # The language type.
         self.lang = lang
 
     def validate(self):

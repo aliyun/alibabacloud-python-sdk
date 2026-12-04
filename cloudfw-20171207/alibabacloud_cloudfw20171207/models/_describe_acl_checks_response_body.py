@@ -99,6 +99,7 @@ class DescribeAclChecksResponseBodyCheckRecordsRecords(DaraModel):
         check_name: str = None,
         check_status: str = None,
         check_type: str = None,
+        error_message: str = None,
         last_check_time: str = None,
         level: str = None,
         task_id: str = None,
@@ -107,13 +108,15 @@ class DescribeAclChecksResponseBodyCheckRecordsRecords(DaraModel):
         self.acl_pending_count = acl_pending_count
         # The total number of ACL checks.
         self.acl_total_count = acl_total_count
-        # The name of the ACL check.
+        # The ACL check name.
         self.check_name = check_name
         # The status of the ACL check item.
         self.check_status = check_status
         # The ACL check type.
         self.check_type = check_type
-        # The timestamp of the latest check. Unit: seconds.
+        # The error message.
+        self.error_message = error_message
+        # The timestamp of the latest check, in seconds.
         self.last_check_time = last_check_time
         # The risk level.
         self.level = level
@@ -143,6 +146,9 @@ class DescribeAclChecksResponseBodyCheckRecordsRecords(DaraModel):
         if self.check_type is not None:
             result['CheckType'] = self.check_type
 
+        if self.error_message is not None:
+            result['ErrorMessage'] = self.error_message
+
         if self.last_check_time is not None:
             result['LastCheckTime'] = self.last_check_time
 
@@ -170,6 +176,9 @@ class DescribeAclChecksResponseBodyCheckRecordsRecords(DaraModel):
 
         if m.get('CheckType') is not None:
             self.check_type = m.get('CheckType')
+
+        if m.get('ErrorMessage') is not None:
+            self.error_message = m.get('ErrorMessage')
 
         if m.get('LastCheckTime') is not None:
             self.last_check_time = m.get('LastCheckTime')

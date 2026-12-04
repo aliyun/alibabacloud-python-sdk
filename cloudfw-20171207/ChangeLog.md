@@ -1,3 +1,8 @@
+2026-12-04 Version: 10.0.2
+- Update API DescribeAclCheck: add response parameters Body.CheckRecord.Acls.$.ProcessEndTime.
+- Update API DescribeAclChecks: add response parameters Body.CheckRecords.Records.$.ErrorMessage.
+
+
 2026-11-25 Version: 10.0.0
 - Update API AddDnsFirewallPolicy: delete request parameters SourceIp.
 - Update API DescribePolicyAdvancedConfig: add response parameters Body.Eips.

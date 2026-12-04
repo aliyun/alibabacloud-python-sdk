@@ -15,9 +15,9 @@ class DescribeInternetTrafficTopResponseBody(DaraModel):
         data_type: str = None,
         request_id: str = None,
     ):
-        # The number of traffic data records.
+        # The number of traffic data entries.
         self.data_count = data_count
-        # The traffic data list.
+        # The list of traffic data entries.
         self.data_list = data_list
         # The traffic data type.
         self.data_type = data_type
@@ -84,9 +84,9 @@ class DescribeInternetTrafficTopResponseBodyDataList(DaraModel):
         self.data_name = data_name
         # The inbound traffic percentage.
         self.data_value = data_value
-        # Indicates whether the item is subscribed.
+        # Indicates whether it is subscribed.
         self.is_subscribed = is_subscribed
-        # The label list.
+        # The list of labels.
         self.label_list = label_list
         # The number of sessions.
         self.session_count = session_count

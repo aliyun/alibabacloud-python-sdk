@@ -40,7 +40,7 @@ class DescribeRiskEventGroupRequest(DaraModel):
         self.attack_app_category = attack_app_category
         # The attack type of the intrusion prevention events. Valid values:
         # - **1**: abnormal connection.
-        # - **2**: command execute.
+        # - **2**: commands to execute.
         # - **3**: brute-force attacks.
         # - **4**: scan.
         # - **5**: other.
@@ -48,12 +48,12 @@ class DescribeRiskEventGroupRequest(DaraModel):
         # - **7**: DoS attack.
         # - **8**: buffer overflow attack.
         # - **9**: web attack.
-        # - **10**: trojan or backdoor.
+        # - **10**: trojan backdoor.
         # - **11**: virus or worm.
         # - **12**: mining behavior.
         # - **13**: reverse shell.
         # 
-        # > If you do not provide Settings for this parameter, events of all attack types are queried.
+        # > If you do not configure the Settings for this parameter, events of all attack types are queried.
         self.attack_type = attack_type
         # The purchased edition. Valid values:
         # - **2**: Premium Edition.
@@ -61,34 +61,32 @@ class DescribeRiskEventGroupRequest(DaraModel):
         # - **4**: Ultimate Edition.
         # - **10**: Pay-as-you-go Edition.
         self.buy_version = buy_version
-        # Settings for the paging page number to return in a paged query.
-        # 
-        # Default value: **1**.
+        # The paging Settings that specify which page of data to return in a paged query.
+        # Default value: **1**, which indicates that the first page is returned.
         self.current_page = current_page
-        # The risk event type.
-        # 
-        # Valid value: **session**, which indicates intrusion prevention events.
+        # The risk event type. Valid values:  
+        # - **session**: intrusion prevention events. This is the only valid value.
         # 
         # This parameter is required.
         self.data_type = data_type
-        # The direction of the traffic in the intrusion prevention events. Valid values:
+        # The traffic direction of the intrusion prevention events. Valid values:
         # - **in**: inbound.
         # - **out**: outbound.
         # 
         # > If you do not specify this parameter, events in all traffic directions are queried.
         self.direction = direction
-        # The destination IP address to query. If you specify this parameter, intrusion prevention events that involve the specified destination IP address are queried.
+        # The destination IP address that you want to query. If you specify this parameter, intrusion prevention events that involve this destination IP address are queried.
         self.dst_ip = dst_ip
         # The instance ID of the destination VPC-connected instance.
-        # > Settings for this parameter are required only when FirewallType is set to VpcFirewall.
+        # > You only need to configure the Settings for this parameter when FirewallType is set to VpcFirewall.
         self.dst_network_instance_id = dst_network_instance_id
-        # The end time of the query. The value is a UNIX timestamp in seconds. The end time must not be earlier than the start time. Both NAT and VPC queries include the end time.
+        # The end time of the query. The value is a UNIX timestamp in seconds.
         # 
         # This parameter is required.
         self.end_time = end_time
         # The name of the intrusion prevention event.
         self.event_name = event_name
-        # The type of the Cloud Firewall. Valid values:
+        # The type of the cloud firewall. Valid values:
         # - **VpcFirewall**: virtual private cloud (VPC) firewalls.
         # - **InternetFirewall** (default): the Internet Border firewall.
         self.firewall_type = firewall_type
@@ -99,8 +97,8 @@ class DescribeRiskEventGroupRequest(DaraModel):
         # - **en**: English.
         self.lang = lang
         # Specifies whether to query the geolocation information of IP addresses. Valid values:
-        # - **true**: does not query the IP geolocation information.
-        # - **false** (default): queries the IP geolocation information.
+        # - **true**: does not query the geolocation information of IP addresses.
+        # - **false** (default): queries the geolocation information of IP addresses.
         self.no_location = no_location
         # The sort order. Valid values:
         # 
@@ -108,9 +106,9 @@ class DescribeRiskEventGroupRequest(DaraModel):
         # 
         # - **desc** (default): descending order.
         self.order = order
-        # Settings for the paging size in a paged query.
+        # The paging Settings for the number of entries to return on each page in a paged query.
         # 
-        # Default value: **6**. Maximum value: **10**.
+        # Default value: **6**, which indicates that 6 entries are returned on each page. Maximum value: **10**.
         self.page_size = page_size
         # The defense status of Cloud Firewall. Valid values:
         # - **1**: alert.
@@ -125,25 +123,25 @@ class DescribeRiskEventGroupRequest(DaraModel):
         # 
         # > If you do not specify this parameter, events from all rule sources are queried.
         self.rule_source = rule_source
-        # The field by which to sort the results. Valid values:
+        # The field based on which the results are sorted. Valid values:
         # 
-        # - **VulLevel** (default): sorts the results by risk level.
+        # - **VulLevel** (default): sorts the results based on the risk level.
         # 
-        # - **LastTime**: sorts the results by the most recent occurrence time.
+        # - **LastTime**: sorts the results based on the time when the event last occurred.
         self.sort = sort
-        # The source IP address to query. If you specify this parameter, intrusion prevention events that involve the specified source IP address are queried.
+        # The source IP address that you want to query. If you specify this parameter, intrusion prevention events that involve this source IP address are queried.
         self.src_ip = src_ip
         # The instance ID of the source VPC-connected instance.
-        # > Settings for this parameter are required only when FirewallType is set to VpcFirewall.
+        # > You only need to configure the Settings for this parameter when FirewallType is set to VpcFirewall.
         self.src_network_instance_id = src_network_instance_id
         # The start time of the query. The value is a UNIX timestamp in seconds.
         # 
         # This parameter is required.
         self.start_time = start_time
         # The security level of the intrusion prevention events. Valid values:
-        # - **1**: low-risk.
-        # - **2**: medium-risk.
-        # - **3**: high-risk.
+        # - **1**: low risk.
+        # - **2**: medium risk.
+        # - **3**: high risk.
         # 
         # > If you do not specify this parameter, events at all security levels are queried.
         self.vul_level = vul_level

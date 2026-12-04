@@ -16,19 +16,19 @@ class DescribeFirewallVSwitchRequest(DaraModel):
         vpc_id: str = None,
         vswitch_id: str = None,
     ):
-        # The virtual private cloud (VPC) border firewalls instance ID.
+        # The instance ID of the virtual private cloud (VPC) firewalls at the border.
         self.firewall_id = firewall_id
-        # The language type.
+        # The language.
         self.lang = lang
         # The UID of the member accounts.
         self.member_uid = member_uid
-        # The current page number.
+        # The page number.
         self.page_no = page_no
         # The number of entries per page.
         self.page_size = page_size
         # The region ID.
         self.region_no = region_no
-        # The VPC-connected instance ID.
+        # The instance ID of the VPC-connected instance.
         self.vpc_id = vpc_id
         # The ID of the vSwitch.
         self.vswitch_id = vswitch_id

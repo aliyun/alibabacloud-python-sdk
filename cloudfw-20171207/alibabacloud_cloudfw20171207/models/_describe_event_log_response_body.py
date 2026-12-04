@@ -14,7 +14,7 @@ class DescribeEventLogResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The data list.
+        # The list of ISPs.
         self.data_list = data_list
         # The request ID.
         self.request_id = request_id
@@ -90,7 +90,7 @@ class DescribeEventLogResponseBodyDataList(DaraModel):
         url: str = None,
         vul_level: int = None,
     ):
-        # The application type supported by the access control policy. Use ApplicationNameList instead. Valid values:
+        # The application type supported by the access control policy. We recommend that you use ApplicationNameList. Valid values:
         # - **FTP**
         # - **HTTP**
         # - **HTTPS**
@@ -120,7 +120,7 @@ class DescribeEventLogResponseBodyDataList(DaraModel):
         # - **8**: Overflow attack.
         # - **9**: Web attack.
         # - **10**: Trojan backdoor.
-        # - **11**: Virus or worm.
+        # - **11**: Virus and worm.
         # - **12**: Mining behavior.
         # - **13**: Reverse shell.
         self.attack_type = attack_type
@@ -149,11 +149,11 @@ class DescribeEventLogResponseBodyDataList(DaraModel):
         # - **2**: Block.
         self.rule_result = rule_result
         # The source of the detection rule for the intrusion prevention event. Valid values:
-        # - **1**: Basic defense.
-        # - **2**: Virtual patches.
+        # - **1**: Basic protection.
+        # - **2**: Virtual Patches.
         # - **4**: Threat intelligence.
         self.rule_source = rule_source
-        # The SNI used when the TLS connection is established.
+        # The Server Name Indication (SNI) used when the TLS connection is established.
         self.sni = sni
         # The queried source IP address. This indicates that the intrusion prevention event involves this source IP address.
         self.src_ip = src_ip
@@ -169,9 +169,9 @@ class DescribeEventLogResponseBodyDataList(DaraModel):
         self.ssl_handshake_res = ssl_handshake_res
         # The TLS version, such as TLSv1.3.
         self.ssl_protocol = ssl_protocol
-        # The start time of the data. The value is a UNIX timestamp in seconds.
+        # The start time of the data. The value is a timestamp in seconds.
         self.start_time = start_time
-        # The URL path.
+        # The document path.
         self.url = url
         # The severity level of the intrusion prevention event. Valid values:
         # - **1**: Low.

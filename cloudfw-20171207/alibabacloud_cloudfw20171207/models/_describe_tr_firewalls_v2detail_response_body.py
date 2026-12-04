@@ -37,23 +37,23 @@ class DescribeTrFirewallsV2DetailResponseBody(DaraModel):
     ):
         # The ID of the Cloud Enterprise Network (CEN) instance.
         self.cen_id = cen_id
-        # The ID of the zone used for the firewall connection.
+        # The ID of the zone used for the firewall attachment.
         self.firewall_attachment_zone = firewall_attachment_zone
         # The description of the firewall.
         self.firewall_description = firewall_description
-        # The ID of the firewall elastic network interface (ENI).
+        # The ID of the elastic network interface (ENI) of the firewall.
         self.firewall_eni_id = firewall_eni_id
-        # The ID of the virtual private cloud (VPC) to which the firewall ENI belongs.
+        # The ID of the VPC where the ENI of the firewall resides.
         self.firewall_eni_vpc_id = firewall_eni_vpc_id
-        # The ID of the vSwitch to which the firewall ENI belongs.
+        # The ID of the vSwitch where the ENI of the firewall resides.
         self.firewall_eni_vswitch_id = firewall_eni_vswitch_id
         # The ID of the VPC firewall instance.
         self.firewall_id = firewall_id
         # The name of the VPC firewall instance.
         self.firewall_name = firewall_name
-        # The deployment mode of the VPC firewall service for the transit router. Valid values: **PrimaryStandby** (primary/secondary mode) and **MultiPrimary** (active-active mode).
+        # The deployment mode of the transit router firewall service. Valid values: **PrimaryStandby** (primary/secondary mode) and **MultiPrimary** (active-active mode).
         self.firewall_service_mode = firewall_service_mode
-        # The list of zone IDs used by the VPC firewall service for the transit router.
+        # The list of zone IDs used by the transit router firewall service.
         self.firewall_service_zones = firewall_service_zones
         # The status of the firewall. Valid values:
         # 
@@ -63,13 +63,13 @@ class DescribeTrFirewallsV2DetailResponseBody(DaraModel):
         # 
         # - Ready: The firewall is ready.
         self.firewall_status = firewall_status
-        # The CIDR block of the subnet that stores the firewall ENI in the firewall VPC in automatic mode.
+        # The subnet CIDR block that stores the firewall ENI in the firewall VPC in automatic mode.
         self.firewall_subnet_cidr = firewall_subnet_cidr
         # The status of the VPC firewall. Valid values:
         # 
-        # - **opened**: The VPC firewall is enabled.
+        # - **opened**: enabled
         # 
-        # - **closed**: The VPC firewall is disabled.
+        # - **closed**: disabled
         # 
         # - **notconfigured**: The VPC firewall is not configured.
         # 
@@ -84,7 +84,7 @@ class DescribeTrFirewallsV2DetailResponseBody(DaraModel):
         # 
         # > If this parameter is not specified, VPC firewalls in all states are queried.
         self.firewall_switch_status = firewall_switch_status
-        # The CIDR block of the firewall VPC in automatic mode.
+        # The VPC CIDR block of the firewall in automatic mode.
         self.firewall_vpc_cidr = firewall_vpc_cidr
         # The region ID of the transit router instance.
         self.region_no = region_no
@@ -92,21 +92,21 @@ class DescribeTrFirewallsV2DetailResponseBody(DaraModel):
         self.request_id = request_id
         # The routing mode. Valid values:
         # 
-        # - **managed**: Automatic mode.
+        # - **managed**: automatic mode
         # 
-        # - **manual**: Manual mode.
+        # - **manual**: manual mode
         self.route_mode = route_mode
-        # The attachment ID used to connect to the transit router in the firewall VPC in automatic mode.
+        # The ID of the transit router attachment in the firewall VPC in automatic mode.
         self.tr_attachment_id = tr_attachment_id
-        # The primary CIDR block of the subnet used to connect to the transit router in the firewall VPC in automatic mode.
+        # The primary subnet CIDR block used to connect to the transit router in the firewall VPC in automatic mode.
         self.tr_attachment_master_cidr = tr_attachment_master_cidr
         # The primary zone of the subnet used to connect to the transit router in the firewall VPC in automatic mode.
         self.tr_attachment_master_zone = tr_attachment_master_zone
-        # The secondary CIDR block of the subnet used to connect to the transit router in the firewall VPC in automatic mode.
+        # The secondary subnet CIDR block used to connect to the transit router in the firewall VPC in automatic mode.
         self.tr_attachment_slave_cidr = tr_attachment_slave_cidr
         # The secondary zone of the subnet used to connect to the transit router in the firewall VPC in automatic mode.
         self.tr_attachment_slave_zone = tr_attachment_slave_zone
-        # The list of zones and vSwitch CIDR block information for the transit router connection.
+        # The list of zones and vSwitch CIDR blocks for the transit router attachment.
         self.tr_attachment_zones = tr_attachment_zones
         # The ID of the transit router instance.
         self.transit_router_id = transit_router_id
@@ -283,9 +283,9 @@ class DescribeTrFirewallsV2DetailResponseBodyTrAttachmentZones(DaraModel):
         v_switch_cidr: str = None,
         v_switch_zone_id: str = None,
     ):
-        # The CIDR block of the vSwitch for the transit router connection.
+        # The CIDR block of the vSwitch for the transit router attachment.
         self.v_switch_cidr = v_switch_cidr
-        # The zone ID of the vSwitch for the transit router connection.
+        # The zone ID of the vSwitch for the transit router attachment.
         self.v_switch_zone_id = v_switch_zone_id
 
     def validate(self):

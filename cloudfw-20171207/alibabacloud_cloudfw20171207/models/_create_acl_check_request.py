@@ -13,15 +13,15 @@ class CreateAclCheckRequest(DaraModel):
         check_names: List[str] = None,
         lang: str = None,
     ):
-        # The type of the ACL check.
+        # The ACL check type.
         # 
         # This parameter is required.
         self.acl_type = acl_type
         # The list of ACL check names.
         # 
-        # **Note**: This parameter is required in actual calls. Provide at least one check name. If this parameter is not provided, the API returns ErrorParameters (-200103).
+        # **Note**: This parameter is required. Provide at least one check name. If no check name is provided, the API returns ErrorParameters (-200103).
         self.check_names = check_names
-        # The language of the request and response messages.
+        # The language of the request and response.
         self.lang = lang
 
     def validate(self):

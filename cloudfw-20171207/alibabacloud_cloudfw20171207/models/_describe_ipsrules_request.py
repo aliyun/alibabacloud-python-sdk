@@ -42,7 +42,7 @@ class DescribeIPSRulesRequest(DaraModel):
         self.attack_type = attack_type
         # The CVE ID.
         self.cve = cve
-        # The enabling status.
+        # The enabled status.
         self.default_action = default_action
         # The Cloud Firewall type.
         self.firewall_type = firewall_type
@@ -78,9 +78,9 @@ class DescribeIPSRulesRequest(DaraModel):
         self.rule_type = rule_type
         # The sorting method.
         self.sort = sort
-        # The source IP address of the visitor.
+        # The source IP address of the requester.
         self.source_ip = source_ip
-        # The instance ID of the virtual private cloud (VPC) border firewalls.
+        # The instance ID of the virtual private cloud (VPC) firewalls.
         self.vpc_firewall_id = vpc_firewall_id
 
     def validate(self):

@@ -26,21 +26,21 @@ class DescribeInternetTrafficTopRequest(DaraModel):
         self.data_type = data_type
         # The traffic direction.
         self.direction = direction
-        # The end time. The value is a UNIX timestamp in seconds.
+        # The end time. Specify a UNIX timestamp in seconds.
         # 
         # This parameter is required.
         self.end_time = end_time
-        # The language type.
+        # The language.
         self.lang = lang
         # The maximum number of top entries. Default value: 50. Valid values: 1 to 50.
         self.limit = limit
-        # The rule protection result.
+        # The defense result of the rule.
         self.rule_result = rule_result
         # The rule source.
         self.rule_source = rule_source
-        # Specifies whether to display the country name.
+        # Specifies whether to display country names.
         self.show_country_name = show_country_name
-        # The sorting method.
+        # The sort order.
         self.sort = sort
         # The tracing code.
         # 
@@ -48,7 +48,7 @@ class DescribeInternetTrafficTopRequest(DaraModel):
         self.source_code = source_code
         # The source IP address.
         self.source_ip = source_ip
-        # The start time. The value is a UNIX timestamp in seconds.
+        # The start time. Specify a UNIX timestamp in seconds.
         # 
         # This parameter is required.
         self.start_time = start_time

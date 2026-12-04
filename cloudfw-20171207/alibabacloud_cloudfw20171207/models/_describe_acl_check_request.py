@@ -10,9 +10,10 @@ class DescribeAclCheckRequest(DaraModel):
         lang: str = None,
         page_no: int = None,
         page_size: int = None,
+        process_status: str = None,
         task_id: str = None,
     ):
-        # The language in which messages are received.
+        # The language type for receiving messages.
         self.lang = lang
         # The page number.
         # 
@@ -22,6 +23,15 @@ class DescribeAclCheckRequest(DaraModel):
         # 
         # This parameter is required.
         self.page_size = page_size
+        # The processing status. Valid values:
+        # 
+        # - Pending: Unprocessed.
+        # - Success: Processed successfully.
+        # - Processing: In progress.
+        # - Ignored: Ignored.
+        # - Failed: Processing failed.
+        # - PendingOrFailed: Unprocessed or processing failed.
+        self.process_status = process_status
         # The task ID.
         # 
         # This parameter is required.
@@ -44,6 +54,9 @@ class DescribeAclCheckRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.process_status is not None:
+            result['ProcessStatus'] = self.process_status
+
         if self.task_id is not None:
             result['TaskId'] = self.task_id
 
@@ -59,6 +72,9 @@ class DescribeAclCheckRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ProcessStatus') is not None:
+            self.process_status = m.get('ProcessStatus')
 
         if m.get('TaskId') is not None:
             self.task_id = m.get('TaskId')

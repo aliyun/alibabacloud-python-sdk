@@ -30,11 +30,11 @@ class DescribeIPSRulesResponseBody(DaraModel):
         self.page_no = page_no
         # The number of entries per page.
         self.page_size = page_size
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
         # The list of rules.
         self.rules = rules
-        # The total number of entries.
+        # The total number of rules.
         self.total_count = total_count
         # The total number of rules with custom actions.
         self.user_define_count = user_define_count
@@ -143,11 +143,9 @@ class DescribeIPSRulesResponseBodyRules(DaraModel):
         self.cve = cve
         # The default action.
         self.default_mode = default_mode
-        # The rule description.
+        # The description of the rule.
         self.description = description
-        # The supported engine mode.
-        # 
-        # This value takes effect only when DefaultMode is set to drop (Block). It is not applicable in other modes.
+        # The supported engine mode. This parameter takes effect only when DefaultMode is set to drop (Block). In other modes, this value is not applicable.
         self.rule_class = rule_class
         # The rule ID.
         self.rule_id = rule_id
@@ -155,11 +153,11 @@ class DescribeIPSRulesResponseBodyRules(DaraModel):
         self.rule_level = rule_level
         # The rule name.
         self.rule_name = rule_name
-        # The rule UUID.
+        # The UUID of the rule.
         self.rule_uuid = rule_uuid
         # The timestamp when the rule was updated.
         self.update_time = update_time
-        # Indicates whether the rule is a custom rule.
+        # Specifies whether the rule is user-defined.
         self.user_defined = user_defined
         # The user status.
         self.user_status = user_status

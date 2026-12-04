@@ -14,7 +14,7 @@ class DescribeFirewallVSwitchResponseBody(DaraModel):
         total_count: int = None,
         vswitch_list: List[main_models.DescribeFirewallVSwitchResponseBodyVswitchList] = None,
     ):
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
         # The total number of entries.
         self.total_count = total_count
@@ -75,7 +75,7 @@ class DescribeFirewallVSwitchResponseBodyVswitchList(DaraModel):
         vswitch_name: str = None,
         zone_id: str = None,
     ):
-        # The available IP address count.
+        # The number of available IP addresses.
         self.available_ip_count = available_ip_count
         # The IPv4 CIDR block.
         self.cidr_block = cidr_block
@@ -87,11 +87,11 @@ class DescribeFirewallVSwitchResponseBodyVswitchList(DaraModel):
         self.member_uid = member_uid
         # The region ID.
         self.region_no = region_no
-        # The VPC-connected instance ID.
+        # The instance ID of the VPC-connected instance.
         self.vpc_id = vpc_id
-        # The vSwitch ID.
+        # The ID of the vSwitch.
         self.vswitch_id = vswitch_id
-        # The vSwitch name.
+        # The name of the vSwitch.
         self.vswitch_name = vswitch_name
         # The zone ID.
         self.zone_id = zone_id
@@ -184,7 +184,7 @@ class DescribeFirewallVSwitchResponseBodyVswitchListFirewallList(DaraModel):
         firewall_id: str = None,
         firewall_name: str = None,
     ):
-        # The firewall instance ID.
+        # The instance ID of the firewall.
         self.firewall_id = firewall_id
         # The name of the Cloud Firewall.
         self.firewall_name = firewall_name
