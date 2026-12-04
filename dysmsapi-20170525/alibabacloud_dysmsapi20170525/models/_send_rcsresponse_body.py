@@ -20,7 +20,7 @@ class SendRCSResponseBody(DaraModel):
         self.access_denied_detail = access_denied_detail
         # The request status code. A value of OK indicates that the request is successful.
         self.code = code
-        # The returned data. For more information, see the Data response data structure description below.
+        # The returned data. For more information, see the Data response structure description below.
         self.data = data
         # The description of the status code.
         self.message = message

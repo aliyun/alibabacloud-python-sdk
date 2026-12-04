@@ -14,21 +14,21 @@ class SendRCSRequest(DaraModel):
         template_code: str = None,
         template_param: str = None,
     ):
-        # The fallback configuration for 5G messages. Pass a JSON string to specify the time threshold, target template, and template variables for falling back to text messages.
+        # The fallback configuration for 5G messages. Pass this parameter as a JSON string to specify the time threshold, target template, and template variables for falling back to text messages.
         # 
-        # If `FallbackStrategy` is omitted, the message does not fall back to a text message after a 5G message sending failure.
+        # If FallbackStrategy is omitted, the message is not sent as a text message after a 5G message delivery failure.
         # 
-        # - `fallbackTimeThreshold` (Object, optional): The fallback time threshold. If `FallbackStrategy` is passed but this field is omitted, the default relative time of 120 minutes is used. If this field is passed, both `type` and `value` are required.
-        #   - `type` (String): Set to `RELATIVE` for relative time, or `ABSOLUTE` for absolute time.
-        #   - `value`: If `type` is `RELATIVE`, pass an integer from 1 to 4320, in minutes. If `type` is `ABSOLUTE`, pass a string in the `yyyy-MM-dd HH:mm:ss` format.
-        # - `fallbackPolicies` (Array, required): The fallback policies. The current list length must be 1. List elements contain the following fields:
-        #   - `priority` (Integer, optional): The fallback priority. Currently fixed to 1. Other values are processed as 1.
-        #   - `targetSmsType` (String, required): The target fallback type. Currently, only `SMS` (text message) is supported.
-        #   - `targetTemplateCode` (String, required): The code of the text message template used for fallback.
-        #   - `templateVariables` (Object, optional): The key-value pairs of the fallback template variables. The key names must match the variable names in the template. The system passes them through with the original key names.
-        #   - `extraParams` (Object, optional): The extended parameters. For example, provide the signature name through `signName`.
+        # - fallbackTimeThreshold (Object, optional): Sets the fallback time threshold. If FallbackStrategy is passed but this field is omitted, the default relative time of 120 minutes is used. If this field is passed, both type and value are required.
+        #   - type (String): Set to RELATIVE for relative time, or ABSOLUTE for absolute time.
+        #   - value: If type is RELATIVE, pass an integer from 1 to 4320, in minutes. If type is ABSOLUTE, pass a string in the yyyy-MM-dd HH:mm:ss format.
+        # - fallbackPolicies (Array, required): Specifies the fallback policies. The current list length must be 1. List elements contain the following fields:
+        #   - priority (Integer, optional): Specifies the fallback priority. Currently fixed to 1. Other values are processed as 1.
+        #   - targetSmsType (String, required): Specifies the target fallback type. Currently, only SMS (text message) is supported.
+        #   - targetTemplateCode (String, required): Specifies the text message template code used for fallback.
+        #   - templateVariables (Object, optional): Passes the key-value pairs of the fallback template variables. The key names must match the variable names in the template, and the system passes them through using the original key names.
+        #   - extraParams (Object, optional): Passes extended parameters.
         self.fallback_strategy = fallback_strategy
-        # The external transaction extension field, which is carried in the receipt message.
+        # The external transaction ID extension field, which is carried in the receipt message.
         self.out_id = out_id
         # The 11-digit mobile phone number.
         # 
@@ -42,7 +42,7 @@ class SendRCSRequest(DaraModel):
         # 
         # This parameter is required.
         self.template_code = template_code
-        # The template parameters in JSON format, such as {"username":"Li","account":"1001112"}.
+        # The template parameters in JSON format, such as {"username":"John","account":"1001112"}.
         self.template_param = template_param
 
     def validate(self):

@@ -23,18 +23,18 @@ class CreateDigitalSignOrderShrinkRequest(DaraModel):
     ):
         # Optional.
         self.extend_message = extend_message
-        # The qualification information. This parameter is required when you create a signature. It is also required when you update a signature and need to change the qualification information.
-        # - qualificationCompanyName: the enterprise name. Only the middle dot (·), Chinese brackets ([], ()), English parentheses (()), and spaces are supported. Other symbols or pure numbers are not allowed. The length cannot exceed 150 characters.
-        # - qualificationOrganizationCode: the unified social credit code of the enterprise (18 digits). Only the 18-digit code consisting of numbers and uppercase or lowercase English letters is supported.
+        # The qualification information. This parameter is required when you create a signature. It is also required when you update a signature and change the qualification information.
+        # - qualificationCompanyName: the enterprise name. Only the middle dot (·), Chinese brackets (【】 and （）), English parentheses (()), and spaces are supported. Other symbols or number-only names are not allowed. The length cannot exceed 150 characters.
+        # - qualificationOrganizationCode: the unified social credit code of the enterprise. Only an 18-character unified social credit code consisting of digits and uppercase or lowercase English letters is supported.
         # - qualificationAdminName: the name of the handler (in Chinese) or the legal representative.
-        # - qualificationAdminIDCard: the ID card number of the handler (18 digits). Only ID cards are supported. The data validation format is the ID card format (18 digits consisting of numbers and letters).
+        # - qualificationAdminIDCard: the ID card number of the handler. Only 18-character ID card numbers consisting of digits and letters are supported.
         # - qualificationLegalPersonName: the name of the legal representative or the handler.
-        # - qualificationLegalPersonIDCard: the ID card number (18 digits). Only ID cards are supported. The data validation format is the ID card format (18 digits consisting of numbers and letters).
+        # - qualificationLegalPersonIDCard: the ID card number of the legal representative. Only 18-character ID card numbers consisting of digits and letters are supported.
         self.order_context_shrink = order_context_shrink
-        # Required. The request type. Specifies the operation to perform on the signature based on the enumerated values. Valid values:
-        # - UPDATE_DIGITALSMS_SIGN: Updates the signature.
-        # - DELETE_DIGITALSMS_SIGN: Deletes the signature.
-        # - CREATE_DIGITALSMS_SIGN: Creates the signature.
+        # Required. The request type. Specifies the signature management operation to perform based on the enumerated values: create, update, or delete.
+        # - UPDATE_DIGITALSMS_SIGN (Update)
+        # - DELETE_DIGITALSMS_SIGN (Delete)
+        # - CREATE_DIGITALSMS_SIGN (Create)
         self.order_type = order_type
         self.owner_id = owner_id
         # Optional.
@@ -43,27 +43,27 @@ class CreateDigitalSignOrderShrinkRequest(DaraModel):
         self.qualification_version = qualification_version
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The signature ID, which is the unique identifier of the signature in the system.
+        # The signature ID. The unique identifier of the signature in the system.
         self.sign_id = sign_id
-        # The industry type. This parameter is required when you create or update a signature, and is optional when you delete a signature. Valid values:
-        # - 0: GENERAL.
-        # - 1: ECOMMERCE.
+        # The industry type. Valid values:
+        # - 0: General.
+        # - 1: E-commerce retail.
+        # This parameter is required when you create or update a signature. It is optional when you delete a signature.
         self.sign_industry = sign_industry
         # The signature name. This parameter is required when you create, update, or delete a signature.
-        # 
-        # 1. Only pure Chinese, Chinese and English, Chinese and numbers, or English and numbers are supported. The length must be 2 to 16 characters.
-        # 
+        # 1. The signature name can contain only Chinese characters, a combination of Chinese and English characters, a combination of Chinese characters and numbers, or a combination of English characters and numbers. The length must be 2 to 16 characters.
         # 2. Input limits:
-        # - Special characters are not allowed, including but not limited to "$, &, %, #, @, !, ^, *, (, ), _, +, -, =, {, }, [, ], |, , :, \", ", <, >, ,, ., /, ?, ~, semicolon, and `".
-        # - Pure English letters are not supported.
-        # - Pure numbers are not supported. Spaces are strictly prohibited, whether single or multiple consecutive spaces.
+        # - Special characters are not allowed, including but not limited to $, &, %, #, @, !, ^, *, (, ), _, +, -, =, {, }, [, ], |, ;, :, \", ", <, >, ,, ., /, ?, ~, and `.
+        # - Names containing only English letters are not supported.
+        # - Names containing only numbers are not supported. Spaces are strictly prohibited, including single or multiple consecutive spaces.
         # - Emojis are not allowed.
         self.sign_name = sign_name
-        # The signature source. This parameter is required when you create or update a signature, and is optional when you delete a signature. Valid values:
-        # - 0: enterprise or institution.
-        # - 2: app.
-        # - 4: e-commerce or flagship store.
-        # - 5: trademark name.
+        # The signature source. Valid values:
+        # - 0: Enterprise or institution.
+        # - 2: App.
+        # - 4: E-commerce or flagship store.
+        # - 5: Trademark name.
+        # This parameter is required when you create or update a signature. It is optional when you delete a signature.
         self.sign_source = sign_source
         # Optional.
         self.submitter = submitter

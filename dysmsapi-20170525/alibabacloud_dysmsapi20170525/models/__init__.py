@@ -164,9 +164,15 @@ from ._query_rcsmobile_capable_response import QueryRCSMobileCapableResponse
 from ._query_rcsmobile_capable_task_result_request import QueryRCSMobileCapableTaskResultRequest
 from ._query_rcsmobile_capable_task_result_response_body import QueryRCSMobileCapableTaskResultResponseBody
 from ._query_rcsmobile_capable_task_result_response import QueryRCSMobileCapableTaskResultResponse
+from ._query_rcssend_records_request import QueryRCSSendRecordsRequest
+from ._query_rcssend_records_response_body import QueryRCSSendRecordsResponseBody
+from ._query_rcssend_records_response import QueryRCSSendRecordsResponse
 from ._query_rcstemplate_request import QueryRCSTemplateRequest
 from ._query_rcstemplate_response_body import QueryRCSTemplateResponseBody
 from ._query_rcstemplate_response import QueryRCSTemplateResponse
+from ._query_rcsup_records_request import QueryRCSUpRecordsRequest
+from ._query_rcsup_records_response_body import QueryRCSUpRecordsResponseBody
+from ._query_rcsup_records_response import QueryRCSUpRecordsResponse
 from ._query_rcs_sign_menu_by_version_request import QueryRcsSignMenuByVersionRequest
 from ._query_rcs_sign_menu_by_version_response_body import QueryRcsSignMenuByVersionResponseBody
 from ._query_rcs_sign_menu_by_version_response import QueryRcsSignMenuByVersionResponse
@@ -328,6 +334,10 @@ from ._query_rcsasset_list_response_body import QueryRCSAssetListResponseBodyDat
 from ._query_rcsasset_list_response_body import QueryRCSAssetListResponseBodyDataListAuditStatusList
 from ._query_rcsasset_list_response_body import QueryRCSAssetListResponseBodyDataList
 from ._query_rcsasset_list_response_body import QueryRCSAssetListResponseBodyData
+from ._query_rcssend_records_response_body import QueryRCSSendRecordsResponseBodyDataList
+from ._query_rcssend_records_response_body import QueryRCSSendRecordsResponseBodyData
+from ._query_rcsup_records_response_body import QueryRCSUpRecordsResponseBodyDataList
+from ._query_rcsup_records_response_body import QueryRCSUpRecordsResponseBodyData
 from ._query_send_details_response_body import QuerySendDetailsResponseBodySmsSendDetailDTOsSmsSendDetailDTO
 from ._query_send_details_response_body import QuerySendDetailsResponseBodySmsSendDetailDTOs
 from ._query_send_statistics_response_body import QuerySendStatisticsResponseBodyDataTargetList
@@ -520,9 +530,15 @@ __all__ = [
     QueryRCSMobileCapableTaskResultRequest,
     QueryRCSMobileCapableTaskResultResponseBody,
     QueryRCSMobileCapableTaskResultResponse,
+    QueryRCSSendRecordsRequest,
+    QueryRCSSendRecordsResponseBody,
+    QueryRCSSendRecordsResponse,
     QueryRCSTemplateRequest,
     QueryRCSTemplateResponseBody,
     QueryRCSTemplateResponse,
+    QueryRCSUpRecordsRequest,
+    QueryRCSUpRecordsResponseBody,
+    QueryRCSUpRecordsResponse,
     QueryRcsSignMenuByVersionRequest,
     QueryRcsSignMenuByVersionResponseBody,
     QueryRcsSignMenuByVersionResponse,
@@ -684,6 +700,10 @@ __all__ = [
     QueryRCSAssetListResponseBodyDataListAuditStatusList,
     QueryRCSAssetListResponseBodyDataList,
     QueryRCSAssetListResponseBodyData,
+    QueryRCSSendRecordsResponseBodyDataList,
+    QueryRCSSendRecordsResponseBodyData,
+    QueryRCSUpRecordsResponseBodyDataList,
+    QueryRCSUpRecordsResponseBodyData,
     QuerySendDetailsResponseBodySmsSendDetailDTOsSmsSendDetailDTO,
     QuerySendDetailsResponseBodySmsSendDetailDTOs,
     QuerySendStatisticsResponseBodyDataTargetList,

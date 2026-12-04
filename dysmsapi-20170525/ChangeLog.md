@@ -1,3 +1,9 @@
+2026-12-04 Version: 5.1.0
+- Support API QueryRCSSendRecords.
+- Support API QueryRCSUpRecords.
+- Update API GetSmsSign: add response parameters Body.SignIspRegisterDetailList.$.ProductType.
+
+
 2026-12-03 Version: 5.0.1
 - Generated python 2017-05-25 for Dysmsapi.
 

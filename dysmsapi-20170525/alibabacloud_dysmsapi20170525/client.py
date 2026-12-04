@@ -4704,6 +4704,124 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.query_rcsmobile_capable_task_result_with_options_async(request, runtime)
 
+    def query_rcssend_records_with_options(
+        self,
+        request: main_models.QueryRCSSendRecordsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.QueryRCSSendRecordsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.biz_id):
+            query['BizId'] = request.biz_id
+        if not DaraCore.is_null(request.current_page):
+            query['CurrentPage'] = request.current_page
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.phone_number):
+            query['PhoneNumber'] = request.phone_number
+        if not DaraCore.is_null(request.rcs_id):
+            query['RcsId'] = request.rcs_id
+        if not DaraCore.is_null(request.read_status):
+            query['ReadStatus'] = request.read_status
+        if not DaraCore.is_null(request.send_status):
+            query['SendStatus'] = request.send_status
+        if not DaraCore.is_null(request.send_time_end):
+            query['SendTimeEnd'] = request.send_time_end
+        if not DaraCore.is_null(request.send_time_start):
+            query['SendTimeStart'] = request.send_time_start
+        if not DaraCore.is_null(request.send_type):
+            query['SendType'] = request.send_type
+        if not DaraCore.is_null(request.sign_name):
+            query['SignName'] = request.sign_name
+        if not DaraCore.is_null(request.template_code):
+            query['TemplateCode'] = request.template_code
+        if not DaraCore.is_null(request.template_format):
+            query['TemplateFormat'] = request.template_format
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'QueryRCSSendRecords',
+            version = '2017-05-25',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.QueryRCSSendRecordsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def query_rcssend_records_with_options_async(
+        self,
+        request: main_models.QueryRCSSendRecordsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.QueryRCSSendRecordsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.biz_id):
+            query['BizId'] = request.biz_id
+        if not DaraCore.is_null(request.current_page):
+            query['CurrentPage'] = request.current_page
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.phone_number):
+            query['PhoneNumber'] = request.phone_number
+        if not DaraCore.is_null(request.rcs_id):
+            query['RcsId'] = request.rcs_id
+        if not DaraCore.is_null(request.read_status):
+            query['ReadStatus'] = request.read_status
+        if not DaraCore.is_null(request.send_status):
+            query['SendStatus'] = request.send_status
+        if not DaraCore.is_null(request.send_time_end):
+            query['SendTimeEnd'] = request.send_time_end
+        if not DaraCore.is_null(request.send_time_start):
+            query['SendTimeStart'] = request.send_time_start
+        if not DaraCore.is_null(request.send_type):
+            query['SendType'] = request.send_type
+        if not DaraCore.is_null(request.sign_name):
+            query['SignName'] = request.sign_name
+        if not DaraCore.is_null(request.template_code):
+            query['TemplateCode'] = request.template_code
+        if not DaraCore.is_null(request.template_format):
+            query['TemplateFormat'] = request.template_format
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'QueryRCSSendRecords',
+            version = '2017-05-25',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.QueryRCSSendRecordsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def query_rcssend_records(
+        self,
+        request: main_models.QueryRCSSendRecordsRequest,
+    ) -> main_models.QueryRCSSendRecordsResponse:
+        runtime = RuntimeOptions()
+        return self.query_rcssend_records_with_options(request, runtime)
+
+    async def query_rcssend_records_async(
+        self,
+        request: main_models.QueryRCSSendRecordsRequest,
+    ) -> main_models.QueryRCSSendRecordsResponse:
+        runtime = RuntimeOptions()
+        return await self.query_rcssend_records_with_options_async(request, runtime)
+
     def query_rcstemplate_with_options(
         self,
         request: main_models.QueryRCSTemplateRequest,
@@ -4773,6 +4891,108 @@ class Client(OpenApiClient):
     ) -> main_models.QueryRCSTemplateResponse:
         runtime = RuntimeOptions()
         return await self.query_rcstemplate_with_options_async(request, runtime)
+
+    def query_rcsup_records_with_options(
+        self,
+        request: main_models.QueryRCSUpRecordsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.QueryRCSUpRecordsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.current_page):
+            query['CurrentPage'] = request.current_page
+        if not DaraCore.is_null(request.in_reply_to_rcs_id):
+            query['InReplyToRcsId'] = request.in_reply_to_rcs_id
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.phone_number):
+            query['PhoneNumber'] = request.phone_number
+        if not DaraCore.is_null(request.send_time_end):
+            query['SendTimeEnd'] = request.send_time_end
+        if not DaraCore.is_null(request.send_time_start):
+            query['SendTimeStart'] = request.send_time_start
+        if not DaraCore.is_null(request.sign_name):
+            query['SignName'] = request.sign_name
+        if not DaraCore.is_null(request.template_code):
+            query['TemplateCode'] = request.template_code
+        if not DaraCore.is_null(request.up_type):
+            query['UpType'] = request.up_type
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'QueryRCSUpRecords',
+            version = '2017-05-25',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.QueryRCSUpRecordsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def query_rcsup_records_with_options_async(
+        self,
+        request: main_models.QueryRCSUpRecordsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.QueryRCSUpRecordsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.current_page):
+            query['CurrentPage'] = request.current_page
+        if not DaraCore.is_null(request.in_reply_to_rcs_id):
+            query['InReplyToRcsId'] = request.in_reply_to_rcs_id
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.phone_number):
+            query['PhoneNumber'] = request.phone_number
+        if not DaraCore.is_null(request.send_time_end):
+            query['SendTimeEnd'] = request.send_time_end
+        if not DaraCore.is_null(request.send_time_start):
+            query['SendTimeStart'] = request.send_time_start
+        if not DaraCore.is_null(request.sign_name):
+            query['SignName'] = request.sign_name
+        if not DaraCore.is_null(request.template_code):
+            query['TemplateCode'] = request.template_code
+        if not DaraCore.is_null(request.up_type):
+            query['UpType'] = request.up_type
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'QueryRCSUpRecords',
+            version = '2017-05-25',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.QueryRCSUpRecordsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def query_rcsup_records(
+        self,
+        request: main_models.QueryRCSUpRecordsRequest,
+    ) -> main_models.QueryRCSUpRecordsResponse:
+        runtime = RuntimeOptions()
+        return self.query_rcsup_records_with_options(request, runtime)
+
+    async def query_rcsup_records_async(
+        self,
+        request: main_models.QueryRCSUpRecordsRequest,
+    ) -> main_models.QueryRCSUpRecordsResponse:
+        runtime = RuntimeOptions()
+        return await self.query_rcsup_records_with_options_async(request, runtime)
 
     def query_rcs_sign_menu_by_version_with_options(
         self,
