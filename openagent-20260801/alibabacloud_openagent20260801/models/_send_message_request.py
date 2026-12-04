@@ -13,21 +13,24 @@ class SendMessageRequest(DaraModel):
         attachments: List[main_models.SendMessageRequestAttachments] = None,
         commands: List[main_models.SendMessageRequestCommands] = None,
         content: str = None,
+        model_id: str = None,
         resume: List[main_models.SendMessageRequestResume] = None,
         run_id: str = None,
         type: str = None,
     ):
         # The list of attachments.
         self.attachments = attachments
-        # The MESSAGE commands. A skill command must include `payload.skillId`. A compact command must be sent separately without a body or attachments.
+        # The MESSAGE commands. A skill command must include payload.skillId. A compact command must be sent separately without a body or attachments.
         self.commands = commands
         # The message text in MESSAGE mode. This parameter cannot be empty. The type parameter can be omitted in this mode.
         self.content = content
-        # The list of interrupt replies. This parameter is required when `type` is set to `RESUME`. You must reply to all pending interrupts at once. Each `interruptId` can appear only once.
+        # The fixed model ID used for the message. If omitted when sending a new message, the session model is inherited. If omitted when resuming, the model of the original run is used first. The model specified during reconnection is used for subsequent messages.
+        self.model_id = model_id
+        # The list of interrupt replies. This parameter is required when type is RESUME. You must reply to all pending interrupts at once. Each interruptId can appear only once.
         self.resume = resume
         # The ID of the active run to resubscribe to. This parameter is required in RECONNECT mode.
         self.run_id = run_id
-        # The request type. Valid values: `MESSAGE` (sends a message), `RESUME` (resumes a run), and `RECONNECT` (reconnects to a run). Default value: `MESSAGE`.
+        # The request type. Valid values: MESSAGE (sends a message), RESUME (resumes a run), and RECONNECT (reconnects to a run). Default value: MESSAGE.
         self.type = type
 
     def validate(self):
@@ -62,6 +65,9 @@ class SendMessageRequest(DaraModel):
         if self.content is not None:
             result['content'] = self.content
 
+        if self.model_id is not None:
+            result['modelId'] = self.model_id
+
         result['resume'] = []
         if self.resume is not None:
             for k1 in self.resume:
@@ -92,6 +98,9 @@ class SendMessageRequest(DaraModel):
         if m.get('content') is not None:
             self.content = m.get('content')
 
+        if m.get('modelId') is not None:
+            self.model_id = m.get('modelId')
+
         self.resume = []
         if m.get('resume') is not None:
             for k1 in m.get('resume'):
@@ -113,11 +122,11 @@ class SendMessageRequestResume(DaraModel):
         payload: Any = None,
         status: str = None,
     ):
-        # The ID of the interrupt to be replied to. Obtain this value from `data.outcome.interrupts[].id` in the SSE `RUN_FINISHED` event or `data.outcome.interrupts[].id` in the `GetRun` response.
+        # The ID of the interrupt to be replied to. Obtain this value from data.outcome.interrupts[].id in the SSE RUN_FINISHED event or the GetRun response.
         self.interrupt_id = interrupt_id
-        # The interrupt processing result. This parameter is required when `status` is set to `resolved` and must conform to the `responseSchema` of the corresponding interrupt. Do not provide this parameter when `status` is set to `cancelled`.
+        # The interrupt handling result. This parameter is required when status is resolved and must conform to the responseSchema of the corresponding interrupt. Do not pass this parameter when status is cancelled.
         self.payload = payload
-        # The reply method for the current interrupt. A value of `resolved` indicates that the answer, confirmation, or tool result required by the interrupt is submitted, and `payload` must be provided. A value of `cancelled` indicates that the interrupt is canceled, and `payload` is not provided.
+        # The reply method for the interrupt. Valid values: resolved (submits the answer, confirmation, or tool result required by the interrupt, and must include payload) and cancelled (cancels the interrupt without passing payload).
         self.status = status
 
     def validate(self):
@@ -158,7 +167,7 @@ class SendMessageRequestCommands(DaraModel):
         payload: main_models.SendMessageRequestCommandsPayload = None,
         type: str = None,
     ):
-        # The parameter object corresponding to the command type. For a skill command, you must specify the skill to be executed by using `skillId`. The `name` parameter is optional and is used only to save a snapshot of the display name. It is not used for execution or authorization checks. For a compact command, omit this object.
+        # The parameter object corresponding to the command type. A skill command must specify the skill to execute through skillId. The name parameter is optional and only saves a snapshot of the display name. It does not participate in execution or authorization checks. Omit this object for a compact command.
         self.payload = payload
         # The command type.
         self.type = type

@@ -14,7 +14,7 @@ class UpdateSessionResponseBody(DaraModel):
     ):
         # The session information.
         self.data = data
-        # The request ID, which is used to locate and troubleshoot issues.
+        # The ID of the request. You can use the ID to locate and troubleshoot issues.
         self.request_id = request_id
         # Indicates whether the request is successful. A value of true indicates success.
         self.success = success
@@ -63,7 +63,6 @@ class UpdateSessionResponseBodyData(DaraModel):
         session_id: str = None,
         status: str = None,
         title: str = None,
-        ui_enabled: bool = None,
         updated_at: str = None,
     ):
         # The time when the session was created. The time is in RFC 3339 format.
@@ -74,14 +73,12 @@ class UpdateSessionResponseBodyData(DaraModel):
         self.last_run_status = last_run_status
         # Indicates whether the session is pinned.
         self.pinned = pinned
-        # The session ID.
+        # The ID of the session.
         self.session_id = session_id
-        # The session status. Valid values: `IDLE` (idle), `ACTIVE` (running), `WAITING_USER_INPUT` (waiting for user input), `WAITING_APPROVAL` (waiting for user confirmation), `WAITING_OUT_OF_BAND_APPROVAL` (waiting for out-of-band approval), and `CLOSED` (closed).
+        # The status of the session. Valid values: `IDLE` (idle), `ACTIVE` (running), `WAITING_USER_INPUT` (waiting for user input), `WAITING_APPROVAL` (waiting for user confirmation), `WAITING_OUT_OF_BAND_APPROVAL` (waiting for out-of-band approval), and `CLOSED` (closed).
         self.status = status
-        # The session title.
+        # The title of the session.
         self.title = title
-        # Indicates whether session UI enhancement is enabled. A value of true indicates that the feature is enabled, and a value of false indicates that the feature is disabled. This feature is supported only for common sessions. If this field is not returned, the feature is considered disabled.
-        self.ui_enabled = ui_enabled
         # The time when the session was last updated. The time is in RFC 3339 format.
         self.updated_at = updated_at
 
@@ -114,9 +111,6 @@ class UpdateSessionResponseBodyData(DaraModel):
         if self.title is not None:
             result['title'] = self.title
 
-        if self.ui_enabled is not None:
-            result['uiEnabled'] = self.ui_enabled
-
         if self.updated_at is not None:
             result['updatedAt'] = self.updated_at
 
@@ -144,9 +138,6 @@ class UpdateSessionResponseBodyData(DaraModel):
 
         if m.get('title') is not None:
             self.title = m.get('title')
-
-        if m.get('uiEnabled') is not None:
-            self.ui_enabled = m.get('uiEnabled')
 
         if m.get('updatedAt') is not None:
             self.updated_at = m.get('updatedAt')

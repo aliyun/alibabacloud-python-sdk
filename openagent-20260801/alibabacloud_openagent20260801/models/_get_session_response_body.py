@@ -12,11 +12,11 @@ class GetSessionResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The returned data.
+        # The response data.
         self.data = data
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -59,29 +59,42 @@ class GetSessionResponseBodyData(DaraModel):
         created_at: str = None,
         last_run_id: str = None,
         last_run_status: str = None,
+        model_id: str = None,
         pinned: bool = None,
         session_id: str = None,
         status: str = None,
         title: str = None,
-        ui_enabled: bool = None,
         updated_at: str = None,
     ):
         # The time when the session was created, in ISO 8601 format.
         self.created_at = created_at
-        # The ID of the last run.
+        # The ID of the most recent run.
         self.last_run_id = last_run_id
-        # The status of the last run. Valid values: `PENDING` (pending), `RUNNING` (running), `WAITING_USER` (waiting for interrupt handling), `COMPLETED` (completed), `FAILED` (failed), `CANCELLED` (cancelled), and `REJECTED` (rejected).
+        # The status of the most recent run. Valid values:
+        # - `PENDING`: Pending.
+        # - `RUNNING`: Running.
+        # - `WAITING_USER`: Waiting for interrupt handling.
+        # - `COMPLETED`: Completed.
+        # - `FAILED`: Failed.
+        # - `CANCELLED`: Cancelled.
+        # - `REJECTED`: Rejected.
         self.last_run_status = last_run_status
+        # The ID of the model most recently selected for the session. This parameter is not returned if no model has been selected.
+        self.model_id = model_id
         # Indicates whether the session is pinned.
         self.pinned = pinned
-        # The ID of the session.
+        # The session ID.
         self.session_id = session_id
-        # The session status. Valid values: `IDLE` (idle), `ACTIVE` (running), `WAITING_USER_INPUT` (waiting for user input), `WAITING_APPROVAL` (waiting for user confirmation), `WAITING_OUT_OF_BAND_APPROVAL` (waiting for out-of-band approval), and `CLOSED` (closed).
+        # The session status. Valid values:
+        # - `IDLE`: Idle.
+        # - `ACTIVE`: Running.
+        # - `WAITING_USER_INPUT`: Waiting for user input.
+        # - `WAITING_APPROVAL`: Waiting for user confirmation.
+        # - `WAITING_OUT_OF_BAND_APPROVAL`: Waiting for out-of-band approval.
+        # - `CLOSED`: Closed.
         self.status = status
-        # The title of the session.
+        # The session title.
         self.title = title
-        # Indicates whether session UI enhancement is enabled. Valid values: true (enabled) and false (disabled). This feature is supported only for common sessions. If this field is not returned, the feature is considered disabled.
-        self.ui_enabled = ui_enabled
         # The time when the session was last updated, in ISO 8601 format.
         self.updated_at = updated_at
 
@@ -102,6 +115,9 @@ class GetSessionResponseBodyData(DaraModel):
         if self.last_run_status is not None:
             result['lastRunStatus'] = self.last_run_status
 
+        if self.model_id is not None:
+            result['modelId'] = self.model_id
+
         if self.pinned is not None:
             result['pinned'] = self.pinned
 
@@ -113,9 +129,6 @@ class GetSessionResponseBodyData(DaraModel):
 
         if self.title is not None:
             result['title'] = self.title
-
-        if self.ui_enabled is not None:
-            result['uiEnabled'] = self.ui_enabled
 
         if self.updated_at is not None:
             result['updatedAt'] = self.updated_at
@@ -133,6 +146,9 @@ class GetSessionResponseBodyData(DaraModel):
         if m.get('lastRunStatus') is not None:
             self.last_run_status = m.get('lastRunStatus')
 
+        if m.get('modelId') is not None:
+            self.model_id = m.get('modelId')
+
         if m.get('pinned') is not None:
             self.pinned = m.get('pinned')
 
@@ -144,9 +160,6 @@ class GetSessionResponseBodyData(DaraModel):
 
         if m.get('title') is not None:
             self.title = m.get('title')
-
-        if m.get('uiEnabled') is not None:
-            self.ui_enabled = m.get('uiEnabled')
 
         if m.get('updatedAt') is not None:
             self.updated_at = m.get('updatedAt')

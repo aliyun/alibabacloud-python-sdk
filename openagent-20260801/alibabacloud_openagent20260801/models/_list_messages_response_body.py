@@ -16,7 +16,7 @@ class ListMessagesResponseBody(DaraModel):
     ):
         # The message history and pagination information.
         self.data = data
-        # The ID of the request. You can use the ID to locate and troubleshoot issues.
+        # The request ID, which is used to locate and troubleshoot issues.
         self.request_id = request_id
         # Indicates whether the request is successful. A value of true indicates success.
         self.success = success
@@ -58,11 +58,14 @@ class ListMessagesResponseBody(DaraModel):
 class ListMessagesResponseBodyData(DaraModel):
     def __init__(
         self,
+        context_usage: main_models.ListMessagesResponseBodyDataContextUsage = None,
         next_token: str = None,
         session_id: str = None,
         timeline: List[main_models.ListMessagesResponseBodyDataTimeline] = None,
         total: int = None,
     ):
+        # The latest context observation of the current session. It has the same structure as the value of SSE openagent.context.usage and does not roll back with historical pagination or runId filtering. The value is null when no run exists.
+        self.context_usage = context_usage
         # The pagination token for the next page. A value of null indicates that no more data is available.
         self.next_token = next_token
         # The ID of the session to which the messages belong.
@@ -73,6 +76,8 @@ class ListMessagesResponseBodyData(DaraModel):
         self.total = total
 
     def validate(self):
+        if self.context_usage:
+            self.context_usage.validate()
         if self.timeline:
             for v1 in self.timeline:
                  if v1:
@@ -83,6 +88,9 @@ class ListMessagesResponseBodyData(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.context_usage is not None:
+            result['contextUsage'] = self.context_usage.to_map()
+
         if self.next_token is not None:
             result['nextToken'] = self.next_token
 
@@ -101,6 +109,10 @@ class ListMessagesResponseBodyData(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('contextUsage') is not None:
+            temp_model = main_models.ListMessagesResponseBodyDataContextUsage()
+            self.context_usage = temp_model.from_map(m.get('contextUsage'))
+
         if m.get('nextToken') is not None:
             self.next_token = m.get('nextToken')
 
@@ -181,7 +193,7 @@ class ListMessagesResponseBodyDataTimelineMessage(DaraModel):
         self.encrypted_value = encrypted_value
         # The error description when the tool execution fails.
         self.error = error
-        # The ID of the message.
+        # The message ID.
         self.id = id
         # The result information of the historical interrupt.
         self.interrupt_outcome = interrupt_outcome
@@ -311,11 +323,11 @@ class ListMessagesResponseBodyDataTimelineMessageToolCalls(DaraModel):
         self.encrypted_value = encrypted_value
         # The information about the function to be executed.
         self.function = function
-        # The ID of the tool invocation.
+        # The tool invocation ID.
         self.id = id
         # The extended metadata of the tool invocation.
         self.metadata = metadata
-        # The type of the tool invocation. The value is fixed to `function`.
+        # The type of the tool invocation. The value is fixed as `function`.
         self.type = type
 
     def validate(self):
@@ -473,7 +485,7 @@ class ListMessagesResponseBodyDataTimelineMessageResumeInputResume(DaraModel):
     ):
         # The ID of the processed interrupt.
         self.interrupt_id = interrupt_id
-        # The processing result for the corresponding interrupt. The result must comply with the responseSchema of the interrupt.
+        # The processing result for the corresponding interrupt, which must comply with the responseSchema of the interrupt.
         self.payload = payload
         # The response method for the interrupt. Valid values: `resolved` (the answer, confirmation, or tool result required by the interrupt has been submitted, including the `payload`) and `cancelled` (the interrupt has been canceled, excluding the `payload`).
         self.status = status
@@ -518,7 +530,7 @@ class ListMessagesResponseBodyDataTimelineMessageInterruptOutcome(DaraModel):
     ):
         # The list of historical interrupts.
         self.interrupts = interrupts
-        # The type of the interrupt result. The value is fixed to `interrupt`.
+        # The type of the interrupt result. The value is fixed as `interrupt`.
         self.type = type
 
     def validate(self):
@@ -571,13 +583,13 @@ class ListMessagesResponseBodyDataTimelineMessageInterruptOutcomeInterrupts(Dara
         self.data = data
         # The expiration time of the interrupt, in RFC 3339 format.
         self.expires_at = expires_at
-        # The ID of the interrupt.
+        # The interrupt ID.
         self.id = id
         # The interrupt prompt displayed to the user.
         self.message = message
         # The extended metadata of the interrupt.
         self.metadata = metadata
-        # The reason for the interrupt. Valid values: `tool_call` (the tool invocation needs to be processed), `input_required` (user input is required), `confirmation` (confirmation is required), and `out_of_band_approval` (waiting for out-of-band approval).
+        # The reason for the interrupt. Valid values: `tool_call` (a tool invocation needs to be processed), `input_required` (user input is required), `confirmation` (confirmation is required), and `out_of_band_approval` (waiting for out-of-band approval).
         self.reason = reason
         # The JSON schema that the resume result payload must follow.
         self.response_schema = response_schema
@@ -660,11 +672,11 @@ class ListMessagesResponseBodyDataTimelineMessageInterruptOutcomeInterruptsData(
     ):
         # The list of API operations that require approval.
         self.api_calls = api_calls
-        # The ID of the associated approval ticket.
+        # The ID of the associated approval request.
         self.approval_id = approval_id
         # The URL of the approval page. The example URL cannot be used for actual approval.
         self.approval_url = approval_url
-        # Indicates whether the approval can be canceled.
+        # Specifies whether the approval can be canceled.
         self.cancellable = cancellable
         # The digest identifier of the change pending approval.
         self.change_digest = change_digest
@@ -733,10 +745,13 @@ class ListMessagesResponseBodyDataTimelineMessageInterruptOutcomeInterruptsDataA
     def __init__(
         self,
         action: str = None,
+        command: str = None,
         description: str = None,
     ):
         # The name of the API action.
         self.action = action
+        # 待审批的命令原文
+        self.command = command
         # The description of the operation pending approval.
         self.description = description
 
@@ -751,6 +766,9 @@ class ListMessagesResponseBodyDataTimelineMessageInterruptOutcomeInterruptsDataA
         if self.action is not None:
             result['action'] = self.action
 
+        if self.command is not None:
+            result['command'] = self.command
+
         if self.description is not None:
             result['description'] = self.description
 
@@ -761,8 +779,123 @@ class ListMessagesResponseBodyDataTimelineMessageInterruptOutcomeInterruptsDataA
         if m.get('action') is not None:
             self.action = m.get('action')
 
+        if m.get('command') is not None:
+            self.command = m.get('command')
+
         if m.get('description') is not None:
             self.description = m.get('description')
+
+        return self
+
+class ListMessagesResponseBodyDataContextUsage(DaraModel):
+    def __init__(
+        self,
+        limit: int = None,
+        run_id: str = None,
+        unit: str = None,
+        used: int = None,
+        used_percentage: float = None,
+        version: main_models.ListMessagesResponseBodyDataContextUsageVersion = None,
+    ):
+        # The maximum context capacity available for the current run, in tokens. When the capacity is unknown, this value is null along with used and usedPercentage.
+        self.limit = limit
+        # The ID of the run to which the context capacity snapshot belongs.
+        self.run_id = run_id
+        # The unit. The value is fixed as token.
+        self.unit = unit
+        # The number of tokens used in the current context. When the capacity is unknown, this value is null along with limit and usedPercentage.
+        self.used = used
+        # The context usage ratio, which is equal to used divided by limit, without being multiplied by 100. For example, 0.31 indicates 31%. Results of 0 and greater than 1 are retained. When the capacity is unknown, this value is null along with used and limit.
+        self.used_percentage = used_percentage
+        # The ordered version of the capacity snapshot. The run is compared first, and then the observation within the same run is compared. A larger version indicates a newer observation.
+        self.version = version
+
+    def validate(self):
+        if self.version:
+            self.version.validate()
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.limit is not None:
+            result['limit'] = self.limit
+
+        if self.run_id is not None:
+            result['runId'] = self.run_id
+
+        if self.unit is not None:
+            result['unit'] = self.unit
+
+        if self.used is not None:
+            result['used'] = self.used
+
+        if self.used_percentage is not None:
+            result['usedPercentage'] = self.used_percentage
+
+        if self.version is not None:
+            result['version'] = self.version.to_map()
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('limit') is not None:
+            self.limit = m.get('limit')
+
+        if m.get('runId') is not None:
+            self.run_id = m.get('runId')
+
+        if m.get('unit') is not None:
+            self.unit = m.get('unit')
+
+        if m.get('used') is not None:
+            self.used = m.get('used')
+
+        if m.get('usedPercentage') is not None:
+            self.used_percentage = m.get('usedPercentage')
+
+        if m.get('version') is not None:
+            temp_model = main_models.ListMessagesResponseBodyDataContextUsageVersion()
+            self.version = temp_model.from_map(m.get('version'))
+
+        return self
+
+class ListMessagesResponseBodyDataContextUsageVersion(DaraModel):
+    def __init__(
+        self,
+        observation: int = None,
+        run: int = None,
+    ):
+        # The capacity observation version sequence number within the same run. Observations with unknown capacity also carry a version.
+        self.observation = observation
+        # The run version sequence number, which is used to compare the order of capacity snapshots across different runs.
+        self.run = run
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.observation is not None:
+            result['observation'] = self.observation
+
+        if self.run is not None:
+            result['run'] = self.run
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('observation') is not None:
+            self.observation = m.get('observation')
+
+        if m.get('run') is not None:
+            self.run = m.get('run')
 
         return self
 

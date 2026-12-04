@@ -65,7 +65,7 @@ class GetRunResponseBodyData(DaraModel):
         status: str = None,
         updated_at: str = None,
     ):
-        # The creation time of the run, in ISO 8601 format.
+        # The time when the run was created, in ISO 8601 format.
         self.created_at = created_at
         # The run outcome.
         self.outcome = outcome
@@ -73,16 +73,9 @@ class GetRunResponseBodyData(DaraModel):
         self.run_id = run_id
         # The session ID.
         self.session_id = session_id
-        # The run status. Valid values:
-        # - `PENDING`: Pending execution.
-        # - `RUNNING`: Running.
-        # - `WAITING_USER`: Waiting for interrupt handling.
-        # - `COMPLETED`: Completed.
-        # - `FAILED`: Failed.
-        # - `CANCELLED`: Canceled.
-        # - `REJECTED`: Rejected.
+        # The run status. Valid values: `PENDING` (pending execution), `RUNNING` (running), `WAITING_USER` (waiting for interrupt handling), `COMPLETED` (completed), `FAILED` (failed), `CANCELLED` (cancelled), and `REJECTED` (rejected).
         self.status = status
-        # The last update time of the run, in ISO 8601 format.
+        # The time when the run was last updated, in ISO 8601 format.
         self.updated_at = updated_at
 
     def validate(self):
@@ -145,9 +138,7 @@ class GetRunResponseBodyDataOutcome(DaraModel):
     ):
         # The list of interrupts.
         self.interrupts = interrupts
-        # The outcome type. Valid values:
-        # - `success`: Successfully completed.
-        # - `interrupt`: Waiting for interrupt handling.
+        # The outcome type. Valid values: `success` (successfully completed) and `interrupt` (waiting for interrupt handling).
         self.type = type
 
     def validate(self):
@@ -206,13 +197,9 @@ class GetRunResponseBodyDataOutcomeInterrupts(DaraModel):
         self.message = message
         # The extended information.
         self.metadata = metadata
-        # The interrupt reason. Valid values:
-        # - `tool_call`: Tool invocation requires handling.
-        # - `input_required`: User input is required.
-        # - `confirmation`: Confirmation is required.
-        # - `out_of_band_approval`: Waiting for out-of-band approval.
+        # The interrupt reason. Valid values: `tool_call` (tool invocation requires handling), `input_required` (user input is required), `confirmation` (confirmation is required), and `out_of_band_approval` (waiting for out-of-band approval).
         self.reason = reason
-        # The JSON schema that the payload must conform to when resuming this interrupt.
+        # The JSON schema that the payload must conform to when resuming the interrupt.
         self.response_schema = response_schema
         # The tool invocation ID.
         self.tool_call_id = tool_call_id
@@ -297,7 +284,7 @@ class GetRunResponseBodyDataOutcomeInterruptsData(DaraModel):
         self.approval_id = approval_id
         # The approval URL.
         self.approval_url = approval_url
-        # Indicates whether it can be canceled.
+        # Indicates whether it can be cancelled.
         self.cancellable = cancellable
         # The change summary.
         self.change_digest = change_digest
@@ -366,10 +353,13 @@ class GetRunResponseBodyDataOutcomeInterruptsDataApiCalls(DaraModel):
     def __init__(
         self,
         action: str = None,
+        command: str = None,
         description: str = None,
     ):
         # The API name.
         self.action = action
+        # The original command pending approval.
+        self.command = command
         # The operation description.
         self.description = description
 
@@ -384,6 +374,9 @@ class GetRunResponseBodyDataOutcomeInterruptsDataApiCalls(DaraModel):
         if self.action is not None:
             result['action'] = self.action
 
+        if self.command is not None:
+            result['command'] = self.command
+
         if self.description is not None:
             result['description'] = self.description
 
@@ -393,6 +386,9 @@ class GetRunResponseBodyDataOutcomeInterruptsDataApiCalls(DaraModel):
         m = m or dict()
         if m.get('action') is not None:
             self.action = m.get('action')
+
+        if m.get('command') is not None:
+            self.command = m.get('command')
 
         if m.get('description') is not None:
             self.description = m.get('description')

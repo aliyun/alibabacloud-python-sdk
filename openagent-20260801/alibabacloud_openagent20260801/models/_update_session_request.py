@@ -9,14 +9,11 @@ class UpdateSessionRequest(DaraModel):
         self,
         pinned: bool = None,
         title: str = None,
-        ui_enabled: bool = None,
     ):
-        # Specifies whether to pin the session. If this parameter is not specified, the pinned status remains unchanged.
+        # Specifies whether to pin the session. If this field is not specified, the pinned status remains unchanged.
         self.pinned = pinned
-        # The updated session title. You can leave this parameter empty if no update is required.
+        # The updated title of the session. If you do not need to update the title, you can leave this field unspecified.
         self.title = title
-        # Specifies whether to enable session UI enhancement. This feature is supported only for common sessions.
-        self.ui_enabled = ui_enabled
 
     def validate(self):
         pass
@@ -32,9 +29,6 @@ class UpdateSessionRequest(DaraModel):
         if self.title is not None:
             result['title'] = self.title
 
-        if self.ui_enabled is not None:
-            result['uiEnabled'] = self.ui_enabled
-
         return result
 
     def from_map(self, m: dict = None):
@@ -44,9 +38,6 @@ class UpdateSessionRequest(DaraModel):
 
         if m.get('title') is not None:
             self.title = m.get('title')
-
-        if m.get('uiEnabled') is not None:
-            self.ui_enabled = m.get('uiEnabled')
 
         return self
 

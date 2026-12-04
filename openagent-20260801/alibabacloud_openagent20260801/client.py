@@ -149,8 +149,6 @@ class Client(OpenApiClient):
         body = {}
         if not DaraCore.is_null(request.title):
             body['title'] = request.title
-        if not DaraCore.is_null(request.ui_enabled):
-            body['uiEnabled'] = request.ui_enabled
         real_headers = {}
         if not DaraCore.is_null(headers.common_headers):
             real_headers = headers.common_headers
@@ -186,8 +184,6 @@ class Client(OpenApiClient):
         body = {}
         if not DaraCore.is_null(request.title):
             body['title'] = request.title
-        if not DaraCore.is_null(request.ui_enabled):
-            body['uiEnabled'] = request.ui_enabled
         real_headers = {}
         if not DaraCore.is_null(headers.common_headers):
             real_headers = headers.common_headers
@@ -710,6 +706,8 @@ class Client(OpenApiClient):
             body['commands'] = request.commands
         if not DaraCore.is_null(request.content):
             body['content'] = request.content
+        if not DaraCore.is_null(request.model_id):
+            body['modelId'] = request.model_id
         if not DaraCore.is_null(request.resume):
             body['resume'] = request.resume
         if not DaraCore.is_null(request.run_id):
@@ -765,6 +763,8 @@ class Client(OpenApiClient):
             body['commands'] = request.commands
         if not DaraCore.is_null(request.content):
             body['content'] = request.content
+        if not DaraCore.is_null(request.model_id):
+            body['modelId'] = request.model_id
         if not DaraCore.is_null(request.resume):
             body['resume'] = request.resume
         if not DaraCore.is_null(request.run_id):
@@ -820,6 +820,8 @@ class Client(OpenApiClient):
             body['commands'] = request.commands
         if not DaraCore.is_null(request.content):
             body['content'] = request.content
+        if not DaraCore.is_null(request.model_id):
+            body['modelId'] = request.model_id
         if not DaraCore.is_null(request.resume):
             body['resume'] = request.resume
         if not DaraCore.is_null(request.run_id):
@@ -866,6 +868,8 @@ class Client(OpenApiClient):
             body['commands'] = request.commands
         if not DaraCore.is_null(request.content):
             body['content'] = request.content
+        if not DaraCore.is_null(request.model_id):
+            body['modelId'] = request.model_id
         if not DaraCore.is_null(request.resume):
             body['resume'] = request.resume
         if not DaraCore.is_null(request.run_id):
@@ -1004,8 +1008,6 @@ class Client(OpenApiClient):
             body['pinned'] = request.pinned
         if not DaraCore.is_null(request.title):
             body['title'] = request.title
-        if not DaraCore.is_null(request.ui_enabled):
-            body['uiEnabled'] = request.ui_enabled
         real_headers = {}
         if not DaraCore.is_null(headers.common_headers):
             real_headers = headers.common_headers
@@ -1044,8 +1046,6 @@ class Client(OpenApiClient):
             body['pinned'] = request.pinned
         if not DaraCore.is_null(request.title):
             body['title'] = request.title
-        if not DaraCore.is_null(request.ui_enabled):
-            body['uiEnabled'] = request.ui_enabled
         real_headers = {}
         if not DaraCore.is_null(headers.common_headers):
             real_headers = headers.common_headers
