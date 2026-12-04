@@ -18,7 +18,7 @@ class ListContextStoreAPIKeysResponseBody(DaraModel):
     ):
         # The maximum number of results per page specified in the request.
         self.max_results = max_results
-        # The token for the next page. An empty string indicates that the current page is the last page.
+        # The token for the next page. An empty string indicates that the last page is reached.
         self.next_token = next_token
         # The request ID, which is used to locate the request for troubleshooting.
         self.request_id = request_id

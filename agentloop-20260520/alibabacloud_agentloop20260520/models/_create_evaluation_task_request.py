@@ -22,27 +22,27 @@ class CreateEvaluationTaskRequest(DaraModel):
         task_name: str = None,
         client_token: str = None,
     ):
-        # The task source. If not specified, the backend defaults to `default`.
+        # The source of the task. If this parameter is not specified, the backend defaults to default.
         self.channel = channel
-        # The data source and execution configuration. When `dataType=trace`, the backend automatically populates the SLS Project and `storeName=logstore-tracing`. For trace-level Trace evaluation, set `dataScope=trace`.
+        # The data source and execution configuration. When dataType is set to trace, the backend automatically populates the SLS Project and sets storeName to logstore-tracing. For trace-level evaluation, set dataScope to trace.
         self.config = config
-        # The evaluation data filter conditions. Supports a JSON object or JSON string. Common fields include `query`, `provided`, `maxRecords`, and `samplingRate`.
+        # The filter conditions for evaluation data. JSON objects or JSON strings are supported. Common fields include query, provided, maxRecords, and samplingRate.
         self.data_filter = data_filter
-        # The data source type of the evaluation object. Use `trace` for trace-based evaluation.
+        # The data source type of the evaluation object. Set the value to trace for trace evaluation.
         self.data_type = data_type
         # The description of the evaluation task.
         self.description = description
-        # The list of evaluator configurations. This parameter cannot be empty. Within the same task, `evaluatorRef` takes precedence. Otherwise, `name` is used as the unique identifier.
+        # The list of evaluator configurations. This parameter cannot be empty. Within the same task, evaluatorRef takes precedence. Otherwise, name is used as the unique identifier.
         self.evaluators = evaluators
-        # The task execution strategies. Supports a JSON object or JSON string. `backfill` is used for historical data backfill. `continuous` is used for continuous evaluation of new data.
+        # The execution strategies for the task. JSON objects or JSON strings are supported. Set the value to backfill for historical data backfill, or continuous for continuous evaluation of new data.
         self.run_strategies = run_strategies
-        # The task tag key-value pairs. No tags need to be specified by default. Specify tags only when you need to associate or filter tasks by business tags.
+        # The key-value pairs of task tags. This parameter is not required by default. Specify this parameter only when you need to associate or filter tasks by business tags.
         self.tags = tags
-        # The evaluation task mode. `batch` creates a persistent evaluation task.
+        # The mode of the evaluation task. A value of batch creates a persistent evaluation task.
         self.task_mode = task_mode
-        # The task name. The name must be unique among non-deleted tasks under the same user and AgentSpace. The name can be up to 256 characters in length.
+        # The name of the task. The name must be unique among all undeleted tasks within the same AgentSpace for the same user. The name can be up to 256 characters in length.
         self.task_name = task_name
-        # The idempotency token. CloudSpec declares this query parameter, but the backend does not currently perform idempotency comparison.
+        # The idempotency token. CloudSpec declares this query parameter, but the backend does not currently perform idempotency checks.
         self.client_token = client_token
 
     def validate(self):

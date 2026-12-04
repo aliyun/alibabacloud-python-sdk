@@ -12,13 +12,13 @@ class ListEvaluationRunsRequest(DaraModel):
         run_type: str = None,
         status: str = None,
     ):
-        # The number of entries per page. Default value: 20. Maximum value: 100.
+        # The maximum number of results to return per page. Default value: 20. Maximum value: 100.
         self.max_results = max_results
         # The pagination token for the next page.
         self.next_token = next_token
-        # The run type filter condition.
+        # The run type filter.
         self.run_type = run_type
-        # The run status filter condition.
+        # The run status filter.
         self.status = status
 
     def validate(self):

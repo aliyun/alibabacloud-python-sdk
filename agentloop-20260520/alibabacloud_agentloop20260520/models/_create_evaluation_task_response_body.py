@@ -13,9 +13,9 @@ class CreateEvaluationTaskResponseBody(DaraModel):
     ):
         # The request ID.
         self.request_id = request_id
-        # The evaluation task status. After creation, the status is typically `Pending`. After asynchronous orchestration, the status may change to `Running` or `Scheduling`.
+        # The status of the evaluation task. After creation, the status is usually Pending. After asynchronous orchestration, the status may change to Running or Scheduling.
         self.status = status
-        # The evaluation task ID.
+        # The ID of the evaluation task.
         self.task_id = task_id
 
     def validate(self):

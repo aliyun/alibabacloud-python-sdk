@@ -14,11 +14,11 @@ class PreviewPipelineResponseBody(DaraModel):
         meta: main_models.PreviewPipelineResponseBodyMeta = None,
         request_id: str = None,
     ):
-        # data is a collection of sample rows (maps in an array) and contains only the first N rows (up to 5 rows by default). It does not reflect the complete write plan.
+        # The `data` field is a collection of sample rows (maps in an array) and contains only the first N rows (up to 5 rows by default). It does not reflect the complete write plan.
         self.data = data
         # The query metadata.
         self.meta = meta
-        # The request ID, which is used to locate the request during troubleshooting.
+        # The request ID used to locate the request during troubleshooting.
         self.request_id = request_id
 
     def validate(self):
@@ -79,11 +79,11 @@ class PreviewPipelineResponseBodyMeta(DaraModel):
         terms: List[Dict[str, Any]] = None,
         where_query: str = None,
     ):
-        # The Search Processing Language (SPL) statement for aggregation analysis.
+        # The SPL statement for aggregation analysis.
         self.agg_query = agg_query
-        # meta.columnTypes provides a mapping from column names to data types, such as string, long, double, and json.
+        # The `meta.columnTypes` field provides a mapping from column names to data types, such as string, long, double, and json.
         self.column_types = column_types
-        # The number of matched log entries. For Object Storage Service (OSS) sources, the actual number of sample rows is returned.
+        # The number of matched log entries. For OSS sources, the actual number of sample rows is returned.
         self.count = count
         # The number of consumed CPU cores.
         self.cpu_cores = cpu_cores
@@ -99,7 +99,7 @@ class PreviewPipelineResponseBodyMeta(DaraModel):
         self.is_accurate = is_accurate
         # The list of result column names.
         self.keys = keys
-        # The maximum number of returned result rows.
+        # The maximum number of rows returned in the result.
         self.limited = limited
         # The query mode identifier.
         self.mode = mode
@@ -107,11 +107,11 @@ class PreviewPipelineResponseBodyMeta(DaraModel):
         self.processed_bytes = processed_bytes
         # The number of processed log rows.
         self.processed_rows = processed_rows
-        # The Simple Log Service (SLS) query progress. A value of Complete indicates that the query is completed.
+        # The SLS query progress. A value of Complete indicates that the query is completed.
         self.progress = progress
         # The number of bytes of scanned raw data.
         self.scan_bytes = scan_bytes
-        # The dataset schema of the final pipeline output. The key is the field name, and the type in the value supports text, long, double, and json. The field order is subject to keys.
+        # The final output dataset schema of the pipeline. The keys are field names, and the type in the values supports text, long, double, and json. The field order is subject to keys.
         self.schema = schema
         # The number of rows skipped in the preview sample, such as rows filtered by the processing chain. This field is omitted if it is not counted or the count is 0.
         self.skipped_rows = skipped_rows

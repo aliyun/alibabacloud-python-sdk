@@ -26,17 +26,17 @@ class CreateEvaluatorRequest(DaraModel):
     ):
         # The list of annotation tags.
         self.annotations = annotations
-        # The evaluator configuration. For LLM or AGENT evaluators, the configuration typically includes prompt, variables, and outputSchema. For CODE evaluators, it typically includes codeType, faasConfig, variables, and parameters.
+        # The evaluator configuration. LLM and AGENT evaluators typically include prompt, variables, and outputSchema. CODE evaluators typically include codeType, faasConfig, variables, and parameters.
         self.config = config
-        # The description of the evaluator. The description can be up to 256 characters in length.
+        # The evaluator description. It can be up to 256 characters in length.
         self.description = description
-        # The display name. The name can be up to 128 characters in length.
+        # The display name. It can be up to 128 characters in length.
         self.display_name = display_name
-        # The name of the evaluation metric.
+        # The evaluation metric name.
         # 
         # This parameter is required.
         self.metric_name = metric_name
-        # The name of the evaluator. The name cannot start with a system-reserved prefix and can be up to 128 characters in length.
+        # The evaluator name. It cannot start with a system-reserved prefix and can be up to 128 characters in length.
         # 
         # This parameter is required.
         self.name = name
@@ -46,7 +46,7 @@ class CreateEvaluatorRequest(DaraModel):
         self.skills = skills
         # The initial version status. Set this parameter to DRAFT to save the evaluator as a draft. If you omit this parameter, the initial version is directly published.
         self.status = status
-        # The type of the evaluator. `LLM` indicates an inner join model evaluation tool for large language models, `AGENT` indicates a StarOps digital employee evaluator, and `CODE` indicates a code evaluator.
+        # The evaluator type. `LLM` indicates an inner join large model evaluation evaluator, `AGENT` indicates a StarOps digital employee evaluator, and `CODE` indicates a code evaluator.
         # 
         # This parameter is required.
         self.type = type
@@ -56,7 +56,7 @@ class CreateEvaluatorRequest(DaraModel):
         self.version = version
         # The version description.
         self.version_description = version_description
-        # The idempotency token. CloudSpec declares this query parameter, but the backend does not currently perform idempotency checks.
+        # The idempotency token. CloudSpec declares this query parameter, but the backend does not perform idempotency checks.
         self.client_token = client_token
 
     def validate(self):
@@ -176,7 +176,7 @@ class CreateEvaluatorRequestSkills(DaraModel):
         self.enable = enable
         # The complete list of files for the skill. The list must include SKILL.md in the root directory.
         self.files = files
-        # The name of the skill. The name must be unique in the list of skills submitted in this request.
+        # The skill name. It must be unique in the submitted skill list.
         self.skill_name = skill_name
 
     def validate(self):
@@ -239,7 +239,7 @@ class CreateEvaluatorRequestSkillsFiles(DaraModel):
     ):
         # The text content of the file.
         self.content = content
-        # The path of the file relative to the root directory of the skill.
+        # The path of the file relative to the skill root directory.
         self.name = name
 
     def validate(self):

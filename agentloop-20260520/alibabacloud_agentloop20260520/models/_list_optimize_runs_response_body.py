@@ -24,7 +24,7 @@ class ListOptimizeRunsResponseBody(DaraModel):
         self.optimize_runs = optimize_runs
         # The request ID.
         self.request_id = request_id
-        # The total count.
+        # The total number of entries.
         self.total_count = total_count
 
     def validate(self):
@@ -111,7 +111,7 @@ class ListOptimizeRunsResponseBodyOptimizeRuns(DaraModel):
         self.error_code = error_code
         # The error message.
         self.error_message = error_message
-        # The execution summary and finite-state information. Complete result references, frozen outputs, and publish receipts can be obtained by calling GetOptimizeRun.
+        # The execution summary and finite-state information. Full result references, frozen outputs, and publish receipts are retrieved by calling GetOptimizeRun.
         self.extra = extra
         # The completion time.
         self.finish_time = finish_time
@@ -127,11 +127,11 @@ class ListOptimizeRunsResponseBodyOptimizeRuns(DaraModel):
         self.start_time = start_time
         # The execution status.
         self.status = status
-        # The number of analysis trajectories.
+        # The number of analyzed trajectories.
         self.trajectory_count = trajectory_count
         # The trigger type.
         self.trigger_type = trigger_type
-        # The task type snapshot.
+        # The snapshot of the task type.
         self.type = type
         # The end time of the analysis window, in UNIX seconds.
         self.window_end_time = window_end_time

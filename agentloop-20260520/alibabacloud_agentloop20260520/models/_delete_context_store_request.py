@@ -9,7 +9,7 @@ class DeleteContextStoreRequest(DaraModel):
         self,
         delete_output_dataset: bool = None,
     ):
-        # Specifies whether to simultaneously delete the memory output dataset (memory type). Default value: false.
+        # Specifies whether to simultaneously delete the memory output dataset of the memory type. Default value: false.
         self.delete_output_dataset = delete_output_dataset
 
     def validate(self):

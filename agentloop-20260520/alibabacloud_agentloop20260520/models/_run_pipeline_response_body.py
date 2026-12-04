@@ -17,7 +17,7 @@ class RunPipelineResponseBody(DaraModel):
         self.agent_space_name = agent_space_name
         # The name of the pipeline.
         self.pipeline_name = pipeline_name
-        # The request ID, which is used to locate the request during troubleshooting.
+        # The request ID used to locate the request during troubleshooting.
         self.request_id = request_id
         # The ID of the run created by this trigger.
         self.run_id = run_id

@@ -15,7 +15,7 @@ class GetEvaluatorSkillRequest(DaraModel):
         # 
         # This parameter is required.
         self.agent_space = agent_space
-        # The version number of the custom evaluator to which the queried skill belongs. If omitted, the latestVersion of the evaluator is used. The revision number of the skill itself is specified by version.
+        # The version number of the custom evaluator to which the skill to query belongs. If omitted, the latestVersion of the evaluator is used. The revision number of the skill itself is specified by version.
         self.evaluator_version = evaluator_version
         # The version of the skill.
         self.version = version

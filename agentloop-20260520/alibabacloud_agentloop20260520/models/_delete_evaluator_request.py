@@ -9,7 +9,7 @@ class DeleteEvaluatorRequest(DaraModel):
         self,
         version: str = None,
     ):
-        # The version to delete. If this parameter is not specified, the entire evaluator is deleted.
+        # Specifies the version to delete. If this parameter is not specified, the entire evaluator is deleted.
         self.version = version
 
     def validate(self):

@@ -16,19 +16,19 @@ class ListEvaluationTasksRequest(DaraModel):
         task_mode: str = None,
         task_name: str = None,
     ):
-        # The name of the AgentSpace.
+        # The AgentSpace name.
         self.agent_space = agent_space
         # The filter condition for the task source. If not specified, tasks from the default source are queried.
         self.channel = channel
         # The data source type of the evaluation object. Use trace for trace evaluation.
         self.data_type = data_type
-        # The number of entries to return per page. The default value is 20, and the maximum value is 100.
+        # The number of entries to return per page. The backend default is 20, and the maximum is 100.
         self.max_results = max_results
         # The pagination token for the next page, obtained from the previous response.
         self.next_token = next_token
         # The filter condition for the evaluation task status.
         self.status = status
-        # The mode of the evaluation task. If not specified, the backend defaults to batch.
+        # The evaluation task mode. If not specified, the backend defaults to batch.
         self.task_mode = task_mode
         # The fuzzy search condition for the task name.
         self.task_name = task_name

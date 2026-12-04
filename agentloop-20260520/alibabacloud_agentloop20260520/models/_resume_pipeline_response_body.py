@@ -22,9 +22,9 @@ class ResumePipelineResponseBody(DaraModel):
         self.next_trigger_time = next_trigger_time
         # The name of the pipeline.
         self.pipeline_name = pipeline_name
-        # The request ID used to locate the request during troubleshooting.
+        # The request ID, which is used to locate the request during troubleshooting.
         self.request_id = request_id
-        # The scheduling status, which is fixed to Active.
+        # The scheduling status. The value is fixed to Active.
         self.schedule_status = schedule_status
 
     def validate(self):

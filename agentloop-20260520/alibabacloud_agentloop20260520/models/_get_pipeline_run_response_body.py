@@ -64,7 +64,7 @@ class GetPipelineRunResponseBody(DaraModel):
         self.pipeline_snapshot = pipeline_snapshot
         # The request ID used to locate the request during troubleshooting.
         self.request_id = request_id
-        # The inline run results. This field is returned only when output.inline is set to true during triggering.
+        # The inline run results. This field is returned only when output.inline is set to true during the trigger.
         self.results = results
         # Run Id
         self.run_id = run_id
@@ -76,7 +76,7 @@ class GetPipelineRunResponseBody(DaraModel):
         self.stats = stats
         # The run status. Valid values: Pending, Running, Succeeded, Failed, and Cancelled.
         self.status = status
-        # The frozen task version number.
+        # The frozen node version number.
         self.task_version = task_version
         # The end time of the data window in UNIX seconds.
         self.to_time = to_time
@@ -379,7 +379,7 @@ class GetPipelineRunResponseBodyNodeExecutions(DaraModel):
     ):
         # The number of execution attempts.
         self.attempt = attempt
-        # The completion event ID.
+        # The completion event identifier.
         self.completion_event_id = completion_event_id
         # The node error code.
         self.error_code = error_code
@@ -758,7 +758,7 @@ class GetPipelineRunResponseBodyAsyncNodes(DaraModel):
         self.output_tokens = output_tokens
         # The total number of stage records.
         self.record_count = record_count
-        # Specifies whether the node is routed to the downstream stage.
+        # Indicates whether the node has been routed to the downstream stage.
         self.routed = routed
         # The latest signal type.
         self.signal_type = signal_type

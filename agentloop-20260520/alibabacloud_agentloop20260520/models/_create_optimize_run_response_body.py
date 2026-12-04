@@ -13,7 +13,7 @@ class CreateOptimizeRunResponseBody(DaraModel):
         optimize_run_id: str = None,
         request_id: str = None,
     ):
-        # The details of the created run. You can call the GetOptimizeRun operation to query the subsequent status.
+        # The details of the created run. You can call GetOptimizeRun to query the subsequent status.
         self.optimize_run = optimize_run
         # The run ID.
         self.optimize_run_id = optimize_run_id

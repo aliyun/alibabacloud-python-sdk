@@ -12,13 +12,13 @@ class ListEvaluatorSkillsRequest(DaraModel):
         max_results: int = None,
         next_token: str = None,
     ):
-        # The AgentSpace name.
+        # The name of the AgentSpace.
         # 
         # This parameter is required.
         self.agent_space = agent_space
-        # The custom evaluator version for which to query the list of skills. If omitted, the latestVersion of the evaluator is used.
+        # The version number of the custom evaluator for which to query the skill list. If omitted, the latestVersion of the evaluator is used.
         self.evaluator_version = evaluator_version
-        # The maximum number of results per page.
+        # The maximum number of items per page.
         self.max_results = max_results
         # The pagination token for the next page.
         self.next_token = next_token

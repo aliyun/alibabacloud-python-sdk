@@ -14,7 +14,7 @@ class PausePipelineResponseBody(DaraModel):
         request_id: str = None,
         schedule_status: str = None,
     ):
-        # The name of the AgentSpace where the pipeline is located.
+        # The name of the AgentSpace.
         self.agent_space_name = agent_space_name
         # The pause time in ISO 8601 UTC format.
         # 
@@ -26,7 +26,7 @@ class PausePipelineResponseBody(DaraModel):
         self.pipeline_name = pipeline_name
         # The request ID, which is used to locate the request during troubleshooting.
         self.request_id = request_id
-        # The scheduling status, which is fixed to Paused.
+        # The scheduling status. The value is fixed to Paused.
         self.schedule_status = schedule_status
 
     def validate(self):

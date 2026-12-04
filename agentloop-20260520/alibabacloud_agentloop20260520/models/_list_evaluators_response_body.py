@@ -97,7 +97,7 @@ class ListEvaluatorsResponseBodyEvaluators(DaraModel):
     ):
         # The list of annotation tags.
         self.annotations = annotations
-        # The creation time, as a UNIX timestamp in seconds.
+        # The creation time. The value is a UNIX timestamp in seconds.
         self.created_at = created_at
         # The evaluator description.
         self.description = description
@@ -111,13 +111,13 @@ class ListEvaluatorsResponseBodyEvaluators(DaraModel):
         self.name = name
         # The evaluator properties.
         self.properties = properties
-        # Specifies whether the evaluator has a default version available for selection in new evaluation tasks or experiment plans.
+        # Specifies whether the evaluator has a default version that can be selected for new evaluation tasks or experiment plans.
         self.selectable = selectable
         # The status of the latest evaluator version. DRAFT indicates a draft, PUBLISHED indicates published, and OFFLINE indicates offline.
         self.status = status
         # The evaluator type.
         self.type = type
-        # The update time, as a UNIX timestamp in seconds.
+        # The update time. The value is a UNIX timestamp in seconds.
         self.updated_at = updated_at
 
     def validate(self):

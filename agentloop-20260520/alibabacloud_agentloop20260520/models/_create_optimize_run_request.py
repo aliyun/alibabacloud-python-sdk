@@ -13,13 +13,13 @@ class CreateOptimizeRunRequest(DaraModel):
         preview: bool = None,
         client_token: str = None,
     ):
-        # The JSON input defined by the task type, preserving the original object or array structure. ExperienceMining accepts a start/end/processTimeMaxNS object. SkillOptimize accepts an inline input array, a skills/window object for SLS, or a skills/records object for ATIF or xTrace. The server validates the input based on the task type and configuration. Memory extraction continues to use the original ContextStore API.
+        # The JSON input defined by the task type, which preserves the original object or array structure. ExperienceMining accepts a start/end/processTimeMaxNS object. SkillOptimize accepts an inline input array, a skills/window object for SLS, or a skills/records object for ATIF or xTrace. The server validates the input based on the task type and configuration. Memory extraction continues to use the original ContextStore API.
         # 
         # This parameter is required.
         self.input = input
-        # Specifies whether to execute an independent pre-run of the complete algorithm. The pre-run generates candidate results and evidence without publishing them to the target dataset or advancing the formal run history. A formal run executes the algorithm independently.
+        # Specifies whether to execute an independent preview run of the full algorithm. A preview run generates candidate results and evidence, but does not publish them to the destination dataset or advance the formal run history. A formal run executes the algorithm independently.
         self.preview = preview
-        # The idempotency token. Use the same value when you retry the same creation request.
+        # The idempotency token. Use the same value when retrying the same creation request.
         self.client_token = client_token
 
     def validate(self):

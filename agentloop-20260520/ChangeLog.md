@@ -1,3 +1,10 @@
+2026-12-04 Version: 2.8.3
+- Update API CreateDataset: add request parameters body.ttlDays.
+- Update API GetDataset: add response parameters Body.ttlDays.
+- Update API ListDatasets: add response parameters Body.datasets.$.ttlDays.
+- Update API UpdateDataset: add request parameters body.ttlDays.
+
+
 2026-12-03 Version: 2.8.2
 - Generated python 2026-05-20 for AgentLoop.
 

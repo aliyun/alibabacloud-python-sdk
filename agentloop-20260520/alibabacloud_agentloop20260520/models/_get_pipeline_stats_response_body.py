@@ -22,9 +22,9 @@ class GetPipelineStatsResponseBody(DaraModel):
         self.end_time = end_time
         # The statistical granularity.
         self.granularity = granularity
-        # The name of the pipeline.
+        # The pipeline name.
         self.pipeline_name = pipeline_name
-        # The request ID used to locate the request during troubleshooting.
+        # The request ID, which is used to locate the request during troubleshooting.
         self.request_id = request_id
         # The start time of the statistical window in UNIX seconds.
         self.start_time = start_time
@@ -124,7 +124,7 @@ class GetPipelineStatsResponseBodyTimeSeries(DaraModel):
         self.processed_rows = processed_rows
         # The number of runs.
         self.runs = runs
-        # The number of succeeded runs.
+        # The number of successful runs.
         self.succeeded_runs = succeeded_runs
         # The start timestamp of the time bucket in UNIX seconds.
         self.timestamp = timestamp
@@ -209,15 +209,15 @@ class GetPipelineStatsResponseBodySummary(DaraModel):
     ):
         # The average execution duration in milliseconds.
         self.avg_elapsed_ms = avg_elapsed_ms
-        # The number of cancelled runs.
+        # The number of canceled runs.
         self.cancelled_runs = cancelled_runs
         # The committed watermark in UNIX seconds.
         self.committed_watermark = committed_watermark
         # The number of failed runs.
         self.failed_runs = failed_runs
-        # The schedule lag in seconds, calculated as the current time minus the watermark.
+        # The scheduling lag in seconds, calculated as now minus the watermark.
         self.schedule_lag_seconds = schedule_lag_seconds
-        # The number of succeeded runs.
+        # The number of successful runs.
         self.succeeded_runs = succeeded_runs
         # The success rate, ranging from 0 to 1.
         self.success_rate = success_rate
@@ -229,7 +229,7 @@ class GetPipelineStatsResponseBodySummary(DaraModel):
         self.total_processed_bytes = total_processed_bytes
         # The total number of processed rows.
         self.total_processed_rows = total_processed_rows
-        # The total number of runs in the window.
+        # The total number of runs within the window.
         self.total_runs = total_runs
 
     def validate(self):

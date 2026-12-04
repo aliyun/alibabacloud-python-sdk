@@ -24,9 +24,9 @@ class UpdateEvaluatorRequest(DaraModel):
     ):
         # The list of annotation tags.
         self.annotations = annotations
-        # The configuration for the new version. This parameter is typically required when version is specified.
+        # The configuration for the new version. This parameter is typically required when `version` is specified.
         self.config = config
-        # Specifies whether to create a new draft. Set to true to create a new draft, or false to update a specified existing draft. When this parameter is specified, the version status defaults to DRAFT.
+        # Specifies whether to create a new draft. A value of true creates a new draft, and a value of false updates a specified existing draft. When this parameter is specified, the version status defaults to DRAFT.
         self.create_version = create_version
         # The description of the evaluator.
         self.description = description
@@ -150,7 +150,7 @@ class UpdateEvaluatorRequestSkills(DaraModel):
         self.enable = enable
         # The complete list of files for the skill, which must include SKILL.md in the root directory.
         self.files = files
-        # The name of the skill, which must be unique in the list of skills submitted in this request.
+        # The name of the skill, which must be unique within the list of skills submitted in this request.
         self.skill_name = skill_name
 
     def validate(self):

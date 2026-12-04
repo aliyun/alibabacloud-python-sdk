@@ -19,11 +19,12 @@ class GetDatasetResponseBody(DaraModel):
         region_id: str = None,
         request_id: str = None,
         schema: Dict[str, main_models.IndexKey] = None,
+        ttl_days: int = None,
         update_time: str = None,
     ):
         # The name of the agent space.
         self.agent_space = agent_space
-        # The time when the resource was created, in RFC 3339 format.
+        # The time when the resource was created in RFC 3339 format.
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
         self.create_time = create_time
@@ -37,11 +38,13 @@ class GetDatasetResponseBody(DaraModel):
         self.labels = labels
         # The region ID.
         self.region_id = region_id
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
         # The table schema of the dataset.
         self.schema = schema
-        # The time when the resource was last updated, in RFC 3339 format.
+        # The data retention period in days.
+        self.ttl_days = ttl_days
+        # The time when the resource was last updated in RFC 3339 format.
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
         self.update_time = update_time
@@ -86,6 +89,9 @@ class GetDatasetResponseBody(DaraModel):
             for k1, v1 in self.schema.items():
                 result['schema'][k1] = v1.to_map() if v1 else None
 
+        if self.ttl_days is not None:
+            result['ttlDays'] = self.ttl_days
+
         if self.update_time is not None:
             result['updateTime'] = self.update_time
 
@@ -122,6 +128,9 @@ class GetDatasetResponseBody(DaraModel):
             for k1, v1 in m.get('schema').items():
                 temp_model = main_models.IndexKey()
                 self.schema[k1] = temp_model.from_map(v1)
+
+        if m.get('ttlDays') is not None:
+            self.ttl_days = m.get('ttlDays')
 
         if m.get('updateTime') is not None:
             self.update_time = m.get('updateTime')

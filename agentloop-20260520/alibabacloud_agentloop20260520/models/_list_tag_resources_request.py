@@ -15,7 +15,7 @@ class ListTagResourcesRequest(DaraModel):
         resource_type: str = None,
         tag: List[main_models.ListTagResourcesRequestTag] = None,
     ):
-        # The pagination token. If no next page exists, this value is empty.
+        # The pagination token. An empty value indicates that no next page is available.
         self.next_token = next_token
         # The list of resource IDs.
         self.resource_id = resource_id
@@ -23,7 +23,7 @@ class ListTagResourcesRequest(DaraModel):
         # 
         # This parameter is required.
         self.resource_type = resource_type
-        # The tag filter conditions. Multiple conditions are combined by using the AND operator. At least one of resourceId and tag must be specified.
+        # The tag filter conditions. Multiple conditions are combined with the AND operator. At least one of resourceId and tag must be specified.
         self.tag = tag
 
     def validate(self):
@@ -80,7 +80,7 @@ class ListTagResourcesRequestTag(DaraModel):
     ):
         # The tag key.
         self.key = key
-        # The tag value. If this parameter is omitted, the system matches resources that have the specified key. An empty string exactly matches an empty value. Null values are not allowed.
+        # The tag value.
         self.value = value
 
     def validate(self):

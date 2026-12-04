@@ -27,37 +27,37 @@ class GetEvaluationRunResponseBody(DaraModel):
         total_count: int = None,
         updated_at: int = None,
     ):
-        # The creation time. The value is a UNIX timestamp in seconds.
+        # The creation time, specified as a UNIX timestamp in seconds.
         self.created_at = created_at
-        # The end time of the run data window. The value is a UNIX timestamp in seconds.
+        # The end time of the data window for the run, specified as a UNIX timestamp in seconds.
         self.data_end_time = data_end_time
-        # The start time of the run data window. The value is a UNIX timestamp in seconds.
+        # The start time of the data window for the run, specified as a UNIX timestamp in seconds.
         self.data_start_time = data_start_time
-        # The progress list by evaluator dimension.
+        # The progress list for each evaluator.
         self.evaluator_progress = evaluator_progress
-        # The snapshot of the evaluator configuration when the run is created. The value is a JSON string.
+        # The snapshot of the evaluator configuration when the run was created. The value is a JSON string.
         self.evaluators = evaluators
         # The number of failed items.
         self.failed_count = failed_count
-        # The snapshot of the evaluator quality scores and coverage for the current run. This field is empty if the feature is not enabled.
+        # The snapshot of evaluator quality scores and coverage for the current run. This field is empty if the feature is not enabled.
         self.quality_metrics = quality_metrics
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # The ID of the run.
+        # The run ID.
         self.run_id = run_id
-        # The name of the run.
+        # The run name.
         self.run_name = run_name
-        # The type of the run.
+        # The run type.
         self.run_type = run_type
-        # The status of the run.
+        # The run status.
         self.status = status
         # The number of successful items.
         self.success_count = success_count
-        # The ID of the evaluation task.
+        # The evaluation task ID.
         self.task_id = task_id
-        # The total number of evaluated items.
+        # The total number of evaluation items.
         self.total_count = total_count
-        # The update time. The value is a UNIX timestamp in seconds.
+        # The update time, specified as a UNIX timestamp in seconds.
         self.updated_at = updated_at
 
     def validate(self):
@@ -186,7 +186,7 @@ class GetEvaluationRunResponseBodyEvaluatorProgress(DaraModel):
         success_count: int = None,
         total_count: int = None,
     ):
-        # The name of the evaluator.
+        # The evaluator name.
         self.evaluator_name = evaluator_name
         # The number of failed items for the evaluator.
         self.failed_count = failed_count

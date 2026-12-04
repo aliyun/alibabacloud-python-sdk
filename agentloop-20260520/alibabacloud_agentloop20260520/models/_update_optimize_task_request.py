@@ -13,9 +13,9 @@ class UpdateOptimizeTaskRequest(DaraModel):
         status: str = None,
         client_token: str = None,
     ):
-        # The type-related configurations. Optional prompts for ExperienceMining or SkillOptimize support only inline Markdown, and the body is saved to inputs.prompt.content (non-empty UTF-8, up to 16 KiB).
+        # The type-related configurations. For ExperienceMining or SkillOptimize, optional prompts support only inline Markdown. The main text is saved to inputs.prompt.content, which must be a non-empty UTF-8 string of up to 16 KiB.
         self.config = config
-        # The status of the task. Valid values: Enabled and Disabled.
+        # The task status. Valid values: Enabled, Disabled.
         self.status = status
         # The idempotency token.
         self.client_token = client_token

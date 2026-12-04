@@ -18,13 +18,13 @@ class ListEvaluationRunsResponseBody(DaraModel):
     ):
         # The list of run summaries.
         self.evaluation_runs = evaluation_runs
-        # The number of entries per page used in this request.
+        # The maximum number of results per page used in this request.
         self.max_results = max_results
         # The pagination token for the next page. An empty value indicates that no more pages are available.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
-        # The total number of runs that match the filter conditions.
+        # The total number of runs that meet the conditions.
         self.total_count = total_count
 
     def validate(self):
@@ -95,13 +95,13 @@ class ListEvaluationRunsResponseBodyEvaluationRuns(DaraModel):
         total_count: int = None,
         updated_at: int = None,
     ):
-        # The creation time, in seconds-level UNIX timestamp.
+        # The creation time. The value is a UNIX timestamp in seconds.
         self.created_at = created_at
-        # The end time of the data window for this run, in seconds-level UNIX timestamp.
+        # The end time of the data window for this run. The value is a UNIX timestamp in seconds.
         self.data_end_time = data_end_time
-        # The start time of the data window for this run, in seconds-level UNIX timestamp.
+        # The start time of the data window for this run. The value is a UNIX timestamp in seconds.
         self.data_start_time = data_start_time
-        # The number of failed entries.
+        # The number of failed evaluations.
         self.failed_count = failed_count
         # The run ID.
         self.run_id = run_id
@@ -111,13 +111,13 @@ class ListEvaluationRunsResponseBodyEvaluationRuns(DaraModel):
         self.run_type = run_type
         # The run status.
         self.status = status
-        # The number of successful entries.
+        # The number of successful evaluations.
         self.success_count = success_count
         # The evaluation task ID.
         self.task_id = task_id
-        # The total number of evaluation entries.
+        # The total number of evaluations.
         self.total_count = total_count
-        # The update time, in seconds-level UNIX timestamp.
+        # The update time. The value is a UNIX timestamp in seconds.
         self.updated_at = updated_at
 
     def validate(self):

@@ -15,11 +15,11 @@ class GetContextStoreAPIKeyResponseBody(DaraModel):
         region_id: str = None,
         request_id: str = None,
     ):
-        # The name of the associated AgentSpace.
+        # The name of the AgentSpace to which the API key belongs.
         self.agent_space = agent_space
         # The masked prefix of the API key, such as sk-abcd****. The full plaintext is not returned for security reasons.
         self.api_key = api_key
-        # The name of the associated context store.
+        # The name of the context store to which the API key belongs.
         self.context_store_name = context_store_name
         # The time when the API key was created, in ISO 8601 UTC format.
         # 
@@ -27,9 +27,9 @@ class GetContextStoreAPIKeyResponseBody(DaraModel):
         self.create_time = create_time
         # The display name of the API key.
         self.name = name
-        # The region ID of the API key.
+        # The ID of the region where the API key resides.
         self.region_id = region_id
-        # The request ID, which is used to locate the request during troubleshooting.
+        # The request ID used to locate the request during troubleshooting.
         self.request_id = request_id
 
     def validate(self):

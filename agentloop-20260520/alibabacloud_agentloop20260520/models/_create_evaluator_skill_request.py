@@ -19,23 +19,23 @@ class CreateEvaluatorSkillRequest(DaraModel):
         skill_name: str = None,
         client_token: str = None,
     ):
-        # The name of the AgentSpace.
+        # The AgentSpace name.
         # 
         # This parameter is required.
         self.agent_space = agent_space
-        # The description of the skill.
+        # The skill description.
         self.description = description
         # The display name of the skill.
         self.display_name = display_name
         # Specifies whether to enable the skill.
         self.enable = enable
-        # The target evaluator version number for creating the skill. If omitted, the latestVersion of the evaluator is used.
+        # The target evaluator version for creating the skill. If omitted, the latestVersion of the evaluator is used.
         self.evaluator_version = evaluator_version
         # The list of skill files.
         # 
         # This parameter is required.
         self.files = files
-        # The name of the skill.
+        # The skill name.
         # 
         # This parameter is required.
         self.skill_name = skill_name
@@ -119,15 +119,15 @@ class CreateEvaluatorSkillRequestFiles(DaraModel):
         name: str = None,
         remark: str = None,
     ):
-        # The content of the skill file.
+        # The skill file content.
         # 
         # This parameter is required.
         self.content = content
-        # The name of the skill file.
+        # The skill file name.
         # 
         # This parameter is required.
         self.name = name
-        # The remark of the file.
+        # The file remark.
         self.remark = remark
 
     def validate(self):

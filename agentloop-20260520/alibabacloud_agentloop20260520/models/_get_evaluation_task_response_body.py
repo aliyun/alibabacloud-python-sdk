@@ -33,11 +33,11 @@ class GetEvaluationTaskResponseBody(DaraModel):
         self.agent_space = agent_space
         # The source of the task.
         self.channel = channel
-        # The data source and execution configurations. Tasks with `dataType=trace` typically include the `project`, `storeName`, and `dataScope` fields populated by the backend.
+        # The data source and execution configurations. Tasks with dataType=trace typically include the project, storeName, and dataScope fields populated by the backend.
         self.config = config
-        # The creation time, represented as a UNIX timestamp in seconds.
+        # The creation time. The value is a UNIX timestamp in seconds.
         self.created_at = created_at
-        # The filter conditions for evaluation data. The backend returns this value as a JSON string.
+        # The filter conditions for the evaluation data. The backend returns this value as a JSON string.
         self.data_filter = data_filter
         # The data source type of the evaluation object.
         self.data_type = data_type
@@ -45,7 +45,7 @@ class GetEvaluationTaskResponseBody(DaraModel):
         self.description = description
         # The list of evaluator configurations.
         self.evaluators = evaluators
-        # The quality score and coverage snapshot of the most recent evaluator run. This field is empty when the feature is not enabled.
+        # The quality score and coverage snapshot of the most recent evaluator run. This field is empty when the feature is disabled.
         self.quality_metrics = quality_metrics
         # The region to which the task belongs.
         self.region_id = region_id
@@ -55,7 +55,7 @@ class GetEvaluationTaskResponseBody(DaraModel):
         self.run_strategy_config = run_strategy_config
         # The status of the evaluation task.
         self.status = status
-        # The key-value pairs of task tags. This field is empty when no tags are set.
+        # The key-value pairs of the task tags. This field is empty if no tags are set.
         self.tags = tags
         # The ID of the evaluation task.
         self.task_id = task_id
@@ -63,7 +63,7 @@ class GetEvaluationTaskResponseBody(DaraModel):
         self.task_mode = task_mode
         # The name of the task.
         self.task_name = task_name
-        # The last update time, represented as a UNIX timestamp in seconds.
+        # The last update time. The value is a UNIX timestamp in seconds.
         self.updated_at = updated_at
 
     def validate(self):

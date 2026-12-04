@@ -12,17 +12,17 @@ class UntagResourcesShrinkRequest(DaraModel):
         resource_type: str = None,
         tag_key_shrink: str = None,
     ):
-        # Specifies whether to disassociate all user-defined tags. Valid values: true, false, and an empty string. If this parameter is not specified or is set to an empty string, it is treated as false. The value true indicates that all tags are disassociated only when the tagKey parameter is not specified or is an empty array.
+        # Specifies whether to disassociate all user-defined tags. Valid values: "true", "false", and "". If this parameter is not specified or is set to an empty string, it is treated as false. The value "true" indicates that all tags are disassociated only when the tagKey parameter is not specified or is an empty array.
         self.all = all
         # The list of resource IDs.
         # 
         # This parameter is required.
         self.resource_id_shrink = resource_id_shrink
-        # The resource type. The value is fixed to agentspace.
+        # The resource type. Set the value to agentspace.
         # 
         # This parameter is required.
         self.resource_type = resource_type
-        # The list of tag keys to disassociate. You can specify up to 20 tag keys, and they must be unique. If this parameter is not empty, it takes precedence over the all parameter.
+        # The list of tag keys to disassociate. You can specify up to 20 tag keys, and duplicate keys are not allowed. If this parameter is not empty, it takes precedence over the all parameter.
         self.tag_key_shrink = tag_key_shrink
 
     def validate(self):

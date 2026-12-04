@@ -20,11 +20,11 @@ class ListEvaluationTasksResponseBody(DaraModel):
         self.evaluation_tasks = evaluation_tasks
         # The number of entries per page used for this request.
         self.max_results = max_results
-        # The pagination token for the next page. An empty value indicates that there is no next page.
+        # The pagination token for the next page. An empty value indicates that there are no more pages.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
-        # The total number of records. The backend queries the total count only on the first page, so this field may be empty on subsequent pages.
+        # The total number of records. The backend queries the total count only on the first page, so it may be empty on subsequent pages.
         self.total_count = total_count
 
     def validate(self):
@@ -97,7 +97,7 @@ class ListEvaluationTasksResponseBodyEvaluationTasks(DaraModel):
     ):
         # The data source and execution configuration summary.
         self.config = config
-        # The creation time, represented as a UNIX timestamp in seconds.
+        # The creation time, in seconds as a UNIX timestamp.
         self.created_at = created_at
         # The data source type of the evaluation object.
         self.data_type = data_type
@@ -117,7 +117,7 @@ class ListEvaluationTasksResponseBodyEvaluationTasks(DaraModel):
         self.task_mode = task_mode
         # The task name.
         self.task_name = task_name
-        # The last update time, represented as a UNIX timestamp in seconds.
+        # The last update time, in seconds as a UNIX timestamp.
         self.updated_at = updated_at
 
     def validate(self):

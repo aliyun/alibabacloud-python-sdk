@@ -11,7 +11,7 @@ class CreateEvaluatorResponseBody(DaraModel):
         request_id: str = None,
         version: str = None,
     ):
-        # The name of the evaluator.
+        # The evaluator name.
         self.name = name
         # The request ID.
         self.request_id = request_id

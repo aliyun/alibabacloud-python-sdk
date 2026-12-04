@@ -14,11 +14,11 @@ class TerminatePipelineResponseBody(DaraModel):
         terminate_time: str = None,
         terminated_reason: str = None,
     ):
-        # The name of the AgentSpace where the pipeline is located.
+        # The name of the AgentSpace.
         self.agent_space_name = agent_space_name
         # The name of the pipeline.
         self.pipeline_name = pipeline_name
-        # The request ID, which is used to locate the request during troubleshooting.
+        # The request ID used to locate the request during troubleshooting.
         self.request_id = request_id
         # The scheduling status. The value is fixed to Terminated, which is an irreversible desired state.
         self.schedule_status = schedule_status

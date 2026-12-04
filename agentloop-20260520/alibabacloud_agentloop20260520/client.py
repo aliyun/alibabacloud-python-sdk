@@ -611,6 +611,8 @@ class Client(OpenApiClient):
             body['description'] = request.description
         if not DaraCore.is_null(request.schema):
             body['schema'] = request.schema
+        if not DaraCore.is_null(request.ttl_days):
+            body['ttlDays'] = request.ttl_days
         req = open_api_util_models.OpenApiRequest(
             headers = headers,
             query = Utils.query(query),
@@ -650,6 +652,8 @@ class Client(OpenApiClient):
             body['description'] = request.description
         if not DaraCore.is_null(request.schema):
             body['schema'] = request.schema
+        if not DaraCore.is_null(request.ttl_days):
+            body['ttlDays'] = request.ttl_days
         req = open_api_util_models.OpenApiRequest(
             headers = headers,
             query = Utils.query(query),
@@ -6928,6 +6932,8 @@ class Client(OpenApiClient):
             body['renames'] = request.renames
         if not DaraCore.is_null(request.schema):
             body['schema'] = request.schema
+        if not DaraCore.is_null(request.ttl_days):
+            body['ttlDays'] = request.ttl_days
         req = open_api_util_models.OpenApiRequest(
             headers = headers,
             query = Utils.query(query),
@@ -6968,6 +6974,8 @@ class Client(OpenApiClient):
             body['renames'] = request.renames
         if not DaraCore.is_null(request.schema):
             body['schema'] = request.schema
+        if not DaraCore.is_null(request.ttl_days):
+            body['ttlDays'] = request.ttl_days
         req = open_api_util_models.OpenApiRequest(
             headers = headers,
             query = Utils.query(query),

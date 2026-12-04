@@ -16,7 +16,7 @@ class ListEvaluatorSkillsResponseBody(DaraModel):
         skills: List[main_models.ListEvaluatorSkillsResponseBodySkills] = None,
         total: int = None,
     ):
-        # The maximum number of results per page used in this request.
+        # The maximum number of items per page used in the current request.
         self.max_results = max_results
         # The pagination token for the next page.
         self.next_token = next_token
@@ -92,15 +92,15 @@ class ListEvaluatorSkillsResponseBodySkills(DaraModel):
     ):
         # The creation time. CloudSpec declares this field as int64, but the current backend returns the StarOps `createTime` string field.
         self.created_at = created_at
-        # The skill description.
+        # The description of the skill.
         self.description = description
         # The display name.
         self.display_name = display_name
-        # Specifies whether the skill is enabled.
+        # Indicates whether the skill is enabled.
         self.enable = enable
         # The latest version. This field is declared in CloudSpec but is not populated in the current backend response.
         self.latest_version = latest_version
-        # The skill name.
+        # The name of the skill.
         self.skill_name = skill_name
         # The update time. CloudSpec declares this field as int64, but the current backend returns the StarOps `updateTime` string field.
         self.updated_at = updated_at

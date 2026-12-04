@@ -73,9 +73,9 @@ class GetEvaluatorResponseBodyEvaluator(DaraModel):
         self.annotations = annotations
         # The current version configuration.
         self.config = config
-        # The creation time. The value is a UNIX timestamp in seconds.
+        # The time when the evaluator was created. The value is a UNIX timestamp in seconds.
         self.created_at = created_at
-        # The current version number.
+        # The currently returned version number.
         self.current_version = current_version
         # The evaluator description.
         self.description = description
@@ -89,17 +89,17 @@ class GetEvaluatorResponseBodyEvaluator(DaraModel):
         self.name = name
         # The evaluator properties.
         self.properties = properties
-        # Indicates whether this version can be selected when creating an evaluation task or an experiment plan.
+        # Specifies whether this version can be selected when creating an evaluation task or experiment plan.
         self.selectable = selectable
         # The list of business skill summaries for the queried evaluator version.
         self.skills = skills
-        # The version status. DRAFT indicates a draft. PUBLISHED indicates that the version is published. OFFLINE indicates that the version is offline.
+        # The version status. DRAFT indicates a draft, PUBLISHED indicates online, and OFFLINE indicates offline.
         self.status = status
         # The evaluator type.
         self.type = type
-        # The update time. The value is a UNIX timestamp in seconds.
+        # The time when the evaluator was last updated. The value is a UNIX timestamp in seconds.
         self.updated_at = updated_at
-        # The list of versions.
+        # The version list.
         self.versions = versions
 
     def validate(self):
@@ -247,9 +247,9 @@ class GetEvaluatorResponseBodyEvaluatorVersions(DaraModel):
     ):
         # The time when the version was created. The value is a UNIX timestamp in seconds.
         self.created_at = created_at
-        # Indicates whether this version can be selected when creating an evaluation task or an experiment plan.
+        # Specifies whether this version can be selected when creating an evaluation task or experiment plan.
         self.selectable = selectable
-        # The version status. DRAFT indicates a draft. PUBLISHED indicates that the version is published. OFFLINE indicates that the version is offline.
+        # The version status. DRAFT indicates a draft, PUBLISHED indicates online, and OFFLINE indicates offline.
         self.status = status
         # The time when the version was last updated. The value is a UNIX timestamp in seconds.
         self.updated_at = updated_at
@@ -319,11 +319,11 @@ class GetEvaluatorResponseBodyEvaluatorSkills(DaraModel):
     ):
         # The skill revision number used by this evaluator version.
         self.current_version = current_version
-        # The description of the skill purpose.
+        # The skill purpose description.
         self.description = description
         # The display name of the skill.
         self.display_name = display_name
-        # Indicates whether the skill is enabled in the queried evaluator version.
+        # Specifies whether the skill is enabled in the queried evaluator version.
         self.enable = enable
         # The skill name.
         self.skill_name = skill_name

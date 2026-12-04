@@ -10,9 +10,9 @@ class UpdateOptimizeRunResponseBody(DaraModel):
         optimize_run_id: str = None,
         request_id: str = None,
     ):
-        # The ID of the execution instance.
+        # The ID of the run instance.
         self.optimize_run_id = optimize_run_id
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):

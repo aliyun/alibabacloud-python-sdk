@@ -45,27 +45,27 @@ class GetOptimizeRunResponseBody(DaraModel):
         self.finish_time = finish_time
         # The maximum number of attempts.
         self.max_attempts = max_attempts
-        # The ID of the execution instance.
+        # The execution instance ID.
         self.optimize_run_id = optimize_run_id
-        # The name of the optimization task.
+        # The optimization task name.
         self.optimize_task_name = optimize_task_name
         # The current execution progress. The fields are defined by the task type.
         self.progress = progress
         # The request ID.
         self.request_id = request_id
-        # The initial start time.
+        # The first start time.
         self.start_time = start_time
         # The execution status.
         self.status = status
-        # The number of analysis trajectories.
+        # The number of analyzed trajectories.
         self.trajectory_count = trajectory_count
         # The trigger type.
         self.trigger_type = trigger_type
         # The task type snapshot.
         self.type = type
-        # The end time of the analysis window, in UNIX seconds.
+        # The end time of the analysis window in UNIX seconds.
         self.window_end_time = window_end_time
-        # The start time of the analysis window, in UNIX seconds.
+        # The start time of the analysis window in UNIX seconds.
         self.window_start_time = window_start_time
 
     def validate(self):

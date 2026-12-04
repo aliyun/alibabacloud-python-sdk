@@ -16,7 +16,7 @@ class ListOptimizeTasksResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The maximum number of results returned per page.
+        # The maximum number of entries per page.
         self.max_results = max_results
         # The token for the next page.
         self.next_token = next_token
@@ -24,7 +24,7 @@ class ListOptimizeTasksResponseBody(DaraModel):
         self.optimize_tasks = optimize_tasks
         # The request ID.
         self.request_id = request_id
-        # The total number of tasks.
+        # The total number of entries.
         self.total_count = total_count
 
     def validate(self):
@@ -92,13 +92,13 @@ class ListOptimizeTasksResponseBodyOptimizeTasks(DaraModel):
         type: str = None,
         update_time: str = None,
     ):
-        # The scheduling checkpoint, which stores states such as the general scheduling watermark.
+        # The scheduling checkpoint, which stores states such as the general scheduling progress.
         self.checkpoint = checkpoint
-        # The type-specific configuration. For ExperienceMining and SkillOptimize, optional prompts support only inline Markdown, and the body is stored in inputs.prompt.content (non-empty UTF-8, up to 16 KiB).
+        # The type-specific configuration. For ExperienceMining and SkillOptimize, the optional prompt supports only inline Markdown, and the body is saved to inputs.prompt.content (non-empty UTF-8, up to 16 KiB).
         self.config = config
-        # The time when the task was created.
+        # The creation time.
         self.create_time = create_time
-        # The next scheduled trigger time.
+        # The next scheduling trigger time.
         self.next_trigger_time = next_trigger_time
         # The name of the optimization task.
         self.optimize_task_name = optimize_task_name
@@ -108,7 +108,7 @@ class ListOptimizeTasksResponseBodyOptimizeTasks(DaraModel):
         self.status = status
         # The type of the optimization task. Valid values: ExperienceMining, SkillOptimize, EfficiencyAnalysis, SOPGeneration, EvalMining, PolicyMining, and AssetMining.
         self.type = type
-        # The time when the task was updated.
+        # The update time.
         self.update_time = update_time
 
     def validate(self):
