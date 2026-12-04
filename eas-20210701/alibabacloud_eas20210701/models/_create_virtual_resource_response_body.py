@@ -11,9 +11,9 @@ class CreateVirtualResourceResponseBody(DaraModel):
         request_id: str = None,
         virtual_resource_id: str = None,
     ):
-        # The returned message.
+        # The response message.
         self.message = message
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
         # The ID of the virtual resource group.
         self.virtual_resource_id = virtual_resource_id

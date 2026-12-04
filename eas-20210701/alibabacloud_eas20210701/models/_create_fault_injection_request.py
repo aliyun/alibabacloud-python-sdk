@@ -13,7 +13,7 @@ class CreateFaultInjectionRequest(DaraModel):
         fault_type: str = None,
     ):
         # Detailed parameters for each fault type:
-        # 1. CpuFullloadTask (CPU full-load fault)
+        # 1. CpuFullloadTask (CPU full load)
         # `
         # {
         #   "FaultType": "CpuFullloadTask",
@@ -23,7 +23,7 @@ class CreateFaultInjectionRequest(DaraModel):
         #   }
         # }
         # `
-        # 2. MemLoadTask (Memory load fault)
+        # 2. MemLoadTask (Memory load)
         # `
         # {
         #   "FaultType": "MemLoadTask",
@@ -88,7 +88,8 @@ class CreateFaultInjectionRequest(DaraModel):
         # }
         # `
         self.fault_args = fault_args
-        # The fault type. Device faults include CPU full load, memory load, network fault, disk read/write hang, and disk fill.
+        # The fault type.
+        # Device faults: 1. CPU full load; 2. Memory load; 3. Network fault; 4. Disk read/write stress; 5. Disk fill.
         self.fault_type = fault_type
 
     def validate(self):

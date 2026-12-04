@@ -58,7 +58,7 @@ class ListTenantAddonsResponseBodyAddons(DaraModel):
         attributes: Dict[str, str] = None,
         name: str = None,
     ):
-        # The plugin attributes.
+        # The plugin properties.
         self.attributes = attributes
         # The plugin name.
         self.name = name

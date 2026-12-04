@@ -15,13 +15,13 @@ class UpdateServiceInstanceRequest(DaraModel):
         # Specifies whether the current instance is an instance unit.
         self.is_replica = is_replica
         # Specifies whether to isolate the service instance. After an instance is isolated, it is no longer managed by the controller, and a new instance is created. The isolated instance is used to preserve the state or for debugging. Note: An isolated instance cannot be unisolated. Valid values:
-        # - true: The instance is isolated.
+        # - true: Isolates the instance.
         self.detach = detach
         # >This parameter is in invitational preview and is not supported.
         self.hibernate = hibernate
-        # Specifies whether the instance receives traffic. Valid values:
-        # - true: The instance receives traffic.
-        # - false: The instance does not receive traffic.
+        # Specifies whether to receive traffic. Valid values:
+        # - true: Receives traffic.
+        # - false: Does not receive traffic.
         self.isolate = isolate
 
     def validate(self):

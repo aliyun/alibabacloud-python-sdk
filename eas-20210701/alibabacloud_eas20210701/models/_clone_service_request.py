@@ -12,7 +12,7 @@ class CloneServiceRequest(DaraModel):
         labels: Dict[str, str] = None,
         body: str = None,
     ):
-        # The labels for the copied service.
+        # The labels of the copied service.
         self.labels = labels
         # The request body. For more information about parameter settings, see [CreateService](https://help.aliyun.com/document_detail/412086.html).
         self.body = body

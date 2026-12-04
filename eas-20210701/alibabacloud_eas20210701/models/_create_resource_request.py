@@ -18,6 +18,7 @@ class CreateResourceRequest(DaraModel):
         resource_name: str = None,
         resource_type: str = None,
         self_managed_resource_options: main_models.CreateResourceRequestSelfManagedResourceOptions = None,
+        system_disk_performance_level: str = None,
         system_disk_size: int = None,
         usage_mode: str = None,
         zone: str = None,
@@ -29,30 +30,31 @@ class CreateResourceRequest(DaraModel):
         # The billing method. Valid values:
         # - PrePaid: subscription.
         # - PostPaid: pay-as-you-go.
-        # > This parameter is required when ResourceType is set to Dedicated.
+        # This parameter is required when ResourceType is set to Dedicated.
         self.charge_type = charge_type
-        # The number of instances.
-        # > This parameter is required when ResourceType is set to Dedicated.
+        # The number of instances. This parameter is required when ResourceType is set to Dedicated.
         self.ecs_instance_count = ecs_instance_count
-        # The ECS instance type.
-        # > This parameter is required when ResourceType is set to Dedicated.
+        # The instance type, which corresponds to an ECS instance type. This parameter is required when ResourceType is set to Dedicated.
         self.ecs_instance_type = ecs_instance_type
-        # The user-defined labels.
+        # The custom labels.
         self.labels = labels
         # The name of the resource group.
         self.resource_name = resource_name
         # The type of the resource group. Valid values:
+        # 
         # - Dedicated: dedicated resource group.
         # - SelfManaged: self-managed resource group.
-        # > To use a self-managed resource group, you must apply to be added to the whitelist.
+        # To use a self-managed resource group, you must apply to be added to the whitelist.
         self.resource_type = resource_type
         # The configuration options for the self-managed resource group.
         self.self_managed_resource_options = self_managed_resource_options
+        # The performance level (PL) of the system cloud disk for the instance.
+        self.system_disk_performance_level = system_disk_performance_level
         # The size of the system cloud disk. Unit: GiB. Valid values: 200 to 2000. Default value: 200.
         self.system_disk_size = system_disk_size
         # The usage mode of the resource group. Valid values: inference (inference service resource group) and sandbox (sandbox resource group).
         self.usage_mode = usage_mode
-        # The zone to which the instance belongs.
+        # The zone where the instance resides.
         self.zone = zone
 
     def validate(self):
@@ -87,6 +89,9 @@ class CreateResourceRequest(DaraModel):
 
         if self.self_managed_resource_options is not None:
             result['SelfManagedResourceOptions'] = self.self_managed_resource_options.to_map()
+
+        if self.system_disk_performance_level is not None:
+            result['SystemDiskPerformanceLevel'] = self.system_disk_performance_level
 
         if self.system_disk_size is not None:
             result['SystemDiskSize'] = self.system_disk_size
@@ -126,6 +131,9 @@ class CreateResourceRequest(DaraModel):
             temp_model = main_models.CreateResourceRequestSelfManagedResourceOptions()
             self.self_managed_resource_options = temp_model.from_map(m.get('SelfManagedResourceOptions'))
 
+        if m.get('SystemDiskPerformanceLevel') is not None:
+            self.system_disk_performance_level = m.get('SystemDiskPerformanceLevel')
+
         if m.get('SystemDiskSize') is not None:
             self.system_disk_size = m.get('SystemDiskSize')
 
@@ -147,11 +155,11 @@ class CreateResourceRequestSelfManagedResourceOptions(DaraModel):
     ):
         # The ID of the self-managed cluster.
         self.external_cluster_id = external_cluster_id
-        # The label key-value pairs for nodes.
+        # The collection of label key-value pairs for nodes.
         self.node_match_labels = node_match_labels
         # The list of tolerations for node taints.
         self.node_tolerations = node_tolerations
-        # The name of the RAM role to which PAI-EAS-related permissions are granted.
+        # The name of the RAM role that is granted permissions related to PAI-EAS.
         self.role_name = role_name
 
     def validate(self):
@@ -212,7 +220,7 @@ class CreateResourceRequestSelfManagedResourceOptionsNodeTolerations(DaraModel):
         self.effect = effect
         # The key.
         self.key = key
-        # The operator that defines the relationship between the key and the value.
+        # The operator that specifies the relationship between the key and the value.
         self.operator = operator
         # The value.
         self.value = value

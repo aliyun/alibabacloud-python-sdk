@@ -21,105 +21,31 @@ class DescribeBenchmarkTaskResponseBody(DaraModel):
         task_name: str = None,
         token: str = None,
     ):
-        # The number of instances that you can test.
+        # The number of available stress testing instances.
         self.available_agent = available_agent
-        # The ID of the operation caller.
+        # The ID of the current caller.
         self.caller_uid = caller_uid
-        # The number of instances that you want to test.
+        # The expected number of stress testing instances.
         self.desired_agent = desired_agent
         # The endpoint of the service gateway.
         self.endpoint = endpoint
-        # The returned message.
+        # The summary of the execution status of the stress testing task.
         self.message = message
-        # The ID of the Alibaba Cloud account that is used to call the operation.
+        # The Alibaba Cloud account of the current caller.
         self.parent_uid = parent_uid
-        # The event or reason that causes the current state of the stress testing task.
+        # The event or reason for the current status of the stress testing task.
         self.reason = reason
         # The request ID.
         self.request_id = request_id
-        # The name of the service that you want to test.
+        # The service name for stress testing.
         self.service_name = service_name
-        # The state of the stress testing task.
-        # 
-        # Valid values:
-        # 
-        # *   Creating
-        # 
-        #     <!-- -->
-        # 
-        #     <!-- -->
-        # 
-        #     <!-- -->
-        # 
-        # *   Starting
-        # 
-        #     <!-- -->
-        # 
-        #     <!-- -->
-        # 
-        #     <!-- -->
-        # 
-        # *   DeleteFailed
-        # 
-        #     <!-- -->
-        # 
-        #     <!-- -->
-        # 
-        #     <!-- -->
-        # 
-        # *   Running
-        # 
-        #     <!-- -->
-        # 
-        #     <!-- -->
-        # 
-        #     <!-- -->
-        # 
-        # *   Stopping
-        # 
-        #     <!-- -->
-        # 
-        #     <!-- -->
-        # 
-        #     <!-- -->
-        # 
-        # *   Error
-        # 
-        #     <!-- -->
-        # 
-        #     <!-- -->
-        # 
-        #     <!-- -->
-        # 
-        # *   Updating
-        # 
-        #     <!-- -->
-        # 
-        #     <!-- -->
-        # 
-        #     <!-- -->
-        # 
-        # *   Deleting
-        # 
-        #     <!-- -->
-        # 
-        #     <!-- -->
-        # 
-        #     <!-- -->
-        # 
-        # *   CreateFailed
-        # 
-        #     <!-- -->
-        # 
-        #     <!-- -->
-        # 
-        #     <!-- -->
+        # The execution status of the stress testing task.
         self.status = status
         # The ID of the stress testing task.
         self.task_id = task_id
         # The name of the stress testing task.
         self.task_name = task_name
-        # The token for authentication when a stress testing task is created.
+        # The authentication credential for creating the stress testing task.
         self.token = token
 
     def validate(self):

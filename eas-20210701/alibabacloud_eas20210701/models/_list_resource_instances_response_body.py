@@ -18,9 +18,9 @@ class ListResourceInstancesResponseBody(DaraModel):
     ):
         # The list of instances.
         self.instances = instances
-        # The page number of the returned machine instance list in the resource group.
+        # The page number of the returned resource group machine list.
         self.page_number = page_number
-        # The number of machines returned on each page.
+        # The number of resource group machines returned on each page.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id

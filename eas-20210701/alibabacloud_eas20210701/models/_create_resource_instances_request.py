@@ -14,6 +14,7 @@ class CreateResourceInstancesRequest(DaraModel):
         ecs_instance_count: int = None,
         ecs_instance_type: str = None,
         labels: Dict[str, str] = None,
+        system_disk_performance_level: str = None,
         system_disk_size: int = None,
         user_data: str = None,
         zone: str = None,
@@ -28,7 +29,7 @@ class CreateResourceInstancesRequest(DaraModel):
         # 
         # This parameter is required.
         self.charge_type = charge_type
-        # The number of instances to create. Valid values: 1 to 100.
+        # The number of new instances to create. Valid values: 1 to 100.
         # 
         # This parameter is required.
         self.ecs_instance_count = ecs_instance_count
@@ -38,7 +39,9 @@ class CreateResourceInstancesRequest(DaraModel):
         self.ecs_instance_type = ecs_instance_type
         # The user-defined labels.
         self.labels = labels
-        # The size of the system cloud disk. Unit: GiB. Valid values: 200 to 2000. Default value: 200.
+        # The performance level (PL) of the system disk.
+        self.system_disk_performance_level = system_disk_performance_level
+        # The size of the system disk. Unit: GiB. Valid values: 200 to 2000. Default value: 200.
         self.system_disk_size = system_disk_size
         # The custom user data. This parameter is not used.
         self.user_data = user_data
@@ -68,6 +71,9 @@ class CreateResourceInstancesRequest(DaraModel):
         if self.labels is not None:
             result['Labels'] = self.labels
 
+        if self.system_disk_performance_level is not None:
+            result['SystemDiskPerformanceLevel'] = self.system_disk_performance_level
+
         if self.system_disk_size is not None:
             result['SystemDiskSize'] = self.system_disk_size
 
@@ -95,6 +101,9 @@ class CreateResourceInstancesRequest(DaraModel):
 
         if m.get('Labels') is not None:
             self.labels = m.get('Labels')
+
+        if m.get('SystemDiskPerformanceLevel') is not None:
+            self.system_disk_performance_level = m.get('SystemDiskPerformanceLevel')
 
         if m.get('SystemDiskSize') is not None:
             self.system_disk_size = m.get('SystemDiskSize')

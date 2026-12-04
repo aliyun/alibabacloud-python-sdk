@@ -133,7 +133,7 @@ class DescribeServiceRolloutResponseBodyRolloutStrategyPartition(DaraModel):
         self,
         partition: str = None,
     ):
-        # The partition value. Indicates the number or percentage of old replicas to retain. For example, \\"50%\\" indicates that 50% of the old replicas are retained.
+        # The partition value. Indicates the number or percentage of old replicas to retain. For example, \"50%\" indicates that 50% of the old replicas are retained.
         self.partition = partition
 
     def validate(self):

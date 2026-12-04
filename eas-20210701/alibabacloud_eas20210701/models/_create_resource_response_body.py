@@ -16,7 +16,7 @@ class CreateResourceResponseBody(DaraModel):
         resource_id: str = None,
         resource_name: str = None,
     ):
-        # The ID of the cluster to which the resource group belongs.
+        # The ID of the cluster where the resource group resides.
         self.cluster_id = cluster_id
         # The list of instance IDs.
         self.instance_ids = instance_ids

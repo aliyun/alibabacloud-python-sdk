@@ -10,9 +10,9 @@ class DeleteGatewayLabelResponseBody(DaraModel):
         message: str = None,
         request_id: str = None,
     ):
-        # The response message.
+        # The returned message.
         self.message = message
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):

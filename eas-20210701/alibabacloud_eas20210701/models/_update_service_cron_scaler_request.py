@@ -13,7 +13,7 @@ class UpdateServiceCronScalerRequest(DaraModel):
         exclude_dates: List[str] = None,
         scale_jobs: List[main_models.UpdateServiceCronScalerRequestScaleJobs] = None,
     ):
-        # The cron expressions for the dates to be excluded.
+        # The Cron expressions for the times to be excluded.
         self.exclude_dates = exclude_dates
         # The scheduled scaling jobs.
         # 
@@ -64,11 +64,11 @@ class UpdateServiceCronScalerRequestScaleJobs(DaraModel):
     ):
         # The name of the scheduled scaling job.
         self.name = name
-        # The cron expression for the scaling job. For more information about how to configure a cron expression, see **Supplementary description of request parameters**.
+        # The Cron expression for the scaling job. For more information about how to configure a Cron expression, see **Supplementary request parameter descriptions**.
         # 
         # This parameter is required.
         self.schedule = schedule
-        # The target number of instances for the scaling job.
+        # The number of target instances to execute the scaling job.
         # 
         # This parameter is required.
         self.target_size = target_size

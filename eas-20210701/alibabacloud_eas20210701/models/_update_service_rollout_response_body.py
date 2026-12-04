@@ -10,10 +10,10 @@ class UpdateServiceRolloutResponseBody(DaraModel):
         message: str = None,
         request_id: str = None,
     ):
-        # The response message. Describes the request processing result. Valid values:
-        # - "Rollout updated successfully": The policy is updated successfully.
-        # - "Rollout paused successfully": The rollout is paused successfully.
-        # - "Rollout resumed successfully": The rollout is resumed successfully.
+        # The returned message. Describes the request processing result. Valid values:
+        # - "Rollout updated successfully": The policy is updated.
+        # - "Rollout paused successfully": The rollout is paused.
+        # - "Rollout resumed successfully": The rollout is resumed.
         self.message = message
         # The request ID. The unique identifier returned for each request, used for troubleshooting and tracking.
         self.request_id = request_id

@@ -24,6 +24,7 @@ class ResourceInstance(DaraModel):
         instance_name: str = None,
         instance_phase: str = None,
         instance_status: str = None,
+        instance_system_disk_performance_level: str = None,
         instance_system_disk_size: int = None,
         instance_tenant_ip: str = None,
         instance_type: str = None,
@@ -42,55 +43,57 @@ class ResourceInstance(DaraModel):
         self.arch = arch
         # Indicates whether auto-renewal is enabled for the instance.
         self.auto_renewal = auto_renewal
-        # The billing method for the instance.
+        # The billing method of the instance.
         self.charge_type = charge_type
-        # The time when the instance was created.
+        # The creation time of the instance.
         self.create_time = create_time
-        # The time when the instance expires.
+        # The expiration time of the instance.
         self.expired_time = expired_time
         # The number of CPUs for the instance.
         self.instance_cpu_count = instance_cpu_count
         # The number of GPUs for the instance.
         self.instance_gpu_count = instance_gpu_count
-        # The VRAM size of the instance.
+        # The GPU memory size of the instance.
         self.instance_gpu_memory = instance_gpu_memory
         # The instance ID.
         self.instance_id = instance_id
-        # The IP address of the instance.
+        # The instance IP address.
         self.instance_ip = instance_ip
         # The memory size of the instance.
         self.instance_memory = instance_memory
         # The instance name.
         self.instance_name = instance_name
-        # The lifecycle phase of the instance.
+        # The instance phase status.
         self.instance_phase = instance_phase
-        # The status of the instance.
+        # The instance status.
         self.instance_status = instance_status
-        # The system disk size of the instance.
+        # The performance level (PL) of the system cloud disk for the instance.
+        self.instance_system_disk_performance_level = instance_system_disk_performance_level
+        # The system cloud disk size of the instance.
         self.instance_system_disk_size = instance_system_disk_size
-        # The IP address of the instance in a dedicated network.
+        # The tenant network IP address of the instance.
         self.instance_tenant_ip = instance_tenant_ip
         # The instance type.
         self.instance_type = instance_type
-        # The number of CPUs in use.
+        # The number of CPUs used by the instance.
         self.instance_used_cpu = instance_used_cpu
-        # The number of GPUs in use.
+        # The number of GPUs used by the instance.
         self.instance_used_gpu = instance_used_gpu
-        # The amount of VRAM in use.
+        # The size of GPU memory used by the instance.
         self.instance_used_gpu_memory = instance_used_gpu_memory
-        # The amount of memory in use.
+        # The size of memory used by the instance.
         self.instance_used_memory = instance_used_memory
-        # The labels of the instance.
+        # The instance labels.
         self.labels = labels
-        # The operator who performed the last cordon.
+        # The operator who last cordoned the instance.
         self.last_cordon_operator = last_cordon_operator
-        # The reason for the last cordon.
+        # The reason why the instance was last cordoned.
         self.last_cordon_reason = last_cordon_reason
-        # The region of the instance.
+        # The region to which the instance belongs.
         self.region = region
         # The ID of the resource group to which the instance belongs.
         self.resource_id = resource_id
-        # The zone of the instance.
+        # The zone to which the instance belongs.
         self.zone = zone
 
     def validate(self):
@@ -145,6 +148,9 @@ class ResourceInstance(DaraModel):
 
         if self.instance_status is not None:
             result['InstanceStatus'] = self.instance_status
+
+        if self.instance_system_disk_performance_level is not None:
+            result['InstanceSystemDiskPerformanceLevel'] = self.instance_system_disk_performance_level
 
         if self.instance_system_disk_size is not None:
             result['InstanceSystemDiskSize'] = self.instance_system_disk_size
@@ -233,6 +239,9 @@ class ResourceInstance(DaraModel):
         if m.get('InstanceStatus') is not None:
             self.instance_status = m.get('InstanceStatus')
 
+        if m.get('InstanceSystemDiskPerformanceLevel') is not None:
+            self.instance_system_disk_performance_level = m.get('InstanceSystemDiskPerformanceLevel')
+
         if m.get('InstanceSystemDiskSize') is not None:
             self.instance_system_disk_size = m.get('InstanceSystemDiskSize')
 
@@ -283,9 +292,9 @@ class ResourceInstanceLabels(DaraModel):
         label_key: str = None,
         label_value: str = None,
     ):
-        # The label key.
+        # The key of the instance label.
         self.label_key = label_key
-        # The label value.
+        # The value of the instance label.
         self.label_value = label_value
 
     def validate(self):

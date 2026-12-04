@@ -12,7 +12,7 @@ class StopBenchmarkTaskResponseBody(DaraModel):
     ):
         # The operation result message.
         self.message = message
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):

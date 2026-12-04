@@ -13,9 +13,9 @@ class DescribeBenchmarkTaskReportResponseBody(DaraModel):
         report_url: str = None,
         request_id: str = None,
     ):
-        # If the value of ReportType is set to RAW, the details about the stress testing report are returned.
+        # The detailed data of the stress testing report. This parameter is returned when ReportType is set to RAW.
         self.data = data
-        # If the value of ReportType is set to Report, the URL of the stress testing report is returned.
+        # The download URL of the stress testing report. This parameter is returned when ReportType is set to Report.
         self.report_url = report_url
         # The request ID.
         self.request_id = request_id

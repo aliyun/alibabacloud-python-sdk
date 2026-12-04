@@ -45,15 +45,15 @@ class Instance(DaraModel):
         self.create_time = create_time
         # The current hourly price of the spot instance.
         self.current_amount = current_amount
-        # Indicates whether the instance is removed from active service rotation.
+        # Indicates whether the instance is isolated.
         self.detached = detached
-        # The IP address of the instance in your VPC.
+        # The IP address of the instance in the user VPC.
         self.external_ip = external_ip
-        # The port number of the instance in your VPC.
+        # The port number of the instance in the user VPC.
         self.external_instance_port = external_instance_port
-        # The IP address of the instance\\"s host.
+        # The host IP address of the instance.
         self.host_ip = host_ip
-        # The name of the instance\\"s host.
+        # The hostname of the host where the instance resides.
         self.host_name = host_name
         # The internal IP address of the instance.
         self.inner_ip = inner_ip
@@ -63,45 +63,45 @@ class Instance(DaraModel):
         self.instance_port = instance_port
         # The instance type.
         self.instance_type = instance_type
-        # Indicates whether the instance is running the latest version.
+        # Indicates whether the instance is the latest version.
         self.is_latest = is_latest
         # Indicates whether the instance is a replica.
         self.is_replica = is_replica
         # Indicates whether the instance is a spot instance.
         self.is_spot = is_spot
-        # Indicates whether the instance accepts traffic.
+        # Indicates whether the instance receives traffic.
         self.isolated = isolated
-        # The status of the instance when it last exited.
+        # The last exit state of the instance.
         self.last_state = last_state
         # The namespace of the instance.
         self.namespace = namespace
-        # The original price of the spot instance before discounts.
+        # The original price of the spot instance before discount.
         self.original_amount = original_amount
-        # The number of processes that have started in the instance.
+        # The number of processes that have been started in the instance.
         self.ready_processes = ready_processes
-        # The identifier for the current status of the instance.
+        # The reason for the current state of the instance.
         self.reason = reason
         # The name of the replica.
         self.replica_name = replica_name
-        # The type of the resource group to which the instance belongs. Valid values include PublicResource and PrivateResource.
+        # The type of the resource group to which the instance belongs, such as PublicResource and PrivateResource.
         self.resource_type = resource_type
         # The number of times the instance has been restarted.
         self.restart_count = restart_count
-        # The server role of the instance. Valid values include Queue, DataLoader, and Standard.
+        # The service role to which the instance belongs, such as Queue, DataLoader, and Standard.
         self.role = role
-        # The start time of the instance. (Deprecated. Use StartTime instead.)
+        # The start time of the instance. **[Deprecated]** Use StartTime instead.
         self.start_at = start_at
         # The start time of the instance.
         self.start_time = start_time
-        # The status of the instance.
+        # The instance status.
         self.status = status
-        # The IP address of the host in the dedicated network.
+        # The IP address of the VPC where the host resides.
         self.tenant_host_ip = tenant_host_ip
-        # The IP address of the instance in the dedicated network.
+        # The IP address of the VPC where the instance resides.
         self.tenant_instance_ip = tenant_instance_ip
-        # The total number of processes for the instance.
+        # The total number of processes in the instance.
         self.total_processes = total_processes
-        # The zone where the instance is located.
+        # The zone to which the instance belongs.
         self.zone = zone
 
     def validate(self):

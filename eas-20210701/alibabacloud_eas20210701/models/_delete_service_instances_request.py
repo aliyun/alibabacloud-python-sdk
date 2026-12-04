@@ -12,7 +12,7 @@ class DeleteServiceInstancesRequest(DaraModel):
         is_replica: bool = None,
         soft_restart: bool = None,
     ):
-        # The name of the container in which to restart the process. This parameter is valid only when \\`SoftRestart\\` is set to \\`true\\`.
+        # The name of the container in which to restart the process. This parameter is valid only when \`SoftRestart\` is set to \`true\`.
         self.container = container
         # The instances to restart. Separate multiple instance names with a comma (,). For more information, see [ListServiceInstances](https://help.aliyun.com/document_detail/412108.html).
         self.instance_list = instance_list

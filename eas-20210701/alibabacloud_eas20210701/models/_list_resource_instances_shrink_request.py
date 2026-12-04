@@ -18,32 +18,35 @@ class ListResourceInstancesShrinkRequest(DaraModel):
         page_number: int = None,
         page_size: int = None,
         sort: str = None,
+        system_disk_performance_level: str = None,
         zone: str = None,
     ):
-        # The billing method of the machines to filter. Valid values:
+        # Filters machines by billing method. Valid values:
         # - PrePaid: Subscription.
         # - PostPaid: Pay-as-you-go.
         self.charge_type = charge_type
-        # The search keyword. You can search by machine ID or IP address.
+        # The keyword used for search. You can search by machine ID or IP address.
         self.filter = filter
         # The IP address of the machine.
         self.instance_ip = instance_ip
-        # Filters the results by instance ID. For information about how to obtain the instance ID, see [ListResourceInstances](https://help.aliyun.com/document_detail/412129.html).
+        # Filters instances by ID. For more information about how to obtain the instance ID, see [ListResourceInstances](https://help.aliyun.com/document_detail/412129.html).
         self.instance_id = instance_id
-        # Filters the results by instance name.
+        # Filters instances by name.
         self.instance_name = instance_name
         # The status of the machine.
         self.instance_status = instance_status
-        # Filters the results by label.
+        # Filters by label.
         self.label_shrink = label_shrink
         # The sort order.
         self.order = order
-        # The page number of the machine instance list in the dedicated resource group. Pages start from 1. Default value: 1.
+        # The page number of the dedicated resource group machine list. Pages start from 1. Default value: 1.
         self.page_number = page_number
-        # The paging Settings for the number of machines to return on each page in a paged query. Default value: 100.
+        # The paging settings for the number of machines to display on each page during a paged query. Default value: 100.
         self.page_size = page_size
         # The field used for sorting.
         self.sort = sort
+        # The performance level (PL) of the system cloud disk.
+        self.system_disk_performance_level = system_disk_performance_level
         # The zone of the machine.
         self.zone = zone
 
@@ -88,6 +91,9 @@ class ListResourceInstancesShrinkRequest(DaraModel):
         if self.sort is not None:
             result['Sort'] = self.sort
 
+        if self.system_disk_performance_level is not None:
+            result['SystemDiskPerformanceLevel'] = self.system_disk_performance_level
+
         if self.zone is not None:
             result['Zone'] = self.zone
 
@@ -127,6 +133,9 @@ class ListResourceInstancesShrinkRequest(DaraModel):
 
         if m.get('Sort') is not None:
             self.sort = m.get('Sort')
+
+        if m.get('SystemDiskPerformanceLevel') is not None:
+            self.system_disk_performance_level = m.get('SystemDiskPerformanceLevel')
 
         if m.get('Zone') is not None:
             self.zone = m.get('Zone')

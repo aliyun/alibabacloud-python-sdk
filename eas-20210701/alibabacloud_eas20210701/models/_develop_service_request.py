@@ -9,10 +9,7 @@ class DevelopServiceRequest(DaraModel):
         self,
         exit: str = None,
     ):
-        # Specifies whether to exit development mode. Valid values:
-        # 
-        # *   true: exits development mode.
-        # *   false (default): enters development mode.
+        # Specifies whether to exit development mode.
         self.exit = exit
 
     def validate(self):

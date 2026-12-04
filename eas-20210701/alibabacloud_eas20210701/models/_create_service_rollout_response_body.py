@@ -10,9 +10,9 @@ class CreateServiceRolloutResponseBody(DaraModel):
         message: str = None,
         request_id: str = None,
     ):
-        # The response message that describes the result of the request.
+        # The returned message. Describes the request processing result.
         self.message = message
-        # The request ID. It is a unique identifier returned for each request and is used for troubleshooting and tracking.
+        # The request ID. The unique identifier returned for each request, used for troubleshooting and tracking.
         self.request_id = request_id
 
     def validate(self):

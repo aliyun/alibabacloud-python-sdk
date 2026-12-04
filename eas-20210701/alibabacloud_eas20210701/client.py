@@ -1223,6 +1223,8 @@ class Client(OpenApiClient):
             body['ResourceType'] = request.resource_type
         if not DaraCore.is_null(request.self_managed_resource_options):
             body['SelfManagedResourceOptions'] = request.self_managed_resource_options
+        if not DaraCore.is_null(request.system_disk_performance_level):
+            body['SystemDiskPerformanceLevel'] = request.system_disk_performance_level
         if not DaraCore.is_null(request.system_disk_size):
             body['SystemDiskSize'] = request.system_disk_size
         if not DaraCore.is_null(request.usage_mode):
@@ -1273,6 +1275,8 @@ class Client(OpenApiClient):
             body['ResourceType'] = request.resource_type
         if not DaraCore.is_null(request.self_managed_resource_options):
             body['SelfManagedResourceOptions'] = request.self_managed_resource_options
+        if not DaraCore.is_null(request.system_disk_performance_level):
+            body['SystemDiskPerformanceLevel'] = request.system_disk_performance_level
         if not DaraCore.is_null(request.system_disk_size):
             body['SystemDiskSize'] = request.system_disk_size
         if not DaraCore.is_null(request.usage_mode):
@@ -1335,6 +1339,8 @@ class Client(OpenApiClient):
             body['EcsInstanceType'] = request.ecs_instance_type
         if not DaraCore.is_null(request.labels):
             body['Labels'] = request.labels
+        if not DaraCore.is_null(request.system_disk_performance_level):
+            body['SystemDiskPerformanceLevel'] = request.system_disk_performance_level
         if not DaraCore.is_null(request.system_disk_size):
             body['SystemDiskSize'] = request.system_disk_size
         if not DaraCore.is_null(request.user_data):
@@ -1381,6 +1387,8 @@ class Client(OpenApiClient):
             body['EcsInstanceType'] = request.ecs_instance_type
         if not DaraCore.is_null(request.labels):
             body['Labels'] = request.labels
+        if not DaraCore.is_null(request.system_disk_performance_level):
+            body['SystemDiskPerformanceLevel'] = request.system_disk_performance_level
         if not DaraCore.is_null(request.system_disk_size):
             body['SystemDiskSize'] = request.system_disk_size
         if not DaraCore.is_null(request.user_data):
@@ -7115,6 +7123,8 @@ class Client(OpenApiClient):
             query['PageSize'] = request.page_size
         if not DaraCore.is_null(request.sort):
             query['Sort'] = request.sort
+        if not DaraCore.is_null(request.system_disk_performance_level):
+            query['SystemDiskPerformanceLevel'] = request.system_disk_performance_level
         if not DaraCore.is_null(request.zone):
             query['Zone'] = request.zone
         req = open_api_util_models.OpenApiRequest(
@@ -7173,6 +7183,8 @@ class Client(OpenApiClient):
             query['PageSize'] = request.page_size
         if not DaraCore.is_null(request.sort):
             query['Sort'] = request.sort
+        if not DaraCore.is_null(request.system_disk_performance_level):
+            query['SystemDiskPerformanceLevel'] = request.system_disk_performance_level
         if not DaraCore.is_null(request.zone):
             query['Zone'] = request.zone
         req = open_api_util_models.OpenApiRequest(
@@ -9696,6 +9708,8 @@ class Client(OpenApiClient):
         body = {}
         if not DaraCore.is_null(request.action):
             body['Action'] = request.action
+        if not DaraCore.is_null(request.new_disk_performance_level):
+            body['NewDiskPerformanceLevel'] = request.new_disk_performance_level
         if not DaraCore.is_null(request.new_disk_size):
             body['NewDiskSize'] = request.new_disk_size
         if not DaraCore.is_null(request.reason):
@@ -9733,6 +9747,8 @@ class Client(OpenApiClient):
         body = {}
         if not DaraCore.is_null(request.action):
             body['Action'] = request.action
+        if not DaraCore.is_null(request.new_disk_performance_level):
+            body['NewDiskPerformanceLevel'] = request.new_disk_performance_level
         if not DaraCore.is_null(request.new_disk_size):
             body['NewDiskSize'] = request.new_disk_size
         if not DaraCore.is_null(request.reason):

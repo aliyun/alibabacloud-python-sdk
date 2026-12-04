@@ -10,7 +10,7 @@ class CreateFaultInjectionResponseBody(DaraModel):
         message: str = None,
         request_id: str = None,
     ):
-        # The response message.
+        # The message returned in the response.
         self.message = message
         # Id of the request
         self.request_id = request_id

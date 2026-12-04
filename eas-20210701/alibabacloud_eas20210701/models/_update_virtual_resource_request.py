@@ -17,7 +17,7 @@ class UpdateVirtualResourceRequest(DaraModel):
         # Specifies whether to disable the protection period for spot instances.
         self.disable_spot_protection_period = disable_spot_protection_period
         # The list of resources contained in the virtual resource group.
-        # >Notice: If specified, the previous data is overwritten.
+        # >Notice: If specified, the previous data will be overwritten.</notice>
         self.resources = resources
         # The new name of the virtual resource group.
         self.virtual_resource_name = virtual_resource_name
@@ -73,20 +73,20 @@ class UpdateVirtualResourceRequestResources(DaraModel):
         spot_price_limit: float = None,
     ):
         # The instance type of the public resource group.
-        # >Notice: You must specify exactly one of the following fields: InstanceType, ResourceId, and QuotaId.
+        # >Notice: You must specify exactly one of the InstanceType, ResourceId, and QuotaId fields.</notice>
         self.instance_type = instance_type
-        # The scheduling priority of the resource. A larger value indicates a higher scheduling priority.
+        # The resource scheduling priority. A larger value indicates a higher scheduling priority.
         self.priority = priority
         # The Lingjun resource quota ID.
-        # >Notice: You must specify exactly one of the following fields: InstanceType, ResourceId, and QuotaId.
+        # >Notice: You must specify exactly one of the InstanceType, ResourceId, and QuotaId fields.</notice>
         self.quota_id = quota_id
         # The region where the resource resides.
         self.region = region
         # The ID of the dedicated resource group. For more information about how to query the ID of a dedicated resource group, see [ListResources](https://help.aliyun.com/document_detail/412133.html).
-        # >Notice: You must specify exactly one of the following fields: InstanceType, ResourceId, and QuotaId.
+        # >Notice: You must specify exactly one of the InstanceType, ResourceId, and QuotaId fields.</notice>
         self.resource_id = resource_id
         # The maximum price for spot instances in the public resource group.
-        # <notice>If not specified, spot instances are not used.
+        # <notice>If this parameter is not specified, spot instances are not used.</notice>
         self.spot_price_limit = spot_price_limit
 
     def validate(self):

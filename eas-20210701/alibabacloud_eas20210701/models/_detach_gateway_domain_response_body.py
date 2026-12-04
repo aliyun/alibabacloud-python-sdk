@@ -11,7 +11,7 @@ class DetachGatewayDomainResponseBody(DaraModel):
         message: str = None,
         request_id: str = None,
     ):
-        # The ID of the private gateway. To obtain the private gateway ID, see the GatewayId parameter in the response parameters of the [ListGateway](https://apiworkbench.aliyun-inc.com/document/eas/2021-07-01/ListGateway?spm=openapi-amp.newDocPublishment.0.0.765e281fL2IcjJ\\&ampEnv=online) operation.
+        # The ID of the private gateway. To obtain the private gateway ID, see the GatewayId parameter in the response parameters of the [ListGateway](https://apiworkbench.aliyun-inc.com/document/eas/2021-07-01/ListGateway?spm=openapi-amp.newDocPublishment.0.0.765e281fL2IcjJ\&ampEnv=online) operation.
         self.gateway_id = gateway_id
         # The message that is returned.
         self.message = message

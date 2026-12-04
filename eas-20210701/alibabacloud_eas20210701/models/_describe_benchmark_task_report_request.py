@@ -9,7 +9,7 @@ class DescribeBenchmarkTaskReportRequest(DaraModel):
         self,
         report_type: str = None,
     ):
-        # The report type of the stress testing task. Valid values: RAW and Report.
+        # The type of the report. Valid values: RAW and Report.
         self.report_type = report_type
 
     def validate(self):
