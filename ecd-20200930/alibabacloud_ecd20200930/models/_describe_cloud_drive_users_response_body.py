@@ -16,7 +16,7 @@ class DescribeCloudDriveUsersResponseBody(DaraModel):
     ):
         # The list of user personal drives.
         self.cloud_drive_users = cloud_drive_users
-        # The pagination token for the next query. If `NextToken` is empty, no more results are available.
+        # The pagination token for the next query. If NextToken is empty, no more results are available.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
@@ -66,6 +66,7 @@ class DescribeCloudDriveUsersResponseBodyCloudDriveUsers(DaraModel):
         self,
         drive_id: str = None,
         end_user_id: str = None,
+        job_number: str = None,
         status: str = None,
         total_size: int = None,
         used_size: int = None,
@@ -76,11 +77,13 @@ class DescribeCloudDriveUsersResponseBodyCloudDriveUsers(DaraModel):
         self.drive_id = drive_id
         # The ID of the end user.
         self.end_user_id = end_user_id
+        # The employee ID of the user.
+        self.job_number = job_number
         # The status of the user personal drive.
         self.status = status
         # The maximum storage capacity of the user personal drive. Unit: bytes.
         self.total_size = total_size
-        # The size of the used storage space. Unit: bytes.
+        # The used storage space. Unit: bytes.
         self.used_size = used_size
         # The internal ID of the user.
         self.user_id = user_id
@@ -100,6 +103,9 @@ class DescribeCloudDriveUsersResponseBodyCloudDriveUsers(DaraModel):
 
         if self.end_user_id is not None:
             result['EndUserId'] = self.end_user_id
+
+        if self.job_number is not None:
+            result['JobNumber'] = self.job_number
 
         if self.status is not None:
             result['Status'] = self.status
@@ -125,6 +131,9 @@ class DescribeCloudDriveUsersResponseBodyCloudDriveUsers(DaraModel):
 
         if m.get('EndUserId') is not None:
             self.end_user_id = m.get('EndUserId')
+
+        if m.get('JobNumber') is not None:
+            self.job_number = m.get('JobNumber')
 
         if m.get('Status') is not None:
             self.status = m.get('Status')

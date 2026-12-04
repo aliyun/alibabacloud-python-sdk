@@ -28,10 +28,12 @@ class DescribeSnapshotsRequest(DaraModel):
         self.desktop_id = desktop_id
         # The name of the cloud desktop.
         self.desktop_name = desktop_name
+        # The Scenarios of the cloud desktop.
         self.desktop_scenario = desktop_scenario
-        # The end time of snapshot creation. Specify the time in the `yyyy-mm-ddthh:mm:ssz` format based on the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard. The time must be in UTC.
+        # The end time of snapshot creation. Specify the time in the ISO 8601 standard in the `yyyy-mm-ddthh:mm:ssz` format. The time must be in UTC.
+        # [ISO 8601](https://help.aliyun.com/document_detail/25696.html)
         self.end_time = end_time
-        # The number of entries per page for a paging query.    
+        # The number of entries to return per page during paging in a paged query.    
         # 
         # - Maximum value: 100.    
         # - Default value: 10.
@@ -40,21 +42,22 @@ class DescribeSnapshotsRequest(DaraModel):
         self.next_token = next_token
         # The operating system type.
         self.os_type = os_type
-        # The region ID. You can call [DescribeRegions](~~DescribeRegions~~) to query the regions supported by Elastic Desktop Service.
+        # The region ID. You can call the [DescribeRegions](~~DescribeRegions~~) operation to query the list of regions supported by Wuying Workspace.
         # 
         # This parameter is required.
         self.region_id = region_id
         # The ID of the snapshot.
         self.snapshot_id = snapshot_id
-        # The display name of the snapshot. The name must be 2 to 127 characters in length and can contain letters, digits, underscores (_), and hyphens (-). It must start with a letter or a Chinese character. To prevent name conflicts with automatic snapshots, the name cannot start with `auto`.
+        # The display name of the snapshot. The name must be 2 to 127 characters in length. It must start with a letter or a Chinese character and can contain digits, underscores (_), or hyphens (-). To prevent name conflicts with automatic snapshots, the name cannot start with `auto`.
         self.snapshot_name = snapshot_name
         # The snapshot type.
         self.snapshot_type = snapshot_type
-        # The disk for which the snapshot is created.
+        # The type of the cloud disk for which you want to create a snapshot.
         # 
-        # > The values are case-insensitive.
+        # > The values are not case-sensitive.
         self.source_disk_type = source_disk_type
-        # The start time of snapshot creation. Specify the time in the `yyyy-mm-ddthh:mm:ssz` format based on the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard. The time must be in UTC.
+        # The start time of snapshot creation. Specify the time in the ISO 8601 standard in the `yyyy-mm-ddthh:mm:ssz` format. The time must be in UTC.
+        # [ISO 8601](https://help.aliyun.com/document_detail/25696.html)
         self.start_time = start_time
 
     def validate(self):

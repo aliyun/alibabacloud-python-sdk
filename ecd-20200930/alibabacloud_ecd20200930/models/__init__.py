@@ -42,6 +42,9 @@ from ._approve_fota_image_update_response import ApproveFotaImageUpdateResponse
 from ._approve_fota_update_request import ApproveFotaUpdateRequest
 from ._approve_fota_update_response_body import ApproveFotaUpdateResponseBody
 from ._approve_fota_update_response import ApproveFotaUpdateResponse
+from ._approve_os_migration_request import ApproveOsMigrationRequest
+from ._approve_os_migration_response_body import ApproveOsMigrationResponseBody
+from ._approve_os_migration_response import ApproveOsMigrationResponse
 from ._associate_ip_address_request import AssociateIpAddressRequest
 from ._associate_ip_address_response_body import AssociateIpAddressResponseBody
 from ._associate_ip_address_response import AssociateIpAddressResponse
@@ -75,6 +78,12 @@ from ._cancel_coordination_for_monitoring_response import CancelCoordinationForM
 from ._cancel_copy_image_request import CancelCopyImageRequest
 from ._cancel_copy_image_response_body import CancelCopyImageResponseBody
 from ._cancel_copy_image_response import CancelCopyImageResponse
+from ._cancel_create_image_request import CancelCreateImageRequest
+from ._cancel_create_image_response_body import CancelCreateImageResponseBody
+from ._cancel_create_image_response import CancelCreateImageResponse
+from ._check_dcd_support_request import CheckDcdSupportRequest
+from ._check_dcd_support_response_body import CheckDcdSupportResponseBody
+from ._check_dcd_support_response import CheckDcdSupportResponse
 from ._check_user_tags_request import CheckUserTagsRequest
 from ._check_user_tags_response_body import CheckUserTagsResponseBody
 from ._check_user_tags_response import CheckUserTagsResponse
@@ -475,6 +484,9 @@ from ._describe_network_packages_response import DescribeNetworkPackagesResponse
 from ._describe_office_site_bridge_info_request import DescribeOfficeSiteBridgeInfoRequest
 from ._describe_office_site_bridge_info_response_body import DescribeOfficeSiteBridgeInfoResponseBody
 from ._describe_office_site_bridge_info_response import DescribeOfficeSiteBridgeInfoResponse
+from ._describe_office_site_ipv_6info_request import DescribeOfficeSiteIpv6InfoRequest
+from ._describe_office_site_ipv_6info_response_body import DescribeOfficeSiteIpv6InfoResponseBody
+from ._describe_office_site_ipv_6info_response import DescribeOfficeSiteIpv6InfoResponse
 from ._describe_office_sites_request import DescribeOfficeSitesRequest
 from ._describe_office_sites_response_body import DescribeOfficeSitesResponseBody
 from ._describe_office_sites_response import DescribeOfficeSitesResponse
@@ -523,6 +535,9 @@ from ._describe_renewal_price_response import DescribeRenewalPriceResponse
 from ._describe_resource_by_center_policy_id_request import DescribeResourceByCenterPolicyIdRequest
 from ._describe_resource_by_center_policy_id_response_body import DescribeResourceByCenterPolicyIdResponseBody
 from ._describe_resource_by_center_policy_id_response import DescribeResourceByCenterPolicyIdResponse
+from ._describe_resource_package_quota_request import DescribeResourcePackageQuotaRequest
+from ._describe_resource_package_quota_response_body import DescribeResourcePackageQuotaResponseBody
+from ._describe_resource_package_quota_response import DescribeResourcePackageQuotaResponse
 from ._describe_resource_statistic_by_region_request import DescribeResourceStatisticByRegionRequest
 from ._describe_resource_statistic_by_region_response_body import DescribeResourceStatisticByRegionResponseBody
 from ._describe_resource_statistic_by_region_response import DescribeResourceStatisticByRegionResponse
@@ -553,6 +568,9 @@ from ._describe_templates_response import DescribeTemplatesResponse
 from ._describe_timer_group_request import DescribeTimerGroupRequest
 from ._describe_timer_group_response_body import DescribeTimerGroupResponseBody
 from ._describe_timer_group_response import DescribeTimerGroupResponse
+from ._describe_unusual_desktop_user_request import DescribeUnusualDesktopUserRequest
+from ._describe_unusual_desktop_user_response_body import DescribeUnusualDesktopUserResponseBody
+from ._describe_unusual_desktop_user_response import DescribeUnusualDesktopUserResponse
 from ._describe_user_connect_time_request import DescribeUserConnectTimeRequest
 from ._describe_user_connect_time_response_body import DescribeUserConnectTimeResponseBody
 from ._describe_user_connect_time_response import DescribeUserConnectTimeResponse
@@ -640,9 +658,15 @@ from ._get_desktop_group_detail_response import GetDesktopGroupDetailResponse
 from ._get_office_site_sso_status_request import GetOfficeSiteSsoStatusRequest
 from ._get_office_site_sso_status_response_body import GetOfficeSiteSsoStatusResponseBody
 from ._get_office_site_sso_status_response import GetOfficeSiteSsoStatusResponse
+from ._get_peripheral_driver_switch_status_request import GetPeripheralDriverSwitchStatusRequest
+from ._get_peripheral_driver_switch_status_response_body import GetPeripheralDriverSwitchStatusResponseBody
+from ._get_peripheral_driver_switch_status_response import GetPeripheralDriverSwitchStatusResponse
 from ._get_sp_metadata_request import GetSpMetadataRequest
 from ._get_sp_metadata_response_body import GetSpMetadataResponseBody
 from ._get_sp_metadata_response import GetSpMetadataResponse
+from ._get_upload_blind_watermark_link_request import GetUploadBlindWatermarkLinkRequest
+from ._get_upload_blind_watermark_link_response_body import GetUploadBlindWatermarkLinkResponseBody
+from ._get_upload_blind_watermark_link_response import GetUploadBlindWatermarkLinkResponse
 from ._hibernate_desktops_request import HibernateDesktopsRequest
 from ._hibernate_desktops_response_body import HibernateDesktopsResponseBody
 from ._hibernate_desktops_response import HibernateDesktopsResponse
@@ -888,6 +912,9 @@ from ._rebuild_desktops_response import RebuildDesktopsResponse
 from ._release_ip_address_request import ReleaseIpAddressRequest
 from ._release_ip_address_response_body import ReleaseIpAddressResponseBody
 from ._release_ip_address_response import ReleaseIpAddressResponse
+from ._remove_desktop_group_config_request import RemoveDesktopGroupConfigRequest
+from ._remove_desktop_group_config_response_body import RemoveDesktopGroupConfigResponseBody
+from ._remove_desktop_group_config_response import RemoveDesktopGroupConfigResponse
 from ._remove_file_permission_request import RemoveFilePermissionRequest
 from ._remove_file_permission_shrink_request import RemoveFilePermissionShrinkRequest
 from ._remove_file_permission_response_body import RemoveFilePermissionResponseBody
@@ -974,6 +1001,9 @@ from ._stop_desktops_in_group_response import StopDesktopsInGroupResponse
 from ._stop_invocation_request import StopInvocationRequest
 from ._stop_invocation_response_body import StopInvocationResponseBody
 from ._stop_invocation_response import StopInvocationResponse
+from ._stop_post_transfer_log_to_sls_request import StopPostTransferLogToSlsRequest
+from ._stop_post_transfer_log_to_sls_response_body import StopPostTransferLogToSlsResponseBody
+from ._stop_post_transfer_log_to_sls_response import StopPostTransferLogToSlsResponse
 from ._stop_post_user_audit_log_request import StopPostUserAuditLogRequest
 from ._stop_post_user_audit_log_response_body import StopPostUserAuditLogResponseBody
 from ._stop_post_user_audit_log_response import StopPostUserAuditLogResponse
@@ -1173,6 +1203,7 @@ from ._describe_network_packages_request import DescribeNetworkPackagesRequestTa
 from ._describe_network_packages_response_body import DescribeNetworkPackagesResponseBodyNetworkPackagesTags
 from ._describe_network_packages_response_body import DescribeNetworkPackagesResponseBodyNetworkPackages
 from ._describe_office_site_bridge_info_response_body import DescribeOfficeSiteBridgeInfoResponseBodyBridge
+from ._describe_office_site_ipv_6info_response_body import DescribeOfficeSiteIpv6InfoResponseBodyIpv6Info
 from ._describe_office_sites_response_body import DescribeOfficeSitesResponseBodyOfficeSitesADConnectors
 from ._describe_office_sites_response_body import DescribeOfficeSitesResponseBodyOfficeSitesLogs
 from ._describe_office_sites_response_body import DescribeOfficeSitesResponseBodyOfficeSitesResourceAmounts
@@ -1226,6 +1257,7 @@ from ._describe_templates_response_body import DescribeTemplatesResponseBodyData
 from ._describe_timer_group_response_body import DescribeTimerGroupResponseBodyDataConfigTimersSegmentTimers
 from ._describe_timer_group_response_body import DescribeTimerGroupResponseBodyDataConfigTimers
 from ._describe_timer_group_response_body import DescribeTimerGroupResponseBodyData
+from ._describe_unusual_desktop_user_response_body import DescribeUnusualDesktopUserResponseBodyUnusualDesktopUsers
 from ._describe_user_connect_time_response_body import DescribeUserConnectTimeResponseBodyData
 from ._describe_user_connection_records_response_body import DescribeUserConnectionRecordsResponseBodyConnectionRecords
 from ._describe_user_profile_path_rules_response_body import DescribeUserProfilePathRulesResponseBodyUserProfilePathRuleRulesBlackPath
@@ -1376,6 +1408,9 @@ __all__ = [
     ApproveFotaUpdateRequest,
     ApproveFotaUpdateResponseBody,
     ApproveFotaUpdateResponse,
+    ApproveOsMigrationRequest,
+    ApproveOsMigrationResponseBody,
+    ApproveOsMigrationResponse,
     AssociateIpAddressRequest,
     AssociateIpAddressResponseBody,
     AssociateIpAddressResponse,
@@ -1409,6 +1444,12 @@ __all__ = [
     CancelCopyImageRequest,
     CancelCopyImageResponseBody,
     CancelCopyImageResponse,
+    CancelCreateImageRequest,
+    CancelCreateImageResponseBody,
+    CancelCreateImageResponse,
+    CheckDcdSupportRequest,
+    CheckDcdSupportResponseBody,
+    CheckDcdSupportResponse,
     CheckUserTagsRequest,
     CheckUserTagsResponseBody,
     CheckUserTagsResponse,
@@ -1809,6 +1850,9 @@ __all__ = [
     DescribeOfficeSiteBridgeInfoRequest,
     DescribeOfficeSiteBridgeInfoResponseBody,
     DescribeOfficeSiteBridgeInfoResponse,
+    DescribeOfficeSiteIpv6InfoRequest,
+    DescribeOfficeSiteIpv6InfoResponseBody,
+    DescribeOfficeSiteIpv6InfoResponse,
     DescribeOfficeSitesRequest,
     DescribeOfficeSitesResponseBody,
     DescribeOfficeSitesResponse,
@@ -1857,6 +1901,9 @@ __all__ = [
     DescribeResourceByCenterPolicyIdRequest,
     DescribeResourceByCenterPolicyIdResponseBody,
     DescribeResourceByCenterPolicyIdResponse,
+    DescribeResourcePackageQuotaRequest,
+    DescribeResourcePackageQuotaResponseBody,
+    DescribeResourcePackageQuotaResponse,
     DescribeResourceStatisticByRegionRequest,
     DescribeResourceStatisticByRegionResponseBody,
     DescribeResourceStatisticByRegionResponse,
@@ -1887,6 +1934,9 @@ __all__ = [
     DescribeTimerGroupRequest,
     DescribeTimerGroupResponseBody,
     DescribeTimerGroupResponse,
+    DescribeUnusualDesktopUserRequest,
+    DescribeUnusualDesktopUserResponseBody,
+    DescribeUnusualDesktopUserResponse,
     DescribeUserConnectTimeRequest,
     DescribeUserConnectTimeResponseBody,
     DescribeUserConnectTimeResponse,
@@ -1974,9 +2024,15 @@ __all__ = [
     GetOfficeSiteSsoStatusRequest,
     GetOfficeSiteSsoStatusResponseBody,
     GetOfficeSiteSsoStatusResponse,
+    GetPeripheralDriverSwitchStatusRequest,
+    GetPeripheralDriverSwitchStatusResponseBody,
+    GetPeripheralDriverSwitchStatusResponse,
     GetSpMetadataRequest,
     GetSpMetadataResponseBody,
     GetSpMetadataResponse,
+    GetUploadBlindWatermarkLinkRequest,
+    GetUploadBlindWatermarkLinkResponseBody,
+    GetUploadBlindWatermarkLinkResponse,
     HibernateDesktopsRequest,
     HibernateDesktopsResponseBody,
     HibernateDesktopsResponse,
@@ -2222,6 +2278,9 @@ __all__ = [
     ReleaseIpAddressRequest,
     ReleaseIpAddressResponseBody,
     ReleaseIpAddressResponse,
+    RemoveDesktopGroupConfigRequest,
+    RemoveDesktopGroupConfigResponseBody,
+    RemoveDesktopGroupConfigResponse,
     RemoveFilePermissionRequest,
     RemoveFilePermissionShrinkRequest,
     RemoveFilePermissionResponseBody,
@@ -2308,6 +2367,9 @@ __all__ = [
     StopInvocationRequest,
     StopInvocationResponseBody,
     StopInvocationResponse,
+    StopPostTransferLogToSlsRequest,
+    StopPostTransferLogToSlsResponseBody,
+    StopPostTransferLogToSlsResponse,
     StopPostUserAuditLogRequest,
     StopPostUserAuditLogResponseBody,
     StopPostUserAuditLogResponse,
@@ -2507,6 +2569,7 @@ __all__ = [
     DescribeNetworkPackagesResponseBodyNetworkPackagesTags,
     DescribeNetworkPackagesResponseBodyNetworkPackages,
     DescribeOfficeSiteBridgeInfoResponseBodyBridge,
+    DescribeOfficeSiteIpv6InfoResponseBodyIpv6Info,
     DescribeOfficeSitesResponseBodyOfficeSitesADConnectors,
     DescribeOfficeSitesResponseBodyOfficeSitesLogs,
     DescribeOfficeSitesResponseBodyOfficeSitesResourceAmounts,
@@ -2560,6 +2623,7 @@ __all__ = [
     DescribeTimerGroupResponseBodyDataConfigTimersSegmentTimers,
     DescribeTimerGroupResponseBodyDataConfigTimers,
     DescribeTimerGroupResponseBodyData,
+    DescribeUnusualDesktopUserResponseBodyUnusualDesktopUsers,
     DescribeUserConnectTimeResponseBodyData,
     DescribeUserConnectionRecordsResponseBodyConnectionRecords,
     DescribeUserProfilePathRulesResponseBodyUserProfilePathRuleRulesBlackPath,

@@ -1065,6 +1065,80 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.approve_fota_update_with_options_async(request, runtime)
 
+    def approve_os_migration_with_options(
+        self,
+        request: main_models.ApproveOsMigrationRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ApproveOsMigrationResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.desktop_id):
+            query['DesktopId'] = request.desktop_id
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ApproveOsMigration',
+            version = '2020-09-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ApproveOsMigrationResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def approve_os_migration_with_options_async(
+        self,
+        request: main_models.ApproveOsMigrationRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ApproveOsMigrationResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.desktop_id):
+            query['DesktopId'] = request.desktop_id
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ApproveOsMigration',
+            version = '2020-09-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ApproveOsMigrationResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def approve_os_migration(
+        self,
+        request: main_models.ApproveOsMigrationRequest,
+    ) -> main_models.ApproveOsMigrationResponse:
+        runtime = RuntimeOptions()
+        return self.approve_os_migration_with_options(request, runtime)
+
+    async def approve_os_migration_async(
+        self,
+        request: main_models.ApproveOsMigrationRequest,
+    ) -> main_models.ApproveOsMigrationResponse:
+        runtime = RuntimeOptions()
+        return await self.approve_os_migration_with_options_async(request, runtime)
+
     def associate_ip_address_with_options(
         self,
         request: main_models.AssociateIpAddressRequest,
@@ -1966,6 +2040,150 @@ class Client(OpenApiClient):
     ) -> main_models.CancelCopyImageResponse:
         runtime = RuntimeOptions()
         return await self.cancel_copy_image_with_options_async(request, runtime)
+
+    def cancel_create_image_with_options(
+        self,
+        request: main_models.CancelCreateImageRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CancelCreateImageResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.image_id):
+            query['ImageId'] = request.image_id
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CancelCreateImage',
+            version = '2020-09-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CancelCreateImageResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def cancel_create_image_with_options_async(
+        self,
+        request: main_models.CancelCreateImageRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CancelCreateImageResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.image_id):
+            query['ImageId'] = request.image_id
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CancelCreateImage',
+            version = '2020-09-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CancelCreateImageResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def cancel_create_image(
+        self,
+        request: main_models.CancelCreateImageRequest,
+    ) -> main_models.CancelCreateImageResponse:
+        runtime = RuntimeOptions()
+        return self.cancel_create_image_with_options(request, runtime)
+
+    async def cancel_create_image_async(
+        self,
+        request: main_models.CancelCreateImageRequest,
+    ) -> main_models.CancelCreateImageResponse:
+        runtime = RuntimeOptions()
+        return await self.cancel_create_image_with_options_async(request, runtime)
+
+    def check_dcd_support_with_options(
+        self,
+        request: main_models.CheckDcdSupportRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CheckDcdSupportResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CheckDcdSupport',
+            version = '2020-09-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CheckDcdSupportResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def check_dcd_support_with_options_async(
+        self,
+        request: main_models.CheckDcdSupportRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CheckDcdSupportResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CheckDcdSupport',
+            version = '2020-09-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CheckDcdSupportResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def check_dcd_support(
+        self,
+        request: main_models.CheckDcdSupportRequest,
+    ) -> main_models.CheckDcdSupportResponse:
+        runtime = RuntimeOptions()
+        return self.check_dcd_support_with_options(request, runtime)
+
+    async def check_dcd_support_async(
+        self,
+        request: main_models.CheckDcdSupportRequest,
+    ) -> main_models.CheckDcdSupportResponse:
+        runtime = RuntimeOptions()
+        return await self.check_dcd_support_with_options_async(request, runtime)
 
     def check_user_tags_with_options(
         self,
@@ -15553,6 +15771,80 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.describe_office_site_bridge_info_with_options_async(request, runtime)
 
+    def describe_office_site_ipv_6info_with_options(
+        self,
+        request: main_models.DescribeOfficeSiteIpv6InfoRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeOfficeSiteIpv6InfoResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.office_site_id):
+            query['OfficeSiteId'] = request.office_site_id
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeOfficeSiteIpv6Info',
+            version = '2020-09-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeOfficeSiteIpv6InfoResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def describe_office_site_ipv_6info_with_options_async(
+        self,
+        request: main_models.DescribeOfficeSiteIpv6InfoRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeOfficeSiteIpv6InfoResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.office_site_id):
+            query['OfficeSiteId'] = request.office_site_id
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeOfficeSiteIpv6Info',
+            version = '2020-09-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeOfficeSiteIpv6InfoResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def describe_office_site_ipv_6info(
+        self,
+        request: main_models.DescribeOfficeSiteIpv6InfoRequest,
+    ) -> main_models.DescribeOfficeSiteIpv6InfoResponse:
+        runtime = RuntimeOptions()
+        return self.describe_office_site_ipv_6info_with_options(request, runtime)
+
+    async def describe_office_site_ipv_6info_async(
+        self,
+        request: main_models.DescribeOfficeSiteIpv6InfoRequest,
+    ) -> main_models.DescribeOfficeSiteIpv6InfoResponse:
+        runtime = RuntimeOptions()
+        return await self.describe_office_site_ipv_6info_with_options_async(request, runtime)
+
     def describe_office_sites_with_options(
         self,
         request: main_models.DescribeOfficeSitesRequest,
@@ -17097,6 +17389,76 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.describe_resource_by_center_policy_id_with_options_async(request, runtime)
 
+    def describe_resource_package_quota_with_options(
+        self,
+        request: main_models.DescribeResourcePackageQuotaRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeResourcePackageQuotaResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeResourcePackageQuota',
+            version = '2020-09-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeResourcePackageQuotaResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def describe_resource_package_quota_with_options_async(
+        self,
+        request: main_models.DescribeResourcePackageQuotaRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeResourcePackageQuotaResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeResourcePackageQuota',
+            version = '2020-09-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeResourcePackageQuotaResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def describe_resource_package_quota(
+        self,
+        request: main_models.DescribeResourcePackageQuotaRequest,
+    ) -> main_models.DescribeResourcePackageQuotaResponse:
+        runtime = RuntimeOptions()
+        return self.describe_resource_package_quota_with_options(request, runtime)
+
+    async def describe_resource_package_quota_async(
+        self,
+        request: main_models.DescribeResourcePackageQuotaRequest,
+    ) -> main_models.DescribeResourcePackageQuotaResponse:
+        runtime = RuntimeOptions()
+        return await self.describe_resource_package_quota_with_options_async(request, runtime)
+
     def describe_resource_statistic_by_region_with_options(
         self,
         request: main_models.DescribeResourceStatisticByRegionRequest,
@@ -17996,6 +18358,88 @@ class Client(OpenApiClient):
     ) -> main_models.DescribeTimerGroupResponse:
         runtime = RuntimeOptions()
         return await self.describe_timer_group_with_options_async(request, runtime)
+
+    def describe_unusual_desktop_user_with_options(
+        self,
+        request: main_models.DescribeUnusualDesktopUserRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeUnusualDesktopUserResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.resource_type):
+            query['ResourceType'] = request.resource_type
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeUnusualDesktopUser',
+            version = '2020-09-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeUnusualDesktopUserResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def describe_unusual_desktop_user_with_options_async(
+        self,
+        request: main_models.DescribeUnusualDesktopUserRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeUnusualDesktopUserResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.resource_type):
+            query['ResourceType'] = request.resource_type
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeUnusualDesktopUser',
+            version = '2020-09-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeUnusualDesktopUserResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def describe_unusual_desktop_user(
+        self,
+        request: main_models.DescribeUnusualDesktopUserRequest,
+    ) -> main_models.DescribeUnusualDesktopUserResponse:
+        runtime = RuntimeOptions()
+        return self.describe_unusual_desktop_user_with_options(request, runtime)
+
+    async def describe_unusual_desktop_user_async(
+        self,
+        request: main_models.DescribeUnusualDesktopUserRequest,
+    ) -> main_models.DescribeUnusualDesktopUserResponse:
+        runtime = RuntimeOptions()
+        return await self.describe_unusual_desktop_user_with_options_async(request, runtime)
 
     def describe_user_connect_time_with_options(
         self,
@@ -20591,6 +21035,76 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.get_office_site_sso_status_with_options_async(request, runtime)
 
+    def get_peripheral_driver_switch_status_with_options(
+        self,
+        request: main_models.GetPeripheralDriverSwitchStatusRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetPeripheralDriverSwitchStatusResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.driver_owner_type):
+            query['DriverOwnerType'] = request.driver_owner_type
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetPeripheralDriverSwitchStatus',
+            version = '2020-09-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetPeripheralDriverSwitchStatusResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_peripheral_driver_switch_status_with_options_async(
+        self,
+        request: main_models.GetPeripheralDriverSwitchStatusRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetPeripheralDriverSwitchStatusResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.driver_owner_type):
+            query['DriverOwnerType'] = request.driver_owner_type
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetPeripheralDriverSwitchStatus',
+            version = '2020-09-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetPeripheralDriverSwitchStatusResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_peripheral_driver_switch_status(
+        self,
+        request: main_models.GetPeripheralDriverSwitchStatusRequest,
+    ) -> main_models.GetPeripheralDriverSwitchStatusResponse:
+        runtime = RuntimeOptions()
+        return self.get_peripheral_driver_switch_status_with_options(request, runtime)
+
+    async def get_peripheral_driver_switch_status_async(
+        self,
+        request: main_models.GetPeripheralDriverSwitchStatusRequest,
+    ) -> main_models.GetPeripheralDriverSwitchStatusResponse:
+        runtime = RuntimeOptions()
+        return await self.get_peripheral_driver_switch_status_with_options_async(request, runtime)
+
     def get_sp_metadata_with_options(
         self,
         request: main_models.GetSpMetadataRequest,
@@ -20668,6 +21182,80 @@ class Client(OpenApiClient):
     ) -> main_models.GetSpMetadataResponse:
         runtime = RuntimeOptions()
         return await self.get_sp_metadata_with_options_async(request, runtime)
+
+    def get_upload_blind_watermark_link_with_options(
+        self,
+        request: main_models.GetUploadBlindWatermarkLinkRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetUploadBlindWatermarkLinkResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.file_name):
+            query['FileName'] = request.file_name
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetUploadBlindWatermarkLink',
+            version = '2020-09-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetUploadBlindWatermarkLinkResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_upload_blind_watermark_link_with_options_async(
+        self,
+        request: main_models.GetUploadBlindWatermarkLinkRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetUploadBlindWatermarkLinkResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.file_name):
+            query['FileName'] = request.file_name
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetUploadBlindWatermarkLink',
+            version = '2020-09-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetUploadBlindWatermarkLinkResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_upload_blind_watermark_link(
+        self,
+        request: main_models.GetUploadBlindWatermarkLinkRequest,
+    ) -> main_models.GetUploadBlindWatermarkLinkResponse:
+        runtime = RuntimeOptions()
+        return self.get_upload_blind_watermark_link_with_options(request, runtime)
+
+    async def get_upload_blind_watermark_link_async(
+        self,
+        request: main_models.GetUploadBlindWatermarkLinkRequest,
+    ) -> main_models.GetUploadBlindWatermarkLinkResponse:
+        runtime = RuntimeOptions()
+        return await self.get_upload_blind_watermark_link_with_options_async(request, runtime)
 
     def hibernate_desktops_with_options(
         self,
@@ -28747,6 +29335,80 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.release_ip_address_with_options_async(request, runtime)
 
+    def remove_desktop_group_config_with_options(
+        self,
+        request: main_models.RemoveDesktopGroupConfigRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.RemoveDesktopGroupConfigResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.config_name):
+            query['ConfigName'] = request.config_name
+        if not DaraCore.is_null(request.desktop_group_id):
+            query['DesktopGroupId'] = request.desktop_group_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'RemoveDesktopGroupConfig',
+            version = '2020-09-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.RemoveDesktopGroupConfigResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def remove_desktop_group_config_with_options_async(
+        self,
+        request: main_models.RemoveDesktopGroupConfigRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.RemoveDesktopGroupConfigResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.config_name):
+            query['ConfigName'] = request.config_name
+        if not DaraCore.is_null(request.desktop_group_id):
+            query['DesktopGroupId'] = request.desktop_group_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'RemoveDesktopGroupConfig',
+            version = '2020-09-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.RemoveDesktopGroupConfigResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def remove_desktop_group_config(
+        self,
+        request: main_models.RemoveDesktopGroupConfigRequest,
+    ) -> main_models.RemoveDesktopGroupConfigResponse:
+        runtime = RuntimeOptions()
+        return self.remove_desktop_group_config_with_options(request, runtime)
+
+    async def remove_desktop_group_config_async(
+        self,
+        request: main_models.RemoveDesktopGroupConfigRequest,
+    ) -> main_models.RemoveDesktopGroupConfigResponse:
+        runtime = RuntimeOptions()
+        return await self.remove_desktop_group_config_with_options_async(request, runtime)
+
     def remove_file_permission_with_options(
         self,
         tmp_req: main_models.RemoveFilePermissionRequest,
@@ -31126,6 +31788,66 @@ class Client(OpenApiClient):
     ) -> main_models.StopInvocationResponse:
         runtime = RuntimeOptions()
         return await self.stop_invocation_with_options_async(request, runtime)
+
+    def stop_post_transfer_log_to_sls_with_options(
+        self,
+        request: main_models.StopPostTransferLogToSlsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.StopPostTransferLogToSlsResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest()
+        params = open_api_util_models.Params(
+            action = 'StopPostTransferLogToSls',
+            version = '2020-09-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.StopPostTransferLogToSlsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def stop_post_transfer_log_to_sls_with_options_async(
+        self,
+        request: main_models.StopPostTransferLogToSlsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.StopPostTransferLogToSlsResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest()
+        params = open_api_util_models.Params(
+            action = 'StopPostTransferLogToSls',
+            version = '2020-09-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.StopPostTransferLogToSlsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def stop_post_transfer_log_to_sls(
+        self,
+        request: main_models.StopPostTransferLogToSlsRequest,
+    ) -> main_models.StopPostTransferLogToSlsResponse:
+        runtime = RuntimeOptions()
+        return self.stop_post_transfer_log_to_sls_with_options(request, runtime)
+
+    async def stop_post_transfer_log_to_sls_async(
+        self,
+        request: main_models.StopPostTransferLogToSlsRequest,
+    ) -> main_models.StopPostTransferLogToSlsResponse:
+        runtime = RuntimeOptions()
+        return await self.stop_post_transfer_log_to_sls_with_options_async(request, runtime)
 
     def stop_post_user_audit_log_with_options(
         self,

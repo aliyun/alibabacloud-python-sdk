@@ -14,11 +14,11 @@ class DescribeSnapshotsResponseBody(DaraModel):
         request_id: str = None,
         snapshots: List[main_models.DescribeSnapshotsResponseBodySnapshots] = None,
     ):
-        # The token for the next query. An empty NextToken indicates that no more results are available.
+        # The token for the next query. If NextToken is empty, no more results are available.
         self.next_token = next_token
         # The ID of the request.
         self.request_id = request_id
-        # The list of snapshots.
+        # The collection of snapshot information.
         self.snapshots = snapshots
 
     def validate(self):
@@ -90,32 +90,36 @@ class DescribeSnapshotsResponseBodySnapshots(DaraModel):
         volume_encryption_enabled: bool = None,
         volume_encryption_key: str = None,
     ):
-        # The time when the snapshot was created. The time is displayed in the `yyyy-mm-ddthh:mm:ssz` format based on the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in UTC.
+        # The time when the snapshot was created. The time is displayed in UTC and follows the ISO 8601 standard in the `yyyy-mm-ddthh:mm:ssz` format.
+        # [ISO 8601](https://help.aliyun.com/document_detail/25696.html)
         self.creation_time = creation_time
         # The creator.
         self.creator = creator
-        # The time when the snapshot was created. The time is displayed in the `yyyy-mm-ddthh:mm:ssz` format based on the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in UTC.
+        # The time when the snapshot was deleted. The time is displayed in UTC and follows the ISO 8601 standard in the `yyyy-mm-ddthh:mm:ssz` format.
+        # [ISO 8601](https://help.aliyun.com/document_detail/25696.html)
         self.deletion_time = deletion_time
-        # The snapshot description.
+        # The description of the snapshot.
         self.description = description
         # The ID of the cloud desktop to which the snapshot belongs.
         self.desktop_id = desktop_id
         # The name of the cloud desktop.
         self.desktop_name = desktop_name
-        # The cloud desktop status.
+        # The status of the cloud desktop.
         self.desktop_status = desktop_status
-        # The status of the disk to which the snapshot belongs.
+        # The status of the cloud disk to which the snapshot belongs.
         self.disk_status = disk_status
+        # The environment ID. This parameter is not publicly available.
         self.env_id = env_id
+        # The environment type. This parameter is not publicly available.
         self.env_type = env_type
         self.jvs_id = jvs_id
         # The operating system type.
         self.os_type = os_type
-        # The progress of snapshot creation. Unit: %.
+        # The progress of the snapshot creation. Unit: %.
         self.progress = progress
         # The protocol type.
         self.protocol_type = protocol_type
-        # The remaining time required to create the snapshot. Unit: seconds.
+        # The remaining time required to complete the snapshot creation. Unit: seconds.
         # 
         # > If `Status` is `PROGRESSING`, a `RemainTime` value of `-1` indicates that the remaining time is being calculated.
         self.remain_time = remain_time
@@ -125,19 +129,19 @@ class DescribeSnapshotsResponseBodySnapshots(DaraModel):
         self.restore_point_name = restore_point_name
         # The ID of the snapshot.
         self.snapshot_id = snapshot_id
-        # The snapshot name.
+        # The name of the snapshot.
         self.snapshot_name = snapshot_name
-        # The snapshot type.
+        # The creation type of the snapshot.
         self.snapshot_type = snapshot_type
-        # The size of the source disk. Unit: GiB.
+        # The size of the source cloud disk. Unit: GiB.
         self.source_disk_size = source_disk_size
-        # The source disk type.
+        # The type of the source cloud disk.
         self.source_disk_type = source_disk_type
-        # The snapshot status.
+        # The status of the snapshot.
         self.status = status
-        # Indicates whether disk encryption is enabled.
+        # Specifies whether cloud disk encryption is enabled.
         self.volume_encryption_enabled = volume_encryption_enabled
-        # The ID of the KMS key used when disk encryption is enabled. You can obtain the key ID by calling the [ListKeys](https://help.aliyun.com/document_detail/28951.html) operation.
+        # The ID of the Key Management Service (KMS) key used when cloud disk encryption is enabled. You can call the [ListKeys](https://help.aliyun.com/document_detail/28951.html) operation to obtain the key ID.
         self.volume_encryption_key = volume_encryption_key
 
     def validate(self):

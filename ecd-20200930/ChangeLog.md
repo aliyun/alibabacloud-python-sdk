@@ -1,3 +1,17 @@
+2026-12-04 Version: 5.12.0
+- Support API ApproveOsMigration.
+- Support API CancelCreateImage.
+- Support API CheckDcdSupport.
+- Support API DescribeOfficeSiteIpv6Info.
+- Support API DescribeResourcePackageQuota.
+- Support API DescribeUnusualDesktopUser.
+- Support API GetPeripheralDriverSwitchStatus.
+- Support API GetUploadBlindWatermarkLink.
+- Support API RemoveDesktopGroupConfig.
+- Support API StopPostTransferLogToSls.
+- Update API DescribeCloudDriveUsers: add response parameters Body.CloudDriveUsers.$.JobNumber.
+
+
 2026-12-03 Version: 5.11.1
 - Generated python 2020-09-30 for ecd.
 
