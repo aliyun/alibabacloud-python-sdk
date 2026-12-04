@@ -90,6 +90,7 @@ class DescribeAndroidInstancesResponseBodyInstanceModel(DaraModel):
         channel: str = None,
         charge_type: str = None,
         cpu: str = None,
+        disk_status: str = None,
         disks: List[main_models.DescribeAndroidInstancesResponseBodyInstanceModelDisks] = None,
         display_config: main_models.DescribeAndroidInstancesResponseBodyInstanceModelDisplayConfig = None,
         down_bandwidth_limit: int = None,
@@ -124,6 +125,7 @@ class DescribeAndroidInstancesResponseBodyInstanceModel(DaraModel):
         system_version: str = None,
         tags: List[main_models.DescribeAndroidInstancesResponseBodyInstanceModelTags] = None,
         up_bandwidth_limit: int = None,
+        user_disk_id: str = None,
         v_switch_id: str = None,
         zone_id: str = None,
     ):
@@ -149,7 +151,7 @@ class DescribeAndroidInstancesResponseBodyInstanceModel(DaraModel):
         self.bandwidth_package_id = bandwidth_package_id
         # The bandwidth type.
         self.bandwidth_package_type = bandwidth_package_type
-        # The user to whom the instance is bound.
+        # The bound user.
         self.bind_user_id = bind_user_id
         # The image type.
         self.biz_image_type = biz_image_type
@@ -157,19 +159,21 @@ class DescribeAndroidInstancesResponseBodyInstanceModel(DaraModel):
         self.biz_tags = biz_tags
         # The order source. Valid values:
         # 
-        # - CLOUDPHONE (AI cloud phone)
+        # - CLOUDPHONE: AI cloud phone
         self.channel = channel
         # The billing method of the instance.
         self.charge_type = charge_type
         # The number of CPU cores.
         self.cpu = cpu
+        # The mount status of the data cloud disk. Valid values: IDLE, ATTACHING, ATTACHED, and DETACHING. If the dual-disk feature is not enabled, this parameter is empty.
+        self.disk_status = disk_status
         # The disk information.
         self.disks = disks
         # The display settings.
         self.display_config = display_config
         # The downstream bandwidth throttling. Unit: Mbit/s.
         self.down_bandwidth_limit = down_bandwidth_limit
-        # The error cause for data backup or restoration failures of the instance.
+        # The error cause for instance data backup and restoration failures.
         self.error_code = error_code
         # The creation time.
         self.gmt_create = gmt_create
@@ -185,13 +189,13 @@ class DescribeAndroidInstancesResponseBodyInstanceModel(DaraModel):
         self.instance_type = instance_type
         # The network status. Valid values:
         # 
-        # - INIT: Creating.
+        # - INIT: The network is being created.
         # 
-        # - UPDATING: Updating.
+        # - UPDATING: The network is being updated.
         # 
-        # - AVAILABLE: Available.
+        # - AVAILABLE: The network is available.
         # 
-        # - UNAVAILABLE: Unavailable.
+        # - UNAVAILABLE: The network is unavailable.
         self.internet_status = internet_status
         # The key pair ID.
         self.key_pair_id = key_pair_id
@@ -220,7 +224,7 @@ class DescribeAndroidInstancesResponseBodyInstanceModel(DaraModel):
         self.public_ipv_6address = public_ipv_6address
         # The ID of the public network throttling rule. This rule applies only to premium bandwidth.
         self.qos_rule_id = qos_rule_id
-        # The progress of data backup and restoration for the instance.
+        # The progress of instance data backup and restoration.
         self.rate = rate
         # The region ID.
         self.region_id = region_id
@@ -243,6 +247,8 @@ class DescribeAndroidInstancesResponseBodyInstanceModel(DaraModel):
         self.tags = tags
         # The upstream bandwidth throttling. Unit: Mbit/s.
         self.up_bandwidth_limit = up_bandwidth_limit
+        # The ID of the mounted data cloud disk, which is prefixed with cpd-. This parameter is empty when no data cloud disk is mounted.
+        self.user_disk_id = user_disk_id
         # The vSwitch ID in the virtual private cloud (VPC).
         self.v_switch_id = v_switch_id
         # The ID of the zone to which the instance belongs.
@@ -325,6 +331,9 @@ class DescribeAndroidInstancesResponseBodyInstanceModel(DaraModel):
 
         if self.cpu is not None:
             result['Cpu'] = self.cpu
+
+        if self.disk_status is not None:
+            result['DiskStatus'] = self.disk_status
 
         result['Disks'] = []
         if self.disks is not None:
@@ -432,6 +441,9 @@ class DescribeAndroidInstancesResponseBodyInstanceModel(DaraModel):
         if self.up_bandwidth_limit is not None:
             result['UpBandwidthLimit'] = self.up_bandwidth_limit
 
+        if self.user_disk_id is not None:
+            result['UserDiskId'] = self.user_disk_id
+
         if self.v_switch_id is not None:
             result['VSwitchId'] = self.v_switch_id
 
@@ -496,6 +508,9 @@ class DescribeAndroidInstancesResponseBodyInstanceModel(DaraModel):
 
         if m.get('Cpu') is not None:
             self.cpu = m.get('Cpu')
+
+        if m.get('DiskStatus') is not None:
+            self.disk_status = m.get('DiskStatus')
 
         self.disks = []
         if m.get('Disks') is not None:
@@ -606,6 +621,9 @@ class DescribeAndroidInstancesResponseBodyInstanceModel(DaraModel):
 
         if m.get('UpBandwidthLimit') is not None:
             self.up_bandwidth_limit = m.get('UpBandwidthLimit')
+
+        if m.get('UserDiskId') is not None:
+            self.user_disk_id = m.get('UserDiskId')
 
         if m.get('VSwitchId') is not None:
             self.v_switch_id = m.get('VSwitchId')

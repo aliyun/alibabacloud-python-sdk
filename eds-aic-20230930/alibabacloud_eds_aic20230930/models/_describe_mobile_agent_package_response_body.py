@@ -114,7 +114,7 @@ class DescribeMobileAgentPackageResponseBodyPackageList(DaraModel):
         self.period_start_time = period_start_time
         # The tags.
         self.tags = tags
-        # The number of credits used.
+        # The number of used credits.
         self.used_credit = used_credit
 
     def validate(self):

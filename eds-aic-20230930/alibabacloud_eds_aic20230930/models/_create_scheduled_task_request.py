@@ -29,7 +29,7 @@ class CreateScheduledTaskRequest(DaraModel):
         self.max_executions = max_executions
         # The run configuration.
         self.run_config = run_config
-        # The name of the task.
+        # The task name.
         # 
         # This parameter is required.
         self.task_name = task_name
@@ -102,7 +102,7 @@ class CreateScheduledTaskRequestRunConfig(DaraModel):
         self.extra_params = extra_params
         # The maximum number of execution steps.
         self.max_steps = max_steps
-        # The list of skill IDs. You can specify up to 1 skill ID. The value is written to aim_task_config.run_config when the scheduled task is created and read when the callback is delivered.
+        # The list of skill IDs. You can specify up to 1 skill ID. The value is written to aim_task_config.run_config when the scheduled task is created, and read when the callback is delivered.
         self.skills = skills
         # The timeout period in seconds.
         self.timeout_seconds = timeout_seconds

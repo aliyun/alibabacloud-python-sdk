@@ -22,7 +22,7 @@ class ModifyScheduledTaskResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # The list of update results.
+        # The list of modification results.
         self.tasks = tasks
         # The total number of records.
         self.total_count = total_count
@@ -86,7 +86,7 @@ class ModifyScheduledTaskResponseBodyTasks(DaraModel):
         new_version: int = None,
         scheduled_id: str = None,
     ):
-        # The list of results for batch delivery of scheduled tasks to instances.
+        # The list of batch delivery results for the scheduled tasks of instances.
         self.instance_results = instance_results
         # The updated CAS version number.
         self.new_version = new_version

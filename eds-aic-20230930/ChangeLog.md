@@ -1,3 +1,7 @@
+2026-12-04 Version: 4.38.4
+- Update API CreateMobileAgentPackage: add request parameters CloudPhoneType.
+
+
 2026-11-06 Version: 4.38.2
 - Update API BackupFile: add request parameters CustomScripts.
 - Update API DescribeJVSInstance: add response parameters Body.Data.$.InstanceName.

@@ -13,7 +13,7 @@ class DescribeCreditDetailResponseBody(DaraModel):
         data: main_models.DescribeCreditDetailResponseBodyData = None,
         request_id: str = None,
     ):
-        # The response object.
+        # The result object.
         self.data = data
         # The request ID.
         self.request_id = request_id
@@ -62,11 +62,11 @@ class DescribeCreditDetailResponseBodyData(DaraModel):
         self.next_token = next_token
         # The page number. Default value: 1.
         self.page_num = page_num
-        # The number of entries per page. Default value: 10. Maximum value: 100.
+        # The number of entries to return per page. Default value: 10. Maximum value: 100.
         self.page_size = page_size
-        # The total number of detail records.
+        # The total number of records.
         self.total_count = total_count
-        # The total amount of credit change.
+        # The total credit change.
         self.total_credit_change = total_credit_change
 
     def validate(self):
@@ -147,20 +147,21 @@ class DescribeCreditDetailResponseBodyDataDetails(DaraModel):
         task_id: str = None,
         total_tokens: int = None,
         ttft_ms: int = None,
+        user_disk_id: str = None,
     ):
-        # The agent type. This field is populated only when you query by a single agent type.
+        # The agent type. This field is populated only when querying by a single agent type.
         self.agent_type = agent_type
-        # The name of the API key.
+        # The API key name.
         self.api_key_name = api_key_name
         # The number of cached tokens.
         self.cached_tokens = cached_tokens
         # The time when the change occurred. The time is in UTC and follows the ISO 8601 standard.
         self.change_time = change_time
-        # The amount of credit change.
+        # The credit change.
         self.credit_change = credit_change
         # The task description.
         self.description = description
-        # The model inference duration in milliseconds.
+        # The model inference duration, in milliseconds.
         self.duration_ms = duration_ms
         # The number of input tokens.
         self.input_tokens = input_tokens
@@ -182,6 +183,8 @@ class DescribeCreditDetailResponseBodyDataDetails(DaraModel):
         self.total_tokens = total_tokens
         # The first token response time, in milliseconds.
         self.ttft_ms = ttft_ms
+        # The user data disk ID. This field is returned for dual-disk instances when details are aggregated by disk, and is empty for single-disk instances.
+        self.user_disk_id = user_disk_id
 
     def validate(self):
         pass
@@ -242,6 +245,9 @@ class DescribeCreditDetailResponseBodyDataDetails(DaraModel):
         if self.ttft_ms is not None:
             result['TtftMs'] = self.ttft_ms
 
+        if self.user_disk_id is not None:
+            result['UserDiskId'] = self.user_disk_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -296,6 +302,9 @@ class DescribeCreditDetailResponseBodyDataDetails(DaraModel):
 
         if m.get('TtftMs') is not None:
             self.ttft_ms = m.get('TtftMs')
+
+        if m.get('UserDiskId') is not None:
+            self.user_disk_id = m.get('UserDiskId')
 
         return self
 

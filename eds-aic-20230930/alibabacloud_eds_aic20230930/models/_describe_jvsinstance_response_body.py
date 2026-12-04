@@ -17,11 +17,11 @@ class DescribeJVSInstanceResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The response object.
+        # The response data object.
         self.data = data
-        # The maximum number of data entries returned in the current request.
+        # The maximum number of results returned in the current request.
         self.max_results = max_results
-        # The token that specifies the starting position for the current query. If this parameter is left empty, the query starts from the beginning.
+        # The token that indicates the starting position for the current read operation. An empty value indicates that the read starts from the beginning.
         self.next_token = next_token
         # The number of pending upgrades.
         self.pending_upgrade_count = pending_upgrade_count
@@ -94,6 +94,7 @@ class DescribeJVSInstanceResponseBodyData(DaraModel):
         agent_version: main_models.DescribeJVSInstanceResponseBodyDataAgentVersion = None,
         create_time: str = None,
         credit_config: List[main_models.DescribeJVSInstanceResponseBodyDataCreditConfig] = None,
+        display_config: main_models.DescribeJVSInstanceResponseBodyDataDisplayConfig = None,
         expire_time: str = None,
         installed_skills: List[main_models.DescribeJVSInstanceResponseBodyDataInstalledSkills] = None,
         instance_id: str = None,
@@ -105,11 +106,13 @@ class DescribeJVSInstanceResponseBodyData(DaraModel):
     ):
         # The AI Engine version and upgrade status.
         self.agent_version = agent_version
-        # The creation time. The time is in UTC and follows the ISO 8601 standard.
+        # The creation time. The time is displayed in UTC and follows the ISO 8601 standard.
         self.create_time = create_time
-        # The credit limit configuration. Subsequent quota configurations overwrite previous ones.
+        # The credit limit configuration. If multiple configurations are delivered, subsequent configurations overwrite previous ones.
         self.credit_config = credit_config
-        # The expiration time. The time is in UTC and follows the ISO 8601 standard.
+        # The complete saved display configuration of the node. If the configuration is modified but the node is not restarted, the latest saved value is returned, which may differ from the current running value. Historical values are returned as is. The DPI for VMs (instance groups) is not persisted to the database and is therefore empty.
+        self.display_config = display_config
+        # The expiration time. The time is displayed in UTC and follows the ISO 8601 standard.
         self.expire_time = expire_time
         # The list of skills installed on the instance.
         self.installed_skills = installed_skills
@@ -119,11 +122,11 @@ class DescribeJVSInstanceResponseBodyData(DaraModel):
         self.instance_name = instance_name
         # This parameter is not supported.
         self.jvs_package_id = jvs_package_id
-        # The modification time. The time is in UTC and follows the ISO 8601 standard.
+        # The modification time. The time is displayed in UTC and follows the ISO 8601 standard.
         self.modify_time = modify_time
         # The instance status.
         self.status = status
-        # The used credit.
+        # The used credits.
         self.used_credit = used_credit
 
     def validate(self):
@@ -133,6 +136,8 @@ class DescribeJVSInstanceResponseBodyData(DaraModel):
             for v1 in self.credit_config:
                  if v1:
                     v1.validate()
+        if self.display_config:
+            self.display_config.validate()
         if self.installed_skills:
             for v1 in self.installed_skills:
                  if v1:
@@ -157,6 +162,9 @@ class DescribeJVSInstanceResponseBodyData(DaraModel):
         if self.credit_config is not None:
             for k1 in self.credit_config:
                 result['CreditConfig'].append(k1.to_map() if k1 else None)
+
+        if self.display_config is not None:
+            result['DisplayConfig'] = self.display_config.to_map()
 
         if self.expire_time is not None:
             result['ExpireTime'] = self.expire_time
@@ -203,6 +211,10 @@ class DescribeJVSInstanceResponseBodyData(DaraModel):
                 temp_model = main_models.DescribeJVSInstanceResponseBodyDataCreditConfig()
                 self.credit_config.append(temp_model.from_map(k1))
 
+        if m.get('DisplayConfig') is not None:
+            temp_model = main_models.DescribeJVSInstanceResponseBodyDataDisplayConfig()
+            self.display_config = temp_model.from_map(m.get('DisplayConfig'))
+
         if m.get('ExpireTime') is not None:
             self.expire_time = m.get('ExpireTime')
 
@@ -243,7 +255,7 @@ class DescribeJVSInstanceResponseBodyDataUsedCredit(DaraModel):
     ):
         # The credit amount.
         self.credit = credit
-        # The period of the current credit.
+        # The period to which the current credit belongs.
         self.limit_period = limit_period
 
     def validate(self):
@@ -342,6 +354,52 @@ class DescribeJVSInstanceResponseBodyDataInstalledSkills(DaraModel):
 
         if m.get('SkillType') is not None:
             self.skill_type = m.get('SkillType')
+
+        return self
+
+class DescribeJVSInstanceResponseBodyDataDisplayConfig(DaraModel):
+    def __init__(
+        self,
+        dpi: int = None,
+        resolution_height: int = None,
+        resolution_width: int = None,
+    ):
+        # The saved display density of the node, in DPI. The display density is not saved for VMs (instance groups) and is always null. For matrix (CPS) deployments, this value is null if it was never specified.
+        self.dpi = dpi
+        # The saved resolution height of the node, in pixels. For historical nodes where no display configuration was ever specified, this value is null.
+        self.resolution_height = resolution_height
+        # The saved resolution width of the node, in pixels. For historical nodes where no display configuration was ever specified, this value is null, which indicates the absence of a saved value and does not represent the current running value.
+        self.resolution_width = resolution_width
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.dpi is not None:
+            result['Dpi'] = self.dpi
+
+        if self.resolution_height is not None:
+            result['ResolutionHeight'] = self.resolution_height
+
+        if self.resolution_width is not None:
+            result['ResolutionWidth'] = self.resolution_width
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('Dpi') is not None:
+            self.dpi = m.get('Dpi')
+
+        if m.get('ResolutionHeight') is not None:
+            self.resolution_height = m.get('ResolutionHeight')
+
+        if m.get('ResolutionWidth') is not None:
+            self.resolution_width = m.get('ResolutionWidth')
 
         return self
 

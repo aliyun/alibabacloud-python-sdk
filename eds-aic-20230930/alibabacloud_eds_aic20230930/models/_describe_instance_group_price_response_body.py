@@ -110,9 +110,9 @@ class DescribeInstanceGroupPriceResponseBodyPrice(DaraModel):
         promotions: List[main_models.DescribeInstanceGroupPriceResponseBodyPricePromotions] = None,
         trade_price: float = None,
     ):
-        # The currency unit.
+        # The currency.
         self.currency = currency
-        # The discounted price.
+        # The discount price.
         self.discount_price = discount_price
         # The original price.
         self.original_price = original_price
@@ -182,15 +182,15 @@ class DescribeInstanceGroupPriceResponseBodyPricePromotions(DaraModel):
         promotion_name: str = None,
         selected: bool = None,
     ):
-        # The coupon code.
+        # The option code.
         self.option_code = option_code
-        # The coupon description.
+        # The promotion description.
         self.promotion_desc = promotion_desc
         # The promotion ID.
         self.promotion_id = promotion_id
-        # The coupon name.
+        # The promotion name.
         self.promotion_name = promotion_name
-        # Indicates whether the promotion is selected.
+        # Specifies whether the promotion is selected.
         self.selected = selected
 
     def validate(self):

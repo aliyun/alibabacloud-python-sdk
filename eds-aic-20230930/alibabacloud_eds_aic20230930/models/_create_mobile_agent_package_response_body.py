@@ -13,7 +13,7 @@ class CreateMobileAgentPackageResponseBody(DaraModel):
         order_id: str = None,
         request_id: str = None,
     ):
-        # The list of resource plan IDs.
+        # The list of package IDs.
         self.mobile_agent_package_ids = mobile_agent_package_ids
         # The order ID.
         self.order_id = order_id

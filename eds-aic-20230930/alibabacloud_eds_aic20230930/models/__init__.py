@@ -64,6 +64,7 @@ from ._create_key_pair_request import CreateKeyPairRequest
 from ._create_key_pair_response_body import CreateKeyPairResponseBody
 from ._create_key_pair_response import CreateKeyPairResponse
 from ._create_mobile_agent_package_request import CreateMobileAgentPackageRequest
+from ._create_mobile_agent_package_shrink_request import CreateMobileAgentPackageShrinkRequest
 from ._create_mobile_agent_package_response_body import CreateMobileAgentPackageResponseBody
 from ._create_mobile_agent_package_response import CreateMobileAgentPackageResponse
 from ._create_mobile_agent_task_request import CreateMobileAgentTaskRequest
@@ -303,6 +304,7 @@ from ._modify_instance_group_spec_request import ModifyInstanceGroupSpecRequest
 from ._modify_instance_group_spec_response_body import ModifyInstanceGroupSpecResponseBody
 from ._modify_instance_group_spec_response import ModifyInstanceGroupSpecResponse
 from ._modify_jvsinstance_request import ModifyJVSInstanceRequest
+from ._modify_jvsinstance_shrink_request import ModifyJVSInstanceShrinkRequest
 from ._modify_jvsinstance_response_body import ModifyJVSInstanceResponseBody
 from ._modify_jvsinstance_response import ModifyJVSInstanceResponse
 from ._modify_key_pair_name_request import ModifyKeyPairNameRequest
@@ -453,7 +455,9 @@ from ._create_cloud_phone_node_shrink_request import CreateCloudPhoneNodeShrinkR
 from ._create_cloud_phone_node_response_body import CreateCloudPhoneNodeResponseBodyNetworkPackageOrderModel
 from ._create_cloud_phone_node_response_body import CreateCloudPhoneNodeResponseBodyNodeInfos
 from ._create_key_pair_response_body import CreateKeyPairResponseBodyData
+from ._create_mobile_agent_package_request import CreateMobileAgentPackageRequestDisplayConfig
 from ._create_mobile_agent_package_request import CreateMobileAgentPackageRequestTag
+from ._create_mobile_agent_package_shrink_request import CreateMobileAgentPackageShrinkRequestTag
 from ._create_mobile_agent_task_response_body import CreateMobileAgentTaskResponseBodyData
 from ._create_policy_group_request import CreatePolicyGroupRequestNetRedirectPolicyRules
 from ._create_policy_group_request import CreatePolicyGroupRequestNetRedirectPolicy
@@ -528,6 +532,7 @@ from ._describe_instance_group_price_for_renew_response_body import DescribeInst
 from ._describe_invocations_response_body import DescribeInvocationsResponseBodyData
 from ._describe_jvsinstance_response_body import DescribeJVSInstanceResponseBodyDataAgentVersion
 from ._describe_jvsinstance_response_body import DescribeJVSInstanceResponseBodyDataCreditConfig
+from ._describe_jvsinstance_response_body import DescribeJVSInstanceResponseBodyDataDisplayConfig
 from ._describe_jvsinstance_response_body import DescribeJVSInstanceResponseBodyDataInstalledSkills
 from ._describe_jvsinstance_response_body import DescribeJVSInstanceResponseBodyDataUsedCredit
 from ._describe_jvsinstance_response_body import DescribeJVSInstanceResponseBodyData
@@ -587,6 +592,8 @@ from ._list_tag_resources_response_body import ListTagResourcesResponseBodyTagRe
 from ._modify_display_config_request import ModifyDisplayConfigRequestDisplayConfig
 from ._modify_instance_group_spec_response_body import ModifyInstanceGroupSpecResponseBodyOrderInfo
 from ._modify_jvsinstance_request import ModifyJVSInstanceRequestCreditConfig
+from ._modify_jvsinstance_request import ModifyJVSInstanceRequestDisplayConfig
+from ._modify_jvsinstance_shrink_request import ModifyJVSInstanceShrinkRequestCreditConfig
 from ._modify_mobile_agent_package_request import ModifyMobileAgentPackageRequestTag
 from ._modify_policy_group_request import ModifyPolicyGroupRequestNetRedirectPolicyRules
 from ._modify_policy_group_request import ModifyPolicyGroupRequestNetRedirectPolicy
@@ -687,6 +694,7 @@ __all__ = [
     CreateKeyPairResponseBody,
     CreateKeyPairResponse,
     CreateMobileAgentPackageRequest,
+    CreateMobileAgentPackageShrinkRequest,
     CreateMobileAgentPackageResponseBody,
     CreateMobileAgentPackageResponse,
     CreateMobileAgentTaskRequest,
@@ -926,6 +934,7 @@ __all__ = [
     ModifyInstanceGroupSpecResponseBody,
     ModifyInstanceGroupSpecResponse,
     ModifyJVSInstanceRequest,
+    ModifyJVSInstanceShrinkRequest,
     ModifyJVSInstanceResponseBody,
     ModifyJVSInstanceResponse,
     ModifyKeyPairNameRequest,
@@ -1076,7 +1085,9 @@ __all__ = [
     CreateCloudPhoneNodeResponseBodyNetworkPackageOrderModel,
     CreateCloudPhoneNodeResponseBodyNodeInfos,
     CreateKeyPairResponseBodyData,
+    CreateMobileAgentPackageRequestDisplayConfig,
     CreateMobileAgentPackageRequestTag,
+    CreateMobileAgentPackageShrinkRequestTag,
     CreateMobileAgentTaskResponseBodyData,
     CreatePolicyGroupRequestNetRedirectPolicyRules,
     CreatePolicyGroupRequestNetRedirectPolicy,
@@ -1151,6 +1162,7 @@ __all__ = [
     DescribeInvocationsResponseBodyData,
     DescribeJVSInstanceResponseBodyDataAgentVersion,
     DescribeJVSInstanceResponseBodyDataCreditConfig,
+    DescribeJVSInstanceResponseBodyDataDisplayConfig,
     DescribeJVSInstanceResponseBodyDataInstalledSkills,
     DescribeJVSInstanceResponseBodyDataUsedCredit,
     DescribeJVSInstanceResponseBodyData,
@@ -1210,6 +1222,8 @@ __all__ = [
     ModifyDisplayConfigRequestDisplayConfig,
     ModifyInstanceGroupSpecResponseBodyOrderInfo,
     ModifyJVSInstanceRequestCreditConfig,
+    ModifyJVSInstanceRequestDisplayConfig,
+    ModifyJVSInstanceShrinkRequestCreditConfig,
     ModifyMobileAgentPackageRequestTag,
     ModifyPolicyGroupRequestNetRedirectPolicyRules,
     ModifyPolicyGroupRequestNetRedirectPolicy,

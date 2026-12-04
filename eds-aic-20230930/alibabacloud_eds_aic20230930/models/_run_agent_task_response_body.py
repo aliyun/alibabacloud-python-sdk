@@ -16,7 +16,7 @@ class RunAgentTaskResponseBody(DaraModel):
         request_id: str = None,
         tasks: List[main_models.RunAgentTaskResponseBodyTasks] = None,
     ):
-        # The status code.
+        # The status code of the API operation.
         self.code = code
         # The number of tasks.
         self.count = count
@@ -95,7 +95,7 @@ class RunAgentTaskResponseBodyTasks(DaraModel):
         # - COMPLETED: The task is completed.
         # - FAILED: The task failed.
         # - TIMEOUT: The task execution timed out.
-        # - CALL_FOR_USER: The task is waiting for user action.
+        # - CALL_FOR_USER: Waiting for user action.
         # - PAUSING: The task is being paused.
         # - PAUSED: The task is paused.
         # - CANCELLING: The task is being canceled.

@@ -33,6 +33,7 @@ class DescribeAndroidInstancesRequest(DaraModel):
         sort_type: str = None,
         status: str = None,
         tag: List[main_models.DescribeAndroidInstancesRequestTag] = None,
+        zone_id: str = None,
     ):
         # The list of instance IDs.
         self.android_instance_ids = android_instance_ids
@@ -40,9 +41,9 @@ class DescribeAndroidInstancesRequest(DaraModel):
         self.android_instance_name = android_instance_name
         # The ID of the application control rule.
         self.app_manage_policy_id = app_manage_policy_id
-        # The ID of the user assigned to the instance, which is the Wuying convenience user ID.
+        # The ID of the user assigned to the instance, which is the Wuying convenience account ID.
         self.authorized_user_id = authorized_user_id
-        # <props="china">The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/2807298.html) operation to query the list of regions where different versions of cloud phones (instance edition and matrix edition) are available for purchase.
+        # <props="china">The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/2807298.html) operation to query the list of regions where different versions of cloud phones (Instance Edition and Matrix Edition) are available for purchase.
         # 
         # <props="intl">The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/2807298.html) operation to query the list of regions where cloud phones are available for purchase.
         self.biz_region_id = biz_region_id
@@ -60,7 +61,7 @@ class DescribeAndroidInstancesRequest(DaraModel):
         self.key_pair_id = key_pair_id
         # The maximum number of entries per page for paging. Valid values: 1 to 100. Default value: 100.
         self.max_results = max_results
-        # The token that specifies the starting position for the next query. An empty value indicates that the query starts from the beginning.
+        # The token that specifies the starting position of the query. If you leave this parameter empty, the query starts from the beginning.
         self.next_token = next_token
         # <props="china">The matrix ID.
         # <props="intl">This parameter is not publicly available.
@@ -74,24 +75,20 @@ class DescribeAndroidInstancesRequest(DaraModel):
         self.private_ip_address = private_ip_address
         # The ID of the public network throttling rule group. This specifies the throttling rules for instances in the basic shared network.
         self.qos_rule_ids = qos_rule_ids
-        # The sale mode.
+        # The sales mode.
         self.sale_mode = sale_mode
-        # The sort key used when querying resources.
-        # 
-        # This parameter must be used together with SortType. Valid values: CreationTime and ExpiredTime.
-        # 
-        # If you set this parameter to CreationTime, the resources are sorted by creation time. If you set this parameter to ExpiredTime, the resources are sorted by expiration time.
-        # 
-        # By default, resources are sorted in descending order of creation time.
+        # The sort key used when querying resources. This parameter must be used together with SortType. Valid values: CreationTime and ExpiredTime. A value of CreationTime sorts the results by creation time. A value of ExpiredTime sorts the results by expiration time. By default, the results are sorted in descending order of creation time.
         self.sort_key = sort_key
         # The sort order. Default value: DESC. Valid values:
-        # - ASC: ascending order
-        # - DESC: descending order
+        # - ASC: Ascending order.
+        # - DESC: Descending order.
         self.sort_type = sort_type
         # The instance status.
         self.status = status
         # The tags of the resource.
         self.tag = tag
+        # The zone ID. This parameter is optional. If you specify this parameter, only instances in the specified zone are returned. If you leave this parameter empty, instances are not filtered by zone.
+        self.zone_id = zone_id
 
     def validate(self):
         if self.tag:
@@ -175,6 +172,9 @@ class DescribeAndroidInstancesRequest(DaraModel):
             for k1 in self.tag:
                 result['Tag'].append(k1.to_map() if k1 else None)
 
+        if self.zone_id is not None:
+            result['ZoneId'] = self.zone_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -250,6 +250,9 @@ class DescribeAndroidInstancesRequest(DaraModel):
             for k1 in m.get('Tag'):
                 temp_model = main_models.DescribeAndroidInstancesRequestTag()
                 self.tag.append(temp_model.from_map(k1))
+
+        if m.get('ZoneId') is not None:
+            self.zone_id = m.get('ZoneId')
 
         return self
 

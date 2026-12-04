@@ -16,7 +16,7 @@ class CreateScheduledTaskResponseBody(DaraModel):
         tasks: List[main_models.CreateScheduledTaskResponseBodyTasks] = None,
         total_count: int = None,
     ):
-        # The status code of the API operation.
+        # The API status code.
         self.code = code
         # The message returned by the API operation.
         self.message = message
@@ -86,7 +86,7 @@ class CreateScheduledTaskResponseBodyTasks(DaraModel):
         scheduled_id: str = None,
         task_config_id: str = None,
     ):
-        # The list of batch delivery results for the scheduled tasks of instances.
+        # The list of batch delivery results for the scheduled task across instances.
         self.instance_results = instance_results
         # The ID of the scheduled task.
         self.scheduled_id = scheduled_id

@@ -15,7 +15,7 @@ class CheckResourceStockRequest(DaraModel):
     ):
         # The specification ID.
         self.acp_spec_id = acp_spec_id
-        # The number of cloud phone instances.
+        # The number of Cloud Phone instances.
         self.amount = amount
         # The region ID.
         # 
@@ -23,7 +23,7 @@ class CheckResourceStockRequest(DaraModel):
         self.biz_region_id = biz_region_id
         # Specifies whether to enable GPU acceleration.
         self.gpu_acceleration = gpu_acceleration
-        # The zone of the resource.
+        # The zone to which the resource belongs.
         self.zone_id = zone_id
 
     def validate(self):

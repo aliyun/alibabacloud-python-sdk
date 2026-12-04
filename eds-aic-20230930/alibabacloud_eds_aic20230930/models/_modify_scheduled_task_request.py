@@ -29,7 +29,7 @@ class ModifyScheduledTaskRequest(DaraModel):
         # 
         # This parameter is required.
         self.scheduled_id = scheduled_id
-        # The status toggle. Valid values: ACTIVE and DISABLED.
+        # The status of the task. Valid values: ACTIVE, DISABLED.
         self.status = status
         # The name of the task.
         self.task_name = task_name
@@ -116,7 +116,7 @@ class ModifyScheduledTaskRequestRunConfig(DaraModel):
         self.extra_params = extra_params
         # The maximum number of execution steps.
         self.max_steps = max_steps
-        # The list of skill IDs. You can specify up to one skill ID. The value overwrites aim_task_config.run_config after the modification.
+        # The list of skill IDs. You can specify at most one skill ID. After modification, the value overwrites the aim_task_config.run_config parameter.
         self.skills = skills
         # The timeout period in seconds.
         self.timeout_seconds = timeout_seconds

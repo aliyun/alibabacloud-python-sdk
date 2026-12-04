@@ -24,7 +24,7 @@ class CreateScreenshotRequest(DaraModel):
         # 
         # >Notice: 
         # 
-        # The ScreenshotId must be 2 to 128 characters long, beginning with a letter, but cannot start with http\\:// or https\\://. Allowed characters include letters, digits, underscores (_), and hyphens (-).
+        # The ScreenshotId must be 2 to 128 characters long, beginning with a letter, but cannot start with http\:// or https\://. Allowed characters include letters, digits, underscores (_), and hyphens (-).
         self.screenshot_id = screenshot_id
         # Specifies whether to skip the screenshot policy check. The default value is false.
         self.skip_check_policy_config = skip_check_policy_config

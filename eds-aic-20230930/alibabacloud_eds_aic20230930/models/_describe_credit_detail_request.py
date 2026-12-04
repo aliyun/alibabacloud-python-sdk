@@ -19,16 +19,17 @@ class DescribeCreditDetailRequest(DaraModel):
         page_size: str = None,
         start_time: int = None,
         task_ids: List[str] = None,
+        user_disk_ids: List[str] = None,
     ):
-        # The list of agent types. This parameter is used to filter credit change details by agent type.
+        # The list of agent types used to filter credit change records by agent type.
         self.agent_types = agent_types
         # The end time. The time is a UNIX timestamp in milliseconds.
         self.end_time = end_time
         # The list of instance IDs.
         self.instance_ids = instance_ids
-        # The maximum number of entries to return for this request.
+        # The maximum number of entries to return in the current request.
         self.max_results = max_results
-        # The token for the next query. If a query does not return all results, the returned NextToken is not empty. You can pass the returned NextToken in the next query to continue the query.
+        # The token for the next query. If the current query does not return all results, the returned NextToken is not empty. You can include the returned NextToken in the next request to continue the query.
         self.next_token = next_token
         # The list of package IDs.
         self.package_ids = package_ids
@@ -38,8 +39,10 @@ class DescribeCreditDetailRequest(DaraModel):
         self.page_size = page_size
         # The start time. The time is a UNIX timestamp in milliseconds.
         self.start_time = start_time
-        # The list of task IDs. This parameter is used to filter credit details by task.
+        # The list of task IDs used to filter credit details by task.
         self.task_ids = task_ids
+        # The list of user data cloud disk IDs. Credit details for dual-disk instances are aggregated by disk. This parameter can be used together with InstanceIds.
+        self.user_disk_ids = user_disk_ids
 
     def validate(self):
         pass
@@ -79,6 +82,9 @@ class DescribeCreditDetailRequest(DaraModel):
         if self.task_ids is not None:
             result['TaskIds'] = self.task_ids
 
+        if self.user_disk_ids is not None:
+            result['UserDiskIds'] = self.user_disk_ids
+
         return result
 
     def from_map(self, m: dict = None):
@@ -112,6 +118,9 @@ class DescribeCreditDetailRequest(DaraModel):
 
         if m.get('TaskIds') is not None:
             self.task_ids = m.get('TaskIds')
+
+        if m.get('UserDiskIds') is not None:
+            self.user_disk_ids = m.get('UserDiskIds')
 
         return self
 

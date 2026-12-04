@@ -22,7 +22,7 @@ class DescribeInstanceGroupPriceRequest(DaraModel):
     ):
         # The number of instance groups.
         self.amount = amount
-        # The ID of the bandwidth plan.
+        # The network bandwidth.
         self.bandwidth = bandwidth
         # The region ID.
         # 
@@ -30,7 +30,7 @@ class DescribeInstanceGroupPriceRequest(DaraModel):
         self.biz_region_id = biz_region_id
         # The image ID.
         self.image_id = image_id
-        # The instance group specifications.
+        # The instance group specification.
         # 
         # This parameter is required.
         self.instance_group_spec = instance_group_spec
@@ -44,7 +44,7 @@ class DescribeInstanceGroupPriceRequest(DaraModel):
         self.period = period
         # The unit of the subscription period. Default value: Month.
         self.period_unit = period_unit
-        # The ID of the promotion.
+        # The promotion ID.
         self.promotion_id = promotion_id
         # The sales mode. You do not need to specify this parameter. The system automatically matches the value.
         self.sale_mode = sale_mode

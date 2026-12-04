@@ -2000,10 +2000,14 @@ class Client(OpenApiClient):
 
     def create_mobile_agent_package_with_options(
         self,
-        request: main_models.CreateMobileAgentPackageRequest,
+        tmp_req: main_models.CreateMobileAgentPackageRequest,
         runtime: RuntimeOptions,
     ) -> main_models.CreateMobileAgentPackageResponse:
-        request.validate()
+        tmp_req.validate()
+        request = main_models.CreateMobileAgentPackageShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.display_config):
+            request.display_config_shrink = Utils.array_to_string_with_specified_style(tmp_req.display_config, 'DisplayConfig', 'json')
         query = {}
         if not DaraCore.is_null(request.amount):
             query['Amount'] = request.amount
@@ -2017,10 +2021,14 @@ class Client(OpenApiClient):
             query['BizRegionId'] = request.biz_region_id
         if not DaraCore.is_null(request.channel_cookie):
             query['ChannelCookie'] = request.channel_cookie
+        if not DaraCore.is_null(request.cloud_phone_type):
+            query['CloudPhoneType'] = request.cloud_phone_type
         if not DaraCore.is_null(request.credit_amount):
             query['CreditAmount'] = request.credit_amount
         if not DaraCore.is_null(request.credit_config):
             query['CreditConfig'] = request.credit_config
+        if not DaraCore.is_null(request.display_config_shrink):
+            query['DisplayConfig'] = request.display_config_shrink
         if not DaraCore.is_null(request.image_id):
             query['ImageId'] = request.image_id
         if not DaraCore.is_null(request.instance_name):
@@ -2039,6 +2047,8 @@ class Client(OpenApiClient):
             query['PromotionId'] = request.promotion_id
         if not DaraCore.is_null(request.tag):
             query['Tag'] = request.tag
+        if not DaraCore.is_null(request.zone_id):
+            query['ZoneId'] = request.zone_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -2060,10 +2070,14 @@ class Client(OpenApiClient):
 
     async def create_mobile_agent_package_with_options_async(
         self,
-        request: main_models.CreateMobileAgentPackageRequest,
+        tmp_req: main_models.CreateMobileAgentPackageRequest,
         runtime: RuntimeOptions,
     ) -> main_models.CreateMobileAgentPackageResponse:
-        request.validate()
+        tmp_req.validate()
+        request = main_models.CreateMobileAgentPackageShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.display_config):
+            request.display_config_shrink = Utils.array_to_string_with_specified_style(tmp_req.display_config, 'DisplayConfig', 'json')
         query = {}
         if not DaraCore.is_null(request.amount):
             query['Amount'] = request.amount
@@ -2077,10 +2091,14 @@ class Client(OpenApiClient):
             query['BizRegionId'] = request.biz_region_id
         if not DaraCore.is_null(request.channel_cookie):
             query['ChannelCookie'] = request.channel_cookie
+        if not DaraCore.is_null(request.cloud_phone_type):
+            query['CloudPhoneType'] = request.cloud_phone_type
         if not DaraCore.is_null(request.credit_amount):
             query['CreditAmount'] = request.credit_amount
         if not DaraCore.is_null(request.credit_config):
             query['CreditConfig'] = request.credit_config
+        if not DaraCore.is_null(request.display_config_shrink):
+            query['DisplayConfig'] = request.display_config_shrink
         if not DaraCore.is_null(request.image_id):
             query['ImageId'] = request.image_id
         if not DaraCore.is_null(request.instance_name):
@@ -2099,6 +2117,8 @@ class Client(OpenApiClient):
             query['PromotionId'] = request.promotion_id
         if not DaraCore.is_null(request.tag):
             query['Tag'] = request.tag
+        if not DaraCore.is_null(request.zone_id):
+            query['ZoneId'] = request.zone_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -3637,6 +3657,8 @@ class Client(OpenApiClient):
             query['Status'] = request.status
         if not DaraCore.is_null(request.tag):
             query['Tag'] = request.tag
+        if not DaraCore.is_null(request.zone_id):
+            query['ZoneId'] = request.zone_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -3709,6 +3731,8 @@ class Client(OpenApiClient):
             query['Status'] = request.status
         if not DaraCore.is_null(request.tag):
             query['Tag'] = request.tag
+        if not DaraCore.is_null(request.zone_id):
+            query['ZoneId'] = request.zone_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -4471,6 +4495,8 @@ class Client(OpenApiClient):
             query['StartTime'] = request.start_time
         if not DaraCore.is_null(request.task_ids):
             query['TaskIds'] = request.task_ids
+        if not DaraCore.is_null(request.user_disk_ids):
+            query['UserDiskIds'] = request.user_disk_ids
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -4517,6 +4543,8 @@ class Client(OpenApiClient):
             query['StartTime'] = request.start_time
         if not DaraCore.is_null(request.task_ids):
             query['TaskIds'] = request.task_ids
+        if not DaraCore.is_null(request.user_disk_ids):
+            query['UserDiskIds'] = request.user_disk_ids
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -8828,10 +8856,14 @@ class Client(OpenApiClient):
 
     def modify_jvsinstance_with_options(
         self,
-        request: main_models.ModifyJVSInstanceRequest,
+        tmp_req: main_models.ModifyJVSInstanceRequest,
         runtime: RuntimeOptions,
     ) -> main_models.ModifyJVSInstanceResponse:
-        request.validate()
+        tmp_req.validate()
+        request = main_models.ModifyJVSInstanceShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.display_config):
+            request.display_config_shrink = Utils.array_to_string_with_specified_style(tmp_req.display_config, 'DisplayConfig', 'json')
         query = {}
         if not DaraCore.is_null(request.agent_version):
             query['AgentVersion'] = request.agent_version
@@ -8839,6 +8871,8 @@ class Client(OpenApiClient):
             query['ApplyToAll'] = request.apply_to_all
         if not DaraCore.is_null(request.credit_config):
             query['CreditConfig'] = request.credit_config
+        if not DaraCore.is_null(request.display_config_shrink):
+            query['DisplayConfig'] = request.display_config_shrink
         if not DaraCore.is_null(request.image_id):
             query['ImageId'] = request.image_id
         if not DaraCore.is_null(request.instance_ids):
@@ -8866,10 +8900,14 @@ class Client(OpenApiClient):
 
     async def modify_jvsinstance_with_options_async(
         self,
-        request: main_models.ModifyJVSInstanceRequest,
+        tmp_req: main_models.ModifyJVSInstanceRequest,
         runtime: RuntimeOptions,
     ) -> main_models.ModifyJVSInstanceResponse:
-        request.validate()
+        tmp_req.validate()
+        request = main_models.ModifyJVSInstanceShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.display_config):
+            request.display_config_shrink = Utils.array_to_string_with_specified_style(tmp_req.display_config, 'DisplayConfig', 'json')
         query = {}
         if not DaraCore.is_null(request.agent_version):
             query['AgentVersion'] = request.agent_version
@@ -8877,6 +8915,8 @@ class Client(OpenApiClient):
             query['ApplyToAll'] = request.apply_to_all
         if not DaraCore.is_null(request.credit_config):
             query['CreditConfig'] = request.credit_config
+        if not DaraCore.is_null(request.display_config_shrink):
+            query['DisplayConfig'] = request.display_config_shrink
         if not DaraCore.is_null(request.image_id):
             query['ImageId'] = request.image_id
         if not DaraCore.is_null(request.instance_ids):
