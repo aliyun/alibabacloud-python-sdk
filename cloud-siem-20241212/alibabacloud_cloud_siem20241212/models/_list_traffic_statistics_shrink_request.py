@@ -33,7 +33,7 @@ class ListTrafficStatisticsShrinkRequest(DaraModel):
         self.region_id = region_id
         # The region.
         self.region_tag = region_tag
-        # The user ID that the administrator switches to when viewing from another member\\"s perspective.
+        # The user ID that the administrator switches to when viewing from another member\"s perspective.
         self.role_for = role_for
         # The statistical period.
         self.traffic_statistic_period = traffic_statistic_period

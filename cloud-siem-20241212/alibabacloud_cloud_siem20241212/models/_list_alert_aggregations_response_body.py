@@ -140,7 +140,7 @@ class ListAlertAggregationsResponseBodyAlertAggregations(DaraModel):
         # The value corresponding to the secondary query condition.
         self.secondary_value = secondary_value
         # The collection of event source codes.
-        # > Example: [\\\\\\"MRM\\\\\\"]
+        # > Example: [\\\"MRM\\\"]
         self.source_codes = source_codes
         # The distribution of the number of alerts in the aggregation group, counted by alert status. Name is the alert status value, and Value is the corresponding number of alerts.
         self.status_counts = status_counts

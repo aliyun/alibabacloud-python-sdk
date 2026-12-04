@@ -42,38 +42,38 @@ class ListIncidentsShrinkRequest(DaraModel):
         # The name of the incident.
         self.incident_name = incident_name
         # The status of the incident. Valid values:
-        # - 0: Unprocessed.
+        # - 0: Unhandled.
         # - 1: Processing.
         # - 5: Processing failed.
-        # - 10: Processed.
+        # - 10: Handled.
         self.incident_status = incident_status
         # The list of incident statuses.
         self.incident_status_list = incident_status_list
         # The tags of the incident.
         self.incident_tags = incident_tags
-        # The list of incident UUIDs. Separate multiple UUIDs with commas.
+        # The UUIDs of the incidents. Separate multiple UUIDs with commas (,).
         self.incident_uuids_shrink = incident_uuids_shrink
         # The language of the response message. Valid values:
         # - **zh** (default): Chinese.
         # - **en**: English.
         # 
-        # Note: This parameter is required in actual API calls. If it is not provided, the service returns a 400 error "The specified Lang can not be empty.". Explicitly pass the language code.
+        # Note: This parameter is required for actual API calls. If it is not provided, the service returns a 400 error with the message "The specified Lang can not be empty." Explicitly specify the language code.
         self.lang = lang
-        # The maximum number of entries to return in this call.
+        # The maximum number of entries to return in this request.
         self.max_results = max_results
-        # The token for the next query. You do not need to specify this parameter for the first query or when no subsequent query is required. If a subsequent query is required, set this parameter to the value of NextToken returned from the previous API call.
+        # The token for the next query. You do not need to specify this parameter for the first query or when no next query is required. If a next query is required, set this parameter to the value of NextToken returned by the previous API call.
         self.next_token = next_token
         # The sort direction. Valid values:
         # - **desc** (default): Descending order.
         # - **asc**: Ascending order.
         self.order_direction = order_direction
-        # The name of the field used to sort the list. Valid values:
-        # - GmtModified: The time when the incident was updated. This is the default value.
+        # The field used to sort the list. Valid values:
+        # - GmtModified: The time when the incident was updated (default).
         # - ThreatScore: The threat score.
         self.order_field_name = order_field_name
         # The UIDs of the accounts of the incident owners.
         self.owners = owners
-        # The current page number.
+        # The page number of the current page.
         # 
         # This parameter is required.
         self.page_number = page_number
@@ -81,15 +81,15 @@ class ListIncidentsShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.page_size = page_size
-        # The region of the data management center for Threat Analysis. Select the region of the management center based on the region where your assets are located. Valid values:
-        # - cn-hangzhou: The assets are located in the Chinese mainland.
-        # - ap-southeast-1: The assets are located outside China.
+        # The region of the data management center for Threat Analysis. Select the region based on the location of your assets. Valid values:
+        # - cn-hangzhou: Assets are located in the Chinese mainland.
+        # - ap-southeast-1: Assets are located outside the Chinese mainland.
         self.region_id = region_id
         # The ID of the asset associated with the incident.
         self.relate_asset_id = relate_asset_id
         # The ID of the entity associated with the incident.
         self.relate_entity_id = relate_entity_id
-        # The ID of the user whose view the administrator switches to.
+        # The ID of the user whose perspective the administrator switches to.
         self.role_for = role_for
         # The type of the view. Valid values:
         # - 0: The view of the current Alibaba Cloud account.

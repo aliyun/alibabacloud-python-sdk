@@ -13,10 +13,19 @@ class UpdateVendorRequest(DaraModel):
         vendor_id: str = None,
         vendor_name: str = None,
     ):
+        # The language of the response message. Valid values:
+        # - **zh** (default): Chinese.
+        # - **en**: English.
         self.lang = lang
+        # The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
+        # - cn-hangzhou: Assets are located in the Chinese mainland.
+        # - ap-southeast-1: Assets are located outside the Chinese mainland.
         self.region_id = region_id
+        # The ID of the user whose perspective the administrator switches to.
         self.role_for = role_for
+        # The vendor ID.
         self.vendor_id = vendor_id
+        # The vendor name.
         self.vendor_name = vendor_name
 
     def validate(self):

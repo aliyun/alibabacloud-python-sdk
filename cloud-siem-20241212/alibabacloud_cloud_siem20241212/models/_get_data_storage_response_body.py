@@ -13,9 +13,9 @@ class GetDataStorageResponseBody(DaraModel):
         data: main_models.GetDataStorageResponseBodyData = None,
         request_id: str = None,
     ):
-        # The detailed response content.
+        # The detailed response data.
         self.data = data
-        # The request message ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -67,39 +67,39 @@ class GetDataStorageResponseBodyData(DaraModel):
         sas_log_stores: List[main_models.GetDataStorageResponseBodyDataSasLogStores] = None,
         unused_log_stores: List[main_models.GetDataStorageResponseBodyDataUnusedLogStores] = None,
     ):
-        # The amount of cold storage used for user logs.
+        # The used capacity of cold storage for user logs.
         self.cold_storage_used_capacity = cold_storage_used_capacity
         # The storage region for user-side logs.
         self.data_storage_region_id = data_storage_region_id
-        # Indicates whether the storage region can be modified. By default, modification is not allowed. Contact the product manager to reset the region. The region can be reset only once. Valid values:
+        # Indicates whether the storage region can be modified. By default, the storage region cannot be modified. You can contact the product manager to reset the region, and the region can be reset only once. Valid values:
         # - allow: The storage region can be modified.
         # - deny: The storage region cannot be modified.
         self.data_storage_region_permission = data_storage_region_permission
-        # The storage capacity purchased in subscription scenarios.
+        # The storage capacity purchased for subscription resources.
         self.data_storage_total_capacity = data_storage_total_capacity
         # The storage capacity used in user log management.
         self.data_storage_used_capacity = data_storage_used_capacity
-        # The details of storage usage by log management users.
+        # The storage usage details of the user in log management.
         self.data_storage_used_capacity_detail = data_storage_used_capacity_detail
-        # The multi-account delivery settings for the current storage resource. This parameter is returned when the query is successful. If the read operation fails, refer to DeliverySettingsError.
+        # The multi-account delivery settings for the current storage resource. Returned when the query succeeds. If the read operation fails, see DeliverySettingsError.
         self.delivery_settings = delivery_settings
-        # The read fault code for optional multi-account delivery settings. If the read failed, DELIVERY_SETTINGS_UNAVAILABLE is returned. If the read is successful, this field is empty or not returned and does not affect other storage fields.
+        # The read error code for optional multi-account delivery settings. If the read operation fails, DELIVERY_SETTINGS_UNAVAILABLE is returned. If the read operation succeeds, this field is empty or not returned and does not affect other storage fields.
         self.delivery_settings_error = delivery_settings_error
         # The name of the Simple Log Service project that stores user logs.
         self.log_project = log_project
-        # The status of the log project.
+        # The log project state.
         self.log_project_state = log_project_state
-        # Indicates whether the status of the log project can be changed.
+        # Indicates whether the log project state can be changed.
         self.log_project_state_change_allowed = log_project_state_change_allowed
-        # Indicates whether the log service is disabled.
+        # Indicates whether Simple Log Service is disabled.
         self.log_service_disabled = log_service_disabled
-        # The Logstore details for normalized data.
+        # The Logstore details of normalized data.
         self.normalization_log_stores = normalization_log_stores
         # The details of normalized datasets.
         self.normalization_log_views = normalization_log_views
-        # The list of record Logstores.
+        # The list of Record Logstores.
         self.record_log_stores = record_log_stores
-        # The storage details of raw logs from Security Center.
+        # The storage details of raw logs in Security Center.
         self.sas_log_stores = sas_log_stores
         # The list of legacy SIEM V1 Logstores.
         self.unused_log_stores = unused_log_stores
@@ -330,9 +330,9 @@ class GetDataStorageResponseBodyDataSasLogStores(DaraModel):
         log_store_ttl: int = None,
         used_capacity: float = None,
     ):
-        # The delivery records of the log type expanded by source account, including the current account and member accounts with existing records.
+        # The delivery records of this log type expanded by source account, including the current account and member accounts with existing records.
         self.account_deliveries = account_deliveries
-        # Indicates whether automatic index discovery is enabled for the full-text index of the Logstore in Simple Log Service. This field is returned only when WithAutoKeyDetect=true is specified in the request, and is not returned if the read operation fails.
+        # Indicates whether automatic index discovery is enabled for the full-text index of the Logstore in Simple Log Service. This field is returned only when WithAutoKeyDetect=true is specified in the request. It is not returned if the read operation fails.
         self.auto_key_detect = auto_key_detect
         # The log code.
         self.log_code = log_code
@@ -340,23 +340,23 @@ class GetDataStorageResponseBodyDataSasLogStores(DaraModel):
         # - host: Host logs.
         # - security: Security logs.
         self.log_delivery_group = log_delivery_group
-        # Specifies whether you are allowed to toggle the log delivery switch. Log delivery is unavailable if the service is not purchased. Valid values:
+        # Indicates whether you are allowed to toggle the log delivery switch. Log delivery is unavailable if the service is not purchased. Valid values:
         # - allow: Allowed.
         # - deny: Not allowed.
         self.log_delivery_permission = log_delivery_permission
         # The log delivery status. Valid values:
-        # - enable: Delivery is enabled for the log.
-        # - disable: Delivery is disabled for the log.
+        # - enable: Log delivery is enabled.
+        # - disable: Log delivery is disabled.
         self.log_delivery_status = log_delivery_status
-        # The time of the last log delivery operation. The format is YYYY-MM-DDTHH:mm:ss.
+        # The time when the log delivery was last modified. The time is in the YYYY-MM-DDTHH:mm:ss format.
         self.log_delivery_update_time = log_delivery_update_time
         # The log name.
         self.log_name = log_name
-        # The default query conditions for the log. When multiple logs are stored in a single Logstore, you must use query conditions to perform a log query.
+        # The default query conditions for the log. When multiple logs are stored in the same Logstore, you must use query conditions to perform a log query for a specific log.
         self.log_search_conditions = log_search_conditions
         # Indicates whether the Logstore where the log is stored exists. Valid values:
-        # - true: Exists.
-        # - false: Does not exist.
+        # - true: The Logstore exists.
+        # - false: The Logstore does not exist.
         self.log_store_existed = log_store_existed
         # The name of the Logstore where the log is stored.
         self.log_store_name = log_store_name
@@ -474,15 +474,17 @@ class GetDataStorageResponseBodyDataSasLogStoresAccountDeliveries(DaraModel):
         log_delivery_status: str = None,
         log_delivery_update_time: str = None,
     ):
-        # The UID of the source Alibaba Cloud account for the logs. This field is an int64 number.
+        # The UID of the source Alibaba Cloud account for the log. This field is an int64 number.
         self.account_id = account_id
-        # The display name of the source account. If the name is unavailable, the account UID string is used.
+        # The display name of the source account. If the name is not obtained, the account UID string is used.
         self.account_name = account_name
-        # Indicates whether the account is the current management or target account. A value of true indicates the current account, and a value of false indicates a member source account.
+        # Indicates whether the account is the current management or target account. A value of true indicates the current account. A value of false indicates a member source account.
         self.is_da_account = is_da_account
-        # The recorded delivery status for the source account. Valid values: enable (enabled) and disable (disabled).
+        # The recorded delivery status of the source account. Valid values:
+        # - enable: Enabled.
+        # - disable: Disabled.
         self.log_delivery_status = log_delivery_status
-        # The last update time of the delivery status for the source account. This field is empty or not returned if no records are generated.
+        # The last update time of the delivery status for the source account. This field is empty or not returned if no record is generated.
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mmZ
         self.log_delivery_update_time = log_delivery_update_time
@@ -589,17 +591,17 @@ class GetDataStorageResponseBodyDataNormalizationLogViews(DaraModel):
         log_view_existed: bool = None,
         log_view_name: str = None,
     ):
-        # The log type of the normalized log.
+        # The log type of normalized logs.
         self.activity_name = activity_name
-        # The category of the normalized log.
+        # The category of normalized logs.
         self.category_name = category_name
-        # The number of times the normalized dataset is referenced in the threat analysis integration center.
+        # The number of times the normalized dataset is referenced in Threat Analysis.
         self.detection_rule_reference_count = detection_rule_reference_count
-        # The list of products that reference the normalized dataset in the threat analysis integration center.
+        # The list of products that reference the normalized dataset in Threat Analysis.
         self.detection_rule_reference_product_ids = detection_rule_reference_product_ids
         # The query statement used to query log types in the normalized dataset.
         self.log_search_conditions = log_search_conditions
-        # The Logstore in threat analysis that stores normalized logs.
+        # The Logstore in Threat Analysis that stores normalized logs.
         self.log_store_name = log_store_name
         # Indicates whether the normalized dataset exists. Valid values:
         # - true: The dataset exists.
@@ -679,13 +681,13 @@ class GetDataStorageResponseBodyDataNormalizationLogStores(DaraModel):
         log_store_ttl: int = None,
         used_capacity: float = None,
     ):
-        # Indicates whether automatic index discovery is enabled for the full-text index of the Logstore in Simple Log Service. This field is returned only when WithAutoKeyDetect=true is specified in the request, and is not returned if the read operation fails.
+        # Indicates whether automatic index discovery is enabled for the full-text index of the Logstore in Simple Log Service. This field is returned only when WithAutoKeyDetect=true is specified in the request. It is not returned if the read operation fails.
         self.auto_key_detect = auto_key_detect
-        # Indicates whether the corresponding Logstore in Simple Log Service exists. A value of true indicates that the Logstore exists. A value of false indicates that the Logstore is not created and delivery is not enabled. In this case, automatic index discovery cannot be configured. This field is returned only when WithAutoKeyDetect=true is specified in the request.
+        # Indicates whether the corresponding Logstore in Simple Log Service exists. A value of true indicates that the Logstore exists. A value of false indicates that the Logstore is not created and log delivery is not enabled. In this case, you cannot configure automatic index discovery. This field is returned only when WithAutoKeyDetect=true is specified in the request.
         self.log_store_existed = log_store_existed
         # The name of the Logstore that stores normalized data.
         self.log_store_name = log_store_name
-        # The storage duration for normalized data.
+        # The storage duration of normalized data.
         self.log_store_ttl = log_store_ttl
         # The used capacity of hot storage.
         self.used_capacity = used_capacity
@@ -749,32 +751,27 @@ class GetDataStorageResponseBodyDataDeliverySettings(DaraModel):
         types: List[main_models.GetDataStorageResponseBodyDataDeliverySettingsTypes] = None,
         unavailable_reason: str = None,
     ):
-        # The account directory of the current local account and managed members.
+        # The account directory of the current account and managed members.
         self.accounts = accounts
-        # Indicates whether the current account meets the conditions for configuring delivery settings. This is determined based on authorization, target project availability, capacity orders, and the current account identity. The PrerequisiteEnabled parameter must also be set to true.
+        # Indicates whether the current account meets the conditions for delivery settings operations. This is determined based on authorization, target project availability, capacity orders, and the current account identity. The PrerequisiteEnabled condition must also be met.
         self.can_configure = can_configure
-        # The version of the current delivery settings. When you modify multi-account configurations or specify member delivery, pass this value back as the ConfigurationVersion parameter. Query this value again after each modification. Do not use a fixed sample value.
+        # The current version of the delivery settings. When you modify multi-account configurations or specify member delivery, pass this value back as ConfigurationVersion. You must query this value again after each modification and cannot use a fixed sample value.
         self.configuration_version = configuration_version
-        # The UID of the current management and delivery target account. The value is a decimal string. This account is also the fixed local account in the account selection list.
+        # The UID of the current management and delivery target account, represented as a decimal string. This is also the current account that is permanently retained in the account selection list.
         self.da_account_id = da_account_id
-        # The master switch for saved multi-account centralized delivery. A value of true indicates that the switch is turned on. A value of false indicates that the switch is turned off.
+        # The master switch for the saved multi-account centralized delivery. A value of true indicates that it is enabled. A value of false indicates that it is disabled.
         self.enabled = enabled
-        # Indicates whether the initialization of the account scope and automatic inclusion settings upon the first enabling is complete.
+        # Indicates whether the initialization of the account scope and auto-inclusion settings during the first enablement is complete.
         self.initialized = initialized
-        # Indicates whether the prerequisite of enabling multi-account security management in Security Center is met.
+        # Indicates whether the prerequisite for multi-account security management in Security Center is enabled.
         self.prerequisite_enabled = prerequisite_enabled
-        # The name of the current Simple Log Service project for centralized delivery. When you modify multi-account settings or specify member delivery, pass this value back as the TargetProject request parameter.
+        # The name of the current Simple Log Service (SLS) project for centralized delivery. When you modify multi-account settings or specify member delivery, pass this value back as the TargetProject request parameter.
         self.target_project = target_project
-        # The region ID of the current Simple Log Service project for centralized delivery.
+        # The region ID of the current target project for centralized delivery.
         self.target_region = target_region
-        # The account selection, automatic inclusion settings, and existing delivery status categorized by log type.
+        # The account selection, auto-inclusion settings, and existing delivery status categorized by log type.
         self.types = types
-        # The reason code for why the configuration is unavailable. Valid values:
-        # - DA_UNAUTHORIZED: The management account is not authorized.
-        # - TARGET_PROJECT_UNAVAILABLE: The target project is unavailable.
-        # - LOG_CAPACITY_UNAVAILABLE: No valid capacity order exists.
-        # - NOT_CURRENT_ACCOUNT: The operation is not performed by the current account.
-        # If the conditions are met, this parameter is empty or not returned.
+        # The reason code for why the configuration is unavailable. Valid values: DA_UNAUTHORIZED: The management account is not authorized. TARGET_PROJECT_UNAVAILABLE: The target project is unavailable. LOG_CAPACITY_UNAVAILABLE: No valid capacity order exists. NOT_CURRENT_ACCOUNT: The operation is not performed by the current account. This field is empty or not returned when the conditions are met.
         self.unavailable_reason = unavailable_reason
 
     def validate(self):
@@ -882,13 +879,13 @@ class GetDataStorageResponseBodyDataDeliverySettingsTypes(DaraModel):
         log_code: str = None,
         selected_account_ids: List[str] = None,
     ):
-        # Indicates whether to automatically add subsequent new and available managed members to the selection scope of this log type.
+        # Indicates whether to automatically add subsequent new and available managed members to the selection scope for this log type.
         self.auto_include_new_accounts = auto_include_new_accounts
         # The list of statuses for existing source delivery records of this log type.
         self.executions = executions
-        # The unique identifier of the log type. This corresponds to UpdateDataStorageDelivery.LogCode.
+        # The unique identifier of the log type, which corresponds to UpdateDataStorageDelivery.LogCode.
         self.log_code = log_code
-        # The array of UIDs of the source accounts selected for this log type, including the local account. The response is a JSON string array. When you write an array(simple) request, serialize the value as comma-separated values.
+        # The array of UIDs of the selected source accounts for this log type, including the current account. The response is a JSON string array. When you write an array(simple) request, you must serialize it into comma-separated values.
         self.selected_account_ids = selected_account_ids
 
     def validate(self):
@@ -945,16 +942,13 @@ class GetDataStorageResponseBodyDataDeliverySettingsTypesExecutions(DaraModel):
         status: str = None,
         update_time: int = None,
     ):
-        # The UID of the source account for this delivery record. The value is a decimal string.
+        # The UID of the source account for this delivery record, represented as a decimal string.
         self.account_id = account_id
-        # A reserved compatibility field. The current implementation does not populate historical execution error codes. This field is usually empty or not returned. If execution fails, read the error code returned by the corresponding write operation.
+        # A reserved compatibility field. The current implementation does not populate historical execution error codes. This field is usually empty or not returned. If execution fails, read the error code returned by the corresponding write API operation.
         self.error_code = error_code
-        # The recorded delivery status. Valid values:
-        # - RUNNING: The delivery is recorded as enabled after the last successful operation.
-        # - STOPPED: The delivery is recorded as disabled.
-        # This field does not indicate real-time log arrival.
+        # The recorded delivery status. Valid values: RUNNING: Recorded as enabled after the last successful operation. STOPPED: Recorded as disabled. This field does not indicate real-time log arrival.
         self.status = status
-        # The time when the delivery status was last updated. The value is a UNIX timestamp in milliseconds. If the record has no update time, this field is empty or not returned.
+        # The last update time of the delivery status, in Unix milliseconds. This field is empty or not returned if the record has no update time.
         self.update_time = update_time
 
     def validate(self):
@@ -1003,13 +997,13 @@ class GetDataStorageResponseBodyDataDeliverySettingsAccounts(DaraModel):
         authorized: bool = None,
         da_account: bool = None,
     ):
-        # The UID of the source cloud account. The value is a decimal string.
+        # The UID of the source cloud account, represented as a decimal string.
         self.account_id = account_id
         # The display name of the account. If the name is missing, the UID string is returned.
         self.account_name = account_name
-        # Indicates whether the account has the authorization required for log delivery. This parameter must be set to true when you add a member.
+        # Indicates whether the account currently has the authorization required for log delivery. This value must be true when you add a selected member.
         self.authorized = authorized
-        # Indicates whether the account is the current management and delivery target account, which is the local account.
+        # Indicates whether the account is the current management and delivery target account, which is the current account.
         self.da_account = da_account
 
     def validate(self):

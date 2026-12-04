@@ -84,26 +84,28 @@ class ValidateNormalizationRuleResponseBodyValidateResult(DaraModel):
         # - OperationDenied.TheValueLessThanMin: The field value is less than the specified minimum value.
         # - OperationDenied.TheValueMoreThanMax: The field value is greater than the specified maximum value.
         # - OperationDenied.TheValueNotMatchRegularExpression: The field value fails the regular expression match.
-        # - success: The validation passed.
+        # - success: Validation passed.
         self.message = message
-        # The source of the normalized field. Valid values: preset and custom.
+        # The source of the normalized field. Valid values:
+        # - preset: Built-in.
+        # - custom: Custom.
         self.normalization_field_from = normalization_field_from
         # The name of the normalized field.
         self.normalization_field_name = normalization_field_name
         # Specifies whether the normalized field is required.
         self.normalization_field_required = normalization_field_required
-        # Indicates whether the normalized field name is built into the system.
+        # Specifies whether the normalized field name is a system built-in name.
         self.normalization_field_reserved = normalization_field_reserved
         # The type of the normalized field. Valid values: text, long, double, and json.
         self.normalization_field_type = normalization_field_type
-        # The reason why the normalized field fails the validation.
+        # The reason why the normalized field fails validation.
         self.normalization_field_validation_reason = normalization_field_validation_reason
         # The validation status of the normalized field. Valid values: pass and fail.
         self.normalization_field_validation_status = normalization_field_validation_status
         # The validation result. Valid values:
-        # - 1: The validation passed.
-        # - 0: A warning is returned.
-        # - 1: The validation failed.
+        # - 1: Validation passed.
+        # - 0: Warning.
+        # - 1: Validation failed.
         self.result = result
 
     def validate(self):

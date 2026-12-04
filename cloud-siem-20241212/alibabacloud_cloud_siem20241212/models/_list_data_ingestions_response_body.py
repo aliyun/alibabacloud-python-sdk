@@ -75,11 +75,11 @@ class ListDataIngestionsResponseBodyDataIngestions(DaraModel):
         stream_job_id: str = None,
         update_time: int = None,
     ):
-        # The activation time. This value is a UNIX timestamp in milliseconds.
+        # The activation time. The value is a UNIX timestamp in milliseconds.
         self.active_time = active_time
         # The number of associated security capabilities.
         self.capacity_count = capacity_count
-        # The creation time. This value is a UNIX timestamp in milliseconds.
+        # The creation time. The value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
         # The data ingestion ID.
         self.data_ingestion_id = data_ingestion_id
@@ -87,16 +87,16 @@ class ListDataIngestionsResponseBodyDataIngestions(DaraModel):
         # - realtime
         # - scan
         self.data_ingestion_mode = data_ingestion_mode
-        # Indicates whether the data ingestion mode is editable.
+        # Indicates whether the data ingestion mode can be edited.
         self.data_ingestion_mode_editable = data_ingestion_mode_editable
         # The data ingestion state. Valid values:
         # - ingested
         # - uningested
         # - abnormal
         self.data_ingestion_state = data_ingestion_state
-        # The error code for the data ingestion exception state.
+        # The data ingestion exception status code.
         self.data_ingestion_state_code = data_ingestion_state_code
-        # The accessed state of data ingestion. Valid values:
+        # The data accessed state. Valid values:
         # - enabled: Enabled.
         # - disabled: Disabled.
         self.data_ingestion_status = data_ingestion_status
@@ -106,11 +106,11 @@ class ListDataIngestionsResponseBodyDataIngestions(DaraModel):
         # - preset
         # - custom
         self.data_ingestion_type = data_ingestion_type
-        # Indicates whether the data source is editable.
+        # Indicates whether the data source can be edited.
         self.data_source_editable = data_source_editable
         # The data source ID.
         self.data_source_id = data_source_id
-        # Indicates whether the normalization rule is editable.
+        # Indicates whether the normalization rule can be edited.
         self.normalization_rule_editable = normalization_rule_editable
         # The normalization rule ID.
         self.normalization_rule_id = normalization_rule_id
@@ -120,7 +120,7 @@ class ListDataIngestionsResponseBodyDataIngestions(DaraModel):
         self.scan_data_source_id = scan_data_source_id
         # The stream job ID.
         self.stream_job_id = stream_job_id
-        # The update time. This value is a UNIX timestamp in milliseconds.
+        # The update time. The value is a UNIX timestamp in milliseconds.
         self.update_time = update_time
 
     def validate(self):

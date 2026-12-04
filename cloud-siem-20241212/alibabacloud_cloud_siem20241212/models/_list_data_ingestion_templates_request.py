@@ -16,13 +16,31 @@ class ListDataIngestionTemplatesRequest(DaraModel):
         region_id: str = None,
         role_for: int = None,
     ):
+        # The status of the data ingestion template. Valid values:
+        # - pending
+        # - running
+        # - success
+        # - failed
         self.data_ingestion_template_status = data_ingestion_template_status
+        # The IDs of the data source templates.
         self.data_source_template_ids = data_source_template_ids
+        # The language of the response message. Valid values:
+        # - **zh** (default): Chinese.
+        # - **en**: English.
+        # 
+        # Note: This parameter is required in actual API calls. If it is not provided, the service returns a 400 error with the message "The specified Lang can not be empty." Explicitly pass the language code.
         self.lang = lang
+        # The current page number.
         self.page_number = page_number
+        # The number of entries per page.
         self.page_size = page_size
+        # The product ID.
         self.product_id = product_id
+        # The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
+        # - cn-hangzhou: The assets are located in the Chinese mainland.
+        # - ap-southeast-1: The assets are located outside the Chinese mainland.
         self.region_id = region_id
+        # The ID of the user whose perspective the administrator switches to.
         self.role_for = role_for
 
     def validate(self):

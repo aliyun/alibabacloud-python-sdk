@@ -12,9 +12,20 @@ class DeleteDataSourceRequest(DaraModel):
         region_id: str = None,
         role_for: int = None,
     ):
+        # The ID of the data source.
+        # Note: This parameter is the target identifier for the delete operation and is actually required. You can only delete data sources whose DataSourceType is custom. Data sources of the preset type cannot be deleted.
         self.data_source_id = data_source_id
+        # The language of the response message. Valid values:
+        # - **zh** (default): Chinese.
+        # - **en**: English.
+        # Note: This parameter is actually required. If it is not provided, the API returns a parameter validation error: "The specified Lang can not be empty.".
         self.lang = lang
+        # The region of the data management center for threat analysis. Select the region of the management center based on the region where your assets are located. Valid values:
+        # - cn-hangzhou: Assets are located in the Chinese mainland.
+        # - ap-southeast-1: Assets are located outside China.
+        # - cn-shanghai: The actual data storage region.
         self.region_id = region_id
+        # The ID of the user whose perspective the administrator switches to.
         self.role_for = role_for
 
     def validate(self):

@@ -26,6 +26,8 @@ class UpdateDetectionRuleRequest(DaraModel):
         detection_rule_id: str = None,
         detection_rule_name: str = None,
         detection_rule_status: str = None,
+        detection_rule_template_id: str = None,
+        detection_rule_template_version: str = None,
         detection_rule_type: str = None,
         entity_mappings: str = None,
         incident_aggregation_expression: str = None,
@@ -36,6 +38,7 @@ class UpdateDetectionRuleRequest(DaraModel):
         playbook_parameters: str = None,
         playbook_uuid: str = None,
         region_id: str = None,
+        role_for: int = None,
         schedule_begin_time: int = None,
         schedule_expression: str = None,
         schedule_max_retries: int = None,
@@ -66,7 +69,7 @@ class UpdateDetectionRuleRequest(DaraModel):
         self.alert_tactic_id = alert_tactic_id
         # The alert threshold count.
         self.alert_threshold_count = alert_threshold_count
-        # The list of fields for the alert threshold. Separate multiple fields with commas (,).
+        # The list of alert threshold fields, separated by commas.
         self.alert_threshold_group = alert_threshold_group
         # The length of the alert threshold period.
         self.alert_threshold_period = alert_threshold_period
@@ -88,6 +91,10 @@ class UpdateDetectionRuleRequest(DaraModel):
         self.detection_rule_name = detection_rule_name
         # The status of the detection rule.
         self.detection_rule_status = detection_rule_status
+        # The ID of the detection rule template.
+        self.detection_rule_template_id = detection_rule_template_id
+        # The version of the detection rule template.
+        self.detection_rule_template_version = detection_rule_template_version
         # The type of the detection rule. Valid values:
         # - preset: preset detection rule
         # - custom: custom detection rule
@@ -100,11 +107,11 @@ class UpdateDetectionRuleRequest(DaraModel):
         # The event aggregation period configuration.
         self.incident_aggregation_expression = incident_aggregation_expression
         # The event summaries type. Valid values:
-        # - none: No event is generated.
-        # - graph_compute: graph computing (supported by preset rules)
+        # - none: No events are generated.
+        # - graph_compute: graph computing (supported by predefined rules)
         # - expert: expert rule
         # - passthrough: alerting pass-through (one-to-one)
-        # - window: homogeneous aggregation (window)
+        # - window: similar aggregation (window)
         self.incident_aggregation_type = incident_aggregation_type
         # The language of the response message. Valid values:
         # - **zh** (default): Chinese.
@@ -118,11 +125,13 @@ class UpdateDetectionRuleRequest(DaraModel):
         self.playbook_parameters = playbook_parameters
         # The UUID of the playbook.
         self.playbook_uuid = playbook_uuid
-        # The region of the data management center for Threat Analysis. Select the region of the management center based on the region where your assets reside. Valid values:
-        # - cn-hangzhou: Assets are located in the Chinese mainland.
-        # - ap-southeast-1: Assets are located outside the Chinese mainland.
+        # The region where the data management center of Threat Analysis is deployed. Select the region based on the region where your assets are deployed. Valid values:
+        # - cn-hangzhou: Assets are deployed in the Chinese mainland.
+        # - ap-southeast-1: Assets are deployed outside the Chinese mainland.
         self.region_id = region_id
-        # The start time of the schedule. The value is a 13-digit timestamp.
+        # The ID of the user whose perspective the administrator switches to.
+        self.role_for = role_for
+        # The start time of the scheduling. The value is a 13-digit timestamp.
         self.schedule_begin_time = schedule_begin_time
         # The cron expression for scheduling. This parameter is required when ScheduleType is set to cron.
         self.schedule_expression = schedule_expression
@@ -202,6 +211,12 @@ class UpdateDetectionRuleRequest(DaraModel):
         if self.detection_rule_status is not None:
             result['DetectionRuleStatus'] = self.detection_rule_status
 
+        if self.detection_rule_template_id is not None:
+            result['DetectionRuleTemplateId'] = self.detection_rule_template_id
+
+        if self.detection_rule_template_version is not None:
+            result['DetectionRuleTemplateVersion'] = self.detection_rule_template_version
+
         if self.detection_rule_type is not None:
             result['DetectionRuleType'] = self.detection_rule_type
 
@@ -231,6 +246,9 @@ class UpdateDetectionRuleRequest(DaraModel):
 
         if self.region_id is not None:
             result['RegionId'] = self.region_id
+
+        if self.role_for is not None:
+            result['RoleFor'] = self.role_for
 
         if self.schedule_begin_time is not None:
             result['ScheduleBeginTime'] = self.schedule_begin_time
@@ -311,6 +329,12 @@ class UpdateDetectionRuleRequest(DaraModel):
         if m.get('DetectionRuleStatus') is not None:
             self.detection_rule_status = m.get('DetectionRuleStatus')
 
+        if m.get('DetectionRuleTemplateId') is not None:
+            self.detection_rule_template_id = m.get('DetectionRuleTemplateId')
+
+        if m.get('DetectionRuleTemplateVersion') is not None:
+            self.detection_rule_template_version = m.get('DetectionRuleTemplateVersion')
+
         if m.get('DetectionRuleType') is not None:
             self.detection_rule_type = m.get('DetectionRuleType')
 
@@ -340,6 +364,9 @@ class UpdateDetectionRuleRequest(DaraModel):
 
         if m.get('RegionId') is not None:
             self.region_id = m.get('RegionId')
+
+        if m.get('RoleFor') is not None:
+            self.role_for = m.get('RoleFor')
 
         if m.get('ScheduleBeginTime') is not None:
             self.schedule_begin_time = m.get('ScheduleBeginTime')

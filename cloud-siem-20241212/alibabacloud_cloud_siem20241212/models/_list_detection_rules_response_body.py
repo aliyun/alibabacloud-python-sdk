@@ -22,7 +22,7 @@ class ListDetectionRulesResponseBody(DaraModel):
         self.detection_rules = detection_rules
         # The maximum number of results to return in this request.
         self.max_results = max_results
-        # The token used to start the next query.
+        # The token for the next query.
         self.next_token = next_token
         # The current page number.
         self.page_number = page_number
@@ -120,6 +120,8 @@ class ListDetectionRulesResponseBodyDetectionRules(DaraModel):
         detection_rule_id: str = None,
         detection_rule_name: str = None,
         detection_rule_status: str = None,
+        detection_rule_template_id: str = None,
+        detection_rule_template_version: str = None,
         detection_rule_type: str = None,
         entity_mappings: List[main_models.ListDetectionRulesResponseBodyDetectionRulesEntityMappings] = None,
         incident_aggregation_expression: str = None,
@@ -156,9 +158,9 @@ class ListDetectionRulesResponseBodyDetectionRules(DaraModel):
         self.alert_name = alert_name
         # The ID of the alert template for the detection rule. Valid values:
         # - ALERT_ACTIVITY: other alerts
-        # - EDR_ALERT_ACTIVITY: endpoint detection and response alerts
+        # - EDR_ALERT_ACTIVITY: endpoint detection and response (EDR) alerts
         # - FIREWALL_ALERT_ACTIVITY: firewall alerts
-        # - WAF_ALERT_ACTIVITY: web application firewall alerts
+        # - WAF_ALERT_ACTIVITY: Web Application Firewall (WAF) alerts
         self.alert_schema_id = alert_schema_id
         # The tactic phase of the alert.
         self.alert_tactic_id = alert_tactic_id
@@ -172,7 +174,7 @@ class ListDetectionRulesResponseBodyDetectionRules(DaraModel):
         self.alert_type = alert_type
         # The alerting type mapping.
         self.alert_type_mapping = alert_type_mapping
-        # The creation time.
+        # The creation time. The value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
         # The expression content of the detection rule.
         self.detection_expression_content = detection_expression_content
@@ -189,6 +191,10 @@ class ListDetectionRulesResponseBodyDetectionRules(DaraModel):
         # - disabled: disabled
         # - testing: testing
         self.detection_rule_status = detection_rule_status
+        # The ID of the detection rule template.
+        self.detection_rule_template_id = detection_rule_template_id
+        # The version of the detection rule template.
+        self.detection_rule_template_version = detection_rule_template_version
         # The type of the detection rule. Valid values:
         # - preset: preset detection rule
         # - custom: custom detection rule
@@ -196,14 +202,14 @@ class ListDetectionRulesResponseBodyDetectionRules(DaraModel):
         self.detection_rule_type = detection_rule_type
         # The entity mapping configuration.
         self.entity_mappings = entity_mappings
-        # The event aggregation period configuration.
+        # The incident aggregation period configuration.
         self.incident_aggregation_expression = incident_aggregation_expression
-        # The event aggregation type. Valid values:
-        # - none: no event generation
-        # - graph_compute: graph computing (supported by predefined rules)
-        # - expert: expert rules
+        # The incident aggregation type. Valid values:
+        # - none: no event generated
+        # - graph_compute: graph computing (supported by preset rules)
+        # - expert: expert rule
         # - passthrough: alerting pass-through (one-to-one)
-        # - window: similar event aggregation (window)
+        # - window: homogeneous aggregation (window)
         self.incident_aggregation_type = incident_aggregation_type
         # The ID of the log normalization category.
         self.log_category_id = log_category_id
@@ -211,25 +217,25 @@ class ListDetectionRulesResponseBodyDetectionRules(DaraModel):
         self.log_schema_id = log_schema_id
         # The XML configuration of the playbook.
         self.playbook = playbook
-        # The custom parameters of the playbook.
+        # The user-defined parameters of the playbook.
         self.playbook_parameters = playbook_parameters
         # The UUID of the playbook.
         self.playbook_uuid = playbook_uuid
-        # The start time of the schedule. The value is a 13-digit timestamp.
+        # The start time of the schedule. The value is a 13-digit UNIX timestamp.
         self.schedule_begin_time = schedule_begin_time
         # The cron expression for scheduling. This parameter is required when ScheduleType is set to cron.
         self.schedule_expression = schedule_expression
-        # The maximum number of retries for a timeout. Valid values: 1 to 100.
+        # The maximum number of retries after a timeout. Valid values: 1 to 100.
         self.schedule_max_retries = schedule_max_retries
         # The maximum timeout period in seconds. Valid values: 60 to 1800.
         self.schedule_max_timeout = schedule_max_timeout
-        # The schedule type. Valid values:
+        # The scheduling type. Valid values:
         # - fixed_rate: fixed interval
         # - cron: cron expression
         self.schedule_type = schedule_type
-        # The length of the schedule window.
+        # The length of the scheduling window.
         self.schedule_window = schedule_window
-        # The update time.
+        # The update time. The value is a UNIX timestamp in milliseconds.
         self.update_time = update_time
 
     def validate(self):
@@ -304,6 +310,12 @@ class ListDetectionRulesResponseBodyDetectionRules(DaraModel):
 
         if self.detection_rule_status is not None:
             result['DetectionRuleStatus'] = self.detection_rule_status
+
+        if self.detection_rule_template_id is not None:
+            result['DetectionRuleTemplateId'] = self.detection_rule_template_id
+
+        if self.detection_rule_template_version is not None:
+            result['DetectionRuleTemplateVersion'] = self.detection_rule_template_version
 
         if self.detection_rule_type is not None:
             result['DetectionRuleType'] = self.detection_rule_type
@@ -418,6 +430,12 @@ class ListDetectionRulesResponseBodyDetectionRules(DaraModel):
 
         if m.get('DetectionRuleStatus') is not None:
             self.detection_rule_status = m.get('DetectionRuleStatus')
+
+        if m.get('DetectionRuleTemplateId') is not None:
+            self.detection_rule_template_id = m.get('DetectionRuleTemplateId')
+
+        if m.get('DetectionRuleTemplateVersion') is not None:
+            self.detection_rule_template_version = m.get('DetectionRuleTemplateVersion')
 
         if m.get('DetectionRuleType') is not None:
             self.detection_rule_type = m.get('DetectionRuleType')

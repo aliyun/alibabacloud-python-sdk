@@ -69,17 +69,15 @@ class GetNormalizationSchemaResponseBodyNormalizationSchema(DaraModel):
     ):
         # The creation time. The value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
-        # The ID of the normalized rule category.
+        # The ID of the normalization rule category.
         self.normalization_category_id = normalization_category_id
-        # The source of the field. Valid values: normalized: normalized field, native: native field.
+        # The field source. Valid values: normalized: Normalized field, native: Native field.
         self.normalization_field_source = normalization_field_source
         # The list of normalization fields.
         self.normalization_fields = normalization_fields
-        # The description of the normalization schema.
+        # The normalization schema description.
         self.normalization_schema_description = normalization_schema_description
-        # The source of the normalization schema. Valid values:
-        # - preset: predefined.
-        # - custom: custom.
+        # The source of the normalization schema. Valid values: preset and custom.
         self.normalization_schema_from = normalization_schema_from
         # The ID of the normalization schema.
         self.normalization_schema_id = normalization_schema_id
@@ -291,23 +289,21 @@ class GetNormalizationSchemaResponseBodyNormalizationSchemaNormalizationFields(D
         self.normalization_field_description = normalization_field_description
         # The example of the normalization field.
         self.normalization_field_example = normalization_field_example
-        # The source of the normalization field. Valid values:
-        # - preset: built-in.
-        # - custom: custom.
+        # The source of the normalization field. Valid values: preset and custom.
         self.normalization_field_from = normalization_field_from
-        # Specifies whether indexes are created for all keys of a JSON normalization field.
+        # Indicates whether indexes are created for all keys of a JSON normalization field.
         self.normalization_field_json_index_all = normalization_field_json_index_all
         # The list of keys for a JSON normalization field.
         self.normalization_field_json_keys = normalization_field_json_keys
         # The name of the normalization field.
         self.normalization_field_name = normalization_field_name
-        # Specifies whether the field is required.
+        # Indicates whether the field is required.
         self.normalization_field_required = normalization_field_required
-        # Specifies whether the normalization field is required.
+        # Indicates whether the normalization field is required.
         self.normalization_field_requirement = normalization_field_requirement
-        # Specifies whether the normalization field is reserved.
+        # Indicates whether the normalization field is reserved.
         self.normalization_field_reserved = normalization_field_reserved
-        # Specifies whether the normalization field is tokenized.
+        # Indicates whether the normalization field is tokenized.
         self.normalization_field_tokenize = normalization_field_tokenize
         # The type of the normalization field. Valid values:
         # - varchar
@@ -441,11 +437,11 @@ class GetNormalizationSchemaResponseBodyNormalizationSchemaNormalizationFieldsNo
         self.normalization_field_from = normalization_field_from
         # The name of the key for a JSON normalization field.
         self.normalization_field_name = normalization_field_name
-        # Specifies whether the key of a JSON normalization field is required.
+        # Indicates whether the key for a JSON normalization field is required.
         self.normalization_field_required = normalization_field_required
-        # Specifies whether the normalization field name is a system built-in name.
+        # Indicates whether the key is a system built-in standard field name.
         self.normalization_field_reserved = normalization_field_reserved
-        # Specifies whether the key of a JSON normalization field is tokenized.
+        # Indicates whether the key for a JSON normalization field is tokenized.
         self.normalization_field_tokenize = normalization_field_tokenize
         # The type of the key for a JSON normalization field.
         self.normalization_field_type = normalization_field_type

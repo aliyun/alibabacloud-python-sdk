@@ -15,12 +15,25 @@ class UpdateDataIngestionTemplateRequest(DaraModel):
         region_id: str = None,
         role_for: int = None,
     ):
+        # The data accessed state. Valid values:
+        # - enabled: Enabled.
+        # - disabled: Disabled.
         self.data_ingestion_status = data_ingestion_status
+        # The ID of the data ingestion template.
         self.data_ingestion_template_id = data_ingestion_template_id
+        # The name of the data source template.
         self.data_ingestion_template_name = data_ingestion_template_name
+        # The language of the response message. Valid values:
+        # - **zh** (default): Chinese.
+        # - **en**: English.
         self.lang = lang
+        # The ID of the normalization rule.
         self.normalization_rule_id = normalization_rule_id
+        # The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
+        # - cn-hangzhou: Assets are located in the Chinese mainland.
+        # - ap-southeast-1: Assets are located outside China.
         self.region_id = region_id
+        # The ID of the user whose perspective the administrator switches to.
         self.role_for = role_for
 
     def validate(self):

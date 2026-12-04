@@ -16,24 +16,24 @@ class GetExportTaskResponseBody(DaraModel):
         progress: int = None,
         request_id: str = None,
     ):
-        # The task status. Valid values:
+        # The status of the task. Valid values:
         # - success: The export is successful.
         # - exporting: The export is in progress.
         self.export_status = export_status
         # The export type. Valid values:
-        # - incident_list: incident list.
+        # - incident_list: Event list.
         self.export_type = export_type
-        # The file name.
+        # The name of the file.
         self.file_name = file_name
         # The creation time.
         self.gmt_create = gmt_create
-        # The export task ID.
+        # The ID of the export task.
         self.id = id
-        # The download URL of the exported Excel file.
+        # The download link for the exported Excel file.
         self.link = link
         # The export progress.
         self.progress = progress
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):

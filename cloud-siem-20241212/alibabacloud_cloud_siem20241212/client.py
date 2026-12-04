@@ -10220,6 +10220,10 @@ class Client(OpenApiClient):
             body['DetectionRuleName'] = request.detection_rule_name
         if not DaraCore.is_null(request.detection_rule_status):
             body['DetectionRuleStatus'] = request.detection_rule_status
+        if not DaraCore.is_null(request.detection_rule_template_id):
+            body['DetectionRuleTemplateId'] = request.detection_rule_template_id
+        if not DaraCore.is_null(request.detection_rule_template_version):
+            body['DetectionRuleTemplateVersion'] = request.detection_rule_template_version
         if not DaraCore.is_null(request.detection_rule_type):
             body['DetectionRuleType'] = request.detection_rule_type
         if not DaraCore.is_null(request.entity_mappings):
@@ -10240,6 +10244,8 @@ class Client(OpenApiClient):
             body['PlaybookUuid'] = request.playbook_uuid
         if not DaraCore.is_null(request.region_id):
             body['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.role_for):
+            body['RoleFor'] = request.role_for
         if not DaraCore.is_null(request.schedule_begin_time):
             body['ScheduleBeginTime'] = request.schedule_begin_time
         if not DaraCore.is_null(request.schedule_expression):
@@ -10316,6 +10322,10 @@ class Client(OpenApiClient):
             body['DetectionRuleName'] = request.detection_rule_name
         if not DaraCore.is_null(request.detection_rule_status):
             body['DetectionRuleStatus'] = request.detection_rule_status
+        if not DaraCore.is_null(request.detection_rule_template_id):
+            body['DetectionRuleTemplateId'] = request.detection_rule_template_id
+        if not DaraCore.is_null(request.detection_rule_template_version):
+            body['DetectionRuleTemplateVersion'] = request.detection_rule_template_version
         if not DaraCore.is_null(request.detection_rule_type):
             body['DetectionRuleType'] = request.detection_rule_type
         if not DaraCore.is_null(request.entity_mappings):
@@ -10336,6 +10346,8 @@ class Client(OpenApiClient):
             body['PlaybookUuid'] = request.playbook_uuid
         if not DaraCore.is_null(request.region_id):
             body['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.role_for):
+            body['RoleFor'] = request.role_for
         if not DaraCore.is_null(request.schedule_begin_time):
             body['ScheduleBeginTime'] = request.schedule_begin_time
         if not DaraCore.is_null(request.schedule_expression):

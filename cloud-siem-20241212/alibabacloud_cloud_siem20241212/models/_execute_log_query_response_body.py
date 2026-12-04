@@ -14,7 +14,7 @@ class ExecuteLogQueryResponseBody(DaraModel):
     ):
         # The query result.
         self.query_result = query_result
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):

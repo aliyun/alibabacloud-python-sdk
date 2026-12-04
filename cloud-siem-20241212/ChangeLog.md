@@ -1,3 +1,6 @@
+2026-12-04 Version: 2.8.3
+- Generated python 2024-12-12 for cloud-siem.
+
 2026-11-25 Version: 2.8.2
 - Generated python 2024-12-12 for cloud-siem.
 

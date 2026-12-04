@@ -22,13 +22,13 @@ class ValidateNormalizationRuleRequest(DaraModel):
     ):
         # The ID of the rule.
         self.data = data
-        # The storage mode for extended fields. Valid values: flat, pack, and reject.
+        # The storage mode of extended fields. Valid values: flat, pack, and reject.
         self.extend_field_store_mode = extend_field_store_mode
         # The language of the response message. Valid values:
         # - **zh** (default): Chinese.
         # - **en**: English.
         # 
-        # Note: This parameter is required in actual API calls. If this parameter is not provided, the service returns a 400 error with the message "The specified Lang can not be empty." Explicitly pass the language code.
+        # Note: This parameter is required in actual API calls. If this parameter is not provided, the service returns a 400 error with the message "The specified Lang can not be empty.". Explicitly specify the language code.
         self.lang = lang
         # The log sample in JSON format.
         self.log_sample = log_sample
@@ -38,7 +38,7 @@ class ValidateNormalizationRuleRequest(DaraModel):
         self.normalization_rule_expression = normalization_rule_expression
         # The mode of the normalization rule. Valid values: both and realtime.
         self.normalization_rule_mode = normalization_rule_mode
-        # The ID of the normalization schema to which the rule belongs. This parameter is required in actual API calls. If this parameter is not provided, the service returns a 400 error.
+        # The ID of the normalization schema to which the rule belongs. This parameter is required in actual API calls. If it is not provided, the service returns a 400 error.
         self.normalization_schema_id = normalization_schema_id
         # The ID of the product.
         self.product_id = product_id

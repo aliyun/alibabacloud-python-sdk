@@ -23,7 +23,7 @@ class ExecuteLogQueryRequest(DaraModel):
     ):
         # The end time. The value is a UNIX timestamp in milliseconds.
         self.end_time = end_time
-        # Specifies whether to pack non-standard fields into the extend_content field. Valid values:
+        # Specifies whether to pack non-standard fields into the extend_content extension field. Valid values:
         # - enabled: Enabled.
         # - disabled: Disabled.
         self.extend_content_packed = extend_content_packed
@@ -33,21 +33,21 @@ class ExecuteLogQueryRequest(DaraModel):
         self.lang = lang
         # The log query conditions.
         self.log_condition = log_condition
-        # The name of the Simple Log Service project. This parameter is required when executing a log query.
+        # The name of the Simple Log Service project. This parameter is actually required when you execute a log query.
         self.log_project_name = log_project_name
         # The Simple Log Service query statement.
         self.log_query = log_query
         # The ID of the log storage region. This parameter is actually required when you execute a log query.
         self.log_region_id = log_region_id
-        # The name of the Simple Log Service project. This parameter is required when executing a log query.
+        # The name of the Simple Log Service project. This parameter is actually required when you execute a log query.
         self.log_store_name = log_store_name
         # The ID of the user for data ingestion.
         self.log_user_id = log_user_id
-        # The normalization schema ID. This parameter is required if packing is enabled.
+        # The ID of the normalization schema. This parameter is required if packing is enabled.
         self.normalization_schema_id = normalization_schema_id
         # The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
-        # - cn-hangzhou: Assets are located in the Chinese mainland.
-        # - ap-southeast-1: Assets are located outside the Chinese mainland.
+        # - cn-hangzhou: The assets are located in the Chinese mainland.
+        # - ap-southeast-1: The assets are located outside the Chinese mainland.
         self.region_id = region_id
         # The ID of the user whose perspective the administrator switches to.
         self.role_for = role_for

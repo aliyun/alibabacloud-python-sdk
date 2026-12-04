@@ -11,7 +11,9 @@ class CreateDataSetResponseBody(DaraModel):
         data_set_record_statistic: main_models.CreateDataSetResponseBodyDataSetRecordStatistic = None,
         request_id: str = None,
     ):
+        # The result of the dataset creation.
         self.data_set_record_statistic = data_set_record_statistic
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -48,7 +50,9 @@ class CreateDataSetResponseBodyDataSetRecordStatistic(DaraModel):
         data_set_id: str = None,
         new_data_set_record_count: int = None,
     ):
+        # The ID of the dataset.
         self.data_set_id = data_set_id
+        # The number of new dataset records.
         self.new_data_set_record_count = new_data_set_record_count
 
     def validate(self):

@@ -17,15 +17,15 @@ class GetNormalizationSchemaRequest(DaraModel):
         # - **zh** (default): Chinese.
         # - **en**: English.
         # 
-        # Note: This parameter is required in actual API calls. If you do not specify this parameter, the service returns a 400 error with the message "The specified Lang can not be empty." Explicitly specify the language code.
+        # Note: This parameter is required in actual API calls. If it is not provided, the service returns a 400 error with the message "The specified Lang can not be empty." Explicitly pass the language code.
         self.lang = lang
-        # The ID of the normalized rule category.
+        # The ID of the normalization rule category.
         self.normalization_schema_id = normalization_schema_id
         # The type of the normalized schema. Valid values:
         # - log: Log.
-        # - entity: Entity. This parameter is required in actual API calls. If you do not specify this parameter, the service returns a 400 error.
+        # - entity: Entity. This parameter is required in actual API calls. If it is not provided, the service returns a 400 error.
         self.normalization_schema_type = normalization_schema_type
-        # The region of the data management center for Threat Analysis. Select the region of the management center based on the region where your assets are located. Valid values:
+        # The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
         # - cn-hangzhou: Assets are located in the Chinese mainland.
         # - ap-southeast-1: Assets are located outside the Chinese mainland.
         self.region_id = region_id

@@ -12,19 +12,19 @@ class GetLogTicketRequest(DaraModel):
         region_id: str = None,
         role_for: int = None,
     ):
-        # The language of the response. Valid values:
+        # The language of the response message. Valid values:
         # - **zh** (default): Chinese.
         # - **en**: English.
         # 
-        # Note: This parameter is required in actual calls. If this parameter is not specified, the service returns a 400 error "The specified Lang can not be empty." Explicitly pass in the language code.
+        # Note: This parameter is required in actual calls. If you do not specify this parameter, the service returns a 400 error: "The specified Lang can not be empty.". Explicitly specify the language code.
         self.lang = lang
-        # The user ID for data access.
+        # The ID of the data ingestion user.
         self.log_user_id = log_user_id
-        # The region where the Cloud Threat Detection and Response (CTDR) data management center is located. Specify the management center based on the region of your assets. Valid values:
+        # The region where the data management center of Threat Analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:
         # - cn-hangzhou: The assets are located in the Chinese mainland.
         # - ap-southeast-1: The assets are located outside China.
         self.region_id = region_id
-        # The user ID that the administrator switches to when viewing as another member.
+        # The ID of the user whose perspective the administrator switches to.
         self.role_for = role_for
 
     def validate(self):
