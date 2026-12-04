@@ -69,6 +69,7 @@ from ._create_poc_function_request import CreatePocFunctionRequest
 from ._create_poc_function_response_body import CreatePocFunctionResponseBody
 from ._create_poc_function_response import CreatePocFunctionResponse
 from ._create_postpaid_instance_request import CreatePostpaidInstanceRequest
+from ._create_postpaid_instance_shrink_request import CreatePostpaidInstanceShrinkRequest
 from ._create_postpaid_instance_response_body import CreatePostpaidInstanceResponseBody
 from ._create_postpaid_instance_response import CreatePostpaidInstanceResponse
 from ._create_sm2cert_request import CreateSM2CertRequest
@@ -789,6 +790,7 @@ from ._create_domain_request import CreateDomainRequestRedirect
 from ._create_domain_request import CreateDomainRequestTag
 from ._create_domain_shrink_request import CreateDomainShrinkRequestTag
 from ._create_domain_response_body import CreateDomainResponseBodyDomainInfo
+from ._create_postpaid_instance_request import CreatePostpaidInstanceRequestSaleSpec
 from ._describe_abnormal_cloud_resources_response_body import DescribeAbnormalCloudResourcesResponseBodyAbnormalCloudResourcesDetails
 from ._describe_abnormal_cloud_resources_response_body import DescribeAbnormalCloudResourcesResponseBodyAbnormalCloudResources
 from ._describe_addresses_response_body import DescribeAddressesResponseBodyAddressList
@@ -1083,6 +1085,7 @@ __all__ = [
     CreatePocFunctionResponseBody,
     CreatePocFunctionResponse,
     CreatePostpaidInstanceRequest,
+    CreatePostpaidInstanceShrinkRequest,
     CreatePostpaidInstanceResponseBody,
     CreatePostpaidInstanceResponse,
     CreateSM2CertRequest,
@@ -1803,6 +1806,7 @@ __all__ = [
     CreateDomainRequestTag,
     CreateDomainShrinkRequestTag,
     CreateDomainResponseBodyDomainInfo,
+    CreatePostpaidInstanceRequestSaleSpec,
     DescribeAbnormalCloudResourcesResponseBodyAbnormalCloudResourcesDetails,
     DescribeAbnormalCloudResourcesResponseBodyAbnormalCloudResources,
     DescribeAddressesResponseBodyAddressList,

@@ -1,3 +1,8 @@
+2026-12-04 Version: 7.10.3
+- Update API CreatePostpaidInstance: add request parameters SaleSpec.
+- Update API DescribeCommonLogFields: add response parameters Body.LogFieldList.$.LogKeyStatus.
+
+
 2026-11-25 Version: 7.10.2
 - Generated python 2021-10-01 for waf-openapi.
 

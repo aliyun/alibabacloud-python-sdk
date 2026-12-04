@@ -14,11 +14,11 @@ class DescribeCommonLogFieldsResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The list of log fields returned.
+        # The list of log fields.
         self.log_field_list = log_field_list
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # The total number of log fields returned.
+        # The total number of log fields.
         self.total_count = total_count
 
     def validate(self):
@@ -67,33 +67,35 @@ class DescribeCommonLogFieldsResponseBodyLogFieldList(DaraModel):
         is_default: bool = None,
         is_required: bool = None,
         log_key: str = None,
+        log_key_status: int = None,
         status: bool = None,
     ):
         # Indicates whether the log field is a default field.
-        # 
         # - **true**: The log field is a default field.
-        # 
         # - **false**: The log field is not a default field.
         self.is_default = is_default
-        # Indicates whether the log field is required.
+        # Specifies whether the log field is required.
         # 
         # - **true**: The log field is required.
-        # 
         # - **false**: The log field is not required.
         self.is_required = is_required
-        # The name of the log field.
+        # The log field.
         # 
-        # > For more information about the log fields, see [**Log field descriptions**](https://help.aliyun.com/zh/waf/web-application-firewall-3-0/user-guide/fields-in-logs?spm=openapi-amp.newDocPublishment.0.0.ccef281fNAb0XR).
+        # > For more information about the meanings of specific log fields, see the **WAF official documentation** ([**Log field descriptions**](https://www.alibabacloud.com/help/en/waf/web-application-firewall-3-0/user-guide/fields-in-logs)).
         self.log_key = log_key
         # The status of the log field. Valid values:
         # 
         # - **0**: offline.
-        # 
         # - **1**: online or in use.
+        # - **2**: pending offline.
+        # - **3**: pending online.
+        self.log_key_status = log_key_status
+        # The status of the log field. Valid values:
         # 
-        # - **2**: about to be unpublished.
-        # 
-        # - **3**: about to be published.
+        # - **0**: offline.
+        # - **1**: online or in use.
+        # - **2**: pending offline.
+        # - **3**: pending online.
         self.status = status
 
     def validate(self):
@@ -113,6 +115,9 @@ class DescribeCommonLogFieldsResponseBodyLogFieldList(DaraModel):
         if self.log_key is not None:
             result['LogKey'] = self.log_key
 
+        if self.log_key_status is not None:
+            result['LogKeyStatus'] = self.log_key_status
+
         if self.status is not None:
             result['Status'] = self.status
 
@@ -128,6 +133,9 @@ class DescribeCommonLogFieldsResponseBodyLogFieldList(DaraModel):
 
         if m.get('LogKey') is not None:
             self.log_key = m.get('LogKey')
+
+        if m.get('LogKeyStatus') is not None:
+            self.log_key_status = m.get('LogKeyStatus')
 
         if m.get('Status') is not None:
             self.status = m.get('Status')

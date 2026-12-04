@@ -10,9 +10,9 @@ class ModifyCloudResourceResponseBody(DaraModel):
         cloud_resource: str = None,
         request_id: str = None,
     ):
-        # The connected resource ID.
+        # The ID of the added resource.
         self.cloud_resource = cloud_resource
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):

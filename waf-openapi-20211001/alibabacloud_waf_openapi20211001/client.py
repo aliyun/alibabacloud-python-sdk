@@ -2118,15 +2118,21 @@ class Client(OpenApiClient):
 
     def create_postpaid_instance_with_options(
         self,
-        request: main_models.CreatePostpaidInstanceRequest,
+        tmp_req: main_models.CreatePostpaidInstanceRequest,
         runtime: RuntimeOptions,
     ) -> main_models.CreatePostpaidInstanceResponse:
-        request.validate()
+        tmp_req.validate()
+        request = main_models.CreatePostpaidInstanceShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.sale_spec):
+            request.sale_spec_shrink = Utils.array_to_string_with_specified_style(tmp_req.sale_spec, 'SaleSpec', 'json')
         query = {}
         if not DaraCore.is_null(request.region_id):
             query['RegionId'] = request.region_id
         if not DaraCore.is_null(request.resource_manager_resource_group_id):
             query['ResourceManagerResourceGroupId'] = request.resource_manager_resource_group_id
+        if not DaraCore.is_null(request.sale_spec_shrink):
+            query['SaleSpec'] = request.sale_spec_shrink
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -2148,15 +2154,21 @@ class Client(OpenApiClient):
 
     async def create_postpaid_instance_with_options_async(
         self,
-        request: main_models.CreatePostpaidInstanceRequest,
+        tmp_req: main_models.CreatePostpaidInstanceRequest,
         runtime: RuntimeOptions,
     ) -> main_models.CreatePostpaidInstanceResponse:
-        request.validate()
+        tmp_req.validate()
+        request = main_models.CreatePostpaidInstanceShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.sale_spec):
+            request.sale_spec_shrink = Utils.array_to_string_with_specified_style(tmp_req.sale_spec, 'SaleSpec', 'json')
         query = {}
         if not DaraCore.is_null(request.region_id):
             query['RegionId'] = request.region_id
         if not DaraCore.is_null(request.resource_manager_resource_group_id):
             query['ResourceManagerResourceGroupId'] = request.resource_manager_resource_group_id
+        if not DaraCore.is_null(request.sale_spec_shrink):
+            query['SaleSpec'] = request.sale_spec_shrink
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
