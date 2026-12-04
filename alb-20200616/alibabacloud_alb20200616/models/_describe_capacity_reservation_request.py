@@ -9,6 +9,8 @@ class DescribeCapacityReservationRequest(DaraModel):
         self,
         load_balancer_id: str = None,
     ):
+        # The ID of the Application Load Balancer (ALB) instance.
+        # 
         # This parameter is required.
         self.load_balancer_id = load_balancer_id
 

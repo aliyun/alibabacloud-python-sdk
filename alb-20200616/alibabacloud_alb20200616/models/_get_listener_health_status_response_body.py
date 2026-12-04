@@ -15,16 +15,15 @@ class GetListenerHealthStatusResponseBody(DaraModel):
         request_id: str = None,
         rule_health_status: List[main_models.GetListenerHealthStatusResponseBodyRuleHealthStatus] = None,
     ):
-        # The health check status of the server groups associated with the listener.
+        # The health check status list of server groups associated with the listener.
         self.listener_health_status = listener_health_status
-        # The pagination token that is used in the next request to retrieve a new page of results. Valid values:
-        # 
-        # *   If **NextToken** is empty, no next page exists.
-        # *   If **NextToken** was returned in the previous query, specify the value to obtain the next set of results.
+        # Indicates whether a next query token exists. Valid values:
+        # - If **NextToken** is empty, no next query exists.
+        # - If **NextToken** is returned, the value indicates the token for the next query.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
-        # The health check status of the forwarding rules.
+        # The health status list of forwarding rules.
         self.rule_health_status = rule_health_status
 
     def validate(self):
@@ -88,9 +87,9 @@ class GetListenerHealthStatusResponseBodyRuleHealthStatus(DaraModel):
         rule_id: str = None,
         server_group_infos: List[main_models.GetListenerHealthStatusResponseBodyRuleHealthStatusServerGroupInfos] = None,
     ):
-        # The ID of the forwarding rule.
+        # The forwarding rule ID.
         self.rule_id = rule_id
-        # The server groups.
+        # The list of server groups.
         self.server_group_infos = server_group_infos
 
     def validate(self):
@@ -133,15 +132,18 @@ class GetListenerHealthStatusResponseBodyRuleHealthStatusServerGroupInfos(DaraMo
         action_type: str = None,
         health_check_enabled: str = None,
         non_normal_servers: List[main_models.GetListenerHealthStatusResponseBodyRuleHealthStatusServerGroupInfosNonNormalServers] = None,
+        server_count: int = None,
         server_group_id: str = None,
     ):
-        # The action specified for the server group.
+        # The server group usage type.
         self.action_type = action_type
-        # Indicates whether health checks are enabled. If **on** is returned, it indicates that health checks are enabled.
+        # The health check status. Valid values: **on**: Health check is enabled.
         self.health_check_enabled = health_check_enabled
-        # A list of unhealthy backend servers.
+        # The list of backend servers in abnormal state.
         self.non_normal_servers = non_normal_servers
-        # The ID of the server group that is associated with the listener.
+        # The number of servers in the server group.
+        self.server_count = server_count
+        # The associated server group ID.
         self.server_group_id = server_group_id
 
     def validate(self):
@@ -166,6 +168,9 @@ class GetListenerHealthStatusResponseBodyRuleHealthStatusServerGroupInfos(DaraMo
             for k1 in self.non_normal_servers:
                 result['NonNormalServers'].append(k1.to_map() if k1 else None)
 
+        if self.server_count is not None:
+            result['ServerCount'] = self.server_count
+
         if self.server_group_id is not None:
             result['ServerGroupId'] = self.server_group_id
 
@@ -185,6 +190,9 @@ class GetListenerHealthStatusResponseBodyRuleHealthStatusServerGroupInfos(DaraMo
                 temp_model = main_models.GetListenerHealthStatusResponseBodyRuleHealthStatusServerGroupInfosNonNormalServers()
                 self.non_normal_servers.append(temp_model.from_map(k1))
 
+        if m.get('ServerCount') is not None:
+            self.server_count = m.get('ServerCount')
+
         if m.get('ServerGroupId') is not None:
             self.server_group_id = m.get('ServerGroupId')
 
@@ -199,20 +207,23 @@ class GetListenerHealthStatusResponseBodyRuleHealthStatusServerGroupInfosNonNorm
         server_ip: str = None,
         status: str = None,
     ):
-        # The backend port.
+        # The backend server port.
         self.port = port
-        # The cause for the unhealthy state of the backend servers.
+        # The reason for the abnormal state.
         self.reason = reason
-        # The ID of the backend server.
+        # The backend server ID.
         self.server_id = server_id
-        # The IP address of the server group.
+        # The backend server group IP address.
         self.server_ip = server_ip
-        # The status of the health check. Valid values: Valid values:
+        # The health check status. Valid values:
         # 
-        # *   **Initial**: indicates that health checks are configured for the NLB instance, but no data was found.
-        # *   **Unhealthy**: indicates that the backend server consecutively fails health checks.
-        # *   **Unused**: indicates that the weight of the backend server is 0.
-        # *   **Unavailable**: indicates that health checks are disabled.
+        # - **Initial**: Initializing. The SLB instance has health check configured, but no data is available.
+        # 
+        # - **Unhealthy**: Unhealthy. The backend server has continuously reported an unhealthy state.
+        # 
+        # - **Unused**: Not in use. The weight of the backend server is 0, or cross-zone load balancing is disabled and the backend server is not in the same zone as the ALB instance.
+        # 
+        # - **Unavailable**: Not enabled. Health check is not enabled.
         self.status = status
 
     def validate(self):
@@ -268,26 +279,33 @@ class GetListenerHealthStatusResponseBodyRuleHealthStatusServerGroupInfosNonNorm
         expected_response: str = None,
         reason_code: str = None,
     ):
-        # The HTTP status code returned from the server, for example, **302**.
+        # The actual response code returned by the backend server, such as **302**.
         # 
-        # > A value is returned only if **ReasonCode** is set to **RESPONSE_MISMATCH**.
+        # > This value is returned only when **ReasonCode** is **RESPONSE_MISMATCH**.
         self.actual_response = actual_response
-        # The HTTP status code returned after backend servers pass health checks.
+        # The expected response code from the backend server.
         # 
-        # Valid values: **HTTP_2xx**, **HTTP_3xx**, **HTTP_4xx**, and **HTTP_5xx**. Multiple status codes are separated by commas (,).
+        # Valid values: **HTTP_2xx**, **HTTP_3xx**, **HTTP_4xx**, and **HTTP_5xx**. Multiple response codes are separated by commas (,).
         # 
-        # > A value is returned only if **ReasonCode** is set to **RESPONSE_MISMATCH**.
+        # > This value is returned only when **ReasonCode** is **RESPONSE_MISMATCH**.
         self.expected_response = expected_response
-        # The reason why the value of **Status** is Unhealthy. Only forwarding rules for HTTP and HTTPS listeners support this parameter.
+        # The detailed reason when **Status** is abnormal.
+        # Currently, only HTTP and HTTPS listeners and forwarding rules support viewing abnormal status reasons:
+        # - **CONNECT_TIMEOUT**: The Server Load Balancer (SLB) health check timed out when establishing a connection to the backend server.
         # 
-        # *   **CONNECT_TIMEOUT**: ALB failed to connect to the backend server within the specified period of time.
-        # *   **CONNECT_FAILED**: ALB failed to connect to the backend server.
-        # *   **RECV_RESPONSE_FAILED**: ALB failed to receive a response from the backend server.
-        # *   **RECV_RESPONSE_TIMEOUT**: ALB failed to receive a response from the backend server within the specified period of time.
-        # *   **SEND_REQUEST_FAILED**: ALB failed to send a request to the backend server.
-        # *   **SEND_REQUEST_TIMEOUT**: ALB failed to send a request to the backend server within the specified period of time.
-        # *   **RESPONSE_FORMAT_ERROR**: The format of the response from the backend server is invalid.
-        # *   **RESPONSE_MISMATCH**: The HTTP status code returned from the backend server is not the expected one.
+        # - **CONNECT_FAILED**: The SLB health check failed to establish a connection to the backend server.
+        # 
+        # - **RECV_RESPONSE_FAILED**: The SLB health check failed to receive a response from the backend server.
+        # 
+        # - **RECV_RESPONSE_TIMEOUT**: The SLB health check timed out when receiving a response from the backend server.
+        # 
+        # - **SEND_REQUEST_FAILED**: The SLB health check failed to send a request to the backend server.
+        # 
+        # - **SEND_REQUEST_TIMEOUT**: The SLB health check timed out when sending a request to the backend server.
+        # 
+        # - **RESPONSE_FORMAT_ERROR**: The SLB health check received a response in an incorrect format from the backend server.
+        # 
+        # - **RESPONSE_MISMATCH**: The response code received from the backend server during the SLB health check did not match the expected response code.
         self.reason_code = reason_code
 
     def validate(self):
@@ -330,13 +348,13 @@ class GetListenerHealthStatusResponseBodyListenerHealthStatus(DaraModel):
         listener_protocol: str = None,
         server_group_infos: List[main_models.GetListenerHealthStatusResponseBodyListenerHealthStatusServerGroupInfos] = None,
     ):
-        # The listener ID.
+        # The listener ID of the instance.
         self.listener_id = listener_id
         # The listener port.
         self.listener_port = listener_port
         # The listener protocol.
         self.listener_protocol = listener_protocol
-        # The information about the server group.
+        # The server group information.
         self.server_group_infos = server_group_infos
 
     def validate(self):
@@ -391,18 +409,21 @@ class GetListenerHealthStatusResponseBodyListenerHealthStatusServerGroupInfos(Da
         action_type: str = None,
         health_check_enabled: str = None,
         non_normal_servers: List[main_models.GetListenerHealthStatusResponseBodyListenerHealthStatusServerGroupInfosNonNormalServers] = None,
+        server_count: int = None,
         server_group_id: str = None,
     ):
-        # The action specified for the server group. Valid values:
+        # The server group usage type. Valid values:
         # 
-        # *   **ForwardGroup**: distributes requests to server groups.
-        # *   **TrafficMirror**: mirrors requests to server groups.
+        # - **ForwardGroup**: Forward to the server group.
+        # - **TrafficMirror**: Mirror traffic to the server group.
         self.action_type = action_type
-        # Indicates whether health checks are enabled. If **on** is returned, it indicates that health checks are enabled.
+        # The health check status. Valid values: **on**: Health check is enabled.
         self.health_check_enabled = health_check_enabled
-        # A list of unhealthy backend servers.
+        # The list of backend servers in abnormal state.
         self.non_normal_servers = non_normal_servers
-        # The ID of the server group that is associated with the listener.
+        # The number of servers in the server group.
+        self.server_count = server_count
+        # The associated server group ID.
         self.server_group_id = server_group_id
 
     def validate(self):
@@ -427,6 +448,9 @@ class GetListenerHealthStatusResponseBodyListenerHealthStatusServerGroupInfos(Da
             for k1 in self.non_normal_servers:
                 result['NonNormalServers'].append(k1.to_map() if k1 else None)
 
+        if self.server_count is not None:
+            result['ServerCount'] = self.server_count
+
         if self.server_group_id is not None:
             result['ServerGroupId'] = self.server_group_id
 
@@ -446,6 +470,9 @@ class GetListenerHealthStatusResponseBodyListenerHealthStatusServerGroupInfos(Da
                 temp_model = main_models.GetListenerHealthStatusResponseBodyListenerHealthStatusServerGroupInfosNonNormalServers()
                 self.non_normal_servers.append(temp_model.from_map(k1))
 
+        if m.get('ServerCount') is not None:
+            self.server_count = m.get('ServerCount')
+
         if m.get('ServerGroupId') is not None:
             self.server_group_id = m.get('ServerGroupId')
 
@@ -460,20 +487,23 @@ class GetListenerHealthStatusResponseBodyListenerHealthStatusServerGroupInfosNon
         server_ip: str = None,
         status: str = None,
     ):
-        # The backend port.
+        # The backend server port.
         self.port = port
-        # The cause for the unhealthy state of the backend servers.
+        # The reason for the abnormal state.
         self.reason = reason
-        # The ID of the backend server.
+        # The backend server ID.
         self.server_id = server_id
-        # The IP address of the backend server.
+        # The backend server IP address.
         self.server_ip = server_ip
-        # The status of the health check. Valid values: Valid values:
+        # The health check status. Valid values:
         # 
-        # *   **Initial**: indicates that health checks are configured for the NLB instance, but no data was found.
-        # *   **Unhealthy**: indicates that the backend server consecutively fails health checks.
-        # *   **Unused**: indicates that the weight of the backend server is 0.
-        # *   **Unavailable**: indicates that health checks are disabled.
+        # - **Initial**: Initializing. The SLB instance has health check configured, but no data is available.
+        # 
+        # - **Unhealthy**: Unhealthy. The backend server has continuously reported an unhealthy state.
+        # 
+        # - **Unused**: Not in use. The weight of the backend server is 0, or cross-zone load balancing is disabled and the backend server is not in the same zone as the Application Load Balancer (ALB) instance.
+        # 
+        # - **Unavailable**: Not enabled. Health check is not enabled.
         self.status = status
 
     def validate(self):
@@ -529,26 +559,33 @@ class GetListenerHealthStatusResponseBodyListenerHealthStatusServerGroupInfosNon
         expected_response: str = None,
         reason_code: str = None,
     ):
-        # The HTTP status code returned from the server, for example, **302**.
+        # The actual response code returned by the backend server, such as **302**.
         # 
-        # > A value is returned only if `ReasonCode` is set to **RESPONSE_MISMATCH**.
+        # > This value is returned only when **ReasonCode** is **RESPONSE_MISMATCH**.
         self.actual_response = actual_response
-        # The HTTP status code returned after backend servers pass health checks.
+        # The expected response code from the backend server.
         # 
-        # Valid values: **HTTP_2xx**, **HTTP_3xx**, **HTTP_4xx**, and **HTTP_5xx**. Multiple status codes are separated by commas (,).
+        # Valid values: **HTTP_2xx**, **HTTP_3xx**, **HTTP_4xx**, and **HTTP_5xx**. Multiple response codes are separated by commas (,).
         # 
-        # > This value is returned only if **ReasonCode** is set to **RESPONSE_MISMATCH**.
+        # > This value is returned only when **ReasonCode** is **RESPONSE_MISMATCH**.
         self.expected_response = expected_response
-        # The reason why the value of **Status** is Unhealthy. Only HTTP and HTTPS listeners support this parameter.
+        # The detailed reason when **Status** is abnormal.
+        # Currently, only HTTP and HTTPS listeners and forwarding rules support viewing abnormal status reasons:
+        # - **CONNECT_TIMEOUT**: The Server Load Balancer (SLB) health check timed out when establishing a connection to the backend server.
         # 
-        # *   **CONNECT_TIMEOUT**: ALB failed to connect to the backend server within the specified period of time.
-        # *   **CONNECT_FAILED**: ALB failed to connect to the backend server.
-        # *   **RECV_RESPONSE_FAILED**: ALB failed to receive a response from the backend server.
-        # *   **RECV_RESPONSE_TIMEOUT**: ALB failed to receive a response from the backend server within the specified period of time.
-        # *   **SEND_REQUEST_FAILED**: ALB failed to send a request to the backend server.
-        # *   **SEND_REQUEST_TIMEOUT**: ALB failed to send a request to the backend server within the specified period of time.
-        # *   **RESPONSE_FORMAT_ERROR**: The format of the response from the backend server is invalid.
-        # *   **RESPONSE_MISMATCH**: The HTTP status code returned from the backend server is not the expected one.
+        # - **CONNECT_FAILED**: The SLB health check failed to establish a connection to the backend server.
+        # 
+        # - **RECV_RESPONSE_FAILED**: The SLB health check failed to receive a response from the backend server.
+        # 
+        # - **RECV_RESPONSE_TIMEOUT**: The SLB health check timed out when receiving a response from the backend server.
+        # 
+        # - **SEND_REQUEST_FAILED**: The SLB health check failed to send a request to the backend server.
+        # 
+        # - **SEND_REQUEST_TIMEOUT**: The SLB health check timed out when sending a request to the backend server.
+        # 
+        # - **RESPONSE_FORMAT_ERROR**: The SLB health check received a response in an incorrect format from the backend server.
+        # 
+        # - **RESPONSE_MISMATCH**: The response code received from the backend server during the SLB health check did not match the expected response code.
         self.reason_code = reason_code
 
     def validate(self):

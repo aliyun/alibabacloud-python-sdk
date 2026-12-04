@@ -13,18 +13,15 @@ class DeleteAScriptsRequest(DaraModel):
         client_token: str = None,
         dry_run: bool = None,
     ):
-        # The AScript rule IDs.
+        # The IDs of the programmable scripts.
         # 
         # This parameter is required.
         self.ascript_ids = ascript_ids
-        # The client token that is used to ensure the idempotence of the request.
-        # 
-        # You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters.
+        # The client token that is used to ensure the idempotence of the request. You can generate the value from your client and ensure that the value is unique among different requests. The client token can contain only ASCII characters. If you do not specify this parameter, the system automatically uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** of each API request is unique.
         self.client_token = client_token
-        # Specifies whether to perform only a dry run, without performing the actual request. Valid values:
-        # 
-        # *   **true**: performs only a dry run. The system checks the request for potential issues, including missing parameter values, incorrect request syntax, and service limits. If the request fails the dry run, an error message is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
-        # *   **false**(default): performs a dry run and performs the actual request. If the request passes the dry run, a 2xx HTTP status code is returned and the operation is performed.
+        # Specifies whether to perform only a dry run. Valid values:
+        # - **true**: performs a dry run and does not delete the programmable scripts. The system checks whether required parameters are specified, the request format, and service limits. If the check fails, the system returns an error. If the check succeeds, the system returns the `DryRunOperation` error code.
+        # - **false** (default): performs a regular request. If the check succeeds, the system returns an HTTP 2xx status code and performs the operation.
         self.dry_run = dry_run
 
     def validate(self):

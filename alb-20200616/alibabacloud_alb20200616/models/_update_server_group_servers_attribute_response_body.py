@@ -10,7 +10,7 @@ class UpdateServerGroupServersAttributeResponseBody(DaraModel):
         job_id: str = None,
         request_id: str = None,
     ):
-        # The ID of the asynchronous job.
+        # The asynchronous task ID.
         self.job_id = job_id
         # The request ID.
         self.request_id = request_id

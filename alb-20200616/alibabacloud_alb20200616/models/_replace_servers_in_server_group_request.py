@@ -16,28 +16,28 @@ class ReplaceServersInServerGroupRequest(DaraModel):
         removed_servers: List[main_models.ReplaceServersInServerGroupRequestRemovedServers] = None,
         server_group_id: str = None,
     ):
-        # The backend servers. You can specify at most 200 servers in each call.
+        # The list of backend servers to add. You can specify up to 200 servers in a single request.
         # 
         # This parameter is required.
         self.added_servers = added_servers
         # The client token that is used to ensure the idempotence of the request.
         # 
-        # You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters.
+        # Generate a parameter value from your client to ensure uniqueness across different requests. ClientToken supports only ASCII characters.
         # 
-        # > If you do not specify this parameter, the system automatically uses the **request ID** as the **client token**. The **request ID** may be different for each request.
+        # > If you do not specify this parameter, the system uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** may differ for each API request.
         self.client_token = client_token
-        # Specifies whether to perform only a dry run, without performing the actual request. Valid values:
+        # Specifies whether to perform a dry run. Valid values:
         # 
-        # *   **true**: performs a dry run. The system checks the request for potential issues, including missing parameter values, incorrect request syntax, and service limits. If the request fails the dry run, an error code is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
-        # *   **false** (default): performs a dry run and performs the actual request. If the request passes the dry run, a `2xx` HTTP status code is returned and the operation is performed.
+        # - **true**: performs a dry run without replacing backend servers in the server group. The system checks the required parameters, request syntax, and business limitations. If the check fails, the corresponding error is returned. If the check succeeds, the error code `DryRunOperation` is returned.
+        # - **false** (default): performs a dry run and sends the request. If the check succeeds, an `HTTP 2xx` status code is returned and the operation is performed.
         self.dry_run = dry_run
-        # The backend servers that you want to remove.
+        # The backend servers to remove.
         # 
         # This parameter is required.
         self.removed_servers = removed_servers
-        # The ID of the server group.
+        # The server group ID.
         # 
-        # > You cannot perform this operation on a server group of the Function type.
+        # >Server groups of the Function Compute type do not support replacing backend servers.
         # 
         # This parameter is required.
         self.server_group_id = server_group_id
@@ -111,24 +111,28 @@ class ReplaceServersInServerGroupRequestRemovedServers(DaraModel):
         server_ip: str = None,
         server_type: str = None,
     ):
-        # The port that is used by the backend server. Valid values: **1** to **65535**. You can specify at most 200 servers in each call.
+        # The port used by the backend server. Valid values: **1** to **65535**. You can specify up to 200 servers in a single request.
         self.port = port
-        # The ID of the backend server. You can specify at most 200 servers in each call.
+        # The backend server ID. You can specify up to 200 servers in a single request.
         # 
-        # *   If the server group is of the **Instance** type, set ServerId to the ID of a resource of the **Ecs**, **Eni**, or **Eci** type.
-        # *   If the server group is of the **Ip** type, set ServerId to IP addresses.
+        # - If the server group type is **Instance**, set this parameter to the ID of an **Ecs**, **Eni**, or **Eci** resource.
         # 
-        # >  You cannot perform this operation on a server group of the Function Compute type. You can call the [ListServerGroups](https://help.aliyun.com/document_detail/213627.html) operation to query the type of server groups.
+        # - If the server group type is **Ip**, set this parameter to an IP address.
+        # 
+        # >Server groups of the Function Compute type do not support replacing backend servers. You can call [ListServerGroups](https://help.aliyun.com/document_detail/213627.html) to query the server group type.
         # 
         # This parameter is required.
         self.server_id = server_id
-        # The IP address of the ENI in exclusive mode.
-        self.server_ip = server_ip
-        # The type of backend server. You can specify at most 200 servers in each call. Valid values:
+        # The IP address.
         # 
-        # *   **Ecs**: ECS instance
-        # *   **Eni**: ENI
-        # *   **Eci**: elastic container instance
+        # If **ServerType** is set to **Eni**, you can specify the primary private IP address or a secondary private IP address of the ENI.
+        self.server_ip = server_ip
+        # The backend server type. You can specify up to 200 servers in a single call. Valid values:
+        # 
+        # - **Ecs**: ECS instance.
+        # - **Eni**: ENI network interface controller (NIC) instance.
+        # - **Eci**: ECI elastic container.
+        # - **Ip**: IP address.
         self.server_type = server_type
 
     def validate(self):
@@ -179,28 +183,32 @@ class ReplaceServersInServerGroupRequestAddedServers(DaraModel):
         server_type: str = None,
         weight: int = None,
     ):
-        # The description of the backend server. The description must be 2 to 256 characters in length, and cannot start with http:// or https://.
+        # The description of the backend server. The description must be 2 to 256 characters in length and cannot start with http:// or https://.
         self.description = description
-        # The port used by the backend server in the server group. Valid values: **1** to **65535**. You can specify at most 200 servers in each call.
+        # The port used by the backend server group. Valid values: **1** to **65535**. You can specify up to 200 servers in a single request.
         self.port = port
-        # The ID of the backend server. You can specify at most 200 servers in each call.
+        # The backend server ID. You can specify up to 200 servers in a single request.
         # 
-        # *   If the server group is of the **Instance** type, set ServerId to the ID of a resource of the **Ecs**, **Eni**, or **Eci** type.
-        # *   If the server group is of the **Ip** type, set ServerId to IP addresses.
+        # - If the server group type is **Instance**, set this parameter to the ID of an **Ecs**, **Eni**, or **Eci** resource.
         # 
-        # >  You cannot perform this operation on a server group of the Function Compute type. You can call the [ListServerGroups](https://help.aliyun.com/document_detail/213627.html) operation to query the type of server groups.
+        # - If the server group type is **Ip**, set this parameter to an IP address.
+        # 
+        # >Server groups of the Function Compute type do not support replacing backend servers. You can call [ListServerGroups](https://help.aliyun.com/document_detail/213627.html) to query the server group type.
         self.server_id = server_id
-        # The IP address of the elastic network interface (ENI) in exclusive mode.
+        # The IP address.
+        # 
+        # If **ServerType** is set to **Eni**, you can specify the primary private IP address or a secondary private IP address of the ENI.
         self.server_ip = server_ip
-        # The type of backend server. You can specify at most 200 servers in each call. Valid values:
-        # 
-        # *   **Ecs**: Elastic Compute Service (ECS) instance
-        # *   **Eni**: ENI
-        # *   **Eci**: elastic container instance
+        # The backend server type. You can specify up to 200 servers in a single call. Valid values:
+        # - **Ecs**: ECS instance.
+        # - **Eni**: ENI network interface controller (NIC) instance.
+        # - **Eci**: ECI elastic container.
+        # - **Ip**: IP address.
+        # - **Fc**: Function Compute.
         self.server_type = server_type
-        # The weight of the backend server. You can specify at most 200 servers in each call.
+        # The weight of the backend server. You can specify up to 200 servers in a single request.
         # 
-        # Valid values: **0** to **100**. Default value: **100**. If the value is set to **0**, no requests are forwarded to the server.
+        # Valid values: **0** to **100**. Default value: **100**. If the weight is set to **0**, no requests are forwarded to the backend server.
         self.weight = weight
 
     def validate(self):

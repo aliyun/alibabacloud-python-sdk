@@ -14,7 +14,7 @@ class CreateAScriptsResponseBody(DaraModel):
         job_id: str = None,
         request_id: str = None,
     ):
-        # The AScript rule IDs.
+        # The list of programmable script IDs.
         self.ascript_ids = ascript_ids
         # The asynchronous task ID.
         self.job_id = job_id
@@ -66,7 +66,7 @@ class CreateAScriptsResponseBodyAScriptIds(DaraModel):
         self,
         ascript_id: str = None,
     ):
-        # The AScript rule ID.
+        # The programmable script ID.
         self.ascript_id = ascript_id
 
     def validate(self):

@@ -17,20 +17,21 @@ class CreateRulesRequest(DaraModel):
     ):
         # The client token that is used to ensure the idempotence of the request.
         # 
-        # You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters.
+        # You can use the client to generate the value, but you must make sure that the value is unique among different requests. The client token can contain only ASCII characters.
         # 
-        # > If you do not specify this parameter, the system automatically uses the **request ID** as the **client token**. The **request ID** may be different for each request.
+        # > If you do not set this parameter, the system automatically uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** of each API request is unique.
         self.client_token = client_token
-        # Specifies whether to perform only a dry run, without performing the actual request. Valid values:
+        # Specifies whether to perform only a dry run. Valid values:
         # 
-        # *   **true**: performs a dry run. The system checks the request for potential issues, including missing parameter values, incorrect request syntax, and service limits. If the request fails the dry run, an error code is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
-        # *   **false** (default): performs a dry run and sends the request. If the request passes the dry run, a `2xx HTTP` status code is returned and the operation is performed.
+        # - **true**: performs a dry run and does not create the forwarding rules. The system checks whether the required parameters are set, the request format is valid, and the service limits are met. If the request fails the dry run, the corresponding error code is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
+        # 
+        # - **false** (default): sends a normal request. If the request passes the check, the system returns an HTTP 2xx status code and creates the forwarding rules.
         self.dry_run = dry_run
-        # The ID of the Application Load Balancer (ALB) instance.
+        # The ID of the listener for the Application Load Balancing instance.
         # 
         # This parameter is required.
         self.listener_id = listener_id
-        # The details about the forwarding rules.
+        # The list of forwarding rules.
         # 
         # This parameter is required.
         self.rules = rules
@@ -91,22 +92,17 @@ class CreateRulesRequestRules(DaraModel):
         rule_name: str = None,
         tag: List[main_models.CreateRulesRequestRulesTag] = None,
     ):
-        # The traffic direction to which the forwarding rule is applied.
-        # 
-        # Valid values:
-        # 
-        # *   Response
-        # *   Request
+        # The direction of the forwarding rule.
         self.direction = direction
         # The priority of the forwarding rule.
         # 
         # This parameter is required.
         self.priority = priority
-        # The actions of the forwarding rule.
+        # The list of forwarding rule actions.
         # 
         # This parameter is required.
         self.rule_actions = rule_actions
-        # The conditions of the forwarding rule.
+        # The list of forwarding rule conditions.
         # 
         # This parameter is required.
         self.rule_conditions = rule_conditions
@@ -114,7 +110,7 @@ class CreateRulesRequestRules(DaraModel):
         # 
         # This parameter is required.
         self.rule_name = rule_name
-        # The tags.
+        # The list of tags.
         self.tag = tag
 
     def validate(self):
@@ -199,9 +195,9 @@ class CreateRulesRequestRulesTag(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The key of the tag. It can contain a maximum of 128 characters, cannot start with aliyun or acs:, and cannot contain http:// or https://.
+        # The tag key. It can be up to 128 characters in length, cannot start with aliyun or acs:, and cannot contain http:// or https://.
         self.key = key
-        # The value of the tag. It can contain a maximum of 128 characters, cannot start with aliyun or acs:, and cannot contain http:// or https://.
+        # The tag value. It can be up to 128 characters in length, cannot start with aliyun or acs:, and cannot contain http:// or https://.
         self.value = value
 
     def validate(self):
@@ -244,35 +240,43 @@ class CreateRulesRequestRulesRuleConditions(DaraModel):
         source_ip_config: main_models.CreateRulesRequestRulesRuleConditionsSourceIpConfig = None,
         type: str = None,
     ):
-        # The configuration of the cookie condition.
+        # The cookie condition configuration.
         self.cookie_config = cookie_config
-        # The configuration of the HTTP header condition.
+        # The HTTP header condition configuration.
         self.header_config = header_config
-        # The configuration of the hostname condition.
+        # The hostname condition configuration.
         self.host_config = host_config
-        # The configuration of the HTTP request method condition.
+        # The HTTP request method condition configuration.
         self.method_config = method_config
-        # The configuration of the path condition.
+        # The path condition configuration.
         self.path_config = path_config
-        # The configurations of the query string condition.
+        # The query string condition configuration.
         self.query_string_config = query_string_config
-        # The configuration of the HTTP response header condition.
+        # The response HTTP header configuration.
         self.response_header_config = response_header_config
-        # The configuration of the response status code condition.
+        # The response status code configuration.
         self.response_status_code_config = response_status_code_config
-        # The configuration of the condition that matches requests based on source IP addresses.
+        # The configuration for matching service traffic based on source IP addresses.
         self.source_ip_config = source_ip_config
-        # The type of the condition. Valid values:
+        # The forwarding condition type. Valid values:
         # 
-        # *   Host: forwards requests based on hosts.
-        # *   Path: forwards requests based on paths.
-        # *   Header: forwards requests based on HTTP headers.
-        # *   QueryString: forwards requests based on query strings.
-        # *   Method: forwards requests based on HTTP request methods.
-        # *   Cookie: forwards requests based on cookies.
-        # *   SourceIp: forwards requests based on source IP addresses.
-        # *   ResponseHeader: forwards requests based on HTTP response headers.
-        # *   ResponseStatusCode: forwards requests based on response status codes.
+        # - Host: Hostname.
+        # 
+        # - Path: Path.
+        # 
+        # - Header: HTTP header fields.
+        # 
+        # - QueryString: Query character string.
+        # 
+        # - Method: Request method.
+        # 
+        # - Cookie: Cookie.
+        # 
+        # - SourceIp: Source IP address.
+        # 
+        # - ResponseHeader: Response HTTP header fields.
+        # 
+        # - ResponseStatusCode: Response status code.
         # 
         # This parameter is required.
         self.type = type
@@ -382,7 +386,7 @@ class CreateRulesRequestRulesRuleConditionsSourceIpConfig(DaraModel):
         self,
         values: List[str] = None,
     ):
-        # The condition that matches requests based on source IP addresses.
+        # The source IP addresses used to match service traffic.
         self.values = values
 
     def validate(self):
@@ -410,7 +414,7 @@ class CreateRulesRequestRulesRuleConditionsResponseStatusCodeConfig(DaraModel):
         self,
         values: List[str] = None,
     ):
-        # The response status codes.
+        # The list of response status codes.
         self.values = values
 
     def validate(self):
@@ -439,13 +443,12 @@ class CreateRulesRequestRulesRuleConditionsResponseHeaderConfig(DaraModel):
         key: str = None,
         values: List[str] = None,
     ):
-        # The key of the HTTP response header.
-        # 
-        # *   Contain a maximum of 40 characters.
-        # *   Support letters, digits, hyphens (-), and underscores (_).
-        # *   Do not support Cookie or Host.
+        # The response HTTP header key.
+        # - The key must be 1 to 40 characters in length.
+        # - The key can contain letters, digits, hyphens (-), and underscores (_).
+        # - The key cannot be Cookie or Host.
         self.key = key
-        # The values of the HTTP response header.
+        # The list of response HTTP header values.
         self.values = values
 
     def validate(self):
@@ -479,7 +482,7 @@ class CreateRulesRequestRulesRuleConditionsQueryStringConfig(DaraModel):
         self,
         values: List[main_models.CreateRulesRequestRulesRuleConditionsQueryStringConfigValues] = None,
     ):
-        # The key-value pairs in query strings.
+        # The list of query string condition key-value pairs.
         self.values = values
 
     def validate(self):
@@ -516,15 +519,14 @@ class CreateRulesRequestRulesRuleConditionsQueryStringConfigValues(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The key of the query string.
-        # 
-        # *   Contain a maximum of 100 characters.
-        # *   Support asterisks (\\*) and question marks (?) as wildcard characters. Support printable characters, excluding uppercase letters, space characters, and the following special characters: `# [ ] { } \\ | < > & "`.
+        # The query string condition key.
+        # - The key must be 1 to 100 characters in length.
+        # - The key can contain printable characters, asterisks (*), and question marks (?). Letters must be lowercase. Spaces and the following characters are not supported: `#[]{}\|<>&"`.
         self.key = key
-        # The value of the query string.
+        # The query string condition value.
         # 
-        # *   Contain a maximum of 128 characters.
-        # *   Support printable characters, excluding uppercase letters, space characters, and the following special characters: `# [ ] { } \\ | < > & "`. You can use asterisks (\\*) and question marks (?) as wildcard characters.
+        # - The value must be 1 to 128 characters in length.
+        # - The value can contain lowercase letters, printable characters, asterisks (*), and question marks (?). Spaces and the following characters are not supported: `#[]{}\|<>&"`.
         self.value = value
 
     def validate(self):
@@ -558,7 +560,7 @@ class CreateRulesRequestRulesRuleConditionsPathConfig(DaraModel):
         self,
         values: List[str] = None,
     ):
-        # The paths to which requests are forwarded.
+        # The list of path conditions.
         self.values = values
 
     def validate(self):
@@ -586,7 +588,7 @@ class CreateRulesRequestRulesRuleConditionsMethodConfig(DaraModel):
         self,
         values: List[str] = None,
     ):
-        # The HTTP request methods.
+        # The list of HTTP request methods.
         self.values = values
 
     def validate(self):
@@ -614,7 +616,7 @@ class CreateRulesRequestRulesRuleConditionsHostConfig(DaraModel):
         self,
         values: List[str] = None,
     ):
-        # The hostnames.
+        # The list of hostnames.
         self.values = values
 
     def validate(self):
@@ -643,13 +645,15 @@ class CreateRulesRequestRulesRuleConditionsHeaderConfig(DaraModel):
         key: str = None,
         values: List[str] = None,
     ):
-        # The key of the HTTP header.
+        # The HTTP header key.
         # 
-        # *   Contain a maximum of 40 characters.
-        # *   Support letters, digits, hyphens (-), and underscores (_).
-        # *   Do not support Cookie or Host.
+        # - The key must be 1 to 40 characters in length.
+        # 
+        # - The key can contain letters, digits, hyphens (-), and underscores (_).
+        # 
+        # - The key cannot be Cookie or Host.
         self.key = key
-        # The values of the HTTP header.
+        # The list of HTTP header values.
         self.values = values
 
     def validate(self):
@@ -683,7 +687,7 @@ class CreateRulesRequestRulesRuleConditionsCookieConfig(DaraModel):
         self,
         values: List[main_models.CreateRulesRequestRulesRuleConditionsCookieConfigValues] = None,
     ):
-        # The key-value pairs in cookies.
+        # The list of cookie key-value pairs.
         self.values = values
 
     def validate(self):
@@ -720,17 +724,21 @@ class CreateRulesRequestRulesRuleConditionsCookieConfigValues(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The cookie key.
+        # The cookie condition key.
         # 
-        # *   Contain a maximum of 100 characters.
-        # *   Support asterisks (\\*) and question marks (?) as wildcard characters.
-        # *   Support printable characters, excluding uppercase letters, space characters, and the following special characters: `; # [ ] { } \\ | < > & "`.
+        # - The key must be 1 to 100 characters in length.
+        # 
+        # - The key can contain printable characters, asterisks (*), and question marks (?). Letters must be lowercase.
+        # 
+        # - The key cannot contain spaces or the following characters: `;#[]{}\|<>&"`.
         self.key = key
-        # The cookie value.
+        # The cookie condition value.
         # 
-        # *   Contain a maximum of 100 characters.
-        # *   Support asterisks (\\*) and question marks (?) as wildcard characters.
-        # *   Support printable characters, excluding uppercase letters, space characters, and the following special characters: `; # [ ] { } \\ | < > & "`.
+        # - The value must be 1 to 100 characters in length.
+        # 
+        # - The value can contain printable characters, asterisks (*), and question marks (?). Letters must be lowercase.
+        # 
+        # - The value cannot contain spaces or the following characters: `;#[]{}\|<>&"`.
         self.value = value
 
     def validate(self):
@@ -776,46 +784,51 @@ class CreateRulesRequestRulesRuleActions(DaraModel):
     ):
         # The CORS configuration.
         self.cors_config = cors_config
-        # The configuration of the action to return a fixed response.
+        # The configuration of the fixed response action.
         self.fixed_response_config = fixed_response_config
-        # The configuration of the action to forward requests to server groups.
+        # The configuration of the forward group action.
         self.forward_group_config = forward_group_config
-        # The configuration of the action to insert a header.
+        # The configuration of the insert header action.
         self.insert_header_config = insert_header_config
-        # The priority of the action. Valid values: **1 to 50000**. A lower value indicates a higher priority. The actions of a forwarding rule are applied in descending order of priority. This parameter is required. The priority of each action within a forwarding rule must be unique.
+        # The execution order of the forwarding rule action. Valid values: **1** to **50000**. Actions are executed in ascending order of their values. The value cannot be empty and must be unique.
         # 
         # This parameter is required.
         self.order = order
-        # The configuration of the redirect action.
+        # The redirect configuration.
         # 
-        # >  Do not set all parameters in **RedirectConfig** to default values, excluding **httpCode**.
+        # > For the parameters in **RedirectConfig**, you cannot use the default values for all parameters except **HttpCode**.
         self.redirect_config = redirect_config
-        # The configuration of the action to remove a header.
+        # The configuration for removing an HTTP header.
         self.remove_header_config = remove_header_config
-        # The configuration of the rewrite action.
+        # The rewrite configuration.
         # 
-        # >  If you specify a **Rewrite** action along with other types of actions in a forwarding rule, you must also specify a **ForwardGroup** action.
+        # > If multiple actions are configured for the same forwarding rule, the **RewriteConfig** action must be used together with the **ForwardGroup** action type.
         self.rewrite_config = rewrite_config
-        # The configuration of the action to throttle traffic.
+        # The traffic throttling configuration.
         self.traffic_limit_config = traffic_limit_config
-        # The configuration of the action to mirror traffic.
+        # The traffic mirroring configuration.
         self.traffic_mirror_config = traffic_mirror_config
-        # The type of the action. Valid values are:
+        # The action type. Valid values:
         # 
-        # *   **ForwardGroup**: forwards requests to multiple vServer groups.
-        # *   **Redirect**: redirects requests.
-        # *   **FixedResponse**: returns a fixed response.
-        # *   **Rewrite**: rewrites requests.
-        # *   **InsertHeader**: inserts a header.
-        # *   **RemoveHeader**: deletes a header.
-        # *   **TrafficLimit**: throttles traffic.
-        # *   **trafficMirror**: mirrors network traffic.
-        # *   **Cors**: forwards requests based on CORS.
+        # - **ForwardGroup**: forwards requests to multiple virtual services.
         # 
-        # Actions in each forwarding rule must meet the following requirements:
+        # - **Redirect**: redirects requests.
         # 
-        # *   **Each forwarding rule must include one and only one of the following actions: **ForwardGroup**, **Redirect**, or **FixedResponse**, and this action must be performed last.**
-        # *   **Each forwarding rule may contain none, one, or more actions of other types.************** You can specify multiple **InsertHeader** actions or one **Rewrite** action.
+        # - **FixedResponse**: returns a fixed response.
+        # 
+        # - **Rewrite**: rewrites requests.
+        # 
+        # - **InsertHeader**: inserts a header.
+        # 
+        # - **RemoveHeader**: deletes a header.
+        # 
+        # - **TrafficLimit**: limits traffic.
+        # 
+        # - **TrafficMirror**: mirrors traffic.
+        # 
+        # - **Cors**: configures cross-origin resource sharing (CORS).
+        # 
+        # > A forwarding rule must contain at least one **ForwardGroup**, **Redirect**, or **FixedResponse** action. If other action types are configured, the **ForwardGroup**, **Redirect**, or **FixedResponse** action must be executed last.
         # 
         # This parameter is required.
         self.type = type
@@ -932,11 +945,10 @@ class CreateRulesRequestRulesRuleActionsTrafficMirrorConfig(DaraModel):
         mirror_group_config: main_models.CreateRulesRequestRulesRuleActionsTrafficMirrorConfigMirrorGroupConfig = None,
         target_type: str = None,
     ):
-        # The configuration of the server group to which traffic is mirrored.
+        # The configuration for mirroring traffic to a server group.
         self.mirror_group_config = mirror_group_config
-        # The type of destination to which network traffic is mirrored. Valid value:
-        # 
-        # *   **ForwardGroupMirror**: a server group
+        # The target type for traffic mirroring. Valid values:
+        # - **ForwardGroupMirror**: mirrors traffic to a server group.
         self.target_type = target_type
 
     def validate(self):
@@ -1037,11 +1049,11 @@ class CreateRulesRequestRulesRuleActionsTrafficLimitConfig(DaraModel):
         per_ip_qps: int = None,
         qps: int = None,
     ):
-        # QPS per IP address. Valid values: **1 to 1000000**.
+        # The number of queries per second from a single IP address. Valid values: **1** to **1000000**.
         # 
-        # >  If both the **QPS** and **PerIpQps** parameters are specified, the value of the **QPS** parameter must be smaller than that of the PerIpQps parameter.
+        # > If the **QPS** parameter is also configured, the value of **PerIpQps** must be less than the value of **QPS**.
         self.per_ip_qps = per_ip_qps
-        # Queries per second (QPS). Valid values: **1** to **1000000**.
+        # The number of queries per second (QPS). Valid values: **1** to **1000000**.
         self.qps = qps
 
     def validate(self):
@@ -1077,34 +1089,30 @@ class CreateRulesRequestRulesRuleActionsRewriteConfig(DaraModel):
         path: str = None,
         query: str = None,
     ):
-        # The hostname to which requests are rewritten. Valid values are:
+        # The destination host for the internal rewrite. Valid values:
+        # - **${host}**: the default value. You cannot concatenate this value with other characters.
         # 
-        # *   **${host}** (default): This value cannot be concatenated with any other characters.
+        # - Other values: The character set and format requirements are as follows:
         # 
-        # *   A custom hostname, which must meet the following requirements:
+        #     - The hostname must be 3 to 256 characters in length, and can contain lowercase letters, digits, hyphens (-), periods (.), asterisks (*), equal signs (=), tildes (~), underscores (_), plus signs (+), backslashes (\), carets (^), exclamation marks (!), dollar signs ($), ampersands (&), vertical bars (|), parentheses (()), square brackets ([]), and question marks (?).
         # 
-        #     *   Contain 3 to 128 characters. Supported characters include lowercase letters, digits, and the following characters: - . \\* (as wildcard characters) = ~ _ + \\ ^ ! $ & | ( ) [ ] ?
-        #     *   Contain at least one period (.) but cannot start or end with a period (.).
-        #     *   The rightmost domain label can contain only letters and wildcard characters, and cannot contain digits or hyphens (-). The leftmost `domain label` can be an asterisk (\\*).
-        #     *   The other domain labels do not start or end with hyphens (-). You can use asterisks (\\*) and question marks (?) anywhere in a domain label as wildcard characters.
+        #     - The hostname must contain at least one period (.), and the period cannot be at the beginning or end of the hostname.
+        # 
+        #     - The rightmost domain label can contain only letters and wildcards, and cannot contain digits or hyphens (-). The leftmost `domainlabel` can be an asterisk (*).
+        # 
+        #     - A hyphen (-) cannot be at the beginning or end of any other domain label. Asterisks (*) and question marks (?) can appear anywhere in a domain label.
         self.host = host
-        # The path to which requests are rewritten. Valid values are:
-        # 
-        # *   **${path}** (default): You can reference **${host}**, **${protocol}**, and **${port}**, with each appearing only once. You can also concatenate any preceding variable with strings that meet the following requirements.
-        # 
-        # *   A custom path, which must meet the following requirements:
-        # 
-        #     *   Contain a maximum of 128 characters and is case-sensitive. Support asterisks (\\*) and question marks (?) as wildcard characters.
-        #     *   Start with a forward slash (/), and can contain letters, digits, and the following special characters: `$-_.+/&~@:\\"*?`. It cannot contain the following special characters: `“%#;!()[]^,”\\"`. Support asterisks (\\*) and question marks (?) as wildcard characters.
+        # The path to which requests are redirected. Valid values:
+        # - **${path}**: The default value. You can reference **${host}**, **${protocol}**, and **${port}**. Each variable can appear at most once. You can use these variables together or concatenate them with strings within the allowed character set.
+        # - Other values: The character set and format requirements are as follows:
+        #     - The path must be 1 to 256 characters in length and is case-sensitive. Asterisks (*) and question marks (?) are supported as wildcards.
+        #     - The path must start with a forward slash (/). It can contain letters, digits, and the following special characters: `$-_.+/&~@:\"*?`. The following characters are not supported: `"%#;!()[]^,"\"`. Asterisks (*) and question marks (?) are also supported.
         self.path = path
-        # The query string of the URL to which requests are rewritten.
-        # 
-        # *   **${query}** (default): You can reference **${host}**, **${protocol}**, and **${port}**, with each appearing only once. You can also concatenate any preceding variable with strings that meet the following requirements.
-        # 
-        # *   A custom query string, which must meet the following requirements:
-        # 
-        #     *   Contain a maximum of 128 characters.
-        #     *   Contain printable characters, excluding space characters, the special characters `#[]{}\\|<>"`, and uppercase letters.
+        # The query string for the internal rewrite. Valid values:
+        # - **${query}**: the default value. You can reference **${host}**, **${protocol}**, and **${port}**. Each variable can appear at most once. You can use these variables together or concatenate them with strings within the allowed character set.
+        # - Other values: The character set and format requirements are as follows:
+        #     - The query string must be 1 to 128 characters in length.
+        #     - Visible characters are supported. Spaces and `#[]{}\|<>"` are not supported. Letters must be lowercase.
         self.query = query
 
     def validate(self):
@@ -1144,10 +1152,10 @@ class CreateRulesRequestRulesRuleActionsRemoveHeaderConfig(DaraModel):
         self,
         key: str = None,
     ):
-        # The key of the header to be removed. It can contain a maximum of 40 characters and supports letters, digits, underscores (_), and hyphens (-). The header keys specified in RemoveHeader must be unique.
+        # The name of the header to remove. The name must be 1 to 40 characters in length and can contain letters, digits, underscores (_), and hyphens (-). Header names cannot be duplicated in RemoveHeader.
         # 
-        # *   If Direction is set to Request, the following request headers cannot be removed: `slb-id`, `slb-ip`, `x-forwarded-for`, `x-forwarded-proto`, `x-forwarded-eip`, `x-forwarded-port`, `x-forwarded-client-srcport`, `connection`, `upgrade`, `content-length`, `transfer-encoding`, `keep-alive`, `te`, `host`, `cookie`, `remoteip`, `authority`, and `x-forwarded-host`.
-        # *   If Direction is set to Response, the following response headers (case-insensitive) cannot be removed: `connection`, `upgrade`, `content-length`, and `transfer-encoding`.
+        # - Request direction (when Direction is set to Request): The header name cannot be set to any of the following fields (case-insensitive): `slb-id`, `slb-ip`, `x-forwarded-for`, `x-forwarded-proto`, `x-forwarded-eip`, `x-forwarded-port`, `x-forwarded-client-srcport`, `connection`, `upgrade`, `content-length`, `transfer-encoding`, `keep-alive`, `te`, `host`, `cookie`, `remoteip`, `authority`, or `x-forwarded-host`.
+        # - Response direction (when Direction is set to Response): The header name cannot be set to any of the following fields (case-insensitive): `connection`, `upgrade`, `content-length`, or `transfer-encoding`.
         self.key = key
 
     def validate(self):
@@ -1180,54 +1188,40 @@ class CreateRulesRequestRulesRuleActionsRedirectConfig(DaraModel):
         protocol: str = None,
         query: str = None,
     ):
-        # The hostname to which requests are redirected. Valid values are:
-        # 
-        # *   **${host}** (default): This value cannot be concatenated with any other characters.
-        # 
-        # *   A custom hostname, which must meet the following requirements:
-        # 
-        #     *   Contain 3 to 128 characters. Supported characters include lowercase letters, digits, and the following characters: - . \\* (as wildcard characters) = ~ _ + \\ ^ ! $ & | ( ) [ ] ?
-        #     *   Contain at least one period (.) but cannot start or end with a period (.).
-        #     *   The rightmost domain label can contain only letters and wildcard characters, and cannot contain digits or hyphens (-). The leftmost `domain label` can be an asterisk (\\*).
-        #     *   The other domain labels do not start or end with hyphens (-).
-        #     *   Support asterisks (\\*) and question marks (?) anywhere in a domain label as wildcard characters.
+        # The host to which requests are redirected. Valid values:
+        # - **${host}**: the default value. If you use this value, you cannot concatenate it with other characters.
+        # - Other values: The character set and format requirements are as follows:
+        #     - The hostname must be 3 to 256 characters in length, and can contain lowercase letters, digits, hyphens (-), periods (.), asterisks (*), equal signs (=), tildes (~), underscores (_), plus signs (+), backslashes (\), carets (^), exclamation marks (!), dollar signs ($), ampersands (&), vertical bars (|), parentheses (()), square brackets ([]), and question marks (?).
+        #     - The hostname must contain at least one period (.), and the period cannot be at the beginning or end of the hostname.
+        #     - The rightmost domain label can contain only letters and wildcards, and cannot contain digits or hyphens (-). The leftmost `domainlabel` can be an asterisk (*).
+        #     - A hyphen (-) cannot be at the beginning or end of any other domain label.
+        #     - Asterisks (*) and question marks (?) can appear anywhere in a domain label.
         self.host = host
-        # The HTTP status code that indicates the redirect type. Valid values: **301**, **302**, **303**, **307**, and **308**.
+        # The HTTP status code for the redirect. Valid values: **301**, **302**, **303**, **307**, and **308**.
         self.http_code = http_code
-        # The path to which requests are redirected. Valid values are:
-        # 
-        # *   **${path}** (default): You can reference **${host}**, **${protocol}**, and **${port}**, with each appearing only once. You can also concatenate any preceding variable with strings that meet the following requirements.
-        # 
-        # *   A custom path, which must meet the following requirements:
-        # 
-        #     *   Contain a maximum of 128 characters and is case-sensitive. Support asterisks (\\*) and question marks (?) as wildcard characters.
-        #     *   Start with a forward slash (/), and can contain letters, digits, and the following special characters: `$-_.+/&~@:\\"*?`. It cannot contain the following special characters: `“%#;!()[]^,”\\"`. Support asterisks (\\*) and question marks (?) as wildcard characters.
+        # The path to which requests are redirected. Valid values:
+        # - **${path}**: The default value. You can reference **${host}**, **${protocol}**, and **${port}**. Each variable can appear at most once. You can use these variables together or concatenate them with strings within the allowed character set.
+        # - Other values: The character set and format requirements are as follows:
+        #     - The path must be 1 to 256 characters in length and is case-sensitive. Asterisks (*) and question marks (?) are supported as wildcards.
+        #     - The path must start with a forward slash (/). It can contain letters, digits, and the following special characters: `$-_.+/&~@:\"*?`. The following characters are not supported: `"%#;!()[]^,"\"`. Asterisks (*) and question marks (?) are also supported.
         self.path = path
-        # The port to which requests are redirected. Valid values are:
-        # 
-        # *   **${port}** (default): This value cannot be concatenated with any other characters.
-        # *   A custom port number. Valid values: **1 to 63335**.
+        # The port to which requests are redirected. Valid values:
+        # - **${port}**: the default value. You cannot concatenate this value with other characters.
+        # - Other values: **1** to **63335**.
         self.port = port
-        # The redirect protocol. Valid values are:
-        # 
-        # *   **${protocol}** (default): This value cannot be modified or concatenated with any other characters.
-        # *   **HTTP**
-        # *   **HTTPS**
-        # 
+        # The protocol to which requests are redirected. Valid values:
+        # - **${protocol}**: the default value. If you use this value, it must be used independently and cannot be modified or concatenated with other characters.
+        # - **HTTP**
+        # - **HTTPS**
         # > 
-        # 
-        # *   For HTTPS listeners, you can only redirect HTTPS to HTTPS.
-        # 
-        # *   For HTTP listeners, you can redirect HTTP to either HTTP or HTTPS.
+        # > - HTTPS listeners support redirection only to the HTTPS protocol.
+        # > - HTTP listeners support redirection to both HTTP and HTTPS protocols.
         self.protocol = protocol
-        # The query string to which requests are redirected.
-        # 
-        # *   **${query}** (default): You can reference **${host}**, **${protocol}**, and **${port}**, with each appearing only once. You can also concatenate any preceding variable with strings that meet the following requirements.
-        # 
-        # *   A custom query string, which must meet the following requirements:
-        # 
-        #     *   Contain a maximum of 128 characters.
-        #     *   Contain printable characters, excluding space characters, the special characters `#[]{}\\|<>"`, and uppercase letters.
+        # The query string to which requests are redirected. Valid values:
+        # - **${query}**: the default value. You can reference **${host}**, **${protocol}**, and **${port}**. Each variable can appear at most once. You can use these variables together or concatenate them with strings within the allowed character set.
+        # - Other values: The character set and format requirements are as follows:
+        #     - The query string must be 1 to 128 characters in length.
+        #     - Visible characters are supported. Spaces and `#[]{}\|<>"` are not supported. Letters must be lowercase.
         self.query = query
 
     def validate(self):
@@ -1287,29 +1281,28 @@ class CreateRulesRequestRulesRuleActionsInsertHeaderConfig(DaraModel):
         value: str = None,
         value_type: str = None,
     ):
-        # The key of the header, which can contain a maximum of 40 characters. Supported characters include letters, digits, underscores (_), and hyphens (-). The header keys specified by **InsertHeaderConfig** must be unique.
+        # The name of the header to be inserted. The name must be 1 to 40 characters in length, and can contain letters, digits, underscores (_), and hyphens (-). Header names in **InsertHeaderConfig** must be unique.
         # 
-        # >  You cannot specify the following header keys: `slb-id`, `slb-ip`, `x-forwarded-for`, `x-forwarded-proto`, `x-forwarded-eip`, `x-forwarded-port`, `x-forwarded-client-srcport`, `connection`, `upgrade`, `content-length`, `transfer-encoding`, `keep-alive`, `te`, `host`, `cookie`, `remoteip`, `authority`, and `x-forwarded-host`. The header keys are case-insensitive.
+        # > You cannot set the header name to any of the following fields (case-insensitive): `slb-id`, `slb-ip`, `x-forwarded-for`, `x-forwarded-proto`, `x-forwarded-eip`, `x-forwarded-port`, `x-forwarded-client-srcport`, `connection`, `upgrade`, `content-length`, `transfer-encoding`, `keep-alive`, `te`, `host`, `cookie`, `remoteip`, `authority`, and `x-forwarded-host`.
         self.key = key
-        # The value of the header.
+        # The value of the header to be inserted.
         # 
-        # *   If **ValueType** is set to **SystemDefined**, you can set this parameter to one of the following values:
-        # 
-        #     *   **ClientSrcPort**: the client port.
-        #     *   **ClientSrcIp**: the client IP address.
-        #     *   **Protocol**: the request protocol (HTTP or HTTPS).
-        #     *   **SLBId**: the ID of the ALB instance.
-        #     *   **SLBPort**: the listener port of the ALB instance.
-        # 
-        # *   If **ValueType** is set to **UserDefined**, specify a custom header value. The header value can contain a maximum of 128 characters, and supports printable characters whose ASCII values are `greater than or equal to 32 and lower than 127` and asterisks (\\*) and question marks (?) as wildcard characters. Quotation marks (`"`) are not supported. The header value cannot start or end with a space or end with a backslash (`\\`).
-        # 
-        # *   If **ValueType** is set to **ReferenceHeader**, you can reference a value from request headers. The value can contain a maximum of 128 characters. Supported characters include lowercase letters, digits, hyphens (-), and underscores (_).
+        # - If **ValueType** is set to **SystemDefined**, valid values are:
+        #     - **ClientSrcPort**: the client port.
+        #     - **ClientSrcIp**: the client IP address.
+        #     - **Protocol**: the protocol of the client request (HTTP or HTTPS).
+        #     - **SLBId**: the Application Load Balancing (ALB) instance ID.
+        #     - **SLBPort**: the listening port of the ALB instance.
+        # - If **ValueType** is set to **UserDefined**, you can customize the header value. The value must be 1 to 128 characters in length, and can contain asterisks (*), question marks (?), and printable characters with ASCII values from 32 to 127 (`ch >= 32 && ch < 127`). Double quotation marks (") are not supported. The value cannot start or end with a space, and cannot end with a backslash (\).
+        # - If **ValueType** is set to **ReferenceHeader**, you can reference a field in the request header. The value must be 1 to 128 characters in length, and can contain lowercase letters, digits, hyphens (-), and underscores (_).
         self.value = value
-        # The type of the header value. Valid values are:
+        # The content type of the header field. Valid values:
         # 
-        # *   **UserDefined**: a custom header value
-        # *   **ReferenceHeader**: a header value that references one of the request headers
-        # *   **SystemDefined**: a system-defined header value
+        # - **UserDefined**: a custom header value.
+        # 
+        # - **ReferenceHeader**: a referenced field from the request header.
+        # 
+        # - **SystemDefined**: a system-defined header value.
         self.value_type = value_type
 
     def validate(self):
@@ -1350,9 +1343,9 @@ class CreateRulesRequestRulesRuleActionsForwardGroupConfig(DaraModel):
         server_group_sticky_session: main_models.CreateRulesRequestRulesRuleActionsForwardGroupConfigServerGroupStickySession = None,
         server_group_tuples: List[main_models.CreateRulesRequestRulesRuleActionsForwardGroupConfigServerGroupTuples] = None,
     ):
-        # The configuration of session persistence.
+        # The session persistence across server groups.
         self.server_group_sticky_session = server_group_sticky_session
-        # The server groups to which requests are forwarded.
+        # The list of destination server groups to which requests are forwarded.
         self.server_group_tuples = server_group_tuples
 
     def validate(self):
@@ -1400,10 +1393,11 @@ class CreateRulesRequestRulesRuleActionsForwardGroupConfigServerGroupTuples(Dara
     ):
         # The ID of the server group.
         self.server_group_id = server_group_id
-        # The weight of the server group. A larger value indicates a higher weight. A server group with a higher weight receives more requests. Valid values: **0** to **100**
+        # The weight. A larger value indicates a higher weight, which means that more requests are forwarded to the server group. Valid values: **0** to **100**.
         # 
-        # *   If the number of destination server groups is 1, the default weight of the server group is **100**. You can specify another value.
-        # *   If the number of destination server groups is larger than 1, you must specify weights for the server groups.
+        # - If only one destination server group is specified and the weight is not specified, the default value is **100**.
+        # 
+        # - If more than one destination server group is specified, you must specify the weight for each server group.
         self.weight = weight
 
     def validate(self):
@@ -1438,12 +1432,12 @@ class CreateRulesRequestRulesRuleActionsForwardGroupConfigServerGroupStickySessi
         enabled: bool = None,
         timeout: int = None,
     ):
-        # Enables session persistence. Valid values:
+        # Specifies whether to enable session persistence. Valid values:
         # 
-        # *   **true**
-        # *   **false** (default)
+        # - **true**: enables session persistence.
+        # - **false**: disables session persistence. This is the default value.
         self.enabled = enabled
-        # The timeout period for sessions. Unit: seconds. Valid values: **1** to **86400**. Default value: **1000**.
+        # The timeout period. Unit: seconds. Valid values: **1** to **86400**. Default value: **1000**.
         self.timeout = timeout
 
     def validate(self):
@@ -1479,13 +1473,11 @@ class CreateRulesRequestRulesRuleActionsFixedResponseConfig(DaraModel):
         content_type: str = None,
         http_code: str = None,
     ):
-        # The content of the custom response. The content cannot exceed 1 KB in size, and can contain only ASCII characters.
+        # The fixed content to be returned. The maximum size is 1 KB. Only ASCII characters are supported.
         self.content = content
-        # The format of the custom response.
-        # 
-        # Valid values: **text/plain**, **text/css**, **text/html**, **application/javascript**, and **application/json**
+        # The format of the fixed content to be returned. Valid values: **text/plain**, **text/css**, **text/html**, **application/javascript**, and **application/json**.
         self.content_type = content_type
-        # The HTTP status code in responses. Valid values: **2xx**, **4xx**, and **5xx**. The value must be a numeric string. **x** can be any digit.
+        # The HTTP status code to be returned. Only numeric strings in the format of **2xx**, **4xx**, or **5xx** are supported, where **x** represents any digit.
         self.http_code = http_code
 
     def validate(self):
@@ -1530,20 +1522,20 @@ class CreateRulesRequestRulesRuleActionsCorsConfig(DaraModel):
         expose_headers: List[str] = None,
         max_age: int = None,
     ):
-        # Include credentials in CORS requests. Valid values:
+        # Specifies whether to allow credentials. Valid values:
         # 
-        # *   **on**
-        # *   **off**
+        # - **on**: Yes.
+        # - **off**: No.
         self.allow_credentials = allow_credentials
-        # The trusted header of CORS requests.
+        # The list of allowed headers for cross-origin requests.
         self.allow_headers = allow_headers
-        # The trusted HTTP methods of CORS requests.
+        # The allowed HTTP methods for cross-origin requests.
         self.allow_methods = allow_methods
-        # The trusted origins of CORS requests.
+        # The allowed origins.
         self.allow_origin = allow_origin
-        # The headers that can be exposed.
+        # The list of exposed headers.
         self.expose_headers = expose_headers
-        # The maximum cache time for preflight requests in the browser. Unit: seconds.
+        # The maximum cache duration of preflight requests in the browser. Unit: seconds.
         # 
         # Valid values: **-1** to **172800**.
         self.max_age = max_age

@@ -15,7 +15,7 @@ class CreateRuleResponseBody(DaraModel):
         self.job_id = job_id
         # The request ID.
         self.request_id = request_id
-        # The forwarding rule ID.
+        # The ID of the forwarding rule.
         self.rule_id = rule_id
 
     def validate(self):

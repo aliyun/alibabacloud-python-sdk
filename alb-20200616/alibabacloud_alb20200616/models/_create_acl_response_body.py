@@ -11,7 +11,7 @@ class CreateAclResponseBody(DaraModel):
         job_id: str = None,
         request_id: str = None,
     ):
-        # The ID of the ACL.
+        # The ACL instance ID.
         self.acl_id = acl_id
         # The ID of the asynchronous task.
         self.job_id = job_id

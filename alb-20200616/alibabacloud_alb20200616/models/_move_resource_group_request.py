@@ -13,7 +13,7 @@ class MoveResourceGroupRequest(DaraModel):
     ):
         # The ID of the resource group to which you want to transfer the cloud resource.
         # 
-        # >  You can use resource groups to manage resources within your Alibaba Cloud account by group. This helps you resolve issues such as resource grouping and permission management for your Alibaba Cloud account. For more information, see [What is resource management?](https://help.aliyun.com/document_detail/94475.html)
+        # > You can use resource groups to manage resources within your Alibaba Cloud account by group. This helps you resolve issues such as resource grouping and permission management for your Alibaba Cloud account. For more information, see [What is resource management?](https://help.aliyun.com/document_detail/94475.html)
         # 
         # This parameter is required.
         self.new_resource_group_id = new_resource_group_id
@@ -23,10 +23,13 @@ class MoveResourceGroupRequest(DaraModel):
         self.resource_id = resource_id
         # The type of the resource. Valid values:
         # 
-        # *   **loadbalancer**: Application Load Balancer (ALB) instance
-        # *   **acl**: access control list (ACL)
-        # *   **securitypolicy**: security policy
-        # *   **servergroup**: server group
+        # - **loadbalancer**: Application Load Balancer (ALB) instance
+        # 
+        # - **acl**: access control list (ACL)
+        # 
+        # - **securitypolicy**: security policy
+        # 
+        # - **servergroup**: server group
         # 
         # This parameter is required.
         self.resource_type = resource_type

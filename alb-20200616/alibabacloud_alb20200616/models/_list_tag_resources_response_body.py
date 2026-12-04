@@ -15,16 +15,15 @@ class ListTagResourcesResponseBody(DaraModel):
         request_id: str = None,
         tag_resources: List[main_models.ListTagResourcesResponseBodyTagResources] = None,
     ):
-        # The number of entries per page.
+        # The number of entries returned per page in a paginated query.
         self.max_results = max_results
-        # A pagination token. It can be used in the next request to retrieve a new page of results. Valid values:
-        # 
-        # *   If **NextToken** is empty, no next page exists.
-        # *   If a value is returned for **NextToken**, the value is the token that determines the start point of the next query.
+        # The pagination token for the next query. Valid values:
+        # - If **NextToken** is empty, no subsequent query is available.
+        # - If **NextToken** is returned, the value indicates the token for the next query.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
-        # The tags that match the specified keys and values.
+        # The tags that match the specified tag keys and tag values.
         self.tag_resources = tag_resources
 
     def validate(self):
@@ -81,14 +80,17 @@ class ListTagResourcesResponseBodyTagResources(DaraModel):
         tag_key: str = None,
         tag_value: str = None,
     ):
-        # The resource ID.
+        # The ID of the resource.
         self.resource_id = resource_id
-        # The type of the resource. Valid values:
+        # The resource type. Valid values:
         # 
-        # *   **acl**: an ACL
-        # *   **loadbalancer**: an ALB instance
-        # *   **securitypolicy**: a security policy
-        # *   **servergroup**: a server group
+        # - **acl**: Access control.
+        # 
+        # - **loadbalancer**: Application load balancing instance.
+        # 
+        # - **securitypolicy**: Security policy.
+        # 
+        # - **servergroup**: Server group.
         self.resource_type = resource_type
         # The tag key.
         self.tag_key = tag_key

@@ -10,9 +10,9 @@ class CreateSecurityPolicyResponseBody(DaraModel):
         request_id: str = None,
         security_policy_id: str = None,
     ):
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # The security policy ID.
+        # The ID of the security policy.
         self.security_policy_id = security_policy_id
 
     def validate(self):

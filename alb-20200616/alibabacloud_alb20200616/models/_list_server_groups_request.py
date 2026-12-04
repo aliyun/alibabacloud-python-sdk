@@ -19,28 +19,31 @@ class ListServerGroupsRequest(DaraModel):
         tag: List[main_models.ListServerGroupsRequestTag] = None,
         vpc_id: str = None,
     ):
-        # The number of entries per page. Valid values: **1** to **100**. Default value: **20**.
+        # The maximum number of entries to return for a single request. Valid values: **1** to **100**. Default value: **20**.
         self.max_results = max_results
-        # The pagination token that is used in the next request to retrieve a new page of results. Valid values:
-        # 
-        # *   You do not need to specify this parameter for the first request.
-        # *   You must specify the token that is obtained from the previous query as the value of **NextToken**.
+        # The token used to retrieve the next page of results. Valid values:
+        # - For the first request or when no subsequent request is required, leave this parameter empty.
+        # - For a subsequent request, set this parameter to the **NextToken** value returned from the previous API call.
         self.next_token = next_token
-        # The ID of the resource group to which the server group belongs.
+        # The ID of the resource group.
         self.resource_group_id = resource_group_id
-        # The server group IDs.
+        # The list of server group IDs.
         self.server_group_ids = server_group_ids
-        # The names of the server groups to be queried. You can specify at most 10 server group names.
+        # The list of server group names. You can specify up to 10 server group names.
         self.server_group_names = server_group_names
         # The server group type. Valid values:
         # 
-        # *   **Instance**: instances, including ECS instances, ENIs, and elastic container instances.
-        # *   **Ip**: IP addresses.
-        # *   **Fc**: Function Compute
+        # - **Instance**: the server type, which includes ECS, ENI, and ECI instances.
+        # 
+        # - **Ip**: the IP address type.
+        # 
+        # - **Fc**: the Function Compute type.
+        # 
+        # - If you leave this parameter empty, all types are queried.
         self.server_group_type = server_group_type
-        # The tags that are added to the server group. You can specify up to 10 tags in each call.
+        # The list of tags that are added to the server group. You can specify up to 10 tags in a single request.
         self.tag = tag
-        # The ID of the virtual private cloud (VPC).
+        # The VPC-connected instance ID.
         self.vpc_id = vpc_id
 
     def validate(self):
@@ -121,11 +124,11 @@ class ListServerGroupsRequestTag(DaraModel):
     ):
         # The tag key. You can specify up to 10 tag keys.
         # 
-        # The tag key can be up to 64 characters in length and cannot contain `http://` or `https://`. It cannot start with `aliyun` or `acs:`.
+        # The key can be up to 64 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
         self.key = key
         # The tag value. You can specify up to 10 tag values.
         # 
-        # The tag value can be up to 128 characters in length, and cannot contain `http://` or `https://`. It cannot start with `aliyun` or `acs:`.
+        # The value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
         self.value = value
 
     def validate(self):

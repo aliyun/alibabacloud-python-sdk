@@ -16,16 +16,17 @@ class UpdateRulesAttributeRequest(DaraModel):
     ):
         # The client token that is used to ensure the idempotence of the request.
         # 
-        # You can use the client to generate the token, but you must make sure that the token is unique among different requests. The client token can contain only ASCII characters.
+        # You can use the client to generate the value, but you must ensure that it is unique among different requests. The ClientToken parameter can contain only ASCII characters.
         # 
-        # > If you do not specify this parameter, the system automatically uses the **request ID** as the **client token**. The **request ID** may be different for each request.
+        # > If you do not specify this parameter, the system automatically uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** of each API request is unique.
         self.client_token = client_token
-        # Specifies whether to perform only a dry run, without performing the actual request. Valid values:
+        # Specifies whether to perform a dry run only. Valid values:
         # 
-        # *   **true**: performs only a dry run. The system checks the request for potential issues, including missing parameter values, incorrect request syntax, and service limits. If the request fails the dry run, an error message is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
-        # *   **false** (default): performs a dry run and performs the actual request. If the request passes the dry run, a `2xx HTTP` status code is returned and the operation is performed.
+        # - **true**: performs a dry run only and does not batch update the forwarding rule attributes. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the request fails the check, an error is returned. If the request passes the check, the `DryRunOperation` error code is returned.
+        # 
+        # - **false** (default): sends a normal request. If the request passes the check, an `HTTP 2xx` status code is returned and the operation is performed.
         self.dry_run = dry_run
-        # The forwarding rules.
+        # The list of forwarding rules.
         # 
         # This parameter is required.
         self.rules = rules
@@ -81,9 +82,9 @@ class UpdateRulesAttributeRequestRules(DaraModel):
     ):
         # The priority of the forwarding rule.
         self.priority = priority
-        # The forwarding rules.
+        # The list of actions for the forwarding rule.
         self.rule_actions = rule_actions
-        # The match conditions of the forwarding rule.
+        # The list of forwarding rule conditions.
         self.rule_conditions = rule_conditions
         # The ID of the forwarding rule.
         # 
@@ -167,25 +168,25 @@ class UpdateRulesAttributeRequestRulesRuleConditions(DaraModel):
         source_ip_config: main_models.UpdateRulesAttributeRequestRulesRuleConditionsSourceIpConfig = None,
         type: str = None,
     ):
-        # The configuration of the cookie.
+        # The cookie condition configuration.
         self.cookie_config = cookie_config
-        # The configuration of the HTTP header.
+        # The HTTP header condition configuration.
         self.header_config = header_config
-        # The match conditions for hostnames.
+        # The hostname condition configuration.
         self.host_config = host_config
-        # The configuration of the HTTP request method.
+        # The HTTP request method condition configuration.
         self.method_config = method_config
-        # The match conditions for query strings.
+        # The query character string condition configuration.
         self.path_config = path_config
-        # The match conditions for query strings.
+        # The query character string condition configuration.
         self.query_string_config = query_string_config
-        # The HTTP response headers.
+        # The response HTTP header.
         self.response_header_config = response_header_config
-        # The match conditions for response status codes.
+        # The response status code condition.
         self.response_status_code_config = response_status_code_config
-        # Traffic matching based on source IP addresses.
+        # The configuration for matching service traffic based on source IP addresses.
         self.source_ip_config = source_ip_config
-        # The condition type of the forwarding rule.
+        # The condition type.
         self.type = type
 
     def validate(self):
@@ -293,7 +294,7 @@ class UpdateRulesAttributeRequestRulesRuleConditionsSourceIpConfig(DaraModel):
         self,
         values: List[str] = None,
     ):
-        # You can add one or more IP addresses, including CIDR blocks.
+        # Adds one or more IP addresses or CIDR blocks.
         self.values = values
 
     def validate(self):
@@ -321,7 +322,7 @@ class UpdateRulesAttributeRequestRulesRuleConditionsResponseStatusCodeConfig(Dar
         self,
         values: List[str] = None,
     ):
-        # The match conditions.
+        # The response status code condition.
         self.values = values
 
     def validate(self):
@@ -350,9 +351,9 @@ class UpdateRulesAttributeRequestRulesRuleConditionsResponseHeaderConfig(DaraMod
         key: str = None,
         values: List[str] = None,
     ):
-        # The key of the response header.
+        # The response HTTP header key.
         self.key = key
-        # The values of the response header.
+        # The response HTTP header values.
         self.values = values
 
     def validate(self):
@@ -386,7 +387,7 @@ class UpdateRulesAttributeRequestRulesRuleConditionsQueryStringConfig(DaraModel)
         self,
         values: List[main_models.UpdateRulesAttributeRequestRulesRuleConditionsQueryStringConfigValues] = None,
     ):
-        # The key-value pairs of query strings.
+        # The list of query string condition key-value pairs.
         self.values = values
 
     def validate(self):
@@ -423,9 +424,9 @@ class UpdateRulesAttributeRequestRulesRuleConditionsQueryStringConfigValues(Dara
         key: str = None,
         value: str = None,
     ):
-        # The key of the query string.
+        # The query string condition key.
         self.key = key
-        # The value of the query string.
+        # The query string condition value.
         self.value = value
 
     def validate(self):
@@ -459,7 +460,7 @@ class UpdateRulesAttributeRequestRulesRuleConditionsPathConfig(DaraModel):
         self,
         values: List[str] = None,
     ):
-        # The paths to which requests are forwarded.
+        # The list of path conditions.
         self.values = values
 
     def validate(self):
@@ -487,7 +488,7 @@ class UpdateRulesAttributeRequestRulesRuleConditionsMethodConfig(DaraModel):
         self,
         values: List[str] = None,
     ):
-        # The HTTP request methods.
+        # The list of HTTP request methods.
         self.values = values
 
     def validate(self):
@@ -515,7 +516,7 @@ class UpdateRulesAttributeRequestRulesRuleConditionsHostConfig(DaraModel):
         self,
         values: List[str] = None,
     ):
-        # The hostnames.
+        # The list of hostnames.
         self.values = values
 
     def validate(self):
@@ -544,9 +545,9 @@ class UpdateRulesAttributeRequestRulesRuleConditionsHeaderConfig(DaraModel):
         key: str = None,
         values: List[str] = None,
     ):
-        # The key of the header.
+        # The HTTP header key.
         self.key = key
-        # The values of the HTTP header.
+        # The list of HTTP header values.
         self.values = values
 
     def validate(self):
@@ -580,7 +581,7 @@ class UpdateRulesAttributeRequestRulesRuleConditionsCookieConfig(DaraModel):
         self,
         values: List[main_models.UpdateRulesAttributeRequestRulesRuleConditionsCookieConfigValues] = None,
     ):
-        # The key-value pairs of cookies.
+        # The list of cookie key-value pairs.
         self.values = values
 
     def validate(self):
@@ -617,9 +618,9 @@ class UpdateRulesAttributeRequestRulesRuleConditionsCookieConfigValues(DaraModel
         key: str = None,
         value: str = None,
     ):
-        # The cookie key.
+        # The cookie condition key.
         self.key = key
-        # The cookie value.
+        # The cookie condition value.
         self.value = value
 
     def validate(self):
@@ -663,29 +664,29 @@ class UpdateRulesAttributeRequestRulesRuleActions(DaraModel):
         traffic_mirror_config: main_models.UpdateRulesAttributeRequestRulesRuleActionsTrafficMirrorConfig = None,
         type: str = None,
     ):
-        # The cross-origin resource sharing (CORS) configuration.
+        # The CORS configuration.
         self.cors_config = cors_config
-        # The configuration of the action to return a custom response.
+        # The configuration of the fixed response action.
         self.fixed_response_config = fixed_response_config
-        # The configuration of the action to forward requests to server groups.
+        # The configuration of the forward group action.
         self.forward_group_config = forward_group_config
-        # The configuration of the action to insert a header.
+        # The configuration of the insert header action.
         self.insert_header_config = insert_header_config
-        # The priority of the action.
+        # The priority.
         # 
         # This parameter is required.
         self.order = order
         # The configuration of the redirect action.
         self.redirect_config = redirect_config
-        # The configuration of the HTTP header to be removed.
+        # Removes HTTP headers.
         self.remove_header_config = remove_header_config
         # The configuration of the rewrite action.
         self.rewrite_config = rewrite_config
-        # The configuration of traffic throttling.
+        # The traffic throttling configuration.
         self.traffic_limit_config = traffic_limit_config
-        # The configuration of traffic mirroring.
+        # The traffic mirroring configuration.
         self.traffic_mirror_config = traffic_mirror_config
-        # The type of action.
+        # The type of the forwarding rule action.
         # 
         # This parameter is required.
         self.type = type
@@ -802,9 +803,9 @@ class UpdateRulesAttributeRequestRulesRuleActionsTrafficMirrorConfig(DaraModel):
         mirror_group_config: main_models.UpdateRulesAttributeRequestRulesRuleActionsTrafficMirrorConfigMirrorGroupConfig = None,
         target_type: str = None,
     ):
-        # The configuration of the server group to which traffic is mirrored.
+        # The configuration for mirroring traffic to a server group.
         self.mirror_group_config = mirror_group_config
-        # The type of the target to which network traffic is mirrored.
+        # The type of the mirror target.
         self.target_type = target_type
 
     def validate(self):
@@ -840,7 +841,7 @@ class UpdateRulesAttributeRequestRulesRuleActionsTrafficMirrorConfigMirrorGroupC
         self,
         server_group_tuples: List[main_models.UpdateRulesAttributeRequestRulesRuleActionsTrafficMirrorConfigMirrorGroupConfigServerGroupTuples] = None,
     ):
-        # The server group to which traffic is mirrored.
+        # The server groups to which traffic is mirrored.
         self.server_group_tuples = server_group_tuples
 
     def validate(self):
@@ -905,9 +906,9 @@ class UpdateRulesAttributeRequestRulesRuleActionsTrafficLimitConfig(DaraModel):
         per_ip_qps: int = None,
         qps: int = None,
     ):
-        # The number of requests per IP address.
+        # The number of requests per second per IP address.
         self.per_ip_qps = per_ip_qps
-        # The number of queries per second (QPS).
+        # The number of requests per second.
         self.qps = qps
 
     def validate(self):
@@ -943,11 +944,11 @@ class UpdateRulesAttributeRequestRulesRuleActionsRewriteConfig(DaraModel):
         path: str = None,
         query: str = None,
     ):
-        # The hostname of the destination to which requests are forwarded.
+        # The hostname.
         self.host = host
-        # The path to which requests are forwarded.
+        # The path.
         self.path = path
-        # The query string of the URL to which requests are forwarded.
+        # The query string.
         self.query = query
 
     def validate(self):
@@ -987,7 +988,7 @@ class UpdateRulesAttributeRequestRulesRuleActionsRemoveHeaderConfig(DaraModel):
         self,
         key: str = None,
     ):
-        # The key of the header.
+        # The HTTP header key.
         self.key = key
 
     def validate(self):
@@ -1020,15 +1021,15 @@ class UpdateRulesAttributeRequestRulesRuleActionsRedirectConfig(DaraModel):
         protocol: str = None,
         query: str = None,
     ):
-        # The hostname to which requests are redirected.
+        # The host to which requests are redirected.
         self.host = host
-        # The HTTP status code that indicates the redirect type.
+        # The redirect method.
         self.http_code = http_code
-        # The path of the destination to which requests are forwarded.
+        # The path to which requests are redirected.
         self.path = path
-        # The port to which requests are forwarded.
+        # The port to which requests are redirected.
         self.port = port
-        # The protocol of the destination to which requests are forwarded.
+        # The protocol to which requests are redirected.
         self.protocol = protocol
         # The query string to which requests are redirected.
         self.query = query
@@ -1091,13 +1092,13 @@ class UpdateRulesAttributeRequestRulesRuleActionsInsertHeaderConfig(DaraModel):
         value: str = None,
         value_type: str = None,
     ):
-        # Specifies whether to overwrite the header in the request.
+        # Specifies whether to overwrite the existing value in the request.
         self.cover_enabled = cover_enabled
-        # The key of the HTTP header.
+        # The HTTP header.
         self.key = key
         # The value of the HTTP header.
         self.value = value
-        # The type of the header value.
+        # The type of the value.
         self.value_type = value_type
 
     def validate(self):
@@ -1144,9 +1145,9 @@ class UpdateRulesAttributeRequestRulesRuleActionsForwardGroupConfig(DaraModel):
         server_group_sticky_session: main_models.UpdateRulesAttributeRequestRulesRuleActionsForwardGroupConfigServerGroupStickySession = None,
         server_group_tuples: List[main_models.UpdateRulesAttributeRequestRulesRuleActionsForwardGroupConfigServerGroupTuples] = None,
     ):
-        # The configuration of session persistence for server groups.
+        # The session persistence across server groups.
         self.server_group_sticky_session = server_group_sticky_session
-        # The server groups to which requests are forwarded.
+        # The list of destination server groups to which requests are forwarded.
         self.server_group_tuples = server_group_tuples
 
     def validate(self):
@@ -1194,7 +1195,7 @@ class UpdateRulesAttributeRequestRulesRuleActionsForwardGroupConfigServerGroupTu
     ):
         # The ID of the server group.
         self.server_group_id = server_group_id
-        # The weight of the server group.
+        # The weight.
         self.weight = weight
 
     def validate(self):
@@ -1229,9 +1230,9 @@ class UpdateRulesAttributeRequestRulesRuleActionsForwardGroupConfigServerGroupSt
         enabled: bool = None,
         timeout: int = None,
     ):
-        # Specifies whether to enable session persistence.
+        # Specifies whether session persistence is enabled.
         self.enabled = enabled
-        # The timeout period for sessions.
+        # The timeout period for session persistence across server groups. Unit: seconds. Valid values: 1 to 86400.
         self.timeout = timeout
 
     def validate(self):
@@ -1267,11 +1268,11 @@ class UpdateRulesAttributeRequestRulesRuleActionsFixedResponseConfig(DaraModel):
         content_type: str = None,
         http_code: str = None,
     ):
-        # The content of the response.
+        # The content.
         self.content = content
-        # The content type of the response.
+        # The content type.
         self.content_type = content_type
-        # The HTTP status code in the response.
+        # The HTTP status code.
         self.http_code = http_code
 
     def validate(self):
@@ -1316,17 +1317,17 @@ class UpdateRulesAttributeRequestRulesRuleActionsCorsConfig(DaraModel):
         expose_headers: List[str] = None,
         max_age: int = None,
     ):
-        # Specifies whether to allow credentials to be carried in CORS requests.
+        # Specifies whether to allow credentials in cross-origin requests.
         self.allow_credentials = allow_credentials
-        # The trusted headers of CORS requests.
+        # The list of allowed headers for cross-origin requests.
         self.allow_headers = allow_headers
-        # The trusted HTTP methods of CORS requests.
+        # The allowed HTTP methods for cross-origin requests.
         self.allow_methods = allow_methods
-        # The trusted origins.
+        # The allowed origins.
         self.allow_origin = allow_origin
-        # The headers that can be exposed.
+        # The list of exposed headers.
         self.expose_headers = expose_headers
-        # The maximum cache time for dry runs in the browser.
+        # The maximum cache time for preflight requests in the browser.
         self.max_age = max_age
 
     def validate(self):

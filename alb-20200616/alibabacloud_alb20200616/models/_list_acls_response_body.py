@@ -22,8 +22,9 @@ class ListAclsResponseBody(DaraModel):
         self.max_results = max_results
         # The token that is used for the next query. Valid values:
         # 
-        # *   If **NextToken** is empty, it indicates that no next query is to be sent.
-        # *   If **NextToken** is returned, the value indicates the token that is used for the next query.
+        # - If **NextToken** is empty, it indicates that no next query is to be sent.
+        # 
+        # - If **NextToken** is returned, the value indicates the token that is used for the next query.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
@@ -100,16 +101,19 @@ class ListAclsResponseBodyAcls(DaraModel):
         self.acl_name = acl_name
         # The status of the ACL. Valid values:
         # 
-        # *   **Creating**: The network ACL is being created.
-        # *   **Available**: The network ACL is available.
-        # *   **Configuring**
+        # - **Creating**: The network ACL is being created.
+        # 
+        # - **Available**: The network ACL is available.
+        # 
+        # - **Configuring**
         self.acl_status = acl_status
         # The IP version of the ACL. Only **IPv4** may be returned.
         self.address_ipversion = address_ipversion
         # Indicates whether configuration management is enabled. Valid values:
         # 
-        # *   **true**
-        # *   **false**
+        # - **true**
+        # 
+        # - **false**
         self.config_managed_enabled = config_managed_enabled
         # The time when the ACL was created. The follows the `YYYY-MM-DDThh:mm:ssZ` format.
         self.create_time = create_time
@@ -194,9 +198,9 @@ class ListAclsResponseBodyAclsTags(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The tag key. The tag key can be up to 128 characters in length. It cannot start with aliyun or acs: and cannot contain http:// or https://.
+        # The tag key. The tag key can be up to 128 characters in length. It cannot start with aliyun or acs: and cannot contain http\:// or https\://.
         self.key = key
-        # The tag value. The tag value can be up to 128 characters in length. It cannot start with aliyun or acs: and cannot contain http:// or https://.
+        # The tag value. The tag value can be up to 128 characters in length. It cannot start with aliyun or acs: and cannot contain http\:// or https\://.
         self.value = value
 
     def validate(self):

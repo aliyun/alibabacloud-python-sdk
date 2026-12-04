@@ -16,25 +16,29 @@ class ListTagResourcesRequest(DaraModel):
         resource_type: str = None,
         tag: List[main_models.ListTagResourcesRequestTag] = None,
     ):
-        # The number of entries per page. Valid values: **1** to **100**. Default value: **20**.
+        # The number of entries to return per page in a paginated query. Valid values: **1** to **100**. Default value: **20**.
         self.max_results = max_results
-        # The pagination token that is used in the next request to retrieve a new page of results. Valid values:
-        # 
-        # *   You do not need to specify this parameter for the first request.
-        # *   You must specify the token that is obtained from the previous query as the value of **NextToken**.
+        # The pagination token for the next query. Valid values:
+        # - Leave this parameter empty for the first query or when no subsequent query is available.
+        # - If a subsequent query is available, set this parameter to the **NextToken** value returned by the previous API call.
         self.next_token = next_token
-        # The resource IDs.
+        # The ID of the resource.
         self.resource_id = resource_id
-        # The type of the resource. Valid values:
+        # The resource type. Valid values:
         # 
-        # *   **acl**: an access control list (ACL)
-        # *   **loadbalancer**: an Application Load Balancer (ALB) instance
-        # *   **securitypolicy**: a security policy
-        # *   **servergroup**: a server group
+        # - **acl**: Access control.
+        # 
+        # - **loadbalancer**: Application load balancing instance.
+        # 
+        # - **securitypolicy**: Security policy.
+        # 
+        # - **servergroup**: Server group.
         # 
         # This parameter is required.
         self.resource_type = resource_type
         # The tags.
+        # 
+        # > You must specify at least one of the **ResourceId** and **Tag** parameters.
         self.tag = tag
 
     def validate(self):
@@ -95,9 +99,9 @@ class ListTagResourcesRequestTag(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The tag key. The tag key can be up to 128 characters in length and cannot start with `acs:` or `aliyun`. It cannot contain `http://` or `https://`.
+        # The tag key. The key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
         self.key = key
-        # The tag value. The tag value can be up to 128 characters in length and cannot start with `acs:` or `aliyun`. It cannot contain `http://` or `https://`.
+        # The tag value. The value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
         self.value = value
 
     def validate(self):

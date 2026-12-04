@@ -18,9 +18,7 @@ class CreateRulesResponseBody(DaraModel):
         self.job_id = job_id
         # The request ID.
         self.request_id = request_id
-        # The priority of the forwarding rule. Valid values: **1 to 10000**. A lower value specifies a higher priority.
-        # 
-        # > The priorities of the forwarding rules created for the same listener is unique.
+        # The list of forwarding rules.
         self.rule_ids = rule_ids
 
     def validate(self):
@@ -71,9 +69,9 @@ class CreateRulesResponseBodyRuleIds(DaraModel):
     ):
         # The priority of the forwarding rule. Valid values: **1 to 10000**. A smaller value indicates a higher priority.
         # 
-        # > The priorities of the forwarding rules created for the same listener must be unique.
+        # > The priority of each rule within the same listener must be unique.
         self.priority = priority
-        # The forwarding rule ID.
+        # The ID of the forwarding rule.
         self.rule_id = rule_id
 
     def validate(self):

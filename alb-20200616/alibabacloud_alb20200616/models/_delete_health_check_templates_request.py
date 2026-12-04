@@ -13,14 +13,19 @@ class DeleteHealthCheckTemplatesRequest(DaraModel):
         dry_run: bool = None,
         health_check_template_ids: List[str] = None,
     ):
-        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that the value is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
-        self.client_token = client_token
-        # Specifies whether to perform only a dry run, without performing the actual request. Valid values:
+        # The client token that is used to ensure the idempotence of the request.
         # 
-        # *   **true**: performs only a dry run. The system checks the request for potential issues, including missing parameter values, incorrect request syntax, and service limits If the request fails the dry run, an error code is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
-        # *   **false** (default): performs a dry run and performs the actual request. If the request passes the dry run, a **2xx HTTP** status code is returned and the operation is performed.
+        # You can generate the token value from your client and ensure that it is unique across different requests. The client token can only contain ASCII characters.
+        # 
+        # 
+        # > If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request is different.
+        self.client_token = client_token
+        # Specifies whether to perform a dry run. Valid values:
+        # 
+        # - **true**: performs a dry run without creating resources. The system checks whether required parameters are specified, the request format, and service limits. If the request fails the check, the corresponding error is returned. If the request passes the check, the `DryRunOperation` error code is returned.
+        # - **false** (default): sends a normal request. If the request passes the check, the **http_2xx** status code is returned and the operation is performed.
         self.dry_run = dry_run
-        # The IDs of health check templates. You can specify at most 10 IDs.
+        # The IDs of the health check templates. You can specify up to 10 IDs.
         # 
         # This parameter is required.
         self.health_check_template_ids = health_check_template_ids

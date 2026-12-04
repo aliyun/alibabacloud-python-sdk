@@ -16,10 +16,15 @@ class DescribeCapacityReservationResponseBody(DaraModel):
         minimum_load_balancer_capacity: main_models.DescribeCapacityReservationResponseBodyMinimumLoadBalancerCapacity = None,
         request_id: str = None,
     ):
+        # The LCU reservation state.
         self.capacity_reservation_state = capacity_reservation_state
+        # The number of remaining attempts to decrease or cancel the LCU reservation.
         self.decrease_requests_remaining = decrease_requests_remaining
+        # The time when the LCU reservation was last modified. The time is in the yyyy-MM-dd HH:mm:ss format.
         self.last_modified_time = last_modified_time
+        # The minimum LCUs to reserve for an ALB instance.
         self.minimum_load_balancer_capacity = minimum_load_balancer_capacity
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):
@@ -82,6 +87,7 @@ class DescribeCapacityReservationResponseBodyMinimumLoadBalancerCapacity(DaraMod
         self,
         capacity_units: int = None,
     ):
+        # The number of LCUs.
         self.capacity_units = capacity_units
 
     def validate(self):
@@ -112,9 +118,13 @@ class DescribeCapacityReservationResponseBodyCapacityReservationState(DaraModel)
         reason: str = None,
         status: str = None,
     ):
+        # The zone.
         self.availability_zone = availability_zone
+        # The number of effective reserved LCUs per hour.
         self.effective_capacity_units = effective_capacity_units
+        # The cause for the failure. This parameter is returned when the reservation status is Failed.
         self.reason = reason
+        # The status of the LCU reservation.
         self.status = status
 
     def validate(self):

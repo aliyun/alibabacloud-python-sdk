@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Dict
 
 from alibabacloud_alb20200616 import models as main_models
+from alibabacloud_gateway_pop.client import Client as GatewayClientClient
 from alibabacloud_tea_openapi import utils_models as open_api_util_models
 from alibabacloud_tea_openapi.client import Client as OpenApiClient
 from alibabacloud_tea_openapi.utils import Utils
@@ -21,7 +22,13 @@ class Client(OpenApiClient):
         config: open_api_util_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'Alb'
+        gateway_client = GatewayClientClient()
+        self._spi = gateway_client
         self._endpoint_rule = 'regional'
+        self._endpoint_map = {
+            'cn-hangzhou-finance': 'alb.cn-hangzhou.aliyuncs.com'
+        }
         self.check_config(config)
         self._endpoint = self.get_endpoint('alb', self._region_id, self._endpoint_rule, self._network, self._suffix, self._endpoint_map, self._endpoint)
 
@@ -6263,6 +6270,88 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.update_acl_attribute_with_options_async(request, runtime)
 
+    def update_address_ip_version_with_options(
+        self,
+        request: main_models.UpdateAddressIpVersionRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateAddressIpVersionResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.address_ip_version):
+            query['AddressIpVersion'] = request.address_ip_version
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
+        if not DaraCore.is_null(request.load_balancer_id):
+            query['LoadBalancerId'] = request.load_balancer_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateAddressIpVersion',
+            version = '2020-06-16',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateAddressIpVersionResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_address_ip_version_with_options_async(
+        self,
+        request: main_models.UpdateAddressIpVersionRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateAddressIpVersionResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.address_ip_version):
+            query['AddressIpVersion'] = request.address_ip_version
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
+        if not DaraCore.is_null(request.load_balancer_id):
+            query['LoadBalancerId'] = request.load_balancer_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateAddressIpVersion',
+            version = '2020-06-16',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateAddressIpVersionResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_address_ip_version(
+        self,
+        request: main_models.UpdateAddressIpVersionRequest,
+    ) -> main_models.UpdateAddressIpVersionResponse:
+        runtime = RuntimeOptions()
+        return self.update_address_ip_version_with_options(request, runtime)
+
+    async def update_address_ip_version_async(
+        self,
+        request: main_models.UpdateAddressIpVersionRequest,
+    ) -> main_models.UpdateAddressIpVersionResponse:
+        runtime = RuntimeOptions()
+        return await self.update_address_ip_version_with_options_async(request, runtime)
+
     def update_health_check_template_attribute_with_options(
         self,
         request: main_models.UpdateHealthCheckTemplateAttributeRequest,
@@ -7234,6 +7323,8 @@ class Client(OpenApiClient):
             query['HealthCheckConfig'] = request.health_check_config
         if not DaraCore.is_null(request.ip_version_affinity_mode):
             query['IpVersionAffinityMode'] = request.ip_version_affinity_mode
+        if not DaraCore.is_null(request.ipv_6enabled):
+            query['Ipv6Enabled'] = request.ipv_6enabled
         if not DaraCore.is_null(request.scheduler):
             query['Scheduler'] = request.scheduler
         if not DaraCore.is_null(request.server_group_id):
@@ -7288,6 +7379,8 @@ class Client(OpenApiClient):
             query['HealthCheckConfig'] = request.health_check_config
         if not DaraCore.is_null(request.ip_version_affinity_mode):
             query['IpVersionAffinityMode'] = request.ip_version_affinity_mode
+        if not DaraCore.is_null(request.ipv_6enabled):
+            query['Ipv6Enabled'] = request.ipv_6enabled
         if not DaraCore.is_null(request.scheduler):
             query['Scheduler'] = request.scheduler
         if not DaraCore.is_null(request.server_group_id):

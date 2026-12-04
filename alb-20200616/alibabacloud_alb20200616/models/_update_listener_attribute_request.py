@@ -26,65 +26,62 @@ class UpdateListenerAttributeRequest(DaraModel):
         security_policy_id: str = None,
         xforwarded_for_config: main_models.UpdateListenerAttributeRequestXForwardedForConfig = None,
     ):
-        # The CA certificate. You can specify only one CA certificate.
+        # The list of CA certificates. You can add only one CA certificate.
         self.ca_certificates = ca_certificates
         # Specifies whether to enable mutual authentication. Valid values:
-        # 
-        # *   **true**
-        # *   **false**
+        # - **true**: yes.
+        # - **false**: no.
         self.ca_enabled = ca_enabled
-        # The certificates. You can add at most 20 certificates.
-        # 
-        # >  Only server certificates are supported.
+        # The list of certificates.
         self.certificates = certificates
         # The client token that is used to ensure the idempotence of the request.
         # 
-        # You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters.
+        # You can generate a parameter value on your client to ensure that the value is unique across different requests. The client token supports only ASCII characters.
         # 
-        # >  If you do not specify this parameter, the system automatically uses the **request ID** as the **client token**. The **request ID** may be different for each request.
+        # > If you do not specify this parameter, the system automatically uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** of each API request is unique.
         self.client_token = client_token
-        # The actions of the default forwarding rule.
+        # The list of default rule actions.
         self.default_actions = default_actions
-        # Specifies whether to perform only a dry run, without performing the actual request. Valid values:
+        # Specifies whether to perform a dry run. Valid values:
         # 
-        # *   **true**: performs only a dry run. The system checks the request for potential issues, including missing parameter values, incorrect request syntax, and service limits. If the request fails the dry run, an error message is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
-        # *   **false** (default): performs a dry run and performs the actual request. If the request passes the dry run, a `2xx HTTP` status code is returned and the operation is performed.
+        # - **true**: performs a dry run without updating the listener configurations. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the request fails the dry run, an error message is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
+        # 
+        # - **false** (default): performs a dry run and sends the request. If the request passes the dry run, an `HTTP 2xx` status code is returned and the operation is performed.
         self.dry_run = dry_run
-        # Specifies whether to enable GZIP compression for specific types of files. Valid values:
+        # Specifies whether to enable Gzip compression to compress specific file types. Valid values:
         # 
-        # *   **true**
-        # *   **false**
+        # - **true**: yes.
+        # - **false**: no.
         self.gzip_enabled = gzip_enabled
         # Specifies whether to enable HTTP/2. Valid values:
+        # - **true**: yes.
+        # - **false**: no.
         # 
-        # *   **true**
-        # *   **false**
-        # 
-        # > This parameter is available only when you create an HTTPS listener.
+        # > This parameter is supported only by HTTPS listeners.
         self.http_2enabled = http_2enabled
-        # The timeout period for idle connections. Unit: seconds. Valid values: **1 to 60**
+        # Specifies the idle connection timeout period. Unit: seconds. Valid values: **1** to **600**.
         # 
-        # If no requests are received within the specified timeout period, ALB closes the current connection. When another request is received, ALB establishes a new connection.
+        # If no access request is received within the timeout period, load balancing temporarily breaks the current connection and establishes a new connection when the next request arrives.
         self.idle_timeout = idle_timeout
-        # The name of the listener.
+        # The custom name of the listener.
         # 
-        # The name must be 2 to 256 characters in length, and can contain letters, digits, commas (,), periods (.), semicolons (;), forward slashes (/), at signs (@), underscores (_), and hyphens (-).
+        # The name must be 2 to 256 characters in length, and can contain letters, digits, Chinese characters, commas (,), periods (.), semicolons (;), forward slashes (/), at signs (@), underscores (_), and hyphens (-).
         self.listener_description = listener_description
-        # The ID of the Application Load Balancer (ALB) instance.
+        # The ID of the listener on the application load balancing instance.
         # 
         # This parameter is required.
         self.listener_id = listener_id
-        # The configuration information when the listener is associated with a QUIC listener.
+        # The configurations for associating a QUIC listener.
         self.quic_config = quic_config
-        # The timeout period of a request. Unit: seconds. Valid values: **1 to 180**.
+        # Specifies the request timeout period. Unit: seconds. Valid values: **1** to **600**.
         # 
-        # If no response is received from the backend server within the specified timeout period, ALB returns an `HTTP 504` error code to the client.
+        # If no response is received from the backend server within the timeout period, load balancing stops waiting and returns an HTTP 504 error code to the client.
         self.request_timeout = request_timeout
-        # The security policy ID. System security policies and custom security policies are supported.
+        # The security policy. System security policies and custom security policies are supported.
         # 
-        # > This parameter is available only when you create an HTTPS listener.
+        # > This parameter is supported only by HTTPS listeners.
         self.security_policy_id = security_policy_id
-        # The configurations of the X-Forwarded-For header.
+        # The configurations of X-Forwarded-For attributes.
         self.xforwarded_for_config = xforwarded_for_config
 
     def validate(self):
@@ -244,121 +241,110 @@ class UpdateListenerAttributeRequestXForwardedForConfig(DaraModel):
         xforwarded_for_slbid_enabled: bool = None,
         xforwarded_for_slbport_enabled: bool = None,
     ):
-        # The name of the custom header. The header takes effect only when you set **XForwardedForClientCertClientVerifyEnabled **to **true**.
+        # The custom header name. This parameter takes effect only when **XForwardedForClientCertClientVerifyEnabled** is set to **true**.
         # 
-        # The name must be 1 to 40 characters in length. It can contain lowercase letters, digits, hyphens (-), and underscores (_).
+        # The name must be 1 to 40 characters in length, and can contain lowercase letters, hyphens (-), underscores (_), and digits.
         # 
-        # >  This parameter is only available for HTTPS listeners.
+        # > This parameter is supported only by HTTPS listeners.
         self.xforwarded_for_client_cert_client_verify_alias = xforwarded_for_client_cert_client_verify_alias
-        # Specifies whether to use the `X-Forwarded-Clientcert-clientverify` header to retrieve the verification result of the client certificate. Valid values:
+        # Specifies whether to use the `X-Forwarded-Clientcert-clientverify` header to obtain the verification result of the client certificate that accesses the load balancing instance. Valid values:
+        # - **true**: yes.
+        # - **false**: no.
         # 
-        # *   **true**
-        # *   **false**
-        # 
-        # >  This parameter is only available for HTTPS listeners.
+        # > This parameter is supported only by HTTPS listeners.
         self.xforwarded_for_client_cert_client_verify_enabled = xforwarded_for_client_cert_client_verify_enabled
-        # The name of the custom header. The header takes effect only when you set **XForwardedForClientCertFingerprintEnabled** to **true**.
+        # The custom header name. This parameter takes effect only when **XForwardedForClientCertFingerprintEnabled** is set to **true**.
         # 
-        # The name must be 1 to 40 characters in length. It can contain lowercase letters, digits, hyphens (-), and underscores (_).
+        # The name must be 1 to 40 characters in length, and can contain lowercase letters, hyphens (-), underscores (_), and digits.
         # 
-        # >  This parameter is only available for HTTPS listeners.
+        # > This parameter is supported only by HTTPS listeners.
         self.xforwarded_for_client_cert_fingerprint_alias = xforwarded_for_client_cert_fingerprint_alias
-        # Specifies whether to use the `X-Forwarded-Clientcert-fingerprint` header to retrieve the fingerprint of the client certificate. Valid values:
+        # Specifies whether to use the `X-Forwarded-Clientcert-fingerprint` header to obtain the fingerprint of the client certificate that accesses the load balancing instance. Valid values:
+        # - **true**: yes.
+        # - **false**: no.
         # 
-        # *   **true**
-        # *   **false**
-        # 
-        # >  This parameter is only available for HTTPS listeners.
+        # > This parameter is supported only by HTTPS listeners.
         self.xforwarded_for_client_cert_fingerprint_enabled = xforwarded_for_client_cert_fingerprint_enabled
-        # The name of the custom header. The header takes effect only when you set **XForwardedForClientCertIssuerDNEnabled** to **true**.
+        # The custom header name. This parameter takes effect only when **XForwardedForClientCertIssuerDNEnabled** is set to **true**.
         # 
-        # The name must be 1 to 40 characters in length. It can contain lowercase letters, digits, hyphens (-), and underscores (_).
+        # The name must be 1 to 40 characters in length, and can contain lowercase letters, hyphens (-), underscores (_), and digits.
         # 
-        # >  This parameter is only available for HTTPS listeners.
+        # > This parameter is supported only by HTTPS listeners.
         self.xforwarded_for_client_cert_issuer_dnalias = xforwarded_for_client_cert_issuer_dnalias
-        # Specifies whether to use the `X-Forwarded-Clientcert-issuerdn` header to retrieve information about the authority that issues the client certificate. Valid values:
+        # Specifies whether to use the `X-Forwarded-Clientcert-issuerdn` header to obtain the issuer information of the client certificate that accesses the load balancing instance. Valid values:
+        # - **true**: yes.
+        # - **false**: no.
         # 
-        # *   **true**
-        # *   **false**
-        # 
-        # >  This parameter is only available for HTTPS listeners.
+        # > This parameter is supported only by HTTPS listeners.
         self.xforwarded_for_client_cert_issuer_dnenabled = xforwarded_for_client_cert_issuer_dnenabled
-        # The name of the custom header. This parameter is valid only if the **XForwardedForClientCertSubjectDNEnabled** parameter is set to **true**.
+        # The custom header name. This parameter takes effect only when **XForwardedForClientCertSubjectDNEnabled** is set to **true**.
         # 
-        # The name must be 1 to 40 characters in length. It can contain lowercase letters, digits, hyphens (-), and underscores (_).
+        # The name must be 1 to 40 characters in length, and can contain lowercase letters, hyphens (-), underscores (_), and digits.
         # 
-        # >  This parameter is only available for HTTPS listeners.
+        # > This parameter is supported only by HTTPS listeners.
         self.xforwarded_for_client_cert_subject_dnalias = xforwarded_for_client_cert_subject_dnalias
-        # Specifies whether to use the `X-Forwarded-Clientcert-subjectdn` header to retrieve information about the owner of the client certificate. Valid values:
+        # Specifies whether to use the `X-Forwarded-Clientcert-subjectdn` header to obtain the subject information of the client certificate that accesses the load balancing instance. Valid values:
+        # - **true**: yes.
+        # - **false**: no.
         # 
-        # *   **true**
-        # *   **false**
-        # 
-        # >  This parameter is only available for HTTPS listeners.
+        # > This parameter is supported only by HTTPS listeners.
         self.xforwarded_for_client_cert_subject_dnenabled = xforwarded_for_client_cert_subject_dnenabled
-        # Specifies whether to use the X-Forwarded-For header to preserve client IP addresses. Valid values:
+        # Specifies whether to allow ALB to obtain the real IP address of the client from the X-Forwarded-For header. Valid values:
         # 
-        # *   **true**
-        # *   **false**
+        # - **true**: yes.
+        # - **false**: no.
         # 
-        # >  This parameter is only available for HTTP and HTTPS listeners.
+        # > This parameter is supported by HTTP and HTTPS listeners.
         self.xforwarded_for_client_source_ips_enabled = xforwarded_for_client_source_ips_enabled
-        # The trusted proxy IP address.
+        # The trusted proxy IP addresses.
         # 
-        # ALB instances traverse the IP addresses in the `X-Forwarded-For` header from the rightmost IP address to the leftmost IP address. The first IP address that is not on the trusted IP address list is considered the client IP address. Requests from the client IP address are throttled.
+        # Load balancing traverses the `X-Forwarded-For` header from back to front and selects the first IP address that is not in the trusted IP address list as the real IP address of the client. This IP address is used for source IP address-based rate limiting.
         self.xforwarded_for_client_source_ips_trusted = xforwarded_for_client_source_ips_trusted
-        # Specifies whether to use the `X-Forwarded-Client-srcport` header to retrieve the client port. Valid values:
+        # Specifies whether to use the `X-Forwarded-Client-srcport` header to obtain the port of the client that accesses the load balancing instance. Valid values:
+        # - **true**: yes.
+        # - **false**: no.
         # 
-        # *   **true**
-        # *   **false**
-        # 
-        # >  This parameter is only available for HTTP and HTTPS listeners.
+        # > This parameter is supported by HTTP and HTTPS listeners.
         self.xforwarded_for_client_src_port_enabled = xforwarded_for_client_src_port_enabled
-        # Specifies whether to use the `X-Forwarded-For` header to retrieve the client IP address. Valid values:
+        # Specifies whether to use the `X-Forwarded-For` header to obtain the real IP address of the client. Valid values:
+        # - **true** (default): yes.
+        # - **false**: no.
         # 
-        # *   **true** (default)
-        # *   **false**
-        # 
-        # > *   If this parameter is set to **true**, the default value of the **XForwardedForProcessingMode** parameter is **append**. You can change it to **remove**.
-        # > *   If this parameter is set to **false**, the `X-Forwarded-For` header in the request is not modified in any way before the request is sent to backend servers.
-        # > *   This parameter is only available for HTTP and HTTPS listeners.
+        # > 1. If you set this parameter to **true**, the default value of **XForwardedForProcessingMode** is **append**, and you can change it to **remove**.
+        # > 2. If you set this parameter to **false**, the `X-Forwarded-For` header is retained without additional processing before the request is forwarded to backend servers.
+        # > 3. This parameter is supported by HTTP and HTTPS listeners.
         self.xforwarded_for_enabled = xforwarded_for_enabled
-        # Specifies whether to use the `X-Forwarded-Host` header to retrieve the client domain name. Valid values:
+        # Specifies whether to use the `X-Forwarded-Host` header to obtain the domain name of the client that accesses the load balancing instance. Valid values:
+        # - **true**: yes.
+        # - **false** (default): no.
         # 
-        # *   **true**
-        # *   **false** (default)
-        # 
-        # >  This parameter is available for HTTP, HTTPS, and QUIC listeners.
+        # > This parameter is supported by HTTP, HTTPS, and QUIC listeners.
         self.xforwarded_for_host_enabled = xforwarded_for_host_enabled
-        # Specifies how the `X-Forwarded-For` header is processed. This parameter takes effect only when **XForwardedForEnabled** is set to **true**. Valid values:
+        # The processing mode of the `X-Forwarded-For` header. This parameter takes effect only when **XForwardedForEnabled** is set to **true**. Valid values:
+        # - **append** (default): appends the IP address.
+        # - **remove**: removes the header.
         # 
-        # *   **append** (default)
-        # *   **remove**
-        # 
-        # > *   If this parameter is set to **append**, ALB appends the IP address of the last hop to the existing `X-Forwarded-For` header in the request before the request is sent to backend servers.
-        # > *   If this parameter is set to **remove**, ALB removes the `X-Forwarded-For` header in the request before the request is sent to backend servers, no matter whether the request carries the `X-Forwarded-For` header.
-        # > *   This parameter is only available for HTTP and HTTPS listeners.
+        # > 1. If you set this parameter to **append**, the IP address of the last hop is added to the `X-Forwarded-For` header before the request is forwarded to backend servers.
+        # > 2. If you set this parameter to **remove**, the `X-Forwarded-For` header is removed before the request is forwarded to backend servers, regardless of whether the request contains the `X-Forwarded-For` header.
+        # > 3. This parameter is supported by HTTP and HTTPS listeners.
         self.xforwarded_for_processing_mode = xforwarded_for_processing_mode
-        # Specifies whether to use the `X-Forwarded-Proto` header to retrieve the listener protocol. Valid values:
+        # Specifies whether to use the `X-Forwarded-Proto` header to obtain the listener protocol of the load balancing instance. Valid values:
+        # - **true**: yes.
+        # - **false**: no.
         # 
-        # *   **true**
-        # *   **false**
-        # 
-        # >  This parameter is available for HTTP, HTTPS, and QUIC listeners.
+        # > This parameter is supported by HTTP, HTTPS, and QUIC listeners.
         self.xforwarded_for_proto_enabled = xforwarded_for_proto_enabled
-        # Specifies whether to use the `SLB-ID` header to retrieve the ID of the ALB instance. Valid values:
+        # Specifies whether to use the `SLB-ID` header to obtain the instance ID of the load balancing instance. Valid values:
+        # - **true**: yes.
+        # - **false**: no.
         # 
-        # *   **true**
-        # *   **false**
-        # 
-        # >  This parameter is available for HTTP, HTTPS, and QUIC listeners.
+        # > This parameter is supported by HTTP, HTTPS, and QUIC listeners.
         self.xforwarded_for_slbid_enabled = xforwarded_for_slbid_enabled
-        # Specifies whether to use the `X-Forwarded-Port` header to retrieve the listener port of the ALB instance. Valid values:
+        # Specifies whether to use the `X-Forwarded-Port` header to obtain the listener port of the load balancing instance. Valid values:
+        # - **true**: yes.
+        # - **false**: no.
         # 
-        # *   **true**
-        # *   **false**
-        # 
-        # >  This parameter is available for HTTP, HTTPS, and QUIC listeners.
+        # > This parameter is supported by HTTP, HTTPS, and QUIC listeners.
         self.xforwarded_for_slbport_enabled = xforwarded_for_slbport_enabled
 
     def validate(self):
@@ -483,16 +469,15 @@ class UpdateListenerAttributeRequestQuicConfig(DaraModel):
         quic_listener_id: str = None,
         quic_upgrade_enabled: bool = None,
     ):
-        # The QUIC listener ID. This parameter is required if **QuicUpgradeEnabled** is set to **true**. Only HTTPS listeners support this parameter.
+        # The ID of the QUIC listener to be associated. This parameter is required when **QuicUpgradeEnabled** is set to **true**. This parameter is supported only by HTTPS listeners.
         # 
-        # > You must add the HTTPS listener and the QUIC listener to the same ALB instance. In addition, make sure that the QUIC listener has never been associated with another listener.
+        # > The original listener and the associated QUIC listener must belong to the same ALB instance, and the QUIC listener must not have been associated before.
         self.quic_listener_id = quic_listener_id
         # Specifies whether to enable QUIC upgrade. Valid values:
+        # - **true**: yes.
+        # - **false**: no.
         # 
-        # *   **true**
-        # *   **false**
-        # 
-        # > Only HTTPS listeners support this parameter.
+        # > This parameter is supported only by HTTPS listeners.
         self.quic_upgrade_enabled = quic_upgrade_enabled
 
     def validate(self):
@@ -527,11 +512,9 @@ class UpdateListenerAttributeRequestDefaultActions(DaraModel):
         forward_group_config: main_models.UpdateListenerAttributeRequestDefaultActionsForwardGroupConfig = None,
         type: str = None,
     ):
-        # The forwarding action. This parameter takes effect only when you set **Type** to **ForwardGroup**. You can specify at most 20 actions.
+        # The configuration for the forwarding action. This parameter is required and takes effect only when **Type** is set to **ForwardGroup**. You can specify up to 20 forwarding action configurations.
         self.forward_group_config = forward_group_config
-        # The action type. You can specify only one type.
-        # 
-        # Set the value to **ForwardGroup**, which specifies that requests are forwarded to multiple server groups.
+        # The action type. You can specify only one action type. Valid values: **ForwardGroup**: forwards requests to multiple server groups.
         # 
         # This parameter is required.
         self.type = type
@@ -569,7 +552,7 @@ class UpdateListenerAttributeRequestDefaultActionsForwardGroupConfig(DaraModel):
         self,
         server_group_tuples: List[main_models.UpdateListenerAttributeRequestDefaultActionsForwardGroupConfigServerGroupTuples] = None,
     ):
-        # The server groups to which requests are forwarded.
+        # The list of destination server group tuples for forwarding.
         # 
         # This parameter is required.
         self.server_group_tuples = server_group_tuples
@@ -607,7 +590,7 @@ class UpdateListenerAttributeRequestDefaultActionsForwardGroupConfigServerGroupT
         self,
         server_group_id: str = None,
     ):
-        # The ID of the server group to which requests are forwarded.
+        # The ID of the destination server group to which requests are forwarded.
         # 
         # This parameter is required.
         self.server_group_id = server_group_id
@@ -637,7 +620,10 @@ class UpdateListenerAttributeRequestCertificates(DaraModel):
         self,
         certificate_id: str = None,
     ):
-        # The certificate ID.
+        # The ID of the default certificate. You can add only one default server certificate.
+        # 
+        # > - This parameter is required when the listener Protocol Type is **HTTPS** or **QUIC**.
+        # > - To add more server certificates, invoke the [AssociateAdditionalCertificatesWithListener](https://help.aliyun.com/document_detail/2254830.html) operation to configure extension certificates after you create the listener.
         self.certificate_id = certificate_id
 
     def validate(self):
@@ -667,7 +653,7 @@ class UpdateListenerAttributeRequestCaCertificates(DaraModel):
     ):
         # The ID of the CA certificate.
         # 
-        # >  This parameter is required if **CaEnabled** is set to **true**.
+        # > This parameter is required when **CaEnabled** is set to **true**.
         self.certificate_id = certificate_id
 
     def validate(self):

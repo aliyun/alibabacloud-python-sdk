@@ -25,8 +25,9 @@ class ListAclsRequest(DaraModel):
         self.max_results = max_results
         # The token that is used for the next query. Valid values:
         # 
-        # *   If this is your first query or no next query is to be sent, ignore this parameter.
-        # *   If a next query is to be sent, set the value to the value of NextToken that is returned from the last call.
+        # - If this is your first query or no next query is to be sent, ignore this parameter.
+        # 
+        # - If a next query is to be sent, set the value to the value of NextToken that is returned from the last call.
         self.next_token = next_token
         # The ID of the resource group. You can filter the query results based on the specified ID.
         self.resource_group_id = resource_group_id

@@ -16,27 +16,30 @@ class UnTagResourcesRequest(DaraModel):
         tag: List[main_models.UnTagResourcesRequestTag] = None,
         tag_key: List[str] = None,
     ):
-        # Specifies whether to remove all tags from the specified resource. Valid values:
+        # Specifies whether to unbind all tags from the resource. Valid values:
         # 
-        # *   **true**
-        # *   **false**
+        # - **true**: Unbinds all tags from the resource.
+        # - **false** (default): Does not unbind all tags from the resource.
         self.all = all
-        # The IDs of the resources from which you want to remove tags.
+        # The IDs of the resources from which to delete tags.
         # 
         # This parameter is required.
         self.resource_id = resource_id
-        # The type of the resource. Valid values:
+        # The resource type. Valid values:
         # 
-        # *   **acl**: an access control list (ACL)
-        # *   **loadbalancer**: an Application Load Balancer (ALB) instance
-        # *   **securitypolicy**: a security policy
-        # *   **servergroup**: a server group
+        # - **acl**: access control
+        # 
+        # - **loadbalancer**: application load balancing instance
+        # 
+        # - **securitypolicy**: security policy
+        # 
+        # - **servergroup**: server group
         # 
         # This parameter is required.
         self.resource_type = resource_type
-        # The tags that you want to remove.
+        # The list of tags to delete.
         self.tag = tag
-        # The keys of the tags that you want to remove.
+        # The list of tag keys to delete.
         self.tag_key = tag_key
 
     def validate(self):
@@ -97,9 +100,9 @@ class UnTagResourcesRequestTag(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The key of the tag that you want to remove. The tag key can be up to 128 characters in length, and cannot contain `http://` or `https://`. The tag key cannot start with `acs:` or `aliyun`.
+        # The key of the tag to delete. The key can be up to 128 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
         self.key = key
-        # The value of the tag that you want to remove. The tag value can be up to 128 characters in length, and cannot contain `http://` or `https://`. The tag value cannot start with `acs:` or `aliyun`.
+        # The value of the tag to delete. The value can be up to 128 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
         self.value = value
 
     def validate(self):

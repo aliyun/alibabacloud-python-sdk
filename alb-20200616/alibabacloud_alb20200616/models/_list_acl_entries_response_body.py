@@ -22,8 +22,9 @@ class ListAclEntriesResponseBody(DaraModel):
         self.max_results = max_results
         # A pagination token. It can be used in the next request to retrieve a new page of results. Valid values:
         # 
-        # *   If **NextToken** is empty, no next page exists.
-        # *   If a value is returned for **NextToken**, the value is the token that determines the start point of the next query.
+        # - If **NextToken** is empty, no next page exists.
+        # 
+        # - If a value is returned for **NextToken**, the value is the token that determines the start point of the next query.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
@@ -95,9 +96,11 @@ class ListAclEntriesResponseBodyAclEntries(DaraModel):
         self.entry = entry
         # The status of the ACL entry. Valid values:
         # 
-        # *   **Adding**: The ACL entry is being added.
-        # *   **Available**: The ACL entry is added and available.
-        # *   **Removing**: The ACL entry is being removed.
+        # - **Adding**: The ACL entry is being added.
+        # 
+        # - **Available**: The ACL entry is added and available.
+        # 
+        # - **Removing**: The ACL entry is being removed.
         self.status = status
 
     def validate(self):

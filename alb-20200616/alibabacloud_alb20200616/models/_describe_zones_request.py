@@ -11,9 +11,11 @@ class DescribeZonesRequest(DaraModel):
     ):
         # The supported language. Valid values:
         # 
-        # *   **zh-CN** (default): Chinese
-        # *   **en-US**: English
-        # *   **ja**: Japanese
+        # - **zh-CN** (default): Chinese
+        # 
+        # - **en-US**: English
+        # 
+        # - **ja**: Japanese
         self.accept_language = accept_language
 
     def validate(self):

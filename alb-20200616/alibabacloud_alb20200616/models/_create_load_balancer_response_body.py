@@ -10,9 +10,9 @@ class CreateLoadBalancerResponseBody(DaraModel):
         load_balancer_id: str = None,
         request_id: str = None,
     ):
-        # The ALB instance ID.
+        # The instance ID of the Application Load Balancing (ALB) instance.
         self.load_balancer_id = load_balancer_id
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):

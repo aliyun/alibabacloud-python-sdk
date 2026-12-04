@@ -1,3 +1,8 @@
+2026-12-04 Version: 1.4.0
+- Support API UpdateAddressIpVersion.
+- Update API UpdateServerGroupAttribute: add request parameters Ipv6Enabled.
+
+
 2026-05-29 Version: 1.3.2
 - Update API CreateLoadBalancer: add request parameters SecurityGroupIds.
 - Update API CreateServerGroup: add request parameters IpVersionAffinityMode.

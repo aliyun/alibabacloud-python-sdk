@@ -10,9 +10,9 @@ class ApplyHealthCheckTemplateToServerGroupResponseBody(DaraModel):
         job_id: str = None,
         request_id: str = None,
     ):
-        # The asynchronous task ID.
+        # The ID of the asynchronous task.
         self.job_id = job_id
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):

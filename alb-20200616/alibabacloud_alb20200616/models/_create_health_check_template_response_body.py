@@ -12,7 +12,7 @@ class CreateHealthCheckTemplateResponseBody(DaraModel):
     ):
         # The ID of the health check template.
         self.health_check_template_id = health_check_template_id
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):

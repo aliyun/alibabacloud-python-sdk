@@ -17,22 +17,21 @@ class ListListenersRequest(DaraModel):
         next_token: str = None,
         tag: List[main_models.ListListenersRequestTag] = None,
     ):
-        # The listener IDs. You can specify at most 20 listener IDs.
+        # The listener instance IDs. You can specify up to 20 listener instance IDs.
         self.listener_ids = listener_ids
-        # The listener protocol. Valid values:
+        # The listener protocol used for filtering. Valid values:
         # 
-        # *   **HTTP**
-        # *   **HTTPS**
-        # *   **QUIC**
+        # - **HTTP**: The protocol type is HTTP.
+        # - **HTTPS**: The protocol type is HTTPS.
+        # - **QUIC**: The protocol type is QUIC.
         self.listener_protocol = listener_protocol
-        # The ALB instance ID. You can specify at most 20 instance IDs.
+        # The Application Load Balancing instance IDs. You can specify up to 20 instance IDs.
         self.load_balancer_ids = load_balancer_ids
-        # The maximum number of entries to return. This parameter is optional. Valid values: **1 to 100**. If you do not specify this parameter, the default value **20** is used.
+        # The maximum number of entries to return in a single call. This parameter is optional. Valid values: **1** to **100**. Default value: **20**.
         self.max_results = max_results
-        # The pagination token that is used in the next request to retrieve a new page of results. Valid values:
-        # 
-        # *   You do not need to specify this parameter for the first request.
-        # *   If a value is returned for NextToken, you must specify the token that is obtained from the previous query as the value of **NextToken**.
+        # The token that indicates whether a subsequent query is available. Valid values:
+        # - Leave this parameter empty for the first query or when no subsequent query is required.
+        # - For a subsequent query, set this parameter to the **NextToken** value returned by the previous API call.
         self.next_token = next_token
         # The tags.
         self.tag = tag
@@ -101,9 +100,9 @@ class ListListenersRequestTag(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The tag key. The tag key can be up to 128 characters in length and cannot start with `acs:` or `aliyun`. It cannot contain `http://` or `https://`.
+        # The tag key. The key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
         self.key = key
-        # The tag value. The tag value can be up to 128 characters in length and cannot start with `acs:` or `aliyun`. It cannot contain `http://` or `https://`.
+        # The tag value. The value can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
         self.value = value
 
     def validate(self):

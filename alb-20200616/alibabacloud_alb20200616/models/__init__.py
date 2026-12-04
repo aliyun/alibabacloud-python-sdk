@@ -220,6 +220,9 @@ from ._update_ascripts_response import UpdateAScriptsResponse
 from ._update_acl_attribute_request import UpdateAclAttributeRequest
 from ._update_acl_attribute_response_body import UpdateAclAttributeResponseBody
 from ._update_acl_attribute_response import UpdateAclAttributeResponse
+from ._update_address_ip_version_request import UpdateAddressIpVersionRequest
+from ._update_address_ip_version_response_body import UpdateAddressIpVersionResponseBody
+from ._update_address_ip_version_response import UpdateAddressIpVersionResponse
 from ._update_health_check_template_attribute_request import UpdateHealthCheckTemplateAttributeRequest
 from ._update_health_check_template_attribute_response_body import UpdateHealthCheckTemplateAttributeResponseBody
 from ._update_health_check_template_attribute_response import UpdateHealthCheckTemplateAttributeResponse
@@ -404,6 +407,8 @@ from ._list_load_balancers_response_body import ListLoadBalancersResponseBodyLoa
 from ._list_load_balancers_response_body import ListLoadBalancersResponseBodyLoadBalancersLoadBalancerOperationLocks
 from ._list_load_balancers_response_body import ListLoadBalancersResponseBodyLoadBalancersModificationProtectionConfig
 from ._list_load_balancers_response_body import ListLoadBalancersResponseBodyLoadBalancersTags
+from ._list_load_balancers_response_body import ListLoadBalancersResponseBodyLoadBalancersZoneMappingsLoadBalancerAddresses
+from ._list_load_balancers_response_body import ListLoadBalancersResponseBodyLoadBalancersZoneMappings
 from ._list_load_balancers_response_body import ListLoadBalancersResponseBodyLoadBalancers
 from ._list_rules_request import ListRulesRequestTag
 from ._list_rules_response_body import ListRulesResponseBodyRulesRuleActionsCorsConfig
@@ -752,6 +757,9 @@ __all__ = [
     UpdateAclAttributeRequest,
     UpdateAclAttributeResponseBody,
     UpdateAclAttributeResponse,
+    UpdateAddressIpVersionRequest,
+    UpdateAddressIpVersionResponseBody,
+    UpdateAddressIpVersionResponse,
     UpdateHealthCheckTemplateAttributeRequest,
     UpdateHealthCheckTemplateAttributeResponseBody,
     UpdateHealthCheckTemplateAttributeResponse,
@@ -936,6 +944,8 @@ __all__ = [
     ListLoadBalancersResponseBodyLoadBalancersLoadBalancerOperationLocks,
     ListLoadBalancersResponseBodyLoadBalancersModificationProtectionConfig,
     ListLoadBalancersResponseBodyLoadBalancersTags,
+    ListLoadBalancersResponseBodyLoadBalancersZoneMappingsLoadBalancerAddresses,
+    ListLoadBalancersResponseBodyLoadBalancersZoneMappings,
     ListLoadBalancersResponseBodyLoadBalancers,
     ListRulesRequestTag,
     ListRulesResponseBodyRulesRuleActionsCorsConfig,

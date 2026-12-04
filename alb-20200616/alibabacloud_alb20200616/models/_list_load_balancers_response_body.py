@@ -16,18 +16,17 @@ class ListLoadBalancersResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # A list of ALB instances.
+        # The list of Application Load Balancing instances.
         self.load_balancers = load_balancers
-        # The number of entries returned per page.
+        # The maximum number of entries returned per request.
         self.max_results = max_results
-        # A pagination token. It can be used in the next request to retrieve a new page of results. Valid values:
-        # 
-        # *   If **NextToken** is empty, no next page exists.
-        # *   If a value is returned for **NextToken**, the value is used to retrieve a new page of results.
+        # Indicates whether a next token is returned for subsequent queries. Valid values:
+        # - If **NextToken** is empty, no subsequent query is available.
+        # - If **NextToken** is returned, the value indicates the token used to start the next query.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
-        # The total number of entries returned.
+        # The total number of entries.
         self.total_count = total_count
 
     def validate(self):
@@ -106,73 +105,88 @@ class ListLoadBalancersResponseBodyLoadBalancers(DaraModel):
         security_group_ids: List[str] = None,
         tags: List[main_models.ListLoadBalancersResponseBodyLoadBalancersTags] = None,
         vpc_id: str = None,
+        zone_mappings: List[main_models.ListLoadBalancersResponseBodyLoadBalancersZoneMappings] = None,
     ):
-        # The configurations of access logs.
+        # The access log configuration structure.
         self.access_log_config = access_log_config
-        # The mode in which IP addresses are allocated. Valid values:
+        # The address mode. Valid values:
         # 
-        # *   **Fixed**: The ALB instance uses a static IP address.
-        # *   **Dynamic**: dynamically allocates an IP address to each zone of the ALB instance.
+        # - **Fixed**: Fixed IP mode. Indicates that a fixed IP address is used.
+        # 
+        # - **Dynamic**: Dynamic IP mode. Indicates that an IP address is dynamically allocated to each zone.
         self.address_allocated_mode = address_allocated_mode
         # The IP version. Valid values:
         # 
-        # *   **IPv4**
-        # *   **DualStack**
+        # - **IPv4**: IPv4.
+        # 
+        # - **DualStack**: Dual-stack.
         self.address_ip_version = address_ip_version
-        # The type of IP address that the ALB instance uses to provide services. Valid values:
+        # The address type of the load balancing instance. Valid values:
         # 
-        # *   **Internet**: The ALB instance is assigned a public IP address. The domain name is resolved to the public IP address. The ALB instance is accessible over the Internet.
-        # *   **Intranet**: The ALB instance is assigned only a private IP address. The domain name is resolved to the private IP address. The ALB instance is accessible only within the VPC of the ALB instance.
+        # - **Internet**: The load balancing instance has a public IP address. The DNS domain name is parsed to the public IP address, so it can be accessed in the public network environment.
+        # 
+        # - **Intranet**: The load balancing instance has only a private IP address. The DNS domain name is parsed to the private IP address, so it can only be accessed in the internal network environment of the VPC where the load balancing instance is deployed.
         self.address_type = address_type
-        # The ID of the Internet Shared Bandwidth instance that is associated with the Internet-facing ALB instance.
+        # The ID of the Internet Shared Bandwidth plan associated with the Internet-facing instance.
         self.bandwidth_package_id = bandwidth_package_id
-        # The time when the resource was created.
+        # The time when the resource was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
         self.create_time = create_time
-        # The domain name.
+        # The DNS domain name.
         self.dnsname = dnsname
-        # The configuration of the deletion protection feature.
+        # The deletion protection configuration.
         self.deletion_protection_config = deletion_protection_config
-        # The type of IPv6 address used by the ALB instance. Valid values:
+        # The IPv6 network address type of the Application Load Balancing instance. Valid values:
         # 
-        # *   **Internet** The ALB instance is assigned a public IP address. The domain name is resolved to the public IP address. The ALB instance is accessible over the Internet.
-        # *   **Intranet** The ALB instance is assigned only a private IP address. The domain name is resolved to the private IP address. The ALB instance is accessible only within the VPC of the ALB instance.
+        # - **Internet**: Internet. The load balancing instance has a public IP address. The DNS domain name is parsed to the public IP address, so it can be accessed in the public network environment.
+        # 
+        # - **Intranet**: Private network. The load balancing instance has only a private IP address. The DNS domain name is parsed to the private IP address, so it can only be accessed in the internal network environment of the VPC where the load balancing instance is deployed.
         self.ipv_6address_type = ipv_6address_type
-        # The billing information about the ALB instance.
+        # The billing configuration of the load balancing instance.
         self.load_balancer_billing_config = load_balancer_billing_config
-        # The status of the ALB instance. Valid values:
+        # The business status of the load balancing instance. Valid values:
         # 
-        # *   **Abnormal**
-        # *   **Normal**
+        # - **Abnormal**: Abnormal.
+        # 
+        # - **Normal**: Normal.
         self.load_balancer_bussiness_status = load_balancer_bussiness_status
-        # The edition of the ALB instance. The features and billing rules vary based on the edition. Valid values:
+        # The edition of the load balancing instance. Different editions have different feature limits and billing policy. Valid values:
         # 
-        # *   **Basic**
-        # *   **Standard**
-        # *   **StandardWithWaf**
+        # - **Basic**: Basic Edition.
+        # 
+        # - **Standard**: Standard Edition.
+        # 
+        # - **StandardWithWaf**: WAF-enhanced Edition.
         self.load_balancer_edition = load_balancer_edition
-        # The ID of the ALB instance.
+        # The instance ID of the Application Load Balancing instance.
         self.load_balancer_id = load_balancer_id
-        # The name of the ALB instance.
+        # The name of the load balancing instance.
         self.load_balancer_name = load_balancer_name
-        # The configuration of the operation lock.
+        # The operation lock configuration of the load balancing instance.
         self.load_balancer_operation_locks = load_balancer_operation_locks
-        # The status of the ALB instance. Valid values:
+        # The instance status of the Application Load Balancing instance. Valid values:
         # 
-        # *   **Inactive**: The ALB instance is disabled. ALB instances in the Inactive state do not forward traffic.
-        # *   **Active**: The ALB instance is running.
-        # *   **Provisioning**: The ALB instance is being created.
-        # *   **Configuring**: The ALB instance is being modified.
-        # *   **CreateFailed**: The system failed to create the ALB instance.
+        # - **Inactive**: Stopped. Indicates that the listeners of the instance no longer forward traffic.
+        # 
+        # - **Active**: Running.
+        # 
+        # - **Provisioning**: Creating.
+        # 
+        # - **Configuring**: Upgrade/Downgrade.
+        # 
+        # - **CreateFailed**: Creation failed.
         self.load_balancer_status = load_balancer_status
-        # The configuration read-only mode settings.
+        # The modification protection configuration.
         self.modification_protection_config = modification_protection_config
         # The ID of the resource group.
         self.resource_group_id = resource_group_id
+        # The security groups to which the Application Load Balancing instance is added.
         self.security_group_ids = security_group_ids
-        # The information about the tags.
+        # The list of tags.
         self.tags = tags
-        # The ID of the VPC in which the ALB instance is deployed.
+        # The ID of the virtual private cloud (VPC) where the Application Load Balancing instance is deployed.
         self.vpc_id = vpc_id
+        # The list of zone and vSwitch mappings. A maximum of 10 zones can be returned. If the current region supports two or more zones, at least two zones are returned.
+        self.zone_mappings = zone_mappings
 
     def validate(self):
         if self.access_log_config:
@@ -189,6 +203,10 @@ class ListLoadBalancersResponseBodyLoadBalancers(DaraModel):
             self.modification_protection_config.validate()
         if self.tags:
             for v1 in self.tags:
+                 if v1:
+                    v1.validate()
+        if self.zone_mappings:
+            for v1 in self.zone_mappings:
                  if v1:
                     v1.validate()
 
@@ -263,6 +281,11 @@ class ListLoadBalancersResponseBodyLoadBalancers(DaraModel):
 
         if self.vpc_id is not None:
             result['VpcId'] = self.vpc_id
+
+        result['ZoneMappings'] = []
+        if self.zone_mappings is not None:
+            for k1 in self.zone_mappings:
+                result['ZoneMappings'].append(k1.to_map() if k1 else None)
 
         return result
 
@@ -341,6 +364,157 @@ class ListLoadBalancersResponseBodyLoadBalancers(DaraModel):
         if m.get('VpcId') is not None:
             self.vpc_id = m.get('VpcId')
 
+        self.zone_mappings = []
+        if m.get('ZoneMappings') is not None:
+            for k1 in m.get('ZoneMappings'):
+                temp_model = main_models.ListLoadBalancersResponseBodyLoadBalancersZoneMappings()
+                self.zone_mappings.append(temp_model.from_map(k1))
+
+        return self
+
+class ListLoadBalancersResponseBodyLoadBalancersZoneMappings(DaraModel):
+    def __init__(
+        self,
+        load_balancer_addresses: List[main_models.ListLoadBalancersResponseBodyLoadBalancersZoneMappingsLoadBalancerAddresses] = None,
+        status: str = None,
+        v_switch_id: str = None,
+        zone_id: str = None,
+    ):
+        # The instance addresses.
+        self.load_balancer_addresses = load_balancer_addresses
+        # The status of the zone.
+        self.status = status
+        # The ID of the vSwitch in the zone. Each zone supports only one vSwitch and one subnet.
+        self.v_switch_id = v_switch_id
+        # The zone ID of the Application Load Balancer instance.
+        self.zone_id = zone_id
+
+    def validate(self):
+        if self.load_balancer_addresses:
+            for v1 in self.load_balancer_addresses:
+                 if v1:
+                    v1.validate()
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        result['LoadBalancerAddresses'] = []
+        if self.load_balancer_addresses is not None:
+            for k1 in self.load_balancer_addresses:
+                result['LoadBalancerAddresses'].append(k1.to_map() if k1 else None)
+
+        if self.status is not None:
+            result['Status'] = self.status
+
+        if self.v_switch_id is not None:
+            result['VSwitchId'] = self.v_switch_id
+
+        if self.zone_id is not None:
+            result['ZoneId'] = self.zone_id
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        self.load_balancer_addresses = []
+        if m.get('LoadBalancerAddresses') is not None:
+            for k1 in m.get('LoadBalancerAddresses'):
+                temp_model = main_models.ListLoadBalancersResponseBodyLoadBalancersZoneMappingsLoadBalancerAddresses()
+                self.load_balancer_addresses.append(temp_model.from_map(k1))
+
+        if m.get('Status') is not None:
+            self.status = m.get('Status')
+
+        if m.get('VSwitchId') is not None:
+            self.v_switch_id = m.get('VSwitchId')
+
+        if m.get('ZoneId') is not None:
+            self.zone_id = m.get('ZoneId')
+
+        return self
+
+class ListLoadBalancersResponseBodyLoadBalancersZoneMappingsLoadBalancerAddresses(DaraModel):
+    def __init__(
+        self,
+        address: str = None,
+        allocation_id: str = None,
+        eip_type: str = None,
+        intranet_address: str = None,
+        intranet_address_hc_status: str = None,
+        ipv_6address: str = None,
+        ipv_6address_hc_status: str = None,
+    ):
+        # The IPv4 address.
+        self.address = address
+        # The allocation ID of the elastic IP address (EIP).
+        self.allocation_id = allocation_id
+        # The type of the EIP.
+        self.eip_type = eip_type
+        # The IPv4 private network address.
+        self.intranet_address = intranet_address
+        # The health check status of the private network IPv4 address for the Application Load Balancer instance.
+        self.intranet_address_hc_status = intranet_address_hc_status
+        # The IPv6 address.
+        self.ipv_6address = ipv_6address
+        # The health check status of the IPv6 address for the Application Load Balancer instance.
+        self.ipv_6address_hc_status = ipv_6address_hc_status
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.address is not None:
+            result['Address'] = self.address
+
+        if self.allocation_id is not None:
+            result['AllocationId'] = self.allocation_id
+
+        if self.eip_type is not None:
+            result['EipType'] = self.eip_type
+
+        if self.intranet_address is not None:
+            result['IntranetAddress'] = self.intranet_address
+
+        if self.intranet_address_hc_status is not None:
+            result['IntranetAddressHcStatus'] = self.intranet_address_hc_status
+
+        if self.ipv_6address is not None:
+            result['Ipv6Address'] = self.ipv_6address
+
+        if self.ipv_6address_hc_status is not None:
+            result['Ipv6AddressHcStatus'] = self.ipv_6address_hc_status
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('Address') is not None:
+            self.address = m.get('Address')
+
+        if m.get('AllocationId') is not None:
+            self.allocation_id = m.get('AllocationId')
+
+        if m.get('EipType') is not None:
+            self.eip_type = m.get('EipType')
+
+        if m.get('IntranetAddress') is not None:
+            self.intranet_address = m.get('IntranetAddress')
+
+        if m.get('IntranetAddressHcStatus') is not None:
+            self.intranet_address_hc_status = m.get('IntranetAddressHcStatus')
+
+        if m.get('Ipv6Address') is not None:
+            self.ipv_6address = m.get('Ipv6Address')
+
+        if m.get('Ipv6AddressHcStatus') is not None:
+            self.ipv_6address_hc_status = m.get('Ipv6AddressHcStatus')
+
         return self
 
 class ListLoadBalancersResponseBodyLoadBalancersTags(DaraModel):
@@ -349,9 +523,9 @@ class ListLoadBalancersResponseBodyLoadBalancersTags(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The tag key of the ALB instance.
+        # The tag key of the instance.
         self.key = key
-        # The tag value of the ALB instance.
+        # The tag value of the instance.
         self.value = value
 
     def validate(self):
@@ -386,18 +560,19 @@ class ListLoadBalancersResponseBodyLoadBalancersModificationProtectionConfig(Dar
         reason: str = None,
         status: str = None,
     ):
-        # The reason why the configuration read-only mode is enabled.
+        # The reason for enabling modification protection.
         # 
-        # The reason must be 2 to 128 characters in length, and can contain letters, digits, periods (.), underscores (_), and hyphens (-).
+        # The value must be 2 to 128 characters in length and can contain letters, digits, periods (.), underscores (_), and hyphens (-). It must start with a letter.
         # 
-        # This parameter takes effect only if **Status** is set to **ConsoleProtection**.
+        # This parameter is returned only when **Status** is set to **ConsoleProtection**.
         self.reason = reason
-        # Indicates whether the configuration read-only mode is enabled. Valid values:
+        # The modification protection status of the Application Load Balancing instance. Valid values:
         # 
-        # *   **NonProtection**: The configuration read-only mode is disabled. In this case, **Reason** is not returned. If **Reason** is set, the value is cleared.
-        # *   **ConsoleProtection**: The configuration read-only mode is enabled. In this case, **Reason** is returned.****
+        # - **NonProtection**: Modification protection is disabled. If **Reason** is configured, **Reason** is forcibly cleared.
         # 
-        # >  If the value is **ConsoleProtection**, the configuration read-only mode is enabled. You cannot modify the configurations of the ALB instance in the ALB console. However, you can call API operations to modify the configurations of the ALB instance.
+        # - **ConsoleProtection**: Console modification protection is enabled. If **Reason** is configured, **Reason** takes effect.
+        # 
+        # > When this parameter is set to **ConsoleProtection**, modification protection is enabled. Users cannot modify the instance configuration in the load balancing console, but can invoke API operations to modify the instance configuration.
         self.status = status
 
     def validate(self):
@@ -432,14 +607,17 @@ class ListLoadBalancersResponseBodyLoadBalancersLoadBalancerOperationLocks(DaraM
         lock_reason: str = None,
         lock_type: str = None,
     ):
-        # The reason why the ALB instance is locked. This parameter is valid only if **LoadBalancerBussinessStatus** is set to **Abnormal**.
+        # The reason for the lock. This parameter is valid only when **LoadBalancerBussinessStatus** is set to **Abnormal**.
         self.lock_reason = lock_reason
-        # The lock type. Valid values:
+        # The type of the lock. Valid values:
         # 
-        # *   **SecurityLocked**: The ALB instance is locked due to security risks.
-        # *   **RelatedResourceLocked**: The ALB instance is locked due to other resources associated with the ALB instance.
-        # *   **FinancialLocked**: The ALB instance is locked due to overdue payments.
-        # *   **ResidualLocked**: The ALB instance is locked because the associated resources have overdue payments and the resources are released.
+        # - **SecurityLocked**: Security lock.
+        # 
+        # - **RelatedResourceLocked**: Associated resource lock.
+        # 
+        # - **FinancialLocked**: Financial lock.
+        # 
+        # - **ResidualLocked**: Residual lock.
         self.lock_type = lock_type
 
     def validate(self):
@@ -473,9 +651,9 @@ class ListLoadBalancersResponseBodyLoadBalancersLoadBalancerBillingConfig(DaraMo
         self,
         pay_type: str = None,
     ):
-        # The billing method. Valid value:
+        # The billing method. Valid values:
         # 
-        # **PostPay**: You are charged for the ALB instance on a pay-as-you-go basis.
+        # - **PostPay**: pay-as-you-go billing method.
         self.pay_type = pay_type
 
     def validate(self):
@@ -504,12 +682,13 @@ class ListLoadBalancersResponseBodyLoadBalancersDeletionProtectionConfig(DaraMod
         enabled: bool = None,
         enabled_time: str = None,
     ):
-        # Indicates whether deletion protection is enabled. Valid values:
+        # The deletion protection status. Valid values:
         # 
-        # *   **true**
-        # *   **false**
+        # - **true**: Enabled.
+        # 
+        # - **false**: Disabled.
         self.enabled = enabled
-        # The time when deletion protection is enabled.
+        # The time when deletion protection was enabled. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
         self.enabled_time = enabled_time
 
     def validate(self):
@@ -544,9 +723,9 @@ class ListLoadBalancersResponseBodyLoadBalancersAccessLogConfig(DaraModel):
         log_project: str = None,
         log_store: str = None,
     ):
-        # The Simple Log Service project.
+        # The log project.
         self.log_project = log_project
-        # The Logstore.
+        # The log store.
         self.log_store = log_store
 
     def validate(self):

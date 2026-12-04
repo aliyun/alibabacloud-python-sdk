@@ -11,9 +11,9 @@ class CreateServerGroupResponseBody(DaraModel):
         request_id: str = None,
         server_group_id: str = None,
     ):
-        # The ID of the asynchronous job.
+        # The ID of the asynchronous task.
         self.job_id = job_id
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
         # The ID of the server group.
         self.server_group_id = server_group_id

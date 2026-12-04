@@ -16,18 +16,17 @@ class ListHealthCheckTemplatesResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The health check templates.
+        # The list of health check templates.
         self.health_check_templates = health_check_templates
-        # The number of entries returned per page. Valid values: **1** to **100**. Default value: **20**.
+        # The number of entries to return per page. Valid values: **1** to **100**. Default value: **20**.
         self.max_results = max_results
-        # The returned value of NextToken is a pagination token, which can be used in the next request to retrieve a new page of results. Valid values:
-        # 
-        # *   If **NextToken** is empty, no next page exists.
-        # *   If a value of **NextToken** was returned in the previous query, specify the value to obtain the next set of results.
+        # The pagination token. Valid values:
+        # - If **NextToken** is empty, no next query is available.
+        # - If **NextToken** is returned, the value indicates the token for the next query.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
-        # The total number of entries returned.
+        # The total number of records returned for the current request.
         self.total_count = total_count
 
     def validate(self):
@@ -101,65 +100,71 @@ class ListHealthCheckTemplatesResponseBodyHealthCheckTemplates(DaraModel):
         tags: List[main_models.ListHealthCheckTemplatesResponseBodyHealthCheckTemplatesTags] = None,
         unhealthy_threshold: int = None,
     ):
-        # The HTTP status codes that indicate healthy backend servers.
+        # The list of status codes that indicate a successful health check.
         self.health_check_codes = health_check_codes
-        # The port that is used for health checks.
+        # The port used for health checks.
         # 
-        # Valid values: \\*\\* 0 to 65535\\*\\*.
+        # Valid values: **0** to **65535**.
         # 
-        # The default value is **0**, which specifies that the port of a backend server is used for health checks.
+        # Default value: **0**, which indicates that the port of the backend server is used for health checks.
         self.health_check_connect_port = health_check_connect_port
-        # The domain name that is used for health checks. Valid values:
+        # The domain name used for health checks. Valid values:
         # 
-        # *   **$SERVER_IP** (default): the private IP address of a backend server. If an IP address is specified, or this parameter is not specified, the ALB instance uses the private IP address of each backend server as the domain name for health checks.
-        # *   **domain**: The domain name must be 1 to 80 characters in length, and can contain letters, digits, periods (.), and hyphens (-).
+        # - **$SERVER_IP** (default): the private IP of the backend server. If you specify an IP address or leave this parameter empty, load balancing uses the private IP of each backend server as the domain name for health checks.
         # 
-        # >  This parameter takes effect only if you set `HealthCheckProtocol` to **HTTP** or **HTTPS**.
+        # - **domain**: The domain name must be 1 to 80 characters in length, and can contain only letters, digits, periods (.), and hyphens (-).
+        # 
+        # > This parameter takes effect only when `HealthCheckProtocol` is set to **HTTP** or **HTTPS**.
         self.health_check_host = health_check_host
-        # The HTTP version for health checks.
+        # The HTTP version used for health checks.
         # 
         # Valid values: **HTTP 1.0** and **HTTP 1.1**.
         # 
         # Default value: **HTTP 1.1**.
         # 
-        # >  This parameter takes effect only if you set `HealthCheckProtocol` to **HTTP** or **HTTPS**.
+        # > This parameter takes effect only when `HealthCheckProtocol` is set to **HTTP** or **HTTPS**.
         self.health_check_http_version = health_check_http_version
-        # The interval at which health checks are performed. Unit: seconds. Valid values: **1 to 50**. Default value: **2**.
+        # The interval between two consecutive health checks. Unit: seconds. Valid values: **1** to **50**. Default value: **2**.
         self.health_check_interval = health_check_interval
-        # The HTTP method that is used for health checks. Valid values:
+        # The health check method. Valid values:
         # 
-        # *   **HEAD** (default): By default, HTTP and HTTPS health checks use the HEAD method.
-        # *   **GET**: If the length of a response exceeds 8 KB, the response is truncated. However, the health check result is not affected.
-        # *   **POST**: gRPC health checks use the POST method by default.
+        # - **HEAD** (default): The default method for HTTP and HTTPS health checks.
         # 
-        # >  This parameter takes effect only if you set **HealthCheckProtocol** to **HTTP**, **HTTPS**, or **gRPC**.
+        # - **GET**: If the length of the response message exceeds 8 KB, the message is truncated. However, the truncation does not affect the health check result.
+        # 
+        # - **POST**: The default method for gRPC health checks.
+        # 
+        # > This parameter takes effect only when **HealthCheckProtocol** is set to **HTTP**, **HTTPS**, or **gRPC**.
         self.health_check_method = health_check_method
-        # The URL path that you want to use for health checks.
+        # The URL used for health checks.
         # 
-        # The URL must be 1 to 80 characters in length, and can contain letters, digits, the following special characters: - / . % ? # &, and the following extended characters: `_ ; ~ ! ( ) * [ ] @ $ ^ : \\" , +`. The URL must start with a forward slash (/).
+        # The URL must be 1 to 80 characters in length and can contain only letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), ampersands (&), and the following extended characters: `_;~!()*[]@$^:\",+`. The URL must start with a forward slash (/).
         self.health_check_path = health_check_path
-        # The protocol that is used for health checks. Valid values:
+        # The protocol used for health checks. Valid values:
         # 
-        # *   **HTTP** (default): The ALB instance sends HEAD or GET requests, which simulate browser requests, to check whether the backend server is healthy.
-        # *   **HTTPS**: HTTPS health checks simulate browser behaviors by sending HEAD or GET requests to probe the availability of backend servers. HTTPS provides higher security because HTTPS supports data encryption.
-        # *   **TCP**: TCP health checks send TCP SYN packets to a backend server to check whether the port of the backend server is reachable.
-        # *   **gRPC**: gRPC health checks send POST or GET requests to a backend server to check whether the backend server is healthy.
+        # - **HTTP** (default): sends HEAD or GET requests to perform browser access impersonation and check whether the server application is healthy.
+        # 
+        # - **HTTPS**: sends HEAD or GET requests to perform browser access impersonation and check whether the server application is healthy. (With data encryption, it is more secure than HTTP.)
+        # 
+        # - **TCP**: sends SYN handshake messages to check whether the server port is alive.
+        # 
+        # - **gRPC**: sends POST or GET requests to check whether the server application is healthy.
         self.health_check_protocol = health_check_protocol
-        # The ID of the health check template.
+        # The health check template ID.
         self.health_check_template_id = health_check_template_id
-        # The name of the health check template.
+        # The health check template name.
         # 
-        # The name must be 2 to 128 character characters in length, and can contain letters, digits, periods (.), underscores (_), and hyphens (-). It must start with a letter.
+        # The name must be 2 to 128 characters in length, and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-).
         self.health_check_template_name = health_check_template_name
-        # The timeout period of a health check response. If a backend Elastic Compute Service (ECS) instance does not respond within the specified timeout period, the ECS instance fails to pass the health check.
+        # The timeout period for receiving a response from a health check. If the backend ECS instance does not return a correct response within the specified timeout period, the health check is considered failed.
         # 
-        # Valid values: **1 to 300**. Unit: seconds.
+        # Valid values: **1** to **300**. Unit: seconds.
         # 
         # Default value: **5**.
         self.health_check_timeout = health_check_timeout
-        # The number of times that an unhealthy backend server must consecutively pass health checks before it is declared healthy. In this case, the health status changes from **fail** to **success**.
+        # The number of consecutive successful health checks required to change the health check status of a backend server from **Failed** to **Successful**.
         # 
-        # Valid values: **2 to 10**.
+        # Valid values: **2** to **10**.
         # 
         # Default value: **3**.
         self.healthy_threshold = healthy_threshold
@@ -167,9 +172,9 @@ class ListHealthCheckTemplatesResponseBodyHealthCheckTemplates(DaraModel):
         self.resource_group_id = resource_group_id
         # The tags.
         self.tags = tags
-        # The number of times that a healthy backend server must consecutively fail health checks before it is declared unhealthy. In this case, the health status changes from **success** to **fail**.
+        # The number of consecutive failed health checks required to change the health check status of a backend server from **Successful** to **Failed**.
         # 
-        # Valid values: **2 to 10**.
+        # Valid values: **2** to **10**.
         # 
         # Default value: **3**.
         self.unhealthy_threshold = unhealthy_threshold
@@ -292,9 +297,9 @@ class ListHealthCheckTemplatesResponseBodyHealthCheckTemplatesTags(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The tag key. The tag key can be up to 128 characters in length, and cannot contain `http://` or `https://`. The tag key cannot start with `acs:` or `aliyun`.
+        # The tag key. The key can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
         self.key = key
-        # The tag value. The tag value can be up to 128 characters in length, and cannot contain `http://` or `https://`. The tag value cannot start with `acs:` or `aliyun`.
+        # The tag value. The value can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
         self.value = value
 
     def validate(self):

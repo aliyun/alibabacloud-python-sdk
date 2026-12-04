@@ -17,18 +17,17 @@ class ListHealthCheckTemplatesRequest(DaraModel):
         resource_group_id: str = None,
         tag: List[main_models.ListHealthCheckTemplatesRequestTag] = None,
     ):
-        # The IDs of health check templates.
+        # The list of health check template IDs.
         self.health_check_template_ids = health_check_template_ids
-        # The health check templates.
+        # The list of health check template names.
         self.health_check_template_names = health_check_template_names
-        # The number of entries to return in each call. Valid values: **1** to **100**. Default value: **20**
+        # The number of entries to return per page. Valid values: **1** to **100**. Default value: **20**.
         self.max_results = max_results
-        # The pagination token that is used in the next request to retrieve a new page of results. Valid values:
-        # 
-        # *   You do not need to specify this parameter for the first request.
-        # *   You must specify the token that is obtained from the previous query as the value of **NextToken**.
+        # The pagination token. Valid values:
+        # - If this is the first query or no next query is required, leave this parameter empty.
+        # - If a next query is required, set the value to the **NextToken** value returned from the previous API call.
         self.next_token = next_token
-        # The resource group ID. You can filter the query results based on the specified ID.
+        # The resource group ID. The results are filtered based on the specified resource group ID.
         self.resource_group_id = resource_group_id
         # The tags.
         self.tag = tag
@@ -97,9 +96,9 @@ class ListHealthCheckTemplatesRequestTag(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The tag key. The tag key can be up to 128 characters in length and cannot start with `acs:` or `aliyun`. It cannot contain `http://` or `https://`.
+        # The tag key. The key can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
         self.key = key
-        # The tag value. The tag value can be up to 128 characters in length and cannot start with `acs:` or `aliyun`. It cannot contain `http://` or `https://`.
+        # The tag value. The value can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
         self.value = value
 
     def validate(self):

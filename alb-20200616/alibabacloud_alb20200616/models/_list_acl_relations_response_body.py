@@ -116,9 +116,11 @@ class ListAclRelationsResponseBodyAclRelationsRelatedListeners(DaraModel):
         self.load_balancer_id = load_balancer_id
         # The association status between the ACL and the listener.
         # 
-        # *   **Associating**
-        # *   **Associated**
-        # *   **Dissociating**
+        # - **Associating**
+        # 
+        # - **Associated**
+        # 
+        # - **Dissociating**
         self.status = status
 
     def validate(self):

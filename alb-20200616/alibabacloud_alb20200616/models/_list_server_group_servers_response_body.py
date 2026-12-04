@@ -16,18 +16,17 @@ class ListServerGroupServersResponseBody(DaraModel):
         servers: List[main_models.ListServerGroupServersResponseBodyServers] = None,
         total_count: int = None,
     ):
-        # The maximum number of entries returned.
+        # The maximum number of records returned in this request.
         self.max_results = max_results
-        # The returned value of NextToken is a pagination token, which can be used in the next request to retrieve a new page of results. Valid values:
-        # 
-        # *   If **NextToken** is empty, no next page exists.
-        # *   If **NextToken** is not empty, the value of NextToken can be used in the next request to retrieve a new page of results.
+        # The pagination token that is used in the next request to retrieve a new page of results. Valid values:
+        # - If **NextToken** is empty, no next query exists.
+        # - If **NextToken** is returned, the value indicates the token for the next query.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
-        # A list of backend servers.
+        # The list of servers.
         self.servers = servers
-        # The total number of entries returned.
+        # The total number of records that match the specified filter conditions.
         self.total_count = total_count
 
     def validate(self):
@@ -99,29 +98,29 @@ class ListServerGroupServersResponseBodyServers(DaraModel):
         self.description = description
         # The port used by the backend server. Valid values: **1** to **65535**.
         self.port = port
-        # Indicates whether the remote IP address feature is enabled. Valid values:
-        # 
-        # *   **true**
-        # *   **false**
+        # Indicates whether remote IP is enabled. Valid values:
+        #  
+        # - **true**: enabled.
+        # - **false**: disabled.
         self.remote_ip_enabled = remote_ip_enabled
-        # The ID of the server group.
+        # The server group ID.
         self.server_group_id = server_group_id
-        # The ID of the backend server.
+        # The backend server ID.
         # 
-        # > If **ServerType** is set to **Fc**, **ServerId** is the ARN of a function.
+        # >If **ServerType** is set to **Fc**, **ServerId** specifies the ARN of the Function Compute function.
         self.server_id = server_id
-        # The IP address in inclusive ENI mode.
+        # The specified IP address.
         self.server_ip = server_ip
-        # The type of the backend server.
+        # The server type of the backend server.
         self.server_type = server_type
         # The status of the backend server. Valid values:
         # 
-        # *   **Adding**
-        # *   **Available**
-        # *   **Configuring**
-        # *   **Removing**
+        # - **Adding**: being added.
+        # - **Available**: available.
+        # - **Configuring**: being configured.
+        # - **Removing**: being removed.
         self.status = status
-        # The weight of the backend server. An ECS instance with a higher weight receives more requests.
+        # The weight of the backend server. A server with a higher weight receives more requests.
         self.weight = weight
 
     def validate(self):
