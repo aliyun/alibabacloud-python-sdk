@@ -14,25 +14,34 @@ class RemoveUserFromVpcEndpointServiceRequest(DaraModel):
         user_arn: str = None,
         user_id: int = None,
     ):
-        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters.
+        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that the value is unique among different requests. **ClientToken** supports only ASCII characters.
         self.client_token = client_token
-        # Specifies whether to perform only a dry run, without performing the actual request. Valid values:
+        # Specifies whether to perform a dry run for the request. Valid values:
         # 
-        # - **true**: performs only a dry run. The system checks the AccessKey pair, the permissions of the RAM user, and the required parameters. If the request fails the dry run, an error message is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
+        # - **true**: The system performs a dry run without removing the user from the service whitelist. The system checks whether your AccessKey pair is valid, whether the Resource Access Management (RAM) user has the required authorization, and whether the required parameters are specified. If the request fails the dry run, the system returns the corresponding error. If the request passes the dry run, the system returns the `DryRunOperation` error code.
         # 
-        # - **false** (default): performs a dry run and performs the actual request. If the request passes the dry run, a 2xx HTTP status code is returned and the operation is performed.
+        # - **false** (default): The system sends a normal request. If the request passes the dry run, the system returns a 2xx HTTP status code and removes the user from the service whitelist.
         self.dry_run = dry_run
-        # The region ID of the endpoint service for which you want to remove the account ID from the whitelist. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to query the most recent region list.
+        # The region ID of the service whitelist to be removed. You can invoke the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to query region IDs.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The endpoint service ID.
+        # The ID of the endpoint service.
         # 
         # This parameter is required.
         self.service_id = service_id
-        # The whitelist in the format of Aliyun Resource Name (ARN).
+        # The service whitelist in ARN format. Valid values:
+        # - *
+        # - acs:ram:*:<Alibaba Cloud account UID>:*
+        # Specify either UserARN or UserId. UserARN is recommended.
+        # 
+        # Note: If you enter an Alibaba Cloud account UID for UserARN, the system automatically converts it to the ARN format. For example, if you enter 1234567890, the system automatically converts it to acs:ram:*:1234567890:*.
+        # Note: If you specify both UserId and UserARN, they must be semantically consistent. For example, if UserId is set to 1234567890 and UserARN is also specified, UserARN must be acs:ram:*:1234567890:* or 1234567890.
         self.user_arn = user_arn
-        # The account ID that you want to remove from the whitelist.
+        # The service whitelist in UID format. Enter the UID of the Alibaba Cloud account from which you want to revoke authorization.
+        # Specify either UserARN or UserId. UserARN is recommended.
+        # 
+        # Note: If you specify both UserId and UserARN, they must be semantically consistent. For example, if UserId is set to 1234567890 and UserARN is also specified, UserARN must be acs:ram:*:1234567890:* or 1234567890.
         self.user_id = user_id
 
     def validate(self):

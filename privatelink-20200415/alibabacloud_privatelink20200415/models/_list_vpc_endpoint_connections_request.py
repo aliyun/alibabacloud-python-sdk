@@ -19,43 +19,43 @@ class ListVpcEndpointConnectionsRequest(DaraModel):
         resource_id: str = None,
         service_id: str = None,
     ):
-        # The state of the endpoint connection. Valid values:
+        # The endpoint connection status. Valid values:
         # 
-        # - **Pending**: The endpoint connection is being modified.
+        # - **Pending**: Being modified.
         # 
-        # - **Connecting**: The endpoint connection is being established.
+        # - **Connecting**: Connecting.
         # 
-        # - **Connected**: The endpoint is connected to the endpoint service.
+        # - **Connected**: Connected.
         # 
-        # - **Disconnecting**: The endpoint is being disconnected from the endpoint service.
+        # - **Disconnecting**: Disconnecting.
         # 
-        # - **Disconnected**: The endpoint is disconnected from the endpoint service.
+        # - **Disconnected**: Disconnected.
         # 
-        # - **Deleting**: The endpoint connection is being deleted.
+        # - **Deleting**: Being deleted.
         # 
-        # - **ServiceDeleted**: The corresponding endpoint service is deleted.
+        # - **ServiceDeleted**: The corresponding endpoint service has been deleted.
         self.connection_status = connection_status
         # The endpoint ID.
         self.endpoint_id = endpoint_id
-        # The ID of the Alibaba Cloud account to which the endpoint belongs.
+        # The ID of the account to which the endpoint belongs.
         self.endpoint_owner_id = endpoint_owner_id
         # The endpoint elastic network interface (ENI) ID.
         self.eni_id = eni_id
         # The number of entries per page. Valid values: **1** to **1000**. Default value: **50**.
         self.max_results = max_results
-        # The token that is used for the next query. Valid values:
-        # - You do not need to specify this parameter for the first query or if no next query is to be sent.
-        # - If a next query is to be sent, set the value to the value of **NextToken** that is returned from the last API call.
+        # Specifies whether to include a token for the next query. Valid values:
+        # - Leave this parameter empty for the first query or if no next query exists.
+        # - If a next query exists, set this parameter to the NextToken value returned by the previous API call.
         self.next_token = next_token
-        # The region ID of the endpoint connections that you want to query.
+        # The region ID of the endpoint connections to query.
         # 
-        # You can call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to query the region ID.
+        # You can call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to obtain the region ID.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The ID of the service resource that is replaced in the smooth migration scenario.
+        # The ID of the service resource that is replaced in a smooth migration of EPS resource scenario.
         self.replaced_resource_id = replaced_resource_id
-        # The ID of the resource group to which the endpoint belongs.
+        # The resource group ID of the endpoint to query.
         self.resource_group_id = resource_group_id
         # The service resource ID.
         self.resource_id = resource_id

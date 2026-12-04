@@ -1,3 +1,6 @@
+2026-12-04 Version: 4.0.10
+- Generated python 2020-04-15 for Privatelink.
+
 2026-06-11 Version: 4.0.8
 - Update API DescribeZones: add request parameters CrossRegion.
 - Update API DescribeZones: add request parameters CrossRegionSide.

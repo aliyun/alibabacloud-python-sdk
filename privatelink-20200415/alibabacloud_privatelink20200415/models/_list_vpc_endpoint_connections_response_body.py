@@ -16,17 +16,17 @@ class ListVpcEndpointConnectionsResponseBody(DaraModel):
         request_id: str = None,
         total_count: str = None,
     ):
-        # The information about the endpoint connections.
+        # The endpoint connection information.
         self.connections = connections
         # The number of entries per page.
         self.max_results = max_results
-        # The token that is used for the next query. Valid values:
-        # - If **NextToken** is empty, no next query is to be sent.
-        # - If a value of **NextToken** is returned, the value is the token that is used for the next query.
+        # Indicates whether a token exists for the next query. Valid values:
+        # - If NextToken is empty, no next query exists.
+        # - If NextToken is returned, the value indicates the token for the next query.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
-        # The number of entries returned in the endpoint connection list.
+        # The total number of entries in the endpoint connection list.
         self.total_count = total_count
 
     def validate(self):
@@ -100,47 +100,47 @@ class ListVpcEndpointConnectionsResponseBodyConnections(DaraModel):
     ):
         # The bandwidth of the endpoint connection. Unit: Mbit/s.
         self.bandwidth = bandwidth
-        # The state of the endpoint connection. Valid values:
+        # The endpoint connection status. Valid values:
         # 
-        # - **Pending**: The endpoint connection is being modified.
+        # - **Pending**: Being modified.
         # 
-        # - **Connecting**: The endpoint connection is being established.
+        # - **Connecting**: Connecting.
         # 
-        # - **Connected**: The endpoint is connected to the endpoint service.
+        # - **Connected**: Connected.
         # 
-        # - **Disconnecting**: The endpoint is being disconnected from the endpoint service.
+        # - **Disconnecting**: Disconnecting.
         # 
-        # - **Disconnected**: The endpoint is disconnected from the endpoint service.
+        # - **Disconnected**: Disconnected.
         # 
-        # - **Deleting**: The endpoint connection is being deleted.
+        # - **Deleting**: Being deleted.
         # 
-        # - **ServiceDeleted**: The corresponding endpoint service is deleted.
+        # - **ServiceDeleted**: The corresponding endpoint service has been deleted.
         self.connection_status = connection_status
         # The endpoint ID.
         self.endpoint_id = endpoint_id
-        # The ID of the Alibaba Cloud account to which the endpoint belongs.
+        # The ID of the account to which the endpoint belongs.
         self.endpoint_owner_id = endpoint_owner_id
         # The region ID of the endpoint.
         self.endpoint_region_id = endpoint_region_id
-        # The ID of the virtual private cloud (VPC) to which the endpoint belongs.
+        # The VPC to which the endpoint belongs.
         self.endpoint_vpc_id = endpoint_vpc_id
-        # The time when the connection was modified.
+        # The time when the connection was modified. The time is in the YYYY-MM-DDTHH:mm:ssZ format and displayed in UTC.
         self.modified_time = modified_time
-        # The ID of the resource group to which the endpoint belongs.
+        # The resource group ID of the endpoint.
         self.resource_group_id = resource_group_id
-        # Indicates whether the endpoint and the endpoint service belong to the same Alibaba Cloud account. Valid values:
+        # Indicates whether the endpoint and the endpoint service belong to the same account. Valid values:
         # 
-        # - **true**
+        # - **true**: Yes.
         # 
-        # - **false**
+        # - **false**: No.
         self.resource_owner = resource_owner
         # The endpoint service ID.
         self.service_id = service_id
         # The region ID of the endpoint service.
         self.service_region_id = service_region_id
-        # - Scalability: automatic scaling. In this mode, the bandwidth configured for the endpoint connection does not take effect.
+        # - Scalability: automatic elastic scaling. In this mode, the connection bandwidth configured for the endpoint connection does not take effect.
         # 
-        # - BandwidthLimit: the bandwidth limit of the endpoint connection. The bandwidth limit is the value of Bandwidth.
+        # - BandwidthLimit: the bandwidth limit of the endpoint connection. The bandwidth limit is the Bandwidth value.
         self.traffic_control_mode = traffic_control_mode
         # The zone information.
         self.zones = zones
@@ -257,30 +257,30 @@ class ListVpcEndpointConnectionsResponseBodyConnectionsZones(DaraModel):
         zone_id: str = None,
         zone_status: str = None,
     ):
-        # The endpoint ENI ID.
+        # The endpoint elastic network interface (ENI) ID.
         self.eni_id = eni_id
-        # The ID of the endpoint ENI that is replaced in the smooth migration scenario.
+        # The ID of the endpoint network interface controller (NIC) that is replaced in a smooth migration of EPS resource scenario.
         self.replaced_eni_id = replaced_eni_id
-        # The ID of the service resource that is replaced in the smooth migration scenario.
+        # The ID of the service resource that is replaced in a smooth migration of EPS resource scenario.
         self.replaced_resource_id = replaced_resource_id
         # The service resource ID.
         self.resource_id = resource_id
         # The vSwitch to which the endpoint belongs.
         self.v_switch_id = v_switch_id
-        # The domain name of the zone.
+        # The zone domain name.
         self.zone_domain = zone_domain
         # The zone ID.
         self.zone_id = zone_id
-        # The state of the zone. Valid values:
-        # - **Creating**: The zone is being created.
-        # - **Wait**: The zone is waiting to be connected.
-        # - **Connected**: The zone is connected.
-        # - **Deleting**: The zone is being deleted.
-        # - **Disconnecting**: The zone is being disconnected.
-        # - **Disconnected**: The zone is disconnected.
-        # - **Connecting**: The zone is being connected.
-        # - **Migrating**: The zone is being migrated.
-        # - **Migrated**: The zone is migrated.
+        # The status of the zone. Valid values:
+        # - **Creating**: Being created.
+        # - **Wait**: Waiting for connection.
+        # - **Connected**: Connected.
+        # - **Deleting**: Being deleted.
+        # - **Disconnecting**: Disconnecting.
+        # - **Disconnected**: Disconnected.
+        # - **Connecting**: Connecting.
+        # - **Migrating**: Being migrated.
+        # - **Migrated**: Migrated.
         self.zone_status = zone_status
 
     def validate(self):

@@ -12,9 +12,9 @@ class CheckProductOpenResponseBody(DaraModel):
     ):
         # The request ID.
         self.request_id = request_id
-        # Indicates whether PrivateLink is activated.
+        # The activation status of PrivateLink.
         # 
-        # Only **true** is returned. The value indicates that PrivateLink is activated.
+        # The value can only be **true**, which indicates that PrivateLink is activated.
         self.success = success
 
     def validate(self):

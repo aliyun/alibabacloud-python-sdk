@@ -11,30 +11,34 @@ class ListVpcEndpointServiceUsersRequest(DaraModel):
         next_token: str = None,
         region_id: str = None,
         service_id: str = None,
+        user_arn: str = None,
         user_id: int = None,
         user_list_type: str = None,
     ):
-        # The number of entries to return on each page. Valid values: **1 to 50**. Default value: **50**.
+        # The number of entries per page. Valid values: **1** to **1000**. Default value: **50**.
         self.max_results = max_results
-        # The pagination token that is used in the next request to retrieve a new page of results. Valid values:
-        # 
-        # - If this is your first request and no next requests are to be performed, you do not need to specify this parameter.
-        # 
-        # - If a next request is to be performed, set the value to the value of **NextToken** that is returned from the last call.
+        # The token for the next query. Valid values:
+        # - If this is the first query or no next query is required, leave this parameter empty.
+        # - If a next query is required, set this parameter to the **NextToken** value returned by the previous API call.
         self.next_token = next_token
-        # The region ID of the endpoint service that you want to query.
-        # 
-        # You can call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to query the most recent region list.
+        # The region ID of the endpoint service to query. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to obtain the region ID.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The endpoint service ID.
+        # The ID of the endpoint service.
         # 
         # This parameter is required.
         self.service_id = service_id
-        # The ID of the Alibaba Cloud account in the whitelist of the endpoint service.
+        # Retrieves the service whitelist by Alibaba Cloud account ARN. This parameter takes effect only when UserListType is set to UserARNs. If you do not specify this parameter, all service whitelist entries in the UserARN format are returned. Valid values:
+        # - *
+        # - acs:ram:*:<Alibaba Cloud account UID>:*
+        # Note: If you enter an Alibaba Cloud account UID for UserARN, the system automatically converts it to the ARN format. For example, if you enter 1234567890, the system automatically converts it to acs:ram:*:1234567890:*.
+        self.user_arn = user_arn
+        # Retrieves the service whitelist by Alibaba Cloud account UID. This parameter takes effect only when UserListType is set to Users. If you do not specify this parameter, all service whitelist entries in the UID format are returned.
         self.user_id = user_id
-        # The type of the user list in the whitelist of the endpoint service.
+        # The type of the service whitelist. We recommend that you use UserARNs. Valid values:
+        # - Users: Filters by user ID and returns the Users list. This is the default value.
+        # - UserARNs: Filters by user ARN and returns the UserARNs list.
         self.user_list_type = user_list_type
 
     def validate(self):
@@ -57,6 +61,9 @@ class ListVpcEndpointServiceUsersRequest(DaraModel):
         if self.service_id is not None:
             result['ServiceId'] = self.service_id
 
+        if self.user_arn is not None:
+            result['UserARN'] = self.user_arn
+
         if self.user_id is not None:
             result['UserId'] = self.user_id
 
@@ -78,6 +85,9 @@ class ListVpcEndpointServiceUsersRequest(DaraModel):
 
         if m.get('ServiceId') is not None:
             self.service_id = m.get('ServiceId')
+
+        if m.get('UserARN') is not None:
+            self.user_arn = m.get('UserARN')
 
         if m.get('UserId') is not None:
             self.user_id = m.get('UserId')

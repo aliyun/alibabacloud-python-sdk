@@ -25,37 +25,37 @@ class CreateVpcEndpointServiceResponseBody(DaraModel):
         supported_region_set: List[main_models.CreateVpcEndpointServiceResponseBodySupportedRegionSet] = None,
         zone_affinity_enabled: bool = None,
     ):
-        # The IP version. Valid values:
+        # The protocol version. Valid values:
         # 
         # - **IPv4**: IPv4.
-        # - **DualStack**: dual stack.
+        # - **DualStack**: dual-stack.
         self.address_ip_version = address_ip_version
-        # Indicates whether endpoint connection requests are automatically accepted. Valid values:
+        # Indicates whether the endpoint service is configured to automatically accept endpoint connections. Valid values:
         # 
-        # - **true**: automatically accepts endpoint connection requests.
-        # - **false**: does not automatically accept endpoint connection requests.
+        # - **true**: The endpoint service automatically accepts endpoint connections.
+        # - **false**: The endpoint service does not automatically accept endpoint connections.
         self.auto_accept_enabled = auto_accept_enabled
-        # The time when the endpoint service was created.
+        # The time when the endpoint service was created. The time is in the YYYY-MM-DDTHH:mm:ssZ format and displayed in UTC.
         self.create_time = create_time
         # The request ID.
         self.request_id = request_id
-        # The ID of the resource group.
+        # The resource group ID.
         self.resource_group_id = resource_group_id
         # The business status of the endpoint service. Valid values:
         # 
-        # - **Normal**: normal.
+        # - **Normal**: Normal.
         # 
-        # - **FinancialLocked**: locked due to overdue payments.
+        # - **FinancialLocked**: financial lock.
         self.service_business_status = service_business_status
         # The description of the endpoint service.
         self.service_description = service_description
-        # The domain name of the endpoint service.
+        # The service domain name of the endpoint service.
         self.service_domain = service_domain
         # The ID of the endpoint service.
         self.service_id = service_id
-        # The name of the endpoint service.
+        # The service name of the endpoint service.
         self.service_name = service_name
-        # The state of the endpoint service. Valid values:
+        # The endpoint service status. Valid values:
         # 
         # - **Creating**: being created.
         # 
@@ -67,16 +67,16 @@ class CreateVpcEndpointServiceResponseBody(DaraModel):
         self.service_status = service_status
         # Indicates whether the endpoint service supports IPv6. Valid values:
         # 
-        # - **true**: yes.
+        # - **true**: supported.
         # 
-        # - **false**: no.
+        # - **false**: not supported.
         self.service_support_ipv_6 = service_support_ipv_6
-        # The list of regions in which the endpoint service is available. Service consumers can initiate endpoint connections from the regions in the list.
+        # The list of regions supported by the endpoint service. Service consumers can create endpoint connections from the regions in this list.
         self.supported_region_set = supported_region_set
-        # Indicates whether zone affinity is enabled for endpoint domain name resolution. Valid values:
+        # Indicates whether zone affinity is supported for the endpoint domain name of the endpoint service. Valid values:
         # 
-        # - **true**: yes.
-        # - **false**: no.
+        # - **true**: supported.
+        # - **false**: not supported.
         self.zone_affinity_enabled = zone_affinity_enabled
 
     def validate(self):
@@ -193,21 +193,22 @@ class CreateVpcEndpointServiceResponseBodySupportedRegionSet(DaraModel):
         service_region_id: str = None,
         supported_region_id: str = None,
     ):
-        # The business status of the region in which the endpoint service is available. Valid values:
+        # The business status of the region supported by the endpoint service. Valid values:
         # 
-        # - **Normal**: normal.
-        # - **FinancialLocked**: locked due to overdue payments.
+        # - **Normal**: Normal.
+        # - **FinancialLocked**: financial lock.
         self.region_business_status = region_business_status
-        # The state of the region in which the endpoint service is available. Valid values:
+        # The status of the region supported by the endpoint service. Valid values:
         # 
-        # - **Pending**: changing.
+        # - **Pending**: being modified.
         # - **Available**: available.
         # - **Deleting**: being deleted.
         # - **Failed**: failed.
         # - **Closed**: closed.
         self.region_service_status = region_service_status
+        # **[Deprecated]** The region ID supported by the endpoint service. Use SupportedRegionId instead.
         self.service_region_id = service_region_id
-        # The ID of a region in which the endpoint service is available.
+        # The ID of a region supported by the endpoint service.
         self.supported_region_id = supported_region_id
 
     def validate(self):

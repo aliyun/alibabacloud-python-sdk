@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import Dict
 
+from alibabacloud_gateway_pop.client import Client as GatewayClientClient
 from alibabacloud_privatelink20200415 import models as main_models
 from alibabacloud_tea_openapi import utils_models as open_api_util_models
 from alibabacloud_tea_openapi.client import Client as OpenApiClient
@@ -21,6 +22,9 @@ class Client(OpenApiClient):
         config: open_api_util_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'Privatelink'
+        gateway_client = GatewayClientClient()
+        self._spi = gateway_client
         self._endpoint_rule = 'regional'
         self.check_config(config)
         self._endpoint = self.get_endpoint('privatelink', self._region_id, self._endpoint_rule, self._network, self._suffix, self._endpoint_map, self._endpoint)
@@ -2282,6 +2286,8 @@ class Client(OpenApiClient):
             query['RegionId'] = request.region_id
         if not DaraCore.is_null(request.service_id):
             query['ServiceId'] = request.service_id
+        if not DaraCore.is_null(request.user_arn):
+            query['UserARN'] = request.user_arn
         if not DaraCore.is_null(request.user_id):
             query['UserId'] = request.user_id
         if not DaraCore.is_null(request.user_list_type):
@@ -2322,6 +2328,8 @@ class Client(OpenApiClient):
             query['RegionId'] = request.region_id
         if not DaraCore.is_null(request.service_id):
             query['ServiceId'] = request.service_id
+        if not DaraCore.is_null(request.user_arn):
+            query['UserARN'] = request.user_arn
         if not DaraCore.is_null(request.user_id):
             query['UserId'] = request.user_id
         if not DaraCore.is_null(request.user_list_type):

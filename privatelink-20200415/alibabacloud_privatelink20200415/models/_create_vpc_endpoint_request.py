@@ -31,91 +31,81 @@ class CreateVpcEndpointRequest(DaraModel):
         zone_affinity_enabled: bool = None,
         zone_private_ip_address_count: int = None,
     ):
-        # The IP version of the endpoint. Valid values:
+        # The IP version. Valid values:
         # 
         # - **IPv4**: IPv4 (default).
-        # 
         # - **DualStack**: dual-stack.
-        # 
-        # > To use the dual-stack feature, make sure that the associated endpoint service and the VPC in which the endpoint is created support the dual-stack feature.
+        # > For an endpoint to support dual-stack, both the associated endpoint service and the VPC where the endpoint resides must support dual-stack.
         self.address_ip_version = address_ip_version
-        # A client-generated token to ensure the idempotence of the request.
+        # The client token that is used to ensure the idempotence of the request.
         # 
-        # You must generate a unique value for this token. The token can contain only ASCII characters.
+        # You can generate the parameter value from your client to ensure that the value is unique across different requests. The **ClientToken** parameter supports only ASCII characters.
         self.client_token = client_token
-        # The bandwidth for a cross-region connection, in Mbps. This parameter applies only when the endpoint and endpoint service are in different regions. Valid values:
+        # The cross-region bandwidth. This parameter is required only when the endpoint and the endpoint service are in different regions. Unit: Mbit/s. Valid values:
         # 
-        # - **Default**: 1000 for cross-region connections within the Chinese mainland. In all other cases, the value is 100.
-        # 
+        # - **Default value**: 1000 for cross-region connections within the Chinese mainland, and 100 for other scenarios.
         # - **Minimum value**: 100.
-        # 
-        # - **Maximum value**: subject to your account\\"s quota. For more information, see [Quotas and limits](https://help.aliyun.com/zh/privatelink/quotas-and-limits?spm=a2c4g.11174283.help-menu-search-120462.d_0).
-        # 
-        # > To use this parameter, make sure that you are creating a cross-region endpoint.
+        # - **Maximum value**: Subject to the quota of the current account. For more information, see the [Quotas and limits](https://www.alibabacloud.com/help/en/privatelink/quotas-and-limits) section.
+        # > To specify this parameter, make sure that you are creating a cross-region endpoint.
         self.cross_region_bandwidth = cross_region_bandwidth
-        # Specifies whether to perform a dry run. Valid values:
-        # 
-        # - **true**: Performs a dry run to check the request\\"s validity without committing the action. The system checks for required parameters, request format, and service limits. If the check passes, the `DryRunOperation` error code is returned. If it fails, an error message is returned.
-        # 
-        # - **false** (default): Sends the request. If the request is valid, the operation is performed and a 2xx HTTP status code is returned.
+        # Specifies whether to perform a dry run on the request. Valid values:
+        # - **true**: The system performs a dry run and does not create an endpoint. The system checks whether required parameters are specified, the request format, and service limits. If the request fails the dry run, the corresponding error is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
+        # - **false** (default): The system sends a normal request. If the request passes the dry run, the system returns an HTTP 2xx status code and performs the operation.
         self.dry_run = dry_run
         # The description of the endpoint.
         # 
-        # The description must be 2 to 256 characters in length and cannot start with `http://` or `https://`.
+        # The description must be 2 to 256 characters in length, and cannot start with `http://` or `https://`.
         self.endpoint_description = endpoint_description
         # The name of the endpoint.
         # 
-        # The name must be 2 to 128 characters long, start with a letter or a Chinese character, and can contain digits, hyphens (-), and underscores (_).
+        # The name must be 2 to 128 characters in length, and must start with a letter or a Chinese character. It can contain digits, hyphens (-), and underscores (_).
         self.endpoint_name = endpoint_name
-        # The type of the endpoint. Valid values:
+        # The endpoint type. Valid values:
         # 
-        # - **Interface**: an interface endpoint. You can add Application Load Balancer (ALB), Classic Load Balancer (CLB), and Network Load Balancer (NLB) instances as service resources.
+        # - **Interface**: interface endpoint. You can add service resources of the Application Load Balancer (ALB), Classic Load Balancer (CLB), and Network Load Balancer (NLB) EPS resource types.
         # 
-        # - **Reverse**: a reverse endpoint. You can add a VPC NAT Gateway as a service resource.
+        # - **Reverse**: reverse endpoint. You can add a VPC NAT gateway as a service resource.
+        # - **GatewayLoadBalancer**: Gateway Load Balancer endpoint (GWLBe). You can add a Gateway Load Balancer (GWLB) as a service resource.
         # 
-        # - **GatewayLoadBalancer**: a Gateway Load Balancer endpoint. You can add a Gateway Load Balancer (GWLB) as a service resource.
-        # 
-        # > Services that support reverse endpoints are provided exclusively by Alibaba Cloud and its partners. You cannot create them by default. To request access, contact your account manager.
+        # > Reverse endpoints are supported only for services provided by Alibaba Cloud and ecosystem partners. By default, you cannot create reverse endpoints yourself. To create a reverse endpoint, contact your account manager.
         self.endpoint_type = endpoint_type
-        # The Resource Access Management (RAM) policy. For more information about the policy syntax, see [Basic elements of a policy](https://help.aliyun.com/document_detail/93738.html).
+        # The Resource Access Management (RAM) access policy. For more information about access policy definitions, see [Basic elements of an access policy](https://help.aliyun.com/document_detail/93738.html).
         self.policy_document = policy_document
-        # Specifies whether to enable managed protection. This parameter is effective only for requests made with a Security Token Service (STS) token. Valid values:
-        # 
-        # - **true**: enables managed protection. After you enable managed protection, only the user who creates the endpoint can modify or delete it by using an STS token.
-        # 
-        # - **false** (default): disables managed protection.
+        # Specifies whether to enable managed protection. This parameter takes effect only for Security Token Service (STS) calls. Valid values:
+        #  
+        # - **true**: Enabled. After managed protection is enabled, only the user who created the endpoint can modify or delete the endpoint by using STS.
+        # - **false** (default): Disabled.
         self.protected_enabled = protected_enabled
-        # The ID of the region in which to create the endpoint.
+        # The region ID of the endpoint.
         # 
-        # You can obtain the region ID by calling the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation.
+        # You can call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to query region IDs.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The ID of the resource group.
+        # The resource group ID.
         self.resource_group_id = resource_group_id
-        # The IDs of security groups to associate with the endpoint ENI.
+        # The list of security groups associated with the endpoint elastic network interface (ENI).
         self.security_group_id = security_group_id
-        # The ID of the associated endpoint service.
+        # The endpoint service that is associated with the endpoint.
         self.service_id = service_id
-        # The name of the associated endpoint service.
+        # The name of the endpoint service that is associated with the endpoint.
         self.service_name = service_name
-        # The ID of the region where the endpoint service is deployed. Defaults to the endpoint\\"s region.
+        # The region ID of the endpoint service. The default value is the current region, which is the region where you create an endpoint.
         self.service_region_id = service_region_id
         # The list of tags.
         self.tag = tag
-        # The ID of the Virtual Private Cloud (VPC) where the endpoint will be created.
+        # The VPC to which the endpoint belongs.
         # 
         # This parameter is required.
         self.vpc_id = vpc_id
-        # The list of zones for the endpoint.
+        # The list of endpoint zones. The specified zones must be supported by the endpoint service. Otherwise, the EndpointServiceNotSupportedZone error is returned.
         self.zone = zone
-        # Specifies whether to enable zone affinity. If enabled, requests are routed to the endpoint in the same zone as the client. Valid values:
+        # Specifies whether to support nearest resolution for the endpoint domain name of the connected service. Valid values:
         # 
-        # - **true**: enables zone affinity.
-        # 
-        # - **false** (default): disables zone affinity.
+        # - **true**: Yes.
+        # - **false** (default): No.
         self.zone_affinity_enabled = zone_affinity_enabled
-        # The number of private IP addresses for the endpoint\\"s elastic network interface (ENI) in each zone. The value must be **1**.
+        # The number of private IP addresses for the elastic network interface (ENI) in each zone. Valid value: **1**.
         self.zone_private_ip_address_count = zone_private_ip_address_count
 
     def validate(self):
@@ -277,18 +267,17 @@ class CreateVpcEndpointRequestZone(DaraModel):
         zone_id: str = None,
         ip: str = None,
     ):
-        # The IPv6 address of the endpoint ENI in the specified zone.
-        # 
-        # > This parameter is valid only when `AddressIpVersion` is set to `DualStack`.
+        # The IPv6 address of the endpoint elastic network interface (ENI) in the specified endpoint zone.
+        # > You can specify this parameter only when the AddressIpVersion property is set to DualStack.
         self.ipv_6address = ipv_6address
-        # The ID of the vSwitch in the zone where the endpoint ENI will be created.
-        # You can specify up to 10 vSwitch IDs.
+        # The vSwitch in which you create an endpoint elastic network interface (ENI) in the zone.
+        # You can configure settings for up to 10 vSwitches.
         self.v_switch_id = v_switch_id
-        # The ID of the zone for the endpoint.
+        # The zone of the endpoint.
         # 
-        # You can specify up to 10 zone IDs.
+        # You can specify up to 10 zones.
         self.zone_id = zone_id
-        # The IPv4 address of the endpoint ENI in the specified zone.
+        # The IPv4 address of the endpoint elastic network interface (ENI) in the specified endpoint zone.
         self.ip = ip
 
     def validate(self):

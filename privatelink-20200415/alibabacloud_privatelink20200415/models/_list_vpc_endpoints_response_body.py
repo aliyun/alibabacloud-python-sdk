@@ -16,19 +16,17 @@ class ListVpcEndpointsResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # A list of endpoints.
+        # The endpoint information.
         self.endpoints = endpoints
-        # The number of entries returned per page.
+        # The number of entries per page.
         self.max_results = max_results
-        # The token to retrieve the next page of results.
-        # 
-        # - If **NextToken** is empty, no next page exists.
-        # 
-        # - If a value is returned, use it in your next request to retrieve the next page of results.
+        # The pagination token for the next query. Valid values:
+        # - If **NextToken** is empty, no subsequent query is required.
+        # - If **NextToken** is returned, the value indicates the token for the next query.
         self.next_token = next_token
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # The total number of entries that match the query.
+        # The total number of entries.
         self.total_count = total_count
 
     def validate(self):
@@ -99,6 +97,7 @@ class ListVpcEndpointsResponseBodyEndpoints(DaraModel):
         endpoint_status: str = None,
         endpoint_type: str = None,
         policy_document: str = None,
+        protected_enabled: bool = None,
         region_id: str = None,
         resource_group_id: str = None,
         resource_owner: bool = None,
@@ -109,17 +108,16 @@ class ListVpcEndpointsResponseBodyEndpoints(DaraModel):
         vpc_id: str = None,
         zone_affinity_enabled: bool = None,
     ):
-        # The IP address family. Valid values:
+        # The IP version. Valid values:
         # 
         # - **IPv4**: IPv4.
-        # 
-        # - **DualStack**: dual stack.
+        # - **DualStack**: dual-stack.
         self.address_ip_version = address_ip_version
-        # The connection bandwidth of the endpoint, in Mbps.
+        # The connection bandwidth of the endpoint. Unit: Mbit/s.
         self.bandwidth = bandwidth
-        # The connection status of the endpoint. Valid values:
+        # Endpoint connection status of the endpoint. Valid values:
         # 
-        # - **Pending**: The connection is being modified.
+        # - **Pending**: Endpoint connection is being modified.
         # 
         # - **Connecting**: The endpoint is being connected.
         # 
@@ -129,19 +127,19 @@ class ListVpcEndpointsResponseBodyEndpoints(DaraModel):
         # 
         # - **Disconnected**: The endpoint is disconnected.
         # 
-        # - **Deleting**: The endpoint is being deleted.
+        # - **Deleting**: Endpoint connection is being deleted.
         # 
-        # - **ServiceDeleted**: The associated endpoint service has been deleted.
+        # - **ServiceDeleted**: The endpoint service corresponding to the endpoint is deleted.
         self.connection_status = connection_status
-        # The time when the endpoint was created.
+        # The time when the endpoint was created. The time follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format. The time is displayed in UTC.
         self.create_time = create_time
-        # The bandwidth of the cross-region connection, in Mbps.
+        # The cross-region bandwidth of the endpoint. Unit: Mbit/s.
         self.cross_region_bandwidth = cross_region_bandwidth
         # The business status of the endpoint. Valid values:
         # 
-        # - **Normal**: The endpoint is running as expected.
+        # - **Normal**: normal.
         # 
-        # - **FinancialLocked**: The endpoint is locked due to an overdue payment.
+        # - **FinancialLocked**: financial lock due to overdue payment.
         self.endpoint_business_status = endpoint_business_status
         # The description of the endpoint.
         self.endpoint_description = endpoint_description
@@ -151,7 +149,7 @@ class ListVpcEndpointsResponseBodyEndpoints(DaraModel):
         self.endpoint_id = endpoint_id
         # The name of the endpoint.
         self.endpoint_name = endpoint_name
-        # The status of the endpoint. Valid values:
+        # The endpoint status. Valid values:
         # 
         # - **Creating**: The endpoint is being created.
         # 
@@ -161,41 +159,45 @@ class ListVpcEndpointsResponseBodyEndpoints(DaraModel):
         # 
         # - **Deleting**: The endpoint is being deleted.
         self.endpoint_status = endpoint_status
-        # The type of the endpoint. Valid values:
+        # The endpoint type. Valid values:
         # 
-        # - **Interface**: an interface endpoint.
+        # - **Interface**: interface endpoint.
         # 
-        # - **Reverse**: a reverse endpoint.
-        # 
-        # - **GatewayLoadBalancer**: a gateway load balancer endpoint.
+        # - **Reverse**: reverse endpoint.
+        # - **GatewayLoadBalancer**: Gateway Load Balancer (GWLB) endpoint.
         self.endpoint_type = endpoint_type
-        # The RAM access policy. For details on the policy syntax, see [Basic elements of a RAM policy](https://help.aliyun.com/document_detail/93738.html).
+        # The RAM access policy. For more information about access policy definitions, see [Access policy elements](https://help.aliyun.com/document_detail/93738.html).
         self.policy_document = policy_document
-        # The ID of the region that contains the endpoint.
+        # Specifies whether to enable managed protection, which takes effect for STS calls. Valid values:
+        # 
+        # - **true**: enabled. After managed protection is enabled, only the user who created the endpoint can modify or delete the endpoint by using STS.
+        # 
+        # - **false**: disabled.
+        self.protected_enabled = protected_enabled
+        # The region ID of the endpoint.
         self.region_id = region_id
-        # The ID of the resource group.
+        # The resource instance ID.
         self.resource_group_id = resource_group_id
-        # Indicates whether the endpoint and the endpoint service belong to the same Alibaba Cloud account. Valid values:
+        # Specifies whether the endpoint and the endpoint service belong to the same account. Valid values:
         # 
-        # - **true**
+        # - **true**: yes.
         # 
-        # - **false**
+        # - **false**: no.
         self.resource_owner = resource_owner
-        # The ID of the associated endpoint service.
+        # The ID of the endpoint service associated with the endpoint.
         self.service_id = service_id
-        # The name of the associated endpoint service.
+        # The name of the endpoint service associated with the endpoint.
         self.service_name = service_name
-        # The ID of the region where the associated endpoint service is deployed.
+        # The region ID of the endpoint service associated with the endpoint.
         self.service_region_id = service_region_id
-        # A list of tags.
+        # The list of tags.
         self.tags = tags
-        # The ID of the VPC to which the endpoint belongs.
+        # The VPC to which the endpoint belongs.
         self.vpc_id = vpc_id
-        # Indicates whether zone-aware DNS resolution is enabled. Valid values:
+        # Specifies whether nearest access resolution is supported for the endpoint domain name of the connected service. Valid values:
+        # - **true**: yes.
         # 
-        # - **true**
-        # 
-        # - **false**
+        # - **false**: no.
         self.zone_affinity_enabled = zone_affinity_enabled
 
     def validate(self):
@@ -247,6 +249,9 @@ class ListVpcEndpointsResponseBodyEndpoints(DaraModel):
 
         if self.policy_document is not None:
             result['PolicyDocument'] = self.policy_document
+
+        if self.protected_enabled is not None:
+            result['ProtectedEnabled'] = self.protected_enabled
 
         if self.region_id is not None:
             result['RegionId'] = self.region_id
@@ -320,6 +325,9 @@ class ListVpcEndpointsResponseBodyEndpoints(DaraModel):
         if m.get('PolicyDocument') is not None:
             self.policy_document = m.get('PolicyDocument')
 
+        if m.get('ProtectedEnabled') is not None:
+            self.protected_enabled = m.get('ProtectedEnabled')
+
         if m.get('RegionId') is not None:
             self.region_id = m.get('RegionId')
 
@@ -358,9 +366,9 @@ class ListVpcEndpointsResponseBodyEndpointsTags(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The tag key.
+        # The tag key of the instance.
         self.key = key
-        # The tag value.
+        # The tag value of the instance.
         self.value = value
 
     def validate(self):

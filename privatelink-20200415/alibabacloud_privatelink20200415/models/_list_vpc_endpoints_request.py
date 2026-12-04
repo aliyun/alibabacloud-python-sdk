@@ -27,31 +27,30 @@ class ListVpcEndpointsRequest(DaraModel):
     ):
         # The IP version. Valid values:
         # 
-        # - **IPv4**: IPv4
-        # 
-        # - **DualStack**: dual stack
+        # - **IPv4**: IPv4.
+        # - **DualStack**: dual-stack.
         self.address_ip_version = address_ip_version
-        # The connection state of the endpoint. Valid values:
+        # Endpoint connection status of the endpoint. Valid values:
         # 
-        # - **Pending**: The endpoint connection is being modified.
+        # - **Pending**: Endpoint connection is being modified.
         # 
-        # - **Connecting**: The endpoint is connecting.
+        # - **Connecting**: The endpoint is being connected.
         # 
         # - **Connected**: The endpoint is connected.
         # 
-        # - **Disconnecting**: The endpoint is disconnecting.
+        # - **Disconnecting**: The endpoint is being disconnected.
         # 
         # - **Disconnected**: The endpoint is disconnected.
         # 
-        # - **Deleting**: The endpoint is being deleted.
+        # - **Deleting**: Endpoint connection is being deleted.
         # 
-        # - **ServiceDeleted**: The endpoint service with which the endpoint is associated has been deleted.
+        # - **ServiceDeleted**: The endpoint service corresponding to the endpoint is deleted.
         self.connection_status = connection_status
-        # The ID of the endpoint.
+        # The ID of the endpoint to query.
         self.endpoint_id = endpoint_id
         # The name of the endpoint.
         self.endpoint_name = endpoint_name
-        # The status of the endpoint. Valid values:
+        # The endpoint status. Valid values:
         # 
         # - **Creating**: The endpoint is being created.
         # 
@@ -61,23 +60,20 @@ class ListVpcEndpointsRequest(DaraModel):
         # 
         # - **Deleting**: The endpoint is being deleted.
         self.endpoint_status = endpoint_status
-        # The type of the endpoint. Valid values:
+        # The endpoint type. Valid values:
         # 
-        # - **Interface**: an interface endpoint
+        # - **Interface**: interface endpoint.
         # 
-        # - **Reverse**: a reverse endpoint
-        # 
-        # - **GatewayLoadBalancer**: a Gateway Load Balancer-type endpoint
+        # - **Reverse**: reverse endpoint.
+        # - **GatewayLoadBalancer**: Gateway Load Balancer (GWLB) endpoint.
         self.endpoint_type = endpoint_type
-        # The number of entries to return on each page. Valid values: **1** to **1000**. Default value: **50**.
+        # The number of entries per page. Valid values: **1** to **1000**. Default value: **50**.
         self.max_results = max_results
-        # The token that is used to retrieve the next page of results.
-        # 
-        # - If this is your first query or no next page is available, you do not need to specify this parameter.
-        # 
-        # - If a next page is available, set the value to the **NextToken** value that is returned from the previous call.
+        # The pagination token for the next query. Valid values:
+        # - For the first query or when no subsequent query is required, leave this parameter empty.
+        # - For a subsequent query, set the value to the **NextToken** value returned from the previous API call.
         self.next_token = next_token
-        # The ID of the region where the endpoint is deployed.
+        # The region ID of the endpoints to query.
         # 
         # You can call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to obtain the region ID.
         # 
@@ -85,13 +81,13 @@ class ListVpcEndpointsRequest(DaraModel):
         self.region_id = region_id
         # The ID of the resource group.
         self.resource_group_id = resource_group_id
-        # The name of the endpoint service with which the endpoint is associated.
+        # The service name of the endpoint service associated with the endpoint to query.
         self.service_name = service_name
-        # The ID of the region where the endpoint service is deployed.
+        # The region ID of the endpoint service.
         self.service_region_id = service_region_id
-        # The tags.
+        # The list of tags.
         self.tag = tag
-        # The ID of the VPC to which the endpoint belongs.
+        # The VPC to which the endpoint belongs.
         self.vpc_id = vpc_id
 
     def validate(self):
@@ -206,13 +202,13 @@ class ListVpcEndpointsRequestTag(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The tag key. You can specify up to 20 tag keys. The tag key cannot be an empty string.
+        # The tag key of the instance. You can specify up to 20 tag keys. The tag key cannot be an empty string.
         # 
-        # The tag key can be up to 64 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
+        # The tag key can be up to 64 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
         self.key = key
-        # The tag value. You can specify up to 20 tag values. The tag value can be an empty string.
+        # The tag value of the instance. You can specify up to 20 tag values. The tag value can be an empty string.
         # 
-        # The tag value can be up to 128 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
+        # The tag value can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
         self.value = value
 
     def validate(self):

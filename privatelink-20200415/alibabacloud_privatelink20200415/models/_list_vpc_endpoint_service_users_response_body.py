@@ -15,23 +15,26 @@ class ListVpcEndpointServiceUsersResponseBody(DaraModel):
         request_id: str = None,
         total_count: str = None,
         user_arns: List[main_models.ListVpcEndpointServiceUsersResponseBodyUserARNs] = None,
+        user_list_type: str = None,
         users: List[main_models.ListVpcEndpointServiceUsersResponseBodyUsers] = None,
     ):
-        # The number of entries returned on each page.
+        # The number of entries per page.
         self.max_results = max_results
-        # The returned value of NextToken is a pagination token, which can be used in the next request to retrieve a new page of results. Valid values:
-        # 
-        # - If no value is returned for **NextToken**, no next requests are performed.
-        # 
-        # - If a value is returned for **NextToken**, the value can be used in the next request to retrieve a new page of results.
+        # The token for the next query. Valid values:
+        # - If **NextToken** is empty, no next query is required.
+        # - If **NextToken** has a return value, the value indicates the token for the next query.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
-        # The total number of entries returned.
+        # The total number of entries.
         self.total_count = total_count
-        # The whitelists in the format of Aliyun Resource Name (ARN).
+        # The list of service whitelist entries in the Alibaba Cloud account ARN format. This parameter is returned only when UserListType is set to UserARNs.
         self.user_arns = user_arns
-        # The Alibaba Cloud accounts in the whitelist of the endpoint service.
+        # The type of the service whitelist. Valid values:
+        # - Users: Returns only the Users list.
+        # - UserARNs: Returns only the UserARNs list.
+        self.user_list_type = user_list_type
+        # The list of service whitelist entries in the Alibaba Cloud account UID format. This parameter is returned only when UserListType is set to Users or left empty.
         self.users = users
 
     def validate(self):
@@ -66,6 +69,9 @@ class ListVpcEndpointServiceUsersResponseBody(DaraModel):
             for k1 in self.user_arns:
                 result['UserARNs'].append(k1.to_map() if k1 else None)
 
+        if self.user_list_type is not None:
+            result['UserListType'] = self.user_list_type
+
         result['Users'] = []
         if self.users is not None:
             for k1 in self.users:
@@ -93,6 +99,9 @@ class ListVpcEndpointServiceUsersResponseBody(DaraModel):
                 temp_model = main_models.ListVpcEndpointServiceUsersResponseBodyUserARNs()
                 self.user_arns.append(temp_model.from_map(k1))
 
+        if m.get('UserListType') is not None:
+            self.user_list_type = m.get('UserListType')
+
         self.users = []
         if m.get('Users') is not None:
             for k1 in m.get('Users'):
@@ -106,7 +115,7 @@ class ListVpcEndpointServiceUsersResponseBodyUsers(DaraModel):
         self,
         user_id: int = None,
     ):
-        # The ID of the Alibaba Cloud account in the whitelist of the endpoint service.
+        # The Alibaba Cloud account ID in the service whitelist.
         self.user_id = user_id
 
     def validate(self):
@@ -134,7 +143,7 @@ class ListVpcEndpointServiceUsersResponseBodyUserARNs(DaraModel):
         self,
         user_arn: str = None,
     ):
-        # The whitelist in the format of ARN.
+        # The user whitelist entry in the ARN format.
         self.user_arn = user_arn
 
     def validate(self):

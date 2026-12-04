@@ -21,6 +21,7 @@ class GetVpcEndpointAttributeResponseBody(DaraModel):
         endpoint_type: str = None,
         payer: str = None,
         policy_document: str = None,
+        protected_enabled: bool = None,
         region_id: str = None,
         request_id: str = None,
         resource_group_id: str = None,
@@ -34,43 +35,43 @@ class GetVpcEndpointAttributeResponseBody(DaraModel):
     ):
         # The IP version. Valid values:
         # 
-        # - **IPv4**: Supports IPv4 only.
+        # - **IPv4**: IPv4.
         # 
-        # - **DualStack**: Supports both IPv4 and IPv6.
+        # - **DualStack**: Dual-stack.
         self.address_ip_version = address_ip_version
-        # The connection bandwidth of the endpoint, in Mbps.
+        # The connection bandwidth of the endpoint. Unit: Mbit/s.
         self.bandwidth = bandwidth
-        # The state of the endpoint connection. Valid values:
+        # The endpoint connection status. Valid values:
         # 
-        # - **Pending**: The connection is being modified.
+        # - **Pending**: The endpoint is being modified.
         # 
-        # - **Connecting**: The endpoint is connecting to the endpoint service.
+        # - **Connecting**: The endpoint is being connected.
         # 
-        # - **Connected**: The endpoint is connected to the endpoint service.
+        # - **Connected**: The endpoint is connected.
         # 
-        # - **Disconnecting**: The endpoint is disconnecting from the endpoint service.
+        # - **Disconnecting**: The endpoint is being disconnected.
         # 
-        # - **Disconnected**: The endpoint is not connected to the endpoint service.
+        # - **Disconnected**: The endpoint is disconnected.
         # 
         # - **Deleting**: The endpoint is being deleted.
         # 
-        # - **ServiceDeleted**: The associated endpoint service has been deleted.
+        # - **ServiceDeleted**: The associated endpoint service is deleted.
         self.connection_status = connection_status
-        # The time the endpoint was created.
+        # The time when the endpoint was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
         self.create_time = create_time
-        # The cross-region bandwidth, in Mbps.
+        # The cross-region bandwidth of the endpoint. Unit: Mbit/s.
         self.cross_region_bandwidth = cross_region_bandwidth
         # The business status of the endpoint. Valid values:
         # 
-        # - **Normal**: The endpoint is running as expected.
+        # - **Normal**: Normal.
         # 
-        # - **FinancialLocked**: The endpoint is locked due to an overdue payment.
+        # - **FinancialLocked**: Locked due to overdue payments.
         self.endpoint_business_status = endpoint_business_status
         # The description of the endpoint.
         self.endpoint_description = endpoint_description
         # The domain name of the endpoint.
         self.endpoint_domain = endpoint_domain
-        # The endpoint ID.
+        # The ID of the endpoint.
         self.endpoint_id = endpoint_id
         # The name of the endpoint.
         self.endpoint_name = endpoint_name
@@ -78,55 +79,63 @@ class GetVpcEndpointAttributeResponseBody(DaraModel):
         # 
         # - **Creating**: The endpoint is being created.
         # 
-        # - **Active**: The endpoint is available.
+        # - **Active**: The endpoint is active.
         # 
         # - **Pending**: The endpoint is being modified.
         # 
         # - **Deleting**: The endpoint is being deleted.
         self.endpoint_status = endpoint_status
-        # The type of the endpoint. Valid values:
+        # The endpoint type. Valid values:
         # 
-        # - **Interface**: an interface endpoint.
+        # - **Interface**: Interface endpoint.
         # 
-        # - **Reverse**: a reverse endpoint.
+        # - **Reverse**: Reverse endpoint.
         # 
-        # - **GatewayLoadBalancer**: a Gateway Load Balancer endpoint (GWLBe).
+        # - **GatewayLoadBalancer**: Gateway Load Balancer (GWLB) endpoint.
         self.endpoint_type = endpoint_type
         # The payer. Valid values:
         # 
-        # - **Endpoint**: the service consumer.
+        # - **Endpoint**: The service consumer.
         # 
-        # - **EndpointService**: the service provider.
+        # - **EndpointService**: The service provider.
         self.payer = payer
-        # The RAM policy. For more information about policy elements, see [Basic elements of a policy](https://help.aliyun.com/document_detail/93738.html).
+        # The RAM access policy. For more information about policy definitions, see [Policy elements](https://help.aliyun.com/document_detail/93738.html).
         self.policy_document = policy_document
-        # The ID of the region where the endpoint is located.
+        # Indicates whether managed protection is enabled for STS calls. Valid values:
+        # 
+        # - **true**: Enabled. After managed protection is enabled, only the user who created the endpoint can modify or delete the endpoint by using STS.
+        # 
+        # - **false**: Disabled.
+        # 
+        # This parameter is required.
+        self.protected_enabled = protected_enabled
+        # The region ID of the endpoint.
         self.region_id = region_id
         # The request ID.
         self.request_id = request_id
-        # The resource group ID.
+        # The ID of the resource group.
         self.resource_group_id = resource_group_id
-        # Indicates whether the endpoint and the endpoint service belong to the same Alibaba Cloud account. Valid values:
+        # Indicates whether the endpoint and the endpoint service belong to the same account. Valid values:
         # 
         # - **true**: Yes.
         # 
         # - **false**: No.
         self.resource_owner = resource_owner
-        # The ID of the associated endpoint service.
+        # The ID of the endpoint service associated with the endpoint.
         self.service_id = service_id
-        # The name of the associated endpoint service.
+        # The name of the endpoint service associated with the endpoint.
         self.service_name = service_name
-        # The region ID of the associated endpoint service.
+        # The region ID of the endpoint service associated with the endpoint.
         self.service_region_id = service_region_id
-        # The ID of the VPC to which the endpoint belongs.
+        # The ID of the virtual private cloud (VPC) to which the endpoint belongs.
         self.vpc_id = vpc_id
-        # Indicates whether the endpoint service\\"s domain name resolves to the endpoint\\"s IP address in the nearest zone. Valid values:
+        # Indicates whether nearest resolution is supported for the domain name of the endpoint service. Valid values:
         # 
         # - **true**: Yes.
         # 
         # - **false**: No.
         self.zone_affinity_enabled = zone_affinity_enabled
-        # The number of private IP addresses for the elastic network interface (ENI) in each zone. This value is always **1**.
+        # The number of private IP addresses of the elastic network interface (ENI) in each zone. Valid value: **1**.
         self.zone_private_ip_address_count = zone_private_ip_address_count
 
     def validate(self):
@@ -178,6 +187,9 @@ class GetVpcEndpointAttributeResponseBody(DaraModel):
 
         if self.policy_document is not None:
             result['PolicyDocument'] = self.policy_document
+
+        if self.protected_enabled is not None:
+            result['ProtectedEnabled'] = self.protected_enabled
 
         if self.region_id is not None:
             result['RegionId'] = self.region_id
@@ -254,6 +266,9 @@ class GetVpcEndpointAttributeResponseBody(DaraModel):
 
         if m.get('PolicyDocument') is not None:
             self.policy_document = m.get('PolicyDocument')
+
+        if m.get('ProtectedEnabled') is not None:
+            self.protected_enabled = m.get('ProtectedEnabled')
 
         if m.get('RegionId') is not None:
             self.region_id = m.get('RegionId')

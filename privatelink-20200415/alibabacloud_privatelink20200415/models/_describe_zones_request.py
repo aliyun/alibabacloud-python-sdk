@@ -13,23 +13,28 @@ class DescribeZonesRequest(DaraModel):
         service_resource_type: str = None,
     ):
         # Specifies whether this is a cross-region scenario. Default value: false.
+        # 
+        # Set CrossRegion to true and use it together with CrossRegionSide in the following scenarios:
+        # - **As a service consumer**: You need to create a cross-region endpoint to connect to an endpoint service in another region. To query the zones in the current region that support cross-region endpoints, set CrossRegion to true and CrossRegionSide to Endpoint.
+        # 
+        # - **As a service provider**: You need to share an endpoint service across regions with service consumers in other regions. To query the zones in the current region that support cross-region sharing, set CrossRegion to true and CrossRegionSide to EndpointService.
         self.cross_region = cross_region
-        # Specifies whether to query the active zones for the initiator side or the service side in a cross-region connection. Valid values:
+        # Specifies whether to query the zone active status for the initiator side or the service side in a cross-region connection. Valid values:
         # - **Endpoint** (default): endpoint.
         # - **EndpointService**: endpoint service.
         # 
         # > This parameter takes effect only when CrossRegion is set to true.
         self.cross_region_side = cross_region_side
-        # The ID of the region where the zones reside. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to query the region ID.
+        # The region ID of the zones. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to query region IDs.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The zones supported by PrivateLink in a region depend on the backend service resource type. You can specify the service resource type when querying the zones supported by PrivateLink. Valid values:
+        # The zone active status of PrivateLink in a region depends on the EPS resource type. You can specify the EPS resource type when querying the list of zones supported by PrivateLink. Valid values:
         # 
-        # - **slb** (default): Classic Load Balancer (CLB), the service resource type is classic load balancing.
-        # - **alb**: Application Load Balancer (ALB), the service resource type is application load balancing.
-        # - **nlb**: Network Load Balancer (NLB), the service resource type is network load balancing.
-        # - **gwlb**: Gateway Load Balancer (GWLB), the service resource type is gateway load balancing.
+        # - **slb** (default): the EPS resource type is Classic Load Balancing (CLB).
+        # - **alb**: the EPS resource type is Application Load Balancing (ALB).
+        # - **nlb**: the EPS resource type is Network Load Balancing (NLB).
+        # - **gwlb**: the EPS resource type is Gateway Load Balancer (GWLB).
         self.service_resource_type = service_resource_type
 
     def validate(self):

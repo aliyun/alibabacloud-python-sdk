@@ -18,17 +18,15 @@ class ListVpcEndpointServicesResponseBody(DaraModel):
     ):
         # The number of entries returned per page.
         self.max_results = max_results
-        # A pagination token for the next query. Valid values:
-        # 
-        # - If **NextToken** is empty, no further results exist.
-        # 
-        # - If **NextToken** has a value, use it as the starting token for the next query.
+        # The token for the next query. Valid values:
+        # - If **NextToken** is empty, no next query is to be sent.
+        # - If **NextToken** returns a value, the value indicates the token for the next query.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
-        # The collection of endpoint services.
+        # The endpoint services.
         self.services = services
-        # The total number of records.
+        # The total number of entries.
         self.total_count = total_count
 
     def validate(self):
@@ -108,59 +106,55 @@ class ListVpcEndpointServicesResponseBodyServices(DaraModel):
         tags: List[main_models.ListVpcEndpointServicesResponseBodyServicesTags] = None,
         zone_affinity_enabled: bool = None,
     ):
-        # The IP address version. Valid values:
+        # The IP version. Valid values:
         # 
-        # - **IPv4**: IPv4 type.
-        # 
-        # - **DualStack**: Dual-stack type.
+        # - **IPv4**: IPv4.
+        # - **DualStack**: Dual-stack.
         self.address_ip_version = address_ip_version
         # Specifies whether to automatically accept endpoint connections. Valid values:
         # 
-        # - **true**: Automatically accept endpoint connections.
+        # - **true**: Automatically accepts endpoint connections.
         # 
-        # - **false**: Do not automatically accept endpoint connections.
+        # - **false**: Does not automatically accept endpoint connections.
         self.auto_accept_enabled = auto_accept_enabled
-        # The default maximum bandwidth. Unit: Mbps.
+        # The default peak bandwidth of the connection. Unit: Mbit/s.
         self.connect_bandwidth = connect_bandwidth
-        # The time when the endpoint service was created.
+        # The time when the endpoint service was created. The time follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format. The time is displayed in UTC.
         self.create_time = create_time
-        # The maximum bandwidth of the endpoint connection. Unit: Mbps.
+        # The maximum bandwidth of the endpoint connection. Unit: Mbit/s.
         self.max_bandwidth = max_bandwidth
-        # The minimum bandwidth of the endpoint connection. Unit: Mbps.
+        # The minimum bandwidth of the endpoint connection. Unit: Mbit/s.
         self.min_bandwidth = min_bandwidth
         # The payer. Valid values:
         # 
-        # - **Endpoint**: the service consumer.
-        # 
-        # - **EndpointService**: the service provider.
+        # - **Endpoint**: The service consumer.
+        # - **EndpointService**: The service provider.
         self.payer = payer
-        # The region where the endpoint service is deployed.
+        # The region to which the endpoint service belongs.
         self.region_id = region_id
         # The ID of the resource group.
         self.resource_group_id = resource_group_id
         # The business status of the endpoint service. Valid values:
         # 
-        # - **Normal**: The endpoint service is running as expected.
+        # - **Normal**: Normal.
         # 
-        # - **FinancialLocked**: The endpoint service is locked due to an overdue payment.
+        # - **FinancialLocked**: Locked due to overdue payment.
         self.service_business_status = service_business_status
         # The description of the endpoint service.
         self.service_description = service_description
-        # The domain name of the endpoint service.
+        # The service domain name of the endpoint service.
         self.service_domain = service_domain
         # The ID of the endpoint service.
         self.service_id = service_id
         # The name of the endpoint service.
         self.service_name = service_name
-        # The type of the service resource. Valid values:
+        # The service resource type. Valid values:
         # 
-        # - **slb**: The service resource is a CLB instance.
+        # - **slb**: Classic Load Balancer (CLB) for traditional load balancing.
         # 
-        # - **alb**: The service resource is an ALB instance.
-        # 
-        # - **nlb**: The service resource is an NLB instance.
-        # 
-        # - **gwlb**: The service resource is a GWLB instance.
+        # - **alb**: Application Load Balancer (ALB) for application load balancing.
+        # - **nlb**: Network Load Balancer (NLB) for network load balancing.
+        # - **gwlb**: Gateway Load Balancer (GWLB) for gateway load balancing.
         self.service_resource_type = service_resource_type
         # The status of the endpoint service. Valid values:
         # 
@@ -172,7 +166,7 @@ class ListVpcEndpointServicesResponseBodyServices(DaraModel):
         # 
         # - **Deleting**: The endpoint service is being deleted.
         self.service_status = service_status
-        # Indicates whether the endpoint service supports IPv6. Valid values:
+        # Specifies whether the endpoint service supports IPv6. Valid values:
         # 
         # - **true**: Yes.
         # 
@@ -180,18 +174,16 @@ class ListVpcEndpointServicesResponseBodyServices(DaraModel):
         self.service_support_ipv_6 = service_support_ipv_6
         # The type of the endpoint service. Valid values:
         # 
-        # - **Interface**: an interface endpoint. You can add CLB, ALB, and NLB instances as service resources.
-        # 
-        # - **GatewayLoadBalancer**: a Gateway Load Balancer endpoint. You can add GWLB instances as service resources.
+        # -  **Interface**: The interface endpoint. You can add service resource types such as Classic Load Balancer (CLB) for traditional load balancing, Application Load Balancer (ALB) for application load balancing, and Network Load Balancer (NLB) for network load balancing.
+        # -  **GatewayLoadBalancer**: The Gateway Load Balancer endpoint (GWLBe). You can add Gateway Load Balancer (GWLB) for gateway load balancing as a service resource.
         self.service_type = service_type
-        # The list of regions supported by the endpoint service. Service consumers can initiate endpoint connections from these regions.
+        # The list of regions supported by the endpoint service. Service consumers can initiate endpoint connections from the regions in the list.
         self.supported_region_set = supported_region_set
         # The list of tags.
         self.tags = tags
-        # Specifies whether zonal affinity is enabled. Valid values:
+        # Specifies whether zone affinity is supported. Valid values:
         # 
         # - **true**: Yes.
-        # 
         # - **false**: No.
         self.zone_affinity_enabled = zone_affinity_enabled
 
@@ -400,21 +392,17 @@ class ListVpcEndpointServicesResponseBodyServicesSupportedRegionSet(DaraModel):
         # The business status of the region supported by the endpoint service. Valid values:
         # 
         # - **Normal**: Normal.
-        # 
-        # - **FinancialLocked**: Locked due to an overdue payment.
+        # - **FinancialLocked**: Locked due to overdue payment.
         self.region_business_status = region_business_status
         # The status of the region supported by the endpoint service. Valid values:
         # 
-        # - **Pending**: The status is being updated.
-        # 
+        # - **Pending**: The region is being modified.
         # - **Available**: The region is available.
-        # 
         # - **Deleting**: The region is being deleted.
-        # 
         # - **Failed**: The operation failed.
-        # 
         # - **Closed**: The region is closed.
         self.region_service_status = region_service_status
+        # **[Deprecated]** This field is deprecated. To obtain the ID of the region supported by the endpoint service, use SupportedRegionId.
         self.service_region_id = service_region_id
         # The ID of the region supported by the endpoint service.
         self.supported_region_id = supported_region_id

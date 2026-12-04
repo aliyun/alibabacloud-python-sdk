@@ -12,21 +12,19 @@ class ListVpcEndpointSecurityGroupsRequest(DaraModel):
         next_token: str = None,
         region_id: str = None,
     ):
-        # The ID of the endpoint that you want to query.
+        # The ID of the endpoint to query.
         # 
         # This parameter is required.
         self.endpoint_id = endpoint_id
-        # The number of entries to return on each page. Valid values:**1** to **50**. Default value: **50**.
+        # The number of entries per page. Valid values: **1** to **50**. Default value: **50**.
         self.max_results = max_results
-        # The pagination token that is used in the next request to retrieve a new page of results. Valid values:
-        # 
-        # - If this is your first request and no next requests are to be performed, you do not need to specify this parameter.
-        # 
-        # - If a next request is to be performed, set the parameter to the value of **NextToken** that is returned from the last call.
+        # Specifies whether there is a next query token. Valid values:
+        # - Leave this parameter empty for the first query or when no next query exists.
+        # - If a next query exists, set this parameter to the **NextToken** value returned by the previous API call.
         self.next_token = next_token
-        # The region ID of the endpoint that you want to query.
+        # The region ID of the endpoint to query.
         # 
-        # You can call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to query the most recent region list.
+        # You can call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to obtain the region ID.
         # 
         # This parameter is required.
         self.region_id = region_id

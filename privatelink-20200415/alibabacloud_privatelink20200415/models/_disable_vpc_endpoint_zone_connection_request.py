@@ -20,34 +20,32 @@ class DisableVpcEndpointZoneConnectionRequest(DaraModel):
         # You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters.
         self.client_token = client_token
         # Specifies whether to perform only a dry run, without performing the actual request. Valid values:
-        # 
-        # - **true**: performs only a dry run. The system checks the request for potential issues, including missing parameter values, incorrect request syntax, and service limits. If the request fails the dry run, an error message is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
-        # 
-        # - **false** (default): performs a dry run and performs the actual request. If the request passes the dry run, a 2xx HTTP status code is returned and the operation is performed.
+        # - **true**: performs only a dry run. The system checks the request for potential issues, including missing parameter values, incorrect request syntax, and service limits. If the request fails the dry run, an error code is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
+        # - **false** (default): performs a dry run and performs the actual request. If the request passes the dry run, an HTTP 2xx status code is returned and the operation is directly performed.
         self.dry_run = dry_run
         # The endpoint ID.
         # 
         # This parameter is required.
         self.endpoint_id = endpoint_id
-        # The ID of the region where the connection request from the endpoint is rejected.
+        # The region ID of the endpoint connection that you want to reject endpoint connection.
         # 
-        # You can call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to query the most recent region list.
+        # You can invoke the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to query the most recent region list.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # Specifies whether to close connections in the endpoint zone after migration. Valid values:
+        # Specifies whether to disconnect the legacy connection after smooth migration of EPS resource. Valid values:
         # 
-        # - **true**: yes
+        # - **true**: disconnects the legacy connection.
         # 
-        # - **false** (default): no
+        # - **false** (default): does not disconnect the legacy connection.
         # 
-        # > Set the value to true if you want to close connections in the endpoint zone after migration.
+        # > Set this property to true when you want to disconnect the legacy connection in the endpoint zone after smooth migration of EPS resource.
         self.replaced_resource = replaced_resource
         # The endpoint service ID.
         # 
         # This parameter is required.
         self.service_id = service_id
-        # The ID of the zone that is associated with the endpoint.
+        # The zone ID of the endpoint connection.
         # 
         # This parameter is required.
         self.zone_id = zone_id

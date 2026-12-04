@@ -12,14 +12,14 @@ class DescribeRegionsRequest(DaraModel):
     ):
         # The region ID.
         self.region_id = region_id
-        # The regions in which PrivateLink is available vary based on the service resource type. When you query the regions in which PrivateLink is available, you can specify a service resource type. Valid values:
+        # The EPS resource type. The regions supported by PrivateLink vary based on the EPS resource type. You can specify an EPS resource type when you query the regions supported by PrivateLink. Valid values:
         # 
-        # - **slb** (default): indicates that the service resource type is Classic Load Balancer (CLB).
-        # -  **alb**: indicates that the service resource type is Application Load Balancer (ALB).
-        # - **nlb**: indicates that the service resource type is Network Load Balancer (NLB).
-        # - **gwlb**: indicates that the service resource type is Gateway Load Balancer (GWLB).
+        # - **slb** (default): Classic Load Balancer (CLB) for load balancing.
+        # - **alb**: Application Load Balancer (ALB) for load balancing.
+        # - **nlb**: Network Load Balancer (NLB) for load balancing.
+        # - **gwlb**: Gateway Load Balancer (GWLB) for load balancing.
         # 
-        # - **ALL**: indicates all of the preceding service resource types.
+        # - **ALL**: All the preceding EPS resource types.
         self.service_resource_type = service_resource_type
 
     def validate(self):

@@ -18,11 +18,9 @@ class ListVpcEndpointServicesByEndUserResponseBody(DaraModel):
     ):
         # The number of entries returned per page.
         self.max_results = max_results
-        # The token that is used to retrieve the next page of results. Valid values:
-        # 
-        # - If this parameter is empty, all results have been returned.
-        # 
-        # - If a value is returned, use it in a subsequent request to retrieve the next page of results.
+        # The token for the next query. Valid values:
+        # - If **NextToken** is empty, no next query is available.
+        # - If **NextToken** returns a value, the value indicates the token used to start the next query.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
@@ -103,15 +101,13 @@ class ListVpcEndpointServicesByEndUserResponseBodyServices(DaraModel):
     ):
         # The IP version. Valid values:
         # 
-        # - **IPv4**: The service supports IPv4.
-        # 
-        # - **DualStack**: The service supports both IPv4 and IPv6 (dual stack).
+        # - **IPv4**: IPv4.
+        # - **DualStack**: dual-stack.
         self.address_ip_version = address_ip_version
-        # Specifies whether connection requests are automatically accepted. Valid values:
+        # Specifies whether to automatically accept endpoint connections. Valid values:
         # 
-        # - **true**: Connection requests are automatically accepted.
-        # 
-        # - **false**: Connection requests must be manually accepted.
+        # - **true**: automatically accepts endpoint connections.
+        # - **false**: does not automatically accept endpoint connections.
         self.auto_accept_enabled = auto_accept_enabled
         # The payer. Valid values:
         # 
@@ -121,40 +117,40 @@ class ListVpcEndpointServicesByEndUserResponseBodyServices(DaraModel):
         self.payer = payer
         # The ID of the resource group.
         self.resource_group_id = resource_group_id
-        # The domain name of the endpoint service.
+        # The domain name of the endpoint service that can be associated when you create an endpoint.
         self.service_domain = service_domain
-        # The ID of the endpoint service.
+        # The ID of the endpoint service that can be associated when you create an endpoint.
         self.service_id = service_id
-        # The name of the endpoint service.
+        # The name of the endpoint service that can be associated when you create an endpoint.
         self.service_name = service_name
-        # The service resource type.
+        # The service resource type. Valid values:
         # 
-        # - **slb**: A Classic Load Balancer (CLB) instance.
-        # 
-        # - **alb**: An Application Load Balancer (ALB) instance.
-        # 
-        # - **nlb**: A Network Load Balancer (NLB) instance.
+        # - **slb**: Classic Load Balancer (CLB).
+        # - **alb**: Application Load Balancer (ALB).
+        # - **nlb**: Network Load Balancer (NLB).
+        # - **gwlb**: Gateway Load Balancer (GWLB).
         self.service_resource_type = service_resource_type
         # Specifies whether the endpoint service supports IPv6. Valid values:
         # 
-        # - **true**: The endpoint service supports IPv6.
+        # - **true**: yes.
         # 
-        # - **false**: The endpoint service does not support IPv6.
+        # - **false**: no.
         self.service_support_ipv_6 = service_support_ipv_6
-        # The type of the endpoint service.
+        # The endpoint type. Valid values:
         # 
-        # The value is always **Interface**. This indicates an interface endpoint where you can add service resources such as Application Load Balancer (ALB), Classic Load Balancer (CLB), and Network Load Balancer (NLB).
+        # - **Interface**: interface endpoint. You can add Classic Load Balancer (CLB), Application Load Balancer (ALB), and Network Load Balancer (NLB) service resource types.
+        # - **GatewayLoadBalancer**: Gateway Load Balancer endpoint. You can add Gateway Load Balancer (GWLB) as a service resource.
         self.service_type = service_type
-        # A list of tags.
+        # The list of tags.
         self.tags = tags
+        # Specifies whether the endpoint service supports the endpoint policy. A value of true indicates that the policy is supported. A value of false indicates that the policy is not supported.
         self.vpc_endpoint_policy_supported = vpc_endpoint_policy_supported
-        # Specifies whether zone affinity is enabled. Valid values:
+        # Specifies whether nearest access is enabled for the endpoint domain name connected to the service. Valid values:
         # 
-        # - **true**: Zone affinity is enabled.
-        # 
-        # - **false**: Zone affinity is disabled.
+        # - **true**: yes.
+        # - **false**: no.
         self.zone_affinity_enabled = zone_affinity_enabled
-        # The zones where the endpoint service is available.
+        # The zones of the endpoint service that can be associated when you create an endpoint.
         self.zones = zones
 
     def validate(self):
@@ -269,9 +265,9 @@ class ListVpcEndpointServicesByEndUserResponseBodyServicesTags(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The tag key.
+        # The tag key of the instance.
         self.key = key
-        # The tag value.
+        # The tag value of the instance.
         self.value = value
 
     def validate(self):

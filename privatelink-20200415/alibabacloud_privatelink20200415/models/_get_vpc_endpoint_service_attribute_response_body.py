@@ -33,93 +33,85 @@ class GetVpcEndpointServiceAttributeResponseBody(DaraModel):
         zone_affinity_enabled: bool = None,
         zones: List[str] = None,
     ):
-        # The IP address version. Valid values:
+        # The IP version. Valid values:
         # 
-        # - **IPv4**: The IPv4 address family.
-        # 
-        # - **DualStack**: The dual stack IP address family.
+        # - **IPv4**: IPv4.
+        # - **DualStack**: Dual-stack.
         self.address_ip_version = address_ip_version
         # Specifies whether to automatically accept endpoint connections. Valid values:
         # 
-        # - **true**: Endpoint connections are automatically accepted.
+        # - **true**: Automatically accepts endpoint connections.
         # 
-        # - **false**: Endpoint connections are not automatically accepted.
+        # - **false**: Does not automatically accept endpoint connections.
         self.auto_accept_enabled = auto_accept_enabled
-        # The default maximum bandwidth of an endpoint connection, in Mbps. Valid values are **100 to 10,240**.
+        # The default connection bandwidth. Unit: Mbps. Valid values: **100 to 10240**.
         self.connect_bandwidth = connect_bandwidth
-        # The time the service was created.
+        # The time when the endpoint service was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
         self.create_time = create_time
-        # The maximum bandwidth of the endpoint connection, in Mbps.
+        # The maximum bandwidth of the endpoint connection. Unit: Mbps.
         self.max_bandwidth = max_bandwidth
-        # The minimum bandwidth of the endpoint connection, in Mbps.
+        # The minimum bandwidth of the endpoint connection. Unit: Mbps.
         self.min_bandwidth = min_bandwidth
-        # The party that pays for the service. Valid values:
+        # The payer. Valid values:
         # 
         # - **Endpoint**: The service consumer.
-        # 
         # - **EndpointService**: The service provider.
         self.payer = payer
-        # The region where the service is deployed.
+        # The region to which the endpoint service belongs.
         self.region_id = region_id
         # The request ID.
         self.request_id = request_id
         # The ID of the resource group.
         self.resource_group_id = resource_group_id
-        # The business status of the service. Valid values:
+        # The business status of the endpoint service. Valid values:
         # 
-        # - **Normal**: The service is operating normally.
+        # - **Normal**: Normal.
         # 
-        # - **FinancialLocked**: The endpoint service is locked due to an overdue payment.
+        # - **FinancialLocked**: Locked due to overdue payments.
         self.service_business_status = service_business_status
-        # The description of the service.
+        # The description of the endpoint service.
         self.service_description = service_description
-        # The domain name of the service.
+        # The service domain name of the endpoint service.
         self.service_domain = service_domain
-        # The ID of the service.
+        # The ID of the endpoint service.
         self.service_id = service_id
-        # The name of the service.
+        # The name of the endpoint service.
         self.service_name = service_name
-        # The type of the service resource. Valid values:
+        # The service resource type. Valid values:
         # 
-        # - **slb**: The service resource is a Classic Load Balancer (CLB).
-        # 
-        # - **alb**: The service resource is an Application Load Balancer (ALB).
-        # 
-        # - **nlb**: The service resource is a Network Load Balancer (NLB).
-        # 
-        # - **gwlb**: The service resource is a Gateway Load Balancer (GWLB).
+        # - **slb**: The service resource type is Classic Load Balancer (CLB).
+        # - **alb**: The service resource type is Application Load Balancer (ALB).
+        # - **nlb**: The service resource type is Network Load Balancer (NLB).
+        # - **gwlb**: The service resource type is Gateway Load Balancer (GWLB).
         self.service_resource_type = service_resource_type
-        # The status of the service. Valid values:
+        # The status of the endpoint service. Valid values:
         # 
-        # - **Creating**: The service is being created.
+        # - **Creating**: Creating.
         # 
-        # - **Pending**: The service is being updated.
+        # - **Pending**: Updating.
         # 
-        # - **Active**: The service is available.
+        # - **Active**: Active.
         # 
-        # - **Deleting**: The service is being deleted.
+        # - **Deleting**: Deleting.
         self.service_status = service_status
-        # Specifies whether the service supports IPv6. Valid values:
+        # Specifies whether the endpoint service supports IPv6. Valid values:
         # 
-        # - **true**: The service supports IPv6.
-        # 
-        # - **false** (default): The service does not support IPv6.
+        # - **true**: Yes.
+        # - **false** (default): No.
         self.service_support_ipv_6 = service_support_ipv_6
-        # The endpoint type.
+        # The endpoint type. Valid values:
         # 
-        # - **Interface**: An interface endpoint. You can add Classic Load Balancer (CLB), Application Load Balancer (ALB), and Network Load Balancer (NLB) instances as service resources.
-        # 
-        # - **GatewayLoadBalancer**: A gateway endpoint. You can add Gateway Load Balancer (GWLB) instances as service resources.
+        # - **Interface**: Interface endpoint. You can add service resource types such as Classic Load Balancer (CLB), Application Load Balancer (ALB), and Network Load Balancer (NLB).
+        # - **GatewayLoadBalancer**: Gateway Load Balancer endpoint (GWLBe). You can add Gateway Load Balancer (GWLB) as a service resource.
         self.service_type = service_type
-        # The regions where the service is supported. Service consumers can create endpoint connections to the service from these regions.
+        # The list of regions supported by the endpoint service. Service consumers can initiate endpoint connections from the regions in the list.
         self.supported_region_set = supported_region_set
-        # Specifies whether zone affinity is enabled. Valid values:
+        # Specifies whether zone affinity is enabled for the endpoint domain name. Valid values:
         # 
-        # - **true** (default): Zone affinity is enabled.
-        # 
-        # - **false**: Zone affinity is disabled.
+        # - **true** (default): Yes.
+        # - **false**: No.
         self.zone_affinity_enabled = zone_affinity_enabled
-        # The zones where the service is available.
+        # The list of zones to which the service resources belong.
         self.zones = zones
 
     def validate(self):
@@ -284,26 +276,22 @@ class GetVpcEndpointServiceAttributeResponseBodySupportedRegionSet(DaraModel):
         service_region_id: str = None,
         supported_region_id: str = None,
     ):
-        # The business status of the endpoint service in the supported region. Valid values:
+        # The business status of the region supported by the endpoint service. Valid values:
         # 
-        # - **Normal**: The service is operating normally in the supported region.
-        # 
-        # - **FinancialLocked**: The endpoint service is locked due to an overdue payment.
+        # - **Normal**: Normal.
+        # - **FinancialLocked**: Locked due to overdue payments.
         self.region_business_status = region_business_status
-        # The status of the endpoint service in the supported region. Valid values:
+        # The status of the region supported by the endpoint service. Valid values:
         # 
-        # - **Pending**: The supported region is being modified.
-        # 
-        # - **Available**: The service is available in the supported region.
-        # 
-        # - **Deleting**: The supported region is being deleted.
-        # 
-        # - **Failed**: The service failed to be deployed in the supported region.
-        # 
-        # - **Closed**: The endpoint service is not available in the supported region.
+        # - **Pending**: Updating.
+        # - **Available**: Available.
+        # - **Deleting**: Deleting.
+        # - **Failed**: Failed.
+        # - **Closed**: Closed.
         self.region_service_status = region_service_status
+        # **[Deprecated]** This field is deprecated. To obtain the ID of the region supported by the endpoint service, refer to SupportedRegionId.
         self.service_region_id = service_region_id
-        # The ID of the supported region.
+        # The ID of the region supported by the endpoint service.
         self.supported_region_id = supported_region_id
 
     def validate(self):

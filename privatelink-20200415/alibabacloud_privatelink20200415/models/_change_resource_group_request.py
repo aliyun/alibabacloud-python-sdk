@@ -11,19 +11,19 @@ class ChangeResourceGroupRequest(DaraModel):
         resource_id: str = None,
         resource_type: str = None,
     ):
-        # The resource group ID.
+        # The ID of the target resource group.
         # 
         # This parameter is required.
         self.resource_group_id = resource_group_id
-        # The resource IDs. You can specify up to 50 resource IDs.
+        # The ID of the PrivateLink resource for which you want to change the resource group.
         # 
         # This parameter is required.
         self.resource_id = resource_id
-        # The type of resource. Valid values:
+        # The resource type. Valid values:
         # 
-        # - **VpcEndpoint**: endpoint
+        # - **VpcEndpoint** (default): endpoint.
         # 
-        # - **VpcEndpointService**: endpoint service
+        # - **VpcEndpointService**: endpoint service.
         self.resource_type = resource_type
 
     def validate(self):

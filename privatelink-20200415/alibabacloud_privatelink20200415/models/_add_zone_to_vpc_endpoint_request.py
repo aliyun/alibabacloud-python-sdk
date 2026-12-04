@@ -20,33 +20,31 @@ class AddZoneToVpcEndpointRequest(DaraModel):
         # 
         # You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters.
         self.client_token = client_token
-        # Specifies whether to perform only a dry run, without performing the actual request. Valid values:
-        # 
-        # - **true**: performs only a dry run. The system checks the request for potential issues, including missing parameter values, incorrect request syntax, and service limits. If the request fails the dry run, an error message is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
-        # 
-        # - **false** (default): performs a dry run and performs the actual request. If the request passes the dry run, a 2xx HTTP status code is returned and the operation is performed.
+        # Specifies whether to perform a dry run. Valid values:
+        # - **true**: performs a dry run without adding the zone. The system checks required parameters, request syntax, and service limits. If the request fails the dry run, the corresponding error is returned. If the request passes the dry run, the error code `DryRunOperation` is returned.
+        # - **false** (default): performs a dry run and sends the request. If the request passes the dry run, an HTTP 2xx status code is returned and the operation is performed.
         self.dry_run = dry_run
-        # The ID of the endpoint to which you want to add the zone.
+        # The ID of the endpoint to which you want to add a zone.
         # 
         # This parameter is required.
         self.endpoint_id = endpoint_id
-        # The IPv6 address of the endpoint ENI in the zone that you want to add.
+        # The IPv6 address of the endpoint elastic network interface (ENI) in the zone to add. You can specify an active IPv6 address in the vSwitch of the zone. The system automatically assigns an IPv6 address to the endpoint elastic network interface (ENI) from the network interface controller (NIC) if you do not specify one.
         self.ipv_6address = ipv_6address
-        # The region ID of the endpoint.
+        # The region ID of the endpoint to which you want to add a zone.
         # 
-        # You can call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to query the most recent region list.
+        # You can call [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) to query the most recent region list.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The ID of the vSwitch in the zone that you want to add. The system automatically creates an endpoint ENI in the vSwitch.
+        # The vSwitch in the zone to add. The system automatically creates an endpoint elastic network interface (ENI) in this vSwitch.
         # 
         # This parameter is required.
         self.v_switch_id = v_switch_id
-        # The ID of the zone that you want to add.
+        # The ID of the zone to add.
         # 
         # This parameter is required.
         self.zone_id = zone_id
-        # The IP address of the endpoint elastic network interface (ENI) in the zone that you want to add.
+        # The IP address of the endpoint elastic network interface (ENI) in the zone to add. You can specify an active IP address in the vSwitch of the zone. The system automatically assigns an IP address to the endpoint elastic network interface (ENI) from the network interface controller (NIC) if you do not specify one.
         self.ip = ip
 
     def validate(self):

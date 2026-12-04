@@ -20,13 +20,11 @@ class ListVpcEndpointServicesByEndUserRequest(DaraModel):
         service_type: str = None,
         tag: List[main_models.ListVpcEndpointServicesByEndUserRequestTag] = None,
     ):
-        # The number of entries to return on each page. Valid values: **1** to **1000**. Default value: **50**.
+        # The number of entries to return per page. Valid values: **1** to **1000**. Default value: **50**.
         self.max_results = max_results
-        # The pagination token.
-        # 
-        # - If this is your first request, do not specify this parameter.
-        # 
-        # - If more results are available, set this parameter to the **NextToken** value from the previous response to retrieve the next page.
+        # The token for the next query. Valid values:
+        # - If this is the first query or no next query is to be sent, leave this parameter empty.
+        # - If a next query is to be sent, set this parameter to the **NextToken** value returned from the previous API call.
         self.next_token = next_token
         # The region ID.
         # 
@@ -34,19 +32,20 @@ class ListVpcEndpointServicesByEndUserRequest(DaraModel):
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The resource group ID.
+        # The ID of the resource group.
         self.resource_group_id = resource_group_id
         # The ID of the endpoint service.
         self.service_id = service_id
         # The name of the endpoint service.
         self.service_name = service_name
-        # The region ID of the endpoint service.
+        # The ID of the region to which the endpoint service belongs.
         self.service_region_id = service_region_id
-        # The type of the endpoint service.
+        # The endpoint type. Valid values:
         # 
-        # Only **Interface** is supported. An interface endpoint allows you to use Application Load Balancers (ALBs), Classic Load Balancers (CLBs), and Network Load Balancers (NLBs) as service resources.
+        # - **Interface**: interface endpoint. You can add Classic Load Balancer (CLB), Application Load Balancer (ALB), and Network Load Balancer (NLB) service resource types.
+        # - **GatewayLoadBalancer**: Gateway Load Balancer endpoint. You can add Gateway Load Balancer (GWLB) as a service resource.
         self.service_type = service_type
-        # A list of tags to filter resources. You can specify up to 20 tags.
+        # The list of tags.
         self.tag = tag
 
     def validate(self):
@@ -131,13 +130,13 @@ class ListVpcEndpointServicesByEndUserRequestTag(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The key of the tag. The tag key cannot be an empty string.
+        # The tag key of the instance. You can specify up to 20 tag keys. The tag key cannot be an empty string.
         # 
-        # The tag key can be up to 64 characters in length. It cannot start with `aliyun` or `acs:` and cannot contain `http://` or `https://`.
+        # The tag key can be up to 64 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
         self.key = key
-        # The value of the tag. The tag value can be an empty string.
+        # The tag value of the instance. You can specify up to 20 tag values. The tag value can be an empty string.
         # 
-        # The tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:` and cannot contain `http://` or `https://`.
+        # The tag value can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
         self.value = value
 
     def validate(self):

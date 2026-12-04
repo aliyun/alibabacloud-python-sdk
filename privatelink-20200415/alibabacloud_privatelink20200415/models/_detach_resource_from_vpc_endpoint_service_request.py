@@ -17,37 +17,34 @@ class DetachResourceFromVpcEndpointServiceRequest(DaraModel):
     ):
         # The client token that is used to ensure the idempotence of the request.
         # 
-        # Generate a unique token for each request. The token can contain only ASCII characters.
+        # You can use the client to generate the token, but you must make sure that the token is unique among different requests. **ClientToken** supports only ASCII characters.
         self.client_token = client_token
         # Specifies whether to perform a dry run. Valid values:
-        # 
-        # - **true**: Performs a dry run. The system checks the request for potential issues, including missing required parameters, incorrect request format, and service limits. If the request fails the dry run, an error message is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
-        # 
-        # - **false** (default): Sends the request. If the request passes the check, an HTTP 2xx status code is returned and the operation is performed.
+        # - **true**: performs a dry run without removing the service resource. The system checks the required parameters, request syntax, and business restrictions. If the check fails, the corresponding error is returned. If the check succeeds, the error code `DryRunOperation` is returned.
+        # - **false** (default): performs a dry run and sends the request. If the check succeeds, an HTTP 2xx status code is returned and the operation is performed.
         self.dry_run = dry_run
-        # The ID of the region where the endpoint service is deployed. Call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to get a region ID.
+        # The region ID of the endpoint service from which you want to remove a service resource. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to query the region ID.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The ID of the service resource.
+        # The service resource ID.
         # 
         # This parameter is required.
         self.resource_id = resource_id
-        # The type of the service resource.
+        # The type of the service resource. Valid values:
         # 
         # - **slb**: Classic Load Balancer (CLB).
         # 
         # - **alb**: Application Load Balancer (ALB).
         # 
         # - **nlb**: Network Load Balancer (NLB).
-        # 
         # - **gwlb**: Gateway Load Balancer (GWLB).
         self.resource_type = resource_type
-        # The ID of the endpoint service from which you want to remove the service resource.
+        # The ID of the endpoint service from which you want to remove a service resource.
         # 
         # This parameter is required.
         self.service_id = service_id
-        # The ID of the zone. This parameter is required if the service resource is an ALB, a NLB, or a GWLB. Call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to get a zone ID.
+        # The zone of the endpoint service from which you want to remove a service resource. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to query the region ID. ZoneId is required when the service resource type is ALB, NLB, or GWLB.
         self.zone_id = zone_id
 
     def validate(self):

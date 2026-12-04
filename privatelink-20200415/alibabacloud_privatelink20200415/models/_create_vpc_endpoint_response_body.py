@@ -25,71 +25,70 @@ class CreateVpcEndpointResponseBody(DaraModel):
         vpc_id: str = None,
         zone_affinity_enabled: bool = None,
     ):
-        # The IP version of the endpoint. Valid values:
+        # The IP version. Valid values:
         # 
         # - **IPv4**: IPv4 (default).
-        # 
-        # - **DualStack**: Dual-stack.
+        # - **DualStack**: dual-stack.
         self.address_ip_version = address_ip_version
-        # The bandwidth of the endpoint connection, in Mbps.
+        # The connection bandwidth of the endpoint. Unit: Mbit/s.
         self.bandwidth = bandwidth
-        # The connection status of the endpoint. Valid values:
+        # The endpoint connection status. Valid values:
         # 
-        # - **Pending**: The endpoint is being modified.
+        # - **Pending**: Updating.
         # 
-        # - **Connecting**: The endpoint is being connected.
+        # - **Connecting**: Connecting.
         # 
-        # - **Connected**: The endpoint is connected.
+        # - **Connected**: Connected.
         # 
-        # - **Disconnecting**: The endpoint is being disconnected.
+        # - **Disconnecting**: Disconnecting.
         # 
-        # - **Disconnected**: The endpoint is disconnected.
+        # - **Disconnected**: Disconnected.
         # 
-        # - **Deleting**: The endpoint is being deleted.
+        # - **Deleting**: Deleting.
         self.connection_status = connection_status
-        # The time the endpoint was created.
+        # The time when the endpoint was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
         self.create_time = create_time
-        # The cross-region bandwidth in Mbps. This parameter is returned only when the endpoint and the endpoint service are in different regions.
+        # The cross-region bandwidth of the endpoint. This parameter is returned only when the endpoint and the endpoint service are in different regions. Unit: Mbit/s.
         self.cross_region_bandwidth = cross_region_bandwidth
         # The business status of the endpoint. Valid values:
         # 
-        # - **Normal**: The endpoint is running as expected.
+        # - **Normal**: Normal.
         # 
-        # - **FinancialLocked**: The endpoint is locked due to overdue payments.
+        # - **FinancialLocked**: Locked due to overdue payment.
         self.endpoint_business_status = endpoint_business_status
         # The description of the endpoint.
         self.endpoint_description = endpoint_description
         # The endpoint domain name.
         self.endpoint_domain = endpoint_domain
-        # The ID of the endpoint.
+        # The endpoint ID.
         self.endpoint_id = endpoint_id
         # The name of the endpoint.
         self.endpoint_name = endpoint_name
         # The status of the endpoint. Valid values:
         # 
-        # - **Creating**: The endpoint is being created.
+        # - **Creating**: Creating.
         # 
-        # - **Active**: The endpoint is available.
+        # - **Active**: Active.
         # 
-        # - **Pending**: The endpoint is being modified.
+        # - **Pending**: Updating.
         # 
-        # - **Deleting**: The endpoint is being deleted.
+        # - **Deleting**: Deleting.
         self.endpoint_status = endpoint_status
         # The request ID.
         self.request_id = request_id
-        # The ID of the associated endpoint service.
+        # The ID of the endpoint service that is associated with the endpoint.
         self.service_id = service_id
-        # The name of the associated endpoint service.
+        # The name of the endpoint service that is associated with the endpoint.
         self.service_name = service_name
         # The region ID of the endpoint service.
         self.service_region_id = service_region_id
-        # The ID of the VPC that contains the endpoint.
+        # The VPC to which the endpoint belongs.
         self.vpc_id = vpc_id
-        # Indicates whether zone affinity is enabled. Valid values:
+        # Indicates whether nearest resolution is supported for the endpoint domain name of the connected service. Valid values:
         # 
-        # - **true**: Zone affinity is enabled.
+        # - **true**: Yes.
         # 
-        # - **false**: Zone affinity is disabled.
+        # - **false**: No.
         self.zone_affinity_enabled = zone_affinity_enabled
 
     def validate(self):

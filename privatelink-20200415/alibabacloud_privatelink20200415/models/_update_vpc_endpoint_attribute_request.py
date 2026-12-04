@@ -19,56 +19,46 @@ class UpdateVpcEndpointAttributeRequest(DaraModel):
         reset_policy: bool = None,
         zone_affinity_enabled: bool = None,
     ):
-        # The protocol version. Valid values:
+        # The IP version. Valid values:
         # 
         # - **IPv4**: IPv4.
-        # 
         # - **DualStack**: dual-stack.
-        # 
-        # > To enable dual-stack for an endpoint, the associated endpoint service and the endpoint\\"s VPC must also support dual-stack.
+        # > To enable dual-stack for an endpoint, both the endpoint service to which the endpoint is connected and the VPC where the endpoint is deployed must support dual-stack.
         self.address_ip_version = address_ip_version
-        # The client token that is used to ensure the idempotence of the request.
-        # 
-        # You must generate a unique value for this parameter. The token can contain only ASCII characters.
+        # The client token that is used to ensure the idempotence of the request. You can generate the value on your client, but you must ensure that the value is unique among different requests. The **ClientToken** parameter supports only ASCII characters.
         self.client_token = client_token
-        # The cross-region bandwidth in Mbps. This parameter applies only when the endpoint and its associated endpoint service are in different regions. Valid values:
+        # The cross-region bandwidth. This parameter is required only when the endpoint and the endpoint service are in different regions. Unit: Mbit/s. Valid values:
         # 
         # - **Minimum value**: 100.
-        # 
-        # - **Maximum value**: The value is limited by your account quota. For more information, see [Quotas and limits](https://help.aliyun.com/zh/privatelink/quotas-and-limits?spm=a2c4g.11174283.help-menu-search-120462.d_0).
-        # 
-        # > You can specify this parameter only for cross-region endpoints.
+        # - **Maximum value**: limited by the quota of the current account. For more information, see [Quotas and limits](https://www.alibabacloud.com/help/en/privatelink/quotas-and-limits).
+        # > To specify this parameter, make sure that the endpoint is a cross-region endpoint.
         self.cross_region_bandwidth = cross_region_bandwidth
         # Specifies whether to perform a dry run. Valid values:
-        # 
-        # - **true**: Performs a dry run. The system checks the required parameters, request format, and service limits. If the request fails the check, the system returns an error message. If the request passes the check, the system returns the `DryRunOperation` error code.
-        # 
-        # - **false** (Default): Sends a normal request. If the request passes the check, the system performs the operation and returns a 2xx HTTP status code.
+        # - **true**: sends a dry run request. The system does not update gateway endpoint attribute. The system checks whether required parameters are specified, the request format is valid, and the service limits are met. If the request fails the dry run, the corresponding error is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
+        # - **false** (default): sends a normal request. If the request passes the dry run, an HTTP 2xx status code is returned and the operation is performed.
         self.dry_run = dry_run
-        # The new description for the endpoint.
+        # The description of the endpoint.
         # 
-        # The description must be 2 to 256 characters in length and cannot start with `http://` or `https://`.
+        # The description must be 2 to 256 characters in length, and cannot start with `http://` or `https://`.
         self.endpoint_description = endpoint_description
-        # The ID of the endpoint to modify.
+        # The ID of the endpoint that you want to modify.
         # 
         # This parameter is required.
         self.endpoint_id = endpoint_id
-        # The new name for the endpoint.
-        # 
-        # The name must be 2 to 128 characters in length, start with a letter or a Chinese character, and can contain digits, hyphens (-), and underscores (_).
+        # The name of the endpoint. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and can contain digits, hyphens (-), and underscores (_).
         self.endpoint_name = endpoint_name
-        # The RAM access policy. For more information, see [Basic elements of a RAM policy](https://help.aliyun.com/document_detail/93738.html).
+        # The RAM access policy. For more information about access policy definitions, see [Basic elements of an access policy](https://help.aliyun.com/document_detail/93738.html).
         self.policy_document = policy_document
-        # The region ID of the endpoint. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to obtain the region ID.
+        # The region ID of the endpoint that you want to modify. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to query the region ID.
         # 
         # This parameter is required.
         self.region_id = region_id
+        # Resets the policy to the default policy.
         self.reset_policy = reset_policy
-        # Specifies whether to enable zone affinity for domain name resolution of the endpoint service. Valid values:
+        # Specifies whether to support nearest access resolution for the endpoint domain name of the connected service. Valid values:
         # 
-        # - **true**: Enables zone affinity.
-        # 
-        # - **false**: Disables zone affinity.
+        # - **true**: yes.
+        # - **false**: no.
         self.zone_affinity_enabled = zone_affinity_enabled
 
     def validate(self):

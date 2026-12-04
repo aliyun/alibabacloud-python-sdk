@@ -13,7 +13,7 @@ class DescribeZonesResponseBody(DaraModel):
         request_id: str = None,
         zones: main_models.DescribeZonesResponseBodyZones = None,
     ):
-        # 请求ID。
+        # The request ID.
         self.request_id = request_id
         self.zones = zones
 

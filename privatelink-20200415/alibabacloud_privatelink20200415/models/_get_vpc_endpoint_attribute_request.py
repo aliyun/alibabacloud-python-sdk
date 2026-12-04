@@ -10,13 +10,13 @@ class GetVpcEndpointAttributeRequest(DaraModel):
         endpoint_id: str = None,
         region_id: str = None,
     ):
-        # The ID of the endpoint.
+        # The ID of the endpoint whose attributes you want to retrieve.
         # 
         # This parameter is required.
         self.endpoint_id = endpoint_id
-        # The region ID of the endpoint.
+        # The region ID of the endpoint whose attributes you want to retrieve.
         # 
-        # You can call the [DescribeRegions](https://help.aliyun.com/document_detail/448570.html) operation to obtain the region ID.
+        # You can call the [DescribeRegions](https://help.aliyun.com/document_detail/448570.html) operation to query the region ID.
         # 
         # This parameter is required.
         self.region_id = region_id
