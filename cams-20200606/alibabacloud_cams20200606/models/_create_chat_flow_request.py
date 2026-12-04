@@ -16,6 +16,7 @@ class CreateChatFlowRequest(DaraModel):
         flow_trigger_type: str = None,
         life_cycle_extend_data: Dict[str, str] = None,
         life_cycle_extend_data_v2: Dict[str, Any] = None,
+        mode: str = None,
         owner_id: int = None,
         remark: str = None,
         resource_owner_account: str = None,
@@ -41,12 +42,14 @@ class CreateChatFlowRequest(DaraModel):
         self.life_cycle_extend_data = life_cycle_extend_data
         # The lifecycle extension input parameters.
         self.life_cycle_extend_data_v2 = life_cycle_extend_data_v2
+        # The creation mode.
+        self.mode = mode
         self.owner_id = owner_id
-        # The flow remark.
+        # The remark of the flow.
         self.remark = remark
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The flow title.
+        # The title of the flow.
         self.title = title
 
     def validate(self):
@@ -77,6 +80,9 @@ class CreateChatFlowRequest(DaraModel):
 
         if self.life_cycle_extend_data_v2 is not None:
             result['LifeCycleExtendDataV2'] = self.life_cycle_extend_data_v2
+
+        if self.mode is not None:
+            result['Mode'] = self.mode
 
         if self.owner_id is not None:
             result['OwnerId'] = self.owner_id
@@ -117,6 +123,9 @@ class CreateChatFlowRequest(DaraModel):
 
         if m.get('LifeCycleExtendDataV2') is not None:
             self.life_cycle_extend_data_v2 = m.get('LifeCycleExtendDataV2')
+
+        if m.get('Mode') is not None:
+            self.mode = m.get('Mode')
 
         if m.get('OwnerId') is not None:
             self.owner_id = m.get('OwnerId')

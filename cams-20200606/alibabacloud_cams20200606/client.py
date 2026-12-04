@@ -2307,6 +2307,8 @@ class Client(OpenApiClient):
             query['LifeCycleExtendData'] = request.life_cycle_extend_data_shrink
         if not DaraCore.is_null(request.life_cycle_extend_data_v2shrink):
             query['LifeCycleExtendDataV2'] = request.life_cycle_extend_data_v2shrink
+        if not DaraCore.is_null(request.mode):
+            query['Mode'] = request.mode
         if not DaraCore.is_null(request.owner_id):
             query['OwnerId'] = request.owner_id
         if not DaraCore.is_null(request.remark):
@@ -2365,6 +2367,8 @@ class Client(OpenApiClient):
             query['LifeCycleExtendData'] = request.life_cycle_extend_data_shrink
         if not DaraCore.is_null(request.life_cycle_extend_data_v2shrink):
             query['LifeCycleExtendDataV2'] = request.life_cycle_extend_data_v2shrink
+        if not DaraCore.is_null(request.mode):
+            query['Mode'] = request.mode
         if not DaraCore.is_null(request.owner_id):
             query['OwnerId'] = request.owner_id
         if not DaraCore.is_null(request.remark):
@@ -2433,6 +2437,8 @@ class Client(OpenApiClient):
             query['ResourceOwnerAccount'] = request.resource_owner_account
         if not DaraCore.is_null(request.resource_owner_id):
             query['ResourceOwnerId'] = request.resource_owner_id
+        if not DaraCore.is_null(request.template_id):
+            query['TemplateId'] = request.template_id
         if not DaraCore.is_null(request.title):
             query['Title'] = request.title
         req = open_api_util_models.OpenApiRequest(
@@ -2479,6 +2485,8 @@ class Client(OpenApiClient):
             query['ResourceOwnerAccount'] = request.resource_owner_account
         if not DaraCore.is_null(request.resource_owner_id):
             query['ResourceOwnerId'] = request.resource_owner_id
+        if not DaraCore.is_null(request.template_id):
+            query['TemplateId'] = request.template_id
         if not DaraCore.is_null(request.title):
             query['Title'] = request.title
         req = open_api_util_models.OpenApiRequest(

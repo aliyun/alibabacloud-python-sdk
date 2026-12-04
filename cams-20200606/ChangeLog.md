@@ -1,3 +1,8 @@
+2026-12-04 Version: 5.4.2
+- Update API CreateChatFlow: add request parameters Mode.
+- Update API CreateChatFlowByImport: add request parameters TemplateId.
+
+
 2026-12-03 Version: 5.4.1
 - Generated python 2020-06-06 for cams.
 

@@ -15,9 +15,9 @@ class ChatappBindWabaResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The details of the access denial.
+        # The details about the access denial.
         self.access_denied_detail = access_denied_detail
-        # The request status code.
+        # The status code of the request.
         # 
         # - A value of OK indicates that the request is successful.
         # 

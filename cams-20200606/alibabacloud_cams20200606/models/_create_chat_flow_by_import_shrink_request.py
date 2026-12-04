@@ -14,20 +14,23 @@ class CreateChatFlowByImportShrinkRequest(DaraModel):
         remark: str = None,
         resource_owner_account: str = None,
         resource_owner_id: int = None,
+        template_id: int = None,
         title: str = None,
     ):
         # The business tenant code. Default value: ALICOM_OPAAS.
         self.biz_code = biz_code
         # The business extension information. Default value: an empty collection.
         self.biz_extend_shrink = biz_extend_shrink
-        # The imported flow DSL data, which is a JSON-formatted string. You can orchestrate the flow components on the canvas in the Flow Editor in advance, save the flow, and then click **Settings** > **Export** in the upper-right corner of the canvas to export and view it as a JSON data file.
+        # The imported flow DSL data, which is a JSON-formatted string. You can orchestrate flow components on the canvas in the flow editor in advance, save the flow, and then click **Settings** > **Export** in the upper-right corner of the canvas orchestration page to export and view it as a JSON data file.
         self.flow_view_model = flow_view_model
         self.owner_id = owner_id
-        # The remark of the flow.
+        # The flow remark.
         self.remark = remark
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The title of the flow.
+        # The template ID.
+        self.template_id = template_id
+        # The flow title.
         self.title = title
 
     def validate(self):
@@ -59,6 +62,9 @@ class CreateChatFlowByImportShrinkRequest(DaraModel):
         if self.resource_owner_id is not None:
             result['ResourceOwnerId'] = self.resource_owner_id
 
+        if self.template_id is not None:
+            result['TemplateId'] = self.template_id
+
         if self.title is not None:
             result['Title'] = self.title
 
@@ -86,6 +92,9 @@ class CreateChatFlowByImportShrinkRequest(DaraModel):
 
         if m.get('ResourceOwnerId') is not None:
             self.resource_owner_id = m.get('ResourceOwnerId')
+
+        if m.get('TemplateId') is not None:
+            self.template_id = m.get('TemplateId')
 
         if m.get('Title') is not None:
             self.title = m.get('Title')

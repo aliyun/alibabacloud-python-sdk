@@ -27,9 +27,9 @@ class ListChatappMessageRequest(DaraModel):
         template_code: str = None,
         user_number: str = None,
     ):
-        # The business number.
+        # The business phone number.
         # 
-        # - For a WhatsApp channel, you can view the business number on the [**Channel Management**](https://chatapp.console.aliyun.com/CustomerList) > **Management** > **WABA Management** > **Number Management** page.
+        # - For a WhatsApp channel, you can view the business phone number on the [**Channel Management**](https://chatapp.console.aliyun.com/CustomerList) > **Management** > **WABA Management** > **Number Management** page.
         # 
         # <props="intl">- For a Viber channel, you can view the Service ID on the [**Channel Management**](https://chatapp.console.aliyun.com/CustomerList) > **Management** > **Service Account Management** page.
         # 
@@ -37,9 +37,9 @@ class ListChatappMessageRequest(DaraModel):
         self.business_number = business_number
         # The channel type. Valid values:
         # 
-        # - **whatsapp**
+        # - **whatsapp**.
         # 
-        # - **viber**
+        # - **viber**.
         # 
         # This parameter is required.
         self.channel_type = channel_type
@@ -54,11 +54,12 @@ class ListChatappMessageRequest(DaraModel):
         # The end time. Format: YYYY-MM-DD HH:mm:ss.
         self.end_time_str = end_time_str
         # The message type. Valid values:
-        # - DOWN: downstream message.
-        # - UP: upstream message.
+        # - DOWN: Downstream message.
+        # - UP: Upstream message.
         self.event_action = event_action
-        # The batch message ID. You can view the batch message ID on the [**Channel Management**](https://chatapp.console.alibabacloud.com/CustomerList) > **Management** > **Message List** > **Batch Sending List** page.
+        # The batch message ID. You can view the batch message ID on the [**Channel Management**](https://chatapp.console.alibabacloud.com/CustomerList) > **Management** > **Message List** > **Batch Send List** page.
         self.group_message_id = group_message_id
+        # The message item.
         self.message_item = message_item
         # The message status.
         self.message_status = message_status
@@ -75,7 +76,7 @@ class ListChatappMessageRequest(DaraModel):
         self.start_time_str = start_time_str
         # The template code. You can view the template code on the [**Channel Management**](https://chatapp.console.aliyun.com/CustomerList) > **Management** > **Template Design** page.
         self.template_code = template_code
-        # The user phone number. This refers to the user phone number that you imported when sending messages on the [**Channel Management**](https://chatapp.console.aliyun.com/CustomerList) > **Management** > **Message Sending** page.
+        # The user phone number. This is the phone number that you imported when sending messages on the [**Channel Management**](https://chatapp.console.aliyun.com/CustomerList) > **Management** > **Send Messages** page.
         self.user_number = user_number
 
     def validate(self):

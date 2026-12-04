@@ -25,15 +25,15 @@ class CreateChatFlowResponseBody(DaraModel):
         self.data = data
         # The error message.
         self.message = message
-        # The unique request ID.
+        # The unique ID of the request.
         self.request_id = request_id
         # The response data.
         self.response = response
         # Indicates whether the operation is successful. Valid values:
         # 
-        # - true: Successful.
+        # - true: The operation is successful.
         # 
-        # - false: Failed.
+        # - false: The operation failed.
         self.success = success
 
     def validate(self):

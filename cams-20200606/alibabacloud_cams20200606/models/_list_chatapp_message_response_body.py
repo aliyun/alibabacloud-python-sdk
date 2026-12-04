@@ -17,7 +17,7 @@ class ListChatappMessageResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The access denied details.
+        # The access denial details.
         self.access_denied_detail = access_denied_detail
         # The request status code.
         # 
@@ -31,9 +31,9 @@ class ListChatappMessageResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the call is successful. Valid values:
-        # - **true**: The call is successful.
-        # - **false**: The call fails.
+        # Indicates whether the call was successful. Valid values:
+        # - **true**: The call was successful.
+        # - **false**: The call failed.
         self.success = success
 
     def validate(self):
@@ -124,7 +124,7 @@ class ListChatappMessageResponseBodyData(DaraModel):
         unique_message_id: str = None,
         user_number: str = None,
     ):
-        # The business number.
+        # The business phone number.
         self.business_number = business_number
         # The channel type.
         self.channel_type = channel_type
@@ -140,13 +140,13 @@ class ListChatappMessageResponseBodyData(DaraModel):
         self.event_action = event_action
         # The name of the upstream or downstream message. Valid values:
         # 
-        # - DOWN: downstream message.
+        # - DOWN: Downstream message.
         # 
-        # - UP: upstream message.
+        # - UP: Upstream message.
         self.event_action_name = event_action_name
         # The fallback content.
         self.fail_back_content = fail_back_content
-        # Specifies whether the message falls back to SMS. Valid values:
+        # Specifies whether to fall back to SMS. Valid values:
         # 
         # - Y: Yes.
         # 
@@ -172,7 +172,7 @@ class ListChatappMessageResponseBodyData(DaraModel):
         self.message_type_name = message_type_name
         # The month of the message.
         self.month = month
-        # The sending time in ISO 8601 format, including the time zone offset.
+        # The sending time, in ISO 8601 format with a time zone offset.
         self.send_time = send_time
         # The template code.
         self.template_code = template_code

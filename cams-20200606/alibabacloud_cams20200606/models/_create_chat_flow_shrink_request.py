@@ -14,6 +14,7 @@ class CreateChatFlowShrinkRequest(DaraModel):
         flow_trigger_type: str = None,
         life_cycle_extend_data_shrink: str = None,
         life_cycle_extend_data_v2shrink: str = None,
+        mode: str = None,
         owner_id: int = None,
         remark: str = None,
         resource_owner_account: str = None,
@@ -39,12 +40,14 @@ class CreateChatFlowShrinkRequest(DaraModel):
         self.life_cycle_extend_data_shrink = life_cycle_extend_data_shrink
         # The lifecycle extension input parameters.
         self.life_cycle_extend_data_v2shrink = life_cycle_extend_data_v2shrink
+        # The creation mode.
+        self.mode = mode
         self.owner_id = owner_id
-        # The flow remark.
+        # The remark of the flow.
         self.remark = remark
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The flow title.
+        # The title of the flow.
         self.title = title
 
     def validate(self):
@@ -75,6 +78,9 @@ class CreateChatFlowShrinkRequest(DaraModel):
 
         if self.life_cycle_extend_data_v2shrink is not None:
             result['LifeCycleExtendDataV2'] = self.life_cycle_extend_data_v2shrink
+
+        if self.mode is not None:
+            result['Mode'] = self.mode
 
         if self.owner_id is not None:
             result['OwnerId'] = self.owner_id
@@ -115,6 +121,9 @@ class CreateChatFlowShrinkRequest(DaraModel):
 
         if m.get('LifeCycleExtendDataV2') is not None:
             self.life_cycle_extend_data_v2shrink = m.get('LifeCycleExtendDataV2')
+
+        if m.get('Mode') is not None:
+            self.mode = m.get('Mode')
 
         if m.get('OwnerId') is not None:
             self.owner_id = m.get('OwnerId')
