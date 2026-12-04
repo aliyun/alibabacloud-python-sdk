@@ -15,9 +15,9 @@ class DescribeCommonSandboxTemplatesResponseBody(DaraModel):
         request_id: str = None,
         templates: List[main_models.DescribeCommonSandboxTemplatesResponseBodyTemplates] = None,
     ):
-        # A reserved parameter. You do not need to specify this parameter.
+        # A reserved parameter. You can ignore this parameter.
         self.max_results = max_results
-        # The token that determines the start point of the query. Set this parameter to empty to start the query from the beginning.
+        # The token that specifies the starting position for the query. If you leave this parameter empty, the query starts from the beginning.
         self.next_token = next_token
         # Id of the request
         self.request_id = request_id
@@ -74,20 +74,23 @@ class DescribeCommonSandboxTemplatesResponseBodyTemplates(DaraModel):
     def __init__(
         self,
         default_cpu: str = None,
+        default_disk: str = None,
         default_memory: str = None,
         default_replicas: int = None,
         description: str = None,
         name: str = None,
     ):
-        # The default number of CPUs for a sandbox created by using this template.
+        # The default number of CPUs for sandboxes created by using this template.
         self.default_cpu = default_cpu
-        # The default memory size for a sandbox created by using this template. The unit ends with Gi.
+        # The default disk space for sandboxes created by using this template.
+        self.default_disk = default_disk
+        # The default memory size for sandboxes created by using this template, in Gi.
         self.default_memory = default_memory
-        # The default number of prewarmed sandboxes.
+        # The default number of pre-warmed sandboxes.
         self.default_replicas = default_replicas
-        # The sandbox template description.
+        # The description of the sandbox template.
         self.description = description
-        # The sandbox template name.
+        # The name of the sandbox template.
         self.name = name
 
     def validate(self):
@@ -100,6 +103,9 @@ class DescribeCommonSandboxTemplatesResponseBodyTemplates(DaraModel):
             result = _map
         if self.default_cpu is not None:
             result['DefaultCpu'] = self.default_cpu
+
+        if self.default_disk is not None:
+            result['DefaultDisk'] = self.default_disk
 
         if self.default_memory is not None:
             result['DefaultMemory'] = self.default_memory
@@ -119,6 +125,9 @@ class DescribeCommonSandboxTemplatesResponseBodyTemplates(DaraModel):
         m = m or dict()
         if m.get('DefaultCpu') is not None:
             self.default_cpu = m.get('DefaultCpu')
+
+        if m.get('DefaultDisk') is not None:
+            self.default_disk = m.get('DefaultDisk')
 
         if m.get('DefaultMemory') is not None:
             self.default_memory = m.get('DefaultMemory')

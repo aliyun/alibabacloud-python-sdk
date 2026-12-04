@@ -18,7 +18,7 @@ class ListScheduledTasksResponseBody(DaraModel):
         success: bool = None,
         total_count: int = None,
     ):
-        # The response message.
+        # The returned message.
         self.message = message
         # The page number.
         self.page_number = page_number
@@ -30,7 +30,7 @@ class ListScheduledTasksResponseBody(DaraModel):
         self.schedules = schedules
         # The request result.
         self.success = success
-        # The total number of records.
+        # The total number of entries.
         self.total_count = total_count
 
     def validate(self):
@@ -117,7 +117,7 @@ class ListScheduledTasksResponseBodySchedules(DaraModel):
     ):
         # The creation time.
         self.create_time = create_time
-        # The inspection description.
+        # The description of the inspection.
         self.description = description
         # The new inspection frequency. Separate multiple values with commas (,). Default value: DAILY. Valid values:
         # * DAILY: every day
@@ -128,21 +128,27 @@ class ListScheduledTasksResponseBodySchedules(DaraModel):
         # * Friday: Friday
         # * Saturday: Saturday
         # * Sunday: Sunday
-        # ### Note: DAILY overrides weekly values. For example, if you specify DAILY,Monday, the backend uses DAILY as the inspection frequency.
+        # ### Note: DAILY overrides the days of the week. For example, if you specify DAILY,Monday, the backend uses DAILY as the inspection frequency.
         self.frequency = frequency
+        # The list of legacy inspection items. Separate multiple values with commas (,). This field is used for compatibility with existing clients. The complete execution scope of a custom template is subject to the template content.
         self.inspection_items = inspection_items
         # The number of task instances.
         self.instance_count = instance_count
-        # The task name.
+        # The name of the task.
         self.name = name
+        # The region ID.
         self.region_id = region_id
+        # The language used for the report. zh-CN indicates Simplified Chinese, zh-TW indicates Traditional Chinese, en-US indicates English, and ja-JP indicates Japanese.
         self.report_language = report_language
+        # The report type. mysql indicates the standard inspection compatibility type, and rds_custom_report indicates the extended report type.
         self.report_type = report_type
         # The ID of the scheduled inspection configuration.
         self.scheduled_id = scheduled_id
         # The actual start time of the task.
         self.task_start_time = task_start_time
+        # The ID of the inspection template associated with the scheduled inspection task.
         self.template_id = template_id
+        # The name of the inspection template associated with the scheduled inspection task.
         self.template_name = template_name
         # The inspection time range. Default value: the last 24 hours. Valid values: 1 to 168 (up to 7 days).
         self.time_range = time_range

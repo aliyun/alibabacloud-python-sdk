@@ -2,7 +2,7 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
-from typing import Dict, Any
+from typing import List, Dict, Any
 
 from alibabacloud_rdsai20250507 import models as main_models
 from darabonba.model import DaraModel
@@ -89,23 +89,27 @@ class GetContextDatabaseSyncConnectionAuthorizationResponseBodyData(DaraModel):
         auth_state: str = None,
         created_at: str = None,
         display_name: str = None,
+        egress_allowlist: List[str] = None,
         id: str = None,
         plugin_id: str = None,
         remediation: str = None,
         scope_report: Dict[str, Any] = None,
         secret_fingerprint: str = None,
         secret_updated_at: str = None,
+        source_domain: str = None,
         updated_at: str = None,
         verified_at: str = None,
     ):
         # The authorization method. Valid values: app, pasted-url, static-secret, and none.
         self.auth_kind = auth_kind
-        # The authorization status.
+        # The authorization state.
         self.auth_state = auth_state
         # The creation time.
         self.created_at = created_at
         # The display name.
         self.display_name = display_name
+        # The egress allowlist that takes effect for the connection, which includes the origin of SourceDomain. This value is null if it is not configured.
+        self.egress_allowlist = egress_allowlist
         # The connection ID, which is a system-generated UUID.
         self.id = id
         # The plugin ID.
@@ -118,6 +122,8 @@ class GetContextDatabaseSyncConnectionAuthorizationResponseBodyData(DaraModel):
         self.secret_fingerprint = secret_fingerprint
         # The credential update time.
         self.secret_updated_at = secret_updated_at
+        # The base URL of the privately deployed instance. This value is null for cloud plugins or when it is not configured.
+        self.source_domain = source_domain
         # The update time.
         self.updated_at = updated_at
         # The verification time.
@@ -143,6 +149,9 @@ class GetContextDatabaseSyncConnectionAuthorizationResponseBodyData(DaraModel):
         if self.display_name is not None:
             result['DisplayName'] = self.display_name
 
+        if self.egress_allowlist is not None:
+            result['EgressAllowlist'] = self.egress_allowlist
+
         if self.id is not None:
             result['Id'] = self.id
 
@@ -160,6 +169,9 @@ class GetContextDatabaseSyncConnectionAuthorizationResponseBodyData(DaraModel):
 
         if self.secret_updated_at is not None:
             result['SecretUpdatedAt'] = self.secret_updated_at
+
+        if self.source_domain is not None:
+            result['SourceDomain'] = self.source_domain
 
         if self.updated_at is not None:
             result['UpdatedAt'] = self.updated_at
@@ -183,6 +195,9 @@ class GetContextDatabaseSyncConnectionAuthorizationResponseBodyData(DaraModel):
         if m.get('DisplayName') is not None:
             self.display_name = m.get('DisplayName')
 
+        if m.get('EgressAllowlist') is not None:
+            self.egress_allowlist = m.get('EgressAllowlist')
+
         if m.get('Id') is not None:
             self.id = m.get('Id')
 
@@ -200,6 +215,9 @@ class GetContextDatabaseSyncConnectionAuthorizationResponseBodyData(DaraModel):
 
         if m.get('SecretUpdatedAt') is not None:
             self.secret_updated_at = m.get('SecretUpdatedAt')
+
+        if m.get('SourceDomain') is not None:
+            self.source_domain = m.get('SourceDomain')
 
         if m.get('UpdatedAt') is not None:
             self.updated_at = m.get('UpdatedAt')

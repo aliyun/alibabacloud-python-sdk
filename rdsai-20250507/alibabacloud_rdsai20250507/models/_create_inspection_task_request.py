@@ -17,31 +17,36 @@ class CreateInspectionTaskRequest(DaraModel):
         start_time: str = None,
         template_id: str = None,
     ):
-        # The end time of the inspection range. Format: YYYY-MM-DDTHH:mm:ssZ (UTC). Default value: the current time.
+        # The end time of the inspection range. Format: YYYY-MM-DDTHH:mm:ssZ (ISO 8601 standard UTC time format). Default value: the last 24 hours.
         self.end_time = end_time
-        # The list of inspection items. Separate multiple values with commas (,). If this parameter is left empty or not specified, all inspection items are executed.
+        # The inspection items. Separate multiple items with commas (,). If this parameter is empty or not provided, all inspection items are executed.
         # ### Available inspection items:
-        # * instance_info (instance information)
-        # * resource_usage (resource usage)
-        # * connection_session_management (connection and session management)
-        # * performance_metrics (performance metrics)
-        # * slow_query_analysis (slow query analysis)
-        # * error_log_analysis (error log analysis)
-        # * lock_wait_deadlock_analysis (lock wait and deadlock analysis)
-        # * backup_recovery_analysis (backup and recovery analysis)
-        # * high_availability_disaster_recovery_analysis (high availability and disaster recovery inspection)
-        # * security_configuration_analysis (security configuration inspection)
-        # * storage_engine_analysis (storage engine inspection)
-        # * schema_object_analysis (schema and object inspection)
+        # * instance_info (Instance information)
+        # * resource_usage (Resource usage)
+        # * connection_session_management (Connection and session management)
+        # * performance_metrics (Performance metrics)
+        # * slow_query_analysis (Slow query analysis)
+        # * error_log_analysis (Error log analysis)
+        # * lock_wait_deadlock_analysis (Lock wait and deadlock analysis)
+        # * backup_recovery_analysis (Backup and recovery analysis)
+        # * high_availability_disaster_recovery_analysis (High availability and disaster recovery inspection)
+        # * security_configuration_analysis (Security configuration inspection)
+        # * storage_engine_analysis (Storage engine inspection)
+        # * schema_object_analysis (Schema and object inspection)
         self.inspection_items = inspection_items
-        # The list of associated instance IDs. Separate multiple IDs with commas (,).
+        # The list of associated instance IDs. Separate multiple values with commas (,).
         self.instance_ids = instance_ids
+        # The region ID of the OpenAPI request.
         self.region_id = region_id
+        # The language of the report. Default value: zh-CN. Valid values: zh-CN, zh-TW, ja-JP, and en-US.
         self.report_language = report_language
+        # The region ID to which the report business belongs. This parameter takes effect only when ReportType is set to rds_custom_report. It is not required for standard inspections.
         self.report_region_id = report_region_id
+        # The report type. A value of mysql indicates the standard inspection compatibility type. A value of rds_custom_report indicates the extended report type. If this parameter is not specified, the standard inspection pipeline is used.
         self.report_type = report_type
-        # The start time of the inspection range. Format: YYYY-MM-DDTHH:mm:ssZ (UTC). Default value: 24 hours before the current time.
+        # The start time of the inspection range. Format: YYYY-MM-DDTHH:mm:ssZ (ISO 8601 standard UTC time format). Default value: the last 24 hours.
         self.start_time = start_time
+        # The ID of the inspection template. You can call the ListInspectionConfigs operation with ConfigType set to template to query the templates accessible to the current user. If this parameter is not specified for a standard MySQL inspection, the system default template is used. For other database engines, specify a template that matches the target engine.
         self.template_id = template_id
 
     def validate(self):

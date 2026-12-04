@@ -13,7 +13,7 @@ class GetScheduledReportsRequest(DaraModel):
         scheduled_id: str = None,
         start_time: str = None,
     ):
-        # The end time for filtering. Format: YYYY-MM-DDTHH:mm:ssZ. If you do not specify this parameter, no filtering is applied.
+        # The end time for filtering in the YYYY-MM-DDTHH:mm:ssZ format. If this parameter is not specified, no filtering is applied.
         self.end_time = end_time
         # The page number. Default value: 1.
         self.page_number = page_number
@@ -23,7 +23,7 @@ class GetScheduledReportsRequest(DaraModel):
         # 
         # This parameter is required.
         self.scheduled_id = scheduled_id
-        # The start time for filtering. Format: YYYY-MM-DDTHH:mm:ssZ. If you do not specify this parameter, no filtering is applied.
+        # The start time for filtering in the YYYY-MM-DDTHH:mm:ssZ format. If this parameter is not specified, no filtering is applied.
         self.start_time = start_time
 
     def validate(self):

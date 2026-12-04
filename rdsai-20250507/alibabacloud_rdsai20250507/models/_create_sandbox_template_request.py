@@ -10,6 +10,7 @@ class CreateSandboxTemplateRequest(DaraModel):
     def __init__(
         self,
         default_cpu: str = None,
+        default_disk: str = None,
         default_memory: str = None,
         description: str = None,
         image: str = None,
@@ -19,11 +20,13 @@ class CreateSandboxTemplateRequest(DaraModel):
         tags: Dict[str, str] = None,
         template_name: str = None,
     ):
-        # The number of CPUs for sandboxes created by using this template. Valid values: 1 to 4.
+        # The number of vCPUs for sandboxes created by using this template. Valid values: 1 to 4.
         self.default_cpu = default_cpu
-        # The memory size of sandboxes created by using this template. Unit: GiB. Valid values: 1 to 8.
+        # The default disk space size for sandboxes created by using this template.
+        self.default_disk = default_disk
+        # The memory size for sandboxes created by using this template. Unit: GiB. Valid values: 1 to 8.
         self.default_memory = default_memory
-        # The description of the sandbox template. It must be unique within the VPC.
+        # The description of the sandbox template. The description must be unique within the VPC.
         self.description = description
         # The container image used for the sandbox template. Format: `[registry/]<repo>[:tag][@sha256:digest]`. This parameter is required when you use a non-generic template name.
         self.image = image
@@ -52,6 +55,9 @@ class CreateSandboxTemplateRequest(DaraModel):
             result = _map
         if self.default_cpu is not None:
             result['DefaultCpu'] = self.default_cpu
+
+        if self.default_disk is not None:
+            result['DefaultDisk'] = self.default_disk
 
         if self.default_memory is not None:
             result['DefaultMemory'] = self.default_memory
@@ -83,6 +89,9 @@ class CreateSandboxTemplateRequest(DaraModel):
         m = m or dict()
         if m.get('DefaultCpu') is not None:
             self.default_cpu = m.get('DefaultCpu')
+
+        if m.get('DefaultDisk') is not None:
+            self.default_disk = m.get('DefaultDisk')
 
         if m.get('DefaultMemory') is not None:
             self.default_memory = m.get('DefaultMemory')

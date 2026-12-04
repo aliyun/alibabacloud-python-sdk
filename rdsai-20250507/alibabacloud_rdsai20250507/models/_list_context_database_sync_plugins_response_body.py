@@ -97,6 +97,8 @@ class ListContextDatabaseSyncPluginsResponseBodyData(DaraModel):
         id: str = None,
         kind: str = None,
         source_config: str = None,
+        user_egress_allowlist: bool = None,
+        user_source_domain: bool = None,
         version: str = None,
     ):
         # The authorization method.
@@ -107,10 +109,14 @@ class ListContextDatabaseSyncPluginsResponseBodyData(DaraModel):
         self.icon = icon
         # The plugin ID.
         self.id = id
-        # The plugin type. This operation returns only plugins of the source type.
+        # The plugin type. This operation returns only source plugins.
         self.kind = kind
-        # The datasource config template (JSON character string, structure varies depending on the plugin).
+        # The datasource config template. It is a JSON string and its structure varies depending on the plugin.
         self.source_config = source_config
+        # Specifies whether the plugin allows users to append an egress allowlist (EgressAllowlist) for the connection. If this parameter is set to true, you can submit this field when creating or updating a connection. If this parameter is set to false or not returned, submitting this field returns a 400 egress_allowlist_not_supported error.
+        self.user_egress_allowlist = user_egress_allowlist
+        # Specifies whether the plugin requires users to specify an instance address (SourceDomain) for the connection. If this parameter is set to true, you must provide SourceDomain when creating a connection. If this parameter is set to false or not returned, submitting this field returns a 400 source_domain_not_supported error.
+        self.user_source_domain = user_source_domain
         # The version.
         self.version = version
 
@@ -140,6 +146,12 @@ class ListContextDatabaseSyncPluginsResponseBodyData(DaraModel):
         if self.source_config is not None:
             result['SourceConfig'] = self.source_config
 
+        if self.user_egress_allowlist is not None:
+            result['UserEgressAllowlist'] = self.user_egress_allowlist
+
+        if self.user_source_domain is not None:
+            result['UserSourceDomain'] = self.user_source_domain
+
         if self.version is not None:
             result['Version'] = self.version
 
@@ -164,6 +176,12 @@ class ListContextDatabaseSyncPluginsResponseBodyData(DaraModel):
 
         if m.get('SourceConfig') is not None:
             self.source_config = m.get('SourceConfig')
+
+        if m.get('UserEgressAllowlist') is not None:
+            self.user_egress_allowlist = m.get('UserEgressAllowlist')
+
+        if m.get('UserSourceDomain') is not None:
+            self.user_source_domain = m.get('UserSourceDomain')
 
         if m.get('Version') is not None:
             self.version = m.get('Version')

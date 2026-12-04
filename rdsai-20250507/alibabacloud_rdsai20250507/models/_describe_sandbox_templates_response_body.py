@@ -20,7 +20,7 @@ class DescribeSandboxTemplatesResponseBody(DaraModel):
     ):
         # The backup parameter. You can ignore this parameter.
         self.max_results = max_results
-        # The position from which the read operation starts. An empty value indicates that the read operation starts from the beginning.
+        # The position from which the current read starts. An empty value indicates that the read starts from the beginning.
         self.next_token = next_token
         # The page number.
         self.page_number = page_number
@@ -30,7 +30,7 @@ class DescribeSandboxTemplatesResponseBody(DaraModel):
         self.request_id = request_id
         # The list of sandbox templates.
         self.sandbox_templates = sandbox_templates
-        # The total number of entries that meet the request conditions.
+        # The total count of data under the current request conditions.
         self.total_count = total_count
 
     def validate(self):
@@ -102,6 +102,7 @@ class DescribeSandboxTemplatesResponseBodySandboxTemplates(DaraModel):
         self,
         created_by: str = None,
         default_cpu: str = None,
+        default_disk: str = None,
         default_memory: str = None,
         description: str = None,
         enable_vpc_access: str = None,
@@ -111,15 +112,19 @@ class DescribeSandboxTemplatesResponseBodySandboxTemplates(DaraModel):
         tags: Dict[str, str] = None,
         template_id: str = None,
     ):
-        # The source that created the sandbox template. Valid values: user (created by a user) and system (created by the system).
+        # The creation source of the sandbox template. Valid values:
+        # - user: Created by a user.
+        # - system: Created by the system.
         self.created_by = created_by
-        # The number of CPUs allocated to the sandbox created by using this template.
+        # The number of CPUs for the sandbox created by using this template.
         self.default_cpu = default_cpu
+        # The default disk space size of the sandbox created by using this template.
+        self.default_disk = default_disk
         # The memory size of the sandbox created by using this template.
         self.default_memory = default_memory
         # The description of the sandbox template.
         self.description = description
-        # Indicates whether the sandbox created by using this template can access resources in the VPC where Supabase resides.
+        # Specifies whether the sandbox created by using this template can access resources in the VPC where Supabase resides.
         self.enable_vpc_access = enable_vpc_access
         # The container image used by the sandbox template.
         self.image = image
@@ -127,9 +132,9 @@ class DescribeSandboxTemplatesResponseBodySandboxTemplates(DaraModel):
         self.name = name
         # The number of replicas for the sandbox template.
         self.replicas = replicas
-        # The custom tags of the sandbox template. A key represents a tag name, and a value represents a tag value.
+        # The custom tags of the sandbox template. The key is the tag name, and the value is the tag value.
         self.tags = tags
-        # The ID of the sandbox template. Specify this ID when creating a sandbox by using this template.
+        # The ID of the sandbox template. Specify this ID when you use the template to create a sandbox.
         self.template_id = template_id
 
     def validate(self):
@@ -145,6 +150,9 @@ class DescribeSandboxTemplatesResponseBodySandboxTemplates(DaraModel):
 
         if self.default_cpu is not None:
             result['DefaultCpu'] = self.default_cpu
+
+        if self.default_disk is not None:
+            result['DefaultDisk'] = self.default_disk
 
         if self.default_memory is not None:
             result['DefaultMemory'] = self.default_memory
@@ -179,6 +187,9 @@ class DescribeSandboxTemplatesResponseBodySandboxTemplates(DaraModel):
 
         if m.get('DefaultCpu') is not None:
             self.default_cpu = m.get('DefaultCpu')
+
+        if m.get('DefaultDisk') is not None:
+            self.default_disk = m.get('DefaultDisk')
 
         if m.get('DefaultMemory') is not None:
             self.default_memory = m.get('DefaultMemory')

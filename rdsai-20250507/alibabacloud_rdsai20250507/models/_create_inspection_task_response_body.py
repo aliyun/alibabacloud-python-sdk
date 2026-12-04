@@ -15,11 +15,11 @@ class CreateInspectionTaskResponseBody(DaraModel):
     ):
         # The result.
         self.data = data
-        # The response message.
+        # The returned message.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # The request result.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -67,7 +67,7 @@ class CreateInspectionTaskResponseBodyData(DaraModel):
         self,
         task_id: str = None,
     ):
-        # The inspection task ID.
+        # The ID of the inspection task.
         self.task_id = task_id
 
     def validate(self):

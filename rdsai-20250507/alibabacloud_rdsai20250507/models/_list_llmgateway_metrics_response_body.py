@@ -15,9 +15,13 @@ class ListLLMGatewayMetricsResponseBody(DaraModel):
         metric_type: str = None,
         request_id: str = None,
     ):
+        # The time granularity of the returned metric data.
         self.granularity = granularity
+        # The list of metric series. Each element contains the metric key, model name, unit, and list of data points.
         self.metric_items = metric_items
+        # The metric type for the current request. Valid values: tokenPerMinute, requestPerMinute, errorRequestPerMinute, and timeToFirstToken.
         self.metric_type = metric_type
+        # Id of the request
         self.request_id = request_id
 
     def validate(self):
@@ -74,9 +78,13 @@ class ListLLMGatewayMetricsResponseBodyMetricItems(DaraModel):
         model: str = None,
         unit: str = None,
     ):
+        # The list of minute-level data points for the metric series.
         self.data_points = data_points
+        # The metric key. For tokenPerMinute, the returned values can be inputTokens, outputTokens, implicitCachedTokens, explicitCachedTokens, and totalTokens. For requestPerMinute, the returned value is requestPerMinute. For errorRequestPerMinute, the returned value is the HTTP status code. For timeToFirstToken, the returned values can be averageTimeToFirstTokenMs, p50TimeToFirstTokenMs, p90TimeToFirstTokenMs, p95TimeToFirstTokenMs, and p99TimeToFirstTokenMs.
         self.key = key
+        # The name of the model corresponding to the metric series.
         self.model = model
+        # The unit of the metric value. The unit is tokens for token usage metrics, count for request and error request metrics, and ms for time to first token metrics.
         self.unit = unit
 
     def validate(self):
@@ -131,7 +139,9 @@ class ListLLMGatewayMetricsResponseBodyMetricItemsDataPoints(DaraModel):
         timestamp: int = None,
         value: str = None,
     ):
+        # The UNIX timestamp of the minute for the data point, in milliseconds.
         self.timestamp = timestamp
+        # The metric value, returned as a string.
         self.value = value
 
     def validate(self):

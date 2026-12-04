@@ -17,9 +17,9 @@ class GetConversationsResponseBody(DaraModel):
     ):
         # The request result.
         self.data = data
-        # Indicates whether more pages are available.
+        # Indicates whether more pages exist.
         self.has_more = has_more
-        # The paging Settings for the number of entries per page in a paged query. Valid values: 1 to 100. Default value: 100.
+        # The Settings for the number of entries per page during paging in a paged query. Valid values: 1 to 100. Default value: 100.
         self.limit = limit
         # The ID of the request.
         self.request_id = request_id
@@ -78,6 +78,8 @@ class GetConversationsResponseBodyData(DaraModel):
         introduction: str = None,
         is_running: bool = None,
         name: str = None,
+        scheduled_message_id: str = None,
+        scheduled_trigger_type: str = None,
         status: str = None,
         updated_at: str = None,
     ):
@@ -87,10 +89,14 @@ class GetConversationsResponseBodyData(DaraModel):
         self.id = id
         # The conversation introduction.
         self.introduction = introduction
-        # Indicates whether the session is running.
+        # The running status of the session.
         self.is_running = is_running
         # The name of the historical conversation.
         self.name = name
+        # The ID of the message that first triggered the scheduled task. This parameter is returned only when a scheduled task is specified.
+        self.scheduled_message_id = scheduled_message_id
+        # The trigger type of the first run of the scheduled task. This parameter is returned only when the task run record provides a trigger type.
+        self.scheduled_trigger_type = scheduled_trigger_type
         # The session status.
         self.status = status
         # The update time.
@@ -119,6 +125,12 @@ class GetConversationsResponseBodyData(DaraModel):
         if self.name is not None:
             result['Name'] = self.name
 
+        if self.scheduled_message_id is not None:
+            result['ScheduledMessageId'] = self.scheduled_message_id
+
+        if self.scheduled_trigger_type is not None:
+            result['ScheduledTriggerType'] = self.scheduled_trigger_type
+
         if self.status is not None:
             result['Status'] = self.status
 
@@ -143,6 +155,12 @@ class GetConversationsResponseBodyData(DaraModel):
 
         if m.get('Name') is not None:
             self.name = m.get('Name')
+
+        if m.get('ScheduledMessageId') is not None:
+            self.scheduled_message_id = m.get('ScheduledMessageId')
+
+        if m.get('ScheduledTriggerType') is not None:
+            self.scheduled_trigger_type = m.get('ScheduledTriggerType')
 
         if m.get('Status') is not None:
             self.status = m.get('Status')

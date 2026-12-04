@@ -23,15 +23,15 @@ class GetContextDatabaseCreditUsageSummaryResponseBody(DaraModel):
         self.buckets = buckets
         # The query dimension. Valid values: Workspace (a single workspace) and Account (all workspaces under the caller account).
         self.dimension = dimension
-        # The end time of the query interval passed in the request, exclusive.
+        # The end time of the query range passed in the request, exclusive.
         self.end_time = end_time
         # The actual bucketing granularity used. Valid values: Hour (hourly) and Day (daily). When the request parameter is omitted, the automatically selected granularity is returned.
         self.interval = interval
-        # The ID of the API request, which is used to troubleshoot call issues.
+        # The ID of the OpenAPI request, used to troubleshoot call issues.
         self.request_id = request_id
-        # The start time of the query interval passed in the request, inclusive.
+        # The start time of the query range passed in the request, inclusive.
         self.start_time = start_time
-        # The total credit consumption of priced records that meet the filter conditions within the query interval. Returned as a decimal string with up to 6 decimal places, where 1 credit equals 1 CNY. Returns the string `0` when there are no priced records. Unpriced records are not included in the total. Do not treat this value as the final bill amount.
+        # The total credit consumption of priced records that meet the filter conditions within the query range. Returned as a decimal string with up to 6 decimal places, where 1 credit equals 1 CNY. Returns the string 0 when there are no priced records. Unpriced records are not included in the total, and this value should not be considered the final bill amount.
         self.total_credits = total_credits
         # The ID of the queried workspace. This parameter has a value only when Dimension is Workspace. It is empty for the account dimension.
         self.workspace_id = workspace_id
@@ -117,11 +117,11 @@ class GetContextDatabaseCreditUsageSummaryResponseBodyBuckets(DaraModel):
         sub_item: str = None,
         unit: str = None,
     ):
-        # The start time of the bucket, in ISO 8601 UTC time format ending with `Z`.
+        # The start time of the bucket, in ISO 8601 UTC time format ending with Z.
         self.bucket_start = bucket_start
-        # The total credit consumption of priced records in the bucket. Returned as a decimal string with up to 6 decimal places, where 1 credit equals 1 CNY. Returns the string `0` when all records are unpriced.
+        # The total credit consumption of priced records in the bucket. Returned as a decimal string with up to 6 decimal places, where 1 credit equals 1 CNY. Returns the string 0 when all records are unpriced.
         self.credits = credits
-        # The billing item corresponding to the bucket. Valid values: KnowledgeBaseRead (knowledge base read), MemoryRead (memory read), MemoryWrite (memory write), KnowledgeBaseWriteToken (knowledge base write token), and ContextGrowth (context growth).
+        # The billing item corresponding to the bucket. Valid values: KnowledgeBaseRead (knowledge base read), MemoryRead (memory read), MemoryWrite (memory write), KnowledgeBaseWriteToken (knowledge base write token), and ContextGrowth (context evolution).
         self.item = item
         # The total usage of all records in the bucket, including unpriced records. The unit is specified by Unit.
         self.quantity = quantity

@@ -18,7 +18,7 @@ class GetStandAloneReportsResponseBody(DaraModel):
         success: bool = None,
         total_count: int = None,
     ):
-        # The response message.
+        # The returned message.
         self.message = message
         # The page number. Default value: 1.
         self.page_number = page_number
@@ -28,7 +28,7 @@ class GetStandAloneReportsResponseBody(DaraModel):
         self.reports = reports
         # The request ID.
         self.request_id = request_id
-        # The request result.
+        # Indicates whether the request is successful.
         self.success = success
         # The total number of records.
         self.total_count = total_count
@@ -114,19 +114,25 @@ class GetStandAloneReportsResponseBodyReports(DaraModel):
     ):
         # The creation time.
         self.created_time = created_time
-        # The inspection end time in the YYYY-MM-DDTHH:mm:ssZ format.
+        # The end time of the inspection in the YYYY-MM-DDTHH:mm:ssZ format.
         self.end_time = end_time
+        # The list of legacy inspection items. Separate multiple values with commas (,). This field is used for compatibility with existing clients. For custom templates, the complete execution scope is subject to the template content.
         self.inspection_items = inspection_items
+        # The region ID.
         self.region_id = region_id
+        # The language used in the report. Valid values: zh-CN: Simplified Chinese. zh-TW: Traditional Chinese. en-US: English. ja-JP: Japanese.
         self.report_language = report_language
+        # The report type. Valid values: mysql: standard inspection compatible type. rds_custom_report: extended report type.
         self.report_type = report_type
-        # The inspection start time in the YYYY-MM-DDTHH:mm:ssZ format.
+        # The start time of the inspection in the YYYY-MM-DDTHH:mm:ssZ format.
         self.start_time = start_time
         # The status.
         self.status = status
-        # The inspection report ID.
+        # The ID of the inspection report.
         self.task_id = task_id
+        # The ID of the inspection template used to generate the inspection report.
         self.template_id = template_id
+        # The name of the inspection template used to generate the inspection report.
         self.template_name = template_name
 
     def validate(self):

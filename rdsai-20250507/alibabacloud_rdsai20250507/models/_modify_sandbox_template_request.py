@@ -10,6 +10,7 @@ class ModifySandboxTemplateRequest(DaraModel):
     def __init__(
         self,
         default_cpu: str = None,
+        default_disk: str = None,
         default_memory: str = None,
         image: str = None,
         instance_name: str = None,
@@ -20,11 +21,13 @@ class ModifySandboxTemplateRequest(DaraModel):
     ):
         # The number of CPUs for sandboxes created by using this template. Valid values: 1 to 4.
         self.default_cpu = default_cpu
+        # The default disk space for sandboxes created by using this template.
+        self.default_disk = default_disk
         # The memory size for sandboxes created by using this template. Unit: GiB. Valid values: 1 to 8.
         self.default_memory = default_memory
-        # The container image used for the sandbox template. Format: `[registry/]<repo>[:tag][@sha256:digest]`.
+        # The container image used by the sandbox template. Format: `[registry/]<repo>[:tag][@sha256:digest]`.
         self.image = image
-        # The instance ID of the AI application.
+        # The ID of the AI application instance.
         # 
         # This parameter is required.
         self.instance_name = instance_name
@@ -32,7 +35,7 @@ class ModifySandboxTemplateRequest(DaraModel):
         self.region_id = region_id
         # The initial number of instances. Valid values: 1 to 1000.
         self.replicas = replicas
-        # The custom tags of the sandbox template. The key is the tag name, and the value is the tag value. You cannot use the system-reserved tag createdBy or the system-reserved tag hidden.
+        # The custom tags of the sandbox template. The key is the tag name, and the value is the tag value. You cannot use the system-reserved tags createdBy and hidden.
         self.tags = tags
         # The ID of the sandbox template.
         # 
@@ -49,6 +52,9 @@ class ModifySandboxTemplateRequest(DaraModel):
             result = _map
         if self.default_cpu is not None:
             result['DefaultCpu'] = self.default_cpu
+
+        if self.default_disk is not None:
+            result['DefaultDisk'] = self.default_disk
 
         if self.default_memory is not None:
             result['DefaultMemory'] = self.default_memory
@@ -77,6 +83,9 @@ class ModifySandboxTemplateRequest(DaraModel):
         m = m or dict()
         if m.get('DefaultCpu') is not None:
             self.default_cpu = m.get('DefaultCpu')
+
+        if m.get('DefaultDisk') is not None:
+            self.default_disk = m.get('DefaultDisk')
 
         if m.get('DefaultMemory') is not None:
             self.default_memory = m.get('DefaultMemory')

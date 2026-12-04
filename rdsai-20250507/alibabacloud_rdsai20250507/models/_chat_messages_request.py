@@ -19,9 +19,9 @@ class ChatMessagesRequest(DaraModel):
     ):
         # The conversation ID.
         self.conversation_id = conversation_id
-        # The event output mode. Valid values: inline and separate. Default value: inline. When set to inline, tool invoke events, child node events, and document events are unified into the answer field of the event where event = message. When set to separate, tool invoke events, child node events, and document events have their own respective events.
+        # The event output type. Valid values: inline and separate. Default value: inline. When set to inline, tool invocation events, subtask events, and document events are unified into the answer field of event = message. When set to separate, tool invocation events, subtask events, and document events have their own respective events.
         self.event_mode = event_mode
-        # The list of attachments included in the current conversation round. References uploaded files by using UploadFileId.
+        # The list of attachments carried in the current conversation round. References uploaded files by using UploadFileId.
         self.files = files
         # The task input.
         self.inputs = inputs
@@ -94,6 +94,7 @@ class ChatMessagesRequest(DaraModel):
 class ChatMessagesRequestInputs(DaraModel):
     def __init__(
         self,
+        app_flow_execution_id: str = None,
         custom_agent_id: str = None,
         enable_thinking: str = None,
         flow_id: str = None,
@@ -101,16 +102,19 @@ class ChatMessagesRequestInputs(DaraModel):
         model_id: str = None,
         region_id: str = None,
         resume_call_id: str = None,
+        scheduled_task_id: str = None,
         think_effort: str = None,
         timezone: str = None,
         tool_approval_mode: str = None,
         workspace_id: str = None,
     ):
+        # The connection flow execution ID. Passed by the connection flow during the initial trigger, and the original value is reused for retries of the same trigger.
+        self.app_flow_execution_id = app_flow_execution_id
         # The custom agent ID.
         self.custom_agent_id = custom_agent_id
         # Specifies whether to enable the deep thinking mode.
         self.enable_thinking = enable_thinking
-        # The IM flow ID. Used to bind messages to a registered IM channel when a conversation is initiated through an IM channel.
+        # The IM flow ID. When a conversation is initiated through an IM channel, this parameter is used to bind the message to a registered IM channel.
         self.flow_id = flow_id
         # The conversation language.
         self.language = language
@@ -120,11 +124,13 @@ class ChatMessagesRequestInputs(DaraModel):
         self.region_id = region_id
         # The tool approval call ID for resuming execution. Pass this parameter after the console completes all decisions for the current approval round to continue the interrupted ChatMessage loop. Do not pass this parameter for normal conversations.
         self.resume_call_id = resume_call_id
+        # The scheduled task UUID. Pass this parameter together with FlowId when a scheduled task is triggered or a conversation is resumed in the original running session.
+        self.scheduled_task_id = scheduled_task_id
         # The thinking depth.
         self.think_effort = think_effort
         # The time zone. Default value: **Asia/Shanghai**.
         self.timezone = timezone
-        # Specifies the tool approval mode for the current conversation. Valid values: read_only (read-only, rejects write tools), manual (write tools require manual approval), and auto (automatically determined by the approval sub-agent; escalated to manual approval when needs_human is returned). If specified, updates the approval mode of the current conversation.
+        # The tool approval mode for the current conversation. Valid values: read_only (read-only, rejects write tools), manual (write tools require manual approval), and auto (automatically determined by the approval sub-agent; escalated to manual approval when needs_human is returned). Passing this parameter updates the approval mode of the current conversation.
         self.tool_approval_mode = tool_approval_mode
         # The ContextDB workspace ID.
         self.workspace_id = workspace_id
@@ -137,6 +143,9 @@ class ChatMessagesRequestInputs(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.app_flow_execution_id is not None:
+            result['AppFlowExecutionId'] = self.app_flow_execution_id
+
         if self.custom_agent_id is not None:
             result['CustomAgentId'] = self.custom_agent_id
 
@@ -158,6 +167,9 @@ class ChatMessagesRequestInputs(DaraModel):
         if self.resume_call_id is not None:
             result['ResumeCallId'] = self.resume_call_id
 
+        if self.scheduled_task_id is not None:
+            result['ScheduledTaskId'] = self.scheduled_task_id
+
         if self.think_effort is not None:
             result['ThinkEffort'] = self.think_effort
 
@@ -174,6 +186,9 @@ class ChatMessagesRequestInputs(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('AppFlowExecutionId') is not None:
+            self.app_flow_execution_id = m.get('AppFlowExecutionId')
+
         if m.get('CustomAgentId') is not None:
             self.custom_agent_id = m.get('CustomAgentId')
 
@@ -194,6 +209,9 @@ class ChatMessagesRequestInputs(DaraModel):
 
         if m.get('ResumeCallId') is not None:
             self.resume_call_id = m.get('ResumeCallId')
+
+        if m.get('ScheduledTaskId') is not None:
+            self.scheduled_task_id = m.get('ScheduledTaskId')
 
         if m.get('ThinkEffort') is not None:
             self.think_effort = m.get('ThinkEffort')
@@ -217,11 +235,11 @@ class ChatMessagesRequestFiles(DaraModel):
         upload_file_id: str = None,
         url: str = None,
     ):
-        # The file transfer method. Set this parameter to local_file and provide the UploadFileId when referencing an uploaded file.
+        # The file transfer method. Set this parameter to local_file and provide UploadFileId when referencing an uploaded file.
         self.transfer_method = transfer_method
-        # The attachment type. A value of image indicates an image. The actual supported types are determined by the file upload configuration of the application.
+        # The attachment type. image indicates an image. The actual supported types are determined by the file upload configuration of the application.
         self.type = type
-        # The identifier of the uploaded file. The ContextDB management agent can use the UploadFileId returned by the knowledge base of the current workspace.
+        # The identifier of the uploaded file. The ContextDB management agent can use the UploadFileId returned by the current workspace knowledge base.
         self.upload_file_id = upload_file_id
         # The image URL.
         self.url = url

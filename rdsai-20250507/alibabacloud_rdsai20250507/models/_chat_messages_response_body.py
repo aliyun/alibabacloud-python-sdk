@@ -27,15 +27,15 @@ class ChatMessagesResponseBody(DaraModel):
     ):
         # The answer content.
         self.answer = answer
-        # The tool invoke approval status.
+        # The tool invocation approval status.
         self.approval_status = approval_status
-        # The tool invoke ID.
+        # The tool invocation ID.
         self.call_id = call_id
         # The conversation ID.
         self.conversation_id = conversation_id
         # The creation time.
         self.created_at = created_at
-        # The tool invoke description.
+        # The tool invocation description.
         self.description = description
         # The event.
         self.event = event
@@ -51,7 +51,7 @@ class ChatMessagesResponseBody(DaraModel):
         self.round_id = round_id
         # The asynchronous task ID.
         self.task_id = task_id
-        # The tool invoke parameters.
+        # The tool invocation parameters.
         self.tool_arguments = tool_arguments
         # The tool name.
         self.tool_name = tool_name

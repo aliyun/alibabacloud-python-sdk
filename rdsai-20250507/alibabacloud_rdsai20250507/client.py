@@ -505,6 +505,10 @@ class Client(OpenApiClient):
     ) -> main_models.ChatMessagesTaskStopResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.flow_id):
+            query['FlowId'] = request.flow_id
+        if not DaraCore.is_null(request.schedule_id):
+            query['ScheduleId'] = request.schedule_id
         if not DaraCore.is_null(request.task_id):
             query['TaskId'] = request.task_id
         if not DaraCore.is_null(request.workspace_id):
@@ -535,6 +539,10 @@ class Client(OpenApiClient):
     ) -> main_models.ChatMessagesTaskStopResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.flow_id):
+            query['FlowId'] = request.flow_id
+        if not DaraCore.is_null(request.schedule_id):
+            query['ScheduleId'] = request.schedule_id
         if not DaraCore.is_null(request.task_id):
             query['TaskId'] = request.task_id
         if not DaraCore.is_null(request.workspace_id):
@@ -986,10 +994,14 @@ class Client(OpenApiClient):
 
     def create_context_database_sync_connection_with_options(
         self,
-        request: main_models.CreateContextDatabaseSyncConnectionRequest,
+        tmp_req: main_models.CreateContextDatabaseSyncConnectionRequest,
         runtime: RuntimeOptions,
     ) -> main_models.CreateContextDatabaseSyncConnectionResponse:
-        request.validate()
+        tmp_req.validate()
+        request = main_models.CreateContextDatabaseSyncConnectionShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.egress_allowlist):
+            request.egress_allowlist_shrink = Utils.array_to_string_with_specified_style(tmp_req.egress_allowlist, 'EgressAllowlist', 'json')
         query = {}
         if not DaraCore.is_null(request.auth_kind):
             query['AuthKind'] = request.auth_kind
@@ -997,8 +1009,12 @@ class Client(OpenApiClient):
             query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.display_name):
             query['DisplayName'] = request.display_name
+        if not DaraCore.is_null(request.egress_allowlist_shrink):
+            query['EgressAllowlist'] = request.egress_allowlist_shrink
         if not DaraCore.is_null(request.plugin_id):
             query['PluginId'] = request.plugin_id
+        if not DaraCore.is_null(request.source_domain):
+            query['SourceDomain'] = request.source_domain
         if not DaraCore.is_null(request.workspace_id):
             query['WorkspaceId'] = request.workspace_id
         req = open_api_util_models.OpenApiRequest(
@@ -1022,10 +1038,14 @@ class Client(OpenApiClient):
 
     async def create_context_database_sync_connection_with_options_async(
         self,
-        request: main_models.CreateContextDatabaseSyncConnectionRequest,
+        tmp_req: main_models.CreateContextDatabaseSyncConnectionRequest,
         runtime: RuntimeOptions,
     ) -> main_models.CreateContextDatabaseSyncConnectionResponse:
-        request.validate()
+        tmp_req.validate()
+        request = main_models.CreateContextDatabaseSyncConnectionShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.egress_allowlist):
+            request.egress_allowlist_shrink = Utils.array_to_string_with_specified_style(tmp_req.egress_allowlist, 'EgressAllowlist', 'json')
         query = {}
         if not DaraCore.is_null(request.auth_kind):
             query['AuthKind'] = request.auth_kind
@@ -1033,8 +1053,12 @@ class Client(OpenApiClient):
             query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.display_name):
             query['DisplayName'] = request.display_name
+        if not DaraCore.is_null(request.egress_allowlist_shrink):
+            query['EgressAllowlist'] = request.egress_allowlist_shrink
         if not DaraCore.is_null(request.plugin_id):
             query['PluginId'] = request.plugin_id
+        if not DaraCore.is_null(request.source_domain):
+            query['SourceDomain'] = request.source_domain
         if not DaraCore.is_null(request.workspace_id):
             query['WorkspaceId'] = request.workspace_id
         req = open_api_util_models.OpenApiRequest(
@@ -1663,6 +1687,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.default_cpu):
             query['DefaultCpu'] = request.default_cpu
+        if not DaraCore.is_null(request.default_disk):
+            query['DefaultDisk'] = request.default_disk
         if not DaraCore.is_null(request.default_memory):
             query['DefaultMemory'] = request.default_memory
         if not DaraCore.is_null(request.description):
@@ -1711,6 +1737,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.default_cpu):
             query['DefaultCpu'] = request.default_cpu
+        if not DaraCore.is_null(request.default_disk):
+            query['DefaultDisk'] = request.default_disk
         if not DaraCore.is_null(request.default_memory):
             query['DefaultMemory'] = request.default_memory
         if not DaraCore.is_null(request.description):
@@ -2065,6 +2093,8 @@ class Client(OpenApiClient):
     ) -> main_models.DeleteAppInstanceResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.archive_to_oss):
+            query['ArchiveToOss'] = request.archive_to_oss
         if not DaraCore.is_null(request.client_token):
             query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.delete_dbinstance):
@@ -2099,6 +2129,8 @@ class Client(OpenApiClient):
     ) -> main_models.DeleteAppInstanceResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.archive_to_oss):
+            query['ArchiveToOss'] = request.archive_to_oss
         if not DaraCore.is_null(request.client_token):
             query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.delete_dbinstance):
@@ -4396,6 +4428,140 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.enable_agent_runtime_with_options_async(request, runtime)
 
+    def get_agent_usage_entitlement_with_options(
+        self,
+        request: main_models.GetAgentUsageEntitlementRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAgentUsageEntitlementResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest()
+        params = open_api_util_models.Params(
+            action = 'GetAgentUsageEntitlement',
+            version = '2025-05-07',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAgentUsageEntitlementResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_agent_usage_entitlement_with_options_async(
+        self,
+        request: main_models.GetAgentUsageEntitlementRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAgentUsageEntitlementResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest()
+        params = open_api_util_models.Params(
+            action = 'GetAgentUsageEntitlement',
+            version = '2025-05-07',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAgentUsageEntitlementResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_agent_usage_entitlement(
+        self,
+        request: main_models.GetAgentUsageEntitlementRequest,
+    ) -> main_models.GetAgentUsageEntitlementResponse:
+        runtime = RuntimeOptions()
+        return self.get_agent_usage_entitlement_with_options(request, runtime)
+
+    async def get_agent_usage_entitlement_async(
+        self,
+        request: main_models.GetAgentUsageEntitlementRequest,
+    ) -> main_models.GetAgentUsageEntitlementResponse:
+        runtime = RuntimeOptions()
+        return await self.get_agent_usage_entitlement_with_options_async(request, runtime)
+
+    def get_agent_usage_overview_with_options(
+        self,
+        request: main_models.GetAgentUsageOverviewRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAgentUsageOverviewResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.group_by):
+            query['GroupBy'] = request.group_by
+        if not DaraCore.is_null(request.month):
+            query['Month'] = request.month
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetAgentUsageOverview',
+            version = '2025-05-07',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAgentUsageOverviewResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_agent_usage_overview_with_options_async(
+        self,
+        request: main_models.GetAgentUsageOverviewRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAgentUsageOverviewResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.group_by):
+            query['GroupBy'] = request.group_by
+        if not DaraCore.is_null(request.month):
+            query['Month'] = request.month
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetAgentUsageOverview',
+            version = '2025-05-07',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAgentUsageOverviewResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_agent_usage_overview(
+        self,
+        request: main_models.GetAgentUsageOverviewRequest,
+    ) -> main_models.GetAgentUsageOverviewResponse:
+        runtime = RuntimeOptions()
+        return self.get_agent_usage_overview_with_options(request, runtime)
+
+    async def get_agent_usage_overview_async(
+        self,
+        request: main_models.GetAgentUsageOverviewRequest,
+    ) -> main_models.GetAgentUsageOverviewResponse:
+        runtime = RuntimeOptions()
+        return await self.get_agent_usage_overview_with_options_async(request, runtime)
+
     def get_available_llmmodels_with_options(
         self,
         request: main_models.GetAvailableLLMModelsRequest,
@@ -5481,6 +5647,8 @@ class Client(OpenApiClient):
             query['Limit'] = request.limit
         if not DaraCore.is_null(request.pinned):
             query['Pinned'] = request.pinned
+        if not DaraCore.is_null(request.schedule_id):
+            query['ScheduleId'] = request.schedule_id
         if not DaraCore.is_null(request.sort_by):
             query['SortBy'] = request.sort_by
         if not DaraCore.is_null(request.workspace_id):
@@ -5519,6 +5687,8 @@ class Client(OpenApiClient):
             query['Limit'] = request.limit
         if not DaraCore.is_null(request.pinned):
             query['Pinned'] = request.pinned
+        if not DaraCore.is_null(request.schedule_id):
+            query['ScheduleId'] = request.schedule_id
         if not DaraCore.is_null(request.sort_by):
             query['SortBy'] = request.sort_by
         if not DaraCore.is_null(request.workspace_id):
@@ -5721,6 +5891,8 @@ class Client(OpenApiClient):
             query['FlowId'] = request.flow_id
         if not DaraCore.is_null(request.limit):
             query['Limit'] = request.limit
+        if not DaraCore.is_null(request.schedule_id):
+            query['ScheduleId'] = request.schedule_id
         if not DaraCore.is_null(request.workspace_id):
             query['WorkspaceId'] = request.workspace_id
         req = open_api_util_models.OpenApiRequest(
@@ -5759,6 +5931,8 @@ class Client(OpenApiClient):
             query['FlowId'] = request.flow_id
         if not DaraCore.is_null(request.limit):
             query['Limit'] = request.limit
+        if not DaraCore.is_null(request.schedule_id):
+            query['ScheduleId'] = request.schedule_id
         if not DaraCore.is_null(request.workspace_id):
             query['WorkspaceId'] = request.workspace_id
         req = open_api_util_models.OpenApiRequest(
@@ -6203,6 +6377,182 @@ class Client(OpenApiClient):
     ) -> main_models.GetStandAloneReportsResponse:
         runtime = RuntimeOptions()
         return await self.get_stand_alone_reports_with_options_async(request, runtime)
+
+    def list_agent_usage_conversations_with_options(
+        self,
+        request: main_models.ListAgentUsageConversationsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListAgentUsageConversationsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.channel_ids):
+            query['ChannelIds'] = request.channel_ids
+        if not DaraCore.is_null(request.cursor):
+            query['Cursor'] = request.cursor
+        if not DaraCore.is_null(request.limit):
+            query['Limit'] = request.limit
+        if not DaraCore.is_null(request.model_ids):
+            query['ModelIds'] = request.model_ids
+        if not DaraCore.is_null(request.month):
+            query['Month'] = request.month
+        if not DaraCore.is_null(request.sources):
+            query['Sources'] = request.sources
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListAgentUsageConversations',
+            version = '2025-05-07',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListAgentUsageConversationsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_agent_usage_conversations_with_options_async(
+        self,
+        request: main_models.ListAgentUsageConversationsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListAgentUsageConversationsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.channel_ids):
+            query['ChannelIds'] = request.channel_ids
+        if not DaraCore.is_null(request.cursor):
+            query['Cursor'] = request.cursor
+        if not DaraCore.is_null(request.limit):
+            query['Limit'] = request.limit
+        if not DaraCore.is_null(request.model_ids):
+            query['ModelIds'] = request.model_ids
+        if not DaraCore.is_null(request.month):
+            query['Month'] = request.month
+        if not DaraCore.is_null(request.sources):
+            query['Sources'] = request.sources
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListAgentUsageConversations',
+            version = '2025-05-07',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListAgentUsageConversationsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_agent_usage_conversations(
+        self,
+        request: main_models.ListAgentUsageConversationsRequest,
+    ) -> main_models.ListAgentUsageConversationsResponse:
+        runtime = RuntimeOptions()
+        return self.list_agent_usage_conversations_with_options(request, runtime)
+
+    async def list_agent_usage_conversations_async(
+        self,
+        request: main_models.ListAgentUsageConversationsRequest,
+    ) -> main_models.ListAgentUsageConversationsResponse:
+        runtime = RuntimeOptions()
+        return await self.list_agent_usage_conversations_with_options_async(request, runtime)
+
+    def list_agent_usage_messages_with_options(
+        self,
+        request: main_models.ListAgentUsageMessagesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListAgentUsageMessagesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.conversation_id):
+            query['ConversationId'] = request.conversation_id
+        if not DaraCore.is_null(request.cursor):
+            query['Cursor'] = request.cursor
+        if not DaraCore.is_null(request.limit):
+            query['Limit'] = request.limit
+        if not DaraCore.is_null(request.model_ids):
+            query['ModelIds'] = request.model_ids
+        if not DaraCore.is_null(request.month):
+            query['Month'] = request.month
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListAgentUsageMessages',
+            version = '2025-05-07',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListAgentUsageMessagesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_agent_usage_messages_with_options_async(
+        self,
+        request: main_models.ListAgentUsageMessagesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListAgentUsageMessagesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.conversation_id):
+            query['ConversationId'] = request.conversation_id
+        if not DaraCore.is_null(request.cursor):
+            query['Cursor'] = request.cursor
+        if not DaraCore.is_null(request.limit):
+            query['Limit'] = request.limit
+        if not DaraCore.is_null(request.model_ids):
+            query['ModelIds'] = request.model_ids
+        if not DaraCore.is_null(request.month):
+            query['Month'] = request.month
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListAgentUsageMessages',
+            version = '2025-05-07',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListAgentUsageMessagesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_agent_usage_messages(
+        self,
+        request: main_models.ListAgentUsageMessagesRequest,
+    ) -> main_models.ListAgentUsageMessagesResponse:
+        runtime = RuntimeOptions()
+        return self.list_agent_usage_messages_with_options(request, runtime)
+
+    async def list_agent_usage_messages_async(
+        self,
+        request: main_models.ListAgentUsageMessagesRequest,
+    ) -> main_models.ListAgentUsageMessagesResponse:
+        runtime = RuntimeOptions()
+        return await self.list_agent_usage_messages_with_options_async(request, runtime)
 
     def list_api_keys_with_options(
         self,
@@ -7925,6 +8275,8 @@ class Client(OpenApiClient):
             query['MigrationMode'] = request.migration_mode
         if not DaraCore.is_null(request.region_id):
             query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.v_switch_id):
+            query['VSwitchId'] = request.v_switch_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -7971,6 +8323,8 @@ class Client(OpenApiClient):
             query['MigrationMode'] = request.migration_mode
         if not DaraCore.is_null(request.region_id):
             query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.v_switch_id):
+            query['VSwitchId'] = request.v_switch_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -8757,6 +9111,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.default_cpu):
             query['DefaultCpu'] = request.default_cpu
+        if not DaraCore.is_null(request.default_disk):
+            query['DefaultDisk'] = request.default_disk
         if not DaraCore.is_null(request.default_memory):
             query['DefaultMemory'] = request.default_memory
         if not DaraCore.is_null(request.image):
@@ -8803,6 +9159,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.default_cpu):
             query['DefaultCpu'] = request.default_cpu
+        if not DaraCore.is_null(request.default_disk):
+            query['DefaultDisk'] = request.default_disk
         if not DaraCore.is_null(request.default_memory):
             query['DefaultMemory'] = request.default_memory
         if not DaraCore.is_null(request.image):
@@ -10238,10 +10596,14 @@ class Client(OpenApiClient):
 
     def update_context_database_sync_connection_with_options(
         self,
-        request: main_models.UpdateContextDatabaseSyncConnectionRequest,
+        tmp_req: main_models.UpdateContextDatabaseSyncConnectionRequest,
         runtime: RuntimeOptions,
     ) -> main_models.UpdateContextDatabaseSyncConnectionResponse:
-        request.validate()
+        tmp_req.validate()
+        request = main_models.UpdateContextDatabaseSyncConnectionShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.egress_allowlist):
+            request.egress_allowlist_shrink = Utils.array_to_string_with_specified_style(tmp_req.egress_allowlist, 'EgressAllowlist', 'json')
         query = {}
         if not DaraCore.is_null(request.client_token):
             query['ClientToken'] = request.client_token
@@ -10249,6 +10611,8 @@ class Client(OpenApiClient):
             query['ConnectionId'] = request.connection_id
         if not DaraCore.is_null(request.display_name):
             query['DisplayName'] = request.display_name
+        if not DaraCore.is_null(request.egress_allowlist_shrink):
+            query['EgressAllowlist'] = request.egress_allowlist_shrink
         if not DaraCore.is_null(request.workspace_id):
             query['WorkspaceId'] = request.workspace_id
         req = open_api_util_models.OpenApiRequest(
@@ -10272,10 +10636,14 @@ class Client(OpenApiClient):
 
     async def update_context_database_sync_connection_with_options_async(
         self,
-        request: main_models.UpdateContextDatabaseSyncConnectionRequest,
+        tmp_req: main_models.UpdateContextDatabaseSyncConnectionRequest,
         runtime: RuntimeOptions,
     ) -> main_models.UpdateContextDatabaseSyncConnectionResponse:
-        request.validate()
+        tmp_req.validate()
+        request = main_models.UpdateContextDatabaseSyncConnectionShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.egress_allowlist):
+            request.egress_allowlist_shrink = Utils.array_to_string_with_specified_style(tmp_req.egress_allowlist, 'EgressAllowlist', 'json')
         query = {}
         if not DaraCore.is_null(request.client_token):
             query['ClientToken'] = request.client_token
@@ -10283,6 +10651,8 @@ class Client(OpenApiClient):
             query['ConnectionId'] = request.connection_id
         if not DaraCore.is_null(request.display_name):
             query['DisplayName'] = request.display_name
+        if not DaraCore.is_null(request.egress_allowlist_shrink):
+            query['EgressAllowlist'] = request.egress_allowlist_shrink
         if not DaraCore.is_null(request.workspace_id):
             query['WorkspaceId'] = request.workspace_id
         req = open_api_util_models.OpenApiRequest(

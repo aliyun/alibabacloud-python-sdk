@@ -13,14 +13,15 @@ class GetStandAloneReportsRequest(DaraModel):
         report_type: str = None,
         start_time: str = None,
     ):
-        # The end time filter in the YYYY-MM-DDTHH:mm:ssZ format. If this parameter is not specified, no filtering is applied based on the end time.
+        # The end time for filtering in the YYYY-MM-DDTHH:mm:ssZ format. If not specified, no filtering is applied.
         self.end_time = end_time
         # The page number. Default value: 1.
         self.page_number = page_number
         # The number of entries per page. Default value: 20. Maximum value: 100.
         self.page_size = page_size
+        # The report type. Valid values: mysql: standard inspection compatible type. rds_custom_report: extended report type. If not specified, no filtering by report type is applied.
         self.report_type = report_type
-        # The start time filter in the YYYY-MM-DDTHH:mm:ssZ format. If this parameter is not specified, no filtering is applied based on the start time.
+        # The start time for filtering in the YYYY-MM-DDTHH:mm:ssZ format. If not specified, no filtering is applied.
         self.start_time = start_time
 
     def validate(self):

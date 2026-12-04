@@ -25,7 +25,9 @@ class GetInspectionReportResponseBody(DaraModel):
         self.request_id = request_id
         # The inspection report ID.
         self.task_id = task_id
+        # The ID of the inspection template used to generate the inspection report.
         self.template_id = template_id
+        # The name of the inspection template used to generate the inspection report.
         self.template_name = template_name
 
     def validate(self):
@@ -101,7 +103,7 @@ class GetInspectionReportResponseBodyData(DaraModel):
     ):
         # The request result.
         self.data = data
-        # The inspection end time in the format of YYYY-MM-DDTHH:mm:ssZ.
+        # The end time of the inspection. Format: YYYY-MM-DDTHH:mm:ssZ.
         self.end_time = end_time
         # The engine type.
         self.engine_type = engine_type
@@ -112,12 +114,12 @@ class GetInspectionReportResponseBodyData(DaraModel):
         # The level summary.
         self.level_summary = level_summary
         # The Markdown text.
-        # * If the InstanceId parameter is not specified, the reports for all instances in the inspection report are returned, but the MarkdownText field is empty ("").
-        # * If the InstanceId parameter is specified, the report for the specified instance is returned, and the MarkdownText field contains the detailed content.
+        # * If the InstanceId request parameter is not specified: the reports for all instances in this inspection report are returned, but the MarkdownText field is empty ("").
+        # * If the InstanceId request parameter is specified: the report for the specified instance is returned, and the MarkdownText field contains the specific content.
         self.markdown_text = markdown_text
         # The region information.
         self.region = region
-        # The inspection start time in the format of YYYY-MM-DDTHH:mm:ssZ.
+        # The start time of the inspection. Format: YYYY-MM-DDTHH:mm:ssZ.
         self.start_time = start_time
 
     def validate(self):
@@ -207,13 +209,13 @@ class GetInspectionReportResponseBodyDataLevelSummary(DaraModel):
         normal: int = None,
         warning: int = None,
     ):
-        # The number of error items.
+        # Error.
         self.error = error
-        # The number of failed items.
+        # Failed.
         self.failed = failed
-        # The number of normal items.
+        # Normal.
         self.normal = normal
-        # The number of warning items.
+        # Warning.
         self.warning = warning
 
     def validate(self):
@@ -262,7 +264,7 @@ class GetInspectionReportResponseBodyDataData(DaraModel):
     ):
         # The group ID.
         self.group = group
-        # The attached resource names.
+        # The name of the attached resource.
         self.items = items
 
     def validate(self):
@@ -313,7 +315,7 @@ class GetInspectionReportResponseBodyDataDataItems(DaraModel):
         self.level = level
         # The result message.
         self.message = message
-        # The category name.
+        # The name of the category.
         self.name = name
 
     def validate(self):

@@ -11,6 +11,7 @@ class GetConversationsRequest(DaraModel):
         last_id: str = None,
         limit: str = None,
         pinned: str = None,
+        schedule_id: str = None,
         sort_by: str = None,
         workspace_id: str = None,
     ):
@@ -18,10 +19,12 @@ class GetConversationsRequest(DaraModel):
         self.flow_id = flow_id
         # The ID of the last conversation record.
         self.last_id = last_id
-        # The paging Settings for the number of entries per page in a paged query. Valid values: 1 to 100.
+        # The Settings for the number of entries per page during paging in a paged query. Valid values: 1 to 100.
         self.limit = limit
-        # The pin mark for application favorites.
+        # The pinning mark for favorite applications.
         self.pinned = pinned
+        # The UUID of the scheduled task.
+        self.schedule_id = schedule_id
         # The sorting criterion.
         self.sort_by = sort_by
         # The ID of the ContextDB workspace.
@@ -47,6 +50,9 @@ class GetConversationsRequest(DaraModel):
         if self.pinned is not None:
             result['Pinned'] = self.pinned
 
+        if self.schedule_id is not None:
+            result['ScheduleId'] = self.schedule_id
+
         if self.sort_by is not None:
             result['SortBy'] = self.sort_by
 
@@ -68,6 +74,9 @@ class GetConversationsRequest(DaraModel):
 
         if m.get('Pinned') is not None:
             self.pinned = m.get('Pinned')
+
+        if m.get('ScheduleId') is not None:
+            self.schedule_id = m.get('ScheduleId')
 
         if m.get('SortBy') is not None:
             self.sort_by = m.get('SortBy')

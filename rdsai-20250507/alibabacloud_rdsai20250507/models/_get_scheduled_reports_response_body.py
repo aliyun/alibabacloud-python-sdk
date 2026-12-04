@@ -28,7 +28,7 @@ class GetScheduledReportsResponseBody(DaraModel):
         self.reports = reports
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request is successful.
+        # Indicates whether the request was successful.
         self.success = success
         # The total number of records.
         self.total_count = total_count
@@ -112,14 +112,17 @@ class GetScheduledReportsResponseBodyReports(DaraModel):
     ):
         # The creation time.
         self.created_time = created_time
-        # The end time of the inspection. Format: YYYY-MM-DDTHH:mm:ssZ.
+        # The end time of the inspection in the YYYY-MM-DDTHH:mm:ssZ format.
         self.end_time = end_time
+        # The list of legacy inspection items. Separate multiple values with commas. This field is maintained for compatibility with existing clients. The complete execution scope of a custom template is subject to the template content.
         self.inspection_items = inspection_items
         # The region ID.
         self.region_id = region_id
+        # The language of the report. Valid values: zh-CN for Simplified Chinese, zh-TW for Traditional Chinese, en-US for English, and ja-JP for Japanese.
         self.report_language = report_language
+        # The report type. Valid values: mysql for the standard inspection compatibility type and rds_custom_report for the extended report type.
         self.report_type = report_type
-        # The start time of the inspection. Format: YYYY-MM-DDTHH:mm:ssZ.
+        # The start time of the inspection in the YYYY-MM-DDTHH:mm:ssZ format.
         self.start_time = start_time
         # The status.
         self.status = status

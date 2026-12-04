@@ -15,10 +15,11 @@ class ModifyAppInstanceShrinkRequest(DaraModel):
         instance_name: str = None,
         migration_mode: str = None,
         region_id: str = None,
+        v_switch_id: str = None,
     ):
-        # A reserved parameter.
+        # The reserved parameter.
         self.branch_name = branch_name
-        # The client token used to ensure idempotence.
+        # The idempotency parameter.
         self.client_token = client_token
         # The list of modules.
         self.components_shrink = components_shrink
@@ -30,10 +31,12 @@ class ModifyAppInstanceShrinkRequest(DaraModel):
         self.instance_class = instance_class
         # The instance ID of the AI application.
         self.instance_name = instance_name
-        # A reserved parameter.
+        # The reserved parameter.
         self.migration_mode = migration_mode
         # The region ID.
         self.region_id = region_id
+        # The reserved parameter.
+        self.v_switch_id = v_switch_id
 
     def validate(self):
         pass
@@ -67,6 +70,9 @@ class ModifyAppInstanceShrinkRequest(DaraModel):
         if self.region_id is not None:
             result['RegionId'] = self.region_id
 
+        if self.v_switch_id is not None:
+            result['VSwitchId'] = self.v_switch_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -94,6 +100,9 @@ class ModifyAppInstanceShrinkRequest(DaraModel):
 
         if m.get('RegionId') is not None:
             self.region_id = m.get('RegionId')
+
+        if m.get('VSwitchId') is not None:
+            self.v_switch_id = m.get('VSwitchId')
 
         return self
 

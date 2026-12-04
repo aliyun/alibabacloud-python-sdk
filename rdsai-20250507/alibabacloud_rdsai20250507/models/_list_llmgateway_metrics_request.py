@@ -15,15 +15,30 @@ class ListLLMGatewayMetricsRequest(DaraModel):
         region_id: str = None,
         start_time: str = None,
     ):
+        # The end time for the metric query in ISO 8601 format. The time must be later than StartTime and is aligned to the minute. The maximum query range is 7 days.
+        # 
         # This parameter is required.
         self.end_time = end_time
+        # The time granularity. Default value: minute.
         self.granularity = granularity
+        # The name of the Supabase instance.
+        # 
         # This parameter is required.
         self.instance_name = instance_name
+        # The metric type. The match is case-insensitive. Valid values:
+        # - tokenPerMinute: tokens per minute
+        # - requestPerMinute: requests per minute
+        # - errorRequestPerMinute: error requests per minute
+        # - timeToFirstToken: time to first token percentiles
+        # 
         # This parameter is required.
         self.metric_type = metric_type
+        # The model filter condition. Separate multiple model names with commas. If this parameter is not specified, data for all models is returned.
         self.model = model
+        # The region ID.
         self.region_id = region_id
+        # The start time for the metric query in ISO 8601 format. The time is aligned to the minute. The maximum query range between StartTime and EndTime is 7 days.
+        # 
         # This parameter is required.
         self.start_time = start_time
 

@@ -11,8 +11,9 @@ class GetInspectionReportRequest(DaraModel):
         report_type: str = None,
         task_id: str = None,
     ):
-        # The instance ID. If this parameter is not specified, the entire report is returned. If this parameter is specified, only the content for the specified instance is returned.
+        # The ID of the inspected instance. If this parameter is not specified, the entire report is returned. If this parameter is specified, only the content for this instance is returned.
         self.instance_id = instance_id
+        # The report type. A value of mysql indicates the standard inspection compatibility type, and a value of rds_custom_report indicates the extended report type. This parameter is used to select the report query path.
         self.report_type = report_type
         # The inspection report ID.
         # 

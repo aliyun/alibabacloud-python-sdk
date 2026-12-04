@@ -32,6 +32,7 @@ from ._create_context_database_member_request import CreateContextDatabaseMember
 from ._create_context_database_member_response_body import CreateContextDatabaseMemberResponseBody
 from ._create_context_database_member_response import CreateContextDatabaseMemberResponse
 from ._create_context_database_sync_connection_request import CreateContextDatabaseSyncConnectionRequest
+from ._create_context_database_sync_connection_shrink_request import CreateContextDatabaseSyncConnectionShrinkRequest
 from ._create_context_database_sync_connection_response_body import CreateContextDatabaseSyncConnectionResponseBody
 from ._create_context_database_sync_connection_response import CreateContextDatabaseSyncConnectionResponse
 from ._create_context_database_sync_job_request import CreateContextDatabaseSyncJobRequest
@@ -157,6 +158,12 @@ from ._disable_agent_runtime_response import DisableAgentRuntimeResponse
 from ._enable_agent_runtime_request import EnableAgentRuntimeRequest
 from ._enable_agent_runtime_response_body import EnableAgentRuntimeResponseBody
 from ._enable_agent_runtime_response import EnableAgentRuntimeResponse
+from ._get_agent_usage_entitlement_request import GetAgentUsageEntitlementRequest
+from ._get_agent_usage_entitlement_response_body import GetAgentUsageEntitlementResponseBody
+from ._get_agent_usage_entitlement_response import GetAgentUsageEntitlementResponse
+from ._get_agent_usage_overview_request import GetAgentUsageOverviewRequest
+from ._get_agent_usage_overview_response_body import GetAgentUsageOverviewResponseBody
+from ._get_agent_usage_overview_response import GetAgentUsageOverviewResponse
 from ._get_available_llmmodels_request import GetAvailableLLMModelsRequest
 from ._get_available_llmmodels_response_body import GetAvailableLLMModelsResponseBody
 from ._get_available_llmmodels_response import GetAvailableLLMModelsResponse
@@ -226,6 +233,12 @@ from ._get_skill_response import GetSkillResponse
 from ._get_stand_alone_reports_request import GetStandAloneReportsRequest
 from ._get_stand_alone_reports_response_body import GetStandAloneReportsResponseBody
 from ._get_stand_alone_reports_response import GetStandAloneReportsResponse
+from ._list_agent_usage_conversations_request import ListAgentUsageConversationsRequest
+from ._list_agent_usage_conversations_response_body import ListAgentUsageConversationsResponseBody
+from ._list_agent_usage_conversations_response import ListAgentUsageConversationsResponse
+from ._list_agent_usage_messages_request import ListAgentUsageMessagesRequest
+from ._list_agent_usage_messages_response_body import ListAgentUsageMessagesResponseBody
+from ._list_agent_usage_messages_response import ListAgentUsageMessagesResponse
 from ._list_api_keys_request import ListApiKeysRequest
 from ._list_api_keys_response_body import ListApiKeysResponseBody
 from ._list_api_keys_response import ListApiKeysResponse
@@ -377,6 +390,7 @@ from ._update_context_database_member_request import UpdateContextDatabaseMember
 from ._update_context_database_member_response_body import UpdateContextDatabaseMemberResponseBody
 from ._update_context_database_member_response import UpdateContextDatabaseMemberResponse
 from ._update_context_database_sync_connection_request import UpdateContextDatabaseSyncConnectionRequest
+from ._update_context_database_sync_connection_shrink_request import UpdateContextDatabaseSyncConnectionShrinkRequest
 from ._update_context_database_sync_connection_response_body import UpdateContextDatabaseSyncConnectionResponseBody
 from ._update_context_database_sync_connection_response import UpdateContextDatabaseSyncConnectionResponse
 from ._update_context_database_sync_connection_credential_request import UpdateContextDatabaseSyncConnectionCredentialRequest
@@ -473,6 +487,10 @@ from ._describe_monitor_data_response_body import DescribeMonitorDataResponseBod
 from ._describe_monitor_data_response_body import DescribeMonitorDataResponseBodyData
 from ._describe_sandbox_templates_response_body import DescribeSandboxTemplatesResponseBodySandboxTemplates
 from ._describe_whitelist_ips_response_body import DescribeWhitelistIpsResponseBodyData
+from ._get_agent_usage_entitlement_response_body import GetAgentUsageEntitlementResponseBodyData
+from ._get_agent_usage_overview_response_body import GetAgentUsageOverviewResponseBodyDataSeries
+from ._get_agent_usage_overview_response_body import GetAgentUsageOverviewResponseBodyDataTotals
+from ._get_agent_usage_overview_response_body import GetAgentUsageOverviewResponseBodyData
 from ._get_chat_model_response_body import GetChatModelResponseBodyData
 from ._get_context_database_credit_usage_summary_response_body import GetContextDatabaseCreditUsageSummaryResponseBodyBuckets
 from ._get_context_database_credit_usage_summary_by_member_response_body import GetContextDatabaseCreditUsageSummaryByMemberResponseBodyItems
@@ -506,6 +524,10 @@ from ._get_scheduled_reports_response_body import GetScheduledReportsResponseBod
 from ._get_skill_response_body import GetSkillResponseBodyCapabilities
 from ._get_skill_response_body import GetSkillResponseBodyVersions
 from ._get_stand_alone_reports_response_body import GetStandAloneReportsResponseBodyReports
+from ._list_agent_usage_conversations_response_body import ListAgentUsageConversationsResponseBodyDataItems
+from ._list_agent_usage_conversations_response_body import ListAgentUsageConversationsResponseBodyData
+from ._list_agent_usage_messages_response_body import ListAgentUsageMessagesResponseBodyDataItems
+from ._list_agent_usage_messages_response_body import ListAgentUsageMessagesResponseBodyData
 from ._list_api_keys_response_body import ListApiKeysResponseBodyDataCustomKeyList
 from ._list_api_keys_response_body import ListApiKeysResponseBodyData
 from ._list_context_database_api_keys_response_body import ListContextDatabaseApiKeysResponseBodyKeys
@@ -599,6 +621,7 @@ __all__ = [
     CreateContextDatabaseMemberResponseBody,
     CreateContextDatabaseMemberResponse,
     CreateContextDatabaseSyncConnectionRequest,
+    CreateContextDatabaseSyncConnectionShrinkRequest,
     CreateContextDatabaseSyncConnectionResponseBody,
     CreateContextDatabaseSyncConnectionResponse,
     CreateContextDatabaseSyncJobRequest,
@@ -724,6 +747,12 @@ __all__ = [
     EnableAgentRuntimeRequest,
     EnableAgentRuntimeResponseBody,
     EnableAgentRuntimeResponse,
+    GetAgentUsageEntitlementRequest,
+    GetAgentUsageEntitlementResponseBody,
+    GetAgentUsageEntitlementResponse,
+    GetAgentUsageOverviewRequest,
+    GetAgentUsageOverviewResponseBody,
+    GetAgentUsageOverviewResponse,
     GetAvailableLLMModelsRequest,
     GetAvailableLLMModelsResponseBody,
     GetAvailableLLMModelsResponse,
@@ -793,6 +822,12 @@ __all__ = [
     GetStandAloneReportsRequest,
     GetStandAloneReportsResponseBody,
     GetStandAloneReportsResponse,
+    ListAgentUsageConversationsRequest,
+    ListAgentUsageConversationsResponseBody,
+    ListAgentUsageConversationsResponse,
+    ListAgentUsageMessagesRequest,
+    ListAgentUsageMessagesResponseBody,
+    ListAgentUsageMessagesResponse,
     ListApiKeysRequest,
     ListApiKeysResponseBody,
     ListApiKeysResponse,
@@ -944,6 +979,7 @@ __all__ = [
     UpdateContextDatabaseMemberResponseBody,
     UpdateContextDatabaseMemberResponse,
     UpdateContextDatabaseSyncConnectionRequest,
+    UpdateContextDatabaseSyncConnectionShrinkRequest,
     UpdateContextDatabaseSyncConnectionResponseBody,
     UpdateContextDatabaseSyncConnectionResponse,
     UpdateContextDatabaseSyncConnectionCredentialRequest,
@@ -1040,6 +1076,10 @@ __all__ = [
     DescribeMonitorDataResponseBodyData,
     DescribeSandboxTemplatesResponseBodySandboxTemplates,
     DescribeWhitelistIpsResponseBodyData,
+    GetAgentUsageEntitlementResponseBodyData,
+    GetAgentUsageOverviewResponseBodyDataSeries,
+    GetAgentUsageOverviewResponseBodyDataTotals,
+    GetAgentUsageOverviewResponseBodyData,
     GetChatModelResponseBodyData,
     GetContextDatabaseCreditUsageSummaryResponseBodyBuckets,
     GetContextDatabaseCreditUsageSummaryByMemberResponseBodyItems,
@@ -1073,6 +1113,10 @@ __all__ = [
     GetSkillResponseBodyCapabilities,
     GetSkillResponseBodyVersions,
     GetStandAloneReportsResponseBodyReports,
+    ListAgentUsageConversationsResponseBodyDataItems,
+    ListAgentUsageConversationsResponseBodyData,
+    ListAgentUsageMessagesResponseBodyDataItems,
+    ListAgentUsageMessagesResponseBodyData,
     ListApiKeysResponseBodyDataCustomKeyList,
     ListApiKeysResponseBodyData,
     ListContextDatabaseApiKeysResponseBodyKeys,

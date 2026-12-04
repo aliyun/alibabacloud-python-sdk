@@ -98,17 +98,23 @@ class GetMessagesResponseBodyData(DaraModel):
         self.events = events
         # The feedback.
         self.feedback = feedback
+        # The time when the message generation was completed. The value is a UNIX timestamp in seconds. This field is empty if the generation is not complete.
         self.generation_finished_at = generation_finished_at
+        # The time when the message started to be generated. The value is a UNIX timestamp in seconds.
         self.generation_started_at = generation_started_at
+        # The message generation status. For example, completed indicates that the generation is complete.
         self.generation_status = generation_status
         # The message ID.
         self.id = id
+        # The ID of the last sent streaming event. You can use this ID to identify the output progress.
         self.last_sent_entry_id = last_sent_entry_id
+        # The list of attachments associated with this message.
         self.message_files = message_files
         # The query statement.
         self.query = query
         # The retrieved resources.
         self.retriever_resources = retriever_resources
+        # The streaming output ID used during message generation. This field can be empty.
         self.stream_key = stream_key
 
     def validate(self):
@@ -234,8 +240,11 @@ class GetMessagesResponseBodyDataMessageFiles(DaraModel):
         type: str = None,
         upload_file_id: str = None,
     ):
+        # The ID of the message attachment record.
         self.id = id
+        # The link used to preview the attachment.
         self.preview_url = preview_url
+        # The attachment type. For example, image indicates an image.
         self.type = type
         # The uploaded file ID.
         self.upload_file_id = upload_file_id
@@ -308,7 +317,9 @@ class GetMessagesResponseBodyDataEvents(DaraModel):
         self.tool_arguments = tool_arguments
         # The tool name.
         self.tool_name = tool_name
+        # The content carried by the event. The content varies based on the event type.
         self.answer = answer
+        # The event type. For example, thinking indicates a thinking event.
         self.event = event
 
     def validate(self):
