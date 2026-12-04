@@ -28,7 +28,7 @@ class DescribeVpnGatewaysRequest(DaraModel):
     ):
         # The billing status of the VPN gateway. Valid values:
         # 
-        # - **Normal**: Normal.
+        # - **Normal**: normal.
         # 
         # - **FinancialLocked**: locked due to overdue payment.
         self.business_status = business_status

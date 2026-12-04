@@ -1,3 +1,7 @@
+2026-12-04 Version: 7.5.0
+- Support API GetAvailableVSwitchCidr.
+
+
 2026-12-03 Version: 7.4.2
 - Generated python 2016-04-28 for Vpc.
 

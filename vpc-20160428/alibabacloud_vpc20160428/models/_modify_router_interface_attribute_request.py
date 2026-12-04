@@ -32,13 +32,13 @@ class ModifyRouterInterfaceAttributeRequest(DaraModel):
         self.delete_health_check_ip = delete_health_check_ip
         # The description of the router interface. 
         # 
-        # The description must be 2 to 256 characters in length and must start with a letter or a Chinese character. It cannot start with `http://` or `https://`.
+        # The description must be 2 to 256 characters in length, and must start with a letter or a Chinese character. It cannot start with `http://` or `https://`.
         self.description = description
-        # The health check interval. Unit: milliseconds. The recommended value is **2000**. This value specifies the time interval at which consecutive probe packets are sent during a health check.
+        # The health check interval. Unit: milliseconds. The recommended value is **2000**. This parameter specifies the time interval at which consecutive probe packets are sent during a health check.
         # 
-        # In this example, **HcThreshold** is set to **8** and **HcRate** is set to **2000**. This means that a probe packet is sent from **HealthCheckSourceIp** (the source IP address for health checks) to **HealthCheckTargetIp** (the destination IP address for health checks) every 2,000 milliseconds during a health check. If no response is received for eight consecutive probe packets, the health check fails.
+        # In this example, **HcThreshold** is set to **8** and **HcRate** is set to **2000**. This means that a probe packet is sent from **HealthCheckSourceIp** (the source IP address for health checks) to **HealthCheckTargetIp** (the destination IP address for health checks) every 2,000 milliseconds. If no response is received for eight consecutive probe packets, the health check fails.
         self.hc_rate = hc_rate
-        # The health check threshold. Unit: packets. The recommended value is **8**. This value specifies the number of probe packets sent during a health check.
+        # The health check threshold. Unit: count. The recommended value is **8**. This parameter specifies the number of probe packets sent during a health check.
         self.hc_threshold = hc_threshold
         # The source IP address for health checks. It must be an unused IP address in the local VPC.
         # 
@@ -50,7 +50,7 @@ class ModifyRouterInterfaceAttributeRequest(DaraModel):
         self.health_check_target_ip = health_check_target_ip
         # The name of the router interface.
         # 
-        # The name must be 2 to 128 characters in length and must start with a letter or a Chinese character. It can contain digits, underscores (_), and hyphens (-).
+        # The name must be 2 to 128 characters in length, and must start with a letter or a Chinese character. It can contain digits, underscores (_), and hyphens (-).
         self.name = name
         # The ID of the peer router interface.
         self.opposite_interface_id = opposite_interface_id
@@ -58,16 +58,16 @@ class ModifyRouterInterfaceAttributeRequest(DaraModel):
         self.opposite_interface_owner_id = opposite_interface_owner_id
         # The ID of the peer vRouter.
         self.opposite_router_id = opposite_router_id
-        # The type of the vRouter to which the peer router interface belongs. Valid values:
+        # The type of the router to which the peer router interface belongs. Valid values:
         # 
         # - **VRouter**: vRouter.
         # 
-        # - **VBR** (default): Virtual Border Router (VBR).
+        # - **VBR** (default): Virtual Border Router.
         self.opposite_router_type = opposite_router_type
         self.owner_id = owner_id
         # The region ID of the router interface.
         # 
-        # You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the region ID.
+        # You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
         # 
         # This parameter is required.
         self.region_id = region_id

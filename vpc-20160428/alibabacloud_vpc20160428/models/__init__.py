@@ -754,6 +754,9 @@ from ._enable_vpc_classic_link_response import EnableVpcClassicLinkResponse
 from ._enable_vpc_ipv_4gateway_request import EnableVpcIpv4GatewayRequest
 from ._enable_vpc_ipv_4gateway_response_body import EnableVpcIpv4GatewayResponseBody
 from ._enable_vpc_ipv_4gateway_response import EnableVpcIpv4GatewayResponse
+from ._get_available_vswitch_cidr_request import GetAvailableVSwitchCidrRequest
+from ._get_available_vswitch_cidr_response_body import GetAvailableVSwitchCidrResponseBody
+from ._get_available_vswitch_cidr_response import GetAvailableVSwitchCidrResponse
 from ._get_dhcp_options_set_request import GetDhcpOptionsSetRequest
 from ._get_dhcp_options_set_response_body import GetDhcpOptionsSetResponseBody
 from ._get_dhcp_options_set_response import GetDhcpOptionsSetResponse
@@ -1636,6 +1639,7 @@ from ._download_vpn_connection_config_response_body import DownloadVpnConnection
 from ._download_vpn_connection_config_response_body import DownloadVpnConnectionConfigResponseBodyVpnConnectionConfigTunnelsConfigTunnelConfig
 from ._download_vpn_connection_config_response_body import DownloadVpnConnectionConfigResponseBodyVpnConnectionConfigTunnelsConfig
 from ._download_vpn_connection_config_response_body import DownloadVpnConnectionConfigResponseBodyVpnConnectionConfig
+from ._get_available_vswitch_cidr_response_body import GetAvailableVSwitchCidrResponseBodyAvailableCidrs
 from ._get_dhcp_options_set_response_body import GetDhcpOptionsSetResponseBodyAssociateVpcs
 from ._get_dhcp_options_set_response_body import GetDhcpOptionsSetResponseBodyDhcpOptions
 from ._get_dhcp_options_set_response_body import GetDhcpOptionsSetResponseBodyTags
@@ -2529,6 +2533,9 @@ __all__ = [
     EnableVpcIpv4GatewayRequest,
     EnableVpcIpv4GatewayResponseBody,
     EnableVpcIpv4GatewayResponse,
+    GetAvailableVSwitchCidrRequest,
+    GetAvailableVSwitchCidrResponseBody,
+    GetAvailableVSwitchCidrResponse,
     GetDhcpOptionsSetRequest,
     GetDhcpOptionsSetResponseBody,
     GetDhcpOptionsSetResponse,
@@ -3411,6 +3418,7 @@ __all__ = [
     DownloadVpnConnectionConfigResponseBodyVpnConnectionConfigTunnelsConfigTunnelConfig,
     DownloadVpnConnectionConfigResponseBodyVpnConnectionConfigTunnelsConfig,
     DownloadVpnConnectionConfigResponseBodyVpnConnectionConfig,
+    GetAvailableVSwitchCidrResponseBodyAvailableCidrs,
     GetDhcpOptionsSetResponseBodyAssociateVpcs,
     GetDhcpOptionsSetResponseBodyDhcpOptions,
     GetDhcpOptionsSetResponseBodyTags,

@@ -17,11 +17,11 @@ class DescribeVbrHaResponseBody(DaraModel):
         vbr_ha_id: str = None,
         vbr_id: str = None,
     ):
-        # The time when the VBR was created. The time is displayed in the ISO 8601 standard in UTC. The format is YYYY-MM-DDThh:mm:ss.
+        # The creation time of the VBR. The time is displayed in ISO 8601 standard in the UTC time zone. Format: YYYY-MM-DDThh:mm:ss.
         self.creation_time = creation_time
         # The description of the VBR failover group.
         # 
-        # The description must be 2 to 256 characters in length and must start with a letter or a Chinese character. It cannot start with `http://` or `https://`.
+        # The description must be 2 to 256 characters in length, and must start with a letter or a Chinese character. It cannot start with `http://` or `https://`.
         self.description = description
         # The name of the VBR failover group.
         self.name = name
@@ -33,7 +33,7 @@ class DescribeVbrHaResponseBody(DaraModel):
         self.request_id = request_id
         # The status of the VBR failover group. Valid values:
         # 
-        # - **Creating**: being created.
+        # - **Creating**: The failover group is being created.
         # 
         # - **Active**: Normal.
         self.status = status

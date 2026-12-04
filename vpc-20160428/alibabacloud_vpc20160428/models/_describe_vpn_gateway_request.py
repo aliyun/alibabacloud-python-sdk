@@ -17,21 +17,21 @@ class DescribeVpnGatewayRequest(DaraModel):
     ):
         # Specifies whether to include pending order data. Valid values:
         # 
-        # - **false** (default): does not include pending order data.
+        # - **false** (default): Does not include pending order data.
         # 
-        # - **true**: includes pending order data.
+        # - **true**: Includes pending order data.
         self.include_reservation_data = include_reservation_data
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The region ID of the VPN gateway. 
+        # The region ID of the VPN gateway.
         # 
-        # You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the region ID.
+        # You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) API to obtain the region ID.
         # 
         # This parameter is required.
         self.region_id = region_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The instance ID of the VPN gateway.
+        # The ID of the VPN gateway instance.
         # 
         # This parameter is required.
         self.vpn_gateway_id = vpn_gateway_id

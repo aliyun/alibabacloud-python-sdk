@@ -27182,6 +27182,108 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.enable_vpc_ipv_4gateway_with_options_async(request, runtime)
 
+    def get_available_vswitch_cidr_with_options(
+        self,
+        request: main_models.GetAvailableVSwitchCidrRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAvailableVSwitchCidrResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.cidr_mask):
+            query['CidrMask'] = request.cidr_mask
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.owner_account):
+            query['OwnerAccount'] = request.owner_account
+        if not DaraCore.is_null(request.owner_id):
+            query['OwnerId'] = request.owner_id
+        if not DaraCore.is_null(request.parent_cidr_block):
+            query['ParentCidrBlock'] = request.parent_cidr_block
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.resource_owner_account):
+            query['ResourceOwnerAccount'] = request.resource_owner_account
+        if not DaraCore.is_null(request.resource_owner_id):
+            query['ResourceOwnerId'] = request.resource_owner_id
+        if not DaraCore.is_null(request.vpc_id):
+            query['VpcId'] = request.vpc_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetAvailableVSwitchCidr',
+            version = '2016-04-28',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAvailableVSwitchCidrResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_available_vswitch_cidr_with_options_async(
+        self,
+        request: main_models.GetAvailableVSwitchCidrRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAvailableVSwitchCidrResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.cidr_mask):
+            query['CidrMask'] = request.cidr_mask
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.owner_account):
+            query['OwnerAccount'] = request.owner_account
+        if not DaraCore.is_null(request.owner_id):
+            query['OwnerId'] = request.owner_id
+        if not DaraCore.is_null(request.parent_cidr_block):
+            query['ParentCidrBlock'] = request.parent_cidr_block
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.resource_owner_account):
+            query['ResourceOwnerAccount'] = request.resource_owner_account
+        if not DaraCore.is_null(request.resource_owner_id):
+            query['ResourceOwnerId'] = request.resource_owner_id
+        if not DaraCore.is_null(request.vpc_id):
+            query['VpcId'] = request.vpc_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetAvailableVSwitchCidr',
+            version = '2016-04-28',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAvailableVSwitchCidrResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_available_vswitch_cidr(
+        self,
+        request: main_models.GetAvailableVSwitchCidrRequest,
+    ) -> main_models.GetAvailableVSwitchCidrResponse:
+        runtime = RuntimeOptions()
+        return self.get_available_vswitch_cidr_with_options(request, runtime)
+
+    async def get_available_vswitch_cidr_async(
+        self,
+        request: main_models.GetAvailableVSwitchCidrRequest,
+    ) -> main_models.GetAvailableVSwitchCidrResponse:
+        runtime = RuntimeOptions()
+        return await self.get_available_vswitch_cidr_with_options_async(request, runtime)
+
     def get_dhcp_options_set_with_options(
         self,
         request: main_models.GetDhcpOptionsSetRequest,

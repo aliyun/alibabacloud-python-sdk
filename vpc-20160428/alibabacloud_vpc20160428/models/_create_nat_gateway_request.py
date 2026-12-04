@@ -52,7 +52,7 @@ class CreateNatGatewayRequest(DaraModel):
         self.availability_mode = availability_mode
         # The client token that is used to ensure the idempotence of the request.
         # 
-        # You can use the client to generate the value, but you must ensure that it is unique among different requests.
+        # You can use the client to generate the value, and you must ensure that the value is unique among different requests.
         # 
         # > If you do not specify this parameter, the system automatically uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** of each API request may be different.
         self.client_token = client_token
@@ -62,10 +62,10 @@ class CreateNatGatewayRequest(DaraModel):
         self.description = description
         # Subscription Internet NAT gateways are no longer available for purchase. This parameter is no longer used.
         self.duration = duration
-        # The EIP attach mode of the NAT gateway. Valid values:
-        # - **MULTI_BINDED** (default): multi-EIP to network interface controller (NIC) mode.
-        # - **NAT**: standard mode, which is compatible with IPv4 gateways.
-        #   > If the EIP attach mode of the NAT gateway is set to the standard mode, the EIP occupies a private IP address of the vSwitch to which the NAT gateway belongs. Make sure that the vSwitch has sufficient private IP addresses. If the vSwitch does not have available idle private IP addresses, you cannot attach new EIPs. In the standard mode, a NAT gateway supports up to 50 EIPs.
+        # The EIP attach pattern of the NAT gateway. Valid values:
+        # - **MULTI_BINDED** (default): multi-EIP to network interface controller (NIC) pattern.
+        # - **NAT**: standard EIP pattern, which is compatible with IPv4 gateways.
+        #   > When the EIP attach pattern of the NAT gateway is set to the standard EIP pattern, the EIP occupies a private IP address of the vSwitch to which the NAT gateway belongs. Make sure that the vSwitch has sufficient private IP addresses. If the vSwitch does not have available idle private IP addresses, you cannot attach new EIPs. When the EIP attach pattern of the NAT gateway is set to the standard EIP pattern, the NAT gateway supports a maximum of 50 EIPs to be attached.
         self.eip_bind_mode = eip_bind_mode
         # Specifies whether to enable ICMP echo reply. Valid values:
         # 
@@ -78,23 +78,23 @@ class CreateNatGatewayRequest(DaraModel):
         #           
         # For more information, see [Billing of Internet NAT gateways](https://help.aliyun.com/document_detail/48126.html) and [Billing of VPC NAT gateways](https://help.aliyun.com/document_detail/270913.html).
         self.instance_charge_type = instance_charge_type
-        # The metering method of the NAT gateway. Set the value to **PayByLcu**, which specifies pay-by-LCU.
+        # The metering method of the NAT gateway. Valid values: **PayByLcu**: pay-by-LCU.
         self.internet_charge_type = internet_charge_type
-        # The IP prefix CIDR block that is used to create NAT IP addresses in batches. Specify an unallocated reserved CIDR block in the vSwitch to which the NAT gateway belongs.
+        # The IP prefix CIDR block that is used to create NAT IP addresses in batches. Use an unassigned reserved CIDR block in the vSwitch to which the NAT gateway belongs.
         # > This parameter takes effect only for VPC NAT gateways.
         self.ipv_4prefix = ipv_4prefix
-        # The IPv6 configuration.
+        # The IPv6 configuration information.
         self.ipv_6config = ipv_6config
         # The name of the NAT gateway.
         # 
-        # The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and can contain digits, underscores (_), and hyphens (-).
+        # The name must be 2 to 128 characters in length, and must start with a letter or Chinese character. It can contain digits, underscores (_), and hyphens (-).
         # 
-        # If you do not specify this parameter, the system generates a default name for the NAT gateway.
+        # If you do not specify this parameter, the system creates a default name for the NAT gateway.
         self.name = name
-        # The private IP address that is occupied by the NAT gateway. Specify an unallocated IP address from the vSwitch CIDR block to which the NAT gateway belongs. If this parameter is left empty, the system randomly allocates an IP address.
+        # The private IP address that is allocated to the NAT gateway. Use an unallocated IP address in the vSwitch CIDR block to which the NAT gateway belongs. If this parameter is left empty, an IP address is randomly allocated.
         # > This parameter takes effect only for VPC NAT gateways.
         self.nat_ip = nat_ip
-        # The type of the NAT gateway. Set the value to **Enhanced**, which specifies an enhanced NAT gateway.
+        # The type of the NAT gateway. Valid values: **Enhanced**: enhanced NAT gateway.
         self.nat_type = nat_type
         # The type of the NAT gateway that you want to create. Valid values:
         # 
@@ -114,7 +114,7 @@ class CreateNatGatewayRequest(DaraModel):
         self.private_link_enabled = private_link_enabled
         # The region ID of the NAT gateway.
         # 
-        # You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
+        # You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the region ID.
         # 
         # This parameter is required.
         self.region_id = region_id
@@ -137,7 +137,7 @@ class CreateNatGatewayRequest(DaraModel):
         # 
         # - If you have not created a vSwitch, create a vSwitch in a zone that supports NAT gateways, and then specify the vSwitch to which the NAT gateway belongs.
         # 
-        # > You can call the [ListEnhanhcedNatGatewayAvailableZones](https://help.aliyun.com/document_detail/182292.html) operation to query the zones that support NAT gateways, and call the [DescribeVSwitches](https://help.aliyun.com/document_detail/35748.html) operation to query the available IP address count in a vSwitch.
+        # > You can call the [ListEnhanhcedNatGatewayAvailableZones](https://api.aliyun.com/document/Vpc/2016-04-28/ListEnhanhcedNatGatewayAvailableZones) operation to query the zones that support NAT gateways, and call the [DescribeVSwitches](https://help.aliyun.com/document_detail/35748.html) operation to query the available IP address count in a vSwitch.
         self.v_switch_id = v_switch_id
         # The ID of the VPC where you want to create the NAT gateway.
         # 
@@ -346,9 +346,9 @@ class CreateNatGatewayRequestTag(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The tag key. To specify a tag key in an API request, use the Tag.N.Key format, where N ranges from 1 to 20. The tag key cannot be an empty string. It can be up to 128 characters in length, and cannot start with aliyun or acs:. It cannot contain http:// or https://.
+        # The tag key. When you call the API operation, use the Tag.N.Key format. Valid values of N: 1 to 20. The tag key cannot be an empty string. The tag key can be up to 128 characters in length, and cannot start with aliyun or acs:. It cannot contain http:// or https://.
         self.key = key
-        # The tag value. To specify a tag value in an API request, use the Tag.N.Value format, where N ranges from 1 to 20. The tag value cannot be an empty string. It can be up to 128 characters in length, and cannot start with aliyun or acs:. It cannot contain http:// or https://.
+        # The tag value. When you call the API operation, use the Tag.N.Value format. Valid values of N: 1 to 20. The tag value cannot be an empty string. The tag value can be up to 128 characters in length, and cannot start with aliyun or acs:. It cannot contain http:// or https://.
         self.value = value
 
     def validate(self):

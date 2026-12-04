@@ -29,48 +29,48 @@ class CreateForwardEntryRequest(DaraModel):
         # 
         # > If you do not specify this parameter, the system automatically uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** of each API request may be different.
         self.client_token = client_token
-        # Specifies whether to perform a dry run for this request. Valid values:
+        # Specifies whether to only perform a dry run on the request. Valid values:
         # 
-        # - **true**: performs a dry run without creating the DNAT entry. The system checks whether your AccessKey pair is valid, the authorization of the Resource Access Management (RAM) user, and whether the required parameters are specified. If the request fails the dry run, an error message is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
+        # - **true**: performs a dry run on the request without creating the DNAT entry. The system checks whether your AccessKey pair is valid, the authorization of the Resource Access Management (RAM) user, and whether the required parameters are specified. If the request fails the dry run, an error message is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
         # 
         # - **false** (default): sends a Normal request. If the request passes the dry run, a 2xx HTTP status code is returned and the DNAT entry is created.
         self.dry_run = dry_run
-        # - If you configure a DNAT entry for an Internet NAT gateway, specify an elastic IP address (EIP) for public network access.
-        # - If you configure a DNAT entry for a VPC NAT gateway, specify a NAT IP address for external network access.
+        # - When you configure a DNAT entry for an Internet NAT gateway, specify an elastic IP address (EIP) for public network access.
+        # - When you configure a DNAT entry for a VPC NAT gateway, specify a NAT IP address for external network access.
         # 
         # This parameter is required.
         self.external_ip = external_ip
-        # - If you configure a DNAT entry for an Internet NAT gateway, specify the external port or port range for port forwarding.
+        # - When you configure a DNAT entry for an Internet NAT gateway, specify the external port or port range for port forwarding.
         #  
-        #     - The port range must be from **1** to **65535**.
+        #     - The port number must be in the range of **1** to **65535**.
         #     - To forward traffic within a port range, separate the start port and the end port with a forward slash (/). Example: `10/20`.
         #     - If **ExternalPort** is set to a port range, **InternalPort** must also be set to a port range with the same number of ports. For example, if **ExternalPort** is set to `10/20`, **InternalPort** must be set to `80/90`.
         # 
-        # - If you configure a DNAT entry for a VPC NAT gateway, specify the port on the NAT IP address that is accessed by the external network. Valid values: **1** to **65535**.
+        # - When you configure a DNAT entry for a VPC NAT gateway, specify the port on which the NAT IP address is accessed by the external network. Valid values: **1** to **65535**.
         # 
         # This parameter is required.
         self.external_port = external_port
         # The name of the DNAT rule.
         # 
-        # The name must be 2 to 128 characters in length, and must start with a letter or a Chinese character. It cannot start with `http://` or `https://`.
+        # The name must be 2 to 128 characters in length, and must start with a letter or Chinese character. It cannot start with `http://` or `https://`.
         self.forward_entry_name = forward_entry_name
         # The ID of the DNAT table.
         # 
         # This parameter is required.
         self.forward_table_id = forward_table_id
-        # - If you configure a DNAT entry for an Internet NAT gateway, specify the private IP address of the ECS instance that requires Internet communication. The private IP address must meet the following requirements: 
+        # - When you configure a DNAT entry for an Internet NAT gateway, specify the private IP address of the ECS instance that needs to communicate with the Internet. The private IP address must meet the following requirements: 
         #         
         #     - The private IP address must belong to the CIDR block of the VPC where the NAT gateway is deployed. 
         # 
         #     - The private IP address must be used by an ECS instance, and the ECS instance must not be associated with an EIP. Otherwise, the DNAT entry does not take effect. 
         # 
-        # - If you configure a DNAT entry for a VPC NAT gateway, specify the private IP address that requires communication through the DNAT rule.
+        # - When you configure a DNAT entry for a VPC NAT gateway, specify the private IP address that needs to communicate by using the DNAT rule.
         # 
         # This parameter is required.
         self.internal_ip = internal_ip
-        # - If you configure a DNAT entry for an Internet NAT gateway, specify the internal port or port range for port forwarding. Valid values: **1** to **65535**.
+        # - When you configure a DNAT entry for an Internet NAT gateway, specify the internal port or port range for port forwarding. Valid values: **1** to **65535**.
         # 
-        # - If you configure a DNAT entry for a VPC NAT gateway, specify the destination port of the ECS instance to be mapped. Valid values: **1** to **65535**.
+        # - When you configure a DNAT entry for a VPC NAT gateway, specify the destination ECS instance port to be mapped. Valid values: **1** to **65535**.
         # 
         # This parameter is required.
         self.internal_port = internal_port
