@@ -9,7 +9,8 @@ class UnMarkMonitorAccountsRequest(DaraModel):
         self,
         account_ids: str = None,
     ):
-        # The IDs of the members.
+        # The IDs of the member accounts.
+        # > You can invoke the [ListAccountsInResourceDirectory](~~ListAccountsInResourceDirectory~~) operation to obtain the IDs of the member accounts.
         # 
         # This parameter is required.
         self.account_ids = account_ids

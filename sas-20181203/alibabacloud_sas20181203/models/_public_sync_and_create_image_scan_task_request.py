@@ -10,21 +10,25 @@ class PublicSyncAndCreateImageScanTaskRequest(DaraModel):
         images: str = None,
         source_ip: str = None,
     ):
-        # The information about the images to be imported to the asset center. This parameter is in JSON format and contains the following fields:
+        # The information about the image to be imported to the asset center. This parameter is in JSON format and contains the following fields:
         # 
         # - **RegistryType**: The type of the image repository. Valid values:
-        #     - acr
-        #     - harbor
-        #     - quay
+        #     - acr: ACR Enterprise Edition
+        #     - defaultAcr: default ACR
+        #     - acrInner: internal ACR
+        #     - harbor: Harbor
+        #     - quay: Quay
+        #     - gitlab: GitLab
+        #     - dockerhub: Docker Hub
         # - **RepoId**: The ID of the image repository.
-        # - **InstanceId**: The ID of the ACR instance.
+        # - **InstanceId**: The ID of the ACR image repository instance, which is the ID of the ACR Enterprise instance (in the cri-xxx format). The server uses this ID to invoke the ACR Enterprise Edition GetRepository operation to verify the image repository. A failed verification returns IllegalParameter (HTTP 400, error code -101). Numeric IDs of other image repository types cannot pass this verification.
         # - **RepoNamespace**: The namespace of the image repository.
         # - **RegionId**: The region ID of the image.
         # - **RepoName**: The name of the image repository.
-        # - **Digest**: The digest of the image.
-        # - **Tag**: The tag of the image.
-        # - **CreateTime**: The timestamp when the image was created. Unit: milliseconds.
-        # - **UpdateTime**: The timestamp when the image was updated. Unit: milliseconds.
+        # - **Digest**: The summary of the image.
+        # - **Tag**: The label of the image.
+        # - **CreateTime**: The UNIX timestamp when the image was created. Unit: milliseconds.
+        # - **UpdateTime**: The UNIX timestamp when the image was updated. Unit: milliseconds.
         # 
         # This parameter is required.
         self.images = images

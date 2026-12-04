@@ -13,31 +13,35 @@ class OperateAgentClientInstallRequest(DaraModel):
         region: str = None,
         uuids: str = None,
     ):
-        # The IDs of the servers on which you want to install the Security Center agent. Separate multiple IDs with commas (,).
+        # The list of IDs of the server instances on which you want to install the Security Center agent. Separate multiple instance IDs with commas (,).
         # 
-        # > : You must specify at least one of **InstanceIds** and **Uuids**. If you specify **InstanceIds**, you must also specify **Region** and **Os**.
+        # > You must specify either **InstanceIds** or **Uuids** to successfully call this operation. If you specify **InstanceIds**, you must also specify **Region** and **Os**.
         self.instance_ids = instance_ids
-        # The language of the content within the request and response. Default value: **zh**. Valid values:
-        # 
-        # *   **zh**: Chinese
-        # *   **en**: English
+        # The language of the request and response. Default value: **zh**. Valid values:
+        # - **zh**: Chinese
+        # - **en**: English
         self.lang = lang
-        # The operating system of the servers. Valid values:
+        # The operating system of the instance. Valid values:
         # 
-        # *   **linux**
-        # *   **windows**
+        # - **linux**: Linux
+        # 
+        # - **windows**: Windows
         self.os = os
-        # The region where the servers reside. Valid values include the following regions:
+        # The region where the server resides. This includes but is not limited to the following regions:
         # 
-        # *   cn-hangzhou: China (Hangzhou)
-        # *   cn-beijing: China (Beijing)
-        # *   cn-shanghai: China (Shanghai)
-        # *   cn-zhangjiakou: China (Zhangjiakou)
-        # *   cn-shenzhen: China (Shenzhen)
+        # - cn-hangzhou: Hangzhou
+        # 
+        # - cn-beijing: Beijing
+        # 
+        # - cn-shanghai: Shanghai
+        # 
+        # - cn-zhangjiakou: Zhangjiakou
+        # 
+        # - cn-shenzhen: Shenzhen
         self.region = region
-        # The UUIDs of the servers on which you want to install the Security Center agent. Separate multiple UUIDs with commas (,).
+        # The list of UUIDs of the servers on which you want to install the agent. Separate multiple UUIDs with commas (,).
         # 
-        # > You must specify at least one of the **InstanceIds** and **Uuids** parameters before you can call this operation.
+        # > You must specify either **InstanceIds** or **Uuids** to successfully call this operation.
         self.uuids = uuids
 
     def validate(self):

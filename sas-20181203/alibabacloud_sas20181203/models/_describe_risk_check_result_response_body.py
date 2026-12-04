@@ -18,19 +18,19 @@ class DescribeRiskCheckResultResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The number of entries returned on the current page.
+        # The number of data entries displayed on the current page during a paged query.
         self.count = count
-        # The page number of the returned page.
+        # The page number of the current page during a paged query.
         self.current_page = current_page
-        # The check items.
+        # The list of check items.
         self.list = list
-        # The total number of pages returned.
+        # The total number of returned pages.
         self.page_count = page_count
-        # The number of entries returned per page. Default value: **20**.
+        # The number of check results displayed per page during a paged query. Default value: **20**, which indicates that 20 check results are displayed per page.
         self.page_size = page_size
-        # The ID of the request, which is used to locate and troubleshoot issues.
+        # The ID of the request.
         self.request_id = request_id
-        # The total number of entries returned.
+        # The total number of returned check results.
         self.total_count = total_count
 
     def validate(self):
@@ -117,68 +117,61 @@ class DescribeRiskCheckResultResponseBodyList(DaraModel):
     ):
         # The number of affected assets.
         self.affected_count = affected_count
-        # The timestamp when the last check was performed. Unit: milliseconds.
+        # The timestamp of the latest check, in milliseconds.
         self.check_time = check_time
-        # The ID of the check item. For more information about the check item, see the check item table in the "Response parameters" section of this topic.
+        # The ID of the check item. For more information about the risk check items corresponding to the IDs, see the risk check item table after the response parameters in this topic.
         self.item_id = item_id
-        # The time when the next check will be performed.
+        # The estimated remaining execution time, in seconds. The value is 0 if the task is not in the running or waiting state.
         self.remaining_time = remaining_time
-        # Indicates whether the risks that are detected based on the check item can be fixed. Valid values:
+        # Specifies whether the check item supports the fix feature. Valid values:
         # 
-        # - **enabled**: yes
-        # 
-        # - **disabled**: no
+        # - **enabled**: Supported
+        # - **disabled**: Not supported
         self.repair_status = repair_status
-        # The type of the affected assets.
+        # The affected asset type.
         self.risk_assert_type = risk_assert_type
-        # An array that consists of the details about the check item.
+        # The details of the check item.
         self.risk_item_resources = risk_item_resources
         # The risk level of the check item. Valid values:
-        # 
-        # - **high**
-        # 
-        # - **medium**
-        # 
-        # - **low**
+        # - **high**: High
+        # - **medium**: Medium
+        # - **low**: Low
         self.risk_level = risk_level
-        # The sequence number in the check results. The check items are sorted based on the sequence number.
+        # The sort order of the check result. This parameter only determines the display order of the check items.
         self.sort = sort
-        # Indicates whether the check item is supported by the edition of Security Center that you purchase. Valid values:
+        # The enabling status of the check item. Valid values:
         # 
-        # - **enabled**: yes
-        # 
-        # - **disable**: no
+        # - **enabled**: The edition of the service that you use supports the check item.
+        # - **disable**: The edition of the service that you use does not support the check item.
         self.start_status = start_status
-        # The status of the check results. Valid values:
+        # The check status of the check item. Valid values:
         # 
-        # - **pass**
-        # 
-        # - **failed**
-        # 
-        # - **running**
-        # 
-        # - **waiting**
-        # 
-        # - **ignored**
-        # 
-        # - **falsePositive**
+        # - **pass**: Passed  
+        # - **failed**: Failed 
+        # - **running**: Running  
+        # - **waiting**: Waiting 
+        # - **ignored**: Ignored  
+        # - **falsePositive**: Marked as false positive
         self.status = status
         # The ID of the check task.
         self.task_id = task_id
         # The name of the check item.
         self.title = title
         # The type of the check item. Valid values:
-        # 
+        # <props="china">
         # - Identity authentication and permissions
-        # 
         # - Network access control
-        # 
         # - Log audit
-        # 
         # - Data security
-        # 
         # - Monitoring and alerting
+        # - Basic security protection
         # 
+        # <props="intl">
+        # - Identity and permissions
+        # - Network access control
+        # - Log audit
+        # - Data security
+        # - Monitoring and alerting
         # - Basic security protection
         self.type = type
 
@@ -294,17 +287,14 @@ class DescribeRiskCheckResultResponseBodyListRiskItemResources(DaraModel):
         content_resource: Dict[str, Any] = None,
         resource_name: str = None,
     ):
-        # The details about the check results.
+        # The details of the check result.
         self.content_resource = content_resource
-        # The title in the details. Valid values:
+        # The title of the detail. Valid values:
         # 
-        # - **bestPractice**: description
-        # 
-        # - **influence**: risk
-        # 
-        # - **suggestion**: solution
-        # 
-        # - **helpResource**: reference
+        # - **bestPractice**: Check description
+        # - **influence**: Threat impact
+        # - **suggestion**: Solution
+        # - **helpResource**: Help resource
         self.resource_name = resource_name
 
     def validate(self):

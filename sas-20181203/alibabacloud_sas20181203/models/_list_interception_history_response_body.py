@@ -168,13 +168,14 @@ class ListInterceptionHistoryResponseBodyInterceptionHistoryList(DaraModel):
         # The ID of the alert.
         self.id = id
         # The alert name.
+        # >Notice: The actual data type of this field is String.</notice>
         self.interception_name = interception_name
-        # The processing type. Valid values:
+        # The action type. Valid values:
         # 
-        # - **0**: monitor
-        # - **1**: block
-        # - **2**: alert
-        # - **3**: allow
+        # - **0**: Monitor
+        # - **1**: Block
+        # - **2**: Alert
+        # - **3**: Allow
         self.interception_type = interception_type
         # The timestamp of the last occurrence on the current day.
         self.last_time = last_time
@@ -186,12 +187,12 @@ class ListInterceptionHistoryResponseBodyInterceptionHistoryList(DaraModel):
         self.real_dst_namespace = real_dst_namespace
         # The destination pod.
         self.real_dst_pod_name = real_dst_pod_name
-        # The actual processing type that is matched. Valid values:
+        # The actual action type that is triggered. Valid values:
         # 
-        # - **0**: monitor
-        # - **1**: block
-        # - **2**: alert
-        # - **3**: allow
+        # - **0**: Monitor
+        # - **1**: Block
+        # - **2**: Alert
+        # - **3**: Allow
         self.real_interception_type = real_interception_type
         # The name of the source application.
         self.real_src_app_name = real_src_app_name
@@ -203,11 +204,11 @@ class ListInterceptionHistoryResponseBodyInterceptionHistoryList(DaraModel):
         self.real_src_pod_name = real_src_pod_name
         # The risk level. Valid values:
         # 
-        # - **-1**: unknown
-        # - **0**: none
-        # - **1**: low
-        # - **2**: medium
-        # - **3**: high
+        # - **-1**: Unknown
+        # - **0**: None
+        # - **1**: Low
+        # - **2**: Medium
+        # - **3**: High
         self.risk_level = risk_level
         # The ID of the corresponding rule.
         self.rule_id = rule_id
@@ -221,10 +222,10 @@ class ListInterceptionHistoryResponseBodyInterceptionHistoryList(DaraModel):
         self.src_rule_target_name = src_rule_target_name
         # The processing status. Valid values:
         # 
-        # - **0**: unhandled
-        # - **1**: handled
-        # - **2**: manually handled
-        # - **3**: ignored
+        # - **0**: Unhandled
+        # - **1**: Handled
+        # - **2**: Manually handled
+        # - **3**: Ignored
         self.status = status
         # The number of attempts.
         self.try_count = try_count

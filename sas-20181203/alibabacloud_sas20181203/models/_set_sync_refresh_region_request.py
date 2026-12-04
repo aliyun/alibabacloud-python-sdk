@@ -15,13 +15,16 @@ class SetSyncRefreshRegionRequest(DaraModel):
         vendor: str = None,
     ):
         # The access type of the multi-cloud site. Valid values:
-        # - **0**: No default site is configured. You can select this site.
+        # - **0**: No default site is set. You can select this option.
         # - **1**: The current site is already the default site.
         self.default_region = default_region
         # The list of regions to synchronize for the current site.
         self.region_ids = region_ids
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The cloud asset vendor. Valid values:
+        # 
         # - **Tencent**: Tencent Cloud
         # - **HUAWEICLOUD**: Huawei Cloud
         # - **Azure**: Azure

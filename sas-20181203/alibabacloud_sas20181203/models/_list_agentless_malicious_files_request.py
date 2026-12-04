@@ -22,29 +22,29 @@ class ListAgentlessMaliciousFilesRequest(DaraModel):
         scan_range: List[str] = None,
         uuid: str = None,
     ):
-        # The page number of the current page in a paged query.
+        # The page number of the current page in a paged query. This parameter is used for paging.
         # 
         # This parameter is required.
         self.current_page = current_page
-        # Specifies whether the alert has been handled. Valid values:
+        # Specifies whether the alert is handled. Valid values:
         # 
-        # - Y: handled
-        # - N: not handled
+        # - Y: Handled.
+        # - N: Unhandled.
         self.dealed = dealed
         # The event ID.
         self.event_id = event_id
         # The name of the malicious file to query.
-        # > Fuzzy match is supported.
+        # > Fuzzy search is supported.
         self.fuzzy_malicious_name = fuzzy_malicious_name
-        # The language type for the request and response messages. Default value: **zh**. Valid values:
-        # - **zh**: Chinese
-        # - **en**: English
+        # Specifies the language of the request and response. Default value: **zh**. Valid values:
+        # - **zh**: Chinese.
+        # - **en**: English.
         self.lang = lang
-        # The severity levels. Separate multiple values with commas (,). Valid values:
+        # The urgency levels. Separate multiple values with commas (,). Valid values:
         # 
-        # - serious: urgent
-        # - suspicious: suspicious
-        # - remind: reminder
+        # - serious: Urgent.
+        # - suspicious: Suspicious.
+        # - remind: Reminder.
         self.levels = levels
         # The MD5 hash of the malicious file.
         self.malicious_md_5 = malicious_md_5
@@ -52,25 +52,25 @@ class ListAgentlessMaliciousFilesRequest(DaraModel):
         # 
         # If Lang is set to zh, valid values:
         # 
-        # - WebShell: WebShell
-        # - 恶意软件: malware
-        # - 恶意脚本: malicious script
+        # - WebShell: WebShell.
+        # - 恶意软件: Malicious software.
+        # - 恶意脚本: Malicious script.
         # 
         # If Lang is set to en, valid values:
         # 
-        # - WebShell: WebShell
-        # - Malicious Software: malware
-        # - Malicious Script: malicious script
+        # - WebShell: WebShell.
+        # - Malicious Software: Malicious software.
+        # - Malicious Script: Malicious script.
         self.malicious_type = malicious_type
-        # The maximum number of entries to return per page in a paged query.
+        # The maximum number of entries to return on each page in a paged query. This parameter is used for paging.
         # 
         # This parameter is required.
         self.page_size = page_size
-        # The asset information to query. You can set this parameter to the asset name, public IP address, or private IP address. Fuzzy match is supported.
+        # The asset information for the vulnerability query. You can specify the asset name, public IP address, or private IP address. Fuzzy search is supported.
         self.remark = remark
-        # The file sources.
+        # The source of the file.
         self.scan_range = scan_range
-        # The unique identifier of the asset.
+        # The UUID of the asset.
         self.uuid = uuid
 
     def validate(self):

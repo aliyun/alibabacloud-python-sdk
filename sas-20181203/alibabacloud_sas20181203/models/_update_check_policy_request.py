@@ -26,12 +26,14 @@ class UpdateCheckPolicyRequest(DaraModel):
         # The name of the custom classification.
         self.policy_show_name = policy_show_name
         # The policy classification type of the custom check item rule. Valid values:
-        # - **STANDARD**: Adds an associated standard.
-        # - **REQUIREMENT**: Adds an associated requirement.
-        # - **SECTION**: Adds an associated section.
+        # - **STANDARD**: Standard.
+        # - **REQUIREMENT**: Requirement.
+        # - **SECTION**: Section.
         # 
         # This parameter is required.
         self.policy_type = policy_type
+        # The ID of the resource folder member accounts (Alibaba Cloud account).
+        # >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The name of the associated policy category. This parameter is required when PolicyType is set to STANDARD. Valid values:
         # - **AISPM**: AI configuration management (AISPM).

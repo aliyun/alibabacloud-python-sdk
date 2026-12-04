@@ -9,7 +9,7 @@ class MarkMonitorAccountsRequest(DaraModel):
         self,
         account_ids: str = None,
     ):
-        # The list of member account IDs.
+        # The IDs of the member accounts.
         # 
         # This parameter is required.
         self.account_ids = account_ids

@@ -20,31 +20,35 @@ class FindContainerNetworkConnectRequest(DaraModel):
     ):
         # The query type of the element to query. Valid values:
         # 
-        # - **NODE**: node information.
-        # - **EDGE**: connection information.
+        # - **NODE**: Node information.
+        # - **EDGE**: Connection information.
         # 
-        # > This parameter is required. If this parameter is not provided, the API returns HTTP 400 with the error code -101.
+        # > This parameter is required. If it is not provided, the API returns HTTP 400 with the error code -101.
         self.criteria_type = criteria_type
-        # The number of the page to return. Default value: **1**.
+        # The page number of the page to return. Default value: **1**.
         self.current_page = current_page
         # The destination node information, which is used to filter destination nodes.
         # 
-        # > Both **SrcNode** and **DstNode** are required. If either parameter is not provided, the API returns HTTP 400 with the error code -101.
+        # > Both **SrcNode** and **DstNode** must be provided. If either parameter is not provided, the API returns HTTP 400 with the error code -101.
+        # 
+        # > If **NodeType** is set to **app**, you must provide **ClusterId**, **Namespace**, and **AppName** at the same time. If any of them is missing, the API returns HTTP 500 with the error code -100. If **NodeType** is set to **internet**, specify the nodes by using **NodeIds**.
         self.dst_node = dst_node
         # The end time of the network connectivity. The value is a UNIX timestamp in milliseconds.
         # 
-        # > Both **StartTime** and **EndTime** are required, and **StartTime** must be earlier than **EndTime**. The interval between the two cannot exceed 7 days. If either parameter is not provided or the requirements are not met, the API returns HTTP 400 with the error code -101.
+        # > Both **StartTime** and **EndTime** must be provided, and **StartTime** must be earlier than **EndTime**. The interval between them cannot exceed 7 days. If either parameter is not provided or the requirements are not met, the API returns HTTP 400 with the fault error code -101.
         self.end_time = end_time
-        # The maximum number of entries to return on each page in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
+        # The maximum number of entries to return on each page during paging in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
         # > Do not leave this parameter empty.
         self.page_size = page_size
         # The source node information, which is used to filter source nodes.
         # 
-        # > Both **SrcNode** and **DstNode** are required. If either parameter is not provided, the API returns HTTP 400 with the error code -101.
+        # > Both **SrcNode** and **DstNode** must be provided. If either parameter is not provided, the API returns HTTP 400 with the error code -101.
+        # 
+        # > If **NodeType** is set to **app**, you must provide **ClusterId**, **Namespace**, and **AppName** at the same time. If any of them is missing, the API returns HTTP 500 with the error code -100. If **NodeType** is set to **internet**, specify the nodes by using **NodeIds**.
         self.src_node = src_node
         # The start time of the network connectivity. The value is a UNIX timestamp in milliseconds.
         # 
-        # > Both **StartTime** and **EndTime** are required, and **StartTime** must be earlier than **EndTime**. The interval between the two cannot exceed 7 days. If either parameter is not provided or the requirements are not met, the API returns HTTP 400 with the error code -101.
+        # > Both **StartTime** and **EndTime** must be provided, and **StartTime** must be earlier than **EndTime**. The interval between them cannot exceed 7 days. If either parameter is not provided or the requirements are not met, the API returns HTTP 400 with the fault error code -101.
         self.start_time = start_time
 
     def validate(self):
@@ -128,7 +132,7 @@ class FindContainerNetworkConnectRequestSrcNode(DaraModel):
         # The list of node IDs.
         self.node_ids = node_ids
         # The node type. Valid values:
-        # - **app**: application. This value indicates that the node type is application.
+        # - **app**: Application. Indicates that the node type is an application.
         self.node_type = node_type
         # The name of the pod.
         self.pod_name = pod_name
@@ -203,7 +207,7 @@ class FindContainerNetworkConnectRequestDstNode(DaraModel):
         # The list of node IDs.
         self.node_ids = node_ids
         # The node type. Valid values:
-        # - **app**: application. This value indicates that the node type is application.
+        # - **app**: Application. Indicates that the node type is an application.
         self.node_type = node_type
         # The name of the pod.
         self.pod_name = pod_name

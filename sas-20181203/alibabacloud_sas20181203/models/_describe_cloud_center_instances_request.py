@@ -21,8 +21,8 @@ class DescribeCloudCenterInstancesRequest(DaraModel):
         resource_directory_account_id: int = None,
         use_next_token: bool = None,
     ):
-        # The search conditions for assets. This parameter is in JSON format. Pay attention to the case sensitivity when you specify this parameter.
-        # > You can search for assets by conditions such as instance ID, instance name, VPC ID, region, and public IP address. You can call the [DescribeCriteria](~~DescribeCriteria~~) operation to query the supported search conditions.
+        # The search conditions for assets. This parameter is in JSON format. Note that the parameter is case-sensitive.
+        # > You can search for assets by using conditions such as the instance ID, instance name, VPC ID, region, and public IP address. You can call the [DescribeCriteria](~~DescribeCriteria~~) operation to query the supported search conditions.
         self.criteria = criteria
         # The page number of the page to return. Default value: **1**.
         self.current_page = current_page
@@ -31,12 +31,12 @@ class DescribeCloudCenterInstancesRequest(DaraModel):
         # - **0**: Alibaba Cloud asset
         # - **1**: non-Alibaba Cloud asset
         # - **2**: IDC asset
-        # - **3**, **4**, **5**, **7**, **14**, and **16**: asset on other cloud platforms
+        # - **3**, **4**, **5**, **7**, **14**, and **16**: other cloud assets
         # - **8**: lightweight asset
         # - **9**: SAE
         # - **10**: PAI
         self.flags = flags
-        # The importance of the asset. Valid values:
+        # The importance level of the asset. Valid values:
         # - **2**: important asset
         # - **1**: general asset
         # - **0**: test asset
@@ -48,8 +48,8 @@ class DescribeCloudCenterInstancesRequest(DaraModel):
         self.lang = lang
         # The logical relationship between multiple search conditions. Default value: **OR**. Valid values:
         # 
-        # - **OR**: The logical relationship between multiple search conditions is **OR**.
-        # - **AND**: The logical relationship between multiple search conditions is **AND**.
+        # - **OR**: The logical relationship between multiple search conditions is OR.
+        # - **AND**: The logical relationship between multiple search conditions is AND.
         self.logical_exp = logical_exp
         # The type of the asset to query. Valid values:
         # 
@@ -59,24 +59,24 @@ class DescribeCloudCenterInstancesRequest(DaraModel):
         # - **rund**: RunD container instance
         # - **runc**: RunC container instance
         self.machine_types = machine_types
-        # The NextToken value returned when the NextToken method is used. Leave this parameter empty for the first query.
+        # The NextToken value returned when the NextToken method is used. Leave this parameter empty for the first retrieval.
         self.next_token = next_token
         # Specifies whether to internationalize the default group **Ungrouped**. Default value: **false**. Valid values:
         # 
-        # - **true**: does not internationalize the default group. If the value of the GroupTrace response parameter is the default group **Ungrouped** in Security Center, **Ungrouped** is still displayed as **Ungrouped**.
-        # - **false**: internationalizes the default group. If the value of the GroupTrace response parameter is the default group **Ungrouped** in Security Center, **Ungrouped** is displayed as **default**.
+        # - **true**: Does not internationalize the default group. If the value of the GroupTrace response parameter is the default group **Ungrouped** in Security Center, **Ungrouped** is displayed.
+        # - **false**: Internationalizes the default group. If the value of the GroupTrace response parameter is the default group **Ungrouped** in Security Center, **default** is displayed.
         self.no_group_trace = no_group_trace
-        # The number of Asset entries to display on each page when you configure paging for a paged query through Settings. Default value: **20**, which indicates that 20 pieces of Asset information are displayed on each page.
+        # The Settings for the number of assets to return on each page during a paged query. Default value: **20**, which indicates that 20 entries of asset information are displayed during paging.
         self.page_size = page_size
         # The ID of the region where the instance resides.
         self.region_id = region_id
-        # The ID of the Alibaba Cloud account to which the member accounts in the resource folder belong.
+        # The ID of the Alibaba Cloud account that is one of the member accounts in the resource folder.
         # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
-        # Specifies whether to use the NextToken method to pull asset list data. If you use this parameter, TotalCount is not returned. Valid values:
+        # Specifies whether to use the NextToken method to retrieve the asset list. If you use this parameter, the TotalCount parameter is not returned. Valid values:
         # 
-        # - **true**: uses the NextToken method.
-        # - **false**: does not use the NextToken method.
+        # - **true**: Uses the NextToken method.
+        # - **false**: Does not use the NextToken method.
         self.use_next_token = use_next_token
 
     def validate(self):

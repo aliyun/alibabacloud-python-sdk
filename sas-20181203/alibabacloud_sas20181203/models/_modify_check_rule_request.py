@@ -21,30 +21,32 @@ class ModifyCheckRuleRequest(DaraModel):
         rule_type: str = None,
         scope_type: str = None,
     ):
-        # The list of instances to add for this rule update. If no instances need to be added, you do not need to specify this parameter.
+        # The list of instances to be added in this rule update. If no instances need to be added, you do not need to specify this parameter.
         self.add_instance_list = add_instance_list
-        # The list of instances to remove for this rule update. If no instances need to be removed, you do not need to specify this parameter.
+        # The list of instances to be removed in this rule update. If no instances need to be removed, you do not need to specify this parameter.
         self.delete_instance_list = delete_instance_list
-        # The whitelist effective end time.
+        # The end time when the whitelist takes effect. The value is a UNIX timestamp in milliseconds. This parameter is required when EffectType is set to CUSTOM.
         self.effect_end_time = effect_end_time
-        # The whitelist effective start time.
+        # The start time when the whitelist takes effect. The value is a UNIX timestamp in milliseconds. This parameter is required when EffectType is set to CUSTOM.
         self.effect_start_time = effect_start_time
         # The whitelist effective mode.
         self.effect_type = effect_type
         # The remark.
         self.remark = remark
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The rule ID.
-        # > You can call the [ListCheckRule](https://help.aliyun.com/document_detail/2590599.html) operation to retrieve this parameter.
+        # > You can call the [ListCheckRule](https://help.aliyun.com/document_detail/2590599.html) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.rule_id = rule_id
         # The rule type. Default value: **WHITE**. Valid values:
-        # - **WHITE**: Whitelist.
+        # - **WHITE**: Adds to the whitelist.
         self.rule_type = rule_type
-        # The effective scope of the rule. Valid values:
-        # - **INSTNACE**: Instance.
-        # - **ITEM**: Check item.
+        # The effective scope of the modified rule:
+        # - **INSTNACE**: instance.
+        # - **ITEM**: check item.
         self.scope_type = scope_type
 
     def validate(self):

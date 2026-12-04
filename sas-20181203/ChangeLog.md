@@ -1,3 +1,12 @@
+2026-12-04 Version: 12.1.0
+- Support API CreateCheckConfig.
+- Support API DeleteCheckConfig.
+- Support API ListCheckConfigs.
+- Update API CreateServiceLinkedRole: add request parameters ResourceDirectoryAccountId.
+- Update API ListCheckResult: add request parameters ConfigIds.
+- Update API PublicCreateImageScanTask: add response parameters Body.Data.Uuids.
+
+
 2026-12-03 Version: 12.0.1
 - Generated python 2018-12-03 for Sas.
 

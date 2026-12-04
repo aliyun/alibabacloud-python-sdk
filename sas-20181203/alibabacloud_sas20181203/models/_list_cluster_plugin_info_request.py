@@ -13,16 +13,15 @@ class ListClusterPluginInfoRequest(DaraModel):
         lang: str = None,
         plugin_name: str = None,
     ):
-        # The IDs of the clusters.
+        # The cluster IDs.
         # 
         # This parameter is required.
         self.cluster_ids = cluster_ids
-        # The language of the content within the request and response. Default value: **zh**. Valid values:
-        # 
-        # *   **zh**: Chinese
-        # *   **en**: English
+        # The language of the request and response. Default value: **zh**. Valid values:
+        # - **zh**: Chinese.
+        # - **en**: English.
         self.lang = lang
-        # The name of the plug-in.
+        # The name of the plugin.
         self.plugin_name = plugin_name
 
     def validate(self):

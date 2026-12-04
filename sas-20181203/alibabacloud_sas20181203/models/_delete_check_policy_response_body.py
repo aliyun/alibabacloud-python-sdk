@@ -64,9 +64,9 @@ class DeleteCheckPolicyResponseBodyPolicys(DaraModel):
         # The name of the custom policy.
         self.policy_show_name = policy_show_name
         # The policy type of the custom check item rule. Valid values:
-        # - **STANDARD**: standard
-        # - **REQUIREMENT**: requirement
-        # - **SECTION**: section
+        # - **STANDARD**: standard policy
+        # - **REQUIREMENT**: requirement policy
+        # - **SECTION**: section policy
         self.policy_type = policy_type
 
     def validate(self):

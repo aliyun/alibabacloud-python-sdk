@@ -22,68 +22,52 @@ class DescribeRiskCheckResultRequest(DaraModel):
         source_ip: str = None,
         status: str = None,
     ):
-        # The cloud service whose configuration check results you want to query. For more information about the check items for the cloud service, see the check item table in the "Response parameters" section of this topic.
+        # Specifies the type of the Alibaba Cloud service to query. For more information about the risk check items corresponding to each service type, see the risk check item table after the response parameters in this topic.
         self.asset_type = asset_type
-        # The number of the page to return. Default value: **1**.
+        # Specifies the page number of the returned page. Default value: **1**.
         self.current_page = current_page
-        # The type of the check item that you want to query. Valid values:
+        # Specifies the type of the check item to query. Valid values:
+        # - **1**: Identity authentication and permissions
+        # - **2**: Network access control
+        # - **3**: Log audit
+        # - **4**: Data security
+        # - **5**: Monitoring and alerting
+        # - **6**: Basic security protection
         # 
-        # - **1**: identity authentication and permissions
-        # 
-        # - **2**: network access control
-        # 
-        # - **3**: log audit
-        # 
-        # - **4**: data security
-        # 
-        # - **5**: monitoring and alerting
-        # 
-        # - **6**: basic security protection
-        # 
-        # > If you do not specify this parameter, all types of check items are queried.
+        # > If you do not specify the check item type, all check item types are queried by default.
         self.group_id = group_id
-        # An array that consists of the IDs of check items. For more information about the check item, see the check item table in the "Response parameters" section of this topic.
+        # The IDs of the check items. For more information about the risk check items corresponding to the IDs, see the risk check item table after the response parameters in this topic.
         self.item_ids = item_ids
-        # The language of the content within the request and response. Default value: **zh**. Valid values:
+        # Specifies the language of the request and response. Default value: **zh**. Valid values:
         # 
         # - **zh**: Chinese
-        # 
         # - **en**: English
         self.lang = lang
-        # The name of the check item. For more information about the check item, see the check item table in the "Response parameters" section of this topic.
+        # The name of the check item. For more information about the check item names and the corresponding risk check items, see the risk check item table after the response parameters in this topic.
         self.name = name
-        # The number of entries to return on each page. Default value: **20**.
+        # The number of check results to display on each page during a paged query. Default value: **20**, which indicates that 20 check results are displayed on each page.
         self.page_size = page_size
-        # Specifies whether the check item is supported by the edition of Security Center that you purchase. Valid values:
+        # Specifies the enabling status of the check item. Valid values:
         # 
-        # - **enabled**: yes
-        # 
-        # - **disabled**: no
+        # - **enabled**: Enabled
+        # - **disabled**: Disabled
         self.query_flag = query_flag
         self.resource_owner_id = resource_owner_id
-        # The risk level of the check item that you want to query. Valid values:
+        # Specifies the risk level of the check item to query. Valid values:
         # 
-        # - **high**
-        # 
-        # - **medium**
-        # 
-        # - **low**
+        # - **high**: High
+        # - **medium**: Medium
+        # - **low**: Low
         self.risk_level = risk_level
-        # The source IP address of the request.
+        # The IP address of the access source.
         self.source_ip = source_ip
-        # The status of the check results. Valid values:
-        # 
-        # - **pass**
-        # 
-        # - **failed**
-        # 
-        # - **running**
-        # 
-        # - **waiting**
-        # 
-        # - **ignored**
-        # 
-        # - **falsePositive**
+        # Specifies the status of the check result. Valid values:
+        # - **pass**: Passed  
+        # - **failed**: Failed 
+        # - **running**: Running  
+        # - **waiting**: Waiting 
+        # - **ignored**: Ignored  
+        # - **falsePositive**: Marked as false positive
         self.status = status
 
     def validate(self):

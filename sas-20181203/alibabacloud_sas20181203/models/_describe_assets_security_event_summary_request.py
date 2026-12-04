@@ -13,35 +13,35 @@ class DescribeAssetsSecurityEventSummaryRequest(DaraModel):
         resource_owner_id: int = None,
         source_ip: str = None,
     ):
-        # The ID of the container cluster that you want to query.
-        # > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
+        # The ID of the container cluster to query.
+        # > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to retrieve this parameter.
         self.cluster_id = cluster_id
         # The container search field. Valid values:
         # 
-        # - **instanceId**: container instance ID
-        # - **clusterId**: cluster ID
-        # - **regionId**: container region
-        # - **clusterName**: cluster name
-        # - **image**: image name
-        # - **imageRepoName**: image repository name
-        # - **imageRepoNamespace**: image repository namespace
-        # - **imageRepoTag**: image repository tag
-        # - **imageDigest**: image digest
-        # - **clusterType**: cluster type
-        # - **hostIp**: public IP address
-        # - **pod**: pod
-        # - **podIp**: pod IP address
-        # - **containerId**: container ID
+        # - **instanceId**: instance ID of the container instance
+        # - **clusterId**: instance ID of the cluster
+        # - **regionId**: the region of the container
+        # - **clusterName**: the name of the cluster
+        # - **image**: the name of the image
+        # - **imageRepoName**: the name of the image repository
+        # - **imageRepoNamespace**: the namespace of the image repository
+        # - **imageRepoTag**: the tag of the image repository
+        # - **imageDigest**: the digest of the image
+        # - **clusterType**: the type of the cluster
+        # - **hostIp**: the public IP address
+        # - **pod**: the pod
+        # - **podIp**: the IP address of the pod
+        # - **containerId**: instance ID of the container
         # - **vulStatus**: whether the container has vulnerabilities
         # - **alarmStatus**: whether the container has security alerts
         # - **riskStatus**: whether the container has risks
-        # - **riskLevel**: container risk level
-        # - **containerScope**: container type.
+        # - **riskLevel**: the risk level of the container
+        # - **containerScope**: the type of the container
         self.container_field_name = container_field_name
         # The value of the container search field.
         self.container_field_value = container_field_value
         self.resource_owner_id = resource_owner_id
-        # The IP address of the access source.
+        # The source IP address.
         self.source_ip = source_ip
 
     def validate(self):

@@ -12,8 +12,8 @@ class GetCheckConfigRequest(DaraModel):
     ):
         # The policy ID.
         self.config_id = config_id
-        # The ID of the Alibaba Cloud account for the member account in the resource directory.
-        # > Call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        # The ID of the Alibaba Cloud account to which the resource directory member account belongs.
+        # >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

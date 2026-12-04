@@ -9,6 +9,8 @@ class DescribeInstallCodeRequest(DaraModel):
         self,
         resource_directory_account_id: int = None,
     ):
+        # The ID of the resource folder member accounts (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

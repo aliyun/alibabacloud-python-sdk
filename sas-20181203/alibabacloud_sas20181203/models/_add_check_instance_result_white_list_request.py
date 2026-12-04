@@ -28,13 +28,13 @@ class AddCheckInstanceResultWhiteListRequest(DaraModel):
         # The ID of the check item.
         # > Call the [ListCheckResult](~~ListCheckResult~~) operation to obtain this parameter.
         self.check_id = check_id
-        # The client token that is used to ensure the idempotence of the request. You must use different tokens for different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+        # The client token that is used to ensure the idempotence of the request. You must use different tokens for different requests. The token can only contain ASCII characters and cannot exceed 64 characters in length.
         self.client_token = client_token
-        # Specifies whether to only precheck the request. A value of true indicates that only the request is checked and no actual operation is performed. A value of false indicates that the request is normally executed. Default value: false.
+        # Specifies whether to only precheck the request. A value of true indicates that only the request is prechecked and the actual operation is not performed. A value of false indicates that the request is normally executed. Default value: false.
         self.dry_run = dry_run
-        # The end time when the whitelist takes effect.
+        # The end time when the whitelist takes effect. The value is a UNIX timestamp in milliseconds. This parameter is required when EffectType is set to CUSTOM, and the value must be greater than or equal to the value of EffectStartTime.
         self.effect_end_time = effect_end_time
-        # The start time when the whitelist takes effect.
+        # The start time when the whitelist takes effect. The value is a UNIX timestamp in milliseconds. This parameter is required when EffectType is set to CUSTOM.
         self.effect_start_time = effect_start_time
         # The effective mode of the whitelist.
         self.effect_type = effect_type
@@ -44,7 +44,7 @@ class AddCheckInstanceResultWhiteListRequest(DaraModel):
         self.instance_list = instance_list
         # The remark. The maximum length is 65,535 bytes.
         self.remark = remark
-        # The ID of the member accounts (Alibaba Cloud accounts) in the resource folder.
+        # The ID of the member accounts (Alibaba Cloud account) in the resource folder.
         # > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The type of the rule. Default value: **WHITE**. Valid values:

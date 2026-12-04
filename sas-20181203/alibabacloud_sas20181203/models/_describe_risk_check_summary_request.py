@@ -14,12 +14,12 @@ class DescribeRiskCheckSummaryRequest(DaraModel):
     ):
         # The language of the request and response. Default value: **zh**. Valid values:
         # - **zh**: Chinese
-        # - **en**: English.
+        # - **en**: English
         self.lang = lang
-        # The Alibaba Cloud account ID of the member account in the resource directory for multi-account security management.
+        # The Alibaba Cloud account ID of the member account for multi-account security management.
         self.resource_directory_account_id = resource_directory_account_id
         self.resource_owner_id = resource_owner_id
-        # The IP address of the access source that you want to query.
+        # The IP address of the access source to query.
         self.source_ip = source_ip
 
     def validate(self):

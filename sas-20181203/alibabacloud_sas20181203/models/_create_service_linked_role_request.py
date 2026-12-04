@@ -9,12 +9,16 @@ class CreateServiceLinkedRoleRequest(DaraModel):
         self,
         client_token: str = None,
         dry_run: bool = None,
+        resource_directory_account_id: int = None,
         service_linked_role: str = None,
     ):
-        # The client token that is used to ensure the idempotence of the request. You must use different tokens for different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+        # The client token that is used to ensure the idempotence of the request. Different requests must use different tokens. The token can contain only ASCII characters and cannot exceed 64 characters in length.
         self.client_token = client_token
-        # Specifies whether to perform a dry run on the request. A value of true indicates that only the request is checked and no actual operations are performed. A value of false indicates that the request is normally executed. Default value: false.
+        # Specifies whether to perform a dry run on the request. A value of true indicates that only the request is checked and no actual operation is performed. A value of false indicates that the request is normally executed. Default value: false.
         self.dry_run = dry_run
+        # The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
         # The service-linked role. Default value: **AliyunServiceRoleForSas**. Valid values:
         # 
         # - **AliyunServiceRoleForSas**: the service-linked role for Security Center. Security Center uses this role to access your resources in other Alibaba Cloud services.
@@ -35,6 +39,9 @@ class CreateServiceLinkedRoleRequest(DaraModel):
         if self.dry_run is not None:
             result['DryRun'] = self.dry_run
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         if self.service_linked_role is not None:
             result['ServiceLinkedRole'] = self.service_linked_role
 
@@ -47,6 +54,9 @@ class CreateServiceLinkedRoleRequest(DaraModel):
 
         if m.get('DryRun') is not None:
             self.dry_run = m.get('DryRun')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('ServiceLinkedRole') is not None:
             self.service_linked_role = m.get('ServiceLinkedRole')

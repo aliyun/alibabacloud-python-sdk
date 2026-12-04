@@ -96,7 +96,7 @@ class ListOperationProcessResponseBodyProcesses(DaraModel):
         self.check_id = check_id
         # The name of the check item for the current real-time check.
         self.check_name = check_name
-        # The final check result of the current check. Valid values: 3 (passed), 5 (failed), 6 (execution timed out), and 7 (detection failed). If the final state is not reached, this value is empty.
+        # The final check result of the current check: 3 indicates passed, 5 indicates failed, 6 indicates execution timed out, and 7 indicates detection failed. If the desired state is not reached, this parameter is empty.
         self.check_result = check_result
         # The creation time of the task. Unit: milliseconds.
         self.create_time = create_time
@@ -108,29 +108,29 @@ class ListOperationProcessResponseBodyProcesses(DaraModel):
         self.end_time = end_time
         # The number of completed tasks.
         self.finish_count = finish_count
-        # Indicates whether risks exist in the current check. A value of true indicates that risks exist. A value of false indicates that no risks exist. An empty value indicates that no valid risk conclusion is available.
+        # Specifies whether risks exist in the current check. A value of true indicates that risks exist. A value of false indicates that no risks exist. An empty value indicates that no valid risk conclusion is available.
         self.has_risk = has_risk
-        # The Asset instance ID for the current real-time check.
+        # The instance ID of the asset for the current real-time check.
         self.instance_id = instance_id
-        # The previous final state for the same asset and check item. Valid values: 3 (passed), 5 (failed), 6 (execution timed out), and 7 (detection failed). A value of 0 indicates no history. An empty value indicates unknown. Intermediate states are not overwritten.
+        # The previous desired state of the same asset and the same check item: 3 indicates passed, 5 indicates failed, 6 indicates execution timed out, and 7 indicates detection failed. A value of 0 indicates no history, and an empty value indicates unknown. Intermediate states are not overwritten.
         self.previous_status = previous_status
-        # The reason code for the termination of the real-time task. For specific values and meanings, refer to the detailed description.
+        # The reason code for the end of the real-time task. For specific values and meanings, refer to the detailed description.
         self.reason_code = reason_code
-        # The reason message for the termination of the real-time task, which corresponds to ReasonCode.
+        # The reason description for the end of the real-time task, which corresponds to ReasonCode.
         self.reason_message = reason_message
-        # The final result change type. Valid values: CHANGED (changed), UNCHANGED (unchanged), NO_HISTORY (no history), and UNKNOWN (cannot be compared). Only final states are compared.
+        # The final result change type. Valid values: CHANGED (changed), UNCHANGED (unchanged), NO_HISTORY (no history), and UNKNOWN (cannot be compared). Only desired states are compared.
         self.result_change = result_change
-        # Indicates whether the final result has changed compared with the previous check. A value of true indicates that the final result has changed. A value of false indicates that the final result remains unchanged. An empty value indicates that the final results cannot be compared. Failures and timeouts are included in the comparison.
+        # Specifies whether the final result of the current check is different from that of the previous check. A value of true indicates that the final result has changed. A value of false indicates that the final result remains unchanged. An empty value indicates that the final results cannot be compared. Failures and timeouts are included in the comparison.
         self.result_changed = result_changed
         # The risk change type. Valid values: NEW_RISK (new risk), RESOLVED (risk resolved), UNCHANGED (unchanged), NO_HISTORY (no history), and UNKNOWN (cannot be compared).
         self.risk_change = risk_change
-        # Indicates whether the risk conclusion has changed compared with the previous check. A value of true indicates that the risk conclusion has changed. A value of false indicates that the risk conclusion remains unchanged. An empty value indicates that the risk conclusions cannot be compared.
+        # Specifies whether the risk conclusion of the current check is different from that of the previous check. A value of true indicates that the risk conclusion has changed. A value of false indicates that the risk conclusion remains unchanged. An empty value indicates that the risk conclusions cannot be compared.
         self.risk_changed = risk_changed
-        # The identifier of the cloud service that triggered the current real-time check.
+        # The identifier of the cloud service that triggers the current real-time check.
         self.service_name = service_name
         # The start time of the task. Unit: milliseconds.
         self.start_time = start_time
-        # The check task status codes. Valid values:
+        # The check task status code. Valid values:
         # - 0: Not started.
         # - 1: Checking.
         # - 2: Check completed.
@@ -141,12 +141,12 @@ class ListOperationProcessResponseBodyProcesses(DaraModel):
         # The task source. Valid values:
         # - **YAO_CHI**: ApsaraDB.
         self.task_source = task_source
-        # The task types. Valid values:
+        # The task type. Valid values:
         # - CHECK_ALL: Full check.
-        # - CHECK_POLICY: Checks executed based on the check items in the configured policy.
-        # - CHECK_SCHEDULE: Scheduled checks.
-        # - CHECK_ITEM: Checks based on specified check items.
-        # - CHECK_INSTANCE: Checks based on specified check items and instances.
+        # - CHECK_POLICY: Check executed based on the check items of the configured policy.
+        # - CHECK_SCHEDULE: Scheduled check.
+        # - CHECK_ITEM: Check executed based on specified check items.
+        # - CHECK_INSTANCE: Check executed based on specified check items and instances.
         self.task_type = task_type
         # The total number of queried entries.
         self.total_count = total_count
@@ -317,9 +317,9 @@ class ListOperationProcessResponseBodyPageInfo(DaraModel):
         page_size: int = None,
         total_count: int = None,
     ):
-        # The number of entries returned on the current page.
+        # The number of entries displayed on the current page.
         self.count = count
-        # The page number of the current page returned for a paged query during paging.
+        # The page number of the current page displayed during paging in a paged query.
         self.current_page = current_page
         # The number of entries per page.
         self.page_size = page_size

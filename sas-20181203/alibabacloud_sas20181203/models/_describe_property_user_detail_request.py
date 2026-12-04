@@ -20,34 +20,34 @@ class DescribePropertyUserDetailRequest(DaraModel):
         user: str = None,
         uuid: str = None,
     ):
-        # The number of the page to return. Default value: **1**.
+        # Specifies the page number from which to display the query results. Default value: **1**, which indicates that the results are displayed starting from the first page.
         self.current_page = current_page
-        # Specifies whether fuzzy match is supported for the account name. To enable fuzzy match, set this parameter to **1**. Other values or an empty value indicate that fuzzy match is not supported.
+        # Specifies whether fuzzy match is supported for the account name. To enable fuzzy match, set this parameter to **1**. Any other value or an empty value indicates that fuzzy match is not supported.
         self.extend = extend
         # Specifies whether the account to query has root permissions. Valid values:
         # 
-        # - **0**: No.
-        # - **1**: Yes.
+        # - **0**: no
+        # - **1**: yes
         self.is_root = is_root
         # The end timestamp for retrieving the last logon time of the account. Unit: milliseconds.
         self.last_login_time_end = last_login_time_end
         # The start timestamp for retrieving the last logon time of the account. Unit: milliseconds.
         self.last_login_time_start = last_login_time_start
-        # The token that specifies the position from which to start reading. If this parameter is left empty, the reading starts from the beginning.
+        # The token that marks the position from which to start reading. An empty value indicates that the reading starts from the beginning.
         # 
-        # > You do not need to specify this parameter for the first call. The response will contain the NextToken for the second call, and each subsequent response will contain the NextToken for the next call.
+        # > You do not need to specify this parameter for the first call. The response to the first call includes the NextToken for the second call. The response to each subsequent call includes the NextToken for the next call.
         self.next_token = next_token
-        # The Settings for the number of account Asset fingerprint entries to return on each page during paging for a paged query. Default value: **10**, which indicates that 10 account Asset fingerprint entries are returned on each page.
+        # The number of account Asset Fingerprints returned on each page in a paged query. Default value: **10**, which indicates that 10 account Asset Fingerprints are returned on each page.
         self.page_size = page_size
         # The name or IP address of the server to query.
         self.remark = remark
-        # The ID of the management account for the member accounts in the resource folder.
-        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        # The ID of the Alibaba Cloud account of the member account in the resource directory.
+        # > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
-        # Specifies whether to use the NextToken method to retrieve vulnerability list data. If this parameter is used, TotalCount is no longer returned. Valid values:
+        # Specifies whether to use the NextToken method to retrieve the vulnerability list. If this parameter is used, TotalCount is not returned. Valid values:
         # 
-        # - **true**: Use the NextToken method.
-        # - **false**: Do not use the NextToken method.
+        # - **true**: uses the NextToken method.
+        # - **false**: does not use the NextToken method.
         self.use_next_token = use_next_token
         # The name of the account on the server to query.
         self.user = user

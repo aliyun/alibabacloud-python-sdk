@@ -10,7 +10,7 @@ class DeleteSoarStrategyTaskRequest(DaraModel):
         strategy_task_id: int = None,
     ):
         # The ID of the policy task that is in the waiting state.
-        # >Call the [DescribeSoarStrategyTasks](https://help.aliyun.com/document_detail/2837958.html) operation to obtain this parameter.
+        # > You can call the [DescribeSoarStrategyTasks](https://help.aliyun.com/document_detail/2837958.html) operation to query the value of this parameter.
         # 
         # This parameter is required.
         self.strategy_task_id = strategy_task_id

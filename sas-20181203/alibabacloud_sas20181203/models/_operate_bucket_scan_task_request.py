@@ -11,12 +11,11 @@ class OperateBucketScanTaskRequest(DaraModel):
         operate_code: int = None,
         source: str = None,
     ):
-        # The bucket name.
-        # > Note: This parameter is required. If this parameter is not specified, the API returns the InvalidBucketName (400) error.
+        # The name of the bucket. Note: This parameter is required. If it is not provided, the API returns InvalidBucketName (400).
         self.bucket_name = bucket_name
         # The operation to perform on the bucket. Valid values:
         # 
-        # - **1**: Cancel the scan task.
+        # - **1**: Cancel the scan.
         self.operate_code = operate_code
         # The business source. Valid values:
         # - **OSS**: OSS

@@ -17,16 +17,16 @@ class GetCheckTimeDimensionStatisticRequest(DaraModel):
     ):
         # The end time in UNIX timestamp format.
         self.end_time_stamp = end_time_stamp
-        # The ID of the Alibaba Cloud account to which the member accounts in the resource folder belong.
-        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        # The ID of the Alibaba Cloud account of the member accounts in the resource folder.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The start time in UNIX timestamp format.
         self.start_time_stamp = start_time_stamp
         # The data statistics type. Valid values:
-        # - **CheckPassRate**: The pass rate of check items.
-        # - **AssetPassRate**: The pass rate of assets.
+        # - **CheckPassRate**: the pass rate of check items
+        # - **AssetPassRate**: the pass rate of assets
         self.statistic_type = statistic_type
-        # The list of cloud providers.
+        # The list of cloud service providers.
         self.vendors = vendors
 
     def validate(self):

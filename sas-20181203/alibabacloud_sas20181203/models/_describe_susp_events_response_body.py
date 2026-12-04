@@ -17,11 +17,11 @@ class DescribeSuspEventsResponseBody(DaraModel):
         susp_events: List[main_models.DescribeSuspEventsResponseBodySuspEvents] = None,
         total_count: int = None,
     ):
-        # The number of entries displayed on the current page in a paging query.
+        # The number of entries displayed on the current page during a paging query.
         self.count = count
-        # The page number of the current page in a paging query.
+        # The page number of the current page during a paging query.
         self.current_page = current_page
-        # The maximum number of entries that can be displayed on each page in a paging query.
+        # The maximum number of entries displayed per page during a paging query.
         self.page_size = page_size
         # The ID of the request.
         self.request_id = request_id
@@ -160,29 +160,30 @@ class DescribeSuspEventsResponseBodySuspEvents(DaraModel):
         self.alarm_event_type = alarm_event_type
         # The event type of the alerting event.
         self.alarm_event_type_display = alarm_event_type_display
-        # The unique ID of the alert event.
+        # The unique identifier of the alert event.
         self.alarm_unique_info = alarm_unique_info
         # The name of the application to which the alert event belongs.
         self.app_name = app_name
         # Indicates whether automatic defense is enabled.
         self.auto_breaking = auto_breaking
-        # Indicates whether the alert event can be handled online, such as isolation. Valid values:
+        # Indicates whether the alert event can be handled online, such as by isolation. Valid values:
+        # 
         # - **true**: Supported.
         # - **false**: Not supported.
         self.can_be_deal_on_line = can_be_deal_on_line
-        # Indicates whether the false positive mark can be unmarked. Valid values:
-        # - **true**: The mark can be unmarked.
-        # - **false**: The mark cannot be unmarked.
+        # Indicates whether you can unmark the alerting event as a false positive. Valid values:
+        # - **true**: You can unmark the event.
+        # - **false**: You cannot unmark the event.
         self.can_cancel_fault = can_cancel_fault
         # Indicates whether the critical event protection mode is enabled for the server. Valid values:
         # - **true**: Enabled.
         # - **false**: Disabled.
         self.contain_hw_mode = contain_hw_mode
-        # The ID of the container.
+        # The container ID.
         self.container_id = container_id
-        # The ID of the container image.
+        # The container image ID.
         self.container_image_id = container_image_id
-        # The name of the container image.
+        # The container image name.
         self.container_image_name = container_image_name
         # The data source. This parameter can be ignored.
         self.data_source = data_source
@@ -197,28 +198,30 @@ class DescribeSuspEventsResponseBodySuspEvents(DaraModel):
         # The detection source. This field is invalid.
         self.detect_source = detect_source
         # Indicates whether cloud sandbox detection is supported. Valid values:
+        # 
         # - **true**: Supported.
         # - **false**: Not supported.
         self.display_sandbox_result = display_sandbox_result
         # The notes of the alert event.
         self.event_notes = event_notes
         # The status of the alert event. Valid values:
-        # - **1**: Pending.
-        # - **2**: Ignored.
-        # - **4**: Handled.
-        # - **8**: Marked as false positive.
-        # - **16**: Processing.
-        # - **32**: Processed.
-        # - **64**: Expired.
-        # - **604**: Marked as false positive by the system.
+        # - **1**: PENDING (Pending)
+        # - **2**: IGNORE (Ignored)
+        # - **4**: HANDLED (Confirmed)
+        # - **8**: FAULT (Marked as false positive)
+        # - **16**: DEALING (Processing)
+        # - **32**: DONE (Handled)
+        # - **64**: EXPIRE (Expired)
+        # - **604**: SYSTEM_FAULT (Marked as false positive by the system)
         self.event_status = event_status
         # The subtype of the alert event.
         self.event_sub_type = event_sub_type
         # Indicates whether the alert event has tracing information. Valid values:
+        # 
         # - **true**: Available.
         # - **false**: Unavailable.
         self.has_trace_info = has_trace_info
-        # The unique ID of the alert event.
+        # The unique identifier of the alert event.
         self.id = id
         # The UUID of the image.
         self.image_uuid = image_uuid
@@ -243,21 +246,22 @@ class DescribeSuspEventsResponseBodySuspEvents(DaraModel):
         # The name of the Kubernetes pod.
         self.k_8s_pod_name = k_8s_pod_name
         # Indicates whether large model analysis tags are supported. Valid values:
+        # 
         # - **true**: Supported.
         # - **false**: Not supported.
         self.large_model = large_model
-        # The last time when the alert event occurred. The time is in the YYYY-MM-DD HH:mm:ss format.
+        # The last time when the alert event occurred. The format is YYYY-MM-DD HH:mm:ss.
         self.last_time = last_time
         # The timestamp of the last occurrence. Unit: milliseconds.
         self.last_time_stamp = last_time_stamp
         # The severity level of the alert event. Valid values:
-        # - **serious**: Critical.
-        # - **suspicious**: Suspicious.
-        # - **remind**: Reminder.
+        # - **serious**: Urgent
+        # - **suspicious**: Suspicious
+        # - **remind**: Reminder
         self.level = level
         # The status of the malicious behavior defense rule. Valid values:
-        # - **open**: Enabled.
-        # - **close**: Disabled.
+        # - **open**: Enabled
+        # - **close**: Disabled
         self.malicious_rule_status = malicious_rule_status
         # The tags of the alert event.
         self.mark_list = mark_list
@@ -265,7 +269,7 @@ class DescribeSuspEventsResponseBodySuspEvents(DaraModel):
         self.mark_mis_rules = mark_mis_rules
         # The full name of the alert event.
         self.name = name
-        # The time when the alert event first occurred. The time is in the YYYY-MM-DD HH:mm:ss format.
+        # The time when the alert event first occurred. The format is YYYY-MM-DD HH:mm:ss.
         self.occurrence_time = occurrence_time
         # The timestamp of the first occurrence. Unit: milliseconds.
         self.occurrence_time_stamp = occurrence_time_stamp
@@ -276,12 +280,12 @@ class DescribeSuspEventsResponseBodySuspEvents(DaraModel):
         # The timestamp of the alert event operation. Unit: milliseconds.
         self.operate_time = operate_time
         # The product edition that supports the detection of the alert event. Valid values:
-        # - **0**: Basic edition.
-        # - **1**: Enterprise edition.
+        # - **0**: Basic edition
+        # - **1**: Enterprise edition
         self.sale_version = sale_version
         # The IDs of the alert events associated with the alert event.
         self.security_event_ids = security_event_ids
-        # The Alibaba Cloud account ID that generated the alerting.
+        # The Alibaba Cloud account ID that generated the alerting event.
         self.source_ali_uid = source_ali_uid
         # The attack stage.
         self.stages = stages
@@ -296,7 +300,7 @@ class DescribeSuspEventsResponseBodySuspEvents(DaraModel):
         self.unique_info = unique_info
         # The unique identifier of the associated instance.
         self.uuid = uuid
-        # The ID of the cluster.
+        # The cluster ID.
         self.cluster_id = cluster_id
 
     def validate(self):
@@ -731,11 +735,11 @@ class DescribeSuspEventsResponseBodySuspEventsEventNotes(DaraModel):
         note_id: int = None,
         note_time: str = None,
     ):
-        # The note content.
+        # The note.
         self.note = note
         # The ID of the event record.
         self.note_id = note_id
-        # The time when the event was recorded. The time is in the YYYY-MM-DD HH:mm:ss format.
+        # The time when the event was recorded. The format is YYYY-MM-DD HH:mm:ss.
         self.note_time = note_time
 
     def validate(self):

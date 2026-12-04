@@ -16,46 +16,48 @@ class GetCloudAssetDetailRequest(DaraModel):
         resource_directory_account_id: int = None,
         vendor: int = None,
     ):
-        # The subtype of the cloud service.
+        # The subtype of the cloud asset.
         self.asset_sub_type = asset_sub_type
         # The type of the cloud asset. Valid values:
         # 
-        # - **0**: Elastic Compute Service (ECS) server.
-        # - **1**: Server Load Balancer (SLB).
-        # - **3**: ApsaraDB RDS.
-        # - **4**: ApsaraDB for MongoDB.
-        # - **5**: Tair (Redis® OSS-Compatible).
-        # - **6**: Container Registry.
-        # - **8**: Container Service for Kubernetes.
-        # - **9**: Virtual Private Cloud (VPC).
-        # - **11**: ActionTrail.
-        # - **12**: Content Delivery Network (CDN).
-        # - **13**: Certificate Management Service.
-        # - **14**: Yunxiao.
-        # - **15**: Resource Access Management (RAM).
-        # - **16**: Anti-DDoS.
-        # - **17**: Web Application Firewall (WAF).
-        # - **18**: Object Storage Service (OSS).
-        # - **19**: PolarDB.
-        # - **20**: ApsaraDB RDS for PostgreSQL.
-        # - **21**: Microservices Engine.
-        # - **22**: Apsara File Storage NAS.
-        # - **23**: Data Security Center.
-        # - **24**: Elastic IP Address (EIP).
-        # - **25**: IDaaS EIAM.
-        # - **26**: PolarDB-X.
-        # - **27**: Elasticsearch.
+        # - **0**: Elastic Compute Service (ECS) server
+        # - **1**: load balancing
+        # - **3**: ApsaraDB RDS database
+        # - **4**: ApsaraDB for MongoDB database
+        # - **5**: Tair (Redis® OSS-Compatible) database
+        # - **6**: Container Registry
+        # - **8**: Container Service for Kubernetes (ACK)
+        # - **9**: Virtual Private Cloud (VPC)
+        # - **11**: ActionTrail
+        # - **12**: Content Delivery Network (CDN)
+        # - **13**: Certificate Management Service
+        # - **14**: Yunxiao
+        # - **15**: Resource Access Management (RAM)
+        # - **16**: Anti-DDoS
+        # - **17**: Web Application Firewall (WAF)
+        # - **18**: Object Storage Service (OSS)
+        # - **19**: PolarDB cloud-native relational database
+        # - **20**: ApsaraDB RDS for PostgreSQL database
+        # - **21**: Microservices DPI engine
+        # - **22**: Apsara File Storage NAS
+        # - **23**: Data Security Center (DSC)
+        # - **24**: Elastic IP Address (EIP)
+        # - **25**: Identity as a Service (IDaaS) EIAM
+        # - **26**: PolarDB-X
+        # - **27**: Elasticsearch
         self.asset_type = asset_type
         # The list of detailed asset information.
         self.cloud_asset_instances = cloud_asset_instances
+        # The ID of the resource folder member accounts (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The vendor of the cloud asset. Valid values:
         # 
-        # - **0**: Alibaba Cloud asset.
-        # - **1**: Non-Alibaba Cloud asset.
-        # - **2**: IDC asset.
-        # - **3**, **4**, **5**, and **7**: Other cloud asset.
-        # - **8**: Simple Application Server.
+        # - **0**: Alibaba Cloud assets
+        # - **1**: Non-cloud assets
+        # - **2**: IDC assets
+        # - **3**, **4**, **5**, and **7**: Other cloud assets
+        # - **8**: Simple Application Server
         self.vendor = vendor
 
     def validate(self):
@@ -118,7 +120,7 @@ class GetCloudAssetDetailRequestCloudAssetInstances(DaraModel):
     ):
         # The instance ID of the cloud asset.
         self.instance_id = instance_id
-        # The region where the cloud asset resides.
+        # The region where the cloud asset is located.
         # > For the mappings between region IDs and region names, see [Regions and zones](https://help.aliyun.com/document_detail/40654.html).
         self.region_id = region_id
 

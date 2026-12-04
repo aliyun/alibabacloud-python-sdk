@@ -55,15 +55,15 @@ class GetCanTrySasResponseBodyData(DaraModel):
         try_type: int = None,
     ):
         # Indicates whether you are eligible for a trial. Valid values:
-        # - **true**: Eligible.
-        # - **false**: Not eligible.
+        # - **1**: Eligible.
+        # - **0**: Not eligible.
         self.can_try = can_try
         # The list of editions available for trial.
         self.can_try_versions = can_try_versions
         # Indicates whether a pay-as-you-go trial is allowed.
         self.post_paid_can_try = post_paid_can_try
         # The trial type. Valid values:
-        # - **0**: Not allowed.
+        # - **0**: Trial not allowed.
         # - **1**: First trial.
         # - **2**: Second trial.
         self.try_type = try_type

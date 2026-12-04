@@ -13,9 +13,9 @@ class OperateAgentClientInstallResponseBody(DaraModel):
         aegis_celint_install_respose_list: List[main_models.OperateAgentClientInstallResponseBodyAegisCelintInstallResposeList] = None,
         request_id: str = None,
     ):
-        # An array that consists of the returned results.
+        # The installation results of the agent.
         self.aegis_celint_install_respose_list = aegis_celint_install_respose_list
-        # The ID of the request, which is used to locate and troubleshoot issues.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -59,9 +59,9 @@ class OperateAgentClientInstallResponseBodyAegisCelintInstallResposeList(DaraMod
         record_id: int = None,
         uuid: str = None,
     ):
-        # The ID of the server.
+        # The instance ID of the server.
         self.instance_id = instance_id
-        # The ID of the installation task.
+        # The ID of the agent installation task.
         self.record_id = record_id
         # The UUID of the server.
         self.uuid = uuid

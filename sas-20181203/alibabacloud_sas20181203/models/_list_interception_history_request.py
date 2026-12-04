@@ -26,7 +26,7 @@ class ListInterceptionHistoryRequest(DaraModel):
         self.end_time = end_time
         # The alert name.
         self.history_name = history_name
-        # The type of the unusual event.
+        # The type of the abnormal event.
         self.interception_types = interception_types
         # The language of the request and response. Default value: **zh**. Valid values:
         # 

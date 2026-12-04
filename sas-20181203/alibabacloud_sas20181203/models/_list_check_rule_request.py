@@ -32,18 +32,20 @@ class ListCheckRuleRequest(DaraModel):
         self.effect_status = effect_status
         # The language of the request and response. Default value: **zh**. Valid values:
         # 
-        # - zh: Chinese
-        # - en: English
+        # - zh: Chinese.
+        # - en: English.
         self.lang = lang
         # The number of check items to return on each page for a paging query. Default value: **20**.
         self.page_size = page_size
+        # The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The rule type. Default value: **WHITE**. Valid values:
-        # - **WHITE**: whitelist
+        # - **WHITE**: Whitelist.
         self.rule_type = rule_type
         # The effective scope of the rule. Valid values:
-        # - **INSTNACE**: instance
-        # - **ITEM**: check item
+        # - **INSTNACE**: Instance.
+        # - **ITEM**: Check item.
         self.scope_type = scope_type
         # The list of task sources.
         self.task_sources = task_sources

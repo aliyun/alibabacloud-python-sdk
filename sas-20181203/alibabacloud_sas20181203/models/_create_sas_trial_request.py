@@ -16,33 +16,33 @@ class CreateSasTrialRequest(DaraModel):
         try_type: int = None,
         try_version: int = None,
     ):
-        # The client token that is used to ensure the idempotence of the request. You can use different tokens for different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+        # The client token that is used to ensure the idempotence of the request. Different requests must use different tokens. The token can contain only ASCII characters and cannot exceed 64 characters in length.
         self.client_token = client_token
-        # Specifies whether to perform a dry run on the request. A value of true indicates that only the request is checked and no actual operation is performed. A value of false indicates that the request is normally executed. Default value: false. When DryRun is set to true, the trial eligibility of the account is still verified. If the trial conditions are not met, -501 may still be returned.
+        # Specifies whether to perform a dry run on the request. A value of true indicates that a dry run is performed and the request is not executed. A value of false indicates that a normal request is executed. Default value: false. If DryRun is set to true, the trial eligibility of the account is still verified. If the trial conditions are not met, the error code -501 may still be returned.
         self.dry_run = dry_run
         # Specifies whether the request is initiated from the ECS console. Valid values:
         # - **true**: Yes.
         # - **false**: No.
         self.from_ecs = from_ecs
         # The language of the request and response. Valid values:
-        # - **zh**: Chinese
-        # - **en**: English
+        # - **zh**: Chinese.
+        # - **en**: English.
         self.lang = lang
         # The reason for applying for the trial. You must specify a reason for a second trial.
         self.request_form = request_form
         # The trial type. Valid values:
         # - **0**: Trial not allowed.
-        # - **1**: First-time trial.
+        # - **1**: First trial.
         # - **2**: Second trial.
         # 
         # 
         # > Call the [GetCanTrySas](https://help.aliyun.com/document_detail/2623574.html) operation to obtain this parameter. You can enable the trial only when the value is not 0.
         self.try_type = try_type
         # The trial edition. Valid values:
-        # - **3**: Enterprise Edition
-        # - **7**: Ultimate Edition
+        # - **3**: Business Edition.
+        # - **7**: Ultimate Edition.
         # 
-        # > Call the [GetCanTrySas](https://help.aliyun.com/document_detail/2623574.html) operation to obtain this parameter.
+        # > Call the [GetCanTrySas](https://help.aliyun.com/document_detail/2623574.html) operation to obtain the value of this parameter.
         self.try_version = try_version
 
     def validate(self):

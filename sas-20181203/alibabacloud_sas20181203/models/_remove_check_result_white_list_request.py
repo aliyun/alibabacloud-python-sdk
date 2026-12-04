@@ -16,17 +16,19 @@ class RemoveCheckResultWhiteListRequest(DaraModel):
         rule_id: int = None,
         type: str = None,
     ):
-        # **[Deprecated]**.
+        # **[Deprecated]**
         self.check_group_id = check_group_id
         # The list of check item IDs.
         self.check_ids = check_ids
-        # The set of cloud service instance IDs to be verified.
+        # The instance ID set of the cloud service instances to be authenticated.
         self.instance_ids = instance_ids
+        # The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The ID of the whitelist rule.
         # > You can call the [ListCheckResult](~~ListCheckResult~~) operation to obtain the whitelist rule ID.
         self.rule_id = rule_id
-        # **[Deprecated]**.
+        # **[Deprecated]**
         self.type = type
 
     def validate(self):

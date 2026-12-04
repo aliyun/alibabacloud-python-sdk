@@ -29,11 +29,11 @@ class GetCheckConfigResponseBody(DaraModel):
     ):
         # The policy ID.
         self.config_id = config_id
-        # The periodic check time.
+        # The days of the week for periodic checks.
         self.cycle_days = cycle_days
-        # The list of days when the policy cycle is monthly.
+        # The list of days of the month when the policy cycle is monthly.
         self.days_of_month = days_of_month
-        # Specifies whether to enable default checks when new check items are added to the selected standards. Valid values:
+        # Specifies whether to enable checks by default when new check items are added to the selected regulations. Valid values:
         # 
         # - **true**: Enabled.
         # - **false**: Disabled.
@@ -43,22 +43,22 @@ class GetCheckConfigResponseBody(DaraModel):
         # - **true**: Enabled.
         # - **false**: Disabled.
         self.enable_auto_check = enable_auto_check
-        # The end time of the check time period, which indicates the hour of the day. The start time and end time of the check can only be selected from the following time intervals.
+        # The end time of the check period, indicating the hour of the day. The start time and end time of the query can only be selected from the following time intervals:
         # 
         # - **0 to 6**: When the start time is 0, the end time must be set to 6 on the same day.
         # - **6 to 12**: When the start time is 6, the end time must be set to 12 on the same day.
         # - **12 to 18**: When the start time is 12, the end time must be set to 18 on the same day.
-        # - **18 to 24**: When the start time is 18, the end time must be set to 24 on the same day. The unit is hours (h).
+        # - **18 to 24**: When the start time is 18, the end time must be set to 24 on the same day. Unit: hours.
         self.end_time = end_time
         # The end time of policy execution.
         self.end_time_seconds = end_time_seconds
-        # Indicates whether the requested ConfigId has a corresponding policy.
+        # Indicates whether a policy corresponding to the requested ConfigId exists.
         self.exists = exists
         # The frequency type. Valid values:
-        # - DAILY: Daily.
-        # - WEEKLY: Weekly.
-        # - MONTHLY: Monthly.
-        # - 6HOURLY: Every 6 hours.
+        # - DAILY: daily
+        # - WEEKLY: weekly
+        # - MONTHLY: monthly
+        # - 6HOURLY: every 6 hours
         self.frequency = frequency
         # Indicates whether the policy is the default policy.
         self.is_default = is_default
@@ -68,7 +68,7 @@ class GetCheckConfigResponseBody(DaraModel):
         self.selected_checks = selected_checks
         # The list of check item information.
         self.standards = standards
-        # The start time of the check time period, which indicates the hour of the day. The unit is hours (h).
+        # The start time of the check period, indicating the hour of the day. Unit: hours.
         self.start_time = start_time
         # The start time of policy execution.
         self.start_time_seconds = start_time_seconds
@@ -221,9 +221,9 @@ class GetCheckConfigResponseBodyStandards(DaraModel):
         self.status = status
         # The type of the check item. Valid values:
         # 
-        # - **RISK**: Cloud service configuration management.
-        # - **IDENTITY_PERMISSION**: Identity and permission management.
-        # - **COMPLIANCE**: Compliance.
+        # - **RISK**: cloud service configuration management
+        # - **IDENTITY_PERMISSION**: identity and permission management
+        # - **COMPLIANCE**: compliance
         self.type = type
 
     def validate(self):

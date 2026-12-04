@@ -13,9 +13,9 @@ class ListClusterPluginInfoResponseBody(DaraModel):
         data: List[main_models.ListClusterPluginInfoResponseBodyData] = None,
         request_id: str = None,
     ):
-        # The information about the plug-in.
+        # The plugin information.
         self.data = data
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -60,17 +60,16 @@ class ListClusterPluginInfoResponseBodyData(DaraModel):
         cluster_status: str = None,
         node_plugin_info_list: List[main_models.ListClusterPluginInfoResponseBodyDataNodePluginInfoList] = None,
     ):
-        # The ID of the cluster.
+        # The cluster ID.
         self.cluster_id = cluster_id
         # The name of the cluster.
         self.cluster_name = cluster_name
-        # The status of the cluster. Valid values:
-        # 
-        # *   1: normal
-        # *   2: abnormal
-        # *   3: offline
+        # The running status of the cluster. Valid values:
+        # - 1: Normal.
+        # - 2: Abnormal.
+        # - 3: Offline.
         self.cluster_status = cluster_status
-        # The plug-ins.
+        # The list of cluster plugins.
         self.node_plugin_info_list = node_plugin_info_list
 
     def validate(self):
@@ -135,36 +134,34 @@ class ListClusterPluginInfoResponseBodyDataNodePluginInfoList(DaraModel):
         uuid: str = None,
         instance_id: str = None,
     ):
-        # The error code returned.
+        # The error code.
         self.error_code = error_code
-        # The error message returned.
+        # The error message.
         self.error_msg = error_msg
-        # Indicates whether the plug-in is installed. Valid values:
-        # 
-        # *   **true**
-        # *   **false**
+        # Indicates whether the plugin is installed. Valid values:
+        # - **true**: Installed.
+        # - **false**: Not installed.
         self.installed = installed
         # The public IP address of the server.
         self.machine_internet_ip = machine_internet_ip
         # The private IP address of the server.
         self.machine_intranet_ip = machine_intranet_ip
-        # The name of the server.
+        # The hostname of the server.
         self.machine_name = machine_name
-        # The type of the instance. Valid values include:
-        # 
-        # *   **ecs**: Elastic Compute Service (ECS) instance
-        # *   **slb**: Server Load Balancer (SLB) instance
+        # The machine type of the instance. Valid values include but are not limited to:
+        # - **0**: ECS.
+        # - **1**: SLB.
         self.machine_type = machine_type
         # Indicates whether the Security Center agent is online. Valid values:
         # 
-        # *   **true**
-        # *   **false**
+        # - **true**: Yes.
+        # - **false**: No.
         # 
-        # >  If the Security Center agent of the server is offline, Security Center does not protect the server.
+        # > If the agent is offline, Security Center cannot provide security protection for the server.
         self.online = online
-        # The name of the plug-in.
+        # The name of the plugin.
         self.plugin_name = plugin_name
-        # The version of the plug-in.
+        # The plugin version.
         self.plugin_version = plugin_version
         # The UUID of the server.
         self.uuid = uuid

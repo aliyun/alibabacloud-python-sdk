@@ -17,21 +17,22 @@ class ListCheckStandardRequest(DaraModel):
         task_sources: List[str] = None,
         vendors: List[str] = None,
     ):
-        # The target cloud service instance ID for the check item.
+        # The instance ID of the target cloud service for the check items.
         self.instance_ids = instance_ids
-        # The subtype of the cloud service.
+        # The subtypes of cloud services.
         self.instance_sub_types = instance_sub_types
-        # The asset type of the cloud service.
+        # The asset types of cloud services.
         self.instance_types = instance_types
         # The language of the request and response. Default value: **zh**. Valid values:
         # 
         # - **zh**: Chinese
         # - **en**: English
         self.lang = lang
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account). You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The list of task sources.
         self.task_sources = task_sources
-        # The list of cloud vendors. Valid values:
+        # The list of cloud providers. Valid values:
         # - **ALIYUN**: Alibaba Cloud
         # - **TENCENT**: Tencent Cloud
         # - **HUAWEICLOUD**: Huawei Cloud

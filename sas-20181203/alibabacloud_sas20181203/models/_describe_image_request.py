@@ -12,23 +12,23 @@ class DescribeImageRequest(DaraModel):
         image_repo_id: str = None,
         image_tag: str = None,
     ):
-        # The image instance ID.
-        # > You can call the [DescribeImageInstances](~~DescribeImageInstances~~) operation to obtain this parameter.
+        # The ID of the Container Registry Enterprise Edition instance. The ID is in the cri-xxx format.
+        # > You can obtain the instance ID by calling the ListInstance operation of Container Registry. The SAS asset ID returned by DescribeImageInstances is not applicable to this parameter.
         # 
         # This parameter is required.
         self.image_instance_id = image_instance_id
-        # The region ID of the image.
-        # > You can call the [DescribeImageInstances](~~DescribeImageInstances~~) operation to obtain this parameter.
+        # The region ID of the Container Registry Enterprise Enterprise instance.
+        # > The region ID must be the same as the region where the Enterprise Enterprise instance specified by ImageInstanceId is deployed, such as cn-hangzhou.
         # 
         # This parameter is required.
         self.image_region_id = image_region_id
-        # The image repository ID.
-        # > You can call the [DescribeImageInstances](~~DescribeImageInstances~~) operation to obtain this parameter.
+        # The ID of the Container Registry Enterprise Edition repository. The ID is in the crr-xxx format.
+        # > You can obtain the repository ID by calling the ListRepository operation of Container Registry. The repository ID returned by DescribeImageInstances is not applicable to this parameter.
         # 
         # This parameter is required.
         self.image_repo_id = image_repo_id
-        # The image tag.
-        # > You can call the [DescribeImageInstances](~~DescribeImageInstances~~) operation to obtain this parameter.
+        # The tag of the image in the Container Registry Enterprise Edition repository.
+        # > You can obtain the image tag by calling the ListRepoTag operation of Container Registry. The server verifies that the tag exists in the specified repository.
         # 
         # This parameter is required.
         self.image_tag = image_tag

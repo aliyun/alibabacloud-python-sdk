@@ -11,12 +11,13 @@ class CreateCustomizedDictRequest(DaraModel):
         override: bool = None,
         source_ip: str = None,
     ):
-        # The language of the content within the request and response. Default value: **zh**. Valid values:
-        # 
-        # *   **zh**: Chinese
-        # *   **en**: English
+        # Specifies the language for requests and responses. Default value: **zh**. Valid values:
+        # - **zh**: Chinese.
+        # - **en**: English.
         self.lang = lang
-        # Whether to overwrite. Value range: - true: Overwrite. - false: Do not overwrite.
+        # Specifies whether to overwrite the existing dictionary. Valid values:
+        # - true: Overwrites the existing dictionary.
+        # - false: Does not overwrite the existing dictionary.
         self.override = override
         # The source IP address.
         self.source_ip = source_ip

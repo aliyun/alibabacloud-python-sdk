@@ -16,13 +16,13 @@ class GetSensitiveDefineRuleConfigResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The status code returned by the API request.
+        # The status code returned for the request.
         self.code = code
-        # The returned data details.
+        # The details of the returned data.
         self.data = data
         # The message returned for the request.
         self.message = message
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
         # Indicates whether the query was successful. Valid values:
         # - **true**: Successful.
@@ -84,13 +84,13 @@ class GetSensitiveDefineRuleConfigResponseBodyData(DaraModel):
         rule_tree: List[main_models.GetSensitiveDefineRuleConfigResponseBodyDataRuleTree] = None,
         selected_count: int = None,
     ):
-        # Indicates whether automatic check is enabled for new rules. This parameter takes effect only for agentless checks. Valid values:
+        # Specifies whether automatic checking is enabled for new rules. This takes effect only for agentless checks. Valid values:
         # 
         # - **0**: Disabled.
         # 
         # - **1**: Enabled.
         self.enable_new_rule = enable_new_rule
-        # The custom configuration ID.
+        # The ID of the custom configuration.
         self.id = id
         # The total number of check items.
         self.rule_count = rule_count
@@ -158,9 +158,9 @@ class GetSensitiveDefineRuleConfigResponseBodyDataRuleTree(DaraModel):
         class_name: str = None,
         rule_list: List[main_models.GetSensitiveDefineRuleConfigResponseBodyDataRuleTreeRuleList] = None,
     ):
-        # The classification keyword of the check item.
+        # The keyword of the check item category.
         self.class_key = class_key
-        # The classification name of the check item.
+        # The name of the check item category.
         self.class_name = class_name
         # The list of check item rules.
         self.rule_list = rule_list
@@ -212,11 +212,11 @@ class GetSensitiveDefineRuleConfigResponseBodyDataRuleTreeRuleList(DaraModel):
         rule_name: str = None,
         selected: bool = None,
     ):
-        # The rule keyword.
+        # The keyword of the rule.
         self.rule_key = rule_key
-        # The rule name.
+        # The name of the rule.
         self.rule_name = rule_name
-        # Indicates whether the rule is selected. Valid values:
+        # Specifies whether the rule is selected. Valid values:
         # - **true**: Selected.
         # - **false**: Not selected.
         self.selected = selected

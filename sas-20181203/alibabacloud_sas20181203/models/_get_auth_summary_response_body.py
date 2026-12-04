@@ -29,11 +29,11 @@ class GetAuthSummaryResponseBody(DaraModel):
         request_id: str = None,
         version_summary: List[main_models.GetAuthSummaryResponseBodyVersionSummary] = None,
     ):
-        # Specifies whether pay-as-you-go authorization is allowed for new purchases. Valid values:
+        # Specifies whether to allow pay-as-you-go authorization when you make a new purchase. Valid values:
         # - **0**: Not allowed.
         # - **1**: Allowed.
         self.allow_partial_buy = allow_partial_buy
-        # Specifies whether upgrading to pay-as-you-go authorization is allowed during an upgrade. Valid values:
+        # Specifies whether to allow upgrading to pay-as-you-go authorization during an upgrade. Valid values:
         # - **0**: Not allowed.
         # - **1**: Allowed.
         self.allow_upgrade_partial_buy = allow_upgrade_partial_buy
@@ -41,7 +41,8 @@ class GetAuthSummaryResponseBody(DaraModel):
         # - **0**: No.
         # - **1**: Yes.
         self.allow_user_unbind = allow_user_unbind
-        # Specifies whether to automatically bind newly added assets when the subscription service for host and container security is activated. Valid values:
+        # Specifies whether to automatically bind new assets when you activate the subscription service for Security Center. Valid values:
+        # 
         # - **0**: Disabled.
         # - **1**: Enabled.
         self.auto_bind = auto_bind
@@ -49,20 +50,20 @@ class GetAuthSummaryResponseBody(DaraModel):
         # - **0**: No.
         # - **1**: Yes.
         self.cluster_node_check = cluster_node_check
-        # Specifies whether default authorization is applied to all assets. Valid values:
+        # Specifies whether to authorize all assets by default. Valid values:
         # - **0**: No.
         # - **1**: Yes.
         self.default_auth_to_all = default_auth_to_all
-        # The EDR authorization summary.
+        # The EDR authorization summary information.
         self.edr_summary = edr_summary
         # Specifies whether pre-bound asset configurations exist. Pre-binding refers to the asset binding configurations selected in advance during purchase. Valid values:
         # - **0**: Does not exist.
         # - **1**: Exists.
         self.has_pre_bind_setting = has_pre_bind_setting
-        # The highest purchased edition of Security Center. Valid values:
+        # The highest edition of Security Center that you purchased. Valid values:
         # - **1**: Free Edition
         # - **3**: Enterprise Edition
-        # - **5**: Advanced Edition
+        # - **5**: Premium Edition
         # - **6**: Anti-virus Edition
         # - **7**: Ultimate Edition
         # - **10**: Value-added services only
@@ -72,33 +73,33 @@ class GetAuthSummaryResponseBody(DaraModel):
         # - **NORMAL**: Valid.
         # - **INVALID_NODE_VERSION**: Invalid.
         self.invalid_bind_status = invalid_bind_status
-        # Specifies whether multiple versions are used. Valid values:
+        # Specifies whether multiple editions are used. Valid values:
         # - **0**: No.
         # - **1**: Yes.
         self.is_multi_version = is_multi_version
         # The asset authorization statistics information.
         self.machine = machine
-        # The protection edition of the pay-as-you-go service for host and container security, which is the highest protection edition among all bound hosts. Valid values:  
+        # The protection edition of the pay-as-you-go service for Security Center. This is the highest protection edition among all bound hosts. Valid values:  
         # - **1**: Free Edition 
         # - **3**: Enterprise Edition
-        # - **5**: Advanced Edition
+        # - **5**: Premium Edition
         # - **6**: Anti-virus Edition    
         # - **7**: Ultimate Edition
         self.post_paid_highest_version = post_paid_highest_version
-        # Specifies whether to automatically bind newly added hosts for the pay-as-you-go service of host and container security. Valid values:
+        # Specifies whether to automatically bind new hosts for the pay-as-you-go service of Security Center. Valid values:
         # - **0**: Disabled.
         # - **1**: Enabled.
         self.post_paid_host_auto_bind = post_paid_host_auto_bind
-        # The edition to which newly added assets are automatically bound for the pay-as-you-go service of host and container security. Valid values:
+        # The edition to which new assets are automatically bound for the pay-as-you-go service of Security Center. Valid values:
         # - **1**: Free Edition 
         # - **3**: Enterprise Edition
-        # - **5**: Advanced Edition
+        # - **5**: Premium Edition
         # - **6**: Anti-virus Edition    
         # - **7**: Ultimate Edition
         self.post_paid_host_auto_bind_version = post_paid_host_auto_bind_version
-        # The service authorization statistics for the pay-as-you-go service of host and container security.
+        # The pay-as-you-go service authorization statistics for Security Center.
         self.post_paid_version_summary = post_paid_version_summary
-        # The ID of the request. This is a unique identifier generated by Alibaba Cloud for the request and can be used for troubleshooting.
+        # The ID of the request. This ID is generated by Alibaba Cloud and can be used to troubleshoot issues.
         self.request_id = request_id
         # The authorization usage statistics information.
         self.version_summary = version_summary
@@ -264,45 +265,45 @@ class GetAuthSummaryResponseBodyVersionSummary(DaraModel):
         version: int = None,
     ):
         # The type of authorization consumed during binding. Valid values:
-        # - ASSET: Consumes the number of authorized assets.
-        # - CORE: Consumes the number of authorized cores.
-        # - ASSET_AND_CORE: Consumes both the number of authorized assets and the number of authorized cores.
+        # - ASSET: Consumes the number of authorizations.
+        # - CORE: Consumes the number of authorization cores.
+        # - ASSET_AND_CORE: Consumes both the number of authorizations and the number of authorization cores.
         self.auth_bind_type = auth_bind_type
-        # The index of the current edition. A larger value indicates a higher edition, which is used for sorting. Valid values:
+        # The index of the current edition. A larger value indicates a higher edition. This parameter is used for sorting. Valid values:
         # - **1**: Free Edition 
         # - **2**: Anti-virus Edition    
-        # - **3**: Advanced Edition
+        # - **3**: Premium Edition
         # - **4**: Enterprise Edition
         # - **5**: Ultimate Edition
         self.index = index
-        # The total number of authorized cores.
+        # The total number of authorization cores.
         # > This parameter is valid only when AuthBindType is set to CORE or ASSET_AND_CORE.
         self.total_core_auth_count = total_core_auth_count
-        # The total number of authorized assets for the current edition.
+        # The total number of authorizations for the current edition.
         # > This parameter is valid only when AuthBindType is set to ASSET or ASSET_AND_CORE.
         self.total_count = total_count
-        # The total number of authorized assets.
+        # The total number of authorizations.
         # > This parameter is valid only when AuthBindType is set to ASSET or ASSET_AND_CORE.
         self.total_ecs_auth_count = total_ecs_auth_count
-        # The number of unused authorized assets.
+        # The number of unused authorizations.
         # > This parameter is valid only when AuthBindType is set to ASSET or ASSET_AND_CORE.
         self.un_used_count = un_used_count
-        # The number of unused authorized cores.
+        # The number of unused authorization cores.
         # > This parameter is valid only when AuthBindType is set to CORE or ASSET_AND_CORE.
         self.unused_core_auth_count = unused_core_auth_count
-        # The number of unused authorized assets.
+        # The number of unused authorizations.
         # > This parameter is valid only when AuthBindType is set to ASSET or ASSET_AND_CORE.
         self.unused_ecs_auth_count = unused_ecs_auth_count
-        # The number of used authorized cores.
+        # The number of used authorization cores.
         # > This parameter is valid only when AuthBindType is set to CORE or ASSET_AND_CORE.
         self.used_core_count = used_core_count
-        # The number of used authorized assets.
+        # The number of used authorizations.
         # > This parameter is valid only when AuthBindType is set to ASSET or ASSET_AND_CORE.
         self.used_ecs_count = used_ecs_count
         # The purchased edition of Security Center. Valid values:  
         # - **1**: Free Edition 
         # - **3**: Enterprise Edition
-        # - **5**: Advanced Edition
+        # - **5**: Premium Edition
         # - **6**: Anti-virus Edition    
         # - **7**: Ultimate Edition   
         # - **8**: Multiple editions   
@@ -402,33 +403,33 @@ class GetAuthSummaryResponseBodyPostPaidVersionSummary(DaraModel):
         version: int = None,
     ):
         # The type of authorization consumed during binding. Valid values:
-        # - **ASSET**: Consumes the number of authorized assets.
-        # - **CORE**: Consumes the number of authorized cores.
-        # - **ASSET_AND_CORE**: Consumes both the number of authorized assets and the number of authorized cores.
+        # - **ASSET**: Consumes the number of authorizations.
+        # - **CORE**: Consumes the number of authorization cores.
+        # - **ASSET_AND_CORE**: Consumes both the number of authorizations and the number of authorization cores.
         self.auth_bind_type = auth_bind_type
-        # The number of free authorized cores.
+        # The number of free authorization cores.
         self.free_core_count = free_core_count
-        # The number of free authorized assets.
+        # The number of free authorizations.
         self.free_ecs_count = free_ecs_count
         # The category identifier of the free quota.
         self.free_type = free_type
-        # The index of the current edition. A larger value indicates a higher edition, which is used for sorting. Valid values:
+        # The index of the current edition. A larger value indicates a higher edition. This parameter is used for sorting. Valid values:
         # - **1**: Free Edition 
         # - **2**: Anti-virus Edition    
-        # - **3**: Advanced Edition
+        # - **3**: Premium Edition
         # - **4**: Enterprise Edition
         # - **5**: Ultimate Edition
         self.index = index
-        # The number of used authorized cores.
+        # The number of used authorization cores.
         # > This parameter is valid only when AuthBindType is set to CORE or ASSET_AND_CORE.
         self.used_core_count = used_core_count
-        # The number of used authorized assets.
+        # The number of used authorizations.
         # > This parameter is valid only when AuthBindType is set to ASSET or ASSET_AND_CORE.
         self.used_ecs_count = used_ecs_count
-        # The pay-as-you-go edition bound to the host assets. Valid values:  
+        # The pay-as-you-go edition bound to the host asset. Valid values:  
         # - **1**: Free Edition 
         # - **3**: Enterprise Edition
-        # - **5**: Advanced Edition
+        # - **5**: Premium Edition
         # - **6**: Anti-virus Edition    
         # - **7**: Ultimate Edition
         self.version = version
@@ -509,25 +510,25 @@ class GetAuthSummaryResponseBodyMachine(DaraModel):
         un_bind_core_count: int = None,
         un_bind_ecs_count: int = None,
     ):
-        # The number of cores for assets bound with authorization.
+        # The number of cores for assets that are bound to authorizations.
         self.bind_core_count = bind_core_count
-        # The number of bound assets.
+        # The number of assets that are bound to authorizations.
         self.bind_ecs_count = bind_ecs_count
-        # The number of cores for assets bound with pay-as-you-go authorization.
+        # The number of cores for assets that are bound to pay-as-you-go authorizations.
         self.post_paid_bind_core_count = post_paid_bind_core_count
-        # The number of assets bound with pay-as-you-go authorization.
+        # The number of assets that are bound to pay-as-you-go authorizations.
         self.post_paid_bind_ecs_count = post_paid_bind_ecs_count
         # The number of cores for assets with security risks.
         self.risk_core_count = risk_core_count
         # The number of assets with security risks.
         self.risk_ecs_count = risk_ecs_count
-        # The total number of cores for all assets.
+        # The total number of cores for assets.
         self.total_core_count = total_core_count
         # The total number of assets.
         self.total_ecs_count = total_ecs_count
-        # The number of cores for unbound assets.
+        # The number of cores for assets that are not bound to authorizations.
         self.un_bind_core_count = un_bind_core_count
-        # The number of unbound assets.
+        # The number of assets that are not bound to authorizations.
         self.un_bind_ecs_count = un_bind_ecs_count
 
     def validate(self):

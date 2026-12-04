@@ -4723,6 +4723,156 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.create_binary_security_policy_with_options_async(request, runtime)
 
+    def create_check_config_with_options(
+        self,
+        tmp_req: main_models.CreateCheckConfigRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateCheckConfigResponse:
+        tmp_req.validate()
+        request = main_models.CreateCheckConfigShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.config_requirement_ids):
+            request.config_requirement_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.config_requirement_ids, 'ConfigRequirementIds', 'json')
+        if not DaraCore.is_null(tmp_req.config_standard_ids):
+            request.config_standard_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.config_standard_ids, 'ConfigStandardIds', 'json')
+        query = {}
+        if not DaraCore.is_null(request.added_check):
+            query['AddedCheck'] = request.added_check
+        if not DaraCore.is_null(request.config_requirement_ids_shrink):
+            query['ConfigRequirementIds'] = request.config_requirement_ids_shrink
+        if not DaraCore.is_null(request.config_standard_ids_shrink):
+            query['ConfigStandardIds'] = request.config_standard_ids_shrink
+        if not DaraCore.is_null(request.cycle_days):
+            query['CycleDays'] = request.cycle_days
+        if not DaraCore.is_null(request.days_of_month):
+            query['DaysOfMonth'] = request.days_of_month
+        if not DaraCore.is_null(request.enable_add_check):
+            query['EnableAddCheck'] = request.enable_add_check
+        if not DaraCore.is_null(request.enable_auto_check):
+            query['EnableAutoCheck'] = request.enable_auto_check
+        if not DaraCore.is_null(request.end_time):
+            query['EndTime'] = request.end_time
+        if not DaraCore.is_null(request.end_time_seconds):
+            query['EndTimeSeconds'] = request.end_time_seconds
+        if not DaraCore.is_null(request.frequency):
+            query['Frequency'] = request.frequency
+        if not DaraCore.is_null(request.removed_check):
+            query['RemovedCheck'] = request.removed_check
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
+        if not DaraCore.is_null(request.start_time):
+            query['StartTime'] = request.start_time
+        if not DaraCore.is_null(request.start_time_seconds):
+            query['StartTimeSeconds'] = request.start_time_seconds
+        if not DaraCore.is_null(request.strategy_name):
+            query['StrategyName'] = request.strategy_name
+        if not DaraCore.is_null(request.system_config):
+            query['SystemConfig'] = request.system_config
+        if not DaraCore.is_null(request.type):
+            query['Type'] = request.type
+        if not DaraCore.is_null(request.vendors):
+            query['Vendors'] = request.vendors
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateCheckConfig',
+            version = '2018-12-03',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateCheckConfigResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_check_config_with_options_async(
+        self,
+        tmp_req: main_models.CreateCheckConfigRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateCheckConfigResponse:
+        tmp_req.validate()
+        request = main_models.CreateCheckConfigShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.config_requirement_ids):
+            request.config_requirement_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.config_requirement_ids, 'ConfigRequirementIds', 'json')
+        if not DaraCore.is_null(tmp_req.config_standard_ids):
+            request.config_standard_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.config_standard_ids, 'ConfigStandardIds', 'json')
+        query = {}
+        if not DaraCore.is_null(request.added_check):
+            query['AddedCheck'] = request.added_check
+        if not DaraCore.is_null(request.config_requirement_ids_shrink):
+            query['ConfigRequirementIds'] = request.config_requirement_ids_shrink
+        if not DaraCore.is_null(request.config_standard_ids_shrink):
+            query['ConfigStandardIds'] = request.config_standard_ids_shrink
+        if not DaraCore.is_null(request.cycle_days):
+            query['CycleDays'] = request.cycle_days
+        if not DaraCore.is_null(request.days_of_month):
+            query['DaysOfMonth'] = request.days_of_month
+        if not DaraCore.is_null(request.enable_add_check):
+            query['EnableAddCheck'] = request.enable_add_check
+        if not DaraCore.is_null(request.enable_auto_check):
+            query['EnableAutoCheck'] = request.enable_auto_check
+        if not DaraCore.is_null(request.end_time):
+            query['EndTime'] = request.end_time
+        if not DaraCore.is_null(request.end_time_seconds):
+            query['EndTimeSeconds'] = request.end_time_seconds
+        if not DaraCore.is_null(request.frequency):
+            query['Frequency'] = request.frequency
+        if not DaraCore.is_null(request.removed_check):
+            query['RemovedCheck'] = request.removed_check
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
+        if not DaraCore.is_null(request.start_time):
+            query['StartTime'] = request.start_time
+        if not DaraCore.is_null(request.start_time_seconds):
+            query['StartTimeSeconds'] = request.start_time_seconds
+        if not DaraCore.is_null(request.strategy_name):
+            query['StrategyName'] = request.strategy_name
+        if not DaraCore.is_null(request.system_config):
+            query['SystemConfig'] = request.system_config
+        if not DaraCore.is_null(request.type):
+            query['Type'] = request.type
+        if not DaraCore.is_null(request.vendors):
+            query['Vendors'] = request.vendors
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateCheckConfig',
+            version = '2018-12-03',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateCheckConfigResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_check_config(
+        self,
+        request: main_models.CreateCheckConfigRequest,
+    ) -> main_models.CreateCheckConfigResponse:
+        runtime = RuntimeOptions()
+        return self.create_check_config_with_options(request, runtime)
+
+    async def create_check_config_async(
+        self,
+        request: main_models.CreateCheckConfigRequest,
+    ) -> main_models.CreateCheckConfigResponse:
+        runtime = RuntimeOptions()
+        return await self.create_check_config_with_options_async(request, runtime)
+
     def create_check_item_with_options(
         self,
         tmp_req: main_models.CreateCheckItemRequest,
@@ -8330,6 +8480,8 @@ class Client(OpenApiClient):
             query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.dry_run):
             query['DryRun'] = request.dry_run
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.service_linked_role):
             query['ServiceLinkedRole'] = request.service_linked_role
         req = open_api_util_models.OpenApiRequest(
@@ -8362,6 +8514,8 @@ class Client(OpenApiClient):
             query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.dry_run):
             query['DryRun'] = request.dry_run
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.service_linked_role):
             query['ServiceLinkedRole'] = request.service_linked_role
         req = open_api_util_models.OpenApiRequest(
@@ -10032,6 +10186,80 @@ class Client(OpenApiClient):
     ) -> main_models.DeleteBinarySecurityPolicyResponse:
         runtime = RuntimeOptions()
         return await self.delete_binary_security_policy_with_options_async(request, runtime)
+
+    def delete_check_config_with_options(
+        self,
+        request: main_models.DeleteCheckConfigRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteCheckConfigResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.config_id):
+            query['ConfigId'] = request.config_id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteCheckConfig',
+            version = '2018-12-03',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteCheckConfigResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def delete_check_config_with_options_async(
+        self,
+        request: main_models.DeleteCheckConfigRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteCheckConfigResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.config_id):
+            query['ConfigId'] = request.config_id
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteCheckConfig',
+            version = '2018-12-03',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteCheckConfigResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def delete_check_config(
+        self,
+        request: main_models.DeleteCheckConfigRequest,
+    ) -> main_models.DeleteCheckConfigResponse:
+        runtime = RuntimeOptions()
+        return self.delete_check_config_with_options(request, runtime)
+
+    async def delete_check_config_async(
+        self,
+        request: main_models.DeleteCheckConfigRequest,
+    ) -> main_models.DeleteCheckConfigResponse:
+        runtime = RuntimeOptions()
+        return await self.delete_check_config_with_options_async(request, runtime)
 
     def delete_check_item_with_options(
         self,
@@ -54661,6 +54889,92 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.list_baseline_check_white_record_with_options_async(request, runtime)
 
+    def list_check_configs_with_options(
+        self,
+        request: main_models.ListCheckConfigsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListCheckConfigsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.page_number):
+            query['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
+        if not DaraCore.is_null(request.strategy_name):
+            query['StrategyName'] = request.strategy_name
+        if not DaraCore.is_null(request.type):
+            query['Type'] = request.type
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListCheckConfigs',
+            version = '2018-12-03',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListCheckConfigsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_check_configs_with_options_async(
+        self,
+        request: main_models.ListCheckConfigsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListCheckConfigsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.page_number):
+            query['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
+        if not DaraCore.is_null(request.strategy_name):
+            query['StrategyName'] = request.strategy_name
+        if not DaraCore.is_null(request.type):
+            query['Type'] = request.type
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListCheckConfigs',
+            version = '2018-12-03',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListCheckConfigsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_check_configs(
+        self,
+        request: main_models.ListCheckConfigsRequest,
+    ) -> main_models.ListCheckConfigsResponse:
+        runtime = RuntimeOptions()
+        return self.list_check_configs_with_options(request, runtime)
+
+    async def list_check_configs_async(
+        self,
+        request: main_models.ListCheckConfigsRequest,
+    ) -> main_models.ListCheckConfigsResponse:
+        runtime = RuntimeOptions()
+        return await self.list_check_configs_with_options_async(request, runtime)
+
     def list_check_instance_result_with_options(
         self,
         request: main_models.ListCheckInstanceResultRequest,
@@ -55250,6 +55564,8 @@ class Client(OpenApiClient):
             query['CheckKey'] = request.check_key
         if not DaraCore.is_null(request.check_types):
             query['CheckTypes'] = request.check_types
+        if not DaraCore.is_null(request.config_ids):
+            query['ConfigIds'] = request.config_ids
         if not DaraCore.is_null(request.current_page):
             query['CurrentPage'] = request.current_page
         if not DaraCore.is_null(request.custom_param):
@@ -55320,6 +55636,8 @@ class Client(OpenApiClient):
             query['CheckKey'] = request.check_key
         if not DaraCore.is_null(request.check_types):
             query['CheckTypes'] = request.check_types
+        if not DaraCore.is_null(request.config_ids):
+            query['ConfigIds'] = request.config_ids
         if not DaraCore.is_null(request.current_page):
             query['CurrentPage'] = request.current_page
         if not DaraCore.is_null(request.custom_param):

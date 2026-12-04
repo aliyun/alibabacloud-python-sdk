@@ -15,10 +15,10 @@ class GetCheckCountStatisticRequest(DaraModel):
         task_sources: List[str] = None,
         vendors: List[str] = None,
     ):
-        # The language parameter.
+        # The language.
         self.lang = lang
-        # The ID of the member accounts of the resource folder (Alibaba Cloud account).
-        # > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        # The ID of the member accounts in the resource folder. This is an Alibaba Cloud account ID.
+        # >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The data statistics type. Valid values:
         # - **user**: The top 5 over-authorized users.
@@ -26,9 +26,9 @@ class GetCheckCountStatisticRequest(DaraModel):
         # - **instance**: The top 5 risky cloud services.
         # - **host**: The top 5 servers with baseline risks.
         self.statistic_type = statistic_type
-        # The task sources.
+        # The task source.
         self.task_sources = task_sources
-        # The list of cloud providers.
+        # The list of cloud service providers.
         self.vendors = vendors
 
     def validate(self):

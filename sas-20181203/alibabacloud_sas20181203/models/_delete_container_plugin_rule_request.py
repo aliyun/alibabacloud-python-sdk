@@ -15,7 +15,7 @@ class DeleteContainerPluginRuleRequest(DaraModel):
         # - **zh**: Chinese
         # - **en**: English
         self.lang = lang
-        # The ID of the rule. You can call the addContainerWebDefenseRule operation to obtain the rule ID.
+        # The ID of the rule. You can obtain the rule ID by calling the addContainerWebDefenseRule operation.
         # 
         # This parameter is required.
         self.rule_id = rule_id

@@ -15,15 +15,18 @@ class ListCheckItemRequest(DaraModel):
         resource_directory_account_id: int = None,
         task_sources: List[str] = None,
     ):
-        # The page number of the returned results. Default value: **1**.
+        # The number of the page to return. Default value: **1**.
         self.current_page = current_page
         # The language of the request and response. Default value: **zh**. Valid values:
         # 
-        # - **zh**: Chinese.
-        # - **en**: English.
+        # 
+        # - **zh**: Chinese
+        # - **en**: English
         self.lang = lang
-        # The maximum number of entries to display per page during paging in a paged query. Default value: **20**.
+        # The maximum number of entries to return per page in a paged query. Default value: **20**.
         self.page_size = page_size
+        # The ID of the member account in the resource directory (Alibaba Cloud account).
+        # >You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The list of task sources.
         self.task_sources = task_sources

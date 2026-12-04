@@ -27,29 +27,31 @@ class UpdateCheckItemShrinkRequest(DaraModel):
         # The help information of the check item.
         self.assist_info_shrink = assist_info_shrink
         # The ID of the custom check item to be updated.
-        # > You can call the [ListCheckItems](~~ListCheckItems~~) operation to retrieve this parameter.
+        # > You can call the [ListCheckItems](~~ListCheckItems~~) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.check_id = check_id
-        # The definition rule of the custom check item.
+        # The definition rules of the custom check item.
         self.check_rule = check_rule
         # The name of the custom check item.
         self.check_show_name = check_show_name
         # The description of the check item.
         self.description_shrink = description_shrink
         # The asset subtype of the cloud service.
-        # > You can call the [ListCloudAssetSchemas](~~ListCloudAssetSchemas~~) operation to retrieve this parameter.
+        # > You can call the [ListCloudAssetSchemas](~~ListCloudAssetSchemas~~) operation to obtain this parameter.
         self.instance_sub_type = instance_sub_type
         # The asset type of the cloud service.
-        # > You can call the [ListCloudAssetSchemas](~~ListCloudAssetSchemas~~) operation to retrieve this parameter.
+        # > You can call the [ListCloudAssetSchemas](~~ListCloudAssetSchemas~~) operation to obtain this parameter.
         self.instance_type = instance_type
-        # The remark.
+        # The remarks.
         self.remark = remark
+        # The ID of the resource directory member account (Alibaba Cloud account).
+        # > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The risk level of the check item. Valid values:
-        # - **HIGH**: High-risk.
-        # - **MEDIUM**: Medium-risk.
-        # - **LOW**: Low-risk.
+        # - **HIGH**: High.
+        # - **MEDIUM**: Medium.
+        # - **LOW**: Low.
         self.risk_level = risk_level
         # The array of section IDs associated with the check item.
         self.section_ids = section_ids
@@ -59,11 +61,11 @@ class UpdateCheckItemShrinkRequest(DaraModel):
         # - **EDIT**: Editing.
         # - **RELEASE**: Published.
         # 
-        # > - Changing the status from **RELEASE** to **EDIT** clears all history records.
-        # > - Only check items in the **RELEASE** status can be used for checks.
+        # > - Changing the status from **Published** to **Editing** purges all historical records.
+        # > - Only check items in the **Published** state can be used for checks.
         self.status = status
         # The cloud asset vendor.
-        # > You can call the [ListCloudAssetSchemas](~~ListCloudAssetSchemas~~) operation to retrieve the available vendors.
+        # > You can call the [ListCloudAssetSchemas](~~ListCloudAssetSchemas~~) operation to query the available vendors.
         self.vendor = vendor
 
     def validate(self):

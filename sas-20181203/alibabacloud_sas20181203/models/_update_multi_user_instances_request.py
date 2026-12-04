@@ -67,15 +67,15 @@ class UpdateMultiUserInstancesRequestMemberInstances(DaraModel):
     ):
         # The Alibaba Cloud account UID of the member.
         self.ali_uid = ali_uid
-        # The anti-ransomware capacity allocated to the member, in GB.
+        # The anti-ransomware capacity allocated to the member. Unit: GB.
         self.anti_ransomware_capacity = anti_ransomware_capacity
         # The billing method. Valid values:
-        # * **PREPAID**: subscription.
-        # * **POSTPAID** (default): pay-as-you-go.
+        # - **PREPAID**: subscription
+        # - **POSTPAID** (default): pay-as-you-go
         self.charge_type = charge_type
-        # The number of Cloud Security Posture Management (CSPM) scans allocated to the member. Unit: scans per month.
+        # The number of Cloud Security Posture Management (CSPM) scans allocated to the member. Unit: scans/month.
         self.cspm_capacity = cspm_capacity
-        # The number of platform configuration check instance authorizations allocated to the member accounts.
+        # The number of cloud platform configuration check instance authorizations allocated to the member accounts.
         self.cspm_instance_capacity = cspm_instance_capacity
         # The number of cloud honeypot authorizations allocated to the member.
         self.honeypot_capacity = honeypot_capacity
@@ -84,28 +84,28 @@ class UpdateMultiUserInstancesRequestMemberInstances(DaraModel):
         # The instance ID of the Security Center instance purchased by the member accounts.
         self.instance_id = instance_id
         # The operation type. Valid values:  
-        # - **ADD**: adds an authorization. 
-        # - **CHANGE**: modifies an authorization.
-        # - **DEL**: deletes an authorization.
+        # - **ADD**: add 
+        # - **CHANGE**: change
+        # - **DEL**: delete
         self.opt_type = opt_type
-        # The number of application protection authorizations allocated to the member. Unit: instances per month.
+        # The number of application protection quotas allocated to the member. Unit: quotas/month.
         self.rasp_capacity = rasp_capacity
         # The number of malicious file detection SDK authorizations allocated to the member.
         self.sdk_capacity = sdk_capacity
-        # The log storage capacity allocated to the member, in GB.
+        # The log storage capacity allocated to the member. Unit: GB.
         self.sls_capacity = sls_capacity
         # The instance status of the member accounts. Valid values:
-        # - **1**: active.
-        # - **2**: expired.
+        # - **1**: valid.
+        # - **2**: invalid.
         self.status = status
         # The threat analysis capacity allocated to the member. Unit: GB.
         self.threat_analysis_capacity = threat_analysis_capacity
-        # The log ingestion traffic for threat detection and response allocated to the member. Unit: GB/day.
+        # The log ingestion traffic for threat analysis and response allocated to the member. Unit: GB/day.
         self.threat_analysis_flow = threat_analysis_flow
-        # The Security Center edition to bind. Valid values:  
+        # The Security Center edition to be bound. Valid values:  
         # - **1**: Free Edition. 
         # - **3**: Enterprise Edition.
-        # - **5**: Advanced Edition.
+        # - **5**: Premium Edition.
         # - **6**: Anti-virus Edition.    
         # - **7**: Ultimate Edition.
         self.version = version
@@ -251,9 +251,9 @@ class UpdateMultiUserInstancesRequestMemberInstancesVersionSummary(DaraModel):
         ecs_count: int = None,
         version: int = None,
     ):
-        # The number of core authorizations allocated to the member.
+        # The number of authorized cores allocated to the member.
         self.core_count = core_count
-        # The number of instance authorizations allocated to the member.
+        # The number of authorized instances allocated to the member.
         self.ecs_count = ecs_count
         # The Security Center edition of the member accounts. Valid values:  
         # - **1**: Free Edition. 
@@ -261,8 +261,8 @@ class UpdateMultiUserInstancesRequestMemberInstancesVersionSummary(DaraModel):
         # - **5**: Premium Edition.
         # - **6**: Anti-virus Edition.    
         # - **7**: Ultimate Edition.   
-        # - **8**: multi-edition.   
-        # - **10**: value-added services only.
+        # - **8**: Multiple editions.   
+        # - **10**: Value-added services only.
         self.version = version
 
     def validate(self):

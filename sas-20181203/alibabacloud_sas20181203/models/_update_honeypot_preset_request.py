@@ -16,7 +16,7 @@ class UpdateHoneypotPresetRequest(DaraModel):
         # The name of the honeypot image.
         self.honeypot_image_name = honeypot_image_name
         # The unique ID of the honeypot template.
-        # >You can call the [ListHoneypotPreset](~~ListHoneypotPreset~~) operation to obtain the value of this parameter.
+        # >You can call the [ListHoneypotPreset](~~ListHoneypotPreset~~) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.honeypot_preset_id = honeypot_preset_id
@@ -25,10 +25,10 @@ class UpdateHoneypotPresetRequest(DaraModel):
         # - **zh**: Chinese
         # - **en**: English
         self.lang = lang
-        # The custom parameters of the honeypot template. The value is a JSON string that contains the following fields:
+        # The custom parameters of the honeypot template. The value is a JSON string. It includes the following fields:
         # - **portrait_option**: social tracing
-        # - **burp**: Burp countermeasures
-        # - **trojan_git**: Git countermeasures
+        # - **burp**: Burp countermeasure
+        # - **trojan_git**: Git countermeasure
         self.meta = meta
         # The custom name of the honeypot template.
         self.preset_name = preset_name

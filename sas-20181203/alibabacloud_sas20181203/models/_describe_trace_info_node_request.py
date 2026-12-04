@@ -16,34 +16,34 @@ class DescribeTraceInfoNodeRequest(DaraModel):
         uuid: str = None,
         vertex_id: str = None,
     ):
-        # The name of the event.
+        # The event name.
         # 
         # > For more information about how to obtain this parameter, see [DescribeSuspEvents](~~DescribeSuspEvents~~).
         self.event_name = event_name
-        # The identifier of the request source. Set the value to sas.
+        # The source identifier of the request. The value is fixed as sas.
         # 
         # This parameter is required.
         self.from_ = from_
-        # The time when the event was first detected. The value is a UNIX timestamp. Unit: milliseconds.
+        # The time when the event was first detected. The value is a UNIX timestamp in milliseconds.
         self.incident_time = incident_time
-        # The language of the request and response. Default value: **zh**. Valid values:
+        # Specifies the language for the request and response messages. Default value: **zh**. Valid values:
         # - **zh**: Chinese
         # - **en**: English
         self.lang = lang
         # The source IP address of the request. You do not need to specify this parameter. The system automatically obtains the value.
         self.source_ip = source_ip
-        # The vertex type. You can call the [DescribeTraceInfoDetail](~~DescribeTraceInfoDetail~~) operation to obtain the value. Valid values:
-        # - **SAS_ASSET**: server asset. In this case, VertexId is the UUID of the server, which can be obtained by calling the DescribeCloudCenterInstances operation. If no security events exist in the account, you can call the DescribeCloudCenterInstances operation to obtain the value of VertexId.
+        # The vertex type. You can obtain the value by calling the [DescribeTraceInfoDetail](~~DescribeTraceInfoDetail~~) operation. Valid values:
+        # - **SAS_ASSET**: server asset. In this case, VertexId is the server UUID, which you can obtain by calling the DescribeCloudCenterInstances operation. If no security events exist in the account, you can also use this operation to obtain the VertexId.
         # 
         # This parameter is required.
         self.type = type
-        # The UUID of the server to query. You can call the [DescribeSuspEvents](~~DescribeSuspEvents~~) operation to obtain the value.
+        # The UUID of the server to query. You can obtain the value by calling the [DescribeSuspEvents](~~DescribeSuspEvents~~) operation.
         # 
         # This parameter is required.
         self.uuid = uuid
         # The vertex ID.
         # 
-        # If Type is set to SAS_ASSET, specify the UUID of the server. The value must be the same as the value of the Uuid parameter.
+        # If Type is set to SAS_ASSET, specify the server UUID and ensure that it is consistent with the Uuid parameter.
         # 
         # This parameter is required.
         self.vertex_id = vertex_id

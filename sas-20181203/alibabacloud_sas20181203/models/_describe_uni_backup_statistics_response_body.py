@@ -105,7 +105,7 @@ class DescribeUniBackupStatisticsResponseBodyRegionCountList(DaraModel):
     ):
         # The number of automatically scanned database instances.
         self.automatic_count = automatic_count
-        # The region ID of the database instance.
+        # The ID of the region where the database instance resides.
         self.region_id = region_id
 
     def validate(self):

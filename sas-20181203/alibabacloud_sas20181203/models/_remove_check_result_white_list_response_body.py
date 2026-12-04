@@ -12,7 +12,7 @@ class RemoveCheckResultWhiteListResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The result code of the request. A value of 200 indicates success.
+        # The status code of the request. A value of 200 indicates success.
         self.code = code
         # The additional information.
         self.message = message

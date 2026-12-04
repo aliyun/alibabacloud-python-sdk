@@ -9,6 +9,8 @@ class DescribeWebLockExclusiveFileTypeRequest(DaraModel):
         self,
         resource_directory_account_id: int = None,
     ):
+        # The ID of the member account in the resource directory, which is an Alibaba Cloud account.
+        # > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

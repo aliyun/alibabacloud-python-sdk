@@ -24,31 +24,34 @@ class ListCheckPoliciesRequest(DaraModel):
         self.check_types = check_types
         # The page number of the page to return. Pages start from page **1**. Default value: **1**.
         self.current_page = current_page
-        # The ID of the associated parent policy. The dependency hierarchy from lowest to highest is section, requirement, and standard.
+        # The ID of the associated parent policy.
+        # The dependency hierarchy from lowest to highest is section > requirement > standard.
         self.dependent_policy_id = dependent_policy_id
         # The language of the request and response. Default value: **zh**. Valid values:
         # - **zh**: Chinese.
         # - **en**: English.
         self.lang = lang
-        # The number of check item entries to return per page in a paging query. Default value: **50**.
+        # The number of check item entries displayed per page during paging in a paged query. Default value: **50**, which indicates that 50 check item entries are displayed per page.
         self.page_size = page_size
-        # The ID of the classification setting.
+        # The ID of the added classification setting.
         self.policy_id = policy_id
-        # The name of the classification setting.
+        # The name of the added classification setting.
         self.policy_show_name = policy_show_name
         # The policy type of the custom check item rule. Valid values:
-        # - **STANDARD**: Standard.
-        # - **REQUIREMENT**: Requirement.
-        # - **SECTION**: Section.
+        # - **STANDARD**: standard.
+        # - **REQUIREMENT**: requirement.
+        # - **SECTION**: section.
         # 
         # This parameter is required.
         self.policy_type = policy_type
+        # The ID of the member accounts in the resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The name of the associated policy category. This parameter is required when PolicyType is set to STANDARD. Valid values:
-        # - **AISPM**: AI configuration management (AI-SPM).
-        # - **IDENTITY_PERMISSION**: Identity and permission management (CIEM).
-        # - **RISK**: Security risk.
-        # - **COMPLIANCE**: Compliance risk.
+        # - **AISPM**: AI security posture management (AI-SPM).
+        # - **IDENTITY_PERMISSION**: identity and permission management (CIEM).
+        # - **RISK**: security risk.
+        # - **COMPLIANCE**: compliance risk.
         self.type = type
 
     def validate(self):

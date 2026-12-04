@@ -12,6 +12,7 @@ class ListCheckResultRequest(DaraModel):
         check_ids: List[int] = None,
         check_key: str = None,
         check_types: List[str] = None,
+        config_ids: List[str] = None,
         current_page: int = None,
         custom_param: bool = None,
         instance_ids: List[str] = None,
@@ -38,39 +39,41 @@ class ListCheckResultRequest(DaraModel):
         self.check_key = check_key
         # The source type of the Threat Detection Service check item.
         self.check_types = check_types
-        # The page number of the current page returned during paging for a paged query.
+        # The list of policy IDs.
+        self.config_ids = config_ids
+        # The page number of the current page for a paging query.
         self.current_page = current_page
         # Specifies whether the check item supports custom parameters. Valid values:
         # 
         # - **true**: Supported.
         # - **false**: Not supported.
         self.custom_param = custom_param
-        # The instance ID of the cloud services to query. Separate multiple instance IDs with commas (,).
+        # The instance IDs of the cloud services to query. Separate multiple instance IDs with commas (,).
         self.instance_ids = instance_ids
         # The asset types of the cloud services. Valid values:
         # 
-        # - **ECS**: cloud server.
+        # - **ECS**: Elastic Compute Service (ECS) server.
         # - **SLB**: load balancing.
         # - **RDS**: RDS database.
         # - **MONGODB**: MongoDB database.
         # - **KVSTORE**: Redis database.
-        # - **ACR**: ACR.
-        # - **CSK**: CSK.
-        # - **VPC**: VPC.
+        # - **ACR**: Container Registry.
+        # - **CSK**: Container Service for Kubernetes.
+        # - **VPC**: Virtual Private Cloud (VPC).
         # - **ACTIONTRAIL**: ActionTrail.
-        # - **CDN**: CDN.
-        # - **CAS**: Certificate Management Service [formerly SSL Certificates Service].
+        # - **CDN**: Content Delivery Network (CDN).
+        # - **CAS**: Certificate Management Service.
         # - **RDC**: Apsara Devops.
-        # - **RAM**: RAM.
-        # - **DDOS**: distributed deny service.
-        # - **WAF**: WAF.
-        # - **OSS**: access control.
+        # - **RAM**: Resource Access Management (RAM).
+        # - **DDOS**: distributed deny of service.
+        # - **WAF**: Web Application Firewall (WAF).
+        # - **OSS**: Object Storage Service (OSS).
         # - **POLARDB**: PolarDB.
         # - **POSTGRESQL**: PostgreSQL.
-        # - **MSE**: MSE.
-        # - **NAS**: NAS.
-        # - **SDDP**: SDDP.
-        # - **EIP**: EIP.
+        # - **MSE**: Microservices Engine (MSE).
+        # - **NAS**: File Storage NAS.
+        # - **SDDP**: Data Security Center.
+        # - **EIP**: Elastic IP Address (EIP).
         self.instance_types = instance_types
         # The language of the request and response. Default value: **zh**. Valid values:
         # - **zh**: Chinese.
@@ -80,11 +83,11 @@ class ListCheckResultRequest(DaraModel):
         self.last_check_time_end = last_check_time_end
         # The start time for the last check filter.
         self.last_check_time_start = last_check_time_start
-        # Specifies whether remediation is supported. Valid values:
+        # Specifies whether repair is supported. Valid values:
         # - **SUPPORT_REPAIR**: Supported.
         # - **NOT_SUPPORT_REPAIR**: Not supported.
         self.operation_types = operation_types
-        # The maximum number of entries to return on each page during paging for a paged query. Maximum value: 100.
+        # The maximum number of entries per page for a paging query. Maximum value: 100.
         self.page_size = page_size
         # The region ID of the instance. Valid values:
         # 
@@ -93,8 +96,8 @@ class ListCheckResultRequest(DaraModel):
         self.region_id = region_id
         # The list of requirement IDs.
         self.requirement_ids = requirement_ids
-        # The ID of the member accounts in the Resource Directory folder (Alibaba Cloud account).
-        # >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        # The ID of the resource folder member accounts (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The risk levels of the check items. Separate multiple risk levels with commas (,). Valid values:
         # 
@@ -102,7 +105,7 @@ class ListCheckResultRequest(DaraModel):
         # - **MEDIUM**: Medium.
         # - **LOW**: Low.
         self.risk_levels = risk_levels
-        # The sorting type for check items. Valid values:
+        # The sort type for check items. Valid values:
         # 
         # - **RISK_LEVEL**: Risk level.
         # - **STATUS**: Check item status.
@@ -118,7 +121,7 @@ class ListCheckResultRequest(DaraModel):
         # - **WHITELIST**: Whitelisted.
         # - **FAILED**: Failed.
         self.statuses = statuses
-        # The custom category of the custom check items to delete.
+        # Deletes the custom category in custom check items.
         self.task_sources = task_sources
         # The list of check standard types.
         self.types = types
@@ -145,6 +148,9 @@ class ListCheckResultRequest(DaraModel):
 
         if self.check_types is not None:
             result['CheckTypes'] = self.check_types
+
+        if self.config_ids is not None:
+            result['ConfigIds'] = self.config_ids
 
         if self.current_page is not None:
             result['CurrentPage'] = self.current_page
@@ -215,6 +221,9 @@ class ListCheckResultRequest(DaraModel):
 
         if m.get('CheckTypes') is not None:
             self.check_types = m.get('CheckTypes')
+
+        if m.get('ConfigIds') is not None:
+            self.config_ids = m.get('ConfigIds')
 
         if m.get('CurrentPage') is not None:
             self.current_page = m.get('CurrentPage')

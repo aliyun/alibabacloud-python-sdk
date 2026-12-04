@@ -12,14 +12,14 @@ class DescribeSoarStrategyTaskResultRequest(DaraModel):
         page_size: int = None,
         strategy_task_id: int = None,
     ):
-        # The condition parameter for task scheduling.
+        # The condition parameters for task scheduling.
         self.condition = condition
-        # The page number of the current page for a paged query.
+        # The current page number in a paging query.
         self.current_page = current_page
-        # The maximum number of entries per page for a paged query.
+        # The maximum number of entries to return per page in a paging query.
         self.page_size = page_size
-        # The ID of the policy task.
-        # >Call the [DescribeSoarStrategyTasks](~~DescribeSoarStrategyTasks~~) operation to obtain this parameter.
+        # The ID of the strategy task.
+        # >You can call the [DescribeSoarStrategyTasks](~~DescribeSoarStrategyTasks~~) operation to obtain this parameter.
         self.strategy_task_id = strategy_task_id
 
     def validate(self):

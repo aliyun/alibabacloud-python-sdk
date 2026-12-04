@@ -64,7 +64,7 @@ class AddPrivateRegistryResponseBodyData(DaraModel):
     ):
         # The user ID.
         self.ali_uid = ali_uid
-        # The domain name of the repository.
+        # The domain name of the registry.
         self.domain_name = domain_name
         # The unique ID.
         self.id = id
@@ -78,16 +78,16 @@ class AddPrivateRegistryResponseBodyData(DaraModel):
         # - **1**: HTTP.
         # - **2**: HTTPS.
         self.protocol_type = protocol_type
-        # The region ID of the repository.
+        # The region ID of the registry.
         self.region_id = region_id
-        # The IP address of the repository.
+        # The IP address of the registry.
         self.registry_host_ip = registry_host_ip
-        # The type of the image repository. Valid values:
+        # The type of the image registry. Valid values:
         # 
         # - **harbor**: Harbor environment.
         # - **quay**: Quay environment.
         self.registry_type = registry_type
-        # The version of the image repository. Default value: **-**. Valid values:
+        # The version of the image registry. Default value: **-**. Valid values:
         # 
         # - **\-**: Default.
         # - **V1**: Version 1.0.

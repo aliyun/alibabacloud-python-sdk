@@ -18,12 +18,14 @@ class DeleteCheckPolicyRequest(DaraModel):
         # This parameter is required.
         self.policy_ids = policy_ids
         # The policy type of the custom check item rule. Valid values:
-        # - **STANDARD**: standard
-        # - **REQUIREMENT**: requirement
-        # - **SECTION**: section
+        # - **STANDARD**: standard policy
+        # - **REQUIREMENT**: requirement policy
+        # - **SECTION**: section policy
         # 
         # This parameter is required.
         self.policy_type = policy_type
+        # The ID of the resource folder member accounts (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

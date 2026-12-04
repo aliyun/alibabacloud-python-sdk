@@ -16,9 +16,9 @@ class DescribeTraceInfoDetailResponseBody(DaraModel):
     ):
         # The ID of the request.
         self.request_id = request_id
-        # The status of the API call. Valid values:
-        # - **true**: The API call succeeded.
-        # - **false**: The API call failed.
+        # Indicates whether the call was successful. Valid values:
+        # - **true**: The call was successful.
+        # - **false**: The call failed.
         self.success = success
         # The details of the tracing graph.
         self.trace_info_detail = trace_info_detail
@@ -159,13 +159,13 @@ class DescribeTraceInfoDetailResponseBodyTraceInfoDetailVertexList(DaraModel):
     ):
         # The number of occurrences.
         self.count = count
-        # The ID of the vertex.
+        # The vertex ID.
         self.id = id
         # The name of the entity represented by the vertex.
         self.name = name
         # The information about the neighbor nodes.
         self.neighbor_list = neighbor_list
-        # The point in time. The time is in the YYYY-MM-DD HH:mm:ss format.
+        # The time. The format is YYYY-MM-DD HH:mm:ss.
         self.time = time
         # The type of the entity represented by the vertex.
         self.type = type
@@ -237,9 +237,9 @@ class DescribeTraceInfoDetailResponseBodyTraceInfoDetailVertexListNeighborList(D
     ):
         # The number of neighbor nodes.
         self.count = count
-        # Indicates whether more pages are available.
+        # Indicates whether a next page exists.
         self.has_more = has_more
-        # The type of the neighbor node. The value is fixed to **alert**.
+        # The type of the neighbor node. The value is fixed as **alert**.
         self.type = type
 
     def validate(self):
@@ -474,7 +474,7 @@ class DescribeTraceInfoDetailResponseBodyTraceInfoDetailEdgeList(DaraModel):
         self.end_id = end_id
         # The ID of the start vertex of the edge in the tracing graph.
         self.start_id = start_id
-        # The point in time. The time is in the YYYY-MM-DD HH:mm:ss format.
+        # The time. The format is YYYY-MM-DD HH:mm:ss.
         self.time = time
         # The type of the edge in the tracing graph.
         self.type = type

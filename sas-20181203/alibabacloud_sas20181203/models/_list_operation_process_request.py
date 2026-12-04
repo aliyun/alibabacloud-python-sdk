@@ -25,16 +25,18 @@ class ListOperationProcessRequest(DaraModel):
     ):
         # The ID of the check item filtered in real-time mode. This parameter takes effect only when Realtime is set to true.
         self.check_id = check_id
-        # The page number of the current page returned for a paged query during paging.
+        # The page number of the current page displayed during paging in a paged query.
         self.current_page = current_page
         # The end time of the query based on the task completion time. Unit: milliseconds.
         self.end_time = end_time
-        # The Asset instance ID filtered in real-time mode. This parameter takes effect only when Realtime is set to true.
+        # The instance ID of the asset filtered in real-time mode. This parameter takes effect only when Realtime is set to true.
         self.instance_id = instance_id
         # The page size.
         self.page_size = page_size
         # Specifies whether to query real-time check tasks. A value of true indicates that real-time tasks are queried. A value of false or an empty value indicates that the original task query is used.
         self.realtime = realtime
+        # The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The identifier of the cloud service that triggers the filter in real-time mode. This parameter takes effect only when Realtime is set to true.
         self.service_name = service_name
@@ -46,12 +48,12 @@ class ListOperationProcessRequest(DaraModel):
         self.task_ids = task_ids
         # The list of task sources.
         self.task_sources = task_sources
-        # The task types. Valid values:
+        # The task type. Valid values:
         # - CHECK_ALL: Full check.
-        # - CHECK_POLICY: Checks executed based on the check items in the configured policy.
-        # - CHECK_SCHEDULE: Scheduled checks.
-        # - CHECK_ITEM: Checks based on specified check items.
-        # - CHECK_INSTANCE: Checks based on specified check items and instances.
+        # - CHECK_POLICY: Check executed based on the check items of the configured policy.
+        # - CHECK_SCHEDULE: Scheduled check.
+        # - CHECK_ITEM: Check executed based on specified check items.
+        # - CHECK_INSTANCE: Check executed based on specified check items and instances.
         self.task_types = task_types
 
     def validate(self):
