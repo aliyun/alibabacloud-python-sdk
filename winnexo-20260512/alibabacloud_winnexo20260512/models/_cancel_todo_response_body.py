@@ -18,13 +18,13 @@ class CancelTodoResponseBody(DaraModel):
         self.cancelled_count = cancelled_count
         # The business status code. A value of 200 indicates success.
         self.code = code
-        # The error message.
+        # The error description.
         self.message = message
-        # The request ID.
+        # The request tracking ID.
         self.request_id = request_id
         # The status after cancellation.
         self.status = status
-        # The ID of the canceled to-do item. This parameter is empty if the to-do item is located by workItemId.
+        # The ID of the canceled to-do item. This field is empty when the to-do item is located by workItemId.
         self.todo_id = todo_id
 
     def validate(self):

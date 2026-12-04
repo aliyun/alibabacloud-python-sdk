@@ -13,7 +13,7 @@ class CloseWorkflowTodosResponseBody(DaraModel):
         request_id: str = None,
         source_workflow_id: str = None,
     ):
-        # The number of closed to-do items. The value is 0 for idempotent repeated calls.
+        # The number of closed to-do items. For idempotent repeated calls, the value is 0.
         self.cancelled_count = cancelled_count
         # The business status code. A value of 200 indicates success.
         self.code = code
@@ -21,7 +21,7 @@ class CloseWorkflowTodosResponseBody(DaraModel):
         self.message = message
         # The request tracking ID.
         self.request_id = request_id
-        # The workflow ID, returned as provided.
+        # The workflow ID, returned as is.
         self.source_workflow_id = source_workflow_id
 
     def validate(self):

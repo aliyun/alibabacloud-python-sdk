@@ -22,7 +22,7 @@ class ListWorkflowInstancesResponseBody(DaraModel):
         self.code = code
         # The list of instances on the current page.
         self.items = items
-        # The user-visible error message from the unified POP response wrapper.
+        # The user-visible error description from the unified POP response wrapper.
         self.message = message
         # The current page number.
         self.page = page
@@ -122,17 +122,17 @@ class ListWorkflowInstancesResponseBodyItems(DaraModel):
         title: str = None,
         work_item_id: str = None,
     ):
-        # The unique external requirement ID in the space.
+        # The unique external requirement ID within the space.
         self.business_id = business_id
-        # The collaboration space ID.
+        # The ID of the collaboration space.
         self.collaboration_group_id = collaboration_group_id
-        # The time when the logical instance was created. The time is in the ISO 8601 format.
+        # The time when the logical instance was created. The time follows the ISO 8601 standard.
         self.created_at = created_at
-        # The first active node. This value is null if the instance is in a terminal state.
+        # The first active node. The value is null if the instance is in a terminal state.
         self.current_node = current_node
         # All active nodes. Parallel DAGs are supported.
         self.current_nodes = current_nodes
-        # The time when the current plan reached a terminal state. This value is null if the plan has not ended.
+        # The time when the current plan reached a terminal state. The value is null if the plan has not ended.
         self.ended_at = ended_at
         # The external initiator tag. This tag is not used for authentication.
         self.initiator = initiator
@@ -152,13 +152,13 @@ class ListWorkflowInstancesResponseBodyItems(DaraModel):
         self.run_id = run_id
         # The original runtime status. Valid values: BUILDING, RUNNING, SUCCEEDED, FAILED, and CANCELLED.
         self.runtime_status = runtime_status
-        # The time when the current plan node started for the first time. This value is null if the node has not been executed.
+        # The time when the current plan node started for the first time. The value is null if the node has not been executed.
         self.started_at = started_at
         # The runtime status version.
         self.state_version = state_version
         # Running/Completed/Failed/Terminated
         self.status = status
-        # The ID of the workflow template bound at creation.
+        # The ID of the workflow template bound during creation.
         self.template_id = template_id
         # The current requirement title.
         self.title = title
@@ -327,7 +327,7 @@ class ListWorkflowInstancesResponseBodyItemsProgress(DaraModel):
     ):
         # The number of visible nodes that have succeeded or been skipped.
         self.completed_count = completed_count
-        # The total number of visible nodes in the current graph. This number is not fixed to six.
+        # The total number of visible nodes in the current graph. This number is not fixed at six.
         self.total_count = total_count
 
     def validate(self):

@@ -23,13 +23,13 @@ class BatchRemoveOperatingObjectFavoritesResponseBody(DaraModel):
     ):
         # The status code.
         self.code = code
-        # The graph name.
+        # The name of the graph.
         self.graph_name = graph_name
-        # The status code description.
+        # The description of the status code.
         self.message = message
         # The object type, such as customer. This parameter has a value when type is set to mention.
         self.object_type = object_type
-        # The digital worker name, which is the name of the operating object. This parameter is optional.
+        # The name of the digital worker, which is the name of the operating object. This parameter is optional.
         self.operating_object_name = operating_object_name
         # The number of remaining favorited objects within the exact scope.
         self.remaining_count = remaining_count
@@ -37,7 +37,7 @@ class BatchRemoveOperatingObjectFavoritesResponseBody(DaraModel):
         self.removed_count = removed_count
         # The request ID.
         self.request_id = request_id
-        # **The number of requested members before deduplication.**
+        # **The number of requested items before deduplication.**
         self.requested_count = requested_count
         # The internal and external DingTalk user relationships that failed to be created.
         self.results = results
@@ -135,7 +135,7 @@ class BatchRemoveOperatingObjectFavoritesResponseBodyResults(DaraModel):
         self.is_favorited = is_favorited
         # The ID of the aligned object, which is the target ID or KR ID.
         self.object_id = object_id
-        # Indicates whether the request has been processed.
+        # Indicates whether the request is processed.
         self.processed = processed
 
     def validate(self):

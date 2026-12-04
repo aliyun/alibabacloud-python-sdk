@@ -20,7 +20,7 @@ class GetChatSessionResponseBody(DaraModel):
         self.code = code
         # The status code description.
         self.message = message
-        # The message data details structure.
+        # The message data detail structure.
         self.messages = messages
         # The request ID.
         self.request_id = request_id
@@ -98,23 +98,23 @@ class GetChatSessionResponseBodySession(DaraModel):
         title: str = None,
         updated_at: int = None,
     ):
-        # 会话归档状态 ACTIVE/ARCHIVING/ARCHIVED
+        # The conversation archive status. Valid values: ACTIVE, ARCHIVING, and ARCHIVED.
         self.conversation_archive_status = conversation_archive_status
-        # 会话归档完成时间戳（秒）
+        # The timestamp when the conversation archiving is completed, in seconds.
         self.conversation_archived_time = conversation_archived_time
         # The creation time.
         self.created_at = created_at
         # The message ID.
         self.id = id
-        # Indicates whether the creation time exceeds 30 days.
+        # Indicates whether the creation time is more than 30 days ago.
         self.is_expired = is_expired
-        # The session metadata.
+        # The conversation metadata.
         self.metadata = metadata
-        # The abstract model name used by the session. Valid values: quick, standard, and flagship.
+        # The abstract model name used for the session (quick/standard/flagship).
         self.model = model
         # The type.
         self.object = object
-        # The associated object ID.
+        # The ID of the associated object.
         self.object_id = object_id
         # The list of digital employee names.
         self.operating_object_name = operating_object_name
@@ -227,9 +227,9 @@ class GetChatSessionResponseBodyMessages(DaraModel):
     ):
         # The message content.
         self.content = content
-        # Indicates whether the LLM context was cleared after this message.
+        # Indicates whether the large language model (LLM) context is cleared after this message.
         self.context_cleared = context_cleared
-        # Indicates whether the message was copied from a shared conversation.
+        # Indicates whether the message is copied from a shared continued chat.
         self.from_share = from_share
         # The message ID.
         self.id = id
@@ -239,7 +239,7 @@ class GetChatSessionResponseBodyMessages(DaraModel):
         self.object = object
         # The role.
         self.role = role
-        # The username of the sharing source. This field has a value only when from_share is set to True.
+        # The username of the share source. This parameter has a value only when `from_share` is set to `True`.
         self.share_user_name = share_user_name
         # The message status.
         self.status = status

@@ -7326,6 +7326,206 @@ class Client(OpenApiClient):
         headers = {}
         return await self.create_workflow_template_draft_version_with_options_async(request, headers, runtime)
 
+    def delete_agent_with_options(
+        self,
+        request: main_models.DeleteAgentRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteAgentResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.app_token):
+            query['appToken'] = request.app_token
+        if not DaraCore.is_null(request.ops_user_code):
+            query['opsUserCode'] = request.ops_user_code
+        if not DaraCore.is_null(request.ops_user_id):
+            query['opsUserId'] = request.ops_user_id
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        body = {}
+        if not DaraCore.is_null(request.agent_id):
+            body['agentId'] = request.agent_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteAgent',
+            version = '2026-05-12',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/deleteAgent',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteAgentResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def delete_agent_with_options_async(
+        self,
+        request: main_models.DeleteAgentRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteAgentResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.app_token):
+            query['appToken'] = request.app_token
+        if not DaraCore.is_null(request.ops_user_code):
+            query['opsUserCode'] = request.ops_user_code
+        if not DaraCore.is_null(request.ops_user_id):
+            query['opsUserId'] = request.ops_user_id
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        body = {}
+        if not DaraCore.is_null(request.agent_id):
+            body['agentId'] = request.agent_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteAgent',
+            version = '2026-05-12',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/deleteAgent',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteAgentResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def delete_agent(
+        self,
+        request: main_models.DeleteAgentRequest,
+    ) -> main_models.DeleteAgentResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.delete_agent_with_options(request, headers, runtime)
+
+    async def delete_agent_async(
+        self,
+        request: main_models.DeleteAgentRequest,
+    ) -> main_models.DeleteAgentResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.delete_agent_with_options_async(request, headers, runtime)
+
+    def delete_agent_session_with_options(
+        self,
+        request: main_models.DeleteAgentSessionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteAgentSessionResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.app_token):
+            query['appToken'] = request.app_token
+        if not DaraCore.is_null(request.ops_user_code):
+            query['opsUserCode'] = request.ops_user_code
+        if not DaraCore.is_null(request.ops_user_id):
+            query['opsUserId'] = request.ops_user_id
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        body = {}
+        if not DaraCore.is_null(request.app_id):
+            body['appId'] = request.app_id
+        if not DaraCore.is_null(request.env):
+            body['env'] = request.env
+        if not DaraCore.is_null(request.session_id):
+            body['sessionId'] = request.session_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteAgentSession',
+            version = '2026-05-12',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/deleteAgentSession',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteAgentSessionResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def delete_agent_session_with_options_async(
+        self,
+        request: main_models.DeleteAgentSessionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteAgentSessionResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.app_token):
+            query['appToken'] = request.app_token
+        if not DaraCore.is_null(request.ops_user_code):
+            query['opsUserCode'] = request.ops_user_code
+        if not DaraCore.is_null(request.ops_user_id):
+            query['opsUserId'] = request.ops_user_id
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        body = {}
+        if not DaraCore.is_null(request.app_id):
+            body['appId'] = request.app_id
+        if not DaraCore.is_null(request.env):
+            body['env'] = request.env
+        if not DaraCore.is_null(request.session_id):
+            body['sessionId'] = request.session_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteAgentSession',
+            version = '2026-05-12',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/deleteAgentSession',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteAgentSessionResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def delete_agent_session(
+        self,
+        request: main_models.DeleteAgentSessionRequest,
+    ) -> main_models.DeleteAgentSessionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.delete_agent_session_with_options(request, headers, runtime)
+
+    async def delete_agent_session_async(
+        self,
+        request: main_models.DeleteAgentSessionRequest,
+    ) -> main_models.DeleteAgentSessionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.delete_agent_session_with_options_async(request, headers, runtime)
+
     def delete_app_resource_permissions_with_options(
         self,
         tmp_req: main_models.DeleteAppResourcePermissionsRequest,
@@ -15338,6 +15538,106 @@ class Client(OpenApiClient):
         headers = {}
         return await self.list_group_directory_with_options_async(request, headers, runtime)
 
+    def list_im_group_conversation_messages_with_options(
+        self,
+        request: main_models.ListImGroupConversationMessagesRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListImGroupConversationMessagesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.app_token):
+            query['appToken'] = request.app_token
+        if not DaraCore.is_null(request.conversation_id):
+            query['conversationId'] = request.conversation_id
+        if not DaraCore.is_null(request.cursor):
+            query['cursor'] = request.cursor
+        if not DaraCore.is_null(request.limit):
+            query['limit'] = request.limit
+        if not DaraCore.is_null(request.ops_user_code):
+            query['opsUserCode'] = request.ops_user_code
+        if not DaraCore.is_null(request.ops_user_id):
+            query['opsUserId'] = request.ops_user_id
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListImGroupConversationMessages',
+            version = '2026-05-12',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/listImGroupConversationMessages',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListImGroupConversationMessagesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_im_group_conversation_messages_with_options_async(
+        self,
+        request: main_models.ListImGroupConversationMessagesRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListImGroupConversationMessagesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.app_token):
+            query['appToken'] = request.app_token
+        if not DaraCore.is_null(request.conversation_id):
+            query['conversationId'] = request.conversation_id
+        if not DaraCore.is_null(request.cursor):
+            query['cursor'] = request.cursor
+        if not DaraCore.is_null(request.limit):
+            query['limit'] = request.limit
+        if not DaraCore.is_null(request.ops_user_code):
+            query['opsUserCode'] = request.ops_user_code
+        if not DaraCore.is_null(request.ops_user_id):
+            query['opsUserId'] = request.ops_user_id
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListImGroupConversationMessages',
+            version = '2026-05-12',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/listImGroupConversationMessages',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListImGroupConversationMessagesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_im_group_conversation_messages(
+        self,
+        request: main_models.ListImGroupConversationMessagesRequest,
+    ) -> main_models.ListImGroupConversationMessagesResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_im_group_conversation_messages_with_options(request, headers, runtime)
+
+    async def list_im_group_conversation_messages_async(
+        self,
+        request: main_models.ListImGroupConversationMessagesRequest,
+    ) -> main_models.ListImGroupConversationMessagesResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_im_group_conversation_messages_with_options_async(request, headers, runtime)
+
     def list_instance_nodes_with_options(
         self,
         request: main_models.ListInstanceNodesRequest,
@@ -15653,6 +15953,118 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.list_knowledge_base_sources_by_object_with_options_async(request, headers, runtime)
+
+    def list_managed_agents_with_options(
+        self,
+        request: main_models.ListManagedAgentsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListManagedAgentsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.app_token):
+            query['appToken'] = request.app_token
+        if not DaraCore.is_null(request.ops_user_code):
+            query['opsUserCode'] = request.ops_user_code
+        if not DaraCore.is_null(request.ops_user_id):
+            query['opsUserId'] = request.ops_user_id
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        body = {}
+        if not DaraCore.is_null(request.graph_name):
+            body['graphName'] = request.graph_name
+        if not DaraCore.is_null(request.is_active):
+            body['isActive'] = request.is_active
+        if not DaraCore.is_null(request.keyword):
+            body['keyword'] = request.keyword
+        if not DaraCore.is_null(request.page):
+            body['page'] = request.page
+        if not DaraCore.is_null(request.page_size):
+            body['pageSize'] = request.page_size
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListManagedAgents',
+            version = '2026-05-12',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/listManagedAgents',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListManagedAgentsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_managed_agents_with_options_async(
+        self,
+        request: main_models.ListManagedAgentsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListManagedAgentsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.app_token):
+            query['appToken'] = request.app_token
+        if not DaraCore.is_null(request.ops_user_code):
+            query['opsUserCode'] = request.ops_user_code
+        if not DaraCore.is_null(request.ops_user_id):
+            query['opsUserId'] = request.ops_user_id
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        body = {}
+        if not DaraCore.is_null(request.graph_name):
+            body['graphName'] = request.graph_name
+        if not DaraCore.is_null(request.is_active):
+            body['isActive'] = request.is_active
+        if not DaraCore.is_null(request.keyword):
+            body['keyword'] = request.keyword
+        if not DaraCore.is_null(request.page):
+            body['page'] = request.page
+        if not DaraCore.is_null(request.page_size):
+            body['pageSize'] = request.page_size
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListManagedAgents',
+            version = '2026-05-12',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/listManagedAgents',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListManagedAgentsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_managed_agents(
+        self,
+        request: main_models.ListManagedAgentsRequest,
+    ) -> main_models.ListManagedAgentsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_managed_agents_with_options(request, headers, runtime)
+
+    async def list_managed_agents_async(
+        self,
+        request: main_models.ListManagedAgentsRequest,
+    ) -> main_models.ListManagedAgentsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_managed_agents_with_options_async(request, headers, runtime)
 
     def list_operating_object_favorites_with_options(
         self,
@@ -25721,7 +26133,7 @@ class Client(OpenApiClient):
                 content_type = ''
             )
             oss_header = {
-                'host': Utils.get_endpoint(auth_response_body.get('Endpoint'), use_accelerate, self._endpoint_type),
+                'host': auth_response_body.get('Endpoint'),
                 'OSSAccessKeyId': auth_response_body.get('AccessKeyId'),
                 'policy': auth_response_body.get('EncodedPolicy'),
                 'Signature': auth_response_body.get('Signature'),
@@ -25729,7 +26141,7 @@ class Client(OpenApiClient):
                 'file': file_obj,
                 'success_action_status': '201'
             }
-            self._post_ossobject(auth_response_body.get('Bucket'), oss_header, runtime)
+            self._upload_ossobject(auth_response_body.get('Bucket'), oss_header, use_accelerate, runtime)
             transcribe_chat_voice_req.file_url = f"http://{auth_response_body.get('Bucket')}.{auth_response_body.get('Endpoint')}/{auth_response_body.get('ObjectKey')}"
         transcribe_chat_voice_resp = self.transcribe_chat_voice_with_options(transcribe_chat_voice_req, headers, runtime)
         return transcribe_chat_voice_resp
@@ -25803,7 +26215,7 @@ class Client(OpenApiClient):
                 content_type = ''
             )
             oss_header = {
-                'host': Utils.get_endpoint(auth_response_body.get('Endpoint'), use_accelerate, self._endpoint_type),
+                'host': auth_response_body.get('Endpoint'),
                 'OSSAccessKeyId': auth_response_body.get('AccessKeyId'),
                 'policy': auth_response_body.get('EncodedPolicy'),
                 'Signature': auth_response_body.get('Signature'),
@@ -25811,7 +26223,7 @@ class Client(OpenApiClient):
                 'file': file_obj,
                 'success_action_status': '201'
             }
-            await self._post_ossobject_async(auth_response_body.get('Bucket'), oss_header, runtime)
+            await self._upload_ossobject_async(auth_response_body.get('Bucket'), oss_header, use_accelerate, runtime)
             transcribe_chat_voice_req.file_url = f"http://{auth_response_body.get('Bucket')}.{auth_response_body.get('Endpoint')}/{auth_response_body.get('ObjectKey')}"
         transcribe_chat_voice_resp = await self.transcribe_chat_voice_with_options_async(transcribe_chat_voice_req, headers, runtime)
         return transcribe_chat_voice_resp
@@ -28589,7 +29001,7 @@ class Client(OpenApiClient):
                 content_type = ''
             )
             oss_header = {
-                'host': Utils.get_endpoint(auth_response_body.get('Endpoint'), use_accelerate, self._endpoint_type),
+                'host': auth_response_body.get('Endpoint'),
                 'OSSAccessKeyId': auth_response_body.get('AccessKeyId'),
                 'policy': auth_response_body.get('EncodedPolicy'),
                 'Signature': auth_response_body.get('Signature'),
@@ -28597,7 +29009,7 @@ class Client(OpenApiClient):
                 'file': file_obj,
                 'success_action_status': '201'
             }
-            self._post_ossobject(auth_response_body.get('Bucket'), oss_header, runtime)
+            self._upload_ossobject(auth_response_body.get('Bucket'), oss_header, use_accelerate, runtime)
             upload_chat_file_req.file_url = f"http://{auth_response_body.get('Bucket')}.{auth_response_body.get('Endpoint')}/{auth_response_body.get('ObjectKey')}"
         upload_chat_file_resp = self.upload_chat_file_with_options(upload_chat_file_req, headers, runtime)
         return upload_chat_file_resp
@@ -28671,7 +29083,7 @@ class Client(OpenApiClient):
                 content_type = ''
             )
             oss_header = {
-                'host': Utils.get_endpoint(auth_response_body.get('Endpoint'), use_accelerate, self._endpoint_type),
+                'host': auth_response_body.get('Endpoint'),
                 'OSSAccessKeyId': auth_response_body.get('AccessKeyId'),
                 'policy': auth_response_body.get('EncodedPolicy'),
                 'Signature': auth_response_body.get('Signature'),
@@ -28679,7 +29091,7 @@ class Client(OpenApiClient):
                 'file': file_obj,
                 'success_action_status': '201'
             }
-            await self._post_ossobject_async(auth_response_body.get('Bucket'), oss_header, runtime)
+            await self._upload_ossobject_async(auth_response_body.get('Bucket'), oss_header, use_accelerate, runtime)
             upload_chat_file_req.file_url = f"http://{auth_response_body.get('Bucket')}.{auth_response_body.get('Endpoint')}/{auth_response_body.get('ObjectKey')}"
         upload_chat_file_resp = await self.upload_chat_file_with_options_async(upload_chat_file_req, headers, runtime)
         return upload_chat_file_resp
@@ -28787,3 +29199,29 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.upload_chat_file_by_base_64with_options_async(request, headers, runtime)
+
+    def _upload_ossobject(
+        self,
+        bucket_name: str,
+        form: dict,
+        use_accelerate: bool,
+        runtime: RuntimeOptions,
+    ) -> dict:
+        oss_private_url = self.get_ossprivate_url(runtime)
+        if not DaraCore.is_null(oss_private_url) and oss_private_url != '':
+            return self.post_ossobject_with_url(oss_private_url, bucket_name, form, runtime)
+        form["host"] = Utils.get_endpoint(str(form.get("host")), use_accelerate, self._endpoint_type)
+        return self._post_ossobject(bucket_name, form, runtime)
+
+    async def _upload_ossobject_async(
+        self,
+        bucket_name: str,
+        form: dict,
+        use_accelerate: bool,
+        runtime: RuntimeOptions,
+    ) -> dict:
+        oss_private_url = self.get_ossprivate_url(runtime)
+        if not DaraCore.is_null(oss_private_url) and oss_private_url != '':
+            return await self.post_ossobject_with_url_async(oss_private_url, bucket_name, form, runtime)
+        form["host"] = Utils.get_endpoint(str(form.get("host")), use_accelerate, self._endpoint_type)
+        return await self._post_ossobject_async(bucket_name, form, runtime)

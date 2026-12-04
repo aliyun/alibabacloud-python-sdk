@@ -22,31 +22,31 @@ class ListScheduledTasksRequest(DaraModel):
         tenant_id: str = None,
         visibilities: List[str] = None,
     ):
-        # 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+        # The platform application token issued by the console. If this parameter is passed, the operation is executed as the user specified by opsUserId or opsUserCode.
         self.app_token = app_token
-        # The ID of the collaboration group to which the task belongs, such as cg_101. If this parameter is specified, a group space task is created, and the caller must be a valid group member. If this parameter is left empty, a personal task is created.
+        # The ID of the collaboration group to which the task belongs, such as cg_101. If this parameter is passed, a group space task is created, and the caller must be a valid group member. If this parameter is left empty, a personal task is created.
         self.collaboration_group_id = collaboration_group_id
-        # Specifies whether to view only tasks created by yourself. This parameter takes effect only at the group level (at the personal level, tasks are always your own). If this parameter is not specified, no filtering is applied.
+        # Specifies whether to view only the tasks created by the current user. This parameter takes effect only at the group level. At the personal level, tasks are always those created by the current user. If this parameter is not passed, no filtering is applied.
         self.creator_only = creator_only
-        # The keyword in the rule name for fuzzy matching.
+        # The keyword in the rule name for fuzzy match.
         self.keyword = keyword
         # The maximum number of records to return for this request.
         self.max_results = max_results
         # The pagination token used to retrieve the next page.
         self.next_token = next_token
-        # 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+        # The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
         self.ops_user_code = ops_user_code
-        # 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+        # The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
         self.ops_user_id = ops_user_id
         # The page number for pagination. Default value: 1.
         self.page = page
-        # The number of entries to return per page.
+        # The number of entries to return on each page.
         # 
-        # > The maximum number of entries per page is 30.
+        # > The maximum number of entries returned per page is 30.
         self.page_size = page_size
-        # The effective tenant ID.
+        # The ID of the effective tenant.
         self.tenant_id = tenant_id
-        # Filters tasks by visibility scope. Multiple values can be selected. Valid values: PRIVATE (visible only to the creator and group owner), COLLABORATIVE (visible to specified collaboration members), and PUBLIC (visible to all group members). If this parameter is not specified or an empty list is passed, no filtering is applied. This parameter takes effect only at the group level (when collaborationGroupId is specified) and is ignored at the personal level.
+        # Filters tasks by visibility scope. Valid values: PRIVATE (visible only to the creator and group owner), COLLABORATIVE (visible to specified collaboration members), and PUBLIC (visible to all group members). If this parameter is not passed or an empty list is passed, no filtering is applied. This parameter takes effect only at the group level when collaborationGroupId is passed, and is ignored at the personal level.
         self.visibilities = visibilities
 
     def validate(self):

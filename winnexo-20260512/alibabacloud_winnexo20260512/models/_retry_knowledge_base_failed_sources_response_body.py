@@ -20,23 +20,23 @@ class RetryKnowledgeBaseFailedSourcesResponseBody(DaraModel):
         request_id: str = None,
         skipped_count: int = None,
     ):
-        # The business status code. A value of 200 indicates success. A failure returns a backend error code (ERR.* / InvalidParameter.*).
+        # The business status code. A value of 200 indicates success. A backend error code (ERR.* or InvalidParameter.*) indicates failure.
         self.code = code
         # The ID of the enterprise knowledge base directory.
         self.directory_id = directory_id
-        # The number of data sources successfully enqueued for retry.
+        # The number of resources successfully enqueued for retry.
         self.enqueued_count = enqueued_count
-        # The list of knowledge base source IDs that have been re-enqueued.
+        # The list of IDs of the knowledge base sources that have been re-enqueued.
         self.enqueued_ids = enqueued_ids
-        # The total number of failed resources under the directory.
+        # The total number of failed resources in the directory.
         self.failed_count = failed_count
         # The list of failed data sources.
         self.failed_sources = failed_sources
-        # The error description. This value is empty on success.
+        # The error message. This parameter is empty if the request is successful.
         self.message = message
-        # The request trace ID.
+        # The request tracking ID.
         self.request_id = request_id
-        # The number of data sources skipped because they are not in FAILED status.
+        # The number of skipped resources that are not in the FAILED state.
         self.skipped_count = skipped_count
 
     def validate(self):
@@ -124,9 +124,9 @@ class RetryKnowledgeBaseFailedSourcesResponseBodyFailedSources(DaraModel):
     ):
         # The file name.
         self.name = name
-        # The data source ID.
+        # The ID of the data source.
         self.source_id = source_id
-        # The data source type.
+        # The type of the data source.
         self.source_type = source_type
 
     def validate(self):

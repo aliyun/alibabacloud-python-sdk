@@ -20,7 +20,7 @@ class CreateGroupAliDingDocResponseBody(DaraModel):
     ):
         # The response code.
         self.code = code
-        # The folder ID.
+        # The directory ID.
         self.directory_id = directory_id
         # The creation time.
         self.gmt_create = gmt_create
@@ -34,9 +34,9 @@ class CreateGroupAliDingDocResponseBody(DaraModel):
         self.request_id = request_id
         # The permission scope.
         self.scope = scope
-        # The original project ID.
+        # The source project ID.
         self.source_id = source_id
-        # The task running status.
+        # The running status of the task.
         self.status = status
 
     def validate(self):

@@ -17,9 +17,9 @@ class ListAgentsResponseBody(DaraModel):
     ):
         # The response status code.
         self.code = code
-        # The list of skill cards.
+        # The list of Skill cards.
         self.items = items
-        # The prompt message.
+        # The message.
         self.message = message
         # The request ID.
         self.request_id = request_id
@@ -82,7 +82,7 @@ class ListAgentsResponseBodyItems(DaraModel):
         self.auth_mode = auth_mode
         # The display name of the tool.
         self.display_name = display_name
-        # Indicates whether the account is activated.
+        # Specifies whether the account is activated.
         self.is_active = is_active
         # The name of the digital employee.
         self.operating_object_name = operating_object_name

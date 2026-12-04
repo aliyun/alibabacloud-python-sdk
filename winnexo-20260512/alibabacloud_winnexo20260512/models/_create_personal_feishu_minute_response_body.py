@@ -17,7 +17,7 @@ class CreatePersonalFeishuMinuteResponseBody(DaraModel):
         source_id: str = None,
         status: str = None,
     ):
-        # SUCCESS indicates success. In case of failure, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
+        # The status code. A value of SUCCESS indicates success. If the request fails, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
         self.code = code
         # The directory ID.
         self.directory_id = directory_id
@@ -31,7 +31,7 @@ class CreatePersonalFeishuMinuteResponseBody(DaraModel):
         self.request_id = request_id
         # The permission scope.
         self.scope = scope
-        # The original project ID.
+        # The source item ID.
         self.source_id = source_id
         # The status.
         self.status = status

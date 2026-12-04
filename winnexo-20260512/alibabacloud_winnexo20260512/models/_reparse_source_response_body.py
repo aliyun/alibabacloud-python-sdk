@@ -23,7 +23,7 @@ class ReparseSourceResponseBody(DaraModel):
         # 
         # This parameter is required.
         self.name = name
-        # The request trace ID.
+        # The request tracking ID.
         self.request_id = request_id
         # The data source ID.
         # 
@@ -33,7 +33,7 @@ class ReparseSourceResponseBody(DaraModel):
         # 
         # This parameter is required.
         self.source_type = source_type
-        # The data source status after re-parsing.
+        # The data source status after reparsing.
         # 
         # This parameter is required.
         self.status = status

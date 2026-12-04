@@ -13,17 +13,17 @@ class GetKnowledgeBaseSmartIndexConfigurationRequest(DaraModel):
         ops_user_id: str = None,
         tenant_id: str = None,
     ):
-        # 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+        # The platform application credential. Pass this parameter when using the application proxy mode, and specify the operator by using opsUserId or opsUserCode based on the application configuration. Do not use real credentials in logs or public examples.
         self.app_token = app_token
-        # 企业知识库根目录业务 ID
+        # The business ID of the root directory for the standard enterprise knowledge base of the current tenant. You can obtain this ID from the creation response of CreateTenantDirectory. Do not use the internal primary key of the directory, or the IDs of personal spaces, group knowledge bases, subdirectories, or special knowledge bases.
         # 
         # This parameter is required.
         self.directory_id = directory_id
-        # 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+        # The unique code of the proxied user within the tenant. Use this parameter only when the identity mapping mode of the application credential is source_uid. You cannot use this parameter to bypass tenant or knowledge base permission verification.
         self.ops_user_code = ops_user_code
-        # 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+        # The ID of the proxied WINNEXO platform user. Use this parameter only when the identity mapping mode of the application credential is winnexo_uid. You cannot use this parameter to bypass tenant or knowledge base permission verification.
         self.ops_user_id = ops_user_id
-        # 租户ID，公共参数；winnexo-cli 通过 --tenant-id 显式传入
+        # The ID of the target tenant. This parameter is used for tenant routing in public requests, and the server-side authentication chain verifies access permissions. You cannot use this parameter to access unauthorized tenants.
         self.tenant_id = tenant_id
 
     def validate(self):

@@ -20,27 +20,27 @@ class ReplaceSourceFileResponseBody(DaraModel):
     ):
         # The status code.
         self.code = code
-        # The OSS persistent address of the file after replacement.
+        # The OSS persistence address of the file after the replacement.
         self.file_path = file_path
-        # The OSS persistent address of the file after replacement.
+        # The OSS persistence address of the file after the replacement.
         self.file_public_url = file_public_url
-        # The file record ID after replacement.
+        # The file record ID after the replacement.
         self.file_record_id = file_record_id
-        # The description of the status code.
+        # The status code description.
         self.message = message
         # The file name.
         # 
         # This parameter is required.
         self.name = name
-        # The request trace ID.
+        # The request tracking ID.
         self.request_id = request_id
         # The data source ID.
         # 
         # This parameter is required.
         self.source_id = source_id
-        # The data source type. The value is fixed to FILE.
+        # The data source type. The value is fixed as FILE.
         self.source_type = source_type
-        # The data source status after re-parsing.
+        # The data source status after reparsing.
         self.status = status
 
     def validate(self):

@@ -19,15 +19,15 @@ class BatchOperateWorkItemsResponseBody(DaraModel):
     ):
         # The business status code. A value of 200 indicates success.
         self.code = code
-        # The results for each item. The order of the results matches the order of the items in the request.
+        # The item-by-item results. The order is the same as that in the request.
         self.items = items
-        # The error message.
+        # The error description.
         self.message = message
-        # The request ID.
+        # The request tracking ID.
         self.request_id = request_id
-        # The number of skipped or failed operations.
+        # The number of skipped or failed items.
         self.skipped = skipped
-        # The number of successful operations.
+        # The number of successful items.
         self.succeeded = succeeded
 
     def validate(self):
@@ -101,7 +101,7 @@ class BatchOperateWorkItemsResponseBodyItems(DaraModel):
         self.reason = reason
         # Indicates whether the execution was successful.
         self.success = success
-        # The ID of the work item.
+        # The work item ID.
         self.work_item_id = work_item_id
 
     def validate(self):

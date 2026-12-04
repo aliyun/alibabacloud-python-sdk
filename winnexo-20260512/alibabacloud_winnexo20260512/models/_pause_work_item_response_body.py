@@ -67,27 +67,27 @@ class PauseWorkItemResponseBody(DaraModel):
         self.attachments = attachments
         # The business status (seven states).
         self.business_status = business_status
-        # Specifies whether the caller can delete the item.
+        # Indicates whether the caller can delete the work item.
         self.can_delete = can_delete
-        # Specifies whether the caller can manage the item.
+        # Indicates whether the caller can manage the work item.
         self.can_manage = can_manage
-        # Specifies whether the visibility scope can be adjusted independently.
+        # Indicates whether the visibility scope can be adjusted independently.
         self.can_manage_visibility = can_manage_visibility
-        # Specifies whether the caller can rename the item.
+        # Indicates whether the caller can rename the work item.
         self.can_rename = can_rename
         # The business status code. A value of 200 indicates success.
         self.code = code
-        # The collaboration space ID.
+        # The collaboration workspace ID.
         self.collaboration_group_id = collaboration_group_id
-        # The list of user IDs of collaborators.
+        # The list of user IDs of the collaborators.
         self.collaborator_user_ids = collaborator_user_ids
         # The associated conversation ID.
         self.conversation_id = conversation_id
-        # The creation time (ISO8601).
+        # The creation time, in ISO 8601 format.
         self.created_at = created_at
         # The user ID of the creator.
         self.created_by_user_id = created_by_user_id
-        # The creation source. Valid values: DEFAULT and TASK.
+        # The creation source. Valid values: DEFAULT, TASK.
         self.creation_type = creation_type
         # The current physical plan ID.
         self.current_plan_id = current_plan_id
@@ -105,19 +105,19 @@ class PauseWorkItemResponseBody(DaraModel):
         self.input_version = input_version
         # The work item type.
         self.item_type = item_type
-        # The time when the item last entered the processing state (ISO8601).
+        # The time when the work item last entered the processing state, in ISO 8601 format.
         self.last_processing_at = last_processing_at
-        # Specifies whether the topic is a free exploration topic during the compatibility period.
+        # Indicates whether the topic is a free exploration topic during the compatibility period.
         self.legacy_topic = legacy_topic
         # The list of user IDs of visible members.
         self.member_user_ids = member_user_ids
         # The error description.
         self.message = message
-        # The modification time (ISO8601).
+        # The modification time, in ISO 8601 format.
         self.modified_at = modified_at
         # The user ID of the owner.
         self.owner_user_id = owner_user_id
-        # The personal pinning status for the caller.
+        # The personal pin status of the caller.
         self.pinned = pinned
         # The priority.
         self.priority = priority
@@ -127,33 +127,33 @@ class PauseWorkItemResponseBody(DaraModel):
         self.progress_total = progress_total
         # The request tracking ID.
         self.request_id = request_id
-        # The execution ID of the task.
+        # The task execution ID.
         self.source_execution_id = source_execution_id
-        # The source ID of the task.
+        # The task source ID.
         self.source_task_id = source_task_id
-        # The source name of the task.
+        # The task source name.
         self.source_task_name = source_task_name
-        # The trigger key of the task.
+        # The task trigger key.
         self.source_trigger_key = source_trigger_key
-        # The source type of the task.
+        # The task source type.
         self.source_type = source_type
         # The title.
         self.title = title
         # The time zone when the task is triggered.
         self.trigger_timezone = trigger_timezone
-        # The trigger time of the task (ISO8601).
+        # The task trigger time, in ISO 8601 format.
         self.triggered_at = triggered_at
         # The optimistic version number.
         self.version = version
         # The visibility scope.
         self.visibility = visibility
-        # The source of the visibility scope. Valid values: SELF, TASK, and TEMPLATE.
+        # The visibility scope source. Valid values: SELF, TASK, TEMPLATE.
         self.visibility_source = visibility_source
         # The work item ID.
         self.work_item_id = work_item_id
         # The workflow status projection (four states).
         self.workflow_status = workflow_status
-        # The list of IDs of bound workflow templates.
+        # The list of bound workflow template IDs.
         self.workflow_template_ids = workflow_template_ids
 
     def validate(self):
@@ -481,15 +481,15 @@ class PauseWorkItemResponseBodyAttachments(DaraModel):
         self.attachment_id = attachment_id
         # The content type.
         self.content_type = content_type
-        # The access endpoint of the attachment (prefixed with an OpenAPI 302 redirect).
+        # The access URL of the attachment (OpenAPI 302 redirect).
         self.ref_url = ref_url
-        # The resource ID of the attachment.
+        # The attachment resource ID.
         self.resource_id = resource_id
-        # The resource type of the attachment.
+        # The attachment resource type.
         self.resource_kind = resource_kind
-        # The size of the attachment in bytes.
+        # The attachment size in bytes.
         self.size_bytes = size_bytes
-        # The title of the attachment.
+        # The attachment title.
         self.title = title
 
     def validate(self):

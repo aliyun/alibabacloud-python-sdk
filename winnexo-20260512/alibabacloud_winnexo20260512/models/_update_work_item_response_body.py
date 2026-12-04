@@ -87,7 +87,7 @@ class UpdateWorkItemResponseBody(DaraModel):
         self.created_at = created_at
         # The user ID of the creator.
         self.created_by_user_id = created_by_user_id
-        # The creation source. Valid values: DEFAULT and TASK.
+        # The creation source. Valid values: DEFAULT, TASK.
         self.creation_type = creation_type
         # The current physical plan ID.
         self.current_plan_id = current_plan_id
@@ -107,7 +107,7 @@ class UpdateWorkItemResponseBody(DaraModel):
         self.item_type = item_type
         # The time when the item last entered the processing state (ISO 8601).
         self.last_processing_at = last_processing_at
-        # Indicates whether it is a free exploration topic during the compatibility period.
+        # Indicates whether the topic is a free exploration topic during the compatibility period.
         self.legacy_topic = legacy_topic
         # The list of user IDs of visible members.
         self.member_user_ids = member_user_ids
@@ -117,7 +117,7 @@ class UpdateWorkItemResponseBody(DaraModel):
         self.modified_at = modified_at
         # The user ID of the owner.
         self.owner_user_id = owner_user_id
-        # The personal pin status of the caller.
+        # The personal pin status for the caller.
         self.pinned = pinned
         # The priority.
         self.priority = priority
@@ -139,21 +139,21 @@ class UpdateWorkItemResponseBody(DaraModel):
         self.source_type = source_type
         # The title.
         self.title = title
-        # The task trigger time zone.
+        # The time zone for the task trigger.
         self.trigger_timezone = trigger_timezone
-        # The task trigger time (ISO 8601).
+        # The time when the task was triggered (ISO 8601).
         self.triggered_at = triggered_at
         # The optimistic version number.
         self.version = version
         # The visibility scope.
         self.visibility = visibility
-        # The source of the visibility scope. Valid values: SELF, TASK, and TEMPLATE.
+        # The visibility scope source. Valid values: SELF, TASK, TEMPLATE.
         self.visibility_source = visibility_source
         # The work item ID.
         self.work_item_id = work_item_id
-        # The workflow status projection (four states).
+        # The four-state projection of the workflow status.
         self.workflow_status = workflow_status
-        # The list of IDs for the bound workflow templates.
+        # The list of associated workflow template IDs.
         self.workflow_template_ids = workflow_template_ids
 
     def validate(self):
@@ -481,7 +481,7 @@ class UpdateWorkItemResponseBodyAttachments(DaraModel):
         self.attachment_id = attachment_id
         # The content type.
         self.content_type = content_type
-        # The access URL of the attachment (prefixed with an OpenAPI 302 redirect).
+        # The access URL for the attachment (prefixed with an OpenAPI 302 redirect).
         self.ref_url = ref_url
         # The resource ID of the attachment.
         self.resource_id = resource_id

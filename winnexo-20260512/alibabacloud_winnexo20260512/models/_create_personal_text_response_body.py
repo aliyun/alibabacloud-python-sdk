@@ -17,11 +17,11 @@ class CreatePersonalTextResponseBody(DaraModel):
         source_id: str = None,
         status: str = None,
     ):
-        # SUCCESS indicates success. In case of failure, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
+        # The response code. A value of SUCCESS indicates success. For failures, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
         self.code = code
         # The directory ID.
         self.directory_id = directory_id
-        # The creation time in ISO 8601 format.
+        # The creation time in ISO8601 format.
         self.gmt_create = gmt_create
         # The response message.
         self.message = message
@@ -29,18 +29,14 @@ class CreatePersonalTextResponseBody(DaraModel):
         self.name = name
         # The request ID.
         self.request_id = request_id
-        # The travel scale of the partner.
+        # The business travel scale of the partner.
         self.scope = scope
         # The source ID.
         self.source_id = source_id
-        # The filter status.
-        # 
+        # The filter status. Valid values:
         # - 0: All.
-        # 
         # - 1: Unconfirmed.
-        # 
         # - 3: Ignored.
-        # 
         # - 4: Rejected.
         self.status = status
 

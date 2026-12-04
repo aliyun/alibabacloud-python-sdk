@@ -23,7 +23,7 @@ class SearchAliDingGroupChatsResponseBody(DaraModel):
         self.has_more = has_more
         # The user group tree node information.
         self.items = items
-        # The description of the status code.
+        # The status code description.
         self.message = message
         # The starting cursor for the next page.
         self.next_cursor = next_cursor
@@ -96,15 +96,15 @@ class SearchAliDingGroupChatsResponseBodyItems(DaraModel):
         muted: bool = None,
         title: str = None,
     ):
-        # The conversation ID. This ID is typically used for JSSDK.
+        # The conversation ID, which is generally used for JSSDK.
         self.chat_id = chat_id
-        # The conversation type. Valid values:
-        # - **0**: one-on-one chat.
-        # - **1**: group chat.
+        # The type of the conversation:
+        # - **0**: One-on-one chat
+        # - **1**: Group chat
         # 
-        # > For a one-on-one chat, you do not need to specify **openConversationId**. Specify the employee ID in **receiverUserIdList**. For a one-on-one chat between two users, specify the employee ID of either user. For a one-on-one chat between a user and a bot, specify the employee ID of the user.
+        # > For a one-on-one chat, **openConversationId** is not required. Set **receiverUserIdList** to the employee ID. For a one-on-one chat between two users, specify the employee ID of either user. For a one-on-one chat between a user and a bot, specify the employee ID of the user.
         self.conversation_type = conversation_type
-        # Indicates whether the current user has enabled the Do Not Disturb mode.
+        # Indicates whether the current user has enabled the do-not-disturb mode.
         self.muted = muted
         # The title of the scheduled meeting.
         self.title = title

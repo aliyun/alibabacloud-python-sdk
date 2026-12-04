@@ -18,17 +18,17 @@ class CreateGroupFileRequest(DaraModel):
         source_tags: str = None,
         tenant_id: str = None,
     ):
-        # 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+        # The platform application token (issued by the console). When provided, the operation is performed on behalf of the user specified by opsUserId or opsUserCode.
         self.app_token = app_token
         # The description of the AI assistant.
         self.description = description
-        # The folder ID.
+        # The directory ID.
         self.directory_id = directory_id
-        # The file record ID. This parameter is optional and corresponds to settings.file_record_id.
+        # The file record ID (optional, corresponding to settings.file_record_id).
         # 
         # This parameter is required.
         self.file_record_id = file_record_id
-        # The project group ID.
+        # The group ID.
         # 
         # This parameter is required.
         self.group_id = group_id
@@ -36,13 +36,13 @@ class CreateGroupFileRequest(DaraModel):
         # 
         # This parameter is required.
         self.name = name
-        # 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+        # The proxy user identifier value, corresponding to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). Pass either this or opsUserId; if both are passed, opsUserId takes precedence.
         self.ops_user_code = ops_user_code
-        # 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+        # The proxy user identifier value, corresponding to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). Pass either this or opsUserCode; if both are passed, opsUserId takes precedence.
         self.ops_user_id = ops_user_id
         # The source tags.
         self.source_tags = source_tags
-        # The tenant ID.
+        # The effective tenant ID.
         self.tenant_id = tenant_id
 
     def validate(self):

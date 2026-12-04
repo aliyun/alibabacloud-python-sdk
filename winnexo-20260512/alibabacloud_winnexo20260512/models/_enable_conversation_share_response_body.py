@@ -22,13 +22,13 @@ class EnableConversationShareResponseBody(DaraModel):
         share_user_group_ids: List[str] = None,
         share_user_ids: List[int] = None,
     ):
-        # The result code. A value of SUCCESS indicates success. For failures, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
+        # SUCCESS indicates success. For failures, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
         self.code = code
         # The status code description.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # The ID of the source single-chat session.
+        # The source single-chat session ID.
         self.session_id = session_id
         # The current sharing scope. Valid values: PUBLIC and SPECIFIED.
         self.share_access_type = share_access_type
@@ -36,11 +36,11 @@ class EnableConversationShareResponseBody(DaraModel):
         self.share_enabled = share_enabled
         # The time when sharing was most recently enabled, in ISO 8601 format.
         self.share_enabled_at = share_enabled_at
-        # The relative path for in-site sharing. This value is empty when sharing is disabled.
+        # The relative path for in-site sharing. This field is empty when sharing is disabled.
         self.share_path = share_path
-        # The sharing token. This token is present when sharing is enabled and can be used to access the public sharing preview API operation.
+        # The share token, which is present when sharing is enabled. You can use this token to access the public share preview API operation.
         self.share_token = share_token
-        # The absolute URL of the current sharing link. This value is empty when sharing is disabled.
+        # The absolute URL of the current share. This field is empty when sharing is disabled.
         self.share_url = share_url
         # The list of currently specified user group IDs.
         self.share_user_group_ids = share_user_group_ids

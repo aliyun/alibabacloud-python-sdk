@@ -20,11 +20,11 @@ class GetAgentWorkLogResponseBody(DaraModel):
     ):
         # The business status code. A value of 200 indicates success.
         self.code = code
-        # The agent operation records in reverse chronological order. If no records are saved, an empty list is returned.
+        # The agent operation records in reverse chronological order. An empty list is returned if no records are saved.
         self.logs = logs
         # The error message.
         self.message = message
-        # The page number, starting from 1.
+        # The page number. Pages start from 1.
         self.page = page
         # The number of entries per page. Maximum value: 100.
         self.page_size = page_size
@@ -108,13 +108,13 @@ class GetAgentWorkLogResponseBodyLogs(DaraModel):
     ):
         # The record type. Valid values: THINK, REPLY, TOOL_CALL, SKILL_CALL, and ARTIFACT.
         self.action = action
-        # The saved original record content. Tool invocations and artifact metadata are JSON strings.
+        # The saved original record content. The metadata for tool invocations and artifacts is a JSON string.
         self.detail = detail
-        # The time consumed by the operation record, in milliseconds. The value is 0 for artifact records.
+        # The duration of the operation record in milliseconds. The value is 0 for artifact records.
         self.duration = duration
         # The optional node key.
         self.node_id = node_id
-        # The event time of the record in ISO 8601 format. If the source record has no time, an empty string is returned.
+        # The event time of the record in ISO 8601 format. An empty string is returned if the source record has no time.
         self.timestamp = timestamp
 
     def validate(self):

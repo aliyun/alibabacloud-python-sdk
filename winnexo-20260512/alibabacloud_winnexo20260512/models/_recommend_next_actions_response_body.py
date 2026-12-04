@@ -16,15 +16,15 @@ class RecommendNextActionsResponseBody(DaraModel):
         request_id: str = None,
         title: str = None,
     ):
-        # The business status code. A value of 200 indicates success. A failure returns a backend error code (ERR.* / InvalidParameter.*).
+        # The business status code. A value of 200 indicates success. A backend error code, such as ERR.* or InvalidParameter.*, indicates failure.
         self.code = code
-        # The status code description.
+        # The description of the status code.
         self.message = message
         # The next-step recommendations.
         self.next_actions = next_actions
         # The request ID.
         self.request_id = request_id
-        # The scheduled meeting title.
+        # The title of the scheduled meeting.
         self.title = title
 
     def validate(self):

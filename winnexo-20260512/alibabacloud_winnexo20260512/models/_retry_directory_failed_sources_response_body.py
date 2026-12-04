@@ -22,21 +22,21 @@ class RetryDirectoryFailedSourcesResponseBody(DaraModel):
     ):
         # The status code.
         self.code = code
-        # The ID of the enterprise knowledge base folder. Failed resources in subfolders are recursively included.
+        # The enterprise knowledge base directory ID, which recursively includes failed resources in subdirectories.
         self.directory_id = directory_id
         # The number of resources successfully enqueued for retry.
         self.enqueued_count = enqueued_count
         # The list of source IDs that have been re-enqueued.
         self.enqueued_ids = enqueued_ids
-        # The total number of failed resources in the folder.
+        # The total number of failed resources in the directory.
         self.failed_count = failed_count
-        # The list of failed data source IDs.
+        # The list of failed data sources.
         self.failed_sources = failed_sources
         # The description of the status code.
         self.message = message
-        # The request trace ID.
+        # The request tracking ID.
         self.request_id = request_id
-        # The number of resources skipped because they are not in FAILED status.
+        # The number of skipped resources that are not in the FAILED state.
         self.skipped_count = skipped_count
 
     def validate(self):

@@ -17,15 +17,15 @@ class RegisterAppResourcePermissionsRequest(DaraModel):
         resource_tenant_id: str = None,
         tenant_id: str = None,
     ):
-        # 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+        # The platform application token issued by the console. If specified, the operation is executed as the user specified by opsUserId or opsUserCode.
         self.app_token = app_token
         # The batch authorization item.
         # 
         # This parameter is required.
         self.items = items
-        # 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+        # The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
         self.ops_user_code = ops_user_code
-        # 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+        # The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
         self.ops_user_id = ops_user_id
         # The batch authorization item.
         self.resource_tenant_id = resource_tenant_id
@@ -99,7 +99,7 @@ class RegisterAppResourcePermissionsRequestItems(DaraModel):
         resource_key: str = None,
         resource_type: str = None,
     ):
-        # The expiration time with a time zone. If omitted, the permissions never expire.
+        # The expiration time with time zone. If omitted, the permissions never expire.
         self.expire_at = expire_at
         # The authorized principals.
         # 
@@ -109,11 +109,11 @@ class RegisterAppResourcePermissionsRequestItems(DaraModel):
         # 
         # This parameter is required.
         self.permissions = permissions
-        # The dot-separated resource key with the first segment as the APP application key.
+        # The dot-separated resource key with the application key as the first segment.
         # 
         # This parameter is required.
         self.resource_key = resource_key
-        # The resource type. Fixed to APP_RESOURCE.
+        # The resource type. Set the value to APP_RESOURCE.
         # 
         # This parameter is required.
         self.resource_type = resource_type
@@ -177,9 +177,9 @@ class RegisterAppResourcePermissionsRequestItemsGrantees(DaraModel):
         grantee_tenant_id: str = None,
         grantee_type: str = None,
     ):
-        # The principal ID. Omit this parameter for ALL_USERS.
+        # The principal ID. This parameter is omitted for ALL_USERS.
         self.grantee_id = grantee_id
-        # The tenant to which the cross-tenant USER belongs.
+        # The tenant to which the cross-tenant user belongs.
         self.grantee_tenant_id = grantee_tenant_id
         # The principal type.
         # 

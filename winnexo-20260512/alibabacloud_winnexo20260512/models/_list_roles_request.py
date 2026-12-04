@@ -12,13 +12,13 @@ class ListRolesRequest(DaraModel):
         ops_user_id: str = None,
         tenant_id: str = None,
     ):
-        # 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+        # The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
         self.app_token = app_token
-        # 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+        # The identifier value of the proxy user, which corresponds to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). You must specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
         self.ops_user_code = ops_user_code
-        # 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+        # The identifier value of the proxy user, which corresponds to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). You must specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
         self.ops_user_id = ops_user_id
-        # The tenant ID. This is a common parameter. In winnexo-cli, pass it explicitly with --tenant-id.
+        # The tenant ID. This is a common parameter. For winnexo-cli, explicitly pass this parameter by using --tenant-id.
         self.tenant_id = tenant_id
 
     def validate(self):

@@ -15,13 +15,13 @@ class SaveOutputFileToResourceResponseBody(DaraModel):
         request_id: str = None,
         results: List[main_models.SaveOutputFileToResourceResponseBodyResults] = None,
     ):
-        # The business status code. A value of 200 indicates success. A failure returns a backend error code (ERR.* or InvalidParameter.*).
+        # The business status code. A value of 200 indicates success. A failure returns a backend error code, such as ERR.* or InvalidParameter.*.
         self.code = code
-        # The error description. This value is empty when the operation succeeds.
+        # The error description. This field is empty if the request is successful.
         self.message = message
-        # The request trace ID.
+        # The request tracking ID.
         self.request_id = request_id
-        # The per-record results, in the same order as the input itemIds. A failure of a single record does not affect other records.
+        # The results for each record, in the same order as the itemIds input parameter. The failure of a single record does not affect other records.
         self.results = results
 
     def validate(self):
@@ -79,13 +79,13 @@ class SaveOutputFileToResourceResponseBodyResults(DaraModel):
         source_id: str = None,
         success: bool = None,
     ):
-        # The business error code (i18n key) returned on failure.
+        # The business error code, which is an i18n key. This field is returned only when the operation fails.
         self.error_code = error_code
-        # The error description returned on failure, localized based on the request locale.
+        # The error description, internationalized based on the request locale. This field is returned only when the operation fails.
         self.error_message = error_message
-        # The output detail ID.
+        # The ID of the output detail.
         self.item_id = item_id
-        # The sourceId of the newly created resource, returned on success.
+        # The sourceId of the newly created resource. This field is returned only when the operation is successful.
         self.source_id = source_id
         # Indicates whether the operation is successful.
         self.success = success

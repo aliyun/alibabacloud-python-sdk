@@ -19,7 +19,7 @@ class ListGraphSchemasResponseBody(DaraModel):
         self.code = code
         # The location clustering.
         self.items = items
-        # The prompt message.
+        # The message.
         self.message = message
         # The request ID.
         self.request_id = request_id
@@ -84,13 +84,13 @@ class ListGraphSchemasResponseBodyItems(DaraModel):
         relation_count: int = None,
         semantic_tags: List[str] = None,
     ):
-        # The currently active schema version number. The value is 0.0.0 for a quick-created placeholder graph.
+        # The version number of the current active schema. For quick-created placeholder graphs, the value is 0.0.0.
         self.active_version = active_version
-        # The business description of the graph. An empty string is returned if this parameter is not configured.
+        # The business description of the graph. If not configured, an empty string is returned.
         self.business_profile = business_profile
         # The display name of the tool.
         self.display_name = display_name
-        # The graph name.
+        # The name of the graph.
         # 
         # This parameter is required.
         self.graph_name = graph_name
@@ -98,23 +98,23 @@ class ListGraphSchemasResponseBodyItems(DaraModel):
         # 
         # This parameter is required.
         self.graph_status = graph_status
-        # Indicates whether the graph contains a draft.
+        # Specifies whether a draft is included.
         # 
         # This parameter is required.
         self.has_draft = has_draft
-        # Indicates whether this is the default group.
+        # Specifies whether it is the default group.
         # 
         # This parameter is required.
         self.is_default = is_default
-        # The number of object types. The value falls back to 0 if parsing fails.
+        # The number of object_type objects. If parsing fails, the default value is 0.
         # 
         # This parameter is required.
         self.object_type_count = object_type_count
-        # The number of relations. The value falls back to 0 if parsing fails.
+        # The number of relations. If parsing fails, the default value is 0.
         # 
         # This parameter is required.
         self.relation_count = relation_count
-        # The list of semantic tags. An empty array [] is returned if this parameter is not configured.
+        # The list of semantic tags. If not configured, an empty array [] is returned.
         # 
         # This parameter is required.
         self.semantic_tags = semantic_tags

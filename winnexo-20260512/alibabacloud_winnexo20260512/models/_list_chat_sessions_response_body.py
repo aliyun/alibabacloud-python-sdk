@@ -21,13 +21,13 @@ class ListChatSessionsResponseBody(DaraModel):
     ):
         # The error code.
         self.code = code
-        # Indicates whether more pages are available.
+        # Indicates whether there is a next page.
         self.has_more = has_more
-        # The description of the status code.
+        # The status code description.
         self.message = message
         # The current page number.
         self.page = page
-        # The number of entries per page. Default value: 10.
+        # The number of entries returned per page. Default value: 10.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id

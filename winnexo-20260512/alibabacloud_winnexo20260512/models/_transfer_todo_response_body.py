@@ -24,7 +24,7 @@ class TransferTodoResponseBody(DaraModel):
         self.request_id = request_id
         # The processing results for each target.
         self.targets = targets
-        # The list of target user IDs for the transfer (1 to 100).
+        # The list of target user IDs for the transfer. Valid values: 1 to 100.
         self.todo_id = todo_id
 
     def validate(self):

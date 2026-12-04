@@ -29,25 +29,25 @@ class GetSkillRunResponseBody(DaraModel):
     ):
         # The response status code.
         self.code = code
-        # The task creation time in ISO 8601 format.
+        # The time when the task was created. The time is in the ISO 8601 format.
         self.created_at = created_at
         # The error code. This parameter is returned only when the status is Failed.
         self.error_code = error_code
         # The error description. This parameter is returned only when the status is Failed.
         self.error_message = error_message
-        # The task end time in ISO 8601 format. This parameter has a value only when the task reaches a terminal state (Succeeded, Failed, or Cancelled).
+        # The time when the task finished. The time is in the ISO 8601 format. This parameter has a value only when the task reaches a terminal state (Succeeded, Failed, or Cancelled).
         self.finished_at = finished_at
         # The list of execution logs. This parameter is returned only when IncludeLogs is set to true.
         self.logs = logs
-        # The status code description.
+        # The description of the status code.
         self.message = message
-        # The progress percentage. This parameter is meaningful only when the status is Running.
+        # The progress percentage. This parameter is valid only when the status is Running.
         self.progress = progress
         # The progress description.
         self.progress_message = progress_message
         # The request ID.
         self.request_id = request_id
-        # The execution result. This parameter is returned only when the status is Succeeded and includes a list of content blocks.
+        # The execution result. This parameter is returned only when the status is Succeeded and contains a list of content blocks.
         self.result = result
         # The ID of the asynchronous task.
         self.run_id = run_id
@@ -55,7 +55,7 @@ class GetSkillRunResponseBody(DaraModel):
         self.skill_code = skill_code
         # The skill name.
         self.skill_name = skill_name
-        # The task start time in ISO 8601 format.
+        # The time when the task started. The time is in the ISO 8601 format.
         self.started_at = started_at
         # The execution status. Valid values: Running, Succeeded, Failed, and Cancelled.
         self.status = status

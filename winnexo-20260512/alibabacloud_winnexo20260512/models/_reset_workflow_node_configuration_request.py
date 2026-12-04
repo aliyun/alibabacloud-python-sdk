@@ -16,27 +16,27 @@ class ResetWorkflowNodeConfigurationRequest(DaraModel):
         ops_user_id: str = None,
         tenant_id: str = None,
     ):
-        # 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+        # The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
         self.app_token = app_token
         # The collaboration workspace ID.
         # 
         # This parameter is required.
         self.collaboration_group_id = collaboration_group_id
-        # The configuration version returned by the read API. This must be a non-negative integer. Refresh the data if a version conflict occurs.
+        # The configuration version returned by the read operation. The value must be a non-negative integer. If a version conflict occurs, you must refresh the version.
         # 
         # This parameter is required.
         self.expected_version = expected_version
-        # The current physical plan ID.
+        # The ID of the current physical plan.
         # 
         # This parameter is required.
         self.instance_id = instance_id
-        # The business node key.
+        # The key of the business node.
         # 
         # This parameter is required.
         self.node_id = node_id
-        # 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+        # The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
         self.ops_user_code = ops_user_code
-        # 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+        # The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
         self.ops_user_id = ops_user_id
         # The tenant ID. If not specified, the default tenant of the caller is used.
         self.tenant_id = tenant_id

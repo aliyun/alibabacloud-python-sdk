@@ -23,13 +23,13 @@ class CreateKnowledgeBaseFileRequest(DaraModel):
         source_tags: str = None,
         tenant_id: str = None,
     ):
-        # 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+        # The platform application token issued by the console. If this parameter is passed, the operation is performed as the user specified by opsUserId or opsUserCode.
         self.app_token = app_token
         # The description of the alias.
         self.description = description
         # The directory ID.
         self.directory_id = directory_id
-        # The file name extension. This parameter is optional. Examples: pdf and docx.
+        # The file name extension, such as pdf or docx. This parameter is optional.
         self.file_ext = file_ext
         # The file name.
         self.file_name = file_name
@@ -41,19 +41,19 @@ class CreateKnowledgeBaseFileRequest(DaraModel):
         self.file_public_url = file_public_url
         # The file record ID. This parameter is optional and corresponds to settings.file_record_id.
         self.file_record_id = file_record_id
-        # Not supported. Ignore this parameter.
+        # This parameter is not supported and is ignored.
         self.knowledge_id = knowledge_id
         # The name of the AI assistant.
         # 
         # This parameter is required.
         self.name = name
-        # The name of the digital employee (operating object name). This parameter is optional.
+        # The name of the digital employee, which is the name of the operating object. This parameter is optional.
         self.operating_object_name = operating_object_name
-        # 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+        # The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
         self.ops_user_code = ops_user_code
-        # 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+        # The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
         self.ops_user_id = ops_user_id
-        # The resource labels. This parameter is optional. Specify a JSON string list, such as ["tagA","tagB"].
+        # The resource tags. This parameter is optional and is a JSON string array, such as ["tagA","tagB"].
         self.source_tags = source_tags
         # The tenant ID.
         self.tenant_id = tenant_id

@@ -16,15 +16,15 @@ class GetGraphDraftAssembledResponseBody(DaraModel):
     ):
         # The status code.
         self.code = code
-        # The knowledge graph name.
+        # The graph name.
         self.graph_name = graph_name
-        # The prompt message.
+        # The message.
         self.message = message
         # The request ID.
         self.request_id = request_id
         # The version.
         self.schema_version = schema_version
-        # The raw Graph Schema YAML text trimmed by READ permissions, with $ref references within the authorized subgraph retained.
+        # The raw YAML text of the graph schema trimmed based on READ permissions, which retains $ref within the authorized subgraph.
         # 
         # This parameter is required.
         self.yaml_edit = yaml_edit

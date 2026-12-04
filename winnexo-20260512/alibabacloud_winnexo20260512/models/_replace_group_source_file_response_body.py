@@ -18,19 +18,19 @@ class ReplaceGroupSourceFileResponseBody(DaraModel):
         source_type: str = None,
         status: str = None,
     ):
-        # The business status code. A value of 200 indicates success. A failure returns a backend error code (ERR.* / InvalidParameter.*).
+        # The business status code. A value of 200 indicates success. A failure returns a backend error code, such as ERR.* or InvalidParameter.*.
         self.code = code
-        # The OSS persistent storage path of the replacement file.
+        # The OSS persistence address of the replaced file.
         self.file_path = file_path
-        # The OSS persistent storage path of the replacement file.
+        # The OSS persistence address of the replaced file.
         self.file_public_url = file_public_url
-        # The file record ID of the replacement file.
+        # The record ID of the replaced file.
         self.file_record_id = file_record_id
         # The description of the status code.
         self.message = message
         # The image name.
         self.name = name
-        # The request trace ID.
+        # The request tracking ID.
         self.request_id = request_id
         # The data source ID.
         self.source_id = source_id

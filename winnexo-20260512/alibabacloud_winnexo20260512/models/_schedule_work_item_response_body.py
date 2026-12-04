@@ -19,11 +19,11 @@ class ScheduleWorkItemResponseBody(DaraModel):
     ):
         # The business status code. A value of 200 indicates success.
         self.code = code
-        # Indicates whether a new plan is created in this request.
+        # Indicates whether a plan is newly created in this request.
         self.created = created
         # The error description.
         self.message = message
-        # The ID of the physical plan.
+        # The physical plan ID.
         self.plan_id = plan_id
         # The request tracking ID.
         self.request_id = request_id
@@ -33,7 +33,7 @@ class ScheduleWorkItemResponseBody(DaraModel):
         self.run_id = run_id
         # The run sequence number.
         self.run_seq = run_seq
-        # The ID of the work item.
+        # The work item ID.
         self.work_item_id = work_item_id
 
     def validate(self):

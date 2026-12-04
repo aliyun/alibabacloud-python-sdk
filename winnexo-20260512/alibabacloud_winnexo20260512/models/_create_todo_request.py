@@ -22,25 +22,25 @@ class CreateTodoRequest(DaraModel):
         tenant_id: str = None,
         title: str = None,
     ):
-        # 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+        # The platform application token issued by the console. If specified, the operation is performed as the user specified by opsUserId or opsUserCode.
         self.app_token = app_token
-        # The list of platform user IDs of the assignees. You can specify 1 to 100 IDs. Duplicate IDs are automatically removed.
+        # The list of platform user IDs of the assignees. You can specify 1 to 100 IDs. Duplicate IDs are removed.
         # 
         # This parameter is required.
         self.assignee_user_ids = assignee_user_ids
         # The ID of the collaboration workspace. This parameter is optional.
         self.collaboration_group_id = collaboration_group_id
-        # 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+        # The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
         self.ops_user_code = ops_user_code
-        # 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+        # The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
         self.ops_user_id = ops_user_id
         # The priority.
         self.priority = priority
-        # The list of questions.
+        # The list of questions. You can specify 1 to N questions.
         # 
         # This parameter is required.
         self.questions = questions
-        # The source context. The value is passed through and stored in the database as-is without validation.
+        # The source context. The value is passed through and stored in the database as-is without verification.
         # 
         # This parameter is required.
         self.source_context = source_context
@@ -50,7 +50,7 @@ class CreateTodoRequest(DaraModel):
         self.source_type = source_type
         # The tenant ID. This is a common parameter. If not specified, the default tenant of the caller is used.
         self.tenant_id = tenant_id
-        # The title of the to-do item. The maximum length is 200 characters.
+        # The title of the to-do item. The title can be up to 200 characters in length.
         # 
         # This parameter is required.
         self.title = title
@@ -161,9 +161,9 @@ class CreateTodoRequestQuestions(DaraModel):
         self.allow_custom = allow_custom
         # The text for the custom input item.
         self.custom_label = custom_label
-        # The maximum length of the custom input.
+        # The maximum length of custom input.
         self.custom_max_length = custom_max_length
-        # The placeholder for the custom input.
+        # The placeholder for custom input.
         self.custom_placeholder = custom_placeholder
         # The maximum length for text questions.
         self.max_length = max_length
@@ -171,11 +171,11 @@ class CreateTodoRequestQuestions(DaraModel):
         # 
         # This parameter is required.
         self.mode = mode
-        # The list of options for the question. This parameter is required for choice questions. Each option includes the option text (label), supplementary description (description), and whether it is recommended (recommended).
+        # The list of options for the question. This parameter is required for choice questions. Each option includes the option text (label), additional description (description), and whether it is recommended (recommended).
         self.options = options
         # The placeholder for text questions.
         self.placeholder = placeholder
-        # The question text. This is a reference key and must be unique within the list.
+        # The text of the question. This is a reference key and must be unique within the list.
         # 
         # This parameter is required.
         self.question = question
@@ -271,9 +271,9 @@ class CreateTodoRequestQuestionsOptions(DaraModel):
         label: str = None,
         recommended: bool = None,
     ):
-        # The supplementary description of the option.
+        # The additional description of the option.
         self.description = description
-        # The option text. This is a reference key.
+        # The text of the option. This is a reference key.
         # 
         # This parameter is required.
         self.label = label

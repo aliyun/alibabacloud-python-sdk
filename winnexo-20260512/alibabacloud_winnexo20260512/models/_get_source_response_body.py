@@ -40,7 +40,7 @@ class GetSourceResponseBody(DaraModel):
     ):
         # The error code.
         self.code = code
-        # The completion time in milliseconds.
+        # The completion time, in milliseconds.
         self.completion_time = completion_time
         # The description of the to-do card type.
         self.description = description
@@ -50,35 +50,35 @@ class GetSourceResponseBody(DaraModel):
         self.gmt_modified = gmt_modified
         # Indicates whether notes exist.
         self.has_notes = has_notes
-        # Indicates whether settings configurations exist.
+        # Indicates whether the settings configuration exists.
         self.has_settings = has_settings
         # Indicates whether structured tables exist.
         self.has_structured_tables = has_structured_tables
         # Indicates whether unstructured documents exist.
         self.has_unstructured_docs = has_unstructured_docs
-        # The description of the status code.
+        # The status code description.
         self.message = message
-        # The username.
+        # The user name.
         self.name = name
-        # The content of the meeting notes. This field is optional and is used for auxiliary analysis.
+        # The meeting notes content. This field is optional and is used for auxiliary analysis.
         self.notes = notes
         # The object bindings.
         self.object_bindings = object_bindings
         # The ID of the associated variable.
         self.object_id = object_id
-        # The object type, such as customer. This field has a value only when the type is mention.
+        # The object type, such as customer. This field has a value only when type is set to mention.
         self.object_type = object_type
-        # The name of the digital employee. This field is optional and represents the name of the operations object.
+        # The name of the digital employee (the name of the operations object, optional).
         self.operating_object_name = operating_object_name
         # The request ID.
         self.request_id = request_id
-        # The scope of the task.
+        # The task scope.
         self.scope = scope
         # The datasource config. This field is returned only when includeDetails is set to true. The specific fields vary based on the data source type.
         self.settings = settings
-        # The ID of the skill output. This field is included when the output is saved as a resource.
+        # The skill output ID, which is included when the output is saved as a resource.
         self.skill_output_id = skill_output_id
-        # The ID of the data source.
+        # The data source ID.
         self.source_id = source_id
         # The ownership type of the knowledge base. Valid values: aliding_kb_doc (Alibaba DingTalk knowledge base document) and normal (common knowledge).
         self.source_kind = source_kind
@@ -296,19 +296,19 @@ class GetSourceResponseBodyUnstructuredDocs(DaraModel):
         oss_url: str = None,
         semantics_id: str = None,
     ):
-        # The completion time in milliseconds.
+        # The completion time, in milliseconds.
         self.completion_time = completion_time
         # The file name, including the file name extension.
         self.file_name = file_name
-        # The ID of the file record. This field is optional and corresponds to settings.file_record_id.
+        # The file record ID. This field is optional and corresponds to settings.file_record_id.
         self.file_record_id = file_record_id
-        # The file type.
+        # The file type. Valid values:
         # - **file**: File.
         # - **folder**: Folder.
         self.file_type = file_type
-        # The result of the session analysis in the form of an OSS URL. The URL expires in one hour.
+        # The session analysis result in the form of an OSS URL. The URL expires in one hour.
         self.oss_url = oss_url
-        # The semantic ID of DocumentAgent.
+        # The DocumentAgent semantic ID.
         self.semantics_id = semantics_id
 
     def validate(self):
@@ -370,9 +370,9 @@ class GetSourceResponseBodyObjectBindings(DaraModel):
     ):
         # The name of the semantic graph to which the object belongs.
         self.graph_name = graph_name
-        # The ID of the recommended item. The value can be a **feedId** or a mini-app ID.
+        # The ID of the recommended item, which can be a **feedId** or a mini-app ID.
         self.object_id = object_id
-        # The object type, such as customer. This field has a value only when the type is mention.
+        # The object type, such as customer. This field has a value only when type is set to mention.
         self.object_type = object_type
 
     def validate(self):

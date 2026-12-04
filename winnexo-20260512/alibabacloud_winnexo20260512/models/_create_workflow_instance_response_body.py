@@ -35,21 +35,21 @@ class CreateWorkflowInstanceResponseBody(DaraModel):
         title: str = None,
         work_item_id: str = None,
     ):
-        # The unique external requirement ID in the workspace.
+        # The unique external requirement ID within the workspace.
         self.business_id = business_id
         # The business status code from the unified POP response wrapper.
         self.code = code
-        # The collaboration workspace ID.
+        # The ID of the collaboration workspace.
         self.collaboration_group_id = collaboration_group_id
         # The creation time of the logical instance in ISO 8601 format.
         self.created_at = created_at
-        # The first active node. This value is null in the desired state.
+        # The first active node. This value is null in the terminal state.
         self.current_node = current_node
         # All active nodes. Parallel DAGs are supported.
         self.current_nodes = current_nodes
-        # The time when the current plan reached the desired state. This value is null if the plan has not ended.
+        # The time when the current plan reached the terminal state. This value is null if the plan has not ended.
         self.ended_at = ended_at
-        # The external initiator label. This label is not used for authentication.
+        # The label of the external initiator. This field is not used for authentication.
         self.initiator = initiator
         # The stable logical instance ID. This ID does not change when the work item is restarted.
         self.instance_id = instance_id
@@ -57,31 +57,31 @@ class CreateWorkflowInstanceResponseBody(DaraModel):
         self.message = message
         # The raw plan pause scope.
         self.pause_scope = pause_scope
-        # The current physical plan revision ID.
+        # The revision ID of the current physical plan.
         self.plan_id = plan_id
-        # The visible graph progress.
+        # The progress of the visible graph.
         self.progress = progress
         # The request tracking ID.
         self.request_id = request_id
         # The raw plan review status.
         self.review_status = review_status
-        # The current physical plan revision number.
+        # The revision number of the current physical plan.
         self.revision = revision
-        # The current run ID. This ID changes after a restart.
+        # The ID of the current run. This ID changes after a restart.
         self.run_id = run_id
         # The raw runtime status. Valid values: BUILDING, RUNNING, SUCCEEDED, FAILED, and CANCELLED.
         self.runtime_status = runtime_status
-        # The time when the current plan node started for the first time. This value is null if the node has not been executed.
+        # The time when the current plan node was first started. This value is null if the node has not been executed.
         self.started_at = started_at
         # The runtime status version.
         self.state_version = state_version
         # Running/Completed/Failed/Terminated
         self.status = status
-        # The workflow template ID bound during creation.
+        # The ID of the workflow template bound at creation.
         self.template_id = template_id
-        # The current requirement title.
+        # The current title of the requirement.
         self.title = title
-        # The associated work item ID.
+        # The ID of the associated work item.
         self.work_item_id = work_item_id
 
     def validate(self):
@@ -264,7 +264,7 @@ class CreateWorkflowInstanceResponseBodyProgress(DaraModel):
     ):
         # The number of visible nodes that have succeeded or been skipped.
         self.completed_count = completed_count
-        # The total number of visible nodes in the current graph. This is not fixed to six nodes.
+        # The total number of visible nodes in the current graph. This value is not fixed to six nodes.
         self.total_count = total_count
 
     def validate(self):
@@ -305,7 +305,7 @@ class CreateWorkflowInstanceResponseBodyCurrentNodes(DaraModel):
     ):
         # The display name of the current handler.
         self.handler = handler
-        # The identifier of the handler or digital worker.
+        # The identifier of the handler or digital employee.
         self.handler_id = handler_id
         # The nodeKey of the actual running node.
         self.node_id = node_id
@@ -378,7 +378,7 @@ class CreateWorkflowInstanceResponseBodyCurrentNode(DaraModel):
     ):
         # The display name of the current handler.
         self.handler = handler
-        # The identifier of the handler or digital worker.
+        # The identifier of the handler or digital employee.
         self.handler_id = handler_id
         # The nodeKey of the actual running node.
         self.node_id = node_id

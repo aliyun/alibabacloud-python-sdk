@@ -97,7 +97,7 @@ class ListVisibleKnowledgeBasesResponseBodyItems(DaraModel):
         self.creator_name = creator_name
         # The description.
         self.description = description
-        # The directory ID. You can obtain this value by calling the API operation for retrieving the knowledge base directory.
+        # The directory ID. You can obtain this ID by calling the API operation to query textbook directories.
         self.directory_id = directory_id
         # The creation time. The value is a timestamp in milliseconds.
         self.gmt_create = gmt_create
@@ -107,11 +107,11 @@ class ListVisibleKnowledgeBasesResponseBodyItems(DaraModel):
         self.name = name
         # The file directory information.
         self.path = path
-        # The number of resources in the FAILED state. This parameter is returned only when the top-level knowledge base directory list is queried.
+        # The number of resources in the FAILED state. This parameter is returned only when the top-level directory list of the knowledge base is queried.
         self.source_failed_count = source_failed_count
-        # The number of resources in the READY state. This parameter is returned only when the top-level knowledge base directory list is queried.
+        # The number of resources in the READY state. This parameter is returned only when the top-level directory list of the knowledge base is queried.
         self.source_ready_count = source_ready_count
-        # The total number of resources in the directory and its subdirectories. This parameter is returned only when the top-level knowledge base directory list is queried.
+        # The total number of resources in the directory and its subdirectories. This parameter is returned only when the top-level directory list of the knowledge base is queried.
         self.source_total_count = source_total_count
 
     def validate(self):

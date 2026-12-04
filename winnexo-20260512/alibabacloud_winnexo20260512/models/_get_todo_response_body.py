@@ -20,11 +20,11 @@ class GetTodoResponseBody(DaraModel):
         self.code = code
         # The error description.
         self.message = message
-        # The request trace ID.
+        # The request tracking ID.
         self.request_id = request_id
-        # The single result returned when you query by todoId. This field is empty for other query types. The field set is the same as the flattened structure of getTodoDetail.
+        # The single result returned when querying by todoId. This field is empty for other query types. The field set is the same as the flattened structure of getTodoDetail.
         self.todo = todo
-        # The multiple results returned when you query by workItemId or messageId. This field is empty for todoId queries.
+        # The multiple results returned when querying by workItemId or messageId. This field is empty when querying by todoId.
         self.todos = todos
 
     def validate(self):
@@ -97,7 +97,7 @@ class GetTodoResponseBodyTodos(DaraModel):
         title: str = None,
         todo_id: str = None,
     ):
-        # The assignees.
+        # All assignees.
         self.assignees = assignees
         # The completion time in UTC+8.
         self.completed_at = completed_at
@@ -107,15 +107,15 @@ class GetTodoResponseBodyTodos(DaraModel):
         self.gmt_create = gmt_create
         # The last modification time in UTC+8.
         self.gmt_modified = gmt_modified
-        # The ID of the assistant message. This field is empty if there is no conversation source.
+        # The assistant message ID. This field is empty if there is no conversation source.
         self.message_id = message_id
         # The priority.
         self.priority = priority
-        # The list of questions in the original JSONB format.
+        # The question list in raw JSONB format.
         self.questions = questions
-        # The response content in the original JSONB format.
+        # The answer payload in raw JSONB format.
         self.result_payload = result_payload
-        # The source context passed through in its original format.
+        # The source context passed through as-is.
         self.source_context = source_context
         # The primary status of the to-do item.
         self.status = status
@@ -123,7 +123,7 @@ class GetTodoResponseBodyTodos(DaraModel):
         self.summary = summary
         # The title of the to-do item.
         self.title = title
-        # The ID of the to-do item.
+        # The to-do item ID.
         self.todo_id = todo_id
 
     def validate(self):
@@ -242,9 +242,9 @@ class GetTodoResponseBodyTodosAssignees(DaraModel):
         status: str = None,
         transferred_from_user_id: str = None,
     ):
-        # The processing time in UTC+8. This field is empty if the item is unprocessed.
+        # The action time in UTC+8. This field is empty if no action is taken.
         self.acted_at = acted_at
-        # The source of the assignee. Valid values: ORIGINAL and TRANSFERRED.
+        # The source of the assignee. Valid values: ORIGINAL, TRANSFERRED.
         self.assignee_source = assignee_source
         # The user ID of the assignee.
         self.assignee_user_id = assignee_user_id
@@ -252,7 +252,7 @@ class GetTodoResponseBodyTodosAssignees(DaraModel):
         self.read_at = read_at
         # The action status of the assignee.
         self.status = status
-        # The user ID of the person who transferred the task. This field is populated only when the task is transferred.
+        # The user ID of the transferor. This field is populated only when the to-do item is transferred.
         self.transferred_from_user_id = transferred_from_user_id
 
     def validate(self):

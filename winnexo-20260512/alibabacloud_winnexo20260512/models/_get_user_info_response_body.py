@@ -39,7 +39,7 @@ class GetUserInfoResponseBody(DaraModel):
         self.crm_type = crm_type
         # Indicates whether the user is an enterprise administrator.
         self.is_admin = is_admin
-        # Indicates whether the currently logged-on tenant is the system tenant (tenantId=10000).
+        # Indicates whether the currently logged-on tenant is a system tenant (tenantId=10000).
         self.is_system_tenant = is_system_tenant
         # The language preference.
         self.language_preference = language_preference
@@ -53,7 +53,7 @@ class GetUserInfoResponseBody(DaraModel):
         self.parsed_offering = parsed_offering
         # The user role.
         self.profile_role = profile_role
-        # The personal profile.
+        # The profile summary.
         self.profile_role_info = profile_role_info
         # The request ID.
         self.request_id = request_id
@@ -63,12 +63,12 @@ class GetUserInfoResponseBody(DaraModel):
         self.tenant_id = tenant_id
         # The tenant list.
         self.tenant_list = tenant_list
-        # The current tenant name.
+        # The name of the current tenant.
         self.tenant_name = tenant_name
         # The tenant type. Valid values:
-        # - user: individual
-        # - org: enterprise
-        # - group: group
+        # - user: Individual.
+        # - org: Enterprise.
+        # - group: Group.
         self.tenant_type = tenant_type
         # The user code.
         self.user_code = user_code
@@ -232,9 +232,9 @@ class GetUserInfoResponseBodyTenantList(DaraModel):
         # The tenant name.
         self.tenant_name = tenant_name
         # The tenant type. Valid values:
-        # - user: individual
-        # - org: enterprise
-        # - group: group
+        # - user: Individual.
+        # - org: Enterprise.
+        # - group: Group.
         self.tenant_type = tenant_type
 
     def validate(self):

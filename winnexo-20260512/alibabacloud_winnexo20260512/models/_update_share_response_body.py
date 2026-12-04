@@ -38,22 +38,22 @@ class UpdateShareResponseBody(DaraModel):
         self.share_access_type = share_access_type
         # Specifies whether sharing is enabled.
         self.share_enabled = share_enabled
-        # The time when sharing was most recently enabled, in ISO 8601 format.
+        # The time when sharing was last enabled, in ISO 8601 format.
         self.share_enabled_at = share_enabled_at
         # The relative path for in-site sharing. This parameter is empty when sharing is disabled.
         self.share_path = share_path
-        # The sharing token, which is returned when sharing is enabled. You can use this token to access the public sharing preview API.
+        # The sharing token. This token is returned when sharing is enabled and can be used to access the public sharing preview API operation.
         self.share_token = share_token
-        # The absolute URL of the current sharing link. This parameter is empty when sharing is disabled.
+        # The current absolute sharing URL. This parameter is empty when sharing is disabled.
         self.share_url = share_url
-        # The list of currently specified user group IDs.
+        # The current list of specified user group IDs.
         self.share_user_group_ids = share_user_group_ids
-        # The list of currently specified user IDs.
+        # The current list of specified user IDs.
         self.share_user_ids = share_user_ids
         # The type of the current permission. Valid values:
-        # - period: Period type.
-        # - objective: Objective type.
-        # - kr: Key result type.
+        # - period: period type
+        # - objective: objective type
+        # - kr: key result type
         self.target_type = target_type
 
     def validate(self):

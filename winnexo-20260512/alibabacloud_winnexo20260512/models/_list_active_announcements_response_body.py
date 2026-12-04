@@ -18,7 +18,7 @@ class ListActiveAnnouncementsResponseBody(DaraModel):
         request_id: str = None,
         total: int = None,
     ):
-        # The business status code. A value of 200 indicates success. A failure returns a backend error code (ERR.* / InvalidParameter.*).
+        # The business status code. A value of 200 indicates success. A failure returns a backend error code, such as ERR.* or InvalidParameter.*.
         self.code = code
         # The list of MCP cards.
         self.items = items
@@ -26,7 +26,7 @@ class ListActiveAnnouncementsResponseBody(DaraModel):
         self.message = message
         # The page number, starting from 1.
         self.page_number = page_number
-        # The page size.
+        # The number of entries per page.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
@@ -124,11 +124,11 @@ class ListActiveAnnouncementsResponseBodyItems(DaraModel):
         self.display_type = display_type
         # The custom effective end time.
         self.effective_end = effective_end
-        # The effective start time in ISO 8601 format with time zone. If this parameter is not specified, the announcement takes effect immediately.
+        # The effective start time in ISO 8601 format with a time zone. If not specified, the announcement takes effect immediately.
         self.effective_start = effective_start
-        # The task priority.
+        # The priority of the free task.
         # 
-        # - Use the default priority of the project, as shown in the following figure. The default priority values are as follows:
+        # - Use the default priority of the project, as shown in the following figure. The default priorities are as follows:
         # 
         #      - **-10**: Low. This is the default value.
         # 
@@ -140,17 +140,17 @@ class ListActiveAnnouncementsResponseBodyItems(DaraModel):
         # 
         # ![](https://img.alicdn.com/imgextra/i1/O1CN01hNuSPz25juCzgxhmW_!!6000000007563-2-tps-2682-1304.png)
         # 
-        # - Custom priority, as shown in the following figure, with an additional "Generally urgent" level.
+        # - Custom priority defined by the user, as shown in the following figure, with "Generally urgent" added.
         # 
-        # The actual value of this parameter is subject to the API response. A higher priority corresponds to a larger value.
+        # The actual value of this parameter is subject to the API call result. A larger value indicates a higher priority.
         # 
         # ![](https://img.alicdn.com/imgextra/i1/O1CN01V67b3i1mkNvJiW8D1_!!6000000004992-2-tps-2128-1126.png)
         self.priority = priority
         # The publish time in ISO 8601 format.
         self.published_at = published_at
-        # The task status. Running is returned upon submission.
+        # The task status. A value of Running is returned immediately after submission.
         self.status = status
-        # The meeting title.
+        # The title of the scheduled meeting.
         self.title = title
 
     def validate(self):

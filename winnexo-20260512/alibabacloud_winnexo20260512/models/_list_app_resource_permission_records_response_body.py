@@ -22,11 +22,11 @@ class ListAppResourcePermissionRecordsResponseBody(DaraModel):
         self.code = code
         # The authorization records on the current page.
         self.items = items
-        # The error message. This parameter is empty if the request is successful.
+        # The error description. This field is empty if the request is successful.
         self.message = message
-        # The number of items per page.
+        # The number of entries per page.
         self.page = page
-        # The principal type filter.
+        # The grantee type filter.
         self.page_size = page_size
         # The request tracking ID.
         self.request_id = request_id
@@ -121,11 +121,11 @@ class ListAppResourcePermissionRecordsResponseBodyItems(DaraModel):
         self.granted_by = granted_by
         # The tenant filter for cross-tenant users.
         self.grantee_id = grantee_id
-        # The principal name.
+        # The grantee name.
         self.grantee_name = grantee_name
         # The permission filter.
         self.grantee_tenant_id = grantee_tenant_id
-        # The principal ID filter.
+        # The grantee ID filter.
         self.grantee_type = grantee_type
         # The permission.
         self.permission = permission

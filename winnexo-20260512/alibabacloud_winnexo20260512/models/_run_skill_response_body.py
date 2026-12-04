@@ -18,19 +18,19 @@ class RunSkillResponseBody(DaraModel):
     ):
         # The response status code.
         self.code = code
-        # The task creation time in ISO 8601 UTC format.
+        # The time when the task was created, in ISO 8601 UTC format.
         self.created_at = created_at
         # The prompt message.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # The asynchronous task ID, used for querying with getSkillRun.
+        # The asynchronous task ID, which is used to query the task by calling getSkillRun.
         self.run_id = run_id
-        # The skill code that was actually executed.
+        # The code of the executed skill.
         self.skill_code = skill_code
         # The skill name.
         self.skill_name = skill_name
-        # The task status. Returns Running immediately upon submission.
+        # The task status. The value Running is returned immediately upon submission.
         self.status = status
 
     def validate(self):

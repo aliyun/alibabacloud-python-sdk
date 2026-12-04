@@ -80,17 +80,17 @@ class QuerySourceUsageTrendResponseBodyTrend(DaraModel):
         usage_count: int = None,
         used_source_count: int = None,
     ):
-        # The start time of the natural bucket with the selected time zone. The first bucket may start earlier than the startTime.
+        # The start time of the natural bucket with the selected time zone. The first bucket may start earlier than startTime.
         self.bucket_start = bucket_start
         # The number of retrieval recalls.
         self.retrieval_count = retrieval_count
-        # The deduplicated number of sources with retrieval events.
+        # The deduplicated number of sources that have retrieval events.
         self.retrieved_source_count = retrieved_source_count
         # The number of rows in the source data.
         self.source_count = source_count
-        # The number of times used by the agent.
+        # The number of times used in agents.
         self.usage_count = usage_count
-        # The deduplicated number of sources with usage events.
+        # The deduplicated number of sources that have usage events.
         self.used_source_count = used_source_count
 
     def validate(self):

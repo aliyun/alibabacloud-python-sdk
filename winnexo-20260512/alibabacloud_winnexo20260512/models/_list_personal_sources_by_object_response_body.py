@@ -18,19 +18,19 @@ class ListPersonalSourcesByObjectResponseBody(DaraModel):
         sources: List[main_models.ListPersonalSourcesByObjectResponseBodySources] = None,
         total_count: int = None,
     ):
-        # 业务状态码：成功为 200，失败为后端错误码（ERR.* / InvalidParameter.*）
+        # The status code.
         self.code = code
-        # 错误描述，成功时为 success
+        # The description of the status code.
         self.message = message
-        # 当前页码
+        # The current page number.
         self.page = page
-        # 每页条数
+        # The page size.
         self.page_size = page_size
-        # 请求追踪 ID
+        # The request tracking ID.
         self.request_id = request_id
-        # 当前页资源列表；空数组表示当前页没有可见匹配资源
+        # The referenced sources. The key is the project name, and the value is the list of selected Logstores under the project, which is consistent with the structure submitted during creation. `["*"]` indicates all Logstores under the project. Otherwise, it is a list of exact Logstore names. If no source is referenced, an empty object `{}` is returned.
         self.sources = sources
-        # 权限过滤并按 Source ID 去重后的匹配总数
+        # The total number of entries.
         self.total_count = total_count
 
     def validate(self):
@@ -108,19 +108,19 @@ class ListPersonalSourcesByObjectResponseBodySources(DaraModel):
         source_type: str = None,
         status: str = None,
     ):
-        # 资源描述，可为空
+        # The pipeline description.
         self.description = description
-        # 权限过滤后选择的代表目录 ID；不暴露不可读目录
+        # The ID of the enterprise knowledge base directory, which recursively includes failed resources in subdirectories.
         self.directory_id = directory_id
-        # 资源名称
+        # The updated name of the filter view.
         self.name = name
-        # 资源范围，固定为 PERSONAL
+        # The business travel scale of the integrated party.
         self.scope = scope
-        # 资源 ID
+        # The ID of the data source.
         self.source_id = source_id
-        # 资源类型，如 TEXT、FILE、ONLINE_DOC、VOICE_MEETING 等
+        # The type of the skill source.
         self.source_type = source_type
-        # 资源实际处理状态，如 READY、RUNNING、PENDING、FAILED 等
+        # The status.
         self.status = status
 
     def validate(self):

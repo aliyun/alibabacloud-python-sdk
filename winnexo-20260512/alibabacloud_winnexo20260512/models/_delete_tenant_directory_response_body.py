@@ -15,11 +15,11 @@ class DeleteTenantDirectoryResponseBody(DaraModel):
     ):
         # The status code.
         self.code = code
-        # The deletion mode that is actually used.
+        # The actual deletion mode used.
         self.delete_mode = delete_mode
         # The directory ID.
         self.directory_id = directory_id
-        # The description of the status code.
+        # The status code description.
         self.message = message
         # The request ID.
         self.request_id = request_id

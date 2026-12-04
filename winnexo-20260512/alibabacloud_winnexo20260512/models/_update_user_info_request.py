@@ -18,25 +18,25 @@ class UpdateUserInfoRequest(DaraModel):
         self_introduction: str = None,
         tenant_id: str = None,
     ):
-        # 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+        # The platform application token issued by the console. If this parameter is passed, the operation is executed as the user specified by opsUserId or opsUserCode.
         self.app_token = app_token
-        # The profile picture URL.
+        # The avatar URL.
         self.avatar = avatar
-        # The language preference: zh-CN or en-US.
+        # The language preference. Valid values: zh-CN and en-US.
         self.language_preference = language_preference
         # The name.
         self.name = name
-        # The user service description. Maximum length: 1000 characters.
+        # The user service description. Maximum length: 1,000 characters.
         self.offering = offering
-        # 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+        # The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
         self.ops_user_code = ops_user_code
-        # 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+        # The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
         self.ops_user_id = ops_user_id
         # The user role description. This parameter is used when profileRole is set to Others. Maximum length: 100 characters.
         self.profile_role_info = profile_role_info
-        # The user self-introduction. Maximum length: 1000 characters.
+        # The user self-introduction. Maximum length: 1,000 characters.
         self.self_introduction = self_introduction
-        # The ID of the effective tenant.
+        # The effective tenant ID.
         self.tenant_id = tenant_id
 
     def validate(self):

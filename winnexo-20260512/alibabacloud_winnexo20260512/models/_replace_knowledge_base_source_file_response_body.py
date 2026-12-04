@@ -24,19 +24,19 @@ class ReplaceKnowledgeBaseSourceFileResponseBody(DaraModel):
         self.file_path = file_path
         # The OSS persistent storage address of the replacement file.
         self.file_public_url = file_public_url
-        # The file record ID of the replacement file.
+        # The ID of the replacement file record.
         self.file_record_id = file_record_id
         # The description of the status code.
         self.message = message
         # The file name.
         self.name = name
-        # The request trace ID.
+        # The request tracking ID.
         self.request_id = request_id
         # The data source ID.
         self.source_id = source_id
         # The data source type.
         self.source_type = source_type
-        # The task status. The value Running is returned upon submission.
+        # The task status. The value Running is returned immediately after the task is submitted.
         self.status = status
 
     def validate(self):

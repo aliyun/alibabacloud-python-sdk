@@ -32,13 +32,13 @@ class UpdateWorkflowNodeConfigurationResponseBody(DaraModel):
         self.can_edit = can_edit
         # The common business status code.
         self.code = code
-        # The configuration version. Use this value as the expectedVersion when updating or restoring.
+        # The configuration version. Use this value as the expectedVersion parameter when you update or restore configurations.
         self.config_version = config_version
-        # The default executor defined in the template.
+        # The default executor specified in the template.
         self.default_executor = default_executor
-        # The default model profile defined in the template.
+        # The default model profile specified in the template.
         self.default_model = default_model
-        # The list of user IDs for the default owners defined in the template.
+        # The list of user IDs for the default owners specified in the template.
         self.default_responsible_user_ids = default_responsible_user_ids
         # The currently effective executor.
         self.effective_executor = effective_executor
@@ -52,7 +52,7 @@ class UpdateWorkflowNodeConfigurationResponseBody(DaraModel):
         self.message = message
         # The key of the business node.
         self.node_id = node_id
-        # The instance override values. If a field is null, the default value defined in the template is used.
+        # The instance override values. If a field is set to null, the default value from the template is used.
         self.overrides = overrides
         # The request tracking ID.
         self.request_id = request_id
@@ -241,9 +241,9 @@ class UpdateWorkflowNodeConfigurationResponseBodyOverridesExecutor(DaraModel):
         id: str = None,
         type: str = None,
     ):
-        # The executor ID. If the type is USER, the value is a string representing a positive integer platform user ID. If the type is AGENT, the value is the technical name of the digital worker in the workspace.
+        # The ID of the executor. If the type is USER, the value is a string representing a positive integer platform user ID. If the type is AGENT, the value is the technical name of the digital worker in the workspace.
         self.id = id
-        # The executor type. Valid values: USER (a human user), AGENT (a digital worker), and SYSTEM (a legacy system executor). The SYSTEM value is used only in responses.
+        # The type of the default executor. Valid values: USER for a human user, AGENT for a digital worker, and SYSTEM for a legacy system executor. The SYSTEM value is used only in responses.
         self.type = type
 
     def validate(self):
@@ -278,9 +278,9 @@ class UpdateWorkflowNodeConfigurationResponseBodyEffectiveExecutor(DaraModel):
         id: str = None,
         type: str = None,
     ):
-        # The executor ID. If the type is USER, the value is a string representing a positive integer platform user ID. If the type is AGENT, the value is the technical name of the digital worker in the workspace.
+        # The ID of the executor. If the type is USER, the value is a string representing a positive integer platform user ID. If the type is AGENT, the value is the technical name of the digital worker in the workspace.
         self.id = id
-        # The executor type. Valid values: USER (a human user), AGENT (a digital worker), and SYSTEM (a legacy system executor). The SYSTEM value is used only in responses.
+        # The type of the default executor. Valid values: USER for a human user, AGENT for a digital worker, and SYSTEM for a legacy system executor. The SYSTEM value is used only in responses.
         self.type = type
 
     def validate(self):
@@ -315,9 +315,9 @@ class UpdateWorkflowNodeConfigurationResponseBodyDefaultExecutor(DaraModel):
         id: str = None,
         type: str = None,
     ):
-        # The executor ID. If the type is USER, the value is a string representing a positive integer platform user ID. If the type is AGENT, the value is the technical name of the digital worker in the workspace.
+        # The ID of the executor. If the type is USER, the value is a string representing a positive integer platform user ID. If the type is AGENT, the value is the technical name of the digital worker in the workspace.
         self.id = id
-        # The executor type. Valid values: USER (a human user), AGENT (a digital worker), and SYSTEM (a legacy system executor). The SYSTEM value is used only in responses.
+        # The type of the default executor. Valid values: USER for a human user, AGENT for a digital worker, and SYSTEM for a legacy system executor. The SYSTEM value is used only in responses.
         self.type = type
 
     def validate(self):

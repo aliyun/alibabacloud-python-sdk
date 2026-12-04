@@ -21,34 +21,34 @@ class UpdateShareShrinkRequest(DaraModel):
         target_type: str = None,
         tenant_id: str = None,
     ):
-        # 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+        # The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
         self.app_token = app_token
-        # 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+        # The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
         self.ops_user_code = ops_user_code
-        # 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+        # The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
         self.ops_user_id = ops_user_id
         # The output item ID.
         self.output_item_id = output_item_id
-        # The name of the output item. This parameter must be used together with sessionId.
+        # The output name. This parameter must be used together with sessionId.
         self.output_item_name = output_item_name
         # Specifies whether to refresh the sharing link. This is supported only for output items that have sharing enabled or are being enabled in the current request.
         self.refresh_share_link = refresh_share_link
         # The session ID.
         self.session_id = session_id
         # The sharing scope. Valid values:
-        # - PUBLIC: Accessible to all users.
-        # - SPECIFIED: Accessible to specified users or user groups.
+        # - PUBLIC: accessible to all users
+        # - SPECIFIED: accessible to specified users or user groups
         self.share_access_type = share_access_type
         # Specifies whether sharing is enabled.
         self.share_enabled = share_enabled
-        # The list of user group IDs within the specified scope. Pass an empty array to clear the list.
+        # The list of user group IDs for the specified scope. Pass an empty array to clear the list.
         self.share_user_group_ids_shrink = share_user_group_ids_shrink
-        # The list of platform user IDs within the specified scope. Pass an empty array to clear the list.
+        # The list of platform user IDs for the specified scope. Pass an empty array to clear the list.
         self.share_user_ids_shrink = share_user_ids_shrink
         # The type of the current permission. Valid values:
-        # - period: Period type.
-        # - objective: Objective type.
-        # - kr: Key result type.
+        # - period: period type
+        # - objective: objective type
+        # - kr: key result type
         # 
         # This parameter is required.
         self.target_type = target_type

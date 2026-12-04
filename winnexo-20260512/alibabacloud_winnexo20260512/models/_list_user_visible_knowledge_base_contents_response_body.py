@@ -22,7 +22,7 @@ class ListUserVisibleKnowledgeBaseContentsResponseBody(DaraModel):
         self.code = code
         # The list of skill cards.
         self.items = items
-        # The status code description.
+        # The description of the status code.
         self.message = message
         # The page number. Default value: 1. The pages start from page 1.
         self.page = page
@@ -139,7 +139,7 @@ class ListUserVisibleKnowledgeBaseContentsResponseBodyItems(DaraModel):
         self.item_id = item_id
         # The item type.
         self.item_type = item_type
-        # Indicates whether the resource has a pending knowledge base submission record.
+        # Indicates whether the resource has a pending knowledge base submission record for approval.
         self.kb_submission_pending = kb_submission_pending
         # The name of the modifier.
         self.modifier_name = modifier_name
@@ -147,9 +147,9 @@ class ListUserVisibleKnowledgeBaseContentsResponseBodyItems(DaraModel):
         self.name = name
         # The object bindings.
         self.object_bindings = object_bindings
-        # The visibility mode of the knowledge base for digital employees.
+        # The visibility mode of the knowledge base for digital workers.
         self.oo_visibility_mode = oo_visibility_mode
-        # Indicates whether the item is read-only.
+        # Indicates whether the resource is read-only.
         self.read_only = read_only
         # The sharing information.
         self.share_infos = share_infos
@@ -335,7 +335,7 @@ class ListUserVisibleKnowledgeBaseContentsResponseBodyItemsShareInfos(DaraModel)
     ):
         # The ID of the Ray job.
         self.submission_id = submission_id
-        # The user ID of the timesheet submitter.
+        # The user ID of the submitter.
         self.submitter_id = submitter_id
         # The name of the submitter.
         self.submitter_name = submitter_name

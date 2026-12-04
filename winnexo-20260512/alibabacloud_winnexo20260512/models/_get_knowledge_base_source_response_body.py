@@ -27,37 +27,37 @@ class GetKnowledgeBaseSourceResponseBody(DaraModel):
         self.code = code
         # The description of the to-do card type.
         self.description = description
-        # The folder ID.
+        # The directory ID.
         self.directory_id = directory_id
-        # The full path of the category to which the knowledge item belongs.
+        # The full path of the categorization.
         self.directory_path = directory_path
         # The creation time.
         self.gmt_create = gmt_create
-        # The last modification time.
+        # The last update time.
         self.gmt_modified = gmt_modified
-        # The description of the status code.
+        # The status code description.
         self.message = message
         # The name.
         self.name = name
         # The request ID.
         self.request_id = request_id
-        # The unique identifier on the business system side, that is, the business ID.
+        # The unique identifier on the business system side, which is the business ID.
         self.source_id = source_id
-        # The knowledge base ownership type. Valid values: aliding_kb_doc (DingTalk knowledge base document) and normal (common knowledge).
+        # The ownership type of the knowledge base. Valid values: aliding_kb_doc (AliDing knowledge base document) and normal (common knowledge).
         self.source_kind = source_kind
-        # The resource tags. This is optional and is a JSON string list, such as ["tagA","tagB"].
+        # The resource tags. This parameter is optional and is a JSON string list, such as ["tagA","tagB"].
         self.source_tags = source_tags
         # The type of the resource source. Valid values:
         # 
-        # - ExportTaskId: the resource export ID.
+        # - ExportTaskId: the resource export ID
         # 
-        # - TaskId: the Module execution task ID.
+        # - TaskId: the Module execution task ID
         # 
-        # - StatePath: the OSS path where the resource state is stored.
+        # - StatePath: the OSS address where the resource status is stored
         self.source_type = source_type
         # The data source status. Valid values:
-        # - **1**: online.
-        # - **0**: offline.
+        # - **1**: online
+        # - **0**: offline
         self.status = status
         # The status message.
         self.status_message = status_message

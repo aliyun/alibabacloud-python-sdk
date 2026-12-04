@@ -14,9 +14,9 @@ class GrantAgentUsersResponseBody(DaraModel):
     ):
         # The error code.
         self.code = code
-        # The number of authorization records processed in this request, including both newly created and updated records.
+        # The number of authorization records processed in this request, including newly created and updated records.
         self.granted_count = granted_count
-        # The description of the status code.
+        # The status code description.
         self.message = message
         # The request ID.
         self.request_id = request_id

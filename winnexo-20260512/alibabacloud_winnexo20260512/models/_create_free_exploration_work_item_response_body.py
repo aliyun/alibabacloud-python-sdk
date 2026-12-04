@@ -27,17 +27,17 @@ class CreateFreeExplorationWorkItemResponseBody(DaraModel):
         self.code = code
         # The ID of the collaboration workspace to which the work item belongs.
         self.collaboration_group_id = collaboration_group_id
-        # The actual group topic ID, which can be associated in queryWorkItemFeed. It cannot be used as a workItemId in Workflow.
+        # The actual group topic ID, which can be associated in queryWorkItemFeed. This ID cannot be used as a Workflow workItemId.
         self.conversation_id = conversation_id
-        # The user ID of the creator on the platform.
+        # The platform user ID of the creator.
         self.created_by_user_id = created_by_user_id
-        # The work item mode. The value is fixed to FREE_EXPLORATION.
+        # The work item mode. The value is fixed as FREE_EXPLORATION.
         self.item_type = item_type
-        # The actual members of the topic, including the creator. For public topics, members of the entire workspace are not enumerated.
+        # The actual topic members, including the creator. For public profiles, members of the entire workspace are not enumerated.
         self.member_user_ids = member_user_ids
         # The error description.
         self.message = message
-        # The request ID.
+        # The request tracking ID.
         self.request_id = request_id
         # The title of the work item.
         self.title = title

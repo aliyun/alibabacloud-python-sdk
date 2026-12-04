@@ -17,9 +17,9 @@ class UpdateSourceContentResponseBody(DaraModel):
     ):
         # The error code.
         self.code = code
-        # The description of the status code.
+        # The status code description.
         self.message = message
-        # The username.
+        # The user name.
         # 
         # This parameter is required.
         self.name = name
@@ -31,7 +31,7 @@ class UpdateSourceContentResponseBody(DaraModel):
         self.source_id = source_id
         # The source type of the dictionary file. Valid values:
         # - OSS: Object Storage Service (OSS).
-        # - ORIGIN: retains the previously uploaded dictionary.
+        # - ORIGIN: The previously uploaded dictionary is retained.
         # 
         # This parameter is required.
         self.source_type = source_type

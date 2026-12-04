@@ -16,7 +16,7 @@ class SaveGraphDraftBatchDefineShrinkRequest(DaraModel):
         tenant_id: str = None,
         yaml_edit: str = None,
     ):
-        # 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+        # The platform application token issued by the console. If this parameter is passed, the operation is executed as the user specified by opsUserId or opsUserCode.
         self.app_token = app_token
         # The list of draft change IDs.
         self.draft_change_ids_shrink = draft_change_ids_shrink
@@ -24,15 +24,15 @@ class SaveGraphDraftBatchDefineShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.graph_name = graph_name
-        # 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+        # The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
         self.ops_user_code = ops_user_code
-        # 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+        # The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
         self.ops_user_id = ops_user_id
         # The save mode.
         self.save_mode = save_mode
         # The tenant ID.
         self.tenant_id = tenant_id
-        # The raw YAML text of the graph schema trimmed by READ permissions, with $ref references retained within the authorized subgraph.
+        # The original YAML text of the graph schema trimmed based on READ permissions, which retains $ref within the authorized subgraph.
         # 
         # This parameter is required.
         self.yaml_edit = yaml_edit

@@ -23,7 +23,7 @@ class QueryWorkItemFeedResponseBody(DaraModel):
     ):
         # The business status code. A value of 200 indicates success.
         self.code = code
-        # The entries on the current page. The entryType determines the effective fields: WORK_ITEM maps to item, and TASK_GROUP maps to aggregation fields.
+        # The entries on the current page. The entryType field determines which fields take effect: item for WORK_ITEM, and aggregation fields for TASK_GROUP.
         self.entries = entries
         # Indicates whether more data is available.
         self.has_more = has_more
@@ -33,9 +33,9 @@ class QueryWorkItemFeedResponseBody(DaraModel):
         self.next_cursor = next_cursor
         # The request tracking ID.
         self.request_id = request_id
-        # The number of items in the visible pool by personal scope.
+        # The counts of items in the visible pool by personal scope.
         self.scope_counts = scope_counts
-        # The number of items in the visible pool by business status.
+        # The counts of items in the visible pool by business status.
         self.status_counts = status_counts
         # The total number of entries in the visible pool.
         self.total_entry_count = total_entry_count
@@ -138,7 +138,7 @@ class QueryWorkItemFeedResponseBodyEntries(DaraModel):
     ):
         # The entry type.
         self.entry_type = entry_type
-        # Indicates whether more child items are available.
+        # Indicates whether there are more child items to be displayed.
         self.has_more_children = has_more_children
         # The content of a regular work item row.
         self.item = item
@@ -281,7 +281,7 @@ class QueryWorkItemFeedResponseBodyEntriesItems(DaraModel):
         self.applied_status_version = applied_status_version
         # The list of input attachments.
         self.attachments = attachments
-        # The business status (seven states).
+        # The business status, which includes seven states.
         self.business_status = business_status
         # Indicates whether the caller can delete the item.
         self.can_delete = can_delete
@@ -295,7 +295,7 @@ class QueryWorkItemFeedResponseBodyEntriesItems(DaraModel):
         self.collaboration_group_id = collaboration_group_id
         # The list of user IDs of the collaborators.
         self.collaborator_user_ids = collaborator_user_ids
-        # The associated conversation ID.
+        # The ID of the associated conversation.
         self.conversation_id = conversation_id
         # The creation time, in ISO 8601 format.
         self.created_at = created_at
@@ -323,13 +323,13 @@ class QueryWorkItemFeedResponseBodyEntriesItems(DaraModel):
         self.last_processing_at = last_processing_at
         # Indicates whether the topic is a free exploration topic during the compatibility period.
         self.legacy_topic = legacy_topic
-        # The list of user IDs of visible members.
+        # The list of user IDs of the visible members.
         self.member_user_ids = member_user_ids
         # The modification time, in ISO 8601 format.
         self.modified_at = modified_at
         # The user ID of the owner.
         self.owner_user_id = owner_user_id
-        # The pinned status for the caller.
+        # The personal pinning status for the caller.
         self.pinned = pinned
         # The priority.
         self.priority = priority
@@ -337,21 +337,21 @@ class QueryWorkItemFeedResponseBodyEntriesItems(DaraModel):
         self.progress_completed = progress_completed
         # The total progress.
         self.progress_total = progress_total
-        # The task execution ID.
+        # The execution ID of the task.
         self.source_execution_id = source_execution_id
-        # The task source ID.
+        # The source ID of the task.
         self.source_task_id = source_task_id
-        # The task source name.
+        # The source name of the task.
         self.source_task_name = source_task_name
-        # The task trigger key.
+        # The trigger key of the task.
         self.source_trigger_key = source_trigger_key
-        # The task source type.
+        # The source type of the task.
         self.source_type = source_type
         # The title.
         self.title = title
         # The time zone when the task is triggered.
         self.trigger_timezone = trigger_timezone
-        # The task trigger time, in ISO 8601 format.
+        # The trigger time of the task, in ISO 8601 format.
         self.triggered_at = triggered_at
         # The optimistic version number.
         self.version = version
@@ -361,9 +361,9 @@ class QueryWorkItemFeedResponseBodyEntriesItems(DaraModel):
         self.visibility_source = visibility_source
         # The work item ID.
         self.work_item_id = work_item_id
-        # The workflow status projection (four states).
+        # The four-state projection of the workflow status.
         self.workflow_status = workflow_status
-        # The list of bound workflow template IDs.
+        # The list of IDs of the bound workflow templates.
         self.workflow_template_ids = workflow_template_ids
 
     def validate(self):
@@ -673,15 +673,15 @@ class QueryWorkItemFeedResponseBodyEntriesItemsAttachments(DaraModel):
         self.attachment_id = attachment_id
         # The content type.
         self.content_type = content_type
-        # The access URL of the attachment (prefixed with an OpenAPI 302 redirect).
+        # The access URL of the attachment, which is prefixed with an OpenAPI 302 redirect.
         self.ref_url = ref_url
-        # The attachment resource ID.
+        # The resource ID of the attachment.
         self.resource_id = resource_id
-        # The attachment resource type.
+        # The resource type of the attachment.
         self.resource_kind = resource_kind
-        # The attachment size in bytes.
+        # The size of the attachment in bytes.
         self.size_bytes = size_bytes
-        # The attachment title.
+        # The title of the attachment.
         self.title = title
 
     def validate(self):
@@ -795,7 +795,7 @@ class QueryWorkItemFeedResponseBodyEntriesItem(DaraModel):
         self.applied_status_version = applied_status_version
         # The list of input attachments.
         self.attachments = attachments
-        # The business status (seven states).
+        # The business status, which includes seven states.
         self.business_status = business_status
         # Indicates whether the caller can delete the item.
         self.can_delete = can_delete
@@ -809,7 +809,7 @@ class QueryWorkItemFeedResponseBodyEntriesItem(DaraModel):
         self.collaboration_group_id = collaboration_group_id
         # The list of user IDs of the collaborators.
         self.collaborator_user_ids = collaborator_user_ids
-        # The associated conversation ID.
+        # The ID of the associated conversation.
         self.conversation_id = conversation_id
         # The creation time, in ISO 8601 format.
         self.created_at = created_at
@@ -837,13 +837,13 @@ class QueryWorkItemFeedResponseBodyEntriesItem(DaraModel):
         self.last_processing_at = last_processing_at
         # Indicates whether the topic is a free exploration topic during the compatibility period.
         self.legacy_topic = legacy_topic
-        # The list of user IDs of visible members.
+        # The list of user IDs of the visible members.
         self.member_user_ids = member_user_ids
         # The modification time, in ISO 8601 format.
         self.modified_at = modified_at
         # The user ID of the owner.
         self.owner_user_id = owner_user_id
-        # The pinned status for the caller.
+        # The personal pinning status for the caller.
         self.pinned = pinned
         # The priority.
         self.priority = priority
@@ -851,21 +851,21 @@ class QueryWorkItemFeedResponseBodyEntriesItem(DaraModel):
         self.progress_completed = progress_completed
         # The total progress.
         self.progress_total = progress_total
-        # The task execution ID.
+        # The execution ID of the task.
         self.source_execution_id = source_execution_id
-        # The task source ID.
+        # The source ID of the task.
         self.source_task_id = source_task_id
-        # The task source name.
+        # The source name of the task.
         self.source_task_name = source_task_name
-        # The task trigger key.
+        # The trigger key of the task.
         self.source_trigger_key = source_trigger_key
-        # The task source type.
+        # The source type of the task.
         self.source_type = source_type
         # The title.
         self.title = title
         # The time zone when the task is triggered.
         self.trigger_timezone = trigger_timezone
-        # The task trigger time, in ISO 8601 format.
+        # The trigger time of the task, in ISO 8601 format.
         self.triggered_at = triggered_at
         # The optimistic version number.
         self.version = version
@@ -875,9 +875,9 @@ class QueryWorkItemFeedResponseBodyEntriesItem(DaraModel):
         self.visibility_source = visibility_source
         # The work item ID.
         self.work_item_id = work_item_id
-        # The workflow status projection (four states).
+        # The four-state projection of the workflow status.
         self.workflow_status = workflow_status
-        # The list of bound workflow template IDs.
+        # The list of IDs of the bound workflow templates.
         self.workflow_template_ids = workflow_template_ids
 
     def validate(self):
@@ -1187,15 +1187,15 @@ class QueryWorkItemFeedResponseBodyEntriesItemAttachments(DaraModel):
         self.attachment_id = attachment_id
         # The content type.
         self.content_type = content_type
-        # The access URL of the attachment (prefixed with an OpenAPI 302 redirect).
+        # The access URL of the attachment, which is prefixed with an OpenAPI 302 redirect.
         self.ref_url = ref_url
-        # The attachment resource ID.
+        # The resource ID of the attachment.
         self.resource_id = resource_id
-        # The attachment resource type.
+        # The resource type of the attachment.
         self.resource_kind = resource_kind
-        # The attachment size in bytes.
+        # The size of the attachment in bytes.
         self.size_bytes = size_bytes
-        # The attachment title.
+        # The title of the attachment.
         self.title = title
 
     def validate(self):

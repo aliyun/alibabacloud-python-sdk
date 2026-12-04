@@ -15,11 +15,11 @@ class UpdateChatSessionResponseBody(DaraModel):
         request_id: str = None,
         session: main_models.UpdateChatSessionResponseBodySession = None,
     ):
-        # The business status code. A value of 200 indicates success. A non-200 value indicates a backend error code (ERR.* / InvalidParameter.*).
+        # The business status code. A value of 200 indicates success. A backend error code such as ERR.* or InvalidParameter.* indicates failure.
         self.code = code
-        # The error description. This is empty when the request is successful.
+        # The error description. This field is empty if the request is successful.
         self.message = message
-        # The request trace ID.
+        # The request tracking ID.
         self.request_id = request_id
         # The session ID.
         self.session = session
@@ -80,25 +80,25 @@ class UpdateChatSessionResponseBodySession(DaraModel):
         title: str = None,
         updated_at: int = None,
     ):
-        # 会话归档状态 ACTIVE/ARCHIVING/ARCHIVED
+        # The session archiving status. Valid values: ACTIVE, ARCHIVING, and ARCHIVED.
         self.conversation_archive_status = conversation_archive_status
-        # 会话归档完成时间戳（秒）
+        # The timestamp when the session archiving is completed, in seconds.
         self.conversation_archived_time = conversation_archived_time
         # The creation time.
         self.created_at = created_at
         # The message ID.
         self.id = id
-        # Indicates whether the creation time exceeds 30 days.
+        # Indicates whether the session has expired, which means the creation time is more than 30 days ago.
         self.is_expired = is_expired
         # The associated object ID.
         self.metadata = metadata
-        # The abstract model name used by the session (quick/standard/flagship).
+        # The abstract model name used by the session, such as quick, standard, or flagship.
         self.model = model
         # The type.
         self.object = object
         # The associated object ID.
         self.object_id = object_id
-        # The operating object name.
+        # The operation object name.
         self.operating_object_name = operating_object_name
         # The title.
         self.title = title

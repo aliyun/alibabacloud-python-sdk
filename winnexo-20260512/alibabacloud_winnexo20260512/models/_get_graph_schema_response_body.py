@@ -17,21 +17,21 @@ class GetGraphSchemaResponseBody(DaraModel):
     ):
         # The response status code.
         self.code = code
-        # The graph name.
+        # The name of the graph.
         # 
         # This parameter is required.
         self.graph_name = graph_name
-        # The status code description.
+        # The description of the status code.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # The active QueryAgent registered schema ID corresponding to the graph. The value is null if not yet registered.
+        # The ID of the active QueryAgent registered schema that corresponds to the graph. The value is null if the schema is not registered.
         self.schema_id = schema_id
         # The version.
         # 
         # This parameter is required.
         self.schema_version = schema_version
-        # The raw YAML text of the Graph Schema trimmed by READ permissions, retaining $ref references within the authorized subgraph.
+        # The raw YAML text of the graph schema, trimmed based on READ permissions. The $ref references within the authorized subgraph are retained.
         # 
         # This parameter is required.
         self.yaml_edit = yaml_edit

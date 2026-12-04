@@ -21,7 +21,7 @@ class GetWorkItemAuditResponseBody(DaraModel):
         self.items = items
         # The common error description.
         self.message = message
-        # The request tracking ID.
+        # The request trace ID.
         self.request_id = request_id
 
     def validate(self):
@@ -86,13 +86,13 @@ class GetWorkItemAuditResponseBodyItems(DaraModel):
         title: str = None,
         todo_id: str = None,
     ):
-        # The list of field change details. Each item includes the changed field and its values before and after the change.
+        # The list of field change details. Each item contains the changed field and its values before and after the change.
         self.changes = changes
-        # The event description.
+        # The description of the event.
         self.description = description
         # The unique identifier of the audit event.
         self.event_id = event_id
-        # The audit event type, such as WORK_ITEM_UPDATED or TODO_COMPLETED.
+        # The event type of the audit event, such as WORK_ITEM_UPDATED or TODO_COMPLETED.
         self.event_type = event_type
         # The time when the event occurred, in ISO 8601 format.
         self.occurred_at = occurred_at
@@ -100,15 +100,15 @@ class GetWorkItemAuditResponseBodyItems(DaraModel):
         self.operator_name = operator_name
         # The user ID of the operator.
         self.operator_user_id = operator_user_id
-        # The list of questions to be confirmed related to the event.
+        # The list of pending questions involved in the event.
         self.questions = questions
-        # The event result payload as a JSON object. If no result is available, this field is empty.
+        # The result payload of the event, which is a JSON object. If no result is available, this value is empty.
         self.result_payload = result_payload
-        # The event status.
+        # The status of the event.
         self.status = status
-        # The event title.
+        # The title of the event.
         self.title = title
-        # The ID of the associated to-do item. If no to-do item is associated, an empty string is returned.
+        # The ID of the associated to-do item. If no to-do item is associated, this value is an empty string.
         self.todo_id = todo_id
 
     def validate(self):

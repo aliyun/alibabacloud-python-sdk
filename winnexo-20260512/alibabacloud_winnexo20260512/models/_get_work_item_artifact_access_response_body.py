@@ -13,9 +13,9 @@ class GetWorkItemArtifactAccessResponseBody(DaraModel):
     ):
         # The business status code. A value of 200 indicates success.
         self.code = code
-        # The error message.
+        # The error description.
         self.message = message
-        # The request ID.
+        # The request trace ID.
         self.request_id = request_id
 
     def validate(self):

@@ -18,11 +18,11 @@ class RerunWorkflowNodeResponseBody(DaraModel):
         run_id: str = None,
         state_version: int = None,
     ):
-        # The list of node keys affected by this rerun, which the caller can use to refresh data. This list is always included in a successful response and may be omitted in an error response.
+        # The list of node keys affected by this rerun, which the caller can use to refresh the nodes. This list is always included in a success response and may be omitted in an error response.
         self.affected_node_keys = affected_node_keys
         # The business status code. A value of 200 indicates success.
         self.code = code
-        # The error message.
+        # The error description.
         self.message = message
         # The current physical plan ID after the rerun. Rerunning a fixed planning node may generate a new plan. Use this value for subsequent queries.
         self.plan_id = plan_id
@@ -30,7 +30,7 @@ class RerunWorkflowNodeResponseBody(DaraModel):
         self.request_id = request_id
         # The current plan revision number after the rerun.
         self.revision = revision
-        # The current workflow run ID. This value remains unchanged when a fixed node generates a new revision.
+        # The current workflow run ID. This ID remains unchanged when a fixed node generates a new revision.
         self.run_id = run_id
         # The workflow state version after the rerun is accepted.
         self.state_version = state_version

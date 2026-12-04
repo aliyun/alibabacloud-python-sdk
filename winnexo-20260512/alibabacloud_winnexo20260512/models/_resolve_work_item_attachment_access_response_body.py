@@ -19,9 +19,9 @@ class ResolveWorkItemAttachmentAccessResponseBody(DaraModel):
         self.code = code
         # The expiration time of the URL in ISO 8601 format.
         self.expires_at = expires_at
-        # The error message.
+        # The error description.
         self.message = message
-        # The request ID.
+        # The request tracking ID.
         self.request_id = request_id
 
     def validate(self):

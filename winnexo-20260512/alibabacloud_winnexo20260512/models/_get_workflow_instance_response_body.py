@@ -43,15 +43,15 @@ class GetWorkflowInstanceResponseBody(DaraModel):
         self.collaboration_group_id = collaboration_group_id
         # The creation time of the logical instance in ISO 8601 format.
         self.created_at = created_at
-        # The first active node. This value is null when the instance reaches a terminal state.
+        # The first active node. This value is null in the terminal state.
         self.current_node = current_node
-        # All active nodes. Parallel DAGs are supported.
+        # All active nodes, which support parallel DAGs.
         self.current_nodes = current_nodes
-        # The time when the current plan reached a terminal state. This value is null if the plan has not ended.
+        # The time when the current plan reached the terminal state. This value is null if the plan has not ended.
         self.ended_at = ended_at
-        # The external initiator label. This label is not used for authentication.
+        # The external initiator label, which is not used for authentication.
         self.initiator = initiator
-        # The stable logical instance ID. This ID does not change when the work item is restarted.
+        # The stable logical instance ID, which remains unchanged when the work item is restarted.
         self.instance_id = instance_id
         # The user-visible error description from the unified POP response wrapper.
         self.message = message
@@ -67,11 +67,11 @@ class GetWorkflowInstanceResponseBody(DaraModel):
         self.review_status = review_status
         # The revision number of the current physical plan.
         self.revision = revision
-        # The current run ID. This ID changes after a restart.
+        # The current run ID, which changes after a restart.
         self.run_id = run_id
-        # The raw runtime status. Valid values: BUILDING, RUNNING, SUCCEEDED, FAILED, and CANCELLED.
+        # The raw runtime status, such as BUILDING, RUNNING, SUCCEEDED, FAILED, or CANCELLED.
         self.runtime_status = runtime_status
-        # The time when the current plan node started for the first time. This value is null if the node has not been executed.
+        # The time when the current plan node was first started. This value is null if the node has not been executed.
         self.started_at = started_at
         # The runtime status version.
         self.state_version = state_version
@@ -264,7 +264,7 @@ class GetWorkflowInstanceResponseBodyProgress(DaraModel):
     ):
         # The number of visible nodes that have succeeded or been skipped.
         self.completed_count = completed_count
-        # The total number of visible nodes in the current graph. This number is not fixed to six.
+        # The total number of visible nodes in the current graph, which is not fixed at six.
         self.total_count = total_count
 
     def validate(self):
@@ -305,7 +305,7 @@ class GetWorkflowInstanceResponseBodyCurrentNodes(DaraModel):
     ):
         # The display name of the current handler.
         self.handler = handler
-        # The identifier of the handler or digital worker.
+        # The identifier of the handler or digital employee.
         self.handler_id = handler_id
         # The nodeKey of the actual running node.
         self.node_id = node_id
@@ -378,7 +378,7 @@ class GetWorkflowInstanceResponseBodyCurrentNode(DaraModel):
     ):
         # The display name of the current handler.
         self.handler = handler
-        # The identifier of the handler or digital worker.
+        # The identifier of the handler or digital employee.
         self.handler_id = handler_id
         # The nodeKey of the actual running node.
         self.node_id = node_id

@@ -17,7 +17,7 @@ class GetWorkItemRunSummariesResponseBody(DaraModel):
     ):
         # The common business status code.
         self.code = code
-        # The execution summaries generated for the current plan and current turn. Previous summaries are not returned until new summaries are generated for affected nodes that are re-run.
+        # The run summaries generated for the current plan and current turn. Old summaries are not returned until new summaries are generated for rerun affected nodes.
         self.items = items
         # The common error description.
         self.message = message
@@ -93,43 +93,43 @@ class GetWorkItemRunSummariesResponseBodyItems(DaraModel):
         started_at: str = None,
         turn_seq: int = None,
     ):
-        # The ID of the node attempt.
+        # The node attempt ID.
         self.attempt_id = attempt_id
-        # The sequence number of the node attempt, starting from 1.
+        # The node attempt sequence number, starting from 1.
         self.attempt_seq = attempt_seq
-        # The ID of the executor.
+        # The executor ID.
         self.executor_id = executor_id
-        # The name of the executor.
+        # The executor name.
         self.executor_name = executor_name
         # The executor type, such as AGENT or HUMAN.
         self.executor_type = executor_type
-        # The end time of the node, in ISO 8601 format.
+        # The end time of the node, in ISO8601 format.
         self.finished_at = finished_at
         # The node key.
         self.node_key = node_key
-        # The name of the node.
+        # The node name.
         self.node_name = node_name
         # The node status, such as COMPLETED or FAILED.
         self.node_status = node_status
         # The ID of the associated physical plan.
         self.plan_id = plan_id
-        # The execution result of the node, as a JSON object.
+        # The node execution result, as a JSON object.
         self.result = result
-        # The content of the execution summary. This field is empty if the summary is not generated.
+        # The body of the run summary. This field is empty if the summary is not generated.
         self.run_summary = run_summary
-        # The reason for the execution summary failure. This field is empty if the generation is successful.
+        # The reason for the run summary failure. This field is empty if the generation is successful.
         self.run_summary_error = run_summary_error
-        # The generation time of the execution summary, in ISO 8601 format.
+        # The generation time of the run summary, in ISO8601 format.
         self.run_summary_generated_at = run_summary_generated_at
-        # The list of data sources referenced in the execution summary.
+        # The list of data sources referenced by the run summary.
         self.run_summary_sources = run_summary_sources
-        # The generation status of the execution summary, such as COMPLETED, FAILED, or PROCESSING.
+        # The generation status of the run summary, such as COMPLETED, FAILED, or PROCESSING.
         self.run_summary_status = run_summary_status
-        # The list of tools used in the execution summary.
+        # The list of tools used by the run summary.
         self.run_summary_tools = run_summary_tools
-        # The start time of the node, in ISO 8601 format.
+        # The start time of the node, in ISO8601 format.
         self.started_at = started_at
-        # The sequence number of the node turn, starting from 1.
+        # The node turn sequence number, starting from 1.
         self.turn_seq = turn_seq
 
     def validate(self):
@@ -274,7 +274,7 @@ class GetWorkItemRunSummariesResponseBodyItemsRunSummaryTools(DaraModel):
         name: str = None,
         type: str = None,
     ):
-        # The name of the tool.
+        # The tool name.
         self.name = name
         # The tool type, such as SKILL or MCP.
         self.type = type

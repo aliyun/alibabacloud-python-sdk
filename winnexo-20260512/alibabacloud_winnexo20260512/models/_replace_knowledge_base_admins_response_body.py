@@ -18,19 +18,19 @@ class ReplaceKnowledgeBaseAdminsResponseBody(DaraModel):
         principals: List[main_models.ReplaceKnowledgeBaseAdminsResponseBodyPrincipals] = None,
         request_id: str = None,
     ):
-        # 业务状态码：成功为 200，失败为后端错误码
+        # The response status code.
         self.code = code
-        # 知识库创建者
+        # The creator.
         self.creator = creator
-        # 已配置的知识库根目录业务 ID
+        # The folder ID.
         self.directory_id = directory_id
-        # 用户组展开和去重后的有效审批人
+        # The effective approvers after user groups are expanded and deduplicated.
         self.effective_approvers = effective_approvers
-        # 错误描述，成功时为空
+        # The returned message.
         self.message = message
-        # 配置完成后的管理员主体列表，包含创建者
+        # The configured administrator principals.
         self.principals = principals
-        # 请求追踪 ID
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):
@@ -118,15 +118,17 @@ class ReplaceKnowledgeBaseAdminsResponseBodyPrincipals(DaraModel):
         principal_type: str = None,
         source: str = None,
     ):
-        # 是否为不可移除的创建者
+        # The mutable property.
         self.immutable = immutable
-        # 用户 ID 或用户组 ID
+        # The employee ID of the person in charge. An empty value indicates that the person in charge is not modified.
         self.principal_id = principal_id
-        # 主体显示名称，无法解析时为空
+        # The principal name.
         self.principal_name = principal_name
-        # 主体类型：USER 或 USER_GROUP
+        # The principal type.
         self.principal_type = principal_type
-        # 权限来源：CREATOR 或 DIRECT
+        # The source of the knowledge base.
+        # 
+        # **XMD** represents a service group knowledge base.
         self.source = source
 
     def validate(self):
@@ -180,11 +182,11 @@ class ReplaceKnowledgeBaseAdminsResponseBodyEffectiveApprovers(DaraModel):
         user_id: int = None,
         user_name: str = None,
     ):
-        # 产生该审批权限的主体 ID 列表
+        # The list of principal IDs that grant the permissions.
         self.source_principal_ids = source_principal_ids
-        # 有效审批用户 ID
+        # The user ID.
         self.user_id = user_id
-        # 租户内显示名称，无法解析时为空
+        # The username.
         self.user_name = user_name
 
     def validate(self):
@@ -228,15 +230,15 @@ class ReplaceKnowledgeBaseAdminsResponseBodyCreator(DaraModel):
         principal_type: str = None,
         source: str = None,
     ):
-        # 是否为不可移除的创建者
+        # The mutable property.
         self.immutable = immutable
-        # 用户 ID 或用户组 ID
+        # The principal ID.
         self.principal_id = principal_id
-        # 主体显示名称，无法解析时为空
+        # The principal name.
         self.principal_name = principal_name
-        # 主体类型：USER 或 USER_GROUP
+        # The principal type.
         self.principal_type = principal_type
-        # 权限来源：CREATOR 或 DIRECT
+        # The content of the readme file.
         self.source = source
 
     def validate(self):

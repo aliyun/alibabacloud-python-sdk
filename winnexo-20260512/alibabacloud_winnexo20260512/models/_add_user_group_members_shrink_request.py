@@ -14,19 +14,19 @@ class AddUserGroupMembersShrinkRequest(DaraModel):
         user_group_id: str = None,
         user_ids_shrink: str = None,
     ):
-        # 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+        # The platform application token issued by the console. If you specify this parameter, the operation is performed as the user specified by opsUserId or opsUserCode.
         self.app_token = app_token
-        # 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+        # The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
         self.ops_user_code = ops_user_code
-        # 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+        # The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
         self.ops_user_id = ops_user_id
-        # The tenant ID. This is a common parameter. In winnexo-cli, pass this parameter explicitly by using `--tenant-id`.
+        # The tenant ID. This is a common parameter. You can explicitly pass this parameter by using the `--tenant-id` option in winnexo-cli.
         self.tenant_id = tenant_id
         # The ID of the target user group.
         # 
         # This parameter is required.
         self.user_group_id = user_group_id
-        # The list of platform user IDs to add. Supports single or batch input. Duplicate relationships are idempotent.
+        # The list of platform user IDs to be added. You can specify one or more user IDs. Duplicate IDs are processed in an idempotent manner.
         # 
         # This parameter is required.
         self.user_ids_shrink = user_ids_shrink

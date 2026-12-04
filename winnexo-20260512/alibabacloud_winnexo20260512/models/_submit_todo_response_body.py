@@ -17,7 +17,7 @@ class SubmitTodoResponseBody(DaraModel):
     ):
         # The array of answer values.
         self.code = code
-        # The completion time in ISO 8601 UTC format. This format differs from other fields formatted in UTC+8.
+        # The completion time in ISO 8601 UTC format. This format differs from other fields that use UTC+8 formatting.
         self.completed_at = completed_at
         # The user ID of the user who completed the task.
         self.completed_by_user_id = completed_by_user_id
@@ -27,7 +27,7 @@ class SubmitTodoResponseBody(DaraModel):
         self.request_id = request_id
         # The status after submission. The value is always COMPLETED.
         self.status = status
-        # The answer array. The original text of the question must align with the to-do question.
+        # The answer array. The original text of the question must align with the to-do task question.
         self.todo_id = todo_id
 
     def validate(self):

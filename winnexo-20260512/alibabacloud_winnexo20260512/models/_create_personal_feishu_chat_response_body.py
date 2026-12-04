@@ -18,7 +18,7 @@ class CreatePersonalFeishuChatResponseBody(DaraModel):
         source_id: str = None,
         status: str = None,
     ):
-        # The group chat session ID.
+        # The group chat ID.
         self.chat_id = chat_id
         # The status code.
         self.code = code
@@ -36,10 +36,10 @@ class CreatePersonalFeishuChatResponseBody(DaraModel):
         self.scope = scope
         # The source ID.
         self.source_id = source_id
-        # The signing status. Valid values:
-        # - CREATED: Created but not signed.
-        # - SUCCESS: Signed successfully.
-        # - STOP: Terminated.
+        # The subscription status. Valid values:
+        # - CREATED: Created but not subscribed.
+        # - SUCCESS: Subscribed.
+        # - STOP: Unsubscribed.
         self.status = status
 
     def validate(self):

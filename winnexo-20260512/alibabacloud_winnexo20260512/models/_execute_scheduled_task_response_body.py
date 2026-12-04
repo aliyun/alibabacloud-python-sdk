@@ -16,14 +16,15 @@ class ExecuteScheduledTaskResponseBody(DaraModel):
         request_id: str = None,
         task_execution: main_models.ExecuteScheduledTaskResponseBodyTaskExecution = None,
     ):
-        # 业务状态码：成功为 200，失败为后端错误码
+        # The business status code. A value of 200 indicates success, and other values indicate backend error codes.
         self.code = code
-        # 执行记录 ID
+        # The execution record ID.
         self.execution_id = execution_id
-        # 错误描述，成功时为空
+        # The error description. This field is empty if the request is successful.
         self.message = message
-        # 请求追踪 ID
+        # The request tracking ID.
         self.request_id = request_id
+        # The task execution metadata. This metadata can be passed through to the Chat pipeline to continue execution.
         self.task_execution = task_execution
 
     def validate(self):
@@ -89,20 +90,31 @@ class ExecuteScheduledTaskResponseBodyTaskExecution(DaraModel):
         tenant_id: str = None,
         user_id: str = None,
     ):
-        # 任务 AUTO 偏好：none=默认、performance=效果优先、credit=成本优先
+        # The AUTO preference for the task.
         self.auto_preference = auto_preference
+        # The billing ID used for the Chat callback to end billing. The format is BL-{tenantId}-{32-character hexadecimal string}. This field may be empty.
         self.billing_id = billing_id
+        # The ID of the collaboration group to which the task belongs. An empty value indicates a personal task.
         self.collaboration_group_id = collaboration_group_id
+        # Indicates whether web search is enabled.
         self.enable_web_search = enable_web_search
+        # The execution record ID.
         self.execution_id = execution_id
-        # 执行模型档位
+        # The execution model tier. Valid values: flagship, standard, and quick.
         self.model = model
+        # The list of digital employee names.
         self.operating_object_name = operating_object_name
+        # The list of associated skill codes.
         self.skill_codes = skill_codes
+        # The task ID.
         self.task_id = task_id
+        # The task name.
         self.task_name = task_name
+        # The task understanding content.
         self.task_understand = task_understand
+        # The ID of the tenant to which the task belongs.
         self.tenant_id = tenant_id
+        # The ID of the user who owns the task.
         self.user_id = user_id
 
     def validate(self):

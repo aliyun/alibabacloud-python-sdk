@@ -83,31 +83,31 @@ class UpdateUserInfoResponseBodyUser(DaraModel):
         user_code: str = None,
         user_id: int = None,
     ):
-        # The profile picture URL of the user.
+        # The user profile picture URL.
         self.avatar = avatar
         # Indicates whether the user is a super administrator.
         self.is_admin = is_admin
-        # Indicates whether the current logged-in tenant is a system tenant.
+        # Indicates whether the current logon tenant is a system tenant.
         self.is_system_tenant = is_system_tenant
-        # The language preference of the user.
+        # The user language preference.
         self.language_preference = language_preference
-        # The name of the user.
+        # The user name.
         self.name = name
-        # The service description of the user.
+        # The user service description.
         self.offering = offering
-        # The parsed result of the user service in JSON format.
+        # The user service parsing result in JSON format.
         self.parsed_offering = parsed_offering
-        # The role of the user.
+        # The user role.
         self.profile_role = profile_role
-        # The role description of the user.
+        # The user role description.
         self.profile_role_info = profile_role_info
-        # The self-introduction of the user.
+        # The user self-introduction.
         self.self_introduction = self_introduction
-        # The ID of the current tenant.
+        # The current tenant ID.
         self.tenant_id = tenant_id
         # The list of tenants to which the user belongs.
         self.tenant_list = tenant_list
-        # The name of the current tenant.
+        # The current tenant name.
         self.tenant_name = tenant_name
         # The user code.
         self.user_code = user_code

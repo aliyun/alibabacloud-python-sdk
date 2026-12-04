@@ -21,33 +21,32 @@ class UploadChatFileResponseBody(DaraModel):
         # The status code.
         self.code = code
         # The content type of the file. Valid values:
-        # 
-        # - **image**: Image.
-        # - **document**: General document.
-        # - **alidoc**: Alibaba document.
-        # - **text**: Text.
-        # - **video**: Video.
-        # - **audio**: Audio.
-        # - **archive**: Archive.
-        # - **app**: Application.
-        # - **link**: Shortcut.
-        # - **other**: Other.
+        # - **image**: image
+        # - **document**: general document
+        # - **alidoc**: AliDoc
+        # - **text**: text
+        # - **video**: video
+        # - **audio**: audio
+        # - **archive**: archive
+        # - **app**: application
+        # - **link**: shortcut
+        # - **other**: other
         self.content_type = content_type
         # The full path name of the file.
         self.file_name = file_name
-        # The publicly accessible URL of the AliDing online document.
+        # The publicly accessible URL of the DingTalk online document.
         self.file_public_url = file_public_url
         # The file record ID. This parameter is optional and corresponds to settings.file_record_id.
         self.file_record_id = file_record_id
-        # The Yida attachment address.
+        # The Yida attachment URL.
         self.file_url = file_url
-        # The description of the status code.
+        # The status code description.
         self.message = message
         # The object name.
         self.object_name = object_name
         # The request ID.
         self.request_id = request_id
-        # The signature URL.
+        # The signed URL.
         self.upload_signature_url = upload_signature_url
 
     def validate(self):

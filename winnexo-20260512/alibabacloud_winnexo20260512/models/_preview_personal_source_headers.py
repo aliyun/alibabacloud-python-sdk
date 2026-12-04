@@ -13,7 +13,7 @@ class PreviewPersonalSourceHeaders(DaraModel):
         request_id: str = None,
     ):
         self.common_headers = common_headers
-        # The request trace ID.
+        # The request tracking ID.
         # 
         # This parameter is required.
         self.request_id = request_id

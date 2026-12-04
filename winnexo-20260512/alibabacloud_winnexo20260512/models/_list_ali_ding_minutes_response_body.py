@@ -19,11 +19,11 @@ class ListAliDingMinutesResponseBody(DaraModel):
     ):
         # The response code.
         self.code = code
-        # Indicates whether more pages are available.
+        # Indicates whether there is a next page.
         self.has_more = has_more
-        # The location clusters.
+        # The location clustering.
         self.items = items
-        # The description of the status code.
+        # The status code description.
         self.message = message
         # The token for the next retrieval.
         self.next_cursor = next_cursor
@@ -105,11 +105,11 @@ class ListAliDingMinutesResponseBodyItems(DaraModel):
         self.duration_ms = duration_ms
         # The end timestamp, in milliseconds.
         self.end_time = end_time
-        # The DingTalk meeting minutes ID.
+        # The ID of the DingTalk meeting transcript.
         self.minutes_id = minutes_id
         # The start timestamp, in milliseconds.
         self.start_time = start_time
-        # The task status. Running is returned upon submission.
+        # The task status. The value Running is returned immediately after the task is submitted.
         self.status = status
         # The title of the scheduled meeting.
         self.title = title

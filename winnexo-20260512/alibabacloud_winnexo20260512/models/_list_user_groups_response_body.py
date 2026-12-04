@@ -18,7 +18,7 @@ class ListUserGroupsResponseBody(DaraModel):
         self.code = code
         # The list of top-level user groups.
         self.items = items
-        # The description of the status code.
+        # The status code description.
         self.message = message
         # The request ID.
         self.request_id = request_id

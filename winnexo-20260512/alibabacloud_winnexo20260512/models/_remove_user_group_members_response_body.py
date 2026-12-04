@@ -14,17 +14,17 @@ class RemoveUserGroupMembersResponseBody(DaraModel):
         requested_count: int = None,
         user_group_id: str = None,
     ):
-        # The number of member relationships actually removed.
+        # **The actual number of removed memberships.**
         self.affected_count = affected_count
         # The status code.
         self.code = code
-        # The description of the status code.
+        # The status code description.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # The number of requested members before deduplication.
+        # **The number of requested members before deduplication.**
         self.requested_count = requested_count
-        # The ID of the target user group.
+        # **The ID of the target user group.**
         self.user_group_id = user_group_id
 
     def validate(self):

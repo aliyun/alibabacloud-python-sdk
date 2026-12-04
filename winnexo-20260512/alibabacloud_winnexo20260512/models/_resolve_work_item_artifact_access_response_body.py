@@ -15,13 +15,13 @@ class ResolveWorkItemArtifactAccessResponseBody(DaraModel):
     ):
         # The business status code. A value of 200 indicates success.
         self.code = code
-        # The short-term signed download URL of the artifact. You can send a GET request directly to this URL before it expires.
+        # The short-term signed download URL for the artifact. You can send a GET request to this URL before it expires.
         self.download_url = download_url
         # The expiration time of the URL in ISO 8601 format.
         self.expires_at = expires_at
-        # The error message.
+        # The error description.
         self.message = message
-        # The request trace ID.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):

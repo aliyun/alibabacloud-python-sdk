@@ -21,22 +21,22 @@ class CreatePersonalAlidingKnowledgeBaseResponseBody(DaraModel):
         self.code = code
         # The directory ID.
         self.directory_id = directory_id
-        # The creation time in ISO 8601 format.
+        # The creation time in ISO8601 format.
         self.gmt_create = gmt_create
-        # The knowledge base URL. This echoes the input parameter for the caller to verify alignment.
+        # The knowledge base URL. This parameter echoes the input parameter to facilitate alignment for the caller.
         self.kb_url = kb_url
-        # The response message.
+        # The returned message.
         self.message = message
         # The name of the AI assistant.
         self.name = name
-        # The name of the digital employee (operating object name, optional).
+        # The name of the digital employee, which is the operating object name. This parameter is optional.
         self.operating_object_name = operating_object_name
         # The request ID.
         self.request_id = request_id
         # The status. Valid values:
         # 
-        # - 200: Succeeded.
-        # - 500: Failed.
+        # - 200: Success.
+        # - 500: Failure.
         self.status = status
 
     def validate(self):

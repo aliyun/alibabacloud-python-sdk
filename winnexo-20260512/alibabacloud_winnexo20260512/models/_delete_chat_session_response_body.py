@@ -18,7 +18,7 @@ class DeleteChatSessionResponseBody(DaraModel):
         self.code = code
         # Indicates whether the session is deleted.
         self.deleted = deleted
-        # Indicates whether the session is hard-deleted.
+        # Indicates whether the session is hard deleted.
         self.hard_delete = hard_delete
         # The status code description.
         self.message = message

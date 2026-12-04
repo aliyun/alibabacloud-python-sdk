@@ -34,7 +34,7 @@ class CreateWorkflowTemplateDraftVersionResponseBody(DaraModel):
         self.created_by_user_id = created_by_user_id
         # The template description.
         self.description = description
-        # The node dependency edges. Each item contains a from and to field, referencing stable step IDs.
+        # The node dependency edges. Each item contains from and to fields that reference stable step IDs.
         self.edges = edges
         # The current effective version number of the template. An empty value indicates that only a draft exists and it cannot be used for work items.
         self.effective_version = effective_version
@@ -42,15 +42,15 @@ class CreateWorkflowTemplateDraftVersionResponseBody(DaraModel):
         self.gmt_create = gmt_create
         # The modification time in ISO 8601 format.
         self.gmt_modified = gmt_modified
-        # The optional canvas layout, indexed by step ID. This field only affects the display and does not determine dependencies.
+        # The optional canvas layout, indexed by step ID. This field affects only the display and does not determine dependencies.
         self.layout = layout
         # The error description.
         self.message = message
-        # The step name. This field can be left empty for a draft and is required upon submission.
+        # The step name. This field can be empty for a draft but is required upon submission.
         self.name = name
         # The request tracking ID.
         self.request_id = request_id
-        # The schema version of the template. The current value is 2, which is independent of the business version vN.
+        # The template schema version. The current value is 2, which is independent of the business version vN.
         self.schema_version = schema_version
         # The ordered steps.
         self.steps = steps
@@ -206,7 +206,7 @@ class CreateWorkflowTemplateDraftVersionResponseBodySteps(DaraModel):
     ):
         # The model tier.
         self.model_mode = model_mode
-        # The step name. This field can be left empty for a draft and is required upon submission.
+        # The step name. This field can be empty for a draft but is required upon submission.
         self.name = name
         # The name of the agent owner.
         self.owner_agent_name = owner_agent_name
@@ -216,7 +216,7 @@ class CreateWorkflowTemplateDraftVersionResponseBodySteps(DaraModel):
         self.owner_type = owner_type
         # The user ID of the human owner.
         self.owner_user_id = owner_user_id
-        # Specifies whether to manually review deliverables. By default, this feature is disabled. It can only be enabled for digital workers, and review tasks are automatically sent to the owner.
+        # Specifies whether to manually review deliverables. Default value: false. This feature can be enabled only for digital workers. Review to-do items are automatically sent to the owner.
         self.review_output = review_output
         # The list of reviewer user IDs.
         self.reviewer_user_ids = reviewer_user_ids

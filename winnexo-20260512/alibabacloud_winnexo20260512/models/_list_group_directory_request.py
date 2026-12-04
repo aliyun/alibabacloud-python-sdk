@@ -22,31 +22,31 @@ class ListGroupDirectoryRequest(DaraModel):
         source_types: List[str] = None,
         tenant_id: str = None,
     ):
-        # 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+        # The platform application token issued by the console. If you specify this parameter, the operation is performed as the user specified by opsUserId or opsUserCode.
         self.app_token = app_token
-        # The ID of a visible directory within the space. If omitted or set to root, the internal root is queried. On the first query, the existing service initialization for the root directory is used.
+        # The ID of the visible directory in the workspace. If you omit this parameter or set it to root, the internal root directory is queried. For the first query, the existing service initialization for the root directory is used.
         self.directory_id = directory_id
-        # The collaboration space ID.
+        # The ID of the collaboration workspace.
         # 
         # This parameter is required.
         self.group_id = group_id
-        # 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+        # The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
         self.ops_user_code = ops_user_code
-        # 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+        # The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
         self.ops_user_id = ops_user_id
-        # The page number, starting from 1.
+        # The page number. Pages start from 1.
         self.page = page
         # The number of entries per page. Valid values: 1 to 100. Default value: 20.
         self.page_size = page_size
-        # The sort field within the group. Valid values: name, gmt_create, and gmt_modified. Directories are listed first.
+        # The field used to sort items within the group. Valid values: name, gmt_create, and gmt_modified. Directories are always listed first.
         self.sort_field = sort_field
         # The sort order within the group. Valid values: asc and desc. Directories are always listed first.
         self.sort_order = sort_order
-        # The resource status filter. Physical subdirectories are retained. Immediate reference directories are not returned when a status filter is set. This follows the existing behavior.
+        # The resource status filter. Physical child directories are retained. Direct reference directories are not returned when a status filter is applied. This follows the existing behavior.
         self.source_status = source_status
-        # The array of resource types. If values are specified, only resources are returned. If the array is empty or omitted, no type-based filtering is applied, and the existing resource type filtering logic is used.
+        # The array of resource types. If you specify this parameter, only resources are returned. If you leave this parameter empty or omit it, resources are not filtered by type, and the existing resource type filtering logic is used.
         self.source_types = source_types
-        # The tenant ID. This is a common parameter. If not specified, the default tenant of the caller is used.
+        # The tenant ID. This is a common parameter. If you do not specify this parameter, the default tenant of the caller is used.
         self.tenant_id = tenant_id
 
     def validate(self):

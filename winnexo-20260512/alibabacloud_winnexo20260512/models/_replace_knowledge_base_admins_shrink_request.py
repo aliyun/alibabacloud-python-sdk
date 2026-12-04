@@ -15,21 +15,21 @@ class ReplaceKnowledgeBaseAdminsShrinkRequest(DaraModel):
         user_group_ids_shrink: str = None,
         user_ids_shrink: str = None,
     ):
-        # 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+        # token
         self.app_token = app_token
-        # 企业知识库或内置帮助知识库根目录业务 ID
+        # The folder ID.
         # 
         # This parameter is required.
         self.directory_id = directory_id
-        # 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+        # The code of the operator.
         self.ops_user_code = ops_user_code
-        # 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+        # The ID of the operator.
         self.ops_user_id = ops_user_id
-        # 租户ID，公共参数；winnexo-cli 通过 --tenant-id 显式传入
+        # The ID of the tenant.
         self.tenant_id = tenant_id
-        # 管理员用户组 ID 列表；默认空列表表示清空用户组管理员
+        # The list of user groups.
         self.user_group_ids_shrink = user_group_ids_shrink
-        # 直接管理员的平台用户 ID 列表；默认空列表表示清空可变用户管理员，普通库创建者保留
+        # The list of users.
         self.user_ids_shrink = user_ids_shrink
 
     def validate(self):

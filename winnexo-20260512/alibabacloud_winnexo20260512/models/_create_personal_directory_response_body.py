@@ -20,27 +20,27 @@ class CreatePersonalDirectoryResponseBody(DaraModel):
         path: str = None,
         request_id: str = None,
     ):
-        # SUCCESS indicates success. In case of failure, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
+        # The result code. A value of SUCCESS indicates success. If the request fails, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
         self.code = code
-        # The description.
+        # The schedule description.
         self.description = description
-        # The folder ID.
+        # The directory ID.
         self.directory_id = directory_id
-        # The folder type.
+        # The directory type.
         self.directory_kind = directory_kind
         # The creation time.
         self.gmt_create = gmt_create
-        # The last modification time.
+        # The last update time.
         self.gmt_modified = gmt_modified
-        # The response message.
+        # The returned message.
         self.message = message
         # The name of the worksheet.
         self.name = name
-        # The name of the digital employee (operating object name, optional).
+        # The name of the digital employee (the name of the operating object, optional).
         self.operating_object_name = operating_object_name
-        # The folder ID.
+        # The directory ID.
         self.parent_directory_id = parent_directory_id
-        # The path.
+        # The table path.
         self.path = path
         # The request ID.
         self.request_id = request_id

@@ -17,17 +17,17 @@ class QueryPrimaryObjectDataResponseBody(DaraModel):
         request_id: str = None,
         total: int = None,
     ):
-        # The business status code. A value of 200 indicates success. A failure returns a backend error code (ERR.* / InvalidParameter.*).
+        # The business status code. A value of 200 indicates success. A backend error code, such as ERR.* or InvalidParameter.*, indicates failure.
         self.code = code
         # The list of incremental information.
         self.items = items
-        # The error description. This parameter is empty if the request is successful.
+        # The error message. This field is empty if the request is successful.
         self.message = message
         # The current page number.
         self.page = page
         # The number of entries per page.
         self.page_size = page_size
-        # The request trace ID.
+        # The request tracking ID.
         self.request_id = request_id
         # The total number of entries.
         self.total = total

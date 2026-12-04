@@ -17,7 +17,7 @@ class ExportWorkflowTemplateResponseBody(DaraModel):
     ):
         # The business status code. A value of 200 indicates success.
         self.code = code
-        # The error description.
+        # The error message.
         self.message = message
         # The request tracking ID.
         self.request_id = request_id
@@ -74,13 +74,13 @@ class ExportWorkflowTemplateResponseBodyTemplate(DaraModel):
         schema_version: int = None,
         steps: List[main_models.ExportWorkflowTemplateResponseBodyTemplateSteps] = None,
     ):
-        # The template description.
+        # The description of the template.
         self.description = description
-        # The node dependency edges. Each item contains from and to fields that reference stable step IDs.
+        # The node dependency edges. Each item contains from and to fields that reference stable stepIds.
         self.edges = edges
-        # The optional canvas layout, indexed by step ID. This only affects the display and does not determine dependencies.
+        # The optional canvas layout, indexed by stepId. This field only affects the display and does not determine dependencies.
         self.layout = layout
-        # The template name.
+        # The name of the template.
         self.name = name
         # The schema version of the template. The current value is 2, which is independent of the business version vN.
         self.schema_version = schema_version
@@ -162,27 +162,25 @@ class ExportWorkflowTemplateResponseBodyTemplateSteps(DaraModel):
     ):
         # The model tier.
         self.model_mode = model_mode
-        # The step name.
+        # The name of the step.
         self.name = name
         # The name of the agent owner.
         self.owner_agent_name = owner_agent_name
-        # The owner type. Valid values:
-        # - MEMBER: Human.
-        # - AGENT: Agent.
+        # The type of the owner. Valid values: MEMBER (human) and AGENT (agent).
         self.owner_type = owner_type
         # The user ID of the human owner.
         self.owner_user_id = owner_user_id
-        # Specifies whether to manually review the output. Default value: false. This can only be enabled for digital workers, and review tasks are automatically sent to the owner.
+        # Specifies whether to manually review the output. Default value: false. This feature can be enabled only for digital workers. When enabled, review tasks are automatically assigned to the owner.
         self.review_output = review_output
-        # The list of user IDs of the reviewers.
+        # The list of user IDs for the reviewers.
         self.reviewer_user_ids = reviewer_user_ids
-        # The step order.
+        # The sort order of the step.
         self.sort_order = sort_order
-        # The step processing instructions.
+        # The processing instructions for the step.
         self.specification = specification
-        # An ordered array of segments. Supports text, mention, skill, app, files, and web_search. Preserves reference identities and order.
+        # An ordered array of segments that supports text, mention, skill, app, files, and web_search. This field preserves the referenced identities and order.
         self.specification_json = specification_json
-        # The step ID.
+        # The ID of the step.
         self.step_id = step_id
 
     def validate(self):

@@ -19,9 +19,9 @@ class GenerateWorkflowTemplateDraftResponseBody(DaraModel):
         self.code = code
         # The generated non-persistent template draft.
         self.draft = draft
-        # The error message.
+        # The error description.
         self.message = message
-        # The request ID.
+        # The request tracking ID.
         self.request_id = request_id
 
     def validate(self):
@@ -74,15 +74,15 @@ class GenerateWorkflowTemplateDraftResponseBodyDraft(DaraModel):
         schema_version: int = None,
         steps: List[main_models.GenerateWorkflowTemplateDraftResponseBodyDraftSteps] = None,
     ):
-        # The description of the template.
+        # The template description.
         self.description = description
-        # The node dependency edges. Each item contains a from field and a to field, which reference stable step IDs.
+        # The node dependency edges. Each item contains from and to fields that reference stable step IDs.
         self.edges = edges
-        # The optional canvas layout, indexed by step ID. This field only affects the display and does not determine dependencies.
+        # The optional canvas layout, indexed by step ID. This parameter only affects the display and does not determine dependencies.
         self.layout = layout
-        # The name of the template.
+        # The template name.
         self.name = name
-        # The schema version of the template. The current value is 2, which is independent of the business version vN.
+        # The template structure version. The current value is 2, which is independent of the business version vN.
         self.schema_version = schema_version
         # The ordered steps.
         self.steps = steps
@@ -162,25 +162,23 @@ class GenerateWorkflowTemplateDraftResponseBodyDraftSteps(DaraModel):
     ):
         # The model tier.
         self.model_mode = model_mode
-        # The name of the step.
+        # The step name.
         self.name = name
         # The name of the agent owner.
         self.owner_agent_name = owner_agent_name
-        # The type of the owner. Valid values:
-        # - MEMBER: Human user.
-        # - AGENT: Agent.
+        # The owner type. Valid values: MEMBER (human) and AGENT (agent).
         self.owner_type = owner_type
         # The user ID of the human owner.
         self.owner_user_id = owner_user_id
-        # Specifies whether to manually review the output. Default value: false. This feature can only be enabled for digital workers. When enabled, review tasks are automatically sent to the owner.
+        # Specifies whether to manually review the output. Default value: false. This feature can be enabled only for digital workers, and review tasks are automatically sent to the owner.
         self.review_output = review_output
         # The list of user IDs of the reviewers.
         self.reviewer_user_ids = reviewer_user_ids
-        # The sort order of the step.
+        # The step order.
         self.sort_order = sort_order
-        # The processing instructions for the step.
+        # The step processing instructions.
         self.specification = specification
-        # The ordered array of fragments. Supported types include text, mention, skill, app, files, and web_search. This field preserves the referenced identities and the order.
+        # The ordered array of segments. Supported types include text, mention, skill, app, files, and web_search. The referenced identities and order are preserved.
         self.specification_json = specification_json
         # The step ID.
         self.step_id = step_id

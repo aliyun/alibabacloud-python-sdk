@@ -26,7 +26,7 @@ class ListAppResourceUserPermissionsResponseBody(DaraModel):
         self.message = message
         # The number of entries per page.
         self.page = page
-        # The permission filter.
+        # The permission point filter.
         self.page_size = page_size
         # The request tracking ID.
         self.request_id = request_id
@@ -104,7 +104,7 @@ class ListAppResourceUserPermissionsResponseBodyItems(DaraModel):
         resource_key: str = None,
         resource_type: str = None,
     ):
-        # The permission filter.
+        # The permission point filter.
         self.permissions = permissions
         # The resource key.
         self.resource_key = resource_key

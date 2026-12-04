@@ -30,7 +30,7 @@ class ListVisibleKnowledgeBaseContentsResponseBody(DaraModel):
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
-        # The total number of context libraries that match the query conditions.
+        # The total number of context libraries that meet the query conditions.
         self.total = total
 
     def validate(self):
@@ -126,7 +126,7 @@ class ListVisibleKnowledgeBaseContentsResponseBodyItems(DaraModel):
         self.gmt_create = gmt_create
         # The modification time.
         self.gmt_modified = gmt_modified
-        # The ID of the data item. When tabId and orgId are the same, itemId uniquely identifies a data item. The maximum length is 128 characters.
+        # The ID of the data item. If the tabId and orgId are the same, the itemId uniquely identifies a data item. The length cannot exceed 128 characters.
         self.item_id = item_id
         # The item type.
         self.item_type = item_type
@@ -134,15 +134,17 @@ class ListVisibleKnowledgeBaseContentsResponseBodyItems(DaraModel):
         self.name = name
         # The object bindings.
         self.object_bindings = object_bindings
-        # The number of resources in the FAILED state. This field is returned only when listing top-level knowledge base directories.
+        # The number of resources in the FAILED state. This parameter is returned only when the top-level directory list of the knowledge base is queried.
         self.source_failed_count = source_failed_count
-        # The knowledge base affiliation type. Valid values: aliding_kb_doc (DingTalk knowledge base document) and normal (common knowledge).
+        # The ownership type of the knowledge base. Valid values:
+        # - aliding_kb_doc: DingTalk knowledge base document.
+        # - normal: Common knowledge.
         self.source_kind = source_kind
-        # The number of resources in the READY state. This field is returned only when listing top-level knowledge base directories.
+        # The number of resources in the READY state. This parameter is returned only when the top-level directory list of the knowledge base is queried.
         self.source_ready_count = source_ready_count
-        # The resource status. This field has a value only when itemType is resource.
+        # The resource status. This parameter has a value only when itemType is set to resource.
         self.source_status = source_status
-        # The total number of resources under the directory and its subdirectories. This field is returned only when listing top-level knowledge base directories.
+        # The total number of resources in the directory and its subdirectories. This parameter is returned only when the top-level directory list of the knowledge base is queried.
         self.source_total_count = source_total_count
         # The source type.
         self.source_type = source_type
@@ -268,7 +270,7 @@ class ListVisibleKnowledgeBaseContentsResponseBodyItemsObjectBindings(DaraModel)
         object_type: str = None,
         object_type_name: str = None,
     ):
-        # The semantic graph name to which the object belongs. The object_id is unique within this graph.
+        # The name of the semantic graph to which the object belongs. The object_id is unique within this graph.
         self.graph_name = graph_name
         # The ID of the recommended item, which can be a **feedId** or a micro-application ID.
         self.object_id = object_id
@@ -276,7 +278,7 @@ class ListVisibleKnowledgeBaseContentsResponseBodyItemsObjectBindings(DaraModel)
         self.object_name = object_name
         # The data type.
         self.object_type = object_type
-        # The display name of the object type (such as "Customer"), parsed from the graph schema. The value is null when the cache is missed.
+        # The display name of the object type, such as "Customer". This name is parsed from the graph schema. If the cache is missing, the value is null.
         self.object_type_name = object_type_name
 
     def validate(self):

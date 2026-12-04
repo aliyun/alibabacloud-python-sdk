@@ -23,7 +23,7 @@ class GetCollaborationGroupOutputItemPreviewResponseBody(DaraModel):
         self.code = code
         # The text content or preview prompt. This field can be empty.
         self.content = content
-        # Indicates whether the preview is downgraded to a download preview.
+        # Indicates whether the preview is degraded to a download preview.
         self.degraded = degraded
         # The short-term signed download URL. This field can be empty. If the URL expires, call this operation again.
         self.download_url = download_url

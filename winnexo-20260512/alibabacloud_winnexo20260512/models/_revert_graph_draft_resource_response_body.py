@@ -14,11 +14,11 @@ class RevertGraphDraftResourceResponseBody(DaraModel):
     ):
         # The error code.
         self.code = code
-        # The prompt message.
+        # The message.
         self.message = message
-        # The request trace ID.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the draft is actually revoked (true / false).
+        # Indicates whether the draft was actually reverted.
         # 
         # This parameter is required.
         self.reverted = reverted

@@ -20,9 +20,9 @@ class GetScheduledTaskPushOptionsResponseBody(DaraModel):
         self.channels = channels
         # The status code.
         self.code = code
-        # The hint displayed when no third-party accounts are bound.
+        # The prompt message displayed when no third-party account is bound.
         self.empty_hint = empty_hint
-        # The response message.
+        # The message.
         self.message = message
         # The request ID.
         self.request_id = request_id
@@ -93,16 +93,16 @@ class GetScheduledTaskPushOptionsResponseBodyChannels(DaraModel):
         self.channel_name = channel_name
         # The notification method. Valid values:
         # 
-        # - **hdm_alarm_sms**: SMS.
-        # - **dingtalk**: DingTalk chatbot.
-        # - **hdm_alarm_sms_and_email**: SMS and email.
-        # - **hdm_alarm_sms,dingtalk**: SMS and DingTalk chatbot.
+        # - **hdm_alarm_sms**: SMS
+        # - **dingtalk**: DingTalk chatbot
+        # - **hdm_alarm_sms_and_email**: SMS and email
+        # - **hdm_alarm_sms,dingtalk**: SMS and DingTalk chatbot
         # 
         # This parameter is required.
         self.channel_type = channel_type
-        # The optional IM groups bound to this channel for the collaboration group. This value is empty when querying personal tasks.
+        # The optional IM groups bound to this channel for the collaboration group. This parameter is empty when querying personal tasks.
         self.im_groups = im_groups
-        # The supported methods: HEAD, GET, POST, PUT, DELETE, PATCH, OPTIONS.
+        # The supported methods: HEAD, GET, POST, PUT, DELETE, PATCH, and OPTIONS.
         self.methods = methods
 
     def validate(self):
@@ -168,9 +168,9 @@ class GetScheduledTaskPushOptionsResponseBodyChannelsMethods(DaraModel):
         method: str = None,
         name: str = None,
     ):
-        # The reason why the option is grayed out.
+        # The reason why the option is disabled.
         self.disabled_reason = disabled_reason
-        # Specifies whether the feature is enabled. This parameter is optional when type is set to web_search.
+        # Specifies whether the feature is enabled. This parameter is available when type is set to web_search.
         # 
         # This parameter is required.
         self.enabled = enabled
@@ -228,13 +228,13 @@ class GetScheduledTaskPushOptionsResponseBodyChannelsImGroups(DaraModel):
         im_group_name: str = None,
         mapping_id: int = None,
     ):
-        # The external IM group ID.
+        # The ID of the external IM group.
         # 
         # This parameter is required.
         self.im_group_id = im_group_id
-        # The external IM group name.
+        # The name of the external IM group.
         self.im_group_name = im_group_name
-        # The binding record ID of the IM group.
+        # The ID of the IM group binding record.
         # 
         # This parameter is required.
         self.mapping_id = mapping_id

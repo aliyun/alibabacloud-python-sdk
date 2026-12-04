@@ -27,7 +27,7 @@ class CreateUserResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # The user ID in the WINNEXO platform.
+        # The WINNEXO platform user ID.
         self.wn_user_id = wn_user_id
 
     def validate(self):

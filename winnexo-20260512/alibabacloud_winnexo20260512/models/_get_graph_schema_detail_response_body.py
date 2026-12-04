@@ -22,7 +22,7 @@ class GetGraphSchemaDetailResponseBody(DaraModel):
         schema_version: str = None,
         yaml_edit: str = None,
     ):
-        # The business description of the graph. An empty string is returned if this parameter is not configured.
+        # The business description of the graph. This is an empty string if not configured.
         self.business_profile = business_profile
         # The status code.
         self.code = code
@@ -40,15 +40,15 @@ class GetGraphSchemaDetailResponseBody(DaraModel):
         self.graph_name = graph_name
         # The status of the semantic graph.
         self.graph_status = graph_status
-        # Indicates whether the graph contains a draft.
+        # Indicates whether a draft is included.
         self.has_draft = has_draft
-        # The prompt message.
+        # The message.
         self.message = message
         # The request ID.
         self.request_id = request_id
         # The version.
         self.schema_version = schema_version
-        # The original YAML text of the graph schema trimmed by READ permission. The $ref references within the authorized subgraph are retained.
+        # The original YAML text of the graph schema trimmed based on READ permissions. The $ref within the authorized subgraph is retained.
         self.yaml_edit = yaml_edit
 
     def validate(self):

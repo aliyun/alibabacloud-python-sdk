@@ -13,15 +13,15 @@ class SyncOrgStructureResponseBody(DaraModel):
         status: str = None,
         task_id: int = None,
     ):
-        # The business status code. A value of 200 indicates success. A failure returns a backend error code (ERR.* / InvalidParameter.*).
+        # The business status code. A value of 200 indicates success. A failure returns a backend error code, such as ERR.* or InvalidParameter.*.
         self.code = code
-        # The error description. This value is empty when the request is successful.
+        # The error description. This field is empty when the request is successful.
         self.message = message
-        # The request trace ID.
+        # The request tracking ID.
         self.request_id = request_id
         # The initial status of the task.
         self.status = status
-        # The asynchronous synchronization task ID, used for polling the status through querySyncResult.
+        # The ID of the asynchronous synchronization task. You can use this ID to poll the status by calling querySyncResult.
         self.task_id = task_id
 
     def validate(self):

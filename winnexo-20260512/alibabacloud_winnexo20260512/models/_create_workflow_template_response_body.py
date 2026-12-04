@@ -34,7 +34,7 @@ class CreateWorkflowTemplateResponseBody(DaraModel):
         self.created_by_user_id = created_by_user_id
         # The template description.
         self.description = description
-        # The node dependency edges. Each item contains from and to fields that reference stable step IDs. An explicit empty array indicates no dependencies.
+        # The node dependency edges. Each item contains from and to, referencing stable stepIds. An explicit empty array indicates no dependencies.
         self.edges = edges
         # The current effective version number of the template. An empty value indicates that only a draft exists and the template cannot be used for work items.
         self.effective_version = effective_version
@@ -42,9 +42,9 @@ class CreateWorkflowTemplateResponseBody(DaraModel):
         self.gmt_create = gmt_create
         # The modification time in ISO 8601 format.
         self.gmt_modified = gmt_modified
-        # The optional canvas layout, indexed by step ID. This parameter only affects the display and does not determine dependencies.
+        # The optional canvas layout, indexed by stepId. This only affects the display and does not determine dependencies.
         self.layout = layout
-        # The error description.
+        # The error message.
         self.message = message
         # The template name.
         self.name = name
@@ -58,7 +58,7 @@ class CreateWorkflowTemplateResponseBody(DaraModel):
         self.template_id = template_id
         # The version number of the returned content.
         self.version = version
-        # The change description of the version. If the description for v1 is empty, the template description can be displayed.
+        # The change description of the version. If this field is empty for v1, the template description can be displayed.
         self.version_description = version_description
         # The version status. Valid values:
         # - DRAFT: Draft.
@@ -210,21 +210,21 @@ class CreateWorkflowTemplateResponseBodySteps(DaraModel):
         self.name = name
         # The name of the agent assignee.
         self.owner_agent_name = owner_agent_name
-        # The type of the assignee. Valid values:
+        # The assignee type. Valid values:
         # - MEMBER: Human.
         # - AGENT: Agent.
         self.owner_type = owner_type
         # The user ID of the human assignee.
         self.owner_user_id = owner_user_id
-        # Specifies whether to manually review the output. By default, this feature is disabled. It can only be enabled for digital workers, and review tasks are automatically sent to the assignee.
+        # Specifies whether to manually review the output. Default value: false. This feature can be enabled only for digital workers. Review tasks are automatically sent to the assignee.
         self.review_output = review_output
-        # The list of user IDs of the reviewers.
+        # The list of reviewer user IDs.
         self.reviewer_user_ids = reviewer_user_ids
         # The step order.
         self.sort_order = sort_order
-        # The processing instructions for the step.
+        # The step processing instructions.
         self.specification = specification
-        # The ordered array of fragments. Supported types include text, mention, skill, app, files, and web_search. The referenced identities and order are preserved.
+        # The ordered array of segments. Supports text, mention, skill, app, files, and web_search. Preserves reference identities and order.
         self.specification_json = specification_json
         # The step ID.
         self.step_id = step_id

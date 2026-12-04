@@ -37,11 +37,11 @@ class GetScheduledTaskExecutionDetailResponseBody(DaraModel):
     ):
         # The status code.
         self.code = code
-        # The completion time (ISO 8601).
+        # The completion time (ISO8601).
         self.completed_at = completed_at
-        # The complete execution content.
+        # The full execution content.
         self.content = content
-        # The ID of the actual session used for this task execution.
+        # The actual session ID used for this task execution.
         self.conversation_id = conversation_id
         # The creator.
         self.creator = creator
@@ -53,7 +53,7 @@ class GetScheduledTaskExecutionDetailResponseBody(DaraModel):
         self.execution_id = execution_id
         # The list of output files.
         self.files = files
-        # The creation time (ISO 8601).
+        # The creation time (ISO8601).
         self.gmt_create = gmt_create
         # The description of the status code.
         self.message = message
@@ -65,11 +65,11 @@ class GetScheduledTaskExecutionDetailResponseBody(DaraModel):
         self.output_content = output_content
         # The push status of the execution result.
         self.push_result = push_result
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
         # The list of associated skill codes.
         self.skill_codes = skill_codes
-        # The start time (ISO 8601).
+        # The start time (ISO8601).
         self.started_at = started_at
         # The execution status.
         self.status = status

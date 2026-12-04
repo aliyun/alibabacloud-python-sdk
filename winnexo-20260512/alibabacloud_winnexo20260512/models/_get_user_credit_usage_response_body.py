@@ -25,19 +25,19 @@ class GetUserCreditUsageResponseBody(DaraModel):
         self.credit_limit = credit_limit
         # The status code description.
         self.message = message
-        # The remaining credits in real time.
+        # The real-time remaining credits.
         self.remaining_credits = remaining_credits
         # The request ID.
         self.request_id = request_id
         # The shadow credit limit.
         self.shadow_credit_limit = shadow_credit_limit
-        # The remaining shadow credits in real time.
+        # The real-time remaining shadow credits.
         self.shadow_remaining_credits = shadow_remaining_credits
-        # The consumed shadow credits in real time.
+        # The real-time consumed shadow credits.
         self.shadow_used_credits = shadow_used_credits
         # The ID of the tenant to which the task belongs.
         self.tenant_id = tenant_id
-        # The consumed credits in real time.
+        # The real-time consumed credits.
         self.used_credits = used_credits
         # The user ID.
         self.user_id = user_id

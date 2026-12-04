@@ -18,7 +18,7 @@ class CreatePersonalFeishuDocResponseBody(DaraModel):
         source_id: str = None,
         status: str = None,
     ):
-        # SUCCESS indicates success. In case of failure, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
+        # The status code. A value of SUCCESS indicates success. For failures, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
         self.code = code
         # The folder ID.
         self.directory_id = directory_id
@@ -26,7 +26,7 @@ class CreatePersonalFeishuDocResponseBody(DaraModel):
         self.doc_url = doc_url
         # The creation time.
         self.gmt_create = gmt_create
-        # The status code description.
+        # The description of the status code.
         self.message = message
         # The name of the AI assistant.
         self.name = name

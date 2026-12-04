@@ -16,7 +16,7 @@ class TranscribeChatVoiceResponseBody(DaraModel):
         self.code = code
         # The description of the status code.
         self.message = message
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
         # The batch text to be translated.
         self.text = text

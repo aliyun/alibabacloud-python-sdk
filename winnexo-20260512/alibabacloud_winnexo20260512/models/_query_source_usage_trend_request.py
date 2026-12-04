@@ -24,31 +24,31 @@ class QuerySourceUsageTrendRequest(DaraModel):
         tenant_id: str = None,
         time_zone: str = None,
     ):
-        # 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+        # The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
         self.app_token = app_token
-        # The ID of the associated collaboration group, such as cg_101. If you specify this parameter, a group workspace task is created, and the caller must be a valid group member. If you leave this parameter empty, a personal task is created.
+        # The ID of the associated collaboration group, such as cg_101. If specified, a group workspace task is created, and the caller must be a valid group member. If left empty, a personal task is created.
         self.collaboration_group_id = collaboration_group_id
-        # The actual end timestamp of the live stream, in milliseconds.
+        # The actual end timestamp, in milliseconds.
         # 
         # This parameter is required.
         self.end_time = end_time
         # The event type.
         self.event_type = event_type
-        # The trend aggregation granularity. Valid values: DAY (daily), WEEK (weekly), and MONTH (monthly).
+        # The trend aggregation granularity. Valid values: DAY: daily, WEEK: weekly, and MONTH: monthly.
         self.granularity = granularity
         # The IDs of the knowledge base folders.
         self.knowledge_base_ids = knowledge_base_ids
-        # 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+        # The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
         self.ops_user_code = ops_user_code
-        # 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+        # The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
         self.ops_user_id = ops_user_id
         # The role scope type. Valid values:
-        # - **ALL_VISIBLE**: All members.
-        # - **PART_VISIBLE**: Partial members.
+        # - **ALL_VISIBLE**: All users.
+        # - **PART_VISIBLE**: Partial.
         # 
         # This parameter is required.
         self.scope_type = scope_type
-        # The IDs of the resource sources.
+        # The IDs of the sources.
         self.source_ids = source_ids
         # The resume channel source.
         self.source_name = source_name

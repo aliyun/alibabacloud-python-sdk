@@ -29,11 +29,9 @@ class CreateKnowledgeBaseFileResponseBody(DaraModel):
         self.name = name
         # The request ID.
         self.request_id = request_id
-        # The export scope. Valid values:
-        # - ALL: all.
-        # - SELECT: selected rows.
+        # The export scope. Valid values: ALL: all data. SELECT: selected rows.
         self.scope = scope
-        # The unique identifier on the business system side, which is the business ID.
+        # The unique identifier in the business system, which is the business ID.
         self.source_id = source_id
         # The store status.
         self.status = status

@@ -21,17 +21,17 @@ class GetScheduledTaskConversationRecordsResponseBody(DaraModel):
     ):
         # The response status code.
         self.code = code
-        # Indicates whether a next page exists.
+        # Indicates whether there is a next page.
         self.has_more = has_more
         # The description of the status code.
         self.message = message
         # The page number. Default value: 1. Minimum value: 1. Maximum value: 200.
         self.page = page
-        # The collaboration group ID, such as cg_101. If you specify this parameter, the data is returned by group dimension, and the caller must be a valid group member. If you do not specify this parameter, the data is returned by personal dimension, excluding group tasks.
+        # The collaboration group ID, such as cg_101. If this parameter is passed, the results are returned by group dimension, and the caller must be a valid group member. If this parameter is not passed, the results are returned by personal dimension, excluding group tasks.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
-        # The list of tasks.
+        # The task list.
         self.tasks = tasks
         # The total number of Logtail pipeline configurations in the current project.
         self.total = total
@@ -120,15 +120,15 @@ class GetScheduledTaskConversationRecordsResponseBodyTasks(DaraModel):
         timezone: str = None,
         trigger_type: str = None,
     ):
-        # Pre-filters by a single task. If you do not specify this parameter, the execution records of all visible tasks are returned.
+        # Pre-filters by a single task. If this parameter is not passed, the execution records of all visible tasks are returned.
         self.collaboration_group_id = collaboration_group_id
-        # The list of sessions.
+        # The session list.
         self.conversations = conversations
         # The cron expression.
         self.cron_expression = cron_expression
         # The description of the to-do card type.
         self.description = description
-        # Indicates whether public access is enabled.
+        # Indicates whether public access is allowed.
         self.is_open = is_open
         # The execution model tier. Valid values: flagship (Flagship), standard (Standard), and quick (Lightweight).
         self.model = model

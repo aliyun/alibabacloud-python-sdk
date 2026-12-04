@@ -25,7 +25,7 @@ class ConvertDirectConversationToWorkResponseBody(DaraModel):
         self.code = code
         # The session conversion record ID.
         self.conversion_id = conversion_id
-        # The number of converted conversation turns.
+        # The number of converted session rounds.
         self.converted_rounds = converted_rounds
         # The scope of the converted historical messages.
         self.history_scope = history_scope
@@ -33,7 +33,7 @@ class ConvertDirectConversationToWorkResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Specifies whether retries are supported.
+        # Indicates whether retries are supported.
         self.retryable = retryable
         # The source session version identifier.
         self.source_epoch = source_epoch
@@ -43,7 +43,7 @@ class ConvertDirectConversationToWorkResponseBody(DaraModel):
         self.status = status
         # The target work session ID.
         self.target_session_id = target_session_id
-        # The cutoff message sequence number for the conversion.
+        # The message sequence number up to which the conversion is performed.
         self.through_sequence = through_sequence
         # The work session mode.
         self.work_mode = work_mode

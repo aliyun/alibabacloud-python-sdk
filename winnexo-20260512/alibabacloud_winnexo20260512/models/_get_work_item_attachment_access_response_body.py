@@ -15,7 +15,7 @@ class GetWorkItemAttachmentAccessResponseBody(DaraModel):
         self.code = code
         # The error description.
         self.message = message
-        # The request ID.
+        # The request tracking ID.
         self.request_id = request_id
 
     def validate(self):

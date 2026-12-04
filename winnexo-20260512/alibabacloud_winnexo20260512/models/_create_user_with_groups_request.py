@@ -19,27 +19,27 @@ class CreateUserWithGroupsRequest(DaraModel):
         user_group_ids: List[str] = None,
         wn_account_id: str = None,
     ):
-        # 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+        # The platform application token issued by the console. If this parameter is passed, the operation is executed with the identity of the user specified by opsUserId or opsUserCode.
         self.app_token = app_token
-        # The display name of the user. The name must be unique within the tenant and cannot exceed 100 characters in length.
+        # The display name of the user. The name must be unique within the tenant and can be up to 100 characters in length.
         # 
         # This parameter is required.
         self.display_name = display_name
-        # 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+        # The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
         self.ops_user_code = ops_user_code
-        # 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+        # The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
         self.ops_user_id = ops_user_id
-        # The Base64-encoded password ciphertext encrypted by using the RSA-OAEP-SHA256 algorithm.
+        # The Base64-encoded ciphertext of the password encrypted by using the RSA-OAEP-SHA256 algorithm.
         # 
         # This parameter is required.
         self.password_encrypted = password_encrypted
-        # The list of initial system role codes. If this parameter is not specified, the `APPLICATION_USER` role is assigned by default.
+        # The list of initial system role codes. If this parameter is not passed, the default value is APPLICATION_USER.
         self.role_codes = role_codes
-        # The tenant ID. This is a common parameter. In winnexo-cli, pass this parameter explicitly by using `--tenant-id`.
+        # The tenant ID. This is a common parameter. For winnexo-cli, this parameter is explicitly passed by using `--tenant-id`.
         self.tenant_id = tenant_id
-        # The list of initial user group IDs. A maximum of 100 user group IDs can be specified. All user groups must belong to the current tenant.
+        # The list of initial user group IDs. You can specify up to 100 user group IDs. All user groups must belong to the current tenant.
         self.user_group_ids = user_group_ids
-        # The WINNEXO logon account. This parameter is a unique identifier and cannot be empty.
+        # The WINNEXO logon account. This is a unique identifier and cannot be empty.
         # 
         # This parameter is required.
         self.wn_account_id = wn_account_id

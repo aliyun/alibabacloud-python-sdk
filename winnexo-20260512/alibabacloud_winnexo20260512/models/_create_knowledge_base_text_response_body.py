@@ -19,7 +19,7 @@ class CreateKnowledgeBaseTextResponseBody(DaraModel):
     ):
         # The status code.
         self.code = code
-        # The folder ID.
+        # The directory ID.
         self.directory_id = directory_id
         # The creation time.
         self.gmt_create = gmt_create

@@ -1,3 +1,10 @@
+2026-12-04 Version: 1.12.0
+- Support API DeleteAgent.
+- Support API DeleteAgentSession.
+- Support API ListImGroupConversationMessages.
+- Support API ListManagedAgents.
+
+
 2026-11-26 Version: 1.11.0
 - Support API CreateKnowledgeBaseVoiceMeeting.
 - Support API ExecuteScheduledTask.

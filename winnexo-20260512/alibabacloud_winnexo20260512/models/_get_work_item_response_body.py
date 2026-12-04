@@ -63,9 +63,9 @@ class GetWorkItemResponseBody(DaraModel):
         self.acceptance_criteria = acceptance_criteria
         # The applied status version.
         self.applied_status_version = applied_status_version
-        # The list of input attachments.
+        # The list of attachments.
         self.attachments = attachments
-        # The business status (seven states).
+        # The business status, which consists of seven states.
         self.business_status = business_status
         # Indicates whether the caller can delete the work item.
         self.can_delete = can_delete
@@ -81,13 +81,13 @@ class GetWorkItemResponseBody(DaraModel):
         self.collaboration_group_id = collaboration_group_id
         # The list of user IDs of the collaborators.
         self.collaborator_user_ids = collaborator_user_ids
-        # The ID of the associated session.
+        # The ID of the associated conversation.
         self.conversation_id = conversation_id
         # The creation time, in ISO 8601 format.
         self.created_at = created_at
         # The user ID of the creator.
         self.created_by_user_id = created_by_user_id
-        # The creation source. Valid values: DEFAULT, TASK.
+        # The creation source. Valid values: DEFAULT and TASK.
         self.creation_type = creation_type
         # The ID of the current physical plan.
         self.current_plan_id = current_plan_id
@@ -107,7 +107,7 @@ class GetWorkItemResponseBody(DaraModel):
         self.item_type = item_type
         # The time when the work item last entered the processing state, in ISO 8601 format.
         self.last_processing_at = last_processing_at
-        # Indicates whether it is a legacy free exploration topic.
+        # Indicates whether the work item is a legacy free exploration topic during the compatibility period.
         self.legacy_topic = legacy_topic
         # The list of user IDs of the visible members.
         self.member_user_ids = member_user_ids
@@ -117,7 +117,7 @@ class GetWorkItemResponseBody(DaraModel):
         self.modified_at = modified_at
         # The user ID of the owner.
         self.owner_user_id = owner_user_id
-        # The personal pin status for the caller.
+        # The pin status for the caller.
         self.pinned = pinned
         # The priority.
         self.priority = priority
@@ -143,15 +143,15 @@ class GetWorkItemResponseBody(DaraModel):
         self.trigger_timezone = trigger_timezone
         # The trigger time of the task, in ISO 8601 format.
         self.triggered_at = triggered_at
-        # The optimistic version number.
+        # The optimistic lock version number.
         self.version = version
         # The visibility scope.
         self.visibility = visibility
-        # The source of the visibility scope. Valid values: SELF, TASK, TEMPLATE.
+        # The source of the visibility scope. Valid values: SELF, TASK, and TEMPLATE.
         self.visibility_source = visibility_source
         # The ID of the work item.
         self.work_item_id = work_item_id
-        # The four-state projection of the workflow status.
+        # The workflow status projection, which consists of four states.
         self.workflow_status = workflow_status
         # The list of IDs of the bound workflow templates.
         self.workflow_template_ids = workflow_template_ids
@@ -481,7 +481,7 @@ class GetWorkItemResponseBodyAttachments(DaraModel):
         self.attachment_id = attachment_id
         # The content type.
         self.content_type = content_type
-        # The access URL for the attachment (prefixed with an OpenAPI 302 redirect).
+        # The access URL of the attachment, which is prefixed with an OpenAPI 302 redirect.
         self.ref_url = ref_url
         # The resource ID of the attachment.
         self.resource_id = resource_id

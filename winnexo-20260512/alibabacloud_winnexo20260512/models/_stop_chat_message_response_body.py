@@ -18,7 +18,7 @@ class StopChatMessageResponseBody(DaraModel):
     ):
         # The status code.
         self.code = code
-        # The reason for stopping.
+        # The termination reason.
         self.finish_reason = finish_reason
         # The description of the status code.
         self.message = message

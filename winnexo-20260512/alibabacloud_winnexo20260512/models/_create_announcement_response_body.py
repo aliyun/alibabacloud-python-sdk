@@ -16,22 +16,22 @@ class CreateAnnouncementResponseBody(DaraModel):
         source_type: str = None,
         status: str = None,
     ):
-        # The business ID of the notice.
+        # The business ID of the announcement.
         self.announcement_id = announcement_id
         # The error code.
         self.code = code
         # The creator.
         self.created_by = created_by
-        # The prompt message.
+        # The message.
         self.message = message
-        # The publish time in ISO 8601 format. This field is empty for drafts.
+        # The publish time in ISO 8601 format. This parameter is empty for drafts.
         self.published_at = published_at
         # The request ID.
         self.request_id = request_id
-        # The source type of the dictionary file. Valid values: OSS: Object Storage Service (OSS). ORIGIN: retains the previously uploaded dictionary.
+        # The source type of the dictionary file. Valid values: OSS: Object Storage Service (OSS). ORIGIN: The previously uploaded dictionary is retained.
         self.source_type = source_type
-        # The refund status. You need to query and confirm the refund status during the refund process. Valid values:
-        # - SUCCESS: All succeeded.
+        # The refund status. If a refund is in progress, you must query and confirm the refund status. Valid values:
+        # - SUCCESS: All successful.
         # - FAIL: Failed.
         # - WAIT_PAY: Waiting for refund.
         # - EXPIRE: Expired.

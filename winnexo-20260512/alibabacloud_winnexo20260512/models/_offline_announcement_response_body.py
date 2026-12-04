@@ -18,19 +18,19 @@ class OfflineAnnouncementResponseBody(DaraModel):
     ):
         # The business ID of the announcement.
         self.announcement_id = announcement_id
-        # Indicates whether the status was changed.
+        # Indicates whether a change was made.
         self.changed = changed
         # The status code.
         self.code = code
         # The last update time.
         self.gmt_modified = gmt_modified
-        # The prompt message.
+        # The message.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # The data source status after re-parsing.
+        # The status of the re-parsed data source.
         self.status = status
-        # The user who performed the update.
+        # The updater.
         self.updated_by = updated_by
 
     def validate(self):

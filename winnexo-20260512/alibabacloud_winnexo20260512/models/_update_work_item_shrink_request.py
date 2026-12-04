@@ -26,9 +26,9 @@ class UpdateWorkItemShrinkRequest(DaraModel):
     ):
         # The acceptance criteria.
         self.acceptance_criteria = acceptance_criteria
-        # 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+        # The platform application token issued by the console. If specified, the operation is executed as the user specified by opsUserId or opsUserCode.
         self.app_token = app_token
-        # The stable references for the attachments.
+        # The stable references for the input attachments.
         self.attachments_shrink = attachments_shrink
         # The ID of the collaboration space.
         # 
@@ -44,11 +44,11 @@ class UpdateWorkItemShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.expected_version = expected_version
-        # 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+        # The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
         self.ops_user_code = ops_user_code
-        # 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+        # The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
         self.ops_user_id = ops_user_id
-        # The user ID of the owner. If not specified, the user ID of the caller is used.
+        # The user ID of the owner. If not specified, the default value is the ID of the caller.
         self.owner_user_id = owner_user_id
         # The scheduling priority.
         self.priority = priority
@@ -62,7 +62,7 @@ class UpdateWorkItemShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.work_item_id = work_item_id
-        # The list of bound workflow template IDs. If not specified, the existing bindings are retained. If an empty array is provided, the bindings are cleared.
+        # The list of IDs of the bound workflow templates. If this parameter is not specified, the existing bindings are retained. If an empty array is passed, the bindings are cleared.
         self.workflow_template_ids_shrink = workflow_template_ids_shrink
 
     def validate(self):

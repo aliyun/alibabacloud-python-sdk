@@ -19,7 +19,7 @@ class CreateGroupAliDingChatResponseBody(DaraModel):
         source_id: str = None,
         status: str = None,
     ):
-        # The session ID, typically used for JSSDK.
+        # The chat ID, typically used for JSSDK.
         self.chat_id = chat_id
         # The response code.
         self.code = code
@@ -31,17 +31,17 @@ class CreateGroupAliDingChatResponseBody(DaraModel):
         self.group_id = group_id
         # The error details.
         self.message = message
-        # The bot name.
+        # The name of the bot.
         self.name = name
         # The request ID.
         self.request_id = request_id
         # The permission scope.
         self.scope = scope
-        # The unique identifier on the business system side, that is, the business ID.
+        # The unique identifier in the business system, which is the business ID.
         self.source_id = source_id
         # The signing status. Valid values:
         # - CREATED: Created but not signed.
-        # - SUCCESS: Signed.
+        # - SUCCESS: Signed successfully.
         # - STOP: Terminated.
         self.status = status
 

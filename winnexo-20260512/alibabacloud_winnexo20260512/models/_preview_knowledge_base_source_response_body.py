@@ -19,21 +19,21 @@ class PreviewKnowledgeBaseSourceResponseBody(DaraModel):
     ):
         # The status code.
         self.code = code
-        # The text content. This is used for the CONTENT type.
+        # The text content. This parameter is used for the CONTENT type.
         self.content = content
-        # The file name extension. This is used for the OSS_IMM type.
+        # The file name extension. This parameter is used for the OSS_IMM type.
         self.file_ext = file_ext
-        # The file name. This is used for the OSS_IMM type.
+        # The file name. This parameter is used for the OSS_IMM type.
         self.file_name = file_name
-        # The description of the status code.
+        # The status code description.
         self.message = message
-        # The preview type. Valid values: OSS_IMM, IMAGE, AUDIO, VIDEO, HTML, DING_TALK, VOICE_MEETING, CONTENT.
+        # The preview type. Valid values: OSS_IMM, IMAGE, AUDIO, VIDEO, HTML, DING_TALK, VOICE_MEETING, and CONTENT.
         self.preview_type = preview_type
-        # The preview URL. This is used for the OSS_IMM, DING_TALK, and VOICE_MEETING types.
+        # The preview URL. This parameter is used for the OSS_IMM, DING_TALK, and VOICE_MEETING types.
         self.preview_url = preview_url
-        # The public download URL of the file.
+        # The public download URL, which is the URL of the downloadable file.
         self.public_url = public_url
-        # The request trace ID.
+        # The request tracking ID.
         self.request_id = request_id
 
     def validate(self):

@@ -20,11 +20,11 @@ class CreatePersonalAlidingDocResponseBody(DaraModel):
     ):
         # The response code.
         self.code = code
-        # The folder ID.
+        # The directory ID.
         self.directory_id = directory_id
         # The publicly accessible URL of the AliDing online document.
         self.file_public_url = file_public_url
-        # The timestamp when the customer group was created. Unit: milliseconds.
+        # The timestamp when the customer group was created, in milliseconds.
         self.gmt_create = gmt_create
         # The response message.
         self.message = message
@@ -34,11 +34,10 @@ class CreatePersonalAlidingDocResponseBody(DaraModel):
         self.request_id = request_id
         # The permission scope.
         self.scope = scope
-        # The unique ID on the business system side, which is the business ID.
+        # The unique identifier on the business system side, which is the business ID.
         self.source_id = source_id
         # The call status. Valid values:
-        # 
-        # - **PENDING**: Waiting for a receipt.
+        # - **PENDING**: Waiting for receipt.
         # - **SUCCESS**: Successful.
         # - **FAILED**: Failed.
         # - **TIMEOUT**: Timed out.

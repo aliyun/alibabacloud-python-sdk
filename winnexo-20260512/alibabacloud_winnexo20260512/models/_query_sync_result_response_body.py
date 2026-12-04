@@ -26,29 +26,29 @@ class QuerySyncResultResponseBody(DaraModel):
     ):
         # The response status code.
         self.code = code
-        # The time when the task was completed (ISO 8601 format).
+        # The task completion time in ISO 8601 format.
         self.completed_at = completed_at
         # The enterprise identifier.
         self.corp_id = corp_id
         # The department synchronization statistics. This field has a value when the task is completed.
         self.dept_stats = dept_stats
-        # The execution duration, in seconds.
+        # The execution duration in seconds.
         self.duration_seconds = duration_seconds
         # The error message.
         self.error_message = error_message
         # The member synchronization statistics. This field has a value when syncMembers is set to true and the task is completed.
         self.member_stats = member_stats
-        # The description of the status code.
+        # The status code description.
         self.message = message
         # The platform type.
         self.platform_type = platform_type
-        # The request trace ID.
+        # The request tracking ID.
         self.request_id = request_id
-        # The time when the task started (ISO 8601 format).
+        # The task execution start time in ISO 8601 format.
         self.started_at = started_at
         # The task status. Valid values: PENDING, RUNNING, COMPLETED, FAILED, TIMEOUT, and CANCELED.
         self.status = status
-        # The time when the task was submitted (ISO 8601 format).
+        # The task submission time in ISO 8601 format.
         self.submitted_at = submitted_at
         # The intelligent meeting summary content.
         self.summary = summary

@@ -21,19 +21,19 @@ class GetAliDingMinutesContentResponseBody(DaraModel):
     ):
         # The status code.
         self.code = code
-        # The description of the status code.
+        # The status code description.
         self.message = message
-        # The DingTalk minutes ID.
+        # The DingTalk meeting minutes ID.
         self.minutes_id = minutes_id
         # The request ID.
         self.request_id = request_id
-        # The intelligent meeting summary content.
+        # The content of the intelligent meeting summary.
         self.summary = summary
         # The new session title.
         self.title = title
-        # The to-do item details.
+        # The content of the to-do details.
         self.todo_content = todo_content
-        # The speech-type execution parameters.
+        # The execution parameters for the speech type.
         self.transcription = transcription
 
     def validate(self):

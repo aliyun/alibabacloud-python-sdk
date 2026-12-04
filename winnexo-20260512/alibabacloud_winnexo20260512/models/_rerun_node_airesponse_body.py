@@ -19,13 +19,13 @@ class RerunNodeAIResponseBody(DaraModel):
         self.code = code
         # The physical instance ID.
         self.instance_id = instance_id
-        # The error message.
+        # The error description.
         self.message = message
         # The key of the node scheduled for rerun.
         self.node_id = node_id
-        # The request trace ID.
+        # The request tracking ID.
         self.request_id = request_id
-        # Indicates whether the rerun request is accepted. A value of true indicates that the rerun is accepted, but does not mean that the AI has completed the task. Failures are returned through the Code and Message fields.
+        # Indicates whether the rerun request is accepted. A value of true indicates acceptance but does not mean that the AI task is complete. Failures are returned in the Code and Message fields.
         self.rerun_accepted = rerun_accepted
         # The state version.
         self.state_version = state_version

@@ -17,17 +17,17 @@ class MoveGroupResourceResponseBody(DaraModel):
     ):
         # The business status code. A value of 200 indicates success.
         self.code = code
-        # The collaboration space ID.
+        # The ID of the collaboration workspace.
         self.group_id = group_id
         # The error description.
         self.message = message
-        # The request trace ID.
+        # The request tracking ID.
         self.request_id = request_id
-        # The directory ID before the move.
+        # The ID of the directory before the move.
         self.source_directory_id = source_directory_id
-        # The ID of the moved resource. This value remains unchanged before and after the move.
+        # The ID of the moved resource. The ID remains unchanged before and after the move.
         self.source_id = source_id
-        # The directory ID after the move.
+        # The ID of the directory after the move.
         self.target_directory_id = target_directory_id
 
     def validate(self):

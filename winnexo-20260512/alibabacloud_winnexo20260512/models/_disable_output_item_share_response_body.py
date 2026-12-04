@@ -24,7 +24,7 @@ class DisableOutputItemShareResponseBody(DaraModel):
     ):
         # The status code.
         self.code = code
-        # The description of the status code.
+        # The status code description.
         self.message = message
         # The output item ID.
         self.output_item_id = output_item_id
@@ -34,13 +34,13 @@ class DisableOutputItemShareResponseBody(DaraModel):
         self.share_access_type = share_access_type
         # Indicates whether sharing is enabled.
         self.share_enabled = share_enabled
-        # The time when sharing was most recently enabled, in ISO 8601 format.
+        # The ISO 8601 time when sharing was most recently enabled.
         self.share_enabled_at = share_enabled_at
-        # The relative path for internal sharing. This value is empty when sharing is disabled.
+        # The relative path for in-site sharing. Empty when sharing is disabled.
         self.share_path = share_path
-        # The sharing token. This token exists when sharing is enabled and can be used to access the public sharing preview API operation.
+        # The share token, which exists when sharing is enabled. You can use this token to access the public share preview API.
         self.share_token = share_token
-        # The current absolute sharing URL. This value is empty when sharing is disabled.
+        # The current absolute share URL. Empty when sharing is disabled.
         self.share_url = share_url
         # The list of specified user group IDs from the most recent configuration.
         self.share_user_group_ids = share_user_group_ids

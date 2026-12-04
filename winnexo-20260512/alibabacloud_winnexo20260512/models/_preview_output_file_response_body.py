@@ -42,7 +42,7 @@ class PreviewOutputFileResponseBody(DaraModel):
         self.download_url = download_url
         # The file name extension. This parameter is used for the OSS_IMM type.
         self.file_ext = file_ext
-        # The modification time in ISO8601 format.
+        # The modification time in ISO 8601 format.
         self.gmt_modified = gmt_modified
         # The output name.
         self.item_name = item_name
@@ -224,13 +224,13 @@ class PreviewOutputFileResponseBodyVersion(DaraModel):
     ):
         # The number of remaining seats.
         self.availability = availability
-        # Specifies whether the model supports multiple tool calls in a single response.
+        # Specifies whether the model supports initiating multiple tool calls in a single response.
         self.capabilities = capabilities
         # The content revision number.
         self.content_revision = content_revision
         # Indicates whether the version is the latest version.
         self.is_latest = is_latest
-        # The ID of the current latest version.
+        # The ID of the latest version.
         self.latest_version_id = latest_version_id
         # The read state of the version.
         self.read_state = read_state
@@ -329,17 +329,17 @@ class PreviewOutputFileResponseBodyVersionCapabilities(DaraModel):
         can_save_as_knowledge: bool = None,
         can_share: bool = None,
     ):
-        # Indicates whether the version can be opened in a browser.
+        # Specifies whether the version can be opened in a browser.
         self.can_browser_open = can_browser_open
-        # Indicates whether the version can be downloaded.
+        # Specifies whether the version can be downloaded.
         self.can_download = can_download
-        # Indicates whether the course can be edited or deleted.
+        # Specifies whether the course can be edited or deleted.
         self.can_edit = can_edit
-        # Indicates whether the version can be restored to the latest version.
+        # Specifies whether the version can be restored to the latest version.
         self.can_restore = can_restore
-        # Indicates whether the version can be saved as knowledge.
+        # Specifies whether the version can be saved as knowledge.
         self.can_save_as_knowledge = can_save_as_knowledge
-        # Indicates whether the version can be shared.
+        # Specifies whether the version can be shared.
         self.can_share = can_share
 
     def validate(self):
@@ -410,9 +410,9 @@ class PreviewOutputFileResponseBodySlides(DaraModel):
         # The slide order.
         self.slide_index = slide_index
         # The signing status. Valid values:
-        # - CREATED: created but not signed
-        # - SUCCESS: signed successfully
-        # - STOP: terminated
+        # - CREATED: Created but not signed.
+        # - SUCCESS: Signed.
+        # - STOP: Terminated.
         self.status = status
 
     def validate(self):

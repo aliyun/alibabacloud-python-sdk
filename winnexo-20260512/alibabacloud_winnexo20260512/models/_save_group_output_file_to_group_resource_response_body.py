@@ -81,11 +81,11 @@ class SaveGroupOutputFileToGroupResourceResponseBodyResults(DaraModel):
     ):
         # The business error code (i18n key), returned when the operation fails.
         self.error_code = error_code
-        # The error description (internationalized based on the request locale), returned when the operation fails.
+        # The error description, returned when the operation fails. The description is internationalized based on the requested locale.
         self.error_message = error_message
-        # The output item ID.
+        # The deliverable detail ID.
         self.item_id = item_id
-        # The sourceId of the newly created resource, returned when the operation is successful.
+        # The source ID of the newly created resource, returned when the operation is successful.
         self.source_id = source_id
         # Indicates whether the operation is successful.
         self.success = success

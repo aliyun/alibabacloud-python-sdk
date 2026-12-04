@@ -15,25 +15,25 @@ class QuerySemanticKnowledgeRequest(DaraModel):
         query: str = None,
         tenant_id: str = None,
     ):
-        # The digital human name. Call listAuthorizedAgents first to retrieve the list of USE permissions.
+        # The name of the agent. You can call listAuthorizedAgents to obtain the list of USE permissions.
         # 
         # This parameter is required.
         self.agent_name = agent_name
-        # 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+        # The platform application token issued by the console. If provided, the operation is executed as the user specified by opsUserId or opsUserCode.
         self.app_token = app_token
-        # The knowledge graph name. Call listGraphs first to retrieve available graphs.
+        # The name of the graph. You can call listGraphs to obtain the graph name.
         # 
         # This parameter is required.
         self.graph_name = graph_name
-        # 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+        # The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
         self.ops_user_code = ops_user_code
-        # 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+        # The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
         self.ops_user_id = ops_user_id
-        # The natural language query question.
+        # The natural language query.
         # 
         # This parameter is required.
         self.query = query
-        # The tenant ID. This is a common parameter. In winnexo-cli, pass it explicitly with --tenant-id.
+        # The tenant ID. This is a common parameter. For winnexo-cli, pass it explicitly by using --tenant-id.
         # 
         # This parameter is required.
         self.tenant_id = tenant_id

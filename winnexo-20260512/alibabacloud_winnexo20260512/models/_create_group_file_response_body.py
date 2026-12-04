@@ -20,11 +20,11 @@ class CreateGroupFileResponseBody(DaraModel):
     ):
         # The error code.
         self.code = code
-        # The folder ID.
+        # The directory ID.
         self.directory_id = directory_id
         # The creation timestamp of the customer group, in milliseconds.
         self.gmt_create = gmt_create
-        # The project group ID.
+        # The group ID.
         self.group_id = group_id
         # The error details.
         self.message = message
@@ -36,10 +36,10 @@ class CreateGroupFileResponseBody(DaraModel):
         self.scope = scope
         # The source ID.
         self.source_id = source_id
-        # The signing status. Valid values:
+        # The signing status.
         # - CREATED: Created but not signed.
-        # - SUCCESS: Signed successfully.
-        # - STOP: Terminated.
+        # - SUCCESS: Signing succeeded.
+        # - STOP: Unsigned (terminated).
         self.status = status
 
     def validate(self):

@@ -17,17 +17,17 @@ class RenameKnowledgeBaseSourceResponseBody(DaraModel):
     ):
         # The status code.
         self.code = code
-        # The last modified time.
+        # The last update time.
         self.gmt_modified = gmt_modified
         # The description of the status code.
         self.message = message
         # The file name.
         self.name = name
-        # The request trace ID.
+        # The request ID.
         self.request_id = request_id
         # The data source ID.
         self.source_id = source_id
-        # The data source status after re-parsing.
+        # The status of the data source after re-parsing.
         self.status = status
 
     def validate(self):

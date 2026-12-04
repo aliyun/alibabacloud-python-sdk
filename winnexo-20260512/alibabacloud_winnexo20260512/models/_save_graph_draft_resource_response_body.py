@@ -19,23 +19,23 @@ class SaveGraphDraftResourceResponseBody(DaraModel):
         resource_name: str = None,
         resource_type: str = None,
     ):
-        # The business status code. A value of 200 indicates success. A failure returns a backend error code (ERR.* / InvalidParameter.*).
+        # The business status code. A value of 200 indicates success. A backend error code (ERR.* or InvalidParameter.*) indicates failure.
         self.code = code
-        # The draft change ID (the draftChangeId returned by listGraphDraftResources).
+        # The draft change ID, which is the draftChangeId returned by listGraphDraftResources.
         self.draft_change_id = draft_change_id
-        # The online content hash on which the draft save is based (draft starting point), a 64-character SHA-256 hexadecimal string.
+        # The hash of the online content on which the draft is based when saved (the draft starting point). It is a 64-character SHA-256 hexadecimal string.
         self.draft_content_hash = draft_content_hash
         # The element type. Currently, only text is supported.
         self.element_type = element_type
-        # The last modified time in ISO 8601 format.
+        # The last modification time in ISO 8601 format.
         self.gmt_modified = gmt_modified
         # The graph name.
         self.graph_name = graph_name
-        # The status code description.
+        # The description of the status code.
         self.message = message
         # The operation type.
         self.operation_type = operation_type
-        # The request trace ID.
+        # The request tracking ID.
         self.request_id = request_id
         # The resource name.
         self.resource_name = resource_name

@@ -18,29 +18,29 @@ class SyncOrgStructureShrinkRequest(DaraModel):
         sync_members: bool = None,
         tenant_id: str = None,
     ):
-        # 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+        # The platform application token issued by the console. If specified, the operation is performed as the user identified by opsUserId or opsUserCode.
         self.app_token = app_token
-        # The enterprise identifier. This value must match the corpId returned by listAvailableConfigs.
+        # The enterprise identifier. The value must be the same as the corpId returned by listAvailableConfigs.
         # 
         # This parameter is required.
         self.corp_id = corp_id
-        # The department list. At least one root department must be included.
+        # The list of departments. The list must contain at least one root department.
         # 
         # This parameter is required.
         self.departments_shrink = departments_shrink
-        # The member list. This parameter is required when syncMembers is set to true.
+        # The list of members. This parameter is required when syncMembers is set to true.
         self.members_shrink = members_shrink
-        # 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+        # The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
         self.ops_user_code = ops_user_code
-        # 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+        # The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
         self.ops_user_id = ops_user_id
-        # The platform type. Valid values: saml, oauth2, or custom.
+        # The platform type. Valid values: saml, oauth2, and custom.
         # 
         # This parameter is required.
         self.platform_type = platform_type
-        # The SSO configuration ID. For SAML/OAuth2, this parameter is optional. If not specified, the value is automatically derived based on corpId. If multiple IdPs use the same corpId, you must explicitly specify this parameter. Otherwise, an AMBIGUOUS error is returned. This parameter is not required for custom.
+        # The SSO configuration ID. This parameter is optional for SAML and OAuth2. If not specified, it is automatically derived based on corpId. If multiple IdPs use the same corpId, you must explicitly specify this parameter. Otherwise, an AMBIGUOUS error is returned. This parameter is not required for custom.
         self.sso_settings_id = sso_settings_id
-        # Specifies whether to synchronize member relationships. In custom mode, this parameter is forced to false.
+        # Specifies whether to synchronize member relationships. In custom mode, this parameter is forcibly set to false.
         self.sync_members = sync_members
         # The tenant ID. This is a common parameter. If not specified, the default tenant of the caller is used.
         self.tenant_id = tenant_id

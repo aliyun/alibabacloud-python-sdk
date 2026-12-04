@@ -15,13 +15,13 @@ class MoveResourceRequest(DaraModel):
         target_directory_id: str = None,
         tenant_id: str = None,
     ):
-        # 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+        # The platform application token issued by the console. If this parameter is specified, the operation is performed as the user specified by opsUserId or opsUserCode.
         self.app_token = app_token
-        # 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+        # The code of the proxy user, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
         self.ops_user_code = ops_user_code
-        # 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+        # The ID of the proxy user, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
         self.ops_user_id = ops_user_id
-        # The source directory ID, which is the personal directory where the resource currently resides.
+        # The ID of the source directory, which is the personal directory where the resource currently resides.
         # 
         # This parameter is required.
         self.source_directory_id = source_directory_id
@@ -29,11 +29,11 @@ class MoveResourceRequest(DaraModel):
         # 
         # This parameter is required.
         self.source_id = source_id
-        # The target directory ID, which is the personal directory to which the resource will be moved.
+        # The ID of the destination directory, which is the personal directory to which the resource will be moved.
         # 
         # This parameter is required.
         self.target_directory_id = target_directory_id
-        # The tenant ID. You can view the tenant ID by logging on to the MaxCompute console and choosing **Tenant Management** > **Tenant Properties** in the left-side navigation pane.
+        # The tenant ID. You can view the tenant ID by logging on to the MaxCompute console and choosing **Tenant management** > **Tenant properties** in the left-side navigation pane.
         self.tenant_id = tenant_id
 
     def validate(self):

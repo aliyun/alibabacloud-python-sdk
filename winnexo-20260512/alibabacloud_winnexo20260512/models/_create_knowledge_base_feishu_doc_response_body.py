@@ -20,9 +20,9 @@ class CreateKnowledgeBaseFeishuDocResponseBody(DaraModel):
     ):
         # The status code.
         self.code = code
-        # The folder ID.
+        # The directory ID.
         self.directory_id = directory_id
-        # The document URL.
+        # The URL of the document.
         self.doc_url = doc_url
         # The creation time in ISO 8601 format.
         self.gmt_create = gmt_create
@@ -36,7 +36,7 @@ class CreateKnowledgeBaseFeishuDocResponseBody(DaraModel):
         self.scope = scope
         # The source ID.
         self.source_id = source_id
-        # The data source status after re-parsing.
+        # The status of the data source after re-parsing.
         self.status = status
 
     def validate(self):

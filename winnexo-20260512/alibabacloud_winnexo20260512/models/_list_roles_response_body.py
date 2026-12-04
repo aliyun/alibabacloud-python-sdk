@@ -17,11 +17,11 @@ class ListRolesResponseBody(DaraModel):
     ):
         # The response status code.
         self.code = code
-        # The list of MCP cards.
+        # The MCP card list.
         self.items = items
-        # The prompt message.
+        # The message.
         self.message = message
-        # The request trace ID.
+        # The request tracking ID.
         self.request_id = request_id
 
     def validate(self):
@@ -84,7 +84,7 @@ class ListRolesResponseBodyItems(DaraModel):
         self.role_code = role_code
         # The role name.
         self.role_name = role_name
-        # Indicates whether the enable/disable operation is allowed. Super administrators and application users cannot be toggled.
+        # Indicates whether the enable or disable operation is allowed. This operation cannot be toggled for super administrators and application users.
         self.toggleable = toggleable
 
     def validate(self):

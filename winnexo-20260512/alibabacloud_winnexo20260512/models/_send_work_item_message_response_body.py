@@ -15,17 +15,17 @@ class SendWorkItemMessageResponseBody(DaraModel):
         user_message_id: str = None,
         work_item_id: str = None,
     ):
-        # The business status code. A value of 200 indicates success. Other values indicate backend error codes.
+        # The business status code. The value is 200 for success, or a backend error code for failure.
         self.code = code
         # The error description. This parameter is empty if the request is successful.
         self.message = message
-        # The ID of the assistant message. The reply is generated asynchronously in the background.
+        # The assistant message ID. The reply is generated asynchronously in the background.
         self.message_id = message_id
         # The request ID.
         self.request_id = request_id
         # The ID of the existing topic session.
         self.session_id = session_id
-        # The ID of the user message.
+        # The user message ID.
         self.user_message_id = user_message_id
         # The work item ID in the request. If only conversationId is specified, a compatible ID in the legacy-topic:<conversationId> format is returned.
         self.work_item_id = work_item_id

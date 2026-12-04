@@ -21,13 +21,13 @@ class MoveResourceResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # The source directory ID, which echoes the input parameter.
+        # The source directory ID, which is echoed back from the request parameter.
         self.source_directory_id = source_directory_id
-        # The resource ID, which echoes the input parameter.
+        # The resource ID, which is echoed back from the request parameter.
         self.source_id = source_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
-        # The target directory ID.
+        # The destination directory ID.
         self.target_directory_id = target_directory_id
 
     def validate(self):

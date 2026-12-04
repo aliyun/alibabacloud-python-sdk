@@ -22,9 +22,9 @@ class CreateTodoResponseBody(DaraModel):
         self.assignees = assignees
         # The business status code. A value of 200 indicates success.
         self.code = code
-        # The creation time in ISO 8601 format with a time zone. This format differs from the UTC+8 format string used in the list and details.
+        # The creation time in ISO 8601 format with time zone. This format is different from the UTC+8 format used in list and details responses.
         self.gmt_create = gmt_create
-        # The error description.
+        # The error message.
         self.message = message
         # The request tracking ID.
         self.request_id = request_id

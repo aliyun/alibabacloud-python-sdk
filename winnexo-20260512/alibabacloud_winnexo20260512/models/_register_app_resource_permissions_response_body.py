@@ -17,11 +17,11 @@ class RegisterAppResourcePermissionsResponseBody(DaraModel):
     ):
         # The business status code. A value of 200 indicates success.
         self.code = code
-        # The error description. Empty if the request is successful.
+        # The error description. This parameter is empty if the request is successful.
         self.message = message
-        # The created or idempotently matched permission records.
+        # The newly created or idempotently matched permission records.
         self.records = records
-        # The request ID.
+        # The request tracking ID.
         self.request_id = request_id
 
     def validate(self):
@@ -88,15 +88,15 @@ class RegisterAppResourcePermissionsResponseBodyRecords(DaraModel):
     ):
         # The creation time.
         self.created_at = created_at
-        # The expiration time with a time zone. If omitted, the permissions never expire.
+        # The expiration time with time zone. If omitted, the permissions never expire.
         self.expire_at = expire_at
         # The platform user ID of the grantor.
         self.granted_by = granted_by
-        # The principal ID. Omit this parameter for ALL_USERS.
+        # The principal ID. This parameter is omitted for ALL_USERS.
         self.grantee_id = grantee_id
         # The principal name.
         self.grantee_name = grantee_name
-        # The tenant to which the cross-tenant USER belongs.
+        # The tenant to which the cross-tenant user belongs.
         self.grantee_tenant_id = grantee_tenant_id
         # The principal type.
         self.grantee_type = grantee_type
@@ -104,9 +104,9 @@ class RegisterAppResourcePermissionsResponseBodyRecords(DaraModel):
         self.permission = permission
         # The permission record ID.
         self.permission_id = permission_id
-        # The dot-separated resource key with the first segment as the APP application key.
+        # The dot-separated resource key with the application key as the first segment.
         self.resource_key = resource_key
-        # The resource type. Fixed to APP_RESOURCE.
+        # The resource type. Set the value to APP_RESOURCE.
         self.resource_type = resource_type
         # The update time.
         self.updated_at = updated_at

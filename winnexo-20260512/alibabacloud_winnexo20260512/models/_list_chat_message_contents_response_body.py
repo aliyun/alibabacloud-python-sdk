@@ -22,7 +22,7 @@ class ListChatMessageContentsResponseBody(DaraModel):
     ):
         # The status code.
         self.code = code
-        # Specifies whether there is a next page.
+        # Indicates whether there is a next page.
         self.has_more = has_more
         # The list of MCP cards.
         self.items = items
@@ -30,11 +30,11 @@ class ListChatMessageContentsResponseBody(DaraModel):
         self.message = message
         # The current page number.
         self.page = page
-        # The maximum number of data records returned in this request.
+        # The maximum number of data records returned in the current request.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
-        # The ID of the original project.
+        # The original project ID.
         self.source_id = source_id
         # The total number of records.
         self.total = total
@@ -132,15 +132,15 @@ class ListChatMessageContentsResponseBodyItems(DaraModel):
         # - 1: Image material.
         # - 2: Handwritten text.
         self.attachments = attachments
-        # The ID of the message.
+        # The message ID.
         self.message_id = message_id
         # The message type. Valid values:
         # - **MARKDOWN**: Markdown message.
         # - **ACTIONCARD**: Card message.
         # 
-        # > Message buttons cannot be used in Markdown messages.
+        # > Markdown messages do not support message buttons.
         self.message_type = message_type
-        # The ID of the service record.
+        # The service record ID.
         self.record_id = record_id
         # The DingTalk ID of the customer service representative.
         self.sender_id = sender_id
@@ -238,9 +238,9 @@ class ListChatMessageContentsResponseBodyItemsAttachments(DaraModel):
         status: str = None,
         truncated: bool = None,
     ):
-        # The ID of the attachment.
+        # The attachment ID.
         self.attachment_id = attachment_id
-        # The total number of characters in the content.
+        # The total number of characters in the full content.
         self.char_count = char_count
         # The number of chunks.
         self.chunk_count = chunk_count
@@ -257,21 +257,21 @@ class ListChatMessageContentsResponseBodyItemsAttachments(DaraModel):
         # 
         # This parameter is empty if the batch does not fail.
         self.failure_code = failure_code
-        # The failure summary of the asynchronous task. This parameter is not returned if no failure information is available. You can use the taskId and requestId to troubleshoot the issue.
+        # The failure summary of the asynchronous task. This parameter is not returned if no failure information is available. You can use taskId and requestId for troubleshooting.
         self.failure_reason = failure_reason
         # The new file name. This parameter is optional. If you do not specify this parameter or specify an empty string, the original file name is retained.
         self.file_name = file_name
-        # Specifies whether the standard package instance is found.
+        # Indicates whether the standard package instance is found.
         self.found = found
-        # The ID of the message.
+        # The message ID.
         self.message_id = message_id
-        # The type of the attachment.
+        # The attachment type.
         self.modality = modality
-        # The status of the data source. Valid values:
+        # The data source status. Valid values:
         # - **1**: Online.
         # - **0**: Offline.
         self.status = status
-        # Specifies whether the scan result is truncated.
+        # Indicates whether the scan result is truncated.
         self.truncated = truncated
 
     def validate(self):

@@ -14,17 +14,17 @@ class AddUserGroupMembersResponseBody(DaraModel):
         requested_count: int = None,
         user_group_id: str = None,
     ):
-        # The number of user group member relationships that were actually added.
+        # The actual number of user group member relationships added.
         self.affected_count = affected_count
         # The status code.
         self.code = code
         # The description of the status code.
         self.message = message
-        # The request trace ID.
+        # The request tracking ID.
         self.request_id = request_id
-        # The number of requested members before deduplication.
+        # **The number of requested members before deduplication.**
         self.requested_count = requested_count
-        # The ID of the target user group.
+        # **The ID of the target user group.**
         self.user_group_id = user_group_id
 
     def validate(self):

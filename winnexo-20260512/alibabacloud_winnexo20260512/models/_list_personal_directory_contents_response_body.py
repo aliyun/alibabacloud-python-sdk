@@ -24,9 +24,9 @@ class ListPersonalDirectoryContentsResponseBody(DaraModel):
         self.items = items
         # The status code description.
         self.message = message
-        # The page number.
+        # The total number of pages.
         self.page = page
-        # The number of entries returned per page. Default value: 10.
+        # The number of items returned per page. Default value: 10.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
@@ -124,7 +124,7 @@ class ListPersonalDirectoryContentsResponseBodyItems(DaraModel):
         self.directory_kind = directory_kind
         # The creation time.
         self.gmt_create = gmt_create
-        # The last modification time.
+        # The last update time.
         self.gmt_modified = gmt_modified
         # The signing record ID.
         self.item_id = item_id
@@ -134,15 +134,15 @@ class ListPersonalDirectoryContentsResponseBodyItems(DaraModel):
         self.name = name
         # The object bindings.
         self.object_bindings = object_bindings
-        # The number of resources with the FAILED status. This parameter is returned only when the top-level KB directory is listed.
+        # The number of resources in the FAILED state. This parameter is returned only when the top-level directory list of the knowledge base is queried.
         self.source_failed_count = source_failed_count
-        # The knowledge base (KB) ownership type. Valid values: aliding_kb_doc (DingTalk knowledge base document) and normal (common knowledge).
+        # The ownership type of the knowledge base. Valid values: aliding_kb_doc (DingTalk knowledge base document) and normal (common knowledge).
         self.source_kind = source_kind
-        # The number of resources with the READY status. This parameter is returned only when the top-level KB directory is listed.
+        # The number of resources in the READY state. This parameter is returned only when the top-level directory list of the knowledge base is queried.
         self.source_ready_count = source_ready_count
-        # The resource status. This parameter has a value only when itemType is resource.
+        # The resource status. This parameter has a value only when itemType is set to resource.
         self.source_status = source_status
-        # The total number of resources under the directory and its subdirectories. This parameter is returned only when the top-level KB directory is listed.
+        # The total number of resources in the directory and its subdirectories. This parameter is returned only when the top-level directory list of the knowledge base is queried.
         self.source_total_count = source_total_count
         # The data source type.
         self.source_type = source_type
@@ -267,13 +267,13 @@ class ListPersonalDirectoryContentsResponseBodyItemsObjectBindings(DaraModel):
         object_type: str = None,
         object_type_name: str = None,
     ):
-        # The bound object ID.
+        # The ID of the bound object.
         self.object_id = object_id
-        # The object name.
+        # The name of the object.
         self.object_name = object_name
-        # The bound object type, such as customer or project.
+        # The object type of the attached object, such as customer or project.
         self.object_type = object_type
-        # The display name of the object type, such as "Customer", resolved from the graph schema. The value is null when there is a cache miss.
+        # The display name of the object type, such as "Customer". This name is parsed from the graph schema. If the cache is missing, the value is null.
         self.object_type_name = object_type_name
 
     def validate(self):

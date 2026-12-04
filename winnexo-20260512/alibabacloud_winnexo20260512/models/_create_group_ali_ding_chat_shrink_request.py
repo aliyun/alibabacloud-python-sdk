@@ -22,13 +22,13 @@ class CreateGroupAliDingChatShrinkRequest(DaraModel):
         tenant_id: str = None,
         update_frequency_shrink: str = None,
     ):
-        # 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+        # The platform application token issued by the console. If specified, the operation is performed as the user specified by opsUserId or opsUserCode.
         self.app_token = app_token
-        # The session ID, typically used for JSSDK.
+        # The chat ID, typically used for JSSDK.
         # 
         # This parameter is required.
         self.chat_id = chat_id
-        # The group chat name.
+        # The name of the group chat.
         self.chat_name = chat_name
         # The description of the AI assistant.
         self.description = description
@@ -38,21 +38,21 @@ class CreateGroupAliDingChatShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.group_id = group_id
-        # The start time for collecting chat history.
+        # The start time for collecting chat records.
         # 
         # This parameter is required.
         self.history_start_time = history_start_time
-        # The meeting notes content (optional). The notes are used for auxiliary analysis.
+        # The content of the meeting notes. This parameter is optional and will be used for auxiliary analysis.
         self.notes = notes
-        # The name of the digital employee (operating object name, optional).
+        # The name of the digital employee, which is the name of the operating object. This parameter is optional.
         self.operating_object_name = operating_object_name
-        # 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+        # The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
         self.ops_user_code = ops_user_code
-        # 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+        # The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
         self.ops_user_id = ops_user_id
-        # The resource tags (optional, a JSON string list, such as ["tagA","tagB"]).
+        # The resource tags. This parameter is optional. The value is a JSON string list, such as ["tagA","tagB"].
         self.source_tags = source_tags
-        # The tenant ID.
+        # The effective tenant ID.
         self.tenant_id = tenant_id
         # The feature update frequency.
         self.update_frequency_shrink = update_frequency_shrink

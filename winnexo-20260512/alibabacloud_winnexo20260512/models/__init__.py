@@ -206,6 +206,12 @@ from ._create_workflow_template_response import CreateWorkflowTemplateResponse
 from ._create_workflow_template_draft_version_request import CreateWorkflowTemplateDraftVersionRequest
 from ._create_workflow_template_draft_version_response_body import CreateWorkflowTemplateDraftVersionResponseBody
 from ._create_workflow_template_draft_version_response import CreateWorkflowTemplateDraftVersionResponse
+from ._delete_agent_request import DeleteAgentRequest
+from ._delete_agent_response_body import DeleteAgentResponseBody
+from ._delete_agent_response import DeleteAgentResponse
+from ._delete_agent_session_request import DeleteAgentSessionRequest
+from ._delete_agent_session_response_body import DeleteAgentSessionResponseBody
+from ._delete_agent_session_response import DeleteAgentSessionResponse
 from ._delete_app_resource_permissions_request import DeleteAppResourcePermissionsRequest
 from ._delete_app_resource_permissions_shrink_request import DeleteAppResourcePermissionsShrinkRequest
 from ._delete_app_resource_permissions_response_body import DeleteAppResourcePermissionsResponseBody
@@ -452,6 +458,9 @@ from ._list_group_directory_request import ListGroupDirectoryRequest
 from ._list_group_directory_shrink_request import ListGroupDirectoryShrinkRequest
 from ._list_group_directory_response_body import ListGroupDirectoryResponseBody
 from ._list_group_directory_response import ListGroupDirectoryResponse
+from ._list_im_group_conversation_messages_request import ListImGroupConversationMessagesRequest
+from ._list_im_group_conversation_messages_response_body import ListImGroupConversationMessagesResponseBody
+from ._list_im_group_conversation_messages_response import ListImGroupConversationMessagesResponse
 from ._list_instance_nodes_request import ListInstanceNodesRequest
 from ._list_instance_nodes_response_body import ListInstanceNodesResponseBody
 from ._list_instance_nodes_response import ListInstanceNodesResponse
@@ -461,6 +470,9 @@ from ._list_knowledge_base_directories_response import ListKnowledgeBaseDirector
 from ._list_knowledge_base_sources_by_object_request import ListKnowledgeBaseSourcesByObjectRequest
 from ._list_knowledge_base_sources_by_object_response_body import ListKnowledgeBaseSourcesByObjectResponseBody
 from ._list_knowledge_base_sources_by_object_response import ListKnowledgeBaseSourcesByObjectResponse
+from ._list_managed_agents_request import ListManagedAgentsRequest
+from ._list_managed_agents_response_body import ListManagedAgentsResponseBody
+from ._list_managed_agents_response import ListManagedAgentsResponse
 from ._list_operating_object_favorites_request import ListOperatingObjectFavoritesRequest
 from ._list_operating_object_favorites_response_body import ListOperatingObjectFavoritesResponseBody
 from ._list_operating_object_favorites_response import ListOperatingObjectFavoritesResponse
@@ -957,8 +969,12 @@ from ._list_graphs_response_body import ListGraphsResponseBodyItems
 from ._list_group_directories_response_body import ListGroupDirectoriesResponseBodyDirectories
 from ._list_group_directory_response_body import ListGroupDirectoryResponseBodyItemsObjectBindings
 from ._list_group_directory_response_body import ListGroupDirectoryResponseBodyItems
+from ._list_im_group_conversation_messages_response_body import ListImGroupConversationMessagesResponseBodyMessagesForkSource
+from ._list_im_group_conversation_messages_response_body import ListImGroupConversationMessagesResponseBodyMessagesRoundUsage
+from ._list_im_group_conversation_messages_response_body import ListImGroupConversationMessagesResponseBodyMessages
 from ._list_instance_nodes_response_body import ListInstanceNodesResponseBodyNodes
 from ._list_knowledge_base_sources_by_object_response_body import ListKnowledgeBaseSourcesByObjectResponseBodySources
+from ._list_managed_agents_response_body import ListManagedAgentsResponseBodyItems
 from ._list_operating_object_favorites_response_body import ListOperatingObjectFavoritesResponseBodyItems
 from ._list_output_files_response_body import ListOutputFilesResponseBodyItemsOutputItemsEmailInfo
 from ._list_output_files_response_body import ListOutputFilesResponseBodyItemsOutputItemsFileInfo
@@ -1277,6 +1293,12 @@ __all__ = [
     CreateWorkflowTemplateDraftVersionRequest,
     CreateWorkflowTemplateDraftVersionResponseBody,
     CreateWorkflowTemplateDraftVersionResponse,
+    DeleteAgentRequest,
+    DeleteAgentResponseBody,
+    DeleteAgentResponse,
+    DeleteAgentSessionRequest,
+    DeleteAgentSessionResponseBody,
+    DeleteAgentSessionResponse,
     DeleteAppResourcePermissionsRequest,
     DeleteAppResourcePermissionsShrinkRequest,
     DeleteAppResourcePermissionsResponseBody,
@@ -1523,6 +1545,9 @@ __all__ = [
     ListGroupDirectoryShrinkRequest,
     ListGroupDirectoryResponseBody,
     ListGroupDirectoryResponse,
+    ListImGroupConversationMessagesRequest,
+    ListImGroupConversationMessagesResponseBody,
+    ListImGroupConversationMessagesResponse,
     ListInstanceNodesRequest,
     ListInstanceNodesResponseBody,
     ListInstanceNodesResponse,
@@ -1532,6 +1557,9 @@ __all__ = [
     ListKnowledgeBaseSourcesByObjectRequest,
     ListKnowledgeBaseSourcesByObjectResponseBody,
     ListKnowledgeBaseSourcesByObjectResponse,
+    ListManagedAgentsRequest,
+    ListManagedAgentsResponseBody,
+    ListManagedAgentsResponse,
     ListOperatingObjectFavoritesRequest,
     ListOperatingObjectFavoritesResponseBody,
     ListOperatingObjectFavoritesResponse,
@@ -2028,8 +2056,12 @@ __all__ = [
     ListGroupDirectoriesResponseBodyDirectories,
     ListGroupDirectoryResponseBodyItemsObjectBindings,
     ListGroupDirectoryResponseBodyItems,
+    ListImGroupConversationMessagesResponseBodyMessagesForkSource,
+    ListImGroupConversationMessagesResponseBodyMessagesRoundUsage,
+    ListImGroupConversationMessagesResponseBodyMessages,
     ListInstanceNodesResponseBodyNodes,
     ListKnowledgeBaseSourcesByObjectResponseBodySources,
+    ListManagedAgentsResponseBodyItems,
     ListOperatingObjectFavoritesResponseBodyItems,
     ListOutputFilesResponseBodyItemsOutputItemsEmailInfo,
     ListOutputFilesResponseBodyItemsOutputItemsFileInfo,

@@ -20,7 +20,7 @@ class GetScheduledTaskUnderstandDetailResponseBody(DaraModel):
     ):
         # The status code.
         self.code = code
-        # The description of the status code.
+        # The status code description.
         self.message = message
         # The related objects.
         self.related_objects = related_objects
@@ -129,7 +129,7 @@ class GetScheduledTaskUnderstandDetailResponseBodyRelatedSkills(DaraModel):
         self.name = name
         # The skill code.
         self.skill_code = skill_code
-        # The list of related skill source IDs.
+        # The source ID list of the related skill.
         self.source_ids = source_ids
 
     def validate(self):
@@ -219,11 +219,11 @@ class GetScheduledTaskUnderstandDetailResponseBodyRelatedObjects(DaraModel):
         self.mention_type = mention_type
         # The name.
         self.name = name
-        # The object ID. Set this parameter to the project task ID.
+        # The object ID. Pass the project task ID.
         # 
-        # - For internal enterprise applications, this is the taskId obtained by calling the [Create a project task](https://open.dingtalk.com/document/orgapp-server/create-a-project-task) operation.
+        # - For internal enterprise applications, call the [Create a project task](https://open.dingtalk.com/document/orgapp-server/create-a-project-task) operation to obtain the taskId.
         # 
-        # - For third-party enterprise applications, this is the taskId obtained by calling the [Create a project task](https://open.dingtalk.com/document/isvapp-server/create-a-project-task) operation.
+        # - For third-party enterprise applications, call the [Create a project task](https://open.dingtalk.com/document/isvapp-server/create-a-project-task) operation to obtain the taskId.
         self.object_id = object_id
         # The object type, such as customer. This parameter has a value when type is set to mention.
         self.object_type = object_type

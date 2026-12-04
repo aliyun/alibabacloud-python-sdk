@@ -22,13 +22,13 @@ class DisableConversationShareResponseBody(DaraModel):
         share_user_group_ids: List[str] = None,
         share_user_ids: List[int] = None,
     ):
-        # The result code. A value of SUCCESS indicates success. For failures, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
+        # SUCCESS indicates success. For failures, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
         self.code = code
-        # The description of the status code.
+        # The status code description.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # The ID of the source one-on-one session.
+        # The source one-on-one session ID.
         self.session_id = session_id
         # The share access type.
         self.share_access_type = share_access_type
@@ -38,13 +38,13 @@ class DisableConversationShareResponseBody(DaraModel):
         self.share_enabled_at = share_enabled_at
         # The share path.
         self.share_path = share_path
-        # The share token. This token is present when sharing is enabled and can be used to access the public share preview API operation.
+        # The share token, which is present when sharing is enabled. This token can be used to access the public sharing preview API operation.
         self.share_token = share_token
         # The share URL.
         self.share_url = share_url
-        # The currently specified user group IDs.
+        # The currently specified user group ID.
         self.share_user_group_ids = share_user_group_ids
-        # The list of most recently specified user IDs.
+        # The list of recently specified user IDs.
         self.share_user_ids = share_user_ids
 
     def validate(self):

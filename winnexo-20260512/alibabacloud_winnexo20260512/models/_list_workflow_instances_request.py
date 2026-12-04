@@ -21,33 +21,33 @@ class ListWorkflowInstancesRequest(DaraModel):
         status: str = None,
         tenant_id: str = None,
     ):
-        # 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+        # The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
         self.app_token = app_token
         # The exact requirement ID.
         self.business_id = business_id
-        # The collaboration space ID.
+        # The ID of the collaboration space.
         # 
         # This parameter is required.
         self.collaboration_group_id = collaboration_group_id
         # The exact external initiator tag.
         self.initiator = initiator
-        # The keyword for the title or requirement ID.
+        # The keyword used to search titles or requirement IDs.
         self.keyword = keyword
-        # 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+        # The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
         self.ops_user_code = ops_user_code
-        # 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+        # The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
         self.ops_user_id = ops_user_id
         # The page number. Pages start from 1.
         self.page = page
         # The number of entries per page. Valid values: 1 to 100.
         self.page_size = page_size
-        # The sort field.
+        # The field used for sorting.
         self.sort_by = sort_by
-        # The sort order.
+        # The sorting direction.
         self.sort_order = sort_order
-        # Filters the instances by status. Valid values: Running, Completed, Failed, and Terminated.
+        # The status used for filtering. Valid values: Running, Completed, Failed, and Terminated.
         self.status = status
-        # The tenant ID. This is a common parameter. If you use winnexo-cli, pass this parameter explicitly by using --tenant-id.
+        # The tenant ID. This is a common parameter. For winnexo-cli, pass this parameter explicitly by using --tenant-id.
         self.tenant_id = tenant_id
 
     def validate(self):

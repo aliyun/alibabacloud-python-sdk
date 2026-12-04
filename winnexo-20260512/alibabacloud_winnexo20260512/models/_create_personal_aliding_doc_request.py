@@ -18,11 +18,11 @@ class CreatePersonalAlidingDocRequest(DaraModel):
         source_tags: str = None,
         tenant_id: str = None,
     ):
-        # 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+        # The platform application token issued by the console. If specified, the operation is performed as the user specified by opsUserId or opsUserCode.
         self.app_token = app_token
         # The pipeline description.
         self.description = description
-        # The folder ID.
+        # The directory ID.
         self.directory_id = directory_id
         # The publicly accessible URL of the AliDing online document.
         # 
@@ -32,13 +32,13 @@ class CreatePersonalAlidingDocRequest(DaraModel):
         # 
         # This parameter is required.
         self.name = name
-        # The name of the digital employee (operating object name, optional).
+        # The name of the digital employee, which is the name of the operating object. This parameter is optional.
         self.operating_object_name = operating_object_name
-        # 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+        # The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
         self.ops_user_code = ops_user_code
-        # 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+        # The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
         self.ops_user_id = ops_user_id
-        # The list of resource tag JSON strings.
+        # The list of resource tags in JSON string format.
         self.source_tags = source_tags
         # The tenant ID.
         self.tenant_id = tenant_id

@@ -19,7 +19,7 @@ class ListWorkflowTemplateVersionsResponseBody(DaraModel):
     ):
         # The business status code. A value of 200 indicates success.
         self.code = code
-        # The current effective version number. An empty value indicates that only a draft exists.
+        # The current effective version number. An empty value indicates that only drafts exist.
         self.effective_version = effective_version
         # All versions, sorted in descending order by version number.
         self.items = items
@@ -106,15 +106,15 @@ class ListWorkflowTemplateVersionsResponseBodyItems(DaraModel):
         version: str = None,
         version_description: str = None,
     ):
-        # The ID of the user who created the version.
+        # The user ID of the creator of this version.
         self.created_by_user_id = created_by_user_id
-        # The template description for this version. This can be displayed when version v1 has no version description.
+        # The template description for this version. This can be used for display when v1 has no version description.
         self.description = description
-        # The creation time of the version in ISO 8601 format.
+        # The time when the version was created, in ISO 8601 format.
         self.gmt_create = gmt_create
-        # The modification time of the version in ISO 8601 format.
+        # The time when the version was last modified, in ISO 8601 format.
         self.gmt_modified = gmt_modified
-        # The submission time of the version in ISO 8601 format. This is empty for drafts.
+        # The time when the version was submitted, in ISO 8601 format. This is empty for drafts.
         self.gmt_submitted = gmt_submitted
         # Indicates whether this is the current unique effective version.
         self.is_effective = is_effective
@@ -123,18 +123,18 @@ class ListWorkflowTemplateVersionsResponseBodyItems(DaraModel):
         # The submitted version number on which this version is based. This is empty when v1 is created. Saving or submitting a draft retains the original source version.
         self.source_version = source_version
         # The version status. Valid values:
-        # - DRAFT: Draft.
-        # - SUBMITTED: Submitted.
+        # - DRAFT: draft
+        # - SUBMITTED: submitted
         self.status = status
         # The number of steps in this version.
         self.step_count = step_count
-        # The ID of the user who submitted the version. This is empty for drafts.
+        # The user ID of the user who submitted this version. This is empty for drafts.
         self.submitted_by_user_id = submitted_by_user_id
-        # The ID of the user who last modified the version.
+        # The user ID of the user who last modified this version.
         self.updated_by_user_id = updated_by_user_id
         # The version number.
         self.version = version
-        # The persisted version change description. An empty value indicates that it is left blank.
+        # The persisted version change description. An empty value indicates that no description is provided.
         self.version_description = version_description
 
     def validate(self):

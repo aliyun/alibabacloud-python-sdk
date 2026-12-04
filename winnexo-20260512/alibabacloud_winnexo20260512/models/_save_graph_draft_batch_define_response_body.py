@@ -26,7 +26,7 @@ class SaveGraphDraftBatchDefineResponseBody(DaraModel):
         self.items = items
         # The status code description.
         self.message = message
-        # The request trace ID.
+        # The request tracking ID.
         self.request_id = request_id
         # The save mode.
         self.save_mode = save_mode
@@ -111,15 +111,15 @@ class SaveGraphDraftBatchDefineResponseBodyItems(DaraModel):
         resource_type: str = None,
         source_type: str = None,
     ):
-        # The hash of the draft content itself, a 64-character SHA-256 hexadecimal string.
+        # The hash of the draft content itself, which is a 64-character SHA-256 hexadecimal string.
         self.base_content_hash = base_content_hash
-        # The active schema version number on which the draft is based.
+        # The version number of the active schema on which the draft is based.
         self.base_schema_version = base_schema_version
-        # The unique draft change ID, referenced when revoking drafts or publishing.
+        # The unique ID of the draft change, which is referenced when revoking or publishing the draft.
         self.draft_change_id = draft_change_id
-        # The online content hash on which the draft save is based (draft starting point), a 64-character SHA-256 hexadecimal string.
+        # The online content hash on which the draft is based when saved (the draft starting point), which is a 64-character SHA-256 hexadecimal string.
         self.draft_content_hash = draft_content_hash
-        # The element type. Currently, only text is supported.
+        # The element type. Only text is supported.
         # 
         # This parameter is required.
         self.element_type = element_type
@@ -127,7 +127,7 @@ class SaveGraphDraftBatchDefineResponseBodyItems(DaraModel):
         self.gmt_modified = gmt_modified
         # The operation type.
         self.operation_type = operation_type
-        # The resource name of the agent runtime.
+        # The resource name during agent runtime.
         # 
         # This parameter is required.
         self.resource_name = resource_name

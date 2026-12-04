@@ -17,29 +17,29 @@ class ListPersonalSourcesByObjectRequest(DaraModel):
         page_size: int = None,
         tenant_id: str = None,
     ):
-        # 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+        # token
         self.app_token = app_token
-        # 绑定对象所属图谱名称；与 objectType、objectId 共同精确定位对象
+        # The name of the graph. You can call listGraphs to obtain the value.
         # 
         # This parameter is required.
         self.graph_name = graph_name
-        # 绑定对象记录 ID；后端按对象主键类型规范化后查询
+        # The ID of the associated variable.
         # 
         # This parameter is required.
         self.object_id = object_id
-        # 绑定对象类型；先检查当前用户对目标对象记录的读权限
+        # The object type, such as customer. This parameter has a value when type is set to mention.
         # 
         # This parameter is required.
         self.object_type = object_type
-        # 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+        # The code of the operator.
         self.ops_user_code = ops_user_code
-        # 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+        # The ID of the operator.
         self.ops_user_id = ops_user_id
-        # 页码，从 1 开始，默认 1；越界页返回空列表及授权后的总数
+        # The current page number.
         self.page = page
-        # 每页条数，范围 1-100，默认 20
+        # The page size.
         self.page_size = page_size
-        # 租户ID，公共参数；winnexo-cli 通过 --tenant-id 显式传入
+        # The tenant ID. This is a common parameter. If not specified, the default tenant of the caller is used.
         self.tenant_id = tenant_id
 
     def validate(self):

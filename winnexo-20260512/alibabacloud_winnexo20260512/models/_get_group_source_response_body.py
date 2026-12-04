@@ -26,36 +26,32 @@ class GetGroupSourceResponseBody(DaraModel):
         self.code = code
         # The pipeline description.
         self.description = description
-        # The time when the resource was created.
+        # The creation time.
         self.gmt_create = gmt_create
-        # The time when the resource was last modified, in ISO 8601 format.
+        # The last modification time in ISO 8601 format.
         self.gmt_modified = gmt_modified
         # The project group ID.
         self.group_id = group_id
-        # The description of the status code.
+        # The status code description.
         self.message = message
         # The name.
         self.name = name
-        # The request trace ID.
+        # The request ID.
         self.request_id = request_id
         # The permission scope.
         self.scope = scope
         # The data source ID.
         self.source_id = source_id
-        # The knowledge base ownership type. Valid values:
-        # 
-        # - aliding_kb_doc: DingTalk knowledge base document.
-        # - normal: Common knowledge.
+        # The ownership type of the knowledge base. Valid values: aliding_kb_doc (Alibaba DingTalk knowledge base document) and normal (common knowledge).
         self.source_kind = source_kind
-        # The resource tags. This parameter is optional. The value is a JSON string list, such as ["tagA","tagB"].
+        # The resource tags. This parameter is optional and accepts a JSON string list, such as ["tagA","tagB"].
         self.source_tags = source_tags
         # The type of the resource source. Valid values:
-        # 
-        # - ExportTaskId: The resource export ID.
-        # - TaskId: The module execution task ID.
-        # - StatePath: The OSS path where the resource state is stored.
+        # - ExportTaskId: the resource export ID.
+        # - TaskId: the module execution task ID.
+        # - StatePath: the OSS address where the resource status is stored.
         self.source_type = source_type
-        # The resource status. The initial status during the creation process is typically PENDING. If the on_create operation fails, the status is FAILED.
+        # The resource status. The initial status of the creation pipeline is typically PENDING. If the on_create operation fails, the status is FAILED.
         self.status = status
 
     def validate(self):

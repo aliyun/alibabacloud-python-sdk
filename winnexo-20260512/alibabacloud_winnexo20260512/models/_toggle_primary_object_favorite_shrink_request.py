@@ -17,15 +17,14 @@ class TogglePrimaryObjectFavoriteShrinkRequest(DaraModel):
         tenant_id: str = None,
     ):
         # The operation type. Valid values:
-        # 
-        # - **1**: Add to whitelist.
-        # - **2**: Remove from whitelist.
+        # - **1**: Adds the object to the whitelist.
+        # - **2**: Removes the object from the whitelist.
         # 
         # This parameter is required.
         self.action = action
-        # 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+        # The platform application token issued by the console. If specified, the operation is performed as the user identified by opsUserId or opsUserCode.
         self.app_token = app_token
-        # The list of primary object business IDs.
+        # The list of business IDs for the primary objects.
         # 
         # This parameter is required.
         self.object_ids_shrink = object_ids_shrink
@@ -33,15 +32,15 @@ class TogglePrimaryObjectFavoriteShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.object_type = object_type
-        # The name of the digital employee (operating object name, optional).
+        # The name of the digital employee, which is the name of the operating object. This parameter is optional.
         # 
         # This parameter is required.
         self.operating_object_name = operating_object_name
-        # 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+        # The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
         self.ops_user_code = ops_user_code
-        # 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+        # The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
         self.ops_user_id = ops_user_id
-        # The ID of the effective tenant.
+        # The effective tenant ID.
         self.tenant_id = tenant_id
 
     def validate(self):

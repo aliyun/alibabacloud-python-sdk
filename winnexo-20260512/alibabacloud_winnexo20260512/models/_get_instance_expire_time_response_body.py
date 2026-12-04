@@ -18,19 +18,19 @@ class GetInstanceExpireTimeResponseBody(DaraModel):
     ):
         # The response status code.
         self.code = code
-        # Indicates whether a standard package instance is found.
+        # Indicates whether the standard package instance is found.
         self.found = found
         # The expiration time of the instance in ISO format.
         self.instance_expire_time = instance_expire_time
         # The instance ID. This parameter is required.
         self.instance_id = instance_id
         # The instance status. Valid values:
-        # - RUNNING: Running.
-        # - TERMINATED: Terminated.
-        # - COMPLETED: Completed.
-        # - ERROR: Error.
+        # - RUNNING: The instance is running.
+        # - TERMINATED: The instance is terminated.
+        # - COMPLETED: The instance is completed.
+        # - ERROR: An error occurred.
         self.instance_status = instance_status
-        # The prompt message.
+        # The message.
         self.message = message
         # The request ID.
         self.request_id = request_id

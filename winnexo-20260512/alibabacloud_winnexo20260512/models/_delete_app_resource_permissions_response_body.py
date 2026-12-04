@@ -16,9 +16,9 @@ class DeleteAppResourcePermissionsResponseBody(DaraModel):
         self.code = code
         # The number of deleted permission records.
         self.deleted_count = deleted_count
-        # The error message. Empty if the request is successful.
+        # The error description. This field is empty if the request is successful.
         self.message = message
-        # The request ID.
+        # The request tracking ID.
         self.request_id = request_id
 
     def validate(self):

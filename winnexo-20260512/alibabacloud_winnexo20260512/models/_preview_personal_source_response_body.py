@@ -31,9 +31,9 @@ class PreviewPersonalSourceResponseBody(DaraModel):
         self.preview_type = preview_type
         # The preview URL. This parameter is used for the OSS_IMM, DING_TALK, and VOICE_MEETING types.
         self.preview_url = preview_url
-        # The public download URL of the file.
+        # The public download URL, which is the URL of the downloadable file.
         self.public_url = public_url
-        # The request trace ID.
+        # The request tracking ID.
         self.request_id = request_id
 
     def validate(self):

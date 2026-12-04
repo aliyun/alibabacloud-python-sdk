@@ -16,23 +16,23 @@ class RecommendNextActionsRequest(DaraModel):
         session_id: str = None,
         tenant_id: str = None,
     ):
-        # 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+        # The platform application token issued by the console. If this parameter is passed, the operation is executed as the user specified by opsUserId or opsUserCode.
         self.app_token = app_token
         # The extraction instruction.
         self.custom_prompt = custom_prompt
-        # 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+        # The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
         self.ops_user_code = ops_user_code
-        # 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+        # The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
         self.ops_user_id = ops_user_id
-        # The output type: `conversation/skill/task`.
+        # The output type: conversation, skill, or task.
         self.output_type = output_type
         # The number of recent messages used to assemble the contextual information.
         self.recent_message_count = recent_message_count
-        # The session ID to filter by. If specified, returns all Active/Expired status information associated with this session.
+        # The session ID used for filtering. If specified, all Active and Expired status information associated with this session is returned.
         # 
         # This parameter is required.
         self.session_id = session_id
-        # The tenant ID. This is a common parameter. In winnexo-cli, pass this value explicitly by using --tenant-id.
+        # The tenant ID. This is a common parameter. For winnexo-cli, pass this parameter explicitly by using --tenant-id.
         self.tenant_id = tenant_id
 
     def validate(self):

@@ -15,17 +15,17 @@ class UpdateSourceContentRequest(DaraModel):
         source_id: str = None,
         tenant_id: str = None,
     ):
-        # 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+        # The platform application token issued by the console. If this parameter is passed, the operation is performed as the user specified by opsUserId or opsUserCode.
         self.app_token = app_token
-        # The returned content.
+        # The content.
         # 
         # This parameter is required.
         self.content = content
-        # Specifies whether to force synchronous processing.
+        # Specifies whether to force synchronous execution.
         self.force_sync = force_sync
-        # 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+        # The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
         self.ops_user_code = ops_user_code
-        # 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+        # The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
         self.ops_user_id = ops_user_id
         # The ID of the data source.
         # 

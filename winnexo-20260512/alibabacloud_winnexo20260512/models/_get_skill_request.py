@@ -16,21 +16,21 @@ class GetSkillRequest(DaraModel):
         tenant_id: str = None,
         view_mode: str = None,
     ):
-        # 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+        # The platform application token issued by the console. If provided, the operation is executed as the user specified by opsUserId or opsUserCode.
         self.app_token = app_token
         # Specifies whether to return the complete file tree. Default value: false. This prevents large response payloads.
         self.include_skill_files = include_skill_files
-        # 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+        # The proxy user code, which is unique within the tenant. Used only when the application credential is configured as source_uid.
         self.ops_user_code = ops_user_code
-        # 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+        # The proxy user ID, which is the WINNEXO platform user ID. Used only when the application credential is configured as winnexo_uid.
         self.ops_user_id = ops_user_id
         # The skill code. This parameter has a value when type is set to skill.
         self.skill_code = skill_code
-        # The name of the skill.
+        # The skill name.
         self.skill_name = skill_name
         # The ID of the tenant to which the task belongs.
         self.tenant_id = tenant_id
-        # The view mode. Valid values: draft (draft or edit view) and published (published view, default).
+        # The view mode. Valid values: draft (draft/edit view) and published (published view, default).
         self.view_mode = view_mode
 
     def validate(self):

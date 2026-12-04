@@ -20,9 +20,9 @@ class ListWorkItemArtifactsResponseBody(DaraModel):
         self.code = code
         # The list of historical artifacts.
         self.items = items
-        # The error message.
+        # The error description.
         self.message = message
-        # The request trace ID.
+        # The request tracking ID.
         self.request_id = request_id
         # The total number of returned artifacts.
         self.total_count = total_count
@@ -99,11 +99,11 @@ class ListWorkItemArtifactsResponseBodyItems(DaraModel):
         type: str = None,
         work_item_id: str = None,
     ):
-        # The artifact ID.
+        # The ID of the artifact.
         self.artifact_id = artifact_id
         # The artifact key.
         self.artifact_key = artifact_key
-        # The node attempt sequence number.
+        # The attempt sequence number of the node.
         self.attempt_seq = attempt_seq
         # The content type.
         self.content_type = content_type
@@ -111,25 +111,25 @@ class ListWorkItemArtifactsResponseBodyItems(DaraModel):
         self.created_at = created_at
         # The node key.
         self.node_key = node_key
-        # The plan ID.
+        # The ID of the plan.
         self.plan_id = plan_id
         # The reference information.
         self.ref = ref
-        # The run ID.
+        # The ID of the run.
         self.run_id = run_id
         # The SHA-256 hash of the content.
         self.sha_256 = sha_256
-        # The artifact size in bytes.
+        # The size of the artifact in bytes.
         self.size_bytes = size_bytes
         # The artifact summary.
         self.summary = summary
         # The artifact title.
         self.title = title
-        # The session turn sequence number.
+        # The turn sequence number of the session.
         self.turn_seq = turn_seq
         # The artifact type.
         self.type = type
-        # The work item ID.
+        # The ID of the work item.
         self.work_item_id = work_item_id
 
     def validate(self):
@@ -251,11 +251,11 @@ class ListWorkItemArtifactsResponseBodyItemsRef(DaraModel):
         kind: str = None,
         url: str = None,
     ):
-        # The artifact ID.
+        # The ID of the artifact.
         self.id = id
         # The reference data type.
         self.kind = kind
-        # The OpenAPI artifact access endpoint.
+        # The OpenAPI access URL for the artifact.
         self.url = url
 
     def validate(self):

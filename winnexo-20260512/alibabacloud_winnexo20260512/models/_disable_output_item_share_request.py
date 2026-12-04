@@ -15,17 +15,17 @@ class DisableOutputItemShareRequest(DaraModel):
         session_id: str = None,
         tenant_id: str = None,
     ):
-        # 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+        # The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
         self.app_token = app_token
-        # 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+        # The proxy user code, which is unique within the tenant. Used only when the application credential is configured as source_uid.
         self.ops_user_code = ops_user_code
-        # 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+        # The proxy user ID, which is the WINNEXO platform user ID. Used only when the application credential is configured as winnexo_uid.
         self.ops_user_id = ops_user_id
         # The output item ID.
         self.output_item_id = output_item_id
-        # The name of the output item. This parameter must be used together with sessionId.
+        # The output item name. Must be used together with sessionId.
         self.output_item_name = output_item_name
-        # The session ID used for exact filtering. The value must be 1 to 128 characters in length. It applies to common sessions, skill sessions, and the execution ID of task executions.
+        # The session ID used for exact filtering. The length is 1 to 128 characters. This covers common sessions, skill sessions, and the executionId of task executions.
         self.session_id = session_id
         # The tenant ID. This is a common parameter. If not specified, the default tenant of the caller is used.
         self.tenant_id = tenant_id

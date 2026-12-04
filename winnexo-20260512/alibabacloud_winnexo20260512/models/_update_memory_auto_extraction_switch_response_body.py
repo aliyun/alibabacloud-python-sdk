@@ -17,7 +17,7 @@ class UpdateMemoryAutoExtractionSwitchResponseBody(DaraModel):
         self.cleared_count = cleared_count
         # The business status code. A value of 200 indicates success.
         self.code = code
-        # The updated status of the automatic memory collection switch. A value of true indicates that the feature is enabled, and false indicates that it is disabled.
+        # The updated status of the automatic memory collection toggle. A value of true indicates that the feature is enabled, and a value of false indicates that the feature is disabled.
         self.enabled = enabled
         # The error description.
         self.message = message

@@ -17,11 +17,11 @@ class ReparseGroupSourceResponseBody(DaraModel):
     ):
         # The status code.
         self.code = code
-        # The description of the status code.
+        # The status code description.
         self.message = message
         # The file name.
         self.name = name
-        # The request trace ID.
+        # The request tracking ID.
         self.request_id = request_id
         # The data source ID.
         self.source_id = source_id

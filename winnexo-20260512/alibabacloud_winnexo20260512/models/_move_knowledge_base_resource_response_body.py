@@ -17,17 +17,17 @@ class MoveKnowledgeBaseResourceResponseBody(DaraModel):
     ):
         # The response code.
         self.code = code
-        # The target knowledge base ID. This value is echoed from the request parameter.
+        # The target knowledge base ID, which is echoed back from the request parameters.
         self.knowledge_id = knowledge_id
-        # The description of the status code.
+        # The status code description.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # The source directory ID. This value is echoed from the request parameter.
+        # The source directory ID, which is echoed back from the request parameters.
         self.source_directory_id = source_directory_id
-        # The unique identifier on the business system side, that is, the business ID.
+        # The unique identifier on the business system side, which is the business ID.
         self.source_id = source_id
-        # The target directory ID. This value is echoed from the request parameter.
+        # The target directory ID, which is echoed back from the request parameters.
         self.target_directory_id = target_directory_id
 
     def validate(self):

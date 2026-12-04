@@ -23,7 +23,7 @@ class ListAuthorizedUsersResponseBody(DaraModel):
         self.code = code
         # The details.
         self.items = items
-        # The description of the status code.
+        # The status code description.
         self.message = message
         # The request ID.
         self.request_id = request_id
@@ -105,39 +105,39 @@ class ListAuthorizedUsersResponseBodyItems(DaraModel):
         user_id: int = None,
         user_name: str = None,
     ):
-        # The authorization expiration timestamp in milliseconds. If this parameter is not specified, the authorization never expires.
+        # The expiration timestamp of the authorization in milliseconds. If not specified, the authorization never expires.
         self.expire_date = expire_date
         # The creation time.
         self.gmt_create = gmt_create
-        # The last modification time.
+        # The last update time.
         self.gmt_modified = gmt_modified
         # The user ID of the grantor.
         self.granted_by = granted_by
         # The ID of the grantee.
         self.grantee_id = grantee_id
-        # The object type of the authorization target. Valid values:
-        # - USER
-        # - USER_GROUP
+        # The authorization object type. Valid values:
+        # - USER: User.
+        # - USER_GROUP: User group.
         self.grantee_type = grantee_type
         # The Operation logs ID.
         self.id = id
         # The number of members.
         self.member_count = member_count
-        # The permission member type. Valid values:
+        # The permission member types. Valid values:
         # 
-        # - **ORG**: enterprise.
+        # - **ORG**: Enterprise.
         # 
-        # - **DEPT**: department.
+        # - **DEPT**: Department.
         # 
-        # - **TAG**: custom tag.
+        # - **TAG**: Custom tag.
         # 
-        # - **CONVERSATION**: conversation.
+        # - **CONVERSATION**: Conversation.
         # 
-        # - **USER**: user.
+        # - **USER**: User.
         self.permissions = permissions
         # The user group ID. This parameter has a value only when granteeType is set to USER_GROUP.
         self.user_group_id = user_group_id
-        # The name of the user group.
+        # The user group name.
         self.user_group_name = user_group_name
         # The user ID. This parameter has a value only when granteeType is set to USER.
         self.user_id = user_id

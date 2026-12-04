@@ -18,9 +18,9 @@ class TogglePrimaryObjectFavoriteResponseBody(DaraModel):
     ):
         # The status code.
         self.code = code
-        # The total number of follows by the user for the specified object type.
+        # The total number of follows for the user for this object type.
         self.favorite_count = favorite_count
-        # The description of the status code.
+        # The status code description.
         self.message = message
         # The request ID.
         self.request_id = request_id
@@ -89,9 +89,9 @@ class TogglePrimaryObjectFavoriteResponseBodyResults(DaraModel):
     ):
         # Indicates whether the object is followed after the operation.
         self.is_favorited = is_favorited
-        # The description of the status code.
+        # The status code description.
         self.message = message
-        # The ID of the aligned object: target ID or KR ID.
+        # The ID of the aligned object, which is the objective ID or KR ID.
         self.object_id = object_id
         # Indicates whether the operation is successful.
         self.success = success

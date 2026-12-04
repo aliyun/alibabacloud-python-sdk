@@ -19,13 +19,13 @@ class ListAliDingGroupMessagesResponseBody(DaraModel):
     ):
         # The error code.
         self.code = code
-        # Indicates whether more pages are available.
+        # Indicates whether there is a next page.
         self.has_more = has_more
         # The file information.
         self.items = items
-        # The description of the status code.
+        # The status code description.
         self.message = message
-        # The time when the next plan is scheduled.
+        # The time when next_plan is scheduled.
         self.next_time = next_time
         # The request ID.
         self.request_id = request_id
@@ -109,11 +109,11 @@ class ListAliDingGroupMessagesResponseBodyItems(DaraModel):
         self.message_id = message_id
         # The message type. Valid values:
         # - **MARKDOWN**: Markdown message.
-        # - **ACTIONCARD**: card message.
+        # - **ACTIONCARD**: Card message.
         # 
-        # > Markdown messages do not support message buttons.
+        # > Message buttons are not supported in Markdown messages.
         self.message_type = message_type
-        # The DingTalk ID of the business-side customer service representative.
+        # The DingTalk ID of the enterprise customer service representative.
         self.sender_id = sender_id
         # The name of the message sender.
         self.sender_name = sender_name
@@ -200,15 +200,15 @@ class ListAliDingGroupMessagesResponseBodyItemsAttachments(DaraModel):
         self.attachment_type = attachment_type
         # The execution duration of the asynchronous task.
         self.duration_ms = duration_ms
-        # The new file name. This parameter is optional. If you do not specify this parameter or set it to an empty string, the original file name is retained.
+        # The new file name. This parameter is optional. If this parameter is not specified or is an empty string, the original file name is retained.
         self.file_name = file_name
-        # The file size, in **bytes**.
+        # The file size in **bytes**.
         self.file_size = file_size
-        # The thumbnail height, in pixels.
+        # The thumbnail height in pixels.
         self.height = height
-        # The media type. The file name extension is in uppercase, such as XLS, DOC, DOCX, PDF, or XLSX.
+        # The media type. The file name extension must be in uppercase, such as XLS, DOC, DOCX, PDF, and XLSX.
         self.mime_type = mime_type
-        # The image width, in pixels.
+        # The image width in pixels.
         self.width = width
 
     def validate(self):

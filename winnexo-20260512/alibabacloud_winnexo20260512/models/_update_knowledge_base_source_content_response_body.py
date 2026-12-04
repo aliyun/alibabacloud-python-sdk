@@ -25,7 +25,7 @@ class UpdateKnowledgeBaseSourceContentResponseBody(DaraModel):
         self.name = name
         # The request ID.
         self.request_id = request_id
-        # The unique identifier on the business system side, that is, the business ID.
+        # The unique identifier on the business system side, which is the business ID.
         # 
         # This parameter is required.
         self.source_id = source_id
@@ -33,7 +33,7 @@ class UpdateKnowledgeBaseSourceContentResponseBody(DaraModel):
         # 
         # This parameter is required.
         self.source_type = source_type
-        # The task running status.
+        # The running status of the task.
         # 
         # This parameter is required.
         self.status = status

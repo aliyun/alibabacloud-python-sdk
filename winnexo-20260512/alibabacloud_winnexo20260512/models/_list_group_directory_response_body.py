@@ -20,17 +20,17 @@ class ListGroupDirectoryResponseBody(DaraModel):
     ):
         # The business status code. A value of 200 indicates success.
         self.code = code
-        # The immediate subdirectories and resources on the current page. The queried directory itself is not included, and results are not recursively expanded.
+        # The direct child directories and resources on the current page. The queried directory itself is not included, and the results are not recursively expanded.
         self.items = items
-        # The error description.
+        # The error message.
         self.message = message
         # The current page number.
         self.page = page
         # The number of entries per page.
         self.page_size = page_size
-        # The request trace ID.
+        # The request tracking ID.
         self.request_id = request_id
-        # The total number of entries after filtering and before pagination. This includes both physical content and referenced content that match the filter criteria.
+        # The total number of items before pagination after filtering, including matched physical content and referenced content.
         self.total_count = total_count
 
     def validate(self):
@@ -115,33 +115,33 @@ class ListGroupDirectoryResponseBodyItems(DaraModel):
         source_status: str = None,
         source_type: str = None,
     ):
-        # The name of the directory creator or resource submitter.
+        # The name of the directory creator or the resource submitter.
         self.creator_name = creator_name
-        # The directory ownership category. This follows the service output, such as normal.
+        # The directory ownership category. The output of the service is used, such as normal.
         self.directory_kind = directory_kind
-        # The directory type. Physical directories within the space have a value of GROUP. Reference directories retain their original type.
+        # The directory type. The value is GROUP for physical directories in the workspace. Reference directories retain their original types.
         self.directory_type = directory_type
         # The creation timestamp, in seconds.
         self.gmt_create = gmt_create
         # The modification timestamp, in seconds.
         self.gmt_modified = gmt_modified
-        # The directoryId of a directory or the sourceId of a resource.
+        # The directoryId of the directory or the sourceId of the resource.
         self.item_id = item_id
-        # The content type. Valid values: directory (subdirectory) and resource.
+        # The content type. Valid values: directory and resource.
         self.item_type = item_type
-        # The name of the last modifier.
+        # The name of the user who last modified the item.
         self.modifier_name = modifier_name
-        # The content name.
+        # The name of the content.
         self.name = name
-        # The list of resource object bindings. This may be empty if metadata is missing or for referenced resources.
+        # The list of resource object bindings. This list may be empty if metadata is missing or for referenced resources.
         self.object_bindings = object_bindings
-        # Indicates whether the content is a read-only reference. A value of false does not indicate write permissions. Write operations still require creator or space administrator permissions.
+        # Specifies whether the content is a read-only reference. A value of false does not indicate that you have write permissions. Write operations still require the permissions of the creator or storage management administrator.
         self.read_only = read_only
-        # The resource ownership category. This follows the service output.
+        # The resource ownership category. The output of the service is used.
         self.source_kind = source_kind
-        # The resource parsing status. This field has a value only for resource items.
+        # The resource parsing status. This parameter has a value for resource items.
         self.source_status = source_status
-        # The resource type. This field has a value only for resource items. The type display rules of the service are used.
+        # The resource type. This parameter has a value for resource items. The type display rules of the service are used.
         self.source_type = source_type
 
     def validate(self):
@@ -259,7 +259,7 @@ class ListGroupDirectoryResponseBodyItemsObjectBindings(DaraModel):
         object_type: str = None,
         object_type_name: str = None,
     ):
-        # The name of the knowledge graph to which the binding belongs.
+        # The name of the graph to which the binding belongs.
         self.graph_name = graph_name
         # The business ID of the object.
         self.object_id = object_id

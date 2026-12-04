@@ -16,7 +16,7 @@ class UpdateKnowledgeBaseSourceTagsResponseBody(DaraModel):
     ):
         # The status code.
         self.code = code
-        # The last modified time in ISO 8601 format.
+        # The last modified time in ISO8601 format.
         self.gmt_modified = gmt_modified
         # The description of the status code.
         self.message = message
