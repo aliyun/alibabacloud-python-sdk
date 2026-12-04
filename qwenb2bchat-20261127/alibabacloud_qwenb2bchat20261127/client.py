@@ -413,6 +413,8 @@ class Client(OpenApiClient):
         body = {}
         if not DaraCore.is_null(request.open_benefits):
             body['openBenefits'] = request.open_benefits
+        if not DaraCore.is_null(request.tenant_name):
+            body['tenantName'] = request.tenant_name
         real_headers = {}
         if not DaraCore.is_null(headers.common_headers):
             real_headers = headers.common_headers
@@ -456,6 +458,8 @@ class Client(OpenApiClient):
         body = {}
         if not DaraCore.is_null(request.open_benefits):
             body['openBenefits'] = request.open_benefits
+        if not DaraCore.is_null(request.tenant_name):
+            body['tenantName'] = request.tenant_name
         real_headers = {}
         if not DaraCore.is_null(headers.common_headers):
             real_headers = headers.common_headers

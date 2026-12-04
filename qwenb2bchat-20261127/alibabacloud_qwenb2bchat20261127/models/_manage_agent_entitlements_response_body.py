@@ -13,7 +13,7 @@ class ManageAgentEntitlementsResponseBody(DaraModel):
         error: main_models.ManageAgentEntitlementsResponseBodyError = None,
         status: str = None,
     ):
-        # The current entitlement edition. A value of `NONE` indicates that no edition is currently assigned.
+        # The current entitlement edition. A value of `NONE` indicates that there is no current edition.
         # 
         # This parameter is required.
         self.edition = edition
@@ -21,7 +21,7 @@ class ManageAgentEntitlementsResponseBody(DaraModel):
         # 
         # This parameter is required.
         self.effective = effective
-        # The error details returned upon failure, including the error code, error message, and request correlation ID.
+        # The error details returned when the request fails, including the error code, message, and request correlation ID.
         self.error = error
         # The current entitlement status.
         # 
@@ -75,7 +75,7 @@ class ManageAgentEntitlementsResponseBodyError(DaraModel):
         message: str = None,
         request_id: str = None,
     ):
-        # The machine-readable error code.
+        # The error code that can be identified by programs.
         # 
         # This parameter is required.
         self.code = code

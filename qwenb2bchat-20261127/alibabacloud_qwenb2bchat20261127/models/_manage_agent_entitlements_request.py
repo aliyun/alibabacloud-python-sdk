@@ -11,13 +11,13 @@ class ManageAgentEntitlementsRequest(DaraModel):
         edition: str = None,
         operation_id: str = None,
     ):
-        # The entitlement operation. Valid values: `QUERY` for querying, `UPGRADE` for upgrading, and `DOWNGRADE` for downgrading.
+        # The entitlement operation. Valid values: `QUERY` (query), `UPGRADE` (upgrade), and `DOWNGRADE` (downgrade).
         # 
         # This parameter is required.
         self.action = action
-        # The target edition. This parameter is required for upgrades and downgrades.
+        # The target edition. Required for upgrades and downgrades.
         self.edition = edition
-        # The idempotency token. This parameter is required for upgrades and downgrades. Use the same value for retries of the same operation. The value must be 1 to 64 characters in length and can contain letters, digits, and the following special characters: `.`, `_`, and `-`.
+        # The idempotency key. Required for upgrades and downgrades. Retries for the same operation must reuse the original value. The value must be 1 to 64 characters in length and can contain letters, digits, periods (.), underscores (_), and hyphens (-).
         self.operation_id = operation_id
 
     def validate(self):
