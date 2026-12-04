@@ -15,11 +15,11 @@ class CreateVendorRequest(DaraModel):
         # The language of the response message. Valid values:
         # - **zh** (default): Chinese.
         # - **en**: English.
-        # Note: This parameter is actually required. If it is omitted, the API returns a 400 error with the message \"The specified Lang can not be empty.\".
+        # Note: This parameter is required. If you omit this parameter, the API returns a 400 error with the message "The specified Lang can not be empty.".
         self.lang = lang
-        # The region of the data management center for threat analysis. Select the region of the management center based on the region where your assets are located. Valid values:
-        # - cn-hangzhou: Assets are located in the Chinese mainland.
-        # - ap-southeast-1: Assets are located outside the Chinese mainland.
+        # The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
+        # - cn-hangzhou: The assets are located in the Chinese mainland.
+        # - ap-southeast-1: The assets are located outside China.
         self.region_id = region_id
         # The ID of the user whose perspective the administrator switches to.
         self.role_for = role_for

@@ -1,3 +1,8 @@
+2026-12-04 Version: 2.8.4
+- Update API GetDetectionStatistic: add response parameters Body.DetectionStatistic.EntityAggregationRuleCount.
+- Update API GetDetectionStatistic: add response parameters Body.DetectionStatistic.ScheduleRuleCount.
+
+
 2026-12-04 Version: 2.8.3
 - Generated python 2024-12-12 for cloud-siem.
 

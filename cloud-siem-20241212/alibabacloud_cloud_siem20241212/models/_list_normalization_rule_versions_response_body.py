@@ -16,15 +16,15 @@ class ListNormalizationRuleVersionsResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The maximum number of entries to return.
+        # The maximum number of entries returned for this request.
         self.max_results = max_results
-        # The pagination token. You do not need to specify this parameter for the first request or if no more results exist. If more results exist, set this parameter to the NextToken value returned by the previous API call.
+        # The token for the next query. Valid values: Leave this parameter empty for the first query and when no subsequent query is required. If a subsequent query is required, set this parameter to the NextToken value returned by the previous API call.
         self.next_token = next_token
         # The list of normalization rule versions.
         self.normalization_rule_versions = normalization_rule_versions
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # The total number of records.
+        # The total number of records. The current operation response does not return this field.
         self.total_count = total_count
 
     def validate(self):
@@ -88,15 +88,15 @@ class ListNormalizationRuleVersionsResponseBodyNormalizationRuleVersions(DaraMod
         normalization_rule_version: int = None,
         update_time: int = None,
     ):
-        # The creation time.
+        # The creation time. The value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
-        # The normalization rule expression.
+        # The expression of the normalization rule.
         self.normalization_rule_expression = normalization_rule_expression
-        # The normalization rule ID.
+        # The ID of the normalization rule.
         self.normalization_rule_id = normalization_rule_id
         # The normalization rule version.
         self.normalization_rule_version = normalization_rule_version
-        # The update time.
+        # The update time. The value is a UNIX timestamp in milliseconds.
         self.update_time = update_time
 
     def validate(self):

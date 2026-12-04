@@ -15,13 +15,13 @@ class ListDataIngestionTemplatesResponseBody(DaraModel):
         page_size: str = None,
         request_id: str = None,
     ):
-        # The list of data ingestion templates.
+        # The data ingestion templates.
         self.data_ingestion_templates = data_ingestion_templates
-        # The current page number.
+        # The page number.
         self.page_number = page_number
         # The number of entries per page.
         self.page_size = page_size
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):
@@ -93,7 +93,7 @@ class ListDataIngestionTemplatesResponseBodyDataIngestionTemplates(DaraModel):
         # - realtime
         # - scan
         self.data_ingestion_mode = data_ingestion_mode
-        # The data accessed state. Valid values:
+        # The accessed state of data ingestion. Valid values:
         # - enabled: Enabled.
         # - disabled: Disabled.
         self.data_ingestion_status = data_ingestion_status

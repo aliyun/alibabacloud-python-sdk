@@ -18,28 +18,22 @@ class UpdateDataIngestionRequest(DaraModel):
         # The data ingestion ID.
         self.data_ingestion_id = data_ingestion_id
         # The data ingestion mode. Valid values:
-        # 
         # - realtime
-        # 
         # - scan
         self.data_ingestion_mode = data_ingestion_mode
         # The data source ID.
         self.data_source_id = data_source_id
-        # The language of the response messages. Valid values:
-        # 
+        # The language of the response message. Valid values:
         # - **zh** (default): Chinese.
-        # 
         # - **en**: English.
         self.lang = lang
         # The normalization rule ID.
         self.normalization_rule_id = normalization_rule_id
-        # The region of the Data Management center for threat analysis. Select the region where your assets are located. Valid values:
-        # 
-        # - cn-hangzhou: The assets are in the Chinese mainland.
-        # 
-        # - ap-southeast-1: The assets are in a region outside China.
+        # The region where the data management center for threat analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:
+        # - cn-hangzhou: The assets are located in the Chinese mainland.
+        # - ap-southeast-1: The assets are located outside the Chinese mainland.
         self.region_id = region_id
-        # The user ID of a member. An administrator can perform operations on behalf of this member.
+        # The ID of the user whose perspective the administrator switches to.
         self.role_for = role_for
 
     def validate(self):

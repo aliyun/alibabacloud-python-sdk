@@ -14,22 +14,22 @@ class ListDataSourceTemplatesShrinkRequest(DaraModel):
         region_id: str = None,
         role_for: int = None,
     ):
-        # The list of data source template IDs.
+        # The list of datasource template IDs.
         self.data_source_template_ids_shrink = data_source_template_ids_shrink
-        # The language of the response. Valid values:
+        # The language of the returned message. Valid values:
         # - **zh** (default): Chinese.
         # - **en**: English.
-        # This parameter is required in practice. If you do not specify this parameter, the API returns a 400 error (The specified Lang can not be empty.). Valid values: zh and en.
+        # This parameter is actually required. If it is not provided, the API returns a 400 error (The specified Lang can not be empty.). Valid values include zh and en.
         self.lang = lang
-        # The page number.
+        # The current page number.
         self.page_number = page_number
         # The number of entries per page.
         self.page_size = page_size
-        # The region where the data management center of the threat analysis feature resides. Specify this parameter based on the region where your assets reside. Valid values:
-        # - cn-hangzhou: Chinese mainland. Your assets reside in the Chinese mainland.
-        # - ap-southeast-1: Outside China. Your assets reside outside China.
+        # The region of the data management center for threat analysis. You must select the region of the management center based on the region where your assets are located. Valid values:
+        # - cn-hangzhou: The assets are located in the Chinese mainland.
+        # - ap-southeast-1: The assets are located in regions outside the Chinese mainland.
         self.region_id = region_id
-        # The ID of the member to which the administrator switches the view.
+        # The ID of the user whose perspective the administrator switches to.
         self.role_for = role_for
 
     def validate(self):

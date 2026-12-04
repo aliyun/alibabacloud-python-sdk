@@ -29,9 +29,9 @@ class UpdateDataIngestionTemplateRequest(DaraModel):
         self.lang = lang
         # The ID of the normalization rule.
         self.normalization_rule_id = normalization_rule_id
-        # The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
-        # - cn-hangzhou: Assets are located in the Chinese mainland.
-        # - ap-southeast-1: Assets are located outside China.
+        # The region where the data management center of Threat Analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:
+        # - cn-hangzhou: The assets are located in the Chinese mainland.
+        # - ap-southeast-1: The assets are located outside the Chinese mainland.
         self.region_id = region_id
         # The ID of the user whose perspective the administrator switches to.
         self.role_for = role_for

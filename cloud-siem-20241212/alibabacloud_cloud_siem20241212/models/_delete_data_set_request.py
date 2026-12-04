@@ -17,8 +17,8 @@ class DeleteDataSetRequest(DaraModel):
         # This parameter is required.
         self.data_set_id = data_set_id
         # The language of the response message. Valid values:
-        # - **zh** (default): Chinese
-        # - **en**: English
+        # - **zh** (default): Chinese.
+        # - **en**: English.
         self.lang = lang
         # The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
         # - cn-hangzhou: Assets are located in the Chinese mainland.

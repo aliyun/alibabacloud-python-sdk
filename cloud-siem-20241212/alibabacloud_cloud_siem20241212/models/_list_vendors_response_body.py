@@ -18,9 +18,9 @@ class ListVendorsResponseBody(DaraModel):
     ):
         # The maximum number of entries to return in this request.
         self.max_results = max_results
-        # The pagination token for the next query. You do not need to specify this parameter for the first request or if no more results exist. If more results exist, set this parameter to the NextToken value returned by the previous API call.
+        # The pagination token for the next query. You do not need to specify this parameter for the first query or when no subsequent query is available. If a subsequent query is available, set this parameter to the NextToken value returned by the previous API call.
         self.next_token = next_token
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
         # The total number of records.
         self.total_count = total_count
@@ -88,9 +88,9 @@ class ListVendorsResponseBodyVendors(DaraModel):
         vendor_name: str = None,
         vendor_type: str = None,
     ):
-        # The creation time. The value is a UNIX timestamp. Unit: milliseconds.
+        # The creation time. The value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
-        # The update time. The value is a UNIX timestamp. Unit: milliseconds.
+        # The update time. The value is a UNIX timestamp in milliseconds.
         self.update_time = update_time
         # The vendor ID.
         self.vendor_id = vendor_id

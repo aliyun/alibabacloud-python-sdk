@@ -16,13 +16,13 @@ class ListProductsResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The maximum number of entries to return in this request.
+        # The maximum number of entries to return in the current request.
         self.max_results = max_results
-        # The pagination token. You do not need to specify this parameter for the first request or if no more results exist. If more results exist, set this parameter to the NextToken value returned by the previous API call.
+        # The pagination token for the next query. Valid values: If this is the first query or no subsequent query exists, you do not need to specify this parameter. If a subsequent query exists, set this parameter to the NextToken value returned in the previous API call.
         self.next_token = next_token
         # The list of products.
         self.products = products
-        # The request ID.
+        # The request message ID.
         self.request_id = request_id
         # The total number of records.
         self.total_count = total_count
@@ -99,15 +99,15 @@ class ListProductsResponseBodyProducts(DaraModel):
     ):
         # The number of abnormal data ingestion entries.
         self.abnormal_data_ingestion_count = abnormal_data_ingestion_count
-        # The activation time.
+        # The activation time. The value is a UNIX timestamp in milliseconds.
         self.active_time = active_time
-        # Indicates whether data collection can be added.
+        # Indicates whether data ingestion can be added.
         self.allow_add_data_ingestion = allow_add_data_ingestion
-        # The creation time.
+        # The creation time. The value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
-        # The accessed state of data ingestion. Valid values:
-        # - enabled: Enabled.
-        # - disabled: Disabled.
+        # The data ingestion status. Valid values:
+        # - enabled: enabled.
+        # - disabled: disabled.
         self.data_ingestion_status = data_ingestion_status
         # The number of enabled data ingestion entries.
         self.enabled_data_ingestion_count = enabled_data_ingestion_count
@@ -115,7 +115,7 @@ class ListProductsResponseBodyProducts(DaraModel):
         self.product_alias = product_alias
         # The product ID.
         self.product_id = product_id
-        # **[Deprecated]** This parameter is deprecated and does not need to be specified.
+        # This parameter is deprecated. You can ignore this parameter.
         self.product_name = product_name
         # The product type. Valid values:
         # - preset
@@ -123,7 +123,7 @@ class ListProductsResponseBodyProducts(DaraModel):
         self.product_type = product_type
         # The total number of data ingestion entries.
         self.total_data_ingestion_count = total_data_ingestion_count
-        # The update time.
+        # The update time. The value is a UNIX timestamp in milliseconds.
         self.update_time = update_time
         # The vendor ID.
         self.vendor_id = vendor_id

@@ -19,15 +19,15 @@ class ListProductsRequest(DaraModel):
         role_for: int = None,
         vendor_id: str = None,
     ):
-        # The language of the response. Valid values:
+        # The language of the returned message. Valid values:
         # - **zh** (default): Chinese.
         # - **en**: English.
         # 
-        # Note: This parameter is required in actual calls. If this parameter is not specified, the service returns a 400 error: "The specified Lang can not be empty." Explicitly pass a language code.
+        # Note: This parameter is required when you call this operation. If this parameter is not specified, the service returns a 400 error "The specified Lang can not be empty.". Specify a language code explicitly.
         self.lang = lang
-        # The maximum number of entries to return in this request.
+        # The maximum number of entries to return in the current request.
         self.max_results = max_results
-        # The pagination token. You do not need to specify this parameter for the first request or if no more results exist. If more results exist, set this parameter to the NextToken value returned by the previous API call.
+        # The pagination token for the next query. Valid values: If this is the first query or no subsequent query exists, you do not need to specify this parameter. If a subsequent query exists, set this parameter to the NextToken value returned in the previous API call.
         self.next_token = next_token
         # The list of product IDs.
         self.product_ids = product_ids
@@ -37,11 +37,11 @@ class ListProductsRequest(DaraModel):
         # - preset
         # - custom
         self.product_type = product_type
-        # The region where the threat analysis data management center is located. Specify the management center based on the region of your assets. Valid values:
-        # - cn-hangzhou: The assets are located in the Chinese mainland or Hong Kong (China).
-        # - ap-southeast-1: The assets are located outside China.
+        # The region where the data management center of Threat Analysis is located. You must select the management center region based on the region where your assets reside. Valid values:
+        # - cn-hangzhou: Assets are located in the Chinese mainland and the Hong Kong region.
+        # - ap-southeast-1: Assets are located in regions outside the Chinese mainland.
         self.region_id = region_id
-        # The user ID of the member to which the administrator switches the view.
+        # The ID of the user whose perspective the administrator switches to.
         self.role_for = role_for
         # The vendor ID.
         self.vendor_id = vendor_id

@@ -54,7 +54,7 @@ class CreateDataSetRequest(DaraModel):
         # - cn-hangzhou: Assets are located in the Chinese mainland.
         # - ap-southeast-1: Assets are located outside the Chinese mainland.
         self.region_id = region_id
-        # The ID of the user whose perspective the administrator assumes.
+        # The ID of the user whose perspective the administrator switches to.
         self.role_for = role_for
 
     def validate(self):
@@ -146,23 +146,23 @@ class CreateDataSetRequestIpWhitelistRecognizers(DaraModel):
         ip_whitelist_recognizer_type: str = None,
         recognize_scope: str = None,
     ):
-        # The status of automatic recognition. Valid values:
+        # The automatic recognition status. Valid values:
         # - enabled: Enabled.
         # - disabled: Disabled.
         self.auto_recognize_status = auto_recognize_status
         # The type of IP address recognized by the recognizer. Valid values:
-        # - sas_vulnerability_scanner_ip: IP addresses of the Security Center web vulnerability scanner.
+        # - sas_vulnerability_scanner_ip: IP addresses of the Security Center vulnerability web scanner.
         # - waf_back_source_ip: Back-to-origin IP addresses of Web Application Firewall (WAF).
         # - ddos_back_source_ip: Back-to-origin IP addresses of Anti-DDoS.
         # - esa_back_source_ip: Back-to-origin node IP addresses of Edge Security Acceleration (ESA).
-        # - ecs_public_ip: Public IP addresses of Elastic Compute Service (ECS) instances (cloud servers).
-        # - slb_public_ip: Public IP addresses of load balancing SLB instances.
+        # - ecs_public_ip: Public IP addresses of cloud server instances, specifically public IP addresses of Elastic Compute Service (ECS) instances.
+        # - slb_public_ip: Public IP addresses of Server Load Balancer (SLB) instances.
         # - vpc_eip: Elastic IP addresses (EIPs).
-        # - cdn_back_source_ip: Back-to-origin IP addresses of Alibaba Cloud Content Delivery Network (CDN).
+        # - cdn_back_source_ip: Back-to-origin IP addresses of Content Delivery Network (CDN).
         # - ga_back_source_ip: Back-to-origin IP addresses of Global Accelerator (GA).
         self.ip_whitelist_recognizer_type = ip_whitelist_recognizer_type
-        # The scope of recognition. Valid values:
-        # - current_account: Only the current account.
+        # The recognition scope. Valid values:
+        # - current_account: Current account only.
         # - rd_accounts: Multiple accounts.
         self.recognize_scope = recognize_scope
 

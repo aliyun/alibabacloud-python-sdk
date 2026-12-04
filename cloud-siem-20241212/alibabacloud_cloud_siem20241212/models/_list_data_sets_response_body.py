@@ -18,11 +18,11 @@ class ListDataSetsResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The list of datasets.
+        # The list of data sets.
         self.data_sets = data_sets
-        # The maximum number of results to return when you use the NextToken-based pagination method. Valid values: 1 to 100. Default value: 50.
+        # The maximum number of results returned for each query when the NextToken method is used. Value range: 1 to 100. Default value: 50.
         self.max_results = max_results
-        # The pagination token for the next query.
+        # The token to start the next query.
         self.next_token = next_token
         # The page number.
         self.page_number = page_number
@@ -30,7 +30,7 @@ class ListDataSetsResponseBody(DaraModel):
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
-        # The total number of records.
+        # The total number of entries.
         self.total_count = total_count
 
     def validate(self):
@@ -113,33 +113,33 @@ class ListDataSetsResponseBodyDataSets(DaraModel):
         ip_whitelist_recognizers: List[main_models.ListDataSetsResponseBodyDataSetsIpWhitelistRecognizers] = None,
         update_time: int = None,
     ):
-        # The creation time. This value is a UNIX timestamp in milliseconds.
+        # The time when the data set was created. The value is a UNIX timestamp. Unit: milliseconds.
         self.create_time = create_time
-        # The dataset description.
+        # The description of the data set.
         self.data_set_description = data_set_description
-        # The unique key name of the dataset.
+        # The unique key name of the data set.
         self.data_set_field_key_name = data_set_field_key_name
-        # The field names of the dataset.
+        # The field names of the data set.
         self.data_set_field_names = data_set_field_names
-        # The name of the uploaded dataset file.
+        # The name of the uploaded data set file.
         self.data_set_file_name = data_set_file_name
-        # The dataset ID.
+        # The data set ID.
         self.data_set_id = data_set_id
-        # The dataset name.
+        # The data set name.
         self.data_set_name = data_set_name
-        # The dataset reference data.
+        # The references of the data set.
         self.data_set_references = data_set_references
-        # The dataset status. Valid values:
-        # - 0: deleted.
-        # - 1: enabled.
+        # The status of the data set. Valid values:
+        # - 0: Deleted.
+        # - 1: Enabled.
         self.data_set_status = data_set_status
-        # The dataset type. Valid values:
-        # - custom: custom dataset.
-        # - preset: predefined dataset.
+        # The type of the data set. Valid values:
+        # - custom: Custom.
+        # - preset: Preset.
         self.data_set_type = data_set_type
         # The list of recognizers.
         self.ip_whitelist_recognizers = ip_whitelist_recognizers
-        # The update time. This value is a UNIX timestamp in milliseconds.
+        # The time when the data set was updated. The value is a UNIX timestamp. Unit: milliseconds.
         self.update_time = update_time
 
     def validate(self):
@@ -254,25 +254,25 @@ class ListDataSetsResponseBodyDataSetsIpWhitelistRecognizers(DaraModel):
         update_time: int = None,
     ):
         # The automatic recognition status. Valid values:
-        # - enabled: enabled.
-        # - disabled: disabled.
+        # - enabled: Enabled.
+        # - disabled: Disabled.
         self.auto_recognize_status = auto_recognize_status
-        # The IP type identified by the recognizer. Valid values:
-        # - sas_vulnerability_scanner_ip: IP addresses of the Security Center vulnerability web scanner.
-        # - waf_back_source_ip: back-to-origin IP addresses of Web Application Firewall (WAF).
-        # - ddos_back_source_ip: back-to-origin IP addresses of Anti-DDoS.
-        # - esa_back_source_ip: back-to-origin node IP addresses of Edge Security Acceleration (ESA).
-        # - ecs_public_ip: public IP addresses of Elastic Compute Service (ECS) instances.
-        # - slb_public_ip: public IP addresses of Server Load Balancer (SLB) instances.
-        # - vpc_eip: elastic IP addresses (EIPs).
-        # - cdn_back_source_ip: back-to-origin IP addresses of Content Delivery Network (CDN).
-        # - ga_back_source_ip: back-to-origin IP addresses of Global Accelerator (GA).
+        # The type of IP address recognized by the recognizer. Valid values:
+        # - sas_vulnerability_scanner_ip: The IP addresses of the web vulnerability scanner in Security Center.
+        # - waf_back_source_ip: The back-to-origin IP addresses of Web Application Firewall (WAF).
+        # - ddos_back_source_ip: The back-to-origin IP addresses of Anti-DDoS.
+        # - esa_back_source_ip: The back-to-origin node IP addresses of Edge secure acceleration (ESA).
+        # - ecs_public_ip: The public IP addresses of Elastic Computing Service (ECS) servers.
+        # - slb_public_ip: The public IP addresses of load balancing SLB instances.
+        # - vpc_eip: The elastic IP addresses (EIPs).
+        # - cdn_back_source_ip: The back-to-origin IP addresses of Content Delivery Network (CDN).
+        # - ga_back_source_ip: The back-to-origin IP addresses of Global Accelerator (GA).
         self.ip_whitelist_recognizer_type = ip_whitelist_recognizer_type
         # The recognition scope. Valid values:
-        # - current_account: current account only.
-        # - rd_accounts: multi-account enabled.
+        # - current_account: Current account only.
+        # - rd_accounts: Multi-account enabled.
         self.recognize_scope = recognize_scope
-        # The update time. This value is a UNIX timestamp in milliseconds.
+        # The time when the data set was updated. The value is a UNIX timestamp. Unit: milliseconds.
         self.update_time = update_time
 
     def validate(self):
@@ -321,15 +321,15 @@ class ListDataSetsResponseBodyDataSetsDataSetReferences(DaraModel):
         data_set_reference_name: str = None,
         data_set_reference_type: str = None,
     ):
-        # The dataset ID.
+        # The data set ID.
         self.data_set_id = data_set_id
-        # The ID of the rule or playbook associated with the dataset.
+        # The ID of the rule or playbook associated with the data set.
         self.data_set_reference_id = data_set_reference_id
-        # The name of the rule or playbook associated with the dataset.
+        # The name of the rule or playbook associated with the data set.
         self.data_set_reference_name = data_set_reference_name
-        # The type of service associated with the dataset. Valid values:
-        # - custom_rule: custom rule.
-        # - playbook: playbook.
+        # The type of the service associated with the data set. Valid values:
+        # - custom_rule: Custom rule.
+        # - playbook: Playbook.
         self.data_set_reference_type = data_set_reference_type
 
     def validate(self):
