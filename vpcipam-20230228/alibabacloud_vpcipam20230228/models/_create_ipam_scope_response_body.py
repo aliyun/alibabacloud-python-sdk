@@ -10,9 +10,9 @@ class CreateIpamScopeResponseBody(DaraModel):
         ipam_scope_id: str = None,
         request_id: str = None,
     ):
-        # The ID of the IPAM scope.
+        # The instance ID of the IPAM scope.
         self.ipam_scope_id = ipam_scope_id
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):

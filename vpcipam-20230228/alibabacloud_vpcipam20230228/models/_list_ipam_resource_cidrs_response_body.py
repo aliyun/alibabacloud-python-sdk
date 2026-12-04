@@ -17,19 +17,19 @@ class ListIpamResourceCidrsResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The number of entries returned per page.
+        # The number of entries returned for the paginated query.
         self.count = count
         # The list of resource information.
         self.ipam_resource_cidrs = ipam_resource_cidrs
-        # The maximum number of entries to return per page. Valid values: 1 to 100. Default value: 10.
+        # The maximum number of entries to return for a paginated query. Valid values: 1 to 100. Default value: 10.
         self.max_results = max_results
-        # The pagination token. Valid values:
-        # - If **NextToken** is empty, no more results exist.
-        # - If **NextToken** is returned, the value indicates the token for the next query.
+        # The pagination token for the next query. Valid values:
+        # - If **NextToken** is empty, no subsequent query is required.
+        # - If **NextToken** has a return value, the value is the token for the next query.
         self.next_token = next_token
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # The total number of entries returned under the current query conditions.
+        # The total number of entries that meet the request conditions.
         self.total_count = total_count
 
     def validate(self):
@@ -114,22 +114,22 @@ class ListIpamResourceCidrsResponseBodyIpamResourceCidrs(DaraModel):
         status: str = None,
         vpc_id: str = None,
     ):
-        # The Alibaba Cloud account ID.
+        # The ID of the Alibaba Cloud account.
         self.ali_uid = ali_uid
         # The CIDR block of the resource.
         self.cidr = cidr
-        # The compliance status of the resource.
+        # The compliance status of the resource. Valid values:
         # 
         # - **Compliant**: The CIDR block of the managed resource complies with the allocation rules of the IPAM pool.
         # - **Noncompliant**: The CIDR block of the managed resource does not comply with one or more allocation rules of the IPAM pool.
-        # - **Ignored**: The resource has been excluded from monitoring. Ignored resources are not evaluated for overlap or allocation rule compliance.
-        # - **Unmanaged**: The resource does not have a CIDR block allocated from an IPAM pool. IPAM does not monitor whether the CIDR block of the resource complies with the allocation rules of the pool, but monitors the CIDR block for overlap.
+        # - **Ignored**: The resource is excluded from monitoring. IPAM does not evaluate ignored resources for overlaps or allocation rule compliance.
+        # - **Unmanaged**: The resource does not have a CIDR block allocated from an IPAM pool. IPAM does not monitor whether the CIDR block of the resource complies with the allocation rules of the pool, but monitors the CIDR block for overlaps.
         self.compliance_status = compliance_status
-        # The details of the resource IP address count.
+        # The details of the IP address count for the resource.
         self.ip_count_detail = ip_count_detail
-        # The IP utilization rate, expressed as a decimal.
+        # The IP address utilization rate, in decimal format.
         self.ip_usage = ip_usage
-        # The instance ID of the IPAM pool CIDR allocation.
+        # The instance ID used to allocate the IPAM pool CIDR.
         self.ipam_allocation_id = ipam_allocation_id
         # The instance ID of the IPAM.
         self.ipam_id = ipam_id
@@ -137,39 +137,39 @@ class ListIpamResourceCidrsResponseBodyIpamResourceCidrs(DaraModel):
         self.ipam_pool_id = ipam_pool_id
         # The instance ID of the IPAM scope.
         self.ipam_scope_id = ipam_scope_id
-        # The management status of the resource.
+        # The management status of the resource. Valid values:
         # 
-        # - **Managed**: The resource has a CIDR block allocated from an IPAM pool. IPAM monitors the resource for potential CIDR overlap and compliance with pool allocation rules.
-        # - **Unmanaged**: The resource does not have a CIDR block allocated from an IPAM pool. IPAM monitors the resource for potential CIDRs that comply with pool allocation rules and monitors CIDRs for overlap.
-        # - **Ignored**: The resource has been excluded from monitoring. Ignored resources are not evaluated for overlap or allocation rule compliance. When a resource is ignored, any space allocated to it from an IPAM pool is returned to the pool, and the resource is not re-imported through automatic import (if an automatic import allocation rule is configured for the pool).
+        # - **Managed**: The resource has a CIDR block allocated from an IPAM pool. IPAM monitors the resource for potential CIDR overlaps and compliance with pool allocation rules.
+        # - **Unmanaged**: The resource does not have a CIDR block allocated from an IPAM pool. IPAM monitors the resource for potential CIDR blocks that comply with pool allocation rules and checks for CIDR overlaps.
+        # - **Ignored**: The resource is excluded from monitoring. IPAM does not evaluate ignored resources for overlaps or allocation rule compliance. When you ignore a resource, any space allocated to it from an IPAM pool is returned to the pool, and the resource is not re-imported through automatic import (if automatic import allocation rules are configured for the pool).
         self.management_status = management_status
         # The list of resources that overlap with the current resource.
         self.overlap_detail = overlap_detail
-        # The overlap status of the resource.
+        # The overlap status of the resource. Valid values:
         # 
         # - **Nonoverlapping**: The CIDR block of the resource does not overlap with other CIDR blocks within the same scope.
         # - **Overlapping**: The CIDR block of the resource overlaps with another CIDR block within the same scope.
-        # - **Ignored**: The resource has been excluded from monitoring. Ignored resources are not evaluated for overlap or allocation rule compliance.
+        # - **Ignored**: The resource is excluded from monitoring. IPAM does not evaluate ignored resources for overlaps or allocation rule compliance.
         self.overlap_status = overlap_status
-        # The resource ID.
+        # The ID of the resource.
         self.resource_id = resource_id
-        # The resource name.
+        # The name of the resource.
         self.resource_name = resource_name
-        # The Alibaba Cloud account ID of the resource ownership.
+        # The ID of the Alibaba Cloud account that holds the resource ownership.
         self.resource_owner_id = resource_owner_id
-        # The ID of the region where the resource takes effect.
+        # The ID of the region where the resource is effective.
         self.resource_region_id = resource_region_id
-        # The resource type. Valid values:
+        # The type of the resource. Valid values:
         # 
-        # - **VPC**: The resource type is VPC.
-        # - **VSwitch**: The resource type is vSwitch.
+        # - **VPC**: VPC.
+        # - **VSwitch**: vSwitch.
         self.resource_type = resource_type
         # The source CIDR block.
         self.source_cidr = source_cidr
         # The status of the resource in the IPAM pool. Valid values:
         # 
-        # - **Created**: created.
-        # - **Deleted**: deleted.
+        # - **Created**: The resource is created.
+        # - **Deleted**: The resource is deleted.
         self.status = status
         # The instance ID of the VPC-connected instance to which the resource belongs.
         self.vpc_id = vpc_id
@@ -326,11 +326,11 @@ class ListIpamResourceCidrsResponseBodyIpamResourceCidrsOverlapDetail(DaraModel)
         overlap_resource_id: str = None,
         overlap_resource_region: str = None,
     ):
-        # The CIDR block of the resource that overlaps with the current resource.
+        # The CIDR block information of the resource that overlaps with the current resource.
         self.overlap_resource_cidr = overlap_resource_cidr
-        # The instance ID of the resource that overlaps with the current resource.
+        # The instance ID that overlaps with the current resource.
         self.overlap_resource_id = overlap_resource_id
-        # The region of the instance that overlaps with the current resource.
+        # The region information of the instance that overlaps with the current resource.
         self.overlap_resource_region = overlap_resource_region
 
     def validate(self):

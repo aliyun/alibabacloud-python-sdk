@@ -17,32 +17,32 @@ class ListIpamResourceCidrsRequest(DaraModel):
         resource_type: str = None,
         vpc_id: str = None,
     ):
-        # The instance ID of the IPAM pool.
+        # Instance ID of the IPAM pool.
         # 
-        # > **IpamPoolId** cannot be the instance ID of a shared IPAM pool.
+        # > **IpamPoolId** cannot be instance ID of a shared pool.
         self.ipam_pool_id = ipam_pool_id
         # The instance ID of the IPAM scope.
         self.ipam_scope_id = ipam_scope_id
-        # The maximum number of entries to return per page. Valid values: 1 to 100. Default value: 10.
+        # The maximum number of entries to return for a paginated query. Valid values: 1 to 100. Default value: 10.
         self.max_results = max_results
-        # The pagination token. Valid values:
+        # The pagination token for the next query. Valid values:
         # 
-        # - If this is the first request or no more results exist, leave this parameter empty.
-        # - If more results exist, set this parameter to the NextToken value returned in the previous API call.
+        # - Leave this parameter empty for the first query or when no subsequent query is required.
+        # - For subsequent queries, set this parameter to the NextToken value returned by the previous API call.
         self.next_token = next_token
         # The ID of the region where IPAM is hosted.
         # 
-        # You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to obtain the region ID.
+        # You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The resource ID.
+        # The ID of the resource.
         self.resource_id = resource_id
         self.resource_owner_id = resource_owner_id
-        # The resource type. Valid values:
+        # The type of the resource. Valid values:
         # 
-        # - **VPC**: The resource type is VPC.
-        # - **VSwitch**: The resource type is vSwitch.
+        # - **VPC**: VPC.
+        # - **VSwitch**: vSwitch.
         self.resource_type = resource_type
         # The instance ID of the VPC-connected instance to which the resource belongs.
         self.vpc_id = vpc_id

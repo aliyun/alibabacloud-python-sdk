@@ -24,47 +24,44 @@ class GetIpamPoolAllocationResponseBody(DaraModel):
     ):
         # The allocated CIDR block.
         self.cidr = cidr
-        # The time when the allocation was created.
+        # The time when the instance was created.
         self.creation_time = creation_time
-        # The description of the IPAM pool allocation.
+        # The description of the IPAM pool CIDR allocation.
         # 
-        # The description must be 1 to 256 characters long. It must start with a letter or a Chinese character and cannot start with `http://` or `https://`. If you do not specify this parameter, the description is empty.
+        # The description must be 1 to 256 characters in length and must start with a letter or a Chinese character. It cannot start with `http://` or `https://`. If you do not specify this parameter, the description is empty. Default value: empty.
         self.ipam_pool_allocation_description = ipam_pool_allocation_description
-        # The ID of the IPAM pool allocation.
+        # The instance ID used to allocate the IPAM pool CIDR.
         self.ipam_pool_allocation_id = ipam_pool_allocation_id
-        # The name of the IPAM pool allocation.
+        # The name of the IPAM pool CIDR allocation.
         # 
-        # The name must be 1 to 128 characters long and cannot start with `http://` or `https://`.
+        # The name must be 1 to 128 characters in length and cannot start with `http://` or `https://`.
         self.ipam_pool_allocation_name = ipam_pool_allocation_name
-        # The ID of the IPAM pool.
+        # The instance ID of the IPAM pool.
         self.ipam_pool_id = ipam_pool_id
-        # The region of the IPAM pool to which the CIDR block allocation belongs.
+        # The region of the IPAM pool to which the IPAM pool CIDR allocation belongs.
         # 
-        # > If the IPAM pool has a region attribute, this parameter specifies the region of the IPAM pool. If the IPAM pool does not have a region attribute, this parameter specifies the managed region of IPAM.
+        # > If the IPAM pool to which the IPAM pool CIDR allocation belongs has a region attribute, this parameter specifies the region of the IPAM pool. If the IPAM pool does not have a region attribute, this parameter specifies the hosted region of the IPAM.
         self.region_id = region_id
         # The request ID.
         self.request_id = request_id
         # The ID of the resource to which the CIDR block is allocated.
         self.resource_id = resource_id
-        # The ID of the Alibaba Cloud account to which the resource belongs.
+        # The ID of the Alibaba Cloud account with resource ownership.
         self.resource_owner_id = resource_owner_id
-        # The ID of the region where the resource is deployed.
+        # The ID of the region where the resource takes effect.
         self.resource_region_id = resource_region_id
         # The type of the resource to which the CIDR block is allocated. Valid values:
         # 
         # - **VPC**: The resource is a VPC.
-        # 
-        # - **IpamPool**: The resource is a sub-pool.
-        # 
+        # - **IpamPool**: The resource is a subpool.
         # - **Custom**: The resource is a custom reserved CIDR block.
         self.resource_type = resource_type
         # The source CIDR block.
         self.source_cidr = source_cidr
-        # The status of the allocation. Valid values:
+        # The status of the instance. Valid values:
         # 
-        # - **Created**
-        # 
-        # - **Deleted**
+        # - **Created**: The instance is created.
+        # - **Deleted**: The instance is deleted.
         self.status = status
 
     def validate(self):

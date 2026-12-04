@@ -17,21 +17,19 @@ class ListIpamMembersResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The number of entries returned on the current page.
+        # The number of entries returned in the paginated query.
         self.count = count
-        # The maximum number of entries returned on each page. Valid values: 1 to 100. Default value: 10.
+        # The maximum number of entries to return for a paginated query. Valid values: 1 to 100. Default value: 10.
         self.max_results = max_results
-        # A list of members managed by the IPAM trusted service.
+        # The information about the members managed by the IPAM trusted service.
         self.member_infos = member_infos
-        # The token that is used to retrieve the next page of results. Valid values:
-        # 
-        # - If **NextToken** is empty, no more results are available.
-        # 
-        # - If **NextToken** has a value, the value is the token for the next query.
+        # The token for the next query. Valid values:
+        # - If **NextToken** is empty, no subsequent query is available.
+        # - If **NextToken** returns a value, the value is the token used to start the next query.
         self.next_token = next_token
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # The total number of entries that match the query.
+        # The total number of entries queried.
         self.total_count = total_count
 
     def validate(self):
@@ -100,24 +98,23 @@ class ListIpamMembersResponseBodyMemberInfos(DaraModel):
         member_type: str = None,
         status: str = None,
     ):
-        # The time when the member was added.
+        # The time when the member was added. The time is in the ISO 8601 format and the UTC time zone.
         self.creation_time = creation_time
-        # The member ID.
+        # The ID of the member.
         # 
-        # - **Folder ID**: The ID of the folder.
+        # - **Folder ID**: the ID of the folder.
         # 
-        # - **Account UID**: The UID of the member account in the resource directory.
+        # - **Account UID**: the UID of member accounts in the resource directory.
         self.member_id = member_id
         # The type of the member. Valid values:
         # 
-        # - **Folder**: The member is a folder.
+        # - **Folder**: folder.
         # 
-        # - **Account**: The member is a member account in the resource directory.
+        # - **Account**: member accounts in the resource directory.
         self.member_type = member_type
         # The status of the member managed by the IPAM trusted service. Valid values:
         # 
         # - **Created**: The member is managed.
-        # 
         # - **Deleted**: The member is removed.
         self.status = status
 

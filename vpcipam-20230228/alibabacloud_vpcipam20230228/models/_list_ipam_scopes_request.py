@@ -26,29 +26,26 @@ class ListIpamScopesRequest(DaraModel):
     ):
         # The instance ID of the IPAM.
         self.ipam_id = ipam_id
-        # The instance IDs of the IPAM scopes.
+        # The list of instance IDs of IPAM scopes.
         self.ipam_scope_ids = ipam_scope_ids
         # The name of the IPAM scope.
         # 
         # The name must be 1 to 128 characters in length and cannot start with `http://` or `https://`.
         self.ipam_scope_name = ipam_scope_name
-        # The type of the IPAM scope. Valid values:
+        # The scope type of the IPAM scope. Valid values:
         # 
-        # - **public**: the public scope.
-        # 
-        # - **private**: the private scope.
+        # - **public**: Indicates the public network type.
+        # - **private**: Indicates the private network type.
         self.ipam_scope_type = ipam_scope_type
-        # The maximum number of entries to return on each page. Valid values: 1 to 100. Default value: 10.
+        # The maximum number of entries to return for a paginated query. Valid values: 1 to 100. Default value: 10.
         self.max_results = max_results
-        # The token that is used for the next query. Valid values:
-        # 
-        # - You do not need to specify this parameter for the first query.
-        # 
-        # - For a subsequent query, set this parameter to the NextToken value returned from the last query.
+        # The token for the next query. Valid values:
+        # - If this is the first query or no next query is required, you do not need to specify this parameter.
+        # - If a next query is required, the value is the NextToken value returned from the previous API call.
         self.next_token = next_token
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The ID of the region where the IPAM instance is deployed. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to obtain the region ID.
+        # The ID of the hosted region for IPAM. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
         # 
         # This parameter is required.
         self.region_id = region_id
@@ -56,7 +53,7 @@ class ListIpamScopesRequest(DaraModel):
         self.resource_group_id = resource_group_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The tags.
+        # The list of tags.
         self.tags = tags
 
     def validate(self):
@@ -167,11 +164,11 @@ class ListIpamScopesRequestTags(DaraModel):
     ):
         # The tag key. You can specify up to 20 tag keys. The tag key cannot be an empty string.
         # 
-        # The tag key can be up to 64 characters in length. It must start with a letter. It can contain digits, periods (.), underscores (_), and hyphens (-). The tag key cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+        # A tag key can be up to 64 characters in length. It must start with a letter or a Chinese character and can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with `aliyun` or `acs:` and cannot contain `http://` or `https://`.
         self.key = key
         # The tag value of the resource. You can specify up to 20 tag values. The tag value can be an empty string.
         # 
-        # The tag value can be up to 128 characters in length. It cannot contain `http://` or `https://`.
+        # A tag value can be up to 128 characters in length and cannot contain `http://` or `https://`.
         self.value = value
 
     def validate(self):

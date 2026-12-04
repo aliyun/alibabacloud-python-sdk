@@ -116,6 +116,9 @@ from ._update_ipam_pool_response import UpdateIpamPoolResponse
 from ._update_ipam_pool_allocation_request import UpdateIpamPoolAllocationRequest
 from ._update_ipam_pool_allocation_response_body import UpdateIpamPoolAllocationResponseBody
 from ._update_ipam_pool_allocation_response import UpdateIpamPoolAllocationResponse
+from ._update_ipam_resource_cidr_request import UpdateIpamResourceCidrRequest
+from ._update_ipam_resource_cidr_response_body import UpdateIpamResourceCidrResponseBody
+from ._update_ipam_resource_cidr_response import UpdateIpamResourceCidrResponse
 from ._update_ipam_resource_discovery_request import UpdateIpamResourceDiscoveryRequest
 from ._update_ipam_resource_discovery_response_body import UpdateIpamResourceDiscoveryResponseBody
 from ._update_ipam_resource_discovery_response import UpdateIpamResourceDiscoveryResponse
@@ -153,6 +156,7 @@ from ._list_tag_resources_request import ListTagResourcesRequestTag
 from ._list_tag_resources_response_body import ListTagResourcesResponseBodyTagResources
 from ._remove_ipam_members_request import RemoveIpamMembersRequestMembers
 from ._tag_resources_request import TagResourcesRequestTag
+from ._update_ipam_resource_cidr_request import UpdateIpamResourceCidrRequestResource
 
 __all__ = [
     AddIpamMembersRequest,
@@ -269,6 +273,9 @@ __all__ = [
     UpdateIpamPoolAllocationRequest,
     UpdateIpamPoolAllocationResponseBody,
     UpdateIpamPoolAllocationResponse,
+    UpdateIpamResourceCidrRequest,
+    UpdateIpamResourceCidrResponseBody,
+    UpdateIpamResourceCidrResponse,
     UpdateIpamResourceDiscoveryRequest,
     UpdateIpamResourceDiscoveryResponseBody,
     UpdateIpamResourceDiscoveryResponse,
@@ -305,5 +312,6 @@ __all__ = [
     ListTagResourcesRequestTag,
     ListTagResourcesResponseBodyTagResources,
     RemoveIpamMembersRequestMembers,
-    TagResourcesRequestTag
+    TagResourcesRequestTag,
+    UpdateIpamResourceCidrRequestResource
 ]

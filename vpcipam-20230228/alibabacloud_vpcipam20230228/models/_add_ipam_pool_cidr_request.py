@@ -18,26 +18,26 @@ class AddIpamPoolCidrRequest(DaraModel):
         # 
         # > Private top-level pools support provisioning only by specifying a CIDR block.
         self.cidr = cidr
-        # The client token that is used to ensure the idempotence of the request. A client-generated value that is unique across different requests. ClientToken supports only ASCII characters.
+        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.
         # 
-        # > If you do not specify this parameter, the system uses the RequestId of the API request as the ClientToken. The RequestId is different for each API request.
+        # > If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request is different.
         self.client_token = client_token
         # Specifies whether to perform a dry run. Valid values:
         # 
-        # - **true**: performs a dry run without provisioning a CIDR block for the IPAM pool. The system checks the required parameters, request format, and business limits. If the check fails, the corresponding error is returned. If the check succeeds, the error code DryRunOperation is returned.
-        # - **false** (default): sends the request. After the check succeeds, an HTTP 2xx status code is returned and the operation is performed.
+        # - **true**: Performs a dry run. The system checks the required parameters, request format, and service limits. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.
+        # - **false** (default): Sends a normal request. If the request passes the dry run, an HTTP 2xx status code is returned and the operation is performed.
         self.dry_run = dry_run
         # The instance ID of the IPAM pool.
         # 
         # This parameter is required.
         self.ipam_pool_id = ipam_pool_id
-        # Provisions a CIDR block by specifying a netmask length.
+        # The netmask length used to provision a CIDR block.
         # 
         # > Public IPv6 top-level pools support provisioning only by specifying a netmask length.
         self.netmask_length = netmask_length
         # The ID of the IPAM hosted region.
         # 
-        # You can call [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) to obtain the region ID.
+        # You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
         # 
         # This parameter is required.
         self.region_id = region_id

@@ -23,36 +23,39 @@ class CreateIpamScopeRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
         tag: List[main_models.CreateIpamScopeRequestTag] = None,
+        v_switch_conflict_detection: bool = None,
     ):
-        # A client token that is used to ensure the idempotence of the request. Generate a unique value from your client. The token can contain only ASCII characters.
+        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters.
         # 
-        # > If you do not specify this parameter, the system automatically uses the RequestId of the request as the ClientToken. The RequestId of each API request may be different.
+        # > If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request is unique.
         self.client_token = client_token
         # Specifies whether to perform a dry run. Valid values:
         # 
-        # - **true**: Sends a check request but does not create the IPAM scope. The request is checked for valid AccessKeys, RAM user permissions, and required parameters. If the check fails, a corresponding error is returned. If the check passes, the `DryRunOperation` error code is returned.
+        # - **true**: performs a dry run without creating the IPAM scope. The system checks whether your AccessKey pair is valid, the authorization of the Resource Access Management (RAM) user, and whether the required parameters are specified. If the request fails the dry run, an error message is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
         # 
-        # - **false** (default): Sends a normal request. If the request passes the check, a 2xx HTTP status code is returned and the IPAM scope is created.
+        # - **false** (default): sends a Normal request. If the request passes the dry run, a 2xx HTTP status code is returned and the IPAM scope is created.
         self.dry_run = dry_run
-        # The ID of the IPAM instance.
+        # The instance ID of the IPAM.
         # 
         # This parameter is required.
         self.ipam_id = ipam_id
         # The description of the IPAM scope.
         # 
-        # The description must be 1 to 256 characters in length and must start with a letter. It cannot start with `http://` or `https://`. The default value is an empty string.
+        # The description must be 1 to 256 characters in length and must start with a letter. It cannot start with `http://` or `https://`. If you do not specify this parameter, the description is empty. The default value is empty.
         self.ipam_scope_description = ipam_scope_description
         # The name of the IPAM scope.
         # 
         # The name must be 1 to 128 characters in length and cannot start with `http://` or `https://`.
         self.ipam_scope_name = ipam_scope_name
-        # The type of the IPAM scope: **private**.
+        # The type of the IPAM scope. Valid value:
         # 
-        # > Currently, you can create only private scopes.
+        # **private**.
+        # 
+        # > Only private scopes can be created.
         self.ipam_scope_type = ipam_scope_type
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The ID of the region where the IPAM instance is hosted. Call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to get the region ID.
+        # The ID of the region where the IPAM is hosted. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
         # 
         # This parameter is required.
         self.region_id = region_id
@@ -62,6 +65,8 @@ class CreateIpamScopeRequest(DaraModel):
         self.resource_owner_id = resource_owner_id
         # The tags.
         self.tag = tag
+        # Specifies whether to enable vSwitch CIDR block conflict detection within a custom scope.
+        self.v_switch_conflict_detection = v_switch_conflict_detection
 
     def validate(self):
         if self.tag:
@@ -115,6 +120,9 @@ class CreateIpamScopeRequest(DaraModel):
             for k1 in self.tag:
                 result['Tag'].append(k1.to_map() if k1 else None)
 
+        if self.v_switch_conflict_detection is not None:
+            result['VSwitchConflictDetection'] = self.v_switch_conflict_detection
+
         return result
 
     def from_map(self, m: dict = None):
@@ -161,6 +169,9 @@ class CreateIpamScopeRequest(DaraModel):
                 temp_model = main_models.CreateIpamScopeRequestTag()
                 self.tag.append(temp_model.from_map(k1))
 
+        if m.get('VSwitchConflictDetection') is not None:
+            self.v_switch_conflict_detection = m.get('VSwitchConflictDetection')
+
         return self
 
 class CreateIpamScopeRequestTag(DaraModel):
@@ -171,7 +182,7 @@ class CreateIpamScopeRequestTag(DaraModel):
     ):
         # The tag key of the resource. You can specify up to 20 tag keys. The tag key cannot be an empty string.
         # 
-        # The tag key can be up to 64 characters in length. It must start with a letter and can contain digits, periods (.), underscores (_), and hyphens (-). The tag key cannot start with `aliyun` or `acs:` and cannot contain `http://` or `https://`.
+        # The tag key can be up to 64 characters in length and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with `aliyun` or `acs:` and cannot contain `http://` or `https://`.
         self.key = key
         # The tag value of the resource. You can specify up to 20 tag values. The tag value can be an empty string.
         # 

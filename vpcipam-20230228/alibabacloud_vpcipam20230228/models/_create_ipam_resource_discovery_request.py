@@ -23,33 +23,32 @@ class CreateIpamResourceDiscoveryRequest(DaraModel):
         resource_owner_id: int = None,
         tag: List[main_models.CreateIpamResourceDiscoveryRequestTag] = None,
     ):
-        # The client token that is used to ensure the idempotence of the request. Generate a unique parameter value from your client. The client token supports only ASCII characters.
+        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.
         # 
-        # > If you do not specify this parameter, the system automatically uses the request ID as the client token. The request ID is different for each request.
+        # > If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request is different.
         self.client_token = client_token
-        # Specifies whether to perform a dry run. Valid values:
+        # Specifies whether to only precheck the request. Valid values:
         # 
-        # - **true**: Sends a check request without creating the resource discovery instance. The system checks for required parameters, request format, and service limits. If the check fails, an error is returned. If the check passes, the DryRunOperation error code is returned.
-        # 
-        # - **false** (default): Sends a normal request. After the request passes the check, an HTTP 2xx status code is returned and the resource discovery instance is created.
+        # - **true**: sends a check request. No custom resource discovery instance is created. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the check fails, an error is returned. If the check succeeds, the DryRunOperation error code is returned.
+        # - **false** (default): sends a regular request. If the check succeeds, an HTTP 2xx status code is returned and a custom resource discovery instance is created.
         self.dry_run = dry_run
         # The description of the resource discovery.
         self.ipam_resource_discovery_description = ipam_resource_discovery_description
         # The name of the resource discovery.
         self.ipam_resource_discovery_name = ipam_resource_discovery_name
-        # The list of regions where the resource discovery is effective.
+        # The list of operating regions for the resource discovery.
         # 
         # This parameter is required.
         self.operating_region_list = operating_region_list
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The request region.
+        # The region ID.
         # 
-        # > The request region is the hosted region of the resource discovery instance.
+        # > The region specified in the request is the hosted region of the resource discovery instance.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The resource group ID.
+        # The ID of the resource group.
         self.resource_group_id = resource_group_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
@@ -156,13 +155,13 @@ class CreateIpamResourceDiscoveryRequestTag(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The tag key. You can specify up to 20 tag keys. The tag key cannot be an empty string.
+        # The tag key of the resource. You can specify up to 20 tag keys. The tag key cannot be an empty string.
         # 
-        # The tag key can be up to 64 characters in length. It must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with `aliyun` or `acs:`, and it cannot contain `http://` or `https://`.
+        # The tag key can be up to 64 characters in length. It must start with a letter or a Chinese character, and can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
         self.key = key
-        # The tag value. You can specify up to 20 tag values. The tag value can be an empty string.
+        # The tag value of the resource. You can specify up to 20 tag values. The tag value can be an empty string.
         # 
-        # The tag value can be up to 128 characters in length. It cannot contain `http://` or `https://`.
+        # The tag value can be up to 128 characters in length, and cannot contain `http://` or `https://`.
         self.value = value
 
     def validate(self):

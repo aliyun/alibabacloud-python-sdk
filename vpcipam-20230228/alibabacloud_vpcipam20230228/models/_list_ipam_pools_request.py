@@ -30,45 +30,40 @@ class ListIpamPoolsRequest(DaraModel):
     ):
         # The IP version. Valid values:
         # 
-        # - **IPv4**
+        # - **IPv4**: IPv4.
         # 
-        # - **IPv6**
+        # - **IPv6**: IPv6.
         self.ip_version = ip_version
-        # A list of IPAM pool IDs. You can specify up to 100 IDs.
+        # The instance IDs of the IPAM pools. Valid values of N: 1 to 100. You can query up to 100 IPAM pools at a time.
         self.ipam_pool_ids = ipam_pool_ids
         # The name of the IPAM pool.
         # 
         # The name must be 1 to 128 characters in length and cannot start with `http://` or `https://`.
         self.ipam_pool_name = ipam_pool_name
-        # The ID of the IPAM scope.
+        # The instance ID of the IPAM scope.
         self.ipam_scope_id = ipam_scope_id
-        # The line type of the IPv6 CIDR block. This parameter is valid only for public IPv6 address pools. Valid values:
+        # The ISP type of the IPv6 CIDR block. This parameter takes effect only for public IPv6 pools. Valid values:
         # 
         # - **BGP** (default): Alibaba Cloud BGP IPv6.
+        # - **ChinaMobile**: China Mobile (single ISP).
+        # - **ChinaUnicom**: China Unicom (single ISP).
+        # - **ChinaTelecom**: China Telecom (single ISP).
         # 
-        # - **ChinaMobile**
-        # 
-        # - **ChinaUnicom**
-        # 
-        # - **ChinaTelecom**
-        # 
-        # > If your account is whitelisted for single-line bandwidth, you can set this parameter to **ChinaTelecom**, **ChinaUnicom**, or **ChinaMobile**.
+        # > If you are added to the whitelist for single-ISP bandwidth, you can set this parameter to **ChinaTelecom**, **ChinaUnicom**, or **ChinaMobile**.
         self.ipv_6isp = ipv_6isp
-        # Specifies whether the address pool is a shared pool.
+        # Specifies whether the IPAM pool is shared.
         self.is_shared = is_shared
-        # The maximum number of entries to return on each page. Valid values: 1 to 100. Default value: 10.
+        # The maximum number of entries to return for a paginated query. Valid values: 1 to 100. Default value: 10.
         self.max_results = max_results
-        # The token that is used to retrieve the next page of results. Valid values:
-        # 
-        # - You do not need to specify this parameter for the first call.
-        # 
-        # - Set this parameter to the value of NextToken that was returned in the previous call.
+        # The pagination token for the next query. Valid values:
+        # - If this is the first query or no next query is required, leave this parameter empty.
+        # - If a next query is required, set this parameter to the NextToken value returned from the previous API call.
         self.next_token = next_token
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The region where the IPAM pool is available.
+        # The region where the IPAM pool takes effect.
         self.pool_region_id = pool_region_id
-        # The ID of the managed region. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
+        # The ID of the hosted region for IPAM. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
         # 
         # This parameter is required.
         self.region_id = region_id
@@ -76,7 +71,7 @@ class ListIpamPoolsRequest(DaraModel):
         self.resource_group_id = resource_group_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The ID of the source IPAM pool.
+        # The instance ID of the source IPAM pool.
         self.source_ipam_pool_id = source_ipam_pool_id
         # The tags.
         self.tags = tags
@@ -211,13 +206,13 @@ class ListIpamPoolsRequestTags(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The tag key. You can specify up to 20 tag keys. The key cannot be an empty string.
+        # The tag key. You can specify up to 20 tag keys. The tag key cannot be an empty string.
         # 
-        # The key can be up to 64 characters in length. It must start with a letter and can contain digits, periods (.), underscores (_), and hyphens (-). The key cannot start with `aliyun` or `acs:` and cannot contain `http://` or `https://`.
+        # A tag key can be up to 64 characters in length and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with `aliyun` or `acs:` and cannot contain `http://` or `https://`.
         self.key = key
-        # The tag value. You can specify up to 20 tag values. The value can be an empty string.
+        # The tag value. You can specify up to 20 tag values. The tag value can be an empty string.
         # 
-        # The value can be up to 128 characters in length and cannot contain `http://` or `https://`.
+        # A tag value can be up to 128 characters in length and cannot contain `http://` or `https://`.
         self.value = value
 
     def validate(self):

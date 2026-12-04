@@ -10,11 +10,10 @@ class GetVpcIpamServiceStatusResponseBody(DaraModel):
         enabled: bool = None,
         request_id: str = None,
     ):
-        # Indicates whether the IPAM service is enabled.
+        # Indicates whether IPAM is activated.
         # 
-        # - **true**: The service is enabled.
-        # 
-        # - **false**: The service is not enabled.
+        # - **true**: Activated.
+        # - **false**: Not activated.
         self.enabled = enabled
         # The request ID.
         self.request_id = request_id

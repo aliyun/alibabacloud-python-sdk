@@ -19,13 +19,12 @@ class RemoveIpamMembersRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # A client token to ensure the idempotence of the request. Generate a value from your client to make sure that the value is unique among different requests. The ClientToken parameter can contain only ASCII characters. Note: If you do not specify this parameter, the system uses the RequestId of the API request as the ClientToken. The RequestId may be different for each API request.
+        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The client token can contain only ASCII characters. Note: If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request may be different.
         self.client_token = client_token
-        # Specifies whether to perform a dry run. Valid values:
+        # Specifies whether to only precheck the request. Valid values:
         # 
-        # - **true**: Performs a dry run. The system checks the required parameters, the request format, and service limits. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned. The members are not removed.
-        # 
-        # - **false** (default): Sends a request. If the request passes the check, a 2xx HTTP status code is returned, and the members are removed.
+        # - **true**: Sends a precheck request. The members managed by the IPAM trusted service are not removed. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the DryRunOperation error code is returned.
+        # - **false** (default): Sends a regular request. If the request passes the precheck, an HTTP 2xx status code is returned and the members managed by the IPAM trusted service are removed.
         self.dry_run = dry_run
         # The members managed by the IPAM trusted service.
         # 
@@ -33,7 +32,7 @@ class RemoveIpamMembersRequest(DaraModel):
         self.members = members
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The ID of the region where the IPAM is hosted. To get the region ID, call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation.
+        # The ID of the region where IPAM is hosted. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the region ID.
         # 
         # This parameter is required.
         self.region_id = region_id
@@ -116,17 +115,17 @@ class RemoveIpamMembersRequestMembers(DaraModel):
         member_id: str = None,
         member_type: str = None,
     ):
-        # The member ID.
+        # The ID of the member.
         # 
         # - **Folder ID**: The ID of the folder.
         # 
-        # - **Account UID**: The UID of the member account in the resource directory.
+        # - **Account UID**: The UID of the member accounts in the resource directory.
         self.member_id = member_id
         # The type of the member. Valid values:
         # 
-        # - **Folder**: The member is a folder.
+        # - **Folder**: folder
         # 
-        # - **Account**: The member is a member account in the resource directory.
+        # - **Account**: member accounts in the resource directory
         self.member_type = member_type
 
     def validate(self):

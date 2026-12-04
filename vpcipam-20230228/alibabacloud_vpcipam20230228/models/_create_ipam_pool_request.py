@@ -31,40 +31,40 @@ class CreateIpamPoolRequest(DaraModel):
         source_ipam_pool_id: str = None,
         tag: List[main_models.CreateIpamPoolRequestTag] = None,
     ):
-        # The default CIDR mask for allocations from the IPAM address pool.
+        # The default network mask to allocate from the IPAM pool.
         # 
-        # > The IPv4 CIDR mask ranges from **0** to **32** bits. The IPv6 CIDR mask ranges from **0** to **128** bits.
+        # > Valid values for an IPv4 network mask: **0** to **32**. Valid values for an IPv6 network mask: **0** to **128**.
         self.allocation_default_cidr_mask = allocation_default_cidr_mask
-        # The maximum CIDR mask for allocations from the IPAM address pool.
+        # The maximum network mask to allocate from the IPAM pool.
         # 
-        # > The IPv4 CIDR mask ranges from **0** to **32** bits. The IPv6 CIDR mask ranges from **0** to **128** bits.
+        # > Valid values for an IPv4 network mask: **0** to **32**. Valid values for an IPv6 network mask: **0** to **128**.
         self.allocation_max_cidr_mask = allocation_max_cidr_mask
-        # The minimum CIDR mask for allocations from the IPAM address pool.
+        # The minimum network mask to allocate from the IPAM pool.
         # 
-        # > The IPv4 CIDR mask ranges from **0** to **32** bits. The IPv6 CIDR mask ranges from **0** to **128** bits.
+        # > Valid values for an IPv4 network mask: **0** to **32**. Valid values for an IPv6 network mask: **0** to **128**.
         self.allocation_min_cidr_mask = allocation_min_cidr_mask
-        # Specifies whether to enable the auto-import feature for the address pool.
+        # Specifies whether to enable the automatic import feature for the pool.
         self.auto_import = auto_import
-        # The client token that is used to ensure the idempotency of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters.
+        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that the value is unique among different requests. The client token can contain only ASCII characters.
         # 
-        # > If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId may be different for each API request.
+        # > If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request is unique.
         self.client_token = client_token
-        # Specifies whether to perform only a dry run, without performing the actual request. Valid values:
+        # Specifies whether to only precheck the request. Valid values:
         # 
-        # - **true**: performs only a dry run. The system checks the request for potential issues, including missing required parameters, request format, and instance status. If the request fails the dry run, an error message is returned. If the request passes the dry run, DryRunOperation is returned.
-        # - **false** (default): performs a dry run and performs the actual request. If the request passes the dry run, an HTTP 2xx status code is returned and the operation is directly performed.
+        # - **true**: prechecks the request without creating the IPAM pool. The system checks whether required parameters are specified, the request format, and the instance status. If the request fails the precheck, an error message is returned. If the request passes the precheck, the DryRunOperation error code is returned.
+        # - **false** (default): sends the request. If the request passes the precheck, an HTTP 2xx status code is returned and the operation is performed.
         self.dry_run = dry_run
-        # The IP address protocol version. Valid values:
+        # The IP version. Valid values:
         # 
         # - **IPv4**: IPv4.
         # 
         # - **IPv6**: IPv6.
         self.ip_version = ip_version
-        # The description of the IPAM address pool.
+        # The description of the IPAM pool.
         # 
-        # The description must be 1 to 256 characters in length and must start with an uppercase or lowercase English letter or a Chinese character. It cannot start with `http://` or `https://`. If this parameter is not specified, the description is empty by default.
+        # The description must be 1 to 256 characters in length and must start with a letter or a Chinese character. It cannot start with `http://` or `https://`. If you do not specify this parameter, the description is empty. The default value is empty.
         self.ipam_pool_description = ipam_pool_description
-        # The name of the IPAM address pool.
+        # The name of the IPAM pool.
         # 
         # The name must be 1 to 128 characters in length and cannot start with `http://` or `https://`.
         self.ipam_pool_name = ipam_pool_name
@@ -72,32 +72,32 @@ class CreateIpamPoolRequest(DaraModel):
         # 
         # This parameter is required.
         self.ipam_scope_id = ipam_scope_id
-        # The type of IPv6 CIDR block. This parameter takes effect only for public IPv6 address pools. Valid values:
+        # The ISP type of the IPv6 CIDR block. This parameter takes effect only for public IPv6 pools. Valid values:
         # 
         # - **BGP** (default): Alibaba Cloud BGP IPv6.
-        # - **ChinaMobile**: China Mobile (single-line).
-        # - **ChinaUnicom**: China Unicom (single-line).
-        # - **ChinaTelecom**: China Telecom (single-line).
+        # - **ChinaMobile**: China Mobile (single line).
+        # - **ChinaUnicom**: China Unicom (single line).
+        # - **ChinaTelecom**: China Telecom (single line).
         # 
-        # > If you are a user who has activated the single-line bandwidth whitelist, this field can be set to **ChinaTelecom** (China Telecom), **ChinaUnicom** (China Unicom), or **ChinaMobile** (China Mobile).
+        # > If you are added to the whitelist for single-line bandwidth, you can set this parameter to **ChinaTelecom**, **ChinaUnicom**, or **ChinaMobile**.
         self.ipv_6isp = ipv_6isp
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The region where the IPAM address pool takes effect.
+        # The region where the IPAM pool takes effect.
         self.pool_region_id = pool_region_id
-        # The region ID of the IPAM. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) API to obtain the region ID.
+        # The ID of the hosted region for IPAM. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The resource group ID of the IPAM address pool.
+        # The ID of the resource group to which the IPAM pool belongs.
         self.resource_group_id = resource_group_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The instance ID of the source IPAM address pool.
+        # The instance ID of the source IPAM pool.
         # 
-        # > If this parameter is not specified, the created address pool is a parent address pool.
+        # > If you do not specify this parameter, the pool to be created is a parent pool.
         self.source_ipam_pool_id = source_ipam_pool_id
-        # The tag list.
+        # The tags.
         self.tag = tag
 
     def validate(self):
@@ -248,13 +248,13 @@ class CreateIpamPoolRequestTag(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The tag key of the resource. A maximum of 20 tag keys are supported. Once this value is specified, it cannot be an empty string.
+        # The tag key of the resource. You can specify up to 20 tag keys. The tag key cannot be an empty string.
         # 
-        # The tag key can be up to 64 characters in length and must start with a letter or Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+        # The tag key can be up to 64 characters in length and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
         # 
         # > You must specify at least one of the **ResourceId.N** and **Tag.N** (**Tag.N.Key** and **Tag.N.Value**) parameters.
         self.key = key
-        # The tag value of the resource. A maximum of 20 tag values are supported. Once this value is specified, it can be an empty string.
+        # The tag value of the resource. You can specify up to 20 tag values. The tag value can be an empty string.
         # 
         # The tag value can be up to 128 characters in length and cannot contain `http://` or `https://`.
         # 

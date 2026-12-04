@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import Dict
 
+from alibabacloud_gateway_pop.client import Client as GatewayClientClient
 from alibabacloud_tea_openapi import utils_models as open_api_util_models
 from alibabacloud_tea_openapi.client import Client as OpenApiClient
 from alibabacloud_tea_openapi.utils import Utils
@@ -20,42 +21,10 @@ class Client(OpenApiClient):
         config: open_api_util_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'VpcIpam'
+        gateway_client = GatewayClientClient()
+        self._spi = gateway_client
         self._endpoint_rule = 'regional'
-        self._endpoint_map = {
-            'us-west-1': 'vpcipam.us-west-1.aliyuncs.com',
-            'us-east-1': 'vpcipam.us-east-1.aliyuncs.com',
-            'me-east-1': 'vpcipam.me-east-1.aliyuncs.com',
-            'me-central-1': 'vpcipam.me-central-1.aliyuncs.com',
-            'eu-west-1': 'vpcipam.eu-west-1.aliyuncs.com',
-            'eu-central-1': 'vpcipam.eu-central-1.aliyuncs.com',
-            'cn-zhangjiakou': 'vpcipam.cn-zhangjiakou.aliyuncs.com',
-            'cn-wulanchabu': 'vpcipam.cn-wulanchabu.aliyuncs.com',
-            'cn-wuhan-lr': 'vpcipam.cn-wuhan-lr.aliyuncs.com',
-            'cn-shenzhen-finance-1': 'vpcipam.cn-shenzhen-finance-1.aliyuncs.com',
-            'cn-shenzhen': 'vpcipam.cn-shenzhen.aliyuncs.com',
-            'cn-shanghai-finance-1': 'vpcipam.cn-shanghai-finance-1.aliyuncs.com',
-            'cn-shanghai': 'vpcipam.cn-shanghai.aliyuncs.com',
-            'cn-qingdao': 'vpcipam.cn-qingdao.aliyuncs.com',
-            'cn-nanjing': 'vpcipam.cn-nanjing.aliyuncs.com',
-            'cn-huhehaote': 'vpcipam.cn-huhehaote.aliyuncs.com',
-            'cn-hongkong': 'vpcipam.cn-hongkong.aliyuncs.com',
-            'cn-heyuan': 'vpcipam.cn-heyuan.aliyuncs.com',
-            'cn-hangzhou-finance': 'vpcipam.cn-hangzhou-finance.aliyuncs.com',
-            'cn-hangzhou': 'vpcipam.cn-hangzhou.aliyuncs.com',
-            'cn-guangzhou': 'vpcipam.cn-guangzhou.aliyuncs.com',
-            'cn-fuzhou': 'vpcipam.cn-fuzhou.aliyuncs.com',
-            'cn-chengdu': 'vpcipam.cn-chengdu.aliyuncs.com',
-            'cn-beijing-finance-1': 'vpcipam.cn-beijing-finance-1.aliyuncs.com',
-            'cn-beijing': 'vpcipam.cn-beijing.aliyuncs.com',
-            'ap-southeast-7': 'vpcipam.ap-southeast-7.aliyuncs.com',
-            'ap-southeast-6': 'vpcipam.ap-southeast-6.aliyuncs.com',
-            'ap-southeast-5': 'vpcipam.ap-southeast-5.aliyuncs.com',
-            'ap-southeast-3': 'vpcipam.ap-southeast-3.aliyuncs.com',
-            'ap-southeast-2': 'vpcipam.ap-southeast-2.aliyuncs.com',
-            'ap-southeast-1': 'vpcipam.ap-southeast-1.aliyuncs.com',
-            'ap-northeast-2': 'vpcipam.ap-northeast-2.aliyuncs.com',
-            'ap-northeast-1': 'vpcipam.ap-northeast-1.aliyuncs.com'
-        }
         self.check_config(config)
         self._endpoint = self.get_endpoint('vpcipam', self._region_id, self._endpoint_rule, self._network, self._suffix, self._endpoint_map, self._endpoint)
 
@@ -968,6 +937,8 @@ class Client(OpenApiClient):
             query['ResourceOwnerId'] = request.resource_owner_id
         if not DaraCore.is_null(request.tag):
             query['Tag'] = request.tag
+        if not DaraCore.is_null(request.v_switch_conflict_detection):
+            query['VSwitchConflictDetection'] = request.v_switch_conflict_detection
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -1020,6 +991,8 @@ class Client(OpenApiClient):
             query['ResourceOwnerId'] = request.resource_owner_id
         if not DaraCore.is_null(request.tag):
             query['Tag'] = request.tag
+        if not DaraCore.is_null(request.v_switch_conflict_detection):
+            query['VSwitchConflictDetection'] = request.v_switch_conflict_detection
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -3911,6 +3884,112 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.update_ipam_pool_allocation_with_options_async(request, runtime)
 
+    def update_ipam_resource_cidr_with_options(
+        self,
+        request: main_models.UpdateIpamResourceCidrRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateIpamResourceCidrResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.current_ipam_scope_id):
+            query['CurrentIpamScopeId'] = request.current_ipam_scope_id
+        if not DaraCore.is_null(request.destination_ipam_scope_id):
+            query['DestinationIpamScopeId'] = request.destination_ipam_scope_id
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
+        if not DaraCore.is_null(request.owner_account):
+            query['OwnerAccount'] = request.owner_account
+        if not DaraCore.is_null(request.owner_id):
+            query['OwnerId'] = request.owner_id
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.resource):
+            query['Resource'] = request.resource
+        if not DaraCore.is_null(request.resource_owner_account):
+            query['ResourceOwnerAccount'] = request.resource_owner_account
+        if not DaraCore.is_null(request.resource_owner_id):
+            query['ResourceOwnerId'] = request.resource_owner_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateIpamResourceCidr',
+            version = '2023-02-28',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateIpamResourceCidrResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_ipam_resource_cidr_with_options_async(
+        self,
+        request: main_models.UpdateIpamResourceCidrRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateIpamResourceCidrResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.current_ipam_scope_id):
+            query['CurrentIpamScopeId'] = request.current_ipam_scope_id
+        if not DaraCore.is_null(request.destination_ipam_scope_id):
+            query['DestinationIpamScopeId'] = request.destination_ipam_scope_id
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
+        if not DaraCore.is_null(request.owner_account):
+            query['OwnerAccount'] = request.owner_account
+        if not DaraCore.is_null(request.owner_id):
+            query['OwnerId'] = request.owner_id
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.resource):
+            query['Resource'] = request.resource
+        if not DaraCore.is_null(request.resource_owner_account):
+            query['ResourceOwnerAccount'] = request.resource_owner_account
+        if not DaraCore.is_null(request.resource_owner_id):
+            query['ResourceOwnerId'] = request.resource_owner_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateIpamResourceCidr',
+            version = '2023-02-28',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateIpamResourceCidrResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_ipam_resource_cidr(
+        self,
+        request: main_models.UpdateIpamResourceCidrRequest,
+    ) -> main_models.UpdateIpamResourceCidrResponse:
+        runtime = RuntimeOptions()
+        return self.update_ipam_resource_cidr_with_options(request, runtime)
+
+    async def update_ipam_resource_cidr_async(
+        self,
+        request: main_models.UpdateIpamResourceCidrRequest,
+    ) -> main_models.UpdateIpamResourceCidrResponse:
+        runtime = RuntimeOptions()
+        return await self.update_ipam_resource_cidr_with_options_async(request, runtime)
+
     def update_ipam_resource_discovery_with_options(
         self,
         request: main_models.UpdateIpamResourceDiscoveryRequest,
@@ -4052,6 +4131,8 @@ class Client(OpenApiClient):
             query['ResourceOwnerAccount'] = request.resource_owner_account
         if not DaraCore.is_null(request.resource_owner_id):
             query['ResourceOwnerId'] = request.resource_owner_id
+        if not DaraCore.is_null(request.v_switch_conflict_detection):
+            query['VSwitchConflictDetection'] = request.v_switch_conflict_detection
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -4098,6 +4179,8 @@ class Client(OpenApiClient):
             query['ResourceOwnerAccount'] = request.resource_owner_account
         if not DaraCore.is_null(request.resource_owner_id):
             query['ResourceOwnerId'] = request.resource_owner_id
+        if not DaraCore.is_null(request.v_switch_conflict_detection):
+            query['VSwitchConflictDetection'] = request.v_switch_conflict_detection
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )

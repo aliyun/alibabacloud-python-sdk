@@ -17,21 +17,19 @@ class ListIpamScopesResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The number of entries returned on the current page.
+        # The number of entries returned for the paginated query.
         self.count = count
-        # A list of IPAM scopes.
+        # The list of IPAM scopes.
         self.ipam_scopes = ipam_scopes
-        # The maximum number of entries returned per page. Valid values: 1 to 100. Default value: 10.
+        # The maximum number of entries to return for a paginated query. Valid values: 1 to 100. Default value: 10.
         self.max_results = max_results
-        # The token that is used for the next page of results. Valid values:
-        # 
-        # - If **NextToken** is empty, no next page exists.
-        # 
-        # - If a value is returned for **NextToken**, the value is the token that is used for the next query.
+        # The token for the next query. Valid values:
+        # - If **NextToken** is empty, no next query is required.
+        # - If **NextToken** has a return value, the value is the token for the next query.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
-        # The total number of entries returned.
+        # The total number of queried entries.
         self.total_count = total_count
 
     def validate(self):
@@ -108,8 +106,9 @@ class ListIpamScopesResponseBodyIpamScopes(DaraModel):
         resource_group_id: str = None,
         status: str = None,
         tags: List[main_models.ListIpamScopesResponseBodyIpamScopesTags] = None,
+        v_switch_conflict_detection: bool = None,
     ):
-        # The time when the IPAM scope was created.
+        # The time when the IPAM scope was created. The time is displayed in the ISO 8601 standard in the UTC time zone.
         self.create_time = create_time
         # The instance ID of the IPAM.
         self.ipam_id = ipam_id
@@ -119,38 +118,35 @@ class ListIpamScopesResponseBodyIpamScopes(DaraModel):
         self.ipam_scope_id = ipam_scope_id
         # The name of the IPAM scope.
         self.ipam_scope_name = ipam_scope_name
-        # The type of the IPAM scope. Valid values:
+        # The scope type of the IPAM scope. Valid values:
         # 
-        # - **public**: the public scope.
-        # 
-        # - **private**: the private scope.
+        # - **public**: Indicates the public network type.
+        # - **private**: Indicates the private network type.
         self.ipam_scope_type = ipam_scope_type
-        # Indicates whether the scope is the default scope. Valid values:
-        # 
-        # - **true**: The scope is the default scope.
-        # 
-        # - **false**: The scope is not the default scope.
+        # Indicates whether the IPAM scope is the default scope. Valid values:
+        #  
+        # - **true**: The IPAM scope is the default scope.
+        # - **false**: The IPAM scope is not the default scope.
         self.is_default = is_default
-        # The ID of the Alibaba Cloud account to which the IPAM scope belongs.
+        # The Alibaba Cloud account of the resource owner of the IPAM scope.
         self.owner_id = owner_id
         # The number of IPAM pools in the IPAM scope.
         self.pool_count = pool_count
-        # The region ID of the IPAM scope.
+        # The region ID of the queried IPAM scope.
         self.region_id = region_id
         # The ID of the resource group to which the IPAM scope belongs.
         self.resource_group_id = resource_group_id
         # The status of the IPAM scope. Valid values:
         # 
         # - **Creating**: The IPAM scope is being created.
-        # 
         # - **Created**: The IPAM scope is created.
-        # 
         # - **Deleting**: The IPAM scope is being deleted.
-        # 
         # - **Deleted**: The IPAM scope is deleted.
         self.status = status
-        # The tags.
+        # The list of tags.
         self.tags = tags
+        # Indicates whether the vSwitch CIDR conflict detection feature is enabled in the custom scope.
+        self.v_switch_conflict_detection = v_switch_conflict_detection
 
     def validate(self):
         if self.tags:
@@ -204,6 +200,9 @@ class ListIpamScopesResponseBodyIpamScopes(DaraModel):
             for k1 in self.tags:
                 result['Tags'].append(k1.to_map() if k1 else None)
 
+        if self.v_switch_conflict_detection is not None:
+            result['VSwitchConflictDetection'] = self.v_switch_conflict_detection
+
         return result
 
     def from_map(self, m: dict = None):
@@ -249,6 +248,9 @@ class ListIpamScopesResponseBodyIpamScopes(DaraModel):
             for k1 in m.get('Tags'):
                 temp_model = main_models.ListIpamScopesResponseBodyIpamScopesTags()
                 self.tags.append(temp_model.from_map(k1))
+
+        if m.get('VSwitchConflictDetection') is not None:
+            self.v_switch_conflict_detection = m.get('VSwitchConflictDetection')
 
         return self
 

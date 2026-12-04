@@ -10,9 +10,9 @@ class CreateIpamResourceDiscoveryResponseBody(DaraModel):
         ipam_resource_discovery_id: str = None,
         request_id: str = None,
     ):
-        # The ID of the resource discovery instance.
+        # The instance ID of the resource discovery.
         self.ipam_resource_discovery_id = ipam_resource_discovery_id
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):

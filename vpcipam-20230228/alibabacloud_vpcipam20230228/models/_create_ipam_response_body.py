@@ -17,17 +17,17 @@ class CreateIpamResponseBody(DaraModel):
     ):
         # The ID of the default resource discovery association.
         self.default_resource_discovery_association_id = default_resource_discovery_association_id
-        # The ID of the default resource discovery instance.
+        # The instance ID of the default resource discovery.
         self.default_resource_discovery_id = default_resource_discovery_id
-        # The ID of the IPAM.
+        # The instance ID of the IPAM.
         self.ipam_id = ipam_id
-        # The default private scope created by the system after the IPAM is created.
+        # The ID of the default private IPAM scope created by the system after the IPAM instance is created.
         self.private_default_scope_id = private_default_scope_id
-        # The default public scope created by the system after the IPAM is created.
+        # The ID of the default public IPAM scope created by the system after the IPAM instance is created.
         self.public_default_scope_id = public_default_scope_id
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # The number of discovered resources.
+        # The number of resource discovery associations.
         self.resource_discovery_association_count = resource_discovery_association_count
 
     def validate(self):

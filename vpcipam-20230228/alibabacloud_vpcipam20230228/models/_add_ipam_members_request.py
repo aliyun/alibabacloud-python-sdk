@@ -19,27 +19,26 @@ class AddIpamMembersRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # A client token to ensure the idempotence of the request.
+        # The client token that is used to ensure the idempotence of the request.
         # 
-        # Generate a unique value from your client for each request. The ClientToken parameter supports only ASCII characters.
+        # You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.
         # 
-        # > If you do not specify this parameter, the system uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** may be different for each API request.
+        # > If you do not specify this parameter, the system automatically uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** of each API request may be different.
         self.client_token = client_token
-        # Specifies whether to perform a dry run. Valid values:
+        # Specifies whether to only precheck the request. Valid values:
         # 
-        # - **true**: Performs a dry run. The request is checked for required parameters, request format, and service limits. Members are not added to the IPAM trusted service. If the check passes, the DryRunOperation error code is returned. If the check fails, an error is returned.
-        # 
-        # - **false** (Default): Sends a request. If the request passes the check, the members are added to the IPAM trusted service and an HTTP 2xx status code is returned.
+        # - **true**: sends a check request. Members are not added to be managed by the IPAM trusted service. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the request fails the check, an error is returned. If the request passes the check, the DryRunOperation error code is returned.
+        # - **false** (default): sends a regular request. If the request passes the check, an HTTP 2xx status code is returned and members are added to be managed by the IPAM trusted service.
         self.dry_run = dry_run
-        # The members managed by the IPAM trusted service.
+        # The members to be managed by the IPAM trusted service.
         # 
         # This parameter is required.
         self.members = members
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The ID of the IPAM hosted region.
+        # The ID of the region where IPAM is hosted.
         # 
-        # Call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to get the region ID.
+        # You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
         # 
         # This parameter is required.
         self.region_id = region_id
@@ -124,17 +123,17 @@ class AddIpamMembersRequestMembers(DaraModel):
         member_id: str = None,
         member_type: str = None,
     ):
-        # The member ID.
+        # The ID of the member.
         # 
-        # - **Folder ID**: The ID of the folder.
+        # - **Folder ID**: the ID of the folder.
         # 
-        # - **Account UID**: The UID of a member account in the resource directory.
+        # - **Account UID**: the UID of the member accounts in the resource directory.
         self.member_id = member_id
-        # The member type. Valid values:
+        # The type of the member. Valid values:
         # 
-        # - **Folder**: A folder.
+        # - **Folder**: folder.
         # 
-        # - **Account**: A member account in a resource directory.
+        # - **Account**: member accounts in the resource directory.
         self.member_type = member_type
 
     def validate(self):

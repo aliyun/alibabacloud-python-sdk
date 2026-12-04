@@ -17,19 +17,19 @@ class ListIpamDiscoveredResourceResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The number of entries returned per page.
+        # The number of entries returned in the current response.
         self.count = count
-        # The resources.
+        # The list of resources.
         self.ipam_discovered_resources = ipam_discovered_resources
-        # The maximum number of entries to return per page. Valid values: 1 to 100. Default value: 10.
+        # The maximum number of entries to return for a single request. Valid values: 1 to 100. Default value: 10.
         self.max_results = max_results
-        # The pagination token. Valid values:
-        # - If **NextToken** is empty, no subsequent query exists.
-        # - If **NextToken** has a return value, the value indicates the token for the next query.
+        # The token for the next query. Valid values:
+        # - If **NextToken** is empty, no subsequent query is required.
+        # - If **NextToken** is returned, the value is the token for the next query.
         self.next_token = next_token
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # The total number of entries that match the query conditions.
+        # The total number of entries that meet the query conditions.
         self.total_count = total_count
 
     def validate(self):
@@ -107,33 +107,33 @@ class ListIpamDiscoveredResourceResponseBodyIpamDiscoveredResources(DaraModel):
         source_cidr: str = None,
         vpc_id: str = None,
     ):
-        # The Alibaba Cloud account ID.
+        # The ID of the Alibaba Cloud account.
         self.ali_uid = ali_uid
         # The CIDR block of the resource.
         self.cidr = cidr
-        # The time when the resource was discovered.
+        # The time when the resource was discovered. The time is in the YYYY-MM-DD HH:mm:ss format.
         # 
         # > If the resource has not been modified since it was created, the discovery time remains unchanged.
         self.discovery_time = discovery_time
-        # The details of the resource IP address count.
+        # The details about the IP address count of the resource.
         self.ip_count_detail = ip_count_detail
-        # The IP utilization rate, in decimal format.
+        # The IP address utilization, in decimal format.
         self.ip_usage = ip_usage
-        # The resource discovery instance ID.
+        # The instance ID of the resource discovery.
         self.ipam_resource_discovery_id = ipam_resource_discovery_id
-        # The resource ID.
+        # The ID of the resource.
         self.resource_id = resource_id
-        # The resource name.
+        # The name of the resource.
         self.resource_name = resource_name
-        # The Alibaba Cloud account ID of the resource ownership.
+        # The Alibaba Cloud account ID for resource ownership.
         self.resource_owner_id = resource_owner_id
-        # The region ID of the resource ownership.
+        # The region ID for resource ownership.
         self.resource_region_id = resource_region_id
         # The resource type. Valid values:
         # 
-        # - **VPC**: VPC.
+        # - **VPC**: VPC
         # 
-        # - **VSwitch**: vSwitch.
+        # - **VSwitch**: vSwitch
         self.resource_type = resource_type
         # The source CIDR block.
         self.source_cidr = source_cidr
@@ -245,7 +245,7 @@ class ListIpamDiscoveredResourceResponseBodyIpamDiscoveredResourcesIpCountDetail
         self.free_ip_count = free_ip_count
         # The total number of IP addresses.
         self.total_ip_count = total_ip_count
-        # The number of allocated IP addresses.
+        # The number of assigned IP addresses.
         self.used_ip_count = used_ip_count
 
     def validate(self):

@@ -22,11 +22,11 @@ class ChangeResourceGroupRequest(DaraModel):
         self.new_resource_group_id = new_resource_group_id
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The ID of the hosted region. Call [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) to get the region ID.
+        # The ID of the hosted region for IPAM. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the region ID.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The ID of the resource whose resource group you want to change.
+        # The instance ID of the resource whose resource group you want to modify.
         # 
         # This parameter is required.
         self.resource_id = resource_id
@@ -34,13 +34,13 @@ class ChangeResourceGroupRequest(DaraModel):
         self.resource_owner_id = resource_owner_id
         # The resource type. Valid values:
         # 
-        # - Ipam: an IPAM instance
+        # - Ipam: IPAM instance
         # 
-        # - IpamScope: an IPAM scope
+        # - IpamScope: IPAM scope
         # 
-        # - IpamPool: an IPAM pool
+        # - IpamPool: IPAM pool
         # 
-        # - IpamResourceDiscovery: an IPAM resource discovery
+        # - IpamResourceDiscovery: IPAM resource discovery
         # 
         # This parameter is required.
         self.resource_type = resource_type

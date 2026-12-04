@@ -17,21 +17,19 @@ class ListIpamPoolAllocationsResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The number of entries returned for the current query.
+        # The number of entries returned for the paginated query.
         self.count = count
-        # A list of IPAM pool CIDR block allocations.
+        # The list of CIDR allocations of the IPAM pool.
         self.ipam_pool_allocations = ipam_pool_allocations
-        # The maximum number of entries to return on each page. Valid values: 1 to 100. Default value: 10.
+        # The maximum number of entries to return for a paginated query. Valid values: 1 to 100. Default value: 10.
         self.max_results = max_results
-        # The pagination token that is used in the next request to retrieve a new page of results. Valid values:
-        # 
-        # - If **NextToken** is empty, no next page exists.
-        # 
-        # - If a value is returned for **NextToken**, the value is the token that determines the start point of the next query.
+        # The token for the next query. Valid values:
+        # - If **NextToken** is empty, no subsequent query is available.
+        # - If **NextToken** has a return value, the value indicates the token for the next query.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
-        # The total number of entries that meet the query conditions.
+        # The total number of entries that meet the request conditions.
         self.total_count = total_count
 
     def validate(self):
@@ -111,32 +109,30 @@ class ListIpamPoolAllocationsResponseBodyIpamPoolAllocations(DaraModel):
     ):
         # The allocated CIDR block.
         self.cidr = cidr
-        # The time when the instance was created.
+        # The time when the instance was created. The time follows the ISO 8601 standard in the UTC time zone.
         self.creation_time = creation_time
-        # The description of the IPAM pool CIDR block allocation.
+        # The description of the CIDR allocation of the IPAM pool.
         self.ipam_pool_allocation_description = ipam_pool_allocation_description
-        # The instance ID of the IPAM pool CIDR block allocation.
+        # The instance ID of the CIDR block that you allocate from the IPAM pool.
         self.ipam_pool_allocation_id = ipam_pool_allocation_id
-        # The name of the IPAM pool CIDR block allocation.
+        # The name of the CIDR allocation of the IPAM pool.
         self.ipam_pool_allocation_name = ipam_pool_allocation_name
         # The instance ID of the IPAM pool.
         self.ipam_pool_id = ipam_pool_id
-        # The region of the IPAM pool that contains the CIDR block allocation.
+        # The region of the IPAM pool to which the CIDR allocation belongs.
         # 
-        # > If the IPAM pool has a specific region, this parameter specifies that region. If the IPAM pool does not have a specific region, this parameter specifies the managed region of IPAM.
+        # > If the IPAM pool to which the CIDR allocation belongs has a region attribute, this value is the region of the IPAM pool. If the IPAM pool does not have a region attribute, this value is the hosted region of the IPAM.
         self.region_id = region_id
         # The ID of the resource to which the CIDR block is allocated.
         self.resource_id = resource_id
-        # The ID of the Alibaba Cloud account to which the resource belongs.
+        # The ID of the Alibaba Cloud account that has resource ownership.
         self.resource_owner_id = resource_owner_id
-        # The ID of the region where the resource is deployed.
+        # The ID of the region where the resource takes effect.
         self.resource_region_id = resource_region_id
         # The type of the resource to which the CIDR block is allocated. Valid values:
         # 
         # - **VPC**: The resource is a VPC.
-        # 
-        # - **IpamPool**: The resource is a child IPAM pool.
-        # 
+        # - **IpamPool**: The resource is a subpool.
         # - **Custom**: The resource is a custom reserved CIDR block.
         self.resource_type = resource_type
         # The source CIDR block.
@@ -144,7 +140,6 @@ class ListIpamPoolAllocationsResponseBodyIpamPoolAllocations(DaraModel):
         # The status of the instance. Valid values:
         # 
         # - **Created**: The instance is created.
-        # 
         # - **Deleted**: The instance is deleted.
         self.status = status
 

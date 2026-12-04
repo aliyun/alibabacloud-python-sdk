@@ -17,21 +17,19 @@ class ListIpamPoolsResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The number of entries returned on the current page.
+        # The number of entries returned for the paginated query.
         self.count = count
-        # A list of IPAM pools.
+        # The IPAM pools.
         self.ipam_pools = ipam_pools
-        # The maximum number of entries returned on each page. Valid values: 1 to 100. Default value: 10.
+        # The maximum number of entries to return for a paginated query. Valid values: 1 to 100. Default value: 10.
         self.max_results = max_results
-        # A pagination token. It can be used in the next request to retrieve a new page of results. Valid values:
-        # 
-        # - If **NextToken** is empty, no next page exists.
-        # 
-        # - If a value is returned for **NextToken**, the value is the token that is used for the next query.
+        # The pagination token for the next query. Valid values:
+        # - If **NextToken** is empty, no next query is required.
+        # - If **NextToken** returns a value, the value is the token for the next query.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
-        # The total number of entries returned.
+        # The total number of queried entries.
         self.total_count = total_count
 
     def validate(self):
@@ -121,71 +119,64 @@ class ListIpamPoolsResponseBodyIpamPools(DaraModel):
         status: str = None,
         tags: List[main_models.ListIpamPoolsResponseBodyIpamPoolsTags] = None,
     ):
-        # The default subnet mask for the IPAM pool.
+        # The default network mask to allocate from the IPAM pool.
         self.allocation_default_cidr_mask = allocation_default_cidr_mask
-        # The maximum subnet mask for the IPAM pool.
+        # The maximum network mask to allocate from the IPAM pool.
         self.allocation_max_cidr_mask = allocation_max_cidr_mask
-        # The minimum subnet mask for the IPAM pool.
+        # The minimum network mask to allocate from the IPAM pool.
         self.allocation_min_cidr_mask = allocation_min_cidr_mask
-        # Indicates whether auto import is enabled for the address pool.
+        # Indicates whether the automatic import feature is enabled for the IPAM pool.
         self.auto_import = auto_import
-        # The CIDR blocks that are provisioned for the address pool.
+        # The preset CIDR blocks of the IPAM pool.
         self.cidrs = cidrs
-        # The time when the IPAM pool was created.
+        # The time when the IPAM pool was created. The time is in ISO 8601 format and in the UTC time zone.
         self.create_time = create_time
-        # Indicates whether the IPAM pool has sub-pools. Valid values:
-        # 
-        # - **true**
-        # 
-        # - **false**
+        # Indicates whether the IPAM pool has subpools. Valid values:
+        # - **true**: yes.
+        # - **false**: no.
         self.has_sub_pool = has_sub_pool
         # The IP version.
         self.ip_version = ip_version
-        # The ID of the IPAM instance.
+        # The instance ID of the IPAM.
         self.ipam_id = ipam_id
         # The description of the IPAM pool.
         self.ipam_pool_description = ipam_pool_description
-        # The ID of the IPAM pool.
+        # The instance ID of the IPAM pool.
         self.ipam_pool_id = ipam_pool_id
         # The name of the IPAM pool.
         self.ipam_pool_name = ipam_pool_name
-        # The managed region of the IPAM instance to which the IPAM pool belongs.
+        # The hosted region of the IPAM instance to which the queried IPAM pool belongs.
         self.ipam_region_id = ipam_region_id
-        # The ID of the IPAM scope.
+        # The instance ID of the IPAM scope.
         self.ipam_scope_id = ipam_scope_id
-        # The type of the IPAM scope. Valid values:
+        # The scope type of the IPAM scope. Valid values:
         # 
-        # - **public**: the public network.
-        # 
-        # - **private**: the private network.
+        # - **public**: public network.
+        # - **private**: private network.
         self.ipam_scope_type = ipam_scope_type
-        # The line type of the IPv6 CIDR block.
+        # The ISP type of the IPv6 CIDR block.
         self.ipv_6isp = ipv_6isp
-        # Indicates whether the address pool is a shared pool.
+        # Specifies whether the IPAM pool is shared.
         self.is_shared = is_shared
         # The Alibaba Cloud account ID of the owner of the IPAM pool.
         self.owner_id = owner_id
-        # The depth of the IPAM pool. Valid values: 0 to **10**.
+        # The depth of the IPAM pool. Valid values: **0** to **10**.
         self.pool_depth = pool_depth
-        # The ID of the region where the IPAM pool is available.
+        # The ID of the region where the queried IPAM pool takes effect.
         self.pool_region_id = pool_region_id
-        # The ID of the region.
+        # The ID of the current region for the query request.
         self.region_id = region_id
         # The ID of the resource group to which the IPAM pool belongs.
         self.resource_group_id = resource_group_id
-        # The ID of the source IPAM pool.
+        # The instance ID of the source IPAM pool.
         self.source_ipam_pool_id = source_ipam_pool_id
         # The status of the IPAM pool. Valid values:
         # 
-        # - **Creating**
-        # 
-        # - **Created**
-        # 
-        # - **Modifying**
-        # 
-        # - **Deleting**
-        # 
-        # - **Deleted**
+        # - **Creating**: The IPAM pool is being created.
+        # - **Created**: The IPAM pool is created.
+        # - **Modifying**: The IPAM pool is being modified.
+        # - **Deleting**: The IPAM pool is being deleted.
+        # - **Deleted**: The IPAM pool is deleted.
         self.status = status
         # The tags.
         self.tags = tags

@@ -17,37 +17,39 @@ class UpdateIpamScopeRequest(DaraModel):
         region_id: str = None,
         resource_owner_account: str = None,
         resource_owner_id: int = None,
+        v_switch_conflict_detection: bool = None,
     ):
-        # The client token that is used to ensure the idempotence of the request. Generate a value for this parameter that is unique among different requests. The token can contain only ASCII characters.
+        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, and you must ensure that the value is unique among different requests. The client token can contain only ASCII characters.
         # 
-        # > If you do not specify this parameter, the system automatically uses the RequestId of the request as the ClientToken. The RequestId of each request is unique.
+        # > If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request is different.
         self.client_token = client_token
-        # Specifies whether to perform a dry run. Valid values:
+        # Specifies whether to perform a dry run on the request. Valid values:
         # 
-        # - **true**: Performs a dry run. The system checks the request for potential issues, including missing required parameters, incorrect request format, and instance status. If the request fails the dry run, an error is returned. If the request passes the dry run, the DryRunOperation error code is returned.
-        # 
-        # - **false** (Default): Sends a normal request. After the request passes the check, the operation is performed.
+        # - **true**: performs a dry run without updating the IPAM scope information. The system checks whether required parameters are specified, the request format, and the instance status. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.
+        # - **false** (default): sends a normal request. If the request passes the dry run, an HTTP 2xx status code is returned and the IPAM scope information is updated.
         self.dry_run = dry_run
-        # The description of the IPAM scope.
+        # The description of the IPAM scope to be updated.
         # 
-        # The description must be 1 to 256 characters long. It must start with a letter and cannot start with `http://` or `https://`. If you do not specify this parameter, the value is not modified.
+        # The description must be 1 to 256 characters in length, must start with a letter, and cannot start with `http://` or `https://`. If you do not specify this parameter, the description is empty. The default value is empty.
         self.ipam_scope_description = ipam_scope_description
-        # The ID of the IPAM scope.
+        # The instance ID of the IPAM scope.
         # 
         # This parameter is required.
         self.ipam_scope_id = ipam_scope_id
-        # The name of the IPAM scope.
+        # The name of the IPAM scope to be updated.
         # 
-        # The name must be 1 to 128 characters long and cannot start with `http://` or `https://`.
+        # The name must be 1 to 128 characters in length and cannot start with `http://` or `https://`.
         self.ipam_scope_name = ipam_scope_name
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The ID of the region where the IPAM is hosted. Call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to get the region ID.
+        # The ID of the region where IPAM is hosted. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
         # 
         # This parameter is required.
         self.region_id = region_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
+        # Specifies whether to enable vSwitch CIDR block conflict detection within a custom scope.
+        self.v_switch_conflict_detection = v_switch_conflict_detection
 
     def validate(self):
         pass
@@ -87,6 +89,9 @@ class UpdateIpamScopeRequest(DaraModel):
         if self.resource_owner_id is not None:
             result['ResourceOwnerId'] = self.resource_owner_id
 
+        if self.v_switch_conflict_detection is not None:
+            result['VSwitchConflictDetection'] = self.v_switch_conflict_detection
+
         return result
 
     def from_map(self, m: dict = None):
@@ -120,6 +125,9 @@ class UpdateIpamScopeRequest(DaraModel):
 
         if m.get('ResourceOwnerId') is not None:
             self.resource_owner_id = m.get('ResourceOwnerId')
+
+        if m.get('VSwitchConflictDetection') is not None:
+            self.v_switch_conflict_detection = m.get('VSwitchConflictDetection')
 
         return self
 

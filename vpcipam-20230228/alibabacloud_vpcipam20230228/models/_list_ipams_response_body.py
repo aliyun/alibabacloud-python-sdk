@@ -17,17 +17,15 @@ class ListIpamsResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The number of entries returned on the current page.
+        # The number of entries returned for the paginated query.
         self.count = count
-        # A list of IPAM instances.
+        # The list of IPAM instances.
         self.ipams = ipams
-        # The maximum number of entries returned per page. Valid values: 1 to 100. Default value: 10.
+        # The maximum number of entries to return for a paginated query. Valid values: 1 to 100. Default value: 10.
         self.max_results = max_results
-        # The pagination token that is used in the next request to retrieve a new page of results. Valid values:
-        # 
-        # - If **NextToken** is empty, no next page exists.
-        # 
-        # - If a value is returned for **NextToken**, the value is the token that is used for the next query.
+        # The token for the next query. Valid values:
+        # - If **NextToken** is empty, no next query is to be sent.
+        # - If **NextToken** has a return value, the value indicates the token used to start the next query.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
@@ -112,45 +110,42 @@ class ListIpamsResponseBodyIpams(DaraModel):
         scope_count: int = None,
         tags: List[main_models.ListIpamsResponseBodyIpamsTags] = None,
     ):
-        # The time when the IPAM was created.
+        # The time when the IPAM was created. The time follows the ISO 8601 standard and is in the UTC time zone.
         self.create_time = create_time
         # The ID of the default resource discovery association.
         self.default_resource_discovery_association_id = default_resource_discovery_association_id
-        # The ID of the default resource discovery.
+        # The instance ID of the default resource discovery.
         self.default_resource_discovery_id = default_resource_discovery_id
         # The description of the IPAM.
         self.ipam_description = ipam_description
-        # The ID of the IPAM.
+        # The instance ID of the IPAM.
         self.ipam_id = ipam_id
         # The name of the IPAM.
         self.ipam_name = ipam_name
-        # The status of the IPAM. Valid values:
+        # The status of the IPAM instance. Valid values:
         # 
-        # - **Creating**: The IPAM is being created.
-        # 
-        # - **Created**: The IPAM is created.
-        # 
-        # - **Deleting**: The IPAM is being deleted.
-        # 
-        # - **Deleted**: The IPAM is deleted.
+        # - **Creating**: The instance is being created.
+        # - **Created**: The instance is created.
+        # - **Deleting**: The instance is being deleted.
+        # - **Deleted**: The instance is deleted.
         self.ipam_status = ipam_status
-        # The list of operating regions of the IPAM.
+        # The list of effective regions for the IPAM.
         self.operating_region_list = operating_region_list
-        # The ID of the Alibaba Cloud account to which the IPAM belongs.
+        # The Alibaba Cloud account of the resource owner of the IPAM instance.
         self.owner_id = owner_id
-        # The ID of the default private scope that is automatically created when you create the IPAM.
+        # The ID of the default private IPAM scope created by the system after the IPAM is created.
         self.private_default_scope_id = private_default_scope_id
-        # The ID of the default public scope that is automatically created when you create the IPAM.
+        # The ID of the default public IPAM scope created by the system after the IPAM is created.
         self.public_default_scope_id = public_default_scope_id
-        # The ID of the region where the IPAM is created.
+        # The region ID of the queried IPAM instance.
         self.region_id = region_id
-        # The number of resource discovery associations.
+        # The number of resource discovery.
         self.resource_discovery_association_count = resource_discovery_association_count
         # The ID of the resource group to which the IPAM belongs.
         self.resource_group_id = resource_group_id
-        # The number of scopes in the IPAM. Valid values: 2 to **5**.
+        # The number of IPAM scopes. Valid values: **2 to 5**.
         self.scope_count = scope_count
-        # The tags.
+        # The list of tags.
         self.tags = tags
 
     def validate(self):

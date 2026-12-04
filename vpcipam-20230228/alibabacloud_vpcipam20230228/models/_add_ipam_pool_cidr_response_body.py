@@ -10,7 +10,7 @@ class AddIpamPoolCidrResponseBody(DaraModel):
         cidr: str = None,
         request_id: str = None,
     ):
-        # The CIDR block that is successfully provisioned for the IPAM pool.
+        # The CIDR block that is successfully provisioned for the pool.
         self.cidr = cidr
         # The request ID.
         self.request_id = request_id
