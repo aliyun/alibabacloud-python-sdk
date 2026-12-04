@@ -17,15 +17,20 @@ class ConfigSetUpdateRequest(DaraModel):
         name: str = None,
         validation_option: main_models.ConfigSetUpdateRequestValidationOption = None,
     ):
-        # The description. Maximum length: 50 characters.
+        # The description of the configuration set. The description can be up to 50 characters in length.
         self.description = description
-        # The configuration set ID. This parameter is required.
+        # The ID of the configuration set. This parameter is required.
         self.id = id
-        # The associated IP pool ID. This parameter is optional.
+        # The ID of the associated IP pool. This parameter is optional.
         self.ip_pool_id = ip_pool_id
+        # Specifies whether to fall back to the public channel for sending when an issue occurs with the associated dedicated IP pool.
+        # 
+        # - true: Falls back. The system excludes dedicated IPs that are throttled or blacklisted by the destination mailbox provider during each delivery attempt, and prioritizes other available IPs in the pool. If all IPs in the pool are throttled or blacklisted by the provider, the system automatically switches to the public channel to ensure delivery success. The system automatically resumes using dedicated IPs after the throttling or blacklisting is lifted.
+        # - false: Does not fall back. The system uses only the associated dedicated IP pool for sending. If IPs in the pool are throttled or blacklisted, the system continues to use them, which may cause delivery failures or delays, but ensures that the sending IPs are always your dedicated IPs.
         self.is_public_channel_backoff = is_public_channel_backoff
-        # The configuration name. This parameter is required. Maximum length: 50 characters. The name must be unique.
+        # The name of the configuration set. This parameter is required. The name can be up to 50 characters in length and must be unique.
         self.name = name
+        # The options for the email address validation feature.
         self.validation_option = validation_option
 
     def validate(self):
@@ -87,8 +92,14 @@ class ConfigSetUpdateRequestValidationOption(DaraModel):
         forbidden_status_list: List[str] = None,
         forbidden_sub_status_list: List[str] = None,
     ):
+        # Specifies whether to enable the email address validation feature.
+        # 
+        # - true: Enabled. This corresponds to the BASIC_ONLY mode of the ValidateEmail operation.
+        # - false: Disabled.
         self.enabled = enabled
+        # The list of primary validation statuses for recipient addresses that need to be blocked. The system pre-validates recipient addresses before sending. Emails whose primary validation status matches any status in this list will be rejected.
         self.forbidden_status_list = forbidden_status_list
+        # The list of sub-statuses for recipient address validation that need to be blocked. This provides more fine-grained blocking control than primary statuses and takes effect as a union with ForbiddenStatusList. An email is blocked if it matches any status in either list.
         self.forbidden_sub_status_list = forbidden_sub_status_list
 
     def validate(self):

@@ -10,9 +10,9 @@ class CreateTagResponseBody(DaraModel):
         request_id: str = None,
         tag_id: str = None,
     ):
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # The tag ID.
+        # The ID of the tag.
         self.tag_id = tag_id
 
     def validate(self):

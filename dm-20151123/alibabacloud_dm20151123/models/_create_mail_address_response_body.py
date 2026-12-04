@@ -10,7 +10,7 @@ class CreateMailAddressResponseBody(DaraModel):
         mail_address_id: str = None,
         request_id: str = None,
     ):
-        # The ID of the sender address.
+        # The sender address ID.
         self.mail_address_id = mail_address_id
         # The request ID.
         self.request_id = request_id

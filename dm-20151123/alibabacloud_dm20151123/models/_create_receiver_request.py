@@ -14,14 +14,14 @@ class CreateReceiverRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # List description.
+        # The description of the list.
         self.desc = desc
         self.owner_id = owner_id
-        # List alias, an email address less than 30 characters long.
+        # The alias of the list. The alias must be an email address less than 30 characters in length.
         # 
         # This parameter is required.
         self.receivers_alias = receivers_alias
-        # List name, must be unique, with a length of 1-30 characters.
+        # The name of the list. The name must be unique and 1 to 30 characters in length.
         # 
         # This parameter is required.
         self.receivers_name = receivers_name

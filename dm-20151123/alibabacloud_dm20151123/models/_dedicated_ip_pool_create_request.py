@@ -10,9 +10,9 @@ class DedicatedIpPoolCreateRequest(DaraModel):
         buy_resource_ids: str = None,
         name: str = None,
     ):
-        # The IDs of the purchased IP instances. Separate multiple IDs with commas (,). You can obtain the instance IDs from the response of the DedicatedIpNonePoolList operation.
+        # Instance IDs of the purchased IP instances. Separate multiple IDs with commas (,). You can obtain instance IDs from the response of the DedicatedIpNonePoolList operation.
         self.buy_resource_ids = buy_resource_ids
-        # The name of the IP pool. The name must be 1 to 50 characters in length. It can contain letters, digits, underscores (_), and hyphens (-). The name cannot be changed after the IP pool is created.
+        # The name of the IP address pool. The name must be 1 to 50 characters in length and can contain letters, digits, underscores (_), and hyphens (-). The name cannot be modified after the IP address pool is created.
         self.name = name
 
     def validate(self):

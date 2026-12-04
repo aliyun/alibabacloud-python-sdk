@@ -21,15 +21,13 @@ class ConfigSetListResponseBody(DaraModel):
         self.config_sets = config_sets
         # The current page number.
         self.current_page = current_page
-        # Indicates whether there is a next page. Valid values:
-        # - true: Yes.
-        # - false: No.
+        # Indicates whether a next page exists.
         self.has_more = has_more
         # The number of entries per page.
         self.page_size = page_size
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # The total number of entries that match the request conditions.
+        # The total number of entries that meet the request conditions.
         self.total_counts = total_counts
 
     def validate(self):
@@ -105,13 +103,17 @@ class ConfigSetListResponseBodyConfigSets(DaraModel):
         self.description = description
         # The list of associated sender addresses.
         self.from_addresses = from_addresses
-        # The configuration set ID.
+        # The ID of the configuration set.
         self.id = id
         # The IP pool.
         self.ip_pool = ip_pool
+        # Specifies whether to fall back to the public channel when an issue occurs with the associated dedicated IP pool.
+        # - true (fallback): During each delivery, the system excludes dedicated IPs that are throttled or blocklisted by the destination mailbox provider and prioritizes other available IPs in the pool. If all IPs in the pool are throttled or blocklisted by the provider, the system automatically switches to the public channel to ensure delivery success. The system automatically resumes using dedicated IPs after the throttling or blocklisting is lifted.
+        # - false (no fallback): The system uses only the associated dedicated IP pool. If IPs in the pool are throttled or blocklisted, the system continues to use them, which may cause delivery failures or delays but ensures that the sender IP is always your dedicated IP.
         self.is_public_channel_backoff = is_public_channel_backoff
-        # The configuration set name.
+        # The name of the configuration set.
         self.name = name
+        # The address validation feature options.
         self.validation_option = validation_option
 
     def validate(self):
@@ -182,8 +184,13 @@ class ConfigSetListResponseBodyConfigSetsValidationOption(DaraModel):
         forbidden_status_list: List[str] = None,
         forbidden_sub_status_list: List[str] = None,
     ):
+        # Specifies whether the address validation feature is enabled.
+        # - true: Enabled. This corresponds to the BASIC_ONLY mode of the ValidateEmail operation.
+        # - false: Disabled.
         self.enabled = enabled
+        # The list of primary recipient address validation statuses to block. Before sending, the system pre-validates the recipient address. Emails whose primary validation status matches a status in this list are rejected.
         self.forbidden_status_list = forbidden_status_list
+        # The list of secondary recipient address validation statuses to block. This provides finer-grained blocking control than primary statuses and takes effect as a union with ForbiddenStatusList. An email is blocked if its status matches any status in either list.
         self.forbidden_sub_status_list = forbidden_sub_status_list
 
     def validate(self):
@@ -224,9 +231,9 @@ class ConfigSetListResponseBodyConfigSetsIpPool(DaraModel):
         ip_pool_id: str = None,
         ip_pool_name: str = None,
     ):
-        # The associated IP pool ID.
+        # The ID of the associated IP pool.
         self.ip_pool_id = ip_pool_id
-        # The associated IP pool name.
+        # The name of the associated IP pool.
         self.ip_pool_name = ip_pool_name
 
     def validate(self):

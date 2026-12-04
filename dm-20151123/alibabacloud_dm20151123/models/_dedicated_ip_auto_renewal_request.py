@@ -14,7 +14,7 @@ class DedicatedIpAutoRenewalRequest(DaraModel):
         # 
         # This parameter is required.
         self.auto_renewal = auto_renewal
-        # The IDs of the purchased instances. Separate multiple IDs with commas.
+        # The purchased instance IDs. Separate multiple instance IDs with commas.
         # 
         # This parameter is required.
         self.buy_resource_ids = buy_resource_ids

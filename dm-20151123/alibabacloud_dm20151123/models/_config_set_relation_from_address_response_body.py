@@ -12,7 +12,7 @@ class ConfigSetRelationFromAddressResponseBody(DaraModel):
     ):
         # The request ID.
         self.request_id = request_id
-        # The result of the operation.
+        # The operation result.
         self.result = result
 
     def validate(self):

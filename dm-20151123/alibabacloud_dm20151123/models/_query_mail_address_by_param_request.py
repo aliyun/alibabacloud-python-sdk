@@ -15,10 +15,10 @@ class QueryMailAddressByParamRequest(DaraModel):
         resource_owner_id: int = None,
         sendtype: str = None,
     ):
-        # The email address. The value is 1 to 60 characters in length and can contain digits, letters, periods (.), hyphens (-), and at signs (@).
+        # The email address. The value must be 1 to 60 characters in length and can contain digits, letters, periods (.), hyphens (-), and at signs (@).
         self.key_word = key_word
         self.owner_id = owner_id
-        # The current page number. Default value: 1.
+        # The page number. Default value: 1.
         self.page_no = page_no
         # The number of entries per page. Default value: 10.
         self.page_size = page_size
@@ -26,8 +26,8 @@ class QueryMailAddressByParamRequest(DaraModel):
         self.resource_owner_id = resource_owner_id
         # The type of the sender address. Valid values:
         # 
-        # - batch: batch email
-        # - trigger: triggered email
+        # - batch: bulk email.
+        # - trigger: triggered email.
         self.sendtype = sendtype
 
     def validate(self):

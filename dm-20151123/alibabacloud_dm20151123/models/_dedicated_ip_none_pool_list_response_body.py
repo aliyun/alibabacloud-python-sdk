@@ -13,7 +13,7 @@ class DedicatedIpNonePoolListResponseBody(DaraModel):
         ips: List[main_models.DedicatedIpNonePoolListResponseBodyIps] = None,
         request_id: str = None,
     ):
-        # The IP addresses that are not added to an IP pool.
+        # The information about the IP addresses that are not added to the IP pool.
         self.ips = ips
         # The request ID.
         self.request_id = request_id
@@ -59,7 +59,7 @@ class DedicatedIpNonePoolListResponseBodyIps(DaraModel):
         ip: str = None,
         zone_id: str = None,
     ):
-        # The ID of the purchased instance.
+        # The instance ID of the purchased instance.
         self.id = id
         # The IP address.
         self.ip = ip

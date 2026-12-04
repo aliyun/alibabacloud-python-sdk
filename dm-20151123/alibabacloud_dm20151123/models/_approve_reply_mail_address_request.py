@@ -15,7 +15,7 @@ class ApproveReplyMailAddressRequest(DaraModel):
         self.owner_id = owner_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # Email address Ticket credential, part of the string in the verification email\\"s URL.
+        # The ticket credential for the email address, which is a partial string included in the URL of the verification email.
         # 
         # This parameter is required.
         self.ticket = ticket

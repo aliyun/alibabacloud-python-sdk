@@ -19,15 +19,15 @@ class DedicatedIpListResponseBody(DaraModel):
     ):
         # The current page number.
         self.current_page = current_page
-        # Indicates whether another page of results is available.
+        # Indicates whether more pages are available.
         self.has_more = has_more
-        # The list of IPs.
+        # The list of IP addresses.
         self.ips = ips
-        # The page size.
+        # The number of entries per page.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
-        # The total number of purchased IPs.
+        # The total number of purchased IP addresses.
         self.total_counts = total_counts
 
     def validate(self):
@@ -103,42 +103,35 @@ class DedicatedIpListResponseBodyIps(DaraModel):
         warmup_type: str = None,
         zone_id: str = None,
     ):
-        # The expiration time.
+        # The expiration time. The time is in the ISO 8601 standard in UTC and accurate to seconds.
         self.expired_time = expired_time
-        # The ID of the IP address, which is the same as the ID of the purchased instance.
+        # The IP address ID, which is the same as the purchased instance ID.
         self.id = id
-        # The ID of the purchased instance.
+        # The purchased instance ID.
         self.instance_id = instance_id
-        # The IP address.
+        # IP
         self.ip = ip
-        # Extended properties.
+        # The extended information.
         self.ip_ext = ip_ext
-        # The name of the IP pool to which the IP belongs.
+        # The name of the IP pool to which the IP address belongs.
         self.ip_pool_name = ip_pool_name
-        # The time when the IP was purchased.
+        # The time when the IP address was purchased. The time is in the ISO 8601 standard in UTC and accurate to seconds.
         self.start_time = start_time
-        # The status of the IP.
+        # The status of the IP address.
         self.status = status
         # The warm-up status.
         self.warmup_status = warmup_status
         # The warm-up method.
         self.warmup_type = warmup_type
-        # The ID of the zone where the IP address is located.
+        # The zone ID of the IP address.
         # 
         # - ap-southeast-1a
-        # 
         # - ap-southeast-1b
-        # 
         # - cn-hangzhou-k
-        # 
         # - cn-shanghai-l
-        # 
         # - eu-central-1a
-        # 
         # - eu-central-1b
-        # 
         # - us-east-1a
-        # 
         # - us-east-1b
         self.zone_id = zone_id
 
@@ -233,9 +226,9 @@ class DedicatedIpListResponseBodyIpsIpExt(DaraModel):
     ):
         # Indicates whether auto-renewal is enabled.
         self.auto_renewal = auto_renewal
-        # Indicates whether an email has been sent.
+        # Indicates whether emails have been sent.
         self.has_send_mail = has_send_mail
-        # The last time the warm-up status changed.
+        # The time when the warm-up status was changed. The time is in the ISO 8601 standard in UTC and accurate to milliseconds.
         self.last_warm_up_type_changed_time = last_warm_up_type_changed_time
 
     def validate(self):

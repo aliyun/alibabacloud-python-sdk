@@ -9,7 +9,7 @@ class DedicatedIpPoolDeleteRequest(DaraModel):
         self,
         id: str = None,
     ):
-        # The IP pool ID.
+        # The ID of the IP pool.
         self.id = id
 
     def validate(self):

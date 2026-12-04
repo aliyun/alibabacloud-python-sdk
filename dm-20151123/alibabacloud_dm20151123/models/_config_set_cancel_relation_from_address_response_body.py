@@ -10,9 +10,9 @@ class ConfigSetCancelRelationFromAddressResponseBody(DaraModel):
         request_id: str = None,
         result: bool = None,
     ):
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # The result of the request.
+        # The request result.
         self.result = result
 
     def validate(self):

@@ -15,11 +15,11 @@ class QueryInvalidAddressResponseBody(DaraModel):
         total_count: int = None,
         data: main_models.QueryInvalidAddressResponseBodyData = None,
     ):
-        # Next request starting position.
+        # The starting position for the next request.
         self.next_start = next_start
-        # Request ID.
+        # The request ID.
         self.request_id = request_id
-        # Total count.
+        # The total number of records.
         self.total_count = total_count
         self.data = data
 

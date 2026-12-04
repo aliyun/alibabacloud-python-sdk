@@ -15,21 +15,21 @@ class ValidateEmailResponseBody(DaraModel):
         status: str = None,
         sub_status: str = None,
     ):
-        # The domain part of the email address parsed from syntax validation (converted to lowercase).
+        # The domain part of the email address parsed through syntax validation. The value is converted to lowercase.
         self.domain_part = domain_part
-        # Indicates whether the address is a free mailbox.
+        # Indicates whether the address is a free email address.
         self.is_free_mail = is_free_mail
-        # The local part of the email address parsed from syntax validation (converted to lowercase with the plus-sign portion removed).
+        # The local part of the email address parsed through syntax validation. The value is converted to lowercase and the plus sign part is removed.
         self.local_part = local_part
-        # The email provider classification of the address.
+        # The email provider category of the address.
         self.provider = provider
         # The request ID.
         self.request_id = request_id
-        # The email address status obtained from validation.
+        # The status of the validated email address.
         # 
         # This parameter is required.
         self.status = status
-        # The email address sub-status obtained from validation, which provides a detailed description of the status.
+        # The substatus of the validated email address, which provides a detailed description of the status.
         # 
         # This parameter is required.
         self.sub_status = sub_status

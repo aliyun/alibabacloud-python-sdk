@@ -16,18 +16,18 @@ class QueryInvalidAddressRequest(DaraModel):
         resource_owner_id: int = None,
         start_time: str = None,
     ):
-        # End time, with a span from the start time that cannot exceed 30 days, in the format yyyy-MM-dd.
+        # The end time. The time span between the start time and the end time cannot exceed 30 days. Format: yyyy-MM-dd.
         self.end_time = end_time
-        # Keyword. If not provided, it represents all invalid addresses.
+        # The keyword. If left empty, all invalid addresses are returned.
         self.key_word = key_word
-        # Number of items per request.
+        # The number of items to return per request.
         self.length = length
-        # Request starting position.
+        # The starting position of the request.
         self.next_start = next_start
         self.owner_id = owner_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # Start time, which cannot be earlier than 30 days ago, in the format yyyy-MM-dd.
+        # The start time. The time cannot be earlier than 30 days ago. Format: yyyy-MM-dd.
         self.start_time = start_time
 
     def validate(self):

@@ -1,3 +1,6 @@
+2026-12-04 Version: 1.11.2
+- Generated python 2015-11-23 for Dm.
+
 2026-08-24 Version: 1.11.1
 - Update API ConfigSetCreate: add request parameters ValidationOption.
 - Update API ConfigSetDetail: add response parameters Body.Detail.ValidationOption.

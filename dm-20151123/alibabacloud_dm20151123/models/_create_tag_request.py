@@ -18,7 +18,7 @@ class CreateTagRequest(DaraModel):
         self.resource_owner_id = resource_owner_id
         # The description of the tag.
         self.tag_description = tag_description
-        # The tag name. The name must be 1 to 128 characters long and can contain letters, digits, and underscores (_).
+        # The name of the tag. The name must be 1 to 128 characters in length and can contain letters, digits, and underscores.
         # 
         # This parameter is required.
         self.tag_name = tag_name

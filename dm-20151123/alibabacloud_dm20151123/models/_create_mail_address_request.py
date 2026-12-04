@@ -20,19 +20,19 @@ class CreateMailAddressRequest(DaraModel):
         # This parameter is required.
         self.account_name = account_name
         # The type of the address to create. Valid values:
-        # EXTERNAL: The domain name of the address to create has not been created in this system.
-        # INTERNAL: The domain name of the address to create has already been created in this system.
+        # EXTERNAL: The domain name to which the address belongs is not created in the system.
+        # INTERNAL: The domain name to which the address belongs is already created in the system.
         self.address_type = address_type
         self.owner_id = owner_id
-        # The reply-to address.
+        # The reply address.
         self.reply_address = reply_address
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The type of email. Valid values:
+        # The sending type. Valid values:
         # 
-        # - batch: batch email
+        # - batch: Batch emails.
         # 
-        # - trigger: triggered email
+        # - trigger: Triggered emails.
         # 
         # This parameter is required.
         self.sendtype = sendtype

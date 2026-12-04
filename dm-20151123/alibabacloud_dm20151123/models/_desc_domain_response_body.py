@@ -39,72 +39,84 @@ class DescDomainResponseBody(DaraModel):
         tl_domain_name: str = None,
         tracef_record: str = None,
     ):
-        # The CNAME verification status. Valid values: `0` (Success), `1` (Failure).
+        # The CNAME verification status. Valid values:
+        # - 0: Successful.
+        # - 1: Failed.
         self.cname_auth_status = cname_auth_status
-        # Indicates if the CNAME host record has been modified. A value of `1` indicates a change, including reverting to the original value. A value of `0` indicates no change.
+        # Indicates whether the host record of the CNAME record is modified. Valid values:
+        # - 1: Modified. Changing the value back to the original value is also considered a modification.
+        # - 0: Not modified.
         self.cname_confirm_status = cname_confirm_status
-        # The CNAME host record.
+        # The custom part of the CNAME host record.
         self.cname_record = cname_record
-        # The time the domain name was created.
+        # The creation time in ISO 8601 UTC format, accurate to the minute.
         self.create_time = create_time
-        # Indicates if this is the default domain name.
+        # Indicates whether the domain name is the default domain name. Valid values:
         # 
-        # This parameter is deprecated and always returns `0` (No).
+        # - 0: No. **[Deprecated]**
         self.default_domain = default_domain
-        # The DKIM verification status. Valid values: `0` (Verified), `1` (Not verified).
+        # The DKIM verification status, which indicates whether the DKIM record configured in DNS has passed the verification. Valid values:
+        # - 0: Passed.
+        # - 1: Failed.
         self.dkim_auth_status = dkim_auth_status
-        # The public key for the DKIM record.
+        # The DKIM public key value, which is the value of the DKIM record that you need to configure in DNS.
         self.dkim_public_key = dkim_public_key
-        # The DKIM host record.
+        # The DKIM host record, which is the key of the DKIM record that you need to configure in DNS.
         self.dkim_rr = dkim_rr
-        # The length of the DKIM RSA key, such as `1024` or `2048`.
+        # The length of the RSA key used for DKIM, such as 1024 or 2048.
         self.dkim_rsa_length = dkim_rsa_length
-        # The DMARC verification status. Valid values: `0` (Verified), `1` (Not verified).
+        # The DMARC verification status, which indicates whether the DMARC record configured in DNS has passed the verification. Valid values:
+        # - 0: Passed.
+        # - 1: Failed.
         self.dmarc_auth_status = dmarc_auth_status
-        # The DMARC host record.
+        # The DMARC host record value.
         self.dmarc_host_record = dmarc_host_record
         # The DMARC record value.
         self.dmarc_record = dmarc_record
-        # The DMARC record value resolved from public DNS.
+        # The DMARC record value resolved through the public domain name.
         self.dns_dmarc = dns_dmarc
-        # The MX record value resolved from public DNS.
+        # The MX record value resolved through the public domain name.
         self.dns_mx = dns_mx
-        # The SPF record value resolved from public DNS.
+        # The SPF record value resolved through the public domain name.
         self.dns_spf = dns_spf
-        # The ownership record value resolved from public DNS.
+        # The ownership record value resolved through the public domain name.
         self.dns_txt = dns_txt
-        # The domain ID.
+        # The domain name ID.
         self.domain_id = domain_id
         # The domain name.
         self.domain_name = domain_name
-        # The verification status of the domain name. Valid values:
+        # The domain name status, which indicates whether the verification is successful. Valid values:
         # 
-        # - **0**: Available. The domain name is verified.
-        # 
-        # - **1**: Unavailable. The domain name failed verification.
+        # - **0**: Available. The verification is successful.
+        # - **1**: Unavailable. The verification fails.
         self.domain_status = domain_status
-        # The required value for the domain ownership verification record, from the Direct Mail console.
+        # The ownership record provided by the DirectMail console.
         self.domain_type = domain_type
+        # The domain name version. A value of 0 indicates the legacy version, and a value of 1 indicates the new version. The configuration items required to pass the verification vary based on the version.
         self.domain_version = domain_version
-        # The host record for domain ownership verification.
+        # The host record.
         self.host_record = host_record
-        # The ICP filing status. **1** indicates the filing is complete. **0** indicates no filing is found.
+        # The ICP filing status. A value of **1** indicates that the domain name is filed. A value of **0** indicates that the domain name is not filed.
         self.icp_status = icp_status
-        # The MX verification status. Valid values: `0` (Success), `1` (Failure).
+        # The MX verification status. Valid values:
+        # - 0: Successful.
+        # - 1: Failed.
         self.mx_auth_status = mx_auth_status
-        # The MX record value from the Direct Mail console.
+        # The MX record value provided by the DirectMail console.
         self.mx_record = mx_record
         # The request ID.
         self.request_id = request_id
-        # The SPF verification status. Valid values: `0` (Success), `1` (Failure).
+        # The SPF verification status. Valid values:
+        # - 0: Successful.
+        # - 1: Failed.
         self.spf_auth_status = spf_auth_status
-        # The SPF record value from the Direct Mail console.
+        # The SPF record value provided by the DirectMail console.
         self.spf_record = spf_record
-        # The complete SPF record. This parameter replaces `SpfRecord`. You can directly use the value of `SpfRecordV2` without constructing it from the value of `SpfRecord`.
+        # The SPF record. Previously, the SPF display content needed to be calculated by the client based on the spfRecord field in the response. The new spfRecordV2 field replaces spfRecord, and the client can directly display the value of this field.
         self.spf_record_v2 = spf_record_v2
-        # The root domain.
+        # The primary domain name.
         self.tl_domain_name = tl_domain_name
-        # The CNAME record value from the Direct Mail console.
+        # The CNAME record value provided by the DirectMail console.
         self.tracef_record = tracef_record
 
     def validate(self):

@@ -34,134 +34,117 @@ class SingleSendMailRequest(DaraModel):
         un_subscribe_filter_level: str = None,
         un_subscribe_link_type: str = None,
     ):
-        # The sender address configured in the management console.
+        # The sender address configured in the console.
         # 
         # This parameter is required.
         self.account_name = account_name
         # The address type. Valid values:
-        # 
         # - 0: random account
         # - 1: sender address
         # 
         # This parameter is required.
         self.address_type = address_type
-        # Supported only when using the new SDK. Not supported through OpenAPI or signature mechanism methods. For more information, refer to [How do I send emails with attachments through the SDK?](https://help.aliyun.com/document_detail/2937843.html).
+        # Supported only by the new SDK version. OpenAPI and signature mechanisms are not supported. For more information, see [How do I send emails with attachments by using the SDK?](https://help.aliyun.com/document_detail/2937843.html).
         self.attachments = attachments
-        # - Specifies the BCC (blind carbon copy) recipient list for the email.
-        # - The system sends a copy identical to the main email content to each BCC address. The BCC information is not visible to any recipients (including ToAddress and BccAddress).
-        # - To protect the privacy of BCC recipients, email tracking features are disabled by default for BCC emails. This means the system does not record behavioral data such as open rates or click-through rates for BCC emails. However, billing for sending volume, sending details, and sending status statistics remain consistent with regular emails.
-        # - A maximum of 2 BCC recipients can be specified per send.
+        # - The list of blind carbon copy (BCC) recipients for the email.
+        # - The system sends a copy with the same content as the main email to each BCC address. The BCC information is invisible to all recipients, including ToAddress and BccAddress.
+        # - To protect the privacy of BCC recipients, email tracking features are disabled by default for emails sent to BCC recipients. This means that the system does not record behavioral data such as open rates and click-through rates for BCC emails. However, the billing for the sending volume, sending details, and sending status statistics are the same as those for normal emails.
+        # - You can specify up to two BCC recipients for each sending task.
         # 
-        # Note: The SingleSendMail operation does not support the Cc (carbon copy) field. Use SMTP if you need this feature.
+        # Note: The SingleSendMail operation does not have a Cc field. If you need to use CC, use the SMTP sending method.
         self.bcc_address = bcc_address
-        # Specifies whether to enable data tracking. Valid values:
-        # 
-        # - 1: Enable data tracking.
-        # - 0 (default): Disable data tracking.
+        # Specifies whether to enable the data tracking feature. Valid values:
+        # - 1: Enables the data tracking feature.
+        # - 0: Disables the data tracking feature. This is the default value.
         self.click_trace = click_trace
         # Specifies whether to enable domain-level authentication. Valid values:
-        # 
         # - true
         # - false
         # 
-        # Use this parameter only for domain-level authentication. Ignore it for sender address-level authentication.
+        # This parameter is used only for domain-level authentication. Ignore this parameter for sender address-level authentication.
         # 
-        # 1. Create the address domain-auth-created-by-system@example.com in the console. Keep the prefix before @ unchanged and use your own domain name as the suffix.
+        # 1. Create the domain-auth-created-by-system@example.com address in the console. Keep the prefix before @ fixed and use your own domain name as the suffix.
         # 
         # 2.
         # 
         # **API scenario**
         # 
-        # Set AccountName to a custom sender address for the domain. The recipient sees the custom sender address as the sender.
+        # Set AccountName to the custom sender address of the domain name. The recipient sees the custom sender address as the sender.
         # 
         # **SMTP scenario**
         # 
-        # a. Set the domain password through the ModifyPWByDomain operation.
+        # a. Call the ModifyPWByDomain operation to set the domain name password.
         # 
-        # b. Authenticate using the domain name and the configured password. Pass a custom address such as user@example.com as the actual sender (mailfrom). The recipient sees user@example.com as the sender.
+        # b. Use the domain name and the set password for authentication. Pass the custom address, such as user@example.com, as the actual sender mailfrom. The recipient sees user@example.com as the sender.
         self.domain_auth = domain_auth
-        # The sender nickname. The value cannot exceed 15 characters in length.
+        # The sender alias. The alias must be less than 15 characters in length.
         # 
-        # For example, if the sender nickname is set to "Jane" and the sender address is test***@example.net, the recipient sees the sender address as "Jane" test***@example.net.
+        # For example, if the sender alias is set to "Jane" and the sender address is test***@example.net, the recipient sees the sender address as "Jane" test***@example.net.
         self.from_alias = from_alias
         # The email header settings.
         # 
-        # Both standard and non-standard fields must comply with the syntax requirements for headers defined in the standard. A maximum of 10 headers can be passed through the headers field when sending emails via API. Headers exceeding this limit are ignored. SMTP has no such limit.
+        # Both standard and non-standard fields must comply with the syntax requirements for headers in the standard. You can pass up to 10 headers through the headers field when sending emails by calling API operations. Headers that exceed the limit are ignored. SMTP has no limit.
         # 
-        # 1. Standard fields
+        # 1. Standard fields: Message-ID, List-Unsubscribe, and List-Unsubscribe-Post. Standard fields overwrite the original values in the email header.
         # 
-        # Message-ID, List-Unsubscribe, List-Unsubscribe-Post
+        # 2. Non-standard fields: case-insensitive.
+        # a. Fields that start with X-User-: not pushed to EventBridge (EB) or Message Service (MNS). This is required only for API operations. SMTP allows any custom fields.
+        # b. Fields that start with X-User-Notify-: pushed to EB and MNS. Supported by both API operations and SMTP.
         # 
-        # Standard fields overwrite the original values in the email header.
-        # 
-        # 2. Non-standard fields
-        # 
-        # Case-insensitive.
-        # 
-        # a. Fields prefixed with X-User- (not pushed to EventBridge or Message Service MNS. This is an API-only requirement. SMTP allows any custom fields.)
-        # 
-        # b. Fields prefixed with X-User-Notify- (pushed to EventBridge and Message Service MNS. Both API and SMTP are supported.)
-        # 
-        # When pushed to EventBridge or MNS, these fields are included under the header field.
+        # When pushed to EB or MNS, the header field contains these fields.
         self.headers = headers
         # The HTML body of the email.
+        # Note:
+        # 1. If TemplateId is specified, this parameter is optional. If both are specified, the template body is used.
+        # 2. If TemplateId is not specified, you must specify either HtmlBody or TextBody based on the email content type.
         # 
-        # Note: HtmlBody and TextBody are used for different types of email content. You must specify one of them.
-        # 
-        # - The size limit for URL-based parameter passing is approximately 80 KB.
-        # - The size limit for Body-based parameter passing with the new SDK is approximately 8 MB (Java 1.4.0 or later, Python3 1.4.0 or later, PHP 1.4.0 or later).
+        # - The size limit for URL parameters is approximately 80 KB.
+        # - The size limit for body parameters in the new SDK version is approximately 8 MB. This applies to Java SDK 1.4.0 and later, Python 3 SDK 1.4.0 and later, and PHP SDK 1.4.0 and later.
         self.html_body = html_body
-        # The ID of the dedicated IP address pool. Users who have purchased dedicated IP addresses can use this parameter to specify the outbound IP address for this email. For more information, refer to [Dedicated IP](https://help.aliyun.com/document_detail/2932088.html).
+        # The ID of the independent IP address pool. Users who have purchased independent IP addresses can use this parameter to specify the outbound IP address for the current email sending task. For more information, see [Independent IP addresses](https://help.aliyun.com/document_detail/2932088.html).
         self.ip_pool_id = ip_pool_id
         self.owner_id = owner_id
         # The reply-to address.
         self.reply_address = reply_address
-        # The reply-to address nickname.
+        # The alias of the reply-to address.
         self.reply_address_alias = reply_address_alias
-        # Specifies whether to use the reply-to address configured in the management console (the address must be verified). Valid values: true or false.
+        # Specifies whether to enable the reply-to address configured in the console. The reply-to address must be verified. Valid values: true and false.
         # 
         # This parameter is required.
         self.reply_to_address = reply_to_address
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The email subject. The value cannot exceed 256 characters in length.
-        # 
-        # This parameter is required.
+        # The subject of the email. The subject can be up to 256 characters in length.
         self.subject = subject
-        # The tag created in the DirectMail console. Tags are used to categorize email batches. You can query the sending status of each batch by tag. If the email tracking feature is enabled, you must use an email tag when sending emails.
-        # The value must be 1 to 128 characters in length and can contain letters, digits, underscores (_), and hyphens (-).
+        # The tag created in the DirectMail console to classify sent email batches. You can use tags to query the sending status of each email batch. If the email tracking feature is enabled, a tag is required for sending emails. The tag must be 1 to 128 characters in length and can contain letters, digits, underscores (_), and hyphens (-).
         self.tag_name = tag_name
-        # The template information for template-based sending.
+        # The template information for sending emails.
         # 
-        # When sending with a template, the HtmlBody and TextBody values are ignored.
+        # When a template is used for sending, the values of Subject, HtmlBody, and TextBody are ignored.
         self.template = template
         # The text body of the email.
         # 
-        # Note: HtmlBody and TextBody are used for different types of email content. You must specify one of them.
+        # Note:
+        # 1. If TemplateId is specified, this parameter is optional. If both are specified, the template body is used.
+        # 2. If TemplateId is not specified, you must specify either HtmlBody or TextBody based on the email content type.
         # 
-        # - The size limit for URL-based parameter passing is approximately 80 KB.
-        # - The size limit for Body-based parameter passing with the new SDK is approximately 8 MB (Java 1.4.0 or later, Python3 1.4.0 or later, PHP 1.4.0 or later).
+        # - The size limit for URL parameters is approximately 80 KB.
+        # - The size limit for body parameters in the new SDK version is approximately 8 MB. This applies to Java SDK 1.4.0 and later, Python 3 SDK 1.4.0 and later, and PHP SDK 1.4.0 and later.
         self.text_body = text_body
-        # The destination address. You can specify multiple email addresses separated by commas. A maximum of 100 addresses are supported (mailing lists are supported).
+        # The recipient addresses. You can separate multiple email addresses with commas (,). A maximum of 100 addresses are supported, including email groups.
         # 
         # This parameter is required.
         self.to_address = to_address
-        # The filtering level. For more information, refer to [Unsubscribe link generation and filtering mechanism](https://help.aliyun.com/document_detail/2689048.html).
-        # 
-        # Valid values:
-        # 
-        # - disabled: No filtering is applied.
-        # - default: The default policy is used. Batch addresses use sender address-level filtering.
-        # - mailfrom: Sender address-level filtering.
-        # - mailfrom_domain: Sender domain-level filtering.
-        # - edm_id: Account-level filtering.
+        # The filtering level. For more information, see [Unsubscribe link generation and filtering mechanism](https://help.aliyun.com/document_detail/2689048.html). Valid values:
+        # - disabled: no filtering
+        # - default: uses the default policy. Batch addresses are filtered at the sender address level.
+        # - mailfrom: filtered at the sender address level
+        # - mailfrom_domain: filtered at the sender domain name level
+        # - edm_id: filtered at the account level
         self.un_subscribe_filter_level = un_subscribe_filter_level
-        # The type of unsubscribe link. Valid values:
-        # 
-        # - disabled: No unsubscribe link is generated.
-        # - default: The default policy is used. An unsubscribe link is generated when emails are sent from batch-type sender addresses to specific domains, such as those containing keywords "gmail", "yahoo", "google", "aol.com", "hotmail", "outlook", or "ymail.com". For more information, refer to [Unsubscribe link generation and filtering mechanism](https://help.aliyun.com/document_detail/2689048.html).
-        # 
-        # The display language is automatically detected based on the recipient\\"s browser settings.
+        # The type of the unsubscribe link. Valid values:
+        # - disabled: does not generate an unsubscribe link
+        # - default: uses the default policy. An unsubscribe link is generated when a batch sender address sends emails to specific domain names, such as those containing the keywords "gmail", "yahoo", "google", "aol.com", "hotmail", "outlook", and "ymail.com". For more information, see [Unsubscribe link generation and filtering mechanism](https://help.aliyun.com/document_detail/2689048.html). The display language is automatically identified based on the recipient\"s browser settings.
         self.un_subscribe_link_type = un_subscribe_link_type
 
     def validate(self):
@@ -370,9 +353,9 @@ class SingleSendMailRequestAttachments(DaraModel):
         attachment_name: str = None,
         attachment_url: str = None,
     ):
-        # Supported only when using the new SDK. Not supported through OpenAPI or signature mechanism methods.
+        # Supported only by the new SDK version. OpenAPI and signature mechanisms are not supported.
         self.attachment_name = attachment_name
-        # Supported only when using the new SDK. Not supported through OpenAPI or signature mechanism methods.
+        # Supported only by the new SDK version. OpenAPI and signature mechanisms are not supported.
         self.attachment_url = attachment_url
 
     def validate(self):

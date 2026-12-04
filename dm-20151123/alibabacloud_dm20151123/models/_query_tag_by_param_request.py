@@ -14,12 +14,12 @@ class QueryTagByParamRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # Tag name, length 1-50, defaults to all tags if not specified.
+        # The tag name. The length must be 1 to 50 characters. Default value: all tags.
         self.key_word = key_word
         self.owner_id = owner_id
-        # Page number
+        # The page number.
         self.page_no = page_no
-        # Page size
+        # The number of entries per page.
         self.page_size = page_size
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id

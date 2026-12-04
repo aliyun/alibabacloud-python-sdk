@@ -21,39 +21,36 @@ class SenderStatisticsDetailByParamRequest(DaraModel):
         tag_name: str = None,
         to_address: str = None,
     ):
-        # The sender address. If you leave this parameter empty, emails from all sender addresses are queried.
+        # The sender address. If you do not specify this parameter, all sender addresses are queried.
         # 
-        # > You can leave **AccountName**, **TagName**, and **ToAddress** empty. You can specify a value for only one of these parameters at a time.
+        # > You can leave **AccountName**, **TagName**, and **ToAddress** unspecified. If you specify any of these parameters, you can pass only one of them. You cannot pass a combination of two or more parameters.
         self.account_name = account_name
         # The ID of the configuration set.
         self.config_set_id = config_set_id
-        # The end time. The time range between the start time and the end time cannot exceed 30 days. The format is yyyy-MM-dd HH:mm.
+        # The end time. The time span between the start time and the end time cannot exceed 30 days. Format: yyyy-MM-dd HH:mm.
         self.end_time = end_time
-        # The ID of the independent IP address pool.
+        # The ID of the dedicated IP address pool.
         self.ip_pool_id = ip_pool_id
-        # The number of results to return. The value can range from 1 to 100.
+        # Specifies the number of results to return for the current request. Valid values: 1 to 100.
         self.length = length
-        # The offset for this request, used for paging. If more results are available, set the \\`NextStart\\` parameter in your next request to this return value.
+        # The offset for pagination. If more results are available, set the return value to the NextStart parameter in the next request.
         self.next_start = next_start
         self.owner_id = owner_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The start time. The time range between the start time and the end time cannot exceed 30 days. The format is yyyy-MM-dd HH:mm.
+        # The start time. The time span between the start time and the end time cannot exceed 30 days. Format: yyyy-MM-dd HH:mm.
         self.start_time = start_time
-        # The delivery status. If you leave this parameter empty, emails in all delivery statuses are queried. Valid values:
+        # The delivery result. If you do not specify this parameter, all statuses are queried. Valid values:
         # 
-        # - 0: delivered successfully
-        # 
-        # - 2: invalid address
-        # 
-        # - 3: spam
-        # 
-        # - 4: failed
+        # - 0: Success.
+        # - 2: Invalid address.
+        # - 3: Spam.
+        # - 4: Failure.
         self.status = status
-        # The email tag. If you leave this parameter empty, emails with all tags are queried.
-        # When you send an email using SMTP, specify the \\`TagName\\` and its value for the \\`X-AliDM-Trace\\` field. For more information, see the examples for email tracking.
+        # The email tag. If you do not specify this parameter, all tags are queried.
+        # When you send emails over SMTP, refer to the email tracking example to specify the TagName field and its corresponding value for the X-AliDM-Trace field.
         self.tag_name = tag_name
-        # The recipient address. If you leave this parameter empty, emails sent to all recipient addresses are queried.
+        # The recipient address. If you do not specify this parameter, all recipient addresses are queried.
         self.to_address = to_address
 
     def validate(self):

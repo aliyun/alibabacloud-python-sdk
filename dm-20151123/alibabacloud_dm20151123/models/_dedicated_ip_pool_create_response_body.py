@@ -10,7 +10,7 @@ class DedicatedIpPoolCreateResponseBody(DaraModel):
         id: str = None,
         request_id: str = None,
     ):
-        # The ID of the IP pool.
+        # The ID of the IP address pool.
         self.id = id
         # The request ID.
         self.request_id = request_id

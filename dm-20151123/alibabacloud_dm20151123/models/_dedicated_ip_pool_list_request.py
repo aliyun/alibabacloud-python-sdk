@@ -13,14 +13,15 @@ class DedicatedIpPoolListRequest(DaraModel):
         page_size: int = None,
         pool_id: str = None,
     ):
-        # Specifies whether to return all entries.
+        # Specifies whether to query all data.
         self.all = all
-        # The keyword to search for IP pools by name.
+        # The keyword used to search by name.
         self.keyword = keyword
-        # The page number to return, starting from 1.
+        # The page number, starting from 1.
         self.page_index = page_index
         # The number of entries per page.
         self.page_size = page_size
+        # The ID of the IP pool.
         self.pool_id = pool_id
 
     def validate(self):

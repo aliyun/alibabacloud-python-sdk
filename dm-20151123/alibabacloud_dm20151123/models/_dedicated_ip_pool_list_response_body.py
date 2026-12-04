@@ -19,15 +19,15 @@ class DedicatedIpPoolListResponseBody(DaraModel):
     ):
         # The current page number.
         self.current_page = current_page
-        # Indicates whether more results are available.
+        # Indicates whether more pages are available.
         self.has_more = has_more
-        # A list of IP pools.
+        # The list of IP pools.
         self.ip_pools = ip_pools
-        # The number of entries on the current page.
+        # The number of entries per page.
         self.page_size = page_size
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # The total number of entries that match the query.
+        # The total number of entries that match the query conditions.
         self.total_counts = total_counts
 
     def validate(self):
@@ -97,13 +97,13 @@ class DedicatedIpPoolListResponseBodyIpPools(DaraModel):
         ips: List[main_models.DedicatedIpPoolListResponseBodyIpPoolsIps] = None,
         name: str = None,
     ):
-        # The time when the IP pool was created.
+        # The time when the IP pool was created. The time follows the ISO 8601 standard in UTC and is accurate to seconds.
         self.create_time = create_time
         # The ID of the IP pool.
         self.id = id
-        # The number of source IP addresses in the IP pool.
+        # The number of source IP addresses.
         self.ip_count = ip_count
-        # A list of IP addresses.
+        # The list of IP addresses.
         self.ips = ips
         # The name of the IP pool.
         self.name = name
@@ -167,11 +167,11 @@ class DedicatedIpPoolListResponseBodyIpPoolsIps(DaraModel):
         ip: str = None,
         zone_id: str = None,
     ):
-        # The ID of the IP address instance.
+        # The instance ID.
         self.id = id
         # The IP address.
         self.ip = ip
-        # The ID of the Availability Zone.
+        # The zone ID.
         self.zone_id = zone_id
 
     def validate(self):

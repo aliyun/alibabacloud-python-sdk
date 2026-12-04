@@ -19,17 +19,17 @@ class GetTrackListResponseBody(DaraModel):
         total_pages: int = None,
         data: main_models.GetTrackListResponseBodyData = None,
     ):
-        # Used for pagination. Do not set this parameter for the first request. For subsequent requests, set this parameter to the OffsetCreateTime value from the previous response. (This field is deprecated.)
+        # **[Deprecated]** Used for pagination. Do not set this parameter for the first query. For subsequent queries, set this parameter to the value of OffsetCreateTime in the previous response.
         self.offset_create_time = offset_create_time
-        # (This field is deprecated.)
+        # **[Deprecated]**
         self.offset_create_time_desc = offset_create_time_desc
         # The current page number.
         self.page_no = page_no
-        # The number of entries returned per page.
+        # The number of entries per page.
         self.page_size = page_size
-        # The unique identifier for the request.
+        # The request ID.
         self.request_id = request_id
-        # The total number of matching records.
+        # The total number of entries.
         self.total = total
         # The total number of pages.
         self.total_pages = total_pages

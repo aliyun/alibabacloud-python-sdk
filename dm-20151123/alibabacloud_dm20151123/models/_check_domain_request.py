@@ -12,7 +12,7 @@ class CheckDomainRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # Domain ID.
+        # The domain name ID.
         # 
         # This parameter is required.
         self.domain_id = domain_id

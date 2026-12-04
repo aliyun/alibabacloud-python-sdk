@@ -15,7 +15,7 @@ class QueryTaskByParamRequest(DaraModel):
         resource_owner_id: int = None,
         status: int = None,
     ):
-        # The keyword for the query. If you leave this blank, all tasks are returned.
+        # The keyword. Default value: all.
         self.key_word = key_word
         self.owner_id = owner_id
         # The page number. Default value: 1.
@@ -24,7 +24,7 @@ class QueryTaskByParamRequest(DaraModel):
         self.page_size = page_size
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The task status. If you leave this blank, tasks in all states are returned.
+        # The status. Default value: all.
         self.status = status
 
     def validate(self):

@@ -19,9 +19,9 @@ class GetTrackListByMailFromAndTagNameResponseBody(DaraModel):
         total_pages: str = None,
         track_list: main_models.GetTrackListByMailFromAndTagNameResponseBodyTrackList = None,
     ):
-        # Used for paging. Do not set this parameter for the first query. For subsequent queries, set this parameter to the OffsetCreateTime value from the previous response. (This field is deprecated)
+        # **[Deprecated]** Used for pagination. Do not set this parameter for the first query. For subsequent queries, set this parameter to the value of OffsetCreateTime in the previous response.
         self.offset_create_time = offset_create_time
-        # (This field is deprecated)
+        # **[Deprecated]**
         self.offset_create_time_desc = offset_create_time_desc
         # The current page number.
         self.page_no = page_no
@@ -29,7 +29,7 @@ class GetTrackListByMailFromAndTagNameResponseBody(DaraModel):
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
-        # (This field is deprecated)
+        # **[Deprecated]**
         self.total = total
         # The total number of pages.
         self.total_pages = total_pages

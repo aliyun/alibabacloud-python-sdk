@@ -14,9 +14,9 @@ class SenderStatisticsDetailByParamResponseBody(DaraModel):
         request_id: str = None,
         data: main_models.SenderStatisticsDetailByParamResponseBodyData = None,
     ):
-        # Used for paging. If more results are available, set the \\`NextStart\\` parameter in your next request to this return value.
+        # The offset for pagination. If more results are available, set the return value to the NextStart parameter in the next request.
         self.next_start = next_start
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
         self.data = data
 

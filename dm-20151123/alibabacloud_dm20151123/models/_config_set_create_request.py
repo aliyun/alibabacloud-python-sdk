@@ -16,13 +16,18 @@ class ConfigSetCreateRequest(DaraModel):
         name: str = None,
         validation_option: main_models.ConfigSetCreateRequestValidationOption = None,
     ):
-        # The description. The description can be up to 50 characters in length.
+        # The description of the configuration set. The description can be up to 50 characters in length.
         self.description = description
         # The ID of the associated IP pool. This parameter is optional.
         self.ip_pool_id = ip_pool_id
+        # Specifies whether to fall back to the public channel when an issue occurs with the associated dedicated IP pool.
+        # 
+        # - true: Falls back to the public channel. During each delivery attempt, the system excludes dedicated IPs that are throttled or blacklisted by the target mailbox provider and prioritizes other available IPs in the pool. If all IPs in the pool are throttled or blacklisted by the mailbox provider, the system automatically uses the public channel to ensure the delivery success rate. The system automatically resumes using dedicated IPs after the throttling or blacklisting is lifted.
+        # - false: Does not fall back to the public channel. The system uses only the associated dedicated IP pool. If IPs in the pool are throttled or blacklisted, the system continues to use them, which may cause delivery failures or delays but ensures that the sender IP is always your dedicated IP.
         self.is_public_channel_backoff = is_public_channel_backoff
-        # The configuration name. This parameter is required. The name can be up to 50 characters in length and must be unique.
+        # The name of the configuration set. This parameter is required. The name can be up to 50 characters in length and must be unique.
         self.name = name
+        # The options for the email address validation feature.
         self.validation_option = validation_option
 
     def validate(self):
@@ -78,8 +83,14 @@ class ConfigSetCreateRequestValidationOption(DaraModel):
         forbidden_status_list: List[str] = None,
         forbidden_sub_status_list: List[str] = None,
     ):
+        # Specifies whether to enable the email address validation feature.
+        # 
+        # - true: Enables the feature. This is equivalent to the BASIC_ONLY mode of the ValidateEmail operation.
+        # - false: Disables the feature.
         self.enabled = enabled
+        # The list of primary validation statuses for recipient addresses to block. The system pre-validates recipient addresses before sending emails. Emails with a primary validation status in this list are rejected.
         self.forbidden_status_list = forbidden_status_list
+        # The list of sub-validation statuses for recipient addresses to block. This list provides finer-grained blocking control than the primary status list. It takes effect as a union with ForbiddenStatusList. An email is blocked if its status matches any value in either list.
         self.forbidden_sub_status_list = forbidden_sub_status_list
 
     def validate(self):

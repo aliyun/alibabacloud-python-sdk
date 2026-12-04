@@ -27,41 +27,36 @@ class GetTrackListByMailFromAndTagNameRequest(DaraModel):
     ):
         # The sender address.
         # 
-        # > If you leave this parameter empty, data for all addresses is returned. This parameter is required if you specify TagName.
+        # > If you do not specify this parameter, all addresses are queried. If TagName is specified, this parameter cannot be empty.
         self.account_name = account_name
-        # The configuration set ID.
+        # The ID of the configuration set.
         self.config_set_id = config_set_id
-        # The dedicated IP address. This parameter is available only for users of dedicated IPs.
+        # The dedicated IP address. For users with dedicated IP addresses, this parameter is used to query data for a specific dedicated IP address.
         # 
-        # If you do not specify this parameter, data for all IPs is returned.
+        # If you do not specify this parameter, all data is queried by default.
         self.dedicated_ip = dedicated_ip
-        # The ID of the dedicated IP pool. This parameter is available only for users of dedicated IPs.
+        # The ID of the dedicated IP pool. For users with dedicated IP addresses, this parameter is used to query data for a specific dedicated IP pool.
         # 
-        # If you do not specify this parameter, data for all IP pools is returned.
+        # If you do not specify this parameter, all data is queried by default.
         self.dedicated_ip_pool_id = dedicated_ip_pool_id
-        # The end time. The time span between the start time and end time cannot exceed 15 days. The format is yyyy-MM-dd.
+        # The end time. The time span between the start time and the end time cannot exceed 15 days. Format: yyyy-MM-dd.
         # 
         # This parameter is required.
         self.end_time = end_time
-        # The Email Service Provider (ESP). This parameter is available only for users of dedicated IPs. Valid values:
-        # 
+        # The Email Service Provider (ESP). For users with dedicated IP addresses, this parameter is used to query data for a specific ESP. Valid values:
         # - gmail.com
-        # 
         # - yahoo.com
-        # 
         # - outlook.com
-        # 
         # - icloud.com
+        # - others: Data of ESPs other than the preceding ones.
         # 
-        # - others (data for ESPs other than the ones listed above)
-        # 
-        # If you do not specify this parameter, data for all ESPs is returned.
+        # If you do not specify this parameter, all data is queried by default.
         self.esp = esp
-        # The value is 0 for the first query and 1 for subsequent queries. A value of 1 indicates a paged query in chronological order. (This field is deprecated)
+        # **[Deprecated]** The value is 0 for the first query and fixed to 1 for subsequent queries. A value of 1 indicates a paging query in chronological order.
         self.offset = offset
-        # Used for paging. Do not set this parameter for the first query. For subsequent queries, set this parameter to the OffsetCreateTime value from the previous response. (This field is deprecated)
+        # **[Deprecated]** Used for pagination. Do not set this parameter for the first query. For subsequent queries, set this parameter to the value of OffsetCreateTime in the previous response.
         self.offset_create_time = offset_create_time
-        # (This field is deprecated)
+        # **[Deprecated]**
         self.offset_create_time_desc = offset_create_time_desc
         self.owner_id = owner_id
         # The current page number.
@@ -70,13 +65,13 @@ class GetTrackListByMailFromAndTagNameRequest(DaraModel):
         self.page_size = page_size
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The start time. The time cannot be earlier than 30 days ago. The format is yyyy-MM-dd.
+        # The start time. The time cannot be earlier than 30 days ago. Format: yyyy-MM-dd.
         # 
         # This parameter is required.
         self.start_time = start_time
-        # The email tag. If you leave this parameter empty, data for all tags is returned.
+        # The email tag. If you do not specify this parameter, all tags are queried.
         self.tag_name = tag_name
-        # (This field is deprecated)
+        # **[Deprecated]**
         self.total = total
 
     def validate(self):

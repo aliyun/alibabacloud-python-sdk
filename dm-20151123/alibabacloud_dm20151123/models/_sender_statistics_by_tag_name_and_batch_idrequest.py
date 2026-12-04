@@ -19,39 +19,35 @@ class SenderStatisticsByTagNameAndBatchIDRequest(DaraModel):
         start_time: str = None,
         tag_name: str = None,
     ):
-        # The sender address. If this parameter is not specified, data for all addresses is returned.
+        # The sender address. If you do not specify this parameter, all addresses are included.
         self.account_name = account_name
-        # For dedicated IP users, specifies a dedicated IP address to query data for.
-        # 
-        # If this parameter is not specified, data for all dedicated IP addresses is returned.
+        # For users with dedicated IP addresses, the dedicated IP address for which you want to query data. If you do not specify this parameter, data for all dedicated IP addresses is queried.
         self.dedicated_ip = dedicated_ip
-        # For dedicated IP users, specifies the ID of a dedicated IP pool to query data for.
-        # 
-        # If this parameter is not specified, data for all dedicated IP pools is returned.
+        # For users with dedicated IP addresses, the ID of the dedicated IP pool for which you want to query data. If you do not specify this parameter, data for all dedicated IP pools is queried.
         self.dedicated_ip_pool_id = dedicated_ip_pool_id
         # The sender domain name.
         self.domain = domain
-        # The end time. The time span between the start time and end time cannot exceed 31 days. Format: yyyy-MM-dd.
+        # The end time. The time span between the start time and the end time cannot exceed 31 days. Format: yyyy-MM-dd.
         # 
         # This parameter is required.
         self.end_time = end_time
-        # For dedicated IP users, specifies a particular ESP to query data for. Valid values:
+        # For users with dedicated IP addresses, the email service provider (ESP) for which you want to query data. Valid values:
         # - gmail.com
         # - yahoo.com
         # - outlook.com
         # - icloud.com
-        # - others: data for ESPs other than the ones listed above.
+        # - others: data for ESPs other than the preceding ones.
         # 
-        # If this parameter is not specified, data for all ESPs is returned.
+        # If you do not specify this parameter, data for all ESPs is queried.
         self.esp = esp
         self.owner_id = owner_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The start time. The time cannot be earlier than 90 days ago. Format: yyyy-MM-dd.
+        # The start time. The time cannot be more than 90 days in the past. Format: yyyy-MM-dd.
         # 
         # This parameter is required.
         self.start_time = start_time
-        # The email tag. If this parameter is not specified, data for all tags is returned.
+        # The email tag. If you do not specify this parameter, all tags are included.
         self.tag_name = tag_name
 
     def validate(self):

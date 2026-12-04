@@ -13,9 +13,9 @@ class DeleteIpfilterByEdmIdRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # Deprecated, kept for historical compatibility.
+        # **[Deprecated]** Retained for backward compatibility.
         self.from_type = from_type
-        # Record ID
+        # The record ID.
         self.id = id
         self.owner_id = owner_id
         self.resource_owner_account = resource_owner_account

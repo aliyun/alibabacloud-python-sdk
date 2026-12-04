@@ -11,11 +11,11 @@ class DedicatedIpListRequest(DaraModel):
         page_index: int = None,
         page_size: int = None,
     ):
-        # The search keyword for IP addresses.
+        # The keyword used to search for IP addresses.
         self.keyword = keyword
-        # The page index, starting from 1.
+        # The page number. Pages start from 1.
         self.page_index = page_index
-        # The page size.
+        # The number of entries per page.
         self.page_size = page_size
 
     def validate(self):

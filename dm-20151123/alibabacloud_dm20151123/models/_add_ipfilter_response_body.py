@@ -10,9 +10,9 @@ class AddIpfilterResponseBody(DaraModel):
         ip_filter_id: str = None,
         request_id: str = None,
     ):
-        # ID corresponding to the IP
+        # The ID of the IP filter.
         self.ip_filter_id = ip_filter_id
-        # Request ID
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):

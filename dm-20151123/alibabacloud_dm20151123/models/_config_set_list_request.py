@@ -14,9 +14,9 @@ class ConfigSetListRequest(DaraModel):
     ):
         # Specifies whether to query all configuration sets. Optional.
         self.all = all
-        # The keyword for searching by name.
+        # The keyword used to search by name.
         self.keyword = keyword
-        # The page number, starting from 1. Required.
+        # The page number. Pages start from 1. Required.
         self.page_index = page_index
         # The number of entries per page. Required.
         self.page_size = page_size

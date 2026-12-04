@@ -12,7 +12,7 @@ class AddIpfilterRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # IP Address/IP Range/IP Segment
+        # The IP address, IP address range, or CIDR block.
         # 
         # This parameter is required.
         self.ip_address = ip_address

@@ -16,9 +16,9 @@ class QueryTemplateByParamRequest(DaraModel):
         resource_owner_id: int = None,
         status: int = None,
     ):
-        # Deprecated. Retained for backward compatibility.
+        # **[Deprecated]** This parameter is deprecated and retained only for backward compatibility.
         self.from_type = from_type
-        # The keyword of the template name. By default, a paging query is performed on all templates.
+        # Specifies the keyword for the template name. By default, a paging query is performed for all templates.
         self.key_word = key_word
         self.owner_id = owner_id
         # The current page number. Default value: 1.
@@ -27,7 +27,7 @@ class QueryTemplateByParamRequest(DaraModel):
         self.page_size = page_size
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # Deprecated. Retained for backward compatibility.
+        # **[Deprecated]** This parameter is deprecated and retained only for backward compatibility.
         self.status = status
 
     def validate(self):

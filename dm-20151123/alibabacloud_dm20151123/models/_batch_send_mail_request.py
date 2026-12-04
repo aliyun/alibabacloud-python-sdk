@@ -29,49 +29,51 @@ class BatchSendMailRequest(DaraModel):
         un_subscribe_filter_level: str = None,
         un_subscribe_link_type: str = None,
     ):
-        # The sender address configured in the management console.
+        # The sender address configured in the console.
         # 
         # This parameter is required.
         self.account_name = account_name
         # Valid values:
-        # - 0: random account
-        # - 1: sender address.
+        # - 0: Random account.
+        # - 1: Sender address.
         # 
         # This parameter is required.
         self.address_type = address_type
-        # Valid values:
-        # - 1: Enables data tracking.
-        # - 0 (default): Disables data tracking.
+        # Specifies whether to enable data tracking. Valid values:
+        # - 1: Enabled.
+        # - 0: Disabled. This is the default value.
         self.click_trace = click_trace
-        # Specifies whether to enable domain-level authentication.
+        # Specifies whether to enable domain-level authentication. Valid values:
         # 
-        # Valid values:
-        # - true
-        # - false
+        # - true: Enables domain-level authentication.
         # 
-        # Use this parameter only for domain-level authentication. Ignore it for sender address-level authentication.
+        # - false: Disables domain-level authentication.
         # 
-        # 1. Create the address domain-auth-created-by-system@example.com in the console. Keep the prefix before @ unchanged and replace the suffix with your own domain name.
+        # This parameter is used only for domain-level authentication. Ignore this parameter for sender address-level authentication.
+        # 
+        # 1. Create the address domain-auth-created-by-system@example.com in the console. Keep the prefix before @ fixed and use your own domain name as the suffix.
         # 
         # 2.
         # 
         # **API scenario**
         # 
-        # Set AccountName to the domain name. The recipient sees domain-auth-created-by-system@example.com as the sender.
+        # If AccountName is set to the domain name, the recipient sees domain-auth-created-by-system@example.com as the sender.
+        # 
+        # If AccountName is set to a custom sender address of the domain name, the recipient sees the custom sender address as the sender.
         # 
         # **SMTP scenario**
         # 
-        # a. Call the ModifyPWByDomain operation to set the domain password.
+        # a. Call the ModifyPWByDomain operation to set the domain name password.
         # 
-        # b. Authenticate with the domain name and the configured password. Pass a custom address such as user@example.com as the actual sender (mailfrom). The recipient sees user@example.com as the sender.
+        # b. Use the domain name and the set password for authentication. Pass a custom address, such as user@example.com, as the actual sender in the mailfrom parameter. The recipient sees user@example.com as the sender.
         self.domain_auth = domain_auth
         # The email header settings.
         # 
-        # Both standard and non-standard fields must comply with the syntax requirements for headers defined in the standard. A maximum of 10 headers can be passed through the headers field when sending emails via API. Headers that exceed this limit are ignored. SMTP has no such limit.
+        # Both standard and non-standard fields must comply with the syntax requirements for headers in the standard. For API email sending, you can pass up to 10 headers through the headers field. Headers that exceed the limit are ignored. SMTP has no limit.
         # 
         # 1. Standard fields
         # 
-        # Message-ID, List-Unsubscribe, List-Unsubscribe-Post
+        # Message-ID, List-Unsubscribe, and List-Unsubscribe-Post.
         # 
         # Standard fields overwrite the original values in the email header.
         # 
@@ -79,26 +81,24 @@ class BatchSendMailRequest(DaraModel):
         # 
         # Case-insensitive.
         # 
-        # a. Fields prefixed with X-User- (not pushed to EventBridge or Message Service (MNS). This restriction applies only to API. SMTP allows any custom fields.)
+        # a. Starts with X-User-: Not pushed to EventBridge (EB) or Message Service (MNS). This is required only for the API. SMTP allows any custom prefix.
         # 
-        # b. Fields prefixed with X-User-Notify- (pushed to EventBridge and Message Service (MNS). Both API and SMTP are supported.)
+        # b. Starts with X-User-Notify-: Pushed to EB and MNS. Supported by both the API and SMTP.
         # 
-        # When pushed to EventBridge or MNS, these fields are included under the header field.
+        # When pushed to EB or MNS, the header field includes these fields.
         self.headers = headers
-        # The ID of the dedicated IP address pool. Users who have purchased dedicated IP addresses can use this parameter to specify the outbound IP address for this email sending task.
+        # The ID of the independent IP address pool. Users who have purchased independent IP addresses can use this parameter to specify the outbound IP address for this email sending.
         self.ip_pool_id = ip_pool_id
         self.owner_id = owner_id
-        # The recipient list. The number of recipients cannot exceed 100. Specify this parameter or ReceiversName. If both Receivers and ReceiversName are specified, ReceiversName takes precedence.
-        # 
-        # Example: [{"To":["Jackie@example.com"],"TemplateData":{"UserName":"Jackie"}},{"To":["Tom@example.com"],"TemplateData":{"UserName":"Tom"}}].
+        # The recipient list. The number of recipients cannot exceed 100. This parameter and ReceiversName are mutually exclusive. If both Receivers and ReceiversName are specified, ReceiversName takes precedence. Example: [{"To":["Jackie@example.com"],"TemplateData":{"UserName":"Jackie"}},{"To":["Tom@example.com"],"TemplateData":{"UserName":"Tom"}}]
         self.receivers = receivers
-        # The name of a pre-created recipient list that has recipients uploaded.
+        # The name of the pre-created recipient list to which recipients have been uploaded.
         # 
         # Note:
         # 
         # The number of recipients in the list must not exceed the remaining daily quota. Otherwise, the email sending fails.
         # 
-        # Do not delete the recipient list until at least 10 minutes after the task is triggered. Otherwise, the email sending may fail.
+        # The recipient list must not be deleted for at least 10 minutes after the task is triggered. Otherwise, the email sending may fail.
         self.receivers_name = receivers_name
         # The reply-to address.
         self.reply_address = reply_address
@@ -106,26 +106,22 @@ class BatchSendMailRequest(DaraModel):
         self.reply_address_alias = reply_address_alias
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The tag name of the email.
+        # The name of the email tag.
         self.tag_name = tag_name
-        # The custom email content. You can directly specify the content without creating a template in advance. Specify this parameter or TemplateName. If both TemplateContent and TemplateName are specified, TemplateName takes precedence.
+        # The custom email content. You can directly specify the content to send without creating a template in advance. This parameter and TemplateName are mutually exclusive. If both TemplateContent and TemplateName are specified, TemplateName takes precedence.
         self.template_content = template_content
-        # The name of a pre-created and approved template.
+        # The name of the pre-created and approved template.
         self.template_name = template_name
-        # The filtering level. For more information, see [Unsubscribe link generation and filtering mechanism](https://help.aliyun.com/document_detail/2689048.html).
-        # Valid values:
-        # - disabled: No filtering is applied.
-        # - default: The default policy is used. Batch addresses are filtered at the sender address level.
-        # - mailfrom: Filtering at the sender address level.
-        # - mailfrom_domain: Filtering at the sender domain level.
-        # - edm_id: Filtering at the account level.
+        # The filtering level. For more information, see [Unsubscribe link generation and filtering mechanism](https://help.aliyun.com/document_detail/2689048.html). Valid values:
+        # - disabled: Does not filter.
+        # - default: Uses the default policy. Bulk addresses are filtered at the sender address level.
+        # - mailfrom: Filtered at the sender address level.
+        # - mailfrom_domain: Filtered at the sender domain name level.
+        # - edm_id: Filtered at the account level.
         self.un_subscribe_filter_level = un_subscribe_filter_level
-        # The type of the generated unsubscribe link. For more information, see [Unsubscribe link generation and filtering mechanism](https://help.aliyun.com/document_detail/2689048.html).
-        # Valid values:
-        # - disabled: No unsubscribe link is generated.
-        # - default: The default policy is used. An unsubscribe link is generated when emails are sent from a batch-type sender address to specific domains that contain keywords such as "gmail", "yahoo", "google", "aol.com", "hotmail", "outlook", or "ymail.com".
-        # 
-        # The display language is automatically determined based on the recipient\\"s browser settings.
+        # The type of the generated unsubscribe link. For more information, see [Unsubscribe link generation and filtering mechanism](https://help.aliyun.com/document_detail/2689048.html). Valid values:
+        # - disabled: Does not generate an unsubscribe link.
+        # - default: Uses the default policy. An unsubscribe link is generated when a bulk sender address sends emails to specific domain names, such as those containing the keywords "gmail", "yahoo", "google", "aol.com", "hotmail", "outlook", and "ymail.com". The display language is automatically identified based on the recipient\"s browser settings.
         self.un_subscribe_link_type = un_subscribe_link_type
 
     def validate(self):
@@ -271,19 +267,11 @@ class BatchSendMailRequestTemplateContent(DaraModel):
     ):
         # The display name of the sender.
         self.alias = alias
-        # The HTML body of the email.
-        # 
-        # Note: HtmlBody and TextBody are used for different types of email content. You must specify one of them.
-        # 
-        # The new SDK uses Body for parameter passing with a size limit of approximately 8 MB (Java 1.4.0 and later, Python3 1.4.0 and later, PHP 1.4.0 and later).
+        # The HTML body of the email. Note: HtmlBody and TextBody are for different types of email content. You must specify one of them. The new SDK limits the Body parameter to approximately 8 MB (Java 1.4.0 and later, Python 3 1.4.0 and later, PHP 1.4.0 and later).
         self.html_body = html_body
         # The subject of the email.
         self.subject = subject
-        # The plain text body of the email.
-        # 
-        # Note: HtmlBody and TextBody are used for different types of email content. You must specify one of them.
-        # 
-        # The new SDK uses Body for parameter passing with a size limit of approximately 8 MB (Java 1.4.0 and later, Python3 1.4.0 and later, PHP 1.4.0 and later).
+        # The text body of the email. Note: HtmlBody and TextBody are for different types of email content. You must specify one of them. The new SDK limits the Body parameter to approximately 8 MB (Java 1.4.0 and later, Python 3 1.4.0 and later, PHP 1.4.0 and later).
         self.text_body = text_body
 
     def validate(self):
@@ -332,9 +320,9 @@ class BatchSendMailRequestReceivers(DaraModel):
         template_data: Dict[str, str] = None,
         to: List[str] = None,
     ):
-        # The email template parameters. This parameter is of the JSON map type.
+        # The email template parameters, which are of the JSON map data type.
         self.template_data = template_data
-        # The recipient list. This parameter is of the array type.
+        # The recipient list, which is an array.
         self.to = to
 
     def validate(self):

@@ -10,9 +10,9 @@ class DedicatedIpChangeWarmupTypeRequest(DaraModel):
         id: str = None,
         warmup_type: str = None,
     ):
-        # The ID of the dedicated IP address.
+        # The ID of the independent IP address, which is the same as the ID of the purchased instance.
         self.id = id
-        # The prefetch method.
+        # The warm-up method.
         self.warmup_type = warmup_type
 
     def validate(self):

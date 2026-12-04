@@ -14,16 +14,20 @@ class CheckReplyToMailAddressRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # Language.
+        # The language.
         # 
-        # en is English, and any other value or an empty value defaults to Chinese.
+        # Valid values:
+        # - en: English.
+        # - Empty or other values: Chinese.
         self.lang = lang
-        # Sender Address ID
+        # The ID of the sender address.
         # 
         # This parameter is required.
         self.mail_address_id = mail_address_id
         self.owner_id = owner_id
-        # Region
+        # The region ID.
+        # 
+        # For more information about other regions, see [service registration endpoints](https://help.aliyun.com/document_detail/2862356.html).
         self.region = region
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id

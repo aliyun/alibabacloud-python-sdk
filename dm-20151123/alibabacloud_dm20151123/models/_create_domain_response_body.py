@@ -10,9 +10,9 @@ class CreateDomainResponseBody(DaraModel):
         domain_id: str = None,
         request_id: str = None,
     ):
-        # Domain ID
+        # The domain name ID.
         self.domain_id = domain_id
-        # Request ID
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):

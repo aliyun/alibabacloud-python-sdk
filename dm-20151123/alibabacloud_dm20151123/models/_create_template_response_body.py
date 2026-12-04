@@ -10,7 +10,7 @@ class CreateTemplateResponseBody(DaraModel):
         request_id: str = None,
         template_id: int = None,
     ):
-        # The request ID.
+        # idoftherequest
         self.request_id = request_id
         # The template ID.
         self.template_id = template_id

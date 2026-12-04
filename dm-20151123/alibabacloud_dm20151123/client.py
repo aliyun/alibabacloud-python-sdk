@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Dict
 
 from alibabacloud_dm20151123 import models as main_models
+from alibabacloud_gateway_pop.client import Client as GatewayClientClient
 from alibabacloud_tea_openapi import exceptions as open_api_exceptions
 from alibabacloud_tea_openapi import utils_models as open_api_util_models
 from alibabacloud_tea_openapi.client import Client as OpenApiClient
@@ -29,13 +30,12 @@ class Client(OpenApiClient):
         config: open_api_util_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'Dm'
+        gateway_client = GatewayClientClient()
+        self._spi = gateway_client
         self._endpoint_rule = 'regional'
         self._endpoint_map = {
-            'ap-southeast-1': 'dm.ap-southeast-1.aliyuncs.com',
-            'ap-southeast-2': 'dm.ap-southeast-2.aliyuncs.com',
-            'cn-hangzhou': 'dm.aliyuncs.com',
-            'us-east-1': 'dm.us-east-1.aliyuncs.com',
-            'eu-central-1': 'dm.eu-central-1.aliyuncs.com'
+            'cn-hangzhou': 'dm.aliyuncs.com'
         }
         self.check_config(config)
         self._endpoint = self.get_endpoint('dm', self._region_id, self._endpoint_rule, self._network, self._suffix, self._endpoint_map, self._endpoint)
@@ -625,6 +625,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.email):
             query['Email'] = request.email
+        if not DaraCore.is_null(request.timeout):
+            query['Timeout'] = request.timeout
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -653,6 +655,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.email):
             query['Email'] = request.email
+        if not DaraCore.is_null(request.timeout):
+            query['Timeout'] = request.timeout
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -6458,7 +6462,7 @@ class Client(OpenApiClient):
                 content_type = ''
             )
             oss_header = {
-                'host': Utils.get_endpoint(auth_response_body.get('Endpoint'), use_accelerate, self._endpoint_type),
+                'host': auth_response_body.get('Endpoint'),
                 'OSSAccessKeyId': auth_response_body.get('AccessKeyId'),
                 'policy': auth_response_body.get('EncodedPolicy'),
                 'Signature': auth_response_body.get('Signature'),
@@ -6466,7 +6470,7 @@ class Client(OpenApiClient):
                 'file': file_obj,
                 'success_action_status': '201'
             }
-            self._post_ossobject(auth_response_body.get('Bucket'), oss_header, runtime)
+            self._upload_ossobject(auth_response_body.get('Bucket'), oss_header, use_accelerate, runtime)
             send_validate_file_req.file_url = f"http://{auth_response_body.get('Bucket')}.{auth_response_body.get('Endpoint')}/{auth_response_body.get('ObjectKey')}"
         send_validate_file_resp = self.send_validate_file_with_options(send_validate_file_req, runtime)
         return send_validate_file_resp
@@ -6539,7 +6543,7 @@ class Client(OpenApiClient):
                 content_type = ''
             )
             oss_header = {
-                'host': Utils.get_endpoint(auth_response_body.get('Endpoint'), use_accelerate, self._endpoint_type),
+                'host': auth_response_body.get('Endpoint'),
                 'OSSAccessKeyId': auth_response_body.get('AccessKeyId'),
                 'policy': auth_response_body.get('EncodedPolicy'),
                 'Signature': auth_response_body.get('Signature'),
@@ -6547,7 +6551,7 @@ class Client(OpenApiClient):
                 'file': file_obj,
                 'success_action_status': '201'
             }
-            await self._post_ossobject_async(auth_response_body.get('Bucket'), oss_header, runtime)
+            await self._upload_ossobject_async(auth_response_body.get('Bucket'), oss_header, use_accelerate, runtime)
             send_validate_file_req.file_url = f"http://{auth_response_body.get('Bucket')}.{auth_response_body.get('Endpoint')}/{auth_response_body.get('ObjectKey')}"
         send_validate_file_resp = await self.send_validate_file_with_options_async(send_validate_file_req, runtime)
         return send_validate_file_resp
@@ -7103,7 +7107,7 @@ class Client(OpenApiClient):
                         content_type = ''
                     )
                     oss_header = {
-                        'host': Utils.get_endpoint(auth_response_body.get('Endpoint'), use_accelerate, self._endpoint_type),
+                        'host': auth_response_body.get('Endpoint'),
                         'OSSAccessKeyId': auth_response_body.get('AccessKeyId'),
                         'policy': auth_response_body.get('EncodedPolicy'),
                         'Signature': auth_response_body.get('Signature'),
@@ -7111,7 +7115,7 @@ class Client(OpenApiClient):
                         'file': file_obj,
                         'success_action_status': '201'
                     }
-                    self._post_ossobject(auth_response_body.get('Bucket'), oss_header, runtime)
+                    self._upload_ossobject(auth_response_body.get('Bucket'), oss_header, use_accelerate, runtime)
                     tmp_obj = single_send_mail_req.attachments[i_0]
                     tmp_obj.attachment_url = f"http://{auth_response_body.get('Bucket')}.{auth_response_body.get('Endpoint')}/{auth_response_body.get('ObjectKey')}"
                     i_0+= 1
@@ -7189,7 +7193,7 @@ class Client(OpenApiClient):
                         content_type = ''
                     )
                     oss_header = {
-                        'host': Utils.get_endpoint(auth_response_body.get('Endpoint'), use_accelerate, self._endpoint_type),
+                        'host': auth_response_body.get('Endpoint'),
                         'OSSAccessKeyId': auth_response_body.get('AccessKeyId'),
                         'policy': auth_response_body.get('EncodedPolicy'),
                         'Signature': auth_response_body.get('Signature'),
@@ -7197,7 +7201,7 @@ class Client(OpenApiClient):
                         'file': file_obj,
                         'success_action_status': '201'
                     }
-                    await self._post_ossobject_async(auth_response_body.get('Bucket'), oss_header, runtime)
+                    await self._upload_ossobject_async(auth_response_body.get('Bucket'), oss_header, use_accelerate, runtime)
                     tmp_obj = single_send_mail_req.attachments[i_0]
                     tmp_obj.attachment_url = f"http://{auth_response_body.get('Bucket')}.{auth_response_body.get('Endpoint')}/{auth_response_body.get('ObjectKey')}"
                     i_0+= 1
@@ -7523,3 +7527,29 @@ class Client(OpenApiClient):
     ) -> main_models.ValidateEmailResponse:
         runtime = RuntimeOptions()
         return await self.validate_email_with_options_async(request, runtime)
+
+    def _upload_ossobject(
+        self,
+        bucket_name: str,
+        form: dict,
+        use_accelerate: bool,
+        runtime: RuntimeOptions,
+    ) -> dict:
+        oss_private_url = self.get_ossprivate_url(runtime)
+        if not DaraCore.is_null(oss_private_url) and oss_private_url != '':
+            return self.post_ossobject_with_url(oss_private_url, bucket_name, form, runtime)
+        form["host"] = Utils.get_endpoint(str(form.get("host")), use_accelerate, self._endpoint_type)
+        return self._post_ossobject(bucket_name, form, runtime)
+
+    async def _upload_ossobject_async(
+        self,
+        bucket_name: str,
+        form: dict,
+        use_accelerate: bool,
+        runtime: RuntimeOptions,
+    ) -> dict:
+        oss_private_url = self.get_ossprivate_url(runtime)
+        if not DaraCore.is_null(oss_private_url) and oss_private_url != '':
+            return await self.post_ossobject_with_url_async(oss_private_url, bucket_name, form, runtime)
+        form["host"] = Utils.get_endpoint(str(form.get("host")), use_accelerate, self._endpoint_type)
+        return await self._post_ossobject_async(bucket_name, form, runtime)

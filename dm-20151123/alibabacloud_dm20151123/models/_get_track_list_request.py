@@ -28,57 +28,49 @@ class GetTrackListRequest(DaraModel):
     ):
         # The sender address.
         # 
-        # > If you omit this parameter, the query returns data for all sender addresses. This parameter is required if you specify the `TagName` parameter.
+        # > If you do not specify this parameter, all addresses are queried. If TagName is specified, this parameter cannot be empty.
         self.account_name = account_name
-        # The ID of the configuration set.
+        # The configuration set ID.
         self.config_set_id = config_set_id
-        # The dedicated IP address to query.
-        # 
-        # If this parameter is omitted, data for all dedicated IPs is returned.
+        # The dedicated IP address. This parameter is applicable to users with dedicated IP addresses. If you do not specify this parameter, data of all dedicated IP addresses is queried by default.
         self.dedicated_ip = dedicated_ip
-        # The ID of the dedicated IP pool to query.
-        # 
-        # If this parameter is omitted, data for all IP pools is returned.
+        # The ID of the dedicated IP address pool. This parameter is applicable to users with dedicated IP addresses. If you do not specify this parameter, data of all dedicated IP address pools is queried by default.
         self.dedicated_ip_pool_id = dedicated_ip_pool_id
+        # The sender domain name.
         self.domain = domain
-        # The end date of the query. The duration between the StartTime and EndTime cannot exceed 7 days. The format is `yyyy-MM-dd`.
+        # The end time. The time span between the start time and the end time cannot exceed 7 days. Format: yyyy-MM-dd.
         # 
         # This parameter is required.
         self.end_time = end_time
-        # The Email Service Provider (ESP) to query. Valid values are:
-        # 
+        # The Email Service Provider (ESP). This parameter is applicable to users with dedicated IP addresses. Valid values:
         # - gmail.com
-        # 
         # - yahoo.com
-        # 
         # - outlook.com
-        # 
         # - icloud.com
+        # - others: other ESPs not listed above.
         # 
-        # - Others: Any ESP not listed above.
-        # 
-        # If you omit this parameter, the query returns data for all ESPs.
+        # If you do not specify this parameter, data of all ESPs is queried by default.
         self.esp = esp
-        # Set this to 0 for the first query. For subsequent queries, set it to 1 to perform a paged query in chronological order. (This field is deprecated)
+        # **[Deprecated]** Set to 0 for the first query and 1 for subsequent queries. A value of 1 indicates paging in chronological order.
         self.offset = offset
-        # Used for pagination. Do not set this parameter for the first query. For subsequent queries, set this parameter to the `OffsetCreateTime` value returned in the previous response. (This field is deprecated)
+        # **[Deprecated]** Used for pagination. Do not set this parameter for the first query. For subsequent queries, set this parameter to the value of OffsetCreateTime in the previous response.
         self.offset_create_time = offset_create_time
-        # (This field is deprecated)
+        # **[Deprecated]**
         self.offset_create_time_desc = offset_create_time_desc
         self.owner_id = owner_id
-        # The page number to return.
+        # The page number.
         self.page_number = page_number
-        # The number of entries to return on each page.
+        # The number of entries per page.
         self.page_size = page_size
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The start date of the query. The date must be within the last 30 days. The format is `yyyy-MM-dd`.
+        # The start time. The time cannot be earlier than 30 days ago. Format: yyyy-MM-dd.
         # 
         # This parameter is required.
         self.start_time = start_time
         # The tag name.
         self.tag_name = tag_name
-        # (This field is deprecated)
+        # **[Deprecated]**
         self.total = total
 
     def validate(self):
