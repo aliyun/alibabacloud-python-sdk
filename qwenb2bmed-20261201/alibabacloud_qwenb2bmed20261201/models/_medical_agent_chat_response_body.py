@@ -530,8 +530,6 @@ class MedicalAgentChatResponseBodyCommunication(DaraModel):
 
         return self
 
-
-
 class MedicalAgentChatResponseBodyAudioFrames(DaraModel):
     def __init__(
         self,

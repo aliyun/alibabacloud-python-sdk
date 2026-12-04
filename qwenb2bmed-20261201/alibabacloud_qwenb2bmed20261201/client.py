@@ -53,6 +53,13 @@ class Client(OpenApiClient):
         runtime: RuntimeOptions,
     ) -> Generator[main_models.MedicalAgentChatResponse, None, None]:
         request.validate()
+        body = {}
+        if not DaraCore.is_null(request.communication):
+            body['communication'] = request.communication
+        if not DaraCore.is_null(request.data):
+            body['data'] = request.data
+        if not DaraCore.is_null(request.params):
+            body['params'] = request.params
         real_headers = {}
         if not DaraCore.is_null(headers.common_headers):
             real_headers = headers.common_headers
@@ -71,7 +78,8 @@ class Client(OpenApiClient):
         if not DaraCore.is_null(headers.x_request_id):
             real_headers['X-Request-Id'] = str(headers.x_request_id)
         req = open_api_util_models.OpenApiRequest(
-            headers = real_headers
+            headers = real_headers,
+            body = Utils.parse_to_map(body)
         )
         params = open_api_util_models.Params(
             action = 'MedicalAgentChat',
@@ -105,6 +113,13 @@ class Client(OpenApiClient):
         runtime: RuntimeOptions,
     ) -> AsyncGenerator[main_models.MedicalAgentChatResponse, None, None]:
         request.validate()
+        body = {}
+        if not DaraCore.is_null(request.communication):
+            body['communication'] = request.communication
+        if not DaraCore.is_null(request.data):
+            body['data'] = request.data
+        if not DaraCore.is_null(request.params):
+            body['params'] = request.params
         real_headers = {}
         if not DaraCore.is_null(headers.common_headers):
             real_headers = headers.common_headers
@@ -123,7 +138,8 @@ class Client(OpenApiClient):
         if not DaraCore.is_null(headers.x_request_id):
             real_headers['X-Request-Id'] = str(headers.x_request_id)
         req = open_api_util_models.OpenApiRequest(
-            headers = real_headers
+            headers = real_headers,
+            body = Utils.parse_to_map(body)
         )
         params = open_api_util_models.Params(
             action = 'MedicalAgentChat',
@@ -157,6 +173,13 @@ class Client(OpenApiClient):
         runtime: RuntimeOptions,
     ) -> main_models.MedicalAgentChatResponse:
         request.validate()
+        body = {}
+        if not DaraCore.is_null(request.communication):
+            body['communication'] = request.communication
+        if not DaraCore.is_null(request.data):
+            body['data'] = request.data
+        if not DaraCore.is_null(request.params):
+            body['params'] = request.params
         real_headers = {}
         if not DaraCore.is_null(headers.common_headers):
             real_headers = headers.common_headers
@@ -175,7 +198,8 @@ class Client(OpenApiClient):
         if not DaraCore.is_null(headers.x_request_id):
             real_headers['X-Request-Id'] = str(headers.x_request_id)
         req = open_api_util_models.OpenApiRequest(
-            headers = real_headers
+            headers = real_headers,
+            body = Utils.parse_to_map(body)
         )
         params = open_api_util_models.Params(
             action = 'MedicalAgentChat',
@@ -200,6 +224,13 @@ class Client(OpenApiClient):
         runtime: RuntimeOptions,
     ) -> main_models.MedicalAgentChatResponse:
         request.validate()
+        body = {}
+        if not DaraCore.is_null(request.communication):
+            body['communication'] = request.communication
+        if not DaraCore.is_null(request.data):
+            body['data'] = request.data
+        if not DaraCore.is_null(request.params):
+            body['params'] = request.params
         real_headers = {}
         if not DaraCore.is_null(headers.common_headers):
             real_headers = headers.common_headers
@@ -218,7 +249,8 @@ class Client(OpenApiClient):
         if not DaraCore.is_null(headers.x_request_id):
             real_headers['X-Request-Id'] = str(headers.x_request_id)
         req = open_api_util_models.OpenApiRequest(
-            headers = real_headers
+            headers = real_headers,
+            body = Utils.parse_to_map(body)
         )
         params = open_api_util_models.Params(
             action = 'MedicalAgentChat',
@@ -259,6 +291,13 @@ class Client(OpenApiClient):
         runtime: RuntimeOptions,
     ) -> Generator[main_models.MedicalModelInferenceResponse, None, None]:
         request.validate()
+        body = {}
+        if not DaraCore.is_null(request.communication):
+            body['communication'] = request.communication
+        if not DaraCore.is_null(request.data):
+            body['data'] = request.data
+        if not DaraCore.is_null(request.params):
+            body['params'] = request.params
         real_headers = {}
         if not DaraCore.is_null(headers.common_headers):
             real_headers = headers.common_headers
@@ -277,7 +316,8 @@ class Client(OpenApiClient):
         if not DaraCore.is_null(headers.x_request_id):
             real_headers['X-Request-Id'] = str(headers.x_request_id)
         req = open_api_util_models.OpenApiRequest(
-            headers = real_headers
+            headers = real_headers,
+            body = Utils.parse_to_map(body)
         )
         params = open_api_util_models.Params(
             action = 'MedicalModelInference',
@@ -311,6 +351,13 @@ class Client(OpenApiClient):
         runtime: RuntimeOptions,
     ) -> AsyncGenerator[main_models.MedicalModelInferenceResponse, None, None]:
         request.validate()
+        body = {}
+        if not DaraCore.is_null(request.communication):
+            body['communication'] = request.communication
+        if not DaraCore.is_null(request.data):
+            body['data'] = request.data
+        if not DaraCore.is_null(request.params):
+            body['params'] = request.params
         real_headers = {}
         if not DaraCore.is_null(headers.common_headers):
             real_headers = headers.common_headers
@@ -329,7 +376,8 @@ class Client(OpenApiClient):
         if not DaraCore.is_null(headers.x_request_id):
             real_headers['X-Request-Id'] = str(headers.x_request_id)
         req = open_api_util_models.OpenApiRequest(
-            headers = real_headers
+            headers = real_headers,
+            body = Utils.parse_to_map(body)
         )
         params = open_api_util_models.Params(
             action = 'MedicalModelInference',
@@ -363,6 +411,13 @@ class Client(OpenApiClient):
         runtime: RuntimeOptions,
     ) -> main_models.MedicalModelInferenceResponse:
         request.validate()
+        body = {}
+        if not DaraCore.is_null(request.communication):
+            body['communication'] = request.communication
+        if not DaraCore.is_null(request.data):
+            body['data'] = request.data
+        if not DaraCore.is_null(request.params):
+            body['params'] = request.params
         real_headers = {}
         if not DaraCore.is_null(headers.common_headers):
             real_headers = headers.common_headers
@@ -381,7 +436,8 @@ class Client(OpenApiClient):
         if not DaraCore.is_null(headers.x_request_id):
             real_headers['X-Request-Id'] = str(headers.x_request_id)
         req = open_api_util_models.OpenApiRequest(
-            headers = real_headers
+            headers = real_headers,
+            body = Utils.parse_to_map(body)
         )
         params = open_api_util_models.Params(
             action = 'MedicalModelInference',
@@ -406,6 +462,13 @@ class Client(OpenApiClient):
         runtime: RuntimeOptions,
     ) -> main_models.MedicalModelInferenceResponse:
         request.validate()
+        body = {}
+        if not DaraCore.is_null(request.communication):
+            body['communication'] = request.communication
+        if not DaraCore.is_null(request.data):
+            body['data'] = request.data
+        if not DaraCore.is_null(request.params):
+            body['params'] = request.params
         real_headers = {}
         if not DaraCore.is_null(headers.common_headers):
             real_headers = headers.common_headers
@@ -424,7 +487,8 @@ class Client(OpenApiClient):
         if not DaraCore.is_null(headers.x_request_id):
             real_headers['X-Request-Id'] = str(headers.x_request_id)
         req = open_api_util_models.OpenApiRequest(
-            headers = real_headers
+            headers = real_headers,
+            body = Utils.parse_to_map(body)
         )
         params = open_api_util_models.Params(
             action = 'MedicalModelInference',
@@ -468,6 +532,8 @@ class Client(OpenApiClient):
         body = {}
         if not DaraCore.is_null(request.open_benefits):
             body['openBenefits'] = request.open_benefits
+        if not DaraCore.is_null(request.tenant_name):
+            body['tenantName'] = request.tenant_name
         real_headers = {}
         if not DaraCore.is_null(headers.common_headers):
             real_headers = headers.common_headers
@@ -511,6 +577,8 @@ class Client(OpenApiClient):
         body = {}
         if not DaraCore.is_null(request.open_benefits):
             body['openBenefits'] = request.open_benefits
+        if not DaraCore.is_null(request.tenant_name):
+            body['tenantName'] = request.tenant_name
         real_headers = {}
         if not DaraCore.is_null(headers.common_headers):
             real_headers = headers.common_headers

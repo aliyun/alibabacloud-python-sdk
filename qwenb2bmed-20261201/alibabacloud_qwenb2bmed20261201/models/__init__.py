@@ -14,6 +14,11 @@ from ._open_service_headers import OpenServiceHeaders
 from ._open_service_request import OpenServiceRequest
 from ._open_service_response_body import OpenServiceResponseBody
 from ._open_service_response import OpenServiceResponse
+from ._medical_agent_chat_request import MedicalAgentChatRequestCommunicationUserInfo
+from ._medical_agent_chat_request import MedicalAgentChatRequestCommunication
+from ._medical_agent_chat_request import MedicalAgentChatRequestDataMessages
+from ._medical_agent_chat_request import MedicalAgentChatRequestData
+from ._medical_agent_chat_request import MedicalAgentChatRequestParams
 from ._medical_agent_chat_response_body import MedicalAgentChatResponseBodyAudioFrames
 from ._medical_agent_chat_response_body import MedicalAgentChatResponseBodyCommunication
 from ._medical_agent_chat_response_body import MedicalAgentChatResponseBodyDataExtraInfoInputResources
@@ -23,6 +28,11 @@ from ._medical_agent_chat_response_body import MedicalAgentChatResponseBodyDataM
 from ._medical_agent_chat_response_body import MedicalAgentChatResponseBodyDataMessages
 from ._medical_agent_chat_response_body import MedicalAgentChatResponseBodyData
 from ._medical_agent_chat_response_body import MedicalAgentChatResponseBodyError
+from ._medical_model_inference_request import MedicalModelInferenceRequestCommunicationUserInfo
+from ._medical_model_inference_request import MedicalModelInferenceRequestCommunication
+from ._medical_model_inference_request import MedicalModelInferenceRequestDataMessages
+from ._medical_model_inference_request import MedicalModelInferenceRequestData
+from ._medical_model_inference_request import MedicalModelInferenceRequestParams
 from ._medical_model_inference_response_body import MedicalModelInferenceResponseBodyAudioFrames
 from ._medical_model_inference_response_body import MedicalModelInferenceResponseBodyCommunication
 from ._medical_model_inference_response_body import MedicalModelInferenceResponseBodyDataExtraInfoInputResources
@@ -46,6 +56,11 @@ __all__ = [
     OpenServiceRequest,
     OpenServiceResponseBody,
     OpenServiceResponse,
+    MedicalAgentChatRequestCommunicationUserInfo,
+    MedicalAgentChatRequestCommunication,
+    MedicalAgentChatRequestDataMessages,
+    MedicalAgentChatRequestData,
+    MedicalAgentChatRequestParams,
     MedicalAgentChatResponseBodyAudioFrames,
     MedicalAgentChatResponseBodyCommunication,
     MedicalAgentChatResponseBodyDataExtraInfoInputResources,
@@ -55,6 +70,11 @@ __all__ = [
     MedicalAgentChatResponseBodyDataMessages,
     MedicalAgentChatResponseBodyData,
     MedicalAgentChatResponseBodyError,
+    MedicalModelInferenceRequestCommunicationUserInfo,
+    MedicalModelInferenceRequestCommunication,
+    MedicalModelInferenceRequestDataMessages,
+    MedicalModelInferenceRequestData,
+    MedicalModelInferenceRequestParams,
     MedicalModelInferenceResponseBodyAudioFrames,
     MedicalModelInferenceResponseBodyCommunication,
     MedicalModelInferenceResponseBodyDataExtraInfoInputResources,
