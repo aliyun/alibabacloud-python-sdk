@@ -22,42 +22,43 @@ class ModifyRCInstanceRequest(DaraModel):
         # Specifies whether to enable automatic payment. Valid values:
         # - **true** (default): enables automatic payment. Make sure that your account balance is sufficient.
         # - **false**: generates an order without deducting fees.
-        # > If your account balance is insufficient, you can set the AutoPay parameter to false. An unpaid order is generated. You can log on to the ApsaraDB RDS console to complete the payment.
+        # > If the balance of your payment method is insufficient, you can set the AutoPay parameter to false. An unpaid order is generated, and you can log on to the ApsaraDB RDS console to pay for the order.
         # >
         self.auto_pay = auto_pay
         # Specifies whether to automatically use coupons. Valid values:
-        # * **true**: automatically uses coupons. This is the default value.
-        # * **false**: does not automatically use coupons.
+        # - **true**: yes. This is the default value.
+        # - **false**: no.
         # 
         # > If you use a coupon and then downgrade the instance type, the amount deducted by the voucher is not refunded.
         self.auto_use_coupon = auto_use_coupon
+        # The extended business information. Pass the information as a JSON-formatted string.
         self.business_info = business_info
-        # The instance upgrade or downgrade type. Valid values:
-        # > You do not need to specify this parameter. The system automatically determines whether to upgrade or downgrade the instance type. If you want to specify it, follow these rules:
-        # - **Up** (default): upgrades the instance type. Make sure that your account balance is sufficient.
-        # - **Down**: downgrades the instance type. When the instance type specified in InstanceType is lower than the current instance type, set Direction to Down.
+        # The upgrade or downgrade direction of the instance. Valid values:
+        # > You do not need to specify this parameter. The system automatically determines whether to upgrade or downgrade the instance. If you want to specify this parameter, follow these rules:
+        # - **Up** (default): upgrades the instance type. Make sure that the balance of your payment method is sufficient.
+        # - **Down**: downgrades the instance type. When the instance type specified by InstanceType is lower than the current instance type, set Direction to Down.
         self.direction = direction
-        # Specifies whether to perform a precheck on the instance creation operation. Valid values:
-        # * **true**: performs a precheck without creating an instance. Check items include request parameters, request format, service limits, and inventory.
-        # * **false**: sends a normal request and directly creates the instance after the request passes the precheck. This is the default value.
+        # Specifies whether to perform a precheck on this operation. Valid values:
+        # - **true**: performs a precheck without modifying the instance. The system checks items such as request parameters, request format, service limits, and inventory.
+        # - **false**: sends a normal request and modifies the instance directly after the request passes the precheck. This is the default value.
         self.dry_run = dry_run
         # The instance ID.
         self.instance_id = instance_id
-        # The destination instance type. For more information about the instance types supported by RDS Target instances, see [RDS Target instance types](https://help.aliyun.com/document_detail/2844823.html).
+        # The destination instance type. For more information about the resource specifications supported by ApsaraDB RDS Target instances, see [ApsaraDB RDS Target instance types](https://help.aliyun.com/document_detail/2844823.html).
         self.instance_type = instance_type
         # The coupon code.
         self.promotion_code = promotion_code
         # The restart time of the instance.
         # 
-        # - If **RebootWhenFinished** is set to **false** and the instance is in the **Running** state, you **must** specify a restart time within 48 hours.
+        # - If RebootWhenFinished is set to **false** and the instance is in the **Running** state, you **must** specify a restart time within 48 hours.
         # - Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mmZ` format. The time must be in UTC.
         self.reboot_time = reboot_time
         # Specifies whether to immediately restart the instance after the instance type change is complete. Valid values:
         # 
-        # - **true**: restarts the instance immediately. This is the default value.
-        # - **false**: does not restart the instance immediately.
+        # - **true**: yes. This is the default value.
+        # - **false**: no.
         # 
-        # > If the instance is in the **Stopped** state, it remains in the Stopped state and is not restarted even if you set RebootWhenFinished to true.
+        # > If the instance is in the **Stopped** state, it remains in the original state and is not restarted even if you set RebootWhenFinished=true.
         self.reboot_when_finished = reboot_when_finished
         # The region ID of the instance.
         self.region_id = region_id

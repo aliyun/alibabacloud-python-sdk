@@ -18,10 +18,9 @@ class DescribeDBInstancesResponseBody(DaraModel):
         total_record_count: int = None,
     ):
         self.items = items
-        # The pagination token. If the response is paginated, you can pass this value to the **NextToken** parameter in the next call to retrieve the next page.
+        # The pagination token. If the response is paginated, you can pass this value to the **NextToken** parameter in the next call to retrieve the next page of results.
         self.next_token = next_token
         # The page number.
-        # 
         # > If you specify the **MaxResults** or **NextToken** parameter, this parameter returns only **1** and can be ignored.
         self.page_number = page_number
         # The number of instances on the current page.
@@ -29,7 +28,6 @@ class DescribeDBInstancesResponseBody(DaraModel):
         # The request ID.
         self.request_id = request_id
         # The total number of records.
-        # 
         # > If you specify the **MaxResults** or **NextToken** parameter, this parameter returns only the number of records on the current page and can be ignored.
         self.total_record_count = total_record_count
 
@@ -130,6 +128,7 @@ class DescribeDBInstancesResponseBodyItemsDBInstance(DaraModel):
         bursting_enabled: bool = None,
         category: str = None,
         cold_data_enabled: bool = None,
+        cold_data_type: str = None,
         connection_mode: str = None,
         connection_string: str = None,
         create_time: str = None,
@@ -190,6 +189,7 @@ class DescribeDBInstancesResponseBodyItemsDBInstance(DaraModel):
         self.bursting_enabled = bursting_enabled
         self.category = category
         self.cold_data_enabled = cold_data_enabled
+        self.cold_data_type = cold_data_type
         self.connection_mode = connection_mode
         self.connection_string = connection_string
         self.create_time = create_time
@@ -272,6 +272,9 @@ class DescribeDBInstancesResponseBodyItemsDBInstance(DaraModel):
 
         if self.cold_data_enabled is not None:
             result['ColdDataEnabled'] = self.cold_data_enabled
+
+        if self.cold_data_type is not None:
+            result['ColdDataType'] = self.cold_data_type
 
         if self.connection_mode is not None:
             result['ConnectionMode'] = self.connection_mode
@@ -453,6 +456,9 @@ class DescribeDBInstancesResponseBodyItemsDBInstance(DaraModel):
 
         if m.get('ColdDataEnabled') is not None:
             self.cold_data_enabled = m.get('ColdDataEnabled')
+
+        if m.get('ColdDataType') is not None:
+            self.cold_data_type = m.get('ColdDataType')
 
         if m.get('ConnectionMode') is not None:
             self.connection_mode = m.get('ConnectionMode')

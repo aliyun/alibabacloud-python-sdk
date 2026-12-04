@@ -30,26 +30,26 @@ class DescribePriceShrinkRequest(DaraModel):
         used_time: int = None,
         zone_id: str = None,
     ):
-        # The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the value of this parameter on the client side. The value must be unique across different requests and can be up to 64 ASCII characters in length. The value cannot contain non-ASCII characters.
+        # The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the value on the client side. The value must be unique across different requests and can be up to 64 ASCII characters in length. The value cannot contain non-ASCII characters.
         self.client_token = client_token
         # The commodity code of the instance. Valid values:
         # 
-        # * **bards**: pay-as-you-go primary instance (Alibaba Cloud China site)
-        # * **rds** (default): subscription primary instance (Alibaba Cloud China site)
-        # * **rords**: pay-as-you-go read-only instance (Alibaba Cloud China site)
-        # * **rds_rordspre_public_cn**: subscription read-only instance (Alibaba Cloud China site)
-        # * **bards_intl**: pay-as-you-go primary instance (Alibaba Cloud International site)
-        # * **rds_intl**: subscription primary instance (Alibaba Cloud International site)
-        # * **rords_intl**: pay-as-you-go read-only instance (Alibaba Cloud International site)
-        # * **rds_rordspre_public_intl**: subscription read-only instance (Alibaba Cloud International site)
+        # * **bards**: pay-as-you-go primary instance (China site)
+        # * **rds** (default): subscription primary instance (China site)
+        # * **rords**: pay-as-you-go read-only instance (China site)
+        # * **rds_rordspre_public_cn**: subscription read-only instance (China site)
+        # * **bards_intl**: pay-as-you-go primary instance (International site)
+        # * **rds_intl**: subscription primary instance (International site)
+        # * **rords_intl**: pay-as-you-go read-only instance (International site)
+        # * **rds_rordspre_public_intl**: subscription read-only instance (International site)
         # 
         # > This parameter is required when you query the pricing of a read-only instance.
         self.commodity_code = commodity_code
-        # The instance type. For more information, see [Primary instance types](https://help.aliyun.com/document_detail/26312.html).
+        # The instance type. For more information, see [Instance types for primary instances](https://help.aliyun.com/document_detail/26312.html).
         # 
         # This parameter is required.
         self.dbinstance_class = dbinstance_class
-        # Instance ID of the instance whose specifications you want to change or that you want to renew.
+        # Instance ID of the instance whose specifications you want to change or renew.
         # > - This parameter is required when you query the price for changing the specifications or renewing an instance.
         # > - If the instance is a read-only instance, you must specify instance ID of its primary instance.
         self.dbinstance_id = dbinstance_id
@@ -58,12 +58,12 @@ class DescribePriceShrinkRequest(DaraModel):
         # This parameter is required.
         self.dbinstance_storage = dbinstance_storage
         # The instance storage type. Valid values:
-        # * **general_essd**: Premium ESSD
-        # * **local_ssd**: Premium Local SSD
-        # * **cloud_ssd**: standard SSD
-        # * **cloud_essd**: PL1 ESSD
-        # * **cloud_essd2**: PL2 ESSD
-        # * **cloud_essd3**: PL3 ESSD
+        # * **general_essd**: Premium ESSD cloud disk
+        # * **local_ssd**: high-performance local SSD
+        # * **cloud_ssd**: standard SSD cloud disk
+        # * **cloud_essd**: PL1 ESSD cloud disk
+        # * **cloud_essd2**: PL2 ESSD cloud disk
+        # * **cloud_essd3**: PL3 ESSD cloud disk
         self.dbinstance_storage_type = dbinstance_storage_type
         # The node information.
         # > This parameter is applicable to ApsaraDB RDS for MySQL Cluster Edition instances.
@@ -78,7 +78,7 @@ class DescribePriceShrinkRequest(DaraModel):
         self.engine = engine
         # <props="china">The database engine version. Valid values:
         # - **MySQL**: **5.5**, **5.6**, **5.7**, and **8.0**
-        # - **SQL Server**: **08r2_ent_ha** (cloud disk edition, discontinued), **2008r2** (Premium Local SSD, discontinued), **2012** (Enterprise Edition Standalone), **2012_ent_ha**, **2012_std_ha**, **2012_web**, **2014_ent_ha**, **2014_std_ha**, **2016_ent_ha**, **2016_std_ha**, **2016_web**, **2017_ent**, **2017_std_ha**, **2017_web**, **2019_ent**, **2019_std_ha**, **2019_web**, **2022_ent**, **2022_std_ha**, and **2022_web**
+        # - **SQL Server**: **08r2_ent_ha** (cloud disk edition, discontinued), **2008r2** (high-performance local SSD edition, discontinued), **2012** (Enterprise Edition Basic), **2012_ent_ha**, **2012_std_ha**, **2012_web**, **2014_ent_ha**, **2014_std_ha**, **2016_ent_ha**, **2016_std_ha**, **2016_web**, **2017_ent**, **2017_std_ha**, **2017_web**, **2019_ent**, **2019_std_ha**, **2019_web**, **2022_ent**, **2022_std_ha**, and **2022_web**
         # - **PostgreSQL**: **10.0**, **11.0**, **12.0**, **13.0**, **14.0**, and **15.0**
         # - **MariaDB**: **10.3**
         # 
@@ -86,15 +86,15 @@ class DescribePriceShrinkRequest(DaraModel):
         # 
         # <props="intl">The database engine version. Valid values:
         # - **MySQL**: **5.5**, **5.6**, **5.7**, and **8.0**
-        # - **SQL Server**: **08r2_ent_ha** (cloud disk edition, discontinued), **2008r2** (Premium Local SSD, discontinued), **2012** (Enterprise Edition Standalone), **2012_ent_ha**, **2012_std_ha**, **2012_web**, **2016_ent_ha**, **2016_std_ha**, **2016_web**, **2017_ent**, **2017_std_ha**, **2017_web**, **2019_ent**, **2019_std_ha**, **2019_web**, **2022_ent**, **2022_std_ha**, and **2022_web**
+        # - **SQL Server**: **08r2_ent_ha** (cloud disk edition, discontinued), **2008r2** (high-performance local SSD edition, discontinued), **2012** (Enterprise Edition Basic), **2012_ent_ha**, **2012_std_ha**, **2012_web**, **2016_ent_ha**, **2016_std_ha**, **2016_web**, **2017_ent**, **2017_std_ha**, **2017_web**, **2019_ent**, **2019_std_ha**, **2019_web**, **2022_ent**, **2022_std_ha**, and **2022_web**
         # - **PostgreSQL**: **10.0**, **11.0**, **12.0**, **13.0**, **14.0**, and **15.0**
         # - **MariaDB**: **10.3**
         # 
-        # > For SQL Server instances, `_ent` indicates the Enterprise Cluster Edition, `_ent_ha` indicates the Enterprise Edition, `_std_ha` indicates the Standard Edition, and `_web` indicates the Web Edition.
+        # > For an ApsaraDB RDS for SQL Server instance, `_ent` indicates the Enterprise Cluster Edition, `_ent_ha` indicates the Enterprise Edition, `_std_ha` indicates the Standard Edition, and `_web` indicates the Web Edition.
         # 
         # This parameter is required.
         self.engine_version = engine_version
-        # The instance role. Valid values:
+        # The instance type. Valid values:
         # * **0**: primary instance
         # * **3**: read-only instance
         self.instance_used_type = instance_used_type

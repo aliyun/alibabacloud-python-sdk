@@ -29,50 +29,51 @@ class DescribeDBInstanceSSLResponseBody(DaraModel):
         server_key: str = None,
         tls_version: str = None,
     ):
-        # The authentication method of the ApsaraDB RDS for PostgreSQL instance with cloud disks. Valid values:
+        # The authentication method for an ApsaraDB RDS for PostgreSQL instance with cloud disks. Valid values:
         # - **cert**
         # - **prefer**
         # - **verify-ca**
-        # - **verify-full** (supported by ApsaraDB RDS for PostgreSQL 12 and later)
+        # - **verify-full**: Supported by ApsaraDB RDS for PostgreSQL 12 and later.
         self.acl = acl
-        # The server certificate type of the ApsaraDB RDS for PostgreSQL instance with cloud disks. Valid values:
-        # - **aliyun**: The cloud certificate is used.
-        # - **custom**: A custom certificate is used.
+        # The server certificate type for an ApsaraDB RDS for PostgreSQL instance with cloud disks. Valid values:
+        # - **aliyun**: Cloud certificate.
+        # - **custom**: Custom certificate.
+        # - **self-signed**: self-signing certificate. This value is returned for existing instances that use self-signing certificates.
         self.catype = catype
-        # The public key of the client certificate authority (CA) for the ApsaraDB RDS for PostgreSQL instance with cloud disks.
+        # The public key of the client certificate authority (CA) for an ApsaraDB RDS for PostgreSQL instance with cloud disks.
         self.client_cacert = client_cacert
-        # The expiration time of the public key of the client certificate authorization authority (CA) for the ApsaraDB RDS for PostgreSQL instance with cloud disks. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        # The expiration time of the public key of the client certificate authority (CA) for an ApsaraDB RDS for PostgreSQL instance with cloud disks. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         # 
         # This parameter is not supported. You can ignore this parameter.
         self.client_cacert_expire_time = client_cacert_expire_time
-        # The client certificate revocation certificate file of the ApsaraDB RDS for PostgreSQL instance with cloud disks.
+        # The client certificate revocation list file for an ApsaraDB RDS for PostgreSQL instance with cloud disks.
         self.client_cert_revocation_list = client_cert_revocation_list
-        # The endpoint that is protected by SSL.
+        # The SSL-protected endpoint.
         self.connection_string = connection_string
-        # Indicates whether the [forced Secure Sockets Layer (SSL) encryption feature](https://help.aliyun.com/document_detail/95715.html) is enabled for the ApsaraDB RDS for SQL Server instance. Valid values:
+        # Specifies whether the [forced SSL encryption](https://help.aliyun.com/document_detail/95715.html) feature is enabled for an ApsaraDB RDS for SQL Server instance. Valid values:
         # 
         # - **1**: Enabled.
         # - **0**: Disabled.
         self.force_encryption = force_encryption
-        # The current SSL link configuration status of the ApsaraDB RDS for PostgreSQL instance with cloud disks. Valid values:
+        # The current SSL link configuration status for an ApsaraDB RDS for PostgreSQL instance with cloud disks. Valid values:
         # 
         # - **success**: Successful.
-        # - **setting**: Being configured.
+        # - **setting**: Configuring.
         # - **failed**: Failed.
         self.last_modify_status = last_modify_status
-        # The reason for the current SSL link configuration status of the ApsaraDB RDS for PostgreSQL instance with cloud disks.
+        # The reason for the current SSL link configuration status of an ApsaraDB RDS for PostgreSQL instance with cloud disks.
         self.modify_status_reason = modify_status_reason
-        # The authentication method for replication permissions of the ApsaraDB RDS for PostgreSQL instance with cloud disks. Valid values:
+        # The authentication method for the replication permission of an ApsaraDB RDS for PostgreSQL instance with cloud disks. Valid values:
         # - **cert**
         # - **prefer**
         # - **verify-ca**
-        # - **verify-full** (supported by ApsaraDB RDS for PostgreSQL 12 and later)
+        # - **verify-full**: Supported by ApsaraDB RDS for PostgreSQL 12 and later.
         self.replication_acl = replication_acl
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the SSL certificate needs to be updated. Valid values:
+        # Specifies whether the SSL certificate needs to be updated. Valid values:
         # 
-        # > The SSL certificate is valid for one year. If the certificate is not renewed after it expires, client programs that use encrypted connections cannot connect to the instance.
+        # > An SSL certificate is valid for one year. If the certificate is not updated after it expires, client programs that use encrypted connections cannot connect to the instance.
         # <details>
         # <summary>MySQL and SQL Server</summary>
         # 
@@ -88,11 +89,11 @@ class DescribeDBInstanceSSLResponseBody(DaraModel):
         # 
         # </details>
         self.require_update = require_update
-        # The list of server certificates that need to be updated for the ApsaraDB RDS for PostgreSQL instance with cloud disks.
+        # The server certificate item that needs to be updated for an ApsaraDB RDS for PostgreSQL instance with cloud disks. If an update is required, ServerCert is returned. If no update is required, this parameter is empty.
         self.require_update_item = require_update_item
-        # The reason why the certificates need to be updated for the ApsaraDB RDS for PostgreSQL instance with cloud disks.
+        # The reason why the certificate needs to be updated for an ApsaraDB RDS for PostgreSQL instance with cloud disks.
         self.require_update_reason = require_update_reason
-        # The creation time of the server certificate for the ApsaraDB RDS for PostgreSQL instance with cloud disks. This parameter is valid only when CAType is set to aliyun.
+        # The time when the server certificate was created for an ApsaraDB RDS for PostgreSQL instance with cloud disks. This parameter is valid only when CAType is set to aliyun. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         self.sslcreate_time = sslcreate_time
         # The SSL encryption status. Valid values:
         # <details>
@@ -112,13 +113,13 @@ class DescribeDBInstanceSSLResponseBody(DaraModel):
         self.sslenabled = sslenabled
         # The expiration time of the SSL certificate. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         self.sslexpire_time = sslexpire_time
-        # The URL of the CA certificate that is used to issue the server certificate for the ApsaraDB RDS for PostgreSQL instance with cloud disks.
+        # The URL of the CA certificate that issued the server certificate for an ApsaraDB RDS for PostgreSQL instance with cloud disks.
         self.server_caurl = server_caurl
-        # The content of the server certificate for the ApsaraDB RDS for PostgreSQL instance with cloud disks.
+        # The content of the server certificate for an ApsaraDB RDS for PostgreSQL instance with cloud disks.
         self.server_cert = server_cert
-        # The private key of the server certificate for the ApsaraDB RDS for PostgreSQL instance with cloud disks.
+        # The private key of the server certificate for an ApsaraDB RDS for PostgreSQL instance with cloud disks.
         self.server_key = server_key
-        # The specified [minimum TLS version](https://help.aliyun.com/document_detail/95715.html) for the ApsaraDB RDS for SQL Server instance. Valid values: 1.0, 1.1, and 1.2.
+        # The specified [minimum TLS version](https://help.aliyun.com/document_detail/95715.html) for an ApsaraDB RDS for SQL Server instance. Valid values: 1.0, 1.1, and 1.2.
         self.tls_version = tls_version
 
     def validate(self):

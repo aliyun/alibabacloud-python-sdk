@@ -95,6 +95,7 @@ class DescribeDBInstanceAttributeResponseBodyItemsDBInstanceAttribute(DaraModel)
         can_temp_upgrade: bool = None,
         category: str = None,
         cold_data_enabled: bool = None,
+        cold_data_type: str = None,
         collation: str = None,
         compression_mode: str = None,
         compression_ratio: str = None,
@@ -190,6 +191,7 @@ class DescribeDBInstanceAttributeResponseBodyItemsDBInstanceAttribute(DaraModel)
         self.can_temp_upgrade = can_temp_upgrade
         self.category = category
         self.cold_data_enabled = cold_data_enabled
+        self.cold_data_type = cold_data_type
         self.collation = collation
         self.compression_mode = compression_mode
         self.compression_ratio = compression_ratio
@@ -331,6 +333,9 @@ class DescribeDBInstanceAttributeResponseBodyItemsDBInstanceAttribute(DaraModel)
 
         if self.cold_data_enabled is not None:
             result['ColdDataEnabled'] = self.cold_data_enabled
+
+        if self.cold_data_type is not None:
+            result['ColdDataType'] = self.cold_data_type
 
         if self.collation is not None:
             result['Collation'] = self.collation
@@ -618,6 +623,9 @@ class DescribeDBInstanceAttributeResponseBodyItemsDBInstanceAttribute(DaraModel)
 
         if m.get('ColdDataEnabled') is not None:
             self.cold_data_enabled = m.get('ColdDataEnabled')
+
+        if m.get('ColdDataType') is not None:
+            self.cold_data_type = m.get('ColdDataType')
 
         if m.get('Collation') is not None:
             self.collation = m.get('Collation')

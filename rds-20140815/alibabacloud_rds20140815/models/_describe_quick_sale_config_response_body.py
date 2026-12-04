@@ -19,9 +19,9 @@ class DescribeQuickSaleConfigResponseBody(DaraModel):
         # 
         # - bards: pay-as-you-go
         self.commodity = commodity
-        # The product configuration details.
+        # The commodity configuration details.
         self.items = items
-        # Id of the request
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):

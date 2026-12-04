@@ -14,13 +14,13 @@ class DeleteDBInstanceReplicationRequest(DaraModel):
     ):
         # The name of the replication channel, which is used to identify the replication task.
         self.channel_name = channel_name
-        # The instance ID. You can call the DescribeDBInstances operation to obtain the instance ID.
+        # The instance ID. You can call the DescribeDBInstances operation to query the instance ID.
         # 
         # This parameter is required.
         self.db_instance_id = db_instance_id
         # 阿里云账号ID，用于指定资源的所有者
         self.owner_id = owner_id
-        # The region ID. You can call the DescribeRegions operation to obtain the region ID.
+        # The region ID. You can call the DescribeRegions operation to query the region ID.
         # 
         # This parameter is required.
         self.region_id = region_id

@@ -97,6 +97,7 @@ class DescribeRCVClusterResponseBodyMysqlOperator(DaraModel):
         self,
         dashboard_public_endpoint: str = None,
         dashboard_public_endpoint_expire_time: str = None,
+        dashboard_public_source_cidr_ips: str = None,
         dashboard_username: str = None,
         dashboard_vpc_endpoint: str = None,
         deploy_time: str = None,
@@ -104,6 +105,7 @@ class DescribeRCVClusterResponseBodyMysqlOperator(DaraModel):
     ):
         self.dashboard_public_endpoint = dashboard_public_endpoint
         self.dashboard_public_endpoint_expire_time = dashboard_public_endpoint_expire_time
+        self.dashboard_public_source_cidr_ips = dashboard_public_source_cidr_ips
         self.dashboard_username = dashboard_username
         self.dashboard_vpc_endpoint = dashboard_vpc_endpoint
         self.deploy_time = deploy_time
@@ -122,6 +124,9 @@ class DescribeRCVClusterResponseBodyMysqlOperator(DaraModel):
 
         if self.dashboard_public_endpoint_expire_time is not None:
             result['DashboardPublicEndpointExpireTime'] = self.dashboard_public_endpoint_expire_time
+
+        if self.dashboard_public_source_cidr_ips is not None:
+            result['DashboardPublicSourceCidrIps'] = self.dashboard_public_source_cidr_ips
 
         if self.dashboard_username is not None:
             result['DashboardUsername'] = self.dashboard_username
@@ -144,6 +149,9 @@ class DescribeRCVClusterResponseBodyMysqlOperator(DaraModel):
 
         if m.get('DashboardPublicEndpointExpireTime') is not None:
             self.dashboard_public_endpoint_expire_time = m.get('DashboardPublicEndpointExpireTime')
+
+        if m.get('DashboardPublicSourceCidrIps') is not None:
+            self.dashboard_public_source_cidr_ips = m.get('DashboardPublicSourceCidrIps')
 
         if m.get('DashboardUsername') is not None:
             self.dashboard_username = m.get('DashboardUsername')

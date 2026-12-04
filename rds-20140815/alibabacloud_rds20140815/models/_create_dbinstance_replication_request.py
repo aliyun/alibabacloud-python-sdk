@@ -18,7 +18,7 @@ class CreateDBInstanceReplicationRequest(DaraModel):
     ):
         # The name of the replication channel, which is used to identify the replication task.
         self.channel_name = channel_name
-        # Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.
+        # Instance ID of the instance. You can call the DescribeDBInstances operation to obtain instance ID.
         # 
         # This parameter is required.
         self.db_instance_id = db_instance_id
@@ -26,15 +26,15 @@ class CreateDBInstanceReplicationRequest(DaraModel):
         # 
         # This parameter is required.
         self.master_host = master_host
-        # The password of the primary database used to authenticate the replication user. The password must be Base64-encoded in advance.
+        # The password of the primary database, which is used to authenticate the replication user. The password must be Base64-encoded in advance.
         # 
         # This parameter is required.
         self.master_password = master_password
-        # The port number of the primary database. Typically, the port is 3306 for MySQL.
+        # The port number of the primary database, which is typically 3306 for MySQL.
         # 
         # This parameter is required.
         self.master_port = master_port
-        # The username of the primary database used to establish a replication connection.
+        # The username of the primary database, which is used to establish a replication connection.
         # 
         # This parameter is required.
         self.master_user = master_user
