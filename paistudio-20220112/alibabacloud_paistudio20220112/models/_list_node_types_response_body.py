@@ -10,18 +10,25 @@ from darabonba.model import DaraModel
 class ListNodeTypesResponseBody(DaraModel):
     def __init__(
         self,
+        hyper_node_types: List[main_models.NodeType] = None,
         node_types: List[main_models.NodeType] = None,
         request_id: str = None,
         statistics: List[main_models.NodeTypeStatistic] = None,
     ):
-        # A collection of node types.
+        # The collection of resource hypernode specifications.
+        self.hyper_node_types = hyper_node_types
+        # The collection of resource node specifications.
         self.node_types = node_types
         # The request ID.
         self.request_id = request_id
-        # Statistics for the node types that match the filter criteria.
+        # The node statistics information for the specification under the specified filter conditions.
         self.statistics = statistics
 
     def validate(self):
+        if self.hyper_node_types:
+            for v1 in self.hyper_node_types:
+                 if v1:
+                    v1.validate()
         if self.node_types:
             for v1 in self.node_types:
                  if v1:
@@ -36,6 +43,11 @@ class ListNodeTypesResponseBody(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        result['HyperNodeTypes'] = []
+        if self.hyper_node_types is not None:
+            for k1 in self.hyper_node_types:
+                result['HyperNodeTypes'].append(k1.to_map() if k1 else None)
+
         result['NodeTypes'] = []
         if self.node_types is not None:
             for k1 in self.node_types:
@@ -53,6 +65,12 @@ class ListNodeTypesResponseBody(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        self.hyper_node_types = []
+        if m.get('HyperNodeTypes') is not None:
+            for k1 in m.get('HyperNodeTypes'):
+                temp_model = main_models.NodeType()
+                self.hyper_node_types.append(temp_model.from_map(k1))
+
         self.node_types = []
         if m.get('NodeTypes') is not None:
             for k1 in m.get('NodeTypes'):

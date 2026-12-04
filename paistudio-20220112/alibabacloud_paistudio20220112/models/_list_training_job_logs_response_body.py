@@ -15,9 +15,9 @@ class ListTrainingJobLogsResponseBody(DaraModel):
     ):
         # The list of logs.
         self.logs = logs
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # The number of logs that match the filter condition.
+        # The total number of logs that match the filter conditions.
         self.total_count = total_count
 
     def validate(self):

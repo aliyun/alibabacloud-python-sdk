@@ -12,15 +12,15 @@ class ListTrainingJobInstanceEventsRequest(DaraModel):
         page_size: int = None,
         start_time: str = None,
     ):
-        # End time in UTC, in ISO 8601 format. If empty, defaults to the current time.
+        # The end time in UTC. The time must be in the ISO 8601 format. If this parameter is left empty, the current time is used.
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mmZ
         self.end_time = end_time
-        # Page number.
+        # The page number.
         self.page_number = page_number
-        # Number of items per page.
+        # The page size.
         self.page_size = page_size
-        # Start time in UTC, in ISO 8601 format. If empty, defaults to the training job start time.
+        # The start time in UTC. The time must be in the ISO 8601 format. If this parameter is left empty, the start time of the job is used.
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mmZ
         self.start_time = start_time

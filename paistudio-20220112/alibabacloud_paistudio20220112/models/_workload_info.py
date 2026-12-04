@@ -24,31 +24,31 @@ class WorkloadInfo(DaraModel):
         workspace_id: str = None,
         workspace_name: str = None,
     ):
-        # Specifies whether the task is scheduled.
+        # The scheduling status of the task.
         self.is_scheduled = is_scheduled
-        # The task priority.
+        # The priority of the task.
         self.priority = priority
-        # The information about the queue where the task resides.
+        # The information about the queue to which the task belongs.
         self.queue_metas = queue_metas
-        # The ID of the Alibaba Cloud account that created the task.
+        # The Alibaba Cloud account ID of the task creator.
         self.tenant_id = tenant_id
-        # The ID of the RAM user that created the task.
+        # The RAM user ID of the task creator.
         self.user_id = user_id
         # The username of the task creator.
         self.user_name = user_name
-        # The time when the task was created.
+        # The creation time of the task.
         self.workload_created_time = workload_created_time
-        # The task ID.
+        # The ID of the task.
         self.workload_id = workload_id
-        # The task name.
+        # The name of the task.
         self.workload_name = workload_name
-        # The task status.
+        # The status of the task.
         self.workload_status = workload_status
-        # The task type.
+        # The type of the task.
         self.workload_type = workload_type
-        # The ID of the workspace where the task resides.
+        # The ID of the workspace to which the task belongs.
         self.workspace_id = workspace_id
-        # The name of the workspace where the task resides.
+        # The name of the workspace to which the task belongs.
         self.workspace_name = workspace_name
 
     def validate(self):

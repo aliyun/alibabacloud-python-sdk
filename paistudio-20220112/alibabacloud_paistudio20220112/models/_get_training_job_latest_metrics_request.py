@@ -9,7 +9,7 @@ class GetTrainingJobLatestMetricsRequest(DaraModel):
         self,
         names: str = None,
     ):
-        # The name of the metric.
+        # The names of the metrics.
         self.names = names
 
     def validate(self):

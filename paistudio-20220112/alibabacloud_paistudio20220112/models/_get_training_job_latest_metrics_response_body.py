@@ -59,13 +59,13 @@ class GetTrainingJobLatestMetricsResponseBodyMetrics(DaraModel):
         timestamp: str = None,
         value: float = None,
     ):
-        # The name of the metric.
+        # The names of the metrics.
         self.name = name
         # The timestamp when the metric was collected.
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mmZ
         self.timestamp = timestamp
-        # The value of the metric.
+        # The metric value.
         self.value = value
 
     def validate(self):

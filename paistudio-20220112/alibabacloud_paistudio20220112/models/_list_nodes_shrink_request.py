@@ -50,7 +50,7 @@ class ListNodesShrinkRequest(DaraModel):
         self.availability_zone = availability_zone
         # The clique ID.
         self.clique_id = clique_id
-        # The performance level (PL) of the cloud disk.
+        # The performance level of the cloud disk.
         self.disk_pl = disk_pl
         # Used together with ResourceGroupIds to display nodes in the resource group that are bound to specific quotas.
         self.filter_by_quota_id = filter_by_quota_id
@@ -84,11 +84,11 @@ class ListNodesShrinkRequest(DaraModel):
         self.order_instance_ids = order_instance_ids
         # The order status of the node.
         self.order_statuses = order_statuses
-        # The page number. Pages start from page 1.
+        # The page number. Pages start from 1.
         self.page_number = page_number
-        # The number of entries to return on each page in a paged query. This parameter is used for paging.
+        # The number of entries to return per page in a paging query.
         self.page_size = page_size
-        # The billing method of the node order.
+        # The billing method of the node orders.
         self.payment_type = payment_type
         # The number of pods on the node.
         self.pod_num = pod_num
@@ -96,15 +96,11 @@ class ListNodesShrinkRequest(DaraModel):
         self.quota_id = quota_id
         # The reason codes for the current status of the nodes.
         self.reason_codes = reason_codes
-        # The list of resource group IDs. Separate multiple IDs with commas. You must specify either this parameter or QuotaId.
-        # Constraints:
-        # 1. The user ID of the specified resource group must match the user ID of the request.
-        # 2. The resource groups in the list must be of the same type.
-        # 3. The VPCs associated with the resource groups in the list must be the same.
+        # The list of resource group IDs. Separate multiple IDs with commas. You must specify either this parameter or the QuotaId parameter. Constraints: 1. The user ID of the specified resource group must be the same as the user ID of the request. 2. The specified resource groups must be of the same type. 3. The VPCs associated with the specified resource groups must be the same.
         self.resource_group_ids = resource_group_ids
         # The name of the resource group.
         self.resource_group_name = resource_group_name
-        # The field based on which the results are sorted.
+        # The field by which to sort the results.
         self.sort_by = sort_by
         # Specifies whether to return resource usage information. This parameter takes effect only when QuotaId is specified.
         self.verbose = verbose

@@ -218,6 +218,9 @@ from ._list_resource_group_machine_groups_response import ListResourceGroupMachi
 from ._list_resource_groups_request import ListResourceGroupsRequest
 from ._list_resource_groups_response_body import ListResourceGroupsResponseBody
 from ._list_resource_groups_response import ListResourceGroupsResponse
+from ._list_storage_access_points_request import ListStorageAccessPointsRequest
+from ._list_storage_access_points_response_body import ListStorageAccessPointsResponseBody
+from ._list_storage_access_points_response import ListStorageAccessPointsResponse
 from ._list_tag_resources_request import ListTagResourcesRequest
 from ._list_tag_resources_shrink_request import ListTagResourcesShrinkRequest
 from ._list_tag_resources_response_body import ListTagResourcesResponseBody
@@ -280,6 +283,7 @@ from ._algorithm_spec import AlgorithmSpecCustomization
 from ._algorithm_spec import AlgorithmSpecProgressDefinitionsOverallProgress
 from ._algorithm_spec import AlgorithmSpecProgressDefinitionsRemainingTime
 from ._algorithm_spec import AlgorithmSpecProgressDefinitions
+from ._cache_service import CacheServiceSettings
 from ._features import FeaturesQuota
 from ._node_snapshot import NodeSnapshotWorkloads
 from ._node_statistics import NodeStatisticsGPUDetails
@@ -323,6 +327,9 @@ from ._list_algorithm_versions_response_body import ListAlgorithmVersionsRespons
 from ._list_algorithms_response_body import ListAlgorithmsResponseBodyAlgorithms
 from ._list_nodes_request import ListNodesRequestHealthCount
 from ._list_nodes_request import ListNodesRequestHealthRate
+from ._list_storage_access_points_response_body import ListStorageAccessPointsResponseBodyAccessPointsRootDirectory
+from ._list_storage_access_points_response_body import ListStorageAccessPointsResponseBodyAccessPointsTags
+from ._list_storage_access_points_response_body import ListStorageAccessPointsResponseBodyAccessPoints
 from ._list_tag_resources_request import ListTagResourcesRequestTag
 from ._list_tag_resources_response_body import ListTagResourcesResponseBodyTagResources
 from ._list_training_job_instance_metrics_response_body import ListTrainingJobInstanceMetricsResponseBodyInstanceMetricsMetrics
@@ -563,6 +570,9 @@ __all__ = [
     ListResourceGroupsRequest,
     ListResourceGroupsResponseBody,
     ListResourceGroupsResponse,
+    ListStorageAccessPointsRequest,
+    ListStorageAccessPointsResponseBody,
+    ListStorageAccessPointsResponse,
     ListTagResourcesRequest,
     ListTagResourcesShrinkRequest,
     ListTagResourcesResponseBody,
@@ -625,6 +635,7 @@ __all__ = [
     AlgorithmSpecProgressDefinitionsOverallProgress,
     AlgorithmSpecProgressDefinitionsRemainingTime,
     AlgorithmSpecProgressDefinitions,
+    CacheServiceSettings,
     FeaturesQuota,
     NodeSnapshotWorkloads,
     NodeStatisticsGPUDetails,
@@ -668,6 +679,9 @@ __all__ = [
     ListAlgorithmsResponseBodyAlgorithms,
     ListNodesRequestHealthCount,
     ListNodesRequestHealthRate,
+    ListStorageAccessPointsResponseBodyAccessPointsRootDirectory,
+    ListStorageAccessPointsResponseBodyAccessPointsTags,
+    ListStorageAccessPointsResponseBodyAccessPoints,
     ListTagResourcesRequestTag,
     ListTagResourcesResponseBodyTagResources,
     ListTrainingJobInstanceMetricsResponseBodyInstanceMetricsMetrics,

@@ -36,7 +36,7 @@ class JobSettings(DaraModel):
         self.driver = driver
         # Specifies whether to enable fault tolerance monitoring for the job.
         self.enable_error_monitoring_in_aimaster = enable_error_monitoring_in_aimaster
-        # Specifies whether to enable OSS append writing.
+        # Specifies whether to run OSS append writes.
         self.enable_oss_append = enable_oss_append
         # Specifies whether to allow the job to use RDMA.
         self.enable_rdma = enable_rdma
@@ -46,13 +46,13 @@ class JobSettings(DaraModel):
         self.enable_tide_resource = enable_tide_resource
         # The user-specified configuration parameters for fault tolerance monitoring, such as whether to enable log hang-based detection.
         self.error_monitoring_args = error_monitoring_args
-        # The retention duration after the job ends, in minutes.
+        # The retention duration in minutes after the job is completed.
         self.job_reserved_minutes = job_reserved_minutes
-        # The retention policy after the job ends.
+        # The retention policy after the job is completed.
         self.job_reserved_policy = job_reserved_policy
-        # The oversold resource usage type for the job, which can be not accepted, accepted, or only accepted.
+        # The oversold resource usage mode for the job, which can be not accepted, acceptable, or only accepted.
         self.oversold_type = oversold_type
-        # The pipeline ID.
+        # The workflow ID.
         self.pipeline_id = pipeline_id
         # The configuration parameters for computing power health checks.
         self.sanity_check_args = sanity_check_args

@@ -13,25 +13,25 @@ class ListTrainingJobInstanceMetricsRequest(DaraModel):
         start_time: str = None,
         time_step: str = None,
     ):
-        # The end UTC time in ISO 8601 format. If left empty, the current time is used.
+        # The end time in UTC. The time must be in the ISO 8601 format. If this parameter is left empty, the current time is used.
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mmZ
         self.end_time = end_time
         # The instance ID.
         self.instance_id = instance_id
         # The metric type. Valid values:
-        # - GpuCoreUsage: POD GPU utilization.
-        # - GpuMemoryUsage: POD GPU memory utilization.
-        # - CpuCoreUsage: POD CPU utilization.
-        # - MemoryUsage: POD memory utilization.
-        # - NetworkInputRate: POD network write rate (TCP/IP) (MB/s).
-        # - NetworkOutputRate: POD network read rate (TCP/IP) (MB/s).
-        # - DiskReadRate: POD disk read rate (MB/s).
-        # - DiskWriteRate: POD disk write rate (MB/s).
+        # - GpuCoreUsage: the GPU utilization of the pod.
+        # - GpuMemoryUsage: the GPU memory utilization of the pod.
+        # - CpuCoreUsage: the CPU utilization of the pod.
+        # - MemoryUsage: the memory utilization of the pod.
+        # - NetworkInputRate: the network inbound rate (TCP/IP) of the pod (MB/s).
+        # - NetworkOutputRate: the network outbound rate (TCP/IP) of the pod (MB/s).
+        # - DiskReadRate: the disk read rate of the pod (MB/s).
+        # - DiskWriteRate: the disk write rate of the pod (MB/s).
         # 
         # This parameter is required.
         self.metric_type = metric_type
-        # The start UTC time in ISO 8601 format. If left empty, the job start time is used.
+        # The start time in UTC. The time must be in the ISO 8601 format. If this parameter is left empty, the start time of the job is used.
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mmZ
         self.start_time = start_time

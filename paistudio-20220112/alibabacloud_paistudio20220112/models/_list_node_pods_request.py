@@ -11,9 +11,9 @@ class ListNodePodsRequest(DaraModel):
         oversold_types: str = None,
         resource_group_id: str = None,
     ):
-        # The GPU index number.
+        # The GPU indexes.
         self.gpuindexes = gpuindexes
-        # The resource type used by the pod.
+        # The type of resources used by the pod.
         self.oversold_types = oversold_types
         # The ID of the resource group to which the node belongs.
         # 

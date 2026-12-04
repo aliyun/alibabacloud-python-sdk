@@ -14,7 +14,7 @@ class ListTrainingJobLogsRequest(DaraModel):
         start_time: str = None,
         worker_id: str = None,
     ):
-        # The end UTC time in ISO 8601 format. If empty, the current time is used.
+        # The end time in UTC. The time must be in the ISO 8601 format. If this parameter is left empty, the current time is used.
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mmZ
         self.end_time = end_time
@@ -22,13 +22,13 @@ class ListTrainingJobLogsRequest(DaraModel):
         self.instance_id = instance_id
         # The page number.
         self.page_number = page_number
-        # The page size.
+        # The number of entries per page.
         self.page_size = page_size
-        # The start UTC time in ISO 8601 format. If empty, the task start time is used.
+        # The start time in UTC. The time must be in the ISO 8601 format. If this parameter is left empty, the start time of the job is used.
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mmZ
         self.start_time = start_time
-        # The instance ID of the training task. This parameter is deprecated. Use InstanceId instead.
+        # The instance ID of the training node. **[Deprecated]** Use InstanceId instead.
         self.worker_id = worker_id
 
     def validate(self):

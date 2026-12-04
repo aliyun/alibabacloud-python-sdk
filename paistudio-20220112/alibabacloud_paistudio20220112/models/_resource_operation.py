@@ -22,33 +22,33 @@ class ResourceOperation(DaraModel):
         reason_message: str = None,
         status: str = None,
     ):
-        # The ID of the creator of the resource change.
+        # The resource change initiator ID.
         self.creator_id = creator_id
-        # The time when the resource change was created.
+        # The resource change creation time.
         self.gmt_created_time = gmt_created_time
-        # The time when the resource change ended.
+        # The resource change end time.
         self.gmt_end_time = gmt_end_time
-        # The time when the resource change was updated.
+        # The resource change update time.
         self.gmt_modified_time = gmt_modified_time
-        # The time when the resource change started.
+        # The resource change start time.
         self.gmt_start_time = gmt_start_time
-        # The object ID of the resource change.
+        # The resource change object ID.
         self.object_id = object_id
-        # The object type of the resource change.
+        # The resource change object type.
         self.object_type = object_type
-        # The description of the resource change.
+        # The resource change description.
         self.operation_description = operation_description
         # The resource change ID.
         self.operation_id = operation_id
-        # The details of the resource change.
+        # The resource change details.
         self.operation_spec_json = operation_spec_json
-        # The type of the resource change.
+        # The resource change type.
         self.operation_type = operation_type
         # The error code.
         self.reason_code = reason_code
         # The error message.
         self.reason_message = reason_message
-        # The status of the resource change.
+        # The resource change status.
         self.status = status
 
     def validate(self):

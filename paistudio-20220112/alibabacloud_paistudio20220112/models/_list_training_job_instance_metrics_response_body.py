@@ -13,9 +13,9 @@ class ListTrainingJobInstanceMetricsResponseBody(DaraModel):
         instance_metrics: List[main_models.ListTrainingJobInstanceMetricsResponseBodyInstanceMetrics] = None,
         request_id: str = None,
     ):
-        # The list of all monitoring metrics that match the filter conditions.
+        # The list of all monitoring metrics that meet the filter conditions.
         self.instance_metrics = instance_metrics
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -63,7 +63,7 @@ class ListTrainingJobInstanceMetricsResponseBodyInstanceMetrics(DaraModel):
         self.instance_id = instance_id
         # The list of instance monitoring metrics.
         self.metrics = metrics
-        # The node name.
+        # The name of the node.
         self.node_name = node_name
 
     def validate(self):
@@ -112,7 +112,7 @@ class ListTrainingJobInstanceMetricsResponseBodyInstanceMetricsMetrics(DaraModel
         time: str = None,
         value: float = None,
     ):
-        # The UTC time in ISO 8601 format.
+        # The time in UTC. The time is in the ISO 8601 format.
         self.time = time
         # The metric value.
         self.value = value

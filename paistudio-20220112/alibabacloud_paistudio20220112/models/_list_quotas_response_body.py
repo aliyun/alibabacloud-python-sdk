@@ -18,7 +18,7 @@ class ListQuotasResponseBody(DaraModel):
         self.quotas = quotas
         # The request ID.
         self.request_id = request_id
-        # The total number of entries.
+        # The total number of records.
         self.total_count = total_count
 
     def validate(self):

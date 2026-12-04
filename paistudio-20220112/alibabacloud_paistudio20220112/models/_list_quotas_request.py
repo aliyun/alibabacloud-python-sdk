@@ -38,21 +38,21 @@ class ListQuotasRequest(DaraModel):
         self.layout_mode = layout_mode
         # The sort order. Valid values: desc and asc.
         self.order = order
-        # The number of the page to return. Minimum value: 1.
+        # The page number. Minimum value: 1.
         self.page_number = page_number
         # The number of entries to return on each page. Minimum value: 1.
         self.page_size = page_size
         # Filters the results by ParentQuotaId.
         # 
-        # - If this parameter is not specified, all quotas under the tenant are listed, including root quotas and child quotas.
+        # - If this parameter is not specified, all quotas under the tenant are returned, including the root quota and child quotas.
         # 
-        # - If this parameter is left empty, all root quotas are listed.
+        # - If this parameter is left empty, all root quotas are returned.
         # 
-        # - If this parameter is specified, all child quotas of the specified ParentQuotaId are listed.
+        # - If this parameter is specified, all child quotas of the specified ParentQuotaId are returned.
         self.parent_quota_id = parent_quota_id
-        # Filters the results by QuotaIds. Separate multiple IDs with commas (,). Only exact matching is supported. A maximum of 100 IDs can be specified at a time.
+        # Filters the results by quota ID. Separate multiple IDs with commas (,). Only exact match is supported. You can specify up to 100 IDs at a time.
         self.quota_ids = quota_ids
-        # Filters the results by QuotaName. Fuzzy matching is supported.
+        # Filters the results by QuotaName. Fuzzy match is supported.
         self.quota_name = quota_name
         # The resource type of the quota. Valid values: Lingjun, ECS, and ACS. Default value: ECS.
         self.resource_type = resource_type
@@ -72,7 +72,7 @@ class ListQuotasRequest(DaraModel):
         # 
         # - GmtModifiedTime
         self.sort_by = sort_by
-        # Filters the results by quota statuses. Separate multiple statuses with commas (,). Only exact matching is supported.
+        # Filters the results by quota status. Separate multiple statuses with commas (,). Only exact match is supported.
         self.statuses = statuses
         # Specifies whether to display details. Valid values:
         # - true: Displays details.
@@ -80,7 +80,7 @@ class ListQuotasRequest(DaraModel):
         self.verbose = verbose
         # Filters the results by version information.
         self.versions = versions
-        # Filters the results by WorkspaceIds. Separate multiple IDs with commas (,). Only exact matching is supported. A maximum of 10 IDs can be specified at a time.
+        # Filters the results by workspace ID. Separate multiple IDs with commas (,). Only exact match is supported. You can specify up to 10 IDs at a time.
         self.workspace_ids = workspace_ids
         # The name of the associated workspace.
         self.workspace_name = workspace_name

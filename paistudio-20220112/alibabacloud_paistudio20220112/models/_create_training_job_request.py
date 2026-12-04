@@ -54,7 +54,7 @@ class CreateTrainingJobRequest(DaraModel):
         self.environments = environments
         # The associated experiment configuration for the training job.
         self.experiment_config = experiment_config
-        # The training hyperparameter settings.
+        # The hyperparameter settings for training.
         self.hyper_parameters = hyper_parameters
         # The input data configuration for training.
         self.input_channels = input_channels
@@ -308,7 +308,7 @@ class CreateTrainingJobRequestUserVpc(DaraModel):
         switch_id: str = None,
         vpc_id: str = None,
     ):
-        # The default route interface. A value of eth0 indicates that the default route uses the PAI VPC. A value of eth1 indicates that the default route uses the user VPC. Default value: eth0.
+        # The default route interface. A value of eth0 indicates that the default route uses the PAI VPC, and a value of eth1 indicates that the default route uses the user VPC. Default value: eth0.
         self.default_route = default_route
         # The extended CIDR block configuration.
         self.extended_cidrs = extended_cidrs
@@ -732,11 +732,11 @@ class CreateTrainingJobRequestComputeResourceSpotSpec(DaraModel):
         spot_discount_limit: float = None,
         spot_strategy: str = None,
     ):
-        # Sets the maximum hourly price discount for the instance. This parameter takes effect only when SpotStrategy is set to SpotWithPriceLimit.
+        # Specifies the maximum hourly price discount for the instance. This parameter takes effect only when SpotStrategy is set to SpotWithPriceLimit.
         self.spot_discount_limit = spot_discount_limit
         # The preemption policy for the instance. Valid values:
         # - SpotWithPriceLimit: Sets a maximum price for the spot instance.
-        # - SpotAsPriceGo: The system automatically bids and follows the actual market price.
+        # - SpotAsPriceGo: The system automatically bids based on the current market price.
         self.spot_strategy = spot_strategy
 
     def validate(self):

@@ -18,29 +18,32 @@ class CacheService(DaraModel):
         is_sharded: bool = None,
         network_type: str = None,
         quota_id: str = None,
+        settings: main_models.CacheServiceSettings = None,
         status: str = None,
-        support_rdma: str = None,
+        support_rdma: bool = None,
         supported_client_quota_ids: List[str] = None,
         tenant_id: str = None,
         user_id: str = None,
         user_vpc: main_models.UserVpc = None,
     ):
-        # The list of connected data source cache information for the cache service, where each element corresponds to a data source and its access port.
+        # The list of cache information for data sources connected to the cache service. Each element corresponds to a data source and its access port.
         self.cache_infos = cache_infos
-        # The ID of the cache service, which is the unique identifier of the cache service.
+        # The ID of the cache service, which uniquely identifies the cache service.
         self.cache_service_id = cache_service_id
-        # The ID of the cluster where the cache service is located.
+        # The ID of the cluster where the cache service is deployed.
         self.cluster_id = cluster_id
         # The ID of the resource quota that created the cache service.
         self.created_by = created_by
-        # The time when the cache service was created, in UTC and ISO 8601 format.
+        # The creation time of the cache service, in UTC and ISO 8601 format.
         self.gmt_created = gmt_created
-        # Indicates whether the service discovery of the cache service uses the shard mode.
+        # Indicates whether the service discovery of the cache service is in shard mode.
         self.is_sharded = is_sharded
-        # The type of RDMA network interface controller (NIC) used by the cache service. This parameter is returned only when SupportRDMA is true. Valid values: eic: EIC NIC. mlx: Mellanox NIC. If RDMA is not enabled, this parameter is empty.
+        # The type of RDMA network interface controller (NIC) used by the cache service. This parameter is returned only when SupportRDMA is true. Valid values: eic for EIC NIC, and mlx for Mellanox NIC. If RDMA is disabled, this parameter is empty.
         self.network_type = network_type
         # The ID of the resource quota to which the cache service belongs.
         self.quota_id = quota_id
+        # The cache service configuration.
+        self.settings = settings
         # The current status of the cache service.
         self.status = status
         # Indicates whether the cache service supports access over an RDMA network.
@@ -51,7 +54,7 @@ class CacheService(DaraModel):
         self.tenant_id = tenant_id
         # The ID of the user who created the cache service.
         self.user_id = user_id
-        # The user VPC network information of the cache service, including configurations such as the VPC, vSwitch, and security group.
+        # The user VPC network information where the cache service is deployed, including configurations such as the VPC, vSwitch, and security group.
         self.user_vpc = user_vpc
 
     def validate(self):
@@ -59,6 +62,8 @@ class CacheService(DaraModel):
             for v1 in self.cache_infos:
                  if v1:
                     v1.validate()
+        if self.settings:
+            self.settings.validate()
         if self.user_vpc:
             self.user_vpc.validate()
 
@@ -92,6 +97,9 @@ class CacheService(DaraModel):
 
         if self.quota_id is not None:
             result['QuotaId'] = self.quota_id
+
+        if self.settings is not None:
+            result['Settings'] = self.settings.to_map()
 
         if self.status is not None:
             result['Status'] = self.status
@@ -142,6 +150,10 @@ class CacheService(DaraModel):
         if m.get('QuotaId') is not None:
             self.quota_id = m.get('QuotaId')
 
+        if m.get('Settings') is not None:
+            temp_model = main_models.CacheServiceSettings()
+            self.settings = temp_model.from_map(m.get('Settings'))
+
         if m.get('Status') is not None:
             self.status = m.get('Status')
 
@@ -160,6 +172,34 @@ class CacheService(DaraModel):
         if m.get('UserVpc') is not None:
             temp_model = main_models.UserVpc()
             self.user_vpc = temp_model.from_map(m.get('UserVpc'))
+
+        return self
+
+class CacheServiceSettings(DaraModel):
+    def __init__(
+        self,
+        support_metadata_cache: bool = None,
+    ):
+        # Specifies whether the distributed metadata cache is enabled. Default value: false.
+        self.support_metadata_cache = support_metadata_cache
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.support_metadata_cache is not None:
+            result['SupportMetadataCache'] = self.support_metadata_cache
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('SupportMetadataCache') is not None:
+            self.support_metadata_cache = m.get('SupportMetadataCache')
 
         return self
 

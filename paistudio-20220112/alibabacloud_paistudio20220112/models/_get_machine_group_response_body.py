@@ -52,9 +52,9 @@ class GetMachineGroupResponseBody(DaraModel):
         self.order_instance_id = order_instance_id
         # The PAI resource ID.
         self.pairesource_id = pairesource_id
-        # The billing type.
+        # The billing method.
         self.pay_type = pay_type
-        # The pricing cycle.
+        # The billing cycle.
         self.pricing_cycle = pricing_cycle
         # The region ID.
         self.region_id = region_id

@@ -10,7 +10,7 @@ class Metric(DaraModel):
         time: int = None,
         value: str = None,
     ):
-        # The UNIX timestamp.
+        # The timestamp.
         self.time = time
         # The metric value.
         self.value = value

@@ -37,15 +37,15 @@ class QuotaConfig(DaraModel):
         self.cluster_id = cluster_id
         # The ID of the control plane cluster.
         self.control_plane_cluster_id = control_plane_cluster_id
-        # The default driver version of the resource quota.
+        # The default driver version for the resource quota.
         self.default_gpudriver = default_gpudriver
         # Specifies whether GPU sharing is enabled.
         self.enable_gpushare = enable_gpushare
-        # Specifies whether sub-quota resources can be preempted.
+        # Specifies whether subquota resources can be preempted.
         self.enable_preempt_subquota_workloads = enable_preempt_subquota_workloads
-        # Specifies whether guaranteed resource preemption for the current quota is enabled.
+        # Specifies whether guaranteed resource preemption within the quota is enabled.
         self.enable_self_quota_preemption = enable_self_quota_preemption
-        # Specifies whether sub-quota resources can be preempted.
+        # Specifies whether subquota resources can be preempted.
         self.enable_sub_quota_preemption = enable_sub_quota_preemption
         # The elastic network interface controller (NIC) cache configuration.
         self.eni_cache_config = eni_cache_config
@@ -57,15 +57,15 @@ class QuotaConfig(DaraModel):
         self.resource_specs = resource_specs
         # The sandbox cache configuration.
         self.sandbox_cache_config = sandbox_cache_config
-        # The self-quota preemption configuration.
+        # The preemption configuration for the current quota.
         self.self_quota_preemption_config = self_quota_preemption_config
-        # The sub-quota task preemption configuration.
+        # The subquota workload preemption configuration.
         self.sub_quota_preemption_config = sub_quota_preemption_config
         # The driver versions supported by the resource quota.
         self.support_gpudrivers = support_gpudrivers
         # Specifies whether RDMA is supported.
         self.support_rdma = support_rdma
-        # The scenarios of the resource quota.
+        # The scenarios for the resource quota.
         self.use_case = use_case
         # The user VPC information.
         self.user_vpc = user_vpc

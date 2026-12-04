@@ -56,11 +56,11 @@ class NodeViewMetric(DaraModel):
         self.node_status = node_status
         # The GPU type.
         self.node_type = node_type
-        # The used CPU.
+        # The requested CPU.
         self.request_cpu = request_cpu
-        # The used GPU.
+        # The requested GPU.
         self.request_gpu = request_gpu
-        # The used memory.
+        # The requested memory.
         self.request_memory = request_memory
         # The node tasks.
         self.task_id_map = task_id_map

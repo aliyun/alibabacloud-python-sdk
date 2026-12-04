@@ -26,11 +26,11 @@ class ListTrainingJobsRequest(DaraModel):
     ):
         # The name of the algorithm.
         self.algorithm_name = algorithm_name
-        # The algorithm provider.
+        # The provider of the algorithm.
         self.algorithm_provider = algorithm_provider
-        # The end time of the creation time range used to query jobs. Default value: the current time. The time is in ISO 8601 format and the UTC time zone.
+        # The end time of the time range for querying job creation times. The default value is the current time. The time is in ISO 8601 format and in the UTC time zone.
         self.end_time = end_time
-        # Specifies whether the algorithm is temporary.
+        # Specifies whether the algorithm is a temporary algorithm.
         self.is_temp_algo = is_temp_algo
         # The labels of the training job.
         self.labels = labels
@@ -45,7 +45,7 @@ class ListTrainingJobsRequest(DaraModel):
         self.page_size = page_size
         # The field by which to sort the results.
         self.sort_by = sort_by
-        # The start time of the creation time range used to query jobs. Default value: 7 days ago. The time is in ISO 8601 format and the UTC time zone.
+        # The start time of the time range for querying job creation times. The default value is 7 days ago. The time is in ISO 8601 format and in the UTC time zone.
         self.start_time = start_time
         # The status of the training job.
         self.status = status

@@ -96,7 +96,7 @@ class ListTrainingJobsResponseBodyTrainingJobs(DaraModel):
     ):
         # The name of the algorithm.
         self.algorithm_name = algorithm_name
-        # The algorithm provider.
+        # The provider of the algorithm.
         self.algorithm_provider = algorithm_provider
         # The algorithm version.
         self.algorithm_version = algorithm_version
@@ -536,7 +536,7 @@ class ListTrainingJobsResponseBodyTrainingJobsScheduler(DaraModel):
         self,
         max_running_time_in_seconds: int = None,
     ):
-        # The maximum training duration, in seconds. A value of 0 indicates that the maximum running time is not limited.
+        # The maximum training duration, in seconds. A value of 0 indicates that the maximum duration is not limited.
         self.max_running_time_in_seconds = max_running_time_in_seconds
 
     def validate(self):

@@ -10,7 +10,7 @@ class CreateQuotaResponseBody(DaraModel):
         quota_id: str = None,
         request_id: str = None,
     ):
-        # The resource quota ID.
+        # The ID of the resource quota.
         self.quota_id = quota_id
         # The request ID.
         self.request_id = request_id

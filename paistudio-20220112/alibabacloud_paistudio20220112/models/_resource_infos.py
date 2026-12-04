@@ -30,7 +30,7 @@ class ResourceInfos(DaraModel):
         self.max_quota = max_quota
         # The network pod ID.
         self.network_pod_id = network_pod_id
-        # The region ID.
+        # The region.
         self.region_id = region_id
         # The used quota.
         self.used_quota = used_quota

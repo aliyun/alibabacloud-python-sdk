@@ -13,11 +13,11 @@ class ListTrainingJobEventsResponseBody(DaraModel):
         request_id: str = None,
         total_count: str = None,
     ):
-        # List of events.
+        # The list of events.
         self.events = events
-        # Request ID.
+        # The request ID.
         self.request_id = request_id
-        # Total number of events.
+        # The total number of events.
         self.total_count = total_count
 
     def validate(self):

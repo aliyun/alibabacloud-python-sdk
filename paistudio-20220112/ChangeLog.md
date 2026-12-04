@@ -1,3 +1,6 @@
+2026-12-04 Version: 2.7.0
+- Generated python 2022-01-12 for PaiStudio.
+
 2026-10-28 Version: 2.6.3
 - Update API UpdateQuota: add request parameters body.ClusterSpec.
 - Update API UpdateQuota: add request parameters body.EnableGracefulUpgrade.

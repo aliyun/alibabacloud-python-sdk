@@ -27,8 +27,8 @@ class ListResourceGroupsRequest(DaraModel):
         # The name of the resource group.
         self.name = name
         # The sort order. Valid values:
-        # - desc: descending order.
-        # - asc: ascending order.
+        # - desc: descending order
+        # - asc: ascending order
         self.order = order
         # The page number.
         self.page_number = page_number
@@ -38,8 +38,8 @@ class ListResourceGroupsRequest(DaraModel):
         self.resource_group_ids = resource_group_ids
         # The list of resource types. Valid values:
         # 
-        # - ECS: general compute resources.
-        # - Lingjun: Lingjun AI compute resources.
+        # - ECS: general compute resources
+        # - Lingjun: Lingjun AI compute resources
         self.resource_type = resource_type
         # Specifies whether to return all results.
         self.show_all = show_all

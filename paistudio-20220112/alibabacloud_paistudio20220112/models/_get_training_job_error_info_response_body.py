@@ -11,7 +11,7 @@ class GetTrainingJobErrorInfoResponseBody(DaraModel):
         error_info: main_models.GetTrainingJobErrorInfoResponseBodyErrorInfo = None,
         request_id: str = None,
     ):
-        # The fault error message.
+        # The error message.
         self.error_info = error_info
         # The request ID.
         self.request_id = request_id
@@ -55,7 +55,7 @@ class GetTrainingJobErrorInfoResponseBodyErrorInfo(DaraModel):
         self.additional_info = additional_info
         # The error code.
         self.code = code
-        # The fault error message.
+        # The error message.
         self.message = message
 
     def validate(self):

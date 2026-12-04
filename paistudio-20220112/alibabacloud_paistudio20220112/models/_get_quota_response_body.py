@@ -45,9 +45,9 @@ class GetQuotaResponseBody(DaraModel):
         self.description = description
         # The GPU type.
         self.gputype = gputype
-        # The time when the quota was created, in ISO 8601 format and UTC time zone.
+        # The time when the quota was created, in ISO 8601 format and UTC.
         self.gmt_created_time = gmt_created_time
-        # The time when the quota was last modified, in ISO 8601 format and UTC time zone.
+        # The time when the quota was last modified, in ISO 8601 format and UTC.
         self.gmt_modified_time = gmt_modified_time
         # The list of high-performance network zones.
         self.hyper_zones = hyper_zones
@@ -61,7 +61,7 @@ class GetQuotaResponseBody(DaraModel):
         self.parent_quota_id = parent_quota_id
         # The queuing strategy for tasks in the quota.
         self.queue_strategy = queue_strategy
-        # The specifications and status of the cluster composed of resources in the quota.
+        # The specifications and status of the cluster composed of resources within the quota.
         self.quota_cluster = quota_cluster
         # The configuration of the quota:
         # 
@@ -83,15 +83,15 @@ class GetQuotaResponseBody(DaraModel):
         self.reason_message = reason_message
         # The request ID.
         self.request_id = request_id
-        # The resource group information corresponding to the resource quota.
+        # The resource groups associated with the resource quota.
         self.resource_group_ids = resource_group_ids
         # The resource type of the quota.
         self.resource_type = resource_type
         # The status of the quota.
         self.status = status
-        # The list of sub-quotas of the quota.
+        # The list of sub-quotas under the quota.
         self.sub_quotas = sub_quotas
-        # The version information. This parameter takes effect when the resource type is ECS.
+        # The version information. This takes effect when the resource type is ECS.
         self.version = version
         # The workspaces associated with the quota.
         self.workspaces = workspaces

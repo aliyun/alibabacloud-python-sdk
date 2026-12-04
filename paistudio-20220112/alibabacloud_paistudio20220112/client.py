@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import Dict
 
+from alibabacloud_gateway_pop.client import Client as GatewayClientClient
 from alibabacloud_paistudio20220112 import models as main_models
 from alibabacloud_tea_openapi import utils_models as open_api_util_models
 from alibabacloud_tea_openapi.client import Client as OpenApiClient
@@ -21,6 +22,9 @@ class Client(OpenApiClient):
         config: open_api_util_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'PaiStudio'
+        gateway_client = GatewayClientClient()
+        self._spi = gateway_client
         self._endpoint_rule = 'regional'
         self._endpoint_map = {
             'cn-beijing': 'pai.cn-beijing.aliyuncs.com',
@@ -3804,6 +3808,98 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.list_resource_groups_with_options_async(request, headers, runtime)
+
+    def list_storage_access_points_with_options(
+        self,
+        request: main_models.ListStorageAccessPointsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListStorageAccessPointsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.access_point_name):
+            query['AccessPointName'] = request.access_point_name
+        if not DaraCore.is_null(request.file_system_id):
+            query['FileSystemId'] = request.file_system_id
+        if not DaraCore.is_null(request.page_number):
+            query['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.role_arn):
+            query['RoleArn'] = request.role_arn
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListStorageAccessPoints',
+            version = '2022-01-12',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/storageaccesspoints',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListStorageAccessPointsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_storage_access_points_with_options_async(
+        self,
+        request: main_models.ListStorageAccessPointsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListStorageAccessPointsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.access_point_name):
+            query['AccessPointName'] = request.access_point_name
+        if not DaraCore.is_null(request.file_system_id):
+            query['FileSystemId'] = request.file_system_id
+        if not DaraCore.is_null(request.page_number):
+            query['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.role_arn):
+            query['RoleArn'] = request.role_arn
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListStorageAccessPoints',
+            version = '2022-01-12',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/storageaccesspoints',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListStorageAccessPointsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_storage_access_points(
+        self,
+        request: main_models.ListStorageAccessPointsRequest,
+    ) -> main_models.ListStorageAccessPointsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_storage_access_points_with_options(request, headers, runtime)
+
+    async def list_storage_access_points_async(
+        self,
+        request: main_models.ListStorageAccessPointsRequest,
+    ) -> main_models.ListStorageAccessPointsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_storage_access_points_with_options_async(request, headers, runtime)
 
     def list_tag_resources_with_options(
         self,

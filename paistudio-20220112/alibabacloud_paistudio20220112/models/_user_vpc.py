@@ -22,7 +22,7 @@ class UserVpc(DaraModel):
         self.default_forward_info = default_forward_info
         # The default routing. Valid values:
         # - eth0: uses the default network interface controller (NIC) to access external networks through the public gateway.
-        # - eth1: uses the user\\"s elastic network interfaces (ENIs) to access external networks through the private gateway.
+        # - eth1: uses the user\"s elastic network interfaces (ENIs) to access external networks through the private gateway.
         self.default_route = default_route
         # The secondary CIDR blocks.
         self.extended_cidrs = extended_cidrs

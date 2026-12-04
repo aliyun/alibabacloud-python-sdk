@@ -21,7 +21,7 @@ class ListQuotaActiveUserUsagesResponseBody(DaraModel):
         self.quota_user_usages = quota_user_usages
         # Id of the request
         self.request_id = request_id
-        # The number of instances that match the filter conditions.
+        # The number of instances that meet the filter conditions.
         self.total_count = total_count
 
     def validate(self):

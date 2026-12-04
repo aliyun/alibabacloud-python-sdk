@@ -13,7 +13,7 @@ class ListNodePodsResponseBody(DaraModel):
         node_pod_infos: List[main_models.NodePodInfo] = None,
         request_id: str = None,
     ):
-        # The node pod information.
+        # **Node pod information**
         self.node_pod_infos = node_pod_infos
         # The request ID.
         self.request_id = request_id

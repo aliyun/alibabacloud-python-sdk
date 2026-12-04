@@ -20,7 +20,7 @@ class QuotaCluster(DaraModel):
         self.cluster_type = cluster_type
         # The datasource config.
         self.data_sources = data_sources
-        # The service access endpoints.
+        # The service endpoints.
         self.endpoints = endpoints
         # The container image address.
         self.image = image
