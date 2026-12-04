@@ -71,8 +71,6 @@ class CancelAgentChatResponseBody(DaraModel):
 
         return self
 
-
-
 class CancelAgentChatResponseBodyData(DaraModel):
     def __init__(
         self,

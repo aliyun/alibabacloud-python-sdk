@@ -101,6 +101,338 @@ class Client(OpenApiClient):
             return endpoint_map.get(region_id)
         return Utils.get_endpoint_rules(product_id, region_id, endpoint_rule, network, suffix)
 
+    def add_image_with_options(
+        self,
+        request: main_models.AddImageRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.AddImageResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.name):
+            query['name'] = request.name
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = request.body
+        )
+        params = open_api_util_models.Params(
+            action = 'AddImage',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/images',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.AddImageResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def add_image_with_options_async(
+        self,
+        request: main_models.AddImageRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.AddImageResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.name):
+            query['name'] = request.name
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = request.body
+        )
+        params = open_api_util_models.Params(
+            action = 'AddImage',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/images',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.AddImageResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def add_image(
+        self,
+        request: main_models.AddImageRequest,
+    ) -> main_models.AddImageResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.add_image_with_options(request, headers, runtime)
+
+    async def add_image_async(
+        self,
+        request: main_models.AddImageRequest,
+    ) -> main_models.AddImageResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.add_image_with_options_async(request, headers, runtime)
+
+    def add_my_focus_resource_with_options(
+        self,
+        request: main_models.AddMyFocusResourceRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.AddMyFocusResourceResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.res_ext):
+            body['resExt'] = request.res_ext
+        if not DaraCore.is_null(request.res_name):
+            body['resName'] = request.res_name
+        if not DaraCore.is_null(request.res_type):
+            body['resType'] = request.res_type
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'AddMyFocusResource',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/myFocusResource',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.AddMyFocusResourceResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def add_my_focus_resource_with_options_async(
+        self,
+        request: main_models.AddMyFocusResourceRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.AddMyFocusResourceResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.res_ext):
+            body['resExt'] = request.res_ext
+        if not DaraCore.is_null(request.res_name):
+            body['resName'] = request.res_name
+        if not DaraCore.is_null(request.res_type):
+            body['resType'] = request.res_type
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'AddMyFocusResource',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/myFocusResource',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.AddMyFocusResourceResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def add_my_focus_resource(
+        self,
+        request: main_models.AddMyFocusResourceRequest,
+    ) -> main_models.AddMyFocusResourceResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.add_my_focus_resource_with_options(request, headers, runtime)
+
+    async def add_my_focus_resource_async(
+        self,
+        request: main_models.AddMyFocusResourceRequest,
+    ) -> main_models.AddMyFocusResourceResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.add_my_focus_resource_with_options_async(request, headers, runtime)
+
+    def add_tenant_users_with_options(
+        self,
+        request: main_models.AddTenantUsersRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.AddTenantUsersResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.region):
+            query['region'] = request.region
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = request.body
+        )
+        params = open_api_util_models.Params(
+            action = 'AddTenantUsers',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/tenants/users',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.AddTenantUsersResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def add_tenant_users_with_options_async(
+        self,
+        request: main_models.AddTenantUsersRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.AddTenantUsersResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.region):
+            query['region'] = request.region
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = request.body
+        )
+        params = open_api_util_models.Params(
+            action = 'AddTenantUsers',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/tenants/users',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.AddTenantUsersResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def add_tenant_users(
+        self,
+        request: main_models.AddTenantUsersRequest,
+    ) -> main_models.AddTenantUsersResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.add_tenant_users_with_options(request, headers, runtime)
+
+    async def add_tenant_users_async(
+        self,
+        request: main_models.AddTenantUsersRequest,
+    ) -> main_models.AddTenantUsersResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.add_tenant_users_with_options_async(request, headers, runtime)
+
+    def apply_auto_cluster_with_options(
+        self,
+        project: str,
+        table: str,
+        request: main_models.ApplyAutoClusterRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ApplyAutoClusterResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.date):
+            query['date'] = request.date
+        if not DaraCore.is_null(request.schema):
+            query['schema'] = request.schema
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ApplyAutoCluster',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/{DaraURL.percent_encode(project)}/tables/{DaraURL.percent_encode(table)}/autoCluster',
+            method = 'PUT',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ApplyAutoClusterResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def apply_auto_cluster_with_options_async(
+        self,
+        project: str,
+        table: str,
+        request: main_models.ApplyAutoClusterRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ApplyAutoClusterResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.date):
+            query['date'] = request.date
+        if not DaraCore.is_null(request.schema):
+            query['schema'] = request.schema
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ApplyAutoCluster',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/{DaraURL.percent_encode(project)}/tables/{DaraURL.percent_encode(table)}/autoCluster',
+            method = 'PUT',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ApplyAutoClusterResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def apply_auto_cluster(
+        self,
+        project: str,
+        table: str,
+        request: main_models.ApplyAutoClusterRequest,
+    ) -> main_models.ApplyAutoClusterResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.apply_auto_cluster_with_options(project, table, request, headers, runtime)
+
+    async def apply_auto_cluster_async(
+        self,
+        project: str,
+        table: str,
+        request: main_models.ApplyAutoClusterRequest,
+    ) -> main_models.ApplyAutoClusterResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.apply_auto_cluster_with_options_async(project, table, request, headers, runtime)
+
     def apply_compute_quota_plan_with_options(
         self,
         nickname: str,
@@ -289,6 +621,8 @@ class Client(OpenApiClient):
             query['semanticPackId'] = request.semantic_pack_id
         if not DaraCore.is_null(request.source):
             query['source'] = request.source
+        if not DaraCore.is_null(request.workflow_request):
+            query['workflowRequest'] = request.workflow_request
         real_headers = {}
         if not DaraCore.is_null(headers.common_headers):
             real_headers = headers.common_headers
@@ -359,6 +693,8 @@ class Client(OpenApiClient):
             query['semanticPackId'] = request.semantic_pack_id
         if not DaraCore.is_null(request.source):
             query['source'] = request.source
+        if not DaraCore.is_null(request.workflow_request):
+            query['workflowRequest'] = request.workflow_request
         real_headers = {}
         if not DaraCore.is_null(headers.common_headers):
             real_headers = headers.common_headers
@@ -429,6 +765,8 @@ class Client(OpenApiClient):
             query['semanticPackId'] = request.semantic_pack_id
         if not DaraCore.is_null(request.source):
             query['source'] = request.source
+        if not DaraCore.is_null(request.workflow_request):
+            query['workflowRequest'] = request.workflow_request
         real_headers = {}
         if not DaraCore.is_null(headers.common_headers):
             real_headers = headers.common_headers
@@ -490,6 +828,8 @@ class Client(OpenApiClient):
             query['semanticPackId'] = request.semantic_pack_id
         if not DaraCore.is_null(request.source):
             query['source'] = request.source
+        if not DaraCore.is_null(request.workflow_request):
+            query['workflowRequest'] = request.workflow_request
         real_headers = {}
         if not DaraCore.is_null(headers.common_headers):
             real_headers = headers.common_headers
@@ -532,6 +872,154 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = main_models.ChatSseHeaders()
         return await self.chat_sse_with_options_async(request, headers, runtime)
+
+    def check_ram_role_with_options(
+        self,
+        role_name: str,
+        request: main_models.CheckRamRoleRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CheckRamRoleResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.check):
+            query['check'] = request.check
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CheckRamRole',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/ramRole/{DaraURL.percent_encode(role_name)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CheckRamRoleResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def check_ram_role_with_options_async(
+        self,
+        role_name: str,
+        request: main_models.CheckRamRoleRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CheckRamRoleResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.check):
+            query['check'] = request.check
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CheckRamRole',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/ramRole/{DaraURL.percent_encode(role_name)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CheckRamRoleResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def check_ram_role(
+        self,
+        role_name: str,
+        request: main_models.CheckRamRoleRequest,
+    ) -> main_models.CheckRamRoleResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.check_ram_role_with_options(role_name, request, headers, runtime)
+
+    async def check_ram_role_async(
+        self,
+        role_name: str,
+        request: main_models.CheckRamRoleRequest,
+    ) -> main_models.CheckRamRoleResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.check_ram_role_with_options_async(role_name, request, headers, runtime)
+
+    def check_tunnel_additional_with_options(
+        self,
+        request: main_models.CheckTunnelAdditionalRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CheckTunnelAdditionalResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'CheckTunnelAdditional',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/tunnel/additional/check',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CheckTunnelAdditionalResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def check_tunnel_additional_with_options_async(
+        self,
+        request: main_models.CheckTunnelAdditionalRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CheckTunnelAdditionalResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'CheckTunnelAdditional',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/tunnel/additional/check',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CheckTunnelAdditionalResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def check_tunnel_additional(
+        self,
+        request: main_models.CheckTunnelAdditionalRequest,
+    ) -> main_models.CheckTunnelAdditionalResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.check_tunnel_additional_with_options(request, headers, runtime)
+
+    async def check_tunnel_additional_async(
+        self,
+        request: main_models.CheckTunnelAdditionalRequest,
+    ) -> main_models.CheckTunnelAdditionalResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.check_tunnel_additional_with_options_async(request, headers, runtime)
 
     def create_compute_quota_plan_with_options(
         self,
@@ -616,6 +1104,356 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.create_compute_quota_plan_with_options_async(nickname, request, headers, runtime)
+
+    def create_cross_region_replication_with_options(
+        self,
+        request: main_models.CreateCrossRegionReplicationRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateCrossRegionReplicationResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.region):
+            query['region'] = request.region
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        body = {}
+        if not DaraCore.is_null(request.backup_region):
+            body['backupRegion'] = request.backup_region
+        if not DaraCore.is_null(request.project_name):
+            body['projectName'] = request.project_name
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateCrossRegionReplication',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/crossRegionReplications',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateCrossRegionReplicationResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_cross_region_replication_with_options_async(
+        self,
+        request: main_models.CreateCrossRegionReplicationRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateCrossRegionReplicationResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.region):
+            query['region'] = request.region
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        body = {}
+        if not DaraCore.is_null(request.backup_region):
+            body['backupRegion'] = request.backup_region
+        if not DaraCore.is_null(request.project_name):
+            body['projectName'] = request.project_name
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateCrossRegionReplication',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/crossRegionReplications',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateCrossRegionReplicationResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_cross_region_replication(
+        self,
+        request: main_models.CreateCrossRegionReplicationRequest,
+    ) -> main_models.CreateCrossRegionReplicationResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.create_cross_region_replication_with_options(request, headers, runtime)
+
+    async def create_cross_region_replication_async(
+        self,
+        request: main_models.CreateCrossRegionReplicationRequest,
+    ) -> main_models.CreateCrossRegionReplicationResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.create_cross_region_replication_with_options_async(request, headers, runtime)
+
+    def create_disaster_recovery_with_options(
+        self,
+        request: main_models.CreateDisasterRecoveryRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateDisasterRecoveryResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.region):
+            query['region'] = request.region
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        body = {}
+        if not DaraCore.is_null(request.project_name):
+            body['projectName'] = request.project_name
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateDisasterRecovery',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/disasterRecoveries',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateDisasterRecoveryResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_disaster_recovery_with_options_async(
+        self,
+        request: main_models.CreateDisasterRecoveryRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateDisasterRecoveryResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.region):
+            query['region'] = request.region
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        body = {}
+        if not DaraCore.is_null(request.project_name):
+            body['projectName'] = request.project_name
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateDisasterRecovery',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/disasterRecoveries',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateDisasterRecoveryResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_disaster_recovery(
+        self,
+        request: main_models.CreateDisasterRecoveryRequest,
+    ) -> main_models.CreateDisasterRecoveryResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.create_disaster_recovery_with_options(request, headers, runtime)
+
+    async def create_disaster_recovery_async(
+        self,
+        request: main_models.CreateDisasterRecoveryRequest,
+    ) -> main_models.CreateDisasterRecoveryResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.create_disaster_recovery_with_options_async(request, headers, runtime)
+
+    def create_livy_server_with_options(
+        self,
+        request: main_models.CreateLivyServerRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateLivyServerResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.config):
+            body['config'] = request.config
+        if not DaraCore.is_null(request.name):
+            body['name'] = request.name
+        if not DaraCore.is_null(request.project_name):
+            body['projectName'] = request.project_name
+        if not DaraCore.is_null(request.quota_nick_name):
+            body['quotaNickName'] = request.quota_nick_name
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateLivyServer',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/livyserver',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateLivyServerResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_livy_server_with_options_async(
+        self,
+        request: main_models.CreateLivyServerRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateLivyServerResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.config):
+            body['config'] = request.config
+        if not DaraCore.is_null(request.name):
+            body['name'] = request.name
+        if not DaraCore.is_null(request.project_name):
+            body['projectName'] = request.project_name
+        if not DaraCore.is_null(request.quota_nick_name):
+            body['quotaNickName'] = request.quota_nick_name
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateLivyServer',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/livyserver',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateLivyServerResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_livy_server(
+        self,
+        request: main_models.CreateLivyServerRequest,
+    ) -> main_models.CreateLivyServerResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.create_livy_server_with_options(request, headers, runtime)
+
+    async def create_livy_server_async(
+        self,
+        request: main_models.CreateLivyServerRequest,
+    ) -> main_models.CreateLivyServerResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.create_livy_server_with_options_async(request, headers, runtime)
+
+    def create_materialized_view_with_options(
+        self,
+        project_name: str,
+        request: main_models.CreateMaterializedViewRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateMaterializedViewResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.schema):
+            query['schema'] = request.schema
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = request.body
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateMaterializedView',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/projects/{DaraURL.percent_encode(project_name)}/materializedViews',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateMaterializedViewResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_materialized_view_with_options_async(
+        self,
+        project_name: str,
+        request: main_models.CreateMaterializedViewRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateMaterializedViewResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.schema):
+            query['schema'] = request.schema
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = request.body
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateMaterializedView',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/projects/{DaraURL.percent_encode(project_name)}/materializedViews',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateMaterializedViewResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_materialized_view(
+        self,
+        project_name: str,
+        request: main_models.CreateMaterializedViewRequest,
+    ) -> main_models.CreateMaterializedViewResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.create_materialized_view_with_options(project_name, request, headers, runtime)
+
+    async def create_materialized_view_async(
+        self,
+        project_name: str,
+        request: main_models.CreateMaterializedViewRequest,
+    ) -> main_models.CreateMaterializedViewResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.create_materialized_view_with_options_async(project_name, request, headers, runtime)
 
     def create_mms_data_source_with_options(
         self,
@@ -1093,6 +1931,76 @@ class Client(OpenApiClient):
         headers = {}
         return await self.create_mms_timer_with_options_async(source_id, request, headers, runtime)
 
+    def create_network_link_with_options(
+        self,
+        request: main_models.CreateNetworkLinkRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateNetworkLinkResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = request.body
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateNetworkLink',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/tenants/networklinks',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateNetworkLinkResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_network_link_with_options_async(
+        self,
+        request: main_models.CreateNetworkLinkRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateNetworkLinkResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = request.body
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateNetworkLink',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/tenants/networklinks',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateNetworkLinkResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_network_link(
+        self,
+        request: main_models.CreateNetworkLinkRequest,
+    ) -> main_models.CreateNetworkLinkResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.create_network_link_with_options(request, headers, runtime)
+
+    async def create_network_link_async(
+        self,
+        request: main_models.CreateNetworkLinkRequest,
+    ) -> main_models.CreateNetworkLinkResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.create_network_link_with_options_async(request, headers, runtime)
+
     def create_package_with_options(
         self,
         project_name: str,
@@ -1419,6 +2327,88 @@ class Client(OpenApiClient):
         headers = {}
         return await self.create_quota_plan_with_options_async(nickname, request, headers, runtime)
 
+    def create_quota_routing_rule_with_options(
+        self,
+        request: main_models.CreateQuotaRoutingRuleRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateQuotaRoutingRuleResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.path_type):
+            query['pathType'] = request.path_type
+        if not DaraCore.is_null(request.quota_path):
+            query['quotaPath'] = request.quota_path
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = request.body
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateQuotaRoutingRule',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/quotaRoutingRules',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateQuotaRoutingRuleResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_quota_routing_rule_with_options_async(
+        self,
+        request: main_models.CreateQuotaRoutingRuleRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateQuotaRoutingRuleResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.path_type):
+            query['pathType'] = request.path_type
+        if not DaraCore.is_null(request.quota_path):
+            query['quotaPath'] = request.quota_path
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = request.body
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateQuotaRoutingRule',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/quotaRoutingRules',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateQuotaRoutingRuleResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_quota_routing_rule(
+        self,
+        request: main_models.CreateQuotaRoutingRuleRequest,
+    ) -> main_models.CreateQuotaRoutingRuleResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.create_quota_routing_rule_with_options(request, headers, runtime)
+
+    async def create_quota_routing_rule_async(
+        self,
+        request: main_models.CreateQuotaRoutingRuleRequest,
+    ) -> main_models.CreateQuotaRoutingRuleResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.create_quota_routing_rule_with_options_async(request, headers, runtime)
+
     def create_role_with_options(
         self,
         project_name: str,
@@ -1493,6 +2483,264 @@ class Client(OpenApiClient):
         headers = {}
         return await self.create_role_with_options_async(project_name, request, headers, runtime)
 
+    def create_schema_with_options(
+        self,
+        project_name: str,
+        schema_name: str,
+        request: main_models.CreateSchemaRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateSchemaResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.comment):
+            query['comment'] = request.comment
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateSchema',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/{DaraURL.percent_encode(project_name)}/schemas/{DaraURL.percent_encode(schema_name)}',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateSchemaResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_schema_with_options_async(
+        self,
+        project_name: str,
+        schema_name: str,
+        request: main_models.CreateSchemaRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateSchemaResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.comment):
+            query['comment'] = request.comment
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateSchema',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/{DaraURL.percent_encode(project_name)}/schemas/{DaraURL.percent_encode(schema_name)}',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateSchemaResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_schema(
+        self,
+        project_name: str,
+        schema_name: str,
+        request: main_models.CreateSchemaRequest,
+    ) -> main_models.CreateSchemaResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.create_schema_with_options(project_name, schema_name, request, headers, runtime)
+
+    async def create_schema_async(
+        self,
+        project_name: str,
+        schema_name: str,
+        request: main_models.CreateSchemaRequest,
+    ) -> main_models.CreateSchemaResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.create_schema_with_options_async(project_name, schema_name, request, headers, runtime)
+
+    def create_spark_session_with_options(
+        self,
+        request: main_models.CreateSparkSessionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateSparkSessionResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.livy_config):
+            body['livyConfig'] = request.livy_config
+        if not DaraCore.is_null(request.livy_name):
+            body['livyName'] = request.livy_name
+        if not DaraCore.is_null(request.project_name):
+            body['projectName'] = request.project_name
+        if not DaraCore.is_null(request.quota_nick_name):
+            body['quotaNickName'] = request.quota_nick_name
+        if not DaraCore.is_null(request.spark_config):
+            body['sparkConfig'] = request.spark_config
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateSparkSession',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/livyserver/sparksessions',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateSparkSessionResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_spark_session_with_options_async(
+        self,
+        request: main_models.CreateSparkSessionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateSparkSessionResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.livy_config):
+            body['livyConfig'] = request.livy_config
+        if not DaraCore.is_null(request.livy_name):
+            body['livyName'] = request.livy_name
+        if not DaraCore.is_null(request.project_name):
+            body['projectName'] = request.project_name
+        if not DaraCore.is_null(request.quota_nick_name):
+            body['quotaNickName'] = request.quota_nick_name
+        if not DaraCore.is_null(request.spark_config):
+            body['sparkConfig'] = request.spark_config
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateSparkSession',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/livyserver/sparksessions',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateSparkSessionResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_spark_session(
+        self,
+        request: main_models.CreateSparkSessionRequest,
+    ) -> main_models.CreateSparkSessionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.create_spark_session_with_options(request, headers, runtime)
+
+    async def create_spark_session_async(
+        self,
+        request: main_models.CreateSparkSessionRequest,
+    ) -> main_models.CreateSparkSessionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.create_spark_session_with_options_async(request, headers, runtime)
+
+    def create_tenant_role_with_options(
+        self,
+        request: main_models.CreateTenantRoleRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateTenantRoleResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.region):
+            query['region'] = request.region
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = request.body
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateTenantRole',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/tenants/roles/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateTenantRoleResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_tenant_role_with_options_async(
+        self,
+        request: main_models.CreateTenantRoleRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateTenantRoleResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.region):
+            query['region'] = request.region
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = request.body
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateTenantRole',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/tenants/roles/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateTenantRoleResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_tenant_role(
+        self,
+        request: main_models.CreateTenantRoleRequest,
+    ) -> main_models.CreateTenantRoleResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.create_tenant_role_with_options(request, headers, runtime)
+
+    async def create_tenant_role_async(
+        self,
+        request: main_models.CreateTenantRoleRequest,
+    ) -> main_models.CreateTenantRoleResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.create_tenant_role_with_options_async(request, headers, runtime)
+
     def delete_compute_quota_plan_with_options(
         self,
         nickname: str,
@@ -1562,6 +2810,322 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.delete_compute_quota_plan_with_options_async(nickname, plan_name, headers, runtime)
+
+    def delete_cross_region_replication_with_options(
+        self,
+        project_name: str,
+        request: main_models.DeleteCrossRegionReplicationRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteCrossRegionReplicationResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteCrossRegionReplication',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/crossRegionReplications/{DaraURL.percent_encode(project_name)}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteCrossRegionReplicationResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def delete_cross_region_replication_with_options_async(
+        self,
+        project_name: str,
+        request: main_models.DeleteCrossRegionReplicationRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteCrossRegionReplicationResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteCrossRegionReplication',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/crossRegionReplications/{DaraURL.percent_encode(project_name)}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteCrossRegionReplicationResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def delete_cross_region_replication(
+        self,
+        project_name: str,
+        request: main_models.DeleteCrossRegionReplicationRequest,
+    ) -> main_models.DeleteCrossRegionReplicationResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.delete_cross_region_replication_with_options(project_name, request, headers, runtime)
+
+    async def delete_cross_region_replication_async(
+        self,
+        project_name: str,
+        request: main_models.DeleteCrossRegionReplicationRequest,
+    ) -> main_models.DeleteCrossRegionReplicationResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.delete_cross_region_replication_with_options_async(project_name, request, headers, runtime)
+
+    def delete_disaster_recovery_with_options(
+        self,
+        project_name: str,
+        request: main_models.DeleteDisasterRecoveryRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteDisasterRecoveryResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteDisasterRecovery',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/disasterRecoveries/{DaraURL.percent_encode(project_name)}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteDisasterRecoveryResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def delete_disaster_recovery_with_options_async(
+        self,
+        project_name: str,
+        request: main_models.DeleteDisasterRecoveryRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteDisasterRecoveryResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteDisasterRecovery',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/disasterRecoveries/{DaraURL.percent_encode(project_name)}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteDisasterRecoveryResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def delete_disaster_recovery(
+        self,
+        project_name: str,
+        request: main_models.DeleteDisasterRecoveryRequest,
+    ) -> main_models.DeleteDisasterRecoveryResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.delete_disaster_recovery_with_options(project_name, request, headers, runtime)
+
+    async def delete_disaster_recovery_async(
+        self,
+        project_name: str,
+        request: main_models.DeleteDisasterRecoveryRequest,
+    ) -> main_models.DeleteDisasterRecoveryResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.delete_disaster_recovery_with_options_async(project_name, request, headers, runtime)
+
+    def delete_livy_server_with_options(
+        self,
+        livy_server_name: str,
+        request: main_models.DeleteLivyServerRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteLivyServerResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteLivyServer',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/livyserver/{DaraURL.percent_encode(livy_server_name)}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteLivyServerResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def delete_livy_server_with_options_async(
+        self,
+        livy_server_name: str,
+        request: main_models.DeleteLivyServerRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteLivyServerResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteLivyServer',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/livyserver/{DaraURL.percent_encode(livy_server_name)}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteLivyServerResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def delete_livy_server(
+        self,
+        livy_server_name: str,
+        request: main_models.DeleteLivyServerRequest,
+    ) -> main_models.DeleteLivyServerResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.delete_livy_server_with_options(livy_server_name, request, headers, runtime)
+
+    async def delete_livy_server_async(
+        self,
+        livy_server_name: str,
+        request: main_models.DeleteLivyServerRequest,
+    ) -> main_models.DeleteLivyServerResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.delete_livy_server_with_options_async(livy_server_name, request, headers, runtime)
+
+    def delete_materialized_view_with_options(
+        self,
+        project_name: str,
+        name: str,
+        request: main_models.DeleteMaterializedViewRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteMaterializedViewResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.schema):
+            query['schema'] = request.schema
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteMaterializedView',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/projects/{DaraURL.percent_encode(project_name)}/materializedViews/{DaraURL.percent_encode(name)}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteMaterializedViewResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def delete_materialized_view_with_options_async(
+        self,
+        project_name: str,
+        name: str,
+        request: main_models.DeleteMaterializedViewRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteMaterializedViewResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.schema):
+            query['schema'] = request.schema
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteMaterializedView',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/projects/{DaraURL.percent_encode(project_name)}/materializedViews/{DaraURL.percent_encode(name)}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteMaterializedViewResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def delete_materialized_view(
+        self,
+        project_name: str,
+        name: str,
+        request: main_models.DeleteMaterializedViewRequest,
+    ) -> main_models.DeleteMaterializedViewResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.delete_materialized_view_with_options(project_name, name, request, headers, runtime)
+
+    async def delete_materialized_view_async(
+        self,
+        project_name: str,
+        name: str,
+        request: main_models.DeleteMaterializedViewRequest,
+    ) -> main_models.DeleteMaterializedViewResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.delete_materialized_view_with_options_async(project_name, name, request, headers, runtime)
 
     def delete_mms_data_source_with_options(
         self,
@@ -2013,6 +3577,1244 @@ class Client(OpenApiClient):
         headers = {}
         return await self.delete_role_with_options_async(project_name, role_name, request, headers, runtime)
 
+    def delete_schema_with_options(
+        self,
+        project_name: str,
+        schema_name: str,
+        request: main_models.DeleteSchemaRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteSchemaResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteSchema',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/{DaraURL.percent_encode(project_name)}/schemas/{DaraURL.percent_encode(schema_name)}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteSchemaResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def delete_schema_with_options_async(
+        self,
+        project_name: str,
+        schema_name: str,
+        request: main_models.DeleteSchemaRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteSchemaResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteSchema',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/{DaraURL.percent_encode(project_name)}/schemas/{DaraURL.percent_encode(schema_name)}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteSchemaResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def delete_schema(
+        self,
+        project_name: str,
+        schema_name: str,
+        request: main_models.DeleteSchemaRequest,
+    ) -> main_models.DeleteSchemaResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.delete_schema_with_options(project_name, schema_name, request, headers, runtime)
+
+    async def delete_schema_async(
+        self,
+        project_name: str,
+        schema_name: str,
+        request: main_models.DeleteSchemaRequest,
+    ) -> main_models.DeleteSchemaResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.delete_schema_with_options_async(project_name, schema_name, request, headers, runtime)
+
+    def describe_regions_with_options(
+        self,
+        request: main_models.DescribeRegionsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeRegionsResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeRegions',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/spi/regions',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeRegionsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def describe_regions_with_options_async(
+        self,
+        request: main_models.DescribeRegionsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeRegionsResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeRegions',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/spi/regions',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeRegionsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def describe_regions(
+        self,
+        request: main_models.DescribeRegionsRequest,
+    ) -> main_models.DescribeRegionsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.describe_regions_with_options(request, headers, runtime)
+
+    async def describe_regions_async(
+        self,
+        request: main_models.DescribeRegionsRequest,
+    ) -> main_models.DescribeRegionsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.describe_regions_with_options_async(request, headers, runtime)
+
+    def exist_lx_resources_with_options(
+        self,
+        commodity_code: str,
+        request: main_models.ExistLxResourcesRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ExistLxResourcesResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'ExistLxResources',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/lxResources/{DaraURL.percent_encode(commodity_code)}/exist',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ExistLxResourcesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def exist_lx_resources_with_options_async(
+        self,
+        commodity_code: str,
+        request: main_models.ExistLxResourcesRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ExistLxResourcesResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'ExistLxResources',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/lxResources/{DaraURL.percent_encode(commodity_code)}/exist',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ExistLxResourcesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def exist_lx_resources(
+        self,
+        commodity_code: str,
+        request: main_models.ExistLxResourcesRequest,
+    ) -> main_models.ExistLxResourcesResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.exist_lx_resources_with_options(commodity_code, request, headers, runtime)
+
+    async def exist_lx_resources_async(
+        self,
+        commodity_code: str,
+        request: main_models.ExistLxResourcesRequest,
+    ) -> main_models.ExistLxResourcesResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.exist_lx_resources_with_options_async(commodity_code, request, headers, runtime)
+
+    def get_acl_auth_info_with_options(
+        self,
+        project_name: str,
+        request: main_models.GetAclAuthInfoRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAclAuthInfoResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.action_type):
+            query['actionType'] = request.action_type
+        if not DaraCore.is_null(request.object_type):
+            query['objectType'] = request.object_type
+        if not DaraCore.is_null(request.schema_name):
+            query['schemaName'] = request.schema_name
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = request.body
+        )
+        params = open_api_util_models.Params(
+            action = 'GetAclAuthInfo',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/{DaraURL.percent_encode(project_name)}/auth',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAclAuthInfoResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_acl_auth_info_with_options_async(
+        self,
+        project_name: str,
+        request: main_models.GetAclAuthInfoRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAclAuthInfoResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.action_type):
+            query['actionType'] = request.action_type
+        if not DaraCore.is_null(request.object_type):
+            query['objectType'] = request.object_type
+        if not DaraCore.is_null(request.schema_name):
+            query['schemaName'] = request.schema_name
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = request.body
+        )
+        params = open_api_util_models.Params(
+            action = 'GetAclAuthInfo',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/{DaraURL.percent_encode(project_name)}/auth',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAclAuthInfoResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_acl_auth_info(
+        self,
+        project_name: str,
+        request: main_models.GetAclAuthInfoRequest,
+    ) -> main_models.GetAclAuthInfoResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_acl_auth_info_with_options(project_name, request, headers, runtime)
+
+    async def get_acl_auth_info_async(
+        self,
+        project_name: str,
+        request: main_models.GetAclAuthInfoRequest,
+    ) -> main_models.GetAclAuthInfoResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_acl_auth_info_with_options_async(project_name, request, headers, runtime)
+
+    def get_auto_cluster_estimated_utility_with_options(
+        self,
+        request: main_models.GetAutoClusterEstimatedUtilityRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAutoClusterEstimatedUtilityResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.date):
+            query['date'] = request.date
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetAutoClusterEstimatedUtility',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/autoCluster/estimatedUtility',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAutoClusterEstimatedUtilityResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_auto_cluster_estimated_utility_with_options_async(
+        self,
+        request: main_models.GetAutoClusterEstimatedUtilityRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAutoClusterEstimatedUtilityResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.date):
+            query['date'] = request.date
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetAutoClusterEstimatedUtility',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/autoCluster/estimatedUtility',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAutoClusterEstimatedUtilityResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_auto_cluster_estimated_utility(
+        self,
+        request: main_models.GetAutoClusterEstimatedUtilityRequest,
+    ) -> main_models.GetAutoClusterEstimatedUtilityResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_auto_cluster_estimated_utility_with_options(request, headers, runtime)
+
+    async def get_auto_cluster_estimated_utility_async(
+        self,
+        request: main_models.GetAutoClusterEstimatedUtilityRequest,
+    ) -> main_models.GetAutoClusterEstimatedUtilityResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_auto_cluster_estimated_utility_with_options_async(request, headers, runtime)
+
+    def get_auto_cluster_estimated_utility_by_project_with_options(
+        self,
+        project: str,
+        request: main_models.GetAutoClusterEstimatedUtilityByProjectRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAutoClusterEstimatedUtilityByProjectResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.date):
+            query['date'] = request.date
+        if not DaraCore.is_null(request.schema):
+            query['schema'] = request.schema
+        if not DaraCore.is_null(request.table):
+            query['table'] = request.table
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetAutoClusterEstimatedUtilityByProject',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/{DaraURL.percent_encode(project)}/autoCluster/estimatedUtility',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAutoClusterEstimatedUtilityByProjectResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_auto_cluster_estimated_utility_by_project_with_options_async(
+        self,
+        project: str,
+        request: main_models.GetAutoClusterEstimatedUtilityByProjectRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAutoClusterEstimatedUtilityByProjectResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.date):
+            query['date'] = request.date
+        if not DaraCore.is_null(request.schema):
+            query['schema'] = request.schema
+        if not DaraCore.is_null(request.table):
+            query['table'] = request.table
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetAutoClusterEstimatedUtilityByProject',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/{DaraURL.percent_encode(project)}/autoCluster/estimatedUtility',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAutoClusterEstimatedUtilityByProjectResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_auto_cluster_estimated_utility_by_project(
+        self,
+        project: str,
+        request: main_models.GetAutoClusterEstimatedUtilityByProjectRequest,
+    ) -> main_models.GetAutoClusterEstimatedUtilityByProjectResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_auto_cluster_estimated_utility_by_project_with_options(project, request, headers, runtime)
+
+    async def get_auto_cluster_estimated_utility_by_project_async(
+        self,
+        project: str,
+        request: main_models.GetAutoClusterEstimatedUtilityByProjectRequest,
+    ) -> main_models.GetAutoClusterEstimatedUtilityByProjectResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_auto_cluster_estimated_utility_by_project_with_options_async(project, request, headers, runtime)
+
+    def get_auto_cluster_info_with_options(
+        self,
+        project: str,
+        table: str,
+        request: main_models.GetAutoClusterInfoRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAutoClusterInfoResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.schema):
+            query['schema'] = request.schema
+        if not DaraCore.is_null(request.since_created):
+            query['sinceCreated'] = request.since_created
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetAutoClusterInfo',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/{DaraURL.percent_encode(project)}/tables/{DaraURL.percent_encode(table)}/autoCluster/info',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAutoClusterInfoResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_auto_cluster_info_with_options_async(
+        self,
+        project: str,
+        table: str,
+        request: main_models.GetAutoClusterInfoRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAutoClusterInfoResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.schema):
+            query['schema'] = request.schema
+        if not DaraCore.is_null(request.since_created):
+            query['sinceCreated'] = request.since_created
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetAutoClusterInfo',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/{DaraURL.percent_encode(project)}/tables/{DaraURL.percent_encode(table)}/autoCluster/info',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAutoClusterInfoResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_auto_cluster_info(
+        self,
+        project: str,
+        table: str,
+        request: main_models.GetAutoClusterInfoRequest,
+    ) -> main_models.GetAutoClusterInfoResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_auto_cluster_info_with_options(project, table, request, headers, runtime)
+
+    async def get_auto_cluster_info_async(
+        self,
+        project: str,
+        table: str,
+        request: main_models.GetAutoClusterInfoRequest,
+    ) -> main_models.GetAutoClusterInfoResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_auto_cluster_info_with_options_async(project, table, request, headers, runtime)
+
+    def get_auto_cluster_suggestion_with_options(
+        self,
+        project: str,
+        table: str,
+        request: main_models.GetAutoClusterSuggestionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAutoClusterSuggestionResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.date):
+            query['date'] = request.date
+        if not DaraCore.is_null(request.schema):
+            query['schema'] = request.schema
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetAutoClusterSuggestion',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/{DaraURL.percent_encode(project)}/tables/{DaraURL.percent_encode(table)}/autoCluster/suggestion',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAutoClusterSuggestionResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_auto_cluster_suggestion_with_options_async(
+        self,
+        project: str,
+        table: str,
+        request: main_models.GetAutoClusterSuggestionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAutoClusterSuggestionResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.date):
+            query['date'] = request.date
+        if not DaraCore.is_null(request.schema):
+            query['schema'] = request.schema
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetAutoClusterSuggestion',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/{DaraURL.percent_encode(project)}/tables/{DaraURL.percent_encode(table)}/autoCluster/suggestion',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAutoClusterSuggestionResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_auto_cluster_suggestion(
+        self,
+        project: str,
+        table: str,
+        request: main_models.GetAutoClusterSuggestionRequest,
+    ) -> main_models.GetAutoClusterSuggestionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_auto_cluster_suggestion_with_options(project, table, request, headers, runtime)
+
+    async def get_auto_cluster_suggestion_async(
+        self,
+        project: str,
+        table: str,
+        request: main_models.GetAutoClusterSuggestionRequest,
+    ) -> main_models.GetAutoClusterSuggestionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_auto_cluster_suggestion_with_options_async(project, table, request, headers, runtime)
+
+    def get_auto_cluster_utility_with_options(
+        self,
+        request: main_models.GetAutoClusterUtilityRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAutoClusterUtilityResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.since_created):
+            query['sinceCreated'] = request.since_created
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetAutoClusterUtility',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/autoCluster/utility',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAutoClusterUtilityResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_auto_cluster_utility_with_options_async(
+        self,
+        request: main_models.GetAutoClusterUtilityRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAutoClusterUtilityResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.since_created):
+            query['sinceCreated'] = request.since_created
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetAutoClusterUtility',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/autoCluster/utility',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAutoClusterUtilityResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_auto_cluster_utility(
+        self,
+        request: main_models.GetAutoClusterUtilityRequest,
+    ) -> main_models.GetAutoClusterUtilityResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_auto_cluster_utility_with_options(request, headers, runtime)
+
+    async def get_auto_cluster_utility_async(
+        self,
+        request: main_models.GetAutoClusterUtilityRequest,
+    ) -> main_models.GetAutoClusterUtilityResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_auto_cluster_utility_with_options_async(request, headers, runtime)
+
+    def get_auto_cluster_utility_by_project_with_options(
+        self,
+        project: str,
+        request: main_models.GetAutoClusterUtilityByProjectRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAutoClusterUtilityByProjectResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.schema):
+            query['schema'] = request.schema
+        if not DaraCore.is_null(request.since_created):
+            query['sinceCreated'] = request.since_created
+        if not DaraCore.is_null(request.table):
+            query['table'] = request.table
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetAutoClusterUtilityByProject',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/{DaraURL.percent_encode(project)}/autoCluster/utility',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAutoClusterUtilityByProjectResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_auto_cluster_utility_by_project_with_options_async(
+        self,
+        project: str,
+        request: main_models.GetAutoClusterUtilityByProjectRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAutoClusterUtilityByProjectResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.schema):
+            query['schema'] = request.schema
+        if not DaraCore.is_null(request.since_created):
+            query['sinceCreated'] = request.since_created
+        if not DaraCore.is_null(request.table):
+            query['table'] = request.table
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetAutoClusterUtilityByProject',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/{DaraURL.percent_encode(project)}/autoCluster/utility',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAutoClusterUtilityByProjectResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_auto_cluster_utility_by_project(
+        self,
+        project: str,
+        request: main_models.GetAutoClusterUtilityByProjectRequest,
+    ) -> main_models.GetAutoClusterUtilityByProjectResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_auto_cluster_utility_by_project_with_options(project, request, headers, runtime)
+
+    async def get_auto_cluster_utility_by_project_async(
+        self,
+        project: str,
+        request: main_models.GetAutoClusterUtilityByProjectRequest,
+    ) -> main_models.GetAutoClusterUtilityByProjectResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_auto_cluster_utility_by_project_with_options_async(project, request, headers, runtime)
+
+    def get_auto_mv_detail_with_options(
+        self,
+        project: str,
+        name: str,
+        request: main_models.GetAutoMvDetailRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAutoMvDetailResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.schema):
+            query['schema'] = request.schema
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetAutoMvDetail',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/projects/{DaraURL.percent_encode(project)}/autoMv/{DaraURL.percent_encode(name)}/detail',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAutoMvDetailResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_auto_mv_detail_with_options_async(
+        self,
+        project: str,
+        name: str,
+        request: main_models.GetAutoMvDetailRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAutoMvDetailResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.schema):
+            query['schema'] = request.schema
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetAutoMvDetail',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/projects/{DaraURL.percent_encode(project)}/autoMv/{DaraURL.percent_encode(name)}/detail',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAutoMvDetailResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_auto_mv_detail(
+        self,
+        project: str,
+        name: str,
+        request: main_models.GetAutoMvDetailRequest,
+    ) -> main_models.GetAutoMvDetailResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_auto_mv_detail_with_options(project, name, request, headers, runtime)
+
+    async def get_auto_mv_detail_async(
+        self,
+        project: str,
+        name: str,
+        request: main_models.GetAutoMvDetailRequest,
+    ) -> main_models.GetAutoMvDetailResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_auto_mv_detail_with_options_async(project, name, request, headers, runtime)
+
+    def get_auto_mv_utility_with_options(
+        self,
+        request: main_models.GetAutoMvUtilityRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAutoMvUtilityResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.from_):
+            query['from'] = request.from_
+        if not DaraCore.is_null(request.to):
+            query['to'] = request.to
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetAutoMvUtility',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/projects/autoMv/utility',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAutoMvUtilityResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_auto_mv_utility_with_options_async(
+        self,
+        request: main_models.GetAutoMvUtilityRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAutoMvUtilityResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.from_):
+            query['from'] = request.from_
+        if not DaraCore.is_null(request.to):
+            query['to'] = request.to
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetAutoMvUtility',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/projects/autoMv/utility',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAutoMvUtilityResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_auto_mv_utility(
+        self,
+        request: main_models.GetAutoMvUtilityRequest,
+    ) -> main_models.GetAutoMvUtilityResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_auto_mv_utility_with_options(request, headers, runtime)
+
+    async def get_auto_mv_utility_async(
+        self,
+        request: main_models.GetAutoMvUtilityRequest,
+    ) -> main_models.GetAutoMvUtilityResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_auto_mv_utility_with_options_async(request, headers, runtime)
+
+    def get_auto_mv_utility_by_project_with_options(
+        self,
+        project: str,
+        request: main_models.GetAutoMvUtilityByProjectRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAutoMvUtilityByProjectResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.from_):
+            query['from'] = request.from_
+        if not DaraCore.is_null(request.to):
+            query['to'] = request.to
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetAutoMvUtilityByProject',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/projects/{DaraURL.percent_encode(project)}/autoMv/utility',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAutoMvUtilityByProjectResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_auto_mv_utility_by_project_with_options_async(
+        self,
+        project: str,
+        request: main_models.GetAutoMvUtilityByProjectRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAutoMvUtilityByProjectResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.from_):
+            query['from'] = request.from_
+        if not DaraCore.is_null(request.to):
+            query['to'] = request.to
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetAutoMvUtilityByProject',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/projects/{DaraURL.percent_encode(project)}/autoMv/utility',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAutoMvUtilityByProjectResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_auto_mv_utility_by_project(
+        self,
+        project: str,
+        request: main_models.GetAutoMvUtilityByProjectRequest,
+    ) -> main_models.GetAutoMvUtilityByProjectResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_auto_mv_utility_by_project_with_options(project, request, headers, runtime)
+
+    async def get_auto_mv_utility_by_project_async(
+        self,
+        project: str,
+        request: main_models.GetAutoMvUtilityByProjectRequest,
+    ) -> main_models.GetAutoMvUtilityByProjectResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_auto_mv_utility_by_project_with_options_async(project, request, headers, runtime)
+
+    def get_auto_mv_utility_trend_with_options(
+        self,
+        request: main_models.GetAutoMvUtilityTrendRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAutoMvUtilityTrendResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.from_):
+            query['from'] = request.from_
+        if not DaraCore.is_null(request.is_accumulate):
+            query['isAccumulate'] = request.is_accumulate
+        if not DaraCore.is_null(request.to):
+            query['to'] = request.to
+        if not DaraCore.is_null(request.type):
+            query['type'] = request.type
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetAutoMvUtilityTrend',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/projects/autoMv/trend',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAutoMvUtilityTrendResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_auto_mv_utility_trend_with_options_async(
+        self,
+        request: main_models.GetAutoMvUtilityTrendRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAutoMvUtilityTrendResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.from_):
+            query['from'] = request.from_
+        if not DaraCore.is_null(request.is_accumulate):
+            query['isAccumulate'] = request.is_accumulate
+        if not DaraCore.is_null(request.to):
+            query['to'] = request.to
+        if not DaraCore.is_null(request.type):
+            query['type'] = request.type
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetAutoMvUtilityTrend',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/projects/autoMv/trend',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAutoMvUtilityTrendResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_auto_mv_utility_trend(
+        self,
+        request: main_models.GetAutoMvUtilityTrendRequest,
+    ) -> main_models.GetAutoMvUtilityTrendResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_auto_mv_utility_trend_with_options(request, headers, runtime)
+
+    async def get_auto_mv_utility_trend_async(
+        self,
+        request: main_models.GetAutoMvUtilityTrendRequest,
+    ) -> main_models.GetAutoMvUtilityTrendResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_auto_mv_utility_trend_with_options_async(request, headers, runtime)
+
+    def get_auto_mv_utility_trend_by_project_with_options(
+        self,
+        project: str,
+        request: main_models.GetAutoMvUtilityTrendByProjectRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAutoMvUtilityTrendByProjectResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.from_):
+            query['from'] = request.from_
+        if not DaraCore.is_null(request.is_accumulate):
+            query['isAccumulate'] = request.is_accumulate
+        if not DaraCore.is_null(request.to):
+            query['to'] = request.to
+        if not DaraCore.is_null(request.type):
+            query['type'] = request.type
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetAutoMvUtilityTrendByProject',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/projects/{DaraURL.percent_encode(project)}/autoMv/trend',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAutoMvUtilityTrendByProjectResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_auto_mv_utility_trend_by_project_with_options_async(
+        self,
+        project: str,
+        request: main_models.GetAutoMvUtilityTrendByProjectRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAutoMvUtilityTrendByProjectResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.from_):
+            query['from'] = request.from_
+        if not DaraCore.is_null(request.is_accumulate):
+            query['isAccumulate'] = request.is_accumulate
+        if not DaraCore.is_null(request.to):
+            query['to'] = request.to
+        if not DaraCore.is_null(request.type):
+            query['type'] = request.type
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetAutoMvUtilityTrendByProject',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/projects/{DaraURL.percent_encode(project)}/autoMv/trend',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAutoMvUtilityTrendByProjectResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_auto_mv_utility_trend_by_project(
+        self,
+        project: str,
+        request: main_models.GetAutoMvUtilityTrendByProjectRequest,
+    ) -> main_models.GetAutoMvUtilityTrendByProjectResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_auto_mv_utility_trend_by_project_with_options(project, request, headers, runtime)
+
+    async def get_auto_mv_utility_trend_by_project_async(
+        self,
+        project: str,
+        request: main_models.GetAutoMvUtilityTrendByProjectRequest,
+    ) -> main_models.GetAutoMvUtilityTrendByProjectResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_auto_mv_utility_trend_by_project_with_options_async(project, request, headers, runtime)
+
     def get_compute_effective_plan_with_options(
         self,
         nickname: str,
@@ -2317,6 +5119,862 @@ class Client(OpenApiClient):
         headers = {}
         return await self.get_conversation_messages_with_options_async(conversation_id, request, headers, runtime)
 
+    def get_cross_region_replication_trends_with_options(
+        self,
+        project_name: str,
+        request: main_models.GetCrossRegionReplicationTrendsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetCrossRegionReplicationTrendsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.backup_region):
+            query['backupRegion'] = request.backup_region
+        if not DaraCore.is_null(request.end_date):
+            query['endDate'] = request.end_date
+        if not DaraCore.is_null(request.start_date):
+            query['startDate'] = request.start_date
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetCrossRegionReplicationTrends',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/crossRegionReplications/{DaraURL.percent_encode(project_name)}/repTrends',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetCrossRegionReplicationTrendsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_cross_region_replication_trends_with_options_async(
+        self,
+        project_name: str,
+        request: main_models.GetCrossRegionReplicationTrendsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetCrossRegionReplicationTrendsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.backup_region):
+            query['backupRegion'] = request.backup_region
+        if not DaraCore.is_null(request.end_date):
+            query['endDate'] = request.end_date
+        if not DaraCore.is_null(request.start_date):
+            query['startDate'] = request.start_date
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetCrossRegionReplicationTrends',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/crossRegionReplications/{DaraURL.percent_encode(project_name)}/repTrends',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetCrossRegionReplicationTrendsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_cross_region_replication_trends(
+        self,
+        project_name: str,
+        request: main_models.GetCrossRegionReplicationTrendsRequest,
+    ) -> main_models.GetCrossRegionReplicationTrendsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_cross_region_replication_trends_with_options(project_name, request, headers, runtime)
+
+    async def get_cross_region_replication_trends_async(
+        self,
+        project_name: str,
+        request: main_models.GetCrossRegionReplicationTrendsRequest,
+    ) -> main_models.GetCrossRegionReplicationTrendsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_cross_region_replication_trends_with_options_async(project_name, request, headers, runtime)
+
+    def get_ecs_quota_usage_with_options(
+        self,
+        nickname: str,
+        request: main_models.GetEcsQuotaUsageRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetEcsQuotaUsageResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.agg_method):
+            query['aggMethod'] = request.agg_method
+        if not DaraCore.is_null(request.from_):
+            query['from'] = request.from_
+        if not DaraCore.is_null(request.region):
+            query['region'] = request.region
+        if not DaraCore.is_null(request.sub_quota_nickname):
+            query['subQuotaNickname'] = request.sub_quota_nickname
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        if not DaraCore.is_null(request.to):
+            query['to'] = request.to
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetEcsQuotaUsage',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/quotas/ecs/{DaraURL.percent_encode(nickname)}/usage',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetEcsQuotaUsageResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_ecs_quota_usage_with_options_async(
+        self,
+        nickname: str,
+        request: main_models.GetEcsQuotaUsageRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetEcsQuotaUsageResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.agg_method):
+            query['aggMethod'] = request.agg_method
+        if not DaraCore.is_null(request.from_):
+            query['from'] = request.from_
+        if not DaraCore.is_null(request.region):
+            query['region'] = request.region
+        if not DaraCore.is_null(request.sub_quota_nickname):
+            query['subQuotaNickname'] = request.sub_quota_nickname
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        if not DaraCore.is_null(request.to):
+            query['to'] = request.to
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetEcsQuotaUsage',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/quotas/ecs/{DaraURL.percent_encode(nickname)}/usage',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetEcsQuotaUsageResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_ecs_quota_usage(
+        self,
+        nickname: str,
+        request: main_models.GetEcsQuotaUsageRequest,
+    ) -> main_models.GetEcsQuotaUsageResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_ecs_quota_usage_with_options(nickname, request, headers, runtime)
+
+    async def get_ecs_quota_usage_async(
+        self,
+        nickname: str,
+        request: main_models.GetEcsQuotaUsageRequest,
+    ) -> main_models.GetEcsQuotaUsageResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_ecs_quota_usage_with_options_async(nickname, request, headers, runtime)
+
+    def get_effective_plan_with_options(
+        self,
+        nickname: str,
+        request: main_models.GetEffectivePlanRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetEffectivePlanResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.region):
+            query['region'] = request.region
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetEffectivePlan',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/quotas/{DaraURL.percent_encode(nickname)}/effectivePlan/',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetEffectivePlanResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_effective_plan_with_options_async(
+        self,
+        nickname: str,
+        request: main_models.GetEffectivePlanRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetEffectivePlanResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.region):
+            query['region'] = request.region
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetEffectivePlan',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/quotas/{DaraURL.percent_encode(nickname)}/effectivePlan/',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetEffectivePlanResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_effective_plan(
+        self,
+        nickname: str,
+        request: main_models.GetEffectivePlanRequest,
+    ) -> main_models.GetEffectivePlanResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_effective_plan_with_options(nickname, request, headers, runtime)
+
+    async def get_effective_plan_async(
+        self,
+        nickname: str,
+        request: main_models.GetEffectivePlanRequest,
+    ) -> main_models.GetEffectivePlanResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_effective_plan_with_options_async(nickname, request, headers, runtime)
+
+    def get_exist_user_resource_region_with_options(
+        self,
+        request: main_models.GetExistUserResourceRegionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetExistUserResourceRegionResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.billing_method):
+            query['billingMethod'] = request.billing_method
+        if not DaraCore.is_null(request.region_id):
+            query['regionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetExistUserResourceRegion',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/userResources/regions',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetExistUserResourceRegionResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_exist_user_resource_region_with_options_async(
+        self,
+        request: main_models.GetExistUserResourceRegionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetExistUserResourceRegionResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.billing_method):
+            query['billingMethod'] = request.billing_method
+        if not DaraCore.is_null(request.region_id):
+            query['regionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetExistUserResourceRegion',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/userResources/regions',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetExistUserResourceRegionResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_exist_user_resource_region(
+        self,
+        request: main_models.GetExistUserResourceRegionRequest,
+    ) -> main_models.GetExistUserResourceRegionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_exist_user_resource_region_with_options(request, headers, runtime)
+
+    async def get_exist_user_resource_region_async(
+        self,
+        request: main_models.GetExistUserResourceRegionRequest,
+    ) -> main_models.GetExistUserResourceRegionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_exist_user_resource_region_with_options_async(request, headers, runtime)
+
+    def get_function_info_with_options(
+        self,
+        project_name: str,
+        function_name: str,
+        request: main_models.GetFunctionInfoRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetFunctionInfoResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.schema_name):
+            query['schemaName'] = request.schema_name
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetFunctionInfo',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/{DaraURL.percent_encode(project_name)}/functions/{DaraURL.percent_encode(function_name)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetFunctionInfoResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_function_info_with_options_async(
+        self,
+        project_name: str,
+        function_name: str,
+        request: main_models.GetFunctionInfoRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetFunctionInfoResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.schema_name):
+            query['schemaName'] = request.schema_name
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetFunctionInfo',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/{DaraURL.percent_encode(project_name)}/functions/{DaraURL.percent_encode(function_name)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetFunctionInfoResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_function_info(
+        self,
+        project_name: str,
+        function_name: str,
+        request: main_models.GetFunctionInfoRequest,
+    ) -> main_models.GetFunctionInfoResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_function_info_with_options(project_name, function_name, request, headers, runtime)
+
+    async def get_function_info_async(
+        self,
+        project_name: str,
+        function_name: str,
+        request: main_models.GetFunctionInfoRequest,
+    ) -> main_models.GetFunctionInfoResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_function_info_with_options_async(project_name, function_name, request, headers, runtime)
+
+    def get_if_support_multi_az_with_options(
+        self,
+        request: main_models.GetIfSupportMultiAzRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetIfSupportMultiAzResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetIfSupportMultiAz',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/multiAz/support',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetIfSupportMultiAzResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_if_support_multi_az_with_options_async(
+        self,
+        request: main_models.GetIfSupportMultiAzRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetIfSupportMultiAzResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetIfSupportMultiAz',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/multiAz/support',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetIfSupportMultiAzResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_if_support_multi_az(
+        self,
+        request: main_models.GetIfSupportMultiAzRequest,
+    ) -> main_models.GetIfSupportMultiAzResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_if_support_multi_az_with_options(request, headers, runtime)
+
+    async def get_if_support_multi_az_async(
+        self,
+        request: main_models.GetIfSupportMultiAzRequest,
+    ) -> main_models.GetIfSupportMultiAzResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_if_support_multi_az_with_options_async(request, headers, runtime)
+
+    def get_image_with_options(
+        self,
+        name: str,
+        request: main_models.GetImageRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetImageResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.type):
+            query['type'] = request.type
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetImage',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/images/{DaraURL.percent_encode(name)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetImageResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_image_with_options_async(
+        self,
+        name: str,
+        request: main_models.GetImageRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetImageResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.type):
+            query['type'] = request.type
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetImage',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/images/{DaraURL.percent_encode(name)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetImageResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_image(
+        self,
+        name: str,
+        request: main_models.GetImageRequest,
+    ) -> main_models.GetImageResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_image_with_options(name, request, headers, runtime)
+
+    async def get_image_async(
+        self,
+        name: str,
+        request: main_models.GetImageRequest,
+    ) -> main_models.GetImageResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_image_with_options_async(name, request, headers, runtime)
+
+    def get_job_analyze_quota_distribution_with_options(
+        self,
+        request: main_models.GetJobAnalyzeQuotaDistributionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetJobAnalyzeQuotaDistributionResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.instance_id):
+            query['instanceId'] = request.instance_id
+        if not DaraCore.is_null(request.project):
+            query['project'] = request.project
+        if not DaraCore.is_null(request.quota_nickname):
+            query['quotaNickname'] = request.quota_nickname
+        if not DaraCore.is_null(request.region):
+            query['region'] = request.region
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        if not DaraCore.is_null(request.timestamp):
+            query['timestamp'] = request.timestamp
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetJobAnalyzeQuotaDistribution',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/jobs/analyze/quota/distribution',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetJobAnalyzeQuotaDistributionResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_job_analyze_quota_distribution_with_options_async(
+        self,
+        request: main_models.GetJobAnalyzeQuotaDistributionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetJobAnalyzeQuotaDistributionResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.instance_id):
+            query['instanceId'] = request.instance_id
+        if not DaraCore.is_null(request.project):
+            query['project'] = request.project
+        if not DaraCore.is_null(request.quota_nickname):
+            query['quotaNickname'] = request.quota_nickname
+        if not DaraCore.is_null(request.region):
+            query['region'] = request.region
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        if not DaraCore.is_null(request.timestamp):
+            query['timestamp'] = request.timestamp
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetJobAnalyzeQuotaDistribution',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/jobs/analyze/quota/distribution',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetJobAnalyzeQuotaDistributionResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_job_analyze_quota_distribution(
+        self,
+        request: main_models.GetJobAnalyzeQuotaDistributionRequest,
+    ) -> main_models.GetJobAnalyzeQuotaDistributionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_job_analyze_quota_distribution_with_options(request, headers, runtime)
+
+    async def get_job_analyze_quota_distribution_async(
+        self,
+        request: main_models.GetJobAnalyzeQuotaDistributionRequest,
+    ) -> main_models.GetJobAnalyzeQuotaDistributionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_job_analyze_quota_distribution_with_options_async(request, headers, runtime)
+
+    def get_job_analyze_quota_usage_with_options(
+        self,
+        request: main_models.GetJobAnalyzeQuotaUsageRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetJobAnalyzeQuotaUsageResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.instance_id):
+            query['instanceId'] = request.instance_id
+        if not DaraCore.is_null(request.project):
+            query['project'] = request.project
+        if not DaraCore.is_null(request.region):
+            query['region'] = request.region
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetJobAnalyzeQuotaUsage',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/jobs/analyze/quota/usage',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetJobAnalyzeQuotaUsageResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_job_analyze_quota_usage_with_options_async(
+        self,
+        request: main_models.GetJobAnalyzeQuotaUsageRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetJobAnalyzeQuotaUsageResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.instance_id):
+            query['instanceId'] = request.instance_id
+        if not DaraCore.is_null(request.project):
+            query['project'] = request.project
+        if not DaraCore.is_null(request.region):
+            query['region'] = request.region
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetJobAnalyzeQuotaUsage',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/jobs/analyze/quota/usage',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetJobAnalyzeQuotaUsageResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_job_analyze_quota_usage(
+        self,
+        request: main_models.GetJobAnalyzeQuotaUsageRequest,
+    ) -> main_models.GetJobAnalyzeQuotaUsageResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_job_analyze_quota_usage_with_options(request, headers, runtime)
+
+    async def get_job_analyze_quota_usage_async(
+        self,
+        request: main_models.GetJobAnalyzeQuotaUsageRequest,
+    ) -> main_models.GetJobAnalyzeQuotaUsageResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_job_analyze_quota_usage_with_options_async(request, headers, runtime)
+
+    def get_job_count_with_options(
+        self,
+        request: main_models.GetJobCountRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetJobCountResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.from_):
+            query['from'] = request.from_
+        if not DaraCore.is_null(request.status):
+            query['status'] = request.status
+        if not DaraCore.is_null(request.to):
+            query['to'] = request.to
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetJobCount',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/jobs/count',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetJobCountResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_job_count_with_options_async(
+        self,
+        request: main_models.GetJobCountRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetJobCountResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.from_):
+            query['from'] = request.from_
+        if not DaraCore.is_null(request.status):
+            query['status'] = request.status
+        if not DaraCore.is_null(request.to):
+            query['to'] = request.to
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetJobCount',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/jobs/count',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetJobCountResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_job_count(
+        self,
+        request: main_models.GetJobCountRequest,
+    ) -> main_models.GetJobCountResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_job_count_with_options(request, headers, runtime)
+
+    async def get_job_count_async(
+        self,
+        request: main_models.GetJobCountRequest,
+    ) -> main_models.GetJobCountResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_job_count_with_options_async(request, headers, runtime)
+
     def get_job_info_with_options(
         self,
         instance_id: str,
@@ -2382,6 +6040,94 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.get_job_info_with_options_async(instance_id, headers, runtime)
+
+    def get_job_log_view_with_options(
+        self,
+        instance_id: str,
+        request: main_models.GetJobLogViewRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetJobLogViewResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.project_name):
+            query['projectName'] = request.project_name
+        if not DaraCore.is_null(request.region):
+            query['region'] = request.region
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetJobLogView',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/jobs/{DaraURL.percent_encode(instance_id)}/logView',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetJobLogViewResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_job_log_view_with_options_async(
+        self,
+        instance_id: str,
+        request: main_models.GetJobLogViewRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetJobLogViewResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.project_name):
+            query['projectName'] = request.project_name
+        if not DaraCore.is_null(request.region):
+            query['region'] = request.region
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetJobLogView',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/jobs/{DaraURL.percent_encode(instance_id)}/logView',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetJobLogViewResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_job_log_view(
+        self,
+        instance_id: str,
+        request: main_models.GetJobLogViewRequest,
+    ) -> main_models.GetJobLogViewResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_job_log_view_with_options(instance_id, request, headers, runtime)
+
+    async def get_job_log_view_async(
+        self,
+        instance_id: str,
+        request: main_models.GetJobLogViewRequest,
+    ) -> main_models.GetJobLogViewResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_job_log_view_with_options_async(instance_id, request, headers, runtime)
 
     def get_job_resource_usage_with_options(
         self,
@@ -2487,6 +6233,168 @@ class Client(OpenApiClient):
         headers = {}
         return await self.get_job_resource_usage_with_options_async(request, headers, runtime)
 
+    def get_job_summary_by_pre_compute_with_options(
+        self,
+        request: main_models.GetJobSummaryByPreComputeRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetJobSummaryByPreComputeResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.region):
+            query['region'] = request.region
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = request.body
+        )
+        params = open_api_util_models.Params(
+            action = 'GetJobSummaryByPreCompute',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/jobs/summarizeByPreCompute',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetJobSummaryByPreComputeResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_job_summary_by_pre_compute_with_options_async(
+        self,
+        request: main_models.GetJobSummaryByPreComputeRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetJobSummaryByPreComputeResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.region):
+            query['region'] = request.region
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = request.body
+        )
+        params = open_api_util_models.Params(
+            action = 'GetJobSummaryByPreCompute',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/jobs/summarizeByPreCompute',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetJobSummaryByPreComputeResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_job_summary_by_pre_compute(
+        self,
+        request: main_models.GetJobSummaryByPreComputeRequest,
+    ) -> main_models.GetJobSummaryByPreComputeResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_job_summary_by_pre_compute_with_options(request, headers, runtime)
+
+    async def get_job_summary_by_pre_compute_async(
+        self,
+        request: main_models.GetJobSummaryByPreComputeRequest,
+    ) -> main_models.GetJobSummaryByPreComputeResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_job_summary_by_pre_compute_with_options_async(request, headers, runtime)
+
+    def get_livy_server_with_options(
+        self,
+        livy_server_name: str,
+        request: main_models.GetLivyServerRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetLivyServerResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.refresh_token):
+            query['refresh_token'] = request.refresh_token
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetLivyServer',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/livyserver/{DaraURL.percent_encode(livy_server_name)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetLivyServerResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_livy_server_with_options_async(
+        self,
+        livy_server_name: str,
+        request: main_models.GetLivyServerRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetLivyServerResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.refresh_token):
+            query['refresh_token'] = request.refresh_token
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetLivyServer',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/livyserver/{DaraURL.percent_encode(livy_server_name)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetLivyServerResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_livy_server(
+        self,
+        livy_server_name: str,
+        request: main_models.GetLivyServerRequest,
+    ) -> main_models.GetLivyServerResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_livy_server_with_options(livy_server_name, request, headers, runtime)
+
+    async def get_livy_server_async(
+        self,
+        livy_server_name: str,
+        request: main_models.GetLivyServerRequest,
+    ) -> main_models.GetLivyServerResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_livy_server_with_options_async(livy_server_name, request, headers, runtime)
+
     def get_logview_download_url_with_options(
         self,
         project: str,
@@ -2570,6 +6478,350 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.get_logview_download_url_with_options_async(project, instance, request, headers, runtime)
+
+    def get_materialized_view_with_options(
+        self,
+        project_name: str,
+        name: str,
+        request: main_models.GetMaterializedViewRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetMaterializedViewResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.schema):
+            query['schema'] = request.schema
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetMaterializedView',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/projects/{DaraURL.percent_encode(project_name)}/materializedViews/{DaraURL.percent_encode(name)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetMaterializedViewResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_materialized_view_with_options_async(
+        self,
+        project_name: str,
+        name: str,
+        request: main_models.GetMaterializedViewRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetMaterializedViewResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.schema):
+            query['schema'] = request.schema
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetMaterializedView',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/projects/{DaraURL.percent_encode(project_name)}/materializedViews/{DaraURL.percent_encode(name)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetMaterializedViewResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_materialized_view(
+        self,
+        project_name: str,
+        name: str,
+        request: main_models.GetMaterializedViewRequest,
+    ) -> main_models.GetMaterializedViewResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_materialized_view_with_options(project_name, name, request, headers, runtime)
+
+    async def get_materialized_view_async(
+        self,
+        project_name: str,
+        name: str,
+        request: main_models.GetMaterializedViewRequest,
+    ) -> main_models.GetMaterializedViewResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_materialized_view_with_options_async(project_name, name, request, headers, runtime)
+
+    def get_materialized_views_utility_with_options(
+        self,
+        request: main_models.GetMaterializedViewsUtilityRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetMaterializedViewsUtilityResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.since_created):
+            query['sinceCreated'] = request.since_created
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetMaterializedViewsUtility',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/projects/materializedViewsUtility',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetMaterializedViewsUtilityResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_materialized_views_utility_with_options_async(
+        self,
+        request: main_models.GetMaterializedViewsUtilityRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetMaterializedViewsUtilityResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.since_created):
+            query['sinceCreated'] = request.since_created
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetMaterializedViewsUtility',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/projects/materializedViewsUtility',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetMaterializedViewsUtilityResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_materialized_views_utility(
+        self,
+        request: main_models.GetMaterializedViewsUtilityRequest,
+    ) -> main_models.GetMaterializedViewsUtilityResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_materialized_views_utility_with_options(request, headers, runtime)
+
+    async def get_materialized_views_utility_async(
+        self,
+        request: main_models.GetMaterializedViewsUtilityRequest,
+    ) -> main_models.GetMaterializedViewsUtilityResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_materialized_views_utility_with_options_async(request, headers, runtime)
+
+    def get_materialized_views_utility_by_project_with_options(
+        self,
+        project_name: str,
+        request: main_models.GetMaterializedViewsUtilityByProjectRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetMaterializedViewsUtilityByProjectResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.since_created):
+            query['sinceCreated'] = request.since_created
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetMaterializedViewsUtilityByProject',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/projects/{DaraURL.percent_encode(project_name)}/materializedViewsUtility',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetMaterializedViewsUtilityByProjectResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_materialized_views_utility_by_project_with_options_async(
+        self,
+        project_name: str,
+        request: main_models.GetMaterializedViewsUtilityByProjectRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetMaterializedViewsUtilityByProjectResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.since_created):
+            query['sinceCreated'] = request.since_created
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetMaterializedViewsUtilityByProject',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/projects/{DaraURL.percent_encode(project_name)}/materializedViewsUtility',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetMaterializedViewsUtilityByProjectResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_materialized_views_utility_by_project(
+        self,
+        project_name: str,
+        request: main_models.GetMaterializedViewsUtilityByProjectRequest,
+    ) -> main_models.GetMaterializedViewsUtilityByProjectResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_materialized_views_utility_by_project_with_options(project_name, request, headers, runtime)
+
+    async def get_materialized_views_utility_by_project_async(
+        self,
+        project_name: str,
+        request: main_models.GetMaterializedViewsUtilityByProjectRequest,
+    ) -> main_models.GetMaterializedViewsUtilityByProjectResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_materialized_views_utility_by_project_with_options_async(project_name, request, headers, runtime)
+
+    def get_metric_with_options(
+        self,
+        category: str,
+        metric: str,
+        request: main_models.GetMetricRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetMetricResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.end_time):
+            query['endTime'] = request.end_time
+        if not DaraCore.is_null(request.period):
+            query['period'] = request.period
+        if not DaraCore.is_null(request.region):
+            query['region'] = request.region
+        if not DaraCore.is_null(request.select_info):
+            query['selectInfo'] = request.select_info
+        if not DaraCore.is_null(request.start_time):
+            query['startTime'] = request.start_time
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetMetric',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/observations/metric/{DaraURL.percent_encode(category)}/{DaraURL.percent_encode(metric)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetMetricResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_metric_with_options_async(
+        self,
+        category: str,
+        metric: str,
+        request: main_models.GetMetricRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetMetricResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.end_time):
+            query['endTime'] = request.end_time
+        if not DaraCore.is_null(request.period):
+            query['period'] = request.period
+        if not DaraCore.is_null(request.region):
+            query['region'] = request.region
+        if not DaraCore.is_null(request.select_info):
+            query['selectInfo'] = request.select_info
+        if not DaraCore.is_null(request.start_time):
+            query['startTime'] = request.start_time
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetMetric',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/observations/metric/{DaraURL.percent_encode(category)}/{DaraURL.percent_encode(metric)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetMetricResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_metric(
+        self,
+        category: str,
+        metric: str,
+        request: main_models.GetMetricRequest,
+    ) -> main_models.GetMetricResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_metric_with_options(category, metric, request, headers, runtime)
+
+    async def get_metric_async(
+        self,
+        category: str,
+        metric: str,
+        request: main_models.GetMetricRequest,
+    ) -> main_models.GetMetricResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_metric_with_options_async(category, metric, request, headers, runtime)
 
     def get_mms_async_task_with_options(
         self,
@@ -3299,6 +7551,302 @@ class Client(OpenApiClient):
         headers = {}
         return await self.get_mms_timer_with_options_async(source_id, timer_id, headers, runtime)
 
+    def get_mv_recommendation_with_options(
+        self,
+        id: str,
+        request: main_models.GetMvRecommendationRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetMvRecommendationResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.page_number):
+            query['pageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['pageSize'] = request.page_size
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetMvRecommendation',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/mvRecommendations/{DaraURL.percent_encode(id)}/projects',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetMvRecommendationResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_mv_recommendation_with_options_async(
+        self,
+        id: str,
+        request: main_models.GetMvRecommendationRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetMvRecommendationResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.page_number):
+            query['pageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['pageSize'] = request.page_size
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetMvRecommendation',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/mvRecommendations/{DaraURL.percent_encode(id)}/projects',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetMvRecommendationResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_mv_recommendation(
+        self,
+        id: str,
+        request: main_models.GetMvRecommendationRequest,
+    ) -> main_models.GetMvRecommendationResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_mv_recommendation_with_options(id, request, headers, runtime)
+
+    async def get_mv_recommendation_async(
+        self,
+        id: str,
+        request: main_models.GetMvRecommendationRequest,
+    ) -> main_models.GetMvRecommendationResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_mv_recommendation_with_options_async(id, request, headers, runtime)
+
+    def get_mv_recommendations_utility_with_options(
+        self,
+        request: main_models.GetMvRecommendationsUtilityRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetMvRecommendationsUtilityResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetMvRecommendationsUtility',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/projects/mvRecommendationsUtility',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetMvRecommendationsUtilityResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_mv_recommendations_utility_with_options_async(
+        self,
+        request: main_models.GetMvRecommendationsUtilityRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetMvRecommendationsUtilityResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetMvRecommendationsUtility',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/projects/mvRecommendationsUtility',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetMvRecommendationsUtilityResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_mv_recommendations_utility(
+        self,
+        request: main_models.GetMvRecommendationsUtilityRequest,
+    ) -> main_models.GetMvRecommendationsUtilityResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_mv_recommendations_utility_with_options(request, headers, runtime)
+
+    async def get_mv_recommendations_utility_async(
+        self,
+        request: main_models.GetMvRecommendationsUtilityRequest,
+    ) -> main_models.GetMvRecommendationsUtilityResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_mv_recommendations_utility_with_options_async(request, headers, runtime)
+
+    def get_mv_recommendations_utility_by_project_with_options(
+        self,
+        project_name: str,
+        request: main_models.GetMvRecommendationsUtilityByProjectRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetMvRecommendationsUtilityByProjectResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetMvRecommendationsUtilityByProject',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/projects/{DaraURL.percent_encode(project_name)}/mvRecommendationsUtility',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetMvRecommendationsUtilityByProjectResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_mv_recommendations_utility_by_project_with_options_async(
+        self,
+        project_name: str,
+        request: main_models.GetMvRecommendationsUtilityByProjectRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetMvRecommendationsUtilityByProjectResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetMvRecommendationsUtilityByProject',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/projects/{DaraURL.percent_encode(project_name)}/mvRecommendationsUtility',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetMvRecommendationsUtilityByProjectResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_mv_recommendations_utility_by_project(
+        self,
+        project_name: str,
+        request: main_models.GetMvRecommendationsUtilityByProjectRequest,
+    ) -> main_models.GetMvRecommendationsUtilityByProjectResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_mv_recommendations_utility_by_project_with_options(project_name, request, headers, runtime)
+
+    async def get_mv_recommendations_utility_by_project_async(
+        self,
+        project_name: str,
+        request: main_models.GetMvRecommendationsUtilityByProjectRequest,
+    ) -> main_models.GetMvRecommendationsUtilityByProjectResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_mv_recommendations_utility_by_project_with_options_async(project_name, request, headers, runtime)
+
+    def get_network_link_with_options(
+        self,
+        network_link_name: str,
+        request: main_models.GetNetworkLinkRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetNetworkLinkResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetNetworkLink',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/tenants/networklinks/{DaraURL.percent_encode(network_link_name)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetNetworkLinkResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_network_link_with_options_async(
+        self,
+        network_link_name: str,
+        request: main_models.GetNetworkLinkRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetNetworkLinkResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetNetworkLink',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/tenants/networklinks/{DaraURL.percent_encode(network_link_name)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetNetworkLinkResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_network_link(
+        self,
+        network_link_name: str,
+        request: main_models.GetNetworkLinkRequest,
+    ) -> main_models.GetNetworkLinkResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_network_link_with_options(network_link_name, request, headers, runtime)
+
+    async def get_network_link_async(
+        self,
+        network_link_name: str,
+        request: main_models.GetNetworkLinkRequest,
+    ) -> main_models.GetNetworkLinkResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_network_link_with_options_async(network_link_name, request, headers, runtime)
+
     def get_package_with_options(
         self,
         project_name: str,
@@ -3382,6 +7930,90 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.get_package_with_options_async(project_name, package_name, request, headers, runtime)
+
+    def get_periodic_task_with_options(
+        self,
+        project: str,
+        name: str,
+        request: main_models.GetPeriodicTaskRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetPeriodicTaskResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.schema):
+            query['schema'] = request.schema
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetPeriodicTask',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/{DaraURL.percent_encode(project)}/periodicTasks/{DaraURL.percent_encode(name)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetPeriodicTaskResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_periodic_task_with_options_async(
+        self,
+        project: str,
+        name: str,
+        request: main_models.GetPeriodicTaskRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetPeriodicTaskResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.schema):
+            query['schema'] = request.schema
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetPeriodicTask',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/{DaraURL.percent_encode(project)}/periodicTasks/{DaraURL.percent_encode(name)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetPeriodicTaskResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_periodic_task(
+        self,
+        project: str,
+        name: str,
+        request: main_models.GetPeriodicTaskRequest,
+    ) -> main_models.GetPeriodicTaskResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_periodic_task_with_options(project, name, request, headers, runtime)
+
+    async def get_periodic_task_async(
+        self,
+        project: str,
+        name: str,
+        request: main_models.GetPeriodicTaskRequest,
+    ) -> main_models.GetPeriodicTaskResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_periodic_task_with_options_async(project, name, request, headers, runtime)
 
     def get_progress_with_options(
         self,
@@ -3731,6 +8363,90 @@ class Client(OpenApiClient):
         headers = {}
         return await self.get_quota_plan_with_options_async(nickname, plan_name, request, headers, runtime)
 
+    def get_quota_routing_rule_with_options(
+        self,
+        rule_name: str,
+        request: main_models.GetQuotaRoutingRuleRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetQuotaRoutingRuleResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.path_type):
+            query['pathType'] = request.path_type
+        if not DaraCore.is_null(request.quota_path):
+            query['quotaPath'] = request.quota_path
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetQuotaRoutingRule',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/quotaRoutingRules/{DaraURL.percent_encode(rule_name)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetQuotaRoutingRuleResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_quota_routing_rule_with_options_async(
+        self,
+        rule_name: str,
+        request: main_models.GetQuotaRoutingRuleRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetQuotaRoutingRuleResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.path_type):
+            query['pathType'] = request.path_type
+        if not DaraCore.is_null(request.quota_path):
+            query['quotaPath'] = request.quota_path
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetQuotaRoutingRule',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/quotaRoutingRules/{DaraURL.percent_encode(rule_name)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetQuotaRoutingRuleResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_quota_routing_rule(
+        self,
+        rule_name: str,
+        request: main_models.GetQuotaRoutingRuleRequest,
+    ) -> main_models.GetQuotaRoutingRuleResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_quota_routing_rule_with_options(rule_name, request, headers, runtime)
+
+    async def get_quota_routing_rule_async(
+        self,
+        rule_name: str,
+        request: main_models.GetQuotaRoutingRuleRequest,
+    ) -> main_models.GetQuotaRoutingRuleResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_quota_routing_rule_with_options_async(rule_name, request, headers, runtime)
+
     def get_quota_schedule_with_options(
         self,
         nickname: str,
@@ -3942,6 +8658,90 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.get_quota_usage_with_options_async(nickname, request, headers, runtime)
+
+    def get_resource_info_with_options(
+        self,
+        project_name: str,
+        resource_name: str,
+        request: main_models.GetResourceInfoRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetResourceInfoResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.schema_name):
+            query['schemaName'] = request.schema_name
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetResourceInfo',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/{DaraURL.percent_encode(project_name)}/resources/{DaraURL.percent_encode(resource_name)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetResourceInfoResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_resource_info_with_options_async(
+        self,
+        project_name: str,
+        resource_name: str,
+        request: main_models.GetResourceInfoRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetResourceInfoResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.schema_name):
+            query['schemaName'] = request.schema_name
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetResourceInfo',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/{DaraURL.percent_encode(project_name)}/resources/{DaraURL.percent_encode(resource_name)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetResourceInfoResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_resource_info(
+        self,
+        project_name: str,
+        resource_name: str,
+        request: main_models.GetResourceInfoRequest,
+    ) -> main_models.GetResourceInfoResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_resource_info_with_options(project_name, resource_name, request, headers, runtime)
+
+    async def get_resource_info_async(
+        self,
+        project_name: str,
+        resource_name: str,
+        request: main_models.GetResourceInfoRequest,
+    ) -> main_models.GetResourceInfoResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_resource_info_with_options_async(project_name, resource_name, request, headers, runtime)
 
     def get_role_acl_with_options(
         self,
@@ -4279,6 +9079,78 @@ class Client(OpenApiClient):
         headers = {}
         return await self.get_running_jobs_with_options_async(request, headers, runtime)
 
+    def get_spark_session_with_options(
+        self,
+        ticket_id: str,
+        request: main_models.GetSparkSessionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetSparkSessionResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetSparkSession',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/livyserver/sparksessions/{DaraURL.percent_encode(ticket_id)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetSparkSessionResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_spark_session_with_options_async(
+        self,
+        ticket_id: str,
+        request: main_models.GetSparkSessionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetSparkSessionResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetSparkSession',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/livyserver/sparksessions/{DaraURL.percent_encode(ticket_id)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetSparkSessionResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_spark_session(
+        self,
+        ticket_id: str,
+        request: main_models.GetSparkSessionRequest,
+    ) -> main_models.GetSparkSessionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_spark_session_with_options(ticket_id, request, headers, runtime)
+
+    async def get_spark_session_async(
+        self,
+        ticket_id: str,
+        request: main_models.GetSparkSessionRequest,
+    ) -> main_models.GetSparkSessionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_spark_session_with_options_async(ticket_id, request, headers, runtime)
+
     def get_speed_with_options(
         self,
         request: main_models.GetSpeedRequest,
@@ -4531,6 +9403,726 @@ class Client(OpenApiClient):
         headers = {}
         return await self.get_storage_size_summary_with_options_async(request, headers, runtime)
 
+    def get_storage_suggestion_with_options(
+        self,
+        request: main_models.GetStorageSuggestionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetStorageSuggestionResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.asc_order):
+            query['ascOrder'] = request.asc_order
+        if not DaraCore.is_null(request.order_column):
+            query['orderColumn'] = request.order_column
+        if not DaraCore.is_null(request.page_number):
+            query['pageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['pageSize'] = request.page_size
+        if not DaraCore.is_null(request.project_prefix):
+            query['projectPrefix'] = request.project_prefix
+        if not DaraCore.is_null(request.region):
+            query['region'] = request.region
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetStorageSuggestion',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/observations/analysis/storage/cost/info',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetStorageSuggestionResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_storage_suggestion_with_options_async(
+        self,
+        request: main_models.GetStorageSuggestionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetStorageSuggestionResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.asc_order):
+            query['ascOrder'] = request.asc_order
+        if not DaraCore.is_null(request.order_column):
+            query['orderColumn'] = request.order_column
+        if not DaraCore.is_null(request.page_number):
+            query['pageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['pageSize'] = request.page_size
+        if not DaraCore.is_null(request.project_prefix):
+            query['projectPrefix'] = request.project_prefix
+        if not DaraCore.is_null(request.region):
+            query['region'] = request.region
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetStorageSuggestion',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/observations/analysis/storage/cost/info',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetStorageSuggestionResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_storage_suggestion(
+        self,
+        request: main_models.GetStorageSuggestionRequest,
+    ) -> main_models.GetStorageSuggestionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_storage_suggestion_with_options(request, headers, runtime)
+
+    async def get_storage_suggestion_async(
+        self,
+        request: main_models.GetStorageSuggestionRequest,
+    ) -> main_models.GetStorageSuggestionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_storage_suggestion_with_options_async(request, headers, runtime)
+
+    def get_storage_suggestion_by_project_with_options(
+        self,
+        project: str,
+        request: main_models.GetStorageSuggestionByProjectRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetStorageSuggestionByProjectResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.asc_order):
+            query['ascOrder'] = request.asc_order
+        if not DaraCore.is_null(request.order_column):
+            query['orderColumn'] = request.order_column
+        if not DaraCore.is_null(request.page_number):
+            query['pageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['pageSize'] = request.page_size
+        if not DaraCore.is_null(request.partition):
+            query['partition'] = request.partition
+        if not DaraCore.is_null(request.region):
+            query['region'] = request.region
+        if not DaraCore.is_null(request.schema):
+            query['schema'] = request.schema
+        if not DaraCore.is_null(request.suggest_type):
+            query['suggestType'] = request.suggest_type
+        if not DaraCore.is_null(request.table):
+            query['table'] = request.table
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        if not DaraCore.is_null(request.type):
+            query['type'] = request.type
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetStorageSuggestionByProject',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/observations/analysis/storage/cost/{DaraURL.percent_encode(project)}/info',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetStorageSuggestionByProjectResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_storage_suggestion_by_project_with_options_async(
+        self,
+        project: str,
+        request: main_models.GetStorageSuggestionByProjectRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetStorageSuggestionByProjectResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.asc_order):
+            query['ascOrder'] = request.asc_order
+        if not DaraCore.is_null(request.order_column):
+            query['orderColumn'] = request.order_column
+        if not DaraCore.is_null(request.page_number):
+            query['pageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['pageSize'] = request.page_size
+        if not DaraCore.is_null(request.partition):
+            query['partition'] = request.partition
+        if not DaraCore.is_null(request.region):
+            query['region'] = request.region
+        if not DaraCore.is_null(request.schema):
+            query['schema'] = request.schema
+        if not DaraCore.is_null(request.suggest_type):
+            query['suggestType'] = request.suggest_type
+        if not DaraCore.is_null(request.table):
+            query['table'] = request.table
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        if not DaraCore.is_null(request.type):
+            query['type'] = request.type
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetStorageSuggestionByProject',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/observations/analysis/storage/cost/{DaraURL.percent_encode(project)}/info',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetStorageSuggestionByProjectResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_storage_suggestion_by_project(
+        self,
+        project: str,
+        request: main_models.GetStorageSuggestionByProjectRequest,
+    ) -> main_models.GetStorageSuggestionByProjectResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_storage_suggestion_by_project_with_options(project, request, headers, runtime)
+
+    async def get_storage_suggestion_by_project_async(
+        self,
+        project: str,
+        request: main_models.GetStorageSuggestionByProjectRequest,
+    ) -> main_models.GetStorageSuggestionByProjectResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_storage_suggestion_by_project_with_options_async(project, request, headers, runtime)
+
+    def get_storage_suggestion_download_url_with_options(
+        self,
+        project: str,
+        request: main_models.GetStorageSuggestionDownloadUrlRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetStorageSuggestionDownloadUrlResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.asc_order):
+            query['ascOrder'] = request.asc_order
+        if not DaraCore.is_null(request.day_to_long_term):
+            query['dayToLongTerm'] = request.day_to_long_term
+        if not DaraCore.is_null(request.day_to_low_frequency):
+            query['dayToLowFrequency'] = request.day_to_low_frequency
+        if not DaraCore.is_null(request.order_column):
+            query['orderColumn'] = request.order_column
+        if not DaraCore.is_null(request.partition):
+            query['partition'] = request.partition
+        if not DaraCore.is_null(request.schema):
+            query['schema'] = request.schema
+        if not DaraCore.is_null(request.suggest_type):
+            query['suggestType'] = request.suggest_type
+        if not DaraCore.is_null(request.table):
+            query['table'] = request.table
+        if not DaraCore.is_null(request.type):
+            query['type'] = request.type
+        if not DaraCore.is_null(request.use_vpc_endpoint):
+            query['useVpcEndpoint'] = request.use_vpc_endpoint
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetStorageSuggestionDownloadUrl',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/observations/analysis/storage/cost/{DaraURL.percent_encode(project)}/downloadUrl',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetStorageSuggestionDownloadUrlResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_storage_suggestion_download_url_with_options_async(
+        self,
+        project: str,
+        request: main_models.GetStorageSuggestionDownloadUrlRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetStorageSuggestionDownloadUrlResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.asc_order):
+            query['ascOrder'] = request.asc_order
+        if not DaraCore.is_null(request.day_to_long_term):
+            query['dayToLongTerm'] = request.day_to_long_term
+        if not DaraCore.is_null(request.day_to_low_frequency):
+            query['dayToLowFrequency'] = request.day_to_low_frequency
+        if not DaraCore.is_null(request.order_column):
+            query['orderColumn'] = request.order_column
+        if not DaraCore.is_null(request.partition):
+            query['partition'] = request.partition
+        if not DaraCore.is_null(request.schema):
+            query['schema'] = request.schema
+        if not DaraCore.is_null(request.suggest_type):
+            query['suggestType'] = request.suggest_type
+        if not DaraCore.is_null(request.table):
+            query['table'] = request.table
+        if not DaraCore.is_null(request.type):
+            query['type'] = request.type
+        if not DaraCore.is_null(request.use_vpc_endpoint):
+            query['useVpcEndpoint'] = request.use_vpc_endpoint
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetStorageSuggestionDownloadUrl',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/observations/analysis/storage/cost/{DaraURL.percent_encode(project)}/downloadUrl',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetStorageSuggestionDownloadUrlResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_storage_suggestion_download_url(
+        self,
+        project: str,
+        request: main_models.GetStorageSuggestionDownloadUrlRequest,
+    ) -> main_models.GetStorageSuggestionDownloadUrlResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_storage_suggestion_download_url_with_options(project, request, headers, runtime)
+
+    async def get_storage_suggestion_download_url_async(
+        self,
+        project: str,
+        request: main_models.GetStorageSuggestionDownloadUrlRequest,
+    ) -> main_models.GetStorageSuggestionDownloadUrlResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_storage_suggestion_download_url_with_options_async(project, request, headers, runtime)
+
+    def get_storage_suggestion_estimate_info_with_options(
+        self,
+        project: str,
+        request: main_models.GetStorageSuggestionEstimateInfoRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetStorageSuggestionEstimateInfoResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.asc_order):
+            query['ascOrder'] = request.asc_order
+        if not DaraCore.is_null(request.day_to_long_term):
+            query['dayToLongTerm'] = request.day_to_long_term
+        if not DaraCore.is_null(request.day_to_low_frequency):
+            query['dayToLowFrequency'] = request.day_to_low_frequency
+        if not DaraCore.is_null(request.order_column):
+            query['orderColumn'] = request.order_column
+        if not DaraCore.is_null(request.page_number):
+            query['pageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['pageSize'] = request.page_size
+        if not DaraCore.is_null(request.partition):
+            query['partition'] = request.partition
+        if not DaraCore.is_null(request.region):
+            query['region'] = request.region
+        if not DaraCore.is_null(request.schema):
+            query['schema'] = request.schema
+        if not DaraCore.is_null(request.suggest_type):
+            query['suggestType'] = request.suggest_type
+        if not DaraCore.is_null(request.table):
+            query['table'] = request.table
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        if not DaraCore.is_null(request.type):
+            query['type'] = request.type
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetStorageSuggestionEstimateInfo',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/observations/analysis/storage/cost/{DaraURL.percent_encode(project)}/estimateInfo',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetStorageSuggestionEstimateInfoResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_storage_suggestion_estimate_info_with_options_async(
+        self,
+        project: str,
+        request: main_models.GetStorageSuggestionEstimateInfoRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetStorageSuggestionEstimateInfoResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.asc_order):
+            query['ascOrder'] = request.asc_order
+        if not DaraCore.is_null(request.day_to_long_term):
+            query['dayToLongTerm'] = request.day_to_long_term
+        if not DaraCore.is_null(request.day_to_low_frequency):
+            query['dayToLowFrequency'] = request.day_to_low_frequency
+        if not DaraCore.is_null(request.order_column):
+            query['orderColumn'] = request.order_column
+        if not DaraCore.is_null(request.page_number):
+            query['pageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['pageSize'] = request.page_size
+        if not DaraCore.is_null(request.partition):
+            query['partition'] = request.partition
+        if not DaraCore.is_null(request.region):
+            query['region'] = request.region
+        if not DaraCore.is_null(request.schema):
+            query['schema'] = request.schema
+        if not DaraCore.is_null(request.suggest_type):
+            query['suggestType'] = request.suggest_type
+        if not DaraCore.is_null(request.table):
+            query['table'] = request.table
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        if not DaraCore.is_null(request.type):
+            query['type'] = request.type
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetStorageSuggestionEstimateInfo',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/observations/analysis/storage/cost/{DaraURL.percent_encode(project)}/estimateInfo',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetStorageSuggestionEstimateInfoResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_storage_suggestion_estimate_info(
+        self,
+        project: str,
+        request: main_models.GetStorageSuggestionEstimateInfoRequest,
+    ) -> main_models.GetStorageSuggestionEstimateInfoResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_storage_suggestion_estimate_info_with_options(project, request, headers, runtime)
+
+    async def get_storage_suggestion_estimate_info_async(
+        self,
+        project: str,
+        request: main_models.GetStorageSuggestionEstimateInfoRequest,
+    ) -> main_models.GetStorageSuggestionEstimateInfoResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_storage_suggestion_estimate_info_with_options_async(project, request, headers, runtime)
+
+    def get_storage_suggestion_estimate_summary_with_options(
+        self,
+        project: str,
+        request: main_models.GetStorageSuggestionEstimateSummaryRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetStorageSuggestionEstimateSummaryResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.day_to_long_term):
+            query['dayToLongTerm'] = request.day_to_long_term
+        if not DaraCore.is_null(request.day_to_low_frequency):
+            query['dayToLowFrequency'] = request.day_to_low_frequency
+        if not DaraCore.is_null(request.region):
+            query['region'] = request.region
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetStorageSuggestionEstimateSummary',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/observations/analysis/storage/cost/{DaraURL.percent_encode(project)}/estimateSummary',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetStorageSuggestionEstimateSummaryResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_storage_suggestion_estimate_summary_with_options_async(
+        self,
+        project: str,
+        request: main_models.GetStorageSuggestionEstimateSummaryRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetStorageSuggestionEstimateSummaryResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.day_to_long_term):
+            query['dayToLongTerm'] = request.day_to_long_term
+        if not DaraCore.is_null(request.day_to_low_frequency):
+            query['dayToLowFrequency'] = request.day_to_low_frequency
+        if not DaraCore.is_null(request.region):
+            query['region'] = request.region
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetStorageSuggestionEstimateSummary',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/observations/analysis/storage/cost/{DaraURL.percent_encode(project)}/estimateSummary',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetStorageSuggestionEstimateSummaryResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_storage_suggestion_estimate_summary(
+        self,
+        project: str,
+        request: main_models.GetStorageSuggestionEstimateSummaryRequest,
+    ) -> main_models.GetStorageSuggestionEstimateSummaryResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_storage_suggestion_estimate_summary_with_options(project, request, headers, runtime)
+
+    async def get_storage_suggestion_estimate_summary_async(
+        self,
+        project: str,
+        request: main_models.GetStorageSuggestionEstimateSummaryRequest,
+    ) -> main_models.GetStorageSuggestionEstimateSummaryResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_storage_suggestion_estimate_summary_with_options_async(project, request, headers, runtime)
+
+    def get_storage_suggestion_summary_with_options(
+        self,
+        request: main_models.GetStorageSuggestionSummaryRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetStorageSuggestionSummaryResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.region):
+            query['region'] = request.region
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetStorageSuggestionSummary',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/observations/analysis/storage/cost/summary',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetStorageSuggestionSummaryResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_storage_suggestion_summary_with_options_async(
+        self,
+        request: main_models.GetStorageSuggestionSummaryRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetStorageSuggestionSummaryResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.region):
+            query['region'] = request.region
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetStorageSuggestionSummary',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/observations/analysis/storage/cost/summary',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetStorageSuggestionSummaryResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_storage_suggestion_summary(
+        self,
+        request: main_models.GetStorageSuggestionSummaryRequest,
+    ) -> main_models.GetStorageSuggestionSummaryResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_storage_suggestion_summary_with_options(request, headers, runtime)
+
+    async def get_storage_suggestion_summary_async(
+        self,
+        request: main_models.GetStorageSuggestionSummaryRequest,
+    ) -> main_models.GetStorageSuggestionSummaryResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_storage_suggestion_summary_with_options_async(request, headers, runtime)
+
+    def get_storage_suggestion_summary_by_project_with_options(
+        self,
+        project: str,
+        request: main_models.GetStorageSuggestionSummaryByProjectRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetStorageSuggestionSummaryByProjectResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.region):
+            query['region'] = request.region
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetStorageSuggestionSummaryByProject',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/observations/analysis/storage/cost/{DaraURL.percent_encode(project)}/summary',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetStorageSuggestionSummaryByProjectResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_storage_suggestion_summary_by_project_with_options_async(
+        self,
+        project: str,
+        request: main_models.GetStorageSuggestionSummaryByProjectRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetStorageSuggestionSummaryByProjectResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.region):
+            query['region'] = request.region
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetStorageSuggestionSummaryByProject',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/observations/analysis/storage/cost/{DaraURL.percent_encode(project)}/summary',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetStorageSuggestionSummaryByProjectResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_storage_suggestion_summary_by_project(
+        self,
+        project: str,
+        request: main_models.GetStorageSuggestionSummaryByProjectRequest,
+    ) -> main_models.GetStorageSuggestionSummaryByProjectResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_storage_suggestion_summary_by_project_with_options(project, request, headers, runtime)
+
+    async def get_storage_suggestion_summary_by_project_async(
+        self,
+        project: str,
+        request: main_models.GetStorageSuggestionSummaryByProjectRequest,
+    ) -> main_models.GetStorageSuggestionSummaryByProjectResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_storage_suggestion_summary_by_project_with_options_async(project, request, headers, runtime)
+
     def get_storage_summary_compared_with_options(
         self,
         type: str,
@@ -4723,6 +10315,326 @@ class Client(OpenApiClient):
         headers = {}
         return await self.get_table_info_with_options_async(project_name, table_name, request, headers, runtime)
 
+    def get_tenant_with_options(
+        self,
+        request: main_models.GetTenantRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetTenantResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.region):
+            query['region'] = request.region
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetTenant',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/tenants',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetTenantResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_tenant_with_options_async(
+        self,
+        request: main_models.GetTenantRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetTenantResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.region):
+            query['region'] = request.region
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetTenant',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/tenants',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetTenantResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_tenant(
+        self,
+        request: main_models.GetTenantRequest,
+    ) -> main_models.GetTenantResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_tenant_with_options(request, headers, runtime)
+
+    async def get_tenant_async(
+        self,
+        request: main_models.GetTenantRequest,
+    ) -> main_models.GetTenantResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_tenant_with_options_async(request, headers, runtime)
+
+    def get_tenant_role_policy_with_options(
+        self,
+        role_name: str,
+        request: main_models.GetTenantRolePolicyRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetTenantRolePolicyResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.region):
+            query['region'] = request.region
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetTenantRolePolicy',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/tenants/roles/{DaraURL.percent_encode(role_name)}/policy',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetTenantRolePolicyResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_tenant_role_policy_with_options_async(
+        self,
+        role_name: str,
+        request: main_models.GetTenantRolePolicyRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetTenantRolePolicyResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.region):
+            query['region'] = request.region
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetTenantRolePolicy',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/tenants/roles/{DaraURL.percent_encode(role_name)}/policy',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetTenantRolePolicyResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_tenant_role_policy(
+        self,
+        role_name: str,
+        request: main_models.GetTenantRolePolicyRequest,
+    ) -> main_models.GetTenantRolePolicyResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_tenant_role_policy_with_options(role_name, request, headers, runtime)
+
+    async def get_tenant_role_policy_async(
+        self,
+        role_name: str,
+        request: main_models.GetTenantRolePolicyRequest,
+    ) -> main_models.GetTenantRolePolicyResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_tenant_role_policy_with_options_async(role_name, request, headers, runtime)
+
+    def get_tenant_setting_with_options(
+        self,
+        request: main_models.GetTenantSettingRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetTenantSettingResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.region):
+            query['region'] = request.region
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetTenantSetting',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/tenants/settings',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetTenantSettingResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_tenant_setting_with_options_async(
+        self,
+        request: main_models.GetTenantSettingRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetTenantSettingResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.region):
+            query['region'] = request.region
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetTenantSetting',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/tenants/settings',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetTenantSettingResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_tenant_setting(
+        self,
+        request: main_models.GetTenantSettingRequest,
+    ) -> main_models.GetTenantSettingResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_tenant_setting_with_options(request, headers, runtime)
+
+    async def get_tenant_setting_async(
+        self,
+        request: main_models.GetTenantSettingRequest,
+    ) -> main_models.GetTenantSettingResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_tenant_setting_with_options_async(request, headers, runtime)
+
+    def get_tenant_user_with_options(
+        self,
+        request: main_models.GetTenantUserRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetTenantUserResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.account_id):
+            query['accountId'] = request.account_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetTenantUser',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/tenants/user',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetTenantUserResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_tenant_user_with_options_async(
+        self,
+        request: main_models.GetTenantUserRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetTenantUserResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.account_id):
+            query['accountId'] = request.account_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetTenantUser',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/tenants/user',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetTenantUserResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_tenant_user(
+        self,
+        request: main_models.GetTenantUserRequest,
+    ) -> main_models.GetTenantUserResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_tenant_user_with_options(request, headers, runtime)
+
+    async def get_tenant_user_async(
+        self,
+        request: main_models.GetTenantUserRequest,
+    ) -> main_models.GetTenantUserResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_tenant_user_with_options_async(request, headers, runtime)
+
     def get_trusted_projects_with_options(
         self,
         project_name: str,
@@ -4788,6 +10700,82 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.get_trusted_projects_with_options_async(project_name, headers, runtime)
+
+    def get_user_info_by_project_with_options(
+        self,
+        project_name: str,
+        user_id: str,
+        request: main_models.GetUserInfoByProjectRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetUserInfoByProjectResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetUserInfoByProject',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/{DaraURL.percent_encode(project_name)}/usersInfo/{DaraURL.percent_encode(user_id)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetUserInfoByProjectResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_user_info_by_project_with_options_async(
+        self,
+        project_name: str,
+        user_id: str,
+        request: main_models.GetUserInfoByProjectRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetUserInfoByProjectResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetUserInfoByProject',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/{DaraURL.percent_encode(project_name)}/usersInfo/{DaraURL.percent_encode(user_id)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetUserInfoByProjectResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_user_info_by_project(
+        self,
+        project_name: str,
+        user_id: str,
+        request: main_models.GetUserInfoByProjectRequest,
+    ) -> main_models.GetUserInfoByProjectResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_user_info_by_project_with_options(project_name, user_id, request, headers, runtime)
+
+    async def get_user_info_by_project_async(
+        self,
+        project_name: str,
+        user_id: str,
+        request: main_models.GetUserInfoByProjectRequest,
+    ) -> main_models.GetUserInfoByProjectResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_user_info_by_project_with_options_async(project_name, user_id, request, headers, runtime)
 
     def kill_jobs_with_options(
         self,
@@ -4870,6 +10858,86 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.kill_jobs_with_options_async(request, headers, runtime)
+
+    def list_all_tenant_roles_with_options(
+        self,
+        request: main_models.ListAllTenantRolesRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListAllTenantRolesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.region):
+            query['region'] = request.region
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListAllTenantRoles',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/tenants/roles',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListAllTenantRolesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_all_tenant_roles_with_options_async(
+        self,
+        request: main_models.ListAllTenantRolesRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListAllTenantRolesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.region):
+            query['region'] = request.region
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListAllTenantRoles',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/tenants/roles',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListAllTenantRolesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_all_tenant_roles(
+        self,
+        request: main_models.ListAllTenantRolesRequest,
+    ) -> main_models.ListAllTenantRolesResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_all_tenant_roles_with_options(request, headers, runtime)
+
+    async def list_all_tenant_roles_async(
+        self,
+        request: main_models.ListAllTenantRolesRequest,
+    ) -> main_models.ListAllTenantRolesResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_all_tenant_roles_with_options_async(request, headers, runtime)
 
     def list_artifacts_with_options(
         self,
@@ -4970,6 +11038,950 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.list_artifacts_with_options_async(request, headers, runtime)
+
+    def list_auto_cluster_info_with_options(
+        self,
+        request: main_models.ListAutoClusterInfoRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListAutoClusterInfoResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.order):
+            query['order'] = request.order
+        if not DaraCore.is_null(request.page_number):
+            query['pageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['pageSize'] = request.page_size
+        if not DaraCore.is_null(request.since_created):
+            query['sinceCreated'] = request.since_created
+        if not DaraCore.is_null(request.sort_field):
+            query['sortField'] = request.sort_field
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListAutoClusterInfo',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/autoCluster/info',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListAutoClusterInfoResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_auto_cluster_info_with_options_async(
+        self,
+        request: main_models.ListAutoClusterInfoRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListAutoClusterInfoResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.order):
+            query['order'] = request.order
+        if not DaraCore.is_null(request.page_number):
+            query['pageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['pageSize'] = request.page_size
+        if not DaraCore.is_null(request.since_created):
+            query['sinceCreated'] = request.since_created
+        if not DaraCore.is_null(request.sort_field):
+            query['sortField'] = request.sort_field
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListAutoClusterInfo',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/autoCluster/info',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListAutoClusterInfoResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_auto_cluster_info(
+        self,
+        request: main_models.ListAutoClusterInfoRequest,
+    ) -> main_models.ListAutoClusterInfoResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_auto_cluster_info_with_options(request, headers, runtime)
+
+    async def list_auto_cluster_info_async(
+        self,
+        request: main_models.ListAutoClusterInfoRequest,
+    ) -> main_models.ListAutoClusterInfoResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_auto_cluster_info_with_options_async(request, headers, runtime)
+
+    def list_auto_cluster_info_by_project_with_options(
+        self,
+        project: str,
+        request: main_models.ListAutoClusterInfoByProjectRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListAutoClusterInfoByProjectResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.order):
+            query['order'] = request.order
+        if not DaraCore.is_null(request.page_number):
+            query['pageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['pageSize'] = request.page_size
+        if not DaraCore.is_null(request.schema):
+            query['schema'] = request.schema
+        if not DaraCore.is_null(request.since_created):
+            query['sinceCreated'] = request.since_created
+        if not DaraCore.is_null(request.sort_field):
+            query['sortField'] = request.sort_field
+        if not DaraCore.is_null(request.table):
+            query['table'] = request.table
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListAutoClusterInfoByProject',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/{DaraURL.percent_encode(project)}/autoCluster/info',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListAutoClusterInfoByProjectResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_auto_cluster_info_by_project_with_options_async(
+        self,
+        project: str,
+        request: main_models.ListAutoClusterInfoByProjectRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListAutoClusterInfoByProjectResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.order):
+            query['order'] = request.order
+        if not DaraCore.is_null(request.page_number):
+            query['pageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['pageSize'] = request.page_size
+        if not DaraCore.is_null(request.schema):
+            query['schema'] = request.schema
+        if not DaraCore.is_null(request.since_created):
+            query['sinceCreated'] = request.since_created
+        if not DaraCore.is_null(request.sort_field):
+            query['sortField'] = request.sort_field
+        if not DaraCore.is_null(request.table):
+            query['table'] = request.table
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListAutoClusterInfoByProject',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/{DaraURL.percent_encode(project)}/autoCluster/info',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListAutoClusterInfoByProjectResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_auto_cluster_info_by_project(
+        self,
+        project: str,
+        request: main_models.ListAutoClusterInfoByProjectRequest,
+    ) -> main_models.ListAutoClusterInfoByProjectResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_auto_cluster_info_by_project_with_options(project, request, headers, runtime)
+
+    async def list_auto_cluster_info_by_project_async(
+        self,
+        project: str,
+        request: main_models.ListAutoClusterInfoByProjectRequest,
+    ) -> main_models.ListAutoClusterInfoByProjectResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_auto_cluster_info_by_project_with_options_async(project, request, headers, runtime)
+
+    def list_auto_cluster_job_info_with_options(
+        self,
+        project: str,
+        table: str,
+        request: main_models.ListAutoClusterJobInfoRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListAutoClusterJobInfoResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.order):
+            query['order'] = request.order
+        if not DaraCore.is_null(request.page_number):
+            query['pageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['pageSize'] = request.page_size
+        if not DaraCore.is_null(request.schema):
+            query['schema'] = request.schema
+        if not DaraCore.is_null(request.since_created):
+            query['sinceCreated'] = request.since_created
+        if not DaraCore.is_null(request.sort_field):
+            query['sortField'] = request.sort_field
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListAutoClusterJobInfo',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/{DaraURL.percent_encode(project)}/tables/{DaraURL.percent_encode(table)}/autoCluster/jobInfo',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListAutoClusterJobInfoResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_auto_cluster_job_info_with_options_async(
+        self,
+        project: str,
+        table: str,
+        request: main_models.ListAutoClusterJobInfoRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListAutoClusterJobInfoResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.order):
+            query['order'] = request.order
+        if not DaraCore.is_null(request.page_number):
+            query['pageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['pageSize'] = request.page_size
+        if not DaraCore.is_null(request.schema):
+            query['schema'] = request.schema
+        if not DaraCore.is_null(request.since_created):
+            query['sinceCreated'] = request.since_created
+        if not DaraCore.is_null(request.sort_field):
+            query['sortField'] = request.sort_field
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListAutoClusterJobInfo',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/{DaraURL.percent_encode(project)}/tables/{DaraURL.percent_encode(table)}/autoCluster/jobInfo',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListAutoClusterJobInfoResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_auto_cluster_job_info(
+        self,
+        project: str,
+        table: str,
+        request: main_models.ListAutoClusterJobInfoRequest,
+    ) -> main_models.ListAutoClusterJobInfoResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_auto_cluster_job_info_with_options(project, table, request, headers, runtime)
+
+    async def list_auto_cluster_job_info_async(
+        self,
+        project: str,
+        table: str,
+        request: main_models.ListAutoClusterJobInfoRequest,
+    ) -> main_models.ListAutoClusterJobInfoResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_auto_cluster_job_info_with_options_async(project, table, request, headers, runtime)
+
+    def list_auto_cluster_suggestion_with_options(
+        self,
+        request: main_models.ListAutoClusterSuggestionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListAutoClusterSuggestionResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.date):
+            query['date'] = request.date
+        if not DaraCore.is_null(request.order):
+            query['order'] = request.order
+        if not DaraCore.is_null(request.page_number):
+            query['pageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['pageSize'] = request.page_size
+        if not DaraCore.is_null(request.sort_field):
+            query['sortField'] = request.sort_field
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListAutoClusterSuggestion',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/autoCluster/suggestion',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListAutoClusterSuggestionResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_auto_cluster_suggestion_with_options_async(
+        self,
+        request: main_models.ListAutoClusterSuggestionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListAutoClusterSuggestionResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.date):
+            query['date'] = request.date
+        if not DaraCore.is_null(request.order):
+            query['order'] = request.order
+        if not DaraCore.is_null(request.page_number):
+            query['pageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['pageSize'] = request.page_size
+        if not DaraCore.is_null(request.sort_field):
+            query['sortField'] = request.sort_field
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListAutoClusterSuggestion',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/autoCluster/suggestion',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListAutoClusterSuggestionResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_auto_cluster_suggestion(
+        self,
+        request: main_models.ListAutoClusterSuggestionRequest,
+    ) -> main_models.ListAutoClusterSuggestionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_auto_cluster_suggestion_with_options(request, headers, runtime)
+
+    async def list_auto_cluster_suggestion_async(
+        self,
+        request: main_models.ListAutoClusterSuggestionRequest,
+    ) -> main_models.ListAutoClusterSuggestionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_auto_cluster_suggestion_with_options_async(request, headers, runtime)
+
+    def list_auto_cluster_suggestion_by_project_with_options(
+        self,
+        project: str,
+        request: main_models.ListAutoClusterSuggestionByProjectRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListAutoClusterSuggestionByProjectResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.date):
+            query['date'] = request.date
+        if not DaraCore.is_null(request.order):
+            query['order'] = request.order
+        if not DaraCore.is_null(request.page_number):
+            query['pageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['pageSize'] = request.page_size
+        if not DaraCore.is_null(request.schema):
+            query['schema'] = request.schema
+        if not DaraCore.is_null(request.sort_field):
+            query['sortField'] = request.sort_field
+        if not DaraCore.is_null(request.table):
+            query['table'] = request.table
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListAutoClusterSuggestionByProject',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/{DaraURL.percent_encode(project)}/autoCluster/suggestion',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListAutoClusterSuggestionByProjectResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_auto_cluster_suggestion_by_project_with_options_async(
+        self,
+        project: str,
+        request: main_models.ListAutoClusterSuggestionByProjectRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListAutoClusterSuggestionByProjectResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.date):
+            query['date'] = request.date
+        if not DaraCore.is_null(request.order):
+            query['order'] = request.order
+        if not DaraCore.is_null(request.page_number):
+            query['pageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['pageSize'] = request.page_size
+        if not DaraCore.is_null(request.schema):
+            query['schema'] = request.schema
+        if not DaraCore.is_null(request.sort_field):
+            query['sortField'] = request.sort_field
+        if not DaraCore.is_null(request.table):
+            query['table'] = request.table
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListAutoClusterSuggestionByProject',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/{DaraURL.percent_encode(project)}/autoCluster/suggestion',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListAutoClusterSuggestionByProjectResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_auto_cluster_suggestion_by_project(
+        self,
+        project: str,
+        request: main_models.ListAutoClusterSuggestionByProjectRequest,
+    ) -> main_models.ListAutoClusterSuggestionByProjectResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_auto_cluster_suggestion_by_project_with_options(project, request, headers, runtime)
+
+    async def list_auto_cluster_suggestion_by_project_async(
+        self,
+        project: str,
+        request: main_models.ListAutoClusterSuggestionByProjectRequest,
+    ) -> main_models.ListAutoClusterSuggestionByProjectResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_auto_cluster_suggestion_by_project_with_options_async(project, request, headers, runtime)
+
+    def list_auto_cluster_suggestion_job_info_with_options(
+        self,
+        project: str,
+        table: str,
+        request: main_models.ListAutoClusterSuggestionJobInfoRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListAutoClusterSuggestionJobInfoResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.date):
+            query['date'] = request.date
+        if not DaraCore.is_null(request.page_number):
+            query['pageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['pageSize'] = request.page_size
+        if not DaraCore.is_null(request.schema):
+            query['schema'] = request.schema
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListAutoClusterSuggestionJobInfo',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/{DaraURL.percent_encode(project)}/tables/{DaraURL.percent_encode(table)}/autoCluster/suggestion/jobInfo',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListAutoClusterSuggestionJobInfoResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_auto_cluster_suggestion_job_info_with_options_async(
+        self,
+        project: str,
+        table: str,
+        request: main_models.ListAutoClusterSuggestionJobInfoRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListAutoClusterSuggestionJobInfoResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.date):
+            query['date'] = request.date
+        if not DaraCore.is_null(request.page_number):
+            query['pageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['pageSize'] = request.page_size
+        if not DaraCore.is_null(request.schema):
+            query['schema'] = request.schema
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListAutoClusterSuggestionJobInfo',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/{DaraURL.percent_encode(project)}/tables/{DaraURL.percent_encode(table)}/autoCluster/suggestion/jobInfo',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListAutoClusterSuggestionJobInfoResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_auto_cluster_suggestion_job_info(
+        self,
+        project: str,
+        table: str,
+        request: main_models.ListAutoClusterSuggestionJobInfoRequest,
+    ) -> main_models.ListAutoClusterSuggestionJobInfoResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_auto_cluster_suggestion_job_info_with_options(project, table, request, headers, runtime)
+
+    async def list_auto_cluster_suggestion_job_info_async(
+        self,
+        project: str,
+        table: str,
+        request: main_models.ListAutoClusterSuggestionJobInfoRequest,
+    ) -> main_models.ListAutoClusterSuggestionJobInfoResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_auto_cluster_suggestion_job_info_with_options_async(project, table, request, headers, runtime)
+
+    def list_auto_mv_with_options(
+        self,
+        request: main_models.ListAutoMvRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListAutoMvResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.from_):
+            query['from'] = request.from_
+        if not DaraCore.is_null(request.order):
+            query['order'] = request.order
+        if not DaraCore.is_null(request.page_number):
+            query['pageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['pageSize'] = request.page_size
+        if not DaraCore.is_null(request.sort_field):
+            query['sortField'] = request.sort_field
+        if not DaraCore.is_null(request.to):
+            query['to'] = request.to
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListAutoMv',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/projects/autoMv/info',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListAutoMvResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_auto_mv_with_options_async(
+        self,
+        request: main_models.ListAutoMvRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListAutoMvResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.from_):
+            query['from'] = request.from_
+        if not DaraCore.is_null(request.order):
+            query['order'] = request.order
+        if not DaraCore.is_null(request.page_number):
+            query['pageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['pageSize'] = request.page_size
+        if not DaraCore.is_null(request.sort_field):
+            query['sortField'] = request.sort_field
+        if not DaraCore.is_null(request.to):
+            query['to'] = request.to
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListAutoMv',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/projects/autoMv/info',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListAutoMvResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_auto_mv(
+        self,
+        request: main_models.ListAutoMvRequest,
+    ) -> main_models.ListAutoMvResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_auto_mv_with_options(request, headers, runtime)
+
+    async def list_auto_mv_async(
+        self,
+        request: main_models.ListAutoMvRequest,
+    ) -> main_models.ListAutoMvResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_auto_mv_with_options_async(request, headers, runtime)
+
+    def list_auto_mv_by_project_with_options(
+        self,
+        project: str,
+        request: main_models.ListAutoMvByProjectRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListAutoMvByProjectResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.from_):
+            query['from'] = request.from_
+        if not DaraCore.is_null(request.order):
+            query['order'] = request.order
+        if not DaraCore.is_null(request.page_number):
+            query['pageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['pageSize'] = request.page_size
+        if not DaraCore.is_null(request.sort_field):
+            query['sortField'] = request.sort_field
+        if not DaraCore.is_null(request.to):
+            query['to'] = request.to
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListAutoMvByProject',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/projects/{DaraURL.percent_encode(project)}/autoMv/info',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListAutoMvByProjectResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_auto_mv_by_project_with_options_async(
+        self,
+        project: str,
+        request: main_models.ListAutoMvByProjectRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListAutoMvByProjectResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.from_):
+            query['from'] = request.from_
+        if not DaraCore.is_null(request.order):
+            query['order'] = request.order
+        if not DaraCore.is_null(request.page_number):
+            query['pageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['pageSize'] = request.page_size
+        if not DaraCore.is_null(request.sort_field):
+            query['sortField'] = request.sort_field
+        if not DaraCore.is_null(request.to):
+            query['to'] = request.to
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListAutoMvByProject',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/projects/{DaraURL.percent_encode(project)}/autoMv/info',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListAutoMvByProjectResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_auto_mv_by_project(
+        self,
+        project: str,
+        request: main_models.ListAutoMvByProjectRequest,
+    ) -> main_models.ListAutoMvByProjectResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_auto_mv_by_project_with_options(project, request, headers, runtime)
+
+    async def list_auto_mv_by_project_async(
+        self,
+        project: str,
+        request: main_models.ListAutoMvByProjectRequest,
+    ) -> main_models.ListAutoMvByProjectResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_auto_mv_by_project_with_options_async(project, request, headers, runtime)
+
+    def list_auto_mv_projects_with_options(
+        self,
+        request: main_models.ListAutoMvProjectsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListAutoMvProjectsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.marker):
+            query['marker'] = request.marker
+        if not DaraCore.is_null(request.max_item):
+            query['maxItem'] = request.max_item
+        if not DaraCore.is_null(request.prefix):
+            query['prefix'] = request.prefix
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListAutoMvProjects',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/projects/autoMv/properties',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListAutoMvProjectsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_auto_mv_projects_with_options_async(
+        self,
+        request: main_models.ListAutoMvProjectsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListAutoMvProjectsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.marker):
+            query['marker'] = request.marker
+        if not DaraCore.is_null(request.max_item):
+            query['maxItem'] = request.max_item
+        if not DaraCore.is_null(request.prefix):
+            query['prefix'] = request.prefix
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListAutoMvProjects',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/projects/autoMv/properties',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListAutoMvProjectsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_auto_mv_projects(
+        self,
+        request: main_models.ListAutoMvProjectsRequest,
+    ) -> main_models.ListAutoMvProjectsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_auto_mv_projects_with_options(request, headers, runtime)
+
+    async def list_auto_mv_projects_async(
+        self,
+        request: main_models.ListAutoMvProjectsRequest,
+    ) -> main_models.ListAutoMvProjectsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_auto_mv_projects_with_options_async(request, headers, runtime)
+
+    def list_available_replication_regions_with_options(
+        self,
+        project_name: str,
+        request: main_models.ListAvailableReplicationRegionsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListAvailableReplicationRegionsResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'ListAvailableReplicationRegions',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/crossRegionReplications/{DaraURL.percent_encode(project_name)}/availableReplicationRegions',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListAvailableReplicationRegionsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_available_replication_regions_with_options_async(
+        self,
+        project_name: str,
+        request: main_models.ListAvailableReplicationRegionsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListAvailableReplicationRegionsResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'ListAvailableReplicationRegions',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/crossRegionReplications/{DaraURL.percent_encode(project_name)}/availableReplicationRegions',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListAvailableReplicationRegionsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_available_replication_regions(
+        self,
+        project_name: str,
+        request: main_models.ListAvailableReplicationRegionsRequest,
+    ) -> main_models.ListAvailableReplicationRegionsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_available_replication_regions_with_options(project_name, request, headers, runtime)
+
+    async def list_available_replication_regions_async(
+        self,
+        project_name: str,
+        request: main_models.ListAvailableReplicationRegionsRequest,
+    ) -> main_models.ListAvailableReplicationRegionsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_available_replication_regions_with_options_async(project_name, request, headers, runtime)
 
     def list_compute_metrics_by_instance_with_options(
         self,
@@ -5353,6 +12365,182 @@ class Client(OpenApiClient):
         headers = {}
         return await self.list_conversations_with_options_async(request, headers, runtime)
 
+    def list_cross_region_replications_with_options(
+        self,
+        request: main_models.ListCrossRegionReplicationsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListCrossRegionReplicationsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.backup_region):
+            query['backupRegion'] = request.backup_region
+        if not DaraCore.is_null(request.marker):
+            query['marker'] = request.marker
+        if not DaraCore.is_null(request.max_item):
+            query['maxItem'] = request.max_item
+        if not DaraCore.is_null(request.page_number):
+            query['pageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['pageSize'] = request.page_size
+        if not DaraCore.is_null(request.project_name):
+            query['projectName'] = request.project_name
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListCrossRegionReplications',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/crossRegionReplications',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListCrossRegionReplicationsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_cross_region_replications_with_options_async(
+        self,
+        request: main_models.ListCrossRegionReplicationsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListCrossRegionReplicationsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.backup_region):
+            query['backupRegion'] = request.backup_region
+        if not DaraCore.is_null(request.marker):
+            query['marker'] = request.marker
+        if not DaraCore.is_null(request.max_item):
+            query['maxItem'] = request.max_item
+        if not DaraCore.is_null(request.page_number):
+            query['pageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['pageSize'] = request.page_size
+        if not DaraCore.is_null(request.project_name):
+            query['projectName'] = request.project_name
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListCrossRegionReplications',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/crossRegionReplications',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListCrossRegionReplicationsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_cross_region_replications(
+        self,
+        request: main_models.ListCrossRegionReplicationsRequest,
+    ) -> main_models.ListCrossRegionReplicationsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_cross_region_replications_with_options(request, headers, runtime)
+
+    async def list_cross_region_replications_async(
+        self,
+        request: main_models.ListCrossRegionReplicationsRequest,
+    ) -> main_models.ListCrossRegionReplicationsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_cross_region_replications_with_options_async(request, headers, runtime)
+
+    def list_endpoint_by_region_with_options(
+        self,
+        request: main_models.ListEndpointByRegionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListEndpointByRegionResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.region):
+            query['region'] = request.region
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListEndpointByRegion',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/endpoints',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListEndpointByRegionResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_endpoint_by_region_with_options_async(
+        self,
+        request: main_models.ListEndpointByRegionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListEndpointByRegionResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.region):
+            query['region'] = request.region
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListEndpointByRegion',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/endpoints',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListEndpointByRegionResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_endpoint_by_region(
+        self,
+        request: main_models.ListEndpointByRegionRequest,
+    ) -> main_models.ListEndpointByRegionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_endpoint_by_region_with_options(request, headers, runtime)
+
+    async def list_endpoint_by_region_async(
+        self,
+        request: main_models.ListEndpointByRegionRequest,
+    ) -> main_models.ListEndpointByRegionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_endpoint_by_region_with_options_async(request, headers, runtime)
+
     def list_functions_with_options(
         self,
         project_name: str,
@@ -5444,6 +12632,94 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.list_functions_with_options_async(project_name, request, headers, runtime)
+
+    def list_images_with_options(
+        self,
+        request: main_models.ListImagesRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListImagesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.marker):
+            query['marker'] = request.marker
+        if not DaraCore.is_null(request.max_item):
+            query['maxItem'] = request.max_item
+        if not DaraCore.is_null(request.prefix):
+            query['prefix'] = request.prefix
+        if not DaraCore.is_null(request.type):
+            query['type'] = request.type
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListImages',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/images',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListImagesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_images_with_options_async(
+        self,
+        request: main_models.ListImagesRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListImagesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.marker):
+            query['marker'] = request.marker
+        if not DaraCore.is_null(request.max_item):
+            query['maxItem'] = request.max_item
+        if not DaraCore.is_null(request.prefix):
+            query['prefix'] = request.prefix
+        if not DaraCore.is_null(request.type):
+            query['type'] = request.type
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListImages',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/images',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListImagesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_images(
+        self,
+        request: main_models.ListImagesRequest,
+    ) -> main_models.ListImagesResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_images_with_options(request, headers, runtime)
+
+    async def list_images_async(
+        self,
+        request: main_models.ListImagesRequest,
+    ) -> main_models.ListImagesResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_images_with_options_async(request, headers, runtime)
 
     def list_instances_with_options(
         self,
@@ -5948,6 +13224,306 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.list_job_snapshot_infos_with_options_async(request, headers, runtime)
+
+    def list_livy_server_with_options(
+        self,
+        request: main_models.ListLivyServerRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListLivyServerResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.image_type):
+            query['imageType'] = request.image_type
+        if not DaraCore.is_null(request.livy_config):
+            query['livyConfig'] = request.livy_config
+        if not DaraCore.is_null(request.project_name):
+            query['projectName'] = request.project_name
+        if not DaraCore.is_null(request.quota_nick_name):
+            query['quotaNickName'] = request.quota_nick_name
+        if not DaraCore.is_null(request.status):
+            query['status'] = request.status
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListLivyServer',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/livyserver',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListLivyServerResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_livy_server_with_options_async(
+        self,
+        request: main_models.ListLivyServerRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListLivyServerResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.image_type):
+            query['imageType'] = request.image_type
+        if not DaraCore.is_null(request.livy_config):
+            query['livyConfig'] = request.livy_config
+        if not DaraCore.is_null(request.project_name):
+            query['projectName'] = request.project_name
+        if not DaraCore.is_null(request.quota_nick_name):
+            query['quotaNickName'] = request.quota_nick_name
+        if not DaraCore.is_null(request.status):
+            query['status'] = request.status
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListLivyServer',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/livyserver',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListLivyServerResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_livy_server(
+        self,
+        request: main_models.ListLivyServerRequest,
+    ) -> main_models.ListLivyServerResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_livy_server_with_options(request, headers, runtime)
+
+    async def list_livy_server_async(
+        self,
+        request: main_models.ListLivyServerRequest,
+    ) -> main_models.ListLivyServerResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_livy_server_with_options_async(request, headers, runtime)
+
+    def list_materialized_view_job_info_with_options(
+        self,
+        project_name: str,
+        name: str,
+        request: main_models.ListMaterializedViewJobInfoRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListMaterializedViewJobInfoResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.from_):
+            query['from'] = request.from_
+        if not DaraCore.is_null(request.page_number):
+            query['pageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['pageSize'] = request.page_size
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListMaterializedViewJobInfo',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/projects/{DaraURL.percent_encode(project_name)}/materializedViews/{DaraURL.percent_encode(name)}/jobs',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListMaterializedViewJobInfoResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_materialized_view_job_info_with_options_async(
+        self,
+        project_name: str,
+        name: str,
+        request: main_models.ListMaterializedViewJobInfoRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListMaterializedViewJobInfoResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.from_):
+            query['from'] = request.from_
+        if not DaraCore.is_null(request.page_number):
+            query['pageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['pageSize'] = request.page_size
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListMaterializedViewJobInfo',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/projects/{DaraURL.percent_encode(project_name)}/materializedViews/{DaraURL.percent_encode(name)}/jobs',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListMaterializedViewJobInfoResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_materialized_view_job_info(
+        self,
+        project_name: str,
+        name: str,
+        request: main_models.ListMaterializedViewJobInfoRequest,
+    ) -> main_models.ListMaterializedViewJobInfoResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_materialized_view_job_info_with_options(project_name, name, request, headers, runtime)
+
+    async def list_materialized_view_job_info_async(
+        self,
+        project_name: str,
+        name: str,
+        request: main_models.ListMaterializedViewJobInfoRequest,
+    ) -> main_models.ListMaterializedViewJobInfoResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_materialized_view_job_info_with_options_async(project_name, name, request, headers, runtime)
+
+    def list_materialized_views_with_options(
+        self,
+        project_name: str,
+        request: main_models.ListMaterializedViewsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListMaterializedViewsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.from_):
+            query['from'] = request.from_
+        if not DaraCore.is_null(request.id):
+            query['id'] = request.id
+        if not DaraCore.is_null(request.mv_filter):
+            query['mvFilter'] = request.mv_filter
+        if not DaraCore.is_null(request.order):
+            query['order'] = request.order
+        if not DaraCore.is_null(request.owner):
+            query['owner'] = request.owner
+        if not DaraCore.is_null(request.page_number):
+            query['pageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['pageSize'] = request.page_size
+        if not DaraCore.is_null(request.sort_field):
+            query['sortField'] = request.sort_field
+        if not DaraCore.is_null(request.status):
+            query['status'] = request.status
+        if not DaraCore.is_null(request.to):
+            query['to'] = request.to
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListMaterializedViews',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/projects/{DaraURL.percent_encode(project_name)}/materializedViews',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListMaterializedViewsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_materialized_views_with_options_async(
+        self,
+        project_name: str,
+        request: main_models.ListMaterializedViewsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListMaterializedViewsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.from_):
+            query['from'] = request.from_
+        if not DaraCore.is_null(request.id):
+            query['id'] = request.id
+        if not DaraCore.is_null(request.mv_filter):
+            query['mvFilter'] = request.mv_filter
+        if not DaraCore.is_null(request.order):
+            query['order'] = request.order
+        if not DaraCore.is_null(request.owner):
+            query['owner'] = request.owner
+        if not DaraCore.is_null(request.page_number):
+            query['pageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['pageSize'] = request.page_size
+        if not DaraCore.is_null(request.sort_field):
+            query['sortField'] = request.sort_field
+        if not DaraCore.is_null(request.status):
+            query['status'] = request.status
+        if not DaraCore.is_null(request.to):
+            query['to'] = request.to
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListMaterializedViews',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/projects/{DaraURL.percent_encode(project_name)}/materializedViews',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListMaterializedViewsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_materialized_views(
+        self,
+        project_name: str,
+        request: main_models.ListMaterializedViewsRequest,
+    ) -> main_models.ListMaterializedViewsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_materialized_views_with_options(project_name, request, headers, runtime)
+
+    async def list_materialized_views_async(
+        self,
+        project_name: str,
+        request: main_models.ListMaterializedViewsRequest,
+    ) -> main_models.ListMaterializedViewsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_materialized_views_with_options_async(project_name, request, headers, runtime)
 
     def list_mms_data_source_config_items_with_options(
         self,
@@ -6999,6 +14575,526 @@ class Client(OpenApiClient):
         headers = {}
         return await self.list_mms_timers_with_options_async(source_id, request, headers, runtime)
 
+    def list_mv_recommendation_job_info_with_options(
+        self,
+        project_name: str,
+        id: str,
+        request: main_models.ListMvRecommendationJobInfoRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListMvRecommendationJobInfoResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.from_):
+            query['from'] = request.from_
+        if not DaraCore.is_null(request.page_number):
+            query['pageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['pageSize'] = request.page_size
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListMvRecommendationJobInfo',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/projects/{DaraURL.percent_encode(project_name)}/mvRecommendations/{DaraURL.percent_encode(id)}/jobs',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListMvRecommendationJobInfoResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_mv_recommendation_job_info_with_options_async(
+        self,
+        project_name: str,
+        id: str,
+        request: main_models.ListMvRecommendationJobInfoRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListMvRecommendationJobInfoResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.from_):
+            query['from'] = request.from_
+        if not DaraCore.is_null(request.page_number):
+            query['pageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['pageSize'] = request.page_size
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListMvRecommendationJobInfo',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/projects/{DaraURL.percent_encode(project_name)}/mvRecommendations/{DaraURL.percent_encode(id)}/jobs',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListMvRecommendationJobInfoResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_mv_recommendation_job_info(
+        self,
+        project_name: str,
+        id: str,
+        request: main_models.ListMvRecommendationJobInfoRequest,
+    ) -> main_models.ListMvRecommendationJobInfoResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_mv_recommendation_job_info_with_options(project_name, id, request, headers, runtime)
+
+    async def list_mv_recommendation_job_info_async(
+        self,
+        project_name: str,
+        id: str,
+        request: main_models.ListMvRecommendationJobInfoRequest,
+    ) -> main_models.ListMvRecommendationJobInfoResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_mv_recommendation_job_info_with_options_async(project_name, id, request, headers, runtime)
+
+    def list_mv_recommendations_with_options(
+        self,
+        request: main_models.ListMvRecommendationsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListMvRecommendationsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.from_):
+            query['from'] = request.from_
+        if not DaraCore.is_null(request.order):
+            query['order'] = request.order
+        if not DaraCore.is_null(request.page_number):
+            query['pageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['pageSize'] = request.page_size
+        if not DaraCore.is_null(request.sort_field):
+            query['sortField'] = request.sort_field
+        if not DaraCore.is_null(request.to):
+            query['to'] = request.to
+        if not DaraCore.is_null(request.type):
+            query['type'] = request.type
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListMvRecommendations',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/mvRecommendations/projects',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListMvRecommendationsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_mv_recommendations_with_options_async(
+        self,
+        request: main_models.ListMvRecommendationsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListMvRecommendationsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.from_):
+            query['from'] = request.from_
+        if not DaraCore.is_null(request.order):
+            query['order'] = request.order
+        if not DaraCore.is_null(request.page_number):
+            query['pageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['pageSize'] = request.page_size
+        if not DaraCore.is_null(request.sort_field):
+            query['sortField'] = request.sort_field
+        if not DaraCore.is_null(request.to):
+            query['to'] = request.to
+        if not DaraCore.is_null(request.type):
+            query['type'] = request.type
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListMvRecommendations',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/mvRecommendations/projects',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListMvRecommendationsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_mv_recommendations(
+        self,
+        request: main_models.ListMvRecommendationsRequest,
+    ) -> main_models.ListMvRecommendationsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_mv_recommendations_with_options(request, headers, runtime)
+
+    async def list_mv_recommendations_async(
+        self,
+        request: main_models.ListMvRecommendationsRequest,
+    ) -> main_models.ListMvRecommendationsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_mv_recommendations_with_options_async(request, headers, runtime)
+
+    def list_mv_recommendations_by_project_with_options(
+        self,
+        project_name: str,
+        request: main_models.ListMvRecommendationsByProjectRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListMvRecommendationsByProjectResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.from_):
+            query['from'] = request.from_
+        if not DaraCore.is_null(request.order):
+            query['order'] = request.order
+        if not DaraCore.is_null(request.page_number):
+            query['pageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['pageSize'] = request.page_size
+        if not DaraCore.is_null(request.sort_field):
+            query['sortField'] = request.sort_field
+        if not DaraCore.is_null(request.to):
+            query['to'] = request.to
+        if not DaraCore.is_null(request.type):
+            query['type'] = request.type
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListMvRecommendationsByProject',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/mvRecommendations/projects/{DaraURL.percent_encode(project_name)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListMvRecommendationsByProjectResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_mv_recommendations_by_project_with_options_async(
+        self,
+        project_name: str,
+        request: main_models.ListMvRecommendationsByProjectRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListMvRecommendationsByProjectResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.from_):
+            query['from'] = request.from_
+        if not DaraCore.is_null(request.order):
+            query['order'] = request.order
+        if not DaraCore.is_null(request.page_number):
+            query['pageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['pageSize'] = request.page_size
+        if not DaraCore.is_null(request.sort_field):
+            query['sortField'] = request.sort_field
+        if not DaraCore.is_null(request.to):
+            query['to'] = request.to
+        if not DaraCore.is_null(request.type):
+            query['type'] = request.type
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListMvRecommendationsByProject',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/mvRecommendations/projects/{DaraURL.percent_encode(project_name)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListMvRecommendationsByProjectResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_mv_recommendations_by_project(
+        self,
+        project_name: str,
+        request: main_models.ListMvRecommendationsByProjectRequest,
+    ) -> main_models.ListMvRecommendationsByProjectResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_mv_recommendations_by_project_with_options(project_name, request, headers, runtime)
+
+    async def list_mv_recommendations_by_project_async(
+        self,
+        project_name: str,
+        request: main_models.ListMvRecommendationsByProjectRequest,
+    ) -> main_models.ListMvRecommendationsByProjectResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_mv_recommendations_by_project_with_options_async(project_name, request, headers, runtime)
+
+    def list_my_focus_resource_with_options(
+        self,
+        tmp_req: main_models.ListMyFocusResourceRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListMyFocusResourceResponse:
+        tmp_req.validate()
+        request = main_models.ListMyFocusResourceShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.res_types):
+            request.res_types_shrink = Utils.array_to_string_with_specified_style(tmp_req.res_types, 'resTypes', 'json')
+        query = {}
+        if not DaraCore.is_null(request.res_types_shrink):
+            query['resTypes'] = request.res_types_shrink
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListMyFocusResource',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/myFocusResource',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListMyFocusResourceResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_my_focus_resource_with_options_async(
+        self,
+        tmp_req: main_models.ListMyFocusResourceRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListMyFocusResourceResponse:
+        tmp_req.validate()
+        request = main_models.ListMyFocusResourceShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.res_types):
+            request.res_types_shrink = Utils.array_to_string_with_specified_style(tmp_req.res_types, 'resTypes', 'json')
+        query = {}
+        if not DaraCore.is_null(request.res_types_shrink):
+            query['resTypes'] = request.res_types_shrink
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListMyFocusResource',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/myFocusResource',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListMyFocusResourceResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_my_focus_resource(
+        self,
+        request: main_models.ListMyFocusResourceRequest,
+    ) -> main_models.ListMyFocusResourceResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_my_focus_resource_with_options(request, headers, runtime)
+
+    async def list_my_focus_resource_async(
+        self,
+        request: main_models.ListMyFocusResourceRequest,
+    ) -> main_models.ListMyFocusResourceResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_my_focus_resource_with_options_async(request, headers, runtime)
+
+    def list_network_links_with_options(
+        self,
+        request: main_models.ListNetworkLinksRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListNetworkLinksResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'ListNetworkLinks',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/tenants/networklinks',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListNetworkLinksResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_network_links_with_options_async(
+        self,
+        request: main_models.ListNetworkLinksRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListNetworkLinksResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'ListNetworkLinks',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/tenants/networklinks',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListNetworkLinksResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_network_links(
+        self,
+        request: main_models.ListNetworkLinksRequest,
+    ) -> main_models.ListNetworkLinksResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_network_links_with_options(request, headers, runtime)
+
+    async def list_network_links_async(
+        self,
+        request: main_models.ListNetworkLinksRequest,
+    ) -> main_models.ListNetworkLinksResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_network_links_with_options_async(request, headers, runtime)
+
+    def list_outbound_internet_address_with_options(
+        self,
+        project_name: str,
+        request: main_models.ListOutboundInternetAddressRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListOutboundInternetAddressResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'ListOutboundInternetAddress',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/{DaraURL.percent_encode(project_name)}/outboundInternetAddress',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListOutboundInternetAddressResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_outbound_internet_address_with_options_async(
+        self,
+        project_name: str,
+        request: main_models.ListOutboundInternetAddressRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListOutboundInternetAddressResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'ListOutboundInternetAddress',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/{DaraURL.percent_encode(project_name)}/outboundInternetAddress',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListOutboundInternetAddressResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_outbound_internet_address(
+        self,
+        project_name: str,
+        request: main_models.ListOutboundInternetAddressRequest,
+    ) -> main_models.ListOutboundInternetAddressResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_outbound_internet_address_with_options(project_name, request, headers, runtime)
+
+    async def list_outbound_internet_address_async(
+        self,
+        project_name: str,
+        request: main_models.ListOutboundInternetAddressRequest,
+    ) -> main_models.ListOutboundInternetAddressResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_outbound_internet_address_with_options_async(project_name, request, headers, runtime)
+
     def list_packages_with_options(
         self,
         project_name: str,
@@ -7064,6 +15160,330 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.list_packages_with_options_async(project_name, headers, runtime)
+
+    def list_periodic_task_jobs_with_options(
+        self,
+        project: str,
+        name: str,
+        request: main_models.ListPeriodicTaskJobsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListPeriodicTaskJobsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.end_time):
+            query['endTime'] = request.end_time
+        if not DaraCore.is_null(request.marker):
+            query['marker'] = request.marker
+        if not DaraCore.is_null(request.max_item):
+            query['maxItem'] = request.max_item
+        if not DaraCore.is_null(request.order):
+            query['order'] = request.order
+        if not DaraCore.is_null(request.schema):
+            query['schema'] = request.schema
+        if not DaraCore.is_null(request.sort_field):
+            query['sortField'] = request.sort_field
+        if not DaraCore.is_null(request.start_time):
+            query['startTime'] = request.start_time
+        if not DaraCore.is_null(request.status):
+            query['status'] = request.status
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListPeriodicTaskJobs',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/{DaraURL.percent_encode(project)}/periodicTasks/{DaraURL.percent_encode(name)}/jobs',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListPeriodicTaskJobsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_periodic_task_jobs_with_options_async(
+        self,
+        project: str,
+        name: str,
+        request: main_models.ListPeriodicTaskJobsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListPeriodicTaskJobsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.end_time):
+            query['endTime'] = request.end_time
+        if not DaraCore.is_null(request.marker):
+            query['marker'] = request.marker
+        if not DaraCore.is_null(request.max_item):
+            query['maxItem'] = request.max_item
+        if not DaraCore.is_null(request.order):
+            query['order'] = request.order
+        if not DaraCore.is_null(request.schema):
+            query['schema'] = request.schema
+        if not DaraCore.is_null(request.sort_field):
+            query['sortField'] = request.sort_field
+        if not DaraCore.is_null(request.start_time):
+            query['startTime'] = request.start_time
+        if not DaraCore.is_null(request.status):
+            query['status'] = request.status
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListPeriodicTaskJobs',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/{DaraURL.percent_encode(project)}/periodicTasks/{DaraURL.percent_encode(name)}/jobs',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListPeriodicTaskJobsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_periodic_task_jobs(
+        self,
+        project: str,
+        name: str,
+        request: main_models.ListPeriodicTaskJobsRequest,
+    ) -> main_models.ListPeriodicTaskJobsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_periodic_task_jobs_with_options(project, name, request, headers, runtime)
+
+    async def list_periodic_task_jobs_async(
+        self,
+        project: str,
+        name: str,
+        request: main_models.ListPeriodicTaskJobsRequest,
+    ) -> main_models.ListPeriodicTaskJobsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_periodic_task_jobs_with_options_async(project, name, request, headers, runtime)
+
+    def list_periodic_tasks_with_options(
+        self,
+        project: str,
+        request: main_models.ListPeriodicTasksRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListPeriodicTasksResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.marker):
+            query['marker'] = request.marker
+        if not DaraCore.is_null(request.max_item):
+            query['maxItem'] = request.max_item
+        if not DaraCore.is_null(request.order):
+            query['order'] = request.order
+        if not DaraCore.is_null(request.schema):
+            query['schema'] = request.schema
+        if not DaraCore.is_null(request.sort_field):
+            query['sortField'] = request.sort_field
+        if not DaraCore.is_null(request.status):
+            query['status'] = request.status
+        if not DaraCore.is_null(request.task_name_prefix):
+            query['taskNamePrefix'] = request.task_name_prefix
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListPeriodicTasks',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/{DaraURL.percent_encode(project)}/periodicTasks',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListPeriodicTasksResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_periodic_tasks_with_options_async(
+        self,
+        project: str,
+        request: main_models.ListPeriodicTasksRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListPeriodicTasksResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.marker):
+            query['marker'] = request.marker
+        if not DaraCore.is_null(request.max_item):
+            query['maxItem'] = request.max_item
+        if not DaraCore.is_null(request.order):
+            query['order'] = request.order
+        if not DaraCore.is_null(request.schema):
+            query['schema'] = request.schema
+        if not DaraCore.is_null(request.sort_field):
+            query['sortField'] = request.sort_field
+        if not DaraCore.is_null(request.status):
+            query['status'] = request.status
+        if not DaraCore.is_null(request.task_name_prefix):
+            query['taskNamePrefix'] = request.task_name_prefix
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListPeriodicTasks',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/{DaraURL.percent_encode(project)}/periodicTasks',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListPeriodicTasksResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_periodic_tasks(
+        self,
+        project: str,
+        request: main_models.ListPeriodicTasksRequest,
+    ) -> main_models.ListPeriodicTasksResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_periodic_tasks_with_options(project, request, headers, runtime)
+
+    async def list_periodic_tasks_async(
+        self,
+        project: str,
+        request: main_models.ListPeriodicTasksRequest,
+    ) -> main_models.ListPeriodicTasksResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_periodic_tasks_with_options_async(project, request, headers, runtime)
+
+    def list_project_mv_recommendations_with_options(
+        self,
+        project_name: str,
+        request: main_models.ListProjectMvRecommendationsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListProjectMvRecommendationsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.from_):
+            query['from'] = request.from_
+        if not DaraCore.is_null(request.order):
+            query['order'] = request.order
+        if not DaraCore.is_null(request.page_number):
+            query['pageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['pageSize'] = request.page_size
+        if not DaraCore.is_null(request.sort_field):
+            query['sortField'] = request.sort_field
+        if not DaraCore.is_null(request.table_name):
+            query['tableName'] = request.table_name
+        if not DaraCore.is_null(request.to):
+            query['to'] = request.to
+        if not DaraCore.is_null(request.type):
+            query['type'] = request.type
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListProjectMvRecommendations',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/projects/{DaraURL.percent_encode(project_name)}/mvRecommendations',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListProjectMvRecommendationsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_project_mv_recommendations_with_options_async(
+        self,
+        project_name: str,
+        request: main_models.ListProjectMvRecommendationsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListProjectMvRecommendationsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.from_):
+            query['from'] = request.from_
+        if not DaraCore.is_null(request.order):
+            query['order'] = request.order
+        if not DaraCore.is_null(request.page_number):
+            query['pageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['pageSize'] = request.page_size
+        if not DaraCore.is_null(request.sort_field):
+            query['sortField'] = request.sort_field
+        if not DaraCore.is_null(request.table_name):
+            query['tableName'] = request.table_name
+        if not DaraCore.is_null(request.to):
+            query['to'] = request.to
+        if not DaraCore.is_null(request.type):
+            query['type'] = request.type
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListProjectMvRecommendations',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/projects/{DaraURL.percent_encode(project_name)}/mvRecommendations',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListProjectMvRecommendationsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_project_mv_recommendations(
+        self,
+        project_name: str,
+        request: main_models.ListProjectMvRecommendationsRequest,
+    ) -> main_models.ListProjectMvRecommendationsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_project_mv_recommendations_with_options(project_name, request, headers, runtime)
+
+    async def list_project_mv_recommendations_async(
+        self,
+        project_name: str,
+        request: main_models.ListProjectMvRecommendationsRequest,
+    ) -> main_models.ListProjectMvRecommendationsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_project_mv_recommendations_with_options_async(project_name, request, headers, runtime)
 
     def list_project_users_with_options(
         self,
@@ -7251,6 +15671,86 @@ class Client(OpenApiClient):
         headers = {}
         return await self.list_projects_with_options_async(request, headers, runtime)
 
+    def list_quota_routing_rules_with_options(
+        self,
+        request: main_models.ListQuotaRoutingRulesRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListQuotaRoutingRulesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.path_type):
+            query['pathType'] = request.path_type
+        if not DaraCore.is_null(request.quota_path):
+            query['quotaPath'] = request.quota_path
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListQuotaRoutingRules',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/quotaRoutingRules',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListQuotaRoutingRulesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_quota_routing_rules_with_options_async(
+        self,
+        request: main_models.ListQuotaRoutingRulesRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListQuotaRoutingRulesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.path_type):
+            query['pathType'] = request.path_type
+        if not DaraCore.is_null(request.quota_path):
+            query['quotaPath'] = request.quota_path
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListQuotaRoutingRules',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/quotaRoutingRules',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListQuotaRoutingRulesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_quota_routing_rules(
+        self,
+        request: main_models.ListQuotaRoutingRulesRequest,
+    ) -> main_models.ListQuotaRoutingRulesResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_quota_routing_rules_with_options(request, headers, runtime)
+
+    async def list_quota_routing_rules_async(
+        self,
+        request: main_models.ListQuotaRoutingRulesRequest,
+    ) -> main_models.ListQuotaRoutingRulesResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_quota_routing_rules_with_options_async(request, headers, runtime)
+
     def list_quotas_with_options(
         self,
         request: main_models.ListQuotasRequest,
@@ -7435,6 +15935,74 @@ class Client(OpenApiClient):
         headers = {}
         return await self.list_quotas_plans_with_options_async(nickname, request, headers, runtime)
 
+    def list_resource_package_with_options(
+        self,
+        request: main_models.ListResourcePackageRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListResourcePackageResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'ListResourcePackage',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/resourcePackages/',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListResourcePackageResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_resource_package_with_options_async(
+        self,
+        request: main_models.ListResourcePackageRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListResourcePackageResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'ListResourcePackage',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/resourcePackages/',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListResourcePackageResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_resource_package(
+        self,
+        request: main_models.ListResourcePackageRequest,
+    ) -> main_models.ListResourcePackageResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_resource_package_with_options(request, headers, runtime)
+
+    async def list_resource_package_async(
+        self,
+        request: main_models.ListResourcePackageRequest,
+    ) -> main_models.ListResourcePackageResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_resource_package_with_options_async(request, headers, runtime)
+
     def list_resources_with_options(
         self,
         project_name: str,
@@ -7592,6 +16160,202 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.list_roles_with_options_async(project_name, headers, runtime)
+
+    def list_schemas_with_options(
+        self,
+        project_name: str,
+        request: main_models.ListSchemasRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListSchemasResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.marker):
+            query['marker'] = request.marker
+        if not DaraCore.is_null(request.max_item):
+            query['maxItem'] = request.max_item
+        if not DaraCore.is_null(request.prefix):
+            query['prefix'] = request.prefix
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListSchemas',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/{DaraURL.percent_encode(project_name)}/schemas',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListSchemasResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_schemas_with_options_async(
+        self,
+        project_name: str,
+        request: main_models.ListSchemasRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListSchemasResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.marker):
+            query['marker'] = request.marker
+        if not DaraCore.is_null(request.max_item):
+            query['maxItem'] = request.max_item
+        if not DaraCore.is_null(request.prefix):
+            query['prefix'] = request.prefix
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListSchemas',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/{DaraURL.percent_encode(project_name)}/schemas',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListSchemasResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_schemas(
+        self,
+        project_name: str,
+        request: main_models.ListSchemasRequest,
+    ) -> main_models.ListSchemasResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_schemas_with_options(project_name, request, headers, runtime)
+
+    async def list_schemas_async(
+        self,
+        project_name: str,
+        request: main_models.ListSchemasRequest,
+    ) -> main_models.ListSchemasResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_schemas_with_options_async(project_name, request, headers, runtime)
+
+    def list_similar_job_infos_with_options(
+        self,
+        request: main_models.ListSimilarJobInfosRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListSimilarJobInfosResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.asc_order):
+            query['ascOrder'] = request.asc_order
+        if not DaraCore.is_null(request.from_):
+            query['from'] = request.from_
+        if not DaraCore.is_null(request.id):
+            query['id'] = request.id
+        if not DaraCore.is_null(request.instance_id):
+            query['instanceId'] = request.instance_id
+        if not DaraCore.is_null(request.order_column):
+            query['orderColumn'] = request.order_column
+        if not DaraCore.is_null(request.page_number):
+            query['pageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['pageSize'] = request.page_size
+        if not DaraCore.is_null(request.to):
+            query['to'] = request.to
+        if not DaraCore.is_null(request.type):
+            query['type'] = request.type
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListSimilarJobInfos',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/jobs/similarJobs',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListSimilarJobInfosResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_similar_job_infos_with_options_async(
+        self,
+        request: main_models.ListSimilarJobInfosRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListSimilarJobInfosResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.asc_order):
+            query['ascOrder'] = request.asc_order
+        if not DaraCore.is_null(request.from_):
+            query['from'] = request.from_
+        if not DaraCore.is_null(request.id):
+            query['id'] = request.id
+        if not DaraCore.is_null(request.instance_id):
+            query['instanceId'] = request.instance_id
+        if not DaraCore.is_null(request.order_column):
+            query['orderColumn'] = request.order_column
+        if not DaraCore.is_null(request.page_number):
+            query['pageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['pageSize'] = request.page_size
+        if not DaraCore.is_null(request.to):
+            query['to'] = request.to
+        if not DaraCore.is_null(request.type):
+            query['type'] = request.type
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListSimilarJobInfos',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/jobs/similarJobs',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListSimilarJobInfosResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_similar_job_infos(
+        self,
+        request: main_models.ListSimilarJobInfosRequest,
+    ) -> main_models.ListSimilarJobInfosResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_similar_job_infos_with_options(request, headers, runtime)
+
+    async def list_similar_job_infos_async(
+        self,
+        request: main_models.ListSimilarJobInfosRequest,
+    ) -> main_models.ListSimilarJobInfosResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_similar_job_infos_with_options_async(request, headers, runtime)
 
     def list_storage_partitions_info_with_options(
         self,
@@ -7957,6 +16721,102 @@ class Client(OpenApiClient):
         headers = {}
         return await self.list_storage_tables_info_with_options_async(project, request, headers, runtime)
 
+    def list_table_partitions_with_options(
+        self,
+        project_name: str,
+        table_name: str,
+        request: main_models.ListTablePartitionsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListTablePartitionsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.marker):
+            query['marker'] = request.marker
+        if not DaraCore.is_null(request.max_item):
+            query['maxItem'] = request.max_item
+        if not DaraCore.is_null(request.partition_spec):
+            query['partitionSpec'] = request.partition_spec
+        if not DaraCore.is_null(request.schema_name):
+            query['schemaName'] = request.schema_name
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListTablePartitions',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/{DaraURL.percent_encode(project_name)}/tables/{DaraURL.percent_encode(table_name)}/partitions',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListTablePartitionsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_table_partitions_with_options_async(
+        self,
+        project_name: str,
+        table_name: str,
+        request: main_models.ListTablePartitionsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListTablePartitionsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.marker):
+            query['marker'] = request.marker
+        if not DaraCore.is_null(request.max_item):
+            query['maxItem'] = request.max_item
+        if not DaraCore.is_null(request.partition_spec):
+            query['partitionSpec'] = request.partition_spec
+        if not DaraCore.is_null(request.schema_name):
+            query['schemaName'] = request.schema_name
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListTablePartitions',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/{DaraURL.percent_encode(project_name)}/tables/{DaraURL.percent_encode(table_name)}/partitions',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListTablePartitionsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_table_partitions(
+        self,
+        project_name: str,
+        table_name: str,
+        request: main_models.ListTablePartitionsRequest,
+    ) -> main_models.ListTablePartitionsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_table_partitions_with_options(project_name, table_name, request, headers, runtime)
+
+    async def list_table_partitions_async(
+        self,
+        project_name: str,
+        table_name: str,
+        request: main_models.ListTablePartitionsRequest,
+    ) -> main_models.ListTablePartitionsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_table_partitions_with_options_async(project_name, table_name, request, headers, runtime)
+
     def list_tables_with_options(
         self,
         project_name: str,
@@ -8052,6 +16912,490 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.list_tables_with_options_async(project_name, request, headers, runtime)
+
+    def list_tag_resources_with_options(
+        self,
+        tmp_req: main_models.ListTagResourcesRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListTagResourcesResponse:
+        tmp_req.validate()
+        request = main_models.ListTagResourcesShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.resource_id):
+            request.resource_id_shrink = Utils.array_to_string_with_specified_style(tmp_req.resource_id, 'ResourceId', 'simple')
+        if not DaraCore.is_null(tmp_req.tag):
+            request.tag_shrink = Utils.array_to_string_with_specified_style(tmp_req.tag, 'Tag', 'json')
+        query = {}
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.resource_id_shrink):
+            query['ResourceId'] = request.resource_id_shrink
+        if not DaraCore.is_null(request.resource_type):
+            query['ResourceType'] = request.resource_type
+        if not DaraCore.is_null(request.tag_shrink):
+            query['Tag'] = request.tag_shrink
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListTagResources',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/tags',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListTagResourcesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_tag_resources_with_options_async(
+        self,
+        tmp_req: main_models.ListTagResourcesRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListTagResourcesResponse:
+        tmp_req.validate()
+        request = main_models.ListTagResourcesShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.resource_id):
+            request.resource_id_shrink = Utils.array_to_string_with_specified_style(tmp_req.resource_id, 'ResourceId', 'simple')
+        if not DaraCore.is_null(tmp_req.tag):
+            request.tag_shrink = Utils.array_to_string_with_specified_style(tmp_req.tag, 'Tag', 'json')
+        query = {}
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.resource_id_shrink):
+            query['ResourceId'] = request.resource_id_shrink
+        if not DaraCore.is_null(request.resource_type):
+            query['ResourceType'] = request.resource_type
+        if not DaraCore.is_null(request.tag_shrink):
+            query['Tag'] = request.tag_shrink
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListTagResources',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/tags',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListTagResourcesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_tag_resources(
+        self,
+        request: main_models.ListTagResourcesRequest,
+    ) -> main_models.ListTagResourcesResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_tag_resources_with_options(request, headers, runtime)
+
+    async def list_tag_resources_async(
+        self,
+        request: main_models.ListTagResourcesRequest,
+    ) -> main_models.ListTagResourcesResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_tag_resources_with_options_async(request, headers, runtime)
+
+    def list_tenant_object_bindings_by_async_with_options(
+        self,
+        request: main_models.ListTenantObjectBindingsByAsyncRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListTenantObjectBindingsByAsyncResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.key):
+            query['key'] = request.key
+        if not DaraCore.is_null(request.marker):
+            query['marker'] = request.marker
+        if not DaraCore.is_null(request.max_item):
+            query['maxItem'] = request.max_item
+        if not DaraCore.is_null(request.name):
+            query['name'] = request.name
+        if not DaraCore.is_null(request.region_id):
+            query['regionId'] = request.region_id
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        if not DaraCore.is_null(request.type):
+            query['type'] = request.type
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListTenantObjectBindingsByAsync',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/tenants/objectBindingsByAsync',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListTenantObjectBindingsByAsyncResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_tenant_object_bindings_by_async_with_options_async(
+        self,
+        request: main_models.ListTenantObjectBindingsByAsyncRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListTenantObjectBindingsByAsyncResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.key):
+            query['key'] = request.key
+        if not DaraCore.is_null(request.marker):
+            query['marker'] = request.marker
+        if not DaraCore.is_null(request.max_item):
+            query['maxItem'] = request.max_item
+        if not DaraCore.is_null(request.name):
+            query['name'] = request.name
+        if not DaraCore.is_null(request.region_id):
+            query['regionId'] = request.region_id
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        if not DaraCore.is_null(request.type):
+            query['type'] = request.type
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListTenantObjectBindingsByAsync',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/tenants/objectBindingsByAsync',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListTenantObjectBindingsByAsyncResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_tenant_object_bindings_by_async(
+        self,
+        request: main_models.ListTenantObjectBindingsByAsyncRequest,
+    ) -> main_models.ListTenantObjectBindingsByAsyncResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_tenant_object_bindings_by_async_with_options(request, headers, runtime)
+
+    async def list_tenant_object_bindings_by_async_async(
+        self,
+        request: main_models.ListTenantObjectBindingsByAsyncRequest,
+    ) -> main_models.ListTenantObjectBindingsByAsyncResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_tenant_object_bindings_by_async_with_options_async(request, headers, runtime)
+
+    def list_tenant_users_with_options(
+        self,
+        request: main_models.ListTenantUsersRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListTenantUsersResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListTenantUsers',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/tenants/users',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListTenantUsersResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_tenant_users_with_options_async(
+        self,
+        request: main_models.ListTenantUsersRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListTenantUsersResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListTenantUsers',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/tenants/users',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListTenantUsersResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_tenant_users(
+        self,
+        request: main_models.ListTenantUsersRequest,
+    ) -> main_models.ListTenantUsersResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_tenant_users_with_options(request, headers, runtime)
+
+    async def list_tenant_users_async(
+        self,
+        request: main_models.ListTenantUsersRequest,
+    ) -> main_models.ListTenantUsersResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_tenant_users_with_options_async(request, headers, runtime)
+
+    def list_top_job_info_with_options(
+        self,
+        metric: str,
+        tmp_req: main_models.ListTopJobInfoRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListTopJobInfoResponse:
+        tmp_req.validate()
+        request = main_models.ListTopJobInfoShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.project_list):
+            request.project_list_shrink = Utils.array_to_string_with_specified_style(tmp_req.project_list, 'projectList', 'simple')
+        if not DaraCore.is_null(tmp_req.quota_nickname_list):
+            request.quota_nickname_list_shrink = Utils.array_to_string_with_specified_style(tmp_req.quota_nickname_list, 'quotaNicknameList', 'simple')
+        query = {}
+        if not DaraCore.is_null(request.end_time):
+            query['endTime'] = request.end_time
+        if not DaraCore.is_null(request.job_info_type):
+            query['jobInfoType'] = request.job_info_type
+        if not DaraCore.is_null(request.project_list_shrink):
+            query['projectList'] = request.project_list_shrink
+        if not DaraCore.is_null(request.quota_nickname_list_shrink):
+            query['quotaNicknameList'] = request.quota_nickname_list_shrink
+        if not DaraCore.is_null(request.region):
+            query['region'] = request.region
+        if not DaraCore.is_null(request.start_time):
+            query['startTime'] = request.start_time
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        if not DaraCore.is_null(request.top_n):
+            query['topN'] = request.top_n
+        if not DaraCore.is_null(request.type):
+            query['type'] = request.type
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListTopJobInfo',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/observations/analysis/job/{DaraURL.percent_encode(metric)}/topN',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListTopJobInfoResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_top_job_info_with_options_async(
+        self,
+        metric: str,
+        tmp_req: main_models.ListTopJobInfoRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListTopJobInfoResponse:
+        tmp_req.validate()
+        request = main_models.ListTopJobInfoShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.project_list):
+            request.project_list_shrink = Utils.array_to_string_with_specified_style(tmp_req.project_list, 'projectList', 'simple')
+        if not DaraCore.is_null(tmp_req.quota_nickname_list):
+            request.quota_nickname_list_shrink = Utils.array_to_string_with_specified_style(tmp_req.quota_nickname_list, 'quotaNicknameList', 'simple')
+        query = {}
+        if not DaraCore.is_null(request.end_time):
+            query['endTime'] = request.end_time
+        if not DaraCore.is_null(request.job_info_type):
+            query['jobInfoType'] = request.job_info_type
+        if not DaraCore.is_null(request.project_list_shrink):
+            query['projectList'] = request.project_list_shrink
+        if not DaraCore.is_null(request.quota_nickname_list_shrink):
+            query['quotaNicknameList'] = request.quota_nickname_list_shrink
+        if not DaraCore.is_null(request.region):
+            query['region'] = request.region
+        if not DaraCore.is_null(request.start_time):
+            query['startTime'] = request.start_time
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        if not DaraCore.is_null(request.top_n):
+            query['topN'] = request.top_n
+        if not DaraCore.is_null(request.type):
+            query['type'] = request.type
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListTopJobInfo',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/observations/analysis/job/{DaraURL.percent_encode(metric)}/topN',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListTopJobInfoResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_top_job_info(
+        self,
+        metric: str,
+        request: main_models.ListTopJobInfoRequest,
+    ) -> main_models.ListTopJobInfoResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_top_job_info_with_options(metric, request, headers, runtime)
+
+    async def list_top_job_info_async(
+        self,
+        metric: str,
+        request: main_models.ListTopJobInfoRequest,
+    ) -> main_models.ListTopJobInfoResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_top_job_info_with_options_async(metric, request, headers, runtime)
+
+    def list_user_resource_with_options(
+        self,
+        request: main_models.ListUserResourceRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListUserResourceResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.billing_method):
+            query['billingMethod'] = request.billing_method
+        if not DaraCore.is_null(request.region_id):
+            query['regionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListUserResource',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/userResources/',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListUserResourceResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_user_resource_with_options_async(
+        self,
+        request: main_models.ListUserResourceRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListUserResourceResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.billing_method):
+            query['billingMethod'] = request.billing_method
+        if not DaraCore.is_null(request.region_id):
+            query['regionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListUserResource',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/userResources/',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListUserResourceResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_user_resource(
+        self,
+        request: main_models.ListUserResourceRequest,
+    ) -> main_models.ListUserResourceResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_user_resource_with_options(request, headers, runtime)
+
+    async def list_user_resource_async(
+        self,
+        request: main_models.ListUserResourceRequest,
+    ) -> main_models.ListUserResourceResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_user_resource_with_options_async(request, headers, runtime)
 
     def list_users_with_options(
         self,
@@ -8202,6 +17546,540 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.list_users_by_role_with_options_async(project_name, role_name, headers, runtime)
+
+    def list_users_info_by_project_with_options(
+        self,
+        project_name: str,
+        request: main_models.ListUsersInfoByProjectRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListUsersInfoByProjectResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.marker):
+            query['marker'] = request.marker
+        if not DaraCore.is_null(request.max_item):
+            query['maxItem'] = request.max_item
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListUsersInfoByProject',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/{DaraURL.percent_encode(project_name)}/usersInfo',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListUsersInfoByProjectResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_users_info_by_project_with_options_async(
+        self,
+        project_name: str,
+        request: main_models.ListUsersInfoByProjectRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListUsersInfoByProjectResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.marker):
+            query['marker'] = request.marker
+        if not DaraCore.is_null(request.max_item):
+            query['maxItem'] = request.max_item
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListUsersInfoByProject',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/{DaraURL.percent_encode(project_name)}/usersInfo',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListUsersInfoByProjectResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_users_info_by_project(
+        self,
+        project_name: str,
+        request: main_models.ListUsersInfoByProjectRequest,
+    ) -> main_models.ListUsersInfoByProjectResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_users_info_by_project_with_options(project_name, request, headers, runtime)
+
+    async def list_users_info_by_project_async(
+        self,
+        project_name: str,
+        request: main_models.ListUsersInfoByProjectRequest,
+    ) -> main_models.ListUsersInfoByProjectResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_users_info_by_project_with_options_async(project_name, request, headers, runtime)
+
+    def list_vsw_zones_by_region_with_options(
+        self,
+        request: main_models.ListVswZonesByRegionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListVswZonesByRegionResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.region_id):
+            query['regionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListVswZonesByRegion',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/listVswZonesByRegion',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListVswZonesByRegionResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_vsw_zones_by_region_with_options_async(
+        self,
+        request: main_models.ListVswZonesByRegionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListVswZonesByRegionResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.region_id):
+            query['regionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListVswZonesByRegion',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/listVswZonesByRegion',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListVswZonesByRegionResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_vsw_zones_by_region(
+        self,
+        request: main_models.ListVswZonesByRegionRequest,
+    ) -> main_models.ListVswZonesByRegionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_vsw_zones_by_region_with_options(request, headers, runtime)
+
+    async def list_vsw_zones_by_region_async(
+        self,
+        request: main_models.ListVswZonesByRegionRequest,
+    ) -> main_models.ListVswZonesByRegionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_vsw_zones_by_region_with_options_async(request, headers, runtime)
+
+    def livy_proxy_with_options(
+        self,
+        livy_server_name: str,
+        request: main_models.LivyProxyRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.LivyProxyResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.body):
+            body['body'] = request.body
+        if not DaraCore.is_null(request.headers):
+            body['headers'] = request.headers
+        if not DaraCore.is_null(request.method):
+            body['method'] = request.method
+        if not DaraCore.is_null(request.uri):
+            body['uri'] = request.uri
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'LivyProxy',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/livyserver/{DaraURL.percent_encode(livy_server_name)}/livy-proxy',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.LivyProxyResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def livy_proxy_with_options_async(
+        self,
+        livy_server_name: str,
+        request: main_models.LivyProxyRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.LivyProxyResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.body):
+            body['body'] = request.body
+        if not DaraCore.is_null(request.headers):
+            body['headers'] = request.headers
+        if not DaraCore.is_null(request.method):
+            body['method'] = request.method
+        if not DaraCore.is_null(request.uri):
+            body['uri'] = request.uri
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'LivyProxy',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/livyserver/{DaraURL.percent_encode(livy_server_name)}/livy-proxy',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.LivyProxyResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def livy_proxy(
+        self,
+        livy_server_name: str,
+        request: main_models.LivyProxyRequest,
+    ) -> main_models.LivyProxyResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.livy_proxy_with_options(livy_server_name, request, headers, runtime)
+
+    async def livy_proxy_async(
+        self,
+        livy_server_name: str,
+        request: main_models.LivyProxyRequest,
+    ) -> main_models.LivyProxyResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.livy_proxy_with_options_async(livy_server_name, request, headers, runtime)
+
+    def operate_odps_catalog_with_options(
+        self,
+        request: main_models.OperateOdpsCatalogRequest,
+        headers: main_models.OperateOdpsCatalogHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.OperateOdpsCatalogResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.body):
+            body['body'] = request.body
+        if not DaraCore.is_null(request.headers):
+            body['headers'] = request.headers
+        if not DaraCore.is_null(request.method):
+            body['method'] = request.method
+        if not DaraCore.is_null(request.path_name):
+            body['pathName'] = request.path_name
+        if not DaraCore.is_null(request.search_params):
+            body['searchParams'] = request.search_params
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.ak_proven):
+            real_headers['AkProven'] = str(headers.ak_proven)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'OperateOdpsCatalog',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/odpsCatalogs',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.OperateOdpsCatalogResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def operate_odps_catalog_with_options_async(
+        self,
+        request: main_models.OperateOdpsCatalogRequest,
+        headers: main_models.OperateOdpsCatalogHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.OperateOdpsCatalogResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.body):
+            body['body'] = request.body
+        if not DaraCore.is_null(request.headers):
+            body['headers'] = request.headers
+        if not DaraCore.is_null(request.method):
+            body['method'] = request.method
+        if not DaraCore.is_null(request.path_name):
+            body['pathName'] = request.path_name
+        if not DaraCore.is_null(request.search_params):
+            body['searchParams'] = request.search_params
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.ak_proven):
+            real_headers['AkProven'] = str(headers.ak_proven)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'OperateOdpsCatalog',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/odpsCatalogs',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.OperateOdpsCatalogResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def operate_odps_catalog(
+        self,
+        request: main_models.OperateOdpsCatalogRequest,
+    ) -> main_models.OperateOdpsCatalogResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.OperateOdpsCatalogHeaders()
+        return self.operate_odps_catalog_with_options(request, headers, runtime)
+
+    async def operate_odps_catalog_async(
+        self,
+        request: main_models.OperateOdpsCatalogRequest,
+    ) -> main_models.OperateOdpsCatalogResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.OperateOdpsCatalogHeaders()
+        return await self.operate_odps_catalog_with_options_async(request, headers, runtime)
+
+    def page_query_project_user_info_with_options(
+        self,
+        project_name: str,
+        request: main_models.PageQueryProjectUserInfoRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.PageQueryProjectUserInfoResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.page_number):
+            query['pageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['pageSize'] = request.page_size
+        if not DaraCore.is_null(request.user_id):
+            query['userId'] = request.user_id
+        if not DaraCore.is_null(request.user_name):
+            query['userName'] = request.user_name
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'PageQueryProjectUserInfo',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/{DaraURL.percent_encode(project_name)}/userInfo/pageQuery',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.PageQueryProjectUserInfoResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def page_query_project_user_info_with_options_async(
+        self,
+        project_name: str,
+        request: main_models.PageQueryProjectUserInfoRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.PageQueryProjectUserInfoResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.page_number):
+            query['pageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['pageSize'] = request.page_size
+        if not DaraCore.is_null(request.user_id):
+            query['userId'] = request.user_id
+        if not DaraCore.is_null(request.user_name):
+            query['userName'] = request.user_name
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'PageQueryProjectUserInfo',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/{DaraURL.percent_encode(project_name)}/userInfo/pageQuery',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.PageQueryProjectUserInfoResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def page_query_project_user_info(
+        self,
+        project_name: str,
+        request: main_models.PageQueryProjectUserInfoRequest,
+    ) -> main_models.PageQueryProjectUserInfoResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.page_query_project_user_info_with_options(project_name, request, headers, runtime)
+
+    async def page_query_project_user_info_async(
+        self,
+        project_name: str,
+        request: main_models.PageQueryProjectUserInfoRequest,
+    ) -> main_models.PageQueryProjectUserInfoResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.page_query_project_user_info_with_options_async(project_name, request, headers, runtime)
+
+    def preview_table_with_options(
+        self,
+        project_name: str,
+        table_name: str,
+        request: main_models.PreviewTableRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.PreviewTableResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.max_item):
+            query['maxItem'] = request.max_item
+        if not DaraCore.is_null(request.schema_name):
+            query['schemaName'] = request.schema_name
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'PreviewTable',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/{DaraURL.percent_encode(project_name)}/tables/{DaraURL.percent_encode(table_name)}/rows',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.PreviewTableResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def preview_table_with_options_async(
+        self,
+        project_name: str,
+        table_name: str,
+        request: main_models.PreviewTableRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.PreviewTableResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.max_item):
+            query['maxItem'] = request.max_item
+        if not DaraCore.is_null(request.schema_name):
+            query['schemaName'] = request.schema_name
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'PreviewTable',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/{DaraURL.percent_encode(project_name)}/tables/{DaraURL.percent_encode(table_name)}/rows',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.PreviewTableResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def preview_table(
+        self,
+        project_name: str,
+        table_name: str,
+        request: main_models.PreviewTableRequest,
+    ) -> main_models.PreviewTableResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.preview_table_with_options(project_name, table_name, request, headers, runtime)
+
+    async def preview_table_async(
+        self,
+        project_name: str,
+        table_name: str,
+        request: main_models.PreviewTableRequest,
+    ) -> main_models.PreviewTableResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.preview_table_with_options_async(project_name, table_name, request, headers, runtime)
 
     def query_data_analysis_graph_with_options(
         self,
@@ -8386,6 +18264,110 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.query_data_analysis_graph_with_options_async(request, headers, runtime)
+
+    def query_parent_tunnel_metric_with_options(
+        self,
+        metric: str,
+        request: main_models.QueryParentTunnelMetricRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.QueryParentTunnelMetricResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.end_time):
+            query['endTime'] = request.end_time
+        if not DaraCore.is_null(request.start_time):
+            query['startTime'] = request.start_time
+        if not DaraCore.is_null(request.strategy):
+            query['strategy'] = request.strategy
+        body = {}
+        if not DaraCore.is_null(request.group_list):
+            body['groupList'] = request.group_list
+        if not DaraCore.is_null(request.interval):
+            body['interval'] = request.interval
+        if not DaraCore.is_null(request.parent_quota_nickname):
+            body['parentQuotaNickname'] = request.parent_quota_nickname
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'QueryParentTunnelMetric',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/observations/tunnel/{DaraURL.percent_encode(metric)}/forParent',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.QueryParentTunnelMetricResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def query_parent_tunnel_metric_with_options_async(
+        self,
+        metric: str,
+        request: main_models.QueryParentTunnelMetricRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.QueryParentTunnelMetricResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.end_time):
+            query['endTime'] = request.end_time
+        if not DaraCore.is_null(request.start_time):
+            query['startTime'] = request.start_time
+        if not DaraCore.is_null(request.strategy):
+            query['strategy'] = request.strategy
+        body = {}
+        if not DaraCore.is_null(request.group_list):
+            body['groupList'] = request.group_list
+        if not DaraCore.is_null(request.interval):
+            body['interval'] = request.interval
+        if not DaraCore.is_null(request.parent_quota_nickname):
+            body['parentQuotaNickname'] = request.parent_quota_nickname
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'QueryParentTunnelMetric',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/observations/tunnel/{DaraURL.percent_encode(metric)}/forParent',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.QueryParentTunnelMetricResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def query_parent_tunnel_metric(
+        self,
+        metric: str,
+        request: main_models.QueryParentTunnelMetricRequest,
+    ) -> main_models.QueryParentTunnelMetricResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.query_parent_tunnel_metric_with_options(metric, request, headers, runtime)
+
+    async def query_parent_tunnel_metric_async(
+        self,
+        metric: str,
+        request: main_models.QueryParentTunnelMetricRequest,
+    ) -> main_models.QueryParentTunnelMetricResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.query_parent_tunnel_metric_with_options_async(metric, request, headers, runtime)
 
     def query_quota_with_options(
         self,
@@ -8927,6 +18909,548 @@ class Client(OpenApiClient):
         headers = {}
         return await self.query_tunnel_metric_detail_with_options_async(metric, request, headers, runtime)
 
+    def refresh_sub_users_with_options(
+        self,
+        request: main_models.RefreshSubUsersRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.RefreshSubUsersResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'RefreshSubUsers',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/user/refreshSubUsers',
+            method = 'PUT',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.RefreshSubUsersResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def refresh_sub_users_with_options_async(
+        self,
+        request: main_models.RefreshSubUsersRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.RefreshSubUsersResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'RefreshSubUsers',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/user/refreshSubUsers',
+            method = 'PUT',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.RefreshSubUsersResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def refresh_sub_users(
+        self,
+        request: main_models.RefreshSubUsersRequest,
+    ) -> main_models.RefreshSubUsersResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.refresh_sub_users_with_options(request, headers, runtime)
+
+    async def refresh_sub_users_async(
+        self,
+        request: main_models.RefreshSubUsersRequest,
+    ) -> main_models.RefreshSubUsersResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.refresh_sub_users_with_options_async(request, headers, runtime)
+
+    def remove_image_with_options(
+        self,
+        name: str,
+        request: main_models.RemoveImageRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.RemoveImageResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'RemoveImage',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/images/{DaraURL.percent_encode(name)}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.RemoveImageResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def remove_image_with_options_async(
+        self,
+        name: str,
+        request: main_models.RemoveImageRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.RemoveImageResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'RemoveImage',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/images/{DaraURL.percent_encode(name)}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.RemoveImageResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def remove_image(
+        self,
+        name: str,
+        request: main_models.RemoveImageRequest,
+    ) -> main_models.RemoveImageResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.remove_image_with_options(name, request, headers, runtime)
+
+    async def remove_image_async(
+        self,
+        name: str,
+        request: main_models.RemoveImageRequest,
+    ) -> main_models.RemoveImageResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.remove_image_with_options_async(name, request, headers, runtime)
+
+    def remove_my_focus_resource_with_options(
+        self,
+        request: main_models.RemoveMyFocusResourceRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.RemoveMyFocusResourceResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.res_name):
+            query['resName'] = request.res_name
+        if not DaraCore.is_null(request.res_type):
+            query['resType'] = request.res_type
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'RemoveMyFocusResource',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/myFocusResource',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.RemoveMyFocusResourceResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def remove_my_focus_resource_with_options_async(
+        self,
+        request: main_models.RemoveMyFocusResourceRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.RemoveMyFocusResourceResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.res_name):
+            query['resName'] = request.res_name
+        if not DaraCore.is_null(request.res_type):
+            query['resType'] = request.res_type
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'RemoveMyFocusResource',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/myFocusResource',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.RemoveMyFocusResourceResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def remove_my_focus_resource(
+        self,
+        request: main_models.RemoveMyFocusResourceRequest,
+    ) -> main_models.RemoveMyFocusResourceResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.remove_my_focus_resource_with_options(request, headers, runtime)
+
+    async def remove_my_focus_resource_async(
+        self,
+        request: main_models.RemoveMyFocusResourceRequest,
+    ) -> main_models.RemoveMyFocusResourceResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.remove_my_focus_resource_with_options_async(request, headers, runtime)
+
+    def remove_network_link_with_options(
+        self,
+        network_link_name: str,
+        request: main_models.RemoveNetworkLinkRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.RemoveNetworkLinkResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'RemoveNetworkLink',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/tenants/networklinks/{DaraURL.percent_encode(network_link_name)}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.RemoveNetworkLinkResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def remove_network_link_with_options_async(
+        self,
+        network_link_name: str,
+        request: main_models.RemoveNetworkLinkRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.RemoveNetworkLinkResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'RemoveNetworkLink',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/tenants/networklinks/{DaraURL.percent_encode(network_link_name)}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.RemoveNetworkLinkResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def remove_network_link(
+        self,
+        network_link_name: str,
+        request: main_models.RemoveNetworkLinkRequest,
+    ) -> main_models.RemoveNetworkLinkResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.remove_network_link_with_options(network_link_name, request, headers, runtime)
+
+    async def remove_network_link_async(
+        self,
+        network_link_name: str,
+        request: main_models.RemoveNetworkLinkRequest,
+    ) -> main_models.RemoveNetworkLinkResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.remove_network_link_with_options_async(network_link_name, request, headers, runtime)
+
+    def remove_quota_routing_rule_with_options(
+        self,
+        rule_name: str,
+        request: main_models.RemoveQuotaRoutingRuleRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.RemoveQuotaRoutingRuleResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.path_type):
+            query['pathType'] = request.path_type
+        if not DaraCore.is_null(request.quota_path):
+            query['quotaPath'] = request.quota_path
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'RemoveQuotaRoutingRule',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/quotaRoutingRules/{DaraURL.percent_encode(rule_name)}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.RemoveQuotaRoutingRuleResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def remove_quota_routing_rule_with_options_async(
+        self,
+        rule_name: str,
+        request: main_models.RemoveQuotaRoutingRuleRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.RemoveQuotaRoutingRuleResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.path_type):
+            query['pathType'] = request.path_type
+        if not DaraCore.is_null(request.quota_path):
+            query['quotaPath'] = request.quota_path
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'RemoveQuotaRoutingRule',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/quotaRoutingRules/{DaraURL.percent_encode(rule_name)}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.RemoveQuotaRoutingRuleResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def remove_quota_routing_rule(
+        self,
+        rule_name: str,
+        request: main_models.RemoveQuotaRoutingRuleRequest,
+    ) -> main_models.RemoveQuotaRoutingRuleResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.remove_quota_routing_rule_with_options(rule_name, request, headers, runtime)
+
+    async def remove_quota_routing_rule_async(
+        self,
+        rule_name: str,
+        request: main_models.RemoveQuotaRoutingRuleRequest,
+    ) -> main_models.RemoveQuotaRoutingRuleResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.remove_quota_routing_rule_with_options_async(rule_name, request, headers, runtime)
+
+    def remove_tenant_role_with_options(
+        self,
+        role_name: str,
+        request: main_models.RemoveTenantRoleRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.RemoveTenantRoleResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.region):
+            query['region'] = request.region
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'RemoveTenantRole',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/tenants/roles/{DaraURL.percent_encode(role_name)}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.RemoveTenantRoleResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def remove_tenant_role_with_options_async(
+        self,
+        role_name: str,
+        request: main_models.RemoveTenantRoleRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.RemoveTenantRoleResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.region):
+            query['region'] = request.region
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'RemoveTenantRole',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/tenants/roles/{DaraURL.percent_encode(role_name)}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.RemoveTenantRoleResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def remove_tenant_role(
+        self,
+        role_name: str,
+        request: main_models.RemoveTenantRoleRequest,
+    ) -> main_models.RemoveTenantRoleResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.remove_tenant_role_with_options(role_name, request, headers, runtime)
+
+    async def remove_tenant_role_async(
+        self,
+        role_name: str,
+        request: main_models.RemoveTenantRoleRequest,
+    ) -> main_models.RemoveTenantRoleResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.remove_tenant_role_with_options_async(role_name, request, headers, runtime)
+
+    def remove_tenant_users_with_options(
+        self,
+        request: main_models.RemoveTenantUsersRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.RemoveTenantUsersResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.region):
+            query['region'] = request.region
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = request.body
+        )
+        params = open_api_util_models.Params(
+            action = 'RemoveTenantUsers',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/tenants/users',
+            method = 'PUT',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.RemoveTenantUsersResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def remove_tenant_users_with_options_async(
+        self,
+        request: main_models.RemoveTenantUsersRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.RemoveTenantUsersResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.region):
+            query['region'] = request.region
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = request.body
+        )
+        params = open_api_util_models.Params(
+            action = 'RemoveTenantUsers',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/tenants/users',
+            method = 'PUT',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.RemoveTenantUsersResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def remove_tenant_users(
+        self,
+        request: main_models.RemoveTenantUsersRequest,
+    ) -> main_models.RemoveTenantUsersResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.remove_tenant_users_with_options(request, headers, runtime)
+
+    async def remove_tenant_users_async(
+        self,
+        request: main_models.RemoveTenantUsersRequest,
+    ) -> main_models.RemoveTenantUsersResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.remove_tenant_users_with_options_async(request, headers, runtime)
+
     def respond_agent_action_with_options(
         self,
         request: main_models.RespondAgentActionRequest,
@@ -9176,6 +19700,80 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.retry_mms_task_with_options_async(source_id, task_id, request, headers, runtime)
+
+    def set_table_storage_tier_with_options(
+        self,
+        project_name: str,
+        request: main_models.SetTableStorageTierRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.SetTableStorageTierResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.to_array(request.body)
+        )
+        params = open_api_util_models.Params(
+            action = 'SetTableStorageTier',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/{DaraURL.percent_encode(project_name)}/tables/storageTier',
+            method = 'PUT',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SetTableStorageTierResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def set_table_storage_tier_with_options_async(
+        self,
+        project_name: str,
+        request: main_models.SetTableStorageTierRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.SetTableStorageTierResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.to_array(request.body)
+        )
+        params = open_api_util_models.Params(
+            action = 'SetTableStorageTier',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/{DaraURL.percent_encode(project_name)}/tables/storageTier',
+            method = 'PUT',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SetTableStorageTierResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def set_table_storage_tier(
+        self,
+        project_name: str,
+        request: main_models.SetTableStorageTierRequest,
+    ) -> main_models.SetTableStorageTierResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.set_table_storage_tier_with_options(project_name, request, headers, runtime)
+
+    async def set_table_storage_tier_async(
+        self,
+        project_name: str,
+        request: main_models.SetTableStorageTierRequest,
+    ) -> main_models.SetTableStorageTierResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.set_table_storage_tier_with_options_async(project_name, request, headers, runtime)
 
     def start_mms_job_with_options(
         self,
@@ -9949,6 +20547,174 @@ class Client(OpenApiClient):
         headers = {}
         return await self.sum_storage_metrics_by_type_with_options_async(request, headers, runtime)
 
+    def switch_cross_region_replication_with_options(
+        self,
+        project_name: str,
+        request: main_models.SwitchCrossRegionReplicationRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.SwitchCrossRegionReplicationResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'SwitchCrossRegionReplication',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/crossRegionReplications/{DaraURL.percent_encode(project_name)}/switch',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SwitchCrossRegionReplicationResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def switch_cross_region_replication_with_options_async(
+        self,
+        project_name: str,
+        request: main_models.SwitchCrossRegionReplicationRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.SwitchCrossRegionReplicationResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'SwitchCrossRegionReplication',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/crossRegionReplications/{DaraURL.percent_encode(project_name)}/switch',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SwitchCrossRegionReplicationResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def switch_cross_region_replication(
+        self,
+        project_name: str,
+        request: main_models.SwitchCrossRegionReplicationRequest,
+    ) -> main_models.SwitchCrossRegionReplicationResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.switch_cross_region_replication_with_options(project_name, request, headers, runtime)
+
+    async def switch_cross_region_replication_async(
+        self,
+        project_name: str,
+        request: main_models.SwitchCrossRegionReplicationRequest,
+    ) -> main_models.SwitchCrossRegionReplicationResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.switch_cross_region_replication_with_options_async(project_name, request, headers, runtime)
+
+    def tag_resources_with_options(
+        self,
+        request: main_models.TagResourcesRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.TagResourcesResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.region_id):
+            body['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.resource_id):
+            body['ResourceId'] = request.resource_id
+        if not DaraCore.is_null(request.resource_type):
+            body['ResourceType'] = request.resource_type
+        if not DaraCore.is_null(request.tag):
+            body['Tag'] = request.tag
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'TagResources',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/tags',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.TagResourcesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def tag_resources_with_options_async(
+        self,
+        request: main_models.TagResourcesRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.TagResourcesResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.region_id):
+            body['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.resource_id):
+            body['ResourceId'] = request.resource_id
+        if not DaraCore.is_null(request.resource_type):
+            body['ResourceType'] = request.resource_type
+        if not DaraCore.is_null(request.tag):
+            body['Tag'] = request.tag
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'TagResources',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/tags',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.TagResourcesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def tag_resources(
+        self,
+        request: main_models.TagResourcesRequest,
+    ) -> main_models.TagResourcesResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.tag_resources_with_options(request, headers, runtime)
+
+    async def tag_resources_async(
+        self,
+        request: main_models.TagResourcesRequest,
+    ) -> main_models.TagResourcesResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.tag_resources_with_options_async(request, headers, runtime)
+
     def trigger_mms_timer_with_options(
         self,
         source_id: str,
@@ -10024,6 +20790,290 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.trigger_mms_timer_with_options_async(source_id, timer_id, request, headers, runtime)
+
+    def untag_resources_with_options(
+        self,
+        tmp_req: main_models.UntagResourcesRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UntagResourcesResponse:
+        tmp_req.validate()
+        request = main_models.UntagResourcesShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.resource_id):
+            request.resource_id_shrink = Utils.array_to_string_with_specified_style(tmp_req.resource_id, 'ResourceId', 'simple')
+        if not DaraCore.is_null(tmp_req.tag_key):
+            request.tag_key_shrink = Utils.array_to_string_with_specified_style(tmp_req.tag_key, 'TagKey', 'simple')
+        query = {}
+        if not DaraCore.is_null(request.all):
+            query['All'] = request.all
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.resource_id_shrink):
+            query['ResourceId'] = request.resource_id_shrink
+        if not DaraCore.is_null(request.resource_type):
+            query['ResourceType'] = request.resource_type
+        if not DaraCore.is_null(request.tag_key_shrink):
+            query['TagKey'] = request.tag_key_shrink
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'UntagResources',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/tags',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UntagResourcesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def untag_resources_with_options_async(
+        self,
+        tmp_req: main_models.UntagResourcesRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UntagResourcesResponse:
+        tmp_req.validate()
+        request = main_models.UntagResourcesShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.resource_id):
+            request.resource_id_shrink = Utils.array_to_string_with_specified_style(tmp_req.resource_id, 'ResourceId', 'simple')
+        if not DaraCore.is_null(tmp_req.tag_key):
+            request.tag_key_shrink = Utils.array_to_string_with_specified_style(tmp_req.tag_key, 'TagKey', 'simple')
+        query = {}
+        if not DaraCore.is_null(request.all):
+            query['All'] = request.all
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.resource_id_shrink):
+            query['ResourceId'] = request.resource_id_shrink
+        if not DaraCore.is_null(request.resource_type):
+            query['ResourceType'] = request.resource_type
+        if not DaraCore.is_null(request.tag_key_shrink):
+            query['TagKey'] = request.tag_key_shrink
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'UntagResources',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/tags',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UntagResourcesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def untag_resources(
+        self,
+        request: main_models.UntagResourcesRequest,
+    ) -> main_models.UntagResourcesResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.untag_resources_with_options(request, headers, runtime)
+
+    async def untag_resources_async(
+        self,
+        request: main_models.UntagResourcesRequest,
+    ) -> main_models.UntagResourcesResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.untag_resources_with_options_async(request, headers, runtime)
+
+    def update_auto_mv_project_with_options(
+        self,
+        project: str,
+        request: main_models.UpdateAutoMvProjectRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateAutoMvProjectResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.enable):
+            query['enable'] = request.enable
+        if not DaraCore.is_null(request.storage_size):
+            query['storageSize'] = request.storage_size
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateAutoMvProject',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/projects/{DaraURL.percent_encode(project)}/autoMv/properties',
+            method = 'PUT',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateAutoMvProjectResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_auto_mv_project_with_options_async(
+        self,
+        project: str,
+        request: main_models.UpdateAutoMvProjectRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateAutoMvProjectResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.enable):
+            query['enable'] = request.enable
+        if not DaraCore.is_null(request.storage_size):
+            query['storageSize'] = request.storage_size
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateAutoMvProject',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v2/projects/{DaraURL.percent_encode(project)}/autoMv/properties',
+            method = 'PUT',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateAutoMvProjectResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_auto_mv_project(
+        self,
+        project: str,
+        request: main_models.UpdateAutoMvProjectRequest,
+    ) -> main_models.UpdateAutoMvProjectResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.update_auto_mv_project_with_options(project, request, headers, runtime)
+
+    async def update_auto_mv_project_async(
+        self,
+        project: str,
+        request: main_models.UpdateAutoMvProjectRequest,
+    ) -> main_models.UpdateAutoMvProjectResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.update_auto_mv_project_with_options_async(project, request, headers, runtime)
+
+    def update_compute_pay_as_you_go_quota_with_options(
+        self,
+        nickname: str,
+        request: main_models.UpdateComputePayAsYouGoQuotaRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateComputePayAsYouGoQuotaResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.enable_priority):
+            body['enablePriority'] = request.enable_priority
+        if not DaraCore.is_null(request.force_reserved_min):
+            body['forceReservedMin'] = request.force_reserved_min
+        if not DaraCore.is_null(request.nickname):
+            body['nickname'] = request.nickname
+        if not DaraCore.is_null(request.scheduler_type):
+            body['schedulerType'] = request.scheduler_type
+        if not DaraCore.is_null(request.single_job_culimit):
+            body['singleJobCULimit'] = request.single_job_culimit
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateComputePayAsYouGoQuota',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/quotas/PayAsYouGo/{DaraURL.percent_encode(nickname)}',
+            method = 'PUT',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateComputePayAsYouGoQuotaResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_compute_pay_as_you_go_quota_with_options_async(
+        self,
+        nickname: str,
+        request: main_models.UpdateComputePayAsYouGoQuotaRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateComputePayAsYouGoQuotaResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.enable_priority):
+            body['enablePriority'] = request.enable_priority
+        if not DaraCore.is_null(request.force_reserved_min):
+            body['forceReservedMin'] = request.force_reserved_min
+        if not DaraCore.is_null(request.nickname):
+            body['nickname'] = request.nickname
+        if not DaraCore.is_null(request.scheduler_type):
+            body['schedulerType'] = request.scheduler_type
+        if not DaraCore.is_null(request.single_job_culimit):
+            body['singleJobCULimit'] = request.single_job_culimit
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateComputePayAsYouGoQuota',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/quotas/PayAsYouGo/{DaraURL.percent_encode(nickname)}',
+            method = 'PUT',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateComputePayAsYouGoQuotaResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_compute_pay_as_you_go_quota(
+        self,
+        nickname: str,
+        request: main_models.UpdateComputePayAsYouGoQuotaRequest,
+    ) -> main_models.UpdateComputePayAsYouGoQuotaResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.update_compute_pay_as_you_go_quota_with_options(nickname, request, headers, runtime)
+
+    async def update_compute_pay_as_you_go_quota_async(
+        self,
+        nickname: str,
+        request: main_models.UpdateComputePayAsYouGoQuotaRequest,
+    ) -> main_models.UpdateComputePayAsYouGoQuotaResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.update_compute_pay_as_you_go_quota_with_options_async(nickname, request, headers, runtime)
 
     def update_compute_quota_plan_with_options(
         self,
@@ -10270,6 +21320,90 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.update_compute_sub_quota_with_options_async(nickname, request, headers, runtime)
+
+    def update_livy_server_with_options(
+        self,
+        livy_server_name: str,
+        request: main_models.UpdateLivyServerRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateLivyServerResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.err_msg):
+            body['errMsg'] = request.err_msg
+        if not DaraCore.is_null(request.status):
+            body['status'] = request.status
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateLivyServer',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/livyserver/{DaraURL.percent_encode(livy_server_name)}',
+            method = 'PUT',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateLivyServerResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_livy_server_with_options_async(
+        self,
+        livy_server_name: str,
+        request: main_models.UpdateLivyServerRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateLivyServerResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.err_msg):
+            body['errMsg'] = request.err_msg
+        if not DaraCore.is_null(request.status):
+            body['status'] = request.status
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateLivyServer',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/livyserver/{DaraURL.percent_encode(livy_server_name)}',
+            method = 'PUT',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateLivyServerResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_livy_server(
+        self,
+        livy_server_name: str,
+        request: main_models.UpdateLivyServerRequest,
+    ) -> main_models.UpdateLivyServerResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.update_livy_server_with_options(livy_server_name, request, headers, runtime)
+
+    async def update_livy_server_async(
+        self,
+        livy_server_name: str,
+        request: main_models.UpdateLivyServerRequest,
+    ) -> main_models.UpdateLivyServerResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.update_livy_server_with_options_async(livy_server_name, request, headers, runtime)
 
     def update_mms_data_source_with_options(
         self,
@@ -10751,6 +21885,80 @@ class Client(OpenApiClient):
         headers = {}
         return await self.update_mms_timer_with_options_async(source_id, timer_id, request, headers, runtime)
 
+    def update_outbound_internet_address_with_options(
+        self,
+        project_name: str,
+        request: main_models.UpdateOutboundInternetAddressRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateOutboundInternetAddressResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = request.body
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateOutboundInternetAddress',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/{DaraURL.percent_encode(project_name)}/outboundInternetAddress',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateOutboundInternetAddressResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_outbound_internet_address_with_options_async(
+        self,
+        project_name: str,
+        request: main_models.UpdateOutboundInternetAddressRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateOutboundInternetAddressResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = request.body
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateOutboundInternetAddress',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/{DaraURL.percent_encode(project_name)}/outboundInternetAddress',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateOutboundInternetAddressResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_outbound_internet_address(
+        self,
+        project_name: str,
+        request: main_models.UpdateOutboundInternetAddressRequest,
+    ) -> main_models.UpdateOutboundInternetAddressResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.update_outbound_internet_address_with_options(project_name, request, headers, runtime)
+
+    async def update_outbound_internet_address_async(
+        self,
+        project_name: str,
+        request: main_models.UpdateOutboundInternetAddressRequest,
+    ) -> main_models.UpdateOutboundInternetAddressResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.update_outbound_internet_address_with_options_async(project_name, request, headers, runtime)
+
     def update_package_with_options(
         self,
         project_name: str,
@@ -11133,6 +22341,234 @@ class Client(OpenApiClient):
         headers = {}
         return await self.update_project_model_tier_with_options_async(project_name, headers, runtime)
 
+    def update_project_security_with_options(
+        self,
+        project_name: str,
+        request: main_models.UpdateProjectSecurityRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateProjectSecurityResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = request.body
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateProjectSecurity',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/{DaraURL.percent_encode(project_name)}/security',
+            method = 'PUT',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateProjectSecurityResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_project_security_with_options_async(
+        self,
+        project_name: str,
+        request: main_models.UpdateProjectSecurityRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateProjectSecurityResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = request.body
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateProjectSecurity',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/{DaraURL.percent_encode(project_name)}/security',
+            method = 'PUT',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateProjectSecurityResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_project_security(
+        self,
+        project_name: str,
+        request: main_models.UpdateProjectSecurityRequest,
+    ) -> main_models.UpdateProjectSecurityResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.update_project_security_with_options(project_name, request, headers, runtime)
+
+    async def update_project_security_async(
+        self,
+        project_name: str,
+        request: main_models.UpdateProjectSecurityRequest,
+    ) -> main_models.UpdateProjectSecurityResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.update_project_security_with_options_async(project_name, request, headers, runtime)
+
+    def update_project_status_with_options(
+        self,
+        project_name: str,
+        request: main_models.UpdateProjectStatusRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateProjectStatusResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.status):
+            body['status'] = request.status
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateProjectStatus',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/{DaraURL.percent_encode(project_name)}/status',
+            method = 'PUT',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateProjectStatusResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_project_status_with_options_async(
+        self,
+        project_name: str,
+        request: main_models.UpdateProjectStatusRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateProjectStatusResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.status):
+            body['status'] = request.status
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateProjectStatus',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/{DaraURL.percent_encode(project_name)}/status',
+            method = 'PUT',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateProjectStatusResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_project_status(
+        self,
+        project_name: str,
+        request: main_models.UpdateProjectStatusRequest,
+    ) -> main_models.UpdateProjectStatusResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.update_project_status_with_options(project_name, request, headers, runtime)
+
+    async def update_project_status_async(
+        self,
+        project_name: str,
+        request: main_models.UpdateProjectStatusRequest,
+    ) -> main_models.UpdateProjectStatusResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.update_project_status_with_options_async(project_name, request, headers, runtime)
+
+    def update_project_trusted_projects_with_options(
+        self,
+        project_name: str,
+        request: main_models.UpdateProjectTrustedProjectsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateProjectTrustedProjectsResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = request.body
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateProjectTrustedProjects',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/{DaraURL.percent_encode(project_name)}/trustedProjects',
+            method = 'PUT',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateProjectTrustedProjectsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_project_trusted_projects_with_options_async(
+        self,
+        project_name: str,
+        request: main_models.UpdateProjectTrustedProjectsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateProjectTrustedProjectsResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = request.body
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateProjectTrustedProjects',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/projects/{DaraURL.percent_encode(project_name)}/trustedProjects',
+            method = 'PUT',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateProjectTrustedProjectsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_project_trusted_projects(
+        self,
+        project_name: str,
+        request: main_models.UpdateProjectTrustedProjectsRequest,
+    ) -> main_models.UpdateProjectTrustedProjectsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.update_project_trusted_projects_with_options(project_name, request, headers, runtime)
+
+    async def update_project_trusted_projects_async(
+        self,
+        project_name: str,
+        request: main_models.UpdateProjectTrustedProjectsRequest,
+    ) -> main_models.UpdateProjectTrustedProjectsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.update_project_trusted_projects_with_options_async(project_name, request, headers, runtime)
+
     def update_quota_plan_with_options(
         self,
         nickname: str,
@@ -11223,6 +22659,92 @@ class Client(OpenApiClient):
         headers = {}
         return await self.update_quota_plan_with_options_async(nickname, plan_name, request, headers, runtime)
 
+    def update_quota_routing_rule_with_options(
+        self,
+        rule_name: str,
+        request: main_models.UpdateQuotaRoutingRuleRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateQuotaRoutingRuleResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.path_type):
+            query['pathType'] = request.path_type
+        if not DaraCore.is_null(request.quota_path):
+            query['quotaPath'] = request.quota_path
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = request.body
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateQuotaRoutingRule',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/quotaRoutingRules/{DaraURL.percent_encode(rule_name)}',
+            method = 'PUT',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateQuotaRoutingRuleResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_quota_routing_rule_with_options_async(
+        self,
+        rule_name: str,
+        request: main_models.UpdateQuotaRoutingRuleRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateQuotaRoutingRuleResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.path_type):
+            query['pathType'] = request.path_type
+        if not DaraCore.is_null(request.quota_path):
+            query['quotaPath'] = request.quota_path
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = request.body
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateQuotaRoutingRule',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/quotaRoutingRules/{DaraURL.percent_encode(rule_name)}',
+            method = 'PUT',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateQuotaRoutingRuleResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_quota_routing_rule(
+        self,
+        rule_name: str,
+        request: main_models.UpdateQuotaRoutingRuleRequest,
+    ) -> main_models.UpdateQuotaRoutingRuleResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.update_quota_routing_rule_with_options(rule_name, request, headers, runtime)
+
+    async def update_quota_routing_rule_async(
+        self,
+        rule_name: str,
+        request: main_models.UpdateQuotaRoutingRuleRequest,
+    ) -> main_models.UpdateQuotaRoutingRuleResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.update_quota_routing_rule_with_options_async(rule_name, request, headers, runtime)
+
     def update_quota_schedule_with_options(
         self,
         nickname: str,
@@ -11308,6 +22830,346 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.update_quota_schedule_with_options_async(nickname, request, headers, runtime)
+
+    def update_tenant_role_policy_with_options(
+        self,
+        role_name: str,
+        request: main_models.UpdateTenantRolePolicyRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateTenantRolePolicyResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.region):
+            query['region'] = request.region
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = request.body
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateTenantRolePolicy',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/tenants/roles/{DaraURL.percent_encode(role_name)}/policy',
+            method = 'PUT',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateTenantRolePolicyResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_tenant_role_policy_with_options_async(
+        self,
+        role_name: str,
+        request: main_models.UpdateTenantRolePolicyRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateTenantRolePolicyResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.region):
+            query['region'] = request.region
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = request.body
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateTenantRolePolicy',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/tenants/roles/{DaraURL.percent_encode(role_name)}/policy',
+            method = 'PUT',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateTenantRolePolicyResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_tenant_role_policy(
+        self,
+        role_name: str,
+        request: main_models.UpdateTenantRolePolicyRequest,
+    ) -> main_models.UpdateTenantRolePolicyResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.update_tenant_role_policy_with_options(role_name, request, headers, runtime)
+
+    async def update_tenant_role_policy_async(
+        self,
+        role_name: str,
+        request: main_models.UpdateTenantRolePolicyRequest,
+    ) -> main_models.UpdateTenantRolePolicyResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.update_tenant_role_policy_with_options_async(role_name, request, headers, runtime)
+
+    def update_tenant_roles_to_user_with_options(
+        self,
+        request: main_models.UpdateTenantRolesToUserRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateTenantRolesToUserResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.region):
+            query['region'] = request.region
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = request.body
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateTenantRolesToUser',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/tenants/user/roles',
+            method = 'PUT',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateTenantRolesToUserResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_tenant_roles_to_user_with_options_async(
+        self,
+        request: main_models.UpdateTenantRolesToUserRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateTenantRolesToUserResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.region):
+            query['region'] = request.region
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = request.body
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateTenantRolesToUser',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/tenants/user/roles',
+            method = 'PUT',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateTenantRolesToUserResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_tenant_roles_to_user(
+        self,
+        request: main_models.UpdateTenantRolesToUserRequest,
+    ) -> main_models.UpdateTenantRolesToUserResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.update_tenant_roles_to_user_with_options(request, headers, runtime)
+
+    async def update_tenant_roles_to_user_async(
+        self,
+        request: main_models.UpdateTenantRolesToUserRequest,
+    ) -> main_models.UpdateTenantRolesToUserResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.update_tenant_roles_to_user_with_options_async(request, headers, runtime)
+
+    def update_tenant_setting_with_options(
+        self,
+        key: str,
+        request: main_models.UpdateTenantSettingRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateTenantSettingResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.is_open):
+            query['isOpen'] = request.is_open
+        if not DaraCore.is_null(request.region):
+            query['region'] = request.region
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateTenantSetting',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/tenants/settings/{DaraURL.percent_encode(key)}',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateTenantSettingResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_tenant_setting_with_options_async(
+        self,
+        key: str,
+        request: main_models.UpdateTenantSettingRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateTenantSettingResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.is_open):
+            query['isOpen'] = request.is_open
+        if not DaraCore.is_null(request.region):
+            query['region'] = request.region
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateTenantSetting',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/tenants/settings/{DaraURL.percent_encode(key)}',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateTenantSettingResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_tenant_setting(
+        self,
+        key: str,
+        request: main_models.UpdateTenantSettingRequest,
+    ) -> main_models.UpdateTenantSettingResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.update_tenant_setting_with_options(key, request, headers, runtime)
+
+    async def update_tenant_setting_async(
+        self,
+        key: str,
+        request: main_models.UpdateTenantSettingRequest,
+    ) -> main_models.UpdateTenantSettingResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.update_tenant_setting_with_options_async(key, request, headers, runtime)
+
+    def update_tenant_user_roles_with_options(
+        self,
+        request: main_models.UpdateTenantUserRolesRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateTenantUserRolesResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.account_id):
+            body['accountId'] = request.account_id
+        if not DaraCore.is_null(request.grant):
+            body['grant'] = request.grant
+        if not DaraCore.is_null(request.revoke):
+            body['revoke'] = request.revoke
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateTenantUserRoles',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/tenants/user/roles/new',
+            method = 'PUT',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateTenantUserRolesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_tenant_user_roles_with_options_async(
+        self,
+        request: main_models.UpdateTenantUserRolesRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateTenantUserRolesResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.account_id):
+            body['accountId'] = request.account_id
+        if not DaraCore.is_null(request.grant):
+            body['grant'] = request.grant
+        if not DaraCore.is_null(request.revoke):
+            body['revoke'] = request.revoke
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateTenantUserRoles',
+            version = '2022-01-04',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/tenants/user/roles/new',
+            method = 'PUT',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateTenantUserRolesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_tenant_user_roles(
+        self,
+        request: main_models.UpdateTenantUserRolesRequest,
+    ) -> main_models.UpdateTenantUserRolesResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.update_tenant_user_roles_with_options(request, headers, runtime)
+
+    async def update_tenant_user_roles_async(
+        self,
+        request: main_models.UpdateTenantUserRolesRequest,
+    ) -> main_models.UpdateTenantUserRolesResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.update_tenant_user_roles_with_options_async(request, headers, runtime)
 
     def update_users_to_role_with_options(
         self,

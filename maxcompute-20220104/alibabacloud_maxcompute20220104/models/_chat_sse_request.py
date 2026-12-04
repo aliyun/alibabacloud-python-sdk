@@ -20,6 +20,7 @@ class ChatSseRequest(DaraModel):
         schema_name: str = None,
         semantic_pack_id: str = None,
         source: str = None,
+        workflow_request: str = None,
     ):
         # The agent type. Valid values: MaxAgent (default, MaxCompute intelligent assistant) and DataAgent (data analytics agent).
         self.agent_type = agent_type
@@ -49,6 +50,8 @@ class ChatSseRequest(DaraModel):
         self.semantic_pack_id = semantic_pack_id
         # The identifier of the call source. This parameter is passed to the agent context along with the request to mark the channel from which the current conversation is initiated.
         self.source = source
+        # The workflow operation request. The value is a JSON string. This parameter is used to submit structured confirmation information for trial runs or full executions. The gateway verifies the confirmation ID, plan version, and source run record. This parameter is not required for regular conversations.
+        self.workflow_request = workflow_request
 
     def validate(self):
         pass
@@ -97,6 +100,9 @@ class ChatSseRequest(DaraModel):
         if self.source is not None:
             result['source'] = self.source
 
+        if self.workflow_request is not None:
+            result['workflowRequest'] = self.workflow_request
+
         return result
 
     def from_map(self, m: dict = None):
@@ -139,6 +145,9 @@ class ChatSseRequest(DaraModel):
 
         if m.get('source') is not None:
             self.source = m.get('source')
+
+        if m.get('workflowRequest') is not None:
+            self.workflow_request = m.get('workflowRequest')
 
         return self
 

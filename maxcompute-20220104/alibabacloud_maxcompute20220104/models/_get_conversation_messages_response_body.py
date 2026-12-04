@@ -218,6 +218,8 @@ class GetConversationMessagesResponseBodyDataMessages(DaraModel):
         status: str = None,
         timeline: List[Dict[str, Any]] = None,
         turn_id: str = None,
+        workflow_result: Dict[str, Any] = None,
+        workflow_result_version: int = None,
     ):
         # The presentation snapshot of the final reply, which includes segmented content and reference information used to render the final answer.
         self.answer_presentation = answer_presentation
@@ -248,6 +250,10 @@ class GetConversationMessagesResponseBodyDataMessages(DaraModel):
         self.timeline = timeline
         # The ID of the turn to which the message belongs. Messages generated from the same request share the same turn ID.
         self.turn_id = turn_id
+        # The workflow stage result associated with the current message. The workflowId field identifies the workflow, and the stage field identifies the stage. The remaining fields are determined by the workflow and stage. For example, during the planning stage of text deduplication, the collected configurations and the parameters that still need to be provided are returned.
+        self.workflow_result = workflow_result
+        # The data format version of the workflow result, which is used to parse the workflowResult field. The current version is 1.
+        self.workflow_result_version = workflow_result_version
 
     def validate(self):
         if self.blocks:
@@ -297,6 +303,12 @@ class GetConversationMessagesResponseBodyDataMessages(DaraModel):
         if self.turn_id is not None:
             result['turnId'] = self.turn_id
 
+        if self.workflow_result is not None:
+            result['workflowResult'] = self.workflow_result
+
+        if self.workflow_result_version is not None:
+            result['workflowResultVersion'] = self.workflow_result_version
+
         return result
 
     def from_map(self, m: dict = None):
@@ -338,6 +350,12 @@ class GetConversationMessagesResponseBodyDataMessages(DaraModel):
         if m.get('turnId') is not None:
             self.turn_id = m.get('turnId')
 
+        if m.get('workflowResult') is not None:
+            self.workflow_result = m.get('workflowResult')
+
+        if m.get('workflowResultVersion') is not None:
+            self.workflow_result_version = m.get('workflowResultVersion')
+
         return self
 
 class GetConversationMessagesResponseBodyDataMessagesCommandSelection(DaraModel):
@@ -349,6 +367,8 @@ class GetConversationMessagesResponseBodyDataMessagesCommandSelection(DaraModel)
         skill_name: str = None,
         status: str = None,
         turn_id: str = None,
+        workflow_draft: Dict[str, Any] = None,
+        workflow_execution: Dict[str, Any] = None,
         workflow_id: str = None,
     ):
         # The analysis mode for the current turn. Valid values:
@@ -368,6 +388,10 @@ class GetConversationMessagesResponseBodyDataMessagesCommandSelection(DaraModel)
         self.status = status
         # The ID of the turn to which the command selection belongs.
         self.turn_id = turn_id
+        # The workflow plan draft saved for the current conversation turn. The plan field contains the collected configurations, the missing field lists the parameters that still need to be provided, and the planVersion field identifies the saved plan version.
+        self.workflow_draft = workflow_draft
+        # The workflow execution information for the current conversation turn. The executionId field identifies the current execution, the planVersion field associates the plan used, the action field indicates the executed operation, and the status field indicates whether the execution is accepted, started, or succeeded.
+        self.workflow_execution = workflow_execution
         # The ID of the Solutions workflow associated with the command.
         self.workflow_id = workflow_id
 
@@ -397,6 +421,12 @@ class GetConversationMessagesResponseBodyDataMessagesCommandSelection(DaraModel)
         if self.turn_id is not None:
             result['turnId'] = self.turn_id
 
+        if self.workflow_draft is not None:
+            result['workflowDraft'] = self.workflow_draft
+
+        if self.workflow_execution is not None:
+            result['workflowExecution'] = self.workflow_execution
+
         if self.workflow_id is not None:
             result['workflowId'] = self.workflow_id
 
@@ -421,6 +451,12 @@ class GetConversationMessagesResponseBodyDataMessagesCommandSelection(DaraModel)
 
         if m.get('turnId') is not None:
             self.turn_id = m.get('turnId')
+
+        if m.get('workflowDraft') is not None:
+            self.workflow_draft = m.get('workflowDraft')
+
+        if m.get('workflowExecution') is not None:
+            self.workflow_execution = m.get('workflowExecution')
 
         if m.get('workflowId') is not None:
             self.workflow_id = m.get('workflowId')
