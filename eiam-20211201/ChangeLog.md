@@ -1,3 +1,15 @@
+2026-12-04 Version: 3.2.4
+- Update API CreateCloudPermissionTemplate: add request parameters ApprovalExemptStatus.
+- Update API GetCloudAccount: add response parameters Body.CloudAccount.CloudAccountOwner.
+- Update API GetCloudPermissionTemplate: add response parameters Body.CloudPermissionTemplate.ApprovalExemptStatus.
+- Update API GetIdentityProvider: add response parameters Body.IdentityProviderDetail.DingtalkAppConfig.AgentId.
+- Update API ListCloudPermissionTemplates: add response parameters Body.CloudPermissionTemplates.$.ApprovalExemptStatus.
+- Update API ListIdentityProviders: add request parameters IdentityProviderType.
+- Update API UpdateCloudAccount: add request parameters CloudAccountOwner.
+- Update API UpdateCloudPermissionTemplate: add request parameters ApprovalExemptStatus.
+- Update API UpdateIdentityProvider: add request parameters DingtalkAppConfig.AgentId.
+
+
 2026-12-04 Version: 3.2.3
 - Generated python 2021-12-01 for Eiam.
 

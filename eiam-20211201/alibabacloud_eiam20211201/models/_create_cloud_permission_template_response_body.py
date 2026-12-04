@@ -10,7 +10,7 @@ class CreateCloudPermissionTemplateResponseBody(DaraModel):
         cloud_permission_template_id: str = None,
         request_id: str = None,
     ):
-        # The permission template ID.
+        # The ID of the permission template.
         self.cloud_permission_template_id = cloud_permission_template_id
         # The request ID.
         self.request_id = request_id

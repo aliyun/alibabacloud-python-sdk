@@ -12,6 +12,7 @@ class CreateCloudPermissionTemplateRequest(DaraModel):
         self,
         allow_request: bool = None,
         applicable_scope: main_models.CreateCloudPermissionTemplateRequestApplicableScope = None,
+        approval_exempt_status: str = None,
         client_token: str = None,
         cloud_account_id: str = None,
         cloud_account_resources: List[main_models.CreateCloudPermissionTemplateRequestCloudAccountResources] = None,
@@ -20,11 +21,13 @@ class CreateCloudPermissionTemplateRequest(DaraModel):
         description: str = None,
         instance_id: str = None,
     ):
-        # Specifies whether users are allowed to apply for the permission template. Default value: true.
+        # Specifies whether users can apply for the template. Default value: true.
         self.allow_request = allow_request
-        # The applicable scope of the permission template, including the scope type and specified users, groups, or organizational units.
+        # The applicable scope of the permission template, including the scope type and the specified users, groups, or organizational units.
         self.applicable_scope = applicable_scope
-        # Ensures the idempotence of the request. You can generate a client token on your client to ensure that the value is unique across different requests. The client token can only contain ASCII characters and cannot exceed 64 characters in length.
+        # The approval exemption configuration of the template. Valid values: enabled and disabled. Default value: disabled. When this feature is enabled, confirmed high-risk policies are rejected.
+        self.approval_exempt_status = approval_exempt_status
+        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that the value is unique among different requests. The client token can contain only ASCII characters and cannot exceed 64 characters in length.
         self.client_token = client_token
         # The cloud account ID.
         # 
@@ -64,6 +67,9 @@ class CreateCloudPermissionTemplateRequest(DaraModel):
         if self.applicable_scope is not None:
             result['ApplicableScope'] = self.applicable_scope.to_map()
 
+        if self.approval_exempt_status is not None:
+            result['ApprovalExemptStatus'] = self.approval_exempt_status
+
         if self.client_token is not None:
             result['ClientToken'] = self.client_token
 
@@ -97,6 +103,9 @@ class CreateCloudPermissionTemplateRequest(DaraModel):
         if m.get('ApplicableScope') is not None:
             temp_model = main_models.CreateCloudPermissionTemplateRequestApplicableScope()
             self.applicable_scope = temp_model.from_map(m.get('ApplicableScope'))
+
+        if m.get('ApprovalExemptStatus') is not None:
+            self.approval_exempt_status = m.get('ApprovalExemptStatus')
 
         if m.get('ClientToken') is not None:
             self.client_token = m.get('ClientToken')

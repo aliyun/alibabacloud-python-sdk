@@ -85,13 +85,13 @@ class ListIdentityProvidersResponseBodyIdentityProviders(DaraModel):
         ud_push_status: str = None,
         update_time: int = None,
     ):
-        # Specifies whether the advanced configuration capability is enabled. Valid values:
+        # Specifies whether the advanced configuration feature is enabled. Valid values:
         # 
         # - disabled: Disabled.
         # 
         # - enabled: Enabled.
         self.advanced_status = advanced_status
-        # The authentication source product, such as Okta, Google, or Azure AD. Valid values:
+        # The corresponding authentication source product, such as Okta, Google, or Azure AD. Valid values:
         # 
         # - urn:alibaba:idaas:idp:alibaba:dingtalk: DingTalk.
         # 
@@ -109,13 +109,13 @@ class ListIdentityProvidersResponseBodyIdentityProviders(DaraModel):
         # 
         # - urn:alibaba:idaas:idp:alibaba:sase: Alibaba Cloud SASE.
         self.authn_source_supplier = authn_source_supplier
-        # The authentication method type, which can be OIDC or SAML. Valid values:
+        # The authentication method type, such as OIDC or SAML. Valid values:
         # 
         # - urn:alibaba:idaas:authntype:oidc: OIDC.
         # 
         # - urn:alibaba:idaas:authntype:saml2: SAML.
         self.authn_source_type = authn_source_type
-        # Specifies whether the IdP supports authentication. Valid values:
+        # Specifies whether the corresponding IdP supports authentication. Valid values:
         # 
         # - disabled: Disabled.
         # 
@@ -131,7 +131,7 @@ class ListIdentityProvidersResponseBodyIdentityProviders(DaraModel):
         self.identity_provider_id = identity_provider_id
         # The name of the identity provider.
         self.identity_provider_name = identity_provider_name
-        # The identity provider synchronization type. Valid values:
+        # The synchronization type of the identity provider. Valid values:
         # 
         # - urn:alibaba:idaas:idp:alibaba:dingtalk:pull: Inbound DingTalk.
         # 
@@ -141,7 +141,7 @@ class ListIdentityProvidersResponseBodyIdentityProviders(DaraModel):
         # 
         # - urn:alibaba:idaas:idp:bytedance:lark:pull: Inbound Lark.
         # 
-        # - urn:alibaba:idaas:idp:microsoft:ad:pull: Inbound Active Directory.
+        # - urn:alibaba:idaas:idp:microsoft:ad:pull: Inbound AD.
         # 
         # - urn:alibaba:idaas:idp:unknown:ldap:pull: Inbound LDAP.
         # 
@@ -149,7 +149,7 @@ class ListIdentityProvidersResponseBodyIdentityProviders(DaraModel):
         # 
         # - urn:alibaba:idaas:idp:alibaba:sase: SASE custom OIDC.
         self.identity_provider_type = identity_provider_type
-        # The incremental callback status, which specifies whether to process incremental callback data from the IdP. Valid values:
+        # The incremental callback status. Specifies whether to process incremental callback data from the IdP. Valid values:
         # 
         # - disabled: Disabled.
         # 
@@ -159,11 +159,11 @@ class ListIdentityProvidersResponseBodyIdentityProviders(DaraModel):
         self.instance_id = instance_id
         # The result of the last status check. A synchronization task can be triggered only when the identity provider status check result is success before synchronization.
         self.last_status_check_job_result = last_status_check_job_result
-        # The lock reason.
+        # The reason for locking.
         self.lock_reason = lock_reason
         # The custom logo URL of the identity provider.
         self.logo_url = logo_url
-        # The periodic verification status, which specifies whether to periodically verify data differences between EIAM and the identity provider.
+        # The periodic synchronization status. Specifies whether to periodically check data differences between EIAM and the identity provider.
         self.periodic_sync_status = periodic_sync_status
         # Specifies whether the inbound synchronization feature is supported. Valid values:
         # 
@@ -173,7 +173,7 @@ class ListIdentityProvidersResponseBodyIdentityProviders(DaraModel):
         self.ud_pull_status = ud_pull_status
         # The synchronization target node.
         self.ud_pull_target_scope = ud_pull_target_scope
-        # Specifies whether the outbound synchronization capability is enabled. Valid values:
+        # Specifies whether the outbound synchronization feature is enabled. Valid values:
         # 
         # - disabled: Disabled.
         # 

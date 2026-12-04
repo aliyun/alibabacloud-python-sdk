@@ -18,13 +18,13 @@ class ListCloudPermissionTemplatesResponseBody(DaraModel):
     ):
         # The list of permission templates.
         self.cloud_permission_templates = cloud_permission_templates
-        # The maximum number of entries per page during paging in a paged query.
+        # The maximum number of entries per page for a paged query.
         self.max_results = max_results
-        # The pagination token returned by the current request for subsequent queries.
+        # The pagination token returned by the current request for the next paged query.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
-        # The total number of items.
+        # The total number of entries in the list.
         self.total_count = total_count
 
     def validate(self):
@@ -84,6 +84,7 @@ class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates(DaraModel
         self,
         allow_request: bool = None,
         applicable_scope: main_models.ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplatesApplicableScope = None,
+        approval_exempt_status: str = None,
         cloud_account_id: str = None,
         cloud_permission_template_creator: main_models.ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplatesCloudPermissionTemplateCreator = None,
         cloud_permission_template_id: str = None,
@@ -102,11 +103,13 @@ class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates(DaraModel
         status: str = None,
         update_time: int = None,
     ):
-        # Specifies whether users are allowed to apply.
+        # Specifies whether users are allowed to apply for the template.
         self.allow_request = allow_request
-        # The application scope of the permission template.
+        # The applicable scope of the permission template.
         self.applicable_scope = applicable_scope
-        # The ID of the associated cloud account.
+        # The approval exemption status of the saved template. Valid values: enabled and disabled. For existing templates that are not configured, disabled is returned to maintain consistency with the details.
+        self.approval_exempt_status = approval_exempt_status
+        # The ID of the cloud account to which the template belongs.
         self.cloud_account_id = cloud_account_id
         # The creator information of the permission template.
         self.cloud_permission_template_creator = cloud_permission_template_creator
@@ -122,7 +125,7 @@ class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates(DaraModel
         self.cloud_permission_template_owner_type = cloud_permission_template_owner_type
         # The sharing mode of the permission template. Valid values: shared and exclusive.
         self.cloud_permission_template_sharing_mode = cloud_permission_template_sharing_mode
-        # The usage type of the permission template. Valid values: user (privilege elevation for human users) and application (privilege elevation for M2M applications).
+        # The usage type of the permission template. Valid values: user (privilege escalation for human users) and application (privilege escalation for M2M applications).
         self.cloud_permission_template_usage_type = cloud_permission_template_usage_type
         # The creation time. The value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
@@ -138,7 +141,7 @@ class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates(DaraModel
         self.permission_entity_type = permission_entity_type
         # The status of the permission template. Valid values: initializing, init_failed, enabled, and disabled.
         self.status = status
-        # The last update time. The value is a UNIX timestamp in milliseconds.
+        # The last update time in UNIX timestamp format, in milliseconds.
         self.update_time = update_time
 
     def validate(self):
@@ -159,6 +162,9 @@ class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates(DaraModel
 
         if self.applicable_scope is not None:
             result['ApplicableScope'] = self.applicable_scope.to_map()
+
+        if self.approval_exempt_status is not None:
+            result['ApprovalExemptStatus'] = self.approval_exempt_status
 
         if self.cloud_account_id is not None:
             result['CloudAccountId'] = self.cloud_account_id
@@ -222,6 +228,9 @@ class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates(DaraModel
             temp_model = main_models.ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplatesApplicableScope()
             self.applicable_scope = temp_model.from_map(m.get('ApplicableScope'))
 
+        if m.get('ApprovalExemptStatus') is not None:
+            self.approval_exempt_status = m.get('ApprovalExemptStatus')
+
         if m.get('CloudAccountId') is not None:
             self.cloud_account_id = m.get('CloudAccountId')
 
@@ -284,9 +293,9 @@ class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplatesCloudPermi
         error_message: str = None,
         result: str = None,
     ):
-        # The error code returned when initialization fails.
+        # The error code returned when the initialization fails.
         self.error_code = error_code
-        # The error message returned when initialization fails.
+        # The error message returned when the initialization fails.
         self.error_message = error_message
         # The initialization result. Valid values: success and failed.
         self.result = result
@@ -377,13 +386,13 @@ class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplatesApplicable
         scope_type: str = None,
         user_ids: List[str] = None,
     ):
-        # The list of specified group IDs. This parameter is returned only when ScopeType is set to custom.
+        # The list of specified group IDs. This parameter has a value when ScopeType is set to custom.
         self.group_ids = group_ids
-        # The list of specified organizational unit IDs. This parameter is returned only when ScopeType is set to custom.
+        # The list of specified organizational unit IDs. This parameter has a value when ScopeType is set to custom.
         self.organizational_unit_ids = organizational_unit_ids
-        # The type of the application scope. Valid values: global and custom.
+        # The type of the applicable scope. Valid values: global and custom.
         self.scope_type = scope_type
-        # The list of specified user IDs. This parameter is returned only when ScopeType is set to custom.
+        # The list of specified user IDs. This parameter has a value when ScopeType is set to custom.
         self.user_ids = user_ids
 
     def validate(self):

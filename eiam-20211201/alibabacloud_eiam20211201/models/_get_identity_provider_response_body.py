@@ -79,25 +79,39 @@ class GetIdentityProviderResponseBodyIdentityProviderDetail(DaraModel):
         we_com_config: main_models.GetIdentityProviderResponseBodyIdentityProviderDetailWeComConfig = None,
     ):
         # The advanced configuration capabilities. Valid values:
+        # 
         # - disabled: Disabled.
+        # 
         # - enabled: Enabled.
         self.advanced_status = advanced_status
         # The authentication source product, such as Okta, Google, or Azure AD. Valid values:
+        # 
         # - urn:alibaba:idaas:idp:alibaba:dingtalk: DingTalk.
+        # 
         # - urn:alibaba:idaas:idp:unknown:ldap: LDAP.
+        # 
         # - urn:alibaba:idaas:idp:alibaba:idaas: Alibaba Cloud IDaaS.
+        # 
         # - urn:alibaba:idaas:idp:tencent:wecom: WeCom.
+        # 
         # - urn:alibaba:idaas:idp:bytedance:lark: Lark.
+        # 
         # - urn:alibaba:idaas:idp:microsoft:ad: Active Directory.
+        # 
         # - urn:alibaba:idaas:idp:microsoft:aad: Azure Active Directory.
+        # 
         # - urn:alibaba:idaas:idp:alibaba:sase: Alibaba Cloud SASE.
         self.authn_source_supplier = authn_source_supplier
         # The authentication method type, such as OIDC or SAML. Valid values:
+        # 
         # - urn:alibaba:idaas:authntype:oidc: OIDC.
+        # 
         # - urn:alibaba:idaas:authntype:saml2: SAML.
         self.authn_source_type = authn_source_type
         # Specifies whether the corresponding IdP supports authentication. Valid values:
+        # 
         # - disabled: Disabled.
+        # 
         # - enabled: Enabled.
         self.authn_status = authn_status
         # The creation time. The value is a UNIX timestamp in milliseconds.
@@ -117,13 +131,21 @@ class GetIdentityProviderResponseBodyIdentityProviderDetail(DaraModel):
         # The name of the identity provider.
         self.identity_provider_name = identity_provider_name
         # The synchronization type of the identity provider. Valid values:
+        # 
         # - urn:alibaba:idaas:idp:alibaba:dingtalk:pull: Inbound DingTalk.
+        # 
         # - urn:alibaba:idaas:idp:alibaba:dingtalk:push: Outbound DingTalk.
+        # 
         # - urn:alibaba:idaas:idp:tencent:wecom:pull: Inbound WeCom.
+        # 
         # - urn:alibaba:idaas:idp:bytedance:lark:pull: Inbound Lark.
+        # 
         # - urn:alibaba:idaas:idp:microsoft:ad:pull: Inbound AD.
+        # 
         # - urn:alibaba:idaas:idp:unknown:ldap:pull: Inbound LDAP.
+        # 
         # - urn:alibaba:idaas:idp:standard:oidc: Standard OIDC.
+        # 
         # - urn:alibaba:idaas:idp:alibaba:sase: SASE custom OIDC.
         self.identity_provider_type = identity_provider_type
         # The instance ID.
@@ -134,11 +156,11 @@ class GetIdentityProviderResponseBodyIdentityProviderDetail(DaraModel):
         self.last_status_check_job_result = last_status_check_job_result
         # The information about the AD/LDAP identity provider.
         self.ldap_config = ldap_config
-        # The lock reason.
+        # The reason for the lock.
         self.lock_reason = lock_reason
         # The custom logo URL of the identity provider.
         self.logo_url = logo_url
-        # The network endpoint ID.
+        # The ID of the network endpoint.
         self.network_access_endpoint_id = network_access_endpoint_id
         # The OIDC IdP configuration.
         self.oidc_config = oidc_config
@@ -386,15 +408,15 @@ class GetIdentityProviderResponseBodyIdentityProviderDetailWeComConfig(DaraModel
         corp_secret: str = None,
         trustable_domain: str = None,
     ):
-        # The ID of the WeCom custom application.
+        # The ID of the WeCom self-built application.
         self.agent_id = agent_id
         # The authorization callback domain.
         self.authorize_callback_domain = authorize_callback_domain
-        # The WeCom address book secret.
+        # The secret of the WeCom address book.
         self.contact_secret = contact_secret
-        # The CorpId of the WeCom custom application.
+        # The corpId of the WeCom self-built application.
         self.corp_id = corp_id
-        # The CorpSecret of the WeCom custom application.
+        # The corpSecret of the WeCom self-built application.
         self.corp_secret = corp_secret
         # The trusted domain.
         self.trustable_domain = trustable_domain
@@ -550,7 +572,7 @@ class GetIdentityProviderResponseBodyIdentityProviderDetailUdPullConfig(DaraMode
         # 
         # - enabled: Enabled.
         self.incremental_callback_status = incremental_callback_status
-        # The synchronization scope configuration information.
+        # The synchronization scope configuration.
         self.ud_sync_scope_config = ud_sync_scope_config
 
     def validate(self):
@@ -646,11 +668,11 @@ class GetIdentityProviderResponseBodyIdentityProviderDetailSamlConfig(DaraModel)
         self.id_psso_url = id_psso_url
         # The maximum clock skew.
         self.max_clock_skew = max_clock_skew
-        # Specifies whether requests are required to be signed.
+        # Specifies whether requests must be signed.
         self.require_request_signed = require_request_signed
-        # Specifies whether the external IdP is required to sign the assertion.
+        # Specifies whether the external IdP must sign assertions.
         self.want_assertions_signed = want_assertions_signed
-        # Specifies whether the external IdP is required to sign the response.
+        # Specifies whether the external IdP must sign responses.
         self.want_response_signed = want_response_signed
 
     def validate(self):
@@ -809,9 +831,9 @@ class GetIdentityProviderResponseBodyIdentityProviderDetailOidcConfig(DaraModel)
         pkce_challenge_method: str = None,
         pkce_required: bool = None,
     ):
-        # The OIDC client authentication configuration.
+        # The authentication configuration for the OIDC client.
         self.authn_param = authn_param
-        # The OIDC endpoint configuration.
+        # The endpoint configuration for OIDC.
         self.endpoint_config = endpoint_config
         # The list of OIDC grant scopes.
         self.grant_scopes = grant_scopes
@@ -819,11 +841,11 @@ class GetIdentityProviderResponseBodyIdentityProviderDetailOidcConfig(DaraModel)
         self.grant_type = grant_type
         # The PKCE algorithm. Valid values:
         # 
-        # - S256: SHA-256.
+        # - SHA256: S256.
         # 
         # - plain: Plaintext.
         self.pkce_challenge_method = pkce_challenge_method
-        # Specifies whether to use PKCE in the authorization code mode.
+        # Specifies whether PKCE is used in the Authorization Code grant mode.
         self.pkce_required = pkce_required
 
     def validate(self):
@@ -894,11 +916,11 @@ class GetIdentityProviderResponseBodyIdentityProviderDetailOidcConfigEndpointCon
         self.authorization_endpoint = authorization_endpoint
         # The OIDC issuer information.
         self.issuer = issuer
-        # The OIDC JWKS URI.
+        # The URI of the OIDC JWKS.
         self.jwks_uri = jwks_uri
         # The OIDC token endpoint.
         self.token_endpoint = token_endpoint
-        # The OIDC userinfo endpoint.
+        # The OIDC user information endpoint.
         self.userinfo_endpoint = userinfo_endpoint
 
     def validate(self):
@@ -954,9 +976,9 @@ class GetIdentityProviderResponseBodyIdentityProviderDetailOidcConfigAuthnParam(
     ):
         # The OIDC authentication method.
         self.authn_method = authn_method
-        # The OIDC client ID.
+        # The ID of the OIDC client.
         self.client_id = client_id
-        # The OIDC client secret.
+        # The secret of the OIDC client.
         self.client_secret = client_secret
 
     def validate(self):
@@ -1007,17 +1029,19 @@ class GetIdentityProviderResponseBodyIdentityProviderDetailLdapConfig(DaraModel)
         self.administrator_password = administrator_password
         # The username of the AD/LDAP administrator.
         self.administrator_username = administrator_username
-        # Specifies whether to verify the certificate fingerprint. Valid values:
+        # Specifies whether the certificate fingerprint is verified. Valid values:
+        # 
         # - disabled: Disabled.
+        # 
         # - enabled: Enabled.
         self.certificate_fingerprint_status = certificate_fingerprint_status
         # The list of certificate fingerprints.
         self.certificate_fingerprints = certificate_fingerprints
         # The communication protocol for AD/LDAP.
         self.ldap_protocol = ldap_protocol
-        # The AD/LDAP server address.
+        # The address of the AD/LDAP server.
         self.ldap_server_host = ldap_server_host
-        # The AD/LDAP server address.
+        # The address of the AD/LDAP server.
         self.ldap_server_port = ldap_server_port
         # Specifies whether StartTLS is enabled. Valid values:
         # 
@@ -1097,7 +1121,7 @@ class GetIdentityProviderResponseBodyIdentityProviderDetailLarkConfig(DaraModel)
         enterprise_number: str = None,
         verification_token: str = None,
     ):
-        # The App ID of the Lark custom application.
+        # The CorpId of the Lark custom application.
         self.app_id = app_id
         # The AppSecret of the Lark custom application.
         self.app_secret = app_secret
@@ -1278,7 +1302,7 @@ class GetIdentityProviderResponseBodyIdentityProviderDetailDingtalkProvisioningC
     ):
         # The name of the DingTalk user.
         self.name = name
-        # The ID of the DingTalk user.
+        # The user ID of the DingTalk user.
         self.user_id = user_id
 
     def validate(self):
@@ -1347,6 +1371,7 @@ class GetIdentityProviderResponseBodyIdentityProviderDetailDingtalkProvisioningC
 class GetIdentityProviderResponseBodyIdentityProviderDetailDingtalkAppConfig(DaraModel):
     def __init__(
         self,
+        agent_id: str = None,
         app_key: str = None,
         app_secret: str = None,
         corp_id: str = None,
@@ -1355,16 +1380,20 @@ class GetIdentityProviderResponseBodyIdentityProviderDetailDingtalkAppConfig(Dar
         encrypt_key: str = None,
         verification_token: str = None,
     ):
+        # The AgentId of the DingTalk first-party inbound application.
+        self.agent_id = agent_id
         # The AppKey of the DingTalk first-party application.
         self.app_key = app_key
         # The AppSecret of the DingTalk first-party application.
         self.app_secret = app_secret
         # The CorpId of the DingTalk first-party application.
         self.corp_id = corp_id
-        # The DingTalk scan-to-logon version.
+        # The DingTalk QR code logon version.
         self.dingtalk_login_version = dingtalk_login_version
         # The DingTalk version. Valid values:
+        # 
         # - public_dingtalk: Standard DingTalk.
+        # 
         # - private_dingtalk: Exclusive DingTalk.
         self.dingtalk_version = dingtalk_version
         # The EncryptKey of the DingTalk application.
@@ -1380,6 +1409,9 @@ class GetIdentityProviderResponseBodyIdentityProviderDetailDingtalkAppConfig(Dar
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.agent_id is not None:
+            result['AgentId'] = self.agent_id
+
         if self.app_key is not None:
             result['AppKey'] = self.app_key
 
@@ -1405,6 +1437,9 @@ class GetIdentityProviderResponseBodyIdentityProviderDetailDingtalkAppConfig(Dar
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('AgentId') is not None:
+            self.agent_id = m.get('AgentId')
+
         if m.get('AppKey') is not None:
             self.app_key = m.get('AppKey')
 

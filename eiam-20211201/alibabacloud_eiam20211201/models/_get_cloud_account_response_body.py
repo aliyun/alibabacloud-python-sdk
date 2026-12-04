@@ -54,6 +54,7 @@ class GetCloudAccountResponseBodyCloudAccount(DaraModel):
         cloud_account_health_check_result: main_models.GetCloudAccountResponseBodyCloudAccountCloudAccountHealthCheckResult = None,
         cloud_account_id: str = None,
         cloud_account_name: str = None,
+        cloud_account_owner: main_models.GetCloudAccountResponseBodyCloudAccountCloudAccountOwner = None,
         cloud_account_provider_config: main_models.GetCloudAccountResponseBodyCloudAccountCloudAccountProviderConfig = None,
         cloud_account_provider_name: str = None,
         cloud_account_site: str = None,
@@ -69,17 +70,19 @@ class GetCloudAccountResponseBodyCloudAccount(DaraModel):
     ):
         # The external unique identifier of the cloud account.
         self.cloud_account_external_id = cloud_account_external_id
-        # The cloud account health status. Valid values:
+        # The health status of the cloud account. Valid values:
         # - healthy: Healthy.
         # - unhealthy: Unhealthy.
         # - unknown: Unknown.
         self.cloud_account_health = cloud_account_health
-        # The cloud account health check result.
+        # The health check result of the cloud account.
         self.cloud_account_health_check_result = cloud_account_health_check_result
         # The cloud account ID.
         self.cloud_account_id = cloud_account_id
         # The cloud account name.
         self.cloud_account_name = cloud_account_name
+        # The approval owner of the cloud account.
+        self.cloud_account_owner = cloud_account_owner
         # The identity provider configuration information.
         self.cloud_account_provider_config = cloud_account_provider_config
         # The identity provider name.
@@ -92,9 +95,9 @@ class GetCloudAccountResponseBodyCloudAccount(DaraModel):
         # 
         # - alibaba_cloud: Alibaba Cloud.
         self.cloud_account_vendor_type = cloud_account_vendor_type
-        # The creation time in UNIX timestamp format. Unit: milliseconds.
+        # The creation time. The value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
-        # The cloud account description.
+        # The description of the cloud account.
         self.description = description
         # The instance ID.
         self.instance_id = instance_id
@@ -102,24 +105,26 @@ class GetCloudAccountResponseBodyCloudAccount(DaraModel):
         self.privilege_application_ids = privilege_application_ids
         # The cause of the privilege hosting or removal failure.
         self.privilege_hosting_error = privilege_hosting_error
-        # The cloud account hosting state. Default value: hosting_unmanaged. Valid values:
+        # The hosting state of the cloud account. Default value: hosting_unmanaged. Valid values:
         # - hosting_unmanaged: Unmanaged. The cloud account has not initiated hosting and is in the initial state.
-        # - hosting_pending: Hosting. The hosting task is submitted and being executed asynchronously. Wait for the hosting process to complete before entering the final state.
-        # - hosting_completed: Hosting completed. The cloud account hosting process is executed successfully, and the related permission templates and hosting bindings are in effect.
+        # - hosting_pending: Hosting. The hosting task has been submitted and is being executed asynchronously. Wait for the hosting process to complete before entering the final state.
+        # - hosting_completed: Hosting completed. The hosting process of the cloud account is executed successfully, and the related permission templates and hosting bindings have taken effect.
         # - hosting_failed: Hosting failed. The hosting process encounters an exception. You can view the cause of the failure and initiate hosting again.
-        # - hosting_removing: Removing. The remove hosting task is submitted and being executed asynchronously. Wait for the removal process to complete before entering the final state.
-        # - hosting_remove_failed: Removal failed. The removal process encounters an exception. You can view the cause of the failure and initiate removal again.
+        # - hosting_removing: Removing. The task to remove hosting has been submitted and is being executed asynchronously. Wait for the removal process to complete before entering the final state.
+        # - hosting_remove_failed: Removal failed. The removal process encounters an exception. You can view the cause of the failure and initiate the removal again.
         self.privilege_hosting_state = privilege_hosting_state
-        # The privilege status. Valid values:
-        # - enabled: Enabled. The resource is in effect and can be used normally.
-        # - disabled: Disabled. The resource is deactivated and no longer in effect. You can re-enable it to restore it.
+        # The privilege switch status. Valid values:
+        # - enabled: Enabled. The resource is in the effective state and can be used normally.
+        # - disabled: Disabled. The resource is in the disabled state and no longer takes effect. You can re-enable it to restore it.
         self.privilege_status = privilege_status
-        # The last update time in UNIX timestamp format. Unit: milliseconds.
+        # The last update time. The value is a UNIX timestamp in milliseconds.
         self.update_time = update_time
 
     def validate(self):
         if self.cloud_account_health_check_result:
             self.cloud_account_health_check_result.validate()
+        if self.cloud_account_owner:
+            self.cloud_account_owner.validate()
         if self.cloud_account_provider_config:
             self.cloud_account_provider_config.validate()
         if self.privilege_hosting_error:
@@ -144,6 +149,9 @@ class GetCloudAccountResponseBodyCloudAccount(DaraModel):
 
         if self.cloud_account_name is not None:
             result['CloudAccountName'] = self.cloud_account_name
+
+        if self.cloud_account_owner is not None:
+            result['CloudAccountOwner'] = self.cloud_account_owner.to_map()
 
         if self.cloud_account_provider_config is not None:
             result['CloudAccountProviderConfig'] = self.cloud_account_provider_config.to_map()
@@ -200,6 +208,10 @@ class GetCloudAccountResponseBodyCloudAccount(DaraModel):
 
         if m.get('CloudAccountName') is not None:
             self.cloud_account_name = m.get('CloudAccountName')
+
+        if m.get('CloudAccountOwner') is not None:
+            temp_model = main_models.GetCloudAccountResponseBodyCloudAccountCloudAccountOwner()
+            self.cloud_account_owner = temp_model.from_map(m.get('CloudAccountOwner'))
 
         if m.get('CloudAccountProviderConfig') is not None:
             temp_model = main_models.GetCloudAccountResponseBodyCloudAccountCloudAccountProviderConfig()
@@ -292,7 +304,7 @@ class GetCloudAccountResponseBodyCloudAccountCloudAccountProviderConfig(DaraMode
         self.authorization_server_id = authorization_server_id
         # The issuer.
         self.issuer = issuer
-        # The public key endpoint for signature verification.
+        # The signature verification public key endpoint.
         self.oidc_jwks_endpoint = oidc_jwks_endpoint
 
     def validate(self):
@@ -333,6 +345,34 @@ class GetCloudAccountResponseBodyCloudAccountCloudAccountProviderConfig(DaraMode
 
         return self
 
+class GetCloudAccountResponseBodyCloudAccountCloudAccountOwner(DaraModel):
+    def __init__(
+        self,
+        user_ids: List[str] = None,
+    ):
+        # The user IDs of the owners. If not configured, an empty array is returned.
+        self.user_ids = user_ids
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.user_ids is not None:
+            result['UserIds'] = self.user_ids
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('UserIds') is not None:
+            self.user_ids = m.get('UserIds')
+
+        return self
+
 class GetCloudAccountResponseBodyCloudAccountCloudAccountHealthCheckResult(DaraModel):
     def __init__(
         self,
@@ -340,14 +380,14 @@ class GetCloudAccountResponseBodyCloudAccountCloudAccountHealthCheckResult(DaraM
         last_check_time: int = None,
         result: str = None,
     ):
-        # The error reason. This field returns a value when the health check status is unhealthy.
+        # The error cause. This field returns a value when the health check status is unhealthy.
         self.error_reason = error_reason
-        # The last check time in UNIX timestamp format. Unit: milliseconds.
+        # The last check time. The value is a UNIX timestamp in milliseconds.
         self.last_check_time = last_check_time
-        # The cloud account health check result. Valid values:
+        # The health check result of the cloud account. Valid values:
         # 
-        # - success: Success.
-        # - failed: Failure.
+        # - success: Succeeded.
+        # - failed: Failed.
         self.result = result
 
     def validate(self):

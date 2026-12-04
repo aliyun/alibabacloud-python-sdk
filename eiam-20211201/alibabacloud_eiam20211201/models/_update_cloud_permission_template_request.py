@@ -12,6 +12,7 @@ class UpdateCloudPermissionTemplateRequest(DaraModel):
         self,
         allow_request: bool = None,
         applicable_scope: main_models.UpdateCloudPermissionTemplateRequestApplicableScope = None,
+        approval_exempt_status: str = None,
         client_token: str = None,
         cloud_account_id: str = None,
         cloud_account_resources: List[main_models.UpdateCloudPermissionTemplateRequestCloudAccountResources] = None,
@@ -24,7 +25,9 @@ class UpdateCloudPermissionTemplateRequest(DaraModel):
         self.allow_request = allow_request
         # The applicable scope of the permission template, including the scope type and specified users, groups, or organizational units.
         self.applicable_scope = applicable_scope
-        # The idempotency token.
+        # The approval exemption switch for the template. Valid values: enabled and disabled. If this parameter is not specified, the original value is retained. Only templates created by administrators can have this feature enabled. Disabling this feature does not restrict the creator type. When you enable or maintain the approval exemption and replace policies, the target policies cannot contain confirmed high-risk policies.
+        self.approval_exempt_status = approval_exempt_status
+        # The client token that is used to ensure idempotence.
         self.client_token = client_token
         # The cloud account ID.
         # 
@@ -64,6 +67,9 @@ class UpdateCloudPermissionTemplateRequest(DaraModel):
         if self.applicable_scope is not None:
             result['ApplicableScope'] = self.applicable_scope.to_map()
 
+        if self.approval_exempt_status is not None:
+            result['ApprovalExemptStatus'] = self.approval_exempt_status
+
         if self.client_token is not None:
             result['ClientToken'] = self.client_token
 
@@ -97,6 +103,9 @@ class UpdateCloudPermissionTemplateRequest(DaraModel):
         if m.get('ApplicableScope') is not None:
             temp_model = main_models.UpdateCloudPermissionTemplateRequestApplicableScope()
             self.applicable_scope = temp_model.from_map(m.get('ApplicableScope'))
+
+        if m.get('ApprovalExemptStatus') is not None:
+            self.approval_exempt_status = m.get('ApprovalExemptStatus')
 
         if m.get('ClientToken') is not None:
             self.client_token = m.get('ClientToken')
@@ -164,7 +173,7 @@ class UpdateCloudPermissionTemplateRequestApplicableScope(DaraModel):
         self.group_ids = group_ids
         # The list of organizational unit IDs.
         self.organizational_unit_ids = organizational_unit_ids
-        # The application scope type. Valid values: global and custom.
+        # The type of the application scope. Valid values: global and custom.
         self.scope_type = scope_type
         # The list of account IDs.
         self.user_ids = user_ids

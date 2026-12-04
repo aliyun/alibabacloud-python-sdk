@@ -2725,6 +2725,8 @@ class Client(OpenApiClient):
             query['AllowRequest'] = request.allow_request
         if not DaraCore.is_null(request.applicable_scope):
             query['ApplicableScope'] = request.applicable_scope
+        if not DaraCore.is_null(request.approval_exempt_status):
+            query['ApprovalExemptStatus'] = request.approval_exempt_status
         if not DaraCore.is_null(request.client_token):
             query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.cloud_account_id):
@@ -2769,6 +2771,8 @@ class Client(OpenApiClient):
             query['AllowRequest'] = request.allow_request
         if not DaraCore.is_null(request.applicable_scope):
             query['ApplicableScope'] = request.applicable_scope
+        if not DaraCore.is_null(request.approval_exempt_status):
+            query['ApprovalExemptStatus'] = request.approval_exempt_status
         if not DaraCore.is_null(request.client_token):
             query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.cloud_account_id):
@@ -20447,6 +20451,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.direction):
             query['Direction'] = request.direction
+        if not DaraCore.is_null(request.identity_provider_type):
+            query['IdentityProviderType'] = request.identity_provider_type
         if not DaraCore.is_null(request.instance_id):
             query['InstanceId'] = request.instance_id
         if not DaraCore.is_null(request.page_number):
@@ -20481,6 +20487,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.direction):
             query['Direction'] = request.direction
+        if not DaraCore.is_null(request.identity_provider_type):
+            query['IdentityProviderType'] = request.identity_provider_type
         if not DaraCore.is_null(request.instance_id):
             query['InstanceId'] = request.instance_id
         if not DaraCore.is_null(request.page_number):
@@ -27949,6 +27957,8 @@ class Client(OpenApiClient):
             query['CloudAccountId'] = request.cloud_account_id
         if not DaraCore.is_null(request.cloud_account_name):
             query['CloudAccountName'] = request.cloud_account_name
+        if not DaraCore.is_null(request.cloud_account_owner):
+            query['CloudAccountOwner'] = request.cloud_account_owner
         if not DaraCore.is_null(request.instance_id):
             query['InstanceId'] = request.instance_id
         req = open_api_util_models.OpenApiRequest(
@@ -27983,6 +27993,8 @@ class Client(OpenApiClient):
             query['CloudAccountId'] = request.cloud_account_id
         if not DaraCore.is_null(request.cloud_account_name):
             query['CloudAccountName'] = request.cloud_account_name
+        if not DaraCore.is_null(request.cloud_account_owner):
+            query['CloudAccountOwner'] = request.cloud_account_owner
         if not DaraCore.is_null(request.instance_id):
             query['InstanceId'] = request.instance_id
         req = open_api_util_models.OpenApiRequest(
@@ -28197,6 +28209,8 @@ class Client(OpenApiClient):
             query['AllowRequest'] = request.allow_request
         if not DaraCore.is_null(request.applicable_scope):
             query['ApplicableScope'] = request.applicable_scope
+        if not DaraCore.is_null(request.approval_exempt_status):
+            query['ApprovalExemptStatus'] = request.approval_exempt_status
         if not DaraCore.is_null(request.client_token):
             query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.cloud_account_id):
@@ -28241,6 +28255,8 @@ class Client(OpenApiClient):
             query['AllowRequest'] = request.allow_request
         if not DaraCore.is_null(request.applicable_scope):
             query['ApplicableScope'] = request.applicable_scope
+        if not DaraCore.is_null(request.approval_exempt_status):
+            query['ApprovalExemptStatus'] = request.approval_exempt_status
         if not DaraCore.is_null(request.client_token):
             query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.cloud_account_id):
