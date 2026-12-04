@@ -82,9 +82,9 @@ class PreviewDataPipelineResponseBodyDatasets(DaraModel):
         self.data = data
         # The field metadata.
         self.meta = meta
-        # The dataset name.
+        # The name of the dataset.
         self.name = name
-        # The sample count.
+        # The number of samples.
         self.sample_count = sample_count
 
     def validate(self):
@@ -139,9 +139,9 @@ class PreviewDataPipelineResponseBodyDatasetsMeta(DaraModel):
         name: str = None,
         type: str = None,
     ):
-        # The field name.
+        # The name of the field.
         self.name = name
-        # The field type.
+        # The type of the field.
         self.type = type
 
     def validate(self):

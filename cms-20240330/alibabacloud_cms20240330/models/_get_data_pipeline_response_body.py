@@ -63,7 +63,7 @@ class GetDataPipelineResponseBodyPipeline(DaraModel):
         update_time: str = None,
         version: int = None,
     ):
-        # The creation time in UTC, following the ISO 8601 format, such as 2026-08-10T05:00:00Z.
+        # The creation time in ISO 8601 format in UTC, for example, 2026-08-10T05:00:00Z.
         # 
         # This parameter is required.
         # 
@@ -75,7 +75,7 @@ class GetDataPipelineResponseBodyPipeline(DaraModel):
         # 
         # This parameter is required.
         self.kind = kind
-        # The named outputs.
+        # The named output.
         # 
         # This parameter is required.
         self.outputs = outputs
@@ -105,7 +105,7 @@ class GetDataPipelineResponseBodyPipeline(DaraModel):
         self.status = status
         # The status message.
         self.status_message = status_message
-        # The update time in UTC, following the ISO 8601 format, such as 2026-08-10T05:10:00Z.
+        # The update time in ISO 8601 format in UTC, for example, 2026-08-10T05:10:00Z.
         # 
         # This parameter is required.
         # 
@@ -502,7 +502,7 @@ class GetDataPipelineResponseBodyPipelineProcessorsConfig(DaraModel):
         self.projections = projections
         # The data masking rule list.
         self.rules = rules
-        # The effective scope of pipeline processing.
+        # The effective scope of the pipeline processing.
         self.scope = scope
         # The SPL script.
         self.script = script
@@ -629,8 +629,17 @@ class GetDataPipelineResponseBodyPipelineProcessorsConfig(DaraModel):
 class GetDataPipelineResponseBodyPipelineProcessorsConfigTarget(DaraModel):
     def __init__(
         self,
+        license_key: str = None,
+        region_id: str = None,
+        user_id: str = None,
         workspace: str = None,
     ):
+        # The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the same-account credentials.
+        self.license_key = license_key
+        # The region where the target workspace is located. If omitted or left empty, the region of the current task is used.
+        self.region_id = region_id
+        # The UID of the target account. Specify this parameter and the licenseKey parameter for cross-account export. Omit this parameter for same-account export.
+        self.user_id = user_id
         # The target workspace.
         self.workspace = workspace
 
@@ -642,6 +651,15 @@ class GetDataPipelineResponseBodyPipelineProcessorsConfigTarget(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.license_key is not None:
+            result['licenseKey'] = self.license_key
+
+        if self.region_id is not None:
+            result['regionId'] = self.region_id
+
+        if self.user_id is not None:
+            result['userId'] = self.user_id
+
         if self.workspace is not None:
             result['workspace'] = self.workspace
 
@@ -649,6 +667,15 @@ class GetDataPipelineResponseBodyPipelineProcessorsConfigTarget(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('licenseKey') is not None:
+            self.license_key = m.get('licenseKey')
+
+        if m.get('regionId') is not None:
+            self.region_id = m.get('regionId')
+
+        if m.get('userId') is not None:
+            self.user_id = m.get('userId')
+
         if m.get('workspace') is not None:
             self.workspace = m.get('workspace')
 
@@ -939,7 +966,7 @@ class GetDataPipelineResponseBodyPipelineProcessorsConfigRules(DaraModel):
         self.mask_char = mask_char
         # The data masking mode.
         self.mode = mode
-        # The built-in sensitive data type.
+        # The built-in sensitive types.
         self.types = types
 
     def validate(self):
@@ -1315,8 +1342,17 @@ class GetDataPipelineResponseBodyPipelineOutputsProcessorsConfig(DaraModel):
 class GetDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget(DaraModel):
     def __init__(
         self,
+        license_key: str = None,
+        region_id: str = None,
+        user_id: str = None,
         workspace: str = None,
     ):
+        # The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the same-account credentials.
+        self.license_key = license_key
+        # The region where the target workspace is located. If omitted or left empty, the region of the current task is used.
+        self.region_id = region_id
+        # The UID of the target account. Specify this parameter and the licenseKey parameter for cross-account export. Omit this parameter for same-account export.
+        self.user_id = user_id
         # The target workspace.
         self.workspace = workspace
 
@@ -1328,6 +1364,15 @@ class GetDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget(DaraModel
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.license_key is not None:
+            result['licenseKey'] = self.license_key
+
+        if self.region_id is not None:
+            result['regionId'] = self.region_id
+
+        if self.user_id is not None:
+            result['userId'] = self.user_id
+
         if self.workspace is not None:
             result['workspace'] = self.workspace
 
@@ -1335,6 +1380,15 @@ class GetDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget(DaraModel
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('licenseKey') is not None:
+            self.license_key = m.get('licenseKey')
+
+        if m.get('regionId') is not None:
+            self.region_id = m.get('regionId')
+
+        if m.get('userId') is not None:
+            self.user_id = m.get('userId')
+
         if m.get('workspace') is not None:
             self.workspace = m.get('workspace')
 
@@ -1625,7 +1679,7 @@ class GetDataPipelineResponseBodyPipelineOutputsProcessorsConfigRules(DaraModel)
         self.mask_char = mask_char
         # The data masking mode.
         self.mode = mode
-        # The built-in sensitive data type.
+        # The built-in sensitive types.
         self.types = types
 
     def validate(self):

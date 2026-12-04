@@ -1,3 +1,48 @@
+2026-12-04 Version: 10.11.2
+- Update API CreateDataPipeline: add request parameters body.outputs.$.processors.$.config.target.licenseKey.
+- Update API CreateDataPipeline: add request parameters body.outputs.$.processors.$.config.target.regionId.
+- Update API CreateDataPipeline: add request parameters body.outputs.$.processors.$.config.target.userId.
+- Update API CreateDataPipeline: add request parameters body.processors.$.config.target.licenseKey.
+- Update API CreateDataPipeline: add request parameters body.processors.$.config.target.regionId.
+- Update API CreateDataPipeline: add request parameters body.processors.$.config.target.userId.
+- Update API CreateDataPipeline: add response parameters Body.pipeline.outputs.$.processors.$.config.target.licenseKey.
+- Update API CreateDataPipeline: add response parameters Body.pipeline.outputs.$.processors.$.config.target.regionId.
+- Update API CreateDataPipeline: add response parameters Body.pipeline.outputs.$.processors.$.config.target.userId.
+- Update API CreateDataPipeline: add response parameters Body.pipeline.processors.$.config.target.licenseKey.
+- Update API CreateDataPipeline: add response parameters Body.pipeline.processors.$.config.target.regionId.
+- Update API CreateDataPipeline: add response parameters Body.pipeline.processors.$.config.target.userId.
+- Update API GetDataPipeline: add response parameters Body.pipeline.outputs.$.processors.$.config.target.licenseKey.
+- Update API GetDataPipeline: add response parameters Body.pipeline.outputs.$.processors.$.config.target.regionId.
+- Update API GetDataPipeline: add response parameters Body.pipeline.outputs.$.processors.$.config.target.userId.
+- Update API GetDataPipeline: add response parameters Body.pipeline.processors.$.config.target.licenseKey.
+- Update API GetDataPipeline: add response parameters Body.pipeline.processors.$.config.target.regionId.
+- Update API GetDataPipeline: add response parameters Body.pipeline.processors.$.config.target.userId.
+- Update API ListDataPipelines: add response parameters Body.pipelines.$.outputs.$.processors.$.config.target.licenseKey.
+- Update API ListDataPipelines: add response parameters Body.pipelines.$.outputs.$.processors.$.config.target.regionId.
+- Update API ListDataPipelines: add response parameters Body.pipelines.$.outputs.$.processors.$.config.target.userId.
+- Update API ListDataPipelines: add response parameters Body.pipelines.$.processors.$.config.target.licenseKey.
+- Update API ListDataPipelines: add response parameters Body.pipelines.$.processors.$.config.target.regionId.
+- Update API ListDataPipelines: add response parameters Body.pipelines.$.processors.$.config.target.userId.
+- Update API PreviewDataPipeline: add request parameters body.outputs.$.processors.$.config.target.licenseKey.
+- Update API PreviewDataPipeline: add request parameters body.outputs.$.processors.$.config.target.regionId.
+- Update API PreviewDataPipeline: add request parameters body.outputs.$.processors.$.config.target.userId.
+- Update API PreviewDataPipeline: add request parameters body.processors.$.config.target.licenseKey.
+- Update API PreviewDataPipeline: add request parameters body.processors.$.config.target.regionId.
+- Update API PreviewDataPipeline: add request parameters body.processors.$.config.target.userId.
+- Update API UpdateDataPipeline: add request parameters body.outputs.$.processors.$.config.target.licenseKey.
+- Update API UpdateDataPipeline: add request parameters body.outputs.$.processors.$.config.target.regionId.
+- Update API UpdateDataPipeline: add request parameters body.outputs.$.processors.$.config.target.userId.
+- Update API UpdateDataPipeline: add request parameters body.processors.$.config.target.licenseKey.
+- Update API UpdateDataPipeline: add request parameters body.processors.$.config.target.regionId.
+- Update API UpdateDataPipeline: add request parameters body.processors.$.config.target.userId.
+- Update API UpdateDataPipeline: add response parameters Body.pipeline.outputs.$.processors.$.config.target.licenseKey.
+- Update API UpdateDataPipeline: add response parameters Body.pipeline.outputs.$.processors.$.config.target.regionId.
+- Update API UpdateDataPipeline: add response parameters Body.pipeline.outputs.$.processors.$.config.target.userId.
+- Update API UpdateDataPipeline: add response parameters Body.pipeline.processors.$.config.target.licenseKey.
+- Update API UpdateDataPipeline: add response parameters Body.pipeline.processors.$.config.target.regionId.
+- Update API UpdateDataPipeline: add response parameters Body.pipeline.processors.$.config.target.userId.
+
+
 2026-12-04 Version: 10.11.1
 - Generated python 2024-03-30 for Cms.
 

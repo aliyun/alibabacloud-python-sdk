@@ -28,7 +28,7 @@ class PreviewDataPipelineRequest(DaraModel):
         self.kind = kind
         # The named outputs.
         self.outputs = outputs
-        # The pipeline name.
+        # The name of the pipeline.
         self.pipeline_name = pipeline_name
         # The common processors.
         self.processors = processors
@@ -36,7 +36,7 @@ class PreviewDataPipelineRequest(DaraModel):
         self.sinks = sinks
         # The data source.
         self.source = source
-        # The end time for the preview, specified as a UNIX timestamp in seconds.
+        # The end time of the preview. The value is a UNIX timestamp in seconds.
         self.to_time = to_time
 
     def validate(self):
@@ -144,7 +144,7 @@ class PreviewDataPipelineRequestSource(DaraModel):
     ):
         # The datasource config.
         self.config = config
-        # The data source type.
+        # The type of the data source.
         self.type = type
 
     def validate(self):
@@ -184,7 +184,7 @@ class PreviewDataPipelineRequestSourceConfig(DaraModel):
     ):
         # The run mode.
         self.run_mode = run_mode
-        # The read start position.
+        # The read start point.
         self.start_from = start_from
         # The backfill time range.
         self.time_range = time_range
@@ -269,15 +269,15 @@ class PreviewDataPipelineRequestSinks(DaraModel):
         project: str = None,
         type: str = None,
     ):
-        # The dataset list.
+        # The list of datasets.
         self.datasets = datasets
         # SLS Logstore
         self.logstore = logstore
-        # The output destination name.
+        # The name of the output destination.
         self.name = name
         # SLS Project
         self.project = project
-        # The output destination type.
+        # The type of the output destination.
         self.type = type
 
     def validate(self):
@@ -331,11 +331,11 @@ class PreviewDataPipelineRequestProcessors(DaraModel):
         name: str = None,
         type: str = None,
     ):
-        # The processor configuration.
+        # The configuration of the processor.
         self.config = config
-        # The processor name.
+        # The name of the processor.
         self.name = name
-        # The processor type.
+        # The type of the processor.
         self.type = type
 
     def validate(self):
@@ -528,8 +528,17 @@ class PreviewDataPipelineRequestProcessorsConfig(DaraModel):
 class PreviewDataPipelineRequestProcessorsConfigTarget(DaraModel):
     def __init__(
         self,
+        license_key: str = None,
+        region_id: str = None,
+        user_id: str = None,
         workspace: str = None,
     ):
+        # The LicenseKey of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
+        self.license_key = license_key
+        # The region where the target workspace resides. If omitted or left empty, the region of the current task is used.
+        self.region_id = region_id
+        # The UID of the target account. Specify this parameter and the licenseKey parameter when you export data across accounts. Omit this parameter when you export data within the same account.
+        self.user_id = user_id
         # The target workspace.
         self.workspace = workspace
 
@@ -541,6 +550,15 @@ class PreviewDataPipelineRequestProcessorsConfigTarget(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.license_key is not None:
+            result['licenseKey'] = self.license_key
+
+        if self.region_id is not None:
+            result['regionId'] = self.region_id
+
+        if self.user_id is not None:
+            result['userId'] = self.user_id
+
         if self.workspace is not None:
             result['workspace'] = self.workspace
 
@@ -548,6 +566,15 @@ class PreviewDataPipelineRequestProcessorsConfigTarget(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('licenseKey') is not None:
+            self.license_key = m.get('licenseKey')
+
+        if m.get('regionId') is not None:
+            self.region_id = m.get('regionId')
+
+        if m.get('userId') is not None:
+            self.user_id = m.get('userId')
+
         if m.get('workspace') is not None:
             self.workspace = m.get('workspace')
 
@@ -558,7 +585,7 @@ class PreviewDataPipelineRequestProcessorsConfigSelector(DaraModel):
         self,
         service_names: List[str] = None,
     ):
-        # The service name list.
+        # The list of service names.
         self.service_names = service_names
 
     def validate(self):
@@ -590,7 +617,7 @@ class PreviewDataPipelineRequestProcessorsConfigScope(DaraModel):
     ):
         # The additional field conditions.
         self.conditions = conditions
-        # The metric name scope.
+        # The scope of the metric name.
         self.metric_name = metric_name
         # The service name scope.
         self.service_name = service_name
@@ -686,7 +713,7 @@ class PreviewDataPipelineRequestProcessorsConfigScopeMetricName(DaraModel):
     ):
         # The match type.
         self.match_type = match_type
-        # The metric names.
+        # The metric name.
         self.values = values
 
     def validate(self):
@@ -775,7 +802,7 @@ class PreviewDataPipelineRequestProcessorsConfigScopeConditionsField(DaraModel):
         self.container = container
         # The reference data type.
         self.kind = kind
-        # The name of the field or dimension.
+        # The field or dimension name.
         self.name = name
         # The JSON literal key path.
         self.path = path
@@ -1017,11 +1044,11 @@ class PreviewDataPipelineRequestOutputsProcessors(DaraModel):
         name: str = None,
         type: str = None,
     ):
-        # The processor configuration.
+        # The configuration of the processor.
         self.config = config
-        # The processor name.
+        # The name of the processor.
         self.name = name
-        # The processor type.
+        # The type of the processor.
         self.type = type
 
     def validate(self):
@@ -1214,8 +1241,17 @@ class PreviewDataPipelineRequestOutputsProcessorsConfig(DaraModel):
 class PreviewDataPipelineRequestOutputsProcessorsConfigTarget(DaraModel):
     def __init__(
         self,
+        license_key: str = None,
+        region_id: str = None,
+        user_id: str = None,
         workspace: str = None,
     ):
+        # The LicenseKey of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
+        self.license_key = license_key
+        # The region where the target workspace resides. If omitted or left empty, the region of the current task is used.
+        self.region_id = region_id
+        # The UID of the target account. Specify this parameter and the licenseKey parameter when you export data across accounts. Omit this parameter when you export data within the same account.
+        self.user_id = user_id
         # The target workspace.
         self.workspace = workspace
 
@@ -1227,6 +1263,15 @@ class PreviewDataPipelineRequestOutputsProcessorsConfigTarget(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.license_key is not None:
+            result['licenseKey'] = self.license_key
+
+        if self.region_id is not None:
+            result['regionId'] = self.region_id
+
+        if self.user_id is not None:
+            result['userId'] = self.user_id
+
         if self.workspace is not None:
             result['workspace'] = self.workspace
 
@@ -1234,6 +1279,15 @@ class PreviewDataPipelineRequestOutputsProcessorsConfigTarget(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('licenseKey') is not None:
+            self.license_key = m.get('licenseKey')
+
+        if m.get('regionId') is not None:
+            self.region_id = m.get('regionId')
+
+        if m.get('userId') is not None:
+            self.user_id = m.get('userId')
+
         if m.get('workspace') is not None:
             self.workspace = m.get('workspace')
 
@@ -1244,7 +1298,7 @@ class PreviewDataPipelineRequestOutputsProcessorsConfigSelector(DaraModel):
         self,
         service_names: List[str] = None,
     ):
-        # The service name list.
+        # The list of service names.
         self.service_names = service_names
 
     def validate(self):
@@ -1276,7 +1330,7 @@ class PreviewDataPipelineRequestOutputsProcessorsConfigScope(DaraModel):
     ):
         # The additional field conditions.
         self.conditions = conditions
-        # The metric name scope.
+        # The scope of the metric name.
         self.metric_name = metric_name
         # The service name scope.
         self.service_name = service_name
@@ -1372,7 +1426,7 @@ class PreviewDataPipelineRequestOutputsProcessorsConfigScopeMetricName(DaraModel
     ):
         # The match type.
         self.match_type = match_type
-        # The metric names.
+        # The metric name.
         self.values = values
 
     def validate(self):
@@ -1461,7 +1515,7 @@ class PreviewDataPipelineRequestOutputsProcessorsConfigScopeConditionsField(Dara
         self.container = container
         # The reference data type.
         self.kind = kind
-        # The name of the field or dimension.
+        # The field or dimension name.
         self.name = name
         # The JSON literal key path.
         self.path = path

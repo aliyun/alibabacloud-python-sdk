@@ -63,15 +63,15 @@ class CreateDataPipelineResponseBodyPipeline(DaraModel):
         update_time: str = None,
         version: int = None,
     ):
-        # The creation time in UTC, following the ISO 8601 format. Example: 2026-08-10T05:00:00Z.
+        # The creation time in ISO 8601 format in UTC, such as 2026-08-10T05:00:00Z.
         # 
         # This parameter is required.
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mmZ
         self.create_time = create_time
-        # The description of the pipeline.
+        # The pipeline description.
         self.description = description
-        # The type of the pipeline.
+        # The pipeline type.
         # 
         # This parameter is required.
         self.kind = kind
@@ -79,7 +79,7 @@ class CreateDataPipelineResponseBodyPipeline(DaraModel):
         # 
         # This parameter is required.
         self.outputs = outputs
-        # The name of the pipeline.
+        # The pipeline name.
         # 
         # This parameter is required.
         self.pipeline_name = pipeline_name
@@ -91,7 +91,7 @@ class CreateDataPipelineResponseBodyPipeline(DaraModel):
         # 
         # This parameter is required.
         self.signal_type = signal_type
-        # The output destinations.
+        # The output destination.
         # 
         # This parameter is required.
         self.sinks = sinks
@@ -105,7 +105,7 @@ class CreateDataPipelineResponseBodyPipeline(DaraModel):
         self.status = status
         # The status message.
         self.status_message = status_message
-        # The update time in UTC, following the ISO 8601 format. Example: 2026-08-10T05:10:00Z.
+        # The update time in ISO 8601 format in UTC, such as 2026-08-10T05:10:00Z.
         # 
         # This parameter is required.
         # 
@@ -245,7 +245,7 @@ class CreateDataPipelineResponseBodyPipelineSource(DaraModel):
     ):
         # The datasource config.
         self.config = config
-        # The type of the data source.
+        # The data source type.
         self.type = type
 
     def validate(self):
@@ -496,7 +496,7 @@ class CreateDataPipelineResponseBodyPipelineProcessorsConfig(DaraModel):
         self.expression = expression
         # The list of fields.
         self.fields = fields
-        # The extension parameters.
+        # The extended parameters.
         self.parameters = parameters
         # The list of field projections.
         self.projections = projections
@@ -629,8 +629,17 @@ class CreateDataPipelineResponseBodyPipelineProcessorsConfig(DaraModel):
 class CreateDataPipelineResponseBodyPipelineProcessorsConfigTarget(DaraModel):
     def __init__(
         self,
+        license_key: str = None,
+        region_id: str = None,
+        user_id: str = None,
         workspace: str = None,
     ):
+        # The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
+        self.license_key = license_key
+        # The region where the target workspace resides. If omitted or left empty, the region of the current task is used.
+        self.region_id = region_id
+        # The UID of the target account. Specify this parameter and the licenseKey parameter when you export data across accounts. Omit this parameter when you export data within the same account.
+        self.user_id = user_id
         # The target workspace.
         self.workspace = workspace
 
@@ -642,6 +651,15 @@ class CreateDataPipelineResponseBodyPipelineProcessorsConfigTarget(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.license_key is not None:
+            result['licenseKey'] = self.license_key
+
+        if self.region_id is not None:
+            result['regionId'] = self.region_id
+
+        if self.user_id is not None:
+            result['userId'] = self.user_id
+
         if self.workspace is not None:
             result['workspace'] = self.workspace
 
@@ -649,6 +667,15 @@ class CreateDataPipelineResponseBodyPipelineProcessorsConfigTarget(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('licenseKey') is not None:
+            self.license_key = m.get('licenseKey')
+
+        if m.get('regionId') is not None:
+            self.region_id = m.get('regionId')
+
+        if m.get('userId') is not None:
+            self.user_id = m.get('userId')
+
         if m.get('workspace') is not None:
             self.workspace = m.get('workspace')
 
@@ -691,7 +718,7 @@ class CreateDataPipelineResponseBodyPipelineProcessorsConfigScope(DaraModel):
     ):
         # The additional field conditions.
         self.conditions = conditions
-        # The metric name scope.
+        # The scope of metric names.
         self.metric_name = metric_name
         # The service name scope.
         self.service_name = service_name
@@ -787,7 +814,7 @@ class CreateDataPipelineResponseBodyPipelineProcessorsConfigScopeMetricName(Dara
     ):
         # The match type.
         self.match_type = match_type
-        # The metric names.
+        # The metric name.
         self.values = values
 
     def validate(self):
@@ -929,15 +956,15 @@ class CreateDataPipelineResponseBodyPipelineProcessorsConfigRules(DaraModel):
         mode: str = None,
         types: List[str] = None,
     ):
-        # The length of the retained prefix.
+        # The length of the prefix to retain.
         self.keep_prefix = keep_prefix
-        # The length of the retained suffix.
+        # The length of the suffix to retain.
         self.keep_suffix = keep_suffix
         # The sensitive keywords.
         self.keys = keys
         # The mask character.
         self.mask_char = mask_char
-        # The masking mode.
+        # The data masking mode.
         self.mode = mode
         # The built-in sensitive data types.
         self.types = types
@@ -1072,7 +1099,7 @@ class CreateDataPipelineResponseBodyPipelineOutputs(DaraModel):
         name: str = None,
         processors: List[main_models.CreateDataPipelineResponseBodyPipelineOutputsProcessors] = None,
     ):
-        # The output name.
+        # The name of the output.
         self.name = name
         # The branch processors.
         self.processors = processors
@@ -1182,7 +1209,7 @@ class CreateDataPipelineResponseBodyPipelineOutputsProcessorsConfig(DaraModel):
         self.expression = expression
         # The list of fields.
         self.fields = fields
-        # The extension parameters.
+        # The extended parameters.
         self.parameters = parameters
         # The list of field projections.
         self.projections = projections
@@ -1315,8 +1342,17 @@ class CreateDataPipelineResponseBodyPipelineOutputsProcessorsConfig(DaraModel):
 class CreateDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget(DaraModel):
     def __init__(
         self,
+        license_key: str = None,
+        region_id: str = None,
+        user_id: str = None,
         workspace: str = None,
     ):
+        # The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
+        self.license_key = license_key
+        # The region where the target workspace resides. If omitted or left empty, the region of the current task is used.
+        self.region_id = region_id
+        # The UID of the target account. Specify this parameter and the licenseKey parameter when you export data across accounts. Omit this parameter when you export data within the same account.
+        self.user_id = user_id
         # The target workspace.
         self.workspace = workspace
 
@@ -1328,6 +1364,15 @@ class CreateDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget(DaraMo
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.license_key is not None:
+            result['licenseKey'] = self.license_key
+
+        if self.region_id is not None:
+            result['regionId'] = self.region_id
+
+        if self.user_id is not None:
+            result['userId'] = self.user_id
+
         if self.workspace is not None:
             result['workspace'] = self.workspace
 
@@ -1335,6 +1380,15 @@ class CreateDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget(DaraMo
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('licenseKey') is not None:
+            self.license_key = m.get('licenseKey')
+
+        if m.get('regionId') is not None:
+            self.region_id = m.get('regionId')
+
+        if m.get('userId') is not None:
+            self.user_id = m.get('userId')
+
         if m.get('workspace') is not None:
             self.workspace = m.get('workspace')
 
@@ -1377,7 +1431,7 @@ class CreateDataPipelineResponseBodyPipelineOutputsProcessorsConfigScope(DaraMod
     ):
         # The additional field conditions.
         self.conditions = conditions
-        # The metric name scope.
+        # The scope of metric names.
         self.metric_name = metric_name
         # The service name scope.
         self.service_name = service_name
@@ -1473,7 +1527,7 @@ class CreateDataPipelineResponseBodyPipelineOutputsProcessorsConfigScopeMetricNa
     ):
         # The match type.
         self.match_type = match_type
-        # The metric names.
+        # The metric name.
         self.values = values
 
     def validate(self):
@@ -1615,15 +1669,15 @@ class CreateDataPipelineResponseBodyPipelineOutputsProcessorsConfigRules(DaraMod
         mode: str = None,
         types: List[str] = None,
     ):
-        # The length of the retained prefix.
+        # The length of the prefix to retain.
         self.keep_prefix = keep_prefix
-        # The length of the retained suffix.
+        # The length of the suffix to retain.
         self.keep_suffix = keep_suffix
         # The sensitive keywords.
         self.keys = keys
         # The mask character.
         self.mask_char = mask_char
-        # The masking mode.
+        # The data masking mode.
         self.mode = mode
         # The built-in sensitive data types.
         self.types = types

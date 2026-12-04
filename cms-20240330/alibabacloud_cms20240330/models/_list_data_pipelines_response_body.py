@@ -18,7 +18,7 @@ class ListDataPipelinesResponseBody(DaraModel):
     ):
         # The maximum number of results per page.
         self.max_results = max_results
-        # The next token.
+        # The next page token.
         self.next_token = next_token
         # The list of data pipelines.
         self.pipelines = pipelines
@@ -96,7 +96,7 @@ class ListDataPipelinesResponseBodyPipelines(DaraModel):
         update_time: str = None,
         version: int = None,
     ):
-        # The creation time in ISO 8601 format in UTC, such as 2026-08-10T05:00:00Z.
+        # The creation time in UTC, which follows the ISO 8601 standard. Example: 2026-08-10T05:00:00Z.
         # 
         # This parameter is required.
         # 
@@ -124,7 +124,7 @@ class ListDataPipelinesResponseBodyPipelines(DaraModel):
         # 
         # This parameter is required.
         self.signal_type = signal_type
-        # The sinks.
+        # The output destinations.
         # 
         # This parameter is required.
         self.sinks = sinks
@@ -138,7 +138,7 @@ class ListDataPipelinesResponseBodyPipelines(DaraModel):
         self.status = status
         # The status message.
         self.status_message = status_message
-        # The update time in ISO 8601 format in UTC, such as 2026-08-10T05:10:00Z.
+        # The update time in UTC, which follows the ISO 8601 standard. Example: 2026-08-10T05:10:00Z.
         # 
         # This parameter is required.
         # 
@@ -318,9 +318,9 @@ class ListDataPipelinesResponseBodyPipelinesSourceConfig(DaraModel):
     ):
         # The run mode.
         self.run_mode = run_mode
-        # The read start point.
+        # The start point for reading.
         self.start_from = start_from
-        # The backfill time range.
+        # The time range for backfilling.
         self.time_range = time_range
 
     def validate(self):
@@ -407,11 +407,11 @@ class ListDataPipelinesResponseBodyPipelinesSinks(DaraModel):
         self.datasets = datasets
         # SLS Logstore
         self.logstore = logstore
-        # The name of the sink.
+        # The name of the output destination.
         self.name = name
         # SLS Project
         self.project = project
-        # The type of the sink.
+        # The type of the output destination.
         self.type = type
 
     def validate(self):
@@ -465,7 +465,7 @@ class ListDataPipelinesResponseBodyPipelinesProcessors(DaraModel):
         name: str = None,
         type: str = None,
     ):
-        # The processor configuration.
+        # The configuration of the processor.
         self.config = config
         # The name of the processor.
         self.name = name
@@ -529,7 +529,7 @@ class ListDataPipelinesResponseBodyPipelinesProcessorsConfig(DaraModel):
         self.expression = expression
         # The list of fields.
         self.fields = fields
-        # The extended parameters.
+        # The extension parameters.
         self.parameters = parameters
         # The list of field projections.
         self.projections = projections
@@ -662,8 +662,17 @@ class ListDataPipelinesResponseBodyPipelinesProcessorsConfig(DaraModel):
 class ListDataPipelinesResponseBodyPipelinesProcessorsConfigTarget(DaraModel):
     def __init__(
         self,
+        license_key: str = None,
+        region_id: str = None,
+        user_id: str = None,
         workspace: str = None,
     ):
+        # The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
+        self.license_key = license_key
+        # The region where the target workspace resides. If omitted or left empty, the region of the current task is used.
+        self.region_id = region_id
+        # The UID of the target account. Specify this parameter and the licenseKey parameter for cross-account exports. Omit this parameter for same-account exports.
+        self.user_id = user_id
         # The target workspace.
         self.workspace = workspace
 
@@ -675,6 +684,15 @@ class ListDataPipelinesResponseBodyPipelinesProcessorsConfigTarget(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.license_key is not None:
+            result['licenseKey'] = self.license_key
+
+        if self.region_id is not None:
+            result['regionId'] = self.region_id
+
+        if self.user_id is not None:
+            result['userId'] = self.user_id
+
         if self.workspace is not None:
             result['workspace'] = self.workspace
 
@@ -682,6 +700,15 @@ class ListDataPipelinesResponseBodyPipelinesProcessorsConfigTarget(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('licenseKey') is not None:
+            self.license_key = m.get('licenseKey')
+
+        if m.get('regionId') is not None:
+            self.region_id = m.get('regionId')
+
+        if m.get('userId') is not None:
+            self.user_id = m.get('userId')
+
         if m.get('workspace') is not None:
             self.workspace = m.get('workspace')
 
@@ -972,7 +999,7 @@ class ListDataPipelinesResponseBodyPipelinesProcessorsConfigRules(DaraModel):
         self.mask_char = mask_char
         # The data masking mode.
         self.mode = mode
-        # The built-in sensitive types.
+        # The built-in sensitive data types.
         self.types = types
 
     def validate(self):
@@ -1151,7 +1178,7 @@ class ListDataPipelinesResponseBodyPipelinesOutputsProcessors(DaraModel):
         name: str = None,
         type: str = None,
     ):
-        # The processor configuration.
+        # The configuration of the processor.
         self.config = config
         # The name of the processor.
         self.name = name
@@ -1215,7 +1242,7 @@ class ListDataPipelinesResponseBodyPipelinesOutputsProcessorsConfig(DaraModel):
         self.expression = expression
         # The list of fields.
         self.fields = fields
-        # The extended parameters.
+        # The extension parameters.
         self.parameters = parameters
         # The list of field projections.
         self.projections = projections
@@ -1348,8 +1375,17 @@ class ListDataPipelinesResponseBodyPipelinesOutputsProcessorsConfig(DaraModel):
 class ListDataPipelinesResponseBodyPipelinesOutputsProcessorsConfigTarget(DaraModel):
     def __init__(
         self,
+        license_key: str = None,
+        region_id: str = None,
+        user_id: str = None,
         workspace: str = None,
     ):
+        # The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
+        self.license_key = license_key
+        # The region where the target workspace resides. If omitted or left empty, the region of the current task is used.
+        self.region_id = region_id
+        # The UID of the target account. Specify this parameter and the licenseKey parameter for cross-account exports. Omit this parameter for same-account exports.
+        self.user_id = user_id
         # The target workspace.
         self.workspace = workspace
 
@@ -1361,6 +1397,15 @@ class ListDataPipelinesResponseBodyPipelinesOutputsProcessorsConfigTarget(DaraMo
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.license_key is not None:
+            result['licenseKey'] = self.license_key
+
+        if self.region_id is not None:
+            result['regionId'] = self.region_id
+
+        if self.user_id is not None:
+            result['userId'] = self.user_id
+
         if self.workspace is not None:
             result['workspace'] = self.workspace
 
@@ -1368,6 +1413,15 @@ class ListDataPipelinesResponseBodyPipelinesOutputsProcessorsConfigTarget(DaraMo
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('licenseKey') is not None:
+            self.license_key = m.get('licenseKey')
+
+        if m.get('regionId') is not None:
+            self.region_id = m.get('regionId')
+
+        if m.get('userId') is not None:
+            self.user_id = m.get('userId')
+
         if m.get('workspace') is not None:
             self.workspace = m.get('workspace')
 
@@ -1658,7 +1712,7 @@ class ListDataPipelinesResponseBodyPipelinesOutputsProcessorsConfigRules(DaraMod
         self.mask_char = mask_char
         # The data masking mode.
         self.mode = mode
-        # The built-in sensitive types.
+        # The built-in sensitive data types.
         self.types = types
 
     def validate(self):
