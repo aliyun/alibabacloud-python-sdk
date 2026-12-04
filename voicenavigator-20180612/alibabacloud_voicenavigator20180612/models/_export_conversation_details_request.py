@@ -20,10 +20,11 @@ class ExportConversationDetailsRequest(DaraModel):
         rounds_left_range: int = None,
         rounds_right_range: int = None,
     ):
+        # The ABTest ID.
         self.ab_test_id = ab_test_id
-        # The left boundary of the start date range.
+        # The lower bound of the start date range.
         self.begin_time_left_range = begin_time_left_range
-        # The right boundary of the start date range.
+        # The upper bound of the start date range.
         self.begin_time_right_range = begin_time_right_range
         # The calling number.
         self.calling_number = calling_number

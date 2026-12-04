@@ -25,7 +25,7 @@ class GetAsrConfigResponseBody(DaraModel):
         self.http_status_code = http_status_code
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -86,6 +86,7 @@ class GetAsrConfigResponseBodyData(DaraModel):
         app_key: str = None,
         asr_acoustic_model_id: str = None,
         asr_class_vocabulary_id: str = None,
+        asr_context_enabled: str = None,
         asr_customization_id: str = None,
         asr_overrides: str = None,
         asr_overrides_uuid: str = None,
@@ -96,20 +97,23 @@ class GetAsrConfigResponseBodyData(DaraModel):
     ):
         # The engine.
         self.app_key = app_key
-        # The ASR acoustic model ID.
+        # The ID of the ASR acoustic model.
         self.asr_acoustic_model_id = asr_acoustic_model_id
-        # The ASR hotword ID.
+        # The ID of the ASR class hotword.
         self.asr_class_vocabulary_id = asr_class_vocabulary_id
-        # The ASR dataset ID.
+        # Indicates whether the ASR context is enabled.
+        self.asr_context_enabled = asr_context_enabled
+        # The ID of the ASR dataset.
         self.asr_customization_id = asr_customization_id
+        # The ASR error correction dictionary.
         self.asr_overrides = asr_overrides
-        # The ASR correction dictionary ID.
+        # The ID of the ASR error correction dictionary.
         self.asr_overrides_uuid = asr_overrides_uuid
         # The hotword ID. You can view the ASR hotword ID on the [ASR Hotword Management page](https://aiccs.console.aliyun.com/sentence/vocab?spm=a2c4g.11186623.0.0.7f9bf965IKBpsi).
         self.asr_vocabulary_id = asr_vocabulary_id
         # The speech engine.
         self.engine = engine
-        # The iFLYTEK engine parameters.
+        # The parameters of the iFLYTEK engine.
         self.engine_xufei = engine_xufei
         # NluServiceType
         self.nls_service_type = nls_service_type
@@ -130,6 +134,9 @@ class GetAsrConfigResponseBodyData(DaraModel):
 
         if self.asr_class_vocabulary_id is not None:
             result['AsrClassVocabularyId'] = self.asr_class_vocabulary_id
+
+        if self.asr_context_enabled is not None:
+            result['AsrContextEnabled'] = self.asr_context_enabled
 
         if self.asr_customization_id is not None:
             result['AsrCustomizationId'] = self.asr_customization_id
@@ -164,6 +171,9 @@ class GetAsrConfigResponseBodyData(DaraModel):
 
         if m.get('AsrClassVocabularyId') is not None:
             self.asr_class_vocabulary_id = m.get('AsrClassVocabularyId')
+
+        if m.get('AsrContextEnabled') is not None:
+            self.asr_context_enabled = m.get('AsrContextEnabled')
 
         if m.get('AsrCustomizationId') is not None:
             self.asr_customization_id = m.get('AsrCustomizationId')

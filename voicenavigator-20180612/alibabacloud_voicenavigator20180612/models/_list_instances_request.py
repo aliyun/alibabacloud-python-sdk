@@ -19,27 +19,27 @@ class ListInstancesRequest(DaraModel):
     ):
         # The list of digital employee scenario IDs.
         self.instance_id_list_json_string = instance_id_list_json_string
-        # The scenario name used as a filter condition.
+        # The filter condition for the scenario name.
         self.name = name
-        # The NLU type used to filter by dialog capability source. If this parameter is not specified, all types are selected.
+        # The NLU type and the filter condition for the source of dialog capabilities. If you do not specify this parameter, all sources are selected. Valid values:
         # 
-        #  * MANAGED: managed (deprecated).
+        # - MANAGED: Managed. **[Deprecated]**
         # 
-        #  * AUTHORIZED: authorized. In the public cloud, this refers to Chatbot service.
+        # - AUTHORIZED: Authorized. Public cloud: Intelligent Robot service.
         # 
-        #  * PROVIDED: private. Configured by specifying the AccessKey ID, AccessKey Secret, and chatEndpoint in the O&M console.
-        # * CCC_AUTHORIZED: uses a Chatbot authorized by Cloud Call Center.
+        # - PROVIDED: Private. Configured by specifying the AccessKey ID, AccessKey secret, and chatEndpoint in the O&M console.
         # 
-        # * CCC_FUNCTION: uses Alibaba Cloud Function Compute.
+        # - CCC_AUTHORIZED: Chatbot authorized by Cloud Call Center.
         # 
-        # * SSE_FUNCTION: uses a streaming function service. Function Compute that supports SSE, used to connect to third-party large language model chatbots.
+        # - CCC_FUNCTION: Alibaba Cloud Function Compute.
         # 
+        # - SSE_FUNCTION: Streaming function service. Function Compute that supports Server-Sent Events (SSE), used to integrate with third-party large language model chatbots.
         # 
-        # * PROMPTS: connects to Qwen foundation models.
+        # - PROMPTS: Integrated with foundation models such as Qwen.
         # 
-        # * LOCAL: private cloud, local Chatbot.
+        # - LOCAL: Apsara Stack. Local Chatbot.
         self.nlu_service_type_list_json_string = nlu_service_type_list_json_string
-        # The inbound number used as a filter condition.
+        # The filter condition for the inbound number.
         self.number = number
         # The page number.
         # 
@@ -49,16 +49,14 @@ class ListInstancesRequest(DaraModel):
         # 
         # This parameter is required.
         self.page_size = page_size
-        # The scenario status used as a filter condition. If this parameter is not specified, all statuses are selected.
-        # * DISABLED: offline.
-        # * PUBLISHED: published.
+        # The filter condition for the current scenario status. If you do not specify this parameter, all statuses are selected by default. Valid values:
+        # - DISABLED: Offline.
+        # - PUBLISHED: Published.
         self.status = status
-        # The instance ID.
-        # 
-        # > When UnionSource is set to CCC, set UnionInstanceId to the instance ID of Cloud Call Center.
+        # The instance ID. If UnionSource is set to CCC, set UnionInstanceId to the ID of the Cloud Call Center instance.
         self.union_instance_id = union_instance_id
-        # The source.
-        # * CCC: Cloud Call Center.
+        # The source. Valid values:
+        # - CCC: Cloud Call Center.
         self.union_source = union_source
 
     def validate(self):

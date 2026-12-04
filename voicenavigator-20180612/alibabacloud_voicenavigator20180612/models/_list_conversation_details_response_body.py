@@ -75,7 +75,7 @@ class ListConversationDetailsResponseBodyConversationDetails(DaraModel):
         self.sequence_id = sequence_id
         # The speaker. Valid values: `customer` and `chatbot`.
         self.speaker = speaker
-        # The speaker\\"s utterance.
+        # The speaker\"s utterance.
         self.utterance = utterance
 
     def validate(self):

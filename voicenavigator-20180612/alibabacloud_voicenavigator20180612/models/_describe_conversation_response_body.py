@@ -23,7 +23,7 @@ class DescribeConversationResponseBody(DaraModel):
         self.calling_number = calling_number
         # The conversation ID.
         self.conversation_id = conversation_id
-        # The number of effective Q&A pairs.
+        # The number of valid Q&A pairs.
         self.effective_answer_count = effective_answer_count
         # The end time.
         self.end_time = end_time
@@ -33,7 +33,7 @@ class DescribeConversationResponseBody(DaraModel):
         self.skill_group_id = skill_group_id
         # Indicates whether the conversation was transferred to a human agent.
         self.transferred_to_agent = transferred_to_agent
-        # The number of user utterances.
+        # The number of customer questions.
         self.user_utterance_count = user_utterance_count
 
     def validate(self):

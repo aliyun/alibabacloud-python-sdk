@@ -10,10 +10,7 @@ class GetAsrConfigRequest(DaraModel):
         config_level: int = None,
         entry_id: str = None,
     ):
-        # The policy level. Valid values:
-        # - 0: system.
-        # - 1: tenant.
-        # - 2: instance.
+        # The policy level. Valid values: 0: system, 1: tenant, 2: instance.
         self.config_level = config_level
         # The entity ID corresponding to config_level.
         self.entry_id = entry_id

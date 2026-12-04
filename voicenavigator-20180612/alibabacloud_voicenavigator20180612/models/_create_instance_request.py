@@ -14,27 +14,21 @@ class CreateInstanceRequest(DaraModel):
         union_instance_id: str = None,
         union_source: str = None,
     ):
-        # The maximum concurrency of the instance.
+        # The maximum number of concurrent sessions. The value must be a non-negative integer and cannot exceed the current available concurrency quota.
         # 
         # This parameter is required.
         self.concurrency = concurrency
-        # The description of the instance.
+        # The description of the scenario. The description can be up to 100 characters in length.
         self.description = description
-        # The name of the Voice Navigator instance, which identifies the digital employee scenario.
+        # The name of the scenario.
         # 
         # This parameter is required.
         self.name = name
-        # Configuration parameters for the large language model service, in JSON format.
-        # 
-        # - Use this parameter to specify a Function Compute service.
+        # The parameter settings of the natural language understanding (NLU) service, represented as a JSON character string. The parameters correspond to the type of NLU service used.
         self.nlu_service_params_json = nlu_service_params_json
-        # The ID of the source instance.
-        # 
-        # > If you set UnionSource to CCC, set this parameter to the ID of the Cloud Contact Center instance.
+        # The instance ID of the integration source. When `UnionSource` is set to `CCC`, specify the ID of the Cloud Call Center instance to be associated.
         self.union_instance_id = union_instance_id
-        # The source service.
-        # 
-        # - CCC: Cloud Contact Center
+        # The integration source of the intelligent navigation. When you integrate with Cloud Call Center, set the value to `CCC` and specify the associated Cloud Call Center instance by using `UnionInstanceId`.
         self.union_source = union_source
 
     def validate(self):

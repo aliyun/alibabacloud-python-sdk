@@ -10,9 +10,9 @@ class CreateInstanceResponseBody(DaraModel):
         instance_id: str = None,
         request_id: str = None,
     ):
-        # The instance ID.
+        # The ID of the newly created intelligent navigation scenario.
         self.instance_id = instance_id
-        # The request ID.
+        # The ID of the request. You can use the ID to locate and troubleshoot issues.
         self.request_id = request_id
 
     def validate(self):

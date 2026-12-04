@@ -14,18 +14,19 @@ class DescribeInstanceResponseBody(DaraModel):
         concurrency: int = None,
         description: str = None,
         instance_id: str = None,
+        max_available_concurrency: int = None,
         modify_time: int = None,
         modify_user_name: str = None,
         name: str = None,
         nlu_service_params_json: str = None,
         request_id: str = None,
+        shared_concurrency_enabled: bool = None,
+        shared_hybrid_concurrency_enabled: bool = None,
         status: str = None,
         union_instance_id: str = None,
         union_source: str = None,
     ):
-        # The instance ability type.<br>
-        # DEFAULT: full abilities.<br>
-        # VOICE_ONLY: only voice abilities, without dialog intervention.
+        # The capability type of the instance.<br>Valid values:<br>- DEFAULT: All capabilities.<br>- VOICE_ONLY: Voice capabilities only, excluding dialog intervention.
         self.ability_type = ability_type
         # The list of applicable operations.
         self.applicable_operations = applicable_operations
@@ -35,18 +36,27 @@ class DescribeInstanceResponseBody(DaraModel):
         self.description = description
         # The instance ID.
         self.instance_id = instance_id
+        # The configured concurrency upper limit of the navigation instance. This value equals the sum of the guaranteed concurrency, valid subscribed shared concurrency, and valid hybrid shared concurrency, and does not represent the real-time remaining concurrency. A value of -1 is returned when the parent concurrency configuration is insufficient to cover the configured guaranteed concurrency.
+        self.max_available_concurrency = max_available_concurrency
         # The update time.
         self.modify_time = modify_time
-        # The user who last updated the instance.
+        # The updater.
         self.modify_user_name = modify_user_name
         # The instance name.
         self.name = name
+        # The natural language understanding (NLU) service parameters, represented as a JSON object string. The specific content corresponds to the service type used.
         self.nlu_service_params_json = nlu_service_params_json
         # The request ID.
         self.request_id = request_id
+        # Specifies whether the navigation instance is allowed to use the subscribed shared concurrency of the associated Cloud Call Center instance. Valid values: true: Allowed. false: Not allowed.
+        self.shared_concurrency_enabled = shared_concurrency_enabled
+        # Specifies whether the navigation instance is allowed to use hybrid billing shared concurrency. A value of true is returned only when the tenant uses the hybrid billing mode and both the associated Cloud Call Center instance and the navigation instance have hybrid sharing enabled. Otherwise, false is returned.
+        self.shared_hybrid_concurrency_enabled = shared_hybrid_concurrency_enabled
         # The status.
         self.status = status
+        # The ID of the associated source instance.
         self.union_instance_id = union_instance_id
+        # The source of the associated instance.
         self.union_source = union_source
 
     def validate(self):
@@ -72,6 +82,9 @@ class DescribeInstanceResponseBody(DaraModel):
         if self.instance_id is not None:
             result['InstanceId'] = self.instance_id
 
+        if self.max_available_concurrency is not None:
+            result['MaxAvailableConcurrency'] = self.max_available_concurrency
+
         if self.modify_time is not None:
             result['ModifyTime'] = self.modify_time
 
@@ -86,6 +99,12 @@ class DescribeInstanceResponseBody(DaraModel):
 
         if self.request_id is not None:
             result['RequestId'] = self.request_id
+
+        if self.shared_concurrency_enabled is not None:
+            result['SharedConcurrencyEnabled'] = self.shared_concurrency_enabled
+
+        if self.shared_hybrid_concurrency_enabled is not None:
+            result['SharedHybridConcurrencyEnabled'] = self.shared_hybrid_concurrency_enabled
 
         if self.status is not None:
             result['Status'] = self.status
@@ -115,6 +134,9 @@ class DescribeInstanceResponseBody(DaraModel):
         if m.get('InstanceId') is not None:
             self.instance_id = m.get('InstanceId')
 
+        if m.get('MaxAvailableConcurrency') is not None:
+            self.max_available_concurrency = m.get('MaxAvailableConcurrency')
+
         if m.get('ModifyTime') is not None:
             self.modify_time = m.get('ModifyTime')
 
@@ -129,6 +151,12 @@ class DescribeInstanceResponseBody(DaraModel):
 
         if m.get('RequestId') is not None:
             self.request_id = m.get('RequestId')
+
+        if m.get('SharedConcurrencyEnabled') is not None:
+            self.shared_concurrency_enabled = m.get('SharedConcurrencyEnabled')
+
+        if m.get('SharedHybridConcurrencyEnabled') is not None:
+            self.shared_hybrid_concurrency_enabled = m.get('SharedHybridConcurrencyEnabled')
 
         if m.get('Status') is not None:
             self.status = m.get('Status')

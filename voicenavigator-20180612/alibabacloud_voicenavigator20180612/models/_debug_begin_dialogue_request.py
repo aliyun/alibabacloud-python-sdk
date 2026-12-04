@@ -20,16 +20,17 @@ class DebugBeginDialogueRequest(DaraModel):
         # 
         # This parameter is required.
         self.calling_number = calling_number
-        # The unique ID of the conversation.
+        # The session ID.
         # 
         # This parameter is required.
         self.conversation_id = conversation_id
-        # The initial context of the conversation.
+        # The session information.
         self.initial_context = initial_context
-        # The ID of the instance.
+        # The scenario ID.
         # 
         # This parameter is required.
         self.instance_id = instance_id
+        # Specifies whether to use sandbox mode.
         self.should_use_sand_box = should_use_sand_box
 
     def validate(self):

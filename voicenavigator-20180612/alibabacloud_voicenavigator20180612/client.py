@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import Dict
 
+from alibabacloud_gateway_pop.client import Client as GatewayClientClient
 from alibabacloud_tea_openapi import utils_models as open_api_util_models
 from alibabacloud_tea_openapi.client import Client as OpenApiClient
 from alibabacloud_tea_openapi.utils import Utils
@@ -20,6 +21,9 @@ class Client(OpenApiClient):
         config: open_api_util_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'VoiceNavigator'
+        gateway_client = GatewayClientClient()
+        self._spi = gateway_client
         self._endpoint_rule = 'regional'
         self.check_config(config)
         self._endpoint = self.get_endpoint('voicenavigator', self._region_id, self._endpoint_rule, self._network, self._suffix, self._endpoint_map, self._endpoint)
@@ -2435,6 +2439,8 @@ class Client(OpenApiClient):
             query['AsrAcousticModelId'] = request.asr_acoustic_model_id
         if not DaraCore.is_null(request.asr_class_vocabulary_id):
             query['AsrClassVocabularyId'] = request.asr_class_vocabulary_id
+        if not DaraCore.is_null(request.asr_context_enabled):
+            query['AsrContextEnabled'] = request.asr_context_enabled
         if not DaraCore.is_null(request.asr_customization_id):
             query['AsrCustomizationId'] = request.asr_customization_id
         if not DaraCore.is_null(request.asr_overrides):
@@ -2485,6 +2491,8 @@ class Client(OpenApiClient):
             query['AsrAcousticModelId'] = request.asr_acoustic_model_id
         if not DaraCore.is_null(request.asr_class_vocabulary_id):
             query['AsrClassVocabularyId'] = request.asr_class_vocabulary_id
+        if not DaraCore.is_null(request.asr_context_enabled):
+            query['AsrContextEnabled'] = request.asr_context_enabled
         if not DaraCore.is_null(request.asr_customization_id):
             query['AsrCustomizationId'] = request.asr_customization_id
         if not DaraCore.is_null(request.asr_overrides):
@@ -2633,6 +2641,10 @@ class Client(OpenApiClient):
             query['InstanceId'] = request.instance_id
         if not DaraCore.is_null(request.name):
             query['Name'] = request.name
+        if not DaraCore.is_null(request.shared_concurrency_enabled):
+            query['SharedConcurrencyEnabled'] = request.shared_concurrency_enabled
+        if not DaraCore.is_null(request.shared_hybrid_concurrency_enabled):
+            query['SharedHybridConcurrencyEnabled'] = request.shared_hybrid_concurrency_enabled
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -2667,6 +2679,10 @@ class Client(OpenApiClient):
             query['InstanceId'] = request.instance_id
         if not DaraCore.is_null(request.name):
             query['Name'] = request.name
+        if not DaraCore.is_null(request.shared_concurrency_enabled):
+            query['SharedConcurrencyEnabled'] = request.shared_concurrency_enabled
+        if not DaraCore.is_null(request.shared_hybrid_concurrency_enabled):
+            query['SharedHybridConcurrencyEnabled'] = request.shared_hybrid_concurrency_enabled
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )

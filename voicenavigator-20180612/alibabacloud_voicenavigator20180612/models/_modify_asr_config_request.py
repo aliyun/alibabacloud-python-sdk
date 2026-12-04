@@ -10,6 +10,7 @@ class ModifyAsrConfigRequest(DaraModel):
         app_key: str = None,
         asr_acoustic_model_id: str = None,
         asr_class_vocabulary_id: str = None,
+        asr_context_enabled: bool = None,
         asr_customization_id: str = None,
         asr_overrides: str = None,
         asr_overrides_uuid: str = None,
@@ -24,26 +25,25 @@ class ModifyAsrConfigRequest(DaraModel):
         self.app_key = app_key
         # The ASR acoustic model ID.
         self.asr_acoustic_model_id = asr_acoustic_model_id
-        # The ASR hotword ID.
+        # The ASR class vocabulary ID.
         self.asr_class_vocabulary_id = asr_class_vocabulary_id
+        # Specifies whether to enable the ASR context.
+        self.asr_context_enabled = asr_context_enabled
         # The dataset ID.
         self.asr_customization_id = asr_customization_id
+        # The ASR error correction dictionary.
         self.asr_overrides = asr_overrides
-        # The ASR error correction dictionary ID.
+        # The ID of the ASR error correction dictionary.
         self.asr_overrides_uuid = asr_overrides_uuid
-        # The hotword ID. You can view the ASR hotword ID on the [ASR Hotword Management page](https://aiccs.console.aliyun.com/sentence/vocab?spm=a2c4g.11186623.0.0.7f9bf965IKBpsi).
+        # The hot word ID. You can view the ASR hot word ID on the [ASR Hot Word Management page](https://aiccs.console.aliyun.com/sentence/vocab?spm=a2c4g.11186623.0.0.7f9bf965IKBpsi).
         self.asr_vocabulary_id = asr_vocabulary_id
-        # The policy level. Valid values:
-        # 
-        # - 0: system.
-        # - 1: tenant.
-        # - 2: instance.
+        # The policy level. Valid values: 0: system, 1: tenant, 2: instance.
         self.config_level = config_level
         # The TTS engine.
         self.engine = engine
         # The iFLYTEK ASR configuration parameters.
         self.engine_xunfei = engine_xunfei
-        # The entity ID corresponding to config_level.
+        # The entity ID corresponding to the config level.
         self.entry_id = entry_id
         # NluServiceType
         self.nls_service_type = nls_service_type
@@ -64,6 +64,9 @@ class ModifyAsrConfigRequest(DaraModel):
 
         if self.asr_class_vocabulary_id is not None:
             result['AsrClassVocabularyId'] = self.asr_class_vocabulary_id
+
+        if self.asr_context_enabled is not None:
+            result['AsrContextEnabled'] = self.asr_context_enabled
 
         if self.asr_customization_id is not None:
             result['AsrCustomizationId'] = self.asr_customization_id
@@ -104,6 +107,9 @@ class ModifyAsrConfigRequest(DaraModel):
 
         if m.get('AsrClassVocabularyId') is not None:
             self.asr_class_vocabulary_id = m.get('AsrClassVocabularyId')
+
+        if m.get('AsrContextEnabled') is not None:
+            self.asr_context_enabled = m.get('AsrContextEnabled')
 
         if m.get('AsrCustomizationId') is not None:
             self.asr_customization_id = m.get('AsrCustomizationId')

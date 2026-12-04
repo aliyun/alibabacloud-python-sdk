@@ -12,7 +12,7 @@ class DebugDialogueRequest(DaraModel):
         instance_id: str = None,
         utterance: str = None,
     ):
-        # The conversation context.
+        # The session context.
         self.additional_context = additional_context
         # The user utterance.
         # 

@@ -16,7 +16,9 @@ class ListChatbotInstancesRequest(DaraModel):
     ):
         # The instance ID.
         self.instance_id = instance_id
+        # The parameters of the Natural Language Understanding (NLU) service, represented as a JSON object string. The specific content varies based on the service type used.
         self.nlu_service_params_json = nlu_service_params_json
+        # The type of the Natural Language Understanding (NLU) service.
         self.nlu_service_type = nlu_service_type
         # The page number.
         # 
@@ -24,6 +26,7 @@ class ListChatbotInstancesRequest(DaraModel):
         self.page_number = page_number
         # The number of entries per page.
         self.page_size = page_size
+        # The integration source of the associated instance. Set this parameter to CCC when integrating with Cloud Call Center.
         self.union_source = union_source
 
     def validate(self):

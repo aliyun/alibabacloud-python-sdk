@@ -14,16 +14,19 @@ class AssociateChatbotInstanceRequest(DaraModel):
         nlu_service_type: str = None,
         union_source: str = None,
     ):
-        # The ID of the Chatbot instance.
+        # The ID of the chatbot.
         self.chatbot_instance_id = chatbot_instance_id
-        # The name of the Chatbot instance.
+        # The name of the chatbot.
         self.chatbot_name = chatbot_name
-        # The instance ID of the navigation instance.
+        # The navigation instance ID.
         # 
         # This parameter is required.
         self.instance_id = instance_id
+        # The natural language understanding (NLU) service parameters, represented as a JSON object string. The specific content varies based on the service type used.
         self.nlu_service_params_json = nlu_service_params_json
+        # The natural language understanding (NLU) service type.
         self.nlu_service_type = nlu_service_type
+        # The integration source of the associated instance. Set the value to CCC when integrating with Cloud Call Center.
         self.union_source = union_source
 
     def validate(self):

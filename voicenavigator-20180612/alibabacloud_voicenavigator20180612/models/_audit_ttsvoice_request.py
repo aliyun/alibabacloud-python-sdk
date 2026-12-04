@@ -22,7 +22,7 @@ class AuditTTSVoiceRequest(DaraModel):
     ):
         # The AccessKey ID of the namespace.
         self.access_key = access_key
-        # The AppKey of the third-party voice configuration.
+        # The AppKey for the third-party speech configuration.
         self.app_key = app_key
         # The TTS engine.
         self.engine = engine
@@ -32,7 +32,9 @@ class AuditTTSVoiceRequest(DaraModel):
         # 
         # This parameter is required.
         self.instance_id = instance_id
+        # The NLS service type.
         self.nls_service_type = nls_service_type
+        # The pitch.
         self.pitch_rate = pitch_rate
         # The AccessKey secret.
         self.secret_key = secret_key
@@ -40,7 +42,7 @@ class AuditTTSVoiceRequest(DaraModel):
         # 
         # This parameter is required.
         self.speech_rate = speech_rate
-        # The audition text.
+        # The text to be previewed.
         # 
         # This parameter is required.
         self.text = text

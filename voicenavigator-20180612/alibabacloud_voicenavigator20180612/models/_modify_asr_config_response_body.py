@@ -25,7 +25,7 @@ class ModifyAsrConfigResponseBody(DaraModel):
         self.http_status_code = http_status_code
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -85,7 +85,7 @@ class ModifyAsrConfigResponseBodyData(DaraModel):
         self,
         affected_rows: int = None,
     ):
-        # The number of affected rows.
+        # Indicates whether rows are affected.
         self.affected_rows = affected_rows
 
     def validate(self):

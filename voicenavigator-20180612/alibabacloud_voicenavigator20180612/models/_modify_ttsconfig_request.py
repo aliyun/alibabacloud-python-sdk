@@ -22,29 +22,31 @@ class ModifyTTSConfigRequest(DaraModel):
         voice: str = None,
         volume: str = None,
     ):
-        # The personalized custom voice ID.
+        # The custom voice ID.
         self.ali_customized_voice = ali_customized_voice
-        # The AppKey of the third-party voice configuration.
+        # The AppKey for the third-party voice configuration.
         self.app_key = app_key
+        # The background music name.
         self.background_music_name = background_music_name
         # The TTS engine.
         self.engine = engine
         # The iFLYTEK engine parameters.
         self.engine_xunfei = engine_xunfei
+        # The TTS extended parameters.
         self.ext_params = ext_params
         # The scenario ID.
         # 
         # This parameter is required.
         self.instance_id = instance_id
-        # The TTS service invoke type.
+        # The type used to invoke the TTS service.
         self.nls_service_type = nls_service_type
         # The pitch rate.
         self.pitch_rate = pitch_rate
         # The speech rate.
         self.speech_rate = speech_rate
-        # The TTS error correction dictionary.
+        # The TTS correction dictionary.
         self.tts_overrides = tts_overrides
-        # The TTS error correction dictionary ID.
+        # The TTS correction dictionary ID.
         self.tts_overrides_uuid = tts_overrides_uuid
         # The voice.
         self.voice = voice

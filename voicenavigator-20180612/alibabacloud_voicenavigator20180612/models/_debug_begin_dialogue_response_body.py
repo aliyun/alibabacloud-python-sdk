@@ -13,15 +13,15 @@ class DebugBeginDialogueResponseBody(DaraModel):
         request_id: str = None,
         text_response: str = None,
     ):
-        # The action to perform.
+        # The action instruction.
         self.action = action
-        # The action parameters.
+        # The parameters of the action instruction.
         self.action_params = action_params
-        # Specifies whether the Interactive Voice Response (IVR) broadcast can be interrupted.
+        # Indicates whether the IVR announcement can be interrupted.
         self.interruptible = interruptible
-        # The unique ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # The broadcast content.
+        # The announcement content.
         self.text_response = text_response
 
     def validate(self):
