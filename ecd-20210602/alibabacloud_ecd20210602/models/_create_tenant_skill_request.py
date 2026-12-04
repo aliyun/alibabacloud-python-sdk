@@ -22,7 +22,7 @@ class CreateTenantSkillRequest(DaraModel):
     ):
         # The API key of the skill.
         self.api_key = api_key
-        # The description of the skill. Maximum length: 500 characters.
+        # The detailed description of the skill. A maximum of 500 characters are supported.
         self.description = description
         # The display name.
         self.display_name = display_name
@@ -30,17 +30,15 @@ class CreateTenantSkillRequest(DaraModel):
         self.env_vars = env_vars
         # The icon parsing tag. This parameter is required when SkillIcon is specified.
         self.icon_etag = icon_etag
-        # The skill channel. Valid values:
-        # - ENTERPRISE: Enterprise Edition.
-        # - BUSINESS: Business Edition.
+        # The skill channel.
         self.skill_channel = skill_channel
         # The skill icon.
         self.skill_icon = skill_icon
         # The skill version.
         self.skill_version = skill_version
-        # The slug identifier of the skill. This parameter is user-defined and must be unique within the tenant.
+        # The skill slug identifier, which is user-defined and unique at the tenant level.
         self.slug = slug
-        # The file parsing task key.
+        # The key of the file parsing task.
         self.task_key = task_key
 
     def validate(self):

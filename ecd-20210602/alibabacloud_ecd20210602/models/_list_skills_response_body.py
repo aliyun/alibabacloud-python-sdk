@@ -18,7 +18,7 @@ class ListSkillsResponseBody(DaraModel):
         self.request_id = request_id
         # The list of skill details.
         self.skills = skills
-        # The total number of query results.
+        # The total number of results.
         self.total_count = total_count
 
     def validate(self):
@@ -86,9 +86,9 @@ class ListSkillsResponseBodySkills(DaraModel):
         self.api_key = api_key
         # The author.
         self.author = author
-        # The currently effective version number. If no version is effective, an empty value is returned.
+        # The current effective version number. If no effective version is available, an empty value is returned.
         self.default_version = default_version
-        # The skill description.
+        # The detailed description of the skill.
         self.description = description
         # The display name.
         self.display_name = display_name
@@ -104,15 +104,17 @@ class ListSkillsResponseBodySkills(DaraModel):
         self.skill_id = skill_id
         # The name in the SKILL.md file.
         self.skill_name = skill_name
+        # The list of skill versions.
         self.skill_versions = skill_versions
-        # The skill slug identifier, which is user-defined and unique within the tenant dimension.
+        # The slug identifier of the skill, which is user-defined and unique within a tenant.
         self.slug = slug
-        # The source marketplace code.
+        # The code of the source market.
         self.source_market = source_market
-        # The source marketplace name.
+        # The name of the source market.
         self.source_market_name = source_market_name
-        # The supply type.
+        # The supplier type.
         self.supplier_type = supplier_type
+        # The list of agent tags that support this skill.
         self.support_agent_list = support_agent_list
 
     def validate(self):
@@ -254,7 +256,9 @@ class ListSkillsResponseBodySkillsSupportAgentList(DaraModel):
         tag_id: str = None,
         tag_value: str = None,
     ):
+        # The agent tag ID.
         self.tag_id = tag_id
+        # The agent tag value.
         self.tag_value = tag_value
 
     def validate(self):
@@ -294,12 +298,19 @@ class ListSkillsResponseBodySkillsSkillVersions(DaraModel):
         security_scan_status: str = None,
         version: str = None,
     ):
+        # The changelog of the skill version.
         self.change_log = change_log
+        # The creation time of the skill version.
         self.created_at = created_at
+        # The publish status of the skill version.
         self.publish_status = publish_status
+        # The reason for the security scan failure of the skill version.
         self.security_scan_fail_reason = security_scan_fail_reason
+        # The security scan score of the skill version.
         self.security_scan_score = security_scan_score
+        # The security scan status of the skill version.
         self.security_scan_status = security_scan_status
+        # The skill version number.
         self.version = version
 
     def validate(self):

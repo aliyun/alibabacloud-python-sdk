@@ -12,14 +12,11 @@ class ListSkillAuthedIdentitiesRequest(DaraModel):
         skill_channel: str = None,
         skill_id: str = None,
     ):
-        # The current page number.
+        # The page number.
         self.page_number = page_number
         # The number of entries per page. Default value: 20.
         self.page_size = page_size
-        # The skill channel. Valid values:
-        # 
-        # - ENTERPRISE: enterprise edition
-        # - BUSINESS: business edition
+        # The skill channel.
         # 
         # This parameter is required.
         self.skill_channel = skill_channel

@@ -12,7 +12,7 @@ class CreateTenantSkillResponseBody(DaraModel):
     ):
         # The request ID.
         self.request_id = request_id
-        # The unique ID of the skill.
+        # The unique identifier of the skill.
         self.skill_id = skill_id
 
     def validate(self):

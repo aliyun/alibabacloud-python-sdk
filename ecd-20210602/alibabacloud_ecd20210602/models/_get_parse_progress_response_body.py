@@ -13,7 +13,7 @@ class GetParseProgressResponseBody(DaraModel):
         data: main_models.GetParseProgressResponseBodyData = None,
         request_id: str = None,
     ):
-        # The response data object for parsing the skill package.
+        # The response data object of the skill package parsing task.
         self.data = data
         # The request ID.
         self.request_id = request_id
@@ -62,23 +62,23 @@ class GetParseProgressResponseBodyData(DaraModel):
         task_key: str = None,
         version: str = None,
     ):
+        # The skill description.
         self.description = description
-        # The error code returned when an execution exception occurs.
+        # The error code returned when an exception occurs during execution.
         self.error_code = error_code
-        # The error message returned when an execution exception occurs.
+        # The error message returned when an exception occurs during execution.
         self.error_message = error_message
+        # The list of environment variable names required by the skill.
         self.required_env_vars = required_env_vars
+        # Specifies whether the skill requires an API key.
         self.requires_api_key = requires_api_key
         # The name in the SKILL.md file.
         self.skill_name = skill_name
-        # The skill slug identifier. This is user-defined and unique within the tenant dimension.
+        # The slug identifier of the skill. It is user-defined and unique within a tenant.
         self.slug = slug
-        # The task status. Valid values:
-        # - PARSING_METADATA: parsing in progress.
-        # - COMPLETED: completed.
-        # - FAILED: failed.
+        # The task status.
         self.status = status
-        # The task key for parsing the skill package.
+        # The task key of the skill package parsing task.
         self.task_key = task_key
         # The version number.
         self.version = version

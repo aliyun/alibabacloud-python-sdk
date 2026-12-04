@@ -9,7 +9,7 @@ class GetParseProgressRequest(DaraModel):
         self,
         task_key: str = None,
     ):
-        # The task key for parsing the skill package.
+        # The task key of the skill package parsing task.
         # 
         # This parameter is required.
         self.task_key = task_key

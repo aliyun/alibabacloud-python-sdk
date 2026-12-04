@@ -28,17 +28,19 @@ class ListTenantAppResponseBody(DaraModel):
         self.http_status_code = http_status_code
         # The description of the request processing result.
         self.message = message
-        # The actual page number of the query.
+        # The actual query page number.
         self.page_number = page_number
         # The actual number of entries per page.
         self.page_size = page_size
         # The request tracking ID. Provide this value when reporting issues.
         self.request_id = request_id
-        # Indicates whether the request was processed successfully. Valid values:
-        # - true: Succeeded.
-        # - false: Failed.
+        # Indicates whether the request was processed successfully. A value of true indicates success. A value of false indicates failure.
         # 
-        # Refer to the corresponding field descriptions for specific business meanings.
+        # Valid values:
+        # - true
+        # - false
+        # 
+        # For specific business meanings, refer to the corresponding field descriptions.
         self.success = success
         # The total number of applications that match the filter conditions. This value is not equal to the length of the array on the current page.
         self.total_count = total_count
@@ -165,6 +167,7 @@ class ListTenantAppResponseBodyData(DaraModel):
         name: str = None,
         origin_app_type: str = None,
         original_price: float = None,
+        os_distributions: List[str] = None,
         os_type: str = None,
         owner_os: str = None,
         payment_type: int = None,
@@ -216,10 +219,10 @@ class ListTenantAppResponseBodyData(DaraModel):
         self.auto_install_flag = auto_install_flag
         # **[Deprecated]**
         self.auto_install_type = auto_install_type
-        # The new automatic installation scope policy. Use this field together with AuthType to determine the authorization dimension. Valid values:
+        # The new auto-installation scope policy. Use this field together with AuthType to determine the authorization dimension. Valid values:
         # - 0: Automatically install for all visible users or resource groups.
         # - 1: Automatically install for some visible users or resource groups.
-        # - 2: Disable automatic installation.
+        # - 2: Disable auto-installation.
         # - 99: Unknown policy.
         # 
         # This field describes the configuration scope and does not indicate that the installation has been completed on the endpoint.
@@ -272,11 +275,11 @@ class ListTenantAppResponseBodyData(DaraModel):
         self.install = install
         # **[Deprecated]**
         self.install_mode = install_mode
-        # Specifies whether elevated privilege installation is configured. This does not indicate the administrator identity of the caller.
+        # Specifies whether privileged installation is configured. This does not indicate the administrator identity of the caller.
         # 
         # Valid values:
-        # - true: Elevated privilege installation is configured.
-        # - false: Elevated privilege installation is not configured.
+        # - true: Privileged installation is configured.
+        # - false: Privileged installation is not configured.
         self.is_admin = is_admin
         # **[Deprecated]**
         self.is_free = is_free
@@ -306,6 +309,8 @@ class ListTenantAppResponseBodyData(DaraModel):
         self.origin_app_type = origin_app_type
         # **[Deprecated]**
         self.original_price = original_price
+        # The distribution.
+        self.os_distributions = os_distributions
         # The operating system type of the application.
         # 
         # Valid values:
@@ -324,7 +329,7 @@ class ListTenantAppResponseBodyData(DaraModel):
         self.priority = priority
         # The publish time of the application. The value is returned as a string with a time zone, in the format of date, the letter T, hours-minutes-seconds, 3-digit milliseconds, and a time zone offset without colons. The +0000 in the example indicates UTC. This field may be empty or not returned if no value is available.
         self.publish_date = publish_date
-        # The customer scope of the application.
+        # The target customer scope of the application.
         # 
         # Valid values:
         # - ENT: Enterprise.
@@ -339,39 +344,41 @@ class ListTenantAppResponseBodyData(DaraModel):
         self.silence_delete_flag = silence_delete_flag
         # **[Deprecated]**
         self.silence_delete_param = silence_delete_param
-        # Indicates whether silent installtion is supported. Valid values:
-        # - 0: Not supported.
-        # - 1: Supported.
-        # 
-        # This field indicates the application capability and does not represent the actual installation execute result.
+        # Indicates whether silent installtion is supported. A value of 0 indicates that silent installtion is not supported. A value of 1 indicates that silent installtion is supported. This field indicates the application capability and does not represent the actual installation execute result.
         self.silence_flag = silence_flag
-        # The silent installtion parameters, used by the corresponding installation flow.
+        # The silent installtion parameter, which is used in the corresponding installation flow.
         self.silence_param = silence_param
         # The size of the installation package.
         self.size = size
-        # The application source. Valid values:
-        # - MARKET: Alibaba Cloud Marketplace application.
-        # - TENANT: Tenant-uploaded application.
-        # - UNKNOWN: Unknown source.
+        # The application source.
+        # 
+        # Valid values:
+        # - MARKET: marketplace application.
+        # - TENANT: tenant-uploaded application.
+        # - UNKNOWN: unknown source.
         self.source_type = source_type
-        # The start time of the application authorization. The value is returned as a string with time zone information, in the format of date, the letter T, hours-minutes-seconds, 3-digit milliseconds, and a time zone offset without colons. The +0000 in the example indicates UTC. This field may be empty or not returned if no value is available.
+        # The start time of the application authorization. The value is returned as a string with a time zone, which contains the date, the letter T, hours, minutes, seconds, 3-digit milliseconds, and a time zone offset without colons. The +0000 in the example indicates UTC. This field may be empty or not returned if no value is available.
         self.start_time = start_time
-        # The application status. This field does not represent the installation status on the endpoint. Valid values:
+        # The application status. This field does not represent the installation status on the endpoint.
+        # 
+        # Valid values:
         # - NORMAL: Normal.
         # - DELETE: Deleted.
         # - UNCHECK: Not reviewed or not verified.
         # - DISABLE: All versions are unavailable.
         # - UNKNOWN: Unknown status.
         # 
-        # **The following historical statuses from the sandbox packaging and publishing process are deprecated. Do not use them: UNPACKED (not packaged), TESTING (packaged, pending testing), UNPUBLISHED (testing completed, not published), PUBLISHED (published).**
+        # **The following historical statuses from the sandbox packaging and publishing process are deprecated and must not be used: UNPACKED (not packaged), TESTING (packaged, pending testing), UNPUBLISHED (testing completed, not published), PUBLISHED (published).**
         self.status = status
         # **[Deprecated]**
         self.sub_app_type = sub_app_type
-        # The secondary source of the application. Valid values:
+        # The secondary source of the application.
+        # 
+        # Valid values:
         # - ALI_MARKET: Alibaba Cloud Marketplace.
-        # - ISV: Independent software vendor.
-        # - OPS: Operations channel.
-        # - UNKNOWN: Unknown source.
+        # - ISV: independent software vendor.
+        # - OPS: operations channel.
+        # - UNKNOWN: unknown source.
         self.sub_source_type = sub_source_type
         # **[Deprecated]**
         self.subscribe_count = subscribe_count
@@ -528,6 +535,9 @@ class ListTenantAppResponseBodyData(DaraModel):
 
         if self.original_price is not None:
             result['OriginalPrice'] = self.original_price
+
+        if self.os_distributions is not None:
+            result['OsDistributions'] = self.os_distributions
 
         if self.os_type is not None:
             result['OsType'] = self.os_type
@@ -745,6 +755,9 @@ class ListTenantAppResponseBodyData(DaraModel):
 
         if m.get('OriginalPrice') is not None:
             self.original_price = m.get('OriginalPrice')
+
+        if m.get('OsDistributions') is not None:
+            self.os_distributions = m.get('OsDistributions')
 
         if m.get('OsType') is not None:
             self.os_type = m.get('OsType')

@@ -1,3 +1,6 @@
+2026-12-04 Version: 1.2.0
+- Generated python 2021-06-02 for ecd.
+
 2026-09-07 Version: 1.1.0
 - Support API ListTenantApp.
 - Update API ListSkills: add request parameters TagCodes.

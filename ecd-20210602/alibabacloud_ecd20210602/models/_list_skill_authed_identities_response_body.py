@@ -18,7 +18,7 @@ class ListSkillAuthedIdentitiesResponseBody(DaraModel):
         self.identities = identities
         # The request ID.
         self.request_id = request_id
-        # The total number of entries returned.
+        # The total number of entries.
         self.total_count = total_count
 
     def validate(self):
@@ -67,10 +67,7 @@ class ListSkillAuthedIdentitiesResponseBodyIdentities(DaraModel):
         auto_install: bool = None,
         identity_id: str = None,
     ):
-        # Indicates whether automatic installation is enabled. Valid values:
-        # 
-        # - true: Automatic installation is enabled.
-        # - false: Automatic installation is disabled.
+        # Indicates whether automatic installation is enabled.
         self.auto_install = auto_install
         # The ID of the authorized object.
         self.identity_id = identity_id

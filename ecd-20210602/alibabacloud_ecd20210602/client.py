@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Dict
 
 from alibabacloud_ecd20210602 import models as main_models
+from alibabacloud_gateway_pop.client import Client as GatewayClientClient
 from alibabacloud_tea_openapi import utils_models as open_api_util_models
 from alibabacloud_tea_openapi.client import Client as OpenApiClient
 from alibabacloud_tea_openapi.utils import Utils
@@ -20,6 +21,9 @@ class Client(OpenApiClient):
         config: open_api_util_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'ecd'
+        gateway_client = GatewayClientClient()
+        self._spi = gateway_client
         self._endpoint_rule = 'regional'
         self.check_config(config)
         self._endpoint = self.get_endpoint('ecd', self._region_id, self._endpoint_rule, self._network, self._suffix, self._endpoint_map, self._endpoint)
@@ -368,6 +372,112 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.get_parse_progress_with_options_async(request, runtime)
 
+    def list_global_desktop_rule_rel_with_options(
+        self,
+        request: main_models.ListGlobalDesktopRuleRelRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListGlobalDesktopRuleRelResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.biz_region_id):
+            body['BizRegionId'] = request.biz_region_id
+        if not DaraCore.is_null(request.bound):
+            body['Bound'] = request.bound
+        if not DaraCore.is_null(request.business_channel):
+            body['BusinessChannel'] = request.business_channel
+        if not DaraCore.is_null(request.desktop_id):
+            body['DesktopId'] = request.desktop_id
+        if not DaraCore.is_null(request.desktop_name):
+            body['DesktopName'] = request.desktop_name
+        if not DaraCore.is_null(request.desktop_status):
+            body['DesktopStatus'] = request.desktop_status
+        if not DaraCore.is_null(request.page_number):
+            body['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            body['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.rule_id):
+            body['RuleId'] = request.rule_id
+        if not DaraCore.is_null(request.rule_type):
+            body['RuleType'] = request.rule_type
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListGlobalDesktopRuleRel',
+            version = '2021-06-02',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListGlobalDesktopRuleRelResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_global_desktop_rule_rel_with_options_async(
+        self,
+        request: main_models.ListGlobalDesktopRuleRelRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListGlobalDesktopRuleRelResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.biz_region_id):
+            body['BizRegionId'] = request.biz_region_id
+        if not DaraCore.is_null(request.bound):
+            body['Bound'] = request.bound
+        if not DaraCore.is_null(request.business_channel):
+            body['BusinessChannel'] = request.business_channel
+        if not DaraCore.is_null(request.desktop_id):
+            body['DesktopId'] = request.desktop_id
+        if not DaraCore.is_null(request.desktop_name):
+            body['DesktopName'] = request.desktop_name
+        if not DaraCore.is_null(request.desktop_status):
+            body['DesktopStatus'] = request.desktop_status
+        if not DaraCore.is_null(request.page_number):
+            body['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            body['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.rule_id):
+            body['RuleId'] = request.rule_id
+        if not DaraCore.is_null(request.rule_type):
+            body['RuleType'] = request.rule_type
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListGlobalDesktopRuleRel',
+            version = '2021-06-02',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListGlobalDesktopRuleRelResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_global_desktop_rule_rel(
+        self,
+        request: main_models.ListGlobalDesktopRuleRelRequest,
+    ) -> main_models.ListGlobalDesktopRuleRelResponse:
+        runtime = RuntimeOptions()
+        return self.list_global_desktop_rule_rel_with_options(request, runtime)
+
+    async def list_global_desktop_rule_rel_async(
+        self,
+        request: main_models.ListGlobalDesktopRuleRelRequest,
+    ) -> main_models.ListGlobalDesktopRuleRelResponse:
+        runtime = RuntimeOptions()
+        return await self.list_global_desktop_rule_rel_with_options_async(request, runtime)
+
     def list_secure_skill_identities_with_options(
         self,
         request: main_models.ListSecureSkillIdentitiesRequest,
@@ -627,6 +737,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.key_name):
             query['KeyName'] = request.key_name
+        if not DaraCore.is_null(request.os_type):
+            query['OsType'] = request.os_type
         if not DaraCore.is_null(request.page_number):
             query['PageNumber'] = request.page_number
         if not DaraCore.is_null(request.page_size):
@@ -661,6 +773,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.key_name):
             query['KeyName'] = request.key_name
+        if not DaraCore.is_null(request.os_type):
+            query['OsType'] = request.os_type
         if not DaraCore.is_null(request.page_number):
             query['PageNumber'] = request.page_number
         if not DaraCore.is_null(request.page_size):

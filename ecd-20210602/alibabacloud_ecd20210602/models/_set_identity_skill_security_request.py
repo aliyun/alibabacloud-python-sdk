@@ -14,10 +14,7 @@ class SetIdentitySkillSecurityRequest(DaraModel):
         identity_ids: List[main_models.SetIdentitySkillSecurityRequestIdentityIds] = None,
         skill_channel: str = None,
     ):
-        # Specifies whether to enable the skill installation permission. Valid values:
-        # 
-        # - true: enabled.
-        # - false: disabled.
+        # Specifies whether to enable skill installation permissions.
         # 
         # This parameter is required.
         self.enabled = enabled
@@ -25,10 +22,7 @@ class SetIdentitySkillSecurityRequest(DaraModel):
         # 
         # This parameter is required.
         self.identity_ids = identity_ids
-        # The skill channel. Valid values:
-        # 
-        # - ENTERPRISE: enterprise edition.
-        # - BUSINESS: business edition.
+        # The skill channel.
         # 
         # This parameter is required.
         self.skill_channel = skill_channel

@@ -15,6 +15,9 @@ from ._get_oss_sts_token_response import GetOssStsTokenResponse
 from ._get_parse_progress_request import GetParseProgressRequest
 from ._get_parse_progress_response_body import GetParseProgressResponseBody
 from ._get_parse_progress_response import GetParseProgressResponse
+from ._list_global_desktop_rule_rel_request import ListGlobalDesktopRuleRelRequest
+from ._list_global_desktop_rule_rel_response_body import ListGlobalDesktopRuleRelResponseBody
+from ._list_global_desktop_rule_rel_response import ListGlobalDesktopRuleRelResponse
 from ._list_secure_skill_identities_request import ListSecureSkillIdentitiesRequest
 from ._list_secure_skill_identities_response_body import ListSecureSkillIdentitiesResponseBody
 from ._list_secure_skill_identities_response import ListSecureSkillIdentitiesResponse
@@ -40,6 +43,7 @@ from ._set_tenant_skill_enabled_request import SetTenantSkillEnabledRequest
 from ._set_tenant_skill_enabled_response_body import SetTenantSkillEnabledResponseBody
 from ._set_tenant_skill_enabled_response import SetTenantSkillEnabledResponse
 from ._get_parse_progress_response_body import GetParseProgressResponseBodyData
+from ._list_global_desktop_rule_rel_response_body import ListGlobalDesktopRuleRelResponseBodyDesktops
 from ._list_skill_authed_identities_response_body import ListSkillAuthedIdentitiesResponseBodyIdentities
 from ._list_skills_response_body import ListSkillsResponseBodySkillsSkillVersions
 from ._list_skills_response_body import ListSkillsResponseBodySkillsSupportAgentList
@@ -62,6 +66,9 @@ __all__ = [
     GetParseProgressRequest,
     GetParseProgressResponseBody,
     GetParseProgressResponse,
+    ListGlobalDesktopRuleRelRequest,
+    ListGlobalDesktopRuleRelResponseBody,
+    ListGlobalDesktopRuleRelResponse,
     ListSecureSkillIdentitiesRequest,
     ListSecureSkillIdentitiesResponseBody,
     ListSecureSkillIdentitiesResponse,
@@ -87,6 +94,7 @@ __all__ = [
     SetTenantSkillEnabledResponseBody,
     SetTenantSkillEnabledResponse,
     GetParseProgressResponseBodyData,
+    ListGlobalDesktopRuleRelResponseBodyDesktops,
     ListSkillAuthedIdentitiesResponseBodyIdentities,
     ListSkillsResponseBodySkillsSkillVersions,
     ListSkillsResponseBodySkillsSupportAgentList,

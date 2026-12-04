@@ -16,9 +16,9 @@ class ListSkillsRequest(DaraModel):
         supplier_type: str = None,
         tag_codes: List[str] = None,
     ):
-        # The page number of the current page in a paged query.
+        # The page number for paging.
         self.page_number = page_number
-        # The maximum number of rows per page in a paged query. Default value: 20.
+        # The maximum number of rows per page for paging. Default value: 20.
         self.page_size = page_size
         # The skill channel.
         # 
@@ -26,7 +26,7 @@ class ListSkillsRequest(DaraModel):
         self.skill_channel = skill_channel
         # The list of skill IDs.
         self.skill_ids = skill_ids
-        # The supply type.
+        # The supplier type.
         self.supplier_type = supplier_type
         # TagCodes
         self.tag_codes = tag_codes

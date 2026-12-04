@@ -17,13 +17,13 @@ class GetOssStsTokenResponseBody(DaraModel):
     ):
         # The AccessKey ID of the user.
         self.access_key_id = access_key_id
-        # The STS temporary AccessKey secret.
+        # The temporary STS AccessKey Secret.
         self.access_key_secret = access_key_secret
-        # The logical OSS bucket name.
+        # The name of the logical OSS bucket.
         self.bucket = bucket
         # The project storage path.
         self.object_key_prefix = object_key_prefix
-        # The region to which the current OSS bucket belongs.
+        # The region of the current OSS bucket.
         self.oss_region = oss_region
         # The request ID.
         self.request_id = request_id

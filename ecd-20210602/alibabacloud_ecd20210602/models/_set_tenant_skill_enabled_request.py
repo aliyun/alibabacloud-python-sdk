@@ -13,7 +13,7 @@ class SetTenantSkillEnabledRequest(DaraModel):
         skill_channel: str = None,
         skill_ids: List[str] = None,
     ):
-        # Specifies whether to enable the skill.
+        # Specifies whether to enable the skills.
         self.enabled = enabled
         # The skill channel.
         self.skill_channel = skill_channel

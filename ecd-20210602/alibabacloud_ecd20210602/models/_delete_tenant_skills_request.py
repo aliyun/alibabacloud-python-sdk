@@ -12,9 +12,7 @@ class DeleteTenantSkillsRequest(DaraModel):
         skill_channel: str = None,
         skill_ids: List[str] = None,
     ):
-        # The skill channel. Valid values:
-        # - ENTERPRISE: Enterprise edition.
-        # - BUSINESS: Business edition.
+        # The skill channel.
         self.skill_channel = skill_channel
         # The list of skill IDs.
         self.skill_ids = skill_ids

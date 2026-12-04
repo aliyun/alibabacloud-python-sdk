@@ -16,14 +16,11 @@ class SetIdentitySkillAuthRequest(DaraModel):
         skill_channel: str = None,
         skill_ids: List[str] = None,
     ):
-        # Specifies whether to automatically install. Valid values:
-        # 
-        # - true: yes
-        # - false: no
+        # Specifies whether to enable automatic installation.
         # 
         # This parameter is required.
         self.auto_install = auto_install
-        # The list of authorized objects.
+        # The list of authorization objects.
         # 
         # This parameter is required.
         self.identities = identities
@@ -31,10 +28,7 @@ class SetIdentitySkillAuthRequest(DaraModel):
         # 
         # This parameter is required.
         self.operation_type = operation_type
-        # The skill channel. Valid values:
-        # 
-        # - ENTERPRISE: enterprise edition
-        # - BUSINESS: business edition
+        # The skill channel.
         # 
         # This parameter is required.
         self.skill_channel = skill_channel
@@ -101,7 +95,7 @@ class SetIdentitySkillAuthRequestIdentities(DaraModel):
         identity_id: str = None,
         region_id: str = None,
     ):
-        # The ID of the authorized object.
+        # The ID of the authorization object.
         # 
         # This parameter is required.
         self.identity_id = identity_id
