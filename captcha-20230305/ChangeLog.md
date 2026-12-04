@@ -1,3 +1,6 @@
+2026-12-04 Version: 1.1.5
+- Generated python 2023-03-05 for captcha.
+
 2025-10-27 Version: 1.1.4
 - Update API VerifyIntelligentCaptcha: add response parameters Body.Result.CertifyId.
 
