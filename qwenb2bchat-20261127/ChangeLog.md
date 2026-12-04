@@ -1,3 +1,6 @@
+2026-12-04 Version: 1.1.3
+- Generated python 2026-11-27 for QwenB2BChat.
+
 2026-12-04 Version: 1.1.2
 - Update API OpenService: add request parameters body.tenantName.
 
