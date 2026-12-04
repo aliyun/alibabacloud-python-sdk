@@ -1190,6 +1190,8 @@ class Client(OpenApiClient):
             query['ScalingRuleId'] = request.scaling_rule_id
         if not DaraCore.is_null(request.trigger_type):
             query['TriggerType'] = request.trigger_type
+        if not DaraCore.is_null(request.schema_version):
+            query['schemaVersion'] = request.schema_version
         req = open_api_util_models.OpenApiRequest(
             headers = headers,
             query = Utils.query(query)
@@ -1226,6 +1228,8 @@ class Client(OpenApiClient):
             query['ScalingRuleId'] = request.scaling_rule_id
         if not DaraCore.is_null(request.trigger_type):
             query['TriggerType'] = request.trigger_type
+        if not DaraCore.is_null(request.schema_version):
+            query['schemaVersion'] = request.schema_version
         req = open_api_util_models.OpenApiRequest(
             headers = headers,
             query = Utils.query(query)
@@ -2514,6 +2518,12 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.node_group_id):
             query['NodeGroupId'] = request.node_group_id
+        if not DaraCore.is_null(request.instance_id):
+            query['instanceId'] = request.instance_id
+        if not DaraCore.is_null(request.preview_rule):
+            query['previewRule'] = request.preview_rule
+        if not DaraCore.is_null(request.schema_version):
+            query['schemaVersion'] = request.schema_version
         req = open_api_util_models.OpenApiRequest(
             headers = headers,
             query = Utils.query(query)
@@ -2544,6 +2554,12 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.node_group_id):
             query['NodeGroupId'] = request.node_group_id
+        if not DaraCore.is_null(request.instance_id):
+            query['instanceId'] = request.instance_id
+        if not DaraCore.is_null(request.preview_rule):
+            query['previewRule'] = request.preview_rule
+        if not DaraCore.is_null(request.schema_version):
+            query['schemaVersion'] = request.schema_version
         req = open_api_util_models.OpenApiRequest(
             headers = headers,
             query = Utils.query(query)

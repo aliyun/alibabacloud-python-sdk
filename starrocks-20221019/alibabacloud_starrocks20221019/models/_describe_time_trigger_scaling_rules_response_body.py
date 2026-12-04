@@ -17,8 +17,9 @@ class DescribeTimeTriggerScalingRulesResponseBody(DaraModel):
         http_status_code: int = None,
         request_id: str = None,
         success: bool = None,
+        preview_windows: List[main_models.DescribeTimeTriggerScalingRulesResponseBodyPreviewWindows] = None,
     ):
-        # The details of the access denial.
+        # The details of the permission check failure.
         self.access_denied_detail = access_denied_detail
         # The returned data.
         self.data = data
@@ -26,16 +27,22 @@ class DescribeTimeTriggerScalingRulesResponseBody(DaraModel):
         self.err_code = err_code
         # The error message.
         self.err_message = err_message
-        # The HTTP status code of the request.
+        # The HTTP status code.
         self.http_status_code = http_status_code
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
+        # The list of preview windows returned in chronological order.
+        self.preview_windows = preview_windows
 
     def validate(self):
         if self.data:
             for v1 in self.data:
+                 if v1:
+                    v1.validate()
+        if self.preview_windows:
+            for v1 in self.preview_windows:
                  if v1:
                     v1.validate()
 
@@ -67,6 +74,11 @@ class DescribeTimeTriggerScalingRulesResponseBody(DaraModel):
         if self.success is not None:
             result['Success'] = self.success
 
+        result['previewWindows'] = []
+        if self.preview_windows is not None:
+            for k1 in self.preview_windows:
+                result['previewWindows'].append(k1.to_map() if k1 else None)
+
         return result
 
     def from_map(self, m: dict = None):
@@ -95,6 +107,49 @@ class DescribeTimeTriggerScalingRulesResponseBody(DaraModel):
         if m.get('Success') is not None:
             self.success = m.get('Success')
 
+        self.preview_windows = []
+        if m.get('previewWindows') is not None:
+            for k1 in m.get('previewWindows'):
+                temp_model = main_models.DescribeTimeTriggerScalingRulesResponseBodyPreviewWindows()
+                self.preview_windows.append(temp_model.from_map(k1))
+
+        return self
+
+class DescribeTimeTriggerScalingRulesResponseBodyPreviewWindows(DaraModel):
+    def __init__(
+        self,
+        end: str = None,
+        start: str = None,
+    ):
+        # The end time of the preview window in UTC.
+        self.end = end
+        # The start time of the preview window in UTC.
+        self.start = start
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.end is not None:
+            result['end'] = self.end
+
+        if self.start is not None:
+            result['start'] = self.start
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('end') is not None:
+            self.end = m.get('end')
+
+        if m.get('start') is not None:
+            self.start = m.get('start')
+
         return self
 
 class DescribeTimeTriggerScalingRulesResponseBodyData(DaraModel):
@@ -106,6 +161,12 @@ class DescribeTimeTriggerScalingRulesResponseBodyData(DaraModel):
         scaling_rule_id: str = None,
         scaling_rule_name: str = None,
         status: str = None,
+        current_window_end: str = None,
+        current_window_start: str = None,
+        next_window_end: str = None,
+        next_window_start: str = None,
+        schedule: main_models.DescribeTimeTriggerScalingRulesResponseBodyDataSchedule = None,
+        schema_version: int = None,
     ):
         # The number of elastic nodes.
         self.node_number = node_number
@@ -115,22 +176,33 @@ class DescribeTimeTriggerScalingRulesResponseBodyData(DaraModel):
         self.scaling_out_rule = scaling_out_rule
         # The ID of the scaling rule.
         self.scaling_rule_id = scaling_rule_id
-        # The name of the Auto Scaling policy.
+        # The elastic scaling policy name.
         self.scaling_rule_name = scaling_rule_name
         # The current status of the rule. Valid values:
-        # 
         # - INACTIVE: The rule is not triggered.
-        # 
         # - ACTIVE: The rule is triggered.
-        # 
         # - DISABLED: The rule is disabled due to an overdue payment.
         self.status = status
+        # The end time of the current scale-out window in UTC.
+        self.current_window_end = current_window_end
+        # The start time of the current scale-out window in UTC.
+        self.current_window_start = current_window_start
+        # The end time of the next scale-out window in UTC.
+        self.next_window_end = next_window_end
+        # The start time of the next scale-out window in UTC.
+        self.next_window_start = next_window_start
+        # The scheduling configuration of the scheduled rule.
+        self.schedule = schedule
+        # The protocol version of the scheduled scaling rule.
+        self.schema_version = schema_version
 
     def validate(self):
         if self.scaling_in_rule:
             self.scaling_in_rule.validate()
         if self.scaling_out_rule:
             self.scaling_out_rule.validate()
+        if self.schedule:
+            self.schedule.validate()
 
     def to_map(self):
         result = dict()
@@ -154,6 +226,24 @@ class DescribeTimeTriggerScalingRulesResponseBodyData(DaraModel):
 
         if self.status is not None:
             result['Status'] = self.status
+
+        if self.current_window_end is not None:
+            result['currentWindowEnd'] = self.current_window_end
+
+        if self.current_window_start is not None:
+            result['currentWindowStart'] = self.current_window_start
+
+        if self.next_window_end is not None:
+            result['nextWindowEnd'] = self.next_window_end
+
+        if self.next_window_start is not None:
+            result['nextWindowStart'] = self.next_window_start
+
+        if self.schedule is not None:
+            result['schedule'] = self.schedule.to_map()
+
+        if self.schema_version is not None:
+            result['schemaVersion'] = self.schema_version
 
         return result
 
@@ -179,6 +269,222 @@ class DescribeTimeTriggerScalingRulesResponseBodyData(DaraModel):
         if m.get('Status') is not None:
             self.status = m.get('Status')
 
+        if m.get('currentWindowEnd') is not None:
+            self.current_window_end = m.get('currentWindowEnd')
+
+        if m.get('currentWindowStart') is not None:
+            self.current_window_start = m.get('currentWindowStart')
+
+        if m.get('nextWindowEnd') is not None:
+            self.next_window_end = m.get('nextWindowEnd')
+
+        if m.get('nextWindowStart') is not None:
+            self.next_window_start = m.get('nextWindowStart')
+
+        if m.get('schedule') is not None:
+            temp_model = main_models.DescribeTimeTriggerScalingRulesResponseBodyDataSchedule()
+            self.schedule = temp_model.from_map(m.get('schedule'))
+
+        if m.get('schemaVersion') is not None:
+            self.schema_version = m.get('schemaVersion')
+
+        return self
+
+class DescribeTimeTriggerScalingRulesResponseBodyDataSchedule(DaraModel):
+    def __init__(
+        self,
+        duration: main_models.DescribeTimeTriggerScalingRulesResponseBodyDataScheduleDuration = None,
+        frequency: str = None,
+        start: main_models.DescribeTimeTriggerScalingRulesResponseBodyDataScheduleStart = None,
+        time_zone: str = None,
+    ):
+        # The duration of the scale-out window.
+        self.duration = duration
+        # The execution frequency of the scheduled rule.
+        self.frequency = frequency
+        # The start condition of the schedule.
+        self.start = start
+        # The IANA time zone used for scheduling.
+        self.time_zone = time_zone
+
+    def validate(self):
+        if self.duration:
+            self.duration.validate()
+        if self.start:
+            self.start.validate()
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.duration is not None:
+            result['duration'] = self.duration.to_map()
+
+        if self.frequency is not None:
+            result['frequency'] = self.frequency
+
+        if self.start is not None:
+            result['start'] = self.start.to_map()
+
+        if self.time_zone is not None:
+            result['timeZone'] = self.time_zone
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('duration') is not None:
+            temp_model = main_models.DescribeTimeTriggerScalingRulesResponseBodyDataScheduleDuration()
+            self.duration = temp_model.from_map(m.get('duration'))
+
+        if m.get('frequency') is not None:
+            self.frequency = m.get('frequency')
+
+        if m.get('start') is not None:
+            temp_model = main_models.DescribeTimeTriggerScalingRulesResponseBodyDataScheduleStart()
+            self.start = temp_model.from_map(m.get('start'))
+
+        if m.get('timeZone') is not None:
+            self.time_zone = m.get('timeZone')
+
+        return self
+
+class DescribeTimeTriggerScalingRulesResponseBodyDataScheduleStart(DaraModel):
+    def __init__(
+        self,
+        date: str = None,
+        day_of_month: int = None,
+        days_of_month: List[int] = None,
+        from_month_end: int = None,
+        from_month_ends: List[int] = None,
+        offset: str = None,
+        time: str = None,
+        weekday: int = None,
+        weekdays: List[int] = None,
+    ):
+        # The local date for one-time execution.
+        self.date = date
+        # The day of the month for monthly execution.
+        self.day_of_month = day_of_month
+        # The list of days of the month for monthly execution.
+        self.days_of_month = days_of_month
+        # The day counted backwards from the end of the month, where 1 indicates the last day.
+        self.from_month_end = from_month_end
+        # The list of days counted backwards from the end of the month.
+        self.from_month_ends = from_month_ends
+        # The UTC offset corresponding to the local time.
+        self.offset = offset
+        # The local start time in the HH:mm format.
+        self.time = time
+        # The day of the week for weekly execution, where 1 indicates Monday.
+        self.weekday = weekday
+        # The list of days of the week for weekly execution.
+        self.weekdays = weekdays
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.date is not None:
+            result['date'] = self.date
+
+        if self.day_of_month is not None:
+            result['dayOfMonth'] = self.day_of_month
+
+        if self.days_of_month is not None:
+            result['daysOfMonth'] = self.days_of_month
+
+        if self.from_month_end is not None:
+            result['fromMonthEnd'] = self.from_month_end
+
+        if self.from_month_ends is not None:
+            result['fromMonthEnds'] = self.from_month_ends
+
+        if self.offset is not None:
+            result['offset'] = self.offset
+
+        if self.time is not None:
+            result['time'] = self.time
+
+        if self.weekday is not None:
+            result['weekday'] = self.weekday
+
+        if self.weekdays is not None:
+            result['weekdays'] = self.weekdays
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('date') is not None:
+            self.date = m.get('date')
+
+        if m.get('dayOfMonth') is not None:
+            self.day_of_month = m.get('dayOfMonth')
+
+        if m.get('daysOfMonth') is not None:
+            self.days_of_month = m.get('daysOfMonth')
+
+        if m.get('fromMonthEnd') is not None:
+            self.from_month_end = m.get('fromMonthEnd')
+
+        if m.get('fromMonthEnds') is not None:
+            self.from_month_ends = m.get('fromMonthEnds')
+
+        if m.get('offset') is not None:
+            self.offset = m.get('offset')
+
+        if m.get('time') is not None:
+            self.time = m.get('time')
+
+        if m.get('weekday') is not None:
+            self.weekday = m.get('weekday')
+
+        if m.get('weekdays') is not None:
+            self.weekdays = m.get('weekdays')
+
+        return self
+
+class DescribeTimeTriggerScalingRulesResponseBodyDataScheduleDuration(DaraModel):
+    def __init__(
+        self,
+        unit: str = None,
+        value: int = None,
+    ):
+        # The unit of the duration.
+        self.unit = unit
+        # The value of the duration.
+        self.value = value
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.unit is not None:
+            result['unit'] = self.unit
+
+        if self.value is not None:
+            result['value'] = self.value
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('unit') is not None:
+            self.unit = m.get('unit')
+
+        if m.get('value') is not None:
+            self.value = m.get('value')
+
         return self
 
 class DescribeTimeTriggerScalingRulesResponseBodyDataScalingOutRule(DaraModel):
@@ -202,29 +508,20 @@ class DescribeTimeTriggerScalingRulesResponseBodyDataScalingOutRule(DaraModel):
         self.minute = minute
         # The month of the execution time.
         self.month = month
-        # The trigger interval. Its meaning depends on the RecurrenceType value:
-        # 
-        # - DAILY: The interval in days.
-        # 
-        # - WEEKLY: The interval in weeks.
-        # 
-        # - MONTHLY: The interval in months.
+        # The trigger interval. The semantics vary based on the RecurrenceType:
+        # - DAILY: the execution interval in days
+        # - WEEKLY: the execution interval in weeks
+        # - MONTHLY: the execution interval in months
         self.recurrence_interval = recurrence_interval
         # The trigger method. Valid values:
-        # 
-        # - ONCE: One-time
-        # 
-        # - DAILY: Daily
-        # 
-        # - WEEKLY: Weekly
-        # 
-        # - MONTHLY: Monthly
+        # - ONCE: one-time
+        # - DAILY: daily
+        # - WEEKLY: weekly
+        # - MONTHLY: monthly
         self.recurrence_type = recurrence_type
-        # The trigger values. Their meaning depends on the RecurrenceType value:
-        # 
-        # -WEEKLY: The days of the week for execution.
-        # 
-        # -MONTHLY: The days of the month for execution.
+        # The trigger values. The semantics vary based on the RecurrenceType:
+        # - WEEKLY: the days of the week on which the rule is executed
+        # - MONTHLY: the days of the month on which the rule is executed
         self.recurrence_values = recurrence_values
         # The second of the execution time.
         self.second = second
@@ -320,29 +617,20 @@ class DescribeTimeTriggerScalingRulesResponseBodyDataScalingInRule(DaraModel):
         self.minute = minute
         # The month of the execution time.
         self.month = month
-        # The trigger interval. Its meaning depends on the RecurrenceType value:
-        # 
-        # - DAILY: The interval in days.
-        # 
-        # - WEEKLY: The interval in weeks.
-        # 
-        # - MONTHLY: The interval in months.
+        # The trigger interval. The semantics vary based on the RecurrenceType:
+        # - DAILY: the execution interval in days
+        # - WEEKLY: the execution interval in weeks
+        # - MONTHLY: the execution interval in months
         self.recurrence_interval = recurrence_interval
         # The trigger method. Valid values:
-        # 
-        # - ONCE: One-time
-        # 
-        # - DAILY: Daily
-        # 
-        # - WEEKLY: Weekly
-        # 
-        # - MONTHLY: Monthly
+        # - ONCE: one-time
+        # - DAILY: daily
+        # - WEEKLY: weekly
+        # - MONTHLY: monthly
         self.recurrence_type = recurrence_type
-        # The trigger values. Their meaning depends on the RecurrenceType value:
-        # 
-        # -WEEKLY: The days of the week for execution.
-        # 
-        # -MONTHLY: The days of the month for execution.
+        # The trigger values. The semantics vary based on the RecurrenceType:
+        # - WEEKLY: the days of the week on which the rule is executed
+        # - MONTHLY: the days of the month on which the rule is executed
         self.recurrence_values = recurrence_values
         # The second of the execution time.
         self.second = second

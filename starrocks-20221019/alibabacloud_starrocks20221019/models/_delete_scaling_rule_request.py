@@ -11,14 +11,15 @@ class DeleteScalingRuleRequest(DaraModel):
         node_group_id: str = None,
         scaling_rule_id: str = None,
         trigger_type: str = None,
+        schema_version: int = None,
     ):
-        # The ID of the instance.
+        # The instance ID.
         self.instance_id = instance_id
         # The ID of the compute group.
         # 
         # This parameter is required.
         self.node_group_id = node_group_id
-        # The ID of the scaling rule that you want to delete.
+        # The ID of the scaling rule to be deleted.
         # 
         # This parameter is required.
         self.scaling_rule_id = scaling_rule_id
@@ -26,6 +27,8 @@ class DeleteScalingRuleRequest(DaraModel):
         # 
         # This parameter is required.
         self.trigger_type = trigger_type
+        # The protocol version of the scheduled scaling rule.
+        self.schema_version = schema_version
 
     def validate(self):
         pass
@@ -47,6 +50,9 @@ class DeleteScalingRuleRequest(DaraModel):
         if self.trigger_type is not None:
             result['TriggerType'] = self.trigger_type
 
+        if self.schema_version is not None:
+            result['schemaVersion'] = self.schema_version
+
         return result
 
     def from_map(self, m: dict = None):
@@ -62,6 +68,9 @@ class DeleteScalingRuleRequest(DaraModel):
 
         if m.get('TriggerType') is not None:
             self.trigger_type = m.get('TriggerType')
+
+        if m.get('schemaVersion') is not None:
+            self.schema_version = m.get('schemaVersion')
 
         return self
 
