@@ -24,19 +24,19 @@ class DescribeRunIdDeductionsResponseBody(DaraModel):
         self.deductions = deductions
         # The number of entries per page.
         self.max_results = max_results
-        # The pagination token. Leave this parameter empty for the first request. For subsequent requests, use the nextToken value returned in the previous response.
+        # The pagination token. Leave this parameter empty for the first request. For subsequent requests, use the `nextToken` value returned in the previous response.
         self.next_token = next_token
         # The current page number. Default value: 1.
         self.page_num = page_num
-        # The Settings for the number of entries per page during paging in a paged query.
+        # The paging Settings for the number of entries per page in a paged query.
         self.page_size = page_size
         # The unique identifier of the request. You can use this ID to troubleshoot issues.
         self.request_id = request_id
         # The total number of core-hour package deduction details returned.
         self.total_count = total_count
-        # The total usage duration. Unit: seconds. Do not use this field in AI scenarios.
+        # The total usage duration. Unit: seconds. Do not use this field for AI scenarios.
         self.total_used_time = total_used_time
-        # The total used credits that meet the conditions.
+        # The total credits used that meet the specified conditions.
         self.total_used_time_decimal = total_used_time_decimal
 
     def validate(self):
@@ -132,9 +132,9 @@ class DescribeRunIdDeductionsResponseBodyDeductions(DaraModel):
         used_time: int = None,
         used_time_decimal: str = None,
     ):
-        # The agent type. Valid values: CREDIT_PACKAGE, JVS_CLAW, OPEN_CLAW, and JVS_COPILOT.
+        # The agent type. Valid values: `CREDIT_PACKAGE`, `JVS_CLAW`, `OPEN_CLAW`, and `JVS_COPILOT`.
         self.agent_type = agent_type
-        # The end time of the period. The time is in ISO 8601 format and displayed in UTC.
+        # The end time of the period. The time is in ISO 8601 format and UTC time zone.
         self.end_time = end_time
         # The grouped resource type to which the deduction record belongs.
         self.group_resource_type = group_resource_type
@@ -142,7 +142,7 @@ class DescribeRunIdDeductionsResponseBodyDeductions(DaraModel):
         self.instance_id = instance_id
         # The identifier of the called large language model. This field is used to distinguish the consumption of each model when grouping by model.
         self.model = model
-        # The ID of the credit or package.
+        # The credit or package ID.
         self.package_id = package_id
         # The resource ID.
         self.resource_id = resource_id
@@ -150,11 +150,11 @@ class DescribeRunIdDeductionsResponseBodyDeductions(DaraModel):
         self.resource_type = resource_type
         # The unique ID of the run.
         self.run_id = run_id
-        # The start time. The time is in ISO 8601 format and displayed in UTC.
+        # The start time. The time is in ISO 8601 format and UTC time zone.
         self.start_time = start_time
         # The summary of the large language model call.
         self.summary = summary
-        # The usage duration. Unit: seconds. Do not use this field in AI scenarios.
+        # The usage duration. Unit: seconds. Do not use this field for AI scenarios.
         self.used_time = used_time
         # The used credits.
         self.used_time_decimal = used_time_decimal

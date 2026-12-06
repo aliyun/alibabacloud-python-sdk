@@ -15,13 +15,13 @@ class DescribeInstancesResponseBody(DaraModel):
         next_token: str = None,
         request_id: str = None,
     ):
-        # The list of sold instances that meet the query conditions.
+        # The list of sold instances that match the query conditions.
         self.instances = instances
-        # The maximum number of records to return per query.
+        # The maximum number of entries to return per query.
         self.max_results = max_results
-        # The pagination token. Leave it empty for the first query. For subsequent queries, pass the NextToken value returned in the previous response as is. Do not construct or decode it yourself.
+        # The pagination token for the paged query. Leave this parameter empty for the first query. For subsequent queries, pass the NextToken value returned in the previous response as is. Do not construct or decode the value.
         self.next_token = next_token
-        # The unique identifier of the request, which can be used to troubleshoot call issues.
+        # The unique identifier of the request. You can use this ID to troubleshoot issues.
         self.request_id = request_id
 
     def validate(self):
@@ -85,21 +85,21 @@ class DescribeInstancesResponseBodyInstances(DaraModel):
         total_time: int = None,
         used_time: int = None,
     ):
-        # The Alibaba Cloud account ID to which the resource belongs.
+        # The ID of the Alibaba Cloud account to which the resource belongs.
         self.ali_uid = ali_uid
-        # The expiration time in UTC. Format: yyyy-MM-ddTHH:mm:ssZ.
+        # The expiration time. The time is displayed in UTC. Format: yyyy-MM-ddTHH:mm:ssZ.
         self.expired_time = expired_time
-        # The sold instance ID, which is used to identify the purchased instance.
+        # The sold instance ID. This parameter is used to identify the purchased instance.
         self.instance_id = instance_id
-        # The instance type identifier.
+        # The instance specification identifier.
         self.instance_type = instance_type
         # The list of instance properties. Each item contains the property name Key and the property value Value.
         self.property_list = property_list
-        # The associated business resource ID, which is used to distinguish from the sold instance ID.
+        # The associated business resource ID. This parameter is used to distinguish from the sold instance ID.
         self.resource_id = resource_id
-        # The resource type. For example, CorePackage indicates a core-hour package. It must be consistent with the resource type of the target instance.
+        # The resource type. For example, CorePackage indicates a core-hour package. The value must be the same as the resource type of the target instance.
         self.resource_type = resource_type
-        # The effective time in UTC. Format: yyyy-MM-ddTHH:mm:ssZ.
+        # The effective time. The time is displayed in UTC. Format: yyyy-MM-ddTHH:mm:ssZ.
         self.start_time = start_time
         # The instance status. Valid values:
         # - NORMAL: Normal.
@@ -108,9 +108,9 @@ class DescribeInstancesResponseBodyInstances(DaraModel):
         # - EXPIRED: Expired.
         # - ARCHIVED: Historical archived status.
         self.state = state
-        # The total metering quota included in the instance, using the same unit as UsedTime. A CorePackage core-hour package is metered in core-seconds. For example, 360000 indicates 100 core-hours.
+        # The total metering quota of the instance. The unit is the same as that of UsedTime. CorePackage (core-hour package) is metered in core-seconds. For example, 360000 indicates 100 core-hours.
         self.total_time = total_time
-        # The consumed metering quota of the instance. For a CorePackage core-hour package, the unit is core-seconds. Divide by 3600 to convert to core-hours. For other resource types, read according to the corresponding metering criteria.
+        # The consumed metering quota of the instance. For CorePackage (core-hour package), the unit is core-seconds. Divide the value by 3600 to convert it to core-hours. For other resource types, read the value based on the corresponding metering standard.
         self.used_time = used_time
 
     def validate(self):
@@ -209,7 +209,7 @@ class DescribeInstancesResponseBodyInstancesPropertyList(DaraModel):
     ):
         # The instance property name.
         self.key = key
-        # The instance property value, which corresponds to the Key in the same entry.
+        # The instance property value. This value corresponds to the Key in the same item.
         self.value = value
 
     def validate(self):

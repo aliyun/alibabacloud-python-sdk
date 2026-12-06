@@ -193,7 +193,7 @@ class DescribeGroupsResponseBodyGroupsInstances(DaraModel):
     ):
         # The Alibaba Cloud user ID.
         self.ali_uid = ali_uid
-        # The expiration time. The time is in ISO 8601 format and the UTC time zone.
+        # The expiration time in ISO 8601 format in the UTC time zone.
         self.expired_time = expired_time
         # Specifies whether the instance is on a free trial.
         self.free_trial = free_trial
@@ -201,19 +201,19 @@ class DescribeGroupsResponseBodyGroupsInstances(DaraModel):
         self.group_resource_type = group_resource_type
         # The instance ID.
         self.instance_id = instance_id
-        # The purchase period.
+        # The purchase cycle.
         self.period = period
-        # The end time of the current period. The time is in the YYYY-MM-DD HH:mm:ss format.
+        # The end time of the current cycle in the YYYY-MM-DD HH:mm:ss format.
         self.period_end_time = period_end_time
-        # The start time of the current period. The time is in the YYYY-MM-DD HH:mm:ss format.
+        # The start time of the current cycle in the YYYY-MM-DD HH:mm:ss format.
         self.period_start_time = period_start_time
-        # The period unit.
+        # The cycle unit.
         self.period_unit = period_unit
         # Specifies whether priority deduction is enabled.
         self.priority_deduction = priority_deduction
         # The resource type.
         self.resource_type = resource_type
-        # The start time. The time is in ISO 8601 format and the UTC time zone.
+        # The start time in ISO 8601 format in the UTC time zone.
         self.start_time = start_time
         # The state.
         self.state = state
@@ -361,7 +361,7 @@ class DescribeGroupsResponseBodyGroupsInstancesUsageAlertRule(DaraModel):
     ):
         # The list of contact group names.
         self.contact_group_names = contact_group_names
-        # The last trigger time.
+        # The last time the alert was triggered.
         self.last_triggered_at = last_triggered_at
         # The percentage of the quota alert threshold.
         self.threshold_percent = threshold_percent

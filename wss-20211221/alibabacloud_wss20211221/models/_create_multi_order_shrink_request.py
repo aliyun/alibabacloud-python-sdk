@@ -106,24 +106,24 @@ class CreateMultiOrderShrinkRequestOrderItems(DaraModel):
         self.buy_change = buy_change
         # The product modules.
         self.components = components
-        # The list of instance IDs.
+        # The instance IDs.
         self.instance_ids = instance_ids
         # The callback URL after the order is paid. Specify the URL to receive the payment result based on your business requirements.
         self.paid_call_back_url = paid_call_back_url
         # The subscription period. Valid values:
         # 
-        # - If `PeriodUnit` is set to `Year`, valid values are 1, 2, 3, and 5.
+        # - When PeriodUnit is set to Year, valid values are 1, 2, 3, and 5.
         # 
-        # - If `PeriodUnit` is set to `Month`, valid values are 1, 2, 3, and 6.
+        # - When PeriodUnit is set to Month, valid values are 1, 2, 3, and 6.
         self.period = period
-        # The unit of the subscription period for the subscription instance.
+        # The unit of the subscription period for subscription instances.
         # 
         # > This parameter is required only when the billing method of the instance is subscription. This parameter is case-sensitive. Make sure that the spelling is correct.
         self.period_unit = period_unit
-        # The ID of the promotion.
+        # The promotion ID.
         self.promotion_id = promotion_id
-        # The list of resource IDs.
-        # > For the monthly duration package, this parameter corresponds to the cloud desktop ID. This parameter is required when OrderType is not set to `create`.
+        # The resource IDs.
+        # > For the monthly duration package, this parameter corresponds to the cloud computer ID. This parameter is required when OrderType is not set to create.
         self.resource_ids = resource_ids
         # The resource type.
         # > This parameter is case-sensitive. Make sure that the spelling is correct.
@@ -255,9 +255,9 @@ class CreateMultiOrderShrinkRequestOrderItemsComponents(DaraModel):
         #    - Linux
         # - RootDiskSize (GiB): 80
         # - RootDiskCategory: [Enum] 
-        #    - cloud_efficiency (ultra cloud disk)
-        #    - cloud_auto (ESSD AutoPL cloud disk)
-        #    - cloud_essd (enhanced standard SSD, supported only by specific instance types)
+        #    - cloud_efficiency (Ultra cloud disk)
+        #    - cloud_auto (Auto cloud disk)
+        #    - cloud_essd (Enhanced standard SSD, supported only by specific instance types)
         # - RootPerformanceLevel: [Enum] 
         #    - PL0
         #    - PL1

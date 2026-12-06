@@ -18,19 +18,19 @@ class DescribeInstanceAutoRenewalAttributeResponseBody(DaraModel):
         page_size: int = None,
         request_id: str = None,
     ):
-        # The total number of entries that meet the query conditions.
+        # The total number of records that meet the query conditions.
         self.count = count
-        # The list of instances and their auto-renewal status.
+        # The list of instances and their auto-renewal statuses.
         self.instance_attribute = instance_attribute
-        # The maximum number of entries to return per query.
+        # The maximum number of records to return for a single query.
         self.max_results = max_results
-        # The mark for paging. Leave this parameter empty for the first query. For subsequent paging, pass the NextToken value returned in the previous response as is. Do not construct or decode the value.
+        # The token for the paging query. Leave this parameter empty for the first query. For subsequent queries, pass the NextToken value returned in the previous response as is. Do not construct or decode the value.
         self.next_token = next_token
-        # The page number for paging, starting from 1.
+        # The page number of the paging query, starting from 1.
         self.page_no = page_no
-        # The maximum number of entries returned per page.
+        # The maximum number of records returned per page.
         self.page_size = page_size
-        # The unique identifier of the request, which can be used to troubleshoot issues.
+        # The unique ID of the request. You can use this ID to troubleshoot issues.
         self.request_id = request_id
 
     def validate(self):
@@ -106,7 +106,7 @@ class DescribeInstanceAutoRenewalAttributeResponseBodyInstanceAttribute(DaraMode
     ):
         # The ID of the Alibaba Cloud account to which the resource belongs.
         self.ali_uid = ali_uid
-        # The auto-renewal status. Valid values: true (auto-renewal enabled) and false (auto-renewal disabled).
+        # The auto-renewal status. Valid values: true: Auto-renewal is enabled. false: Auto-renewal is disabled.
         self.auto_renewal = auto_renewal
         # The instance ID, which is used to identify the purchased instance.
         self.instance_id = instance_id

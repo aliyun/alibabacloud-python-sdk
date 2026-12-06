@@ -19,21 +19,24 @@ class DescribeAICallDetailsRequest(DaraModel):
         start_time: str = None,
         wy_ids: List[str] = None,
     ):
-        # The business edition. Valid values: ENTERPRISE or 1 for Enterprise Edition, and BUSINESS or 20 for Business Edition. Default value: Enterprise Edition.
+        # The business edition. Valid values:
+        # - ENTERPRISE or 1: Enterprise Edition.
+        # - BUSINESS or 20: Business Edition.
+        # If this parameter is not specified, the default value is Enterprise Edition.
         self.biz_type = biz_type
-        # The end time of the query, exclusive. Specify the time in ISO 8601 format with time zone, accurate to seconds. Default value: the current time. The end time must be later than StartTime and cannot be later than the current time.
+        # The end time of the query, exclusive. Specify the time in the ISO 8601 standard with a time zone, accurate to seconds. The default value is the current time. The time must be later than StartTime and cannot be later than the current time.
         self.end_time = end_time
-        # The region of the AI gateway logs. Valid values: cn-shanghai (Shanghai), cn-hongkong (Hong Kong), ap-southeast-1 (Singapore), and us-east-1 (US East). The cn-hangzhou value is also supported and routed to cn-shanghai in the production environment. If this parameter is not specified, the default value is cn-shanghai for the China site and ap-southeast-1 for the international site.
+        # The region for AI gateway logs. Supported regions include cn-shanghai (Shanghai), cn-hongkong (Hong Kong), ap-southeast-1 (Singapore), and us-east-1 (US East). The cn-hangzhou region is supported for compatibility, and queries are routed in the same way as cn-shanghai. If this parameter is not specified, the default value is cn-shanghai for the China site and ap-southeast-1 for the international site.
         self.gateway_region = gateway_region
-        # The requested model ID during invocation for exact match. Fuzzy match is not supported. This ID may be different from the actual executed model Model returned in the response. If this parameter is not specified or is left empty, no filtering is performed. The value can be up to 128 characters in length and cannot contain control characters or vertical bars.
+        # The ID of the requested model during the invocation for exact match. Fuzzy match is not supported. This ID may be different from the actual executed model Model returned in the response. If this parameter is not specified or is left empty, no filtering is performed. The value can be up to 128 characters in length and cannot contain control characters or vertical bars.
         self.model_id = model_id
-        # The page number. Pages start from page 1. Default value: 1. The product of PageNumber and PageSize cannot exceed 1,000,000.
+        # The page number. Pages start from 1. Default value: 1. The product of PageNumber and PageSize cannot exceed 1,000,000.
         self.page_number = page_number
         # The number of entries per page. Valid values: 1 to 50. Default value: 10.
         self.page_size = page_size
-        # The model invocation request ID for exact match. This ID is different from the RequestId of the current API operation. If this parameter is not specified or is left empty, no filtering is performed. The value can be up to 128 characters in length and cannot contain control characters or vertical bars. This condition is combined with other filter conditions by using the AND operator.
+        # The model invocation request ID for exact match. This ID is different from the RequestId of the current API operation. If this parameter is not specified or is left empty, no filtering is performed. The value can be up to 128 characters in length and cannot contain control characters or vertical bars. This filter condition is combined with other filter conditions by using the AND operator.
         self.search_request_id = search_request_id
-        # The start time of the query, inclusive. Specify the time in ISO 8601 format with time zone, accurate to seconds. Default value: 00:00:00 (UTC+8) of the current day. The start time cannot be earlier than three calendar months before the current time, and the query time range cannot exceed 30 days.
+        # The start time of the query, inclusive. Specify the time in the ISO 8601 format with a time zone, accurate to seconds. The default value is 00:00:00 of the current day in UTC+8. The time cannot be earlier than three calendar months before the current time, and the query time range cannot exceed 30 days.
         self.start_time = start_time
         # The list of user IDs. You can specify up to 50 user IDs. If this parameter is not specified or an empty array is passed, no filtering is performed. The user IDs in the list are combined by using the OR operator, and this condition is combined with other filter conditions by using the AND operator.
         self.wy_ids = wy_ids

@@ -23,17 +23,17 @@ class DescribePackageDeductionsResponseBody(DaraModel):
         self.deductions = deductions
         # The current page number.
         self.page_num = page_num
-        # The number of entries per page in the Settings for paging during a paged query.
+        # The number of entries per page in a paged query.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
-        # The total number of core-hour package deduction details queried.
+        # The total number of deduction details of the core-hour package.
         self.total_count = total_count
-        # The total deducted core-hours.
+        # The total number of deducted core-hours.
         self.total_used_core_time = total_used_core_time
         # The total usage duration.
         self.total_used_time = total_used_time
-        # The total usage calculated by using a precision factor, rounded to four decimal places. This field uses the same metering criteria as UsedTimeDecimal in the details.
+        # The total usage calculated by converting with a precision factor, rounded to four decimal places. This field uses the same metering criteria as UsedTimeDecimal in the details.
         self.total_used_time_decimal = total_used_time_decimal
 
     def validate(self):
@@ -144,7 +144,7 @@ class DescribePackageDeductionsResponseBodyDeductions(DaraModel):
         self.deduction_request_id = deduction_request_id
         # The deduction types.
         self.deduction_type = deduction_type
-        # The Cloud Desktop ID.
+        # The cloud desktop ID.
         self.desktop_id = desktop_id
         # The name of the cloud desktop.
         self.desktop_name = desktop_name
@@ -158,15 +158,15 @@ class DescribePackageDeductionsResponseBodyDeductions(DaraModel):
         self.instance_id = instance_id
         # The status of the core-hour package.
         self.instance_state = instance_state
-        # The instance specifications for the deduction.
+        # The instance specifications of the deduction.
         self.instance_type = instance_type
-        # The memory. Unit: MB.
+        # The memory size. Unit: MB.
         self.memory = memory
         # The model.
         self.model = model
         # The operating system type of the cloud desktop.
         self.os_type = os_type
-        # The ID of the credit package.
+        # The credit package ID.
         self.package_id = package_id
         # The region ID of the cloud desktop.
         self.region_id = region_id
@@ -184,9 +184,9 @@ class DescribePackageDeductionsResponseBodyDeductions(DaraModel):
         self.used_core_time = used_core_time
         # The usage duration. Unit: seconds.
         self.used_time = used_time
-        # The usage calculated from UsedTime by using a precision factor, rounded to four decimal places. This field is returned only for applicable resource types and must be read based on the metering criteria of the corresponding resource.
+        # The usage calculated by converting UsedTime with a precision factor, rounded to four decimal places. This field is returned only for applicable resource types and must be read according to the metering criteria of the corresponding resource.
         self.used_time_decimal = used_time_decimal
-        # The usage that includes the deduction coefficient. In scenarios where deduction is based on duration, the value is measured in seconds and returned as an integer.
+        # The usage that includes the deduction coefficient. For scenarios where deduction is based on duration, the value is measured in seconds and returned as an integer.
         self.used_time_with_scale = used_time_with_scale
 
     def validate(self):

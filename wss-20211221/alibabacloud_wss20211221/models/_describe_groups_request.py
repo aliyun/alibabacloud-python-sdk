@@ -20,7 +20,7 @@ class DescribeGroupsRequest(DaraModel):
         states: List[str] = None,
         time_using_period: bool = None,
     ):
-        # The end time of the period.
+        # The end time of the cycle. Use a UNIX timestamp in milliseconds.
         self.end_time = end_time
         # The list of group resource types.
         self.group_resource_types = group_resource_types
@@ -36,11 +36,13 @@ class DescribeGroupsRequest(DaraModel):
         self.next_token = next_token
         # The list of resource IDs.
         self.resource_ids = resource_ids
-        # The start time of the period.
+        # The start time of the cycle. Use a UNIX timestamp in milliseconds.
         self.start_time = start_time
         # The list of states.
         self.states = states
-        # The effective period used for the query.
+        # Specifies whether to query by the effective cycle of the resource. Valid values:
+        # - true: Uses StartTime and EndTime to filter the start time of the cycle.
+        # - false: Filters the creation time.
         self.time_using_period = time_using_period
 
     def validate(self):

@@ -102,7 +102,7 @@ class DescribeMultiPriceResponseBodyPriceInfoRules(DaraModel):
     ):
         # The description of the promotion rule.
         self.description = description
-        # The pricing rule ID. The value is an integer.
+        # The ID of the pricing rule. The value is an integer.
         self.rule_id = rule_id
 
     def validate(self):
@@ -143,7 +143,7 @@ class DescribeMultiPriceResponseBodyPriceInfoPrice(DaraModel):
         refund_price: float = None,
         trade_price: float = None,
     ):
-        # The currency unit. CNY for the China site. USD for the international site.
+        # The currency unit. CNY for the Chinese site and USD for the international site.
         self.currency = currency
         # The discounted price.
         self.discount_price = discount_price
@@ -254,7 +254,7 @@ class DescribeMultiPriceResponseBodyPriceInfoPricePromotions(DaraModel):
         selected: bool = None,
         start_timestamp: str = None,
     ):
-        # The promotion activity ID.
+        # The ID of the promotion activity.
         self.activity_id = activity_id
         # Indicates whether the promotion activity is in effect.
         self.effective = effective
@@ -262,17 +262,17 @@ class DescribeMultiPriceResponseBodyPriceInfoPricePromotions(DaraModel):
         self.end_timestamp = end_timestamp
         # The description of the promotion rule.
         self.option_code = option_code
-        # The discount amount after the spend-and-save promotion threshold is reached. Unit: CNY. Two decimal places are retained.
+        # The discounted amount after the threshold for the spend-and-save promotion is reached. The unit is CNY, and the value is accurate to two decimal places.
         self.price_break_reduce_value = price_break_reduce_value
-        # The threshold amount for the spend-and-save promotion. Unit: CNY. Two decimal places are retained.
+        # The threshold amount for the spend-and-save promotion. The unit is CNY, and the value is accurate to two decimal places.
         self.price_break_threshold = price_break_threshold
-        # The description of the promotion.
+        # The description of the promotion information.
         self.promotion_desc = promotion_desc
-        # The promotion ID.
+        # The ID of the promotion activity.
         self.promotion_id = promotion_id
-        # The promotion name.
+        # The name of the promotion activity.
         self.promotion_name = promotion_name
-        # Indicates whether the promotion is selected.
+        # Indicates whether the promotion activity is selected.
         self.selected = selected
         # The start time of the promotion activity. The value is a UNIX timestamp in milliseconds.
         self.start_timestamp = start_timestamp
@@ -429,7 +429,7 @@ class DescribeMultiPriceResponseBodyPriceInfoPricePriceDetailsPriceDetail(DaraMo
         self.original_price = original_price
         # The resource type.
         self.resource_type = resource_type
-        # The savings plan recommended price.
+        # The recommended price of the savings plan.
         self.saving_plan_recommend_price = saving_plan_recommend_price
         # The actual payment price. The value is the original price minus the discount.
         self.trade_price = trade_price
@@ -491,15 +491,15 @@ class DescribeMultiPriceResponseBodyPriceInfoPricePriceDetailsModuleDetails(Dara
     ):
         # The discounted price.
         self.discount_price = discount_price
-        # The module code.
+        # The code of the module.
         self.module_code = module_code
-        # The module name.
+        # The name of the module.
         self.module_name = module_name
-        # The module value.
+        # The value of the module.
         self.module_value = module_value
         # The original price.
         self.original_price = original_price
-        # The savings plan discount price.
+        # The discount price of the savings plan.
         self.saving_plan_discount_price = saving_plan_discount_price
         # The actual payment price. The value is the original price minus the discount.
         self.trade_price = trade_price

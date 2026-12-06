@@ -37,7 +37,7 @@ class DescribeRunIdDeductionsRequest(DaraModel):
         start_time: int = None,
         wy_id: str = None,
     ):
-        # The agent type. Valid values: CREDIT_PACKAGE, JVS_CLAW, OPEN_CLAW, and JVS_COPILOT.
+        # The agent type. Valid values: `CREDIT_PACKAGE`, `JVS_CLAW`, `OPEN_CLAW`, and `JVS_COPILOT`.
         self.agent_type = agent_type
         # The list of agent types.
         self.agent_types = agent_types
@@ -47,7 +47,7 @@ class DescribeRunIdDeductionsRequest(DaraModel):
         self.biz_type = biz_type
         # The consumption WyId.
         self.consume_wy_id = consume_wy_id
-        # The Wuying user IDs. You can obtain the IDs by calling the GetLoginToken logon operation. The returned parameter is WyId.
+        # The Wuying user IDs. You can obtain the IDs by calling the GetLoginToken logon API operation. The returned parameter is WyId.
         self.consume_wy_ids = consume_wy_ids
         # The request ID.
         self.deduction_request_id = deduction_request_id
@@ -55,7 +55,7 @@ class DescribeRunIdDeductionsRequest(DaraModel):
         self.deduction_types = deduction_types
         # The end time of the query. The value is a UNIX timestamp in milliseconds.
         self.end_time = end_time
-        # The list of additional grouping fields when aggregating by runId, such as model to distinguish between different models.
+        # The list of additional grouping fields appended when aggregating by runId, such as model to distinguish different models.
         self.group_by_fields = group_by_fields
         # The list of grouped resource types.
         self.group_resource_types = group_resource_types
@@ -65,19 +65,19 @@ class DescribeRunIdDeductionsRequest(DaraModel):
         self.instance_id = instance_id
         # The instance ID type. Do not specify this parameter for non-knowledge base scenarios.
         self.instance_id_type = instance_id_type
-        # The list of cloud computer IDs. If this field is specified, the PackageIds field is required.
+        # The list of cloud computer IDs. If this field is specified, the `PackageIds` field is required.
         self.instance_ids = instance_ids
         # The number of entries per page.
         self.max_results = max_results
         # The model name.
         self.model = model
-        # The pagination token. Leave this parameter empty for the first request. For subsequent requests, use the nextToken value returned in the previous response.
+        # The pagination token. Leave this parameter empty for the first request. For subsequent requests, use the `nextToken` value returned in the previous response.
         self.next_token = next_token
         # The list of core-hour package IDs in JSON format.
         self.package_ids = package_ids
         # The current page number. Default value: 1.
         self.page_num = page_num
-        # The Settings for the number of entries per page during paging in a paged query.
+        # The paging Settings for the number of entries per page in a paged query.
         self.page_size = page_size
         # The resource type.
         self.resource_type = resource_type

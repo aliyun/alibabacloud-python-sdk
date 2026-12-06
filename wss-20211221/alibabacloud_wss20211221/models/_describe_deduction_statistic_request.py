@@ -16,15 +16,15 @@ class DescribeDeductionStatisticRequest(DaraModel):
         resource_types: List[str] = None,
         start_time: int = None,
     ):
-        # The end time of the query. UNIX timestamp, in milliseconds.
+        # The end time of the query. The value is a UNIX timestamp in milliseconds.
         self.end_time = end_time
-        # The list of instance IDs in JSON array format.
+        # The list of instance IDs. The value is a JSON array.
         self.instance_ids = instance_ids
-        # The list of time periods in JSON array format. Each element is a `PeriodParam` object.
+        # The list of time periods. The value is a JSON array, and each element is a PeriodParam object.
         self.periods = periods
-        # The list of resource types in JSON array format.
+        # The list of resource types. The value is a JSON array.
         self.resource_types = resource_types
-        # The start time of the query. UNIX timestamp, in milliseconds.
+        # The start time of the query. The value is a UNIX timestamp in milliseconds.
         self.start_time = start_time
 
     def validate(self):
@@ -85,9 +85,9 @@ class DescribeDeductionStatisticRequestPeriods(DaraModel):
         base_time: str = None,
         period_unit: str = None,
     ):
-        # The base time in the YYYY-MM-DD format.
+        # The base time. The format is YYYY-MM-DD.
         self.base_time = base_time
-        # The time period unit. For more information, see the `PeriodUnit` enumeration.
+        # The unit of the time period. For more information, see the PeriodUnit enum.
         self.period_unit = period_unit
 
     def validate(self):

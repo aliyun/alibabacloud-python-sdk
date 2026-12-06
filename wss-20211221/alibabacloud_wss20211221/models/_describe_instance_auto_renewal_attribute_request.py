@@ -19,19 +19,19 @@ class DescribeInstanceAutoRenewalAttributeRequest(DaraModel):
         resource_type_list: List[str] = None,
         search_region_id: str = None,
     ):
-        # The auto-renewal status. Valid values: true (auto-renewal enabled) and false (auto-renewal disabled).
+        # The auto-renewal status. Valid values: true: Auto-renewal is enabled. false: Auto-renewal is disabled.
         self.auto_renewal = auto_renewal
-        # The list of instance IDs for which to query the auto-renewal status.
+        # The list of instance IDs for which you want to query the auto-renewal status.
         self.instance_id_list = instance_id_list
-        # The maximum number of entries to return per query.
+        # The maximum number of records to return for a single query.
         self.max_results = max_results
-        # The mark for paging. Leave this parameter empty for the first query. For subsequent paging, pass the NextToken value returned in the previous response as is. Do not construct or decode the value.
+        # The token for the paging query. Leave this parameter empty for the first query. For subsequent queries, pass the NextToken value returned in the previous response as is. Do not construct or decode the value.
         self.next_token = next_token
         # The page number. Default value: 1.
         self.page_no = page_no
         # The maximum number of entries per page. Maximum value: 500. Default value: 20.
         self.page_size = page_size
-        # The resource type. Valid value: CorePackage (core-hour package).
+        # The resource type. Valid value: CorePackage for core-hour packages.
         self.resource_type = resource_type
         # The list of resource types.
         self.resource_type_list = resource_type_list

@@ -38,9 +38,9 @@ class DescribePackageDeductionsRequest(DaraModel):
         self.agent_types = agent_types
         # The business type.
         self.biz_type = biz_type
-        # The WUYING user ID. You can obtain it by calling the GetLoginToken operation. The response parameter is WyId.
+        # The WUYING user ID. You can obtain this ID by calling the GetLoginToken operation. The response parameter is WyId.
         self.consume_wy_id = consume_wy_id
-        # The WUYING user ID. You can obtain it by calling the GetLoginToken operation. The response parameter is WyId.
+        # The WUYING user ID. You can obtain this ID by calling the GetLoginToken operation. The response parameter is WyId.
         self.consume_wy_ids = consume_wy_ids
         # The request ID.
         self.deduction_request_id = deduction_request_id
@@ -48,13 +48,13 @@ class DescribePackageDeductionsRequest(DaraModel):
         self.deduction_types = deduction_types
         # The end time of the query. The time is a UNIX timestamp in milliseconds.
         self.end_time = end_time
-        # The list of resource group types.
+        # The list of group resource types.
         self.group_resource_types = group_resource_types
         # The instance ID, such as ecd-xxx.
         self.instance_id = instance_id
         # The instance ID type.
         self.instance_id_type = instance_id_type
-        # The list of Cloud Desktop IDs. If this field is specified, the PackageIds field is required.
+        # The list of cloud desktop IDs. If this parameter is specified, the PackageIds parameter is required.
         self.instance_ids = instance_ids
         # The model name.
         self.model = model
@@ -62,7 +62,7 @@ class DescribePackageDeductionsRequest(DaraModel):
         self.package_ids = package_ids
         # The current page number. Default value: 1.
         self.page_num = page_num
-        # The paging Settings for the number of entries to return on each page in a paged query. Maximum value: 100.
+        # The number of entries per page in the paging settings for a paged query. Maximum value: 100.
         self.page_size = page_size
         # The resource type.
         self.resource_type = resource_type
@@ -74,7 +74,7 @@ class DescribePackageDeductionsRequest(DaraModel):
         self.run_id_list = run_id_list
         # The start time of the query. The time is a UNIX timestamp in milliseconds.
         self.start_time = start_time
-        # The WUYING user ID. You can obtain it by calling the GetLoginToken operation. The response parameter is WyId.
+        # The WUYING user ID. You can obtain this ID by calling the GetLoginToken operation. The response parameter is WyId.
         self.wy_id = wy_id
 
     def validate(self):

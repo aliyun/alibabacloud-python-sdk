@@ -18,25 +18,25 @@ class DescribeInstancesRequest(DaraModel):
         resource_type: str = None,
         state_list: List[str] = None,
     ):
-        # The list of sold instance IDs, which is used to specify the instances for this operation.
+        # The list of sold instance IDs. This parameter is used to specify the instances for the current operation.
         self.instance_ids = instance_ids
-        # The maximum number of records to return per query.
+        # The maximum number of entries to return per query.
         self.max_results = max_results
-        # The pagination token. Leave it empty for the first query. For subsequent queries, pass the NextToken value returned in the previous response as is. Do not construct or decode it yourself.
+        # The pagination token for the paged query. Leave this parameter empty for the first query. For subsequent queries, pass the NextToken value returned in the previous response as is. Do not construct or decode the value.
         self.next_token = next_token
         # Specifies whether to query only instances that are not associated with a business resource ID. Valid values:
         # - true: Queries only unassociated instances.
-        # - false or empty: Does not filter by this condition.
+        # - false or not specified: Does not filter by this condition.
         self.no_resource_id = no_resource_id
-        # The list of instance property names to be filtered.
+        # The list of instance property names for filtering.
         self.property_key_list = property_key_list
         # The list of associated business resource IDs.
         self.resource_ids = resource_ids
-        # The resource type. For example, CorePackage indicates a core-hour package. It must be consistent with the resource type of the target instance.
+        # The resource type. For example, CorePackage indicates a core-hour package. The value must be the same as the resource type of the target instance.
         # 
         # This parameter is required.
         self.resource_type = resource_type
-        # The list of instance statuses used for filtering. You can use NORMAL, DELETED, PENDING, and EXPIRED. ARCHIVED indicates the historical archived status.
+        # The list of instance statuses for filtering. Valid values: NORMAL, DELETED, PENDING, EXPIRED, and ARCHIVED. ARCHIVED indicates the historical archived status.
         self.state_list = state_list
 
     def validate(self):

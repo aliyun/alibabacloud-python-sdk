@@ -60,7 +60,7 @@ class DescribeCreditUsageInfoResponseBodyUsageInfoList(DaraModel):
     ):
         # The usage data details.
         self.usage_info = usage_info
-        # The primary key for usage. The value is `aliUid` when `UsageType` is `User`, the credit package instance ID when `UsageType` is `CreditPackage`, and the agent ID when `UsageType` is `Agent`.
+        # The primary key for usage. The value is `aliUid` when `UsageType=User`, the credit package instance ID when `UsageType=CreditPackage`, and `AgentId` when `UsageType=Agent`.
         self.usage_info_key = usage_info_key
 
     def validate(self):
@@ -119,13 +119,13 @@ class DescribeCreditUsageInfoResponseBodyUsageInfoListUsageInfo(DaraModel):
         warn_percent: int = None,
         week_used_credit: int = None,
     ):
-        # The number of currently available instances for the reported resources.
+        # The number of currently available instances for the registered resources.
         self.available_amount = available_amount
         # The list of contact group names.
         self.contact_group_names = contact_group_names
         # The hourly consumption samples of the current credit package.
         self.credit_trend_list = credit_trend_list
-        # The time when the current instance expires, in the `YYYY-MM-DD HH:mm:ss` format.
+        # The time when the current instance expires, in the YYYY-MM-DD HH:mm:ss format.
         self.current_instance_expired_time = current_instance_expired_time
         # The instance ID of the currently active credit package.
         self.current_instance_id = current_instance_id
@@ -137,17 +137,17 @@ class DescribeCreditUsageInfoResponseBodyUsageInfoListUsageInfo(DaraModel):
         self.current_used_credit = current_used_credit
         # The credit usage in the last day.
         self.day_used_credit = day_used_credit
-        # The last trigger time.
+        # The last triggered time.
         self.last_triggered_at = last_triggered_at
-        # The credit quota for the current period.
+        # The credit quota in the current period.
         self.period_credit_quota = period_credit_quota
-        # The pay-as-you-go credits consumed in the current period.
+        # The pay-as-you-go credit consumption in the current period.
         self.period_pay_go_used_credit = period_pay_go_used_credit
-        # The shared credits consumed in the current period.
+        # The shared credit consumption in the current period.
         self.period_shared_used_credit = period_shared_used_credit
         # The shared credit quota in the current active period.
         self.period_total_credit = period_total_credit
-        # The total credits consumed in the current period.
+        # The total credit consumption in the current period.
         self.period_total_used_credit = period_total_used_credit
         # The shared credit usage in the current active period.
         self.period_used_credit = period_used_credit
@@ -155,9 +155,9 @@ class DescribeCreditUsageInfoResponseBodyUsageInfoListUsageInfo(DaraModel):
         self.remain_credit = remain_credit
         # The remaining credit information.
         self.remain_credit_info = remain_credit_info
-        # The used quota for today.
+        # The used quota today.
         self.today_used = today_used
-        # The cumulative total credits.
+        # The total cumulative credits.
         self.total_credit = total_credit
         # The cumulative used quota.
         self.total_used = total_used
@@ -343,7 +343,7 @@ class DescribeCreditUsageInfoResponseBodyUsageInfoListUsageInfoRemainCreditInfo(
         deducting_amount: int = None,
         pending_amount: int = None,
     ):
-        # The number of instances being deducted.
+        # The number of instances currently being deducted.
         self.deducting_amount = deducting_amount
         # The number of instances pending to take effect.
         self.pending_amount = pending_amount

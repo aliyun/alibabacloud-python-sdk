@@ -12,7 +12,7 @@ class CreateMultiOrderResponseBody(DaraModel):
         order_ids: List[int] = None,
         request_id: str = None,
     ):
-        # The list of order IDs.
+        # The order IDs.
         self.order_ids = order_ids
         # The request ID.
         self.request_id = request_id

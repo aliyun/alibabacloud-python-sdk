@@ -53,11 +53,11 @@ class DescribeDeductionStatisticResponseBodyData(DaraModel):
         deductions: List[main_models.DescribeDeductionStatisticResponseBodyDataDeductions] = None,
         usages: List[main_models.DescribeDeductionStatisticResponseBodyDataUsages] = None,
     ):
-        # **The list of available core-hour package resources.**
+        # **The active core-hour package resources.**
         self.available_core_packages = available_core_packages
-        # The deduction details.
+        # The details of the deduction data.
         self.deductions = deductions
-        # **The list of usage records.**
+        # **The usage list.**
         self.usages = usages
 
     def validate(self):
@@ -125,7 +125,7 @@ class DescribeDeductionStatisticResponseBodyDataUsages(DaraModel):
         period: str = None,
         resource_type: str = None,
     ):
-        # **The consumption duration, in seconds.**
+        # **The consumption duration in seconds.**
         self.consume_second = consume_second
         # **The time period.**
         self.period = period
@@ -171,9 +171,9 @@ class DescribeDeductionStatisticResponseBodyDataDeductions(DaraModel):
         deduction_date: str = None,
         resource_type: str = None,
     ):
-        # The consumption duration, in seconds.
+        # The consumption duration in seconds.
         self.consume_second = consume_second
-        # The deduction date in the YYYY-MM-DD format.
+        # The deduction date. The format is YYYY-MM-DD.
         self.deduction_date = deduction_date
         # The resource type.
         self.resource_type = resource_type
@@ -230,25 +230,25 @@ class DescribeDeductionStatisticResponseBodyDataAvailableCorePackages(DaraModel)
     ):
         # The Alibaba Cloud UID.
         self.ali_uid = ali_uid
-        # The creation time in the YYYY-MM-DD HH:mm:ss format.
+        # The creation time. The format is YYYY-MM-DD HH:mm:ss.
         self.create_time = create_time
-        # The end time in the YYYY-MM-DD HH:mm:ss format.
+        # The end time. The format is YYYY-MM-DD HH:mm:ss.
         self.end_time = end_time
-        # The expiration time in the YYYY-MM-DD HH:mm:ss format.
+        # The expiration time. The format is YYYY-MM-DD HH:mm:ss.
         self.expired_time = expired_time
         # The group ID.
         self.group_id = group_id
         # The group resource type.
         self.group_resource_type = group_resource_type
-        # Indicates whether LingXiao is excluded.
+        # Specifies whether Lingxiao is not used.
         self.no_lx = no_lx
-        # The source when LingXiao is excluded.
+        # The source when Lingxiao is not used.
         self.no_lx_source = no_lx_source
         # The resource ID.
         self.resource_id = resource_id
         # The group resource type.
         self.resource_type = resource_type
-        # The start time in the YYYY-MM-DD HH:mm:ss format.
+        # The start time. The format is YYYY-MM-DD HH:mm:ss.
         self.start_time = start_time
         # The status.
         self.status = status

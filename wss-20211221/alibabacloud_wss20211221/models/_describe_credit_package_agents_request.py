@@ -15,15 +15,15 @@ class DescribeCreditPackageAgentsRequest(DaraModel):
         max_results: int = None,
         next_token: str = None,
     ):
-        # A JSON string of the AgentId list. Example: `["agent-1","agent-2"]`.
+        # The JSON string of the agent ID list. Example: `["agent-1","agent-2"]`.
         self.agent_ids = agent_ids
         # The agent type. Valid values: `CREDIT_PACKAGE`, `JVS_CLAW`, `OPEN_CLAW`, and `JVS_COPILOT`.
         self.agent_type = agent_type
         # The business type.
         self.biz_type = biz_type
-        # The number of entries per page.
+        # The maximum number of entries per page.
         self.max_results = max_results
-        # The pagination token. Set this parameter to an empty string for the first request. For subsequent requests, use the `nextToken` value from the previous response.
+        # The pagination token. Leave this parameter empty for the first request. For subsequent requests, use the `nextToken` value returned in the previous response.
         self.next_token = next_token
 
     def validate(self):

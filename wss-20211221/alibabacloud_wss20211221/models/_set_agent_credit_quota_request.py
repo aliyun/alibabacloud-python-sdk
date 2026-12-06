@@ -15,18 +15,18 @@ class SetAgentCreditQuotaRequest(DaraModel):
         credit_quota: int = None,
         scene_type: str = None,
     ):
-        # The list of Agent IDs.
+        # The list of agent IDs.
         self.agent_ids = agent_ids
-        # The Agent type.
+        # The agent type.
         self.agent_type = agent_type
         # The business type.
         self.biz_type = biz_type
         # The credit quota.
         self.credit_quota = credit_quota
-        # The operator scenarios type. Valid values:
-        # - If this parameter is not specified or is set to NaturalMonthlyOwn: calendar month exclusive.
-        # - JzYearlyShare: Jiaozi yearly shared.
-        # - JzYearlyOwn: Jiaozi yearly exclusive.
+        # The type of operator scenarios. Valid values:
+        # - NaturalMonthlyOwn or not specified: natural monthly exclusive
+        # - JzYearlyShare: Jz yearly shared
+        # - JzYearlyOwn: Jz yearly exclusive
         self.scene_type = scene_type
 
     def validate(self):

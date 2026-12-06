@@ -18,15 +18,15 @@ class DescribeAICallDetailsResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The list of AI invocation details on the current page. If no records exist, an empty array is returned.
+        # The list of AI invocation details on the current page. If no records are found, an empty array is returned.
         self.call_details = call_details
         # The current page number.
         self.page_number = page_number
         # The number of entries per page.
         self.page_size = page_size
-        # The actual end time of the query, in ISO 8601 format and UTC+08:00 time zone. Reuse this value when you turn pages.
+        # The actual end time of the query, in the ISO 8601 standard and UTC+08:00 time zone. Reuse this value when you turn pages.
         self.query_end_time = query_end_time
-        # The actual start time of the query, in ISO 8601 format and UTC+08:00 time zone. Reuse this value when you turn pages.
+        # The actual start time of the query, in the ISO 8601 standard and UTC+08:00 time zone. Reuse this value when you turn pages.
         self.query_start_time = query_start_time
         # The request ID of the current API operation, which is used to troubleshoot issues.
         self.request_id = request_id
@@ -101,8 +101,10 @@ class DescribeAICallDetailsResponseBodyCallDetails(DaraModel):
     def __init__(
         self,
         agent_type: str = None,
+        batch_id: str = None,
         call_status: str = None,
         call_time: str = None,
+        call_type: str = None,
         first_token_latency_ms: int = None,
         gateway_region: str = None,
         http_status_code: int = None,
@@ -112,33 +114,44 @@ class DescribeAICallDetailsResponseBodyCallDetails(DaraModel):
         points: str = None,
         points_breakdown: main_models.DescribeAICallDetailsResponseBodyCallDetailsPointsBreakdown = None,
         request_id: str = None,
+        upstream_request_id: str = None,
         wy_id: str = None,
     ):
         # The product or agent type associated with the invocation, which retains the original value from the deduction record. If no match is found or the query fails, this parameter is not returned.
         self.agent_type = agent_type
-        # The invocation status. Valid values: SUCCESS (successful, HTTP 2xx), RATE_LIMITED (throttled, HTTP 429), TIMEOUT (timed out, HTTP 504), and FAILED (other failure statuses).
+        # The ID of the batch task to which the invocation belongs. Multiple sub-requests under the same task share the same BatchId.
+        self.batch_id = batch_id
+        # The invocation status. Valid values:
+        # - SUCCESS: The invocation is successful (HTTP 2xx).
+        # - RATE_LIMITED: The invocation is throttled (429).
+        # - TIMEOUT: The invocation times out (504).
+        # - FAILED: The invocation fails due to other reasons.
         self.call_status = call_status
-        # The time of the model invocation log, in ISO 8601 format and UTC+08:00 time zone.
+        # The time of the model invocation log, in the ISO 8601 standard and UTC+08:00 time zone.
         self.call_time = call_time
-        # The latency of the first token, in milliseconds. If the invocation fails or no first token data exists, this parameter is empty.
+        # The source type of the invocation. This is not the success or failure status.
+        self.call_type = call_type
+        # The latency of the first token, in milliseconds. If the invocation fails or no first token data is available, this parameter is empty.
         self.first_token_latency_ms = first_token_latency_ms
         # The actual data region of the invocation log.
         self.gateway_region = gateway_region
         # The HTTP status code returned by the AI gateway.
         self.http_status_code = http_status_code
-        # The number of original input tokens. If no valid data exists, this parameter is empty.
+        # The number of original input tokens. If no valid data is available, this parameter is empty.
         self.input_token = input_token
         # The instance ID of the product associated with the model invocation.
         self.instance_id = instance_id
         # The ID of the actually invoked model. If the actual model is missing, the requested model is used as a fallback.
         self.model = model
-        # The actual deducted points matched, returned as a decimal string. A true zero value is returned as 0. If no match is found or the query fails, this parameter is not returned. Do not treat a missing value as zero.
+        # The actual deducted points that are matched, returned as a decimal string. A true zero value is returned as 0. If no match is found or the query fails, this parameter is not returned. Do not treat a missing value as zero.
         self.points = points
-        # The point breakdown of the matched deduction record for this invocation, which comes from the same record as Points. If valid details are missing, this object is not returned. If the object exists, all five point types are returned. The sum of the five point types equals Points, and a true zero value is returned as the string 0.
+        # The point composition of the matched deduction record for this invocation, which comes from the same record as Points. If valid details are missing, this object is not returned. If the object exists, all five point items are returned. The sum of the five items equals Points, and a true zero value is returned as the string 0.
         self.points_breakdown = points_breakdown
-        # The request ID of the AI gateway invocation, which is different from the request ID of the outer API operation.
+        # The request ID of the AI gateway invocation. This ID is different from the request ID of the outer API operation.
         self.request_id = request_id
-        # The ID of the user who initiated the model invocation. If no valid data exists, this parameter is empty.
+        # The upstream request ID of a single sub-request, which corresponds to response.request_id in the batch result file. This ID is used to associate results and troubleshoot upstream issues.
+        self.upstream_request_id = upstream_request_id
+        # The ID of the user who initiated the model invocation. If no valid data is available, this parameter is empty.
         self.wy_id = wy_id
 
     def validate(self):
@@ -153,11 +166,17 @@ class DescribeAICallDetailsResponseBodyCallDetails(DaraModel):
         if self.agent_type is not None:
             result['AgentType'] = self.agent_type
 
+        if self.batch_id is not None:
+            result['BatchId'] = self.batch_id
+
         if self.call_status is not None:
             result['CallStatus'] = self.call_status
 
         if self.call_time is not None:
             result['CallTime'] = self.call_time
+
+        if self.call_type is not None:
+            result['CallType'] = self.call_type
 
         if self.first_token_latency_ms is not None:
             result['FirstTokenLatencyMs'] = self.first_token_latency_ms
@@ -186,6 +205,9 @@ class DescribeAICallDetailsResponseBodyCallDetails(DaraModel):
         if self.request_id is not None:
             result['RequestId'] = self.request_id
 
+        if self.upstream_request_id is not None:
+            result['UpstreamRequestId'] = self.upstream_request_id
+
         if self.wy_id is not None:
             result['WyId'] = self.wy_id
 
@@ -196,11 +218,17 @@ class DescribeAICallDetailsResponseBodyCallDetails(DaraModel):
         if m.get('AgentType') is not None:
             self.agent_type = m.get('AgentType')
 
+        if m.get('BatchId') is not None:
+            self.batch_id = m.get('BatchId')
+
         if m.get('CallStatus') is not None:
             self.call_status = m.get('CallStatus')
 
         if m.get('CallTime') is not None:
             self.call_time = m.get('CallTime')
+
+        if m.get('CallType') is not None:
+            self.call_type = m.get('CallType')
 
         if m.get('FirstTokenLatencyMs') is not None:
             self.first_token_latency_ms = m.get('FirstTokenLatencyMs')
@@ -229,6 +257,9 @@ class DescribeAICallDetailsResponseBodyCallDetails(DaraModel):
 
         if m.get('RequestId') is not None:
             self.request_id = m.get('RequestId')
+
+        if m.get('UpstreamRequestId') is not None:
+            self.upstream_request_id = m.get('UpstreamRequestId')
 
         if m.get('WyId') is not None:
             self.wy_id = m.get('WyId')

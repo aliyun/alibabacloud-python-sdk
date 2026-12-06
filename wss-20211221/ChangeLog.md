@@ -1,3 +1,9 @@
+2026-12-06 Version: 1.9.1
+- Update API DescribeAICallDetails: add response parameters Body.CallDetails.$.BatchId.
+- Update API DescribeAICallDetails: add response parameters Body.CallDetails.$.CallType.
+- Update API DescribeAICallDetails: add response parameters Body.CallDetails.$.UpstreamRequestId.
+
+
 2026-11-12 Version: 1.9.0
 - Generated python 2021-12-21 for wss.
 
