@@ -22,15 +22,16 @@ class CreateAppInstanceTicketResponseBody(DaraModel):
         root_error_msg: str = None,
         synchro: bool = None,
     ):
-        # The detailed reasons for access denial.
+        # The detailed reasons for the access denial.
         self.access_denied_detail = access_denied_detail
         # Specifies whether retries are allowed.
         self.allow_retry = allow_retry
-        # The application name.
+        # The app name.
         self.app_name = app_name
         # The dynamic error code.
         self.dynamic_code = dynamic_code
-        # The dynamic error message, which is used to replace `%s` in the error message of the **ErrMessage** response parameter. If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, the **DtsJobId** request parameter is invalid.
+        # The dynamic error message, which is used to replace `%s` in the **ErrMessage** response parameter.
+        # > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, it indicates that the **DtsJobId** request parameter is invalid.
         self.dynamic_message = dynamic_message
         # The returned error parameters.
         self.error_args = error_args
@@ -143,11 +144,11 @@ class CreateAppInstanceTicketResponseBodyModule(DaraModel):
         refresh_token_value: str = None,
         uuid: str = None,
     ):
-        # The time when the access token expires.
+        # The expiration time of the access token.
         self.access_token_expires_at = access_token_expires_at
-        # The time when the access token was issued.
+        # The issuance time of the access token.
         self.access_token_issued_at = access_token_issued_at
-        # The access token value.
+        # The value of the access token.
         self.access_token_value = access_token_value
         # The user ID.
         self.aliyun_pk = aliyun_pk
@@ -159,11 +160,11 @@ class CreateAppInstanceTicketResponseBodyModule(DaraModel):
         self.bid = bid
         # The user ID.
         self.parent_pk = parent_pk
-        # The time when the refresh token expires.
+        # The expiration time of the refresh token.
         self.refresh_token_expires_at = refresh_token_expires_at
-        # The time when the refresh token was issued.
+        # The issuance time of the refresh token.
         self.refresh_token_issued_at = refresh_token_issued_at
-        # The refresh token value.
+        # The value of the refresh token.
         self.refresh_token_value = refresh_token_value
         # The external unique identifier.
         self.uuid = uuid

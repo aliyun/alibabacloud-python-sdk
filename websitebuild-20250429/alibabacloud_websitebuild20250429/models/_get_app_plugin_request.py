@@ -9,7 +9,7 @@ class GetAppPluginRequest(DaraModel):
         self,
         plugin_id: str = None,
     ):
-        # The ID of the gateway plugin.
+        # The ID of the gateway plug-in.
         self.plugin_id = plugin_id
 
     def validate(self):

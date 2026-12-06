@@ -22,18 +22,18 @@ class BindAppDomainResponseBody(DaraModel):
         root_error_msg: str = None,
         synchro: bool = None,
     ):
-        # The detailed reason why access was denied.
+        # The detailed reason why access is denied.
         self.access_denied_detail = access_denied_detail
-        # Indicates whether retry is allowed.
+        # Indicates whether retries are allowed.
         self.allow_retry = allow_retry
         # The application name.
         self.app_name = app_name
         # The error code.
         self.dynamic_code = dynamic_code
-        # The dynamic error message, which is used to replace the **%s** placeholder in the **ErrMessage** response parameter.
-        # > For example, if **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, the request parameter **DtsJobId** is invalid.
+        # The dynamic error message, which is used to replace the **%s** in the **ErrMessage** error message of the response parameter.
+        # > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, it indicates that the value of the request parameter **DtsJobId** is invalid.
         self.dynamic_message = dynamic_message
-        # The error parameters.
+        # The returned error parameters.
         self.error_args = error_args
         # The data table module.
         # 
@@ -41,9 +41,9 @@ class BindAppDomainResponseBody(DaraModel):
         # 
         # - ExperimentTool: experiment tool table
         # 
-        # - DataDiagnosis: data diagnostics
+        # - DataDiagnosis: data diagnosis
         self.module = module
-        # The unique ID of the request.
+        # The unique identifier of the request.
         self.request_id = request_id
         # The error code.
         self.root_error_code = root_error_code
@@ -140,9 +140,9 @@ class BindAppDomainResponseBodyModule(DaraModel):
         dns_conflict: main_models.BindAppDomainResponseBodyModuleDnsConflict = None,
         success: bool = None,
     ):
-        # The DNS conflict information. This parameter is returned when a conflict is detected during synchronous verification.
+        # The DNS conflict information, which is returned when a conflict is detected during synchronous verification.
         self.dns_conflict = dns_conflict
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -181,11 +181,11 @@ class BindAppDomainResponseBodyModuleDnsConflict(DaraModel):
         message: str = None,
         records: List[main_models.BindAppDomainResponseBodyModuleDnsConflictRecords] = None,
     ):
-        # Indicates whether automatic overwrite is supported. A value of true indicates the current Alibaba Cloud account, and a value of false indicates other accounts.
+        # Indicates whether automatic overwrite is supported. A value of true indicates that the domain name belongs to the current Alibaba Cloud account, and a value of false indicates that it belongs to another account.
         self.can_auto_resolve = can_auto_resolve
         # Indicates whether a conflict exists.
         self.has_conflict = has_conflict
-        # The user-facing prompt message. Different guidance text is generated based on the scenario.
+        # The user-facing prompt message, which generates different guidance text based on the scenario.
         self.message = message
         # The list of conflicting DNS records. This reuses the existing AppDomainDnsRecordDTO.
         self.records = records

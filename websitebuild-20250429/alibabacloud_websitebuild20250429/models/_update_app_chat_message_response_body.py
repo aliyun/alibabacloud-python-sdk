@@ -22,16 +22,16 @@ class UpdateAppChatMessageResponseBody(DaraModel):
         root_error_msg: str = None,
         synchro: bool = None,
     ):
-        # The detailed reasons for access denial.
+        # The detailed reason why access is denied.
         self.access_denied_detail = access_denied_detail
         # Indicates whether retries are allowed.
         self.allow_retry = allow_retry
         # The app name.
         self.app_name = app_name
-        # The dynamic code. This parameter is not used and can be ignored.
+        # The dynamic code. This field is currently unused and can be ignored.
         self.dynamic_code = dynamic_code
-        # The dynamic error message, which is used to replace `%s` in the **ErrMessage** error message.
-        # > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, it indicates that the request parameter **DtsJobId** is invalid.
+        # The dynamic error message, which is used to replace the `%s` placeholder in the **ErrMessage** response parameter.
+        # > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, it indicates that the **DtsJobId** request parameter is invalid.
         self.dynamic_message = dynamic_message
         # The error parameters.
         self.error_args = error_args
@@ -163,7 +163,7 @@ class UpdateAppChatMessageResponseBodyModule(DaraModel):
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mm:ss.SSSZ
         self.gmt_create_time = gmt_create_time
-        # The update time in ISO 8601 format in the UTC time zone.
+        # The modification time in ISO 8601 format in the UTC time zone.
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mm:ss.SSSZ
         self.gmt_modified_time = gmt_modified_time
@@ -171,24 +171,25 @@ class UpdateAppChatMessageResponseBodyModule(DaraModel):
         self.message_id = message_id
         # The business extension metadata in map format. The value must be a JSON string.
         self.meta_data = meta_data
-        # The probability of not wearing a mask, uniform, or hat.
+        # The probability of not wearing a mask, work clothes, or hat.
         self.no = no
         # The role of the conversation participant. Valid values:
         # 
-        # - user: User
+        # - user: user
         # 
-        # - assistant: Assistant
+        # - assistant: assistant
         # 
-        # - system: System
-        # - function: Function
+        # - system: system
         # 
-        # - plugin: Plug-in
+        # - function: function
         # 
-        # - tool: Tool
+        # - plugin: plug-in
+        # 
+        # - tool: tool
         self.role = role
         # The section ID of the check item.
         self.section_id = section_id
-        # The site ID. You can obtain the site ID by calling the [ListSites](~~ListSites~~) operation.
+        # The site ID.
         self.site_id = site_id
         # The file type.
         self.type = type

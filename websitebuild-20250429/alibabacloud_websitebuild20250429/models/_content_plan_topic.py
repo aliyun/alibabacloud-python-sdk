@@ -12,37 +12,50 @@ class ContentPlanTopic(DaraModel):
         article_conversation_id: str = None,
         article_id: str = None,
         article_status: str = None,
+        delivery_mode: str = None,
         diagnosis_references: List[str] = None,
         direction: str = None,
         fail_reason: str = None,
+        needs_attention: bool = None,
+        origin_type: str = None,
         plan_id: str = None,
         project_id: str = None,
         rationale: str = None,
         recommended_channels: List[str] = None,
         scheduled_at: str = None,
         skip_reason: str = None,
+        social_status: str = None,
         status: str = None,
         title: str = None,
         topic_id: str = None,
+        website_draft_id: str = None,
+        website_id: str = None,
+        website_status: str = None,
         writing_direction: str = None,
     ):
-        # The article generation session ID.
+        # The session ID for article generation.
         self.article_conversation_id = article_conversation_id
-        # The generated article ID.
+        # The ID of the generated article.
         self.article_id = article_id
-        # The status of the associated article. Valid values: DRAFT, PUBLISHED, and PUBLISH_FAILED. This parameter is empty if the article is not generated.
+        # The status of the associated article. Valid values: DRAFT, PUBLISHED, and PUBLISH_FAILED. This field is empty if no article is generated.
         self.article_status = article_status
-        # The GEO diagnostic item references.
+        # The delivery mode inherited from the plan. Valid values: SOCIAL, WEBSITE, and BOTH. Historical and unplanned manual entries default to SOCIAL.
+        self.delivery_mode = delivery_mode
+        # The GEO diagnostic references.
         self.diagnosis_references = diagnosis_references
         # The content direction.
         self.direction = direction
-        # The reason for the execution failure.
+        # The reason for execution failure.
         self.fail_reason = fail_reason
+        # Specifies whether user action is still required. Ignored or successful channels are not counted as pending tasks.
+        self.needs_attention = needs_attention
+        # The origin type. Valid values: PLAN for full-term plans and MANUAL for manual scheduling.
+        self.origin_type = origin_type
         # The content plan ID.
         self.plan_id = plan_id
-        # The workspace ID. This refers to the GEO workspace for brand marketing, which is the appWorkspaceId.
+        # The workspace ID, which refers to the appWorkspaceId for GEO workspaces of the brand marketing type.
         self.project_id = project_id
-        # The rationale for topic selection.
+        # The topic rationale.
         self.rationale = rationale
         # The recommended publishing channels.
         self.recommended_channels = recommended_channels
@@ -50,13 +63,21 @@ class ContentPlanTopic(DaraModel):
         self.scheduled_at = scheduled_at
         # The reason for skipping.
         self.skip_reason = skip_reason
+        # The social media delivery status. Valid values: PENDING, RUNNING, FAILED, SUCCESS, and IGNORED. This field is empty if no record exists. Platform drafts are not considered successful.
+        self.social_status = social_status
         # The topic status.
         self.status = status
         # The content title.
         self.title = title
         # The topic ID.
         self.topic_id = topic_id
-        # The writing direction, which only describes the structure and perspective.
+        # The channel draft ID bound to the website delivery. This field is empty if no draft is created or no record exists.
+        self.website_draft_id = website_draft_id
+        # The website target ID for the entry. If delivery exists, the bound website is used. If no article is generated, the plan configuration is inherited.
+        self.website_id = website_id
+        # The website delivery status. Valid values: PENDING, RUNNING, UNKNOWN, FAILED, SUCCESS, and IGNORED. This field is empty if no record exists.
+        self.website_status = website_status
+        # The writing direction, which describes only the structure and perspective.
         self.writing_direction = writing_direction
 
     def validate(self):
@@ -76,6 +97,9 @@ class ContentPlanTopic(DaraModel):
         if self.article_status is not None:
             result['ArticleStatus'] = self.article_status
 
+        if self.delivery_mode is not None:
+            result['DeliveryMode'] = self.delivery_mode
+
         if self.diagnosis_references is not None:
             result['DiagnosisReferences'] = self.diagnosis_references
 
@@ -84,6 +108,12 @@ class ContentPlanTopic(DaraModel):
 
         if self.fail_reason is not None:
             result['FailReason'] = self.fail_reason
+
+        if self.needs_attention is not None:
+            result['NeedsAttention'] = self.needs_attention
+
+        if self.origin_type is not None:
+            result['OriginType'] = self.origin_type
 
         if self.plan_id is not None:
             result['PlanId'] = self.plan_id
@@ -103,6 +133,9 @@ class ContentPlanTopic(DaraModel):
         if self.skip_reason is not None:
             result['SkipReason'] = self.skip_reason
 
+        if self.social_status is not None:
+            result['SocialStatus'] = self.social_status
+
         if self.status is not None:
             result['Status'] = self.status
 
@@ -111,6 +144,15 @@ class ContentPlanTopic(DaraModel):
 
         if self.topic_id is not None:
             result['TopicId'] = self.topic_id
+
+        if self.website_draft_id is not None:
+            result['WebsiteDraftId'] = self.website_draft_id
+
+        if self.website_id is not None:
+            result['WebsiteId'] = self.website_id
+
+        if self.website_status is not None:
+            result['WebsiteStatus'] = self.website_status
 
         if self.writing_direction is not None:
             result['WritingDirection'] = self.writing_direction
@@ -128,6 +170,9 @@ class ContentPlanTopic(DaraModel):
         if m.get('ArticleStatus') is not None:
             self.article_status = m.get('ArticleStatus')
 
+        if m.get('DeliveryMode') is not None:
+            self.delivery_mode = m.get('DeliveryMode')
+
         if m.get('DiagnosisReferences') is not None:
             self.diagnosis_references = m.get('DiagnosisReferences')
 
@@ -136,6 +181,12 @@ class ContentPlanTopic(DaraModel):
 
         if m.get('FailReason') is not None:
             self.fail_reason = m.get('FailReason')
+
+        if m.get('NeedsAttention') is not None:
+            self.needs_attention = m.get('NeedsAttention')
+
+        if m.get('OriginType') is not None:
+            self.origin_type = m.get('OriginType')
 
         if m.get('PlanId') is not None:
             self.plan_id = m.get('PlanId')
@@ -155,6 +206,9 @@ class ContentPlanTopic(DaraModel):
         if m.get('SkipReason') is not None:
             self.skip_reason = m.get('SkipReason')
 
+        if m.get('SocialStatus') is not None:
+            self.social_status = m.get('SocialStatus')
+
         if m.get('Status') is not None:
             self.status = m.get('Status')
 
@@ -163,6 +217,15 @@ class ContentPlanTopic(DaraModel):
 
         if m.get('TopicId') is not None:
             self.topic_id = m.get('TopicId')
+
+        if m.get('WebsiteDraftId') is not None:
+            self.website_draft_id = m.get('WebsiteDraftId')
+
+        if m.get('WebsiteId') is not None:
+            self.website_id = m.get('WebsiteId')
+
+        if m.get('WebsiteStatus') is not None:
+            self.website_status = m.get('WebsiteStatus')
 
         if m.get('WritingDirection') is not None:
             self.writing_direction = m.get('WritingDirection')

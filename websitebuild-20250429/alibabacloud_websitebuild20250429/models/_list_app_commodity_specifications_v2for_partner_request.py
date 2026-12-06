@@ -10,11 +10,9 @@ class ListAppCommoditySpecificationsV2ForPartnerRequest(DaraModel):
         max_results: int = None,
         next_token: str = None,
     ):
-        # The number of results per query.
-        # 
-        # Valid values: 10 to 100. Default value: 20.
+        # The maximum number of results to return per query. Valid values: 10 to 100. Default value: 20.
         self.max_results = max_results
-        # The token for the next query. This parameter is empty when there is no next query.
+        # The token used to start the next query. This value is empty if there are no more results.
         self.next_token = next_token
 
     def validate(self):

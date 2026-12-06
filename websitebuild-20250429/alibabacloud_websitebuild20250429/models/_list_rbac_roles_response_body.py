@@ -34,13 +34,15 @@ class ListRbacRolesResponseBody(DaraModel):
         self.dynamic_code = dynamic_code
         # The dynamic message. This parameter is not used and can be ignored.
         self.dynamic_message = dynamic_message
-        # The error parameters returned.
+        # The returned error parameters.
         self.error_args = error_args
-        # The maximum number of results per query. Valid values: 10 to 100. Default value: 20.
+        # The maximum number of results returned per query.
+        # 
+        # Valid values: 10 to 100. Default value: 20.
         self.max_results = max_results
         # The response data.
         self.module = module
-        # The token used to start the next query. If there is no next query, this parameter is empty.
+        # The token used to start the next query. This parameter is empty if no subsequent query is available.
         self.next_token = next_token
         # Id of the request
         self.request_id = request_id
@@ -164,13 +166,13 @@ class ListRbacRolesResponseBodyModule(DaraModel):
         self.data = data
         # The decision weight.
         self.next = next
-        # Specifies whether a next page exists.
+        # Indicates whether a next page exists.
         self.next_page = next_page
         # The page size.
         self.page_size = page_size
-        # Specifies whether a previous page exists.
+        # Indicates whether a previous page exists.
         self.pre_page = pre_page
-        # In addition to the pagination limit, the server processes a maximum of the latest 1,000 records for the current query. If the number of results exceeds 1,000, **ResultLimit** is **true**. Narrow the time range and search again. Otherwise, **ResultLimit** is **false**.
+        # In addition to the pagination limit, the server processes a maximum of the latest 1,000 records for the current query. If the number of results exceeds 1,000, **ResultLimit** is **true**. In this case, narrow the time range and search again. Otherwise, **ResultLimit** is **false**.
         self.result_limit = result_limit
         # The total number of entries.
         self.total_item_num = total_item_num
@@ -270,7 +272,7 @@ class ListRbacRolesResponseBodyModuleNext(DaraModel):
         self.created_at = created_at
         # The primary key.
         self.id = id
-        # Specifies whether the private gateway is the default one.
+        # Specifies whether it is the default private gateway.
         self.is_default = is_default
         # Specifies whether the approval template is system-defined. Valid values:
         # - 1: Yes.
@@ -341,12 +343,12 @@ class ListRbacRolesResponseBodyModuleData(DaraModel):
         label: str = None,
         name: str = None,
     ):
-        # The creation date in ISO 8601 format in the UTC time zone.
+        # The creation date. The time is in ISO 8601 format in the UTC time zone.
         self.created_at = created_at
         # The primary key.
         self.id = id
         # Specifies whether the report is the default report. Valid values:
-        # - **0**: Not the default report.
+        # - **0**: Non-default report.
         # - **1**: Default report.
         self.is_default = is_default
         # Specifies whether the approval template is system-defined. Valid values:

@@ -14,7 +14,7 @@ class GetAppPluginConfigForAdminResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The operation status or POP error code.
+        # The API operation status or POP error code.
         self.code = code
         # The additional information.
         self.message = message
@@ -88,7 +88,7 @@ class GetAppPluginConfigForAdminResponseBodyModule(DaraModel):
         self.biz_id = biz_id
         # The creation time.
         self.gmt_create = gmt_create
-        # The modification time.
+        # The update time.
         self.gmt_modified = gmt_modified
         # The primary key.
         self.id = id

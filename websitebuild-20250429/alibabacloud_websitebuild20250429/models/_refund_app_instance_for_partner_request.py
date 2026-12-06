@@ -14,7 +14,7 @@ class RefundAppInstanceForPartnerRequest(DaraModel):
     ):
         # The ID of the website building service.
         self.biz_id = biz_id
-        # The idempotence token.
+        # The idempotency token.
         self.client_token = client_token
         # The reason for the refund.
         self.refund_reason = refund_reason

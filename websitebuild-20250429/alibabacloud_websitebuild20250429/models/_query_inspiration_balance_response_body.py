@@ -22,18 +22,18 @@ class QueryInspirationBalanceResponseBody(DaraModel):
         root_error_msg: str = None,
         synchro: bool = None,
     ):
-        # The detailed reason for the access denial.
+        # The detailed reason why access is denied.
         self.access_denied_detail = access_denied_detail
-        # Specifies whether retries are allowed.
+        # Indicates whether retries are allowed.
         self.allow_retry = allow_retry
-        # The name of the application.
+        # The name of the application to query.
         self.app_name = app_name
         # The dynamic error code.
         self.dynamic_code = dynamic_code
-        # The dynamic error message, which is used to replace `%s` in the **ErrMessage** error message.
-        # > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, it indicates that the request parameter **DtsJobId** is invalid.
+        # The dynamic error message, which is used to replace `%s` in the **ErrMessage** response parameter.
+        # > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, it indicates that the **DtsJobId** request parameter is invalid.
         self.dynamic_message = dynamic_message
-        # The error parameters.
+        # The invalid parameters.
         self.error_args = error_args
         # The response data.
         self.module = module
@@ -43,7 +43,7 @@ class QueryInspirationBalanceResponseBody(DaraModel):
         self.root_error_code = root_error_code
         # The exception message.
         self.root_error_msg = root_error_msg
-        # Specifies whether the processing is synchronous.
+        # Indicates whether synchronous processing is performed.
         self.synchro = synchro
 
     def validate(self):
@@ -138,17 +138,17 @@ class QueryInspirationBalanceResponseBodyModule(DaraModel):
         total_used: int = None,
         total_used_str: str = None,
     ):
-        # The remaining quota (totalQuota - totalUsed).
+        # The remaining quota, which is calculated by subtracting totalUsed from totalQuota.
         self.remaining = remaining
         # The string format of the remaining quota.
         self.remaining_str = remaining_str
-        # The total quota (the sum of initQuota of all valid accounts).
+        # The total quota, which is the sum of the initQuota values of all valid accounts.
         self.total_quota = total_quota
         # The string format of the total quota.
         self.total_quota_str = total_quota_str
-        # The consumed quota (the sum of used of all valid accounts).
+        # The used quota, which is the sum of the used values of all valid accounts.
         self.total_used = total_used
-        # The string format of the consumed quota.
+        # The string format of the used quota.
         self.total_used_str = total_used_str
 
     def validate(self):

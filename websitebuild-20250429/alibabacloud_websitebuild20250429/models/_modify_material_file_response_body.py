@@ -24,9 +24,9 @@ class ModifyMaterialFileResponseBody(DaraModel):
         success: bool = None,
         synchro: bool = None,
     ):
-        # The details of the permission check failure.
+        # The details of the access denial.
         self.access_denied_detail = access_denied_detail
-        # Indicates whether retries are allowed.
+        # Indicates whether a retry is allowed.
         self.allow_retry = allow_retry
         # The application name.
         self.app_name = app_name
@@ -40,7 +40,7 @@ class ModifyMaterialFileResponseBody(DaraModel):
         self.error_code = error_code
         # The error message.
         self.error_msg = error_msg
-        # Indicates whether the update was successful.
+        # Indicates whether the modification was successful.
         self.module = module
         # Id of the request
         self.request_id = request_id

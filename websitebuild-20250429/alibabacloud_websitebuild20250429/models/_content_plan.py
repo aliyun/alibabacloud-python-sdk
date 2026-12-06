@@ -12,6 +12,7 @@ class ContentPlan(DaraModel):
         additional_requirements: str = None,
         analysis_task_id: str = None,
         config_revision: int = None,
+        delivery_mode: str = None,
         diagnosis_completed_at: int = None,
         diagnosis_task_id: str = None,
         diagnosis_type: str = None,
@@ -26,42 +27,47 @@ class ContentPlan(DaraModel):
         summary: str = None,
         superseded_by: str = None,
         timezone: str = None,
+        website_id: str = None,
         weekdays: List[int] = None,
     ):
-        # The additional user comments.
+        # The additional requirements provided by the user.
         self.additional_requirements = additional_requirements
         # The ID of the analysis task used for scheduling.
         self.analysis_task_id = analysis_task_id
-        # The current configuration version of the workspace when the analysis is initiated.
+        # The current configuration version of the business workspace when the analysis is initiated.
         self.config_revision = config_revision
+        # The delivery mode. Valid values: SOCIAL, WEBSITE, and BOTH. Historical plans use SOCIAL.
+        self.delivery_mode = delivery_mode
         # The completion time of the GEO diagnosis, in milliseconds.
         self.diagnosis_completed_at = diagnosis_completed_at
-        # The ID of the GEO diagnostic node.
+        # The GEO diagnosis node ID.
         self.diagnosis_task_id = diagnosis_task_id
-        # The type of the GEO diagnosis.
+        # The GEO diagnosis type.
         self.diagnosis_type = diagnosis_type
-        # The end date of the plan in the yyyy-MM-dd format.
+        # The end date of the plan in yyyy-MM-dd format.
         self.end_date = end_date
-        # The ID of the generation task.
+        # The generation task ID.
         self.generation_task_id = generation_task_id
-        # The ID of the content plan.
+        # The content plan ID.
         self.plan_id = plan_id
-        # The ID of the workspace, which is the GEO workspace for brand marketing and corresponds to the appWorkspaceId.
+        # The business workspace ID, which is the appWorkspaceId for GEO business workspaces of the brand marketing type.
         self.project_id = project_id
-        # The number of scheduled articles, which equals the number of matched generation days.
+        # The number of scheduled articles, which corresponds to the number of matched generation days.
         self.publish_frequency = publish_frequency
-        # The workspace configuration version used for the diagnostic report, which is strictly read during article generation.
+        # The business workspace configuration version used for the diagnostic report. Article generation always reads this version.
         self.report_config_revision = report_config_revision
-        # The start date of the plan in the yyyy-MM-dd format.
+        # The start date of the plan in yyyy-MM-dd format.
         self.start_date = start_date
         # The status of the plan. Valid values: ACTIVE, SUPERSEDED, COMPLETED, and FAILED.
         self.status = status
-        # The summary of the overall strategy for the plan.
+        # The overall strategy summary of the plan.
         self.summary = summary
         # The ID of the new plan that supersedes the current plan.
         self.superseded_by = superseded_by
         # The IANA time zone used for scheduling.
         self.timezone = timezone
+        # The ID of the website where the entire plan is published.
+        self.website_id = website_id
         # The weekly generation days, where ISO weekday 1 represents Monday and 7 represents Sunday.
         self.weekdays = weekdays
 
@@ -81,6 +87,9 @@ class ContentPlan(DaraModel):
 
         if self.config_revision is not None:
             result['ConfigRevision'] = self.config_revision
+
+        if self.delivery_mode is not None:
+            result['DeliveryMode'] = self.delivery_mode
 
         if self.diagnosis_completed_at is not None:
             result['DiagnosisCompletedAt'] = self.diagnosis_completed_at
@@ -124,6 +133,9 @@ class ContentPlan(DaraModel):
         if self.timezone is not None:
             result['Timezone'] = self.timezone
 
+        if self.website_id is not None:
+            result['WebsiteId'] = self.website_id
+
         if self.weekdays is not None:
             result['Weekdays'] = self.weekdays
 
@@ -139,6 +151,9 @@ class ContentPlan(DaraModel):
 
         if m.get('ConfigRevision') is not None:
             self.config_revision = m.get('ConfigRevision')
+
+        if m.get('DeliveryMode') is not None:
+            self.delivery_mode = m.get('DeliveryMode')
 
         if m.get('DiagnosisCompletedAt') is not None:
             self.diagnosis_completed_at = m.get('DiagnosisCompletedAt')
@@ -181,6 +196,9 @@ class ContentPlan(DaraModel):
 
         if m.get('Timezone') is not None:
             self.timezone = m.get('Timezone')
+
+        if m.get('WebsiteId') is not None:
+            self.website_id = m.get('WebsiteId')
 
         if m.get('Weekdays') is not None:
             self.weekdays = m.get('Weekdays')

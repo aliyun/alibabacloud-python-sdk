@@ -22,15 +22,15 @@ class ListAppPluginVersionsResponseBody(DaraModel):
         root_error_msg: str = None,
         synchro: bool = None,
     ):
-        # The detailed reason for the access denial.
+        # The detailed reasons for access denial.
         self.access_denied_detail = access_denied_detail
-        # Indicates whether retries are allowed.
+        # Specifies whether retries are allowed.
         self.allow_retry = allow_retry
         # The name of the application to query.
         self.app_name = app_name
         # The dynamic error code.
         self.dynamic_code = dynamic_code
-        # The dynamic message. This parameter is not used and can be ignored.
+        # The dynamic message. This parameter is currently unused and can be ignored.
         self.dynamic_message = dynamic_message
         # The returned error parameters.
         self.error_args = error_args
@@ -261,7 +261,7 @@ class ListAppPluginVersionsResponseBodyModuleNext(DaraModel):
         self.gmt_create = gmt_create
         # The status. Valid values: unknown, init, testing, and online.
         self.status = status
-        # The application instance version.
+        # The version of the application instance.
         self.version = version
 
     def validate(self):
@@ -343,7 +343,7 @@ class ListAppPluginVersionsResponseBodyModuleData(DaraModel):
         self.gmt_create = gmt_create
         # The file status.
         self.status = status
-        # The application instance version.
+        # The version of the application instance.
         self.version = version
 
     def validate(self):

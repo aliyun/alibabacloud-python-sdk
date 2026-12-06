@@ -25,7 +25,7 @@ class QueryMaterialFileDetailResponseBody(DaraModel):
         success: bool = None,
         synchro: bool = None,
     ):
-        # The details of the permission check failure.
+        # The details of the failed permission check.
         self.access_denied_detail = access_denied_detail
         # Indicates whether retries are allowed.
         self.allow_retry = allow_retry
@@ -37,7 +37,7 @@ class QueryMaterialFileDetailResponseBody(DaraModel):
         self.dynamic_message = dynamic_message
         # The returned error parameters.
         self.error_args = error_args
-        # The error code. If the request is successful, the ErrorCode parameter is not returned. If the request fails, the ErrorCode parameter is returned. For more information, see the error codes in this topic.
+        # The error code. If the request is successful, this parameter is not returned. If the request fails, this parameter is returned. For more information, see the error codes in this topic.
         self.error_code = error_code
         # The error message.
         self.error_msg = error_msg

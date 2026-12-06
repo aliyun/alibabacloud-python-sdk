@@ -22,28 +22,28 @@ class IntrospectAppInstanceTicketForPreviewResponseBody(DaraModel):
         root_error_msg: str = None,
         synchro: bool = None,
     ):
-        # Detailed reason for access denial.
+        # The detailed cause of the access denied error.
         self.access_denied_detail = access_denied_detail
-        # Indicates whether retry is allowed.
+        # Specifies whether retries are allowed.
         self.allow_retry = allow_retry
-        # App Name.
+        # The application name.
         self.app_name = app_name
-        # Dynamic error code.
+        # The dynamic error code.
         self.dynamic_code = dynamic_code
-        # Dynamic error message used to replace the `%s` placeholder in the **ErrMessage** error message.  
-        # > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, it indicates that the provided request parameter **DtsJobId** is invalid.
+        # The dynamic error message, which is used to replace `%s` in the error message of the **ErrMessage** response parameter.
+        # > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, the **DtsJobId** request parameter is invalid.
         self.dynamic_message = dynamic_message
-        # Returned error parameters
+        # The error arguments.
         self.error_args = error_args
-        # Returned object.
+        # The response object.
         self.module = module
         # Id of the request
         self.request_id = request_id
-        # Error code
+        # The error code.
         self.root_error_code = root_error_code
-        # Abnormal message
+        # The exception message.
         self.root_error_msg = root_error_msg
-        # Reserved parameter.
+        # The reserved parameter.
         self.synchro = synchro
 
     def validate(self):
@@ -144,29 +144,29 @@ class IntrospectAppInstanceTicketForPreviewResponseBodyModule(DaraModel):
         refresh_token_value: str = None,
         uuid: str = None,
     ):
-        # Access token time-to-live (TTL)
+        # The time when the access token expires.
         self.access_token_expires_at = access_token_expires_at
-        # Access token issue Time
+        # The time when the access token was issued.
         self.access_token_issued_at = access_token_issued_at
-        # Access token value
+        # The value of the access token.
         self.access_token_value = access_token_value
         # aliyunPk
         self.aliyun_pk = aliyun_pk
-        # Extension property
+        # The extended attributes.
         self.attributes = attributes
-        # Authorization code Type
+        # The authorization grant type.
         self.authorization_grant_type = authorization_grant_type
         # bid
         self.bid = bid
-        # Parent Alibaba Cloud PK
+        # The parent Alibaba Cloud account ID.
         self.parent_pk = parent_pk
-        # Time-to-live (TTL) of the refresh token
+        # The time when the refresh token expires.
         self.refresh_token_expires_at = refresh_token_expires_at
-        # Refresh token issue Time
+        # The time when the refresh token was issued.
         self.refresh_token_issued_at = refresh_token_issued_at
-        # Refresh token value
+        # The value of the refresh token.
         self.refresh_token_value = refresh_token_value
-        # Externally Unique
+        # The external UUID.
         self.uuid = uuid
 
     def validate(self):

@@ -17,17 +17,17 @@ class UploadAppPluginVersionRequest(DaraModel):
     ):
         # The changelog.
         self.changelog = changelog
-        # The description. This parameter is optional. If this parameter is not empty, the description field in the primary table is updated accordingly.
+        # The description. This parameter is optional. If this parameter is not empty, the description in the main table is synchronously updated.
         self.description = description
-        # The downloadable URL of the ZIP file. This parameter and OssKey are mutually exclusive.
+        # The downloadable ZIP link. This parameter is mutually exclusive with OssKey.
         self.download_url = download_url
-        # The extended JSON string. This parameter is optional and must be in the same format as the extend parameter synchronized from the sandbox. If this parameter is not empty, the extend field in the primary table is updated accordingly.
+        # The extended JSON. This parameter is optional and uses the same format as the extend synchronized to the sandbox. If this parameter is not empty, the extend in the main table is synchronously updated.
         self.extend = extend
-        # The Object Storage Service (OSS) key after the file is directly uploaded from the frontend. This parameter and DownloadUrl are mutually exclusive.
+        # The Object Storage Service (OSS) key after frontend direct upload. This parameter is mutually exclusive with DownloadUrl.
         self.oss_key = oss_key
-        # The ID of the gateway plugin.
+        # The ID of the gateway plug-in.
         self.plugin_id = plugin_id
-        # The new version number. The version number must follow the Semantic Versioning (SemVer) specification and be greater than the current version.
+        # The new version number in SemVer format. The value must be greater than the current version.
         self.plugin_version = plugin_version
 
     def validate(self):

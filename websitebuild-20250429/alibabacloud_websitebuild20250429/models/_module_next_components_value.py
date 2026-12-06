@@ -16,15 +16,15 @@ class ModuleNextComponentsValue(DaraModel):
         properties: Dict[str, main_models.ModuleNextComponentsValuePropertiesValue] = None,
         module_attr_status: int = None,
     ):
-        # Component unique code (internal system identifier)
+        # The unique component code (internal system identifier).
         self.code = code
-        # Component display name (user-visible name)
+        # The display name of the component (user-visible name).
         self.name = name
-        # Component instance property configuration
+        # The instance property configuration of the component.
         self.instance_property = instance_property
-        # Component instance property configuration
+        # The instance property configuration of the component.
         self.properties = properties
-        # Module property status
+        # The module property status.
         self.module_attr_status = module_attr_status
 
     def validate(self):
@@ -96,13 +96,13 @@ class ModuleNextComponentsValueInstanceProperty(DaraModel):
         value: str = None,
         values: List[main_models.ModuleNextComponentsValueInstancePropertyValues] = None,
     ):
-        # Property code (internal system identifier)
+        # The property code (internal system identifier).
         self.code = code
-        # Property display name (user-visible name)
+        # The display name of the property (user-visible name).
         self.name = name
-        # Property value code (internal system value)
+        # The property value code (internal system value).
         self.value = value
-        # Module property value list
+        # The list of module property values.
         self.values = values
 
     def validate(self):
@@ -158,11 +158,11 @@ class ModuleNextComponentsValueInstancePropertyValues(DaraModel):
         value: str = None,
         name: str = None,
     ):
-        # Property code (internal system identifier)
+        # The property code (internal system identifier).
         self.code = code
-        # Property value code (internal system value)
+        # The property value code (internal system value).
         self.value = value
-        # Property display name (user-visible name)
+        # The display name of the property (user-visible name).
         self.name = name
 
     def validate(self):

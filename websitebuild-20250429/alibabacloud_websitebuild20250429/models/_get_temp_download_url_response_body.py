@@ -21,7 +21,7 @@ class GetTempDownloadUrlResponseBody(DaraModel):
         root_error_msg: str = None,
         synchro: bool = None,
     ):
-        # The details of the permission verification failure.
+        # The details of the permission check failure.
         self.access_denied_detail = access_denied_detail
         # Indicates whether a retry is allowed.
         self.allow_retry = allow_retry
@@ -29,8 +29,8 @@ class GetTempDownloadUrlResponseBody(DaraModel):
         self.app_name = app_name
         # The error code.
         self.dynamic_code = dynamic_code
-        # The dynamic error message, which is used to replace the `%s` placeholder in the **ErrMessage** response parameter.
-        # > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, it indicates that the **DtsJobId** request parameter is invalid.
+        # The dynamic error message, which is used to replace `%s` in the **ErrMessage** error message.
+        # > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, it indicates that the request parameter **DtsJobId** is invalid.
         self.dynamic_message = dynamic_message
         # The returned error parameters.
         self.error_args = error_args
@@ -38,7 +38,7 @@ class GetTempDownloadUrlResponseBody(DaraModel):
         self.module = module
         # Id of the request
         self.request_id = request_id
-        # The root error code.
+        # The error code.
         self.root_error_code = root_error_code
         # The exception message.
         self.root_error_msg = root_error_msg

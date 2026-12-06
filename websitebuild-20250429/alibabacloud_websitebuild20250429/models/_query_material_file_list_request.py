@@ -34,19 +34,17 @@ class QueryMaterialFileListRequest(DaraModel):
         self.directory_id = directory_id
         # The maximum file size.
         self.max_file_size = max_file_size
-        # The maximum number of entries to return for a single request.
-        # 
-        # Valid values: 10 to 100. Default value: 20.
+        # The maximum number of entries to return for a single request. Valid values: 10 to 100. Default value: 20.
         self.max_results = max_results
         # The minimum file size.
         self.min_file_size = min_file_size
         # The website name.
         self.name = name
-        # The token that is used to start the next query. If no next query is available, this parameter is left empty.
+        # The token that is used to start the next query. If no next query exists, this parameter is empty.
         self.next_token = next_token
         # The sort field.
         self.order_column = order_column
-        # The sort order. Valid values: ASC and DESC.
+        # The sort order. Valid values: ASC, DESC.
         self.order_type = order_type
         # The page number. Default value: 1.
         self.page_num = page_num
@@ -54,7 +52,7 @@ class QueryMaterialFileListRequest(DaraModel):
         self.page_size = page_size
         # The list of statuses.
         self.status_list = status_list
-        # The list of file extensions.
+        # The list of file name extensions.
         self.suffix_list = suffix_list
         # The list of file types.
         self.type_list = type_list

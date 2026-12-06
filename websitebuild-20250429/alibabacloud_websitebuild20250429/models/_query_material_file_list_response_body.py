@@ -27,35 +27,33 @@ class QueryMaterialFileListResponseBody(DaraModel):
         success: bool = None,
         synchro: bool = None,
     ):
-        # The detailed reason why access is denied.
+        # The detailed reasons for access denial.
         self.access_denied_detail = access_denied_detail
-        # Specifies whether a retry is allowed. Valid values:
-        # - false: A retry is not allowed.
-        # - true: A retry is allowed.
+        # Specifies whether retries are allowed. Valid values:
+        # - false: Retries are not allowed.
+        # - true: Retries are allowed.
         self.allow_retry = allow_retry
-        # The application name. The name can contain digits, letters, and hyphens (-). It must start with a letter, cannot end with a hyphen (-), and can be up to 36 characters in length.
+        # The application name. The name can contain digits, letters, and hyphens (-). It must start with a letter, cannot end with a hyphen (-), and cannot exceed 36 characters in length.
         self.app_name = app_name
-        # The dynamic code. This parameter is currently unused and can be ignored.
+        # The dynamic code. This parameter is not used and can be ignored.
         self.dynamic_code = dynamic_code
         # The dynamic message.
         self.dynamic_message = dynamic_message
         # The returned error parameters.
         self.error_args = error_args
-        # The error code. If the request is successful, this parameter is not returned. If the request fails, this parameter is returned. For more information, see the error codes in this topic.
+        # The error code. If the request is successful, the ErrorCode parameter is not returned. If the request fails, the ErrorCode parameter is returned. For more information, see the error codes section in this topic.
         self.error_code = error_code
         # The error message.
         self.error_msg = error_msg
-        # The maximum number of entries to return for a single request.
-        # 
-        # Valid values: 10 to 100. Default value: 20.
+        # The maximum number of entries to return for a single request. Valid values: 10 to 100. Default value: 20.
         self.max_results = max_results
         # The response data.
         self.module = module
-        # The token that is used to start the next query. If no next query is available, this parameter is left empty.
+        # The token that is used to start the next query. If no next query exists, this parameter is empty.
         self.next_token = next_token
         # Id of the request
         self.request_id = request_id
-        # The root error code.
+        # The error code.
         self.root_error_code = root_error_code
         # The exception message.
         self.root_error_msg = root_error_msg
@@ -190,7 +188,7 @@ class QueryMaterialFileListResponseBodyModule(DaraModel):
     ):
         # The current page number.
         self.current_page_num = current_page_num
-        # The request result.
+        # The query results.
         self.data = data
         # Indicates whether a next page exists.
         self.next_page = next_page
@@ -198,7 +196,7 @@ class QueryMaterialFileListResponseBodyModule(DaraModel):
         self.page_size = page_size
         # Indicates whether a previous page exists.
         self.pre_page = pre_page
-        # In addition to the pagination limit, the server processes a maximum of the latest 1,000 records for the current query. If the number of results exceeds 1,000, **ResultLimit** is set to **true**. In this case, narrow the time range and search again. Otherwise, **ResultLimit** is set to **false**.
+        # In addition to the pagination limit, the server processes a maximum of the latest 1,000 records for the current query. If the number of results exceeds 1,000, **ResultLimit** is **true**. In this case, narrow down the time range and search again. Otherwise, **ResultLimit** is **false**.
         self.result_limit = result_limit
         # The total number of entries.
         self.total_item_num = total_item_num

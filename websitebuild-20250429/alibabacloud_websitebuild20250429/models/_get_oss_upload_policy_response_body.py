@@ -28,7 +28,7 @@ class GetOssUploadPolicyResponseBody(DaraModel):
         # - false: Retries are not allowed.
         # - true: Retries are allowed.
         self.allow_retry = allow_retry
-        # The app name.
+        # The application name.
         self.app_name = app_name
         # The dynamic error code.
         self.dynamic_code = dynamic_code
@@ -141,13 +141,13 @@ class GetOssUploadPolicyResponseBodyModule(DaraModel):
         xoss_credential: str = None,
         xoss_date: str = None,
     ):
-        # The upload directory path.
+        # The path of the upload directory.
         self.dir = dir
-        # The OSS bucket host address.
+        # The host address of the OSS bucket.
         self.host = host
         # The Base64-encoded policy.
         self.policy = policy
-        # The Security Token Service (STS) token. This value is null in non-STS scenarios.
+        # The Security Token Service (STS) token. This parameter is null in non-STS scenarios.
         self.security_token = security_token
         # The calculated signature.
         self.signature = signature

@@ -22,13 +22,13 @@ class QueryRbacRoleResponseBody(DaraModel):
         root_error_msg: str = None,
         synchro: bool = None,
     ):
-        # The detailed reason for the access denial.
+        # The details of the access denial.
         self.access_denied_detail = access_denied_detail
         # Specifies whether retries are allowed. Valid values:
         # - false: Retries are not allowed.
         # - true: Retries are allowed.
         self.allow_retry = allow_retry
-        # The name of the application.
+        # The name of the application to query.
         self.app_name = app_name
         # The dynamic error code.
         self.dynamic_code = dynamic_code
@@ -139,11 +139,11 @@ class QueryRbacRoleResponseBodyModule(DaraModel):
         label: str = None,
         name: str = None,
     ):
-        # The time when the task was created, in ISO 8601 format, such as 2024-01-01T00:00:00Z.
+        # The task creation time in ISO 8601 format (such as 2024-01-01T00:00:00+Z).
         self.created_at = created_at
         # The scenario ID.
         self.id = id
-        # Indicates whether it is the default. Valid values:
+        # The default status. Valid values:
         # - 0: No.
         # - 1: Yes.
         self.is_default = is_default

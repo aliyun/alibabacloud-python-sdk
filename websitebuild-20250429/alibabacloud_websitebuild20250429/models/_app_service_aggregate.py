@@ -28,12 +28,13 @@ class AppServiceAggregate(DaraModel):
         start_time: str = None,
         status: str = None,
         user_id: str = None,
+        visible: bool = None,
     ):
         # The business ID of the application instance.
         self.biz_id = biz_id
         # The deletion flag.
         self.deleted = deleted
-        # The end time in ISO 8601 format in the UTC time zone (Z).
+        # The end time. The value is in ISO 8601 format and the time zone is UTC (Z).
         self.end_time = end_time
         # esp bizId
         self.esp_biz_id = esp_biz_id
@@ -41,7 +42,7 @@ class AppServiceAggregate(DaraModel):
         self.gmt_create = gmt_create
         # The modification time.
         self.gmt_modified = gmt_modified
-        # The operation address of the application.
+        # The application operation address.
         self.group = group
         # The associated business ID.
         self.instance_biz_id = instance_biz_id
@@ -49,9 +50,9 @@ class AppServiceAggregate(DaraModel):
         self.name = name
         # The list of flow nodes.
         self.node_list = node_list
-        # The address used to uniquely identify an operation.
+        # The unique identifier for an operation.
         self.operation_address = operation_address
-        # The configuration information of the application service.
+        # The application service configuration information.
         self.profile = profile
         # The service type.
         self.service_type = service_type
@@ -59,12 +60,14 @@ class AppServiceAggregate(DaraModel):
         self.service_type_text = service_type_text
         # The application identifier.
         self.slug = slug
-        # The start time as a UNIX timestamp in milliseconds.
+        # The start time. The value is a UNIX timestamp in milliseconds.
         self.start_time = start_time
         # The status.
         self.status = status
         # The user ID.
         self.user_id = user_id
+        # Specifies whether the item is visible.
+        self.visible = visible
 
     def validate(self):
         if self.group:
@@ -139,6 +142,9 @@ class AppServiceAggregate(DaraModel):
         if self.user_id is not None:
             result['UserId'] = self.user_id
 
+        if self.visible is not None:
+            result['Visible'] = self.visible
+
         return result
 
     def from_map(self, m: dict = None):
@@ -202,6 +208,9 @@ class AppServiceAggregate(DaraModel):
 
         if m.get('UserId') is not None:
             self.user_id = m.get('UserId')
+
+        if m.get('Visible') is not None:
+            self.visible = m.get('Visible')
 
         return self
 

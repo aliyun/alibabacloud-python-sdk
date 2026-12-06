@@ -22,16 +22,16 @@ class GetAppPluginResponseBody(DaraModel):
         root_error_msg: str = None,
         synchro: bool = None,
     ):
-        # The detailed reason for the access denial.
+        # The detailed reason why the access is denied.
         self.access_denied_detail = access_denied_detail
-        # Indicates whether retries are allowed.
+        # Specifies whether retries are allowed.
         self.allow_retry = allow_retry
         # The name of the application.
         self.app_name = app_name
         # The dynamic error code.
         self.dynamic_code = dynamic_code
-        # The dynamic error message, which is used to replace `%s` in the error message returned by the **ErrMessage** parameter.
-        # > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, the request parameter **DtsJobId** is invalid.
+        # The dynamic error message, which is used to replace `%s` in the error message returned by the **ErrMessage** response parameter.
+        # > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, the specified **DtsJobId** request parameter is invalid.
         self.dynamic_message = dynamic_message
         # The returned error parameters.
         self.error_args = error_args
@@ -159,17 +159,11 @@ class GetAppPluginResponseBodyModule(DaraModel):
         self.config_items = config_items
         # The creator.
         self.created_by = created_by
-        # The application description.
+        # The description of the application.
         self.description = description
-        # The image display mode. Valid values:
-        # 
-        # - **0** (None): The image is not displayed.
-        # - **1** (Always): The image is always displayed.
+        # Specifies whether the plug-in is displayed. Valid values: 0 (no) and 1 (yes).
         self.display = display
-        # Indicates whether scheduled delivery of resource snapshots is enabled. Valid values:
-        # 
-        # - true: Enabled.
-        # - false: Disabled.
+        # Specifies whether the plug-in is enabled. Valid values: 0 (no) and 1 (yes).
         self.enabled = enabled
         # The extended information.
         self.extend = extend
@@ -177,19 +171,19 @@ class GetAppPluginResponseBodyModule(DaraModel):
         self.git_ref = git_ref
         # The creation time.
         self.gmt_create = gmt_create
-        # The modification time.
+        # The update time.
         self.gmt_modified = gmt_modified
         # The hook definitions.
         self.hooks = hooks
         # The popularity.
         self.hot_count = hot_count
-        # The plugin description.
+        # The description of the plug-in.
         self.icon = icon
-        # The ID of the associated API gateway plugin.
+        # The ID of the associated API gateway plug-in.
         self.plugin_id = plugin_id
-        # The name of the plugin. The name must be 4 to 50 characters in length and can contain uppercase and lowercase letters, Chinese characters, digits, and underscores (_). It cannot start with an underscore.
+        # The name of the plug-in. The name must be 4 to 50 characters in length and can contain uppercase and lowercase letters, Chinese characters, digits, and underscores (_). It cannot start with an underscore.
         self.plugin_name = plugin_name
-        # The URL of the image repository.
+        # The clone URL of the plug-in code repository.
         self.repository_url = repository_url
         # The skill header information for model selection.
         self.skill_header = skill_header

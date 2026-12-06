@@ -17,7 +17,7 @@ class ListRbacRoleHierarchyRequest(DaraModel):
     ):
         # The business ID.
         self.biz_id = biz_id
-        # The number of entries to return per query.
+        # The maximum number of entries to return in each query.
         # 
         # Valid values: 10 to 100. Default value: 20.
         self.max_results = max_results
@@ -25,7 +25,7 @@ class ListRbacRoleHierarchyRequest(DaraModel):
         self.next_token = next_token
         # The sort field.
         self.order_column = order_column
-        # The sort order. Valid values: ASC and DESC.
+        # The sort order. Valid values: ASC, DESC.
         self.order_type = order_type
         # The page number. Default value: 1.
         self.page_num = page_num

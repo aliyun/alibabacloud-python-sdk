@@ -10,9 +10,9 @@ class SaveAppRequirementRequest(DaraModel):
         conversation_id: str = None,
         prd: str = None,
     ):
-        # Conversation ID
+        # The conversation ID.
         self.conversation_id = conversation_id
-        # Requirement document content
+        # The content of the requirement document.
         self.prd = prd
 
     def validate(self):

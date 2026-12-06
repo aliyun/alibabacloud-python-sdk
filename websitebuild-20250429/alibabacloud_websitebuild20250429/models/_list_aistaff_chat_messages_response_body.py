@@ -22,11 +22,11 @@ class ListAIStaffChatMessagesResponseBody(DaraModel):
         root_error_msg: str = None,
         synchro: bool = None,
     ):
-        # The access denial details.
+        # The access denied details.
         self.access_denied_detail = access_denied_detail
-        # Specifies whether a retry is allowed.
+        # Specifies whether retries are allowed.
         self.allow_retry = allow_retry
-        # The name of the app.
+        # The app name.
         self.app_name = app_name
         # The dynamic error code.
         self.dynamic_code = dynamic_code
@@ -40,7 +40,7 @@ class ListAIStaffChatMessagesResponseBody(DaraModel):
         self.request_id = request_id
         # The error code.
         self.root_error_code = root_error_code
-        # The error message.
+        # The exception message.
         self.root_error_msg = root_error_msg
         # The reserved parameter.
         self.synchro = synchro
@@ -202,20 +202,14 @@ class ListAIStaffChatMessagesResponseBodyModuleMessages(DaraModel):
         self.gmt_modified = gmt_modified
         # The message ID.
         self.message_id = message_id
-        # The business extension metadata. The value must be a JSON string in map format.
+        # The business extension metadata in map format. The value must be a JSON string.
         self.meta_data = meta_data
         # The role of the conversation participant. Valid values:
-        # 
         # - user: User.
-        # 
         # - assistant: Assistant.
-        # 
         # - system: System.
-        # 
         # - function: Function.
-        # 
         # - plugin: Plug-in.
-        # 
         # - tool: Tool.
         self.role = role
         # The section ID of the check item.

@@ -22,11 +22,11 @@ class DescribeAppDomainDnsRecordResponseBody(DaraModel):
         root_error_msg: str = None,
         synchro: bool = None,
     ):
-        # The access denied details. This field is returned only when RAM authentication fails.
+        # The details of the access denied error. This field is returned only when RAM authentication fails.
         self.access_denied_detail = access_denied_detail
-        # Indicates whether retry is allowed.
+        # Indicates whether retries are allowed.
         self.allow_retry = allow_retry
-        # The application name. Queries the application with this name.
+        # The name of the application to query.
         self.app_name = app_name
         # The dynamic error code.
         self.dynamic_code = dynamic_code
@@ -36,7 +36,7 @@ class DescribeAppDomainDnsRecordResponseBody(DaraModel):
         self.error_args = error_args
         # The application module.
         self.module = module
-        # The ID of the request.
+        # Id of the request
         self.request_id = request_id
         # The error code.
         self.root_error_code = root_error_code

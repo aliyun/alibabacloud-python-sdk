@@ -22,30 +22,30 @@ class CheckUserResourceMeasureResponseBody(DaraModel):
         root_error_msg: str = None,
         synchro: bool = None,
     ):
-        # The detailed reason for access denial.
+        # The detailed reasons for access denial.
         self.access_denied_detail = access_denied_detail
         # Specifies whether retries are allowed. Valid values:
         # - false: Retries are not allowed.
         # - true: Retries are allowed.
         self.allow_retry = allow_retry
-        # The name of the application.
+        # The application name, which is used to query the application.
         self.app_name = app_name
         # The dynamic error code.
         self.dynamic_code = dynamic_code
         # The dynamic error message, which is used to replace `%s` in the **ErrMessage** response parameter.
         # > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, it indicates that the **DtsJobId** request parameter is invalid.
         self.dynamic_message = dynamic_message
-        # The returned error arguments.
+        # The returned error parameters.
         self.error_args = error_args
         # The returned object.
         self.module = module
         # Id of the request
         self.request_id = request_id
-        # The root error code.
+        # The error code.
         self.root_error_code = root_error_code
-        # The root error message.
+        # The exception message.
         self.root_error_msg = root_error_msg
-        # The backup parameter.
+        # The reserved parameter.
         self.synchro = synchro
 
     def validate(self):
@@ -141,19 +141,19 @@ class CheckUserResourceMeasureResponseBodyModule(DaraModel):
         resource_code: str = None,
         upgrade_available: bool = None,
     ):
-        # Returned only for APP_WORKSPACE: the target total for this check, which is the used quota in the saved configuration plus ResourceValue. If the compatible DesiredTotal is provided, this total is used directly. The used quota for questions is the sum of common and word-of-mouth questions in the saved configuration. The used quota for competitors is the number of competitors. This field is empty for APP and USER checks.
+        # The target total for the current check. This parameter is returned only for APP_WORKSPACE. It is the sum of the used quota in the saved configuration and ResourceValue. If the compatible DesiredTotal is provided, this total is used directly. The used quota for questions is the sum of common and word-of-mouth questions in the saved configuration, and the used quota for competitors is the number of competitors. This parameter is empty for APP or USER checks.
         self.desired_total = desired_total
-        # The error code when the check fails. This field is null when the check passes.
+        # The error code returned when the check fails. This parameter is null when the check is passed.
         self.error_code = error_code
-        # The error message when the check fails. This field is null when the check passes.
+        # The error message returned when the check fails. This parameter is null when the check is passed.
         self.error_message = error_message
-        # Returned only for APP_WORKSPACE quantity dry runs: the maximum number of questions or competitors allowed by the current commodity edition, not the remaining quota. This field is empty for APP and USER checks or when the edition benefits cannot be determined.
+        # The maximum number of questions or competitors allowed by the current commodity version. This parameter is returned only for APP_WORKSPACE quantity dry runs and does not represent the remaining quota. This parameter is empty for APP or USER checks, or when the version benefits cannot be determined.
         self.limit = limit
         # Indicates whether the check is passed.
         self.passed = passed
         # The resource code.
         self.resource_code = resource_code
-        # Indicates whether a purchasable higher edition exists that can accommodate the DesiredTotal. This field is true only when the current edition capacity is insufficient and a higher edition meets the requirements. Otherwise, it is false. This field may be empty for APP and USER checks. This field does not indicate that an upgrade has been performed or an upgrade order has been created.
+        # Indicates whether a purchasable higher version exists that can accommodate the DesiredTotal. This parameter is true only when the current version capacity is insufficient and a higher version meets the requirements. Otherwise, it is false. This parameter may be empty for APP or USER checks. This field does not indicate that an upgrade has been performed or an upgrade order has been created.
         self.upgrade_available = upgrade_available
 
     def validate(self):

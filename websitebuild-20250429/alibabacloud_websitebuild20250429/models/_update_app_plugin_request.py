@@ -26,17 +26,17 @@ class UpdateAppPluginRequest(DaraModel):
         self.config_items = config_items
         # The description of the application.
         self.description = description
-        # The additional extension information in JSON format for subsequent parameter extensions.
+        # The additional extension information in JSON format to facilitate subsequent parameter extensions.
         self.extend = extend
         # The hook definitions.
         self.hooks = hooks
-        # The description of the plugin.
+        # The description of the plug-in.
         self.icon = icon
-        # The ID of the gateway plugin.
+        # The ID of the gateway plug-in.
         self.plugin_id = plugin_id
-        # The name of the plugin.
+        # The name of the plug-in.
         self.plugin_name = plugin_name
-        # The plugin version.
+        # The plug-in version.
         self.plugin_version = plugin_version
         # The skill header information for model selection.
         self.skill_header = skill_header

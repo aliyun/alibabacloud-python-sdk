@@ -24,9 +24,9 @@ class ListRbacRoleHierarchyResponseBody(DaraModel):
         root_error_msg: str = None,
         synchro: bool = None,
     ):
-        # The details of the access denial.
+        # The access denial details.
         self.access_denied_detail = access_denied_detail
-        # Indicates whether retries are allowed. Valid values:
+        # Specifies whether retries are allowed. Valid values:
         # - false: Retries are not allowed.
         # - true: Retries are allowed.
         self.allow_retry = allow_retry
@@ -34,12 +34,12 @@ class ListRbacRoleHierarchyResponseBody(DaraModel):
         self.app_name = app_name
         # The dynamic error code.
         self.dynamic_code = dynamic_code
-        # The dynamic error message, which is used to replace `%s` in the **ErrMessage** response parameter.
+        # The dynamic error message, which is used to replace the `%s` placeholder in the **ErrMessage** response parameter.
         # > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, the **DtsJobId** request parameter is invalid.
         self.dynamic_message = dynamic_message
         # The returned error parameters.
         self.error_args = error_args
-        # The number of entries to return per query.
+        # The maximum number of entries to return in each query.
         # 
         # Valid values: 10 to 100. Default value: 20.
         self.max_results = max_results
@@ -165,7 +165,7 @@ class ListRbacRoleHierarchyResponseBodyModule(DaraModel):
     ):
         # The current page number.
         self.current_page_num = current_page_num
-        # The request result.
+        # The request results.
         self.data = data
         # The decision weight.
         self.next = next
@@ -175,7 +175,7 @@ class ListRbacRoleHierarchyResponseBodyModule(DaraModel):
         self.page_size = page_size
         # Indicates whether a previous page exists.
         self.pre_page = pre_page
-        # In addition to the pagination limit, the server processes a maximum of the latest 1,000 records for the current query. If the number of results exceeds 1,000, **ResultLimit** is **true**. In this case, narrow the time range and search again. Otherwise, **ResultLimit** is **false**.
+        # In addition to the pagination limit, the server processes a maximum of the latest 1,000 records for the current query. If the number of results exceeds 1,000, **ResultLimit** is set to **true**. In this case, narrow the time range and search again. Otherwise, **ResultLimit** is set to **false**.
         self.result_limit = result_limit
         # The total number of entries.
         self.total_item_num = total_item_num

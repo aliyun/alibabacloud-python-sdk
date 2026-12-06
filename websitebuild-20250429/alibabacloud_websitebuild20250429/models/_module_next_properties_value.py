@@ -13,9 +13,9 @@ class ModuleNextPropertiesValue(DaraModel):
         code: str = None,
         values: List[main_models.ModuleNextPropertiesValueValues] = None,
     ):
-        # Property code, such as "aliyun_commodity_agreement"
+        # The property code, such as "aliyun_commodity_agreement".
         self.code = code
-        # Property value list
+        # The list of property values.
         self.values = values
 
     def validate(self):

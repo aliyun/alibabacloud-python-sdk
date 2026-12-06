@@ -22,13 +22,13 @@ class QuerySupabaseConfigsForAdminResponseBody(DaraModel):
         root_error_msg: str = None,
         synchro: bool = None,
     ):
-        # The detailed reason why access is denied.
+        # The detailed reason for access denial.
         self.access_denied_detail = access_denied_detail
         # Specifies whether retries are allowed. Valid values:
         # - false: Retries are not allowed.
         # - true: Retries are allowed.
         self.allow_retry = allow_retry
-        # The application name.
+        # The app name.
         self.app_name = app_name
         # The dynamic error code.
         self.dynamic_code = dynamic_code
@@ -134,7 +134,7 @@ class QuerySupabaseConfigsForAdminResponseBodyModule(DaraModel):
         self,
         configs: Dict[str, Any] = None,
     ):
-        # The scope. Valid values: subUser and owner.
+        # The mapping between Supabase configuration items and configuration values.
         self.configs = configs
 
     def validate(self):

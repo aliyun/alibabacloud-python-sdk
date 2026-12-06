@@ -22,13 +22,13 @@ class CreateDistributionResponseBody(DaraModel):
         root_error_msg: str = None,
         synchro: bool = None,
     ):
-        # The detailed reason why access was denied.
+        # The detailed cause of access denial.
         self.access_denied_detail = access_denied_detail
-        # Indicates whether retry is allowed. Valid values:
-        # - false: Retry is not allowed.
-        # - true: Retry is allowed.
+        # Specifies whether retries are allowed. Valid values:
+        # - false: Retries are not allowed.
+        # - true: Retries are allowed.
         self.allow_retry = allow_retry
-        # The application name.
+        # The app name.
         self.app_name = app_name
         # The dynamic error code.
         self.dynamic_code = dynamic_code
@@ -42,9 +42,9 @@ class CreateDistributionResponseBody(DaraModel):
         self.request_id = request_id
         # The error code.
         self.root_error_code = root_error_code
-        # The error message.
+        # The exception message.
         self.root_error_msg = root_error_msg
-        # Indicates whether the request is processed synchronously.
+        # Specifies whether the request is processed synchronously.
         self.synchro = synchro
 
     def validate(self):
@@ -141,9 +141,9 @@ class CreateDistributionResponseBodyModule(DaraModel):
         self.article_id = article_id
         # The distribution batch ID.
         self.batch_id = batch_id
-        # The creation time, in millisecond timestamp.
+        # The creation time, in milliseconds.
         self.create_time = create_time
-        # The list of channel drafts within the batch.
+        # The list of channel drafts in the batch.
         self.drafts = drafts
 
     def validate(self):
@@ -214,13 +214,13 @@ class CreateDistributionResponseBodyModuleDrafts(DaraModel):
     ):
         # The AI adaptation status. Valid values: NONE, ADAPTING, DONE, and FAILED.
         self.adapt_status = adapt_status
-        # The channel-adapted content body.
+        # The channel-adapted content.
         self.adapted_content = adapted_content
         # The channel-adapted title.
         self.adapted_title = adapted_title
-        # The channel enumeration value.
+        # The channel enumeration.
         self.channel = channel
-        # The publishing account snapshot. For overseas channels, this is the OWLAIS socialAccountNo.
+        # The snapshot of the publishing account. For overseas channels, this is the OWLAIS socialAccountNo.
         self.channel_account = channel_account
         # The display name of the publishing account.
         self.channel_account_name = channel_account_name
@@ -236,11 +236,11 @@ class CreateDistributionResponseBodyModuleDrafts(DaraModel):
         self.external_id = external_id
         # The redirect URL of the platform.
         self.external_url = external_url
-        # The failure reason.
+        # The reason for the failure.
         self.fail_reason = fail_reason
-        # The channel-specific publish configuration in JSON format.
+        # The channel-specific publishing fields in JSON format.
         self.publish_config = publish_config
-        # The publish time, in millisecond timestamp.
+        # The publish time, in milliseconds.
         self.published_at = published_at
         # The status. Valid values: EDITING, PUBLISHING, SUCCESS, and FAILED.
         self.status = status
@@ -374,7 +374,7 @@ class CreateDistributionResponseBodyModuleDraftsCoverImages(DaraModel):
         self.material_file_id = material_file_id
         # The CDN URL of the image.
         self.oss_url = oss_url
-        # The sort order number.
+        # The sort order.
         self.sort_order = sort_order
 
     def validate(self):

@@ -134,7 +134,7 @@ class GetAppInstanceTempShortUrlResponseBodyModule(DaraModel):
         temp_short_url: str = None,
         url: str = None,
     ):
-        # The expiration time in UTC format yyyy-MM-dd\\"T\\"HH:mm:ss.SSS\\"Z\\".
+        # The expiration time in UTC format yyyy-MM-dd\"T\"HH:mm:ss.SSS\"Z\".
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mm:ss.SSSZ
         self.expire_at_time = expire_at_time

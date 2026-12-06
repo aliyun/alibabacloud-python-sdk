@@ -22,26 +22,26 @@ class RewriteChannelTitleResponseBody(DaraModel):
         root_error_msg: str = None,
         synchro: bool = None,
     ):
-        # The details of the permission verification failure.
+        # The details of the access denial.
         self.access_denied_detail = access_denied_detail
-        # Indicates whether retry is allowed.
+        # Indicates whether a retry is allowed.
         self.allow_retry = allow_retry
-        # The application name.
+        # The app name.
         self.app_name = app_name
         # The dynamic error code.
         self.dynamic_code = dynamic_code
-        # The dynamic error message, which is used to replace the `%s` placeholder in the **ErrMessage** response parameter.
-        # > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, the value of the request parameter **DtsJobId** is invalid.
+        # The dynamic error message, which is used to replace the `%s` in the error message of the **ErrMessage** response parameter.
+        # > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, it indicates that the value of the **DtsJobId** request parameter is invalid.
         self.dynamic_message = dynamic_message
-        # The error parameters.
+        # The returned error parameters.
         self.error_args = error_args
-        # Indicates whether the operation is successful.
+        # Indicates whether the move operation was successful.
         self.module = module
         # Id of the request
         self.request_id = request_id
         # The error code.
         self.root_error_code = root_error_code
-        # The error message.
+        # The exception message.
         self.root_error_msg = root_error_msg
         # Indicates whether the request is processed synchronously.
         self.synchro = synchro
@@ -150,13 +150,13 @@ class RewriteChannelTitleResponseBodyModule(DaraModel):
     ):
         # The AI adaptation status. Valid values: NONE, ADAPTING, DONE, and FAILED.
         self.adapt_status = adapt_status
-        # The channel-adapted content.
+        # The adapted content for the channel.
         self.adapted_content = adapted_content
-        # The channel-adapted title.
+        # The adapted title for the channel.
         self.adapted_title = adapted_title
-        # The channel enumeration value.
+        # The channel enumeration.
         self.channel = channel
-        # The publishing account snapshot.
+        # The snapshot of the publishing account.
         self.channel_account = channel_account
         # The display name of the publishing account.
         self.channel_account_name = channel_account_name
@@ -164,7 +164,7 @@ class RewriteChannelTitleResponseBodyModule(DaraModel):
         self.channel_name = channel_name
         # The channel type. Valid values: DOMESTIC, OVERSEA, and INTERNAL.
         self.channel_type = channel_type
-        # The list of channel cover images.
+        # The list of cover images for the channel.
         self.cover_images = cover_images
         # The channel draft ID.
         self.draft_id = draft_id
@@ -172,11 +172,11 @@ class RewriteChannelTitleResponseBodyModule(DaraModel):
         self.external_id = external_id
         # The redirect URL of the platform.
         self.external_url = external_url
-        # The failure reason.
+        # The reason for the failure.
         self.fail_reason = fail_reason
-        # The channel-specific publishing configuration in JSON format.
+        # The JSON string of channel-specific publishing fields.
         self.publish_config = publish_config
-        # The publishing time, in millisecond timestamp.
+        # The publishing time. The value is a millisecond timestamp.
         self.published_at = published_at
         # The status. Valid values: EDITING, PUBLISHING, SUCCESS, and FAILED.
         self.status = status
@@ -310,7 +310,7 @@ class RewriteChannelTitleResponseBodyModuleCoverImages(DaraModel):
         self.material_file_id = material_file_id
         # The CDN URL of the image.
         self.oss_url = oss_url
-        # The sort order number.
+        # The sort order.
         self.sort_order = sort_order
 
     def validate(self):

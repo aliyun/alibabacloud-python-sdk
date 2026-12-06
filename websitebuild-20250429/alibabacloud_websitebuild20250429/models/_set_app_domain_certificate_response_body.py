@@ -22,9 +22,9 @@ class SetAppDomainCertificateResponseBody(DaraModel):
         root_error_msg: str = None,
         synchro: bool = None,
     ):
-        # The access denied details.
+        # The details of the access denied error.
         self.access_denied_detail = access_denied_detail
-        # Specifies whether to allow retries. Valid values:
+        # Specifies whether retries are allowed. Valid values:
         # - false: Retries are not allowed.
         # - true: Retries are allowed.
         self.allow_retry = allow_retry
@@ -38,13 +38,13 @@ class SetAppDomainCertificateResponseBody(DaraModel):
         self.error_args = error_args
         # The response data.
         self.module = module
-        # Id of the request
+        # The unique identifier of the request.
         self.request_id = request_id
         # The error code.
         self.root_error_code = root_error_code
         # The exception message.
         self.root_error_msg = root_error_msg
-        # Specifies whether the request is processed synchronously.
+        # Indicates whether the request is processed synchronously.
         self.synchro = synchro
 
     def validate(self):
@@ -134,7 +134,7 @@ class SetAppDomainCertificateResponseBodyModule(DaraModel):
         self,
         success: bool = None,
     ):
-        # Indicates whether the operation is successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):

@@ -49,6 +49,96 @@ class Client(OpenApiClient):
             return endpoint_map.get(region_id)
         return Utils.get_endpoint_rules(product_id, region_id, endpoint_rule, network, suffix)
 
+    def add_app_login_method_with_options(
+        self,
+        tmp_req: main_models.AddAppLoginMethodRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.AddAppLoginMethodResponse:
+        tmp_req.validate()
+        request = main_models.AddAppLoginMethodShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.config):
+            request.config_shrink = Utils.array_to_string_with_specified_style(tmp_req.config, 'Config', 'json')
+        query = {}
+        if not DaraCore.is_null(request.biz_id):
+            query['BizId'] = request.biz_id
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.config_shrink):
+            query['Config'] = request.config_shrink
+        if not DaraCore.is_null(request.type):
+            query['Type'] = request.type
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'AddAppLoginMethod',
+            version = '2025-04-29',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.AddAppLoginMethodResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def add_app_login_method_with_options_async(
+        self,
+        tmp_req: main_models.AddAppLoginMethodRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.AddAppLoginMethodResponse:
+        tmp_req.validate()
+        request = main_models.AddAppLoginMethodShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.config):
+            request.config_shrink = Utils.array_to_string_with_specified_style(tmp_req.config, 'Config', 'json')
+        query = {}
+        if not DaraCore.is_null(request.biz_id):
+            query['BizId'] = request.biz_id
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.config_shrink):
+            query['Config'] = request.config_shrink
+        if not DaraCore.is_null(request.type):
+            query['Type'] = request.type
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'AddAppLoginMethod',
+            version = '2025-04-29',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.AddAppLoginMethodResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def add_app_login_method(
+        self,
+        request: main_models.AddAppLoginMethodRequest,
+    ) -> main_models.AddAppLoginMethodResponse:
+        runtime = RuntimeOptions()
+        return self.add_app_login_method_with_options(request, runtime)
+
+    async def add_app_login_method_async(
+        self,
+        request: main_models.AddAppLoginMethodRequest,
+    ) -> main_models.AddAppLoginMethodResponse:
+        runtime = RuntimeOptions()
+        return await self.add_app_login_method_with_options_async(request, runtime)
+
     def allocate_supabase_for_admin_with_options(
         self,
         request: main_models.AllocateSupabaseForAdminRequest,
@@ -944,6 +1034,8 @@ class Client(OpenApiClient):
             body['BizId'] = request.biz_id
         if not DaraCore.is_null(request.chat_id):
             body['ChatId'] = request.chat_id
+        if not DaraCore.is_null(request.client_token):
+            body['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.conversation_id):
             body['ConversationId'] = request.conversation_id
         if not DaraCore.is_null(request.messages):
@@ -982,6 +1074,8 @@ class Client(OpenApiClient):
             body['BizId'] = request.biz_id
         if not DaraCore.is_null(request.chat_id):
             body['ChatId'] = request.chat_id
+        if not DaraCore.is_null(request.client_token):
+            body['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.conversation_id):
             body['ConversationId'] = request.conversation_id
         if not DaraCore.is_null(request.messages):
@@ -4033,6 +4127,80 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.get_aistaff_preview_url_with_options_async(request, runtime)
 
+    def get_akless_tmp_identity_for_partner_with_options(
+        self,
+        request: main_models.GetAklessTmpIdentityForPartnerRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAklessTmpIdentityForPartnerResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.app_code):
+            query['AppCode'] = request.app_code
+        if not DaraCore.is_null(request.role_code):
+            query['RoleCode'] = request.role_code
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetAklessTmpIdentityForPartner',
+            version = '2025-04-29',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAklessTmpIdentityForPartnerResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_akless_tmp_identity_for_partner_with_options_async(
+        self,
+        request: main_models.GetAklessTmpIdentityForPartnerRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAklessTmpIdentityForPartnerResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.app_code):
+            query['AppCode'] = request.app_code
+        if not DaraCore.is_null(request.role_code):
+            query['RoleCode'] = request.role_code
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetAklessTmpIdentityForPartner',
+            version = '2025-04-29',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAklessTmpIdentityForPartnerResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_akless_tmp_identity_for_partner(
+        self,
+        request: main_models.GetAklessTmpIdentityForPartnerRequest,
+    ) -> main_models.GetAklessTmpIdentityForPartnerResponse:
+        runtime = RuntimeOptions()
+        return self.get_akless_tmp_identity_for_partner_with_options(request, runtime)
+
+    async def get_akless_tmp_identity_for_partner_async(
+        self,
+        request: main_models.GetAklessTmpIdentityForPartnerRequest,
+    ) -> main_models.GetAklessTmpIdentityForPartnerResponse:
+        runtime = RuntimeOptions()
+        return await self.get_akless_tmp_identity_for_partner_with_options_async(request, runtime)
+
     def get_app_code_workspace_detail_with_options(
         self,
         request: main_models.GetAppCodeWorkspaceDetailRequest,
@@ -4404,6 +4572,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.biz_id):
             query['BizId'] = request.biz_id
+        if not DaraCore.is_null(request.include_instance_login_url):
+            query['IncludeInstanceLoginUrl'] = request.include_instance_login_url
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -4432,6 +4602,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.biz_id):
             query['BizId'] = request.biz_id
+        if not DaraCore.is_null(request.include_instance_login_url):
+            query['IncludeInstanceLoginUrl'] = request.include_instance_login_url
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -4978,6 +5150,8 @@ class Client(OpenApiClient):
             query['BizId'] = request.biz_id
         if not DaraCore.is_null(request.deploy_order_id):
             query['DeployOrderId'] = request.deploy_order_id
+        if not DaraCore.is_null(request.publish_order_id):
+            query['PublishOrderId'] = request.publish_order_id
         if not DaraCore.is_null(request.website_domain):
             query['WebsiteDomain'] = request.website_domain
         req = open_api_util_models.OpenApiRequest(
@@ -5010,6 +5184,8 @@ class Client(OpenApiClient):
             query['BizId'] = request.biz_id
         if not DaraCore.is_null(request.deploy_order_id):
             query['DeployOrderId'] = request.deploy_order_id
+        if not DaraCore.is_null(request.publish_order_id):
+            query['PublishOrderId'] = request.publish_order_id
         if not DaraCore.is_null(request.website_domain):
             query['WebsiteDomain'] = request.website_domain
         req = open_api_util_models.OpenApiRequest(
@@ -7852,6 +8028,8 @@ class Client(OpenApiClient):
             query['BizId'] = request.biz_id
         if not DaraCore.is_null(request.biz_ids_shrink):
             query['BizIds'] = request.biz_ids_shrink
+        if not DaraCore.is_null(request.domain):
+            query['Domain'] = request.domain
         if not DaraCore.is_null(request.end_time_begin):
             query['EndTimeBegin'] = request.end_time_begin
         if not DaraCore.is_null(request.end_time_end):
@@ -7914,6 +8092,8 @@ class Client(OpenApiClient):
             query['BizId'] = request.biz_id
         if not DaraCore.is_null(request.biz_ids_shrink):
             query['BizIds'] = request.biz_ids_shrink
+        if not DaraCore.is_null(request.domain):
+            query['Domain'] = request.domain
         if not DaraCore.is_null(request.end_time_begin):
             query['EndTimeBegin'] = request.end_time_begin
         if not DaraCore.is_null(request.end_time_end):
@@ -7970,6 +8150,84 @@ class Client(OpenApiClient):
     ) -> main_models.ListAppInstancesResponse:
         runtime = RuntimeOptions()
         return await self.list_app_instances_with_options_async(request, runtime)
+
+    def list_app_login_methods_with_options(
+        self,
+        request: main_models.ListAppLoginMethodsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListAppLoginMethodsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.biz_id):
+            query['BizId'] = request.biz_id
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListAppLoginMethods',
+            version = '2025-04-29',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListAppLoginMethodsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_app_login_methods_with_options_async(
+        self,
+        request: main_models.ListAppLoginMethodsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListAppLoginMethodsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.biz_id):
+            query['BizId'] = request.biz_id
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListAppLoginMethods',
+            version = '2025-04-29',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListAppLoginMethodsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_app_login_methods(
+        self,
+        request: main_models.ListAppLoginMethodsRequest,
+    ) -> main_models.ListAppLoginMethodsResponse:
+        runtime = RuntimeOptions()
+        return self.list_app_login_methods_with_options(request, runtime)
+
+    async def list_app_login_methods_async(
+        self,
+        request: main_models.ListAppLoginMethodsRequest,
+    ) -> main_models.ListAppLoginMethodsResponse:
+        runtime = RuntimeOptions()
+        return await self.list_app_login_methods_with_options_async(request, runtime)
 
     def list_app_plugin_configs_with_options(
         self,
@@ -10558,16 +10816,36 @@ class Client(OpenApiClient):
     ) -> main_models.PublishAppInstanceResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.artifact_digest):
+            query['ArtifactDigest'] = request.artifact_digest
         if not DaraCore.is_null(request.biz_id):
             query['BizId'] = request.biz_id
+        if not DaraCore.is_null(request.candidate_id):
+            query['CandidateId'] = request.candidate_id
         if not DaraCore.is_null(request.deploy_channel):
             query['DeployChannel'] = request.deploy_channel
         if not DaraCore.is_null(request.description):
             query['Description'] = request.description
+        if not DaraCore.is_null(request.ext):
+            query['Ext'] = request.ext
+        if not DaraCore.is_null(request.idempotency_key):
+            query['IdempotencyKey'] = request.idempotency_key
         if not DaraCore.is_null(request.logical_number):
             query['LogicalNumber'] = request.logical_number
+        if not DaraCore.is_null(request.platform_appid):
+            query['PlatformAppid'] = request.platform_appid
+        if not DaraCore.is_null(request.plugin_declaration_hash):
+            query['PluginDeclarationHash'] = request.plugin_declaration_hash
+        if not DaraCore.is_null(request.privacy_draft_id):
+            query['PrivacyDraftId'] = request.privacy_draft_id
+        if not DaraCore.is_null(request.privacy_revision):
+            query['PrivacyRevision'] = request.privacy_revision
         if not DaraCore.is_null(request.publish_number):
             query['PublishNumber'] = request.publish_number
+        if not DaraCore.is_null(request.publish_order_id):
+            query['PublishOrderId'] = request.publish_order_id
+        if not DaraCore.is_null(request.upload_sequence):
+            query['UploadSequence'] = request.upload_sequence
         if not DaraCore.is_null(request.weapp_action):
             query['WeappAction'] = request.weapp_action
         req = open_api_util_models.OpenApiRequest(
@@ -10596,16 +10874,36 @@ class Client(OpenApiClient):
     ) -> main_models.PublishAppInstanceResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.artifact_digest):
+            query['ArtifactDigest'] = request.artifact_digest
         if not DaraCore.is_null(request.biz_id):
             query['BizId'] = request.biz_id
+        if not DaraCore.is_null(request.candidate_id):
+            query['CandidateId'] = request.candidate_id
         if not DaraCore.is_null(request.deploy_channel):
             query['DeployChannel'] = request.deploy_channel
         if not DaraCore.is_null(request.description):
             query['Description'] = request.description
+        if not DaraCore.is_null(request.ext):
+            query['Ext'] = request.ext
+        if not DaraCore.is_null(request.idempotency_key):
+            query['IdempotencyKey'] = request.idempotency_key
         if not DaraCore.is_null(request.logical_number):
             query['LogicalNumber'] = request.logical_number
+        if not DaraCore.is_null(request.platform_appid):
+            query['PlatformAppid'] = request.platform_appid
+        if not DaraCore.is_null(request.plugin_declaration_hash):
+            query['PluginDeclarationHash'] = request.plugin_declaration_hash
+        if not DaraCore.is_null(request.privacy_draft_id):
+            query['PrivacyDraftId'] = request.privacy_draft_id
+        if not DaraCore.is_null(request.privacy_revision):
+            query['PrivacyRevision'] = request.privacy_revision
         if not DaraCore.is_null(request.publish_number):
             query['PublishNumber'] = request.publish_number
+        if not DaraCore.is_null(request.publish_order_id):
+            query['PublishOrderId'] = request.publish_order_id
+        if not DaraCore.is_null(request.upload_sequence):
+            query['UploadSequence'] = request.upload_sequence
         if not DaraCore.is_null(request.weapp_action):
             query['WeappAction'] = request.weapp_action
         req = open_api_util_models.OpenApiRequest(
@@ -12511,6 +12809,84 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.refund_app_instance_for_partner_with_options_async(request, runtime)
 
+    def remove_app_login_method_with_options(
+        self,
+        request: main_models.RemoveAppLoginMethodRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.RemoveAppLoginMethodResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.biz_id):
+            query['BizId'] = request.biz_id
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.login_method_id):
+            query['LoginMethodId'] = request.login_method_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'RemoveAppLoginMethod',
+            version = '2025-04-29',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.RemoveAppLoginMethodResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def remove_app_login_method_with_options_async(
+        self,
+        request: main_models.RemoveAppLoginMethodRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.RemoveAppLoginMethodResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.biz_id):
+            query['BizId'] = request.biz_id
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.login_method_id):
+            query['LoginMethodId'] = request.login_method_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'RemoveAppLoginMethod',
+            version = '2025-04-29',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.RemoveAppLoginMethodResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def remove_app_login_method(
+        self,
+        request: main_models.RemoveAppLoginMethodRequest,
+    ) -> main_models.RemoveAppLoginMethodResponse:
+        runtime = RuntimeOptions()
+        return self.remove_app_login_method_with_options(request, runtime)
+
+    async def remove_app_login_method_async(
+        self,
+        request: main_models.RemoveAppLoginMethodRequest,
+    ) -> main_models.RemoveAppLoginMethodResponse:
+        runtime = RuntimeOptions()
+        return await self.remove_app_login_method_with_options_async(request, runtime)
+
     def remove_rbac_role_hierarchy_with_options(
         self,
         request: main_models.RemoveRbacRoleHierarchyRequest,
@@ -12838,6 +13214,92 @@ class Client(OpenApiClient):
     ) -> main_models.ReportChannelPublishResultResponse:
         runtime = RuntimeOptions()
         return await self.report_channel_publish_result_with_options_async(request, runtime)
+
+    def report_generation_target_with_options(
+        self,
+        request: main_models.ReportGenerationTargetRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ReportGenerationTargetResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.biz_id):
+            query['BizId'] = request.biz_id
+        if not DaraCore.is_null(request.event_id):
+            query['EventId'] = request.event_id
+        if not DaraCore.is_null(request.generation_target):
+            query['GenerationTarget'] = request.generation_target
+        if not DaraCore.is_null(request.provider_app_id):
+            query['ProviderAppId'] = request.provider_app_id
+        if not DaraCore.is_null(request.provider_task_id):
+            query['ProviderTaskId'] = request.provider_task_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ReportGenerationTarget',
+            version = '2025-04-29',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ReportGenerationTargetResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def report_generation_target_with_options_async(
+        self,
+        request: main_models.ReportGenerationTargetRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ReportGenerationTargetResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.biz_id):
+            query['BizId'] = request.biz_id
+        if not DaraCore.is_null(request.event_id):
+            query['EventId'] = request.event_id
+        if not DaraCore.is_null(request.generation_target):
+            query['GenerationTarget'] = request.generation_target
+        if not DaraCore.is_null(request.provider_app_id):
+            query['ProviderAppId'] = request.provider_app_id
+        if not DaraCore.is_null(request.provider_task_id):
+            query['ProviderTaskId'] = request.provider_task_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ReportGenerationTarget',
+            version = '2025-04-29',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ReportGenerationTargetResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def report_generation_target(
+        self,
+        request: main_models.ReportGenerationTargetRequest,
+    ) -> main_models.ReportGenerationTargetResponse:
+        runtime = RuntimeOptions()
+        return self.report_generation_target_with_options(request, runtime)
+
+    async def report_generation_target_async(
+        self,
+        request: main_models.ReportGenerationTargetRequest,
+    ) -> main_models.ReportGenerationTargetResponse:
+        runtime = RuntimeOptions()
+        return await self.report_generation_target_with_options_async(request, runtime)
 
     def retry_channel_publish_with_options(
         self,
@@ -13838,6 +14300,112 @@ class Client(OpenApiClient):
     ) -> main_models.SetRbacRoleHierarchyResponse:
         runtime = RuntimeOptions()
         return await self.set_rbac_role_hierarchy_with_options_async(request, runtime)
+
+    def start_app_instance_login_for_partner_with_options(
+        self,
+        tmp_req: main_models.StartAppInstanceLoginForPartnerRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.StartAppInstanceLoginForPartnerResponse:
+        tmp_req.validate()
+        request = main_models.StartAppInstanceLoginForPartnerShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.identifier):
+            request.identifier_shrink = Utils.array_to_string_with_specified_style(tmp_req.identifier, 'Identifier', 'json')
+        query = {}
+        if not DaraCore.is_null(request.app_id):
+            query['AppId'] = request.app_id
+        if not DaraCore.is_null(request.biz_id):
+            query['BizId'] = request.biz_id
+        if not DaraCore.is_null(request.browser_binding):
+            query['BrowserBinding'] = request.browser_binding
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.contract_version):
+            query['ContractVersion'] = request.contract_version
+        if not DaraCore.is_null(request.identifier_shrink):
+            query['Identifier'] = request.identifier_shrink
+        if not DaraCore.is_null(request.login_attempt_id):
+            query['LoginAttemptId'] = request.login_attempt_id
+        if not DaraCore.is_null(request.type):
+            query['Type'] = request.type
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'StartAppInstanceLoginForPartner',
+            version = '2025-04-29',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.StartAppInstanceLoginForPartnerResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def start_app_instance_login_for_partner_with_options_async(
+        self,
+        tmp_req: main_models.StartAppInstanceLoginForPartnerRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.StartAppInstanceLoginForPartnerResponse:
+        tmp_req.validate()
+        request = main_models.StartAppInstanceLoginForPartnerShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.identifier):
+            request.identifier_shrink = Utils.array_to_string_with_specified_style(tmp_req.identifier, 'Identifier', 'json')
+        query = {}
+        if not DaraCore.is_null(request.app_id):
+            query['AppId'] = request.app_id
+        if not DaraCore.is_null(request.biz_id):
+            query['BizId'] = request.biz_id
+        if not DaraCore.is_null(request.browser_binding):
+            query['BrowserBinding'] = request.browser_binding
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.contract_version):
+            query['ContractVersion'] = request.contract_version
+        if not DaraCore.is_null(request.identifier_shrink):
+            query['Identifier'] = request.identifier_shrink
+        if not DaraCore.is_null(request.login_attempt_id):
+            query['LoginAttemptId'] = request.login_attempt_id
+        if not DaraCore.is_null(request.type):
+            query['Type'] = request.type
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'StartAppInstanceLoginForPartner',
+            version = '2025-04-29',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.StartAppInstanceLoginForPartnerResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def start_app_instance_login_for_partner(
+        self,
+        request: main_models.StartAppInstanceLoginForPartnerRequest,
+    ) -> main_models.StartAppInstanceLoginForPartnerResponse:
+        runtime = RuntimeOptions()
+        return self.start_app_instance_login_for_partner_with_options(request, runtime)
+
+    async def start_app_instance_login_for_partner_async(
+        self,
+        request: main_models.StartAppInstanceLoginForPartnerRequest,
+    ) -> main_models.StartAppInstanceLoginForPartnerResponse:
+        runtime = RuntimeOptions()
+        return await self.start_app_instance_login_for_partner_with_options_async(request, runtime)
 
     def submit_app_seo_index_with_options(
         self,
@@ -15698,3 +16266,137 @@ class Client(OpenApiClient):
     ) -> main_models.UploadMaterialFileForAdminResponse:
         runtime = RuntimeOptions()
         return await self.upload_material_file_for_admin_with_options_async(request, runtime)
+
+    def verify_app_instance_login_for_partner_with_options(
+        self,
+        tmp_req: main_models.VerifyAppInstanceLoginForPartnerRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.VerifyAppInstanceLoginForPartnerResponse:
+        tmp_req.validate()
+        request = main_models.VerifyAppInstanceLoginForPartnerShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.input):
+            request.input_shrink = Utils.array_to_string_with_specified_style(tmp_req.input, 'Input', 'json')
+        if not DaraCore.is_null(tmp_req.proof):
+            request.proof_shrink = Utils.array_to_string_with_specified_style(tmp_req.proof, 'Proof', 'json')
+        query = {}
+        if not DaraCore.is_null(request.app_id):
+            query['AppId'] = request.app_id
+        if not DaraCore.is_null(request.biz_id):
+            query['BizId'] = request.biz_id
+        if not DaraCore.is_null(request.browser_binding):
+            query['BrowserBinding'] = request.browser_binding
+        if not DaraCore.is_null(request.challenge_id):
+            query['ChallengeId'] = request.challenge_id
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.contract_version):
+            query['ContractVersion'] = request.contract_version
+        if not DaraCore.is_null(request.expected_generation):
+            query['ExpectedGeneration'] = request.expected_generation
+        if not DaraCore.is_null(request.flow_id):
+            query['FlowId'] = request.flow_id
+        if not DaraCore.is_null(request.input_shrink):
+            query['Input'] = request.input_shrink
+        if not DaraCore.is_null(request.login_attempt_id):
+            query['LoginAttemptId'] = request.login_attempt_id
+        if not DaraCore.is_null(request.method):
+            query['Method'] = request.method
+        if not DaraCore.is_null(request.proof_shrink):
+            query['Proof'] = request.proof_shrink
+        if not DaraCore.is_null(request.remember):
+            query['Remember'] = request.remember
+        if not DaraCore.is_null(request.step):
+            query['Step'] = request.step
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'VerifyAppInstanceLoginForPartner',
+            version = '2025-04-29',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.VerifyAppInstanceLoginForPartnerResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def verify_app_instance_login_for_partner_with_options_async(
+        self,
+        tmp_req: main_models.VerifyAppInstanceLoginForPartnerRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.VerifyAppInstanceLoginForPartnerResponse:
+        tmp_req.validate()
+        request = main_models.VerifyAppInstanceLoginForPartnerShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.input):
+            request.input_shrink = Utils.array_to_string_with_specified_style(tmp_req.input, 'Input', 'json')
+        if not DaraCore.is_null(tmp_req.proof):
+            request.proof_shrink = Utils.array_to_string_with_specified_style(tmp_req.proof, 'Proof', 'json')
+        query = {}
+        if not DaraCore.is_null(request.app_id):
+            query['AppId'] = request.app_id
+        if not DaraCore.is_null(request.biz_id):
+            query['BizId'] = request.biz_id
+        if not DaraCore.is_null(request.browser_binding):
+            query['BrowserBinding'] = request.browser_binding
+        if not DaraCore.is_null(request.challenge_id):
+            query['ChallengeId'] = request.challenge_id
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.contract_version):
+            query['ContractVersion'] = request.contract_version
+        if not DaraCore.is_null(request.expected_generation):
+            query['ExpectedGeneration'] = request.expected_generation
+        if not DaraCore.is_null(request.flow_id):
+            query['FlowId'] = request.flow_id
+        if not DaraCore.is_null(request.input_shrink):
+            query['Input'] = request.input_shrink
+        if not DaraCore.is_null(request.login_attempt_id):
+            query['LoginAttemptId'] = request.login_attempt_id
+        if not DaraCore.is_null(request.method):
+            query['Method'] = request.method
+        if not DaraCore.is_null(request.proof_shrink):
+            query['Proof'] = request.proof_shrink
+        if not DaraCore.is_null(request.remember):
+            query['Remember'] = request.remember
+        if not DaraCore.is_null(request.step):
+            query['Step'] = request.step
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'VerifyAppInstanceLoginForPartner',
+            version = '2025-04-29',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.VerifyAppInstanceLoginForPartnerResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def verify_app_instance_login_for_partner(
+        self,
+        request: main_models.VerifyAppInstanceLoginForPartnerRequest,
+    ) -> main_models.VerifyAppInstanceLoginForPartnerResponse:
+        runtime = RuntimeOptions()
+        return self.verify_app_instance_login_for_partner_with_options(request, runtime)
+
+    async def verify_app_instance_login_for_partner_async(
+        self,
+        request: main_models.VerifyAppInstanceLoginForPartnerRequest,
+    ) -> main_models.VerifyAppInstanceLoginForPartnerResponse:
+        runtime = RuntimeOptions()
+        return await self.verify_app_instance_login_for_partner_with_options_async(request, runtime)

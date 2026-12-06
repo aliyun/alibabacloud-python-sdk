@@ -15,11 +15,11 @@ class ModifyMaterialDirectoryRequest(DaraModel):
         # 
         # This parameter is required.
         self.biz_id = biz_id
-        # The ID of the folder.
+        # The folder ID.
         # 
         # This parameter is required.
         self.directory_id = directory_id
-        # The updated name of the folder.
+        # The updated folder name.
         # 
         # This parameter is required.
         self.name = name

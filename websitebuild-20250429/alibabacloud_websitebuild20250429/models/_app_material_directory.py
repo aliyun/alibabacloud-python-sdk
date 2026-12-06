@@ -19,13 +19,13 @@ class AppMaterialDirectory(DaraModel):
     ):
         # The business ID of the application instance.
         self.biz_id = biz_id
-        # The list of subfolders.
+        # The list of child folders.
         self.children = children
         # The folder ID.
         self.directory_id = directory_id
         # The name.
         self.name = name
-        # The sort number.
+        # The sort order.
         self.sort_num = sort_num
         # The folder type.
         self.type = type

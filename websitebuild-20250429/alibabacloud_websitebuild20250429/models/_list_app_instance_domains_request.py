@@ -20,15 +20,13 @@ class ListAppInstanceDomainsRequest(DaraModel):
     ):
         # The business ID.
         self.biz_id = biz_id
-        # The domain name keyword for fuzzy match. This parameter is optional.
+        # The domain name keyword used for fuzzy match.
         self.domain_keyword = domain_keyword
-        # The domain name management type. Valid values: CUSTOM and PLATFORM_PREFIX. If this parameter is not specified, the default value is CUSTOM.
+        # The domain name management type. Valid values: CUSTOM and PLATFORM_PREFIX. Default value: CUSTOM.
         self.domain_type = domain_type
-        # The number of entries to return for a single query.
-        # 
-        # Valid values: 10 to 100. Default value: 20.
+        # The maximum number of entries to return in a single query. Valid values: 10 to 100. Default value: 20.
         self.max_results = max_results
-        # The token used to start the next query. If no next query is available, this value is empty.
+        # The token used to start the next query. If no next query exists, this value is empty.
         self.next_token = next_token
         # The field used for sorting.
         self.order_column = order_column
@@ -38,7 +36,7 @@ class ListAppInstanceDomainsRequest(DaraModel):
         self.page_num = page_num
         # The number of entries per page. Default value: 10.
         self.page_size = page_size
-        # The query mode for the domain name status. Valid values: BASIC and REALTIME. BASIC returns only the persisted status. REALTIME refreshes the status from external services. If this parameter is not specified, the default value is REALTIME.
+        # The domain name status query mode. Valid values: BASIC and REALTIME. BASIC returns only the persisted status. REALTIME refreshes the status from external services. Default value: REALTIME.
         self.status_query_mode = status_query_mode
 
     def validate(self):

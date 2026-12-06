@@ -16,9 +16,9 @@ class QueryRbacRolePermissionsRequest(DaraModel):
     ):
         # The business ID.
         self.biz_id = biz_id
-        # The field used for sorting.
+        # The sort field.
         self.order_column = order_column
-        # The sort order. Valid values: ASC and DESC.
+        # The sort order. Valid values: ASC, DESC.
         self.order_type = order_type
         # The page number. Default value: 1.
         self.page_num = page_num
@@ -29,7 +29,7 @@ class QueryRbacRolePermissionsRequest(DaraModel):
         # - Organization administrator (preset role): 111111111
         # - Permission management administrator (preset role): 111111112
         # - Regular user (preset role): 111111113
-        # - Custom role: the role ID of the custom role
+        # - Custom role: the role ID corresponding to the custom role.
         self.role_id = role_id
 
     def validate(self):

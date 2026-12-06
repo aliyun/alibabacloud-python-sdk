@@ -13,7 +13,7 @@ class UpdateAppFileRequest(DaraModel):
     ):
         # The file content.
         self.content = content
-        # The session ID.
+        # The conversation ID.
         self.conversation_id = conversation_id
         # The file path.
         self.file_path = file_path

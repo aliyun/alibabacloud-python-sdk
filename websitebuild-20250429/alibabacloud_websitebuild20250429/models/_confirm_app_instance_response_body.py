@@ -22,17 +22,17 @@ class ConfirmAppInstanceResponseBody(DaraModel):
         root_error_msg: str = None,
         synchro: bool = None,
     ):
-        # The details about the access denial.
+        # The detailed reason for the access denial.
         self.access_denied_detail = access_denied_detail
-        # Indicates whether retry is allowed.
+        # Indicates whether retries are allowed.
         self.allow_retry = allow_retry
-        # The application name. The application with this name is queried.
+        # The name of the application to query.
         self.app_name = app_name
         # The dynamic error code.
         self.dynamic_code = dynamic_code
         # The dynamic message.
         self.dynamic_message = dynamic_message
-        # The error parameters.
+        # The returned error parameters.
         self.error_args = error_args
         # The response data.
         self.module = module
@@ -40,7 +40,7 @@ class ConfirmAppInstanceResponseBody(DaraModel):
         self.request_id = request_id
         # The error code.
         self.root_error_code = root_error_code
-        # The error message.
+        # The exception message.
         self.root_error_msg = root_error_msg
         # The reserved parameter.
         self.synchro = synchro
@@ -141,7 +141,7 @@ class ConfirmAppInstanceResponseBodyModule(DaraModel):
         self.instance_id = instance_id
         # The order ID.
         self.order_id = order_id
-        # The second-level domain name of the website.
+        # The second-level domain name of the site.
         self.site_host = site_host
 
     def validate(self):

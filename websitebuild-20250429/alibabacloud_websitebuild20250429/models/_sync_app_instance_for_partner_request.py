@@ -22,7 +22,7 @@ class SyncAppInstanceForPartnerRequest(DaraModel):
         self.operator = operator
         # The source business ID.
         self.source_biz_id = source_biz_id
-        # The source. Set this parameter to MARKET_CLOUD_DREAM.
+        # The source type. Valid value: MARKET_CLOUD_DREAM.
         self.source_type = source_type
 
     def validate(self):
@@ -91,7 +91,7 @@ class SyncAppInstanceForPartnerRequestAppInstance(DaraModel):
         thumbnail_url: str = None,
         user_id: str = None,
     ):
-        # The application type. Set this parameter to WEBSITE.
+        # The application type. Valid value: WEBSITE.
         self.app_type = app_type
         # The website business ID.
         self.biz_id = biz_id
@@ -103,7 +103,7 @@ class SyncAppInstanceForPartnerRequestAppInstance(DaraModel):
         self.end_time = end_time
         # The deletion time.
         self.gmt_delete = gmt_delete
-        # The timestamp when the vulnerability was published. Unit: milliseconds.
+        # The timestamp when the vulnerability was published, in milliseconds.
         self.gmt_publish = gmt_publish
         # The URL of the application icon.
         self.icon_url = icon_url
@@ -113,12 +113,11 @@ class SyncAppInstanceForPartnerRequestAppInstance(DaraModel):
         self.profile = profile
         # siteId
         self.site_host = site_host
-        # The website SiteID.
+        # The site ID of the website.
         self.slug = slug
-        # The start time of the query. If you do not specify the start time or end time, all historical deployment records of the instance are queried. Specify the time in the ISO 8601 standard in the UTC (Z) time zone.
+        # The start time of the query. If you do not specify the start and end times, all historical deployment records of the instance are queried. Specify the time in the ISO 8601 standard in the UTC time zone.
         self.start_time = start_time
         # The running status of the instance. Valid values:
-        # 
         # - NotRun: Not running.
         # - Running: Running.
         # - WaitTime: Waiting for the trigger time.
@@ -126,7 +125,7 @@ class SyncAppInstanceForPartnerRequestAppInstance(DaraModel):
         # - WaitResource: Waiting for resources.
         # - Failure: Execution failed.
         # - Success: Execution succeeded.
-        # - Checking: Submitted for data quality check.
+        # - Checking: Dispatched for data quality check.
         self.status = status
         # The URL of the thumbnail.
         self.thumbnail_url = thumbnail_url

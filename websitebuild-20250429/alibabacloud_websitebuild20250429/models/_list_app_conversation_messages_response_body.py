@@ -24,26 +24,24 @@ class ListAppConversationMessagesResponseBody(DaraModel):
         root_error_msg: str = None,
         synchro: bool = None,
     ):
-        # The access denied details.
+        # The access denial details.
         self.access_denied_detail = access_denied_detail
-        # Indicates whether retry is allowed.
+        # Specifies whether a retry is allowed.
         self.allow_retry = allow_retry
-        # The application name.
+        # The app name.
         self.app_name = app_name
         # The dynamic error code.
         self.dynamic_code = dynamic_code
-        # The dynamic error message, which is used to replace the `%s` in the **ErrMessage** response parameter.
-        # > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, the request parameter **DtsJobId** is invalid.
+        # The dynamic error message, which is used to replace the `%s` placeholder in the **ErrMessage** response parameter.
+        # > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, the **DtsJobId** request parameter is invalid.
         self.dynamic_message = dynamic_message
-        # The error parameters.
+        # The invalid parameters.
         self.error_args = error_args
-        # The number of entries per query.
-        # 
-        # Valid values: 10 to 100. Default value: 20.
+        # The number of results returned per query. Valid values: 10 to 100. Default value: 20.
         self.max_results = max_results
         # The response data.
         self.module = module
-        # The token for the next query. This parameter is empty if no more results are available.
+        # The token used to start the next query. This parameter is empty if there are no more results.
         self.next_token = next_token
         # Id of the request
         self.request_id = request_id
@@ -51,7 +49,7 @@ class ListAppConversationMessagesResponseBody(DaraModel):
         self.root_error_code = root_error_code
         # The exception message.
         self.root_error_msg = root_error_msg
-        # A reserved parameter.
+        # The reserved parameter.
         self.synchro = synchro
 
     def validate(self):
@@ -179,7 +177,7 @@ class ListAppConversationMessagesResponseBodyModule(DaraModel):
         self.chat_id = chat_id
         # The current chat status.
         self.chat_status = chat_status
-        # The ID of the data API that is called.
+        # The ID of the called data API operation.
         self.content = content
         # The content type.
         self.content_type = content_type
@@ -187,30 +185,31 @@ class ListAppConversationMessagesResponseBodyModule(DaraModel):
         self.conversation_id = conversation_id
         # The creation time.
         self.gmt_create = gmt_create
-        # The modification time.
+        # The update time.
         self.gmt_modified = gmt_modified
         # The message ID.
         self.message_id = message_id
-        # The business extension metadata (in Map format, must be a JSON string).
+        # The business extension metadata in Map format. The value must be a JSON string.
         self.meta_data = meta_data
-        # **[Deprecated]** The region sequence number. This parameter is deprecated.
+        # **[Deprecated]** The region serial number.
         self.no = no
         # The role of the conversation participant. Valid values:
         # 
-        # - user: User.
+        # - user: The user.
         # 
-        # - assistant: Assistant.
+        # - assistant: The assistant.
         # 
-        # - system: System.
-        # - function: Function.
+        # - system: The system.
         # 
-        # - plugin: Plugin.
+        # - function: The function.
         # 
-        # - tool: Tool.
+        # - plugin: The plug-in.
+        # 
+        # - tool: The tool.
         self.role = role
         # The section ID of the check item.
         self.section_id = section_id
-        # The site ID. You can obtain this value by calling the [ListSites](~~ListSites~~) operation.
+        # The site ID.
         self.site_id = site_id
         # The file type.
         self.type = type

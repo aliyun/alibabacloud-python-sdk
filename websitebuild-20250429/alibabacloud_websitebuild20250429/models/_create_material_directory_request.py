@@ -15,11 +15,11 @@ class CreateMaterialDirectoryRequest(DaraModel):
         # 
         # This parameter is required.
         self.biz_id = biz_id
-        # The folder name.
+        # The name of the folder.
         # 
         # This parameter is required.
         self.name = name
-        # The parent folder ID.
+        # The ID of the parent folder.
         # 
         # This parameter is required.
         self.parent_directory_id = parent_directory_id

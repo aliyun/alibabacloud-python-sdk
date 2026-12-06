@@ -30,7 +30,7 @@ class AppMaterialFile(DaraModel):
         self.create_time = create_time
         # The deletion time.
         self.deleted_time = deleted_time
-        # The folder ID.
+        # The directory ID.
         self.directory_id = directory_id
         # The file ID.
         self.file_id = file_id
@@ -42,9 +42,9 @@ class AppMaterialFile(DaraModel):
         self.name = name
         # The file status.
         self.status = status
-        # The storage size.
+        # The storage space size.
         self.storage_size = storage_size
-        # The file name extension.
+        # The file extension.
         self.suffix = suffix
         # The file type.
         self.type = type

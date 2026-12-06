@@ -15,7 +15,7 @@ class CreateAppInstanceTicketRequest(DaraModel):
         self.biz_id = biz_id
         # The client ID of the device whose access credentials need to be revoked.
         self.client_id = client_id
-        # The user role that the ticket will assume.
+        # The user role assumed by the ticket.
         self.role = role
 
     def validate(self):

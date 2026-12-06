@@ -28,7 +28,7 @@ class DeleteMaterialDirectoryResponseBody(DaraModel):
         self.access_denied_detail = access_denied_detail
         # Indicates whether retries are allowed.
         self.allow_retry = allow_retry
-        # The name of the application.
+        # The application name.
         self.app_name = app_name
         # The dynamic error code.
         self.dynamic_code = dynamic_code
@@ -40,17 +40,17 @@ class DeleteMaterialDirectoryResponseBody(DaraModel):
         self.error_code = error_code
         # The error message.
         self.error_msg = error_msg
-        # Indicates whether the deletion was successful.
+        # Indicates whether the deletion is successful.
         self.module = module
         # Id of the request
         self.request_id = request_id
-        # The root error code.
+        # The error code.
         self.root_error_code = root_error_code
         # The exception message.
         self.root_error_msg = root_error_msg
         # Indicates whether the request is successful.
         self.success = success
-        # Indicates whether the operation is processed synchronously.
+        # Indicates whether the request is processed synchronously.
         self.synchro = synchro
 
     def validate(self):

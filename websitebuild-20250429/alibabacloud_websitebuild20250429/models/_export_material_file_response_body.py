@@ -25,11 +25,11 @@ class ExportMaterialFileResponseBody(DaraModel):
         success: bool = None,
         synchro: bool = None,
     ):
-        # The details of the permission check failure.
+        # The details of the access denial.
         self.access_denied_detail = access_denied_detail
         # Indicates whether a retry is allowed.
         self.allow_retry = allow_retry
-        # The application name. The name can contain digits, letters, and hyphens (-). It must start with a letter, cannot end with a hyphen (-), and can be up to 36 characters in length.
+        # The application name. The name can contain digits, letters, and hyphens (-). It must start with a letter, cannot end with a hyphen (-), and cannot exceed 36 characters in length.
         self.app_name = app_name
         # The dynamic error code.
         self.dynamic_code = dynamic_code
@@ -159,7 +159,7 @@ class ExportMaterialFileResponseBodyModule(DaraModel):
         self,
         file_url: str = None,
     ):
-        # The file download URL.
+        # The download URL of the file.
         self.file_url = file_url
 
     def validate(self):

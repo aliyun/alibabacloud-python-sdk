@@ -18,7 +18,7 @@ class ListAIStaffChatMessagesRequest(DaraModel):
         self.conversation_id = conversation_id
         # The number of entries per page. Valid values: 10 to 100.
         self.page_size = page_size
-        # The creation time of the last entry on the previous page. Do not specify this parameter when you query the first page.
+        # The gmtCreate value of the last entry on the previous page. Do not specify this parameter for the first page.
         self.start_create_time = start_create_time
 
     def validate(self):

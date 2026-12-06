@@ -16,7 +16,7 @@ class SearchImageResponseBody(DaraModel):
         request_id: str = None,
         success: str = None,
     ):
-        # The error code. If the request is successful, this field is not returned. If the request fails, this field is returned. For more information, see the error codes in this topic.
+        # The error code. If the request is successful, the ErrorCode parameter is not returned. If the request fails, the ErrorCode parameter is returned. For more information, see the error code list in this topic.
         self.error_code = error_code
         # The error message.
         self.error_msg = error_msg
@@ -24,7 +24,7 @@ class SearchImageResponseBody(DaraModel):
         self.image_response = image_response
         # Id of the request
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -82,11 +82,9 @@ class SearchImageResponseBodyImageResponse(DaraModel):
     ):
         # The image list.
         self.image_list = image_list
-        # The number of entries returned per query.
-        # 
-        # Valid values: 10 to 100. Default value: 20.
+        # The number of results returned per query. Valid values: 10 to 100. Default value: 20.
         self.max_results = max_results
-        # The token for the next query. This value is empty if there are no more results.
+        # The token for the next query. This parameter is empty if no next query exists.
         self.next_token = next_token
 
     def validate(self):
@@ -143,14 +141,14 @@ class SearchImageResponseBodyImageResponseImageList(DaraModel):
         url: str = None,
         width: int = None,
     ):
-        # The descriptive tones identified from the image.
+        # The descriptive tones recognized from the image.
         self.descriptive_tones = descriptive_tones
         # The height of the image.
         self.height = height
         # The image category. Valid values:
-        # - normal: illustrations or article images.
-        # - banner: background images or carousel images.
-        # - goods: product or service images.
+        # - normal: Illustrations and article images.
+        # - banner: Background images and carousel images.
+        # - goods: Product or service images.
         self.image_category = image_category
         # The aspect ratio.
         self.image_ratio = image_ratio

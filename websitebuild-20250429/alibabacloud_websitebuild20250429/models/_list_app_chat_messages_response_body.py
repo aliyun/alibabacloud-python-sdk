@@ -24,7 +24,7 @@ class ListAppChatMessagesResponseBody(DaraModel):
         root_error_msg: str = None,
         synchro: bool = None,
     ):
-        # The access denied details.
+        # The details of the access denial.
         self.access_denied_detail = access_denied_detail
         # Specifies whether a retry is allowed.
         self.allow_retry = allow_retry
@@ -32,16 +32,16 @@ class ListAppChatMessagesResponseBody(DaraModel):
         self.app_name = app_name
         # The dynamic error code.
         self.dynamic_code = dynamic_code
-        # The dynamic error message, which is used to replace `%s` in the **ErrMessage** error message.
-        # > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, it indicates that the request parameter **DtsJobId** is invalid.
+        # The dynamic error message, which is used to replace `%s` in the **ErrMessage** response parameter.
+        # > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, the **DtsJobId** request parameter is invalid.
         self.dynamic_message = dynamic_message
         # The returned error parameters.
         self.error_args = error_args
-        # The maximum number of results per query. Valid values: 10 to 100. Default value: 20.
+        # The maximum number of results to return per query. Valid values: 10 to 100. Default value: 20.
         self.max_results = max_results
         # The response data.
         self.module = module
-        # The token used to start the next query. This parameter is empty if there is no next query.
+        # The token used to start the next query. This parameter is empty if no subsequent query is available.
         self.next_token = next_token
         # Id of the request
         self.request_id = request_id
@@ -171,9 +171,9 @@ class ListAppChatMessagesResponseBodyModule(DaraModel):
         site_id: str = None,
         type: str = None,
     ):
-        # The bot ID.
+        # The chatbot ID.
         self.bot_id = bot_id
-        # The unique ID of the utterance.
+        # The unique ID of the sentence.
         self.chat_id = chat_id
         # The current conversation status.
         self.chat_status = chat_status
@@ -187,7 +187,7 @@ class ListAppChatMessagesResponseBodyModule(DaraModel):
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mm:ss.SSSZ
         self.gmt_create_time = gmt_create_time
-        # The modification time. The time is in ISO 8601 format and the UTC time zone (Z).
+        # The update time in ISO 8601 format in the UTC time zone.
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mm:ss.SSSZ
         self.gmt_modified_time = gmt_modified_time
@@ -195,24 +195,24 @@ class ListAppChatMessagesResponseBodyModule(DaraModel):
         self.message_id = message_id
         # The business extension metadata. The value must be a JSON string in map format.
         self.meta_data = meta_data
-        # **[Deprecated]** The region sequence number.
+        # **[Deprecated]** The region sequence number. This parameter is deprecated.
         self.no = no
         # The role of the conversation participant. Valid values:
         # 
-        # - user: User
+        # - user: user
         # 
-        # - assistant: Assistant
+        # - assistant: assistant
         # 
-        # - system: System
-        # - function: Function
+        # - system: system
+        # - function: function
         # 
-        # - plugin: Plug-in
+        # - plugin: plug-in
         # 
-        # - tool: Tool
+        # - tool: tool
         self.role = role
         # The section ID of the check item.
         self.section_id = section_id
-        # The site ID. You can obtain the site ID by calling the [ListSites](~~ListSites~~) operation.
+        # The site ID.
         self.site_id = site_id
         # The file type.
         self.type = type

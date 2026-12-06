@@ -23,7 +23,7 @@ class TreeNode(DaraModel):
     ):
         # The list of child nodes.
         self.children = children
-        # The final step number.
+        # The final step ordinal number.
         self.final_step_no = final_step_no
         # The completion time.
         self.finish_time = finish_time
@@ -39,7 +39,7 @@ class TreeNode(DaraModel):
         self.operator_role = operator_role
         # The parent node ID.
         self.parent_node_id = parent_node_id
-        # The step number.
+        # The step ordinal number.
         self.step_no = step_no
 
     def validate(self):

@@ -23,14 +23,14 @@ class GetAppConversationLockStatusResponseBody(DaraModel):
     ):
         # The access denial details.
         self.access_denied_detail = access_denied_detail
-        # Indicates whether a retry is allowed.
+        # Specifies whether retries are allowed.
         self.allow_retry = allow_retry
         # The app name.
         self.app_name = app_name
-        # The dynamic code. This parameter is not in use and can be ignored.
+        # The dynamic code. This field is currently unused and can be ignored.
         self.dynamic_code = dynamic_code
         # The dynamic error message, which is used to replace the `%s` placeholder in the **ErrMessage** error message.
-        # > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, it indicates that the specified request parameter **DtsJobId** is invalid.
+        # > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, it indicates that the **DtsJobId** request parameter is invalid.
         self.dynamic_message = dynamic_message
         # The returned error parameters.
         self.error_args = error_args
@@ -42,7 +42,7 @@ class GetAppConversationLockStatusResponseBody(DaraModel):
         self.root_error_code = root_error_code
         # The exception message.
         self.root_error_msg = root_error_msg
-        # Indicates whether the request is processed synchronously.
+        # Specifies whether the request is processed synchronously.
         self.synchro = synchro
 
     def validate(self):

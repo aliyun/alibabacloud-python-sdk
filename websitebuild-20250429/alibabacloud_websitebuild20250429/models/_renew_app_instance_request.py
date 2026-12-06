@@ -16,19 +16,15 @@ class RenewAppInstanceRequest(DaraModel):
     ):
         # The business ID.
         self.biz_id = biz_id
-        # The client token that is used to ensure the idempotence of the request. Generate a unique value from your client. The ClientToken value can contain only ASCII characters and cannot exceed 64 characters in length.
+        # The client token that is used to ensure request idempotence. You can generate the value from your client and make sure that it is unique across different requests. The token can only contain ASCII characters and cannot exceed 64 characters in length.
         self.client_token = client_token
         # Required. The number of subscription periods.
         self.duration = duration
         # The extended information.
         self.extend = extend
-        # The payment type.
+        # The payment method.
         self.payment_type = payment_type
-        # Required. The unit of the subscription period. Valid values:
-        # - Year: year
-        # - Month: month
-        # - Day: day
-        # - Hour: hour.
+        # Required. The unit of the subscription period. Valid values: Year, Month, Day, and Hour.
         self.pricing_cycle = pricing_cycle
 
     def validate(self):

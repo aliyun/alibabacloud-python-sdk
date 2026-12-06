@@ -24,7 +24,7 @@ class ListAppConversationsResponseBody(DaraModel):
         root_error_msg: str = None,
         synchro: bool = None,
     ):
-        # The detailed reasons for access denial.
+        # The detailed reason for the access denial.
         self.access_denied_detail = access_denied_detail
         # Indicates whether retries are allowed.
         self.allow_retry = allow_retry
@@ -34,13 +34,13 @@ class ListAppConversationsResponseBody(DaraModel):
         self.dynamic_code = dynamic_code
         # The error message.
         self.dynamic_message = dynamic_message
-        # The error arguments.
+        # The error parameters.
         self.error_args = error_args
         # The maximum number of results to return for a single query. Valid values: 10 to 100. Default value: 20.
         self.max_results = max_results
         # The response data.
         self.module = module
-        # The token that is used to start the next query. If no next query is available, this parameter is empty.
+        # The token used to start the next query. If there is no next query, this parameter is empty.
         self.next_token = next_token
         # Id of the request
         self.request_id = request_id
@@ -153,13 +153,13 @@ class ListAppConversationsResponseBodyModule(DaraModel):
         page_size: int = None,
         total_count: int = None,
     ):
-        # The request results.
+        # The results of the request.
         self.data = data
         # The page number. Default value: 1.
         self.page_num = page_num
         # The page size.
         self.page_size = page_size
-        # The resource count that meets the conditional filters.
+        # The conditional resource count that meets the filter.
         self.total_count = total_count
 
     def validate(self):
@@ -225,17 +225,17 @@ class ListAppConversationsResponseBodyModuleData(DaraModel):
     ):
         # aliyun_pk
         self.aliyun_pk = aliyun_pk
-        # The bot ID.
+        # The ID of the bot.
         self.bot_id = bot_id
-        # The number of chat records.
+        # The chat records.
         self.chat_num = chat_num
-        # The conversation ID.
+        # The ID of the conversation.
         self.conversation_id = conversation_id
         # The creation time in ISO 8601 format, including the time zone offset.
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mm:ss.SSSZ
         self.gmt_create_time = gmt_create_time
-        # The update time in ISO 8601 format. The time zone is UTC (Z).
+        # The update time in ISO 8601 format, in the UTC (Z) time zone.
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mm:ss.SSSZ
         self.gmt_modified_time = gmt_modified_time
@@ -243,11 +243,11 @@ class ListAppConversationsResponseBodyModuleData(DaraModel):
         self.meta_data = meta_data
         # The section ID of the check item.
         self.section_id = section_id
-        # The site ID. You can obtain the site ID by calling the [ListSites](~~ListSites~~) operation.
+        # The ID of the site.
         self.site_id = site_id
         # The current viewpoint, which is equivalent to the news title.
         self.title = title
-        # The user ID.
+        # The ID of the user.
         self.user_id = user_id
 
     def validate(self):

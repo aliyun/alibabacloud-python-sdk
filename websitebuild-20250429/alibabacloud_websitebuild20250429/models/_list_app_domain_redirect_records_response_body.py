@@ -24,7 +24,7 @@ class ListAppDomainRedirectRecordsResponseBody(DaraModel):
         root_error_msg: str = None,
         synchro: bool = None,
     ):
-        # The detailed reasons for the access denial.
+        # The detailed cause of the access denied error.
         self.access_denied_detail = access_denied_detail
         # Indicates whether retries are allowed.
         self.allow_retry = allow_retry
@@ -32,23 +32,21 @@ class ListAppDomainRedirectRecordsResponseBody(DaraModel):
         self.app_name = app_name
         # The dynamic error code.
         self.dynamic_code = dynamic_code
-        # The dynamic message. This parameter is not in use and can be ignored.
+        # The dynamic message. This field is currently unused and can be ignored.
         self.dynamic_message = dynamic_message
         # The error parameters.
         self.error_args = error_args
-        # The maximum number of results to return per query.
-        # 
-        # Valid values: 10 to 100. Default value: 20.
+        # The maximum number of results to return per query. Valid values: 10 to 100. Default value: 20.
         self.max_results = max_results
-        # The response object.
+        # The returned object.
         self.module = module
-        # The token used to start the next query. This parameter is empty if no next query is available.
+        # The token used to start the next query. If no more results are available, this parameter is empty.
         self.next_token = next_token
         # Id of the request
         self.request_id = request_id
         # The error code.
         self.root_error_code = root_error_code
-        # The error message.
+        # The exception message.
         self.root_error_msg = root_error_msg
         # Indicates whether the request is processed synchronously.
         self.synchro = synchro
@@ -168,11 +166,11 @@ class ListAppDomainRedirectRecordsResponseBodyModule(DaraModel):
         self.next = next
         # Indicates whether a next page exists.
         self.next_page = next_page
-        # The page size.
+        # The number of entries per page.
         self.page_size = page_size
         # Indicates whether a previous page exists.
         self.pre_page = pre_page
-        # In addition to the pagination limit, the server processes a maximum of the latest 1,000 records for the current query. If the number of results exceeds 1,000, **ResultLimit** is set to **true**. In this case, narrow the time range and search again. Otherwise, **ResultLimit** is set to **false**.
+        # In addition to the pagination limit, the server processes a maximum of the latest 1,000 records for the current query. If the number of results exceeds 1,000, **ResultLimit** is **true**. In this case, narrow the time range and search again. Otherwise, **ResultLimit** is **false**.
         self.result_limit = result_limit
         # The total number of entries.
         self.total_item_num = total_item_num
@@ -269,7 +267,7 @@ class ListAppDomainRedirectRecordsResponseBodyModuleNext(DaraModel):
         self.record_id = record_id
         # The source domain name.
         self.source_domain = source_domain
-        # The target domain name.
+        # The destination domain name.
         self.target_domain = target_domain
 
     def validate(self):
@@ -315,7 +313,7 @@ class ListAppDomainRedirectRecordsResponseBodyModuleData(DaraModel):
         self.record_id = record_id
         # The source domain name.
         self.source_domain = source_domain
-        # The target domain name.
+        # The destination domain name.
         self.target_domain = target_domain
 
     def validate(self):

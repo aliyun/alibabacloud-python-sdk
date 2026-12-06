@@ -10,11 +10,11 @@ class GetAppPluginConfigRequest(DaraModel):
         biz_id: str = None,
         plugin_id: str = None,
     ):
-        # The business ID of the customer.
+        # The customer business ID.
         # 
         # This parameter is required.
         self.biz_id = biz_id
-        # The ID of the gateway plugin.
+        # The gateway plug-in ID.
         # 
         # This parameter is required.
         self.plugin_id = plugin_id

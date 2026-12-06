@@ -1,3 +1,15 @@
+2026-12-06 Version: 2.40.0
+- Support API AddAppLoginMethod.
+- Support API ListAppLoginMethods.
+- Support API RemoveAppLoginMethod.
+- Support API ReportGenerationTarget.
+- Support API StartAppInstanceLoginForPartner.
+- Support API VerifyAppInstanceLoginForPartner.
+- Update API GetAppInstance: add request parameters IncludeInstanceLoginUrl.
+- Update API GetAppInstanceForPartner: add response parameters Body.Module.Profile.ProductEdition.
+- Update API GetAppInstanceForPartner: add response parameters Body.Module.Profile.ProductEditionRevision.
+
+
 2026-11-12 Version: 2.39.0
 - Generated python 2025-04-29 for WebsiteBuild.
 

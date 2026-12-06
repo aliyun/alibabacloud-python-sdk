@@ -23,16 +23,16 @@ class UpdateRbacRoleResponseBody(DaraModel):
     ):
         # The details of the permission verification failure.
         self.access_denied_detail = access_denied_detail
-        # Specifies whether retries are allowed.
+        # Indicates whether retries are allowed.
         self.allow_retry = allow_retry
         # The application name. It can contain digits, letters, and hyphens (-). It must start with a letter, cannot end with a hyphen (-), and cannot exceed 36 characters in length.
         self.app_name = app_name
         # The dynamic error code.
         self.dynamic_code = dynamic_code
-        # The dynamic error message, which is used to replace `%s` in the error message of the **ErrMessage** response parameter.
-        # > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, the **DtsJobId** request parameter is invalid.
+        # The dynamic error message, which is used to replace `%s` in the **ErrMessage** error message.
+        # > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, it indicates that the specified request parameter **DtsJobId** is invalid.
         self.dynamic_message = dynamic_message
-        # The error arguments.
+        # The returned error parameters.
         self.error_args = error_args
         # Indicates whether the move was successful.
         self.module = module
@@ -42,7 +42,7 @@ class UpdateRbacRoleResponseBody(DaraModel):
         self.root_error_code = root_error_code
         # The exception message.
         self.root_error_msg = root_error_msg
-        # Specifies whether the processing is synchronous.
+        # Indicates whether the request is processed synchronously.
         self.synchro = synchro
 
     def validate(self):

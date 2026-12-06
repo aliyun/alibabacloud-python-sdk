@@ -10,9 +10,9 @@ class InstallAppPluginRequest(DaraModel):
         plugin_id: str = None,
         plugin_version: str = None,
     ):
-        # The ID of the gateway plugin.
+        # The ID of the gateway plug-in.
         self.plugin_id = plugin_id
-        # The locked version. If left empty, the latest version is used.
+        # The locked version. If this parameter is left empty, the latest version is used.
         self.plugin_version = plugin_version
 
     def validate(self):

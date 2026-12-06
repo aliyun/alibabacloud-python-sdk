@@ -15,7 +15,7 @@ class DeleteAppDomainRedirectRequest(DaraModel):
         self.biz_id = biz_id
         # aliyun.com
         self.domain_name = domain_name
-        # The ID of the domain name redirect record.
+        # The ID of the domain redirect record.
         self.record_id = record_id
 
     def validate(self):

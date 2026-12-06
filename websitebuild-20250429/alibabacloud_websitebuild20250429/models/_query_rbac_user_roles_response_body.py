@@ -24,13 +24,13 @@ class QueryRbacUserRolesResponseBody(DaraModel):
     ):
         # The details of the permission check failure.
         self.access_denied_detail = access_denied_detail
-        # Specifies whether a retry is allowed.
+        # Indicates whether retries are allowed.
         self.allow_retry = allow_retry
         # The application name.
         self.app_name = app_name
         # The dynamic error code.
         self.dynamic_code = dynamic_code
-        # The dynamic message. This parameter is not used. Ignore this parameter.
+        # The dynamic message. This parameter is not in use and can be ignored.
         self.dynamic_message = dynamic_message
         # The returned error parameters.
         self.error_args = error_args
@@ -142,7 +142,7 @@ class QueryRbacUserRolesResponseBodyModule(DaraModel):
     ):
         # The current page number.
         self.current_page_num = current_page_num
-        # The request result.
+        # The request results.
         self.data = data
         # The next feature ID.
         self.next = next
@@ -318,10 +318,10 @@ class QueryRbacUserRolesResponseBodyModuleData(DaraModel):
         # The enterprise identifier, also known as the enterprise ID. It is a string that can be obtained from the Yunxiao URL, such as https://devops.aliyun.com/organization/[OrgId].
         self.org_id = org_id
         # The preset workspace role ID. This will overwrite existing roles. Valid values:
-        # - 25: storage management administrator
-        # - 26: workspace developer
-        # - 27: storage analysis analyst
-        # - 30: workspace viewer
+        # - 25: Storage management administrator.
+        # - 26: Workspace developer.
+        # - 27: Storage analysis analyst.
+        # - 30: Workspace viewer.
         self.role_id = role_id
         # The site end-user ID.
         self.user_id = user_id

@@ -17,7 +17,7 @@ class MoveMaterialFileRequest(DaraModel):
         # 
         # This parameter is required.
         self.biz_id = biz_id
-        # The directory ID.
+        # The ID of the folder.
         # 
         # This parameter is required.
         self.directory_id = directory_id

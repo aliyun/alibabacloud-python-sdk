@@ -24,27 +24,28 @@ class CreateAppNotificationSceneRequest(DaraModel):
     ):
         # The business ID.
         self.biz_id = biz_id
-        # The list of mobile butler delivery platform types in a JSON string array. Valid values: wechat, dingtalk, wecom, and feishu.
+        # The list of mobile butler delivery platform types in a JSON string array. Supported values include wechat, dingtalk, wecom, and feishu.
         self.butler_channel_types_json = butler_channel_types_json
-        # The list of mobile butler notification fields in a JSON string array. This parameter is required when the butler channel is selected. A maximum of 10 fields are supported. The butler fields in JSON format.
+        # The list of mobile butler notification fields. The value is a JSON string array. This parameter is required when the butler channel is selected. A maximum of 10 fields are supported.
+        # Butler field JSON.
         self.butler_fields_json = butler_fields_json
         # The notification channels in a JSON array string, such as ["sms","email"].
         self.channels_json = channels_json
-        # The description of the scenario.
+        # The scenario description.
         self.description = description
         # The email notification fields in a JSON array string. A maximum of 10 fields are supported.
         self.email_fields_json = email_fields_json
-        # The email sending limit in a JSON string, including the minInterval and dailyLimit fields.
+        # The email sending limits. The value is a JSON string that contains the minInterval and dailyLimit fields.
         self.email_limit_json = email_limit_json
         # The list of email recipient IDs in a JSON array string.
         self.email_recipient_ids_json = email_recipient_ids_json
-        # The name of the scenario.
+        # The scenario name.
         self.name = name
         # The list of SMS recipient IDs in a JSON array string.
         self.phone_recipient_ids_json = phone_recipient_ids_json
         # The SMS notification fields in a JSON array string. A maximum of 3 fields are supported.
         self.sms_fields_json = sms_fields_json
-        # The SMS sending limit in a JSON string, including the minInterval and dailyLimit fields.
+        # The SMS sending limits. The value is a JSON string that contains the minInterval and dailyLimit fields.
         self.sms_limit_json = sms_limit_json
         # The name of the monitored data table.
         self.table_name = table_name

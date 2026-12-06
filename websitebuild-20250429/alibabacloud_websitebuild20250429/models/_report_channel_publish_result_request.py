@@ -14,19 +14,19 @@ class ReportChannelPublishResultRequest(DaraModel):
         fail_reason: str = None,
         success: bool = None,
     ):
-        # The display name of the publishing account. A null value does not overwrite the original value. Maximum length: 256 characters.
+        # The display name of the publishing account. An empty value does not overwrite the original value. Maximum length: 256 characters.
         self.channel_account_name = channel_account_name
         # The channel draft ID.
         # 
         # This parameter is required.
         self.draft_id = draft_id
-        # The ID returned by the platform. Set this parameter when the publishing is successful.
+        # The ID returned by the platform. Specify this parameter when the publishing is successful.
         self.external_id = external_id
         # The redirect URL of the platform.
         self.external_url = external_url
-        # The failure reason. Set this parameter when the publishing fails.
+        # The reason for the failure. Specify this parameter when the publishing fails.
         self.fail_reason = fail_reason
-        # Specifies whether the publishing is successful (true/false).
+        # Specifies whether the publishing is successful.
         # 
         # This parameter is required.
         self.success = success

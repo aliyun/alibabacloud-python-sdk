@@ -28,7 +28,7 @@ class UpdateAppInstanceRequest(DaraModel):
         self.application_type = application_type
         # The business ID.
         self.biz_id = biz_id
-        # The client token that is used to ensure the idempotence of the request. Generate a unique value from your client. The ClientToken value can contain only ASCII characters and cannot exceed 64 characters in length.
+        # The client token that is used to ensure the idempotence of the request. You can generate the parameter value on your client to ensure that the value is unique across different requests. The client token can only contain ASCII characters and cannot exceed 64 characters in length.
         self.client_token = client_token
         # The deployment region.
         self.deploy_area = deploy_area
@@ -36,19 +36,19 @@ class UpdateAppInstanceRequest(DaraModel):
         self.description = description
         # The extended information.
         self.extend = extend
-        # The application icon URL.
+        # The application icon.
         self.icon_url = icon_url
         # The application name.
         self.name = name
         # The payment type.
         self.payment_type = payment_type
-        # The ID of the resource group to which the instance belongs.
+        # The ID of the enterprise resource group to which the instance belongs.
         self.resource_group_id = resource_group_id
         # The website version.
         self.site_version = site_version
         # The tags.
         self.tags = tags
-        # The application thumbnail URL.
+        # The application thumbnail.
         self.thumbnail_url = thumbnail_url
 
     def validate(self):
@@ -157,13 +157,13 @@ class UpdateAppInstanceRequestTags(DaraModel):
         tag_key: str = None,
         tag_value: str = None,
     ):
-        # The tag key of the instance. Valid values of N: **1** to **20**. The tag key cannot be an empty string.
+        # The tag key of the instance. Valid values of N: **1** to **20**. If you specify this parameter, it cannot be an empty string.
         # 
-        # The tag key can be up to 64 characters in length and cannot start with `aliyun` or `acs:`. The tag key cannot contain `http://` or `https://`.
+        # The tag key can be up to 64 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
         self.tag_key = tag_key
-        # The tag value of the instance. Valid values of N: **1** to **20**. The tag value can be an empty string.
+        # The tag value of the instance. Valid values of N: **1** to **20**. If you specify this parameter, it can be an empty string.
         # 
-        # The tag value can be up to 128 characters in length and cannot start with `aliyun` or `acs:`. The tag value cannot contain `http://` or `https://`.
+        # The tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
         self.tag_value = tag_value
 
     def validate(self):

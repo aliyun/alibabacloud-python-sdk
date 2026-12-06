@@ -22,11 +22,11 @@ class UploadAppPluginVersionResponseBody(DaraModel):
         root_error_msg: str = None,
         synchro: bool = None,
     ):
-        # The detailed reasons for access denial.
+        # The detailed reason why access is denied.
         self.access_denied_detail = access_denied_detail
-        # Specifies whether a retry is allowed. Valid values:
-        # - false: A retry is not allowed.
-        # - true: A retry is allowed.
+        # Indicates whether retries are allowed. Valid values:
+        # - false: Retries are not allowed.
+        # - true: Retries are allowed.
         self.allow_retry = allow_retry
         # The name of the application.
         self.app_name = app_name
@@ -44,7 +44,7 @@ class UploadAppPluginVersionResponseBody(DaraModel):
         self.root_error_code = root_error_code
         # The exception message.
         self.root_error_msg = root_error_msg
-        # Specifies whether synchronous processing is used.
+        # Indicates whether the request is processed synchronously.
         self.synchro = synchro
 
     def validate(self):
@@ -139,7 +139,7 @@ class UploadAppPluginVersionResponseBodyModule(DaraModel):
     ):
         # The commit ID.
         self.commit_sha = commit_sha
-        # The ID of the bound API gateway plugin.
+        # The ID of the bound API gateway plug-in.
         self.plugin_id = plugin_id
         # trial,draft,live,refunded,expired,released
         self.status = status

@@ -12,6 +12,7 @@ class ListAppInstancesRequest(DaraModel):
         application_type: str = None,
         biz_id: str = None,
         biz_ids: List[str] = None,
+        domain: str = None,
         end_time_begin: str = None,
         end_time_end: str = None,
         extend: str = None,
@@ -25,28 +26,29 @@ class ListAppInstancesRequest(DaraModel):
         query_mode: str = None,
         status_list: List[str] = None,
     ):
-        # The application type. Valid values: 
-        # - PC_WebSite: web application. 
-        # - Mini_Program: mini program. 
-        # If this parameter is not specified or left empty, applications are not filtered by type. For compatibility, historical missing, NULL, or empty types are treated as PC_WebSite.
+        # The application type. Valid values: PC_WebSite (web application) and Mini_Program (mini program). If this parameter is not specified or is left empty, no filtering by type is performed. Historical missing, NULL, or empty types are compatible with PC_WebSite.
         self.application_type = application_type
         # The business ID.
         self.biz_id = biz_id
-        # The list of business IDs for the application instances.
+        # The list of business IDs for application instances.
         self.biz_ids = biz_ids
+        # Used only in the CONTENT_CREATION pattern. Performs an exact match on the full attached domain name and is mutually exclusive with Query. The protocol, port, and path are not included.
+        self.domain = domain
         # The expiration start time.
         self.end_time_begin = end_time_begin
         # The expiration end time.
         self.end_time_end = end_time_end
         # The extended information.
         self.extend = extend
-        # The maximum number of results returned per query. Valid values: 10 to 100. Default value: 20.
+        # The maximum number of results per query.
+        # 
+        # Valid values: 10 to 100. Default value: 20.
         self.max_results = max_results
-        # The token used to start the next query. This parameter is empty if no next query exists.
+        # The token for the next query. This parameter is empty if no next query exists.
         self.next_token = next_token
         # The sort field.
         self.order_column = order_column
-        # The sort order. Valid values: ASC and DESC.
+        # The sort order. Valid values: ASC, DESC.
         self.order_type = order_type
         # The page number. Default value: 1.
         self.page_num = page_num
@@ -54,10 +56,9 @@ class ListAppInstancesRequest(DaraModel):
         self.page_size = page_size
         # The query parameter.
         self.query = query
-        # The query mode. Valid values: 
-        # - CONTENT_CREATION: specifies a lightweight query for the content creation site selector. It queries only published sites and does not load aggregated information such as profiles, services, and AI staff.
+        # The query mode. CONTENT_CREATION indicates a lightweight query for the content creation site selector, which queries only published sites and does not load aggregated information such as profiles, services, and AI staff.
         self.query_mode = query_mode
-        # The status range.
+        # The status scope.
         self.status_list = status_list
 
     def validate(self):
@@ -76,6 +77,9 @@ class ListAppInstancesRequest(DaraModel):
 
         if self.biz_ids is not None:
             result['BizIds'] = self.biz_ids
+
+        if self.domain is not None:
+            result['Domain'] = self.domain
 
         if self.end_time_begin is not None:
             result['EndTimeBegin'] = self.end_time_begin
@@ -125,6 +129,9 @@ class ListAppInstancesRequest(DaraModel):
 
         if m.get('BizIds') is not None:
             self.biz_ids = m.get('BizIds')
+
+        if m.get('Domain') is not None:
+            self.domain = m.get('Domain')
 
         if m.get('EndTimeBegin') is not None:
             self.end_time_begin = m.get('EndTimeBegin')

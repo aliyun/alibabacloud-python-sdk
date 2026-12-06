@@ -16,15 +16,15 @@ class ModuleVersionsValueComponentsValue(DaraModel):
         properties: Dict[str, main_models.ModuleVersionsValueComponentsValuePropertiesValue] = None,
         module_attr_status: int = None,
     ):
-        # 组件唯一编码（系统内部标识）
+        # The unique code of the component, which is an internal system identifier.
         self.component_code = component_code
-        # 组件显示名称（用户可见名称）
+        # The display name of the component, which is visible to users.
         self.component_name = component_name
-        # 组件实例属性配置
+        # The instance property configuration of the component.
         self.instance_property = instance_property
-        # 组件实例属性配置
+        # The instance property configuration of the component.
         self.properties = properties
-        # 模块属性状态
+        # The status of the module property.
         self.module_attr_status = module_attr_status
 
     def validate(self):
@@ -96,13 +96,13 @@ class ModuleVersionsValueComponentsValueInstanceProperty(DaraModel):
         value: str = None,
         values: List[main_models.ModuleVersionsValueComponentsValueInstancePropertyValues] = None,
     ):
-        # 属性编码（系统内部标识）
+        # The code of the property, which is an internal system identifier.
         self.code = code
-        # 属性显示名称（用户可见名称）
+        # The display name of the property, which is visible to users.
         self.name = name
-        # 属性值编码（系统内部值）
+        # The code of the property value, which is an internal system value.
         self.value = value
-        # 模块属性值列表
+        # The list of module property values.
         self.values = values
 
     def validate(self):
@@ -158,11 +158,11 @@ class ModuleVersionsValueComponentsValueInstancePropertyValues(DaraModel):
         value: str = None,
         name: str = None,
     ):
-        # 属性编码（系统内部标识）
+        # The code of the property, which is an internal system identifier.
         self.code = code
-        # 属性值编码（系统内部值）
+        # The code of the property value, which is an internal system value.
         self.value = value
-        # 属性显示名称（用户可见名称）
+        # The display name of the property, which is visible to users.
         self.name = name
 
     def validate(self):

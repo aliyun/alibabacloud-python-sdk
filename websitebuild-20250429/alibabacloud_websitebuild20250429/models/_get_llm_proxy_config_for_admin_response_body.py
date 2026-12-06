@@ -22,20 +22,20 @@ class GetLlmProxyConfigForAdminResponseBody(DaraModel):
         root_error_msg: str = None,
         synchro: bool = None,
     ):
-        # The detailed reason why access is denied.
+        # The detailed reason for access denial.
         self.access_denied_detail = access_denied_detail
-        # Indicates whether retries are allowed. Valid values:
+        # Specifies whether to allow retries. Valid values:
         # - false: Retries are not allowed.
         # - true: Retries are allowed.
         self.allow_retry = allow_retry
-        # The application name. The application with this name is queried.
+        # The name of the application to query.
         self.app_name = app_name
-        # The dynamic code. This parameter is not in use. Ignore this parameter.
+        # The dynamic code. This field is not used and can be ignored.
         self.dynamic_code = dynamic_code
-        # The dynamic error message. This parameter is used to replace the `%s` variable in the **ErrMessage** parameter.
-        # > For example, if the **ErrMessage** parameter returns **The Value of Input Parameter %s is not valid** and the **DynamicMessage** parameter returns **DtsJobId**, the **DtsJobId** request parameter is invalid.
+        # The dynamic error message, which is used to replace the `%s` in the **ErrMessage** error message.
+        # > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, it indicates that the request parameter **DtsJobId** is invalid.
         self.dynamic_message = dynamic_message
-        # The error parameters.
+        # The returned error parameters.
         self.error_args = error_args
         # The returned object.
         self.module = module
@@ -43,9 +43,9 @@ class GetLlmProxyConfigForAdminResponseBody(DaraModel):
         self.request_id = request_id
         # The error code.
         self.root_error_code = root_error_code
-        # The error message.
+        # The exception message.
         self.root_error_msg = root_error_msg
-        # Indicates whether the request is synchronously processed.
+        # Indicates whether the request is processed synchronously.
         self.synchro = synchro
 
     def validate(self):
@@ -156,15 +156,15 @@ class GetLlmProxyConfigForAdminResponseBodyModule(DaraModel):
         self.biz_id = biz_id
         # The list of blocked models.
         self.blocked_models = blocked_models
-        # Grants specific permissions to processes in the container. Only NET_ADMIN and NET_RAW are supported.
+        # Grants specific permissions to processes in the container. Currently, only NET_ADMIN and NET_RAW are supported.
         # 
         # > NET_RAW is not supported by default. Submit a ticket to apply for this permission.
         self.capability = capability
-        # The maximum number of requests per day.
+        # The daily request limit.
         self.daily_limit = daily_limit
-        # The maximum number of tokens per day.
+        # The daily token limit.
         self.daily_token_limit = daily_token_limit
-        # Indicates whether scheduled delivery of resource snapshots is enabled.
+        # Specifies whether to enable scheduled delivery of resource snapshots.
         # 
         # Valid values:
         # - true: Enabled.
@@ -180,9 +180,9 @@ class GetLlmProxyConfigForAdminResponseBodyModule(DaraModel):
         self.id = id
         # The IP blacklist.
         self.ip_blacklist = ip_blacklist
-        # The IP whitelist. Separate multiple IP addresses with commas (,).
+        # The IP whitelist. Separate multiple IP addresses with commas.
         self.ip_whitelist = ip_whitelist
-        # The maximum number of requests per minute.
+        # The number of requests per minute.
         self.rpm_limit = rpm_limit
         # trial,draft,live,refunded,expired,released
         self.status = status

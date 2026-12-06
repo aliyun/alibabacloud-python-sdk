@@ -23,11 +23,11 @@ class CreateRbacOrgUnitResponseBody(DaraModel):
     ):
         # The detailed reason for access denial.
         self.access_denied_detail = access_denied_detail
-        # Specifies whether retries are allowed.
+        # Indicates whether retries are allowed.
         self.allow_retry = allow_retry
         # The name of the application to query.
         self.app_name = app_name
-        # The dynamic code. This field is not used and can be ignored.
+        # The dynamic code. This field is currently unused and can be ignored.
         self.dynamic_code = dynamic_code
         # The dynamic message.
         self.dynamic_message = dynamic_message
@@ -41,7 +41,7 @@ class CreateRbacOrgUnitResponseBody(DaraModel):
         self.root_error_code = root_error_code
         # The exception message.
         self.root_error_msg = root_error_msg
-        # Specifies whether synchronous processing is used.
+        # Indicates whether the processing is synchronous.
         self.synchro = synchro
 
     def validate(self):

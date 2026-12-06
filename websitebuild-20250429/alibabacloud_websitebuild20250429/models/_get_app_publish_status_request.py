@@ -9,12 +9,15 @@ class GetAppPublishStatusRequest(DaraModel):
         self,
         biz_id: str = None,
         deploy_order_id: int = None,
+        publish_order_id: int = None,
         website_domain: str = None,
     ):
         # The business ID.
         self.biz_id = biz_id
-        # The deployment ticket ID.
+        # The deployment order ID.
         self.deploy_order_id = deploy_order_id
+        # The publishing order ID.
+        self.publish_order_id = publish_order_id
         # The website domain name.
         self.website_domain = website_domain
 
@@ -32,6 +35,9 @@ class GetAppPublishStatusRequest(DaraModel):
         if self.deploy_order_id is not None:
             result['DeployOrderId'] = self.deploy_order_id
 
+        if self.publish_order_id is not None:
+            result['PublishOrderId'] = self.publish_order_id
+
         if self.website_domain is not None:
             result['WebsiteDomain'] = self.website_domain
 
@@ -44,6 +50,9 @@ class GetAppPublishStatusRequest(DaraModel):
 
         if m.get('DeployOrderId') is not None:
             self.deploy_order_id = m.get('DeployOrderId')
+
+        if m.get('PublishOrderId') is not None:
+            self.publish_order_id = m.get('PublishOrderId')
 
         if m.get('WebsiteDomain') is not None:
             self.website_domain = m.get('WebsiteDomain')

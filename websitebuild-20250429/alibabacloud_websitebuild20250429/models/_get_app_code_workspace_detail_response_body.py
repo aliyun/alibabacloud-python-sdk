@@ -22,9 +22,9 @@ class GetAppCodeWorkspaceDetailResponseBody(DaraModel):
         root_error_msg: str = None,
         synchro: bool = None,
     ):
-        # The detailed reasons for the access denial.
+        # The details of the access denial.
         self.access_denied_detail = access_denied_detail
-        # Specifies whether retries are allowed. Valid values:
+        # Indicates whether retries are allowed. Valid values:
         # - false: Retries are not allowed.
         # - true: Retries are allowed.
         self.allow_retry = allow_retry
@@ -33,7 +33,7 @@ class GetAppCodeWorkspaceDetailResponseBody(DaraModel):
         # The dynamic error code.
         self.dynamic_code = dynamic_code
         # The dynamic error message, which is used to replace the `%s` in the error message of the **ErrMessage** response parameter.
-        # > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, it indicates that the **DtsJobId** request parameter is invalid.
+        # > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, the specified **DtsJobId** request parameter is invalid.
         self.dynamic_message = dynamic_message
         # The error parameters.
         self.error_args = error_args
@@ -144,11 +144,11 @@ class GetAppCodeWorkspaceDetailResponseBodyModule(DaraModel):
         self.active_logical_number = active_logical_number
         # The code commit hash.
         self.commit_hash = commit_hash
-        # true
+        # Indicates whether the workspace contains uncommitted changes.
         self.is_dirty = is_dirty
         # 1111
         self.max_logical_number = max_logical_number
-        # The site ID. You can obtain the site ID by calling the [ListSites](~~ListSites~~) operation.
+        # The site ID.
         self.site_id = site_id
         # The operation description.
         self.snapshots = snapshots
@@ -220,7 +220,7 @@ class GetAppCodeWorkspaceDetailResponseBodyModuleSnapshots(DaraModel):
     ):
         # The SDK change log.
         self.change_log = change_log
-        # The creation time in UTC. The time is in the ISO 8601 format.
+        # The creation time in UTC. The time follows the ISO 8601 standard.
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mm:ss.SSSZ
         self.gmt_create_time = gmt_create_time

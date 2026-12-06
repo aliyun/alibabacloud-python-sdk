@@ -24,16 +24,16 @@ class CreateAppAssistantAgentResponseBody(DaraModel):
     ):
         # The access denied details.
         self.access_denied_detail = access_denied_detail
-        # Indicates whether a retry is allowed.
+        # Specifies whether retry is allowed.
         self.allow_retry = allow_retry
-        # The application name.
+        # The app name.
         self.app_name = app_name
         # The dynamic error code.
         self.dynamic_code = dynamic_code
-        # The dynamic error message, which is used to replace the `%s` placeholder in the **ErrMessage** response parameter.
-        # > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, the value of the request parameter **DtsJobId** is invalid.
+        # The dynamic error message, which is used to replace `%s` in the **ErrMessage** response parameter.
+        # > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, it indicates that the **DtsJobId** request parameter is invalid.
         self.dynamic_message = dynamic_message
-        # The error parameters.
+        # The returned error parameters.
         self.error_args = error_args
         # The response data.
         self.module = module
@@ -41,9 +41,9 @@ class CreateAppAssistantAgentResponseBody(DaraModel):
         self.request_id = request_id
         # The error code.
         self.root_error_code = root_error_code
-        # The error message.
+        # The exception message.
         self.root_error_msg = root_error_msg
-        # A reserved parameter.
+        # The reserved parameter.
         self.synchro = synchro
 
     def validate(self):
@@ -144,7 +144,7 @@ class CreateAppAssistantAgentResponseBodyModule(DaraModel):
         status: str = None,
         user_id: str = None,
     ):
-        # The agent ID returned by the platform.
+        # The ID of the agent returned by the platform.
         self.agent_id = agent_id
         # The name of the agent.
         self.agent_name = agent_name
@@ -158,15 +158,15 @@ class CreateAppAssistantAgentResponseBodyModule(DaraModel):
         self.extra_params = extra_params
         # The creation time.
         self.gmt_create = gmt_create
-        # The modification time.
+        # The update time.
         self.gmt_modified = gmt_modified
-        # The application ID of the agent on the platform.
+        # The app ID of the agent platform.
         self.platform_app_id = platform_app_id
         # The platform type.
         self.platform_type = platform_type
         # The status.
         self.status = status
-        # The user ID.
+        # The ID of the user.
         self.user_id = user_id
 
     def validate(self):

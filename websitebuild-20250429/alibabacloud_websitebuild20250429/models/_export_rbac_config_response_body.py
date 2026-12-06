@@ -21,7 +21,7 @@ class ExportRbacConfigResponseBody(DaraModel):
         root_error_msg: str = None,
         synchro: bool = None,
     ):
-        # The detailed reason for the access denial.
+        # The details of the access denial.
         self.access_denied_detail = access_denied_detail
         # Indicates whether retries are allowed.
         self.allow_retry = allow_retry
@@ -34,7 +34,7 @@ class ExportRbacConfigResponseBody(DaraModel):
         self.dynamic_message = dynamic_message
         # The returned error parameters.
         self.error_args = error_args
-        # The returned object.
+        # The response object.
         self.module = module
         # Id of the request
         self.request_id = request_id

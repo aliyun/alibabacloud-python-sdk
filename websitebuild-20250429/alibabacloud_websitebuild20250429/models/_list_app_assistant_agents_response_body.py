@@ -22,18 +22,18 @@ class ListAppAssistantAgentsResponseBody(DaraModel):
         root_error_msg: str = None,
         synchro: bool = None,
     ):
-        # The detailed reason why access was denied.
+        # The detailed reasons for access denial.
         self.access_denied_detail = access_denied_detail
-        # Indicates whether a retry is allowed.
+        # Specifies whether retries are allowed.
         self.allow_retry = allow_retry
         # The application name.
         self.app_name = app_name
         # The dynamic error code.
         self.dynamic_code = dynamic_code
-        # The dynamic error message, which is used to replace the `%s` placeholder in the **ErrMessage** response element.
-        # > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, the value of the **DtsJobId** request parameter is invalid.
+        # The dynamic error message, which is used to replace `%s` in the **ErrMessage** error message.
+        # > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, it indicates that the request parameter **DtsJobId** is invalid.
         self.dynamic_message = dynamic_message
-        # The error parameters.
+        # The returned error parameters.
         self.error_args = error_args
         # The response data.
         self.module = module
@@ -43,7 +43,7 @@ class ListAppAssistantAgentsResponseBody(DaraModel):
         self.root_error_code = root_error_code
         # The exception message.
         self.root_error_msg = root_error_msg
-        # A reserved parameter.
+        # The reserved parameter.
         self.synchro = synchro
 
     def validate(self):
@@ -156,17 +156,17 @@ class ListAppAssistantAgentsResponseBodyModule(DaraModel):
         self.agent_name = agent_name
         # The business ID of the associated application instance.
         self.biz_id = biz_id
-        # The authentication credential.
+        # The authentication credentials.
         self.credential = credential
         # The embedding configuration.
         self.embed_config = embed_config
-        # The extension parameters.
+        # The extra parameters.
         self.extra_params = extra_params
         # The creation time.
         self.gmt_create = gmt_create
         # The modification time.
         self.gmt_modified = gmt_modified
-        # The platform application ID of the agent.
+        # The application ID of the agent platform.
         self.platform_app_id = platform_app_id
         # The platform type.
         self.platform_type = platform_type
@@ -272,7 +272,7 @@ class ListAppAssistantAgentsResponseBodyModuleEmbedConfig(DaraModel):
         extra: Dict[str, str] = None,
         raw_script: str = None,
     ):
-        # The extension field.
+        # The extension fields.
         self.extra = extra
         # The raw embedding script.
         self.raw_script = raw_script
@@ -316,7 +316,7 @@ class ListAppAssistantAgentsResponseBodyModuleCredential(DaraModel):
         self.api_key = api_key
         # API Secret
         self.api_secret = api_secret
-        # The extension field.
+        # The extension fields.
         self.extra = extra
         # The password.
         self.password = password

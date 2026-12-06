@@ -6,6 +6,7 @@ from ._app_ai_staff import AppAiStaff
 from ._app_instance import AppInstance
 from ._app_instance_aggregate import AppInstanceAggregate
 from ._app_instance_profile import AppInstanceProfile
+from ._app_login_flow import AppLoginFlow
 from ._app_material_directory import AppMaterialDirectory
 from ._app_material_file import AppMaterialFile
 from ._app_material_task import AppMaterialTask
@@ -15,10 +16,38 @@ from ._app_service import AppService
 from ._app_service_aggregate import AppServiceAggregate
 from ._app_service_group import AppServiceGroup
 from ._app_service_profile import AppServiceProfile
+from ._brand_knowledge_base import BrandKnowledgeBase
+from ._brand_knowledge_base_page import BrandKnowledgeBasePage
+from ._brand_knowledge_chunk import BrandKnowledgeChunk
+from ._brand_knowledge_chunk_page import BrandKnowledgeChunkPage
+from ._brand_knowledge_competitor import BrandKnowledgeCompetitor
 from ._brand_knowledge_document import BrandKnowledgeDocument
+from ._brand_knowledge_faq import BrandKnowledgeFaq
+from ._brand_knowledge_initial_import import BrandKnowledgeInitialImport
+from ._brand_knowledge_intake_preview import BrandKnowledgeIntakePreview
+from ._brand_knowledge_material import BrandKnowledgeMaterial
+from ._brand_knowledge_material_page import BrandKnowledgeMaterialPage
+from ._brand_knowledge_operation import BrandKnowledgeOperation
+from ._brand_knowledge_original import BrandKnowledgeOriginal
+from ._brand_knowledge_page_link import BrandKnowledgePageLink
+from ._brand_knowledge_profile import BrandKnowledgeProfile
+from ._brand_knowledge_profile_analysis import BrandKnowledgeProfileAnalysis
+from ._brand_knowledge_profile_evidence import BrandKnowledgeProfileEvidence
+from ._brand_knowledge_profile_faq import BrandKnowledgeProfileFaq
+from ._brand_knowledge_question import BrandKnowledgeQuestion
+from ._brand_knowledge_source import BrandKnowledgeSource
+from ._brand_knowledge_upload import BrandKnowledgeUpload
+from ._brand_knowledge_website_page import BrandKnowledgeWebsitePage
+from ._brand_knowledge_website_task import BrandKnowledgeWebsiteTask
 from ._content_plan import ContentPlan
 from ._content_plan_generation_task import ContentPlanGenerationTask
 from ._content_plan_topic import ContentPlanTopic
+from ._marketing_channel_distribution import MarketingChannelDistribution
+from ._marketing_content_todo import MarketingContentTodo
+from ._marketing_diagnosis_summary import MarketingDiagnosisSummary
+from ._marketing_ended_plan import MarketingEndedPlan
+from ._marketing_generation_day import MarketingGenerationDay
+from ._marketing_overview import MarketingOverview
 from ._promotion_activity import PromotionActivity
 from ._template_record import TemplateRecord
 from ._tree_node import TreeNode
@@ -32,6 +61,10 @@ from ._module_versions_value_components_value import ModuleVersionsValueComponen
 from ._module_versions_value_components_value_properties_value import ModuleVersionsValueComponentsValuePropertiesValue
 from ._module_data_components_value_properties_value import ModuleDataComponentsValuePropertiesValue
 from ._module_next_components_value_properties_value import ModuleNextComponentsValuePropertiesValue
+from ._add_app_login_method_request import AddAppLoginMethodRequest
+from ._add_app_login_method_shrink_request import AddAppLoginMethodShrinkRequest
+from ._add_app_login_method_response_body import AddAppLoginMethodResponseBody
+from ._add_app_login_method_response import AddAppLoginMethodResponse
 from ._allocate_supabase_for_admin_request import AllocateSupabaseForAdminRequest
 from ._allocate_supabase_for_admin_response_body import AllocateSupabaseForAdminResponseBody
 from ._allocate_supabase_for_admin_response import AllocateSupabaseForAdminResponse
@@ -176,6 +209,9 @@ from ._export_rbac_config_response import ExportRbacConfigResponse
 from ._get_aistaff_preview_url_request import GetAIStaffPreviewUrlRequest
 from ._get_aistaff_preview_url_response_body import GetAIStaffPreviewUrlResponseBody
 from ._get_aistaff_preview_url_response import GetAIStaffPreviewUrlResponse
+from ._get_akless_tmp_identity_for_partner_request import GetAklessTmpIdentityForPartnerRequest
+from ._get_akless_tmp_identity_for_partner_response_body import GetAklessTmpIdentityForPartnerResponseBody
+from ._get_akless_tmp_identity_for_partner_response import GetAklessTmpIdentityForPartnerResponse
 from ._get_app_code_workspace_detail_request import GetAppCodeWorkspaceDetailRequest
 from ._get_app_code_workspace_detail_response_body import GetAppCodeWorkspaceDetailResponseBody
 from ._get_app_code_workspace_detail_response import GetAppCodeWorkspaceDetailResponse
@@ -329,6 +365,9 @@ from ._list_app_instances_request import ListAppInstancesRequest
 from ._list_app_instances_shrink_request import ListAppInstancesShrinkRequest
 from ._list_app_instances_response_body import ListAppInstancesResponseBody
 from ._list_app_instances_response import ListAppInstancesResponse
+from ._list_app_login_methods_request import ListAppLoginMethodsRequest
+from ._list_app_login_methods_response_body import ListAppLoginMethodsResponseBody
+from ._list_app_login_methods_response import ListAppLoginMethodsResponse
 from ._list_app_plugin_configs_request import ListAppPluginConfigsRequest
 from ._list_app_plugin_configs_response_body import ListAppPluginConfigsResponseBody
 from ._list_app_plugin_configs_response import ListAppPluginConfigsResponse
@@ -485,6 +524,9 @@ from ._refresh_app_instance_ticket_response import RefreshAppInstanceTicketRespo
 from ._refund_app_instance_for_partner_request import RefundAppInstanceForPartnerRequest
 from ._refund_app_instance_for_partner_response_body import RefundAppInstanceForPartnerResponseBody
 from ._refund_app_instance_for_partner_response import RefundAppInstanceForPartnerResponse
+from ._remove_app_login_method_request import RemoveAppLoginMethodRequest
+from ._remove_app_login_method_response_body import RemoveAppLoginMethodResponseBody
+from ._remove_app_login_method_response import RemoveAppLoginMethodResponse
 from ._remove_rbac_role_hierarchy_request import RemoveRbacRoleHierarchyRequest
 from ._remove_rbac_role_hierarchy_response_body import RemoveRbacRoleHierarchyResponseBody
 from ._remove_rbac_role_hierarchy_response import RemoveRbacRoleHierarchyResponse
@@ -497,6 +539,9 @@ from ._renew_app_sandbox_response import RenewAppSandboxResponse
 from ._report_channel_publish_result_request import ReportChannelPublishResultRequest
 from ._report_channel_publish_result_response_body import ReportChannelPublishResultResponseBody
 from ._report_channel_publish_result_response import ReportChannelPublishResultResponse
+from ._report_generation_target_request import ReportGenerationTargetRequest
+from ._report_generation_target_response_body import ReportGenerationTargetResponseBody
+from ._report_generation_target_response import ReportGenerationTargetResponse
 from ._retry_channel_publish_request import RetryChannelPublishRequest
 from ._retry_channel_publish_response_body import RetryChannelPublishResponseBody
 from ._retry_channel_publish_response import RetryChannelPublishResponse
@@ -535,6 +580,10 @@ from ._set_app_domain_certificate_response import SetAppDomainCertificateRespons
 from ._set_rbac_role_hierarchy_request import SetRbacRoleHierarchyRequest
 from ._set_rbac_role_hierarchy_response_body import SetRbacRoleHierarchyResponseBody
 from ._set_rbac_role_hierarchy_response import SetRbacRoleHierarchyResponse
+from ._start_app_instance_login_for_partner_request import StartAppInstanceLoginForPartnerRequest
+from ._start_app_instance_login_for_partner_shrink_request import StartAppInstanceLoginForPartnerShrinkRequest
+from ._start_app_instance_login_for_partner_response_body import StartAppInstanceLoginForPartnerResponseBody
+from ._start_app_instance_login_for_partner_response import StartAppInstanceLoginForPartnerResponse
 from ._submit_app_seo_index_request import SubmitAppSeoIndexRequest
 from ._submit_app_seo_index_response_body import SubmitAppSeoIndexResponseBody
 from ._submit_app_seo_index_response import SubmitAppSeoIndexResponse
@@ -603,11 +652,17 @@ from ._upload_material_file_response import UploadMaterialFileResponse
 from ._upload_material_file_for_admin_request import UploadMaterialFileForAdminRequest
 from ._upload_material_file_for_admin_response_body import UploadMaterialFileForAdminResponseBody
 from ._upload_material_file_for_admin_response import UploadMaterialFileForAdminResponse
+from ._verify_app_instance_login_for_partner_request import VerifyAppInstanceLoginForPartnerRequest
+from ._verify_app_instance_login_for_partner_shrink_request import VerifyAppInstanceLoginForPartnerShrinkRequest
+from ._verify_app_instance_login_for_partner_response_body import VerifyAppInstanceLoginForPartnerResponseBody
+from ._verify_app_instance_login_for_partner_response import VerifyAppInstanceLoginForPartnerResponse
 from ._app_instance_aggregate import AppInstanceAggregateConversationInfo
 from ._app_instance_aggregate import AppInstanceAggregatePartnerDetailBindData
 from ._app_instance_aggregate import AppInstanceAggregatePartnerDetail
 from ._app_instance_aggregate import AppInstanceAggregateTags
 from ._app_instance_profile import AppInstanceProfileIndependentDeployment
+from ._app_instance_profile import AppInstanceProfileSiteBrand
+from ._app_login_flow import AppLoginFlowNext
 from ._content_plan_generation_task import ContentPlanGenerationTaskAnalysisModules
 from ._content_plan_generation_task import ContentPlanGenerationTaskAnalysis
 from ._module_data_components_value import ModuleDataComponentsValueInstancePropertyValues
@@ -621,6 +676,7 @@ from ._module_versions_value_components_value import ModuleVersionsValueComponen
 from ._module_versions_value_components_value_properties_value import ModuleVersionsValueComponentsValuePropertiesValueValues
 from ._module_data_components_value_properties_value import ModuleDataComponentsValuePropertiesValueValues
 from ._module_next_components_value_properties_value import ModuleNextComponentsValuePropertiesValueValues
+from ._add_app_login_method_response_body import AddAppLoginMethodResponseBodyModule
 from ._allocate_supabase_for_admin_response_body import AllocateSupabaseForAdminResponseBodyModule
 from ._authorize_app_proxy_ops_response_body import AuthorizeAppProxyOpsResponseBodyModule
 from ._batch_check_resource_measure_response_body import BatchCheckResourceMeasureResponseBodyModule
@@ -656,6 +712,8 @@ from ._describe_app_domain_dns_record_response_body import DescribeAppDomainDnsR
 from ._dispatch_console_apifor_partner_response_body import DispatchConsoleAPIForPartnerResponseBodyModule
 from ._export_material_file_response_body import ExportMaterialFileResponseBodyModule
 from ._get_aistaff_preview_url_response_body import GetAIStaffPreviewUrlResponseBodyModule
+from ._get_akless_tmp_identity_for_partner_response_body import GetAklessTmpIdentityForPartnerResponseBodyDataCredentials
+from ._get_akless_tmp_identity_for_partner_response_body import GetAklessTmpIdentityForPartnerResponseBodyData
 from ._get_app_code_workspace_detail_response_body import GetAppCodeWorkspaceDetailResponseBodyModuleSnapshots
 from ._get_app_code_workspace_detail_response_body import GetAppCodeWorkspaceDetailResponseBodyModule
 from ._get_app_conversation_response_body import GetAppConversationResponseBodyModule
@@ -754,6 +812,8 @@ from ._list_app_instance_domains_response_body import ListAppInstanceDomainsResp
 from ._list_app_instance_domains_response_body import ListAppInstanceDomainsResponseBodyModuleNextVerification
 from ._list_app_instance_domains_response_body import ListAppInstanceDomainsResponseBodyModuleNext
 from ._list_app_instance_domains_response_body import ListAppInstanceDomainsResponseBodyModule
+from ._list_app_login_methods_response_body import ListAppLoginMethodsResponseBodyModuleLoginMethods
+from ._list_app_login_methods_response_body import ListAppLoginMethodsResponseBodyModule
 from ._list_app_plugin_configs_response_body import ListAppPluginConfigsResponseBodyModule
 from ._list_app_plugin_files_response_body import ListAppPluginFilesResponseBodyModuleFiles
 from ._list_app_plugin_files_response_body import ListAppPluginFilesResponseBodyModule
@@ -819,9 +879,11 @@ from ._query_supabase_configs_for_admin_response_body import QuerySupabaseConfig
 from ._query_supabase_instance_info_for_admin_response_body import QuerySupabaseInstanceInfoForAdminResponseBodyModule
 from ._refresh_app_instance_ticket_response_body import RefreshAppInstanceTicketResponseBodyModule
 from ._refund_app_instance_for_partner_response_body import RefundAppInstanceForPartnerResponseBodyModule
+from ._remove_app_login_method_response_body import RemoveAppLoginMethodResponseBodyModule
 from ._renew_app_instance_response_body import RenewAppInstanceResponseBodyModule
 from ._renew_app_sandbox_response_body import RenewAppSandboxResponseBodyModule
 from ._report_channel_publish_result_response_body import ReportChannelPublishResultResponseBodyModule
+from ._report_generation_target_response_body import ReportGenerationTargetResponseBodyModule
 from ._rewrite_channel_title_response_body import RewriteChannelTitleResponseBodyModuleCoverImages
 from ._rewrite_channel_title_response_body import RewriteChannelTitleResponseBodyModule
 from ._rollback_app_code_snapshot_response_body import RollbackAppCodeSnapshotResponseBodyModule
@@ -831,6 +893,8 @@ from ._save_channel_draft_request import SaveChannelDraftRequestCoverImages
 from ._search_image_response_body import SearchImageResponseBodyImageResponseImageList
 from ._search_image_response_body import SearchImageResponseBodyImageResponse
 from ._set_app_domain_certificate_response_body import SetAppDomainCertificateResponseBodyModule
+from ._start_app_instance_login_for_partner_response_body import StartAppInstanceLoginForPartnerResponseBodyModuleChallenge
+from ._start_app_instance_login_for_partner_response_body import StartAppInstanceLoginForPartnerResponseBodyModule
 from ._submit_material_task_response_body import SubmitMaterialTaskResponseBodyModule
 from ._switch_app_conversation_response_body import SwitchAppConversationResponseBodyModule
 from ._sync_app_instance_for_partner_request import SyncAppInstanceForPartnerRequestAppInstanceProfile
@@ -848,12 +912,14 @@ from ._update_app_plugin_response_body import UpdateAppPluginResponseBodyModule
 from ._update_mini_app_binding_response_body import UpdateMiniAppBindingResponseBodyData
 from ._upload_app_plugin_version_response_body import UploadAppPluginVersionResponseBodyModule
 from ._upload_material_file_for_admin_response_body import UploadMaterialFileForAdminResponseBodyModule
+from ._verify_app_instance_login_for_partner_response_body import VerifyAppInstanceLoginForPartnerResponseBodyModule
 
 __all__ = [
     AppAiStaff,
     AppInstance,
     AppInstanceAggregate,
     AppInstanceProfile,
+    AppLoginFlow,
     AppMaterialDirectory,
     AppMaterialFile,
     AppMaterialTask,
@@ -863,10 +929,38 @@ __all__ = [
     AppServiceAggregate,
     AppServiceGroup,
     AppServiceProfile,
+    BrandKnowledgeBase,
+    BrandKnowledgeBasePage,
+    BrandKnowledgeChunk,
+    BrandKnowledgeChunkPage,
+    BrandKnowledgeCompetitor,
     BrandKnowledgeDocument,
+    BrandKnowledgeFaq,
+    BrandKnowledgeInitialImport,
+    BrandKnowledgeIntakePreview,
+    BrandKnowledgeMaterial,
+    BrandKnowledgeMaterialPage,
+    BrandKnowledgeOperation,
+    BrandKnowledgeOriginal,
+    BrandKnowledgePageLink,
+    BrandKnowledgeProfile,
+    BrandKnowledgeProfileAnalysis,
+    BrandKnowledgeProfileEvidence,
+    BrandKnowledgeProfileFaq,
+    BrandKnowledgeQuestion,
+    BrandKnowledgeSource,
+    BrandKnowledgeUpload,
+    BrandKnowledgeWebsitePage,
+    BrandKnowledgeWebsiteTask,
     ContentPlan,
     ContentPlanGenerationTask,
     ContentPlanTopic,
+    MarketingChannelDistribution,
+    MarketingContentTodo,
+    MarketingDiagnosisSummary,
+    MarketingEndedPlan,
+    MarketingGenerationDay,
+    MarketingOverview,
     PromotionActivity,
     TemplateRecord,
     TreeNode,
@@ -880,6 +974,10 @@ __all__ = [
     ModuleVersionsValueComponentsValuePropertiesValue,
     ModuleDataComponentsValuePropertiesValue,
     ModuleNextComponentsValuePropertiesValue,
+    AddAppLoginMethodRequest,
+    AddAppLoginMethodShrinkRequest,
+    AddAppLoginMethodResponseBody,
+    AddAppLoginMethodResponse,
     AllocateSupabaseForAdminRequest,
     AllocateSupabaseForAdminResponseBody,
     AllocateSupabaseForAdminResponse,
@@ -1024,6 +1122,9 @@ __all__ = [
     GetAIStaffPreviewUrlRequest,
     GetAIStaffPreviewUrlResponseBody,
     GetAIStaffPreviewUrlResponse,
+    GetAklessTmpIdentityForPartnerRequest,
+    GetAklessTmpIdentityForPartnerResponseBody,
+    GetAklessTmpIdentityForPartnerResponse,
     GetAppCodeWorkspaceDetailRequest,
     GetAppCodeWorkspaceDetailResponseBody,
     GetAppCodeWorkspaceDetailResponse,
@@ -1177,6 +1278,9 @@ __all__ = [
     ListAppInstancesShrinkRequest,
     ListAppInstancesResponseBody,
     ListAppInstancesResponse,
+    ListAppLoginMethodsRequest,
+    ListAppLoginMethodsResponseBody,
+    ListAppLoginMethodsResponse,
     ListAppPluginConfigsRequest,
     ListAppPluginConfigsResponseBody,
     ListAppPluginConfigsResponse,
@@ -1333,6 +1437,9 @@ __all__ = [
     RefundAppInstanceForPartnerRequest,
     RefundAppInstanceForPartnerResponseBody,
     RefundAppInstanceForPartnerResponse,
+    RemoveAppLoginMethodRequest,
+    RemoveAppLoginMethodResponseBody,
+    RemoveAppLoginMethodResponse,
     RemoveRbacRoleHierarchyRequest,
     RemoveRbacRoleHierarchyResponseBody,
     RemoveRbacRoleHierarchyResponse,
@@ -1345,6 +1452,9 @@ __all__ = [
     ReportChannelPublishResultRequest,
     ReportChannelPublishResultResponseBody,
     ReportChannelPublishResultResponse,
+    ReportGenerationTargetRequest,
+    ReportGenerationTargetResponseBody,
+    ReportGenerationTargetResponse,
     RetryChannelPublishRequest,
     RetryChannelPublishResponseBody,
     RetryChannelPublishResponse,
@@ -1383,6 +1493,10 @@ __all__ = [
     SetRbacRoleHierarchyRequest,
     SetRbacRoleHierarchyResponseBody,
     SetRbacRoleHierarchyResponse,
+    StartAppInstanceLoginForPartnerRequest,
+    StartAppInstanceLoginForPartnerShrinkRequest,
+    StartAppInstanceLoginForPartnerResponseBody,
+    StartAppInstanceLoginForPartnerResponse,
     SubmitAppSeoIndexRequest,
     SubmitAppSeoIndexResponseBody,
     SubmitAppSeoIndexResponse,
@@ -1451,11 +1565,17 @@ __all__ = [
     UploadMaterialFileForAdminRequest,
     UploadMaterialFileForAdminResponseBody,
     UploadMaterialFileForAdminResponse,
+    VerifyAppInstanceLoginForPartnerRequest,
+    VerifyAppInstanceLoginForPartnerShrinkRequest,
+    VerifyAppInstanceLoginForPartnerResponseBody,
+    VerifyAppInstanceLoginForPartnerResponse,
     AppInstanceAggregateConversationInfo,
     AppInstanceAggregatePartnerDetailBindData,
     AppInstanceAggregatePartnerDetail,
     AppInstanceAggregateTags,
     AppInstanceProfileIndependentDeployment,
+    AppInstanceProfileSiteBrand,
+    AppLoginFlowNext,
     ContentPlanGenerationTaskAnalysisModules,
     ContentPlanGenerationTaskAnalysis,
     ModuleDataComponentsValueInstancePropertyValues,
@@ -1469,6 +1589,7 @@ __all__ = [
     ModuleVersionsValueComponentsValuePropertiesValueValues,
     ModuleDataComponentsValuePropertiesValueValues,
     ModuleNextComponentsValuePropertiesValueValues,
+    AddAppLoginMethodResponseBodyModule,
     AllocateSupabaseForAdminResponseBodyModule,
     AuthorizeAppProxyOpsResponseBodyModule,
     BatchCheckResourceMeasureResponseBodyModule,
@@ -1504,6 +1625,8 @@ __all__ = [
     DispatchConsoleAPIForPartnerResponseBodyModule,
     ExportMaterialFileResponseBodyModule,
     GetAIStaffPreviewUrlResponseBodyModule,
+    GetAklessTmpIdentityForPartnerResponseBodyDataCredentials,
+    GetAklessTmpIdentityForPartnerResponseBodyData,
     GetAppCodeWorkspaceDetailResponseBodyModuleSnapshots,
     GetAppCodeWorkspaceDetailResponseBodyModule,
     GetAppConversationResponseBodyModule,
@@ -1602,6 +1725,8 @@ __all__ = [
     ListAppInstanceDomainsResponseBodyModuleNextVerification,
     ListAppInstanceDomainsResponseBodyModuleNext,
     ListAppInstanceDomainsResponseBodyModule,
+    ListAppLoginMethodsResponseBodyModuleLoginMethods,
+    ListAppLoginMethodsResponseBodyModule,
     ListAppPluginConfigsResponseBodyModule,
     ListAppPluginFilesResponseBodyModuleFiles,
     ListAppPluginFilesResponseBodyModule,
@@ -1667,9 +1792,11 @@ __all__ = [
     QuerySupabaseInstanceInfoForAdminResponseBodyModule,
     RefreshAppInstanceTicketResponseBodyModule,
     RefundAppInstanceForPartnerResponseBodyModule,
+    RemoveAppLoginMethodResponseBodyModule,
     RenewAppInstanceResponseBodyModule,
     RenewAppSandboxResponseBodyModule,
     ReportChannelPublishResultResponseBodyModule,
+    ReportGenerationTargetResponseBodyModule,
     RewriteChannelTitleResponseBodyModuleCoverImages,
     RewriteChannelTitleResponseBodyModule,
     RollbackAppCodeSnapshotResponseBodyModule,
@@ -1679,6 +1806,8 @@ __all__ = [
     SearchImageResponseBodyImageResponseImageList,
     SearchImageResponseBodyImageResponse,
     SetAppDomainCertificateResponseBodyModule,
+    StartAppInstanceLoginForPartnerResponseBodyModuleChallenge,
+    StartAppInstanceLoginForPartnerResponseBodyModule,
     SubmitMaterialTaskResponseBodyModule,
     SwitchAppConversationResponseBodyModule,
     SyncAppInstanceForPartnerRequestAppInstanceProfile,
@@ -1695,5 +1824,6 @@ __all__ = [
     UpdateAppPluginResponseBodyModule,
     UpdateMiniAppBindingResponseBodyData,
     UploadAppPluginVersionResponseBodyModule,
-    UploadMaterialFileForAdminResponseBodyModule
+    UploadMaterialFileForAdminResponseBodyModule,
+    VerifyAppInstanceLoginForPartnerResponseBodyModule
 ]

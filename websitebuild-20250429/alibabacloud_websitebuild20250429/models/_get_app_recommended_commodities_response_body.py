@@ -30,17 +30,14 @@ class GetAppRecommendedCommoditiesResponseBody(DaraModel):
         self.app_name = app_name
         # The dynamic error code.
         self.dynamic_code = dynamic_code
-        # The dynamic error message, which is used to replace the `%s` placeholder in the **ErrMessage** response parameter. If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, it indicates that the **DtsJobId** request parameter is invalid.
+        # The dynamic error message, which is used to replace `%s` in the **ErrMessage** error message. If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, it indicates that the **DtsJobId** request parameter is invalid.
         self.dynamic_message = dynamic_message
         # The returned error parameters.
         self.error_args = error_args
         # The data table module. Valid values:
-        # 
-        # - ABTest: Experiment data table.
-        # 
-        # - ExperimentTool: Experiment tool table.
-        # 
-        # - DataDiagnosis: Data diagnosis.
+        # - ABTest: experiment data table.
+        # - ExperimentTool: experiment tool table.
+        # - DataDiagnosis: data diagnosis.
         self.module = module
         # Id of the request
         self.request_id = request_id
@@ -48,7 +45,7 @@ class GetAppRecommendedCommoditiesResponseBody(DaraModel):
         self.root_error_code = root_error_code
         # The exception message.
         self.root_error_msg = root_error_msg
-        # Indicates whether the request is processed synchronously.
+        # Specifies whether synchronous processing is used.
         self.synchro = synchro
 
     def validate(self):
@@ -138,7 +135,7 @@ class GetAppRecommendedCommoditiesResponseBodyModule(DaraModel):
         self,
         commodities: List[main_models.GetAppRecommendedCommoditiesResponseBodyModuleCommodities] = None,
     ):
-        # The list of marketing commodities.
+        # The list of marketing products.
         self.commodities = commodities
 
     def validate(self):
@@ -184,25 +181,25 @@ class GetAppRecommendedCommoditiesResponseBodyModuleCommodities(DaraModel):
         status: str = None,
         title: str = None,
     ):
-        # The click action type. Valid values: CONSULT, BUY, and AUTO.
+        # The click action type. Valid values: CONSULT (add WeCom), BUY (purchase), and AUTO (automatic issuance).
         self.action_type = action_type
-        # The commodity code. This parameter applies to both resource plans and marketing commodities.
+        # The commodity code. This parameter is applicable to both resource plans and marketing products.
         self.commodity_code = commodity_code
         # The display description of the recommendation.
         self.description = description
         # The extended fields, such as unsupportedReason.
         self.extend = extend
-        # The order type. Valid values: BUY and UPGRADE.
+        # The order type. Valid values: BUY (purchase) and UPGRADE (upgrade).
         self.order_type = order_type
         # The sort priority. A smaller value indicates a higher priority.
         self.priority = priority
-        # The ID of the marketing commodity. This parameter is returned only for new purchases.
+        # The ID of the marketing product. This parameter is returned only for new purchases.
         self.promotion_commodity_id = promotion_commodity_id
-        # The recommendation type. Valid values: COMMODITY and ACTIVITY.
+        # The recommendation type. Valid values: COMMODITY (product recommendation) and ACTIVITY (promotional activity recommendation).
         self.recommend_type = recommend_type
         # The redirect URL. This parameter is returned when a redirect is required in scenarios such as upgrades.
         self.redirect_url = redirect_url
-        # The status of the commodity.
+        # The status of the product.
         self.status = status
         # The display title of the recommendation.
         self.title = title

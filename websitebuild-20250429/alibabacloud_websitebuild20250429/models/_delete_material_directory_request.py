@@ -12,7 +12,7 @@ class DeleteMaterialDirectoryRequest(DaraModel):
     ):
         # The business ID of the application instance.
         self.biz_id = biz_id
-        # The ID of the folder.
+        # The directory ID.
         self.directory_id = directory_id
 
     def validate(self):

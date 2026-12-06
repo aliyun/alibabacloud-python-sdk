@@ -21,7 +21,7 @@ class SyncAppInstanceForPartnerShrinkRequest(DaraModel):
         self.operator = operator
         # The source business ID.
         self.source_biz_id = source_biz_id
-        # The source. Set this parameter to MARKET_CLOUD_DREAM.
+        # The source type. Valid value: MARKET_CLOUD_DREAM.
         self.source_type = source_type
 
     def validate(self):

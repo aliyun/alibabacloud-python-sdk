@@ -27,9 +27,9 @@ class QueryMaterialFileSummaryInfoShrinkRequest(DaraModel):
         self.directory_id = directory_id
         # The name of the file.
         self.name = name
-        # The field used for sorting.
+        # The sort field.
         self.order_column = order_column
-        # The sort order. Valid values: ASC, DESC.
+        # The sort order. Valid values: ASC and DESC.
         self.order_type = order_type
         # The page number. Default value: 1.
         self.page_num = page_num

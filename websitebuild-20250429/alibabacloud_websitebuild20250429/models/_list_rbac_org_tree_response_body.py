@@ -24,26 +24,24 @@ class ListRbacOrgTreeResponseBody(DaraModel):
         root_error_msg: str = None,
         synchro: bool = None,
     ):
-        # The detailed cause of the access denial.
+        # The details of the access denial.
         self.access_denied_detail = access_denied_detail
-        # Indicates whether retries are allowed.
+        # Indicates whether retry is allowed.
         self.allow_retry = allow_retry
         # The name of the application to query.
         self.app_name = app_name
         # The dynamic error code.
         self.dynamic_code = dynamic_code
-        # The dynamic error message, which is used to replace `%s` in the error message of the **ErrMessage** response parameter.
-        # > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, it indicates that the **DtsJobId** request parameter is invalid.
+        # The dynamic error message, which is used to replace the `%s` in the **ErrMessage** error message.
+        # > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, the specified request parameter **DtsJobId** is invalid.
         self.dynamic_message = dynamic_message
         # The returned error parameters.
         self.error_args = error_args
-        # The number of results returned per query.
-        # 
-        # Valid values: 10 to 100. Default value: 20.
+        # The number of entries to return for each query. Valid values: 10 to 100. Default value: 20.
         self.max_results = max_results
         # The task object.
         self.module = module
-        # The token used to start the next query. This parameter is empty if no subsequent query is available.
+        # The token used to start the next query. If no next query is available, this parameter is empty.
         self.next_token = next_token
         # Id of the request
         self.request_id = request_id
@@ -268,15 +266,15 @@ class ListRbacOrgTreeResponseBodyModuleNext(DaraModel):
         name: str = None,
         path: str = None,
     ):
-        # The creation date. The date is in the ISO 8601 format and the UTC time zone.
+        # The creation date. The date follows the ISO 8601 standard and is in the UTC time zone (Z).
         self.created_at = created_at
-        # The category level. The root category level is 1.
+        # The category level. The root category is 1.
         self.depth = depth
         # The primary key.
         self.id = id
         # The scenario name.
         self.name = name
-        # The request path of the API.
+        # The URI of the request.
         self.path = path
 
     def validate(self):
@@ -332,9 +330,9 @@ class ListRbacOrgTreeResponseBodyModuleData(DaraModel):
         name: str = None,
         path: str = None,
     ):
-        # The creation time. The time is in the ISO 8601 format and the UTC time zone.
+        # The creation time. The time follows the ISO 8601 standard and is in the UTC time zone (Z).
         self.created_at = created_at
-        # The directory level.
+        # The folder level.
         self.depth = depth
         # The primary key.
         self.id = id

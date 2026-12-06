@@ -22,17 +22,17 @@ class UpdateAppInstanceResponseBody(DaraModel):
         root_error_msg: str = None,
         synchro: bool = None,
     ):
-        # The detailed reason why access was denied.
+        # The detailed reason for access denial.
         self.access_denied_detail = access_denied_detail
-        # Indicates whether retry is allowed.
+        # Specifies whether retries are allowed.
         self.allow_retry = allow_retry
         # The application name.
         self.app_name = app_name
         # The dynamic error code.
         self.dynamic_code = dynamic_code
-        # The dynamic message. This parameter is not in use. Ignore this parameter.
+        # The dynamic message. This parameter is not used. Ignore it.
         self.dynamic_message = dynamic_message
-        # The error parameters.
+        # The returned error parameters.
         self.error_args = error_args
         # The response data.
         self.module = module
@@ -137,11 +137,11 @@ class UpdateAppInstanceResponseBodyModule(DaraModel):
     ):
         # The business ID of the associated application instance.
         self.biz_id = biz_id
-        # The application icon URL.
+        # The application icon.
         self.icon_url = icon_url
         # The order ID.
         self.order_id = order_id
-        # The application thumbnail URL.
+        # The application thumbnail.
         self.thumbnail_url = thumbnail_url
 
     def validate(self):

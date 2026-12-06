@@ -16,6 +16,7 @@ class AppInstanceAggregate(DaraModel):
         app_sub_type: str = None,
         app_type: str = None,
         biz_id: str = None,
+        brand_knowledge_domain_type: str = None,
         build_type: str = None,
         conversation_info: main_models.AppInstanceAggregateConversationInfo = None,
         create_time: str = None,
@@ -59,19 +60,21 @@ class AppInstanceAggregate(DaraModel):
         self.app_type = app_type
         # The business ID of the application instance.
         self.biz_id = biz_id
+        # The domain name type of the Domain field, returned only in the BRAND_KNOWLEDGE query mode. Valid values: CUSTOM and PLATFORM_PREFIX.
+        self.brand_knowledge_domain_type = brand_knowledge_domain_type
         # The build type.
         self.build_type = build_type
-        # The associated conversation information. This field is null if no associated conversation exists.
+        # The associated session information. The value is null if no session is associated.
         self.conversation_info = conversation_info
         # The creation time.
         self.create_time = create_time
-        # Indicates whether the instance is deleted.
+        # Specifies whether the instance is deleted.
         self.deleted = deleted
         # The application description.
         self.description = description
         # The business ID of the design specification.
         self.design_spec_biz_id = design_spec_biz_id
-        # The ID of the design configuration sheet.
+        # The design specification ID.
         self.design_spec_id = design_spec_id
         # The primary domain name.
         self.domain = domain
@@ -81,17 +84,17 @@ class AppInstanceAggregate(DaraModel):
         self.esp_biz_id = esp_biz_id
         # The deletion time.
         self.gmt_delete = gmt_delete
-        # The modification time.
+        # The update time.
         self.gmt_modified = gmt_modified
-        # The publication time.
+        # The publish time.
         self.gmt_publish = gmt_publish
-        # The URL of the application icon.
+        # The application icon.
         self.icon_url = icon_url
         # The application name.
         self.name = name
-        # The current offline status. A value of true explicitly indicates that the website is currently offline. A value of false indicates that the website is not offline, and historical offline reasons do not determine the current status. If the current status cannot be determined or the legacy response does not contain this field, the caller must not default the unknown status to online.
+        # The current offline status. A value of true indicates that the website is currently offline. A value of false indicates that the website is not offline. Historical offline reasons do not determine the current status. If the current status cannot be determined or the legacy response does not contain this field, the caller must not default an unknown status to online.
         self.offline = offline
-        # The details.
+        # The partner details.
         self.partner_detail = partner_detail
         # The configuration and runtime information of the application instance.
         self.profile = profile
@@ -113,7 +116,7 @@ class AppInstanceAggregate(DaraModel):
         self.tags = tags
         # The application template record information.
         self.template_record = template_record
-        # The URL of the application thumbnail.
+        # The application thumbnail.
         self.thumbnail_url = thumbnail_url
         # The user ID.
         self.user_id = user_id
@@ -170,6 +173,9 @@ class AppInstanceAggregate(DaraModel):
 
         if self.biz_id is not None:
             result['BizId'] = self.biz_id
+
+        if self.brand_knowledge_domain_type is not None:
+            result['BrandKnowledgeDomainType'] = self.brand_knowledge_domain_type
 
         if self.build_type is not None:
             result['BuildType'] = self.build_type
@@ -292,6 +298,9 @@ class AppInstanceAggregate(DaraModel):
         if m.get('BizId') is not None:
             self.biz_id = m.get('BizId')
 
+        if m.get('BrandKnowledgeDomainType') is not None:
+            self.brand_knowledge_domain_type = m.get('BrandKnowledgeDomainType')
+
         if m.get('BuildType') is not None:
             self.build_type = m.get('BuildType')
 
@@ -397,13 +406,13 @@ class AppInstanceAggregateTags(DaraModel):
         tag_key: str = None,
         tag_value: str = None,
     ):
-        # The tag key of the instance. Valid values of N: **1** to **20**. If you specify this parameter, it cannot be an empty string.
+        # The tag key of the instance. Valid values of N: **1** to **20**. The value cannot be an empty string.
         # 
-        # The tag key can be up to 64 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+        # The value can be up to 64 characters in length, and cannot start with `aliyun` or `acs:`. The value cannot contain `http://` or `https://`.
         self.tag_key = tag_key
-        # The tag value of the instance. Valid values of N: **1** to **20**. If you specify this parameter, it can be an empty string.
+        # The tag value of the instance. Valid values of N: **1** to **20**. The value can be an empty string.
         # 
-        # The tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+        # The value can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. The value cannot contain `http://` or `https://`.
         self.tag_value = tag_value
 
     def validate(self):
@@ -443,7 +452,7 @@ class AppInstanceAggregatePartnerDetail(DaraModel):
         self.bind_data = bind_data
         # The partner ID.
         self.partner_id = partner_id
-        # The partner binding status. Valid values: BOUND (bound) and UNBOUND (to be bound).
+        # The partner binding status. Valid values: BOUND (bound) and UNBOUND (pending binding).
         self.status = status
 
     def validate(self):
@@ -496,7 +505,7 @@ class AppInstanceAggregatePartnerDetailBindData(DaraModel):
         self.biz_id = biz_id
         # The creation time.
         self.gmt_create = gmt_create
-        # The modification time.
+        # The update time.
         self.gmt_modified = gmt_modified
         # The record ID.
         self.id = id
@@ -578,7 +587,7 @@ class AppInstanceAggregateConversationInfo(DaraModel):
         self,
         chat_num: int = None,
     ):
-        # The number of user conversation turns. A value of 0 indicates an empty conversation.
+        # 0 indicates that an empty session exists.
         self.chat_num = chat_num
 
     def validate(self):

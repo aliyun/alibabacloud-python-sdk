@@ -21,9 +21,9 @@ class UploadMaterialFileRequest(DaraModel):
         # 
         # This parameter is required.
         self.directory_id = directory_id
-        # The file path.
+        # The path of the file.
         self.file_url = file_url
-        # The file name.
+        # The name of the file.
         self.name = name
         # The key of the OSS object.
         self.oss_key = oss_key

@@ -26,21 +26,21 @@ class ListAppPublishHistoryRequest(DaraModel):
         self.deploy_channel = deploy_channel
         # The search keyword.
         self.keyword = keyword
-        # The maximum number of entries to return for a single query. Valid values: 10 to 100. Default value: 20.
+        # The number of results to return per query. Valid values: 10 to 100. Default value: 20.
         self.max_results = max_results
-        # The token that is used to start the next query. If no next query exists, this parameter is empty.
+        # The token used to start the next query. This parameter is empty if no more results are available.
         self.next_token = next_token
         # The page number.
         self.page_num = page_num
         # The page size.
         self.page_size = page_size
-        # The release environment.
+        # The publish environment.
         self.publish_env = publish_env
         # The sort order.
         self.sort = sort
-        # The release status.
+        # The publish status.
         self.status = status
-        # The release sub-channel.
+        # The publish subchannel.
         self.subchannel = subchannel
         # The website domain name.
         self.website_domain = website_domain

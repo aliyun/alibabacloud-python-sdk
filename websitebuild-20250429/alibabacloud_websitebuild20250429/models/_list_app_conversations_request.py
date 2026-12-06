@@ -16,21 +16,21 @@ class ListAppConversationsRequest(DaraModel):
         site_id: str = None,
         start_modify_time: str = None,
     ):
-        # The bot ID.
+        # The ID of the bot.
         self.bot_id = bot_id
-        # The end modification time in ISO 8601 format.
+        # The end time for the modification in ISO 8601 format.
         self.end_modify_time = end_modify_time
         # The maximum number of results to return for a single query. Valid values: 10 to 100. Default value: 20.
         self.max_results = max_results
-        # The token that is used to start the next query. If no next query is available, this parameter is empty.
+        # The token used to start the next query. If there is no next query, this parameter is empty.
         self.next_token = next_token
         # The page number.
         self.page_num = page_num
-        # The number of entries per page.
+        # The number of items per page.
         self.page_size = page_size
-        # The site ID.
+        # The ID of the site.
         self.site_id = site_id
-        # The start modification time in ISO 8601 format.
+        # The start time for the modification in ISO 8601 format.
         self.start_modify_time = start_modify_time
 
     def validate(self):

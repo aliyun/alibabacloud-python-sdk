@@ -22,11 +22,11 @@ class AllocateSupabaseForAdminResponseBody(DaraModel):
         root_error_msg: str = None,
         synchro: bool = None,
     ):
-        # The details of the permission check failure.
+        # The details of the access denial.
         self.access_denied_detail = access_denied_detail
         # Specifies whether retries are allowed.
         self.allow_retry = allow_retry
-        # The name of the application.
+        # The application name.
         self.app_name = app_name
         # The dynamic error code.
         self.dynamic_code = dynamic_code
@@ -168,21 +168,21 @@ class AllocateSupabaseForAdminResponseBodyModule(DaraModel):
         self.db_public_url = db_public_url
         # The type of the database.
         self.db_type = db_type
-        # The extra information.
+        # The additional information.
         self.extra = extra
         # The time when the instance creation was completed.
         self.instance_create_finished_time = instance_create_finished_time
         # The creation status of the instance.
         self.instance_create_status = instance_create_status
-        # The deletion flag.
+        # Indicates whether the instance is deleted.
         self.is_deleted = is_deleted
         # The access password for the RDS database.
         self.rds_database_password = rds_database_password
-        # The read-only business schema name parsed by the Builder trusted binding. This name cannot be used as input for tenant switching.
+        # The read-only business schema name parsed by the Builder trusted binding. This parameter cannot be used as the input for switching tenants.
         self.schema_name = schema_name
         # The service key.
         self.service_key = service_key
-        # The status. Valid values: 0 (Paused) and 1 (Running).
+        # The instance status. Valid values: 0: Paused. 1: Running.
         self.status = status
         # The password for the Supabase Dashboard.
         self.supabase_dashboard_password = supabase_dashboard_password
@@ -198,11 +198,11 @@ class AllocateSupabaseForAdminResponseBodyModule(DaraModel):
         self.supabase_private_ip = supabase_private_ip
         # The public network connection endpoint of the Supabase instance.
         self.supabase_public_ip = supabase_public_ip
-        # The public URL of Supabase.
+        # The public URL of the Supabase instance.
         self.supabase_public_url = supabase_public_url
         # The ID of the tenant.
         self.tenant_id = tenant_id
-        # The read-only tenant mode: schema indicates the legacy Builder pool, and db or agenticdb indicates the new platform. The history record can be empty.
+        # The read-only tenant mode. A value of schema indicates the legacy Builder pool, and a value of db or agenticdb indicates the new platform. Historical records can be empty.
         self.tenant_mode = tenant_mode
         # The user ID.
         self.user_id = user_id

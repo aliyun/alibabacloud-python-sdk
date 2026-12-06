@@ -16,21 +16,23 @@ class CheckUserResourceMeasureRequest(DaraModel):
         resource_code: str = None,
         resource_value: int = None,
     ):
-        # The belong ID, such as the website ID or Alibaba Cloud user ID.
+        # The owner ID, which can be a website ID or an Alibaba Cloud user ID.
         self.belong_id = belong_id
-        # The belong ID type, such as siteId or uid.
+        # The owner ID type, such as siteId or uid.
         self.belong_id_type = belong_id_type
         # The ESP business type.
         self.biz_type = biz_type
-        # The optional compatible total for APP_WORKSPACE. Valid values: 0 to 100000. If provided, it takes precedence over ResourceValue and does not repeatedly add the used quota. For new calls, only ResourceValue is required. This field is not used for APP/USER.
+        # The desired total for APP_WORKSPACE. This is an optional compatible total with a range of 0 to 100,000. If provided, it takes precedence over ResourceValue and does not repeatedly add the used quota. For new calls, only ResourceValue is required. This field is not used for APP or USER.
         self.desired_total = desired_total
         # The ESP business ID.
         self.esp_biz_id = esp_biz_id
-        # The order component information. If this field is empty, EspBizId and BizType cannot be empty.
+        # The order component information in JSON format. If this parameter is left empty, EspBizId and BizType cannot be empty.
         self.order_component_params = order_component_params
         # The resource code.
         self.resource_code = resource_code
-        # The resource value. Default is empty. Required only for feature resources. A value of 0 indicates not supported, and 1 indicates supported.
+        # The resource value. This parameter is left empty by default and is required only for feature resources. Valid values:
+        # - 0: Not supported.
+        # - 1: Supported.
         self.resource_value = resource_value
 
     def validate(self):

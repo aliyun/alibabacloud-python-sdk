@@ -17,9 +17,9 @@ class ListAppChatMessagesRequest(DaraModel):
         self.chat_id = chat_id
         # The conversation ID.
         self.conversation_id = conversation_id
-        # The maximum number of results per query. Valid values: 10 to 100. Default value: 20.
+        # The maximum number of results to return per query. Valid values: 10 to 100. Default value: 20.
         self.max_results = max_results
-        # The token used to start the next query. This parameter is empty if there is no next query.
+        # The token used to start the next query. This parameter is empty if no subsequent query is available.
         self.next_token = next_token
         # The section ID.
         self.section_id = section_id

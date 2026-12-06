@@ -22,7 +22,7 @@ class GetAppPublishStatusResponseBody(DaraModel):
         root_error_msg: str = None,
         synchro: bool = None,
     ):
-        # The detailed reason why access is denied.
+        # The detailed reasons for access denial.
         self.access_denied_detail = access_denied_detail
         # Indicates whether retries are allowed.
         self.allow_retry = allow_retry
@@ -130,7 +130,13 @@ class GetAppPublishStatusResponseBody(DaraModel):
 class GetAppPublishStatusResponseBodyModule(DaraModel):
     def __init__(
         self,
+        artifact_digest: str = None,
+        audit_id: str = None,
+        binding_id: str = None,
         can_quick_revert: str = None,
+        candidate_id: str = None,
+        candidate_status: str = None,
+        commit_hash: str = None,
         current_step: str = None,
         current_step_code: str = None,
         deploy_channel: str = None,
@@ -143,58 +149,114 @@ class GetAppPublishStatusResponseBodyModule(DaraModel):
         order_type: str = None,
         order_type_code: str = None,
         percent: int = None,
+        platform_appid: str = None,
+        plugin_declaration_hash: str = None,
+        plugin_state: str = None,
+        privacy_draft_id: str = None,
+        privacy_revision: str = None,
+        publish_diagnostics: str = None,
+        publish_env: str = None,
         publish_number: str = None,
         publish_order_id: int = None,
         publish_time: str = None,
+        readback_status: str = None,
         site_id: str = None,
         step_codes: List[str] = None,
         steps: List[str] = None,
         subchannel: str = None,
+        submit_intent_status: str = None,
+        updated_at: int = None,
+        upload_attempt_id: str = None,
+        upload_lease_state: str = None,
+        upload_sequence: int = None,
+        upload_ticket_state: str = None,
     ):
-        # Indicates whether quick rollback is supported.
+        # The SHA-256 digest of the build artifact for this build. The value starts with sha256:.
+        self.artifact_digest = artifact_digest
+        # The review order number returned after WeChat accepts the review submission for this candidate. This field is returned as a string.
+        self.audit_id = audit_id
+        # The ID of the binding record generated after the server associates the upload ticket with the artifact.
+        self.binding_id = binding_id
+        # Specifies whether quick rollback is supported.
         self.can_quick_revert = can_quick_revert
-        # The current step of the task.
+        # The candidate version ID of the WeChat mini program bound to the publishing order.
+        self.candidate_id = candidate_id
+        # The current status of the candidate version. A value of PENDING_CONFIRMATION indicates that the version is ready and pending user confirmation.
+        self.candidate_status = candidate_status
+        # The Git commit hash used for this build.
+        self.commit_hash = commit_hash
+        # The current step number of the task.
         self.current_step = current_step
-        # The code of the current publish step.
+        # The code of the current publishing step.
         self.current_step_code = current_step_code
         # The deployment channel.
         self.deploy_channel = deploy_channel
         # The application description.
         self.description = description
-        # The publish process.
+        # The publishing process.
         self.error_step = error_step
-        # The code of the publish step where the error occurred.
+        # The code of the publishing step where the error occurred.
         self.error_step_code = error_step_code
         # Indicates whether the task is completed.
         self.is_finish = is_finish
         # Indicates whether the call is successful. Valid values:
+        # 
         # - `true`: The call is successful.
+        # 
         # - `false`: The call failed.
         self.is_success = is_success
-        # The additional description.
+        # The additional information.
         self.msg = msg
-        # The sorting type, such as ASC or DESC.
+        # The sort order.
         self.order_type = order_type
-        # The code of the publish order type.
+        # The code of the publishing order type.
         self.order_type_code = order_type_code
-        # The completion percentage of the task.
+        # The task completion percentage.
         self.percent = percent
-        # The publish number.
+        # The AppID of the WeChat mini program bound to this release.
+        self.platform_appid = platform_appid
+        # The plugin declaration fingerprint of this candidate, used to verify whether the declaration remains consistent upon confirmation.
+        self.plugin_declaration_hash = plugin_declaration_hash
+        # The plugin declaration detection state of this artifact. A value of NO_PLUGINS_CONFIRMED indicates that the detection is completed and no plugin declarations are found.
+        self.plugin_state = plugin_state
+        # The ID of the privacy statement draft associated with the current candidate.
+        self.privacy_draft_id = privacy_draft_id
+        # The version check value of the current privacy statement, used to check whether the corresponding privacy statement has changed upon confirmation.
+        self.privacy_revision = privacy_revision
+        # The structured diagnostics of the publishing process. This field is a JSON string and can be used to display categorized faults and corresponding actions.
+        self.publish_diagnostics = publish_diagnostics
+        # The publishing purpose. A value of PREVIEW indicates the WeChat trial version, and PROD indicates the official release.
+        self.publish_env = publish_env
+        # The publishing number.
         self.publish_number = publish_number
-        # The publish order ID.
+        # The publishing order number.
         self.publish_order_id = publish_order_id
-        # The scheduled publish time in the UTC format yyyy-MM-dd\\"T\\"HH:mm:ss.SSS\\"Z\\".
+        # The scheduled publishing time in UTC format yyyy-MM-dd\"T\"HH:mm:ss.SSS\"Z\".
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mm:ss.SSSZ
         self.publish_time = publish_time
-        # The site ID. You can obtain the site ID by calling the [ListSites](~~ListSites~~) operation.
+        # The readback state of the WeChat privacy statement. A value of READY indicates that the readback is ready.
+        self.readback_status = readback_status
+        # The site ID.
         self.site_id = site_id
-        # The list of publish step codes.
+        # The list of publishing step codes.
         self.step_codes = step_codes
         # The error level. Valid values: FATAL, ERROR, WARNING, and CRITICAL.
         self.steps = steps
-        # The publish subchannel.
+        # The publishing subchannel.
         self.subchannel = subchannel
+        # The processing state of the review submission intent. A value of SUBMITTED indicates that WeChat has accepted the review submission.
+        self.submit_intent_status = submit_intent_status
+        # The last update time of the publishing status, in Unix timestamp format and measured in milliseconds.
+        self.updated_at = updated_at
+        # The ID of the attempt record used to distinguish different upload executions under the same candidate.
+        self.upload_attempt_id = upload_attempt_id
+        # The upload lease state for this upload. A value of RELEASED indicates that the lease is released.
+        self.upload_lease_state = upload_lease_state
+        # The sequence number of the upload for the same WeChat mini program, used to verify the upload corresponding to this candidate.
+        self.upload_sequence = upload_sequence
+        # The processing state of the upload ticket for this upload. A value of UPLOADED indicates that the upload corresponding to this ticket is confirmed as completed.
+        self.upload_ticket_state = upload_ticket_state
 
     def validate(self):
         pass
@@ -204,8 +266,26 @@ class GetAppPublishStatusResponseBodyModule(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.artifact_digest is not None:
+            result['ArtifactDigest'] = self.artifact_digest
+
+        if self.audit_id is not None:
+            result['AuditId'] = self.audit_id
+
+        if self.binding_id is not None:
+            result['BindingId'] = self.binding_id
+
         if self.can_quick_revert is not None:
             result['CanQuickRevert'] = self.can_quick_revert
+
+        if self.candidate_id is not None:
+            result['CandidateId'] = self.candidate_id
+
+        if self.candidate_status is not None:
+            result['CandidateStatus'] = self.candidate_status
+
+        if self.commit_hash is not None:
+            result['CommitHash'] = self.commit_hash
 
         if self.current_step is not None:
             result['CurrentStep'] = self.current_step
@@ -243,6 +323,27 @@ class GetAppPublishStatusResponseBodyModule(DaraModel):
         if self.percent is not None:
             result['Percent'] = self.percent
 
+        if self.platform_appid is not None:
+            result['PlatformAppid'] = self.platform_appid
+
+        if self.plugin_declaration_hash is not None:
+            result['PluginDeclarationHash'] = self.plugin_declaration_hash
+
+        if self.plugin_state is not None:
+            result['PluginState'] = self.plugin_state
+
+        if self.privacy_draft_id is not None:
+            result['PrivacyDraftId'] = self.privacy_draft_id
+
+        if self.privacy_revision is not None:
+            result['PrivacyRevision'] = self.privacy_revision
+
+        if self.publish_diagnostics is not None:
+            result['PublishDiagnostics'] = self.publish_diagnostics
+
+        if self.publish_env is not None:
+            result['PublishEnv'] = self.publish_env
+
         if self.publish_number is not None:
             result['PublishNumber'] = self.publish_number
 
@@ -251,6 +352,9 @@ class GetAppPublishStatusResponseBodyModule(DaraModel):
 
         if self.publish_time is not None:
             result['PublishTime'] = self.publish_time
+
+        if self.readback_status is not None:
+            result['ReadbackStatus'] = self.readback_status
 
         if self.site_id is not None:
             result['SiteId'] = self.site_id
@@ -264,12 +368,48 @@ class GetAppPublishStatusResponseBodyModule(DaraModel):
         if self.subchannel is not None:
             result['Subchannel'] = self.subchannel
 
+        if self.submit_intent_status is not None:
+            result['SubmitIntentStatus'] = self.submit_intent_status
+
+        if self.updated_at is not None:
+            result['UpdatedAt'] = self.updated_at
+
+        if self.upload_attempt_id is not None:
+            result['UploadAttemptId'] = self.upload_attempt_id
+
+        if self.upload_lease_state is not None:
+            result['UploadLeaseState'] = self.upload_lease_state
+
+        if self.upload_sequence is not None:
+            result['UploadSequence'] = self.upload_sequence
+
+        if self.upload_ticket_state is not None:
+            result['UploadTicketState'] = self.upload_ticket_state
+
         return result
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('ArtifactDigest') is not None:
+            self.artifact_digest = m.get('ArtifactDigest')
+
+        if m.get('AuditId') is not None:
+            self.audit_id = m.get('AuditId')
+
+        if m.get('BindingId') is not None:
+            self.binding_id = m.get('BindingId')
+
         if m.get('CanQuickRevert') is not None:
             self.can_quick_revert = m.get('CanQuickRevert')
+
+        if m.get('CandidateId') is not None:
+            self.candidate_id = m.get('CandidateId')
+
+        if m.get('CandidateStatus') is not None:
+            self.candidate_status = m.get('CandidateStatus')
+
+        if m.get('CommitHash') is not None:
+            self.commit_hash = m.get('CommitHash')
 
         if m.get('CurrentStep') is not None:
             self.current_step = m.get('CurrentStep')
@@ -307,6 +447,27 @@ class GetAppPublishStatusResponseBodyModule(DaraModel):
         if m.get('Percent') is not None:
             self.percent = m.get('Percent')
 
+        if m.get('PlatformAppid') is not None:
+            self.platform_appid = m.get('PlatformAppid')
+
+        if m.get('PluginDeclarationHash') is not None:
+            self.plugin_declaration_hash = m.get('PluginDeclarationHash')
+
+        if m.get('PluginState') is not None:
+            self.plugin_state = m.get('PluginState')
+
+        if m.get('PrivacyDraftId') is not None:
+            self.privacy_draft_id = m.get('PrivacyDraftId')
+
+        if m.get('PrivacyRevision') is not None:
+            self.privacy_revision = m.get('PrivacyRevision')
+
+        if m.get('PublishDiagnostics') is not None:
+            self.publish_diagnostics = m.get('PublishDiagnostics')
+
+        if m.get('PublishEnv') is not None:
+            self.publish_env = m.get('PublishEnv')
+
         if m.get('PublishNumber') is not None:
             self.publish_number = m.get('PublishNumber')
 
@@ -315,6 +476,9 @@ class GetAppPublishStatusResponseBodyModule(DaraModel):
 
         if m.get('PublishTime') is not None:
             self.publish_time = m.get('PublishTime')
+
+        if m.get('ReadbackStatus') is not None:
+            self.readback_status = m.get('ReadbackStatus')
 
         if m.get('SiteId') is not None:
             self.site_id = m.get('SiteId')
@@ -327,6 +491,24 @@ class GetAppPublishStatusResponseBodyModule(DaraModel):
 
         if m.get('Subchannel') is not None:
             self.subchannel = m.get('Subchannel')
+
+        if m.get('SubmitIntentStatus') is not None:
+            self.submit_intent_status = m.get('SubmitIntentStatus')
+
+        if m.get('UpdatedAt') is not None:
+            self.updated_at = m.get('UpdatedAt')
+
+        if m.get('UploadAttemptId') is not None:
+            self.upload_attempt_id = m.get('UploadAttemptId')
+
+        if m.get('UploadLeaseState') is not None:
+            self.upload_lease_state = m.get('UploadLeaseState')
+
+        if m.get('UploadSequence') is not None:
+            self.upload_sequence = m.get('UploadSequence')
+
+        if m.get('UploadTicketState') is not None:
+            self.upload_ticket_state = m.get('UploadTicketState')
 
         return self
 

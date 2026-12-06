@@ -24,13 +24,13 @@ class DeleteAppDomainCertificateResponseBody(DaraModel):
     ):
         # The details of the permission check failure.
         self.access_denied_detail = access_denied_detail
-        # Specifies whether retries are allowed. Valid values:
+        # Indicates whether retries are allowed. Valid values:
         # - false: Retries are not allowed.
         # - true: Retries are allowed.
         self.allow_retry = allow_retry
-        # The name of the application. The name can contain digits, letters, and hyphens (-). It must start with a letter, cannot end with a hyphen (-), and cannot exceed 36 characters in length.
+        # The application name. The name can contain digits, letters, and hyphens (-). It must start with a letter, cannot end with a hyphen (-), and cannot exceed 36 characters in length.
         self.app_name = app_name
-        # The dynamic code. This parameter is currently unused and can be ignored.
+        # The dynamic code. This field is currently unused and can be ignored.
         self.dynamic_code = dynamic_code
         # The dynamic message.
         self.dynamic_message = dynamic_message

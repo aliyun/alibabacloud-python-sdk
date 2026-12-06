@@ -24,9 +24,9 @@ class DeleteAppPluginResponseBody(DaraModel):
     ):
         # The detailed reason for access denial.
         self.access_denied_detail = access_denied_detail
-        # Indicates whether a retry is allowed.
+        # Indicates whether retries are allowed.
         self.allow_retry = allow_retry
-        # The name of the application.
+        # The application name.
         self.app_name = app_name
         # The dynamic error code.
         self.dynamic_code = dynamic_code
@@ -42,7 +42,7 @@ class DeleteAppPluginResponseBody(DaraModel):
         self.root_error_code = root_error_code
         # The exception message.
         self.root_error_msg = root_error_msg
-        # Indicates whether the processing is synchronous.
+        # Indicates whether the request is processed synchronously.
         self.synchro = synchro
 
     def validate(self):
@@ -135,7 +135,7 @@ class DeleteAppPluginResponseBodyModule(DaraModel):
     ):
         # trial,draft,live,refunded,expired,released
         self.status = status
-        # Indicates whether the operation was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):

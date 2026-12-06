@@ -14,7 +14,7 @@ class RewriteChannelTitleRequest(DaraModel):
         # 
         # This parameter is required.
         self.draft_id = draft_id
-        # The user personalization requirement in free text. This parameter is optional.
+        # The custom requirement specified by the user. This parameter is optional and accepts free text.
         self.user_requirement = user_requirement
 
     def validate(self):

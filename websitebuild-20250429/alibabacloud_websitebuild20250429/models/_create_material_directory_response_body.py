@@ -24,11 +24,11 @@ class CreateMaterialDirectoryResponseBody(DaraModel):
         success: bool = None,
         synchro: bool = None,
     ):
-        # The detailed reason why access is denied.
+        # The detailed reason for the access denial.
         self.access_denied_detail = access_denied_detail
-        # Indicates whether a retry is allowed.
+        # Indicates whether retries are allowed.
         self.allow_retry = allow_retry
-        # The application name, used to query applications with this name.
+        # The name of the application to query.
         self.app_name = app_name
         # The dynamic error code.
         self.dynamic_code = dynamic_code
@@ -36,7 +36,7 @@ class CreateMaterialDirectoryResponseBody(DaraModel):
         self.dynamic_message = dynamic_message
         # The returned error parameters.
         self.error_args = error_args
-        # The error code. Value description: If the request succeeds, the ErrorCode field is not returned. If the request fails, the ErrorCode field is returned. For more information, see the error code list in this topic.
+        # The error code. If the request is successful, this parameter is not returned. If the request fails, this parameter is returned. For more information, see the error code list in this topic.
         self.error_code = error_code
         # The returned object.
         self.module = module
@@ -150,7 +150,7 @@ class CreateMaterialDirectoryResponseBodyModule(DaraModel):
         self,
         directory_id: str = None,
     ):
-        # The folder ID.
+        # The ID of the folder.
         self.directory_id = directory_id
 
     def validate(self):

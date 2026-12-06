@@ -16,17 +16,15 @@ class ListAppConversationMessagesRequest(DaraModel):
     ):
         # The conversation ID.
         self.conversation_id = conversation_id
-        # The number of entries per query.
-        # 
-        # Valid values: 10 to 100. Default value: 20.
+        # The number of results returned per query. Valid values: 10 to 100. Default value: 20.
         self.max_results = max_results
-        # The token for the next query. This parameter is empty if no more results are available.
+        # The token used to start the next query. This parameter is empty if there are no more results.
         self.next_token = next_token
-        # The number of entries per page (10-100).
+        # The number of entries per page. Valid values: 10 to 100.
         self.page_size = page_size
         # The site ID.
         self.site_id = site_id
-        # The creation time of the last entry on the previous page (ISO 8601 format).
+        # The creation time of the last entry on the previous page in ISO 8601 format.
         self.start_create_time = start_create_time
 
     def validate(self):

@@ -55,7 +55,7 @@ class GetIcpFilingInfoForPartnerResponseBodyData(DaraModel):
         self.icp_number = icp_number
         # Indicates whether the domain name has an ICP filing.
         self.recorded = recorded
-        # The website ICP filing number associated with the domain name.
+        # The website ICP filing number corresponding to the domain name.
         self.site_record_number = site_record_number
 
     def validate(self):

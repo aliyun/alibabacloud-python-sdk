@@ -24,32 +24,30 @@ class ListAppInstanceDomainsResponseBody(DaraModel):
         root_error_msg: str = None,
         synchro: bool = None,
     ):
-        # The detailed reason for the access denial.
+        # The detailed reason why access is denied.
         self.access_denied_detail = access_denied_detail
-        # Indicates whether a retry is allowed.
+        # Specifies whether retries are allowed.
         self.allow_retry = allow_retry
         # The application name.
         self.app_name = app_name
         # The dynamic error code.
         self.dynamic_code = dynamic_code
-        # The dynamic error message, which is used to replace `%s` in the **ErrMessage** response parameter.
-        # > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, it indicates that the **DtsJobId** request parameter is invalid.
+        # The dynamic error message, which is used to replace `%s` in the **ErrMessage** error message.
+        # > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, it indicates that the request parameter **DtsJobId** is invalid.
         self.dynamic_message = dynamic_message
         # The returned error parameters.
         self.error_args = error_args
-        # The number of entries to return for a single query.
-        # 
-        # Valid values: 10 to 100. Default value: 20.
+        # The maximum number of entries to return in a single query. Valid values: 10 to 100. Default value: 20.
         self.max_results = max_results
         # The response data.
         self.module = module
-        # The token used to start the next query. If no next query is available, this value is empty.
+        # The token used to start the next query. If no next query exists, this value is empty.
         self.next_token = next_token
         # The unique identifier of the request.
         self.request_id = request_id
         # The error code.
         self.root_error_code = root_error_code
-        # The error message.
+        # The exception message.
         self.root_error_msg = root_error_msg
         # The reserved parameter.
         self.synchro = synchro
@@ -173,7 +171,7 @@ class ListAppInstanceDomainsResponseBodyModule(DaraModel):
         self.page_size = page_size
         # Indicates whether a previous page exists.
         self.pre_page = pre_page
-        # In addition to the pagination limit, the server processes a maximum of the latest 1,000 records for the current query. If the number of results exceeds 1,000, **ResultLimit** is **true**. Narrow the time range and search again. Otherwise, **ResultLimit** is **false**.
+        # In addition to the pagination limit, the server processes a maximum of the latest 1,000 records for the current query. If the number of results exceeds 1,000, **ResultLimit** is **true**. In this case, narrow the time range and search again. Otherwise, **ResultLimit** is **false**.
         self.result_limit = result_limit
         # The total number of entries.
         self.total_item_num = total_item_num
@@ -279,27 +277,27 @@ class ListAppInstanceDomainsResponseBodyModuleNext(DaraModel):
     ):
         # The SSL certificate information of the domain name.
         self.certificate = certificate
-        # The creation time of the instance. Format: yyyy-MM-dd HH:mm:ss. This parameter is required.
+        # The instance creation time. Format: yyyy-MM-dd HH:mm:ss.
         self.create_time = create_time
-        # The network hosting type: CDN / INDEP_DEPLOY / ESA_SAAS.
+        # The network hosting type. Valid values: CDN, INDEP_DEPLOY, ESA_SAAS.
         self.deploy_type = deploy_type
-        # The DNS conflict information. This parameter is returned when resolveStatus is DNS_CONFLICT.
+        # The DNS conflict information. This field has a value when resolveStatus is DNS_CONFLICT.
         self.dns_conflict = dns_conflict
         # The domain name.
         self.domain_name = domain_name
-        # The domain name management type: CUSTOM / PLATFORM_PREFIX.
+        # The domain management type. Valid values: CUSTOM, PLATFORM_PREFIX.
         self.domain_type = domain_type
         # The ICP filing status of the domain name. Valid values: FILED, NOT_FILED, and NOT_REQUIRED.
         self.icp_filing_status = icp_filing_status
-        # The domain name migration information. This parameter is returned when a region switch occurs.
+        # The domain migration information, which is exposed during region switching.
         self.migration = migration
-        # Indicates whether the website is currently offline. This status belongs to the application instance, and the value is the same for all domain names under the same instance.
+        # Indicates whether the website is offline. This status belongs to the application instance, and the value is the same for all domain names under the same instance.
         self.offline = offline
         # The overall binding status.
         self.overall_status = overall_status
-        # The ownership information of the domain name.
+        # The domain name ownership information.
         self.ownership = ownership
-        # The qualification information of the domain name.
+        # The domain qualification information.
         self.qualification = qualification
         # The domain name resolution information.
         self.resolution = resolution
@@ -432,7 +430,7 @@ class ListAppInstanceDomainsResponseBodyModuleNextVerification(DaraModel):
         verification_status: str = None,
         verification_status_code: str = None,
     ):
-        # The guide for DNS records to be configured by the user.
+        # The guide for DNS records that users need to configure.
         self.dns_record = dns_record
         # The error message.
         self.error_msg = error_msg
@@ -676,9 +674,9 @@ class ListAppInstanceDomainsResponseBodyModuleNextOwnership(DaraModel):
     ):
         # The account owner type. Valid values: CURRENT and OTHER.
         self.account = account
-        # The registrar type. Valid values: ALIYUN and OTHER.
+        # The registrar type. Valid values: ALIYUN, OTHER.
         self.provider = provider
-        # The primary domain name.
+        # The root domain name.
         self.root_domain = root_domain
 
     def validate(self):
@@ -719,9 +717,9 @@ class ListAppInstanceDomainsResponseBodyModuleNextMigration(DaraModel):
         migration_status: str = None,
         previous_domain: Any = None,
     ):
-        # The migration status. Valid values: NOT_STARTED, IN_PROGRESS, and COMPLETED.
+        # The migration status. Valid values: NOT_STARTED, IN_PROGRESS, COMPLETED.
         self.migration_status = migration_status
-        # The complete status of the domain name before migration. The structure is the same as the current domain name DTO, allowing the frontend to reuse the rendering logic.
+        # The full domain status before migration. The structure is consistent with the current domain DTO, and the frontend can directly reuse the rendering logic.
         self.previous_domain = previous_domain
 
     def validate(self):
@@ -758,13 +756,13 @@ class ListAppInstanceDomainsResponseBodyModuleNextDnsConflict(DaraModel):
         message: str = None,
         records: List[main_models.ListAppInstanceDomainsResponseBodyModuleNextDnsConflictRecords] = None,
     ):
-        # Indicates whether automatic override is supported. Valid values: true (the domain name belongs to the current Alibaba Cloud account) and false (the domain name belongs to another account).
+        # Specifies whether automatic override is supported. Valid values: true: Supported for the current Alibaba Cloud account. false: Not supported for other accounts.
         self.can_auto_resolve = can_auto_resolve
-        # Indicates whether a conflict exists.
+        # Specifies whether a conflict exists.
         self.has_conflict = has_conflict
-        # The user-facing prompt message. The message varies based on the scenario.
+        # The user-facing prompt message. Different guidance text is generated based on the scenario.
         self.message = message
-        # The list of conflicting DNS records.
+        # The list of conflicting DNS records. This reuses the existing AppDomainDnsRecordDTO.
         self.records = records
 
     def validate(self):
@@ -873,7 +871,7 @@ class ListAppInstanceDomainsResponseBodyModuleNextCertificate(DaraModel):
         self.certificate_status = certificate_status
         # The certificate type.
         self.certificate_type = certificate_type
-        # The expiration date of the certificate. The date is in ISO 8601 format and the UTC (Z) time zone.
+        # The expiration date of the certificate. The time is in ISO 8601 format in UTC (Z).
         self.end_time = end_time
 
     def validate(self):
@@ -935,11 +933,11 @@ class ListAppInstanceDomainsResponseBodyModuleData(DaraModel):
     ):
         # The SSL certificate information of the domain name.
         self.certificate = certificate
-        # The creation time of the instance. Format: yyyy-MM-dd HH:mm:ss. This parameter is required.
+        # The instance creation time. Format: yyyy-MM-dd HH:mm:ss.
         self.create_time = create_time
         # The network hosting type. Valid values: CDN, INDEP_DEPLOY, and ESA_SAAS.
         self.deploy_type = deploy_type
-        # The DNS conflict information. This parameter is returned when resolveStatus is DNS_CONFLICT.
+        # The DNS conflict information. This field has a value when resolveStatus is DNS_CONFLICT.
         self.dns_conflict = dns_conflict
         # The domain name.
         self.domain_name = domain_name
@@ -947,15 +945,15 @@ class ListAppInstanceDomainsResponseBodyModuleData(DaraModel):
         self.domain_type = domain_type
         # The ICP filing status of the domain name. Valid values: FILED, NOT_FILED, and NOT_REQUIRED.
         self.icp_filing_status = icp_filing_status
-        # The domain name migration information. This parameter is returned when a region switch occurs.
+        # The domain migration information, which is exposed during region switching.
         self.migration = migration
-        # Indicates whether the website is currently offline. This status belongs to the application instance, and the value is the same for all domain names under the same instance.
+        # Indicates whether the website is offline. This status belongs to the application instance, and the value is the same for all domain names under the same instance.
         self.offline = offline
         # The overall binding status.
         self.overall_status = overall_status
-        # The ownership information of the domain name.
+        # The domain name ownership information.
         self.ownership = ownership
-        # The qualification information of the domain name.
+        # The domain qualification information.
         self.qualification = qualification
         # www.aliyun.com
         self.redirect_domain = redirect_domain
@@ -1096,13 +1094,13 @@ class ListAppInstanceDomainsResponseBodyModuleDataVerification(DaraModel):
         verification_status: str = None,
         verification_status_code: str = None,
     ):
-        # The guide for DNS records to be configured by the user.
+        # The guide for DNS records that users need to configure.
         self.dns_record = dns_record
         # The error message.
         self.error_msg = error_msg
         # The ownership verification status.
         self.verification_status = verification_status
-        # The ownership verification status.
+        # The ownership verification status code.
         self.verification_status_code = verification_status_code
 
     def validate(self):
@@ -1340,7 +1338,7 @@ class ListAppInstanceDomainsResponseBodyModuleDataOwnership(DaraModel):
     ):
         # The account owner type. Valid values: CURRENT and OTHER.
         self.account = account
-        # The registrar type. Valid values: ALIYUN and OTHER.
+        # The registrar type. Valid values: ALIYUN, OTHER.
         self.provider = provider
         # The name of the root domain name corresponding to the domain name.
         self.root_domain = root_domain
@@ -1383,9 +1381,9 @@ class ListAppInstanceDomainsResponseBodyModuleDataMigration(DaraModel):
         migration_status: str = None,
         previous_domain: Any = None,
     ):
-        # The migration status. Valid values: NOT_STARTED, IN_PROGRESS, and COMPLETED.
+        # The migration status. Valid values: NOT_STARTED, IN_PROGRESS, COMPLETED.
         self.migration_status = migration_status
-        # The complete status of the domain name before migration. The structure is the same as the current domain name DTO, allowing the frontend to reuse the rendering logic.
+        # The full domain status before migration. The structure is consistent with the current domain DTO, and the frontend can directly reuse the rendering logic.
         self.previous_domain = previous_domain
 
     def validate(self):
@@ -1422,13 +1420,13 @@ class ListAppInstanceDomainsResponseBodyModuleDataDnsConflict(DaraModel):
         message: str = None,
         records: List[main_models.ListAppInstanceDomainsResponseBodyModuleDataDnsConflictRecords] = None,
     ):
-        # Indicates whether automatic override is supported. Valid values: true (the domain name belongs to the current Alibaba Cloud account) and false (the domain name belongs to another account).
+        # Specifies whether automatic override is supported. Valid values: true: Supported for the current Alibaba Cloud account. false: Not supported for other accounts.
         self.can_auto_resolve = can_auto_resolve
-        # Indicates whether a conflict exists.
+        # Specifies whether a conflict exists.
         self.has_conflict = has_conflict
-        # The user-facing prompt message. The message varies based on the scenario.
+        # The user-facing prompt message. Different guidance text is generated based on the scenario.
         self.message = message
-        # The list of conflicting DNS records.
+        # The list of conflicting DNS records. This reuses the existing AppDomainDnsRecordDTO.
         self.records = records
 
     def validate(self):
@@ -1546,7 +1544,7 @@ class ListAppInstanceDomainsResponseBodyModuleDataCertificate(DaraModel):
         self.certificate_status = certificate_status
         # The certificate type.
         self.certificate_type = certificate_type
-        # The expiration time of the certificate. The value is a UNIX timestamp in milliseconds.
+        # The certificate expiration time. The value is a UNIX timestamp in milliseconds.
         self.end_time = end_time
 
     def validate(self):

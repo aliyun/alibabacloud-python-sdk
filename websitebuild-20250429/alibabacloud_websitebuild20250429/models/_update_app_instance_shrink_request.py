@@ -25,7 +25,7 @@ class UpdateAppInstanceShrinkRequest(DaraModel):
         self.application_type = application_type
         # The business ID.
         self.biz_id = biz_id
-        # The client token that is used to ensure the idempotence of the request. Generate a unique value from your client. The ClientToken value can contain only ASCII characters and cannot exceed 64 characters in length.
+        # The client token that is used to ensure the idempotence of the request. You can generate the parameter value on your client to ensure that the value is unique across different requests. The client token can only contain ASCII characters and cannot exceed 64 characters in length.
         self.client_token = client_token
         # The deployment region.
         self.deploy_area = deploy_area
@@ -33,19 +33,19 @@ class UpdateAppInstanceShrinkRequest(DaraModel):
         self.description = description
         # The extended information.
         self.extend = extend
-        # The application icon URL.
+        # The application icon.
         self.icon_url = icon_url
         # The application name.
         self.name = name
         # The payment type.
         self.payment_type = payment_type
-        # The ID of the resource group to which the instance belongs.
+        # The ID of the enterprise resource group to which the instance belongs.
         self.resource_group_id = resource_group_id
         # The website version.
         self.site_version = site_version
         # The tags.
         self.tags_shrink = tags_shrink
-        # The application thumbnail URL.
+        # The application thumbnail.
         self.thumbnail_url = thumbnail_url
 
     def validate(self):

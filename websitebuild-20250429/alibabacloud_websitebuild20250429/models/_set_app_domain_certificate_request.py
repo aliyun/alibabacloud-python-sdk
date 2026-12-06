@@ -18,7 +18,7 @@ class SetAppDomainCertificateRequest(DaraModel):
         self.biz_id = biz_id
         # The name of the SSL certificate.
         self.certificate_name = certificate_name
-        # The certificate type. Valid values: default free certificate and customer-owned certificate.
+        # The certificate type. Valid values: default free certificate, customer-owned certificate.
         self.certificate_type = certificate_type
         # The domain name.
         self.domain_name = domain_name

@@ -16,18 +16,11 @@ class BindAppDomainRequest(DaraModel):
     ):
         # The business ID.
         self.biz_id = biz_id
-        # The domain hosting method. Valid values:
-        # - CUSTOMER_ESA: Uses the customer\\"s own Edge Security Acceleration (ESA). Only supported when DomainType is set to CUSTOM.
-        # 
-        # If this parameter is not specified, the original hosting process is used.
+        # The optional domain hosting method. A value of CUSTOMER_ESA indicates that the customer\"s own ESA is used. If you do not specify this parameter, the original hosting process is used. This parameter is supported only when DomainType is set to CUSTOM.
         self.deploy_type = deploy_type
         # The domain name.
         self.domain_name = domain_name
-        # The domain management type. Valid values:
-        # - CUSTOM
-        # - PLATFORM_PREFIX
-        # 
-        # Default value: CUSTOM.
+        # The domain management type. Valid values: CUSTOM and PLATFORM_PREFIX. If you do not specify this parameter, CUSTOM is used by default.
         self.domain_type = domain_type
         # The extended information (OverwriteExistingRecord).
         self.extend = extend

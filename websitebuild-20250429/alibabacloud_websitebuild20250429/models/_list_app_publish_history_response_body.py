@@ -24,28 +24,31 @@ class ListAppPublishHistoryResponseBody(DaraModel):
         root_error_msg: str = None,
         synchro: bool = None,
     ):
-        # The details of the access denial.
+        # The detailed reason for the access denial.
         self.access_denied_detail = access_denied_detail
-        # Specifies whether retries are allowed.
+        # Indicates whether retries are allowed.
         self.allow_retry = allow_retry
         # The name of the frontend application.
         self.app_name = app_name
         # The dynamic error code.
         self.dynamic_code = dynamic_code
-        # The dynamic message. This parameter is not used and can be ignored.
+        # The dynamic message. This parameter is currently unused and can be ignored.
         self.dynamic_message = dynamic_message
         # The error parameters.
         self.error_args = error_args
-        # The maximum number of entries to return for a single query. Valid values: 10 to 100. Default value: 20.
+        # The number of results to return per query. Valid values: 10 to 100. Default value: 20.
         self.max_results = max_results
-        # The data table module. Valid values:
+        # The data table module.
+        # 
         # - ABTest: experiment data table
+        # 
         # - ExperimentTool: experiment tool table
+        # 
         # - DataDiagnosis: data diagnostics
         self.module = module
-        # The token that is used to start the next query. If no next query exists, this parameter is empty.
+        # The token used to start the next query. This parameter is empty if no more results are available.
         self.next_token = next_token
-        # Id of the request
+        # The unique identifier of the request.
         self.request_id = request_id
         # The error code.
         self.root_error_code = root_error_code
@@ -157,11 +160,13 @@ class ListAppPublishHistoryResponseBodyModule(DaraModel):
         page_size: int = None,
         total: int = None,
     ):
-        # The ID of the current release order.
+        # The ID of the current publish order.
         self.current_publish_order_id = current_publish_order_id
-        # Specifies whether to display the history of applying alert templates to application groups. Valid values:
-        # - true: Displayed.
-        # - false: Not displayed. Default value: false.
+        # Indicates whether to display the history of applying alert templates to application groups. Valid values:
+        # 
+        # - true: Display.
+        # 
+        # - false: Do not display. This is the default value.
         self.history = history
         # The page number. Default value: 1.
         self.page_num = page_num
@@ -225,7 +230,12 @@ class ListAppPublishHistoryResponseBodyModule(DaraModel):
 class ListAppPublishHistoryResponseBodyModuleHistory(DaraModel):
     def __init__(
         self,
+        artifact_digest: str = None,
+        audit_id: str = None,
+        binding_id: str = None,
         can_quick_revert: str = None,
+        candidate_id: str = None,
+        candidate_status: str = None,
         commit_hash: str = None,
         current_step: str = None,
         current_step_code: str = None,
@@ -239,28 +249,52 @@ class ListAppPublishHistoryResponseBodyModuleHistory(DaraModel):
         order_type: str = None,
         order_type_code: str = None,
         percent: int = None,
+        platform_appid: str = None,
+        plugin_declaration_hash: str = None,
+        plugin_state: str = None,
+        privacy_draft_id: str = None,
+        privacy_revision: str = None,
+        publish_diagnostics: str = None,
+        publish_env: str = None,
         publish_number: str = None,
         publish_order_id: int = None,
         publish_time: str = None,
+        readback_status: str = None,
         step_codes: List[str] = None,
         steps: List[str] = None,
         subchannel: str = None,
+        submit_intent_status: str = None,
+        updated_at: int = None,
+        upload_attempt_id: str = None,
+        upload_lease_state: str = None,
+        upload_sequence: int = None,
+        upload_ticket_state: str = None,
     ):
-        # Specifies whether quick rollback is supported.
+        # The SHA-256 digest of the build artifact, starting with sha256:.
+        self.artifact_digest = artifact_digest
+        # The review order ID returned after WeChat accepts the review submission for the candidate. This field is returned as a string.
+        self.audit_id = audit_id
+        # The ID of the binding record generated after the server associates the upload ticket with the artifact.
+        self.binding_id = binding_id
+        # Indicates whether quick rollback is supported.
         self.can_quick_revert = can_quick_revert
-        # The commit hash of the code.
+        # The ID of the WeChat mini program candidate version bound to the publish order.
+        self.candidate_id = candidate_id
+        # The current status of the candidate version. A value of PENDING_CONFIRMATION indicates that the version is prepared and pending user confirmation.
+        self.candidate_status = candidate_status
+        # The hash value of the code commit.
         self.commit_hash = commit_hash
         # The current step number.
         self.current_step = current_step
-        # The code of the current release step.
+        # The code of the current publish step.
         self.current_step_code = current_step_code
         # The deployment channel.
         self.deploy_channel = deploy_channel
         # The application description.
         self.description = description
-        # The release process.
+        # The publish process.
         self.error_step = error_step
-        # The code of the release step where the error occurred.
+        # The code of the publish step where the error occurred.
         self.error_step_code = error_step_code
         # Indicates whether the operation is completed.
         self.is_finish = is_finish
@@ -270,26 +304,54 @@ class ListAppPublishHistoryResponseBodyModuleHistory(DaraModel):
         self.is_success = is_success
         # The error message.
         self.msg = msg
-        # The sort order. Valid values: ASC and DESC.
+        # The sort type, such as ASC or DESC.
         self.order_type = order_type
-        # The code of the release order type.
+        # The code of the publish order type.
         self.order_type_code = order_type_code
         # The transcoding progress.
         self.percent = percent
-        # The release number.
+        # The AppID of the WeChat mini program bound to this release.
+        self.platform_appid = platform_appid
+        # The plugin declaration fingerprint of the candidate, used to verify whether the declaration remains consistent upon confirmation.
+        self.plugin_declaration_hash = plugin_declaration_hash
+        # The plugin declaration detection status of the artifact. A value of NO_PLUGINS_CONFIRMED indicates that the detection is completed and no plugin declarations are found.
+        self.plugin_state = plugin_state
+        # The ID of the privacy statement draft associated with the current candidate.
+        self.privacy_draft_id = privacy_draft_id
+        # The version check value of the current privacy statement, used to check whether the corresponding privacy statement has changed upon confirmation.
+        self.privacy_revision = privacy_revision
+        # The structured diagnostics of the publish process. This field is a JSON string and can be used to display categorized faults and corresponding actions.
+        self.publish_diagnostics = publish_diagnostics
+        # The publish purpose. A value of PREVIEW indicates the WeChat trial version, and PROD indicates the official release.
+        self.publish_env = publish_env
+        # The publish number.
         self.publish_number = publish_number
-        # The release order ID.
+        # The publish order ID.
         self.publish_order_id = publish_order_id
-        # The release time in the UTC format yyyy-MM-dd\\"T\\"HH:mm:ss.SSS\\"Z\\".
+        # The publish time, in the UTC format yyyy-MM-dd\"T\"HH:mm:ss.SSS\"Z\".
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mm:ss.SSSZ
         self.publish_time = publish_time
-        # The list of release step codes.
+        # The readback status of the WeChat privacy statement. A value of READY indicates that the readback is ready.
+        self.readback_status = readback_status
+        # The list of publish step codes.
         self.step_codes = step_codes
         # The specific configurations of the component.
         self.steps = steps
-        # The release sub-channel.
+        # The publish subchannel.
         self.subchannel = subchannel
+        # The processing status of the review submission intent. A value of SUBMITTED indicates that WeChat has accepted the review submission.
+        self.submit_intent_status = submit_intent_status
+        # The latest update time of the publish status, in the Unix timestamp format in milliseconds.
+        self.updated_at = updated_at
+        # The ID of the attempt record used to distinguish different upload executions under the same candidate.
+        self.upload_attempt_id = upload_attempt_id
+        # The upload lease state for this upload. A value of RELEASED indicates that the lease is released.
+        self.upload_lease_state = upload_lease_state
+        # The sequence number of the upload for the same WeChat mini program, used to verify the upload corresponding to the candidate.
+        self.upload_sequence = upload_sequence
+        # The processing status of the upload ticket for this upload. A value of UPLOADED indicates that the upload corresponding to the ticket is confirmed as completed.
+        self.upload_ticket_state = upload_ticket_state
 
     def validate(self):
         pass
@@ -299,8 +361,23 @@ class ListAppPublishHistoryResponseBodyModuleHistory(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.artifact_digest is not None:
+            result['ArtifactDigest'] = self.artifact_digest
+
+        if self.audit_id is not None:
+            result['AuditId'] = self.audit_id
+
+        if self.binding_id is not None:
+            result['BindingId'] = self.binding_id
+
         if self.can_quick_revert is not None:
             result['CanQuickRevert'] = self.can_quick_revert
+
+        if self.candidate_id is not None:
+            result['CandidateId'] = self.candidate_id
+
+        if self.candidate_status is not None:
+            result['CandidateStatus'] = self.candidate_status
 
         if self.commit_hash is not None:
             result['CommitHash'] = self.commit_hash
@@ -341,6 +418,27 @@ class ListAppPublishHistoryResponseBodyModuleHistory(DaraModel):
         if self.percent is not None:
             result['Percent'] = self.percent
 
+        if self.platform_appid is not None:
+            result['PlatformAppid'] = self.platform_appid
+
+        if self.plugin_declaration_hash is not None:
+            result['PluginDeclarationHash'] = self.plugin_declaration_hash
+
+        if self.plugin_state is not None:
+            result['PluginState'] = self.plugin_state
+
+        if self.privacy_draft_id is not None:
+            result['PrivacyDraftId'] = self.privacy_draft_id
+
+        if self.privacy_revision is not None:
+            result['PrivacyRevision'] = self.privacy_revision
+
+        if self.publish_diagnostics is not None:
+            result['PublishDiagnostics'] = self.publish_diagnostics
+
+        if self.publish_env is not None:
+            result['PublishEnv'] = self.publish_env
+
         if self.publish_number is not None:
             result['PublishNumber'] = self.publish_number
 
@@ -349,6 +447,9 @@ class ListAppPublishHistoryResponseBodyModuleHistory(DaraModel):
 
         if self.publish_time is not None:
             result['PublishTime'] = self.publish_time
+
+        if self.readback_status is not None:
+            result['ReadbackStatus'] = self.readback_status
 
         if self.step_codes is not None:
             result['StepCodes'] = self.step_codes
@@ -359,12 +460,45 @@ class ListAppPublishHistoryResponseBodyModuleHistory(DaraModel):
         if self.subchannel is not None:
             result['Subchannel'] = self.subchannel
 
+        if self.submit_intent_status is not None:
+            result['SubmitIntentStatus'] = self.submit_intent_status
+
+        if self.updated_at is not None:
+            result['UpdatedAt'] = self.updated_at
+
+        if self.upload_attempt_id is not None:
+            result['UploadAttemptId'] = self.upload_attempt_id
+
+        if self.upload_lease_state is not None:
+            result['UploadLeaseState'] = self.upload_lease_state
+
+        if self.upload_sequence is not None:
+            result['UploadSequence'] = self.upload_sequence
+
+        if self.upload_ticket_state is not None:
+            result['UploadTicketState'] = self.upload_ticket_state
+
         return result
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('ArtifactDigest') is not None:
+            self.artifact_digest = m.get('ArtifactDigest')
+
+        if m.get('AuditId') is not None:
+            self.audit_id = m.get('AuditId')
+
+        if m.get('BindingId') is not None:
+            self.binding_id = m.get('BindingId')
+
         if m.get('CanQuickRevert') is not None:
             self.can_quick_revert = m.get('CanQuickRevert')
+
+        if m.get('CandidateId') is not None:
+            self.candidate_id = m.get('CandidateId')
+
+        if m.get('CandidateStatus') is not None:
+            self.candidate_status = m.get('CandidateStatus')
 
         if m.get('CommitHash') is not None:
             self.commit_hash = m.get('CommitHash')
@@ -405,6 +539,27 @@ class ListAppPublishHistoryResponseBodyModuleHistory(DaraModel):
         if m.get('Percent') is not None:
             self.percent = m.get('Percent')
 
+        if m.get('PlatformAppid') is not None:
+            self.platform_appid = m.get('PlatformAppid')
+
+        if m.get('PluginDeclarationHash') is not None:
+            self.plugin_declaration_hash = m.get('PluginDeclarationHash')
+
+        if m.get('PluginState') is not None:
+            self.plugin_state = m.get('PluginState')
+
+        if m.get('PrivacyDraftId') is not None:
+            self.privacy_draft_id = m.get('PrivacyDraftId')
+
+        if m.get('PrivacyRevision') is not None:
+            self.privacy_revision = m.get('PrivacyRevision')
+
+        if m.get('PublishDiagnostics') is not None:
+            self.publish_diagnostics = m.get('PublishDiagnostics')
+
+        if m.get('PublishEnv') is not None:
+            self.publish_env = m.get('PublishEnv')
+
         if m.get('PublishNumber') is not None:
             self.publish_number = m.get('PublishNumber')
 
@@ -414,6 +569,9 @@ class ListAppPublishHistoryResponseBodyModuleHistory(DaraModel):
         if m.get('PublishTime') is not None:
             self.publish_time = m.get('PublishTime')
 
+        if m.get('ReadbackStatus') is not None:
+            self.readback_status = m.get('ReadbackStatus')
+
         if m.get('StepCodes') is not None:
             self.step_codes = m.get('StepCodes')
 
@@ -422,6 +580,24 @@ class ListAppPublishHistoryResponseBodyModuleHistory(DaraModel):
 
         if m.get('Subchannel') is not None:
             self.subchannel = m.get('Subchannel')
+
+        if m.get('SubmitIntentStatus') is not None:
+            self.submit_intent_status = m.get('SubmitIntentStatus')
+
+        if m.get('UpdatedAt') is not None:
+            self.updated_at = m.get('UpdatedAt')
+
+        if m.get('UploadAttemptId') is not None:
+            self.upload_attempt_id = m.get('UploadAttemptId')
+
+        if m.get('UploadLeaseState') is not None:
+            self.upload_lease_state = m.get('UploadLeaseState')
+
+        if m.get('UploadSequence') is not None:
+            self.upload_sequence = m.get('UploadSequence')
+
+        if m.get('UploadTicketState') is not None:
+            self.upload_ticket_state = m.get('UploadTicketState')
 
         return self
 

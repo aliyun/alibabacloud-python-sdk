@@ -23,7 +23,7 @@ class RemoveRbacRoleHierarchyResponseBody(DaraModel):
     ):
         # The details of the permission check failure.
         self.access_denied_detail = access_denied_detail
-        # Indicates whether a retry is allowed.
+        # Indicates whether retries are allowed.
         self.allow_retry = allow_retry
         # The name of the application to query.
         self.app_name = app_name
@@ -41,7 +41,7 @@ class RemoveRbacRoleHierarchyResponseBody(DaraModel):
         self.root_error_code = root_error_code
         # The exception message.
         self.root_error_msg = root_error_msg
-        # Indicates whether the processing is synchronous.
+        # Indicates whether synchronous processing is used.
         self.synchro = synchro
 
     def validate(self):

@@ -22,7 +22,7 @@ class GetAppPluginConfigResponseBody(DaraModel):
         self.module = module
         # Id of the request
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -88,17 +88,17 @@ class GetAppPluginConfigResponseBodyModule(DaraModel):
         self.biz_id = biz_id
         # The creation time.
         self.gmt_create = gmt_create
-        # The modification time.
+        # The update time.
         self.gmt_modified = gmt_modified
         # The primary key.
         self.id = id
-        # The specific component configuration in JSON string format. Refer to the toJsonString method of the subclasses related to com.alibaba.dataphin.pipeline.common.facade.openapi.model.plugin.OABasePluginConfig. Developers should inherit this component configuration class and implement the corresponding component configuration. Each component configuration has the same structure as the pipeline configuration created on the Dataphin console.
+        # The specific component configuration in JSON string format. For reference, see the toJsonString method of the relevant subclasses of the com.alibaba.dataphin.pipeline.common.facade.openapi.model.plugin.OABasePluginConfig utility class. Developers must inherit this component configuration class to implement the corresponding component configurations. Each component configuration shares the same structure as the pipeline configuration created on the Dataphin page.
         self.plugin_config = plugin_config
-        # The description of the plugin.
+        # The description.
         self.plugin_desc = plugin_desc
-        # The ID of the bound API gateway plugin.
+        # The ID of the associated API gateway plug-in.
         self.plugin_id = plugin_id
-        # The plugin name. The name can contain uppercase and lowercase letters, Chinese characters, digits, and underscores (_). The name must be 4 to 50 characters in length and cannot start with an underscore.
+        # The plug-in name. The name must be 4 to 50 characters in length and can contain uppercase and lowercase letters, Chinese characters, digits, and underscores (_). It cannot start with an underscore.
         self.plugin_name = plugin_name
         # The user ID.
         self.user_id = user_id

@@ -22,7 +22,7 @@ class QuerySupabaseInstanceInfoForAdminResponseBody(DaraModel):
         root_error_msg: str = None,
         synchro: bool = None,
     ):
-        # The detailed reason for access denial.
+        # The detailed reason why access is denied.
         self.access_denied_detail = access_denied_detail
         # Specifies whether retries are allowed.
         self.allow_retry = allow_retry
@@ -30,10 +30,9 @@ class QuerySupabaseInstanceInfoForAdminResponseBody(DaraModel):
         self.app_name = app_name
         # The dynamic error code.
         self.dynamic_code = dynamic_code
-        # The dynamic error message, which is used to replace `%s` in the **ErrMessage** response parameter.
-        # > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, the **DtsJobId** request parameter is invalid.
+        # The dynamic error message, which is used to replace `%s` in the **ErrMessage** response parameter. If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, the **DtsJobId** request parameter is invalid.
         self.dynamic_message = dynamic_message
-        # The returned error parameters.
+        # The error parameters returned.
         self.error_args = error_args
         # The response data.
         self.module = module
@@ -43,7 +42,7 @@ class QuerySupabaseInstanceInfoForAdminResponseBody(DaraModel):
         self.root_error_code = root_error_code
         # The error message.
         self.root_error_msg = root_error_msg
-        # The reserved parameter.
+        # The backup parameter.
         self.synchro = synchro
 
     def validate(self):
@@ -167,7 +166,7 @@ class QuerySupabaseInstanceInfoForAdminResponseBodyModule(DaraModel):
         self.db_instance_id = db_instance_id
         # The public URL of the database.
         self.db_public_url = db_public_url
-        # The database type. Valid values: rds and polardb.
+        # The database type, such as RDS or PolarDB.
         self.db_type = db_type
         # The extra information.
         self.extra = extra
@@ -177,17 +176,17 @@ class QuerySupabaseInstanceInfoForAdminResponseBodyModule(DaraModel):
         self.instance_create_status = instance_create_status
         # The deletion flag.
         self.is_deleted = is_deleted
-        # The access password for the RDS database.
+        # The access password for the ApsaraDB RDS database.
         self.rds_database_password = rds_database_password
-        # The read-only business schema name parsed by the Builder trusted binding. This name cannot be used as input for tenant switching.
+        # The read-only business schema name parsed by Builder trusted binding. This name cannot be used as input for switching tenants.
         self.schema_name = schema_name
         # The service key.
         self.service_key = service_key
-        # The status. Valid values: 0 (Paused) and 1 (Running).
+        # The status. Valid values: 0 (paused) and 1 (running).
         self.status = status
-        # The Supabase Dashboard password.
+        # The password for the Supabase Dashboard.
         self.supabase_dashboard_password = supabase_dashboard_password
-        # The Supabase Dashboard username.
+        # The username for the Supabase Dashboard.
         self.supabase_dashboard_user_name = supabase_dashboard_user_name
         # The time when the Supabase instance was created.
         self.supabase_instance_create_time = supabase_instance_create_time
@@ -195,11 +194,11 @@ class QuerySupabaseInstanceInfoForAdminResponseBodyModule(DaraModel):
         self.supabase_instance_id = supabase_instance_id
         # Supabase Kong URL
         self.supabase_kong_url = supabase_kong_url
-        # The private network endpoint of the Supabase instance.
+        # The private endpoint of the Supabase instance.
         self.supabase_private_ip = supabase_private_ip
-        # The public network connection endpoint of the Supabase instance.
+        # The public endpoint of the Supabase instance.
         self.supabase_public_ip = supabase_public_ip
-        # The public URL of the Supabase instance.
+        # The public URL of Supabase.
         self.supabase_public_url = supabase_public_url
         # The tenant ID.
         self.tenant_id = tenant_id

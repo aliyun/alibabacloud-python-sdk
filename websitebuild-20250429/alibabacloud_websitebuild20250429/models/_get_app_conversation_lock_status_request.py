@@ -9,7 +9,7 @@ class GetAppConversationLockStatusRequest(DaraModel):
         self,
         conversation_id: str = None,
     ):
-        # The session ID.
+        # The conversation ID.
         self.conversation_id = conversation_id
 
     def validate(self):

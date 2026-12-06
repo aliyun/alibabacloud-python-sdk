@@ -10,9 +10,9 @@ class UpdateAppCodeRequest(DaraModel):
         content: str = None,
         conversation_id: str = None,
     ):
-        # The edit operation content in JSON format.
+        # The content of the edit operation in JSON format.
         self.content = content
-        # The session ID.
+        # The conversation ID.
         self.conversation_id = conversation_id
 
     def validate(self):

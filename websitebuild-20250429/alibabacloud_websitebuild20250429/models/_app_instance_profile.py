@@ -26,8 +26,12 @@ class AppInstanceProfile(DaraModel):
         order_id: str = None,
         pay_time: str = None,
         preview_url: str = None,
+        product_edition: str = None,
+        product_edition_revision: int = None,
         seo_site: str = None,
         share_render_watermark: str = None,
+        site_access_url: str = None,
+        site_brand: main_models.AppInstanceProfileSiteBrand = None,
         site_version: str = None,
         site_version_text: str = None,
         source: str = None,
@@ -51,46 +55,56 @@ class AppInstanceProfile(DaraModel):
         self.chatbi_task_status = chatbi_task_status
         # The commodity code of the order.
         self.commodity_code = commodity_code
-        # The contact information or instructions for customer service.
+        # The customer service contact information or instructions.
         self.customer_service = customer_service
-        # The code of the application deployment area.
+        # The deployment area code of the application.
         self.deploy_area = deploy_area
-        # The ICP filing number of the bound custom domain name. Separate multiple ICP filing numbers with commas (,).
+        # The ICP filing number of the bound custom domain name. Multiple ICP filing numbers are separated by commas.
         self.icpba_no = icpba_no
-        # The independent server information. This information is computed in real time by DescribeAppInstance and is not populated in list operations.
+        # The independent server information. This information is calculated in real time by DescribeAppInstance and ListAppInstances in default mode, and is not populated in the lightweight list for content creation.
         self.independent_deployment = independent_deployment
-        # The associated Lingxiao instance ID.
+        # The ID of the associated Lingxiao instance.
         self.instance_id = instance_id
         # Specifies whether the current user is included in the canary release whitelist for the ChatBI feature.
         self.open_chat_bi = open_chat_bi
-        # The time when the order was placed. The format is yyyy-MM-dd HH:mm:ss.
+        # The order time in the yyyy-MM-dd HH:mm:ss format.
         self.ord_time = ord_time
         # The order ID.
         self.order_id = order_id
-        # The time when the payment was made. The format is yyyy-MM-dd HH:mm:ss.
+        # The payment time in the yyyy-MM-dd HH:mm:ss format.
         self.pay_time = pay_time
         # The URL used to access the application preview page.
         self.preview_url = preview_url
-        # The configuration identifier of the SEO site.
+        # The current product edition of the instance. This field is optional. Valid values: YUNQI_NATIVE and WXZ_1_0. This field is different from the SiteVersion field of the subscription plan.
+        self.product_edition = product_edition
+        # The revision number used for concurrent updates of the product edition. This field is optional. The partner details return 0 for null values.
+        self.product_edition_revision = product_edition_revision
+        # The SEO site configuration identifier.
         self.seo_site = seo_site
-        # Specifies whether to enable the share rendering watermark. Valid values: 1 (enabled) and 0 (disabled). If not configured, this parameter is empty.
+        # The switch for the share rendering watermark. Valid values: 1: Enabled. 0: Disabled. This field is empty if not configured.
         self.share_render_watermark = share_render_watermark
+        # The direct logon URL of the native site. This field is optional when the site is not deployed, not bound, or unavailable for external queries.
+        self.site_access_url = site_access_url
+        # The brand configuration of the bound native site. This field is optional when the site is not deployed or unavailable for external queries.
+        self.site_brand = site_brand
         # The site version code.
         self.site_version = site_version
-        # The display name of the site version, which includes the deployment area.
+        # The display name of the site version, including the deployment area.
         self.site_version_text = site_version_text
-        # The identifier of the creation or synchronization source.
+        # The creation or synchronization source identifier.
         self.source = source
         # The ETag identifier of the current application template.
         self.template_etag = template_etag
         # The ID of the template used by the current application.
         self.template_id = template_id
-        # The upgrade status of the instance. Valid values: DOING (upgrading), SUCC (upgraded successfully), and FAIL (upgrade failed).
+        # The upgrade status of the instance. Valid values: DOING: Upgrading. SUCC: Upgrade succeeded. FAIL: Upgrade failed.
         self.upgrade_status = upgrade_status
 
     def validate(self):
         if self.independent_deployment:
             self.independent_deployment.validate()
+        if self.site_brand:
+            self.site_brand.validate()
 
     def to_map(self):
         result = dict()
@@ -151,11 +165,23 @@ class AppInstanceProfile(DaraModel):
         if self.preview_url is not None:
             result['PreviewUrl'] = self.preview_url
 
+        if self.product_edition is not None:
+            result['ProductEdition'] = self.product_edition
+
+        if self.product_edition_revision is not None:
+            result['ProductEditionRevision'] = self.product_edition_revision
+
         if self.seo_site is not None:
             result['SeoSite'] = self.seo_site
 
         if self.share_render_watermark is not None:
             result['ShareRenderWatermark'] = self.share_render_watermark
+
+        if self.site_access_url is not None:
+            result['SiteAccessUrl'] = self.site_access_url
+
+        if self.site_brand is not None:
+            result['SiteBrand'] = self.site_brand.to_map()
 
         if self.site_version is not None:
             result['SiteVersion'] = self.site_version
@@ -234,11 +260,24 @@ class AppInstanceProfile(DaraModel):
         if m.get('PreviewUrl') is not None:
             self.preview_url = m.get('PreviewUrl')
 
+        if m.get('ProductEdition') is not None:
+            self.product_edition = m.get('ProductEdition')
+
+        if m.get('ProductEditionRevision') is not None:
+            self.product_edition_revision = m.get('ProductEditionRevision')
+
         if m.get('SeoSite') is not None:
             self.seo_site = m.get('SeoSite')
 
         if m.get('ShareRenderWatermark') is not None:
             self.share_render_watermark = m.get('ShareRenderWatermark')
+
+        if m.get('SiteAccessUrl') is not None:
+            self.site_access_url = m.get('SiteAccessUrl')
+
+        if m.get('SiteBrand') is not None:
+            temp_model = main_models.AppInstanceProfileSiteBrand()
+            self.site_brand = temp_model.from_map(m.get('SiteBrand'))
 
         if m.get('SiteVersion') is not None:
             self.site_version = m.get('SiteVersion')
@@ -260,6 +299,61 @@ class AppInstanceProfile(DaraModel):
 
         return self
 
+class AppInstanceProfileSiteBrand(DaraModel):
+    def __init__(
+        self,
+        logo_ref: str = None,
+        logo_url: str = None,
+        name: str = None,
+        revision: int = None,
+    ):
+        # The object key of the logo saved for the current site. This field is optional.
+        self.logo_ref = logo_ref
+        # The short-lived logo preview URL for console display. Use LogoRef for persistent configuration. This field is optional.
+        self.logo_url = logo_url
+        # The brand name.
+        self.name = name
+        # The revision number of the brand configuration.
+        self.revision = revision
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.logo_ref is not None:
+            result['LogoRef'] = self.logo_ref
+
+        if self.logo_url is not None:
+            result['LogoUrl'] = self.logo_url
+
+        if self.name is not None:
+            result['Name'] = self.name
+
+        if self.revision is not None:
+            result['Revision'] = self.revision
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('LogoRef') is not None:
+            self.logo_ref = m.get('LogoRef')
+
+        if m.get('LogoUrl') is not None:
+            self.logo_url = m.get('LogoUrl')
+
+        if m.get('Name') is not None:
+            self.name = m.get('Name')
+
+        if m.get('Revision') is not None:
+            self.revision = m.get('Revision')
+
+        return self
+
 class AppInstanceProfileIndependentDeployment(DaraModel):
     def __init__(
         self,
@@ -272,15 +366,15 @@ class AppInstanceProfileIndependentDeployment(DaraModel):
         server_spec: str = None,
         task_id: int = None,
     ):
-        # Specifies whether retries are allowed after the independent server fails to start.
+        # Specifies whether a retry is allowed after the independent server fails to be enabled.
         self.can_retry = can_retry
-        # The code of the deployment area for the independent server.
+        # The deployment area code of the independent server.
         self.deploy_area = deploy_area
-        # The DNS record type used when binding a domain name to an independent IP address.
+        # The DNS record type used when binding a domain name to the independent IP address.
         self.dns_record_type = dns_record_type
-        # The eligibility status of the independent server. Valid values: UPGRADE_REQUIRED (an upgrade is required), AVAILABLE (the feature can be enabled), and UNAVAILABLE (the feature is currently unavailable).
+        # The eligibility status of the independent server. Valid values: UPGRADE_REQUIRED: A version upgrade is required. AVAILABLE: The feature can be enabled. UNAVAILABLE: The feature is currently unavailable.
         self.eligibility = eligibility
-        # The status of the independent server. Valid values: NOT_ENABLED (not enabled), ENABLING (enabling), ACTIVE (enabled), and FAILED (failed to enable).
+        # The status of the independent server. Valid values: NOT_ENABLED: Not enabled. ENABLING: Enabling. ACTIVE: Enabled. FAILED: Enabling failed.
         self.enable_status = enable_status
         # The independent IP address assigned after the independent server is enabled.
         self.independent_ip = independent_ip

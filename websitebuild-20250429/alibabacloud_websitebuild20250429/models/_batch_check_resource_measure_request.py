@@ -16,13 +16,13 @@ class BatchCheckResourceMeasureRequest(DaraModel):
     ):
         # The ownership ID, which can be a website ID or an Alibaba Cloud user ID.
         self.belong_id = belong_id
-        # The type of the ownership ID, such as siteId or uid.
+        # The ownership ID type, such as siteId or uid.
         self.belong_id_type = belong_id_type
         # The ESP business type.
         self.biz_type = biz_type
         # The ESP business ID.
         self.esp_biz_id = esp_biz_id
-        # The order component information. This parameter is automatically populated if left empty.
+        # The order component information. This parameter is automatically completed when it is empty.
         self.order_component_params = order_component_params
         # The list of resource check items in JSON array format.
         self.resource_check_items = resource_check_items

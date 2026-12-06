@@ -25,15 +25,15 @@ class ModifyMaterialFileStatusResponseBody(DaraModel):
         self.access_denied_detail = access_denied_detail
         # Indicates whether retries are allowed.
         self.allow_retry = allow_retry
-        # The name of the app.
+        # The app name.
         self.app_name = app_name
-        # The dynamic code. This parameter is not used and can be ignored.
+        # The dynamic code. This field is not used and can be ignored.
         self.dynamic_code = dynamic_code
         # The dynamic message.
         self.dynamic_message = dynamic_message
         # The returned error parameters.
         self.error_args = error_args
-        # Indicates whether the update was successful.
+        # Indicates whether the modification was successful.
         self.module = module
         # Id of the request
         self.request_id = request_id
@@ -41,7 +41,7 @@ class ModifyMaterialFileStatusResponseBody(DaraModel):
         self.root_error_code = root_error_code
         # The exception message.
         self.root_error_msg = root_error_msg
-        # Indicates whether the request is processed synchronously.
+        # Specifies whether the processing is synchronous.
         self.synchro = synchro
 
     def validate(self):
