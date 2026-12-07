@@ -13,7 +13,7 @@ class CreateSessionHeaders(DaraModel):
         x_open_agent_idempotency_key: str = None,
     ):
         self.common_headers = common_headers
-        # The request idempotency key. Use the same value and business parameters when you retry the same request.
+        # The idempotency key for the request. Use the same value and business parameters when retrying the same request.
         self.x_open_agent_idempotency_key = x_open_agent_idempotency_key
 
     def validate(self):

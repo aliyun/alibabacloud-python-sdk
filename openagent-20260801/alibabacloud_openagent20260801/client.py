@@ -139,6 +139,90 @@ class Client(OpenApiClient):
         headers = main_models.CancelRunHeaders()
         return await self.cancel_run_with_options_async(session_id, run_id, request, headers, runtime)
 
+    def create_attachments_upload_task_with_options(
+        self,
+        session_id: str,
+        request: main_models.CreateAttachmentsUploadTaskRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateAttachmentsUploadTaskResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.file_extension):
+            body['fileExtension'] = request.file_extension
+        if not DaraCore.is_null(request.source_name):
+            body['sourceName'] = request.source_name
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateAttachmentsUploadTask',
+            version = '2026-08-01',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/v1/agent/sessions/{DaraURL.percent_encode(session_id)}/attachments/upload-tasks',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateAttachmentsUploadTaskResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_attachments_upload_task_with_options_async(
+        self,
+        session_id: str,
+        request: main_models.CreateAttachmentsUploadTaskRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateAttachmentsUploadTaskResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.file_extension):
+            body['fileExtension'] = request.file_extension
+        if not DaraCore.is_null(request.source_name):
+            body['sourceName'] = request.source_name
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateAttachmentsUploadTask',
+            version = '2026-08-01',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/v1/agent/sessions/{DaraURL.percent_encode(session_id)}/attachments/upload-tasks',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateAttachmentsUploadTaskResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_attachments_upload_task(
+        self,
+        session_id: str,
+        request: main_models.CreateAttachmentsUploadTaskRequest,
+    ) -> main_models.CreateAttachmentsUploadTaskResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.create_attachments_upload_task_with_options(session_id, request, headers, runtime)
+
+    async def create_attachments_upload_task_async(
+        self,
+        session_id: str,
+        request: main_models.CreateAttachmentsUploadTaskRequest,
+    ) -> main_models.CreateAttachmentsUploadTaskResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.create_attachments_upload_task_with_options_async(session_id, request, headers, runtime)
+
     def create_session_with_options(
         self,
         request: main_models.CreateSessionRequest,
@@ -306,6 +390,98 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = main_models.DeleteSessionHeaders()
         return await self.delete_session_with_options_async(session_id, request, headers, runtime)
+
+    def finish_attachments_upload_task_with_options(
+        self,
+        session_id: str,
+        file_id: str,
+        request: main_models.FinishAttachmentsUploadTaskRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.FinishAttachmentsUploadTaskResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.file_extension):
+            body['fileExtension'] = request.file_extension
+        if not DaraCore.is_null(request.source_name):
+            body['sourceName'] = request.source_name
+        if not DaraCore.is_null(request.workspace_path):
+            body['workspacePath'] = request.workspace_path
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'FinishAttachmentsUploadTask',
+            version = '2026-08-01',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/v1/agent/sessions/{DaraURL.percent_encode(session_id)}/attachments/upload-tasks/{DaraURL.percent_encode(file_id)}/finish',
+            method = 'PUT',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.FinishAttachmentsUploadTaskResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def finish_attachments_upload_task_with_options_async(
+        self,
+        session_id: str,
+        file_id: str,
+        request: main_models.FinishAttachmentsUploadTaskRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.FinishAttachmentsUploadTaskResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.file_extension):
+            body['fileExtension'] = request.file_extension
+        if not DaraCore.is_null(request.source_name):
+            body['sourceName'] = request.source_name
+        if not DaraCore.is_null(request.workspace_path):
+            body['workspacePath'] = request.workspace_path
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'FinishAttachmentsUploadTask',
+            version = '2026-08-01',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/v1/agent/sessions/{DaraURL.percent_encode(session_id)}/attachments/upload-tasks/{DaraURL.percent_encode(file_id)}/finish',
+            method = 'PUT',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.FinishAttachmentsUploadTaskResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def finish_attachments_upload_task(
+        self,
+        session_id: str,
+        file_id: str,
+        request: main_models.FinishAttachmentsUploadTaskRequest,
+    ) -> main_models.FinishAttachmentsUploadTaskResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.finish_attachments_upload_task_with_options(session_id, file_id, request, headers, runtime)
+
+    async def finish_attachments_upload_task_async(
+        self,
+        session_id: str,
+        file_id: str,
+        request: main_models.FinishAttachmentsUploadTaskRequest,
+    ) -> main_models.FinishAttachmentsUploadTaskResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.finish_attachments_upload_task_with_options_async(session_id, file_id, request, headers, runtime)
 
     def get_readonly_mode_with_options(
         self,
@@ -523,6 +699,346 @@ class Client(OpenApiClient):
         headers = {}
         return await self.get_session_with_options_async(session_id, request, headers, runtime)
 
+    def get_workspace_file_url_with_options(
+        self,
+        session_id: str,
+        request: main_models.GetWorkspaceFileUrlRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetWorkspaceFileUrlResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.path):
+            query['path'] = request.path
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetWorkspaceFileUrl',
+            version = '2026-08-01',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/v1/agent/sessions/{DaraURL.percent_encode(session_id)}/workspace/files/download-url',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetWorkspaceFileUrlResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_workspace_file_url_with_options_async(
+        self,
+        session_id: str,
+        request: main_models.GetWorkspaceFileUrlRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetWorkspaceFileUrlResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.path):
+            query['path'] = request.path
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetWorkspaceFileUrl',
+            version = '2026-08-01',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/v1/agent/sessions/{DaraURL.percent_encode(session_id)}/workspace/files/download-url',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetWorkspaceFileUrlResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_workspace_file_url(
+        self,
+        session_id: str,
+        request: main_models.GetWorkspaceFileUrlRequest,
+    ) -> main_models.GetWorkspaceFileUrlResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_workspace_file_url_with_options(session_id, request, headers, runtime)
+
+    async def get_workspace_file_url_async(
+        self,
+        session_id: str,
+        request: main_models.GetWorkspaceFileUrlRequest,
+    ) -> main_models.GetWorkspaceFileUrlResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_workspace_file_url_with_options_async(session_id, request, headers, runtime)
+
+    def list_artifacts_with_options(
+        self,
+        request: main_models.ListArtifactsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListArtifactsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.file_types):
+            query['fileTypes'] = request.file_types
+        if not DaraCore.is_null(request.keyword):
+            query['keyword'] = request.keyword
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListArtifacts',
+            version = '2026-08-01',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/v1/artifacts',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListArtifactsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_artifacts_with_options_async(
+        self,
+        request: main_models.ListArtifactsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListArtifactsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.file_types):
+            query['fileTypes'] = request.file_types
+        if not DaraCore.is_null(request.keyword):
+            query['keyword'] = request.keyword
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListArtifacts',
+            version = '2026-08-01',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/v1/artifacts',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListArtifactsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_artifacts(
+        self,
+        request: main_models.ListArtifactsRequest,
+    ) -> main_models.ListArtifactsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_artifacts_with_options(request, headers, runtime)
+
+    async def list_artifacts_async(
+        self,
+        request: main_models.ListArtifactsRequest,
+    ) -> main_models.ListArtifactsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_artifacts_with_options_async(request, headers, runtime)
+
+    def list_authorized_job_schedules_with_options(
+        self,
+        request: main_models.ListAuthorizedJobSchedulesRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListAuthorizedJobSchedulesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListAuthorizedJobSchedules',
+            version = '2026-08-01',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/v1/authorized-job-schedules',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListAuthorizedJobSchedulesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_authorized_job_schedules_with_options_async(
+        self,
+        request: main_models.ListAuthorizedJobSchedulesRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListAuthorizedJobSchedulesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListAuthorizedJobSchedules',
+            version = '2026-08-01',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/v1/authorized-job-schedules',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListAuthorizedJobSchedulesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_authorized_job_schedules(
+        self,
+        request: main_models.ListAuthorizedJobSchedulesRequest,
+    ) -> main_models.ListAuthorizedJobSchedulesResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_authorized_job_schedules_with_options(request, headers, runtime)
+
+    async def list_authorized_job_schedules_async(
+        self,
+        request: main_models.ListAuthorizedJobSchedulesRequest,
+    ) -> main_models.ListAuthorizedJobSchedulesResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_authorized_job_schedules_with_options_async(request, headers, runtime)
+
+    def list_job_schedule_artifacts_with_options(
+        self,
+        job_schedule_id: str,
+        request: main_models.ListJobScheduleArtifactsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListJobScheduleArtifactsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.file_types):
+            query['fileTypes'] = request.file_types
+        if not DaraCore.is_null(request.keyword):
+            query['keyword'] = request.keyword
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListJobScheduleArtifacts',
+            version = '2026-08-01',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/v1/job-schedules/{DaraURL.percent_encode(job_schedule_id)}/artifacts',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListJobScheduleArtifactsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_job_schedule_artifacts_with_options_async(
+        self,
+        job_schedule_id: str,
+        request: main_models.ListJobScheduleArtifactsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListJobScheduleArtifactsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.file_types):
+            query['fileTypes'] = request.file_types
+        if not DaraCore.is_null(request.keyword):
+            query['keyword'] = request.keyword
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListJobScheduleArtifacts',
+            version = '2026-08-01',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/v1/job-schedules/{DaraURL.percent_encode(job_schedule_id)}/artifacts',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListJobScheduleArtifactsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_job_schedule_artifacts(
+        self,
+        job_schedule_id: str,
+        request: main_models.ListJobScheduleArtifactsRequest,
+    ) -> main_models.ListJobScheduleArtifactsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_job_schedule_artifacts_with_options(job_schedule_id, request, headers, runtime)
+
+    async def list_job_schedule_artifacts_async(
+        self,
+        job_schedule_id: str,
+        request: main_models.ListJobScheduleArtifactsRequest,
+    ) -> main_models.ListJobScheduleArtifactsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_job_schedule_artifacts_with_options_async(job_schedule_id, request, headers, runtime)
+
     def list_messages_with_options(
         self,
         session_id: str,
@@ -690,6 +1206,98 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.list_sessions_with_options_async(request, headers, runtime)
+
+    def list_workspace_files_with_options(
+        self,
+        session_id: str,
+        request: main_models.ListWorkspaceFilesRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListWorkspaceFilesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        if not DaraCore.is_null(request.prefix):
+            query['prefix'] = request.prefix
+        if not DaraCore.is_null(request.type):
+            query['type'] = request.type
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListWorkspaceFiles',
+            version = '2026-08-01',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/v1/agent/sessions/{DaraURL.percent_encode(session_id)}/workspace/files',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListWorkspaceFilesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_workspace_files_with_options_async(
+        self,
+        session_id: str,
+        request: main_models.ListWorkspaceFilesRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListWorkspaceFilesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        if not DaraCore.is_null(request.prefix):
+            query['prefix'] = request.prefix
+        if not DaraCore.is_null(request.type):
+            query['type'] = request.type
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListWorkspaceFiles',
+            version = '2026-08-01',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/v1/agent/sessions/{DaraURL.percent_encode(session_id)}/workspace/files',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListWorkspaceFilesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_workspace_files(
+        self,
+        session_id: str,
+        request: main_models.ListWorkspaceFilesRequest,
+    ) -> main_models.ListWorkspaceFilesResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_workspace_files_with_options(session_id, request, headers, runtime)
+
+    async def list_workspace_files_async(
+        self,
+        session_id: str,
+        request: main_models.ListWorkspaceFilesRequest,
+    ) -> main_models.ListWorkspaceFilesResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_workspace_files_with_options_async(session_id, request, headers, runtime)
 
     def send_message_with_sse(
         self,

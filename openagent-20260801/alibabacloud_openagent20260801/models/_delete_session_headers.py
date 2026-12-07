@@ -13,7 +13,7 @@ class DeleteSessionHeaders(DaraModel):
         x_open_agent_idempotency_key: str = None,
     ):
         self.common_headers = common_headers
-        # The idempotency key of the request. Subsequent calls after deletion, including those using the same key, return 404 Session.NotFound.
+        # The idempotency key for the request. Subsequent calls after the session is deleted, including those using the same key, return a 404 Session.NotFound error.
         self.x_open_agent_idempotency_key = x_open_agent_idempotency_key
 
     def validate(self):

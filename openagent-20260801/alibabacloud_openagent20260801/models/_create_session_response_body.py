@@ -62,7 +62,7 @@ class CreateSessionResponseBodyData(DaraModel):
         status: str = None,
         updated_at: str = None,
     ):
-        # The time when the session was created, in ISO 8601 format.
+        # The session creation time in ISO 8601 format.
         self.created_at = created_at
         # Indicates whether the session is pinned.
         self.pinned = pinned

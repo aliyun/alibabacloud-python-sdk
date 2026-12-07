@@ -1,3 +1,13 @@
+2026-12-07 Version: 2.1.0
+- Support API CreateAttachmentsUploadTask.
+- Support API FinishAttachmentsUploadTask.
+- Support API GetWorkspaceFileUrl.
+- Support API ListArtifacts.
+- Support API ListAuthorizedJobSchedules.
+- Support API ListJobScheduleArtifacts.
+- Support API ListWorkspaceFiles.
+
+
 2026-12-04 Version: 2.0.0
 - Update API CreateSession: delete request parameters body.uiEnabled.
 - Update API CreateSession: delete response parameters Body.data.uiEnabled.

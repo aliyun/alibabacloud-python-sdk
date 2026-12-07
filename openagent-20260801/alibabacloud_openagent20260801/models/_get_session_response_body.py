@@ -70,28 +70,15 @@ class GetSessionResponseBodyData(DaraModel):
         self.created_at = created_at
         # The ID of the most recent run.
         self.last_run_id = last_run_id
-        # The status of the most recent run. Valid values:
-        # - `PENDING`: Pending.
-        # - `RUNNING`: Running.
-        # - `WAITING_USER`: Waiting for interrupt handling.
-        # - `COMPLETED`: Completed.
-        # - `FAILED`: Failed.
-        # - `CANCELLED`: Cancelled.
-        # - `REJECTED`: Rejected.
+        # The status of the most recent run. Valid values: `PENDING` (Pending), `RUNNING` (Running), `WAITING_USER` (Waiting for interrupt handling), `COMPLETED` (Completed), `FAILED` (Failed), `CANCELLED` (Cancelled), and `REJECTED` (Rejected).
         self.last_run_status = last_run_status
-        # The ID of the model most recently selected for the session. This parameter is not returned if no model has been selected.
+        # The ID of the model most recently selected for the session. This parameter is not returned if no model is selected.
         self.model_id = model_id
         # Indicates whether the session is pinned.
         self.pinned = pinned
         # The session ID.
         self.session_id = session_id
-        # The session status. Valid values:
-        # - `IDLE`: Idle.
-        # - `ACTIVE`: Running.
-        # - `WAITING_USER_INPUT`: Waiting for user input.
-        # - `WAITING_APPROVAL`: Waiting for user confirmation.
-        # - `WAITING_OUT_OF_BAND_APPROVAL`: Waiting for out-of-band approval.
-        # - `CLOSED`: Closed.
+        # The session status. Valid values: `IDLE` (Idle), `ACTIVE` (Running), `WAITING_USER_INPUT` (Waiting for user input), `WAITING_APPROVAL` (Waiting for approval), `WAITING_OUT_OF_BAND_APPROVAL` (Waiting for out-of-band approval), and `CLOSED` (Closed).
         self.status = status
         # The session title.
         self.title = title
