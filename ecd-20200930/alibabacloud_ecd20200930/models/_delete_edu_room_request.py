@@ -10,8 +10,12 @@ class DeleteEduRoomRequest(DaraModel):
         edu_room_id: str = None,
         region_id: str = None,
     ):
+        # The ID of the classroom to delete.
+        # 
         # This parameter is required.
         self.edu_room_id = edu_room_id
+        # The region ID.
+        # 
         # This parameter is required.
         self.region_id = region_id
 

@@ -9,7 +9,7 @@ class GetPeripheralDriverSwitchStatusRequest(DaraModel):
         self,
         driver_owner_type: str = None,
     ):
-        # The owner type of the peripheral driver to query.
+        # The ownership type of the peripheral driver to query.
         # 
         # This parameter is required.
         self.driver_owner_type = driver_owner_type

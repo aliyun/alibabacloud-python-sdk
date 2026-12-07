@@ -7829,6 +7829,76 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.create_template_with_options_async(request, runtime)
 
+    def create_user_oss_path_with_options(
+        self,
+        request: main_models.CreateUserOssPathRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateUserOssPathResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateUserOssPath',
+            version = '2020-09-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateUserOssPathResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_user_oss_path_with_options_async(
+        self,
+        request: main_models.CreateUserOssPathRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateUserOssPathResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateUserOssPath',
+            version = '2020-09-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateUserOssPathResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_user_oss_path(
+        self,
+        request: main_models.CreateUserOssPathRequest,
+    ) -> main_models.CreateUserOssPathResponse:
+        runtime = RuntimeOptions()
+        return self.create_user_oss_path_with_options(request, runtime)
+
+    async def create_user_oss_path_async(
+        self,
+        request: main_models.CreateUserOssPathRequest,
+    ) -> main_models.CreateUserOssPathResponse:
+        runtime = RuntimeOptions()
+        return await self.create_user_oss_path_with_options_async(request, runtime)
+
     def create_user_tags_with_options(
         self,
         request: main_models.CreateUserTagsRequest,
@@ -15064,6 +15134,8 @@ class Client(OpenApiClient):
             query['InvokeId'] = request.invoke_id
         if not DaraCore.is_null(request.invoke_status):
             query['InvokeStatus'] = request.invoke_status
+        if not DaraCore.is_null(request.job_id):
+            query['JobId'] = request.job_id
         if not DaraCore.is_null(request.max_results):
             query['MaxResults'] = request.max_results
         if not DaraCore.is_null(request.next_token):
@@ -15114,6 +15186,8 @@ class Client(OpenApiClient):
             query['InvokeId'] = request.invoke_id
         if not DaraCore.is_null(request.invoke_status):
             query['InvokeStatus'] = request.invoke_status
+        if not DaraCore.is_null(request.job_id):
+            query['JobId'] = request.job_id
         if not DaraCore.is_null(request.max_results):
             query['MaxResults'] = request.max_results
         if not DaraCore.is_null(request.next_token):
@@ -18657,6 +18731,76 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.describe_user_connection_records_with_options_async(request, runtime)
 
+    def describe_user_oss_path_with_options(
+        self,
+        request: main_models.DescribeUserOssPathRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeUserOssPathResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeUserOssPath',
+            version = '2020-09-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeUserOssPathResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def describe_user_oss_path_with_options_async(
+        self,
+        request: main_models.DescribeUserOssPathRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeUserOssPathResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeUserOssPath',
+            version = '2020-09-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeUserOssPathResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def describe_user_oss_path(
+        self,
+        request: main_models.DescribeUserOssPathRequest,
+    ) -> main_models.DescribeUserOssPathResponse:
+        runtime = RuntimeOptions()
+        return self.describe_user_oss_path_with_options(request, runtime)
+
+    async def describe_user_oss_path_async(
+        self,
+        request: main_models.DescribeUserOssPathRequest,
+    ) -> main_models.DescribeUserOssPathResponse:
+        runtime = RuntimeOptions()
+        return await self.describe_user_oss_path_with_options_async(request, runtime)
+
     def describe_user_profile_path_rules_with_options(
         self,
         request: main_models.DescribeUserProfilePathRulesRequest,
@@ -20961,6 +21105,76 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.get_desktop_group_detail_with_options_async(request, runtime)
 
+    def get_export_transfer_file_records_result_with_options(
+        self,
+        request: main_models.GetExportTransferFileRecordsResultRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetExportTransferFileRecordsResultResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.task_id):
+            query['TaskId'] = request.task_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetExportTransferFileRecordsResult',
+            version = '2020-09-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetExportTransferFileRecordsResultResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_export_transfer_file_records_result_with_options_async(
+        self,
+        request: main_models.GetExportTransferFileRecordsResultRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetExportTransferFileRecordsResultResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.task_id):
+            query['TaskId'] = request.task_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetExportTransferFileRecordsResult',
+            version = '2020-09-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetExportTransferFileRecordsResultResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_export_transfer_file_records_result(
+        self,
+        request: main_models.GetExportTransferFileRecordsResultRequest,
+    ) -> main_models.GetExportTransferFileRecordsResultResponse:
+        runtime = RuntimeOptions()
+        return self.get_export_transfer_file_records_result_with_options(request, runtime)
+
+    async def get_export_transfer_file_records_result_async(
+        self,
+        request: main_models.GetExportTransferFileRecordsResultRequest,
+    ) -> main_models.GetExportTransferFileRecordsResultResponse:
+        runtime = RuntimeOptions()
+        return await self.get_export_transfer_file_records_result_with_options_async(request, runtime)
+
     def get_office_site_sso_status_with_options(
         self,
         request: main_models.GetOfficeSiteSsoStatusRequest,
@@ -21104,6 +21318,80 @@ class Client(OpenApiClient):
     ) -> main_models.GetPeripheralDriverSwitchStatusResponse:
         runtime = RuntimeOptions()
         return await self.get_peripheral_driver_switch_status_with_options_async(request, runtime)
+
+    def get_saml_idp_metadata_with_options(
+        self,
+        request: main_models.GetSamlIdpMetadataRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetSamlIdpMetadataResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.directory_id):
+            query['DirectoryId'] = request.directory_id
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetSamlIdpMetadata',
+            version = '2020-09-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetSamlIdpMetadataResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_saml_idp_metadata_with_options_async(
+        self,
+        request: main_models.GetSamlIdpMetadataRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetSamlIdpMetadataResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.directory_id):
+            query['DirectoryId'] = request.directory_id
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetSamlIdpMetadata',
+            version = '2020-09-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetSamlIdpMetadataResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_saml_idp_metadata(
+        self,
+        request: main_models.GetSamlIdpMetadataRequest,
+    ) -> main_models.GetSamlIdpMetadataResponse:
+        runtime = RuntimeOptions()
+        return self.get_saml_idp_metadata_with_options(request, runtime)
+
+    async def get_saml_idp_metadata_async(
+        self,
+        request: main_models.GetSamlIdpMetadataRequest,
+    ) -> main_models.GetSamlIdpMetadataResponse:
+        runtime = RuntimeOptions()
+        return await self.get_saml_idp_metadata_with_options_async(request, runtime)
 
     def get_sp_metadata_with_options(
         self,

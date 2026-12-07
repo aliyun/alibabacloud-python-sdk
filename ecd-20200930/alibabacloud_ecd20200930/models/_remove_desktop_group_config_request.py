@@ -10,9 +10,9 @@ class RemoveDesktopGroupConfigRequest(DaraModel):
         config_name: str = None,
         desktop_group_id: str = None,
     ):
-        # The name of the desktop pool configuration to be removed.
+        # The name of the cloud desktop group configuration to remove.
         self.config_name = config_name
-        # The ID of the desktop pool.
+        # The ID of the cloud desktop group.
         self.desktop_group_id = desktop_group_id
 
     def validate(self):

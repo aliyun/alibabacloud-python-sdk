@@ -10,7 +10,7 @@ class GetUploadBlindWatermarkLinkRequest(DaraModel):
         file_name: str = None,
         region_id: str = None,
     ):
-        # The name of the blind watermark file to upload.
+        # The name of the blind watermark file to be uploaded.
         # 
         # This parameter is required.
         self.file_name = file_name

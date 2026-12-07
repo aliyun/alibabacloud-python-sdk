@@ -13,7 +13,7 @@ class DescribeOfficeSiteIpv6InfoResponseBody(DaraModel):
     ):
         # The IPv6 gateway and Internet bandwidth configurations of the office network.
         self.ipv_6info = ipv_6info
-        # The unique identifier of the request.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):

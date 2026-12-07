@@ -16,7 +16,7 @@ class DescribeInvocationsResponseBody(DaraModel):
     ):
         # The array of script execution records.
         self.invocations = invocations
-        # The pagination token returned in this call.
+        # The pagination token returned by the current call.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
@@ -74,44 +74,48 @@ class DescribeInvocationsResponseBodyInvocations(DaraModel):
         invoke_desktop_succeed_count: int = None,
         invoke_desktops: List[main_models.DescribeInvocationsResponseBodyInvocationsInvokeDesktops] = None,
         invoke_id: str = None,
+        job_id: str = None,
     ):
-        # The script content, transmitted in Base64 encoding.
+        # The script content, which is encoded in Base64 before transmission.
         self.command_content = command_content
         # The script type.
         self.command_type = command_type
-        # The time when the task was created. The time follows the ISO 8601 standard in UTC: yyyy-MM-ddTHH:mm:ssZ.
+        # The time when the task was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         self.creation_time = creation_time
         # The cloud desktop scenario. Valid values:
-        # - Classic: Classic cloud desktop scenario.
-        # - JvsClaw: JVS Claw cloud desktop scenario.
+        # - Classic: The classic cloud desktop scenario.
+        # - JvsClaw: The JVS Claw cloud desktop scenario.
         self.desktop_scenario = desktop_scenario
-        # The end user ID.
+        # The ID of the end user.
         self.end_user_id = end_user_id
-        # The overall execution status of the script. The overall execution status is determined by the combined execution status of all cloud desktops in this invocation. Valid values:
+        # The overall execution status of the script. The overall execution status depends on the combined execution status of all cloud desktops in the current invocation. Valid values:
         # 
-        # - Pending: The system is validating or sending the command. The overall execution status is Pending if at least one cloud desktop has a script execution status of Pending.
-        # - Running: The command is running on the cloud desktop. The overall execution status is Running if at least one cloud desktop has a script execution status of Running.
-        # - Success: The overall execution status is Success if the script execution status on each cloud desktop is Stopped or Success, and at least one cloud desktop has a script execution status of Success.
-        # - Failed: The overall execution status is Failed if the script execution status on each cloud desktop is Stopped or Failed. The return value is Failed if one or more of the following statuses occur on a cloud desktop:
-        #     - Command validation failed (Invalid).
-        #     - Command delivery failed (Aborted).
-        #     - Command execution completed but the exit code is non-zero (Failed).
-        #     - Command execution timed out (Timeout).
-        #     - Command execution encountered an exception (Error).
-        # - Stopping: The task is being stopped. The overall execution status is Stopping if at least one instance has a script execution status of Stopping.
-        # - Stopped: The task is stopped. The overall execution status is Stopped if the script execution status on all instances is Stopped. The return value is Stopped if the script execution status on an instance is one of the following:
-        #     - Task cancelled (Cancelled).
-        #     - Task terminated (Terminated).
-        # - PartialFailed: The overall execution status is PartialFailed if some instances succeeded and some instances failed. The script execution status on each instance is Success, Failed, or Stopped.
+        # - Pending: The system is verifying or sending the command. If the script execution status of at least one cloud desktop is Pending, the overall execution status is Pending.
+        # - Running: The command is running on the cloud desktops. If the script execution status of at least one cloud desktop is Running, the overall execution status is Running.
+        # - Success: The script execution status on all cloud desktops is Stopped or Success, and the script execution status on at least one cloud desktop is Success. In this case, the overall execution status is Success.
+        # - Failed: The script execution status on all cloud desktops is Stopped or Failed. In this case, the overall execution status is Failed. If the script execution status on a cloud desktop is one of the following, the returned value is Failed:
+        #     - Invalid: Command verification failed.
+        #     - Aborted: Command sending failed.
+        #     - Failed: Command execution completed but the exit code is not 0.
+        #     - Timeout: Command execution timed out.
+        #     - Error: An exception occurred during command execution.
+        # - Stopping: The task is being stopped. If the script execution status of at least one instance is Stopping, the overall execution status is Stopping.
+        # - Stopped: The task is stopped. If the script execution status of all instances is Stopped, the overall execution status is Stopped. If the script execution status on an instance is one of the following, the returned value is Stopped:
+        #     - Cancelled: The task is canceled.
+        #     - Terminated: The task is terminated.
+        # - PartialFailed: The execution succeeded on some instances and failed on others. If the script execution status of all instances is Success, Failed, or Stopped, the overall execution status is PartialFailed.
         self.invocation_status = invocation_status
-        # The total number of cloud desktops on which the script was executed.
+        # The total number of cloud desktops on which the script is executed.
         self.invoke_desktop_count = invoke_desktop_count
-        # The total number of cloud desktops on which the script was executed successfully.
+        # The total number of cloud desktops on which the script is successfully executed.
         self.invoke_desktop_succeed_count = invoke_desktop_succeed_count
         # The list of target cloud desktops for execution.
         self.invoke_desktops = invoke_desktops
         # The execution ID.
         self.invoke_id = invoke_id
+        # The ID of the command task, which starts with ct-.
+        # The ID of the first task in the invocation record.
+        self.job_id = job_id
 
     def validate(self):
         if self.invoke_desktops:
@@ -156,6 +160,9 @@ class DescribeInvocationsResponseBodyInvocations(DaraModel):
         if self.invoke_id is not None:
             result['InvokeId'] = self.invoke_id
 
+        if self.job_id is not None:
+            result['JobId'] = self.job_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -193,6 +200,9 @@ class DescribeInvocationsResponseBodyInvocations(DaraModel):
         if m.get('InvokeId') is not None:
             self.invoke_id = m.get('InvokeId')
 
+        if m.get('JobId') is not None:
+            self.job_id = m.get('JobId')
+
         return self
 
 class DescribeInvocationsResponseBodyInvocationsInvokeDesktops(DaraModel):
@@ -214,68 +224,68 @@ class DescribeInvocationsResponseBodyInvocationsInvokeDesktops(DaraModel):
         stop_time: str = None,
         update_time: str = None,
     ):
-        # The time when the script process was created. The time follows the ISO 8601 standard in UTC: yyyy-MM-ddTHH:mm:ssZ.
+        # The time when the script process was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         self.creation_time = creation_time
-        # The cloud desktop ID.
+        # The ID of the cloud desktop.
         self.desktop_id = desktop_id
-        # The cloud desktop name.
+        # The name of the cloud desktop.
         self.desktop_name = desktop_name
-        # The length of the truncated and discarded text after the text length in the Output field exceeds 24 KB.
+        # The length of the truncated and discarded text when the text length in the Output field exceeds 24 KB.
         self.dropped = dropped
-        # The error code that indicates the reason for a command delivery failure or execution failure. Valid values:
+        # The error code for the failure to deliver or execute the command. Valid values:
         # 
-        # - Empty: The command ran normally.
+        # - Empty: The command runs normally.
         # - InstanceNotExists: The specified cloud desktop does not exist or has been released.
-        # - InstanceReleased: The cloud desktop was released during task execution.
+        # - InstanceReleased: The cloud desktop was released during the task execution.
         # - InstanceNotRunning: The cloud desktop was not running when the task was created.
         # - CommandNotApplicable: The command is not applicable to the specified cloud desktop.
         # - ClientNotRunning: The Cloud Assistant client is not running.
         # - ClientNotResponse: The Cloud Assistant client is not responding.
         # - ClientIsUpgrading: The Cloud Assistant client is being upgraded.
         # - ClientNeedUpgrade: The Cloud Assistant client needs to be upgraded.
-        # - DeliveryTimeout: Command delivery timed out.
-        # - ExecutionTimeout: Command execution timed out.
+        # - DeliveryTimeout: The command delivery timed out.
+        # - ExecutionTimeout: The command execution timed out.
         # - ExecutionException: An exception occurred during command execution.
-        # - ExecutionInterrupted: Command execution was interrupted.
-        # - ExitCodeNonzero: Command execution completed with a non-zero exit code.
+        # - ExecutionInterrupted: The command execution task was interrupted.
+        # - ExitCodeNonzero: The command execution completed, but the exit code is not 0.
         self.error_code = error_code
-        # The detailed information about the reason for a command delivery failure or execution failure. Valid values:
+        # The details about the failure to deliver or execute the command. Valid values:
         # 
-        # - Empty: The command ran normally.
+        # - Empty: The command runs normally.
         # - the specified instance does not exists: The specified cloud desktop does not exist or has been released.
-        # - the instance has released when create task: The cloud desktop was released during task execution.
+        # - the instance has released when create task: The cloud desktop was released during the task execution.
         # - the instance is not running when create task: The cloud desktop was not running when the task was created.
         # - the command is not applicable: The command is not applicable to the specified cloud desktop.
         # - the aliyun service is not running on the instance: The Cloud Assistant client is not running.
         # - the aliyun service in the instance does not response: The Cloud Assistant client is not responding.
         # - the aliyun service in the instance is upgrading now: The Cloud Assistant client is being upgraded.
         # - the aliyun service in the instance need upgrade: The Cloud Assistant client needs to be upgraded.
-        # - the command delivery has been timeout: Command delivery timed out.
-        # - the command execution has been timeout: Command execution timed out.
+        # - the command delivery has been timeout: The command delivery timed out.
+        # - the command execution has been timeout: The command execution timed out.
         # - the command execution got an exception: An exception occurred during command execution.
-        # - the command execution has been interrupted: Command execution was interrupted.
-        # - the command execution exit code is not zero: Command execution completed with a non-zero exit code.
+        # - the command execution has been interrupted: The command execution task was interrupted.
+        # - the command execution exit code is not zero: The command execution completed, but the exit code is not 0.
         self.error_info = error_info
         # The exit code of the script process.
         self.exit_code = exit_code
-        # The time when the script process ended. The time follows the ISO 8601 standard in UTC: yyyy-MM-ddTHH:mm:ssZ.
+        # The end time of the script process. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         self.finish_time = finish_time
-        # The script execution status on a single cloud desktop.
+        # The script execution status of a single cloud desktop.
         self.invocation_status = invocation_status
-        # jvs agent id。
+        # The JVS agent ID.
         self.jvs_agent_id = jvs_agent_id
-        # The output of the script process.
+        # The output information of the script process.
         # 
-        # - If the request parameter IncludeOutput is set to false, Output is not returned.
-        # - If the request parameter ContentEncoding is set to Base64, Output is the Base64-encoded output.
+        # - If the `IncludeOutput` request parameter is set to false, Output is not returned.
+        # - If the `ContentEncoding` request parameter is set to Base64, Output is the output information encoded in Base64.
         self.output = output
         # The number of times the command was executed on the cloud desktop.
         self.repeats = repeats
-        # The time when the script process started running on the cloud desktop. The time follows the ISO 8601 standard in UTC: yyyy-MM-ddTHH:mm:ssZ.
+        # The time when the script process started to execute on the cloud desktop. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         self.start_time = start_time
-        # The time when the execution was stopped, if StopInvocation was called. The time follows the ISO 8601 standard in UTC: yyyy-MM-ddTHH:mm:ssZ.
+        # The time when the execution was stopped if the StopInvocation operation was called. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         self.stop_time = stop_time
-        # The time when the task status was last updated. The time follows the ISO 8601 standard in UTC: yyyy-MM-ddTHH:mm:ssZ.
+        # The time when the task status was updated. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         self.update_time = update_time
 
     def validate(self):

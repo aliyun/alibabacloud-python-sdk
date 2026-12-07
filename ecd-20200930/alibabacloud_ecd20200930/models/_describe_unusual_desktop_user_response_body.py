@@ -15,13 +15,13 @@ class DescribeUnusualDesktopUserResponseBody(DaraModel):
         total_count: int = None,
         unusual_desktop_users: List[main_models.DescribeUnusualDesktopUserResponseBodyUnusualDesktopUsers] = None,
     ):
-        # The token used to start the next query. If NextToken is empty, no more results are available.
+        # The token used to start the next query. If this parameter is empty, no more results are available.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
         # The total number of query results.
         self.total_count = total_count
-        # The list of resources associated with unavailable AD domain accounts, including the resource ID, name, workspace information, and unavailable AD domain account name.
+        # The list of resources associated with unavailable AD domain accounts, including the resource ID, name, workspace information, and the names of the unavailable AD domain accounts.
         self.unusual_desktop_users = unusual_desktop_users
 
     def validate(self):
@@ -84,11 +84,11 @@ class DescribeUnusualDesktopUserResponseBodyUnusualDesktopUsers(DaraModel):
         self.office_site_id = office_site_id
         # The workspace name.
         self.office_site_name = office_site_name
-        # The resource ID, which is the Cloud Desktop ID or Cloud Desktop pool ID.
+        # The resource ID, which is the cloud desktop ID or cloud desktop pool ID.
         self.resource_id = resource_id
-        # The resource name, which is the Cloud Desktop name or Cloud Desktop pool name.
+        # The resource name, which is the cloud desktop name or cloud desktop pool name.
         self.resource_name = resource_name
-        # The resource type. A value of desktop indicates a Cloud Desktop, and a value of desktopGroup indicates a Cloud Desktop pool.
+        # The resource type. A value of desktop indicates a cloud desktop, and a value of desktopGroup indicates a cloud desktop pool.
         self.resource_type = resource_type
         # The name of the unavailable AD domain account.
         self.unusual_user = unusual_user

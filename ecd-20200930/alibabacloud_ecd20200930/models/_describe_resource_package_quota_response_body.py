@@ -13,9 +13,9 @@ class DescribeResourcePackageQuotaResponseBody(DaraModel):
     ):
         # The ID of the request.
         self.request_id = request_id
-        # The total resource plan quota.
+        # The total quota of resource plans.
         self.total_count = total_count
-        # The used resource plan quota.
+        # The used quota of resource plans.
         self.used_count = used_count
 
     def validate(self):

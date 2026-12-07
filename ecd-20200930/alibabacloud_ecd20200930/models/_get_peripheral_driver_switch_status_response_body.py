@@ -10,9 +10,9 @@ class GetPeripheralDriverSwitchStatusResponseBody(DaraModel):
         request_id: str = None,
         status: str = None,
     ):
-        # The unique identifier of the API request.
+        # The ID of the request.
         self.request_id = request_id
-        # The peripheral driver switch status for the queried owner type.
+        # The enabling status of the peripheral driver for the queried ownership type.
         self.status = status
 
     def validate(self):

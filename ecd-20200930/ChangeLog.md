@@ -1,3 +1,12 @@
+2026-12-07 Version: 5.13.0
+- Support API CreateUserOssPath.
+- Support API DescribeUserOssPath.
+- Support API GetExportTransferFileRecordsResult.
+- Support API GetSamlIdpMetadata.
+- Update API DescribeInvocations: add request parameters JobId.
+- Update API DescribeInvocations: add response parameters Body.Invocations.$.JobId.
+
+
 2026-12-04 Version: 5.12.0
 - Support API ApproveOsMigration.
 - Support API CancelCreateImage.

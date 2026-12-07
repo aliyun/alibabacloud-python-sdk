@@ -223,6 +223,9 @@ from ._create_subnet_response import CreateSubnetResponse
 from ._create_template_request import CreateTemplateRequest
 from ._create_template_response_body import CreateTemplateResponseBody
 from ._create_template_response import CreateTemplateResponse
+from ._create_user_oss_path_request import CreateUserOssPathRequest
+from ._create_user_oss_path_response_body import CreateUserOssPathResponseBody
+from ._create_user_oss_path_response import CreateUserOssPathResponse
 from ._create_user_tags_request import CreateUserTagsRequest
 from ._create_user_tags_response_body import CreateUserTagsResponseBody
 from ._create_user_tags_response import CreateUserTagsResponse
@@ -577,6 +580,9 @@ from ._describe_user_connect_time_response import DescribeUserConnectTimeRespons
 from ._describe_user_connection_records_request import DescribeUserConnectionRecordsRequest
 from ._describe_user_connection_records_response_body import DescribeUserConnectionRecordsResponseBody
 from ._describe_user_connection_records_response import DescribeUserConnectionRecordsResponse
+from ._describe_user_oss_path_request import DescribeUserOssPathRequest
+from ._describe_user_oss_path_response_body import DescribeUserOssPathResponseBody
+from ._describe_user_oss_path_response import DescribeUserOssPathResponse
 from ._describe_user_profile_path_rules_request import DescribeUserProfilePathRulesRequest
 from ._describe_user_profile_path_rules_response_body import DescribeUserProfilePathRulesResponseBody
 from ._describe_user_profile_path_rules_response import DescribeUserProfilePathRulesResponse
@@ -655,12 +661,18 @@ from ._get_coordinate_ticket_response import GetCoordinateTicketResponse
 from ._get_desktop_group_detail_request import GetDesktopGroupDetailRequest
 from ._get_desktop_group_detail_response_body import GetDesktopGroupDetailResponseBody
 from ._get_desktop_group_detail_response import GetDesktopGroupDetailResponse
+from ._get_export_transfer_file_records_result_request import GetExportTransferFileRecordsResultRequest
+from ._get_export_transfer_file_records_result_response_body import GetExportTransferFileRecordsResultResponseBody
+from ._get_export_transfer_file_records_result_response import GetExportTransferFileRecordsResultResponse
 from ._get_office_site_sso_status_request import GetOfficeSiteSsoStatusRequest
 from ._get_office_site_sso_status_response_body import GetOfficeSiteSsoStatusResponseBody
 from ._get_office_site_sso_status_response import GetOfficeSiteSsoStatusResponse
 from ._get_peripheral_driver_switch_status_request import GetPeripheralDriverSwitchStatusRequest
 from ._get_peripheral_driver_switch_status_response_body import GetPeripheralDriverSwitchStatusResponseBody
 from ._get_peripheral_driver_switch_status_response import GetPeripheralDriverSwitchStatusResponse
+from ._get_saml_idp_metadata_request import GetSamlIdpMetadataRequest
+from ._get_saml_idp_metadata_response_body import GetSamlIdpMetadataResponseBody
+from ._get_saml_idp_metadata_response import GetSamlIdpMetadataResponse
 from ._get_sp_metadata_request import GetSpMetadataRequest
 from ._get_sp_metadata_response_body import GetSpMetadataResponseBody
 from ._get_sp_metadata_response import GetSpMetadataResponse
@@ -1589,6 +1601,9 @@ __all__ = [
     CreateTemplateRequest,
     CreateTemplateResponseBody,
     CreateTemplateResponse,
+    CreateUserOssPathRequest,
+    CreateUserOssPathResponseBody,
+    CreateUserOssPathResponse,
     CreateUserTagsRequest,
     CreateUserTagsResponseBody,
     CreateUserTagsResponse,
@@ -1943,6 +1958,9 @@ __all__ = [
     DescribeUserConnectionRecordsRequest,
     DescribeUserConnectionRecordsResponseBody,
     DescribeUserConnectionRecordsResponse,
+    DescribeUserOssPathRequest,
+    DescribeUserOssPathResponseBody,
+    DescribeUserOssPathResponse,
     DescribeUserProfilePathRulesRequest,
     DescribeUserProfilePathRulesResponseBody,
     DescribeUserProfilePathRulesResponse,
@@ -2021,12 +2039,18 @@ __all__ = [
     GetDesktopGroupDetailRequest,
     GetDesktopGroupDetailResponseBody,
     GetDesktopGroupDetailResponse,
+    GetExportTransferFileRecordsResultRequest,
+    GetExportTransferFileRecordsResultResponseBody,
+    GetExportTransferFileRecordsResultResponse,
     GetOfficeSiteSsoStatusRequest,
     GetOfficeSiteSsoStatusResponseBody,
     GetOfficeSiteSsoStatusResponse,
     GetPeripheralDriverSwitchStatusRequest,
     GetPeripheralDriverSwitchStatusResponseBody,
     GetPeripheralDriverSwitchStatusResponse,
+    GetSamlIdpMetadataRequest,
+    GetSamlIdpMetadataResponseBody,
+    GetSamlIdpMetadataResponse,
     GetSpMetadataRequest,
     GetSpMetadataResponseBody,
     GetSpMetadataResponse,

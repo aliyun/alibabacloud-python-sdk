@@ -18,38 +18,41 @@ class DescribeInvocationsRequest(DaraModel):
         include_output: bool = None,
         invoke_id: str = None,
         invoke_status: str = None,
+        job_id: str = None,
         max_results: int = None,
         next_token: str = None,
         region_id: str = None,
     ):
         # The command type of the O&M script.
         self.command_type = command_type
-        # The encoding method of the returned data.
+        # The encoding format of the returned data.
         self.content_encoding = content_encoding
-        # The cloud desktop ID. If you specify a cloud desktop, all script execution records for that cloud desktop are queried.
+        # The ID of the cloud desktop. If a cloud desktop is specified, all script execution records of the cloud desktop are queried.
         self.desktop_id = desktop_id
         # The list of cloud desktop IDs.
         # 
-        # > The DesktopId parameter will be deprecated. Use this parameter to pass the list of cloud desktop IDs.
+        # > The `DesktopId` parameter will be deprecated. Use this parameter to pass the list of cloud desktop IDs.
         self.desktop_ids = desktop_ids
         # The user ID.
         self.end_user_id = end_user_id
         # Specifies whether to return the execution results of all cloud desktops when a remote command is executed on multiple cloud desktops.
         self.include_invoke_desktops = include_invoke_desktops
-        # Specifies whether to return the output of the script execution in the results.
+        # Specifies whether to return the output information of the script execution in the result.
         self.include_output = include_output
-        # The execution ID of the script process. Obtained from the response of [RunCommand](~~RunCommand~~).
+        # The execution ID of the script process. This value is obtained from the response parameter of the [RunCommand](~~RunCommand~~) operation.
         self.invoke_id = invoke_id
-        # The overall execution status of the script. The overall execution status is determined by the combined execution status of one or more cloud desktops in the invocation.
+        # The overall execution status of the script. The overall execution status depends on the combined execution status of one or more cloud desktops in the execution task.
         self.invoke_status = invoke_status
-        # The number of entries per page for a paged query.    
+        # The ID of the command task, which starts with ct-.
+        self.job_id = job_id
+        # The number of entries per page for a paging query.    
         # 
         # - Maximum value: 50.
         # - Default value: 10.
         self.max_results = max_results
-        # The pagination token. Set this parameter to the NextToken value returned in the previous API call.
+        # The pagination token. The value is the NextToken parameter value returned by the previous API call.
         self.next_token = next_token
-        # The region ID. Call [DescribeRegions](~~DescribeRegions~~) to query the regions supported by Elastic Desktop Service.
+        # The region ID. You can call the [DescribeRegions](~~DescribeRegions~~) operation to query the list of regions supported by cloud desktops.
         # 
         # This parameter is required.
         self.region_id = region_id
@@ -88,6 +91,9 @@ class DescribeInvocationsRequest(DaraModel):
 
         if self.invoke_status is not None:
             result['InvokeStatus'] = self.invoke_status
+
+        if self.job_id is not None:
+            result['JobId'] = self.job_id
 
         if self.max_results is not None:
             result['MaxResults'] = self.max_results
@@ -128,6 +134,9 @@ class DescribeInvocationsRequest(DaraModel):
 
         if m.get('InvokeStatus') is not None:
             self.invoke_status = m.get('InvokeStatus')
+
+        if m.get('JobId') is not None:
+            self.job_id = m.get('JobId')
 
         if m.get('MaxResults') is not None:
             self.max_results = m.get('MaxResults')
