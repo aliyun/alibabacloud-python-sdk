@@ -11,9 +11,18 @@ from ._attach_user_login_policy_user_groups_response import AttachUserLoginPolic
 from ._authorize_sase_request import AuthorizeSaseRequest
 from ._authorize_sase_response_body import AuthorizeSaseResponseBody
 from ._authorize_sase_response import AuthorizeSaseResponse
+from ._batch_delete_user_properties_request import BatchDeleteUserPropertiesRequest
+from ._batch_delete_user_properties_response_body import BatchDeleteUserPropertiesResponseBody
+from ._batch_delete_user_properties_response import BatchDeleteUserPropertiesResponse
 from ._batch_set_desktop_manager_request import BatchSetDesktopManagerRequest
 from ._batch_set_desktop_manager_response_body import BatchSetDesktopManagerResponseBody
 from ._batch_set_desktop_manager_response import BatchSetDesktopManagerResponse
+from ._batch_set_user_properties_request import BatchSetUserPropertiesRequest
+from ._batch_set_user_properties_response_body import BatchSetUserPropertiesResponseBody
+from ._batch_set_user_properties_response import BatchSetUserPropertiesResponse
+from ._cancel_sase_tasks_request import CancelSaseTasksRequest
+from ._cancel_sase_tasks_response_body import CancelSaseTasksResponseBody
+from ._cancel_sase_tasks_response import CancelSaseTasksResponse
 from ._change_user_password_request import ChangeUserPasswordRequest
 from ._change_user_password_response_body import ChangeUserPasswordResponseBody
 from ._change_user_password_response import ChangeUserPasswordResponse
@@ -59,6 +68,9 @@ from ._describe_group_user_response import DescribeGroupUserResponse
 from ._describe_groups_request import DescribeGroupsRequest
 from ._describe_groups_response_body import DescribeGroupsResponseBody
 from ._describe_groups_response import DescribeGroupsResponse
+from ._describe_key_content_request import DescribeKeyContentRequest
+from ._describe_key_content_response_body import DescribeKeyContentResponseBody
+from ._describe_key_content_response import DescribeKeyContentResponse
 from ._describe_mfa_devices_request import DescribeMfaDevicesRequest
 from ._describe_mfa_devices_response_body import DescribeMfaDevicesResponseBody
 from ._describe_mfa_devices_response import DescribeMfaDevicesResponse
@@ -85,9 +97,18 @@ from ._describe_users_request import DescribeUsersRequest
 from ._describe_users_shrink_request import DescribeUsersShrinkRequest
 from ._describe_users_response_body import DescribeUsersResponseBody
 from ._describe_users_response import DescribeUsersResponse
+from ._describe_users_basic_info_request import DescribeUsersBasicInfoRequest
+from ._describe_users_basic_info_response_body import DescribeUsersBasicInfoResponseBody
+from ._describe_users_basic_info_response import DescribeUsersBasicInfoResponse
+from ._describe_users_basic_info_by_wy_id_request import DescribeUsersBasicInfoByWyIdRequest
+from ._describe_users_basic_info_by_wy_id_response_body import DescribeUsersBasicInfoByWyIdResponseBody
+from ._describe_users_basic_info_by_wy_id_response import DescribeUsersBasicInfoByWyIdResponse
 from ._detach_user_login_policy_user_groups_request import DetachUserLoginPolicyUserGroupsRequest
 from ._detach_user_login_policy_user_groups_response_body import DetachUserLoginPolicyUserGroupsResponseBody
 from ._detach_user_login_policy_user_groups_response import DetachUserLoginPolicyUserGroupsResponse
+from ._file_import_users_request import FileImportUsersRequest
+from ._file_import_users_response_body import FileImportUsersResponseBody
+from ._file_import_users_response import FileImportUsersResponse
 from ._filter_users_request import FilterUsersRequest
 from ._filter_users_shrink_request import FilterUsersShrinkRequest
 from ._filter_users_response_body import FilterUsersResponseBody
@@ -107,6 +128,9 @@ from ._get_users_count_response import GetUsersCountResponse
 from ._init_tenant_alias_request import InitTenantAliasRequest
 from ._init_tenant_alias_response_body import InitTenantAliasResponseBody
 from ._init_tenant_alias_response import InitTenantAliasResponse
+from ._list_ad_office_sites_request import ListAdOfficeSitesRequest
+from ._list_ad_office_sites_response_body import ListAdOfficeSitesResponseBody
+from ._list_ad_office_sites_response import ListAdOfficeSitesResponse
 from ._list_property_request import ListPropertyRequest
 from ._list_property_response_body import ListPropertyResponseBody
 from ._list_property_response import ListPropertyResponse
@@ -140,6 +164,9 @@ from ._modify_user_basic_info_response import ModifyUserBasicInfoResponse
 from ._modify_user_login_policy_order_request import ModifyUserLoginPolicyOrderRequest
 from ._modify_user_login_policy_order_response_body import ModifyUserLoginPolicyOrderResponseBody
 from ._modify_user_login_policy_order_response import ModifyUserLoginPolicyOrderResponse
+from ._modify_user_password_expire_days_request import ModifyUserPasswordExpireDaysRequest
+from ._modify_user_password_expire_days_response_body import ModifyUserPasswordExpireDaysResponseBody
+from ._modify_user_password_expire_days_response import ModifyUserPasswordExpireDaysResponse
 from ._modify_user_policy_basic_info_request import ModifyUserPolicyBasicInfoRequest
 from ._modify_user_policy_basic_info_response_body import ModifyUserPolicyBasicInfoResponseBody
 from ._modify_user_policy_basic_info_response import ModifyUserPolicyBasicInfoResponse
@@ -149,6 +176,9 @@ from ._move_org_response import MoveOrgResponse
 from ._move_user_org_request import MoveUserOrgRequest
 from ._move_user_org_response_body import MoveUserOrgResponseBody
 from ._move_user_org_response import MoveUserOrgResponse
+from ._operate_third_app_secrets_request import OperateThirdAppSecretsRequest
+from ._operate_third_app_secrets_response_body import OperateThirdAppSecretsResponseBody
+from ._operate_third_app_secrets_response import OperateThirdAppSecretsResponse
 from ._query_sync_status_by_ali_uid_request import QuerySyncStatusByAliUidRequest
 from ._query_sync_status_by_ali_uid_response_body import QuerySyncStatusByAliUidResponseBody
 from ._query_sync_status_by_ali_uid_response import QuerySyncStatusByAliUidResponse
@@ -185,9 +215,15 @@ from ._reset_user_password_response import ResetUserPasswordResponse
 from ._set_manager_user_request import SetManagerUserRequest
 from ._set_manager_user_response_body import SetManagerUserResponseBody
 from ._set_manager_user_response import SetManagerUserResponse
+from ._set_user_properties_request import SetUserPropertiesRequest
+from ._set_user_properties_response_body import SetUserPropertiesResponseBody
+from ._set_user_properties_response import SetUserPropertiesResponse
 from ._set_user_property_value_request import SetUserPropertyValueRequest
 from ._set_user_property_value_response_body import SetUserPropertyValueResponseBody
 from ._set_user_property_value_response import SetUserPropertyValueResponse
+from ._stop_sync_request import StopSyncRequest
+from ._stop_sync_response_body import StopSyncResponseBody
+from ._stop_sync_response import StopSyncResponse
 from ._switch_office_site_login_request import SwitchOfficeSiteLoginRequest
 from ._switch_office_site_login_response_body import SwitchOfficeSiteLoginResponseBody
 from ._switch_office_site_login_response import SwitchOfficeSiteLoginResponse
@@ -199,6 +235,9 @@ from ._transfer_resources_into_group_response import TransferResourcesIntoGroupR
 from ._transfer_resources_outof_group_request import TransferResourcesOutofGroupRequest
 from ._transfer_resources_outof_group_response_body import TransferResourcesOutofGroupResponseBody
 from ._transfer_resources_outof_group_response import TransferResourcesOutofGroupResponse
+from ._transfer_user_resources_request import TransferUserResourcesRequest
+from ._transfer_user_resources_response_body import TransferUserResourcesResponseBody
+from ._transfer_user_resources_response import TransferUserResourcesResponse
 from ._unlock_mfa_device_request import UnlockMfaDeviceRequest
 from ._unlock_mfa_device_response_body import UnlockMfaDeviceResponseBody
 from ._unlock_mfa_device_response import UnlockMfaDeviceResponse
@@ -220,6 +259,10 @@ from ._verify_resource_ownership_unique_response import VerifyResourceOwnershipU
 from ._third_app import ThirdAppOidcSsoConfigEndpoints
 from ._third_app import ThirdAppOidcSsoConfig
 from ._third_app import ThirdAppSecrets
+from ._batch_delete_user_properties_request import BatchDeleteUserPropertiesRequestProperties
+from ._batch_delete_user_properties_request import BatchDeleteUserPropertiesRequestUsers
+from ._batch_set_user_properties_request import BatchSetUserPropertiesRequestProperties
+from ._batch_set_user_properties_request import BatchSetUserPropertiesRequestUsers
 from ._create_property_response_body import CreatePropertyResponseBodyCreateResultSavePropertyValueModelFailedPropertyValues
 from ._create_property_response_body import CreatePropertyResponseBodyCreateResultSavePropertyValueModelSavePropertyValues
 from ._create_property_response_body import CreatePropertyResponseBodyCreateResultSavePropertyValueModel
@@ -252,6 +295,8 @@ from ._describe_users_response_body import DescribeUsersResponseBodyUsersGroups
 from ._describe_users_response_body import DescribeUsersResponseBodyUsersOrgs
 from ._describe_users_response_body import DescribeUsersResponseBodyUsersProperties
 from ._describe_users_response_body import DescribeUsersResponseBodyUsers
+from ._describe_users_basic_info_response_body import DescribeUsersBasicInfoResponseBodyUsers
+from ._describe_users_basic_info_by_wy_id_response_body import DescribeUsersBasicInfoByWyIdResponseBodyUsersBasicInfo
 from ._filter_users_request import FilterUsersRequestOrderParam
 from ._filter_users_request import FilterUsersRequestPropertyFilterParam
 from ._filter_users_request import FilterUsersRequestPropertyKeyValueFilterParam
@@ -266,6 +311,7 @@ from ._filter_users_response_body import FilterUsersResponseBodyUsersUserSetProp
 from ._filter_users_response_body import FilterUsersResponseBodyUsersUserSetPropertiesModels
 from ._filter_users_response_body import FilterUsersResponseBodyUsers
 from ._init_tenant_alias_response_body import InitTenantAliasResponseBodyAliasInfo
+from ._list_ad_office_sites_response_body import ListAdOfficeSitesResponseBodyAdOfficeSites
 from ._list_property_response_body import ListPropertyResponseBodyPropertiesPropertyValues
 from ._list_property_response_body import ListPropertyResponseBodyProperties
 from ._list_property_value_response_body import ListPropertyValueResponseBodyPropertyValueInfos
@@ -276,6 +322,7 @@ from ._remove_users_response_body import RemoveUsersResponseBodyRemoveUsersResul
 from ._remove_users_response_body import RemoveUsersResponseBodyRemoveUsersResult
 from ._reset_user_password_response_body import ResetUserPasswordResponseBodyResetUsersResultFailedUsers
 from ._reset_user_password_response_body import ResetUserPasswordResponseBodyResetUsersResult
+from ._set_user_properties_request import SetUserPropertiesRequestProperties
 from ._transfer_resources_into_group_request import TransferResourcesIntoGroupRequestResources
 from ._transfer_resources_outof_group_request import TransferResourcesOutofGroupRequestResources
 from ._unlock_users_response_body import UnlockUsersResponseBodyUnlockUsersResultFailedUsers
@@ -297,9 +344,18 @@ __all__ = [
     AuthorizeSaseRequest,
     AuthorizeSaseResponseBody,
     AuthorizeSaseResponse,
+    BatchDeleteUserPropertiesRequest,
+    BatchDeleteUserPropertiesResponseBody,
+    BatchDeleteUserPropertiesResponse,
     BatchSetDesktopManagerRequest,
     BatchSetDesktopManagerResponseBody,
     BatchSetDesktopManagerResponse,
+    BatchSetUserPropertiesRequest,
+    BatchSetUserPropertiesResponseBody,
+    BatchSetUserPropertiesResponse,
+    CancelSaseTasksRequest,
+    CancelSaseTasksResponseBody,
+    CancelSaseTasksResponse,
     ChangeUserPasswordRequest,
     ChangeUserPasswordResponseBody,
     ChangeUserPasswordResponse,
@@ -345,6 +401,9 @@ __all__ = [
     DescribeGroupsRequest,
     DescribeGroupsResponseBody,
     DescribeGroupsResponse,
+    DescribeKeyContentRequest,
+    DescribeKeyContentResponseBody,
+    DescribeKeyContentResponse,
     DescribeMfaDevicesRequest,
     DescribeMfaDevicesResponseBody,
     DescribeMfaDevicesResponse,
@@ -371,9 +430,18 @@ __all__ = [
     DescribeUsersShrinkRequest,
     DescribeUsersResponseBody,
     DescribeUsersResponse,
+    DescribeUsersBasicInfoRequest,
+    DescribeUsersBasicInfoResponseBody,
+    DescribeUsersBasicInfoResponse,
+    DescribeUsersBasicInfoByWyIdRequest,
+    DescribeUsersBasicInfoByWyIdResponseBody,
+    DescribeUsersBasicInfoByWyIdResponse,
     DetachUserLoginPolicyUserGroupsRequest,
     DetachUserLoginPolicyUserGroupsResponseBody,
     DetachUserLoginPolicyUserGroupsResponse,
+    FileImportUsersRequest,
+    FileImportUsersResponseBody,
+    FileImportUsersResponse,
     FilterUsersRequest,
     FilterUsersShrinkRequest,
     FilterUsersResponseBody,
@@ -393,6 +461,9 @@ __all__ = [
     InitTenantAliasRequest,
     InitTenantAliasResponseBody,
     InitTenantAliasResponse,
+    ListAdOfficeSitesRequest,
+    ListAdOfficeSitesResponseBody,
+    ListAdOfficeSitesResponse,
     ListPropertyRequest,
     ListPropertyResponseBody,
     ListPropertyResponse,
@@ -426,6 +497,9 @@ __all__ = [
     ModifyUserLoginPolicyOrderRequest,
     ModifyUserLoginPolicyOrderResponseBody,
     ModifyUserLoginPolicyOrderResponse,
+    ModifyUserPasswordExpireDaysRequest,
+    ModifyUserPasswordExpireDaysResponseBody,
+    ModifyUserPasswordExpireDaysResponse,
     ModifyUserPolicyBasicInfoRequest,
     ModifyUserPolicyBasicInfoResponseBody,
     ModifyUserPolicyBasicInfoResponse,
@@ -435,6 +509,9 @@ __all__ = [
     MoveUserOrgRequest,
     MoveUserOrgResponseBody,
     MoveUserOrgResponse,
+    OperateThirdAppSecretsRequest,
+    OperateThirdAppSecretsResponseBody,
+    OperateThirdAppSecretsResponse,
     QuerySyncStatusByAliUidRequest,
     QuerySyncStatusByAliUidResponseBody,
     QuerySyncStatusByAliUidResponse,
@@ -471,9 +548,15 @@ __all__ = [
     SetManagerUserRequest,
     SetManagerUserResponseBody,
     SetManagerUserResponse,
+    SetUserPropertiesRequest,
+    SetUserPropertiesResponseBody,
+    SetUserPropertiesResponse,
     SetUserPropertyValueRequest,
     SetUserPropertyValueResponseBody,
     SetUserPropertyValueResponse,
+    StopSyncRequest,
+    StopSyncResponseBody,
+    StopSyncResponse,
     SwitchOfficeSiteLoginRequest,
     SwitchOfficeSiteLoginResponseBody,
     SwitchOfficeSiteLoginResponse,
@@ -485,6 +568,9 @@ __all__ = [
     TransferResourcesOutofGroupRequest,
     TransferResourcesOutofGroupResponseBody,
     TransferResourcesOutofGroupResponse,
+    TransferUserResourcesRequest,
+    TransferUserResourcesResponseBody,
+    TransferUserResourcesResponse,
     UnlockMfaDeviceRequest,
     UnlockMfaDeviceResponseBody,
     UnlockMfaDeviceResponse,
@@ -506,6 +592,10 @@ __all__ = [
     ThirdAppOidcSsoConfigEndpoints,
     ThirdAppOidcSsoConfig,
     ThirdAppSecrets,
+    BatchDeleteUserPropertiesRequestProperties,
+    BatchDeleteUserPropertiesRequestUsers,
+    BatchSetUserPropertiesRequestProperties,
+    BatchSetUserPropertiesRequestUsers,
     CreatePropertyResponseBodyCreateResultSavePropertyValueModelFailedPropertyValues,
     CreatePropertyResponseBodyCreateResultSavePropertyValueModelSavePropertyValues,
     CreatePropertyResponseBodyCreateResultSavePropertyValueModel,
@@ -538,6 +628,8 @@ __all__ = [
     DescribeUsersResponseBodyUsersOrgs,
     DescribeUsersResponseBodyUsersProperties,
     DescribeUsersResponseBodyUsers,
+    DescribeUsersBasicInfoResponseBodyUsers,
+    DescribeUsersBasicInfoByWyIdResponseBodyUsersBasicInfo,
     FilterUsersRequestOrderParam,
     FilterUsersRequestPropertyFilterParam,
     FilterUsersRequestPropertyKeyValueFilterParam,
@@ -552,6 +644,7 @@ __all__ = [
     FilterUsersResponseBodyUsersUserSetPropertiesModels,
     FilterUsersResponseBodyUsers,
     InitTenantAliasResponseBodyAliasInfo,
+    ListAdOfficeSitesResponseBodyAdOfficeSites,
     ListPropertyResponseBodyPropertiesPropertyValues,
     ListPropertyResponseBodyProperties,
     ListPropertyValueResponseBodyPropertyValueInfos,
@@ -562,6 +655,7 @@ __all__ = [
     RemoveUsersResponseBodyRemoveUsersResult,
     ResetUserPasswordResponseBodyResetUsersResultFailedUsers,
     ResetUserPasswordResponseBodyResetUsersResult,
+    SetUserPropertiesRequestProperties,
     TransferResourcesIntoGroupRequestResources,
     TransferResourcesOutofGroupRequestResources,
     UnlockUsersResponseBodyUnlockUsersResultFailedUsers,

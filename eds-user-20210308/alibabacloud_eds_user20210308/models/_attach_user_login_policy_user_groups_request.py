@@ -15,9 +15,9 @@ class AttachUserLoginPolicyUserGroupsRequest(DaraModel):
     ):
         # The channel.
         self.business_channel = business_channel
-        # The ID of the logon policy to which the user groups are associated.
+        # The ID of the logon policy to which you want to associate the user groups.
         self.policy_id = policy_id
-        # The IDs of the user groups to be associated.
+        # The list of user group IDs to associate.
         self.user_group_ids = user_group_ids
 
     def validate(self):

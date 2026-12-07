@@ -14,7 +14,7 @@ class ModifyUserLoginPolicyOrderRequest(DaraModel):
     ):
         # The business channel.
         self.business_channel = business_channel
-        # The list of logon policy IDs in the desired order.
+        # The list of logon policy IDs arranged in the target order.
         self.policy_ids = policy_ids
 
     def validate(self):

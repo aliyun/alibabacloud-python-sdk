@@ -10,7 +10,9 @@ class DeleteSamlIdpMetadataRequest(DaraModel):
         business_channel: str = None,
         idp_id: str = None,
     ):
+        # The business channel.
         self.business_channel = business_channel
+        # The ID of the SAML identity source whose metadata you want to delete.
         self.idp_id = idp_id
 
     def validate(self):

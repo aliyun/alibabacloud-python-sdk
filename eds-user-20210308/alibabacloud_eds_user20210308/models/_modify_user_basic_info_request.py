@@ -24,9 +24,9 @@ class ModifyUserBasicInfoRequest(DaraModel):
         self.end_user_id = end_user_id
         # The phone number of the convenience account.
         self.phone = phone
-        # The real nickname of the convenience account.
+        # The actual nickname of the convenience account.
         self.real_nick_name = real_nick_name
-        # The remarks of the convenience account.
+        # The remarks for the convenience account.
         self.remark = remark
 
     def validate(self):

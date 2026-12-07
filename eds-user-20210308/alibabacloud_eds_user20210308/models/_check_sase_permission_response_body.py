@@ -10,7 +10,7 @@ class CheckSasePermissionResponseBody(DaraModel):
         authorize: bool = None,
         request_id: str = None,
     ):
-        # Indicates whether SASE service authorization is obtained.
+        # Indicates whether SASE service authorization has been granted.
         self.authorize = authorize
         # The unique ID of the request.
         self.request_id = request_id

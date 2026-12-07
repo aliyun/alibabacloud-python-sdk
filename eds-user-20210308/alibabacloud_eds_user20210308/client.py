@@ -182,6 +182,84 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.authorize_sase_with_options_async(request, runtime)
 
+    def batch_delete_user_properties_with_options(
+        self,
+        request: main_models.BatchDeleteUserPropertiesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.BatchDeleteUserPropertiesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.business_channel):
+            query['BusinessChannel'] = request.business_channel
+        if not DaraCore.is_null(request.properties):
+            query['Properties'] = request.properties
+        if not DaraCore.is_null(request.users):
+            query['Users'] = request.users
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'BatchDeleteUserProperties',
+            version = '2021-03-08',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.BatchDeleteUserPropertiesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def batch_delete_user_properties_with_options_async(
+        self,
+        request: main_models.BatchDeleteUserPropertiesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.BatchDeleteUserPropertiesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.business_channel):
+            query['BusinessChannel'] = request.business_channel
+        if not DaraCore.is_null(request.properties):
+            query['Properties'] = request.properties
+        if not DaraCore.is_null(request.users):
+            query['Users'] = request.users
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'BatchDeleteUserProperties',
+            version = '2021-03-08',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.BatchDeleteUserPropertiesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def batch_delete_user_properties(
+        self,
+        request: main_models.BatchDeleteUserPropertiesRequest,
+    ) -> main_models.BatchDeleteUserPropertiesResponse:
+        runtime = RuntimeOptions()
+        return self.batch_delete_user_properties_with_options(request, runtime)
+
+    async def batch_delete_user_properties_async(
+        self,
+        request: main_models.BatchDeleteUserPropertiesRequest,
+    ) -> main_models.BatchDeleteUserPropertiesResponse:
+        runtime = RuntimeOptions()
+        return await self.batch_delete_user_properties_with_options_async(request, runtime)
+
     def batch_set_desktop_manager_with_options(
         self,
         request: main_models.BatchSetDesktopManagerRequest,
@@ -259,6 +337,158 @@ class Client(OpenApiClient):
     ) -> main_models.BatchSetDesktopManagerResponse:
         runtime = RuntimeOptions()
         return await self.batch_set_desktop_manager_with_options_async(request, runtime)
+
+    def batch_set_user_properties_with_options(
+        self,
+        request: main_models.BatchSetUserPropertiesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.BatchSetUserPropertiesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.business_channel):
+            query['BusinessChannel'] = request.business_channel
+        if not DaraCore.is_null(request.properties):
+            query['Properties'] = request.properties
+        if not DaraCore.is_null(request.users):
+            query['Users'] = request.users
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'BatchSetUserProperties',
+            version = '2021-03-08',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.BatchSetUserPropertiesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def batch_set_user_properties_with_options_async(
+        self,
+        request: main_models.BatchSetUserPropertiesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.BatchSetUserPropertiesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.business_channel):
+            query['BusinessChannel'] = request.business_channel
+        if not DaraCore.is_null(request.properties):
+            query['Properties'] = request.properties
+        if not DaraCore.is_null(request.users):
+            query['Users'] = request.users
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'BatchSetUserProperties',
+            version = '2021-03-08',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.BatchSetUserPropertiesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def batch_set_user_properties(
+        self,
+        request: main_models.BatchSetUserPropertiesRequest,
+    ) -> main_models.BatchSetUserPropertiesResponse:
+        runtime = RuntimeOptions()
+        return self.batch_set_user_properties_with_options(request, runtime)
+
+    async def batch_set_user_properties_async(
+        self,
+        request: main_models.BatchSetUserPropertiesRequest,
+    ) -> main_models.BatchSetUserPropertiesResponse:
+        runtime = RuntimeOptions()
+        return await self.batch_set_user_properties_with_options_async(request, runtime)
+
+    def cancel_sase_tasks_with_options(
+        self,
+        request: main_models.CancelSaseTasksRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CancelSaseTasksResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.business_channel):
+            query['BusinessChannel'] = request.business_channel
+        if not DaraCore.is_null(request.task_ids):
+            query['TaskIds'] = request.task_ids
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CancelSaseTasks',
+            version = '2021-03-08',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CancelSaseTasksResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def cancel_sase_tasks_with_options_async(
+        self,
+        request: main_models.CancelSaseTasksRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CancelSaseTasksResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.business_channel):
+            query['BusinessChannel'] = request.business_channel
+        if not DaraCore.is_null(request.task_ids):
+            query['TaskIds'] = request.task_ids
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CancelSaseTasks',
+            version = '2021-03-08',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CancelSaseTasksResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def cancel_sase_tasks(
+        self,
+        request: main_models.CancelSaseTasksRequest,
+    ) -> main_models.CancelSaseTasksResponse:
+        runtime = RuntimeOptions()
+        return self.cancel_sase_tasks_with_options(request, runtime)
+
+    async def cancel_sase_tasks_async(
+        self,
+        request: main_models.CancelSaseTasksRequest,
+    ) -> main_models.CancelSaseTasksResponse:
+        runtime = RuntimeOptions()
+        return await self.cancel_sase_tasks_with_options_async(request, runtime)
 
     def change_user_password_with_options(
         self,
@@ -1496,6 +1726,76 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.describe_groups_with_options_async(request, runtime)
 
+    def describe_key_content_with_options(
+        self,
+        request: main_models.DescribeKeyContentRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeKeyContentResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.key_id):
+            query['KeyId'] = request.key_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeKeyContent',
+            version = '2021-03-08',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeKeyContentResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def describe_key_content_with_options_async(
+        self,
+        request: main_models.DescribeKeyContentRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeKeyContentResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.key_id):
+            query['KeyId'] = request.key_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeKeyContent',
+            version = '2021-03-08',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeKeyContentResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def describe_key_content(
+        self,
+        request: main_models.DescribeKeyContentRequest,
+    ) -> main_models.DescribeKeyContentResponse:
+        runtime = RuntimeOptions()
+        return self.describe_key_content_with_options(request, runtime)
+
+    async def describe_key_content_async(
+        self,
+        request: main_models.DescribeKeyContentRequest,
+    ) -> main_models.DescribeKeyContentResponse:
+        runtime = RuntimeOptions()
+        return await self.describe_key_content_with_options_async(request, runtime)
+
     def describe_mfa_devices_with_options(
         self,
         request: main_models.DescribeMfaDevicesRequest,
@@ -2280,6 +2580,154 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.describe_users_with_options_async(request, runtime)
 
+    def describe_users_basic_info_with_options(
+        self,
+        request: main_models.DescribeUsersBasicInfoRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeUsersBasicInfoResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.business_channel):
+            query['BusinessChannel'] = request.business_channel
+        if not DaraCore.is_null(request.end_user_ids):
+            query['EndUserIds'] = request.end_user_ids
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeUsersBasicInfo',
+            version = '2021-03-08',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeUsersBasicInfoResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def describe_users_basic_info_with_options_async(
+        self,
+        request: main_models.DescribeUsersBasicInfoRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeUsersBasicInfoResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.business_channel):
+            query['BusinessChannel'] = request.business_channel
+        if not DaraCore.is_null(request.end_user_ids):
+            query['EndUserIds'] = request.end_user_ids
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeUsersBasicInfo',
+            version = '2021-03-08',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeUsersBasicInfoResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def describe_users_basic_info(
+        self,
+        request: main_models.DescribeUsersBasicInfoRequest,
+    ) -> main_models.DescribeUsersBasicInfoResponse:
+        runtime = RuntimeOptions()
+        return self.describe_users_basic_info_with_options(request, runtime)
+
+    async def describe_users_basic_info_async(
+        self,
+        request: main_models.DescribeUsersBasicInfoRequest,
+    ) -> main_models.DescribeUsersBasicInfoResponse:
+        runtime = RuntimeOptions()
+        return await self.describe_users_basic_info_with_options_async(request, runtime)
+
+    def describe_users_basic_info_by_wy_id_with_options(
+        self,
+        request: main_models.DescribeUsersBasicInfoByWyIdRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeUsersBasicInfoByWyIdResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.business_channel):
+            query['BusinessChannel'] = request.business_channel
+        if not DaraCore.is_null(request.wy_ids):
+            query['WyIds'] = request.wy_ids
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeUsersBasicInfoByWyId',
+            version = '2021-03-08',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeUsersBasicInfoByWyIdResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def describe_users_basic_info_by_wy_id_with_options_async(
+        self,
+        request: main_models.DescribeUsersBasicInfoByWyIdRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeUsersBasicInfoByWyIdResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.business_channel):
+            query['BusinessChannel'] = request.business_channel
+        if not DaraCore.is_null(request.wy_ids):
+            query['WyIds'] = request.wy_ids
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeUsersBasicInfoByWyId',
+            version = '2021-03-08',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeUsersBasicInfoByWyIdResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def describe_users_basic_info_by_wy_id(
+        self,
+        request: main_models.DescribeUsersBasicInfoByWyIdRequest,
+    ) -> main_models.DescribeUsersBasicInfoByWyIdResponse:
+        runtime = RuntimeOptions()
+        return self.describe_users_basic_info_by_wy_id_with_options(request, runtime)
+
+    async def describe_users_basic_info_by_wy_id_async(
+        self,
+        request: main_models.DescribeUsersBasicInfoByWyIdRequest,
+    ) -> main_models.DescribeUsersBasicInfoByWyIdResponse:
+        runtime = RuntimeOptions()
+        return await self.describe_users_basic_info_by_wy_id_with_options_async(request, runtime)
+
     def detach_user_login_policy_user_groups_with_options(
         self,
         request: main_models.DetachUserLoginPolicyUserGroupsRequest,
@@ -2353,6 +2801,96 @@ class Client(OpenApiClient):
     ) -> main_models.DetachUserLoginPolicyUserGroupsResponse:
         runtime = RuntimeOptions()
         return await self.detach_user_login_policy_user_groups_with_options_async(request, runtime)
+
+    def file_import_users_with_options(
+        self,
+        request: main_models.FileImportUsersRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.FileImportUsersResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.auto_lock_time):
+            body['AutoLockTime'] = request.auto_lock_time
+        if not DaraCore.is_null(request.business_channel):
+            body['BusinessChannel'] = request.business_channel
+        if not DaraCore.is_null(request.file_path):
+            body['FilePath'] = request.file_path
+        if not DaraCore.is_null(request.is_local_admin):
+            body['IsLocalAdmin'] = request.is_local_admin
+        if not DaraCore.is_null(request.owner_type):
+            body['OwnerType'] = request.owner_type
+        if not DaraCore.is_null(request.password_expire_days):
+            body['PasswordExpireDays'] = request.password_expire_days
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'FileImportUsers',
+            version = '2021-03-08',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.FileImportUsersResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def file_import_users_with_options_async(
+        self,
+        request: main_models.FileImportUsersRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.FileImportUsersResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.auto_lock_time):
+            body['AutoLockTime'] = request.auto_lock_time
+        if not DaraCore.is_null(request.business_channel):
+            body['BusinessChannel'] = request.business_channel
+        if not DaraCore.is_null(request.file_path):
+            body['FilePath'] = request.file_path
+        if not DaraCore.is_null(request.is_local_admin):
+            body['IsLocalAdmin'] = request.is_local_admin
+        if not DaraCore.is_null(request.owner_type):
+            body['OwnerType'] = request.owner_type
+        if not DaraCore.is_null(request.password_expire_days):
+            body['PasswordExpireDays'] = request.password_expire_days
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'FileImportUsers',
+            version = '2021-03-08',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.FileImportUsersResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def file_import_users(
+        self,
+        request: main_models.FileImportUsersRequest,
+    ) -> main_models.FileImportUsersResponse:
+        runtime = RuntimeOptions()
+        return self.file_import_users_with_options(request, runtime)
+
+    async def file_import_users_async(
+        self,
+        request: main_models.FileImportUsersRequest,
+    ) -> main_models.FileImportUsersResponse:
+        runtime = RuntimeOptions()
+        return await self.file_import_users_with_options_async(request, runtime)
 
     def filter_users_with_options(
         self,
@@ -2881,6 +3419,76 @@ class Client(OpenApiClient):
     ) -> main_models.InitTenantAliasResponse:
         runtime = RuntimeOptions()
         return await self.init_tenant_alias_with_options_async(request, runtime)
+
+    def list_ad_office_sites_with_options(
+        self,
+        request: main_models.ListAdOfficeSitesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListAdOfficeSitesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.business_channel):
+            query['BusinessChannel'] = request.business_channel
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListAdOfficeSites',
+            version = '2021-03-08',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListAdOfficeSitesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_ad_office_sites_with_options_async(
+        self,
+        request: main_models.ListAdOfficeSitesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListAdOfficeSitesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.business_channel):
+            query['BusinessChannel'] = request.business_channel
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListAdOfficeSites',
+            version = '2021-03-08',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListAdOfficeSitesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_ad_office_sites(
+        self,
+        request: main_models.ListAdOfficeSitesRequest,
+    ) -> main_models.ListAdOfficeSitesResponse:
+        runtime = RuntimeOptions()
+        return self.list_ad_office_sites_with_options(request, runtime)
+
+    async def list_ad_office_sites_async(
+        self,
+        request: main_models.ListAdOfficeSitesRequest,
+    ) -> main_models.ListAdOfficeSitesResponse:
+        runtime = RuntimeOptions()
+        return await self.list_ad_office_sites_with_options_async(request, runtime)
 
     def list_property_with_options(
         self,
@@ -3748,6 +4356,84 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.modify_user_login_policy_order_with_options_async(request, runtime)
 
+    def modify_user_password_expire_days_with_options(
+        self,
+        request: main_models.ModifyUserPasswordExpireDaysRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ModifyUserPasswordExpireDaysResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.business_channel):
+            body['BusinessChannel'] = request.business_channel
+        if not DaraCore.is_null(request.end_user_ids):
+            body['EndUserIds'] = request.end_user_ids
+        if not DaraCore.is_null(request.password_expire_days):
+            body['PasswordExpireDays'] = request.password_expire_days
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ModifyUserPasswordExpireDays',
+            version = '2021-03-08',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ModifyUserPasswordExpireDaysResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def modify_user_password_expire_days_with_options_async(
+        self,
+        request: main_models.ModifyUserPasswordExpireDaysRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ModifyUserPasswordExpireDaysResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.business_channel):
+            body['BusinessChannel'] = request.business_channel
+        if not DaraCore.is_null(request.end_user_ids):
+            body['EndUserIds'] = request.end_user_ids
+        if not DaraCore.is_null(request.password_expire_days):
+            body['PasswordExpireDays'] = request.password_expire_days
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ModifyUserPasswordExpireDays',
+            version = '2021-03-08',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ModifyUserPasswordExpireDaysResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def modify_user_password_expire_days(
+        self,
+        request: main_models.ModifyUserPasswordExpireDaysRequest,
+    ) -> main_models.ModifyUserPasswordExpireDaysResponse:
+        runtime = RuntimeOptions()
+        return self.modify_user_password_expire_days_with_options(request, runtime)
+
+    async def modify_user_password_expire_days_async(
+        self,
+        request: main_models.ModifyUserPasswordExpireDaysRequest,
+    ) -> main_models.ModifyUserPasswordExpireDaysResponse:
+        runtime = RuntimeOptions()
+        return await self.modify_user_password_expire_days_with_options_async(request, runtime)
+
     def modify_user_policy_basic_info_with_options(
         self,
         request: main_models.ModifyUserPolicyBasicInfoRequest,
@@ -3981,6 +4667,80 @@ class Client(OpenApiClient):
     ) -> main_models.MoveUserOrgResponse:
         runtime = RuntimeOptions()
         return await self.move_user_org_with_options_async(request, runtime)
+
+    def operate_third_app_secrets_with_options(
+        self,
+        request: main_models.OperateThirdAppSecretsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.OperateThirdAppSecretsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.business_channel):
+            query['BusinessChannel'] = request.business_channel
+        if not DaraCore.is_null(request.operate_type):
+            query['OperateType'] = request.operate_type
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'OperateThirdAppSecrets',
+            version = '2021-03-08',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.OperateThirdAppSecretsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def operate_third_app_secrets_with_options_async(
+        self,
+        request: main_models.OperateThirdAppSecretsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.OperateThirdAppSecretsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.business_channel):
+            query['BusinessChannel'] = request.business_channel
+        if not DaraCore.is_null(request.operate_type):
+            query['OperateType'] = request.operate_type
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'OperateThirdAppSecrets',
+            version = '2021-03-08',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.OperateThirdAppSecretsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def operate_third_app_secrets(
+        self,
+        request: main_models.OperateThirdAppSecretsRequest,
+    ) -> main_models.OperateThirdAppSecretsResponse:
+        runtime = RuntimeOptions()
+        return self.operate_third_app_secrets_with_options(request, runtime)
+
+    async def operate_third_app_secrets_async(
+        self,
+        request: main_models.OperateThirdAppSecretsRequest,
+    ) -> main_models.OperateThirdAppSecretsResponse:
+        runtime = RuntimeOptions()
+        return await self.operate_third_app_secrets_with_options_async(request, runtime)
 
     def query_sync_status_by_ali_uid_with_options(
         self,
@@ -4898,6 +5658,92 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.set_manager_user_with_options_async(request, runtime)
 
+    def set_user_properties_with_options(
+        self,
+        request: main_models.SetUserPropertiesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.SetUserPropertiesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.business_channel):
+            query['BusinessChannel'] = request.business_channel
+        if not DaraCore.is_null(request.properties):
+            query['Properties'] = request.properties
+        body = {}
+        if not DaraCore.is_null(request.user_id):
+            body['UserId'] = request.user_id
+        if not DaraCore.is_null(request.user_name):
+            body['UserName'] = request.user_name
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'SetUserProperties',
+            version = '2021-03-08',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SetUserPropertiesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def set_user_properties_with_options_async(
+        self,
+        request: main_models.SetUserPropertiesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.SetUserPropertiesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.business_channel):
+            query['BusinessChannel'] = request.business_channel
+        if not DaraCore.is_null(request.properties):
+            query['Properties'] = request.properties
+        body = {}
+        if not DaraCore.is_null(request.user_id):
+            body['UserId'] = request.user_id
+        if not DaraCore.is_null(request.user_name):
+            body['UserName'] = request.user_name
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'SetUserProperties',
+            version = '2021-03-08',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SetUserPropertiesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def set_user_properties(
+        self,
+        request: main_models.SetUserPropertiesRequest,
+    ) -> main_models.SetUserPropertiesResponse:
+        runtime = RuntimeOptions()
+        return self.set_user_properties_with_options(request, runtime)
+
+    async def set_user_properties_async(
+        self,
+        request: main_models.SetUserPropertiesRequest,
+    ) -> main_models.SetUserPropertiesResponse:
+        runtime = RuntimeOptions()
+        return await self.set_user_properties_with_options_async(request, runtime)
+
     def set_user_property_value_with_options(
         self,
         request: main_models.SetUserPropertyValueRequest,
@@ -4983,6 +5829,88 @@ class Client(OpenApiClient):
     ) -> main_models.SetUserPropertyValueResponse:
         runtime = RuntimeOptions()
         return await self.set_user_property_value_with_options_async(request, runtime)
+
+    def stop_sync_with_options(
+        self,
+        request: main_models.StopSyncRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.StopSyncResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.ad_domain):
+            query['AdDomain'] = request.ad_domain
+        if not DaraCore.is_null(request.business_channel):
+            query['BusinessChannel'] = request.business_channel
+        if not DaraCore.is_null(request.idp_id):
+            query['IdpId'] = request.idp_id
+        if not DaraCore.is_null(request.office_site_id):
+            query['OfficeSiteId'] = request.office_site_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'StopSync',
+            version = '2021-03-08',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.StopSyncResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def stop_sync_with_options_async(
+        self,
+        request: main_models.StopSyncRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.StopSyncResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.ad_domain):
+            query['AdDomain'] = request.ad_domain
+        if not DaraCore.is_null(request.business_channel):
+            query['BusinessChannel'] = request.business_channel
+        if not DaraCore.is_null(request.idp_id):
+            query['IdpId'] = request.idp_id
+        if not DaraCore.is_null(request.office_site_id):
+            query['OfficeSiteId'] = request.office_site_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'StopSync',
+            version = '2021-03-08',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.StopSyncResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def stop_sync(
+        self,
+        request: main_models.StopSyncRequest,
+    ) -> main_models.StopSyncResponse:
+        runtime = RuntimeOptions()
+        return self.stop_sync_with_options(request, runtime)
+
+    async def stop_sync_async(
+        self,
+        request: main_models.StopSyncRequest,
+    ) -> main_models.StopSyncResponse:
+        runtime = RuntimeOptions()
+        return await self.stop_sync_with_options_async(request, runtime)
 
     def switch_office_site_login_with_options(
         self,
@@ -5287,6 +6215,84 @@ class Client(OpenApiClient):
     ) -> main_models.TransferResourcesOutofGroupResponse:
         runtime = RuntimeOptions()
         return await self.transfer_resources_outof_group_with_options_async(request, runtime)
+
+    def transfer_user_resources_with_options(
+        self,
+        request: main_models.TransferUserResourcesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.TransferUserResourcesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.business_channel):
+            query['BusinessChannel'] = request.business_channel
+        if not DaraCore.is_null(request.source_user):
+            query['SourceUser'] = request.source_user
+        if not DaraCore.is_null(request.target_user):
+            query['TargetUser'] = request.target_user
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'TransferUserResources',
+            version = '2021-03-08',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.TransferUserResourcesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def transfer_user_resources_with_options_async(
+        self,
+        request: main_models.TransferUserResourcesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.TransferUserResourcesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.business_channel):
+            query['BusinessChannel'] = request.business_channel
+        if not DaraCore.is_null(request.source_user):
+            query['SourceUser'] = request.source_user
+        if not DaraCore.is_null(request.target_user):
+            query['TargetUser'] = request.target_user
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'TransferUserResources',
+            version = '2021-03-08',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.TransferUserResourcesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def transfer_user_resources(
+        self,
+        request: main_models.TransferUserResourcesRequest,
+    ) -> main_models.TransferUserResourcesResponse:
+        runtime = RuntimeOptions()
+        return self.transfer_user_resources_with_options(request, runtime)
+
+    async def transfer_user_resources_async(
+        self,
+        request: main_models.TransferUserResourcesRequest,
+    ) -> main_models.TransferUserResourcesResponse:
+        runtime = RuntimeOptions()
+        return await self.transfer_user_resources_with_options_async(request, runtime)
 
     def unlock_mfa_device_with_options(
         self,

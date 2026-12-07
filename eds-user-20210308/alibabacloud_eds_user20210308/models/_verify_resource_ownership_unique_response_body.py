@@ -15,7 +15,7 @@ class VerifyResourceOwnershipUniqueResponseBody(DaraModel):
     ):
         # The unique ID of the request.
         self.request_id = request_id
-        # The list of resources in the resource ownership check results.
+        # The list of resources in the resource ownership check result.
         self.resources = resources
 
     def validate(self):

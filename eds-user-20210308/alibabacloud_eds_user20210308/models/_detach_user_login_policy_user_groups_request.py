@@ -14,7 +14,7 @@ class DetachUserLoginPolicyUserGroupsRequest(DaraModel):
     ):
         # The channel.
         self.business_channel = business_channel
-        # The IDs of the user groups to dissociate.
+        # The list of user group IDs to dissociate.
         self.user_group_ids = user_group_ids
 
     def validate(self):

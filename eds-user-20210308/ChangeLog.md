@@ -1,3 +1,19 @@
+2026-12-07 Version: 2.5.0
+- Support API BatchDeleteUserProperties.
+- Support API BatchSetUserProperties.
+- Support API CancelSaseTasks.
+- Support API DescribeKeyContent.
+- Support API DescribeUsersBasicInfo.
+- Support API DescribeUsersBasicInfoByWyId.
+- Support API FileImportUsers.
+- Support API ListAdOfficeSites.
+- Support API ModifyUserPasswordExpireDays.
+- Support API OperateThirdAppSecrets.
+- Support API SetUserProperties.
+- Support API StopSync.
+- Support API TransferUserResources.
+
+
 2026-12-03 Version: 2.4.0
 - Generated python 2021-03-08 for eds-user.
 

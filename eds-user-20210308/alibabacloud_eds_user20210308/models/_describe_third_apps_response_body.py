@@ -18,7 +18,7 @@ class DescribeThirdAppsResponseBody(DaraModel):
         self.apps = apps
         # The unique ID of the request.
         self.request_id = request_id
-        # The total number of entries that meet the query conditions.
+        # The total number of records that meet the query conditions.
         self.total_count = total_count
 
     def validate(self):

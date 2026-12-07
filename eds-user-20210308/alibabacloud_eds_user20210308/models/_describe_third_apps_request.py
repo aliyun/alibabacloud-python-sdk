@@ -17,13 +17,13 @@ class DescribeThirdAppsRequest(DaraModel):
     ):
         # The list of identifiers used to filter third-party applications.
         self.app_keys = app_keys
-        # The channel.
+        # The business channel.
         self.business_channel = business_channel
         # The name used to filter third-party applications.
         self.name = name
         # The page number to query.
         self.page_number = page_number
-        # The number of entries to return on each page.
+        # The number of records to return on each page.
         self.page_size = page_size
 
     def validate(self):

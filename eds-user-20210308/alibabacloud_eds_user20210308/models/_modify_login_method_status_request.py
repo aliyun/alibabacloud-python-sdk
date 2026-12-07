@@ -15,7 +15,7 @@ class ModifyLoginMethodStatusRequest(DaraModel):
         self.business_channel = business_channel
         # Specifies whether to enable the specified logon method.
         self.enable = enable
-        # The ID of the identity source associated with the logon method.
+        # The ID of the identity source corresponding to the logon method.
         self.idp_id = idp_id
 
     def validate(self):
