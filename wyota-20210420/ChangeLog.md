@@ -1,3 +1,25 @@
+2026-12-07 Version: 3.4.0
+- Support API AutoUpgradeInOneGroup.
+- Support API BatchAddRgToSdn.
+- Support API BatchUnbindDevices.
+- Support API CheckCustomDomainCnameBind.
+- Support API CheckSdnInEffect.
+- Support API CheckTenantCustomDomain.
+- Support API DeleteCustomProxyServer.
+- Support API DeleteEnvTestReport.
+- Support API DeleteInvitationCode.
+- Support API DownloadBindDevicesTemplate.
+- Support API GetOfficeSiteBindAdmin.
+- Support API GetOrCreateAgwBindToken.
+- Support API GetRightsDashboard.
+- Support API ListBindAccountLessLoginUser.
+- Support API ListIpGeolocation.
+- Support API ListUserBindInfos.
+- Support API ModifySdnName.
+- Support API SetLoginConfig.
+- Support API UnbindSdnDevice.
+
+
 2026-12-03 Version: 3.3.0
 - Generated python 2021-04-20 for wyota.
 

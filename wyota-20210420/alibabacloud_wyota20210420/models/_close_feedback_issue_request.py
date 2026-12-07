@@ -12,7 +12,7 @@ class CloseFeedbackIssueRequest(DaraModel):
     ):
         # The reason for closing the feedback issue.
         self.close_reason = close_reason
-        # The ID of the feedback issue to be closed.
+        # The ID of the feedback issue to close.
         self.issue_id = issue_id
 
     def validate(self):

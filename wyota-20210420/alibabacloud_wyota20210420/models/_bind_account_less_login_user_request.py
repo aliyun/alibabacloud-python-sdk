@@ -11,8 +11,11 @@ class BindAccountLessLoginUserRequest(DaraModel):
         serial_number: str = None,
         uuid: str = None,
     ):
+        # The ID of the user to be bound.
         self.end_user_id = end_user_id
+        # The serial number of the hardware terminal to which the passwordless logon user is to be bound.
         self.serial_number = serial_number
+        # The unique identifier of the terminal to which the passwordless logon user is to be bound.
         self.uuid = uuid
 
     def validate(self):

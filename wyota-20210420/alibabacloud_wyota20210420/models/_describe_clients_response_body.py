@@ -154,7 +154,7 @@ class DescribeClientsResponseBodyData(DaraModel):
         uuid: str = None,
         wos_app_version: str = None,
     ):
-        # aliUid
+        # The Alibaba Cloud account ID.
         self.ali_uid = ali_uid
         # The alias.
         self.alias = alias
@@ -164,13 +164,13 @@ class DescribeClientsResponseBodyData(DaraModel):
         self.bind_user_count = bind_user_count
         # The account-free logon user.
         self.bind_user_id = bind_user_id
-        # The system version number.
+        # The system version.
         self.build_id = build_id
         # The client type.
         self.client_type = client_type
         # The client version.
         self.client_version = client_version
-        # The ID of the current desktop.
+        # The current desktop.
         self.current_connect_desktop = current_connect_desktop
         # The current logon user.
         self.current_login_user = current_login_user
@@ -182,13 +182,13 @@ class DescribeClientsResponseBodyData(DaraModel):
         self.custom_resource_name = custom_resource_name
         # The status of the custom resource.
         self.custom_resource_status = custom_resource_status
-        # The ID of the current desktop.
+        # The current desktop.
         self.desktop_id = desktop_id
-        # The region of the desktop.
+        # The region ID of the desktop.
         self.desktop_region_id = desktop_region_id
         # The operating system of the device.
         self.device_os = device_os
-        # The supported features.
+        # The features and support.
         self.function_support = function_support
         # The hardware information.
         self.hardware_info = hardware_info
@@ -196,9 +196,9 @@ class DescribeClientsResponseBodyData(DaraModel):
         self.host_os_info = host_os_info
         # Indicates whether the terminal is managed.
         self.in_manage = in_manage
-        # The geographic location of the public IP address.
+        # The geolocation of the public IP address.
         self.ip_geo_location = ip_geo_location
-        # ipv4
+        # The IPv4 address.
         self.ipv_4 = ipv_4
         # The last logon user.
         self.last_login_user = last_login_user
@@ -210,13 +210,13 @@ class DescribeClientsResponseBodyData(DaraModel):
         self.login_user = login_user
         # The primary business type.
         self.main_biz_type = main_biz_type
-        # The time when the terminal was managed.
+        # The management time, in ISO 8601 format in the UTC time zone, accurate to seconds.
         self.manage_time = manage_time
-        # The timestamp when the terminal was managed.
+        # The management timestamp.
         self.manage_timestamp = manage_timestamp
         # The model.
         self.model = model
-        # The preview image of the device type.
+        # The URL of the preview image for the device type.
         self.model_preview_url = model_preview_url
         # Indicates whether the terminal is online.
         self.online = online
@@ -226,21 +226,21 @@ class DescribeClientsResponseBodyData(DaraModel):
         self.password_free_login_user = password_free_login_user
         # The type of the device.
         self.platform = platform
-        # productName
+        # The product name.
         self.product_name = product_name
         # The public IP address.
         self.public_ipv_4 = public_ipv_4
-        # The time when the password-free logon user was set.
+        # The time when the password-free logon user was set, in ISO 8601 format in the UTC time zone, accurate to seconds.
         self.set_password_free_login_user_time = set_password_free_login_user_time
         # The terminal group ID.
         self.terminal_group_id = terminal_group_id
-        # The upgrade type, such as Internet or LAN.
+        # The upgrade download type, such as internet or lan.
         self.upgrade_download_type = upgrade_download_type
         # The number of users bound to this device.
         self.user_bind_count = user_bind_count
-        # uuid
+        # The unique identifier of the terminal instance.
         self.uuid = uuid
-        # appVersion
+        # The operating system application version.
         self.wos_app_version = wos_app_version
 
     def validate(self):
@@ -539,7 +539,7 @@ class DescribeClientsResponseBodyDataHardwareInfo(DaraModel):
     ):
         # The Bluetooth MAC address.
         self.bluetooth = bluetooth
-        # chipId
+        # The chip ID.
         self.chip_id = chip_id
         # The CPU information.
         self.cpu = cpu
@@ -549,7 +549,7 @@ class DescribeClientsResponseBodyDataHardwareInfo(DaraModel):
         self.memory = memory
         # The storage information.
         self.storage = storage
-        # wifi mac
+        # The wireless NIC MAC address.
         self.wlan = wlan
 
     def validate(self):
@@ -631,21 +631,21 @@ class DescribeClientsResponseBodyDataFunctionSupport(DaraModel):
         version_supported: bool = None,
         version_too_low: bool = None,
     ):
-        # Specifies whether standalone policies are supported.
+        # Indicates whether standalone policies are supported.
         self.enable_policy = enable_policy
         # The reason why password-free logon is disabled.
         self.password_free_login_forbidden_reason = password_free_login_forbidden_reason
-        # Specifies whether assisted logon is supported.
+        # Indicates whether assisted logon is supported.
         self.support_assist_login = support_assist_login
-        # Indicates whether remote diagnostics is supported.
+        # Indicates whether remote diagnostics can be enabled.
         self.support_diagnose = support_diagnose
-        # Specifies whether restricting logon users is supported.
+        # Indicates whether logon user restriction is supported.
         self.support_limit_login_user = support_limit_login_user
-        # Specifies whether localDeviceSn is supported.
+        # Indicates whether localDeviceSn is supported.
         self.support_local_device_sn = support_local_device_sn
-        # Specifies whether management is supported.
+        # Indicates whether device management is supported.
         self.support_manage = support_manage
-        # Specifies whether modifying policies is supported.
+        # Indicates whether policy modification is supported.
         self.support_modify_policy = support_modify_policy
         # Indicates whether password-free logon is supported.
         self.support_password_free_login = support_password_free_login
@@ -653,7 +653,7 @@ class DescribeClientsResponseBodyDataFunctionSupport(DaraModel):
         self.support_reboot = support_reboot
         # Indicates whether factory reset is supported.
         self.support_reset = support_reset
-        # Specifies whether the option to clear the PIN is grayed out.
+        # Indicates whether the option to clear the PIN code is dimmed.
         self.support_reset_pin = support_reset_pin
         # Indicates whether shutdown is supported.
         self.support_stop = support_stop
@@ -661,13 +661,13 @@ class DescribeClientsResponseBodyDataFunctionSupport(DaraModel):
         self.support_upgrade = support_upgrade
         # The reason why assisted logon is disabled.
         self.unsupport_assist_login_reason = unsupport_assist_login_reason
-        # The reason why management is disabled.
+        # The reason why device management is disabled.
         self.unsupport_manage_reason = unsupport_manage_reason
         # The reason why localDeviceSn is disabled.
         self.unsupported_local_device_sn_reason = unsupported_local_device_sn_reason
-        # Specifies whether the version is supported (V7.12.0 and later).
+        # Indicates whether the version is supported (V7.12.0 and later).
         self.version_supported = version_supported
-        # Specifies whether the version is outdated and an upgrade is recommended.
+        # Indicates whether the version is too low and an upgrade is recommended.
         self.version_too_low = version_too_low
 
     def validate(self):

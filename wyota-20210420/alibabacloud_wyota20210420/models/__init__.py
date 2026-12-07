@@ -8,12 +8,30 @@ from ._add_terminal_response import AddTerminalResponse
 from ._add_terminals_request import AddTerminalsRequest
 from ._add_terminals_response_body import AddTerminalsResponseBody
 from ._add_terminals_response import AddTerminalsResponse
+from ._auto_upgrade_in_one_group_request import AutoUpgradeInOneGroupRequest
+from ._auto_upgrade_in_one_group_response_body import AutoUpgradeInOneGroupResponseBody
+from ._auto_upgrade_in_one_group_response import AutoUpgradeInOneGroupResponse
+from ._batch_add_rg_to_sdn_request import BatchAddRgToSdnRequest
+from ._batch_add_rg_to_sdn_response_body import BatchAddRgToSdnResponseBody
+from ._batch_add_rg_to_sdn_response import BatchAddRgToSdnResponse
+from ._batch_unbind_devices_request import BatchUnbindDevicesRequest
+from ._batch_unbind_devices_response_body import BatchUnbindDevicesResponseBody
+from ._batch_unbind_devices_response import BatchUnbindDevicesResponse
 from ._bind_account_less_login_user_request import BindAccountLessLoginUserRequest
 from ._bind_account_less_login_user_response_body import BindAccountLessLoginUserResponseBody
 from ._bind_account_less_login_user_response import BindAccountLessLoginUserResponse
 from ._bind_password_free_login_user_request import BindPasswordFreeLoginUserRequest
 from ._bind_password_free_login_user_response_body import BindPasswordFreeLoginUserResponseBody
 from ._bind_password_free_login_user_response import BindPasswordFreeLoginUserResponse
+from ._check_custom_domain_cname_bind_request import CheckCustomDomainCnameBindRequest
+from ._check_custom_domain_cname_bind_response_body import CheckCustomDomainCnameBindResponseBody
+from ._check_custom_domain_cname_bind_response import CheckCustomDomainCnameBindResponse
+from ._check_sdn_in_effect_request import CheckSdnInEffectRequest
+from ._check_sdn_in_effect_response_body import CheckSdnInEffectResponseBody
+from ._check_sdn_in_effect_response import CheckSdnInEffectResponse
+from ._check_tenant_custom_domain_request import CheckTenantCustomDomainRequest
+from ._check_tenant_custom_domain_response_body import CheckTenantCustomDomainResponseBody
+from ._check_tenant_custom_domain_response import CheckTenantCustomDomainResponse
 from ._close_feedback_issue_request import CloseFeedbackIssueRequest
 from ._close_feedback_issue_response_body import CloseFeedbackIssueResponseBody
 from ._close_feedback_issue_response import CloseFeedbackIssueResponse
@@ -23,9 +41,18 @@ from ._create_user_invitation_code_response import CreateUserInvitationCodeRespo
 from ._delete_clients_request import DeleteClientsRequest
 from ._delete_clients_response_body import DeleteClientsResponseBody
 from ._delete_clients_response import DeleteClientsResponse
+from ._delete_custom_proxy_server_request import DeleteCustomProxyServerRequest
+from ._delete_custom_proxy_server_response_body import DeleteCustomProxyServerResponseBody
+from ._delete_custom_proxy_server_response import DeleteCustomProxyServerResponse
 from ._delete_custom_resource_request import DeleteCustomResourceRequest
 from ._delete_custom_resource_response_body import DeleteCustomResourceResponseBody
 from ._delete_custom_resource_response import DeleteCustomResourceResponse
+from ._delete_env_test_report_request import DeleteEnvTestReportRequest
+from ._delete_env_test_report_response_body import DeleteEnvTestReportResponseBody
+from ._delete_env_test_report_response import DeleteEnvTestReportResponse
+from ._delete_invitation_code_request import DeleteInvitationCodeRequest
+from ._delete_invitation_code_response_body import DeleteInvitationCodeResponseBody
+from ._delete_invitation_code_response import DeleteInvitationCodeResponse
 from ._delete_terminal_group_request import DeleteTerminalGroupRequest
 from ._delete_terminal_group_response_body import DeleteTerminalGroupResponseBody
 from ._delete_terminal_group_response import DeleteTerminalGroupResponse
@@ -35,27 +62,54 @@ from ._delete_terminal_policy_response import DeleteTerminalPolicyResponse
 from ._describe_clients_request import DescribeClientsRequest
 from ._describe_clients_response_body import DescribeClientsResponseBody
 from ._describe_clients_response import DescribeClientsResponse
+from ._download_bind_devices_template_request import DownloadBindDevicesTemplateRequest
+from ._download_bind_devices_template_response_body import DownloadBindDevicesTemplateResponseBody
+from ._download_bind_devices_template_response import DownloadBindDevicesTemplateResponse
 from ._get_custom_resource_stats_request import GetCustomResourceStatsRequest
 from ._get_custom_resource_stats_response_body import GetCustomResourceStatsResponseBody
 from ._get_custom_resource_stats_response import GetCustomResourceStatsResponse
+from ._get_office_site_bind_admin_request import GetOfficeSiteBindAdminRequest
+from ._get_office_site_bind_admin_response_body import GetOfficeSiteBindAdminResponseBody
+from ._get_office_site_bind_admin_response import GetOfficeSiteBindAdminResponse
+from ._get_or_create_agw_bind_token_request import GetOrCreateAgwBindTokenRequest
+from ._get_or_create_agw_bind_token_response_body import GetOrCreateAgwBindTokenResponseBody
+from ._get_or_create_agw_bind_token_response import GetOrCreateAgwBindTokenResponse
 from ._get_or_create_invitation_code_request import GetOrCreateInvitationCodeRequest
 from ._get_or_create_invitation_code_response_body import GetOrCreateInvitationCodeResponseBody
 from ._get_or_create_invitation_code_response import GetOrCreateInvitationCodeResponse
+from ._get_rights_dashboard_request import GetRightsDashboardRequest
+from ._get_rights_dashboard_response_body import GetRightsDashboardResponseBody
+from ._get_rights_dashboard_response import GetRightsDashboardResponse
 from ._get_terminal_count_request import GetTerminalCountRequest
 from ._get_terminal_count_response_body import GetTerminalCountResponseBody
 from ._get_terminal_count_response import GetTerminalCountResponse
+from ._list_bind_account_less_login_user_request import ListBindAccountLessLoginUserRequest
+from ._list_bind_account_less_login_user_response_body import ListBindAccountLessLoginUserResponseBody
+from ._list_bind_account_less_login_user_response import ListBindAccountLessLoginUserResponse
+from ._list_ip_geolocation_request import ListIpGeolocationRequest
+from ._list_ip_geolocation_response_body import ListIpGeolocationResponseBody
+from ._list_ip_geolocation_response import ListIpGeolocationResponse
 from ._list_terminal_request import ListTerminalRequest
 from ._list_terminal_response_body import ListTerminalResponseBody
 from ._list_terminal_response import ListTerminalResponse
+from ._list_user_bind_infos_request import ListUserBindInfosRequest
+from ._list_user_bind_infos_response_body import ListUserBindInfosResponseBody
+from ._list_user_bind_infos_response import ListUserBindInfosResponse
 from ._list_version_distribution_request import ListVersionDistributionRequest
 from ._list_version_distribution_response_body import ListVersionDistributionResponseBody
 from ._list_version_distribution_response import ListVersionDistributionResponse
+from ._modify_sdn_name_request import ModifySdnNameRequest
+from ._modify_sdn_name_response_body import ModifySdnNameResponseBody
+from ._modify_sdn_name_response import ModifySdnNameResponse
 from ._send_ops_message_to_terminals_request import SendOpsMessageToTerminalsRequest
 from ._send_ops_message_to_terminals_response_body import SendOpsMessageToTerminalsResponseBody
 from ._send_ops_message_to_terminals_response import SendOpsMessageToTerminalsResponse
 from ._set_location_info_request import SetLocationInfoRequest
 from ._set_location_info_response_body import SetLocationInfoResponseBody
 from ._set_location_info_response import SetLocationInfoResponse
+from ._set_login_config_request import SetLoginConfigRequest
+from ._set_login_config_response_body import SetLoginConfigResponseBody
+from ._set_login_config_response import SetLoginConfigResponse
 from ._unbind_account_less_login_user_request import UnbindAccountLessLoginUserRequest
 from ._unbind_account_less_login_user_response_body import UnbindAccountLessLoginUserResponseBody
 from ._unbind_account_less_login_user_response import UnbindAccountLessLoginUserResponse
@@ -65,16 +119,30 @@ from ._unbind_custom_domain_response import UnbindCustomDomainResponse
 from ._unbind_password_free_login_user_request import UnbindPasswordFreeLoginUserRequest
 from ._unbind_password_free_login_user_response_body import UnbindPasswordFreeLoginUserResponseBody
 from ._unbind_password_free_login_user_response import UnbindPasswordFreeLoginUserResponse
+from ._unbind_sdn_device_request import UnbindSdnDeviceRequest
+from ._unbind_sdn_device_response_body import UnbindSdnDeviceResponseBody
+from ._unbind_sdn_device_response import UnbindSdnDeviceResponse
 from ._add_terminals_request import AddTerminalsRequestAddTerminalParams
 from ._add_terminals_response_body import AddTerminalsResponseBodyData
+from ._batch_unbind_devices_request import BatchUnbindDevicesRequestBatchUnbindDevicesParams
+from ._check_tenant_custom_domain_response_body import CheckTenantCustomDomainResponseBodyData
 from ._create_user_invitation_code_response_body import CreateUserInvitationCodeResponseBodyData
 from ._describe_clients_response_body import DescribeClientsResponseBodyDataFunctionSupport
 from ._describe_clients_response_body import DescribeClientsResponseBodyDataHardwareInfo
 from ._describe_clients_response_body import DescribeClientsResponseBodyData
+from ._download_bind_devices_template_response_body import DownloadBindDevicesTemplateResponseBodyData
 from ._get_custom_resource_stats_response_body import GetCustomResourceStatsResponseBodyData
+from ._get_office_site_bind_admin_response_body import GetOfficeSiteBindAdminResponseBodyData
+from ._get_or_create_agw_bind_token_response_body import GetOrCreateAgwBindTokenResponseBodyData
 from ._get_or_create_invitation_code_response_body import GetOrCreateInvitationCodeResponseBodyData
+from ._get_rights_dashboard_response_body import GetRightsDashboardResponseBodyData
 from ._get_terminal_count_response_body import GetTerminalCountResponseBodyData
+from ._list_bind_account_less_login_user_response_body import ListBindAccountLessLoginUserResponseBodyDataClients
+from ._list_bind_account_less_login_user_response_body import ListBindAccountLessLoginUserResponseBodyData
+from ._list_ip_geolocation_response_body import ListIpGeolocationResponseBodyData
 from ._list_terminal_response_body import ListTerminalResponseBodyData
+from ._list_user_bind_infos_response_body import ListUserBindInfosResponseBodyDataClients
+from ._list_user_bind_infos_response_body import ListUserBindInfosResponseBodyData
 from ._list_version_distribution_response_body import ListVersionDistributionResponseBodyData
 from ._send_ops_message_to_terminals_response_body import SendOpsMessageToTerminalsResponseBodyData
 
@@ -85,12 +153,30 @@ __all__ = [
     AddTerminalsRequest,
     AddTerminalsResponseBody,
     AddTerminalsResponse,
+    AutoUpgradeInOneGroupRequest,
+    AutoUpgradeInOneGroupResponseBody,
+    AutoUpgradeInOneGroupResponse,
+    BatchAddRgToSdnRequest,
+    BatchAddRgToSdnResponseBody,
+    BatchAddRgToSdnResponse,
+    BatchUnbindDevicesRequest,
+    BatchUnbindDevicesResponseBody,
+    BatchUnbindDevicesResponse,
     BindAccountLessLoginUserRequest,
     BindAccountLessLoginUserResponseBody,
     BindAccountLessLoginUserResponse,
     BindPasswordFreeLoginUserRequest,
     BindPasswordFreeLoginUserResponseBody,
     BindPasswordFreeLoginUserResponse,
+    CheckCustomDomainCnameBindRequest,
+    CheckCustomDomainCnameBindResponseBody,
+    CheckCustomDomainCnameBindResponse,
+    CheckSdnInEffectRequest,
+    CheckSdnInEffectResponseBody,
+    CheckSdnInEffectResponse,
+    CheckTenantCustomDomainRequest,
+    CheckTenantCustomDomainResponseBody,
+    CheckTenantCustomDomainResponse,
     CloseFeedbackIssueRequest,
     CloseFeedbackIssueResponseBody,
     CloseFeedbackIssueResponse,
@@ -100,9 +186,18 @@ __all__ = [
     DeleteClientsRequest,
     DeleteClientsResponseBody,
     DeleteClientsResponse,
+    DeleteCustomProxyServerRequest,
+    DeleteCustomProxyServerResponseBody,
+    DeleteCustomProxyServerResponse,
     DeleteCustomResourceRequest,
     DeleteCustomResourceResponseBody,
     DeleteCustomResourceResponse,
+    DeleteEnvTestReportRequest,
+    DeleteEnvTestReportResponseBody,
+    DeleteEnvTestReportResponse,
+    DeleteInvitationCodeRequest,
+    DeleteInvitationCodeResponseBody,
+    DeleteInvitationCodeResponse,
     DeleteTerminalGroupRequest,
     DeleteTerminalGroupResponseBody,
     DeleteTerminalGroupResponse,
@@ -112,27 +207,54 @@ __all__ = [
     DescribeClientsRequest,
     DescribeClientsResponseBody,
     DescribeClientsResponse,
+    DownloadBindDevicesTemplateRequest,
+    DownloadBindDevicesTemplateResponseBody,
+    DownloadBindDevicesTemplateResponse,
     GetCustomResourceStatsRequest,
     GetCustomResourceStatsResponseBody,
     GetCustomResourceStatsResponse,
+    GetOfficeSiteBindAdminRequest,
+    GetOfficeSiteBindAdminResponseBody,
+    GetOfficeSiteBindAdminResponse,
+    GetOrCreateAgwBindTokenRequest,
+    GetOrCreateAgwBindTokenResponseBody,
+    GetOrCreateAgwBindTokenResponse,
     GetOrCreateInvitationCodeRequest,
     GetOrCreateInvitationCodeResponseBody,
     GetOrCreateInvitationCodeResponse,
+    GetRightsDashboardRequest,
+    GetRightsDashboardResponseBody,
+    GetRightsDashboardResponse,
     GetTerminalCountRequest,
     GetTerminalCountResponseBody,
     GetTerminalCountResponse,
+    ListBindAccountLessLoginUserRequest,
+    ListBindAccountLessLoginUserResponseBody,
+    ListBindAccountLessLoginUserResponse,
+    ListIpGeolocationRequest,
+    ListIpGeolocationResponseBody,
+    ListIpGeolocationResponse,
     ListTerminalRequest,
     ListTerminalResponseBody,
     ListTerminalResponse,
+    ListUserBindInfosRequest,
+    ListUserBindInfosResponseBody,
+    ListUserBindInfosResponse,
     ListVersionDistributionRequest,
     ListVersionDistributionResponseBody,
     ListVersionDistributionResponse,
+    ModifySdnNameRequest,
+    ModifySdnNameResponseBody,
+    ModifySdnNameResponse,
     SendOpsMessageToTerminalsRequest,
     SendOpsMessageToTerminalsResponseBody,
     SendOpsMessageToTerminalsResponse,
     SetLocationInfoRequest,
     SetLocationInfoResponseBody,
     SetLocationInfoResponse,
+    SetLoginConfigRequest,
+    SetLoginConfigResponseBody,
+    SetLoginConfigResponse,
     UnbindAccountLessLoginUserRequest,
     UnbindAccountLessLoginUserResponseBody,
     UnbindAccountLessLoginUserResponse,
@@ -142,16 +264,30 @@ __all__ = [
     UnbindPasswordFreeLoginUserRequest,
     UnbindPasswordFreeLoginUserResponseBody,
     UnbindPasswordFreeLoginUserResponse,
+    UnbindSdnDeviceRequest,
+    UnbindSdnDeviceResponseBody,
+    UnbindSdnDeviceResponse,
     AddTerminalsRequestAddTerminalParams,
     AddTerminalsResponseBodyData,
+    BatchUnbindDevicesRequestBatchUnbindDevicesParams,
+    CheckTenantCustomDomainResponseBodyData,
     CreateUserInvitationCodeResponseBodyData,
     DescribeClientsResponseBodyDataFunctionSupport,
     DescribeClientsResponseBodyDataHardwareInfo,
     DescribeClientsResponseBodyData,
+    DownloadBindDevicesTemplateResponseBodyData,
     GetCustomResourceStatsResponseBodyData,
+    GetOfficeSiteBindAdminResponseBodyData,
+    GetOrCreateAgwBindTokenResponseBodyData,
     GetOrCreateInvitationCodeResponseBodyData,
+    GetRightsDashboardResponseBodyData,
     GetTerminalCountResponseBodyData,
+    ListBindAccountLessLoginUserResponseBodyDataClients,
+    ListBindAccountLessLoginUserResponseBodyData,
+    ListIpGeolocationResponseBodyData,
     ListTerminalResponseBodyData,
+    ListUserBindInfosResponseBodyDataClients,
+    ListUserBindInfosResponseBodyData,
     ListVersionDistributionResponseBodyData,
     SendOpsMessageToTerminalsResponseBodyData
 ]

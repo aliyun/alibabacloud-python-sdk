@@ -10,7 +10,9 @@ class UnbindAccountLessLoginUserRequest(DaraModel):
         serial_number: str = None,
         uuid: str = None,
     ):
+        # The serial number of the hardware terminal to dissociate.
         self.serial_number = serial_number
+        # The unique identifier of the terminal to dissociate.
         self.uuid = uuid
 
     def validate(self):

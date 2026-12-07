@@ -10,9 +10,9 @@ class UnbindCustomDomainRequest(DaraModel):
         custom_domain: str = None,
         main_biz_type: str = None,
     ):
-        # The custom domain name to be dissociated.
+        # The custom domain name to dissociate.
         self.custom_domain = custom_domain
-        # The business type that corresponds to the custom domain name configuration.
+        # The business type associated with the custom domain name configuration.
         self.main_biz_type = main_biz_type
 
     def validate(self):
