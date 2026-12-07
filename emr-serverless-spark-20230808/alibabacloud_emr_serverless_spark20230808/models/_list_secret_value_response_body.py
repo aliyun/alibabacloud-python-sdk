@@ -15,7 +15,7 @@ class ListSecretValueResponseBody(DaraModel):
     ):
         # Id of the request
         self.request_id = request_id
-        # The list of secrets.
+        # The list of ciphertexts.
         self.secrets = secrets
 
     def validate(self):
@@ -66,7 +66,7 @@ class ListSecretValueResponseBodySecrets(DaraModel):
     ):
         # The comment.
         self.comment = comment
-        # The secret content.
+        # The ciphertext content.
         self.content = content
         # The creation time. The value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
@@ -74,11 +74,11 @@ class ListSecretValueResponseBodySecrets(DaraModel):
         self.creator = creator
         # The nickname of the creator.
         self.creator_name = creator_name
-        # The secret name.
+        # The ciphertext name.
         self.name = name
-        # The secret ID.
+        # The ciphertext ID.
         self.secret_id = secret_id
-        # The secret type. The value is fixed to secret.
+        # The ciphertext type. The value is fixed to secret.
         self.secret_type = secret_type
 
     def validate(self):

@@ -18,18 +18,18 @@ class GetTemplateResponseBody(DaraModel):
         # The returned data.
         self.data = data
         # - If success is false, a business error code is returned.
-        # 
-        # - If success is true, an empty value is returned.
+        #  
+        # - If success is true, null is returned.
         self.error_code = error_code
-        # - Returns an error message if success is false.
+        # - If success is false, a business error message is returned.
         # 
-        # - Returns an empty value if success is true.
+        # - If success is true, null is returned.
         self.error_message = error_message
-        # The HTTP status code.
+        # Id of the request
         self.http_status_code = http_status_code
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):

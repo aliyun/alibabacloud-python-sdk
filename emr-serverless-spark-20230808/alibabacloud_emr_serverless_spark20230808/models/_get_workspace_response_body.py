@@ -13,7 +13,7 @@ class GetWorkspaceResponseBody(DaraModel):
         request_id: str = None,
         workspace: main_models.GetWorkspaceResponseBodyWorkspace = None,
     ):
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
         # The workspace object.
         self.workspace = workspace
@@ -83,21 +83,21 @@ class GetWorkspaceResponseBodyWorkspace(DaraModel):
         self.auto_renew = auto_renew
         # The auto-renewal duration. This parameter is required for subscription resources.
         self.auto_renew_period = auto_renew_period
-        # The auto-renewal cycle. This parameter is required for subscription resources.
+        # The auto-renewal epoch. This parameter is required for subscription resources.
         self.auto_renew_period_unit = auto_renew_period_unit
         # The time when the workspace was created. The value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
         # The DLF catalog information.
         self.dlf_catalog_id = dlf_catalog_id
-        # The type of the associated DLF.
+        # The type of the bound DLF.
         self.dlf_type = dlf_type
-        # The duration of the subscription period. This parameter is required for subscription resources.
+        # The subscription duration. This parameter is required for subscription resources.
         self.duration = duration
         # The time when the workspace was released.
         self.end_time = end_time
         # The reason for the failure.
         self.fail_reason = fail_reason
-        # The features of the workspace.
+        # The workspace features.
         self.features = features
         # The list of GPU instance types.
         self.gpu_spec = gpu_spec
@@ -109,7 +109,7 @@ class GetWorkspaceResponseBodyWorkspace(DaraModel):
         self.payment_status = payment_status
         # The billing method.
         self.payment_type = payment_type
-        # The information about the subscription resource quota.
+        # The information about the upfront resource quota.
         self.pre_paid_quota = pre_paid_quota
         # The list of GPU subscriptions.
         self.pre_paid_quota_gpu = pre_paid_quota_gpu
@@ -117,13 +117,13 @@ class GetWorkspaceResponseBodyWorkspace(DaraModel):
         self.ram_role_name = ram_role_name
         # The region ID.
         self.region_id = region_id
-        # The reason for the workspace release.
+        # The reason why the workspace was released.
         self.release_type = release_type
-        # The ID of the resource group.
+        # The resource group ID.
         self.resource_group_id = resource_group_id
         # The UID of the creator.
         self.resource_owner_id = resource_owner_id
-        # The resource specification.
+        # The resource specifications.
         self.resource_spec = resource_spec
         # The information about the workspace status change.
         self.state_change_reason = state_change_reason
@@ -461,7 +461,7 @@ class GetWorkspaceResponseBodyWorkspacePrePaidQuotaGpu(DaraModel):
         self.gpu_memory_size = gpu_memory_size
         # The number of GPU instances.
         self.gpu_num = gpu_num
-        # The GPU model.
+        # The GPU instance type.
         self.gpu_spec = gpu_spec
         # The instance ID.
         self.instance_id = instance_id
@@ -595,7 +595,8 @@ class GetWorkspaceResponseBodyWorkspacePrePaidQuota(DaraModel):
     ):
         # The amount of resources currently allocated.
         self.allocated_resource = allocated_resource
-        # Specifies whether auto-renewal is enabled for the resource. Valid values:
+        # Specifies whether auto-renewal is enabled for the resource.
+        # 
         # - true: Auto-renewal is enabled. The resource is automatically renewed upon expiration.
         # - false: Auto-renewal is disabled. The resource is stopped upon expiration.
         self.auto_renewal = auto_renewal
@@ -686,9 +687,12 @@ class GetWorkspaceResponseBodyWorkspaceFeatures(DaraModel):
     def __init__(
         self,
         fine_grained_authz: bool = None,
+        system_component_metering: bool = None,
     ):
-        # Specifies whether fine-grained permissions are enabled for the workspace.
+        # Specifies whether fine-grained access control is enabled for the workspace.
         self.fine_grained_authz = fine_grained_authz
+        # Specifies whether system components are metered at a fixed 2 CUs.
+        self.system_component_metering = system_component_metering
 
     def validate(self):
         pass
@@ -701,12 +705,18 @@ class GetWorkspaceResponseBodyWorkspaceFeatures(DaraModel):
         if self.fine_grained_authz is not None:
             result['fineGrainedAuthz'] = self.fine_grained_authz
 
+        if self.system_component_metering is not None:
+            result['systemComponentMetering'] = self.system_component_metering
+
         return result
 
     def from_map(self, m: dict = None):
         m = m or dict()
         if m.get('fineGrainedAuthz') is not None:
             self.fine_grained_authz = m.get('fineGrainedAuthz')
+
+        if m.get('systemComponentMetering') is not None:
+            self.system_component_metering = m.get('systemComponentMetering')
 
         return self
 

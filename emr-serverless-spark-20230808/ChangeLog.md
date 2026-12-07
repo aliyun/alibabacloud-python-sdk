@@ -1,3 +1,9 @@
+2026-12-07 Version: 2.5.1
+- Update API GetJobRun: add response parameters Body.jobRun.tokenDetails.$.itemCode.
+- Update API GetJobRun: add response parameters Body.jobRun.tokenDetails.$.meterKind.
+- Update API GetJobRun: add response parameters Body.jobRun.tokenDetails.$.quantity.
+
+
 2026-11-24 Version: 2.4.0
 - Generated python 2023-08-08 for emr-serverless-spark.
 

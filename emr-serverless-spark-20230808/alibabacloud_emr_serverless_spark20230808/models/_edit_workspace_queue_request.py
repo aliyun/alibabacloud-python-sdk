@@ -21,7 +21,7 @@ class EditWorkspaceQueueRequest(DaraModel):
     ):
         # The description.
         self.description = description
-        # The queue environment type.
+        # The environment type of the queue.
         self.environments = environments
         # The list of GPU instance types.
         self.gpu_spec = gpu_spec
@@ -108,7 +108,7 @@ class EditWorkspaceQueueRequestResourceSpec(DaraModel):
         gpu_machine_num: int = None,
         max_cu: int = None,
     ):
-        # The resource limit for the workspace queue.
+        # The maximum resource limit for the workspace queue.
         self.cu = cu
         # The number of GPUs.
         self.gpu = gpu

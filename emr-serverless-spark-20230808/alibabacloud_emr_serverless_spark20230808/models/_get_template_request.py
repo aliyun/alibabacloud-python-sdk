@@ -13,8 +13,9 @@ class GetTemplateRequest(DaraModel):
     ):
         # The region ID.
         self.region_id = region_id
+        # The business ID of the Spark task template.
         self.template_biz_id = template_biz_id
-        # The template type.
+        # The templatetype.
         self.template_type = template_type
 
     def validate(self):

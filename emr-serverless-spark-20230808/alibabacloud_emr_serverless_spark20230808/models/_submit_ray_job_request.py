@@ -32,11 +32,11 @@ class SubmitRayJobRequest(DaraModel):
         worker_spec: List[main_models.SubmitRayJobRequestWorkerSpec] = None,
         working_dir: str = None,
     ):
-        # The job timeout period, which includes the cluster creation and job execution time. The job is canceled if it exceeds this period.
+        # The job timeout period, which includes the cluster creation time and job execution time. If this period is exceeded, the job is canceled.
         self.active_deadline_seconds = active_deadline_seconds
-        # The ID of the existing Ray cluster.
+        # The ID of the existing Ray cluster to submit to. This parameter is not fully supported. Do not use it.
         self.cluster_id = cluster_id
-        # The Ray DPI engine database engine version number.
+        # The Ray DPI engine version number.
         self.display_release_version = display_release_version
         # The entrypoint command.
         self.entrypoint = entrypoint
@@ -48,7 +48,7 @@ class SubmitRayJobRequest(DaraModel):
         self.entrypoint_num_gpus = entrypoint_num_gpus
         # The custom resource request JSON string for the entrypoint job.
         self.entrypoint_resources = entrypoint_resources
-        # The JSON string for additional parameters.
+        # The JSON string for extra parameters.
         self.extra_param = extra_param
         # The parameters of the Ray cluster head node.
         self.head_spec = head_spec
@@ -257,11 +257,11 @@ class SubmitRayJobRequestWorkerSpec(DaraModel):
         self.gpu_spec = gpu_spec
         # The worker group name.
         self.group_name = group_name
-        # The maximum number of workers when automatic scaling is enabled.
+        # The maximum number of workers after auto-scaling is enabled.
         self.max_replica = max_replica
         # The memory size, in Gi.
         self.memory = memory
-        # The minimum number of workers when automatic scaling is enabled.
+        # The minimum number of workers after auto-scaling is enabled.
         self.min_replica = min_replica
         # The queue name.
         self.queue_name = queue_name
@@ -394,13 +394,13 @@ class SubmitRayJobRequestHeadSpec(DaraModel):
     ):
         # The number of CPU cores.
         self.cpu = cpu
-        # The Ray DPI engine database engine version.
+        # The Ray DPI engine version.
         self.display_release_version = display_release_version
-        # Specifies whether to enable auto-scaling for worker nodes.
+        # Specifies whether to enable auto scaling for workers.
         self.enable_auto_scaling = enable_auto_scaling
         # The GPU instance type.
         self.gpu_spec = gpu_spec
-        # The idle time for worker nodes after auto-scaling is enabled.
+        # The worker idle time after auto scaling is enabled.
         self.idle_timeout_seconds = idle_timeout_seconds
         # The memory size, in Gi.
         self.memory = memory

@@ -6849,6 +6849,174 @@ class Client(OpenApiClient):
         headers = {}
         return await self.refresh_livy_compute_token_with_options_async(workspace_biz_id, livy_compute_id, token_id, request, headers, runtime)
 
+    def remove_member_with_options(
+        self,
+        request: main_models.RemoveMemberRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.RemoveMemberResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.member_arn):
+            query['memberArn'] = request.member_arn
+        if not DaraCore.is_null(request.region_id):
+            query['regionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'RemoveMember',
+            version = '2023-08-08',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/auth/member',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.RemoveMemberResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def remove_member_with_options_async(
+        self,
+        request: main_models.RemoveMemberRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.RemoveMemberResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.member_arn):
+            query['memberArn'] = request.member_arn
+        if not DaraCore.is_null(request.region_id):
+            query['regionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'RemoveMember',
+            version = '2023-08-08',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/auth/member',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.RemoveMemberResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def remove_member(
+        self,
+        request: main_models.RemoveMemberRequest,
+    ) -> main_models.RemoveMemberResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.remove_member_with_options(request, headers, runtime)
+
+    async def remove_member_async(
+        self,
+        request: main_models.RemoveMemberRequest,
+    ) -> main_models.RemoveMemberResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.remove_member_with_options_async(request, headers, runtime)
+
+    def revoke_role_from_users_with_options(
+        self,
+        request: main_models.RevokeRoleFromUsersRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.RevokeRoleFromUsersResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.region_id):
+            query['regionId'] = request.region_id
+        body = {}
+        if not DaraCore.is_null(request.role_arn):
+            body['roleArn'] = request.role_arn
+        if not DaraCore.is_null(request.user_arns):
+            body['userArns'] = request.user_arns
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'RevokeRoleFromUsers',
+            version = '2023-08-08',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/auth/roles/revoke',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.RevokeRoleFromUsersResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def revoke_role_from_users_with_options_async(
+        self,
+        request: main_models.RevokeRoleFromUsersRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.RevokeRoleFromUsersResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.region_id):
+            query['regionId'] = request.region_id
+        body = {}
+        if not DaraCore.is_null(request.role_arn):
+            body['roleArn'] = request.role_arn
+        if not DaraCore.is_null(request.user_arns):
+            body['userArns'] = request.user_arns
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'RevokeRoleFromUsers',
+            version = '2023-08-08',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/auth/roles/revoke',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.RevokeRoleFromUsersResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def revoke_role_from_users(
+        self,
+        request: main_models.RevokeRoleFromUsersRequest,
+    ) -> main_models.RevokeRoleFromUsersResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.revoke_role_from_users_with_options(request, headers, runtime)
+
+    async def revoke_role_from_users_async(
+        self,
+        request: main_models.RevokeRoleFromUsersRequest,
+    ) -> main_models.RevokeRoleFromUsersResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.revoke_role_from_users_with_options_async(request, headers, runtime)
+
     def start_cache_cluster_with_options(
         self,
         cache_cluster_id: str,

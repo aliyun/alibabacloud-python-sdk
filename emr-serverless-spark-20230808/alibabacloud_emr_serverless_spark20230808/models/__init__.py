@@ -243,6 +243,12 @@ from ._query_apm_grafana_data_response import QueryApmGrafanaDataResponse
 from ._refresh_livy_compute_token_request import RefreshLivyComputeTokenRequest
 from ._refresh_livy_compute_token_response_body import RefreshLivyComputeTokenResponseBody
 from ._refresh_livy_compute_token_response import RefreshLivyComputeTokenResponse
+from ._remove_member_request import RemoveMemberRequest
+from ._remove_member_response_body import RemoveMemberResponseBody
+from ._remove_member_response import RemoveMemberResponse
+from ._revoke_role_from_users_request import RevokeRoleFromUsersRequest
+from ._revoke_role_from_users_response_body import RevokeRoleFromUsersResponseBody
+from ._revoke_role_from_users_response import RevokeRoleFromUsersResponse
 from ._start_cache_cluster_request import StartCacheClusterRequest
 from ._start_cache_cluster_response_body import StartCacheClusterResponseBody
 from ._start_cache_cluster_response import StartCacheClusterResponse
@@ -707,6 +713,12 @@ __all__ = [
     RefreshLivyComputeTokenRequest,
     RefreshLivyComputeTokenResponseBody,
     RefreshLivyComputeTokenResponse,
+    RemoveMemberRequest,
+    RemoveMemberResponseBody,
+    RemoveMemberResponse,
+    RevokeRoleFromUsersRequest,
+    RevokeRoleFromUsersResponseBody,
+    RevokeRoleFromUsersResponse,
     StartCacheClusterRequest,
     StartCacheClusterResponseBody,
     StartCacheClusterResponse,

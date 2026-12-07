@@ -13,6 +13,8 @@ class AddMembersRequest(DaraModel):
         workspace_id: str = None,
         region_id: str = None,
     ):
+        # The list of member ARNs.
+        # 
         # This parameter is required.
         self.member_arns = member_arns
         # The workspace ID.

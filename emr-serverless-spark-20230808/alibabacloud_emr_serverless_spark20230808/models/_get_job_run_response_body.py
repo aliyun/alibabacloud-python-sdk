@@ -85,9 +85,9 @@ class GetJobRunResponseBodyJobRun(DaraModel):
         # 
         # - PYTHON
         self.code_type = code_type
-        # The configuration overrides for the Spark job run.
+        # The configuration overrides for the Spark job.
         self.configuration_overrides = configuration_overrides
-        # The version displayed in the console.
+        # The version actually displayed in the console.
         self.display_release_version = display_release_version
         # The end time of the job run. The value is a UNIX timestamp in milliseconds.
         self.end_time = end_time
@@ -95,31 +95,31 @@ class GetJobRunResponseBodyJobRun(DaraModel):
         self.environment_id = environment_id
         # The execution timeout period.
         self.execution_timeout_seconds = execution_timeout_seconds
-        # The timestamp in milliseconds when the resources become ready, indicating the first report time. The first report time takes precedence. If it is empty, the job report time is used as a fallback. If neither has a value, null is returned.
+        # The timestamp in milliseconds when the resources are ready, which is the first report time. If the first report time is empty, the job report time is used. If both are empty, null is returned.
         self.first_report_time = first_report_time
-        # Specifies whether the Fusion engine acceleration is enabled.
+        # Specifies whether Fusion engine acceleration is enabled.
         self.fusion = fusion
         # The information about the Spark driver.
         self.job_driver = job_driver
         # The job run ID.
         self.job_run_id = job_run_id
-        # The execution log path.
+        # The path to the execution log.
         self.log = log
-        # The job run name.
+        # The name of the job run.
         self.name = name
         # The download URL of the notebook file. This parameter is returned only when the job type is NOTEBOOK.
         self.notebook_access_url = notebook_access_url
         # The priority of the job run.
         self.priority = priority
-        # The database engine version of the Spark DPI engine for the node.
+        # The Spark DPI engine version used to run the job.
         self.release_version = release_version
         # The UID of the user who created the job run.
         self.resource_owner_id = resource_owner_id
-        # The name of the resource queue for the job run.
+        # The name of the queue used to run the job.
         self.resource_queue_id = resource_queue_id
         # The resource startup duration in milliseconds, which is calculated by subtracting the first submission time from the resource ready time. If the first submission time or the resource ready time is missing, or if the calculation result is negative, null is returned instead of 0.
         self.resource_startup_duration_ms = resource_startup_duration_ms
-        # The job run duration in milliseconds, which is calculated by subtracting the resource ready time from the job end time. If the job has not ended, the current time is used. If the resource ready time is missing or the calculation result is negative, null is returned instead of 0.
+        # The job run duration in milliseconds, which is calculated by subtracting the resource ready time from the job end time. If the job is not ended, the current time is used. If the resource ready time is missing or the calculation result is negative, null is returned instead of 0.
         self.run_duration_ms = run_duration_ms
         # The state of the job run.
         self.state = state
@@ -348,7 +348,10 @@ class GetJobRunResponseBodyJobRunTokenDetails(DaraModel):
         self,
         enable_thinking: str = None,
         input_modality: str = None,
+        item_code: str = None,
+        meter_kind: str = None,
         model_name: str = None,
+        quantity: int = None,
         token_range: str = None,
         token_source: str = None,
         token_used: int = None,
@@ -357,9 +360,15 @@ class GetJobRunResponseBodyJobRunTokenDetails(DaraModel):
         self.enable_thinking = enable_thinking
         # The input modality.
         self.input_modality = input_modality
-        # The model name.
+        # The metering item.
+        self.item_code = item_code
+        # The metering type. Valid values: LANGUAGE, EMBEDDING, COUNT, MULTI, BATCH, ASR, TTS, and REQUEST.
+        self.meter_kind = meter_kind
+        # The name of the model.
         self.model_name = model_name
-        # The input token range.
+        # The quantity.
+        self.quantity = quantity
+        # The range of input tokens.
         self.token_range = token_range
         # The source of the tokens, such as input or output.
         self.token_source = token_source
@@ -380,8 +389,17 @@ class GetJobRunResponseBodyJobRunTokenDetails(DaraModel):
         if self.input_modality is not None:
             result['inputModality'] = self.input_modality
 
+        if self.item_code is not None:
+            result['itemCode'] = self.item_code
+
+        if self.meter_kind is not None:
+            result['meterKind'] = self.meter_kind
+
         if self.model_name is not None:
             result['modelName'] = self.model_name
+
+        if self.quantity is not None:
+            result['quantity'] = self.quantity
 
         if self.token_range is not None:
             result['tokenRange'] = self.token_range
@@ -402,8 +420,17 @@ class GetJobRunResponseBodyJobRunTokenDetails(DaraModel):
         if m.get('inputModality') is not None:
             self.input_modality = m.get('inputModality')
 
+        if m.get('itemCode') is not None:
+            self.item_code = m.get('itemCode')
+
+        if m.get('meterKind') is not None:
+            self.meter_kind = m.get('meterKind')
+
         if m.get('modelName') is not None:
             self.model_name = m.get('modelName')
+
+        if m.get('quantity') is not None:
+            self.quantity = m.get('quantity')
 
         if m.get('tokenRange') is not None:
             self.token_range = m.get('tokenRange')
