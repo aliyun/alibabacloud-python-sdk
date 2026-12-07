@@ -152,17 +152,17 @@ class ListCrossRegionReplicationsResponseBodyDataCrossRegionReplications(DaraMod
     ):
         # The ID of the backup region for the replication task.
         self.backup_region = backup_region
-        # The time when the replication task was created. The time is displayed in UTC+8 in the yyyy-MM-dd HH:mm:ss format.
+        # The creation time of the replication task. The time is displayed in UTC+8 in the yyyy-MM-dd HH:mm:ss format.
         self.create_time = create_time
         # The ID of the cross-region replication task.
         self.id = id
-        # The time when the last security snapshot was backed up. The time is displayed in UTC+8 in the yyyy-MM-dd HH:mm:ss format.
+        # The time of the most recent backup security snapshot. The time is displayed in UTC+8 in the yyyy-MM-dd HH:mm:ss format.
         self.last_backup_time = last_backup_time
         # The name of the MaxCompute project that serves as the replication source.
         self.project_name = project_name
         # The ID of the region where the source project resides.
         self.region = region
-        # The cross-region replication traffic of the task on the current day.
+        # The cross-region replication transfer volume of the task on the current day.
         self.rep_flow_data_size = rep_flow_data_size
         # The amount of data replicated in the backup region.
         self.replicated_data_size = replicated_data_size

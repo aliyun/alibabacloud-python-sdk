@@ -13,7 +13,7 @@ class DeleteCrossRegionReplicationResponseBody(DaraModel):
         http_code: int = None,
         request_id: str = None,
     ):
-        # Returns success when the request succeeds.
+        # The value returned when the request succeeds. The value is success.
         self.data = data
         # The error code returned when the request fails.
         self.error_code = error_code
@@ -21,7 +21,7 @@ class DeleteCrossRegionReplicationResponseBody(DaraModel):
         self.error_msg = error_msg
         # The HTTP status code of the request.
         self.http_code = http_code
-        # The unique identifier of the request. Provide this value for troubleshooting.
+        # The unique identifier of the request. You can provide this value for troubleshooting.
         self.request_id = request_id
 
     def validate(self):

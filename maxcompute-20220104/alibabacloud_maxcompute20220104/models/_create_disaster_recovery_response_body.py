@@ -15,7 +15,7 @@ class CreateDisasterRecoveryResponseBody(DaraModel):
     ):
         # The zone-disaster recovery configuration ID of the project returned after the creation succeeds. The data type is long.
         self.data = data
-        # The error code returned when the request fails. For example, ILLEGAL_ARGUMENT is returned when the region of the project cannot be determined.
+        # The error code returned when the request fails. For example, ILLEGAL_ARGUMENT is returned when the project region cannot be determined.
         self.error_code = error_code
         # The error message returned when the request fails.
         self.error_msg = error_msg

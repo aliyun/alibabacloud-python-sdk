@@ -9,7 +9,7 @@ class DeleteDisasterRecoveryRequest(DaraModel):
         self,
         tenant_id: str = None,
     ):
-        # This parameter is optional. The server uses the tenant ID associated with the current request identity to verify project ownership. Specifying this parameter does not change the tenant that performs the operation.
+        # This parameter is optional. The server uses the tenant ID associated with the current request identity to verify project ownership. Specifying this parameter does not change the tenant to which the operation belongs.
         self.tenant_id = tenant_id
 
     def validate(self):

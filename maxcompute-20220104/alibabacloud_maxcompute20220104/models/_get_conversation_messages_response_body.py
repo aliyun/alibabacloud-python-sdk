@@ -18,11 +18,11 @@ class GetConversationMessagesResponseBody(DaraModel):
     ):
         # The conversation message history and pagination information.
         self.data = data
-        # The error code. This field is not returned if the call is successful. If the call fails, a specific error code is returned to help identify the cause of the error.
+        # The error code. This field is not returned when the call is successful. When the call fails, a specific error code is returned to help identify the cause of the error.
         self.error_code = error_code
-        # The error message. This field is not returned if the call is successful. If the call fails, a human-readable error description is returned.
+        # The error message. This field is not returned when the call is successful. When the call fails, a human-readable error description is returned.
         self.error_msg = error_msg
-        # The business status code. This field is not returned if the call is successful. If the call fails, the corresponding HTTP error code is returned, such as 400, 403, 404, or 500.
+        # The business status code. This field is not returned when the call is successful. When the call fails, the corresponding HTTP error code is returned, such as 400, 403, 404, or 500.
         self.http_code = http_code
         # The request ID, which uniquely identifies the request and can be used for troubleshooting and log correlation.
         self.request_id = request_id
@@ -88,15 +88,15 @@ class GetConversationMessagesResponseBodyData(DaraModel):
         self.messages = messages
         # The pagination token for the next page. An empty string indicates that no more data is available.
         self.next_token = next_token
-        # The refresh result of the analysis runs for the current read operation. This field is returned only when the refreshRuns request parameter is set to true. It indicates the freshness of the refresh for the current read operation and does not represent the execution result of the analysis job itself.
+        # The refresh results of the analysis runs for the current read operation. This field is returned only when the refreshRuns request parameter is set to true. It indicates the freshness of the refresh for the current read operation and does not represent the execution results of the analysis jobs themselves.
         self.run_refresh = run_refresh
         # The current status of the conversation. Valid values:
         # - idle: Idle.
         # - running: Running.
-        # - waiting_approval: Waiting for approval.
+        # - waiting_approval: Waiting for confirmation.
         # - completed: Completed.
         # - failed: Failed.
-        # - cancelled: Cancelled.
+        # - cancelled: Canceled.
         self.status = status
 
     def validate(self):
@@ -161,7 +161,7 @@ class GetConversationMessagesResponseBodyDataRunRefresh(DaraModel):
         status: str = None,
         unconfirmed_run_ids: List[str] = None,
     ):
-        # The list of IDs for successfully refreshed runs. A maximum of five IDs are returned.
+        # The list of IDs for the runs that were successfully refreshed. A maximum of five IDs are returned.
         self.refreshed_run_ids = refreshed_run_ids
         # The refresh status. Valid values:
         # - refreshed: Refreshed.
@@ -169,7 +169,7 @@ class GetConversationMessagesResponseBodyDataRunRefresh(DaraModel):
         # - unconfirmed: Unconfirmed.
         # - not_needed: No refresh needed.
         self.status = status
-        # The list of IDs for runs whose latest status could not be confirmed. A maximum of five IDs are returned.
+        # The list of IDs for the runs whose latest status could not be confirmed. A maximum of five IDs are returned.
         self.unconfirmed_run_ids = unconfirmed_run_ids
 
     def validate(self):
@@ -235,7 +235,7 @@ class GetConversationMessagesResponseBodyDataMessages(DaraModel):
         self.id = id
         # The name of the MaxCompute project associated with the message. This field is an empty string if no project is associated.
         self.project_name = project_name
-        # The role of the message sender. Valid values:
+        # The role of the message. Valid values:
         # - user: User message.
         # - assistant: Agent reply.
         self.role = role
@@ -243,16 +243,16 @@ class GetConversationMessagesResponseBodyDataMessages(DaraModel):
         # - running: Generating.
         # - completed: Completed.
         # - failed: Failed.
-        # - cancelled: Cancelled.
+        # - cancelled: Canceled.
         # - partial: Partially completed.
         self.status = status
-        # The list of message timeline entries, which record text snippets and content block references in chronological order to restore the complete display of the message.
+        # The list of message timeline entries, which record text segments and content block references in chronological order to restore the complete display of the message.
         self.timeline = timeline
         # The ID of the turn to which the message belongs. Messages generated from the same request share the same turn ID.
         self.turn_id = turn_id
-        # The workflow stage result associated with the current message. The workflowId field identifies the workflow, and the stage field identifies the stage. The remaining fields are determined by the workflow and stage. For example, during the planning stage of text deduplication, the collected configurations and the parameters that still need to be provided are returned.
+        # The workflow stage results associated with the current message. The workflowId field identifies the workflow, and the stage field identifies the stage. The remaining fields are determined by the workflow and stage. For example, during the planning stage of text deduplication, the collected configurations and the parameters that still need to be provided are returned.
         self.workflow_result = workflow_result
-        # The data format version of the workflow result, which is used to parse the workflowResult field. The current version is 1.
+        # The data format version of the workflow results, which is used to parse workflowResult. The current version is 1.
         self.workflow_result_version = workflow_result_version
 
     def validate(self):
@@ -388,9 +388,9 @@ class GetConversationMessagesResponseBodyDataMessagesCommandSelection(DaraModel)
         self.status = status
         # The ID of the turn to which the command selection belongs.
         self.turn_id = turn_id
-        # The workflow plan draft saved for the current conversation turn. The plan field contains the collected configurations, the missing field lists the parameters that still need to be provided, and the planVersion field identifies the saved plan version.
+        # The workflow plan draft saved for the current conversation turn. The plan field contains the collected configurations, the missing field lists the parameters that still need to be provided, and the planVersion field identifies the version of the saved plan.
         self.workflow_draft = workflow_draft
-        # The workflow execution information for the current conversation turn. The executionId field identifies the current execution, the planVersion field associates the plan used, the action field indicates the executed operation, and the status field indicates whether the execution is accepted, started, or succeeded.
+        # The workflow execution information for the current conversation turn. The executionId field identifies the current execution, the planVersion field associates the execution with the plan used, the action field indicates the executed operation, and the status field indicates whether the execution is accepted, started, or succeeded.
         self.workflow_execution = workflow_execution
         # The ID of the Solutions workflow associated with the command.
         self.workflow_id = workflow_id
@@ -477,7 +477,7 @@ class GetConversationMessagesResponseBodyDataMessagesBlocks(DaraModel):
     ):
         # The text content of the content block.
         self.content = content
-        # The structured data of the content block, which varies depending on the type. For example, a progress block contains tool references, input and output, and execution duration, while an action block contains the details of the pending confirmation operation.
+        # The structured data of the content block, which varies depending on the type. For example, a progress block contains tool references, inputs and outputs, and execution duration, while an action block contains the details of the pending confirmation operation.
         self.data = data
         # The content block ID.
         self.id = id
@@ -490,7 +490,7 @@ class GetConversationMessagesResponseBodyDataMessagesBlocks(DaraModel):
         # - running: Running.
         # - completed: Completed.
         # - error: Error.
-        # - cancelled: Cancelled.
+        # - cancelled: Canceled.
         # - required: Pending confirmation.
         # - resolved: Resolved.
         # - rejected: Rejected.

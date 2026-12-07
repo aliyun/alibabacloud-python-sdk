@@ -13,15 +13,15 @@ class SwitchCrossRegionReplicationResponseBody(DaraModel):
         http_code: int = None,
         request_id: str = None,
     ):
-        # The value ok returned when the request is processed successfully. This value is returned when the switchover is completed, the project has no replication tasks, or the tasks have already been switched.
+        # Returns ok if the request is processed successfully. This value is returned when the switchover is completed, the project has no replication tasks, or the tasks have already been switched.
         self.data = data
         # The error code returned when the request fails.
         self.error_code = error_code
         # The error message returned when the request fails.
         self.error_msg = error_msg
-        # The HTTP status code of the request. The value is 200 if the request succeeds.
+        # The HTTP status code of the request. A value of 200 indicates that the request is successful.
         self.http_code = http_code
-        # The unique identifier of the request. You can provide this value for troubleshooting.
+        # The unique identifier of the request. Provide this value for troubleshooting.
         self.request_id = request_id
 
     def validate(self):

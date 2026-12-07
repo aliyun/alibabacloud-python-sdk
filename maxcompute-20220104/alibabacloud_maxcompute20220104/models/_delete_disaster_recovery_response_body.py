@@ -13,13 +13,13 @@ class DeleteDisasterRecoveryResponseBody(DaraModel):
         http_code: int = None,
         request_id: str = None,
     ):
-        # The data returned when the request is successful. The value is success. This value is also returned if the project passes the tenant ownership check but has no disaster recovery configuration.
+        # The returned data. The value is success if the request is processed successfully. This value is also returned if the project passes the tenant ownership check but has no disaster recovery configuration.
         self.data = data
-        # The error code returned when the request fails. For example, if you request to disable disaster recovery during initialization, ILLEGAL_REQUEST is returned.
+        # The error code returned when the request fails. For example, if you request to disable disaster recovery while it is being initialized, ILLEGAL_REQUEST is returned.
         self.error_code = error_code
         # The error message returned when the request fails.
         self.error_msg = error_msg
-        # The HTTP status code of the request. The value is 200 if the request is successful, or 400 if disaster recovery initialization is in progress.
+        # The HTTP status code of the request. The value is 200 if the request is successful, or 400 if disaster recovery is being initialized.
         self.http_code = http_code
         # The unique identifier of the request. You can provide this value for troubleshooting.
         self.request_id = request_id

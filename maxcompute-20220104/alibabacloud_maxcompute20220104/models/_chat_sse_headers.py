@@ -14,7 +14,7 @@ class ChatSseHeaders(DaraModel):
         x_acs_accept_language: str = None,
     ):
         self.common_headers = common_headers
-        # The credential used to verify the ownership of the AccessKey (AK) identity. This parameter is automatically injected by the POP gateway during request forwarding. Callers do not need to pass this parameter.
+        # The credential used to verify the AccessKey identity ownership. This parameter is automatically injected by the POP gateway when forwarding requests. Callers do not need to specify this parameter.
         self.ak_proven = ak_proven
         # The language of the reply. Valid values: zh-CN (default, Chinese) and en (English). Language values starting with en are processed as English. Values such as zh, zh-CN, zh-Hans, and zh-SG are processed as Chinese. Other values fall back to Chinese.
         self.x_acs_accept_language = x_acs_accept_language

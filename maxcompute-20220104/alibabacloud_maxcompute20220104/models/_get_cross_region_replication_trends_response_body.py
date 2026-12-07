@@ -16,7 +16,7 @@ class GetCrossRegionReplicationTrendsResponseBody(DaraModel):
         http_code: int = None,
         request_id: str = None,
     ):
-        # The query result, which contains a list of daily cross-region replication trends.
+        # The query result, which includes a list of daily cross-region replication trends.
         self.data = data
         # The error code returned when the request fails. If the date is not a valid yyyy-MM-dd date, ILLEGAL_ARGUMENT is returned.
         self.error_code = error_code
@@ -78,7 +78,7 @@ class GetCrossRegionReplicationTrendsResponseBodyData(DaraModel):
         self,
         cross_region_replication_trends: List[main_models.GetCrossRegionReplicationTrendsResponseBodyDataCrossRegionReplicationTrends] = None,
     ):
-        # The list of cross-region replication trend records. If no matching replication tasks exist, the list is empty.
+        # The list of cross-region replication trend records. If no matching replication tasks are found, the list is empty.
         self.cross_region_replication_trends = cross_region_replication_trends
 
     def validate(self):
@@ -118,15 +118,15 @@ class GetCrossRegionReplicationTrendsResponseBodyDataCrossRegionReplicationTrend
         replication_flow_size: int = None,
         total_data_size: int = None,
     ):
-        # The statistical date to which the trend record belongs.
+        # The date to which the trend record belongs.
         self.date_time = date_time
         # The name of the MaxCompute project that serves as the replication source.
         self.project_name = project_name
-        # The amount of replicated data in the backup region on the statistical date.
+        # The volume of replicated data in the backup region for the date.
         self.replicated_data_size = replicated_data_size
-        # The cross-region replication traffic corresponding to the trend record. If no transmission record is matched for the day within the query range, 0 is returned.
+        # The cross-region replication traffic for the trend record. If no transmission records are found for the date within the query range, 0 is returned.
         self.replication_flow_size = replication_flow_size
-        # The total data volume of the source project on the statistical date.
+        # The total data volume of the source project for the date.
         self.total_data_size = total_data_size
 
     def validate(self):

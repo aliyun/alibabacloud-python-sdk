@@ -2,6 +2,8 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
+from ._data_az_status_detail_value import DataAzStatusDetailValue
+from ._data_disaster_recoveries_az_status_detail_value import DataDisasterRecoveriesAzStatusDetailValue
 from ._add_image_request import AddImageRequest
 from ._add_image_response_body import AddImageResponseBody
 from ._add_image_response import AddImageResponse
@@ -172,18 +174,32 @@ from ._get_conversation_messages_response import GetConversationMessagesResponse
 from ._get_cross_region_replication_trends_request import GetCrossRegionReplicationTrendsRequest
 from ._get_cross_region_replication_trends_response_body import GetCrossRegionReplicationTrendsResponseBody
 from ._get_cross_region_replication_trends_response import GetCrossRegionReplicationTrendsResponse
+from ._get_diagnosis_count_request import GetDiagnosisCountRequest
+from ._get_diagnosis_count_response_body import GetDiagnosisCountResponseBody
+from ._get_diagnosis_count_response import GetDiagnosisCountResponse
+from ._get_disaster_recovery_request import GetDisasterRecoveryRequest
+from ._get_disaster_recovery_response_body import GetDisasterRecoveryResponseBody
+from ._get_disaster_recovery_response import GetDisasterRecoveryResponse
 from ._get_ecs_quota_usage_request import GetEcsQuotaUsageRequest
 from ._get_ecs_quota_usage_response_body import GetEcsQuotaUsageResponseBody
 from ._get_ecs_quota_usage_response import GetEcsQuotaUsageResponse
 from ._get_effective_plan_request import GetEffectivePlanRequest
 from ._get_effective_plan_response_body import GetEffectivePlanResponseBody
 from ._get_effective_plan_response import GetEffectivePlanResponse
+from ._get_error_msg_request import GetErrorMsgRequest
+from ._get_error_msg_shrink_request import GetErrorMsgShrinkRequest
+from ._get_error_msg_response_body import GetErrorMsgResponseBody
+from ._get_error_msg_response import GetErrorMsgResponse
 from ._get_exist_user_resource_region_request import GetExistUserResourceRegionRequest
 from ._get_exist_user_resource_region_response_body import GetExistUserResourceRegionResponseBody
 from ._get_exist_user_resource_region_response import GetExistUserResourceRegionResponse
 from ._get_function_info_request import GetFunctionInfoRequest
 from ._get_function_info_response_body import GetFunctionInfoResponseBody
 from ._get_function_info_response import GetFunctionInfoResponse
+from ._get_fuxi_sensor_request import GetFuxiSensorRequest
+from ._get_fuxi_sensor_shrink_request import GetFuxiSensorShrinkRequest
+from ._get_fuxi_sensor_response_body import GetFuxiSensorResponseBody
+from ._get_fuxi_sensor_response import GetFuxiSensorResponse
 from ._get_if_support_multi_az_request import GetIfSupportMultiAzRequest
 from ._get_if_support_multi_az_response_body import GetIfSupportMultiAzResponseBody
 from ._get_if_support_multi_az_response import GetIfSupportMultiAzResponse
@@ -217,6 +233,9 @@ from ._get_livy_server_response import GetLivyServerResponse
 from ._get_logview_download_url_request import GetLogviewDownloadUrlRequest
 from ._get_logview_download_url_response_body import GetLogviewDownloadUrlResponseBody
 from ._get_logview_download_url_response import GetLogviewDownloadUrlResponse
+from ._get_logview_table_download_url_request import GetLogviewTableDownloadUrlRequest
+from ._get_logview_table_download_url_response_body import GetLogviewTableDownloadUrlResponseBody
+from ._get_logview_table_download_url_response import GetLogviewTableDownloadUrlResponse
 from ._get_materialized_view_request import GetMaterializedViewRequest
 from ._get_materialized_view_response_body import GetMaterializedViewResponseBody
 from ._get_materialized_view_response import GetMaterializedViewResponse
@@ -226,6 +245,10 @@ from ._get_materialized_views_utility_response import GetMaterializedViewsUtilit
 from ._get_materialized_views_utility_by_project_request import GetMaterializedViewsUtilityByProjectRequest
 from ._get_materialized_views_utility_by_project_response_body import GetMaterializedViewsUtilityByProjectResponseBody
 from ._get_materialized_views_utility_by_project_response import GetMaterializedViewsUtilityByProjectResponse
+from ._get_matrix_by_parser_type_and_id_request import GetMatrixByParserTypeAndIdRequest
+from ._get_matrix_by_parser_type_and_id_shrink_request import GetMatrixByParserTypeAndIdShrinkRequest
+from ._get_matrix_by_parser_type_and_id_response_body import GetMatrixByParserTypeAndIdResponseBody
+from ._get_matrix_by_parser_type_and_id_response import GetMatrixByParserTypeAndIdResponse
 from ._get_metric_request import GetMetricRequest
 from ._get_metric_response_body import GetMetricResponseBody
 from ._get_metric_response import GetMetricResponse
@@ -263,6 +286,10 @@ from ._get_mv_recommendations_utility_by_project_response import GetMvRecommenda
 from ._get_network_link_request import GetNetworkLinkRequest
 from ._get_network_link_response_body import GetNetworkLinkResponseBody
 from ._get_network_link_response import GetNetworkLinkResponse
+from ._get_operation_history_request import GetOperationHistoryRequest
+from ._get_operation_history_shrink_request import GetOperationHistoryShrinkRequest
+from ._get_operation_history_response_body import GetOperationHistoryResponseBody
+from ._get_operation_history_response import GetOperationHistoryResponse
 from ._get_package_request import GetPackageRequest
 from ._get_package_response_body import GetPackageResponseBody
 from ._get_package_response import GetPackageResponse
@@ -305,6 +332,9 @@ from ._get_running_jobs_request import GetRunningJobsRequest
 from ._get_running_jobs_shrink_request import GetRunningJobsShrinkRequest
 from ._get_running_jobs_response_body import GetRunningJobsResponseBody
 from ._get_running_jobs_response import GetRunningJobsResponse
+from ._get_sqljob_diagnosis_request import GetSQLJobDiagnosisRequest
+from ._get_sqljob_diagnosis_response_body import GetSQLJobDiagnosisResponseBody
+from ._get_sqljob_diagnosis_response import GetSQLJobDiagnosisResponse
 from ._get_spark_session_request import GetSparkSessionRequest
 from ._get_spark_session_response_body import GetSparkSessionResponseBody
 from ._get_spark_session_response import GetSparkSessionResponse
@@ -342,9 +372,17 @@ from ._get_storage_summary_compared_request import GetStorageSummaryComparedRequ
 from ._get_storage_summary_compared_shrink_request import GetStorageSummaryComparedShrinkRequest
 from ._get_storage_summary_compared_response_body import GetStorageSummaryComparedResponseBody
 from ._get_storage_summary_compared_response import GetStorageSummaryComparedResponse
+from ._get_sub_status_history_request import GetSubStatusHistoryRequest
+from ._get_sub_status_history_shrink_request import GetSubStatusHistoryShrinkRequest
+from ._get_sub_status_history_response_body import GetSubStatusHistoryResponseBody
+from ._get_sub_status_history_response import GetSubStatusHistoryResponse
 from ._get_table_info_request import GetTableInfoRequest
 from ._get_table_info_response_body import GetTableInfoResponseBody
 from ._get_table_info_response import GetTableInfoResponse
+from ._get_task_type_request import GetTaskTypeRequest
+from ._get_task_type_shrink_request import GetTaskTypeShrinkRequest
+from ._get_task_type_response_body import GetTaskTypeResponseBody
+from ._get_task_type_response import GetTaskTypeResponse
 from ._get_tenant_request import GetTenantRequest
 from ._get_tenant_response_body import GetTenantResponseBody
 from ._get_tenant_response import GetTenantResponse
@@ -412,9 +450,24 @@ from ._list_compute_quota_plan_response import ListComputeQuotaPlanResponse
 from ._list_conversations_request import ListConversationsRequest
 from ._list_conversations_response_body import ListConversationsResponseBody
 from ._list_conversations_response import ListConversationsResponse
+from ._list_cross_region_rep_tables_request import ListCrossRegionRepTablesRequest
+from ._list_cross_region_rep_tables_response_body import ListCrossRegionRepTablesResponseBody
+from ._list_cross_region_rep_tables_response import ListCrossRegionRepTablesResponse
 from ._list_cross_region_replications_request import ListCrossRegionReplicationsRequest
 from ._list_cross_region_replications_response_body import ListCrossRegionReplicationsResponseBody
 from ._list_cross_region_replications_response import ListCrossRegionReplicationsResponse
+from ._list_disaster_recoveries_request import ListDisasterRecoveriesRequest
+from ._list_disaster_recoveries_response_body import ListDisasterRecoveriesResponseBody
+from ._list_disaster_recoveries_response import ListDisasterRecoveriesResponse
+from ._list_disaster_recovery_az_request import ListDisasterRecoveryAzRequest
+from ._list_disaster_recovery_az_response_body import ListDisasterRecoveryAzResponseBody
+from ._list_disaster_recovery_az_response import ListDisasterRecoveryAzResponse
+from ._list_disaster_recovery_partitions_request import ListDisasterRecoveryPartitionsRequest
+from ._list_disaster_recovery_partitions_response_body import ListDisasterRecoveryPartitionsResponseBody
+from ._list_disaster_recovery_partitions_response import ListDisasterRecoveryPartitionsResponse
+from ._list_disaster_recovery_tables_request import ListDisasterRecoveryTablesRequest
+from ._list_disaster_recovery_tables_response_body import ListDisasterRecoveryTablesResponseBody
+from ._list_disaster_recovery_tables_response import ListDisasterRecoveryTablesResponse
 from ._list_endpoint_by_region_request import ListEndpointByRegionRequest
 from ._list_endpoint_by_region_response_body import ListEndpointByRegionResponseBody
 from ._list_endpoint_by_region_response import ListEndpointByRegionResponse
@@ -504,6 +557,9 @@ from ._list_periodic_task_jobs_response import ListPeriodicTaskJobsResponse
 from ._list_periodic_tasks_request import ListPeriodicTasksRequest
 from ._list_periodic_tasks_response_body import ListPeriodicTasksResponseBody
 from ._list_periodic_tasks_response import ListPeriodicTasksResponse
+from ._list_project_dr_progress_request import ListProjectDrProgressRequest
+from ._list_project_dr_progress_response_body import ListProjectDrProgressResponseBody
+from ._list_project_dr_progress_response import ListProjectDrProgressResponse
 from ._list_project_mv_recommendations_request import ListProjectMvRecommendationsRequest
 from ._list_project_mv_recommendations_response_body import ListProjectMvRecommendationsResponseBody
 from ._list_project_mv_recommendations_response import ListProjectMvRecommendationsResponse
@@ -583,6 +639,10 @@ from ._list_vsw_zones_by_region_response import ListVswZonesByRegionResponse
 from ._livy_proxy_request import LivyProxyRequest
 from ._livy_proxy_response_body import LivyProxyResponseBody
 from ._livy_proxy_response import LivyProxyResponse
+from ._message_info_request import MessageInfoRequest
+from ._message_info_shrink_request import MessageInfoShrinkRequest
+from ._message_info_response_body import MessageInfoResponseBody
+from ._message_info_response import MessageInfoResponse
 from ._operate_odps_catalog_headers import OperateOdpsCatalogHeaders
 from ._operate_odps_catalog_request import OperateOdpsCatalogRequest
 from ._operate_odps_catalog_response_body import OperateOdpsCatalogResponseBody
@@ -643,6 +703,10 @@ from ._retry_mms_job_response import RetryMmsJobResponse
 from ._retry_mms_task_request import RetryMmsTaskRequest
 from ._retry_mms_task_response_body import RetryMmsTaskResponseBody
 from ._retry_mms_task_response import RetryMmsTaskResponse
+from ._save_logview_request import SaveLogviewRequest
+from ._save_logview_shrink_request import SaveLogviewShrinkRequest
+from ._save_logview_response_body import SaveLogviewResponseBody
+from ._save_logview_response import SaveLogviewResponse
 from ._set_table_storage_tier_request import SetTableStorageTierRequest
 from ._set_table_storage_tier_response_body import SetTableStorageTierResponseBody
 from ._set_table_storage_tier_response import SetTableStorageTierResponse
@@ -680,6 +744,9 @@ from ._tag_resources_response import TagResourcesResponse
 from ._trigger_mms_timer_request import TriggerMmsTimerRequest
 from ._trigger_mms_timer_response_body import TriggerMmsTimerResponseBody
 from ._trigger_mms_timer_response import TriggerMmsTimerResponse
+from ._trigger_sqljob_diagnosis_request import TriggerSQLJobDiagnosisRequest
+from ._trigger_sqljob_diagnosis_response_body import TriggerSQLJobDiagnosisResponseBody
+from ._trigger_sqljob_diagnosis_response import TriggerSQLJobDiagnosisResponse
 from ._untag_resources_request import UntagResourcesRequest
 from ._untag_resources_shrink_request import UntagResourcesShrinkRequest
 from ._untag_resources_response_body import UntagResourcesResponseBody
@@ -811,6 +878,7 @@ from ._get_conversation_messages_response_body import GetConversationMessagesRes
 from ._get_conversation_messages_response_body import GetConversationMessagesResponseBodyData
 from ._get_cross_region_replication_trends_response_body import GetCrossRegionReplicationTrendsResponseBodyDataCrossRegionReplicationTrends
 from ._get_cross_region_replication_trends_response_body import GetCrossRegionReplicationTrendsResponseBodyData
+from ._get_disaster_recovery_response_body import GetDisasterRecoveryResponseBodyData
 from ._get_ecs_quota_usage_response_body import GetEcsQuotaUsageResponseBodyDataPlot
 from ._get_ecs_quota_usage_response_body import GetEcsQuotaUsageResponseBodyData
 from ._get_effective_plan_response_body import GetEffectivePlanResponseBodyDataQuotaBillingPolicy
@@ -932,6 +1000,8 @@ from ._get_role_acl_response_body import GetRoleAclResponseBodyData
 from ._get_role_acl_on_object_response_body import GetRoleAclOnObjectResponseBodyData
 from ._get_running_jobs_response_body import GetRunningJobsResponseBodyDataRunningJobInfoList
 from ._get_running_jobs_response_body import GetRunningJobsResponseBodyData
+from ._get_sqljob_diagnosis_response_body import GetSQLJobDiagnosisResponseBodyDataSceneResults
+from ._get_sqljob_diagnosis_response_body import GetSQLJobDiagnosisResponseBodyData
 from ._get_spark_session_response_body import GetSparkSessionResponseBodyData
 from ._get_speed_response_body import GetSpeedResponseBodyDataDetailValue
 from ._get_speed_response_body import GetSpeedResponseBodyDataDetail
@@ -1002,8 +1072,19 @@ from ._list_compute_quota_plan_response_body import ListComputeQuotaPlanResponse
 from ._list_conversations_response_body import ListConversationsResponseBodyDataConversationsMetadata
 from ._list_conversations_response_body import ListConversationsResponseBodyDataConversations
 from ._list_conversations_response_body import ListConversationsResponseBodyData
+from ._list_cross_region_rep_tables_response_body import ListCrossRegionRepTablesResponseBodyDataCrossRegionRepTables
+from ._list_cross_region_rep_tables_response_body import ListCrossRegionRepTablesResponseBodyData
 from ._list_cross_region_replications_response_body import ListCrossRegionReplicationsResponseBodyDataCrossRegionReplications
 from ._list_cross_region_replications_response_body import ListCrossRegionReplicationsResponseBodyData
+from ._list_disaster_recoveries_response_body import ListDisasterRecoveriesResponseBodyDataDisasterRecoveries
+from ._list_disaster_recoveries_response_body import ListDisasterRecoveriesResponseBodyData
+from ._list_disaster_recovery_az_response_body import ListDisasterRecoveryAzResponseBodyDataDisasterRecoveriesAvailableZonesStatus
+from ._list_disaster_recovery_az_response_body import ListDisasterRecoveryAzResponseBodyDataDisasterRecoveriesAvailableZones
+from ._list_disaster_recovery_az_response_body import ListDisasterRecoveryAzResponseBodyData
+from ._list_disaster_recovery_partitions_response_body import ListDisasterRecoveryPartitionsResponseBodyDataDisasterRecoveriesPartitions
+from ._list_disaster_recovery_partitions_response_body import ListDisasterRecoveryPartitionsResponseBodyData
+from ._list_disaster_recovery_tables_response_body import ListDisasterRecoveryTablesResponseBodyDataDisasterRecoveriesTables
+from ._list_disaster_recovery_tables_response_body import ListDisasterRecoveryTablesResponseBodyData
 from ._list_endpoint_by_region_response_body import ListEndpointByRegionResponseBodyDataClassic
 from ._list_endpoint_by_region_response_body import ListEndpointByRegionResponseBodyDataExternal
 from ._list_endpoint_by_region_response_body import ListEndpointByRegionResponseBodyDataVpc
@@ -1074,6 +1155,8 @@ from ._list_periodic_task_jobs_response_body import ListPeriodicTaskJobsResponse
 from ._list_periodic_task_jobs_response_body import ListPeriodicTaskJobsResponseBodyData
 from ._list_periodic_tasks_response_body import ListPeriodicTasksResponseBodyDataDataList
 from ._list_periodic_tasks_response_body import ListPeriodicTasksResponseBodyData
+from ._list_project_dr_progress_response_body import ListProjectDrProgressResponseBodyDataDisasterRecoveriesProgress
+from ._list_project_dr_progress_response_body import ListProjectDrProgressResponseBodyData
 from ._list_project_mv_recommendations_response_body import ListProjectMvRecommendationsResponseBodyDataMvRecommendationList
 from ._list_project_mv_recommendations_response_body import ListProjectMvRecommendationsResponseBodyData
 from ._list_project_users_response_body import ListProjectUsersResponseBodyDataUsers
@@ -1206,6 +1289,7 @@ from ._sum_storage_metrics_by_date_response_body import SumStorageMetricsByDateR
 from ._sum_storage_metrics_by_type_response_body import SumStorageMetricsByTypeResponseBodyDataDailyStorageMetrics
 from ._sum_storage_metrics_by_type_response_body import SumStorageMetricsByTypeResponseBodyData
 from ._tag_resources_request import TagResourcesRequestTag
+from ._trigger_sqljob_diagnosis_response_body import TriggerSQLJobDiagnosisResponseBodyData
 from ._update_compute_quota_plan_request import UpdateComputeQuotaPlanRequestQuotaParameter
 from ._update_compute_quota_plan_request import UpdateComputeQuotaPlanRequestQuotaSubQuotaInfoListParameter
 from ._update_compute_quota_plan_request import UpdateComputeQuotaPlanRequestQuotaSubQuotaInfoList
@@ -1220,6 +1304,8 @@ from ._update_project_basic_meta_request import UpdateProjectBasicMetaRequestPro
 from ._update_project_basic_meta_request import UpdateProjectBasicMetaRequestProperties
 
 __all__ = [
+    DataAzStatusDetailValue,
+    DataDisasterRecoveriesAzStatusDetailValue,
     AddImageRequest,
     AddImageResponseBody,
     AddImageResponse,
@@ -1390,18 +1476,32 @@ __all__ = [
     GetCrossRegionReplicationTrendsRequest,
     GetCrossRegionReplicationTrendsResponseBody,
     GetCrossRegionReplicationTrendsResponse,
+    GetDiagnosisCountRequest,
+    GetDiagnosisCountResponseBody,
+    GetDiagnosisCountResponse,
+    GetDisasterRecoveryRequest,
+    GetDisasterRecoveryResponseBody,
+    GetDisasterRecoveryResponse,
     GetEcsQuotaUsageRequest,
     GetEcsQuotaUsageResponseBody,
     GetEcsQuotaUsageResponse,
     GetEffectivePlanRequest,
     GetEffectivePlanResponseBody,
     GetEffectivePlanResponse,
+    GetErrorMsgRequest,
+    GetErrorMsgShrinkRequest,
+    GetErrorMsgResponseBody,
+    GetErrorMsgResponse,
     GetExistUserResourceRegionRequest,
     GetExistUserResourceRegionResponseBody,
     GetExistUserResourceRegionResponse,
     GetFunctionInfoRequest,
     GetFunctionInfoResponseBody,
     GetFunctionInfoResponse,
+    GetFuxiSensorRequest,
+    GetFuxiSensorShrinkRequest,
+    GetFuxiSensorResponseBody,
+    GetFuxiSensorResponse,
     GetIfSupportMultiAzRequest,
     GetIfSupportMultiAzResponseBody,
     GetIfSupportMultiAzResponse,
@@ -1435,6 +1535,9 @@ __all__ = [
     GetLogviewDownloadUrlRequest,
     GetLogviewDownloadUrlResponseBody,
     GetLogviewDownloadUrlResponse,
+    GetLogviewTableDownloadUrlRequest,
+    GetLogviewTableDownloadUrlResponseBody,
+    GetLogviewTableDownloadUrlResponse,
     GetMaterializedViewRequest,
     GetMaterializedViewResponseBody,
     GetMaterializedViewResponse,
@@ -1444,6 +1547,10 @@ __all__ = [
     GetMaterializedViewsUtilityByProjectRequest,
     GetMaterializedViewsUtilityByProjectResponseBody,
     GetMaterializedViewsUtilityByProjectResponse,
+    GetMatrixByParserTypeAndIdRequest,
+    GetMatrixByParserTypeAndIdShrinkRequest,
+    GetMatrixByParserTypeAndIdResponseBody,
+    GetMatrixByParserTypeAndIdResponse,
     GetMetricRequest,
     GetMetricResponseBody,
     GetMetricResponse,
@@ -1481,6 +1588,10 @@ __all__ = [
     GetNetworkLinkRequest,
     GetNetworkLinkResponseBody,
     GetNetworkLinkResponse,
+    GetOperationHistoryRequest,
+    GetOperationHistoryShrinkRequest,
+    GetOperationHistoryResponseBody,
+    GetOperationHistoryResponse,
     GetPackageRequest,
     GetPackageResponseBody,
     GetPackageResponse,
@@ -1523,6 +1634,9 @@ __all__ = [
     GetRunningJobsShrinkRequest,
     GetRunningJobsResponseBody,
     GetRunningJobsResponse,
+    GetSQLJobDiagnosisRequest,
+    GetSQLJobDiagnosisResponseBody,
+    GetSQLJobDiagnosisResponse,
     GetSparkSessionRequest,
     GetSparkSessionResponseBody,
     GetSparkSessionResponse,
@@ -1560,9 +1674,17 @@ __all__ = [
     GetStorageSummaryComparedShrinkRequest,
     GetStorageSummaryComparedResponseBody,
     GetStorageSummaryComparedResponse,
+    GetSubStatusHistoryRequest,
+    GetSubStatusHistoryShrinkRequest,
+    GetSubStatusHistoryResponseBody,
+    GetSubStatusHistoryResponse,
     GetTableInfoRequest,
     GetTableInfoResponseBody,
     GetTableInfoResponse,
+    GetTaskTypeRequest,
+    GetTaskTypeShrinkRequest,
+    GetTaskTypeResponseBody,
+    GetTaskTypeResponse,
     GetTenantRequest,
     GetTenantResponseBody,
     GetTenantResponse,
@@ -1630,9 +1752,24 @@ __all__ = [
     ListConversationsRequest,
     ListConversationsResponseBody,
     ListConversationsResponse,
+    ListCrossRegionRepTablesRequest,
+    ListCrossRegionRepTablesResponseBody,
+    ListCrossRegionRepTablesResponse,
     ListCrossRegionReplicationsRequest,
     ListCrossRegionReplicationsResponseBody,
     ListCrossRegionReplicationsResponse,
+    ListDisasterRecoveriesRequest,
+    ListDisasterRecoveriesResponseBody,
+    ListDisasterRecoveriesResponse,
+    ListDisasterRecoveryAzRequest,
+    ListDisasterRecoveryAzResponseBody,
+    ListDisasterRecoveryAzResponse,
+    ListDisasterRecoveryPartitionsRequest,
+    ListDisasterRecoveryPartitionsResponseBody,
+    ListDisasterRecoveryPartitionsResponse,
+    ListDisasterRecoveryTablesRequest,
+    ListDisasterRecoveryTablesResponseBody,
+    ListDisasterRecoveryTablesResponse,
     ListEndpointByRegionRequest,
     ListEndpointByRegionResponseBody,
     ListEndpointByRegionResponse,
@@ -1722,6 +1859,9 @@ __all__ = [
     ListPeriodicTasksRequest,
     ListPeriodicTasksResponseBody,
     ListPeriodicTasksResponse,
+    ListProjectDrProgressRequest,
+    ListProjectDrProgressResponseBody,
+    ListProjectDrProgressResponse,
     ListProjectMvRecommendationsRequest,
     ListProjectMvRecommendationsResponseBody,
     ListProjectMvRecommendationsResponse,
@@ -1801,6 +1941,10 @@ __all__ = [
     LivyProxyRequest,
     LivyProxyResponseBody,
     LivyProxyResponse,
+    MessageInfoRequest,
+    MessageInfoShrinkRequest,
+    MessageInfoResponseBody,
+    MessageInfoResponse,
     OperateOdpsCatalogHeaders,
     OperateOdpsCatalogRequest,
     OperateOdpsCatalogResponseBody,
@@ -1861,6 +2005,10 @@ __all__ = [
     RetryMmsTaskRequest,
     RetryMmsTaskResponseBody,
     RetryMmsTaskResponse,
+    SaveLogviewRequest,
+    SaveLogviewShrinkRequest,
+    SaveLogviewResponseBody,
+    SaveLogviewResponse,
     SetTableStorageTierRequest,
     SetTableStorageTierResponseBody,
     SetTableStorageTierResponse,
@@ -1898,6 +2046,9 @@ __all__ = [
     TriggerMmsTimerRequest,
     TriggerMmsTimerResponseBody,
     TriggerMmsTimerResponse,
+    TriggerSQLJobDiagnosisRequest,
+    TriggerSQLJobDiagnosisResponseBody,
+    TriggerSQLJobDiagnosisResponse,
     UntagResourcesRequest,
     UntagResourcesShrinkRequest,
     UntagResourcesResponseBody,
@@ -2029,6 +2180,7 @@ __all__ = [
     GetConversationMessagesResponseBodyData,
     GetCrossRegionReplicationTrendsResponseBodyDataCrossRegionReplicationTrends,
     GetCrossRegionReplicationTrendsResponseBodyData,
+    GetDisasterRecoveryResponseBodyData,
     GetEcsQuotaUsageResponseBodyDataPlot,
     GetEcsQuotaUsageResponseBodyData,
     GetEffectivePlanResponseBodyDataQuotaBillingPolicy,
@@ -2150,6 +2302,8 @@ __all__ = [
     GetRoleAclOnObjectResponseBodyData,
     GetRunningJobsResponseBodyDataRunningJobInfoList,
     GetRunningJobsResponseBodyData,
+    GetSQLJobDiagnosisResponseBodyDataSceneResults,
+    GetSQLJobDiagnosisResponseBodyData,
     GetSparkSessionResponseBodyData,
     GetSpeedResponseBodyDataDetailValue,
     GetSpeedResponseBodyDataDetail,
@@ -2220,8 +2374,19 @@ __all__ = [
     ListConversationsResponseBodyDataConversationsMetadata,
     ListConversationsResponseBodyDataConversations,
     ListConversationsResponseBodyData,
+    ListCrossRegionRepTablesResponseBodyDataCrossRegionRepTables,
+    ListCrossRegionRepTablesResponseBodyData,
     ListCrossRegionReplicationsResponseBodyDataCrossRegionReplications,
     ListCrossRegionReplicationsResponseBodyData,
+    ListDisasterRecoveriesResponseBodyDataDisasterRecoveries,
+    ListDisasterRecoveriesResponseBodyData,
+    ListDisasterRecoveryAzResponseBodyDataDisasterRecoveriesAvailableZonesStatus,
+    ListDisasterRecoveryAzResponseBodyDataDisasterRecoveriesAvailableZones,
+    ListDisasterRecoveryAzResponseBodyData,
+    ListDisasterRecoveryPartitionsResponseBodyDataDisasterRecoveriesPartitions,
+    ListDisasterRecoveryPartitionsResponseBodyData,
+    ListDisasterRecoveryTablesResponseBodyDataDisasterRecoveriesTables,
+    ListDisasterRecoveryTablesResponseBodyData,
     ListEndpointByRegionResponseBodyDataClassic,
     ListEndpointByRegionResponseBodyDataExternal,
     ListEndpointByRegionResponseBodyDataVpc,
@@ -2292,6 +2457,8 @@ __all__ = [
     ListPeriodicTaskJobsResponseBodyData,
     ListPeriodicTasksResponseBodyDataDataList,
     ListPeriodicTasksResponseBodyData,
+    ListProjectDrProgressResponseBodyDataDisasterRecoveriesProgress,
+    ListProjectDrProgressResponseBodyData,
     ListProjectMvRecommendationsResponseBodyDataMvRecommendationList,
     ListProjectMvRecommendationsResponseBodyData,
     ListProjectUsersResponseBodyDataUsers,
@@ -2424,6 +2591,7 @@ __all__ = [
     SumStorageMetricsByTypeResponseBodyDataDailyStorageMetrics,
     SumStorageMetricsByTypeResponseBodyData,
     TagResourcesRequestTag,
+    TriggerSQLJobDiagnosisResponseBodyData,
     UpdateComputeQuotaPlanRequestQuotaParameter,
     UpdateComputeQuotaPlanRequestQuotaSubQuotaInfoListParameter,
     UpdateComputeQuotaPlanRequestQuotaSubQuotaInfoList,

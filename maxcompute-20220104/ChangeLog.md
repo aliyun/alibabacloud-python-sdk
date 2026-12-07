@@ -1,3 +1,26 @@
+2026-12-07 Version: 8.2.0
+- Support API GetDiagnosisCount.
+- Support API GetDisasterRecovery.
+- Support API GetErrorMsg.
+- Support API GetFuxiSensor.
+- Support API GetLogviewTableDownloadUrl.
+- Support API GetMatrixByParserTypeAndId.
+- Support API GetOperationHistory.
+- Support API GetSQLJobDiagnosis.
+- Support API GetSubStatusHistory.
+- Support API GetTaskType.
+- Support API ListCrossRegionRepTables.
+- Support API ListDisasterRecoveries.
+- Support API ListDisasterRecoveryAz.
+- Support API ListDisasterRecoveryPartitions.
+- Support API ListDisasterRecoveryTables.
+- Support API ListProjectDrProgress.
+- Support API MessageInfo.
+- Support API SaveLogview.
+- Support API TriggerSQLJobDiagnosis.
+- Update API GetProject: add response parameters Body.data.ipWhiteList.pvlIdList.
+
+
 2026-12-04 Version: 8.1.0
 - Support API AddImage.
 - Support API AddMyFocusResource.

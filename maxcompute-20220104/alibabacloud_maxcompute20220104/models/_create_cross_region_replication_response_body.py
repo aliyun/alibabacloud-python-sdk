@@ -13,7 +13,7 @@ class CreateCrossRegionReplicationResponseBody(DaraModel):
         http_code: int = None,
         request_id: str = None,
     ):
-        # The ID of the cross-region replication task returned after the task is created.
+        # The ID of the cross-region replication task returned after the task is successfully created.
         self.data = data
         # The error code returned when the request fails.
         self.error_code = error_code
