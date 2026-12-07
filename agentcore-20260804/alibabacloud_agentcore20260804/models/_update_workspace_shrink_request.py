@@ -10,7 +10,7 @@ class UpdateWorkspaceShrinkRequest(DaraModel):
         body_shrink: str = None,
         client_token: str = None,
     ):
-        # The request body for updating a workspace.
+        # The update workspace request body.
         self.body_shrink = body_shrink
         # The client idempotency token.
         self.client_token = client_token

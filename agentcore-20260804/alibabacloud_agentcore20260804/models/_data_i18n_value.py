@@ -15,7 +15,7 @@ class DataI18nValue(DaraModel):
         self.description = description
         # The name of the MCP marketplace template in the language.
         self.name = name
-        # The instructions for the MCP marketplace template in the language.
+        # The usage instructions for the MCP marketplace template in the language.
         self.readme = readme
 
     def validate(self):

@@ -106,7 +106,7 @@ class ConvertMcpToFreeEditResponseBodyData(DaraModel):
         self.addresses = addresses
         # The custom tags. Multiple tags are supported.
         self.custom_tags = custom_tags
-        # The deployment configuration of the code-deployed MCP.
+        # The deployment configuration for the code-deployed MCP.
         self.deployment_config = deployment_config
         # The description of the MCP service.
         self.description = description
@@ -114,7 +114,7 @@ class ConvertMcpToFreeEditResponseBodyData(DaraModel):
         self.endpoint = endpoint
         # The name of the Function Compute function corresponding to the code-deployed MCP.
         self.function_name = function_name
-        # The source marketplace template for the MCP.
+        # The MCP source marketplace template.
         self.market_source = market_source
         # The MCP service ID.
         self.mcp_server_id = mcp_server_id
@@ -124,15 +124,15 @@ class ConvertMcpToFreeEditResponseBodyData(DaraModel):
         self.official_tag = official_tag
         # The MCP protocol.
         self.protocol = protocol
-        # The status of the MCP service.
+        # The MCP service status.
         self.status = status
         # The reason why the MCP service is in the current status.
         self.status_reason = status_reason
         # The template version and input schema bound to the MCP.
         self.template = template
-        # The MCP type, which can be DIRECT_PROXY (direct proxy), HTTP_TO_MCP (HTTP to MCP), or CODE_PACKAGE (code deployment).
+        # The MCP type. Valid values: DIRECT_PROXY (direct proxy), HTTP_TO_MCP (HTTP to MCP), and CODE_PACKAGE (code deployment).
         self.type = type
-        # Specifies whether the MCP is still subject to the usage constraints of the official template.
+        # Specifies whether the MCP is still constrained by the usage of the official template.
         self.usage_active = usage_active
 
     def validate(self):
@@ -270,7 +270,7 @@ class ConvertMcpToFreeEditResponseBodyDataTemplate(DaraModel):
         self.schema_version = schema_version
         # The template input schema, represented as a JSON Schema string.
         self.template_input_schema = template_input_schema
-        # Indicates whether an updated template version is available.
+        # Specifies whether an updated template version is available.
         self.update_available = update_available
 
     def validate(self):
@@ -322,7 +322,7 @@ class ConvertMcpToFreeEditResponseBodyDataMarketSource(DaraModel):
         self,
         market_item_id: str = None,
     ):
-        # The ID of the MCP marketplace template.
+        # The MCP marketplace template ID.
         self.market_item_id = market_item_id
 
     def validate(self):
@@ -363,7 +363,7 @@ class ConvertMcpToFreeEditResponseBodyDataDeploymentConfig(DaraModel):
         proxy_configuration: main_models.ConvertMcpToFreeEditResponseBodyDataDeploymentConfigProxyConfiguration = None,
         runtime_configuration: main_models.ConvertMcpToFreeEditResponseBodyDataDeploymentConfigRuntimeConfiguration = None,
     ):
-        # The MCP entry access control.
+        # The MCP entry access control configuration.
         self.access_control = access_control
         # The agent identity configuration.
         self.agent_identity_configuration = agent_identity_configuration
@@ -540,21 +540,21 @@ class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigRuntimeConfiguration(D
         port: int = None,
         timeout: int = None,
     ):
-        # The CPU specifications. Unit: cores. Default value: 0.25.
+        # The CPU capacity. Unit: cores. Default value: 0.25.
         self.cpu = cpu
-        # The unit is MB. Valid values: 512 and 10240.
+        # The size of the ephemeral disk. Unit: MB. Valid values: 512 and 10240.
         self.disk_size = disk_size
         # The environment variables.
         self.environment_variables = environment_variables
-        # The ARN of the RAM role used when user code accesses downstream Alibaba Cloud resources.
+        # The ARN of the RAM role used by user code to access downstream Alibaba Cloud resources.
         self.execution_role_arn = execution_role_arn
-        # Default value: 200.
+        # The maximum number of concurrent requests that can be processed by a single instance. Default value: 200.
         self.instance_concurrency = instance_concurrency
-        # The unit is MB. Default value: 512.
+        # The memory capacity. Unit: MB. Default value: 512.
         self.memory = memory
-        # Default value: 9000.
+        # The service port. Default value: 9000.
         self.port = port
-        # The unit is seconds. Default value: 300.
+        # The timeout period for the function. Unit: seconds. Default value: 300.
         self.timeout = timeout
 
     def validate(self):
@@ -742,7 +742,7 @@ class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigOssMountConfigurationM
         self.bucket_name = bucket_name
         # The path in the OSS bucket.
         self.bucket_path = bucket_path
-        # The OSS endpoint.
+        # The endpoint of the OSS service.
         self.endpoint = endpoint
         # The local mount directory.
         self.mount_dir = mount_dir
@@ -803,11 +803,11 @@ class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigNetworkConfiguration(D
     ):
         # The network mode.
         self.network_mode = network_mode
-        # The security group ID.
+        # The ID of the security group.
         self.security_group_id = security_group_id
         # The list of vSwitch IDs.
         self.v_switch_ids = v_switch_ids
-        # The VPC ID.
+        # The ID of the virtual private cloud (VPC).
         self.vpc_id = vpc_id
 
     def validate(self):
@@ -855,11 +855,11 @@ class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigNasConfiguration(DaraM
         mount_points: List[main_models.ConvertMcpToFreeEditResponseBodyDataDeploymentConfigNasConfigurationMountPoints] = None,
         user_id: int = None,
     ):
-        # The user group ID.
+        # The ID of the user group.
         self.group_id = group_id
         # The list of NAS mount points.
         self.mount_points = mount_points
-        # The user ID.
+        # The ID of the user that runs the function.
         self.user_id = user_id
 
     def validate(self):
@@ -909,11 +909,11 @@ class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigNasConfigurationMountP
         mount_dir: str = None,
         server_addr: str = None,
     ):
-        # Specifies whether to enable TLS.
+        # Specifies whether TLS is enabled.
         self.enable_tls = enable_tls
         # The local mount directory.
         self.mount_dir = mount_dir
-        # The NAS service address.
+        # The address of the NAS service.
         self.server_addr = server_addr
 
     def validate(self):
@@ -957,15 +957,15 @@ class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigMcpConfiguration(DaraM
         session_max_lifetime_seconds: int = None,
         session_mode: str = None,
     ):
-        # The MCP endpoint path, such as /mcp or /sse.
+        # The path of the MCP endpoint, such as /mcp or /sse.
         self.endpoint_path = endpoint_path
-        # Currently fixed at 1.
+        # The number of concurrent sessions per instance. Currently, this value is fixed at 1.
         self.session_concurrency_per_instance = session_concurrency_per_instance
-        # The unit is seconds. Default value: 1800.
+        # The idle timeout period for a session. Unit: seconds. Default value: 1800.
         self.session_idle_timeout_seconds = session_idle_timeout_seconds
-        # The unit is seconds. Default value: 21600.
+        # The maximum lifetime of a session. Unit: seconds. Default value: 21600.
         self.session_max_lifetime_seconds = session_max_lifetime_seconds
-        # Applicable only to StreamableHTTP. Default value for creation: STATEFUL. If omitted during an update, the original value is retained. STATELESS disables Function Compute (FC) session affinity, and the stdio gateway does not enable stateful mode. Native HTTP services must support stateless MCP themselves.
+        # The session mode. This parameter applies only to StreamableHTTP. Default value for creation: STATEFUL. If this parameter is omitted during an update, the original value is retained. A value of STATELESS disables FC session affinity, and the stdio gateway does not enable the stateful mode. Native HTTP services must support stateless MCP.
         self.session_mode = session_mode
 
     def validate(self):
@@ -1025,11 +1025,11 @@ class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigLogConfiguration(DaraM
         self.enable_instance_metrics = enable_instance_metrics
         # Specifies whether to collect request metrics.
         self.enable_request_metrics = enable_request_metrics
-        # The start rule for splitting Function Compute logs.
+        # The start rule for splitting FC logs.
         self.log_begin_rule = log_begin_rule
         # The name of the Logstore.
         self.logstore = logstore
-        # The name of the Log Service project.
+        # The name of the Simple Log Service project.
         self.project = project
 
     def validate(self):
@@ -1081,7 +1081,7 @@ class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigHookConfiguration(Dara
         self,
         hooks: List[main_models.ConvertMcpToFreeEditResponseBodyDataDeploymentConfigHookConfigurationHooks] = None,
     ):
-        # The ordered list of hooks. Executes PRE_LIST_TOOLS, PRE_CALL_TOOL, POST_LIST_TOOLS, and POST_CALL_TOOL hooks in array order.
+        # The ordered list of hooks. The PRE_LIST_TOOLS, PRE_CALL_TOOL, POST_LIST_TOOLS, and POST_CALL_TOOL hooks are executed in the order of the array.
         self.hooks = hooks
 
     def validate(self):
@@ -1129,7 +1129,7 @@ class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigHookConfigurationHooks
         self.description = description
         # Specifies whether the hook is enabled.
         self.enabled = enabled
-        # The hook event.
+        # The event that triggers the hook.
         self.event = event
         # The request headers of the hook.
         self.headers = headers
@@ -1203,9 +1203,10 @@ class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigContainerConfiguration
         image: str = None,
         image_registry_type: str = None,
         mcp_runtime_mode: str = None,
+        registry_config: main_models.ConvertMcpToFreeEditResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfig = None,
         source_type: str = None,
     ):
-        # The ID of the ACR instance.
+        # The ACR instance ID.
         self.acr_instance_id = acr_instance_id
         # The startup command.
         self.command = command
@@ -1215,13 +1216,16 @@ class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigContainerConfiguration
         self.image = image
         # The image repository type.
         self.image_registry_type = image_registry_type
-        # The MCP runtime mode. Custom containers must expose the standard MCP themselves. The value is fixed to SELF_HOSTED.
+        # The MCP runtime mode. Custom containers currently must expose the standard MCP themselves. Valid value: SELF_HOSTED.
         self.mcp_runtime_mode = mcp_runtime_mode
-        # The container source type. Currently, the value is fixed to CONTAINER_IMAGE.
+        # The custom image repository configuration. This takes effect only when ImageRegistryType is set to CUSTOM. It is used to configure image pull authentication, TLS certificate verification, and private network pull.
+        self.registry_config = registry_config
+        # The container source type. Currently fixed to CONTAINER_IMAGE.
         self.source_type = source_type
 
     def validate(self):
-        pass
+        if self.registry_config:
+            self.registry_config.validate()
 
     def to_map(self):
         result = dict()
@@ -1245,6 +1249,9 @@ class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigContainerConfiguration
 
         if self.mcp_runtime_mode is not None:
             result['mcpRuntimeMode'] = self.mcp_runtime_mode
+
+        if self.registry_config is not None:
+            result['registryConfig'] = self.registry_config.to_map()
 
         if self.source_type is not None:
             result['sourceType'] = self.source_type
@@ -1271,8 +1278,186 @@ class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigContainerConfiguration
         if m.get('mcpRuntimeMode') is not None:
             self.mcp_runtime_mode = m.get('mcpRuntimeMode')
 
+        if m.get('registryConfig') is not None:
+            temp_model = main_models.ConvertMcpToFreeEditResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfig()
+            self.registry_config = temp_model.from_map(m.get('registryConfig'))
+
         if m.get('sourceType') is not None:
             self.source_type = m.get('sourceType')
+
+        return self
+
+class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfig(DaraModel):
+    def __init__(
+        self,
+        auth_config: main_models.ConvertMcpToFreeEditResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigAuthConfig = None,
+        cert_config: main_models.ConvertMcpToFreeEditResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigCertConfig = None,
+        network_config: main_models.ConvertMcpToFreeEditResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig = None,
+    ):
+        # The image repository authentication configuration. Specify this when the image repository requires username and password authentication.
+        self.auth_config = auth_config
+        # The TLS certificate verification configuration for the image repository.
+        self.cert_config = cert_config
+        # The network configuration for pulling images. Specify this field only when the image repository is accessible only within a VPC. Function Compute (FC) pulls images over this network.
+        self.network_config = network_config
+
+    def validate(self):
+        if self.auth_config:
+            self.auth_config.validate()
+        if self.cert_config:
+            self.cert_config.validate()
+        if self.network_config:
+            self.network_config.validate()
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.auth_config is not None:
+            result['authConfig'] = self.auth_config.to_map()
+
+        if self.cert_config is not None:
+            result['certConfig'] = self.cert_config.to_map()
+
+        if self.network_config is not None:
+            result['networkConfig'] = self.network_config.to_map()
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('authConfig') is not None:
+            temp_model = main_models.ConvertMcpToFreeEditResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigAuthConfig()
+            self.auth_config = temp_model.from_map(m.get('authConfig'))
+
+        if m.get('certConfig') is not None:
+            temp_model = main_models.ConvertMcpToFreeEditResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigCertConfig()
+            self.cert_config = temp_model.from_map(m.get('certConfig'))
+
+        if m.get('networkConfig') is not None:
+            temp_model = main_models.ConvertMcpToFreeEditResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig()
+            self.network_config = temp_model.from_map(m.get('networkConfig'))
+
+        return self
+
+class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig(DaraModel):
+    def __init__(
+        self,
+        security_group_id: str = None,
+        v_switch_id: str = None,
+        vpc_id: str = None,
+    ):
+        # The ID of the security group used to pull images.
+        self.security_group_id = security_group_id
+        # The ID of the vSwitch used to pull images.
+        self.v_switch_id = v_switch_id
+        # The ID of the VPC where the image repository resides.
+        self.vpc_id = vpc_id
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.security_group_id is not None:
+            result['securityGroupId'] = self.security_group_id
+
+        if self.v_switch_id is not None:
+            result['vSwitchId'] = self.v_switch_id
+
+        if self.vpc_id is not None:
+            result['vpcId'] = self.vpc_id
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('securityGroupId') is not None:
+            self.security_group_id = m.get('securityGroupId')
+
+        if m.get('vSwitchId') is not None:
+            self.v_switch_id = m.get('vSwitchId')
+
+        if m.get('vpcId') is not None:
+            self.vpc_id = m.get('vpcId')
+
+        return self
+
+class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigCertConfig(DaraModel):
+    def __init__(
+        self,
+        insecure: bool = None,
+        root_ca_cert_base_64: str = None,
+    ):
+        # Specifies whether to skip the verification of the TLS certificate for the image repository. A value of true indicates that the TLS certificate is not verified. Default value: false.
+        self.insecure = insecure
+        # The Base64-encoded root CA certificate of the image repository, which is used to verify self-signed certificates.
+        self.root_ca_cert_base_64 = root_ca_cert_base_64
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.insecure is not None:
+            result['insecure'] = self.insecure
+
+        if self.root_ca_cert_base_64 is not None:
+            result['rootCaCertBase64'] = self.root_ca_cert_base_64
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('insecure') is not None:
+            self.insecure = m.get('insecure')
+
+        if m.get('rootCaCertBase64') is not None:
+            self.root_ca_cert_base_64 = m.get('rootCaCertBase64')
+
+        return self
+
+class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigAuthConfig(DaraModel):
+    def __init__(
+        self,
+        password: str = None,
+        user_name: str = None,
+    ):
+        # The password for the image repository. The password is encrypted and stored on the server, and is not returned in queries. If this field is omitted during an update, the existing password is retained.
+        self.password = password
+        # The username for the image repository.
+        self.user_name = user_name
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.password is not None:
+            result['password'] = self.password
+
+        if self.user_name is not None:
+            result['userName'] = self.user_name
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('password') is not None:
+            self.password = m.get('password')
+
+        if m.get('userName') is not None:
+            self.user_name = m.get('userName')
 
         return self
 
@@ -1283,9 +1468,9 @@ class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigCodeConfiguration(Dara
         command: List[str] = None,
         language: str = None,
     ):
-        # The temporary code package token returned by GetMcpCodePackageUploadUrl, which is used to create or update a code deployment after a presigned upload is completed.
+        # The temporary code package token returned by GetMcpCodePackageUploadUrl. It is used to create or update a code deployment after the presigned upload is completed.
         self.code_package_token = code_package_token
-        # The complete startup command, passed sequentially by parameter boundaries. For example, when using supergateway to start a stdio MCP, pass supergateway, --stdio, the full subcommand, and the remaining parameters.
+        # The complete startup command, passed sequentially by parameter boundaries. For example, when using supergateway to start a stdio MCP, pass supergateway, --stdio, the complete subcommand, and the remaining parameters.
         self.command = command
         # The code package runtime. Valid values: python3.13, nodejs22, and java17.
         self.language = language
@@ -1332,7 +1517,7 @@ class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigAgentIdentityConfigura
     ):
         # Specifies whether authorization is enabled.
         self.authorization_enabled = authorization_enabled
-        # The ARN of the credential provider.
+        # The credential provider ARN.
         self.credential_provider_arn = credential_provider_arn
         # The type of the credential provider.
         self.credential_provider_type = credential_provider_type
@@ -1384,11 +1569,11 @@ class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigAccessControl(DaraMode
         enabled: bool = None,
         mode: str = None,
     ):
-        # The ID of the AgentCore credential referenced when the mode is CREDENTIAL.
+        # The ID of the AgentCore credential referenced when the mode is set to CREDENTIAL.
         self.credential_id = credential_id
         # Specifies whether entry access control is enabled.
         self.enabled = enabled
-        # The access control mode. ANONYMOUS indicates anonymous access, and CREDENTIAL indicates that AgentCore access credentials are used.
+        # The access control mode. A value of ANONYMOUS indicates anonymous access. A value of CREDENTIAL indicates authentication by using AgentCore credentials.
         self.mode = mode
 
     def validate(self):

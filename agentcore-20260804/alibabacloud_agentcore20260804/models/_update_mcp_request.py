@@ -15,7 +15,7 @@ class UpdateMcpRequest(DaraModel):
     ):
         # The request body.
         self.body = body
-        # The reserved query request identifier. The console backend does not read this parameter and does not provide idempotency guarantees for deduplication or restoring original results based on this identifier.
+        # The reserved query request identifier. The current console backend does not read this parameter and does not provide idempotency guarantees for deduplication or restoring the original acceptance result based on this identifier.
         self.client_token = client_token
 
     def validate(self):
@@ -55,37 +55,45 @@ class UpdateMcpRequestBody(DaraModel):
         custom_tags: List[str] = None,
         deployment_config: main_models.UpdateMcpRequestBodyDeploymentConfig = None,
         description: str = None,
+        expected_revision: int = None,
         origin_protocol_version: str = None,
         permission_mode: str = None,
         protocol: str = None,
         swagger_config: str = None,
+        virtual_config: main_models.UpdateMcpRequestBodyVirtualConfig = None,
     ):
         # The list of MCP service addresses.
         self.addresses = addresses
-        # The backend authentication configuration. When enabled is set to true: for DIRECT_PROXY, specify directProxy (name/value); for HTTP_TO_MCP, specify the httpToMcp array (each item includes id, type, and credential, and apiKey also requires position and name). Multiple authentication objects are supported, and the first one is the default upstream credential. HTTP_TO_MCP credentials are merged into the securitySchemes of Swagger.
+        # The backend authentication configuration. When enabled is set to true: for DIRECT_PROXY, specify directProxy (name and value); for HTTP_TO_MCP, specify the httpToMcp array (each item includes id, type, and credential; apiKey also requires position and name). Multiple authentication objects are supported, and the first one is the default upstream credential. HTTP_TO_MCP credentials are merged into the securitySchemes of Swagger.
         self.auth = auth
-        # Optional. Valid values: legacy and modern. This parameter is used only for DIRECT_PROXY. If omitted for direct connection, the current value is retained and validated against the existing protocol of the resource. The modern value is incompatible with SSE. Updates are rejected if they break existing client access contracts. For CODE_PACKAGE, this parameter is not required. Valid inputs are ignored, existing field values are not changed, and no publication or Function Compute (FC) session affinity changes are triggered. FC session affinity is configured only based on protocol and DeploymentConfig.McpConfiguration.SessionMode. The gateway protocol is determined by the result of successful probing after FC deployment. For HTTP_TO_MCP, valid values are ignored and not saved.
+        # Optional. Valid values: legacy and modern. This is used only for DIRECT_PROXY. If omitted for direct connection, the current value is retained and validated against the existing protocol of the resource. modern is incompatible with SSE. The update is rejected if it breaks existing client access contracts. For CODE_PACKAGE, this parameter is not required. Valid inputs are ignored, existing field values are not changed, and no publication or change to Function Compute (FC) session affinity is triggered. FC session affinity is configured only based on protocol and DeploymentConfig.McpConfiguration.SessionMode. The gateway protocol is determined by the result of successful probing after FC deployment. For HTTP_TO_MCP, valid values are ignored and not saved.
         self.backend_mcp_protocol = backend_mcp_protocol
         # The custom tags. Multiple tags are supported. Pass an empty list to clear the tags.
         self.custom_tags = custom_tags
-        # The deployment configuration patch for CODE_PACKAGE MCP. Object fields are merged hierarchically. If you do not replace the code package, omit CodeConfiguration.CodePackageToken, and the server reuses the currently deployed code package. If you replace the code package, pass a new non-empty token. CodePackageUrl is supported only for CreateMcp and is not supported for updates.
+        # The deployment configuration patch for CODE_PACKAGE MCP. Object fields are merged hierarchically. To retain the current code package, omit CodeConfiguration.CodePackageToken and the server reuses the deployed code package. To replace the code package, pass a new non-empty token. CodePackageUrl is supported only in CreateMcp and is not supported during updates.
         self.deployment_config = deployment_config
         # The description.
         self.description = description
-        # Optional. The format is YYYY-MM-DD. This parameter can be specified during creation and modified during updates. If omitted during an update, the current value is retained. It only saves and displays the origin protocol date metadata. It is not a software version, does not restrict the external gateway protocol, does not control backend requests, does not indicate that real-time verification has passed, and does not trigger deployment. No default value is set, and the date is not restricted by legacy or modern. For HTTP_TO_MCP, valid dates are ignored and not saved.
+        # The current revision that must be passed when updating virtualConfig. If it does not match, a conflict is returned. Modifying the source or tool selection is not allowed during the CREATING or UPDATING state, and McpServer.Publish.InProgress is returned. However, you can still modify only the description and tags.
+        self.expected_revision = expected_revision
+        # Optional. The format is YYYY-MM-DD. It can be specified during creation and modified during updates. If omitted during an update, the current value is retained. It only saves and displays the origin protocol date metadata. It is not a software version, does not restrict the external gateway protocol, does not control backend requests, does not indicate that real-time validation has passed, and does not trigger deployment. No default value is set, and the date is not restricted by legacy or modern. For HTTP_TO_MCP, valid dates are ignored and not saved.
         self.origin_protocol_version = origin_protocol_version
-        # PUBLIC indicates public access. CONTROLLED indicates that access is controlled based on permission rules.
+        # The access permission mode. PUBLIC indicates public access. CONTROLLED indicates that access is controlled based on permission rules.
         self.permission_mode = permission_mode
-        # Optional. Valid values: SSE and StreamableHTTP. If this parameter is omitted or set to the current value, the original protocol is retained. Actual modifications are allowed only when the initial origin probing for a CODE_PACKAGE fails and the status is CREATE_PROBE_FAILED. After the server verifies that there are no successfully published versions, no gateway publications, and no pending tasks, a new compute deployment and origin probing are initiated, and the status returns to CREATING. Protocol modifications are not allowed for update failures after a successful publication.
+        # Optional. Valid values: SSE and StreamableHTTP. If omitted or set to the current value, the original protocol is retained. Actual modification is allowed only when the initial origin probing for CODE_PACKAGE fails and the status is CREATE_PROBE_FAILED. After the server verifies that there are no successfully published versions, no gateway publications, and no pending tasks, a new compute deployment and origin probing are initiated, and the status returns to CREATING. Protocol modification is not allowed for update failures after a successful publication.
         self.protocol = protocol
-        # If Type is set to HTTP_TO_MCP, specify this field.
+        # This field is required if the type is HTTP_TO_MCP.
         self.swagger_config = swagger_config
+        # The source and tool selection for a virtual MCP. This is used only for VIRTUAL type, and the tool list is updated only manually.
+        self.virtual_config = virtual_config
 
     def validate(self):
         if self.auth:
             self.auth.validate()
         if self.deployment_config:
             self.deployment_config.validate()
+        if self.virtual_config:
+            self.virtual_config.validate()
 
     def to_map(self):
         result = dict()
@@ -110,6 +118,9 @@ class UpdateMcpRequestBody(DaraModel):
         if self.description is not None:
             result['description'] = self.description
 
+        if self.expected_revision is not None:
+            result['expectedRevision'] = self.expected_revision
+
         if self.origin_protocol_version is not None:
             result['originProtocolVersion'] = self.origin_protocol_version
 
@@ -121,6 +132,9 @@ class UpdateMcpRequestBody(DaraModel):
 
         if self.swagger_config is not None:
             result['swaggerConfig'] = self.swagger_config
+
+        if self.virtual_config is not None:
+            result['virtualConfig'] = self.virtual_config.to_map()
 
         return result
 
@@ -146,6 +160,9 @@ class UpdateMcpRequestBody(DaraModel):
         if m.get('description') is not None:
             self.description = m.get('description')
 
+        if m.get('expectedRevision') is not None:
+            self.expected_revision = m.get('expectedRevision')
+
         if m.get('originProtocolVersion') is not None:
             self.origin_protocol_version = m.get('originProtocolVersion')
 
@@ -157,6 +174,128 @@ class UpdateMcpRequestBody(DaraModel):
 
         if m.get('swaggerConfig') is not None:
             self.swagger_config = m.get('swaggerConfig')
+
+        if m.get('virtualConfig') is not None:
+            temp_model = main_models.UpdateMcpRequestBodyVirtualConfig()
+            self.virtual_config = temp_model.from_map(m.get('virtualConfig'))
+
+        return self
+
+class UpdateMcpRequestBodyVirtualConfig(DaraModel):
+    def __init__(
+        self,
+        sources: List[main_models.UpdateMcpRequestBodyVirtualConfigSources] = None,
+    ):
+        # Required for virtual MCP. Specify 1 to 10 different source MCPs.
+        self.sources = sources
+
+    def validate(self):
+        if self.sources:
+            for v1 in self.sources:
+                 if v1:
+                    v1.validate()
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        result['sources'] = []
+        if self.sources is not None:
+            for k1 in self.sources:
+                result['sources'].append(k1.to_map() if k1 else None)
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        self.sources = []
+        if m.get('sources') is not None:
+            for k1 in m.get('sources'):
+                temp_model = main_models.UpdateMcpRequestBodyVirtualConfigSources()
+                self.sources.append(temp_model.from_map(k1))
+
+        return self
+
+class UpdateMcpRequestBodyVirtualConfigSources(DaraModel):
+    def __init__(
+        self,
+        mcp_server_id: str = None,
+        tools: List[main_models.UpdateMcpRequestBodyVirtualConfigSourcesTools] = None,
+    ):
+        # Required for virtual MCP. The ID of the source MCP in the current workspace.
+        self.mcp_server_id = mcp_server_id
+        # Required for virtual MCP. The manually selected tools. Specify at least one tool for each source, and up to 100 tools in total across all sources.
+        self.tools = tools
+
+    def validate(self):
+        if self.tools:
+            for v1 in self.tools:
+                 if v1:
+                    v1.validate()
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.mcp_server_id is not None:
+            result['mcpServerId'] = self.mcp_server_id
+
+        result['tools'] = []
+        if self.tools is not None:
+            for k1 in self.tools:
+                result['tools'].append(k1.to_map() if k1 else None)
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('mcpServerId') is not None:
+            self.mcp_server_id = m.get('mcpServerId')
+
+        self.tools = []
+        if m.get('tools') is not None:
+            for k1 in m.get('tools'):
+                temp_model = main_models.UpdateMcpRequestBodyVirtualConfigSourcesTools()
+                self.tools.append(temp_model.from_map(k1))
+
+        return self
+
+class UpdateMcpRequestBodyVirtualConfigSourcesTools(DaraModel):
+    def __init__(
+        self,
+        expected_digest: str = None,
+        name: str = None,
+    ):
+        # Required for virtual MCP. The definition digest obtained from the ListMcpTools operation or validation result of the source MCP. The client passes it back as-is without calculating it. It is used only as a validation baseline for manual updates and does not freeze the runtime schema.
+        self.expected_digest = expected_digest
+        # Required for virtual MCP. The name of the source tool.
+        self.name = name
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.expected_digest is not None:
+            result['expectedDigest'] = self.expected_digest
+
+        if self.name is not None:
+            result['name'] = self.name
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('expectedDigest') is not None:
+            self.expected_digest = m.get('expectedDigest')
+
+        if m.get('name') is not None:
+            self.name = m.get('name')
 
         return self
 
@@ -180,7 +319,7 @@ class UpdateMcpRequestBodyDeploymentConfig(DaraModel):
     ):
         # The MCP entry access control.
         self.access_control = access_control
-        # The agent identity configuration.
+        # The Agent Identity configuration.
         self.agent_identity_configuration = agent_identity_configuration
         # The artifact type. Code indicates a ZIP code package, and Container indicates a custom container.
         self.artifact_type = artifact_type
@@ -355,21 +494,21 @@ class UpdateMcpRequestBodyDeploymentConfigRuntimeConfiguration(DaraModel):
         port: int = None,
         timeout: int = None,
     ):
-        # The CPU specification in cores. Default value: 0.25.
+        # The CPU specification, in cores. Default value: 0.25.
         self.cpu = cpu
-        # The ephemeral disk size in MB. Valid values: 512 or 10240.
+        # The temporary disk size, in MB. Valid values: 512 and 10240.
         self.disk_size = disk_size
         # The environment variables.
         self.environment_variables = environment_variables
-        # The ARN of the RAM role used by user code to access downstream Alibaba Cloud resources.
+        # The ARN of the RAM role used when user code accesses downstream Alibaba Cloud resources.
         self.execution_role_arn = execution_role_arn
-        # The request concurrency per instance. Default value: 200.
+        # The maximum number of concurrent requests per instance. Default value: 200.
         self.instance_concurrency = instance_concurrency
-        # The memory specification in MB. Default value: 512.
+        # The memory specification, in MB. Default value: 512.
         self.memory = memory
         # The service port. Default value: 9000.
         self.port = port
-        # The function timeout period in seconds. Default value: 300.
+        # The function timeout period, in seconds. Default value: 300.
         self.timeout = timeout
 
     def validate(self):
@@ -555,7 +694,7 @@ class UpdateMcpRequestBodyDeploymentConfigOssMountConfigurationMountPoints(DaraM
     ):
         # The name of the OSS bucket.
         self.bucket_name = bucket_name
-        # The path in the OSS bucket.
+        # The path of the OSS bucket.
         self.bucket_path = bucket_path
         # The OSS endpoint.
         self.endpoint = endpoint
@@ -618,11 +757,11 @@ class UpdateMcpRequestBodyDeploymentConfigNetworkConfiguration(DaraModel):
     ):
         # The network mode.
         self.network_mode = network_mode
-        # The security group ID.
+        # The ID of the security group.
         self.security_group_id = security_group_id
         # The list of vSwitch IDs.
         self.v_switch_ids = v_switch_ids
-        # The VPC ID.
+        # The ID of the virtual private cloud (VPC).
         self.vpc_id = vpc_id
 
     def validate(self):
@@ -670,7 +809,7 @@ class UpdateMcpRequestBodyDeploymentConfigNasConfiguration(DaraModel):
         mount_points: List[main_models.UpdateMcpRequestBodyDeploymentConfigNasConfigurationMountPoints] = None,
         user_id: int = None,
     ):
-        # The user group ID.
+        # The group ID.
         self.group_id = group_id
         # The list of NAS mount points.
         self.mount_points = mount_points
@@ -774,13 +913,13 @@ class UpdateMcpRequestBodyDeploymentConfigMcpConfiguration(DaraModel):
     ):
         # The MCP endpoint path, such as /mcp or /sse.
         self.endpoint_path = endpoint_path
-        # The session concurrency per instance. Currently fixed to 1.
+        # The session concurrency per instance. This value is currently fixed at 1.
         self.session_concurrency_per_instance = session_concurrency_per_instance
-        # The session idle timeout period in seconds. Default value: 1800.
+        # The session idle timeout in seconds. Default value: 1800.
         self.session_idle_timeout_seconds = session_idle_timeout_seconds
         # The maximum session lifetime in seconds. Default value: 21600.
         self.session_max_lifetime_seconds = session_max_lifetime_seconds
-        # The session mode. This parameter applies only to StreamableHTTP. Default value: STATEFUL. If omitted during an update, the original value is retained. STATELESS disables Function Compute session affinity, and the stdio gateway does not enable stateful mode. Native HTTP services must support stateless MCP themselves.
+        # Applies only to StreamableHTTP. Defaults to STATEFUL upon creation. If omitted during an update, the original value is retained. STATELESS disables Function Compute session affinity and prevents the stdio gateway from enabling stateful mode. Native HTTP services must natively support stateless MCP.
         self.session_mode = session_mode
 
     def validate(self):
@@ -840,7 +979,7 @@ class UpdateMcpRequestBodyDeploymentConfigLogConfiguration(DaraModel):
         self.enable_instance_metrics = enable_instance_metrics
         # Specifies whether to collect request metrics.
         self.enable_request_metrics = enable_request_metrics
-        # The start rule for splitting Function Compute logs.
+        # The start rule for Function Compute log segmentation.
         self.log_begin_rule = log_begin_rule
         # The name of the Logstore.
         self.logstore = logstore
@@ -896,7 +1035,7 @@ class UpdateMcpRequestBodyDeploymentConfigHookConfiguration(DaraModel):
         self,
         hooks: List[main_models.UpdateMcpRequestBodyDeploymentConfigHookConfigurationHooks] = None,
     ):
-        # The list of hooks executed in array order, including PRE_LIST_TOOLS, PRE_CALL_TOOL, POST_LIST_TOOLS, and POST_CALL_TOOL hooks.
+        # Executes the PRE_LIST_TOOLS, PRE_CALL_TOOL, POST_LIST_TOOLS, and POST_CALL_TOOL hooks in the array order.
         self.hooks = hooks
 
     def validate(self):
@@ -938,9 +1077,9 @@ class UpdateMcpRequestBodyDeploymentConfigHookConfigurationHooks(DaraModel):
         timeout: int = None,
         url: str = None,
     ):
-        # The API version of the hook.
+        # The hook API version.
         self.api_version = api_version
-        # The description of the hook.
+        # The hook description.
         self.description = description
         # Specifies whether to enable the hook.
         self.enabled = enabled
@@ -948,9 +1087,9 @@ class UpdateMcpRequestBodyDeploymentConfigHookConfigurationHooks(DaraModel):
         self.event = event
         # The hook request headers.
         self.headers = headers
-        # The timeout period of the hook, in milliseconds.
+        # The timeout period in milliseconds.
         self.timeout = timeout
-        # The callback URL of the hook.
+        # The hook callback URL.
         self.url = url
 
     def validate(self):
@@ -1018,25 +1157,29 @@ class UpdateMcpRequestBodyDeploymentConfigContainerConfiguration(DaraModel):
         image: str = None,
         image_registry_type: str = None,
         mcp_runtime_mode: str = None,
+        registry_config: main_models.UpdateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfig = None,
         source_type: str = None,
     ):
         # The ACR instance ID.
         self.acr_instance_id = acr_instance_id
         # The startup command.
         self.command = command
-        # The container entrypoint arguments.
+        # The container entrypoint parameters.
         self.entrypoint = entrypoint
         # The container image address.
         self.image = image
         # The image registry type.
         self.image_registry_type = image_registry_type
-        # The MCP runtime mode. Custom containers must currently expose standard MCP themselves. Set the value to SELF_HOSTED.
+        # The MCP runtime mode. Custom containers must currently expose the standard MCP themselves. Set this to SELF_HOSTED.
         self.mcp_runtime_mode = mcp_runtime_mode
-        # The container source type. Currently fixed to CONTAINER_IMAGE.
+        # The custom image registry configuration. This takes effect only when ImageRegistryType is set to CUSTOM. It is used to configure image pull authentication, TLS certificate verification, and the private network for image pulling.
+        self.registry_config = registry_config
+        # The container source type. Currently, this is fixed to CONTAINER_IMAGE.
         self.source_type = source_type
 
     def validate(self):
-        pass
+        if self.registry_config:
+            self.registry_config.validate()
 
     def to_map(self):
         result = dict()
@@ -1060,6 +1203,9 @@ class UpdateMcpRequestBodyDeploymentConfigContainerConfiguration(DaraModel):
 
         if self.mcp_runtime_mode is not None:
             result['mcpRuntimeMode'] = self.mcp_runtime_mode
+
+        if self.registry_config is not None:
+            result['registryConfig'] = self.registry_config.to_map()
 
         if self.source_type is not None:
             result['sourceType'] = self.source_type
@@ -1086,8 +1232,186 @@ class UpdateMcpRequestBodyDeploymentConfigContainerConfiguration(DaraModel):
         if m.get('mcpRuntimeMode') is not None:
             self.mcp_runtime_mode = m.get('mcpRuntimeMode')
 
+        if m.get('registryConfig') is not None:
+            temp_model = main_models.UpdateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfig()
+            self.registry_config = temp_model.from_map(m.get('registryConfig'))
+
         if m.get('sourceType') is not None:
             self.source_type = m.get('sourceType')
+
+        return self
+
+class UpdateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfig(DaraModel):
+    def __init__(
+        self,
+        auth_config: main_models.UpdateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigAuthConfig = None,
+        cert_config: main_models.UpdateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigCertConfig = None,
+        network_config: main_models.UpdateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig = None,
+    ):
+        # The image registry authentication configuration. Specify this when the image registry requires username and password authentication.
+        self.auth_config = auth_config
+        # The image registry TLS certificate verification configuration.
+        self.cert_config = cert_config
+        # The image pull network configuration. Specify this when the image registry is accessible only within a VPC. Function Compute (FC) pulls images through this network.
+        self.network_config = network_config
+
+    def validate(self):
+        if self.auth_config:
+            self.auth_config.validate()
+        if self.cert_config:
+            self.cert_config.validate()
+        if self.network_config:
+            self.network_config.validate()
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.auth_config is not None:
+            result['authConfig'] = self.auth_config.to_map()
+
+        if self.cert_config is not None:
+            result['certConfig'] = self.cert_config.to_map()
+
+        if self.network_config is not None:
+            result['networkConfig'] = self.network_config.to_map()
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('authConfig') is not None:
+            temp_model = main_models.UpdateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigAuthConfig()
+            self.auth_config = temp_model.from_map(m.get('authConfig'))
+
+        if m.get('certConfig') is not None:
+            temp_model = main_models.UpdateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigCertConfig()
+            self.cert_config = temp_model.from_map(m.get('certConfig'))
+
+        if m.get('networkConfig') is not None:
+            temp_model = main_models.UpdateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig()
+            self.network_config = temp_model.from_map(m.get('networkConfig'))
+
+        return self
+
+class UpdateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig(DaraModel):
+    def __init__(
+        self,
+        security_group_id: str = None,
+        v_switch_id: str = None,
+        vpc_id: str = None,
+    ):
+        # The ID of the security group used to pull images.
+        self.security_group_id = security_group_id
+        # The ID of the vSwitch used to pull images.
+        self.v_switch_id = v_switch_id
+        # The ID of the VPC where the image registry is located.
+        self.vpc_id = vpc_id
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.security_group_id is not None:
+            result['securityGroupId'] = self.security_group_id
+
+        if self.v_switch_id is not None:
+            result['vSwitchId'] = self.v_switch_id
+
+        if self.vpc_id is not None:
+            result['vpcId'] = self.vpc_id
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('securityGroupId') is not None:
+            self.security_group_id = m.get('securityGroupId')
+
+        if m.get('vSwitchId') is not None:
+            self.v_switch_id = m.get('vSwitchId')
+
+        if m.get('vpcId') is not None:
+            self.vpc_id = m.get('vpcId')
+
+        return self
+
+class UpdateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigCertConfig(DaraModel):
+    def __init__(
+        self,
+        insecure: bool = None,
+        root_ca_cert_base_64: str = None,
+    ):
+        # Specifies whether to skip the verification of the image registry TLS certificate. Default value: false.
+        self.insecure = insecure
+        # The Base64-encoded root CA certificate of the image registry, used to verify self-signed certificates.
+        self.root_ca_cert_base_64 = root_ca_cert_base_64
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.insecure is not None:
+            result['insecure'] = self.insecure
+
+        if self.root_ca_cert_base_64 is not None:
+            result['rootCaCertBase64'] = self.root_ca_cert_base_64
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('insecure') is not None:
+            self.insecure = m.get('insecure')
+
+        if m.get('rootCaCertBase64') is not None:
+            self.root_ca_cert_base_64 = m.get('rootCaCertBase64')
+
+        return self
+
+class UpdateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigAuthConfig(DaraModel):
+    def __init__(
+        self,
+        password: str = None,
+        user_name: str = None,
+    ):
+        # The image registry password. It is encrypted and stored by the server, and is not returned in queries. Omit this field during updates to retain the existing password.
+        self.password = password
+        # The image registry username.
+        self.user_name = user_name
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.password is not None:
+            result['password'] = self.password
+
+        if self.user_name is not None:
+            result['userName'] = self.user_name
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('password') is not None:
+            self.password = m.get('password')
+
+        if m.get('userName') is not None:
+            self.user_name = m.get('userName')
 
         return self
 
@@ -1100,9 +1424,9 @@ class UpdateMcpRequestBodyDeploymentConfigCodeConfiguration(DaraModel):
     ):
         # The temporary code package token returned by GetMcpCodePackageUploadUrl. It is used to create or update a code deployment after a presigned upload is completed.
         self.code_package_token = code_package_token
-        # The complete startup command, passed sequentially as separate arguments. For example, when using supergateway to start a stdio MCP, pass supergateway, --stdio, the complete subcommand, and the remaining parameters.
+        # The complete startup command, passed sequentially by parameter boundaries. For example, when using supergateway to start a stdio MCP, pass supergateway, --stdio, the complete subcommand, and the remaining parameters.
         self.command = command
-        # The code package runtime. Valid values: python3.13, nodejs22, or java17.
+        # The code package runtime. Valid values: python3.13, nodejs22, and java17.
         self.language = language
 
     def validate(self):
@@ -1151,7 +1475,7 @@ class UpdateMcpRequestBodyDeploymentConfigAgentIdentityConfiguration(DaraModel):
         self.credential_provider_arn = credential_provider_arn
         # The credential provider type.
         self.credential_provider_type = credential_provider_type
-        # Specifies whether to enable agent identity.
+        # Specifies whether to enable Agent Identity.
         self.enabled = enabled
 
     def validate(self):
@@ -1199,13 +1523,11 @@ class UpdateMcpRequestBodyDeploymentConfigAccessControl(DaraModel):
         enabled: bool = None,
         mode: str = None,
     ):
-        # The ID of the AgentCore credential referenced when the mode is set to CREDENTIAL.
+        # The AgentCore credential referenced when the mode is CREDENTIAL.
         self.credential_id = credential_id
         # Specifies whether to enable entry access control.
         self.enabled = enabled
-        # The access control mode. Valid values:
-        # - ANONYMOUS: anonymous access
-        # - CREDENTIAL: AgentCore credential authentication
+        # The access control mode. ANONYMOUS indicates anonymous access, and CREDENTIAL indicates authentication using AgentCore access credentials.
         self.mode = mode
 
     def validate(self):
@@ -1320,7 +1642,7 @@ class UpdateMcpRequestBodyAuthHttpToMcp(DaraModel):
     ):
         # The authentication credential.
         self.credential = credential
-        # The authentication scheme ID.
+        # The ID of the authentication scheme.
         self.id = id
         # The name.
         self.name = name
@@ -1416,9 +1738,9 @@ class UpdateMcpRequestBodyAuthCodePackage(DaraModel):
         api_key: str = None,
         header_name: str = None,
     ):
-        # The API key used to verify the MCP caller.
+        # The API key used to validate the MCP caller.
         self.api_key = api_key
-        # The name of the request header that carries the API key.
+        # The name of the header that carries the API key.
         self.header_name = header_name
 
     def validate(self):

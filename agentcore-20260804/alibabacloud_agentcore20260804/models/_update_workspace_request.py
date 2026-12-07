@@ -13,7 +13,7 @@ class UpdateWorkspaceRequest(DaraModel):
         body: main_models.UpdateWorkspaceRequestBody = None,
         client_token: str = None,
     ):
-        # The request body for updating a workspace.
+        # The update workspace request body.
         self.body = body
         # The client idempotency token.
         self.client_token = client_token
@@ -52,9 +52,9 @@ class UpdateWorkspaceRequestBody(DaraModel):
         name: str = None,
         network_configuration: main_models.UpdateWorkspaceRequestBodyNetworkConfiguration = None,
     ):
-        # The updated name of the workspace.
+        # The updated workspace name.
         self.name = name
-        # The updated network configuration of the workspace.
+        # The updated workspace network configuration.
         self.network_configuration = network_configuration
 
     def validate(self):
@@ -88,15 +88,18 @@ class UpdateWorkspaceRequestBody(DaraModel):
 class UpdateWorkspaceRequestBodyNetworkConfiguration(DaraModel):
     def __init__(
         self,
+        private_ingress_enabled: bool = None,
         public_egress_enabled: bool = None,
         public_ingress_enabled: bool = None,
         vpc: main_models.UpdateWorkspaceRequestBodyNetworkConfigurationVpc = None,
     ):
-        # Specifies whether to allow public outbound access from the platform. If this parameter is not specified, the original value is retained. Disabling this feature asynchronously cascades to disable the public network access for agents. Re-enabling this feature does not automatically restore the agent switch. This parameter only controls whether the latest versions of managed and custom agents use the public outbound endpoint of the platform. It does not control fixed historical versions, model or MCP proxy endpoints, or the public outbound endpoint of the user VPC.
+        # Specifies whether to enable private ingress. A VPC must be bound when this feature is enabled. If this parameter is not specified, the original value is retained.
+        self.private_ingress_enabled = private_ingress_enabled
+        # Specifies whether to allow public egress access from the platform. If this parameter is not specified, the original value is retained. Disabling this feature asynchronously cascades to disable the public network switch for agents. Re-enabling this feature does not automatically restore the agent switch. This parameter only controls whether the latest versions of managed and custom agents use the public egress of the platform. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.
         self.public_egress_enabled = public_egress_enabled
-        # Specifies whether to allow public inbound access. If this parameter is not specified, the original value is retained. This parameter can be modified together with PublicEgressEnabled and takes effect asynchronously through a unified task. After this feature is disabled, the public inbound endpoints of all agent endpoints in the workspace are closed. After this feature is re-enabled, the original public inbound endpoints are restored. INNER_DIRECT and user VPC inbound endpoints are not affected. Collaboration and Element Web endpoints are not controlled by this parameter. If this parameter is set to false, the workspace VPC must be enabled. The validation is based on the merged network configuration of the existing configuration and the current request. If the existing VPC configuration remains enabled, you can set publicIngressEnabled to false without repeatedly submitting the VPC configuration.
+        # Specifies whether to allow public ingress access. If this parameter is not specified, the original value is retained. This parameter can be modified together with PublicEgressEnabled in the same request and takes effect asynchronously through a unified task. After this feature is disabled, the public ingress for all agent endpoints in the workspace is closed. After it is re-enabled, the original public ingress is restored. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this parameter. When this parameter is set to false, the workspace VPC must be enabled. Validation is performed based on the merged network configuration of the existing configuration and the current request. If the existing VPC configuration remains enabled, you can submit only publicIngressEnabled=false without repeatedly submitting the VPC configuration.
         self.public_ingress_enabled = public_ingress_enabled
-        # The VPC network configuration of the user.
+        # The user VPC network configuration.
         self.vpc = vpc
 
     def validate(self):
@@ -108,6 +111,9 @@ class UpdateWorkspaceRequestBodyNetworkConfiguration(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.private_ingress_enabled is not None:
+            result['privateIngressEnabled'] = self.private_ingress_enabled
+
         if self.public_egress_enabled is not None:
             result['publicEgressEnabled'] = self.public_egress_enabled
 
@@ -121,6 +127,9 @@ class UpdateWorkspaceRequestBodyNetworkConfiguration(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('privateIngressEnabled') is not None:
+            self.private_ingress_enabled = m.get('privateIngressEnabled')
+
         if m.get('publicEgressEnabled') is not None:
             self.public_egress_enabled = m.get('publicEgressEnabled')
 
@@ -142,7 +151,7 @@ class UpdateWorkspaceRequestBodyNetworkConfigurationVpc(DaraModel):
     ):
         # Specifies whether to enable VPC networking.
         self.enabled = enabled
-        # The list of vSwitch IDs. When VPC networking is enabled, the list must contain at least one vSwitch, and all vSwitches must belong to the VPC specified by VpcId.
+        # The list of vSwitch IDs. When VPC networking is enabled, at least one vSwitch must be included, and all vSwitches must belong to the VPC specified by VpcId.
         self.v_switch_ids = v_switch_ids
         # The ID of the user VPC.
         self.vpc_id = vpc_id

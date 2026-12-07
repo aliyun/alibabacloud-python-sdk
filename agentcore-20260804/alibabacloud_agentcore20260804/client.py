@@ -137,6 +137,116 @@ class Client(OpenApiClient):
         headers = {}
         return await self.add_memories_with_options_async(workspace_id, memory_store_name, request, headers, runtime)
 
+    def batch_delete_agent_files_with_options(
+        self,
+        workspace_id: str,
+        agent_id: str,
+        tmp_req: main_models.BatchDeleteAgentFilesRequest,
+        headers: main_models.BatchDeleteAgentFilesHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.BatchDeleteAgentFilesResponse:
+        tmp_req.validate()
+        request = main_models.BatchDeleteAgentFilesShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.body):
+            request.body_shrink = Utils.array_to_string_with_specified_style(tmp_req.body, 'body', 'json')
+        query = {}
+        if not DaraCore.is_null(request.service_endpoint_id):
+            query['serviceEndpointId'] = request.service_endpoint_id
+        body = {}
+        if not DaraCore.is_null(request.body_shrink):
+            body['body'] = request.body_shrink
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.idempotency_key):
+            real_headers['Idempotency-Key'] = str(headers.idempotency_key)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'BatchDeleteAgentFiles',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/agents/{DaraURL.percent_encode(agent_id)}/file-space/actions/batch-delete',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.BatchDeleteAgentFilesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def batch_delete_agent_files_with_options_async(
+        self,
+        workspace_id: str,
+        agent_id: str,
+        tmp_req: main_models.BatchDeleteAgentFilesRequest,
+        headers: main_models.BatchDeleteAgentFilesHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.BatchDeleteAgentFilesResponse:
+        tmp_req.validate()
+        request = main_models.BatchDeleteAgentFilesShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.body):
+            request.body_shrink = Utils.array_to_string_with_specified_style(tmp_req.body, 'body', 'json')
+        query = {}
+        if not DaraCore.is_null(request.service_endpoint_id):
+            query['serviceEndpointId'] = request.service_endpoint_id
+        body = {}
+        if not DaraCore.is_null(request.body_shrink):
+            body['body'] = request.body_shrink
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.idempotency_key):
+            real_headers['Idempotency-Key'] = str(headers.idempotency_key)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'BatchDeleteAgentFiles',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/agents/{DaraURL.percent_encode(agent_id)}/file-space/actions/batch-delete',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.BatchDeleteAgentFilesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def batch_delete_agent_files(
+        self,
+        workspace_id: str,
+        agent_id: str,
+        request: main_models.BatchDeleteAgentFilesRequest,
+    ) -> main_models.BatchDeleteAgentFilesResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.BatchDeleteAgentFilesHeaders()
+        return self.batch_delete_agent_files_with_options(workspace_id, agent_id, request, headers, runtime)
+
+    async def batch_delete_agent_files_async(
+        self,
+        workspace_id: str,
+        agent_id: str,
+        request: main_models.BatchDeleteAgentFilesRequest,
+    ) -> main_models.BatchDeleteAgentFilesResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.BatchDeleteAgentFilesHeaders()
+        return await self.batch_delete_agent_files_with_options_async(workspace_id, agent_id, request, headers, runtime)
+
     def batch_delete_models_with_options(
         self,
         workspace_id: str,
@@ -321,6 +431,482 @@ class Client(OpenApiClient):
         headers = {}
         return await self.batch_upload_skills_via_oss_with_options_async(workspace_id, request, headers, runtime)
 
+    def batch_validate_virtual_mcp_tools_with_options(
+        self,
+        workspace_id: str,
+        tmp_req: main_models.BatchValidateVirtualMcpToolsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.BatchValidateVirtualMcpToolsResponse:
+        tmp_req.validate()
+        request = main_models.BatchValidateVirtualMcpToolsShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.body):
+            request.body_shrink = Utils.array_to_string_with_specified_style(tmp_req.body, 'body', 'json')
+        body = {}
+        if not DaraCore.is_null(request.body_shrink):
+            body['body'] = request.body_shrink
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'BatchValidateVirtualMcpTools',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/mcp-servers/virtual-tools/validations',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.BatchValidateVirtualMcpToolsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def batch_validate_virtual_mcp_tools_with_options_async(
+        self,
+        workspace_id: str,
+        tmp_req: main_models.BatchValidateVirtualMcpToolsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.BatchValidateVirtualMcpToolsResponse:
+        tmp_req.validate()
+        request = main_models.BatchValidateVirtualMcpToolsShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.body):
+            request.body_shrink = Utils.array_to_string_with_specified_style(tmp_req.body, 'body', 'json')
+        body = {}
+        if not DaraCore.is_null(request.body_shrink):
+            body['body'] = request.body_shrink
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'BatchValidateVirtualMcpTools',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/mcp-servers/virtual-tools/validations',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.BatchValidateVirtualMcpToolsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def batch_validate_virtual_mcp_tools(
+        self,
+        workspace_id: str,
+        request: main_models.BatchValidateVirtualMcpToolsRequest,
+    ) -> main_models.BatchValidateVirtualMcpToolsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.batch_validate_virtual_mcp_tools_with_options(workspace_id, request, headers, runtime)
+
+    async def batch_validate_virtual_mcp_tools_async(
+        self,
+        workspace_id: str,
+        request: main_models.BatchValidateVirtualMcpToolsRequest,
+    ) -> main_models.BatchValidateVirtualMcpToolsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.batch_validate_virtual_mcp_tools_with_options_async(workspace_id, request, headers, runtime)
+
+    def begin_asset_upload_with_options(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        tmp_req: main_models.BeginAssetUploadRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.BeginAssetUploadResponse:
+        tmp_req.validate()
+        request = main_models.BeginAssetUploadShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.body):
+            request.body_shrink = Utils.array_to_string_with_specified_style(tmp_req.body, 'body', 'json')
+        query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['clientToken'] = request.client_token
+        body = {}
+        if not DaraCore.is_null(request.body_shrink):
+            body['body'] = request.body_shrink
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'BeginAssetUpload',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/knowledge-bases/{DaraURL.percent_encode(knowledge_base_id)}/assets/begin-upload',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.BeginAssetUploadResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def begin_asset_upload_with_options_async(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        tmp_req: main_models.BeginAssetUploadRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.BeginAssetUploadResponse:
+        tmp_req.validate()
+        request = main_models.BeginAssetUploadShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.body):
+            request.body_shrink = Utils.array_to_string_with_specified_style(tmp_req.body, 'body', 'json')
+        query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['clientToken'] = request.client_token
+        body = {}
+        if not DaraCore.is_null(request.body_shrink):
+            body['body'] = request.body_shrink
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'BeginAssetUpload',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/knowledge-bases/{DaraURL.percent_encode(knowledge_base_id)}/assets/begin-upload',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.BeginAssetUploadResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def begin_asset_upload(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        request: main_models.BeginAssetUploadRequest,
+    ) -> main_models.BeginAssetUploadResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.begin_asset_upload_with_options(workspace_id, knowledge_base_id, request, headers, runtime)
+
+    async def begin_asset_upload_async(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        request: main_models.BeginAssetUploadRequest,
+    ) -> main_models.BeginAssetUploadResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.begin_asset_upload_with_options_async(workspace_id, knowledge_base_id, request, headers, runtime)
+
+    def cancel_agent_file_upload_with_options(
+        self,
+        workspace_id: str,
+        agent_id: str,
+        upload_id: str,
+        request: main_models.CancelAgentFileUploadRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CancelAgentFileUploadResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.service_endpoint_id):
+            query['serviceEndpointId'] = request.service_endpoint_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CancelAgentFileUpload',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/agents/{DaraURL.percent_encode(agent_id)}/file-space/uploads/{DaraURL.percent_encode(upload_id)}/cancel',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CancelAgentFileUploadResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def cancel_agent_file_upload_with_options_async(
+        self,
+        workspace_id: str,
+        agent_id: str,
+        upload_id: str,
+        request: main_models.CancelAgentFileUploadRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CancelAgentFileUploadResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.service_endpoint_id):
+            query['serviceEndpointId'] = request.service_endpoint_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CancelAgentFileUpload',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/agents/{DaraURL.percent_encode(agent_id)}/file-space/uploads/{DaraURL.percent_encode(upload_id)}/cancel',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CancelAgentFileUploadResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def cancel_agent_file_upload(
+        self,
+        workspace_id: str,
+        agent_id: str,
+        upload_id: str,
+        request: main_models.CancelAgentFileUploadRequest,
+    ) -> main_models.CancelAgentFileUploadResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.cancel_agent_file_upload_with_options(workspace_id, agent_id, upload_id, request, headers, runtime)
+
+    async def cancel_agent_file_upload_async(
+        self,
+        workspace_id: str,
+        agent_id: str,
+        upload_id: str,
+        request: main_models.CancelAgentFileUploadRequest,
+    ) -> main_models.CancelAgentFileUploadResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.cancel_agent_file_upload_with_options_async(workspace_id, agent_id, upload_id, request, headers, runtime)
+
+    def commit_agent_file_upload_with_options(
+        self,
+        workspace_id: str,
+        agent_id: str,
+        upload_id: str,
+        tmp_req: main_models.CommitAgentFileUploadRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CommitAgentFileUploadResponse:
+        tmp_req.validate()
+        request = main_models.CommitAgentFileUploadShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.body):
+            request.body_shrink = Utils.array_to_string_with_specified_style(tmp_req.body, 'body', 'json')
+        query = {}
+        if not DaraCore.is_null(request.service_endpoint_id):
+            query['serviceEndpointId'] = request.service_endpoint_id
+        body = {}
+        if not DaraCore.is_null(request.body_shrink):
+            body['body'] = request.body_shrink
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CommitAgentFileUpload',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/agents/{DaraURL.percent_encode(agent_id)}/file-space/uploads/{DaraURL.percent_encode(upload_id)}/commit',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CommitAgentFileUploadResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def commit_agent_file_upload_with_options_async(
+        self,
+        workspace_id: str,
+        agent_id: str,
+        upload_id: str,
+        tmp_req: main_models.CommitAgentFileUploadRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CommitAgentFileUploadResponse:
+        tmp_req.validate()
+        request = main_models.CommitAgentFileUploadShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.body):
+            request.body_shrink = Utils.array_to_string_with_specified_style(tmp_req.body, 'body', 'json')
+        query = {}
+        if not DaraCore.is_null(request.service_endpoint_id):
+            query['serviceEndpointId'] = request.service_endpoint_id
+        body = {}
+        if not DaraCore.is_null(request.body_shrink):
+            body['body'] = request.body_shrink
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CommitAgentFileUpload',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/agents/{DaraURL.percent_encode(agent_id)}/file-space/uploads/{DaraURL.percent_encode(upload_id)}/commit',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CommitAgentFileUploadResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def commit_agent_file_upload(
+        self,
+        workspace_id: str,
+        agent_id: str,
+        upload_id: str,
+        request: main_models.CommitAgentFileUploadRequest,
+    ) -> main_models.CommitAgentFileUploadResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.commit_agent_file_upload_with_options(workspace_id, agent_id, upload_id, request, headers, runtime)
+
+    async def commit_agent_file_upload_async(
+        self,
+        workspace_id: str,
+        agent_id: str,
+        upload_id: str,
+        request: main_models.CommitAgentFileUploadRequest,
+    ) -> main_models.CommitAgentFileUploadResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.commit_agent_file_upload_with_options_async(workspace_id, agent_id, upload_id, request, headers, runtime)
+
+    def complete_asset_upload_with_options(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        asset_id: str,
+        tmp_req: main_models.CompleteAssetUploadRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CompleteAssetUploadResponse:
+        tmp_req.validate()
+        request = main_models.CompleteAssetUploadShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.body):
+            request.body_shrink = Utils.array_to_string_with_specified_style(tmp_req.body, 'body', 'json')
+        body = {}
+        if not DaraCore.is_null(request.body_shrink):
+            body['body'] = request.body_shrink
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CompleteAssetUpload',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/knowledge-bases/{DaraURL.percent_encode(knowledge_base_id)}/assets/{DaraURL.percent_encode(asset_id)}/complete-upload',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CompleteAssetUploadResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def complete_asset_upload_with_options_async(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        asset_id: str,
+        tmp_req: main_models.CompleteAssetUploadRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CompleteAssetUploadResponse:
+        tmp_req.validate()
+        request = main_models.CompleteAssetUploadShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.body):
+            request.body_shrink = Utils.array_to_string_with_specified_style(tmp_req.body, 'body', 'json')
+        body = {}
+        if not DaraCore.is_null(request.body_shrink):
+            body['body'] = request.body_shrink
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CompleteAssetUpload',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/knowledge-bases/{DaraURL.percent_encode(knowledge_base_id)}/assets/{DaraURL.percent_encode(asset_id)}/complete-upload',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CompleteAssetUploadResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def complete_asset_upload(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        asset_id: str,
+        request: main_models.CompleteAssetUploadRequest,
+    ) -> main_models.CompleteAssetUploadResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.complete_asset_upload_with_options(workspace_id, knowledge_base_id, asset_id, request, headers, runtime)
+
+    async def complete_asset_upload_async(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        asset_id: str,
+        request: main_models.CompleteAssetUploadRequest,
+    ) -> main_models.CompleteAssetUploadResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.complete_asset_upload_with_options_async(workspace_id, knowledge_base_id, asset_id, request, headers, runtime)
+
     def convert_mcp_to_free_edit_with_options(
         self,
         workspace_id: str,
@@ -404,6 +990,326 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.convert_mcp_to_free_edit_with_options_async(workspace_id, mcp_server_id, request, headers, runtime)
+
+    def create_agent_directory_with_options(
+        self,
+        workspace_id: str,
+        agent_id: str,
+        tmp_req: main_models.CreateAgentDirectoryRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateAgentDirectoryResponse:
+        tmp_req.validate()
+        request = main_models.CreateAgentDirectoryShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.body):
+            request.body_shrink = Utils.array_to_string_with_specified_style(tmp_req.body, 'body', 'json')
+        query = {}
+        if not DaraCore.is_null(request.service_endpoint_id):
+            query['serviceEndpointId'] = request.service_endpoint_id
+        body = {}
+        if not DaraCore.is_null(request.body_shrink):
+            body['body'] = request.body_shrink
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateAgentDirectory',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/agents/{DaraURL.percent_encode(agent_id)}/file-space/directories',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateAgentDirectoryResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_agent_directory_with_options_async(
+        self,
+        workspace_id: str,
+        agent_id: str,
+        tmp_req: main_models.CreateAgentDirectoryRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateAgentDirectoryResponse:
+        tmp_req.validate()
+        request = main_models.CreateAgentDirectoryShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.body):
+            request.body_shrink = Utils.array_to_string_with_specified_style(tmp_req.body, 'body', 'json')
+        query = {}
+        if not DaraCore.is_null(request.service_endpoint_id):
+            query['serviceEndpointId'] = request.service_endpoint_id
+        body = {}
+        if not DaraCore.is_null(request.body_shrink):
+            body['body'] = request.body_shrink
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateAgentDirectory',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/agents/{DaraURL.percent_encode(agent_id)}/file-space/directories',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateAgentDirectoryResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_agent_directory(
+        self,
+        workspace_id: str,
+        agent_id: str,
+        request: main_models.CreateAgentDirectoryRequest,
+    ) -> main_models.CreateAgentDirectoryResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.create_agent_directory_with_options(workspace_id, agent_id, request, headers, runtime)
+
+    async def create_agent_directory_async(
+        self,
+        workspace_id: str,
+        agent_id: str,
+        request: main_models.CreateAgentDirectoryRequest,
+    ) -> main_models.CreateAgentDirectoryResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.create_agent_directory_with_options_async(workspace_id, agent_id, request, headers, runtime)
+
+    def create_agent_file_download_with_options(
+        self,
+        workspace_id: str,
+        agent_id: str,
+        tmp_req: main_models.CreateAgentFileDownloadRequest,
+        headers: main_models.CreateAgentFileDownloadHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateAgentFileDownloadResponse:
+        tmp_req.validate()
+        request = main_models.CreateAgentFileDownloadShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.body):
+            request.body_shrink = Utils.array_to_string_with_specified_style(tmp_req.body, 'body', 'json')
+        query = {}
+        if not DaraCore.is_null(request.service_endpoint_id):
+            query['serviceEndpointId'] = request.service_endpoint_id
+        body = {}
+        if not DaraCore.is_null(request.body_shrink):
+            body['body'] = request.body_shrink
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.idempotency_key):
+            real_headers['Idempotency-Key'] = str(headers.idempotency_key)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateAgentFileDownload',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/agents/{DaraURL.percent_encode(agent_id)}/file-space/downloads',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateAgentFileDownloadResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_agent_file_download_with_options_async(
+        self,
+        workspace_id: str,
+        agent_id: str,
+        tmp_req: main_models.CreateAgentFileDownloadRequest,
+        headers: main_models.CreateAgentFileDownloadHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateAgentFileDownloadResponse:
+        tmp_req.validate()
+        request = main_models.CreateAgentFileDownloadShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.body):
+            request.body_shrink = Utils.array_to_string_with_specified_style(tmp_req.body, 'body', 'json')
+        query = {}
+        if not DaraCore.is_null(request.service_endpoint_id):
+            query['serviceEndpointId'] = request.service_endpoint_id
+        body = {}
+        if not DaraCore.is_null(request.body_shrink):
+            body['body'] = request.body_shrink
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.idempotency_key):
+            real_headers['Idempotency-Key'] = str(headers.idempotency_key)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateAgentFileDownload',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/agents/{DaraURL.percent_encode(agent_id)}/file-space/downloads',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateAgentFileDownloadResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_agent_file_download(
+        self,
+        workspace_id: str,
+        agent_id: str,
+        request: main_models.CreateAgentFileDownloadRequest,
+    ) -> main_models.CreateAgentFileDownloadResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.CreateAgentFileDownloadHeaders()
+        return self.create_agent_file_download_with_options(workspace_id, agent_id, request, headers, runtime)
+
+    async def create_agent_file_download_async(
+        self,
+        workspace_id: str,
+        agent_id: str,
+        request: main_models.CreateAgentFileDownloadRequest,
+    ) -> main_models.CreateAgentFileDownloadResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.CreateAgentFileDownloadHeaders()
+        return await self.create_agent_file_download_with_options_async(workspace_id, agent_id, request, headers, runtime)
+
+    def create_agent_file_upload_with_options(
+        self,
+        workspace_id: str,
+        agent_id: str,
+        tmp_req: main_models.CreateAgentFileUploadRequest,
+        headers: main_models.CreateAgentFileUploadHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateAgentFileUploadResponse:
+        tmp_req.validate()
+        request = main_models.CreateAgentFileUploadShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.body):
+            request.body_shrink = Utils.array_to_string_with_specified_style(tmp_req.body, 'body', 'json')
+        query = {}
+        if not DaraCore.is_null(request.service_endpoint_id):
+            query['serviceEndpointId'] = request.service_endpoint_id
+        body = {}
+        if not DaraCore.is_null(request.body_shrink):
+            body['body'] = request.body_shrink
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.idempotency_key):
+            real_headers['Idempotency-Key'] = str(headers.idempotency_key)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateAgentFileUpload',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/agents/{DaraURL.percent_encode(agent_id)}/file-space/uploads',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateAgentFileUploadResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_agent_file_upload_with_options_async(
+        self,
+        workspace_id: str,
+        agent_id: str,
+        tmp_req: main_models.CreateAgentFileUploadRequest,
+        headers: main_models.CreateAgentFileUploadHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateAgentFileUploadResponse:
+        tmp_req.validate()
+        request = main_models.CreateAgentFileUploadShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.body):
+            request.body_shrink = Utils.array_to_string_with_specified_style(tmp_req.body, 'body', 'json')
+        query = {}
+        if not DaraCore.is_null(request.service_endpoint_id):
+            query['serviceEndpointId'] = request.service_endpoint_id
+        body = {}
+        if not DaraCore.is_null(request.body_shrink):
+            body['body'] = request.body_shrink
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.idempotency_key):
+            real_headers['Idempotency-Key'] = str(headers.idempotency_key)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateAgentFileUpload',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/agents/{DaraURL.percent_encode(agent_id)}/file-space/uploads',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateAgentFileUploadResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_agent_file_upload(
+        self,
+        workspace_id: str,
+        agent_id: str,
+        request: main_models.CreateAgentFileUploadRequest,
+    ) -> main_models.CreateAgentFileUploadResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.CreateAgentFileUploadHeaders()
+        return self.create_agent_file_upload_with_options(workspace_id, agent_id, request, headers, runtime)
+
+    async def create_agent_file_upload_async(
+        self,
+        workspace_id: str,
+        agent_id: str,
+        request: main_models.CreateAgentFileUploadRequest,
+    ) -> main_models.CreateAgentFileUploadResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.CreateAgentFileUploadHeaders()
+        return await self.create_agent_file_upload_with_options_async(workspace_id, agent_id, request, headers, runtime)
 
     def create_agent_imchannel_with_options(
         self,
@@ -1669,6 +2575,102 @@ class Client(OpenApiClient):
         headers = {}
         return await self.create_image_cache_with_options_async(request, headers, runtime)
 
+    def create_knowledge_base_with_options(
+        self,
+        workspace_id: str,
+        tmp_req: main_models.CreateKnowledgeBaseRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateKnowledgeBaseResponse:
+        tmp_req.validate()
+        request = main_models.CreateKnowledgeBaseShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.body):
+            request.body_shrink = Utils.array_to_string_with_specified_style(tmp_req.body, 'body', 'json')
+        query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['clientToken'] = request.client_token
+        body = {}
+        if not DaraCore.is_null(request.body_shrink):
+            body['body'] = request.body_shrink
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateKnowledgeBase',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/knowledge-bases',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateKnowledgeBaseResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_knowledge_base_with_options_async(
+        self,
+        workspace_id: str,
+        tmp_req: main_models.CreateKnowledgeBaseRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateKnowledgeBaseResponse:
+        tmp_req.validate()
+        request = main_models.CreateKnowledgeBaseShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.body):
+            request.body_shrink = Utils.array_to_string_with_specified_style(tmp_req.body, 'body', 'json')
+        query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['clientToken'] = request.client_token
+        body = {}
+        if not DaraCore.is_null(request.body_shrink):
+            body['body'] = request.body_shrink
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateKnowledgeBase',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/knowledge-bases',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateKnowledgeBaseResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_knowledge_base(
+        self,
+        workspace_id: str,
+        request: main_models.CreateKnowledgeBaseRequest,
+    ) -> main_models.CreateKnowledgeBaseResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.create_knowledge_base_with_options(workspace_id, request, headers, runtime)
+
+    async def create_knowledge_base_async(
+        self,
+        workspace_id: str,
+        request: main_models.CreateKnowledgeBaseRequest,
+    ) -> main_models.CreateKnowledgeBaseResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.create_knowledge_base_with_options_async(workspace_id, request, headers, runtime)
+
     def create_managed_agent_with_options(
         self,
         workspace_id: str,
@@ -2805,6 +3807,94 @@ class Client(OpenApiClient):
         headers = {}
         return await self.create_workspace_with_options_async(request, headers, runtime)
 
+    def create_workspace_cross_account_acr_config_with_options(
+        self,
+        workspace_id: str,
+        tmp_req: main_models.CreateWorkspaceCrossAccountAcrConfigRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateWorkspaceCrossAccountAcrConfigResponse:
+        tmp_req.validate()
+        request = main_models.CreateWorkspaceCrossAccountAcrConfigShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.body):
+            request.body_shrink = Utils.array_to_string_with_specified_style(tmp_req.body, 'body', 'json')
+        body = {}
+        if not DaraCore.is_null(request.body_shrink):
+            body['body'] = request.body_shrink
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateWorkspaceCrossAccountAcrConfig',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/cross-account-acr-configs',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateWorkspaceCrossAccountAcrConfigResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_workspace_cross_account_acr_config_with_options_async(
+        self,
+        workspace_id: str,
+        tmp_req: main_models.CreateWorkspaceCrossAccountAcrConfigRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateWorkspaceCrossAccountAcrConfigResponse:
+        tmp_req.validate()
+        request = main_models.CreateWorkspaceCrossAccountAcrConfigShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.body):
+            request.body_shrink = Utils.array_to_string_with_specified_style(tmp_req.body, 'body', 'json')
+        body = {}
+        if not DaraCore.is_null(request.body_shrink):
+            body['body'] = request.body_shrink
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateWorkspaceCrossAccountAcrConfig',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/cross-account-acr-configs',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateWorkspaceCrossAccountAcrConfigResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_workspace_cross_account_acr_config(
+        self,
+        workspace_id: str,
+        request: main_models.CreateWorkspaceCrossAccountAcrConfigRequest,
+    ) -> main_models.CreateWorkspaceCrossAccountAcrConfigResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.create_workspace_cross_account_acr_config_with_options(workspace_id, request, headers, runtime)
+
+    async def create_workspace_cross_account_acr_config_async(
+        self,
+        workspace_id: str,
+        request: main_models.CreateWorkspaceCrossAccountAcrConfigRequest,
+    ) -> main_models.CreateWorkspaceCrossAccountAcrConfigResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.create_workspace_cross_account_acr_config_with_options_async(workspace_id, request, headers, runtime)
+
     def debug_model_with_options(
         self,
         workspace_id: str,
@@ -2972,6 +4062,116 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.delete_access_application_with_options_async(workspace_id, application_id, request, headers, runtime)
+
+    def delete_agent_files_with_options(
+        self,
+        workspace_id: str,
+        agent_id: str,
+        tmp_req: main_models.DeleteAgentFilesRequest,
+        headers: main_models.DeleteAgentFilesHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteAgentFilesResponse:
+        tmp_req.validate()
+        request = main_models.DeleteAgentFilesShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.body):
+            request.body_shrink = Utils.array_to_string_with_specified_style(tmp_req.body, 'body', 'json')
+        query = {}
+        if not DaraCore.is_null(request.service_endpoint_id):
+            query['serviceEndpointId'] = request.service_endpoint_id
+        body = {}
+        if not DaraCore.is_null(request.body_shrink):
+            body['body'] = request.body_shrink
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.idempotency_key):
+            real_headers['Idempotency-Key'] = str(headers.idempotency_key)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteAgentFiles',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/agents/{DaraURL.percent_encode(agent_id)}/file-space/deletions',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteAgentFilesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def delete_agent_files_with_options_async(
+        self,
+        workspace_id: str,
+        agent_id: str,
+        tmp_req: main_models.DeleteAgentFilesRequest,
+        headers: main_models.DeleteAgentFilesHeaders,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteAgentFilesResponse:
+        tmp_req.validate()
+        request = main_models.DeleteAgentFilesShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.body):
+            request.body_shrink = Utils.array_to_string_with_specified_style(tmp_req.body, 'body', 'json')
+        query = {}
+        if not DaraCore.is_null(request.service_endpoint_id):
+            query['serviceEndpointId'] = request.service_endpoint_id
+        body = {}
+        if not DaraCore.is_null(request.body_shrink):
+            body['body'] = request.body_shrink
+        real_headers = {}
+        if not DaraCore.is_null(headers.common_headers):
+            real_headers = headers.common_headers
+        if not DaraCore.is_null(headers.idempotency_key):
+            real_headers['Idempotency-Key'] = str(headers.idempotency_key)
+        req = open_api_util_models.OpenApiRequest(
+            headers = real_headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteAgentFiles',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/agents/{DaraURL.percent_encode(agent_id)}/file-space/deletions',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteAgentFilesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def delete_agent_files(
+        self,
+        workspace_id: str,
+        agent_id: str,
+        request: main_models.DeleteAgentFilesRequest,
+    ) -> main_models.DeleteAgentFilesResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.DeleteAgentFilesHeaders()
+        return self.delete_agent_files_with_options(workspace_id, agent_id, request, headers, runtime)
+
+    async def delete_agent_files_async(
+        self,
+        workspace_id: str,
+        agent_id: str,
+        request: main_models.DeleteAgentFilesRequest,
+    ) -> main_models.DeleteAgentFilesResponse:
+        runtime = RuntimeOptions()
+        headers = main_models.DeleteAgentFilesHeaders()
+        return await self.delete_agent_files_with_options_async(workspace_id, agent_id, request, headers, runtime)
 
     def delete_agent_imchannel_with_options(
         self,
@@ -3300,6 +4500,86 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.delete_agent_version_with_options_async(workspace_id, agent_id, agent_version, request, headers, runtime)
+
+    def delete_asset_with_options(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        asset_id: str,
+        request: main_models.DeleteAssetRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteAssetResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteAsset',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/knowledge-bases/{DaraURL.percent_encode(knowledge_base_id)}/assets/{DaraURL.percent_encode(asset_id)}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteAssetResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def delete_asset_with_options_async(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        asset_id: str,
+        request: main_models.DeleteAssetRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteAssetResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteAsset',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/knowledge-bases/{DaraURL.percent_encode(knowledge_base_id)}/assets/{DaraURL.percent_encode(asset_id)}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteAssetResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def delete_asset(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        asset_id: str,
+        request: main_models.DeleteAssetRequest,
+    ) -> main_models.DeleteAssetResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.delete_asset_with_options(workspace_id, knowledge_base_id, asset_id, request, headers, runtime)
+
+    async def delete_asset_async(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        asset_id: str,
+        request: main_models.DeleteAssetRequest,
+    ) -> main_models.DeleteAssetResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.delete_asset_with_options_async(workspace_id, knowledge_base_id, asset_id, request, headers, runtime)
 
     def delete_credential_with_options(
         self,
@@ -3872,6 +5152,82 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.delete_image_cache_with_options_async(image_id, request, headers, runtime)
+
+    def delete_knowledge_base_with_options(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        request: main_models.DeleteKnowledgeBaseRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteKnowledgeBaseResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteKnowledgeBase',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/knowledge-bases/{DaraURL.percent_encode(knowledge_base_id)}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteKnowledgeBaseResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def delete_knowledge_base_with_options_async(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        request: main_models.DeleteKnowledgeBaseRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteKnowledgeBaseResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteKnowledgeBase',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/knowledge-bases/{DaraURL.percent_encode(knowledge_base_id)}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteKnowledgeBaseResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def delete_knowledge_base(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        request: main_models.DeleteKnowledgeBaseRequest,
+    ) -> main_models.DeleteKnowledgeBaseResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.delete_knowledge_base_with_options(workspace_id, knowledge_base_id, request, headers, runtime)
+
+    async def delete_knowledge_base_async(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        request: main_models.DeleteKnowledgeBaseRequest,
+    ) -> main_models.DeleteKnowledgeBaseResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.delete_knowledge_base_with_options_async(workspace_id, knowledge_base_id, request, headers, runtime)
 
     def delete_managed_agent_with_options(
         self,
@@ -5001,6 +6357,82 @@ class Client(OpenApiClient):
         headers = {}
         return await self.delete_workspace_with_options_async(workspace_id, request, headers, runtime)
 
+    def delete_workspace_cross_account_acr_config_with_options(
+        self,
+        workspace_id: str,
+        instance_id: str,
+        request: main_models.DeleteWorkspaceCrossAccountAcrConfigRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteWorkspaceCrossAccountAcrConfigResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteWorkspaceCrossAccountAcrConfig',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/cross-account-acr-configs/{DaraURL.percent_encode(instance_id)}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteWorkspaceCrossAccountAcrConfigResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def delete_workspace_cross_account_acr_config_with_options_async(
+        self,
+        workspace_id: str,
+        instance_id: str,
+        request: main_models.DeleteWorkspaceCrossAccountAcrConfigRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteWorkspaceCrossAccountAcrConfigResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteWorkspaceCrossAccountAcrConfig',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/cross-account-acr-configs/{DaraURL.percent_encode(instance_id)}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteWorkspaceCrossAccountAcrConfigResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def delete_workspace_cross_account_acr_config(
+        self,
+        workspace_id: str,
+        instance_id: str,
+        request: main_models.DeleteWorkspaceCrossAccountAcrConfigRequest,
+    ) -> main_models.DeleteWorkspaceCrossAccountAcrConfigResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.delete_workspace_cross_account_acr_config_with_options(workspace_id, instance_id, request, headers, runtime)
+
+    async def delete_workspace_cross_account_acr_config_async(
+        self,
+        workspace_id: str,
+        instance_id: str,
+        request: main_models.DeleteWorkspaceCrossAccountAcrConfigRequest,
+    ) -> main_models.DeleteWorkspaceCrossAccountAcrConfigResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.delete_workspace_cross_account_acr_config_with_options_async(workspace_id, instance_id, request, headers, runtime)
+
     def disable_connector_with_options(
         self,
         workspace_id: str,
@@ -5829,6 +7261,266 @@ class Client(OpenApiClient):
         headers = {}
         return await self.get_agent_code_package_upload_url_with_options_async(workspace_id, request, headers, runtime)
 
+    def get_agent_file_preview_with_options(
+        self,
+        workspace_id: str,
+        agent_id: str,
+        request: main_models.GetAgentFilePreviewRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAgentFilePreviewResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.path):
+            query['path'] = request.path
+        if not DaraCore.is_null(request.service_endpoint_id):
+            query['serviceEndpointId'] = request.service_endpoint_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetAgentFilePreview',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/agents/{DaraURL.percent_encode(agent_id)}/file-space/preview',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAgentFilePreviewResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_agent_file_preview_with_options_async(
+        self,
+        workspace_id: str,
+        agent_id: str,
+        request: main_models.GetAgentFilePreviewRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAgentFilePreviewResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.path):
+            query['path'] = request.path
+        if not DaraCore.is_null(request.service_endpoint_id):
+            query['serviceEndpointId'] = request.service_endpoint_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetAgentFilePreview',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/agents/{DaraURL.percent_encode(agent_id)}/file-space/preview',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAgentFilePreviewResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_agent_file_preview(
+        self,
+        workspace_id: str,
+        agent_id: str,
+        request: main_models.GetAgentFilePreviewRequest,
+    ) -> main_models.GetAgentFilePreviewResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_agent_file_preview_with_options(workspace_id, agent_id, request, headers, runtime)
+
+    async def get_agent_file_preview_async(
+        self,
+        workspace_id: str,
+        agent_id: str,
+        request: main_models.GetAgentFilePreviewRequest,
+    ) -> main_models.GetAgentFilePreviewResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_agent_file_preview_with_options_async(workspace_id, agent_id, request, headers, runtime)
+
+    def get_agent_file_task_with_options(
+        self,
+        workspace_id: str,
+        agent_id: str,
+        task_id: str,
+        request: main_models.GetAgentFileTaskRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAgentFileTaskResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.service_endpoint_id):
+            query['serviceEndpointId'] = request.service_endpoint_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetAgentFileTask',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/agents/{DaraURL.percent_encode(agent_id)}/file-space/tasks/{DaraURL.percent_encode(task_id)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAgentFileTaskResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_agent_file_task_with_options_async(
+        self,
+        workspace_id: str,
+        agent_id: str,
+        task_id: str,
+        request: main_models.GetAgentFileTaskRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAgentFileTaskResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.service_endpoint_id):
+            query['serviceEndpointId'] = request.service_endpoint_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetAgentFileTask',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/agents/{DaraURL.percent_encode(agent_id)}/file-space/tasks/{DaraURL.percent_encode(task_id)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAgentFileTaskResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_agent_file_task(
+        self,
+        workspace_id: str,
+        agent_id: str,
+        task_id: str,
+        request: main_models.GetAgentFileTaskRequest,
+    ) -> main_models.GetAgentFileTaskResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_agent_file_task_with_options(workspace_id, agent_id, task_id, request, headers, runtime)
+
+    async def get_agent_file_task_async(
+        self,
+        workspace_id: str,
+        agent_id: str,
+        task_id: str,
+        request: main_models.GetAgentFileTaskRequest,
+    ) -> main_models.GetAgentFileTaskResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_agent_file_task_with_options_async(workspace_id, agent_id, task_id, request, headers, runtime)
+
+    def get_agent_file_usage_with_options(
+        self,
+        workspace_id: str,
+        agent_id: str,
+        request: main_models.GetAgentFileUsageRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAgentFileUsageResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.service_endpoint_id):
+            query['serviceEndpointId'] = request.service_endpoint_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetAgentFileUsage',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/agents/{DaraURL.percent_encode(agent_id)}/file-space/usage',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAgentFileUsageResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_agent_file_usage_with_options_async(
+        self,
+        workspace_id: str,
+        agent_id: str,
+        request: main_models.GetAgentFileUsageRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAgentFileUsageResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.service_endpoint_id):
+            query['serviceEndpointId'] = request.service_endpoint_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetAgentFileUsage',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/agents/{DaraURL.percent_encode(agent_id)}/file-space/usage',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAgentFileUsageResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_agent_file_usage(
+        self,
+        workspace_id: str,
+        agent_id: str,
+        request: main_models.GetAgentFileUsageRequest,
+    ) -> main_models.GetAgentFileUsageResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_agent_file_usage_with_options(workspace_id, agent_id, request, headers, runtime)
+
+    async def get_agent_file_usage_async(
+        self,
+        workspace_id: str,
+        agent_id: str,
+        request: main_models.GetAgentFileUsageRequest,
+    ) -> main_models.GetAgentFileUsageResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_agent_file_usage_with_options_async(workspace_id, agent_id, request, headers, runtime)
+
     def get_agent_imchannel_with_options(
         self,
         workspace_id: str,
@@ -6300,6 +7992,250 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.get_agent_version_with_options_async(workspace_id, agent_id, agent_version, request, headers, runtime)
+
+    def get_asset_with_options(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        asset_id: str,
+        request: main_models.GetAssetRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAssetResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetAsset',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/knowledge-bases/{DaraURL.percent_encode(knowledge_base_id)}/assets/{DaraURL.percent_encode(asset_id)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAssetResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_asset_with_options_async(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        asset_id: str,
+        request: main_models.GetAssetRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAssetResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetAsset',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/knowledge-bases/{DaraURL.percent_encode(knowledge_base_id)}/assets/{DaraURL.percent_encode(asset_id)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAssetResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_asset(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        asset_id: str,
+        request: main_models.GetAssetRequest,
+    ) -> main_models.GetAssetResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_asset_with_options(workspace_id, knowledge_base_id, asset_id, request, headers, runtime)
+
+    async def get_asset_async(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        asset_id: str,
+        request: main_models.GetAssetRequest,
+    ) -> main_models.GetAssetResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_asset_with_options_async(workspace_id, knowledge_base_id, asset_id, request, headers, runtime)
+
+    def get_asset_download_url_with_options(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        asset_id: str,
+        request: main_models.GetAssetDownloadUrlRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAssetDownloadUrlResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetAssetDownloadUrl',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/knowledge-bases/{DaraURL.percent_encode(knowledge_base_id)}/assets/{DaraURL.percent_encode(asset_id)}/download-url',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAssetDownloadUrlResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_asset_download_url_with_options_async(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        asset_id: str,
+        request: main_models.GetAssetDownloadUrlRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAssetDownloadUrlResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetAssetDownloadUrl',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/knowledge-bases/{DaraURL.percent_encode(knowledge_base_id)}/assets/{DaraURL.percent_encode(asset_id)}/download-url',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAssetDownloadUrlResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_asset_download_url(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        asset_id: str,
+        request: main_models.GetAssetDownloadUrlRequest,
+    ) -> main_models.GetAssetDownloadUrlResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_asset_download_url_with_options(workspace_id, knowledge_base_id, asset_id, request, headers, runtime)
+
+    async def get_asset_download_url_async(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        asset_id: str,
+        request: main_models.GetAssetDownloadUrlRequest,
+    ) -> main_models.GetAssetDownloadUrlResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_asset_download_url_with_options_async(workspace_id, knowledge_base_id, asset_id, request, headers, runtime)
+
+    def get_chunk_with_options(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        asset_id: str,
+        chunk_seq: str,
+        request: main_models.GetChunkRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetChunkResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetChunk',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/knowledge-bases/{DaraURL.percent_encode(knowledge_base_id)}/assets/{DaraURL.percent_encode(asset_id)}/chunks/{DaraURL.percent_encode(chunk_seq)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetChunkResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_chunk_with_options_async(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        asset_id: str,
+        chunk_seq: str,
+        request: main_models.GetChunkRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetChunkResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetChunk',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/knowledge-bases/{DaraURL.percent_encode(knowledge_base_id)}/assets/{DaraURL.percent_encode(asset_id)}/chunks/{DaraURL.percent_encode(chunk_seq)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetChunkResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_chunk(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        asset_id: str,
+        chunk_seq: str,
+        request: main_models.GetChunkRequest,
+    ) -> main_models.GetChunkResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_chunk_with_options(workspace_id, knowledge_base_id, asset_id, chunk_seq, request, headers, runtime)
+
+    async def get_chunk_async(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        asset_id: str,
+        chunk_seq: str,
+        request: main_models.GetChunkRequest,
+    ) -> main_models.GetChunkResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_chunk_with_options_async(workspace_id, knowledge_base_id, asset_id, chunk_seq, request, headers, runtime)
 
     def get_credential_with_options(
         self,
@@ -7152,6 +9088,82 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.get_image_cache_with_options_async(image_id, request, headers, runtime)
+
+    def get_knowledge_base_with_options(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        request: main_models.GetKnowledgeBaseRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetKnowledgeBaseResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetKnowledgeBase',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/knowledge-bases/{DaraURL.percent_encode(knowledge_base_id)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetKnowledgeBaseResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_knowledge_base_with_options_async(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        request: main_models.GetKnowledgeBaseRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetKnowledgeBaseResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetKnowledgeBase',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/knowledge-bases/{DaraURL.percent_encode(knowledge_base_id)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetKnowledgeBaseResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_knowledge_base(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        request: main_models.GetKnowledgeBaseRequest,
+    ) -> main_models.GetKnowledgeBaseResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_knowledge_base_with_options(workspace_id, knowledge_base_id, request, headers, runtime)
+
+    async def get_knowledge_base_async(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        request: main_models.GetKnowledgeBaseRequest,
+    ) -> main_models.GetKnowledgeBaseResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_knowledge_base_with_options_async(workspace_id, knowledge_base_id, request, headers, runtime)
 
     def get_managed_agent_with_options(
         self,
@@ -8569,6 +10581,82 @@ class Client(OpenApiClient):
         headers = {}
         return await self.get_user_with_options_async(workspace_id, agent_core_user_id, request, headers, runtime)
 
+    def get_virtual_mcp_tool_validation_with_options(
+        self,
+        workspace_id: str,
+        validation_id: str,
+        request: main_models.GetVirtualMcpToolValidationRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetVirtualMcpToolValidationResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetVirtualMcpToolValidation',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/mcp-servers/virtual-tools/validations/{DaraURL.percent_encode(validation_id)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetVirtualMcpToolValidationResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_virtual_mcp_tool_validation_with_options_async(
+        self,
+        workspace_id: str,
+        validation_id: str,
+        request: main_models.GetVirtualMcpToolValidationRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetVirtualMcpToolValidationResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetVirtualMcpToolValidation',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/mcp-servers/virtual-tools/validations/{DaraURL.percent_encode(validation_id)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetVirtualMcpToolValidationResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_virtual_mcp_tool_validation(
+        self,
+        workspace_id: str,
+        validation_id: str,
+        request: main_models.GetVirtualMcpToolValidationRequest,
+    ) -> main_models.GetVirtualMcpToolValidationResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_virtual_mcp_tool_validation_with_options(workspace_id, validation_id, request, headers, runtime)
+
+    async def get_virtual_mcp_tool_validation_async(
+        self,
+        workspace_id: str,
+        validation_id: str,
+        request: main_models.GetVirtualMcpToolValidationRequest,
+    ) -> main_models.GetVirtualMcpToolValidationResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_virtual_mcp_tool_validation_with_options_async(workspace_id, validation_id, request, headers, runtime)
+
     def get_workspace_with_options(
         self,
         workspace_id: str,
@@ -9181,6 +11269,114 @@ class Client(OpenApiClient):
         headers = {}
         return await self.list_agent_code_runtimes_with_options_async(workspace_id, request, headers, runtime)
 
+    def list_agent_file_entries_with_options(
+        self,
+        workspace_id: str,
+        agent_id: str,
+        request: main_models.ListAgentFileEntriesRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListAgentFileEntriesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.directory):
+            query['directory'] = request.directory
+        if not DaraCore.is_null(request.keyword):
+            query['keyword'] = request.keyword
+        if not DaraCore.is_null(request.kind):
+            query['kind'] = request.kind
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        if not DaraCore.is_null(request.service_endpoint_id):
+            query['serviceEndpointId'] = request.service_endpoint_id
+        if not DaraCore.is_null(request.skip):
+            query['skip'] = request.skip
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListAgentFileEntries',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/agents/{DaraURL.percent_encode(agent_id)}/file-space/entries',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListAgentFileEntriesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_agent_file_entries_with_options_async(
+        self,
+        workspace_id: str,
+        agent_id: str,
+        request: main_models.ListAgentFileEntriesRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListAgentFileEntriesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.directory):
+            query['directory'] = request.directory
+        if not DaraCore.is_null(request.keyword):
+            query['keyword'] = request.keyword
+        if not DaraCore.is_null(request.kind):
+            query['kind'] = request.kind
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        if not DaraCore.is_null(request.service_endpoint_id):
+            query['serviceEndpointId'] = request.service_endpoint_id
+        if not DaraCore.is_null(request.skip):
+            query['skip'] = request.skip
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListAgentFileEntries',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/agents/{DaraURL.percent_encode(agent_id)}/file-space/entries',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListAgentFileEntriesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_agent_file_entries(
+        self,
+        workspace_id: str,
+        agent_id: str,
+        request: main_models.ListAgentFileEntriesRequest,
+    ) -> main_models.ListAgentFileEntriesResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_agent_file_entries_with_options(workspace_id, agent_id, request, headers, runtime)
+
+    async def list_agent_file_entries_async(
+        self,
+        workspace_id: str,
+        agent_id: str,
+        request: main_models.ListAgentFileEntriesRequest,
+    ) -> main_models.ListAgentFileEntriesResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_agent_file_entries_with_options_async(workspace_id, agent_id, request, headers, runtime)
+
     def list_agent_imchannels_with_options(
         self,
         workspace_id: str,
@@ -9564,6 +11760,202 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.list_agent_versions_with_options_async(workspace_id, agent_id, request, headers, runtime)
+
+    def list_assets_with_options(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        request: main_models.ListAssetsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListAssetsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.file_name_prefix):
+            query['fileNamePrefix'] = request.file_name_prefix
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        if not DaraCore.is_null(request.status):
+            query['status'] = request.status
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListAssets',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/knowledge-bases/{DaraURL.percent_encode(knowledge_base_id)}/assets',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListAssetsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_assets_with_options_async(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        request: main_models.ListAssetsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListAssetsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.file_name_prefix):
+            query['fileNamePrefix'] = request.file_name_prefix
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        if not DaraCore.is_null(request.status):
+            query['status'] = request.status
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListAssets',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/knowledge-bases/{DaraURL.percent_encode(knowledge_base_id)}/assets',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListAssetsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_assets(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        request: main_models.ListAssetsRequest,
+    ) -> main_models.ListAssetsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_assets_with_options(workspace_id, knowledge_base_id, request, headers, runtime)
+
+    async def list_assets_async(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        request: main_models.ListAssetsRequest,
+    ) -> main_models.ListAssetsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_assets_with_options_async(workspace_id, knowledge_base_id, request, headers, runtime)
+
+    def list_chunks_with_options(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        request: main_models.ListChunksRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListChunksResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.asset_id):
+            query['assetId'] = request.asset_id
+        if not DaraCore.is_null(request.enabled):
+            query['enabled'] = request.enabled
+        if not DaraCore.is_null(request.keyword):
+            query['keyword'] = request.keyword
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListChunks',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/knowledge-bases/{DaraURL.percent_encode(knowledge_base_id)}/chunks',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListChunksResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_chunks_with_options_async(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        request: main_models.ListChunksRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListChunksResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.asset_id):
+            query['assetId'] = request.asset_id
+        if not DaraCore.is_null(request.enabled):
+            query['enabled'] = request.enabled
+        if not DaraCore.is_null(request.keyword):
+            query['keyword'] = request.keyword
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListChunks',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/knowledge-bases/{DaraURL.percent_encode(knowledge_base_id)}/chunks',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListChunksResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_chunks(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        request: main_models.ListChunksRequest,
+    ) -> main_models.ListChunksResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_chunks_with_options(workspace_id, knowledge_base_id, request, headers, runtime)
+
+    async def list_chunks_async(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        request: main_models.ListChunksRequest,
+    ) -> main_models.ListChunksResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_chunks_with_options_async(workspace_id, knowledge_base_id, request, headers, runtime)
 
     def list_connector_models_with_options(
         self,
@@ -10477,6 +12869,90 @@ class Client(OpenApiClient):
         headers = {}
         return await self.list_image_caches_with_options_async(request, headers, runtime)
 
+    def list_knowledge_bases_with_options(
+        self,
+        workspace_id: str,
+        request: main_models.ListKnowledgeBasesRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListKnowledgeBasesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListKnowledgeBases',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/knowledge-bases',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListKnowledgeBasesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_knowledge_bases_with_options_async(
+        self,
+        workspace_id: str,
+        request: main_models.ListKnowledgeBasesRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListKnowledgeBasesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListKnowledgeBases',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/knowledge-bases',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListKnowledgeBasesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_knowledge_bases(
+        self,
+        workspace_id: str,
+        request: main_models.ListKnowledgeBasesRequest,
+    ) -> main_models.ListKnowledgeBasesResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_knowledge_bases_with_options(workspace_id, request, headers, runtime)
+
+    async def list_knowledge_bases_async(
+        self,
+        workspace_id: str,
+        request: main_models.ListKnowledgeBasesRequest,
+    ) -> main_models.ListKnowledgeBasesResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_knowledge_bases_with_options_async(workspace_id, request, headers, runtime)
+
     def list_managed_agents_with_options(
         self,
         workspace_id: str,
@@ -10657,6 +13133,94 @@ class Client(OpenApiClient):
         headers = {}
         return await self.list_mcp_market_items_with_options_async(workspace_id, request, headers, runtime)
 
+    def list_mcp_references_with_options(
+        self,
+        workspace_id: str,
+        mcp_server_id: str,
+        request: main_models.ListMcpReferencesRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListMcpReferencesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListMcpReferences',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/mcp-servers/{DaraURL.percent_encode(mcp_server_id)}/references',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListMcpReferencesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_mcp_references_with_options_async(
+        self,
+        workspace_id: str,
+        mcp_server_id: str,
+        request: main_models.ListMcpReferencesRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListMcpReferencesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListMcpReferences',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/mcp-servers/{DaraURL.percent_encode(mcp_server_id)}/references',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListMcpReferencesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_mcp_references(
+        self,
+        workspace_id: str,
+        mcp_server_id: str,
+        request: main_models.ListMcpReferencesRequest,
+    ) -> main_models.ListMcpReferencesResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_mcp_references_with_options(workspace_id, mcp_server_id, request, headers, runtime)
+
+    async def list_mcp_references_async(
+        self,
+        workspace_id: str,
+        mcp_server_id: str,
+        request: main_models.ListMcpReferencesRequest,
+    ) -> main_models.ListMcpReferencesResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_mcp_references_with_options_async(workspace_id, mcp_server_id, request, headers, runtime)
+
     def list_mcp_tools_with_options(
         self,
         workspace_id: str,
@@ -10756,6 +13320,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.custom_tag):
             query['customTag'] = request.custom_tag
+        if not DaraCore.is_null(request.include_virtual_config):
+            query['includeVirtualConfig'] = request.include_virtual_config
         if not DaraCore.is_null(request.max_results):
             query['maxResults'] = request.max_results
         if not DaraCore.is_null(request.name):
@@ -10766,6 +13332,8 @@ class Client(OpenApiClient):
             query['officialTag'] = request.official_tag
         if not DaraCore.is_null(request.search_type):
             query['searchType'] = request.search_type
+        if not DaraCore.is_null(request.type):
+            query['type'] = request.type
         if not DaraCore.is_null(request.usage_active):
             query['usageActive'] = request.usage_active
         req = open_api_util_models.OpenApiRequest(
@@ -10799,6 +13367,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.custom_tag):
             query['customTag'] = request.custom_tag
+        if not DaraCore.is_null(request.include_virtual_config):
+            query['includeVirtualConfig'] = request.include_virtual_config
         if not DaraCore.is_null(request.max_results):
             query['maxResults'] = request.max_results
         if not DaraCore.is_null(request.name):
@@ -10809,6 +13379,8 @@ class Client(OpenApiClient):
             query['officialTag'] = request.official_tag
         if not DaraCore.is_null(request.search_type):
             query['searchType'] = request.search_type
+        if not DaraCore.is_null(request.type):
+            query['type'] = request.type
         if not DaraCore.is_null(request.usage_active):
             query['usageActive'] = request.usage_active
         req = open_api_util_models.OpenApiRequest(
@@ -12601,6 +15173,182 @@ class Client(OpenApiClient):
         headers = {}
         return await self.list_users_with_options_async(workspace_id, request, headers, runtime)
 
+    def list_workspace_cross_account_acr_config_agents_with_options(
+        self,
+        workspace_id: str,
+        instance_id: str,
+        request: main_models.ListWorkspaceCrossAccountAcrConfigAgentsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListWorkspaceCrossAccountAcrConfigAgentsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListWorkspaceCrossAccountAcrConfigAgents',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/cross-account-acr-configs/{DaraURL.percent_encode(instance_id)}/agents',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListWorkspaceCrossAccountAcrConfigAgentsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_workspace_cross_account_acr_config_agents_with_options_async(
+        self,
+        workspace_id: str,
+        instance_id: str,
+        request: main_models.ListWorkspaceCrossAccountAcrConfigAgentsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListWorkspaceCrossAccountAcrConfigAgentsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListWorkspaceCrossAccountAcrConfigAgents',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/cross-account-acr-configs/{DaraURL.percent_encode(instance_id)}/agents',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListWorkspaceCrossAccountAcrConfigAgentsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_workspace_cross_account_acr_config_agents(
+        self,
+        workspace_id: str,
+        instance_id: str,
+        request: main_models.ListWorkspaceCrossAccountAcrConfigAgentsRequest,
+    ) -> main_models.ListWorkspaceCrossAccountAcrConfigAgentsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_workspace_cross_account_acr_config_agents_with_options(workspace_id, instance_id, request, headers, runtime)
+
+    async def list_workspace_cross_account_acr_config_agents_async(
+        self,
+        workspace_id: str,
+        instance_id: str,
+        request: main_models.ListWorkspaceCrossAccountAcrConfigAgentsRequest,
+    ) -> main_models.ListWorkspaceCrossAccountAcrConfigAgentsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_workspace_cross_account_acr_config_agents_with_options_async(workspace_id, instance_id, request, headers, runtime)
+
+    def list_workspace_cross_account_acr_configs_with_options(
+        self,
+        workspace_id: str,
+        request: main_models.ListWorkspaceCrossAccountAcrConfigsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListWorkspaceCrossAccountAcrConfigsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.keyword):
+            query['keyword'] = request.keyword
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListWorkspaceCrossAccountAcrConfigs',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/cross-account-acr-configs',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListWorkspaceCrossAccountAcrConfigsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_workspace_cross_account_acr_configs_with_options_async(
+        self,
+        workspace_id: str,
+        request: main_models.ListWorkspaceCrossAccountAcrConfigsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListWorkspaceCrossAccountAcrConfigsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.keyword):
+            query['keyword'] = request.keyword
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListWorkspaceCrossAccountAcrConfigs',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/cross-account-acr-configs',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListWorkspaceCrossAccountAcrConfigsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_workspace_cross_account_acr_configs(
+        self,
+        workspace_id: str,
+        request: main_models.ListWorkspaceCrossAccountAcrConfigsRequest,
+    ) -> main_models.ListWorkspaceCrossAccountAcrConfigsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_workspace_cross_account_acr_configs_with_options(workspace_id, request, headers, runtime)
+
+    async def list_workspace_cross_account_acr_configs_async(
+        self,
+        workspace_id: str,
+        request: main_models.ListWorkspaceCrossAccountAcrConfigsRequest,
+    ) -> main_models.ListWorkspaceCrossAccountAcrConfigsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_workspace_cross_account_acr_configs_with_options_async(workspace_id, request, headers, runtime)
+
     def list_workspaces_with_options(
         self,
         request: main_models.ListWorkspacesRequest,
@@ -13397,6 +16145,90 @@ class Client(OpenApiClient):
         headers = {}
         return await self.redraft_skill_version_with_options_async(workspace_id, skill_name, skill_version, request, headers, runtime)
 
+    def refresh_agent_file_usage_with_options(
+        self,
+        workspace_id: str,
+        agent_id: str,
+        request: main_models.RefreshAgentFileUsageRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.RefreshAgentFileUsageResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.service_endpoint_id):
+            query['serviceEndpointId'] = request.service_endpoint_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'RefreshAgentFileUsage',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/agents/{DaraURL.percent_encode(agent_id)}/file-space/usage/refresh',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.RefreshAgentFileUsageResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def refresh_agent_file_usage_with_options_async(
+        self,
+        workspace_id: str,
+        agent_id: str,
+        request: main_models.RefreshAgentFileUsageRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.RefreshAgentFileUsageResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.service_endpoint_id):
+            query['serviceEndpointId'] = request.service_endpoint_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'RefreshAgentFileUsage',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/agents/{DaraURL.percent_encode(agent_id)}/file-space/usage/refresh',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.RefreshAgentFileUsageResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def refresh_agent_file_usage(
+        self,
+        workspace_id: str,
+        agent_id: str,
+        request: main_models.RefreshAgentFileUsageRequest,
+    ) -> main_models.RefreshAgentFileUsageResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.refresh_agent_file_usage_with_options(workspace_id, agent_id, request, headers, runtime)
+
+    async def refresh_agent_file_usage_async(
+        self,
+        workspace_id: str,
+        agent_id: str,
+        request: main_models.RefreshAgentFileUsageRequest,
+    ) -> main_models.RefreshAgentFileUsageResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.refresh_agent_file_usage_with_options_async(workspace_id, agent_id, request, headers, runtime)
+
     def reset_user_password_with_options(
         self,
         workspace_id: str,
@@ -13748,6 +16580,98 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.revoke_memory_with_options_async(workspace_id, memory_store_name, memory_id, request, headers, runtime)
+
+    def search_knowledge_base_with_options(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        tmp_req: main_models.SearchKnowledgeBaseRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.SearchKnowledgeBaseResponse:
+        tmp_req.validate()
+        request = main_models.SearchKnowledgeBaseShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.body):
+            request.body_shrink = Utils.array_to_string_with_specified_style(tmp_req.body, 'body', 'json')
+        body = {}
+        if not DaraCore.is_null(request.body_shrink):
+            body['body'] = request.body_shrink
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'SearchKnowledgeBase',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/knowledge-bases/{DaraURL.percent_encode(knowledge_base_id)}/search',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SearchKnowledgeBaseResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def search_knowledge_base_with_options_async(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        tmp_req: main_models.SearchKnowledgeBaseRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.SearchKnowledgeBaseResponse:
+        tmp_req.validate()
+        request = main_models.SearchKnowledgeBaseShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.body):
+            request.body_shrink = Utils.array_to_string_with_specified_style(tmp_req.body, 'body', 'json')
+        body = {}
+        if not DaraCore.is_null(request.body_shrink):
+            body['body'] = request.body_shrink
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'SearchKnowledgeBase',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/knowledge-bases/{DaraURL.percent_encode(knowledge_base_id)}/search',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SearchKnowledgeBaseResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def search_knowledge_base(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        request: main_models.SearchKnowledgeBaseRequest,
+    ) -> main_models.SearchKnowledgeBaseResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.search_knowledge_base_with_options(workspace_id, knowledge_base_id, request, headers, runtime)
+
+    async def search_knowledge_base_async(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        request: main_models.SearchKnowledgeBaseRequest,
+    ) -> main_models.SearchKnowledgeBaseResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.search_knowledge_base_with_options_async(workspace_id, knowledge_base_id, request, headers, runtime)
 
     def search_memories_with_options(
         self,
@@ -14425,6 +17349,306 @@ class Client(OpenApiClient):
         headers = {}
         return await self.update_agent_spec_with_options_async(workspace_id, agent_spec_name, request, headers, runtime)
 
+    def update_asset_with_options(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        asset_id: str,
+        tmp_req: main_models.UpdateAssetRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateAssetResponse:
+        tmp_req.validate()
+        request = main_models.UpdateAssetShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.body):
+            request.body_shrink = Utils.array_to_string_with_specified_style(tmp_req.body, 'body', 'json')
+        body = {}
+        if not DaraCore.is_null(request.body_shrink):
+            body['body'] = request.body_shrink
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateAsset',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/knowledge-bases/{DaraURL.percent_encode(knowledge_base_id)}/assets/{DaraURL.percent_encode(asset_id)}',
+            method = 'PATCH',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateAssetResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_asset_with_options_async(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        asset_id: str,
+        tmp_req: main_models.UpdateAssetRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateAssetResponse:
+        tmp_req.validate()
+        request = main_models.UpdateAssetShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.body):
+            request.body_shrink = Utils.array_to_string_with_specified_style(tmp_req.body, 'body', 'json')
+        body = {}
+        if not DaraCore.is_null(request.body_shrink):
+            body['body'] = request.body_shrink
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateAsset',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/knowledge-bases/{DaraURL.percent_encode(knowledge_base_id)}/assets/{DaraURL.percent_encode(asset_id)}',
+            method = 'PATCH',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateAssetResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_asset(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        asset_id: str,
+        request: main_models.UpdateAssetRequest,
+    ) -> main_models.UpdateAssetResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.update_asset_with_options(workspace_id, knowledge_base_id, asset_id, request, headers, runtime)
+
+    async def update_asset_async(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        asset_id: str,
+        request: main_models.UpdateAssetRequest,
+    ) -> main_models.UpdateAssetResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.update_asset_with_options_async(workspace_id, knowledge_base_id, asset_id, request, headers, runtime)
+
+    def update_chunk_with_options(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        asset_id: str,
+        chunk_seq: str,
+        tmp_req: main_models.UpdateChunkRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateChunkResponse:
+        tmp_req.validate()
+        request = main_models.UpdateChunkShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.body):
+            request.body_shrink = Utils.array_to_string_with_specified_style(tmp_req.body, 'body', 'json')
+        query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['clientToken'] = request.client_token
+        body = {}
+        if not DaraCore.is_null(request.body_shrink):
+            body['body'] = request.body_shrink
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateChunk',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/knowledge-bases/{DaraURL.percent_encode(knowledge_base_id)}/assets/{DaraURL.percent_encode(asset_id)}/chunks/{DaraURL.percent_encode(chunk_seq)}',
+            method = 'PATCH',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateChunkResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_chunk_with_options_async(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        asset_id: str,
+        chunk_seq: str,
+        tmp_req: main_models.UpdateChunkRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateChunkResponse:
+        tmp_req.validate()
+        request = main_models.UpdateChunkShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.body):
+            request.body_shrink = Utils.array_to_string_with_specified_style(tmp_req.body, 'body', 'json')
+        query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['clientToken'] = request.client_token
+        body = {}
+        if not DaraCore.is_null(request.body_shrink):
+            body['body'] = request.body_shrink
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateChunk',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/knowledge-bases/{DaraURL.percent_encode(knowledge_base_id)}/assets/{DaraURL.percent_encode(asset_id)}/chunks/{DaraURL.percent_encode(chunk_seq)}',
+            method = 'PATCH',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateChunkResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_chunk(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        asset_id: str,
+        chunk_seq: str,
+        request: main_models.UpdateChunkRequest,
+    ) -> main_models.UpdateChunkResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.update_chunk_with_options(workspace_id, knowledge_base_id, asset_id, chunk_seq, request, headers, runtime)
+
+    async def update_chunk_async(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        asset_id: str,
+        chunk_seq: str,
+        request: main_models.UpdateChunkRequest,
+    ) -> main_models.UpdateChunkResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.update_chunk_with_options_async(workspace_id, knowledge_base_id, asset_id, chunk_seq, request, headers, runtime)
+
+    def update_chunks_with_options(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        asset_id: str,
+        tmp_req: main_models.UpdateChunksRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateChunksResponse:
+        tmp_req.validate()
+        request = main_models.UpdateChunksShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.body):
+            request.body_shrink = Utils.array_to_string_with_specified_style(tmp_req.body, 'body', 'json')
+        body = {}
+        if not DaraCore.is_null(request.body_shrink):
+            body['body'] = request.body_shrink
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateChunks',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/knowledge-bases/{DaraURL.percent_encode(knowledge_base_id)}/assets/{DaraURL.percent_encode(asset_id)}/chunks',
+            method = 'PATCH',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateChunksResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_chunks_with_options_async(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        asset_id: str,
+        tmp_req: main_models.UpdateChunksRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateChunksResponse:
+        tmp_req.validate()
+        request = main_models.UpdateChunksShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.body):
+            request.body_shrink = Utils.array_to_string_with_specified_style(tmp_req.body, 'body', 'json')
+        body = {}
+        if not DaraCore.is_null(request.body_shrink):
+            body['body'] = request.body_shrink
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateChunks',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/knowledge-bases/{DaraURL.percent_encode(knowledge_base_id)}/assets/{DaraURL.percent_encode(asset_id)}/chunks',
+            method = 'PATCH',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateChunksResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_chunks(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        asset_id: str,
+        request: main_models.UpdateChunksRequest,
+    ) -> main_models.UpdateChunksResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.update_chunks_with_options(workspace_id, knowledge_base_id, asset_id, request, headers, runtime)
+
+    async def update_chunks_async(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        asset_id: str,
+        request: main_models.UpdateChunksRequest,
+    ) -> main_models.UpdateChunksResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.update_chunks_with_options_async(workspace_id, knowledge_base_id, asset_id, request, headers, runtime)
+
     def update_connector_with_options(
         self,
         workspace_id: str,
@@ -14996,6 +18220,106 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.update_identity_provider_scimwith_options_async(workspace_id, request, headers, runtime)
+
+    def update_knowledge_base_with_options(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        tmp_req: main_models.UpdateKnowledgeBaseRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateKnowledgeBaseResponse:
+        tmp_req.validate()
+        request = main_models.UpdateKnowledgeBaseShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.body):
+            request.body_shrink = Utils.array_to_string_with_specified_style(tmp_req.body, 'body', 'json')
+        query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['clientToken'] = request.client_token
+        body = {}
+        if not DaraCore.is_null(request.body_shrink):
+            body['body'] = request.body_shrink
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateKnowledgeBase',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/knowledge-bases/{DaraURL.percent_encode(knowledge_base_id)}',
+            method = 'PATCH',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateKnowledgeBaseResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_knowledge_base_with_options_async(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        tmp_req: main_models.UpdateKnowledgeBaseRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateKnowledgeBaseResponse:
+        tmp_req.validate()
+        request = main_models.UpdateKnowledgeBaseShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.body):
+            request.body_shrink = Utils.array_to_string_with_specified_style(tmp_req.body, 'body', 'json')
+        query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['clientToken'] = request.client_token
+        body = {}
+        if not DaraCore.is_null(request.body_shrink):
+            body['body'] = request.body_shrink
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateKnowledgeBase',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/knowledge-bases/{DaraURL.percent_encode(knowledge_base_id)}',
+            method = 'PATCH',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateKnowledgeBaseResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_knowledge_base(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        request: main_models.UpdateKnowledgeBaseRequest,
+    ) -> main_models.UpdateKnowledgeBaseResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.update_knowledge_base_with_options(workspace_id, knowledge_base_id, request, headers, runtime)
+
+    async def update_knowledge_base_async(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        request: main_models.UpdateKnowledgeBaseRequest,
+    ) -> main_models.UpdateKnowledgeBaseResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.update_knowledge_base_with_options_async(workspace_id, knowledge_base_id, request, headers, runtime)
 
     def update_managed_agent_with_options(
         self,
@@ -16464,6 +19788,98 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.update_workspace_with_options_async(workspace_id, request, headers, runtime)
+
+    def update_workspace_cross_account_acr_config_with_options(
+        self,
+        workspace_id: str,
+        instance_id: str,
+        tmp_req: main_models.UpdateWorkspaceCrossAccountAcrConfigRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateWorkspaceCrossAccountAcrConfigResponse:
+        tmp_req.validate()
+        request = main_models.UpdateWorkspaceCrossAccountAcrConfigShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.body):
+            request.body_shrink = Utils.array_to_string_with_specified_style(tmp_req.body, 'body', 'json')
+        body = {}
+        if not DaraCore.is_null(request.body_shrink):
+            body['body'] = request.body_shrink
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateWorkspaceCrossAccountAcrConfig',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/cross-account-acr-configs/{DaraURL.percent_encode(instance_id)}',
+            method = 'PATCH',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateWorkspaceCrossAccountAcrConfigResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_workspace_cross_account_acr_config_with_options_async(
+        self,
+        workspace_id: str,
+        instance_id: str,
+        tmp_req: main_models.UpdateWorkspaceCrossAccountAcrConfigRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateWorkspaceCrossAccountAcrConfigResponse:
+        tmp_req.validate()
+        request = main_models.UpdateWorkspaceCrossAccountAcrConfigShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.body):
+            request.body_shrink = Utils.array_to_string_with_specified_style(tmp_req.body, 'body', 'json')
+        body = {}
+        if not DaraCore.is_null(request.body_shrink):
+            body['body'] = request.body_shrink
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateWorkspaceCrossAccountAcrConfig',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/cross-account-acr-configs/{DaraURL.percent_encode(instance_id)}',
+            method = 'PATCH',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateWorkspaceCrossAccountAcrConfigResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_workspace_cross_account_acr_config(
+        self,
+        workspace_id: str,
+        instance_id: str,
+        request: main_models.UpdateWorkspaceCrossAccountAcrConfigRequest,
+    ) -> main_models.UpdateWorkspaceCrossAccountAcrConfigResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.update_workspace_cross_account_acr_config_with_options(workspace_id, instance_id, request, headers, runtime)
+
+    async def update_workspace_cross_account_acr_config_async(
+        self,
+        workspace_id: str,
+        instance_id: str,
+        request: main_models.UpdateWorkspaceCrossAccountAcrConfigRequest,
+    ) -> main_models.UpdateWorkspaceCrossAccountAcrConfigResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.update_workspace_cross_account_acr_config_with_options_async(workspace_id, instance_id, request, headers, runtime)
 
     def upload_agent_spec_via_oss_with_options(
         self,

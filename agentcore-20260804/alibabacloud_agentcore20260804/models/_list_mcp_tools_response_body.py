@@ -26,7 +26,7 @@ class ListMcpToolsResponseBody(DaraModel):
         self.http_status_code = http_status_code
         # The list data.
         self.items = items
-        # The maximum number of entries to return per page.
+        # The maximum number of entries returned per page.
         self.max_results = max_results
         # The response message.
         self.message = message
@@ -34,7 +34,7 @@ class ListMcpToolsResponseBody(DaraModel):
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request is successful.
+        # Indicates whether the request was successful.
         self.success = success
         # The total number of records.
         self.total_count = total_count
@@ -118,11 +118,14 @@ class ListMcpToolsResponseBody(DaraModel):
 class ListMcpToolsResponseBodyItems(DaraModel):
     def __init__(
         self,
+        definition_digest: str = None,
         input_schema: str = None,
         output_schema: str = None,
         tool_description: str = None,
         tool_name: str = None,
     ):
+        # The canonical SHA-256 digest of the tool name, description, and input and output schemas.
+        self.definition_digest = definition_digest
         # The input parameter schema of the tool.
         self.input_schema = input_schema
         # The output parameter schema of the tool.
@@ -140,6 +143,9 @@ class ListMcpToolsResponseBodyItems(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.definition_digest is not None:
+            result['definitionDigest'] = self.definition_digest
+
         if self.input_schema is not None:
             result['inputSchema'] = self.input_schema
 
@@ -156,6 +162,9 @@ class ListMcpToolsResponseBodyItems(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('definitionDigest') is not None:
+            self.definition_digest = m.get('definitionDigest')
+
         if m.get('inputSchema') is not None:
             self.input_schema = m.get('inputSchema')
 

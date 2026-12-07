@@ -119,6 +119,8 @@ class ListMcpsResponseBodyItems(DaraModel):
     def __init__(
         self,
         addresses: List[str] = None,
+        applied_revision: int = None,
+        applied_virtual_config: main_models.ListMcpsResponseBodyItemsAppliedVirtualConfig = None,
         auth: main_models.ListMcpsResponseBodyItemsAuth = None,
         backend_mcp_protocol: str = None,
         created_at: str = None,
@@ -127,27 +129,40 @@ class ListMcpsResponseBodyItems(DaraModel):
         description: str = None,
         endpoint: str = None,
         function_name: str = None,
+        last_validation_id: str = None,
+        last_validation_status: str = None,
         market_source: main_models.ListMcpsResponseBodyItemsMarketSource = None,
         mcp_server_id: str = None,
         name: str = None,
         official_tag: str = None,
         operation: main_models.ListMcpsResponseBodyItemsOperation = None,
+        operation_task_id: str = None,
         origin_probe: main_models.ListMcpsResponseBodyItemsOriginProbe = None,
         origin_protocol_version: str = None,
         permission_mode: str = None,
         protocol: str = None,
+        resolved_image_uri: str = None,
+        revision: int = None,
+        source_count: int = None,
         status: str = None,
         status_reason: str = None,
+        status_reason_code: str = None,
         swagger_config: str = None,
+        tool_count: int = None,
         type: str = None,
         updated_at: str = None,
         usage_active: bool = None,
+        virtual_config: main_models.ListMcpsResponseBodyItemsVirtualConfig = None,
     ):
         # The list of MCP service addresses.
         self.addresses = addresses
-        # The backend authentication configuration. enabled specifies whether the configuration is enabled. directProxy specifies the custom authentication header for the direct proxy. httpToMcp specifies the list of OpenAPI credentials for HTTP_TO_MCP.
+        # The applied revision number.
+        self.applied_revision = applied_revision
+        # The applied sources and tool selection. This field is returned only when includeVirtualConfig is set to true.
+        self.applied_virtual_config = applied_virtual_config
+        # The backend authentication configuration. The enabled field specifies whether the configuration is enabled. The directProxy field specifies custom authentication headers for the direct proxy. The httpToMcp field specifies the list of OpenAPI credentials for HTTP_TO_MCP.
         self.auth = auth
-        # The saved legacy or modern backend policy, which is separate from the transport indicated by protocol and does not indicate verification. This field is not saved for newly created CODE_PACKAGE. For historical CODE_PACKAGE, the existing value does not control Function Compute session affinity or gateway protocol. For the actual protocol, refer to OriginProbe.LastResult.ActualConfiguration.BackendMcpProtocol. This field is returned as empty for historical unspecified values and HTTP_TO_MCP.
+        # The saved legacy or modern backend policy, which is separate from the transport indicated by protocol and does not indicate verification. This field is not saved for newly created CODE_PACKAGE. For historical CODE_PACKAGE, the existing value does not control Function Compute session affinity or gateway protocol. For the actual protocol, refer to OriginProbe.LastResult.ActualConfiguration.BackendMcpProtocol. Returns null for historically unspecified values and HTTP_TO_MCP.
         self.backend_mcp_protocol = backend_mcp_protocol
         # The time when the MCP was created, in ISO 8601 UTC format.
         self.created_at = created_at
@@ -157,10 +172,14 @@ class ListMcpsResponseBodyItems(DaraModel):
         self.deployment_config = deployment_config
         # The description.
         self.description = description
-        # The MCP endpoint that can be called by users or agents. This field is empty before the deployment is completed.
+        # The MCP endpoint that can be invoked by users or agents. This field is empty before the deployment is completed.
         self.endpoint = endpoint
-        # The Function Compute function name for the CODE_PACKAGE MCP. This field is empty before deployment is complete and for other types.
+        # The name of the Function Compute function corresponding to the CODE_PACKAGE MCP. This field is empty before deployment is complete or for other MCP types.
         self.function_name = function_name
+        # The ID of the most recent tool validation for the current target assembly.
+        self.last_validation_id = last_validation_id
+        # The validation status of the current target assembly. Valid values: PENDING, RUNNING, PAUSED, COMPLETED, PARTIAL_FAILED, FAILED, and CANCELED. After a batch task is completed, the status is determined as COMPLETED or PARTIAL_FAILED based on the result of the current MCP. To view details, call the GetMcp operation.
+        self.last_validation_status = last_validation_status
         # The MCP source marketplace template.
         self.market_source = market_source
         # The MCP service ID.
@@ -169,32 +188,46 @@ class ListMcpsResponseBodyItems(DaraModel):
         self.name = name
         # The official usage tag, which is managed by the server.
         self.official_tag = official_tag
-        # The read-only progress of the reused existing publish task. This field does not change the primary status of the resource and is empty if no historical operation information is available.
+        # Reuses the read-only progress of existing release tasks. It does not change the primary status of the resource and is empty when there is no historical operation information.
         self.operation = operation
-        # Only code deployment returns the minimal origin verification summary of the most recent task. This field is empty for direct proxy and HTTP to MCP, and queries do not trigger probing.
+        # The ID of the most recent virtual MCP publish task. You can use this ID to query and locate asynchronous publish results.
+        self.operation_task_id = operation_task_id
+        # Returns the minimal origin verification summary of the most recent task only for code deployment. It is empty for direct proxy and HTTP-to-MCP. Queries do not trigger probing.
         self.origin_probe = origin_probe
-        # The optional saved origin MCP protocol date display metadata, in YYYY-MM-DD format. You can specify this field during creation and modify it during updates. If omitted during an update, the current value is retained. This field only saves and displays information. It is not a software version, does not restrict the external gateway protocol, does not control backend requests, and does not indicate that real-time verification has passed. This field returns null and has no default value if it is omitted during creation and not updated, missing historically, or used for HTTP_TO_MCP.
+        # The optional saved origin MCP protocol date display metadata in YYYY-MM-DD format. It can be specified during creation and modified during updates. If omitted during an update, the current value is retained. It is only used for saving and displaying information. It is not a software version, does not restrict the external gateway protocol, does not control backend requests, and does not indicate that real-time verification has passed. Returns null if omitted during creation and not updated, historically missing, or HTTP_TO_MCP. No default value.
         self.origin_protocol_version = origin_protocol_version
-        # The access permission mode. Valid values:
-        # - PUBLIC: Public access.
-        # - CONTROLLED: Access controlled based on permission rules.
+        # The access permission mode. PUBLIC indicates public access. CONTROLLED indicates access controlled by permission rules.
         self.permission_mode = permission_mode
         # The MCP protocol.
         self.protocol = protocol
+        # Read-only. Records the image address and digest read from Function Compute (FC) for the current active deployment. The deployment still uses the tag in deploymentConfig.containerConfiguration.image. This field is not used as a deployment input parameter. This field is empty when the deployment is not yet active or the image digest is not obtained.
+        self.resolved_image_uri = resolved_image_uri
+        # The target revision number.
+        self.revision = revision
+        # The number of selected sources.
+        self.source_count = source_count
         # The status.
         self.status = status
         # The reason for the status.
         self.status_reason = status_reason
+        # The security reason code for the virtual MCP publish failure.
+        self.status_reason_code = status_reason_code
         # The Swagger configuration.
         self.swagger_config = swagger_config
+        # The number of selected tools.
+        self.tool_count = tool_count
         # The type.
         self.type = type
         # The time when the MCP was last updated, in ISO 8601 UTC format.
         self.updated_at = updated_at
         # Indicates whether the MCP is still subject to the usage constraints of the official template.
         self.usage_active = usage_active
+        # The target sources and tool selection. This field is returned only when includeVirtualConfig is set to true.
+        self.virtual_config = virtual_config
 
     def validate(self):
+        if self.applied_virtual_config:
+            self.applied_virtual_config.validate()
         if self.auth:
             self.auth.validate()
         if self.deployment_config:
@@ -205,6 +238,8 @@ class ListMcpsResponseBodyItems(DaraModel):
             self.operation.validate()
         if self.origin_probe:
             self.origin_probe.validate()
+        if self.virtual_config:
+            self.virtual_config.validate()
 
     def to_map(self):
         result = dict()
@@ -213,6 +248,12 @@ class ListMcpsResponseBodyItems(DaraModel):
             result = _map
         if self.addresses is not None:
             result['addresses'] = self.addresses
+
+        if self.applied_revision is not None:
+            result['appliedRevision'] = self.applied_revision
+
+        if self.applied_virtual_config is not None:
+            result['appliedVirtualConfig'] = self.applied_virtual_config.to_map()
 
         if self.auth is not None:
             result['auth'] = self.auth.to_map()
@@ -238,6 +279,12 @@ class ListMcpsResponseBodyItems(DaraModel):
         if self.function_name is not None:
             result['functionName'] = self.function_name
 
+        if self.last_validation_id is not None:
+            result['lastValidationId'] = self.last_validation_id
+
+        if self.last_validation_status is not None:
+            result['lastValidationStatus'] = self.last_validation_status
+
         if self.market_source is not None:
             result['marketSource'] = self.market_source.to_map()
 
@@ -253,6 +300,9 @@ class ListMcpsResponseBodyItems(DaraModel):
         if self.operation is not None:
             result['operation'] = self.operation.to_map()
 
+        if self.operation_task_id is not None:
+            result['operationTaskId'] = self.operation_task_id
+
         if self.origin_probe is not None:
             result['originProbe'] = self.origin_probe.to_map()
 
@@ -265,14 +315,29 @@ class ListMcpsResponseBodyItems(DaraModel):
         if self.protocol is not None:
             result['protocol'] = self.protocol
 
+        if self.resolved_image_uri is not None:
+            result['resolvedImageUri'] = self.resolved_image_uri
+
+        if self.revision is not None:
+            result['revision'] = self.revision
+
+        if self.source_count is not None:
+            result['sourceCount'] = self.source_count
+
         if self.status is not None:
             result['status'] = self.status
 
         if self.status_reason is not None:
             result['statusReason'] = self.status_reason
 
+        if self.status_reason_code is not None:
+            result['statusReasonCode'] = self.status_reason_code
+
         if self.swagger_config is not None:
             result['swaggerConfig'] = self.swagger_config
+
+        if self.tool_count is not None:
+            result['toolCount'] = self.tool_count
 
         if self.type is not None:
             result['type'] = self.type
@@ -283,12 +348,22 @@ class ListMcpsResponseBodyItems(DaraModel):
         if self.usage_active is not None:
             result['usageActive'] = self.usage_active
 
+        if self.virtual_config is not None:
+            result['virtualConfig'] = self.virtual_config.to_map()
+
         return result
 
     def from_map(self, m: dict = None):
         m = m or dict()
         if m.get('addresses') is not None:
             self.addresses = m.get('addresses')
+
+        if m.get('appliedRevision') is not None:
+            self.applied_revision = m.get('appliedRevision')
+
+        if m.get('appliedVirtualConfig') is not None:
+            temp_model = main_models.ListMcpsResponseBodyItemsAppliedVirtualConfig()
+            self.applied_virtual_config = temp_model.from_map(m.get('appliedVirtualConfig'))
 
         if m.get('auth') is not None:
             temp_model = main_models.ListMcpsResponseBodyItemsAuth()
@@ -316,6 +391,12 @@ class ListMcpsResponseBodyItems(DaraModel):
         if m.get('functionName') is not None:
             self.function_name = m.get('functionName')
 
+        if m.get('lastValidationId') is not None:
+            self.last_validation_id = m.get('lastValidationId')
+
+        if m.get('lastValidationStatus') is not None:
+            self.last_validation_status = m.get('lastValidationStatus')
+
         if m.get('marketSource') is not None:
             temp_model = main_models.ListMcpsResponseBodyItemsMarketSource()
             self.market_source = temp_model.from_map(m.get('marketSource'))
@@ -333,6 +414,9 @@ class ListMcpsResponseBodyItems(DaraModel):
             temp_model = main_models.ListMcpsResponseBodyItemsOperation()
             self.operation = temp_model.from_map(m.get('operation'))
 
+        if m.get('operationTaskId') is not None:
+            self.operation_task_id = m.get('operationTaskId')
+
         if m.get('originProbe') is not None:
             temp_model = main_models.ListMcpsResponseBodyItemsOriginProbe()
             self.origin_probe = temp_model.from_map(m.get('originProbe'))
@@ -346,14 +430,29 @@ class ListMcpsResponseBodyItems(DaraModel):
         if m.get('protocol') is not None:
             self.protocol = m.get('protocol')
 
+        if m.get('resolvedImageUri') is not None:
+            self.resolved_image_uri = m.get('resolvedImageUri')
+
+        if m.get('revision') is not None:
+            self.revision = m.get('revision')
+
+        if m.get('sourceCount') is not None:
+            self.source_count = m.get('sourceCount')
+
         if m.get('status') is not None:
             self.status = m.get('status')
 
         if m.get('statusReason') is not None:
             self.status_reason = m.get('statusReason')
 
+        if m.get('statusReasonCode') is not None:
+            self.status_reason_code = m.get('statusReasonCode')
+
         if m.get('swaggerConfig') is not None:
             self.swagger_config = m.get('swaggerConfig')
+
+        if m.get('toolCount') is not None:
+            self.tool_count = m.get('toolCount')
 
         if m.get('type') is not None:
             self.type = m.get('type')
@@ -364,6 +463,128 @@ class ListMcpsResponseBodyItems(DaraModel):
         if m.get('usageActive') is not None:
             self.usage_active = m.get('usageActive')
 
+        if m.get('virtualConfig') is not None:
+            temp_model = main_models.ListMcpsResponseBodyItemsVirtualConfig()
+            self.virtual_config = temp_model.from_map(m.get('virtualConfig'))
+
+        return self
+
+class ListMcpsResponseBodyItemsVirtualConfig(DaraModel):
+    def __init__(
+        self,
+        sources: List[main_models.ListMcpsResponseBodyItemsVirtualConfigSources] = None,
+    ):
+        # The source MCPs selected for the virtual MCP. This field is required for virtual MCPs. Specify 1 to 10 different source MCPs.
+        self.sources = sources
+
+    def validate(self):
+        if self.sources:
+            for v1 in self.sources:
+                 if v1:
+                    v1.validate()
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        result['sources'] = []
+        if self.sources is not None:
+            for k1 in self.sources:
+                result['sources'].append(k1.to_map() if k1 else None)
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        self.sources = []
+        if m.get('sources') is not None:
+            for k1 in m.get('sources'):
+                temp_model = main_models.ListMcpsResponseBodyItemsVirtualConfigSources()
+                self.sources.append(temp_model.from_map(k1))
+
+        return self
+
+class ListMcpsResponseBodyItemsVirtualConfigSources(DaraModel):
+    def __init__(
+        self,
+        mcp_server_id: str = None,
+        tools: List[main_models.ListMcpsResponseBodyItemsVirtualConfigSourcesTools] = None,
+    ):
+        # The source MCP ID in the current workspace. This field is required for virtual MCPs.
+        self.mcp_server_id = mcp_server_id
+        # The manually selected tools. This field is required for virtual MCPs. Specify at least one tool per source and up to 100 tools across all sources.
+        self.tools = tools
+
+    def validate(self):
+        if self.tools:
+            for v1 in self.tools:
+                 if v1:
+                    v1.validate()
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.mcp_server_id is not None:
+            result['mcpServerId'] = self.mcp_server_id
+
+        result['tools'] = []
+        if self.tools is not None:
+            for k1 in self.tools:
+                result['tools'].append(k1.to_map() if k1 else None)
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('mcpServerId') is not None:
+            self.mcp_server_id = m.get('mcpServerId')
+
+        self.tools = []
+        if m.get('tools') is not None:
+            for k1 in m.get('tools'):
+                temp_model = main_models.ListMcpsResponseBodyItemsVirtualConfigSourcesTools()
+                self.tools.append(temp_model.from_map(k1))
+
+        return self
+
+class ListMcpsResponseBodyItemsVirtualConfigSourcesTools(DaraModel):
+    def __init__(
+        self,
+        expected_digest: str = None,
+        name: str = None,
+    ):
+        # The definition digest obtained from the ListMcpTools operation or validation results of the source MCP. This field is required for virtual MCPs. The client must pass this value back as is without calculating it. It is used only to manually update the validation baseline and does not freeze the runtime schema.
+        self.expected_digest = expected_digest
+        # The name of the source tool. This field is required for virtual MCPs.
+        self.name = name
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.expected_digest is not None:
+            result['expectedDigest'] = self.expected_digest
+
+        if self.name is not None:
+            result['name'] = self.name
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('expectedDigest') is not None:
+            self.expected_digest = m.get('expectedDigest')
+
+        if m.get('name') is not None:
+            self.name = m.get('name')
+
         return self
 
 class ListMcpsResponseBodyItemsOriginProbe(DaraModel):
@@ -371,7 +592,7 @@ class ListMcpsResponseBodyItemsOriginProbe(DaraModel):
         self,
         last_result: main_models.ListMcpsResponseBodyItemsOriginProbeLastResult = None,
     ):
-        # Returned only for CODE_PACKAGE. This field is cleared when a new task starts and is empty if no verification has been performed or if the old task did not perform verification. If a subsequent release fails, the current summary is retained, which does not indicate real-time health or the active version status.
+        # Returned only for CODE_PACKAGE. It is cleared when a new task starts and is empty if no verification has been performed or if the old task did not perform verification. If a subsequent release fails, this summary is retained, which does not indicate real-time health or the active version status.
         self.last_result = last_result
 
     def validate(self):
@@ -405,17 +626,15 @@ class ListMcpsResponseBodyItemsOriginProbeLastResult(DaraModel):
         stage: str = None,
         status: str = None,
     ):
-        # The actual configuration confirmed by evidence in this probe. This field is empty if no confirmed information is available and is not inferred from the expected configuration.
+        # The actual configuration confirmed by evidence in this verification. It is empty when no confirmed information is available and is not inferred from the expected configuration.
         self.actual_configuration = actual_configuration
-        # The probe error. This field is empty if the probe is successful. It only stores desensitized diagnostics required for this probe.
+        # Empty upon success. It only saves the desensitized diagnostics required for this verification.
         self.error = error
-        # The time when the origin server was probed, in ISO 8601 UTC format.
+        # The time of this origin verification in ISO 8601 UTC format.
         self.probed_at = probed_at
-        # The probe stage. Valid values: CONNECT, DISCOVER, INITIALIZE, SESSION_CHECK, CLEANUP, and COMPLETE.
+        # CONNECT, DISCOVER, INITIALIZE, SESSION_CHECK, CLEANUP, or COMPLETE.
         self.stage = stage
-        # The probe result. Valid values:
-        # - SUCCESS: The protocol and applicable session checks passed. Undeclared capabilities do not affect the result.
-        # - FAILED: The checks failed.
+        # SUCCESS or FAILED. It is SUCCESS if the protocol and applicable session checks pass. Not declaring any capabilities does not affect the pass status.
         self.status = status
 
     def validate(self):
@@ -476,15 +695,15 @@ class ListMcpsResponseBodyItemsOriginProbeLastResultError(DaraModel):
         source: str = None,
         stage: str = None,
     ):
-        # The diagnostic error code. Only bounded diagnostic codes are returned. The original error body from the origin server is not returned.
+        # Returns only bounded diagnostic codes and does not return the original error body from the origin.
         self.code = code
-        # The necessary diagnostics after trimming and desensitization. Credentials and original responses are not included.
+        # The necessary diagnostics that are trimmed and desensitized, excluding credentials or original responses.
         self.message = message
-        # Specifies whether the operation is suitable for retry based on a restricted policy. This field does not trigger automatic retries.
+        # Indicates whether it is suitable to retry according to a restricted policy. It does not trigger automatic retries.
         self.retryable = retryable
-        # The error source. Valid values: MAGIC, ROUTER, NETWORK, ORIGIN, and UNKNOWN. The value is determined only based on actual evidence.
+        # MAGIC, ROUTER, NETWORK, ORIGIN, or UNKNOWN. It is determined only based on actual evidence.
         self.source = source
-        # The detection or publish stage where the error occurred.
+        # The detection or release stage where the error occurred.
         self.stage = stage
 
     def validate(self):
@@ -539,13 +758,13 @@ class ListMcpsResponseBodyItemsOriginProbeLastResultActualConfiguration(DaraMode
         protocol_version: str = None,
         session_mode: str = None,
     ):
-        # The verified backend MCP protocol policy. Valid values: legacy and modern. This field is empty if the policy is not confirmed.
+        # The verified legacy or modern policy. It is empty when not confirmed.
         self.backend_mcp_protocol = backend_mcp_protocol
-        # The verified MCP transport. Valid values: SSE and StreamableHTTP. This field is empty if the transport is not confirmed.
+        # The verified SSE or StreamableHTTP. It is empty when not confirmed.
         self.protocol = protocol
-        # The actual negotiated or selected and verified date version of the MCP protocol. This field is empty if the version is not confirmed.
+        # The actual negotiated or selected and verified date version. It is empty when not confirmed.
         self.protocol_version = protocol_version
-        # The actual session mode. Valid values: STATEFUL, STATELESS, and NOT_APPLICABLE. This field is empty if the mode is not confirmed.
+        # STATEFUL, STATELESS, or NOT_APPLICABLE. It is empty when not confirmed.
         self.session_mode = session_mode
 
     def validate(self):
@@ -596,17 +815,17 @@ class ListMcpsResponseBodyItemsOperation(DaraModel):
         type: str = None,
         updated_at: str = None,
     ):
-        # The desensitized error of the current publish operation. Gateway or formal link failures after the origin server passes the probe are represented by this field.
+        # The desensitized error of the current publish operation. This field indicates gateway or production link failures that occur after the origin server validation passes.
         self.error = error
-        # The identifier of the current or most recent publish operation.
+        # The identifier of the current or most recent release operation.
         self.operation_id = operation_id
-        # The publish stage. Valid values: compute deployment, origin probe, summary save, gateway publish, entry credential synchronization, formal link verification, and deployment submission. Legacy tasks retain their original stage semantics.
+        # Compute deployment, origin verification, summary saving, gateway release, ingress credential synchronization, formal link verification, or deployment submission. Old tasks retain their original stage semantics.
         self.stage = stage
-        # The operation status. Valid values: PENDING, RUNNING, SUCCEEDED, and FAILED.
+        # PENDING, RUNNING, SUCCEEDED, or FAILED.
         self.status = status
-        # The operation type. Valid value: PUBLISH.
+        # Currently PUBLISH.
         self.type = type
-        # The time when the operation was updated, in ISO 8601 UTC format.
+        # The time in ISO 8601 UTC format.
         self.updated_at = updated_at
 
     def validate(self):
@@ -670,15 +889,15 @@ class ListMcpsResponseBodyItemsOperationError(DaraModel):
         source: str = None,
         stage: str = None,
     ):
-        # The diagnostic error code. Only bounded diagnostic codes are returned. The original error body from the origin server is not returned.
+        # Returns only bounded diagnostic codes and does not return the original error body from the origin.
         self.code = code
-        # The necessary diagnostics after trimming and desensitization. Credentials and original responses are not included.
+        # The necessary diagnostics that are trimmed and desensitized, excluding credentials or original responses.
         self.message = message
-        # Specifies whether the operation is suitable for retry based on a restricted policy. This field does not trigger automatic retries.
+        # Indicates whether it is suitable to retry according to a restricted policy. It does not trigger automatic retries.
         self.retryable = retryable
-        # The error source. Valid values: MAGIC, ROUTER, NETWORK, ORIGIN, and UNKNOWN. The value is determined only based on actual evidence.
+        # MAGIC, ROUTER, NETWORK, ORIGIN, or UNKNOWN. It is determined only based on actual evidence.
         self.source = source
-        # The detection or publish stage where the error occurred.
+        # The detection or release stage where the error occurred.
         self.stage = stage
 
     def validate(self):
@@ -773,11 +992,9 @@ class ListMcpsResponseBodyItemsDeploymentConfig(DaraModel):
     ):
         # The MCP entry access control.
         self.access_control = access_control
-        # The Agent identity configuration.
+        # The Agent Identity configuration.
         self.agent_identity_configuration = agent_identity_configuration
-        # The artifact type. Valid values:
-        # - Code: ZIP code package.
-        # - Container: Custom container.
+        # The artifact type. Code indicates a ZIP code package, and Container indicates a custom container.
         self.artifact_type = artifact_type
         # The code package configuration.
         self.code_configuration = code_configuration
@@ -950,9 +1167,9 @@ class ListMcpsResponseBodyItemsDeploymentConfigRuntimeConfiguration(DaraModel):
         port: int = None,
         timeout: int = None,
     ):
-        # The CPU size in cores. Default value: 0.25.
+        # The CPU size, in cores. Default value: 0.25.
         self.cpu = cpu
-        # The ephemeral disk size in MB. Valid values: 512 and 10240.
+        # The size of the ephemeral disk, in MB. Valid values: 512 and 10240.
         self.disk_size = disk_size
         # The environment variables.
         self.environment_variables = environment_variables
@@ -960,11 +1177,11 @@ class ListMcpsResponseBodyItemsDeploymentConfigRuntimeConfiguration(DaraModel):
         self.execution_role_arn = execution_role_arn
         # Default value: 200.
         self.instance_concurrency = instance_concurrency
-        # The memory size in MB. Default value: 512.
+        # The memory size, in MB. Default value: 512.
         self.memory = memory
         # Default value: 9000.
         self.port = port
-        # The function timeout period in seconds. Default value: 300.
+        # The timeout period, in seconds. Default value: 300.
         self.timeout = timeout
 
     def validate(self):
@@ -1066,9 +1283,9 @@ class ListMcpsResponseBodyItemsDeploymentConfigParameterTransformConfiguration(D
     ):
         # Specifies whether parameter transformation and result enhancement are enabled.
         self.enabled = enabled
-        # The reference to the reserved parameter transformation and result enhancement rule set.
+        # The reserved reference for the parameter transformation and result enhancement rule set.
         self.rule_set_id = rule_set_id
-        # The version of the transformation rule.
+        # The transformation rule version.
         self.version = version
 
     def validate(self):
@@ -1108,7 +1325,7 @@ class ListMcpsResponseBodyItemsDeploymentConfigOssMountConfiguration(DaraModel):
         self,
         mount_points: List[main_models.ListMcpsResponseBodyItemsDeploymentConfigOssMountConfigurationMountPoints] = None,
     ):
-        # The list of OSS mount points.
+        # The OSS mount points list.
         self.mount_points = mount_points
 
     def validate(self):
@@ -1148,11 +1365,11 @@ class ListMcpsResponseBodyItemsDeploymentConfigOssMountConfigurationMountPoints(
         mount_dir: str = None,
         read_only: bool = None,
     ):
-        # The name of the OSS bucket.
+        # The OSS bucket name.
         self.bucket_name = bucket_name
-        # The path of the OSS bucket.
+        # The OSS bucket path.
         self.bucket_path = bucket_path
-        # The OSS service endpoint.
+        # The OSS service access endpoint.
         self.endpoint = endpoint
         # The local mount directory.
         self.mount_dir = mount_dir
@@ -1213,11 +1430,11 @@ class ListMcpsResponseBodyItemsDeploymentConfigNetworkConfiguration(DaraModel):
     ):
         # The network mode.
         self.network_mode = network_mode
-        # The security group ID.
+        # The ID of the security group.
         self.security_group_id = security_group_id
         # The list of vSwitch IDs.
         self.v_switch_ids = v_switch_ids
-        # The VPC ID.
+        # The ID of the VPC.
         self.vpc_id = vpc_id
 
     def validate(self):
@@ -1265,11 +1482,11 @@ class ListMcpsResponseBodyItemsDeploymentConfigNasConfiguration(DaraModel):
         mount_points: List[main_models.ListMcpsResponseBodyItemsDeploymentConfigNasConfigurationMountPoints] = None,
         user_id: int = None,
     ):
-        # The runtime user group ID.
+        # The user group ID.
         self.group_id = group_id
-        # The list of NAS mount points.
+        # The list of NAS mount targets.
         self.mount_points = mount_points
-        # The runtime user ID.
+        # The user ID.
         self.user_id = user_id
 
     def validate(self):
@@ -1319,11 +1536,11 @@ class ListMcpsResponseBodyItemsDeploymentConfigNasConfigurationMountPoints(DaraM
         mount_dir: str = None,
         server_addr: str = None,
     ):
-        # Specifies whether TLS is enabled.
+        # Specifies whether to enable TLS.
         self.enable_tls = enable_tls
         # The local mount directory.
         self.mount_dir = mount_dir
-        # The NAS service address.
+        # The NAS server address.
         self.server_addr = server_addr
 
     def validate(self):
@@ -1369,13 +1586,13 @@ class ListMcpsResponseBodyItemsDeploymentConfigMcpConfiguration(DaraModel):
     ):
         # The MCP endpoint path, such as /mcp or /sse.
         self.endpoint_path = endpoint_path
-        # Currently fixed to 1.
+        # Currently fixed at 1.
         self.session_concurrency_per_instance = session_concurrency_per_instance
-        # The session idle timeout period in seconds. Default value: 1800.
+        # The session idle timeout period, in seconds. Default value: 1800.
         self.session_idle_timeout_seconds = session_idle_timeout_seconds
-        # The maximum session lifetime in seconds. Default value: 21600.
+        # The maximum session lifetime, in seconds. Default value: 21600.
         self.session_max_lifetime_seconds = session_max_lifetime_seconds
-        # Applicable only to StreamableHTTP. Default value for creation: STATEFUL. If omitted during an update, the original value is retained. STATELESS disables Function Compute session affinity, and the stdio gateway does not enable stateful mode. Native HTTP services must support stateless MCP themselves.
+        # Applicable only to StreamableHTTP. Default value for creation: STATEFUL. If omitted during an update, the original value is retained. STATELESS disables Function Compute session affinity, and the stdio gateway does not enable stateful mode. Native HTTP services must support stateless MCP.
         self.session_mode = session_mode
 
     def validate(self):
@@ -1431,7 +1648,7 @@ class ListMcpsResponseBodyItemsDeploymentConfigLogConfiguration(DaraModel):
         logstore: str = None,
         project: str = None,
     ):
-        # Specifies whether instance metrics are collected.
+        # Specifies whether to collect instance metrics.
         self.enable_instance_metrics = enable_instance_metrics
         # Specifies whether to collect request metrics.
         self.enable_request_metrics = enable_request_metrics
@@ -1491,7 +1708,7 @@ class ListMcpsResponseBodyItemsDeploymentConfigHookConfiguration(DaraModel):
         self,
         hooks: List[main_models.ListMcpsResponseBodyItemsDeploymentConfigHookConfigurationHooks] = None,
     ):
-        # The ordered list of hooks. The PRE_LIST_TOOLS, PRE_CALL_TOOL, POST_LIST_TOOLS, and POST_CALL_TOOL hooks are executed in the order of the array.
+        # The ordered hook list. Executes PRE_LIST_TOOLS, PRE_CALL_TOOL, POST_LIST_TOOLS, and POST_CALL_TOOL hooks in the array order.
         self.hooks = hooks
 
     def validate(self):
@@ -1533,19 +1750,19 @@ class ListMcpsResponseBodyItemsDeploymentConfigHookConfigurationHooks(DaraModel)
         timeout: int = None,
         url: str = None,
     ):
-        # The API version of the hook.
+        # The hook API version.
         self.api_version = api_version
-        # The description of the hook.
+        # The hook description.
         self.description = description
         # Specifies whether the hook is enabled.
         self.enabled = enabled
         # The hook event.
         self.event = event
-        # The request headers of the hook.
+        # The hook request headers.
         self.headers = headers
-        # The timeout period of the hook, in milliseconds.
+        # The hook timeout. The unit is milliseconds.
         self.timeout = timeout
-        # The callback URL of the hook.
+        # The hook callback URL.
         self.url = url
 
     def validate(self):
@@ -1613,6 +1830,7 @@ class ListMcpsResponseBodyItemsDeploymentConfigContainerConfiguration(DaraModel)
         image: str = None,
         image_registry_type: str = None,
         mcp_runtime_mode: str = None,
+        registry_config: main_models.ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfig = None,
         source_type: str = None,
     ):
         # The ACR instance ID.
@@ -1625,13 +1843,16 @@ class ListMcpsResponseBodyItemsDeploymentConfigContainerConfiguration(DaraModel)
         self.image = image
         # The image registry type.
         self.image_registry_type = image_registry_type
-        # Custom containers must currently expose the standard MCP themselves. Valid value: SELF_HOSTED.
+        # The MCP runtime mode. Custom containers currently need to expose the standard MCP themselves. The value is SELF_HOSTED.
         self.mcp_runtime_mode = mcp_runtime_mode
-        # Currently fixed to CONTAINER_IMAGE.
+        # The custom image registry configuration. This configuration takes effect only when ImageRegistryType is set to CUSTOM. It is used to configure image pull authentication, TLS certificate verification, and private network pull settings.
+        self.registry_config = registry_config
+        # The container source type. Currently fixed to CONTAINER_IMAGE.
         self.source_type = source_type
 
     def validate(self):
-        pass
+        if self.registry_config:
+            self.registry_config.validate()
 
     def to_map(self):
         result = dict()
@@ -1655,6 +1876,9 @@ class ListMcpsResponseBodyItemsDeploymentConfigContainerConfiguration(DaraModel)
 
         if self.mcp_runtime_mode is not None:
             result['mcpRuntimeMode'] = self.mcp_runtime_mode
+
+        if self.registry_config is not None:
+            result['registryConfig'] = self.registry_config.to_map()
 
         if self.source_type is not None:
             result['sourceType'] = self.source_type
@@ -1681,8 +1905,186 @@ class ListMcpsResponseBodyItemsDeploymentConfigContainerConfiguration(DaraModel)
         if m.get('mcpRuntimeMode') is not None:
             self.mcp_runtime_mode = m.get('mcpRuntimeMode')
 
+        if m.get('registryConfig') is not None:
+            temp_model = main_models.ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfig()
+            self.registry_config = temp_model.from_map(m.get('registryConfig'))
+
         if m.get('sourceType') is not None:
             self.source_type = m.get('sourceType')
+
+        return self
+
+class ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfig(DaraModel):
+    def __init__(
+        self,
+        auth_config: main_models.ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigAuthConfig = None,
+        cert_config: main_models.ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigCertConfig = None,
+        network_config: main_models.ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig = None,
+    ):
+        # The image registry authentication configuration. Specify this field when the image registry requires username and password authentication.
+        self.auth_config = auth_config
+        # The TLS certificate verification configuration for the image registry.
+        self.cert_config = cert_config
+        # The network configuration for pulling images. Specify this field only when the image registry is accessible only within a VPC. Function Compute (FC) pulls images through this network.
+        self.network_config = network_config
+
+    def validate(self):
+        if self.auth_config:
+            self.auth_config.validate()
+        if self.cert_config:
+            self.cert_config.validate()
+        if self.network_config:
+            self.network_config.validate()
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.auth_config is not None:
+            result['authConfig'] = self.auth_config.to_map()
+
+        if self.cert_config is not None:
+            result['certConfig'] = self.cert_config.to_map()
+
+        if self.network_config is not None:
+            result['networkConfig'] = self.network_config.to_map()
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('authConfig') is not None:
+            temp_model = main_models.ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigAuthConfig()
+            self.auth_config = temp_model.from_map(m.get('authConfig'))
+
+        if m.get('certConfig') is not None:
+            temp_model = main_models.ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigCertConfig()
+            self.cert_config = temp_model.from_map(m.get('certConfig'))
+
+        if m.get('networkConfig') is not None:
+            temp_model = main_models.ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig()
+            self.network_config = temp_model.from_map(m.get('networkConfig'))
+
+        return self
+
+class ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig(DaraModel):
+    def __init__(
+        self,
+        security_group_id: str = None,
+        v_switch_id: str = None,
+        vpc_id: str = None,
+    ):
+        # The ID of the security group used to pull images.
+        self.security_group_id = security_group_id
+        # The ID of the vSwitch used to pull images.
+        self.v_switch_id = v_switch_id
+        # The ID of the VPC where the image repository resides.
+        self.vpc_id = vpc_id
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.security_group_id is not None:
+            result['securityGroupId'] = self.security_group_id
+
+        if self.v_switch_id is not None:
+            result['vSwitchId'] = self.v_switch_id
+
+        if self.vpc_id is not None:
+            result['vpcId'] = self.vpc_id
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('securityGroupId') is not None:
+            self.security_group_id = m.get('securityGroupId')
+
+        if m.get('vSwitchId') is not None:
+            self.v_switch_id = m.get('vSwitchId')
+
+        if m.get('vpcId') is not None:
+            self.vpc_id = m.get('vpcId')
+
+        return self
+
+class ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigCertConfig(DaraModel):
+    def __init__(
+        self,
+        insecure: bool = None,
+        root_ca_cert_base_64: str = None,
+    ):
+        # Specifies whether to skip the verification of the image registry TLS certificate. A value of true indicates that the verification is skipped. Default value: false.
+        self.insecure = insecure
+        # The Base64-encoded root CA certificate of the image registry, used to verify self-signed certificates.
+        self.root_ca_cert_base_64 = root_ca_cert_base_64
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.insecure is not None:
+            result['insecure'] = self.insecure
+
+        if self.root_ca_cert_base_64 is not None:
+            result['rootCaCertBase64'] = self.root_ca_cert_base_64
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('insecure') is not None:
+            self.insecure = m.get('insecure')
+
+        if m.get('rootCaCertBase64') is not None:
+            self.root_ca_cert_base_64 = m.get('rootCaCertBase64')
+
+        return self
+
+class ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigAuthConfig(DaraModel):
+    def __init__(
+        self,
+        password: str = None,
+        user_name: str = None,
+    ):
+        # The image registry password. The password is encrypted and stored on the server, and is not returned during queries. Omit this field during updates to retain the existing password.
+        self.password = password
+        # The image registry username.
+        self.user_name = user_name
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.password is not None:
+            result['password'] = self.password
+
+        if self.user_name is not None:
+            result['userName'] = self.user_name
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('password') is not None:
+            self.password = m.get('password')
+
+        if m.get('userName') is not None:
+            self.user_name = m.get('userName')
 
         return self
 
@@ -1693,7 +2095,7 @@ class ListMcpsResponseBodyItemsDeploymentConfigCodeConfiguration(DaraModel):
         command: List[str] = None,
         language: str = None,
     ):
-        # The temporary code package token returned by GetMcpCodePackageUploadUrl. It is used to create or update a code deployment after the presigned upload is completed.
+        # The temporary code package token returned by GetMcpCodePackageUploadUrl. It is used to create or update a code deployment after a presigned upload is completed.
         self.code_package_token = code_package_token
         # The complete startup command, passed sequentially by parameter boundaries. For example, when using supergateway to start a stdio MCP, pass supergateway, --stdio, the complete subcommand, and the remaining parameters.
         self.command = command
@@ -1740,13 +2142,13 @@ class ListMcpsResponseBodyItemsDeploymentConfigAgentIdentityConfiguration(DaraMo
         credential_provider_type: str = None,
         enabled: bool = None,
     ):
-        # Indicates whether authorization is enabled.
+        # Specifies whether authorization is enabled.
         self.authorization_enabled = authorization_enabled
         # The credential provider ARN.
         self.credential_provider_arn = credential_provider_arn
         # The credential provider type.
         self.credential_provider_type = credential_provider_type
-        # Specifies whether Agent identity is enabled.
+        # Specifies whether Agent Identity is enabled.
         self.enabled = enabled
 
     def validate(self):
@@ -1794,11 +2196,11 @@ class ListMcpsResponseBodyItemsDeploymentConfigAccessControl(DaraModel):
         enabled: bool = None,
         mode: str = None,
     ):
-        # The ID of the access credential. This parameter references an AgentCore credential when the mode is set to CREDENTIAL.
+        # The reference to the AgentCore credential when the mode is CREDENTIAL.
         self.credential_id = credential_id
         # Specifies whether entry access control is enabled.
         self.enabled = enabled
-        # The access control mode. A value of ANONYMOUS indicates anonymous access. A value of CREDENTIAL indicates that AgentCore access credentials are used.
+        # The access control mode. ANONYMOUS indicates anonymous access, and CREDENTIAL indicates that AgentCore access credentials are used.
         self.mode = mode
 
     def validate(self):
@@ -1841,13 +2243,13 @@ class ListMcpsResponseBodyItemsAuth(DaraModel):
         enabled: bool = None,
         http_to_mcp: List[main_models.ListMcpsResponseBodyItemsAuthHttpToMcp] = None,
     ):
-        # The caller API key authentication configuration for the code deployment MCP.
+        # The API Key authentication configuration for callers of code-deployed MCP.
         self.code_package = code_package
-        # The authentication configuration for the direct proxy.
+        # The direct proxy authentication configuration.
         self.direct_proxy = direct_proxy
         # Specifies whether the configuration is enabled.
         self.enabled = enabled
-        # The list of authentication configurations for HTTP_TO_MCP.
+        # The list of HTTP_TO_MCP authentication configurations.
         self.http_to_mcp = http_to_mcp
 
     def validate(self):
@@ -1913,7 +2315,7 @@ class ListMcpsResponseBodyItemsAuthHttpToMcp(DaraModel):
     ):
         # The authentication credential.
         self.credential = credential
-        # The authentication scheme ID.
+        # The ID of the authentication scheme.
         self.id = id
         # The name.
         self.name = name
@@ -2009,9 +2411,9 @@ class ListMcpsResponseBodyItemsAuthCodePackage(DaraModel):
         api_key: str = None,
         header_name: str = None,
     ):
-        # The API key used to verify the MCP caller.
+        # The API Key used to verify MCP callers.
         self.api_key = api_key
-        # The name of the request header that carries the API key.
+        # The name of the request header that carries the API Key.
         self.header_name = header_name
 
     def validate(self):
@@ -2037,6 +2439,124 @@ class ListMcpsResponseBodyItemsAuthCodePackage(DaraModel):
 
         if m.get('headerName') is not None:
             self.header_name = m.get('headerName')
+
+        return self
+
+class ListMcpsResponseBodyItemsAppliedVirtualConfig(DaraModel):
+    def __init__(
+        self,
+        sources: List[main_models.ListMcpsResponseBodyItemsAppliedVirtualConfigSources] = None,
+    ):
+        # The source MCPs selected for the virtual MCP. This field is required for virtual MCPs. Specify 1 to 10 different source MCPs.
+        self.sources = sources
+
+    def validate(self):
+        if self.sources:
+            for v1 in self.sources:
+                 if v1:
+                    v1.validate()
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        result['sources'] = []
+        if self.sources is not None:
+            for k1 in self.sources:
+                result['sources'].append(k1.to_map() if k1 else None)
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        self.sources = []
+        if m.get('sources') is not None:
+            for k1 in m.get('sources'):
+                temp_model = main_models.ListMcpsResponseBodyItemsAppliedVirtualConfigSources()
+                self.sources.append(temp_model.from_map(k1))
+
+        return self
+
+class ListMcpsResponseBodyItemsAppliedVirtualConfigSources(DaraModel):
+    def __init__(
+        self,
+        mcp_server_id: str = None,
+        tools: List[main_models.ListMcpsResponseBodyItemsAppliedVirtualConfigSourcesTools] = None,
+    ):
+        # The source MCP ID in the current workspace. This field is required for virtual MCPs.
+        self.mcp_server_id = mcp_server_id
+        # The manually selected tools. This field is required for virtual MCPs. Specify at least one tool per source and up to 100 tools across all sources.
+        self.tools = tools
+
+    def validate(self):
+        if self.tools:
+            for v1 in self.tools:
+                 if v1:
+                    v1.validate()
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.mcp_server_id is not None:
+            result['mcpServerId'] = self.mcp_server_id
+
+        result['tools'] = []
+        if self.tools is not None:
+            for k1 in self.tools:
+                result['tools'].append(k1.to_map() if k1 else None)
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('mcpServerId') is not None:
+            self.mcp_server_id = m.get('mcpServerId')
+
+        self.tools = []
+        if m.get('tools') is not None:
+            for k1 in m.get('tools'):
+                temp_model = main_models.ListMcpsResponseBodyItemsAppliedVirtualConfigSourcesTools()
+                self.tools.append(temp_model.from_map(k1))
+
+        return self
+
+class ListMcpsResponseBodyItemsAppliedVirtualConfigSourcesTools(DaraModel):
+    def __init__(
+        self,
+        expected_digest: str = None,
+        name: str = None,
+    ):
+        # The definition digest obtained from the ListMcpTools operation or validation results of the source MCP. This field is required for virtual MCPs. The client must pass this value back as is without calculating it. It is used only to manually update the validation baseline and does not freeze the runtime schema.
+        self.expected_digest = expected_digest
+        # The name of the source tool. This field is required for virtual MCPs.
+        self.name = name
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.expected_digest is not None:
+            result['expectedDigest'] = self.expected_digest
+
+        if self.name is not None:
+            result['name'] = self.name
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('expectedDigest') is not None:
+            self.expected_digest = m.get('expectedDigest')
+
+        if m.get('name') is not None:
+            self.name = m.get('name')
 
         return self
 

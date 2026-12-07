@@ -15,7 +15,7 @@ class ListMcpMarketItemsRequest(DaraModel):
     ):
         # The keyword used to filter MCP marketplace templates.
         self.keyword = keyword
-        # The maximum number of records to return for this query.
+        # The maximum number of records to return in this query.
         self.max_results = max_results
         # The MCP type.
         self.mcp_type = mcp_type

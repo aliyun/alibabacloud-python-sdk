@@ -14,7 +14,7 @@ class RetryImageCacheShrinkRequest(DaraModel):
     ):
         # The retry image cache request body.
         self.body_shrink = body_shrink
-        # The non-empty request token passed as a query parameter. The current implementation does not guarantee deduplication or recovery of the original acceptance result based on this token.
+        # The non-empty request identifier passed as a query parameter. The current implementation does not provide deduplication based on this identifier or guarantee the restoration of the original acceptance result.
         # 
         # This parameter is required.
         self.client_token = client_token

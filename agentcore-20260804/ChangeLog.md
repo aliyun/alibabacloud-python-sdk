@@ -1,3 +1,23 @@
+2026-12-07 Version: 3.10.0
+- Support API BatchDeleteAgentFiles.
+- Support API CancelAgentFileUpload.
+- Support API CommitAgentFileUpload.
+- Support API CreateAgentDirectory.
+- Support API CreateAgentFileDownload.
+- Support API CreateAgentFileUpload.
+- Support API DeleteAgentFiles.
+- Support API GetAgentFilePreview.
+- Support API GetAgentFileTask.
+- Support API GetAgentFileUsage.
+- Support API ListAgentFileEntries.
+- Support API RefreshAgentFileUsage.
+- Update API CreateWorkspace: add request parameters body.networkConfiguration.privateIngressEnabled.
+- Update API CreateWorkspace: add response parameters Body.data.networkConfiguration.privateIngressEnabled.
+- Update API ListWorkspaces: add response parameters Body.items.$.networkConfiguration.privateIngressEnabled.
+- Update API UpdateWorkspace: add request parameters body.networkConfiguration.privateIngressEnabled.
+- Update API UpdateWorkspace: add response parameters Body.data.networkConfiguration.privateIngressEnabled.
+
+
 2026-11-24 Version: 3.8.0
 - Generated python 2026-08-04 for AgentCore.
 

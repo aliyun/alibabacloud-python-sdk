@@ -15,17 +15,17 @@ class CreateCustomAgentDebugTokenResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The business status code. SUCCESS is returned if the call is successful.
+        # The business status code. SUCCESS is returned if the call succeeds.
         self.code = code
-        # The debug token issued in this request, the token fingerprint, and the corresponding resource and network information.
+        # The debugging token, token fingerprint, and the corresponding resource and network information issued in this request.
         self.data = data
         # The HTTP status code of the request.
         self.http_status_code = http_status_code
-        # The description of the request processing result.
+        # The description of the request result.
         self.message = message
-        # The unique identifier of the request, which can be used for troubleshooting.
+        # The unique identifier of the request. You can use the ID to troubleshoot issues.
         self.request_id = request_id
-        # Indicates whether the request is successful. A value of true indicates success. A value of false indicates failure.
+        # Indicates whether the request was successful.
         self.success = success
 
     def validate(self):
@@ -93,9 +93,9 @@ class CreateCustomAgentDebugTokenResponseBodyData(DaraModel):
         self.agent_id = agent_id
         # The token used by the AgentCore SDK for local debugging. Keep the token secure. Do not write it to logs or commit it to code repositories.
         self.bootstrap_token = bootstrap_token
-        # The network type used for the token, which is the same as the networkType parameter in the request.
+        # The network type used by the token, which is the same as the networkType parameter in the request.
         self.network_type = network_type
-        # The fingerprint used to identify the issued token, which can be used to troubleshoot issuance records.
+        # The fingerprint used to identify the issued token. You can use the fingerprint to troubleshoot issuance records.
         self.token_fingerprint = token_fingerprint
         # The ID of the workspace corresponding to the token.
         self.workspace_id = workspace_id

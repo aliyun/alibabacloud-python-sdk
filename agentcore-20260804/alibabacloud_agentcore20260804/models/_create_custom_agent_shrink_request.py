@@ -10,9 +10,9 @@ class CreateCustomAgentShrinkRequest(DaraModel):
         body_shrink: str = None,
         client_token: str = None,
     ):
-        # The JSON configuration of the custom code or image agent. You must specify name, artifact, roleArn, and runtime.
+        # The JSON configuration of the custom code or image agent. You must provide name, artifact, roleArn, and runtime.
         self.body_shrink = body_shrink
-        # The idempotency token passed as a query parameter. This parameter is required when you explicitly submit a customImage or set container.type to custom. It is optional when you submit an ACR image or a code package. The token must be 1 to 128 characters in length and can contain letters, digits, periods, underscores, colons, and hyphens. Reuse the same token for retries of the same submission. If you use the same token for different parameters, the request is rejected.
+        # The idempotency token passed as a query parameter. This parameter is required when explicitly submitting customImage or when container.type is set to custom. It is optional when submitting an ACR image or a code package. The token must be 1 to 128 characters in length and can contain letters, digits, periods, underscores, colons, and hyphens. Reuse the same token for retries of the same submission. Using the same token for different parameters will be rejected.
         self.client_token = client_token
 
     def validate(self):

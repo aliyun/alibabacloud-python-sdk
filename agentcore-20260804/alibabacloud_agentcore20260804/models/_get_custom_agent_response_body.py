@@ -17,7 +17,7 @@ class GetCustomAgentResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The result code of the request. The value is SUCCESS if the request is successful.
+        # The result code of the request. The value is SUCCESS when the request succeeds.
         # 
         # This parameter is required.
         self.code = code
@@ -25,11 +25,11 @@ class GetCustomAgentResponseBody(DaraModel):
         # 
         # This parameter is required.
         self.data = data
-        # The HTTP status code of the request. The value is 200 if the request is successful.
+        # The HTTP status code of the request. The value is 200 when the request succeeds.
         # 
         # This parameter is required.
         self.http_status_code = http_status_code
-        # The processing result description of the request. The value is success if the request is successful.
+        # The description of the processing result for the request. The value is success when the request succeeds.
         # 
         # This parameter is required.
         self.message = message
@@ -136,7 +136,7 @@ class GetCustomAgentResponseBodyData(DaraModel):
         self.access_mode = access_mode
         # The user access scope.
         self.access_scope = access_scope
-        # The unique identifier of the custom code or image agent. You can obtain it from the response of CreateCustomAgent or ListCustomAgents.
+        # The unique identifier of the custom code or image agent. You can obtain this ID from the response of CreateCustomAgent or ListCustomAgents.
         # 
         # This parameter is required.
         self.agent_id = agent_id
@@ -148,15 +148,15 @@ class GetCustomAgentResponseBodyData(DaraModel):
         self.code_package_info = code_package_info
         # The creation method of the agent. For custom code or image agents, the value is CUSTOM.
         self.create_mode = create_mode
-        # The time when the agent was created. The time is in ISO 8601 format, with a trailing Z indicating the UTC time zone, and can include fractional seconds.
+        # The time when the agent was created. The time is in ISO 8601 format, with a trailing Z indicating the UTC time zone. Fractional seconds may be included.
         self.created_at = created_at
-        # The image source snapshot of the current active configuration version. This value is null before the initial configuration takes effect and does not indicate the health status.
+        # The image source snapshot of the current active configuration version. This field is null before the first configuration takes effect and does not represent the health status.
         self.current_image = current_image
         # The recently saved source and the verified username for the source. The source may be in preparation or failed. The password is not returned.
         self.custom_image = custom_image
         # The deployment method of the agent. Custom code or image agents are deployed and managed by the platform, and the value is MANAGED.
         self.deploy_type = deploy_type
-        # The description of the agent\\"s purpose.
+        # The description of the agent\"s purpose.
         self.description = description
         # The effective configuration version.
         # 
@@ -164,13 +164,13 @@ class GetCustomAgentResponseBodyData(DaraModel):
         self.effective_spec_version = effective_spec_version
         # The environment variable configuration for the agent process.
         self.environment = environment
-        # The HTTP health check configuration for the agent. This parameter is empty if not configured.
+        # The HTTP health check configuration for the agent. This field is empty if not configured.
         self.health_check = health_check
         # The ID of the currently associated image cache.
         # 
         # This parameter is required.
         self.image_cache_id = image_cache_id
-        # The currently associated image preparation task. The phase field indicates the acceptance status. Query the preparation API for real-time progress. A normal save operation does not create an image preparation task.
+        # The currently associated image preparation task. The phase indicates acceptance. To query real-time progress, call the preparation interface. A standard save operation does not create an image preparation task.
         self.image_preparation = image_preparation
         # The waiting or execution error of the latest configuration version. This field is returned only when the version is waiting for retry or fails to execute.
         self.latest_execution_error = latest_execution_error
@@ -192,9 +192,9 @@ class GetCustomAgentResponseBodyData(DaraModel):
         # 
         # This parameter is required.
         self.name = name
-        # The network access configuration for the agent. The actual access scope is also restricted by the network configuration of the workspace.
+        # The network access configuration for the agent. The actual access scope is also limited by the network configuration of the workspace.
         self.network = network
-        # The observability configuration for the high-code agent.
+        # The observability configuration for high-code agents.
         self.observability = observability
         # The list of recently submitted OSS directory mounts.
         self.oss_mounts = oss_mounts
@@ -204,9 +204,9 @@ class GetCustomAgentResponseBodyData(DaraModel):
         self.region_id = region_id
         # The ARN of the RAM role used by the agent to access user cloud resources.
         self.role_arn = role_arn
-        # The runtime configuration of the latest commit, including compute specifications, session policy, and elastic policy.
+        # The latest committed runtime configuration, including compute specifications, session policy, and elastic policy.
         self.runtime = runtime
-        # The count of instances by runtime instance phase. Keys include PENDING (creating or initializing), RUNNING (running), HIBERNATING (hibernating), HIBERNATED (hibernated), RESUMING (resuming), TERMINATING (terminating), and FAILED (failed). Only phases that actually occur are returned. Missing keys are treated as 0.
+        # The count of instances by runtime instance phase. Keys include PENDING (being created or initialized), RUNNING (running), HIBERNATING (hibernating), HIBERNATED (hibernated), RESUMING (resuming), TERMINATING (terminating), and FAILED (failed). Only phases that actually occur are returned. Missing keys are treated as 0. This field is a dynamic mapping and new keys may be added in the future. You can use FAILED > 0 to determine whether abnormal instances exist.
         self.sandbox_phase_counts = sandbox_phase_counts
         # The overall status of the agent. Valid values:
         # - Creating: The agent is being created.
@@ -219,9 +219,9 @@ class GetCustomAgentResponseBodyData(DaraModel):
         # 
         # This parameter is required.
         self.status = status
-        # The time when the agent was last updated. The time is in ISO 8601 format, with a trailing Z indicating the UTC time zone, and can include fractional seconds.
+        # The time when the agent was last updated. The time is in ISO 8601 format, with a trailing Z indicating the UTC time zone. Fractional seconds may be included.
         self.updated_at = updated_at
-        # Specifies whether the image cache is enabled.
+        # The image cache switch.
         # 
         # This parameter is required.
         self.use_image_cache = use_image_cache
@@ -576,7 +576,11 @@ class GetCustomAgentResponseBodyDataRuntimeSessionPolicy(DaraModel):
     ):
         # The name of the HTTP request header used by the session policy. This parameter applies to ISOLATED_HEADER_FIELD.
         self.header_name = header_name
-        # The session policy type. A value of AFFINITY indicates session affinity, and ISOLATED_HEADER_FIELD uses the request header specified by headerName to associate sessions. ISOLATED_COOKIE is not recommended. The compatible value DISABLED in requests is returned as AFFINITY.
+        # The session policy type. Valid values:
+        # - AFFINITY: Session affinity.
+        # - ISOLATED_HEADER_FIELD: Associates sessions by using the request header specified by headerName.
+        # - ISOLATED_COOKIE: Not recommended.
+        # The compatibility value DISABLED in the request is returned as AFFINITY.
         # 
         # This parameter is required.
         self.type = type
@@ -678,7 +682,10 @@ class GetCustomAgentResponseBodyDataRuntimeCompute(DaraModel):
         self,
         compute_class: str = None,
     ):
-        # The compute specification. A value of INTERACTIVE indicates 1 vCPU and 2 GiB of memory, STANDARD indicates 2 vCPUs and 4 GiB of memory, and HEAVY indicates 4 vCPUs and 8 GiB of memory.
+        # The compute specification. Valid values:
+        # - INTERACTIVE: 1 vCPU and 2 GiB of memory.
+        # - STANDARD: 2 vCPUs and 4 GiB of memory.
+        # - HEAVY: 4 vCPUs and 8 GiB of memory.
         # 
         # This parameter is required.
         self.compute_class = compute_class
@@ -710,14 +717,11 @@ class GetCustomAgentResponseBodyDataProtocol(DaraModel):
         paths: List[main_models.GetCustomAgentResponseBodyDataProtocolPaths] = None,
         type: str = None,
     ):
-        # The request header configurations for the current protocol, where the key is the name and the value is a string.
+        # The request header configuration for the current protocol, where the key is the name and the value is a string.
         self.headers = headers
-        # The list of API paths for the current protocol.
+        # The list of API paths corresponding to the current protocol.
         self.paths = paths
-        # The invocation protocol type. Valid values:
-        # - agui: AG-UI protocol.
-        # - openai-chat-completion: OpenAI Chat Completions compatible protocol.
-        # - custom: Custom protocol.
+        # The invocation protocol type. Valid values: agui: AG-UI protocol; openai-chat-completion: OpenAI Chat Completions compatible protocol; custom: Custom protocol.
         # 
         # This parameter is required.
         self.type = type
@@ -768,9 +772,9 @@ class GetCustomAgentResponseBodyDataProtocolPaths(DaraModel):
         description: str = None,
         name: str = None,
     ):
-        # The purpose description of the current API path.
+        # The usage description of the current API path.
         self.description = description
-        # The API path for the current protocol.
+        # The API path corresponding to the current protocol.
         # 
         # This parameter is required.
         self.name = name
@@ -815,7 +819,7 @@ class GetCustomAgentResponseBodyDataOssMounts(DaraModel):
         self.mount_path = mount_path
         # The non-empty relative directory prefix in the currently configured bucket.
         self.path = path
-        # Specifies whether the mount is read-only. A value of true indicates a read-only mount, and a value of false indicates a read/write mount.
+        # Specifies whether the mount is read-only. A value of true indicates read-only, and a value of false indicates read and write.
         self.read_only = read_only
 
     def validate(self):
@@ -890,9 +894,9 @@ class GetCustomAgentResponseBodyDataNetwork(DaraModel):
         access_internet: main_models.GetCustomAgentResponseBodyDataNetworkAccessInternet = None,
         access_vpc: main_models.GetCustomAgentResponseBodyDataNetworkAccessVpc = None,
     ):
-        # The Internet access configuration for the agent. If this parameter is not configured, Internet access is allowed on the agent side but remains restricted by the workspace configuration.
+        # The Internet access configuration for the agent. If this parameter is not configured, Internet access is allowed on the agent side, but it is still limited by the workspace configuration.
         self.access_internet = access_internet
-        # The user VPC access configuration for the agent. If this parameter is not configured, user VPC access is allowed on the agent side but remains restricted by the workspace configuration.
+        # The user VPC access configuration for the agent. If this parameter is not configured, user VPC access is allowed on the agent side, but it is still limited by the workspace configuration.
         self.access_vpc = access_vpc
 
     def validate(self):
@@ -931,7 +935,7 @@ class GetCustomAgentResponseBodyDataNetworkAccessVpc(DaraModel):
         self,
         enabled: bool = None,
     ):
-        # Specifies whether access to the user VPC configured for the workspace is allowed on the agent side. The actual access remains restricted by the workspace configuration.
+        # Specifies whether access to the user VPC configured for the workspace is allowed on the agent side. The actual access is still limited by the workspace configuration.
         self.enabled = enabled
 
     def validate(self):
@@ -959,7 +963,7 @@ class GetCustomAgentResponseBodyDataNetworkAccessInternet(DaraModel):
         self,
         enabled: bool = None,
     ):
-        # Specifies whether Internet access is allowed on the agent side. The actual access remains restricted by the workspace configuration.
+        # Specifies whether Internet access is allowed on the agent side. The actual access is still limited by the workspace configuration.
         self.enabled = enabled
 
     def validate(self):
@@ -987,7 +991,7 @@ class GetCustomAgentResponseBodyDataLogging(DaraModel):
         self,
         sls: main_models.GetCustomAgentResponseBodyDataLoggingSls = None,
     ):
-        # The SLS log delivery destination.
+        # The Simple Log Service (SLS) log delivery destination.
         self.sls = sls
 
     def validate(self):
@@ -1060,7 +1064,7 @@ class GetCustomAgentResponseBodyDataLatestExecutionError(DaraModel):
         # 
         # This parameter is required.
         self.code = code
-        # The description of the reason why the latest configuration is waiting or has failed to execute. Check the code and retryable fields to determine what to do next.
+        # The description of the reason why the latest configuration is waiting or failed to execute. Refer to the code and retryable fields to determine What to do next.
         # 
         # This parameter is required.
         self.message = message
@@ -1107,9 +1111,9 @@ class GetCustomAgentResponseBodyDataImagePreparation(DaraModel):
         phase: str = None,
         preparation_id: str = None,
     ):
-        # The image preparation phase. Configuration acceptance does not indicate successful deployment.
+        # The phase of the current image preparation. Configuration acceptance does not mean successful deployment.
         self.phase = phase
-        # The task ID submitted from the console for the current submission. This is not the RM operationId.
+        # The task ID submitted from the console for this operation. This is not the RM operationId.
         self.preparation_id = preparation_id
 
     def validate(self):
@@ -1154,11 +1158,11 @@ class GetCustomAgentResponseBodyDataHealthCheck(DaraModel):
         self.interval_seconds = interval_seconds
         # The HTTP health check path.
         self.path = path
-        # The port accessed for HTTP health checks.
+        # The port for HTTP health check access.
         self.port = port
         # The timeout period for a single health check, in seconds.
         self.timeout_seconds = timeout_seconds
-        # The number of consecutive health check failures required to mark the instance as unhealthy.
+        # The number of consecutive health check failures required to mark the agent as unhealthy.
         self.unhealthy_threshold = unhealthy_threshold
 
     def validate(self):
@@ -1302,7 +1306,7 @@ class GetCustomAgentResponseBodyDataCustomImage(DaraModel):
         self.pull_network = pull_network
         # The saved HTTPS certificate exception option.
         self.skip_tls_verify = skip_tls_verify
-        # The verified username for the source.
+        # The verified source username.
         self.username = username
 
     def validate(self):
@@ -1353,13 +1357,13 @@ class GetCustomAgentResponseBodyDataCustomImagePullNetwork(DaraModel):
         v_switch_id: str = None,
         vpc_id: str = None,
     ):
-        # This parameter is required when type is set to vpc and must belong to the selected VPC.
+        # This field is required when type is set to vpc and must belong to the selected VPC.
         self.security_group_id = security_group_id
-        # This parameter is required when you submit pullNetwork and is validated by the backend. The default value for new creations is the public network, which is independent of the agent runtime network.
+        # This field is required when submitting pullNetwork and is verified by the backend. It defaults to the public network for new creations and is independent of the agent runtime network.
         self.type = type
-        # This parameter is required when type is set to vpc and must belong to the selected VPC.
+        # This field is required when type is set to vpc and must belong to the selected VPC.
         self.v_switch_id = v_switch_id
-        # This parameter is required when type is set to vpc. The associated account and region are validated by the backend.
+        # This field is required when type is set to vpc. The associated account and region are verified by the backend.
         self.vpc_id = vpc_id
 
     def validate(self):
@@ -1403,6 +1407,7 @@ class GetCustomAgentResponseBodyDataCustomImagePullNetwork(DaraModel):
 class GetCustomAgentResponseBodyDataCurrentImage(DaraModel):
     def __init__(
         self,
+        digest: str = None,
         image: str = None,
         instance_id: str = None,
         namespace: str = None,
@@ -1413,21 +1418,23 @@ class GetCustomAgentResponseBodyDataCurrentImage(DaraModel):
         tag: str = None,
         username: str = None,
     ):
+        # The digest of the current active image. If the latest submission has not taken effect or has failed, the value of the active version is used. This field is empty if there is no active version or the historical digest is unknown.
+        self.digest = digest
         # The original image address for the custom source.
         self.image = image
-        # The instance ID for the ACR source.
+        # The instance ID of the ACR source.
         self.instance_id = instance_id
-        # The namespace for the ACR source.
+        # The namespace of the ACR source.
         self.namespace = namespace
         # The dedicated pull network for the custom source.
         self.pull_network = pull_network
-        # The repository name for the ACR source.
+        # The repository name of the ACR source.
         self.repo = repo
         # The certificate exception option for the custom source.
         self.skip_tls_verify = skip_tls_verify
         # The image source type of the current active version.
         self.source_type = source_type
-        # The tag for the ACR source.
+        # The tag of the ACR source.
         self.tag = tag
         # The source username of the active image.
         self.username = username
@@ -1441,6 +1448,9 @@ class GetCustomAgentResponseBodyDataCurrentImage(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.digest is not None:
+            result['digest'] = self.digest
+
         if self.image is not None:
             result['image'] = self.image
 
@@ -1472,6 +1482,9 @@ class GetCustomAgentResponseBodyDataCurrentImage(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('digest') is not None:
+            self.digest = m.get('digest')
+
         if m.get('image') is not None:
             self.image = m.get('image')
 
@@ -1510,13 +1523,13 @@ class GetCustomAgentResponseBodyDataCurrentImagePullNetwork(DaraModel):
         v_switch_id: str = None,
         vpc_id: str = None,
     ):
-        # This parameter is required when type is set to vpc and must belong to the selected VPC.
+        # This field is required when type is set to vpc and must belong to the selected VPC.
         self.security_group_id = security_group_id
-        # This parameter is required when you submit pullNetwork and is validated by the backend. The default value for new creations is the public network, which is independent of the agent runtime network.
+        # This field is required when submitting pullNetwork and is verified by the backend. It defaults to the public network for new creations and is independent of the agent runtime network.
         self.type = type
-        # This parameter is required when type is set to vpc and must belong to the selected VPC.
+        # This field is required when type is set to vpc and must belong to the selected VPC.
         self.v_switch_id = v_switch_id
-        # This parameter is required when type is set to vpc. The associated account and region are validated by the backend.
+        # This field is required when type is set to vpc. The associated account and region are verified by the backend.
         self.vpc_id = vpc_id
 
     def validate(self):
@@ -1628,11 +1641,11 @@ class GetCustomAgentResponseBodyDataArtifact(DaraModel):
         container: main_models.GetCustomAgentResponseBodyDataArtifactContainer = None,
         port: int = None,
     ):
-        # The code package deployment configuration, which is mutually exclusive with container. The code package uses the ZIP or TAR.GZ format. Dependencies are packaged by the user, and the platform does not install dependencies or build online.
+        # The code package deployment configuration, which is mutually exclusive with container. The code package uses the ZIP or TAR.GZ format. Dependencies are packaged by the user. The platform does not install dependencies or build online.
         self.code = code
         # The latest submitted ACR container image configuration.
         self.container = container
-        # The TCP port listened to by the agent service.
+        # The TCP port listened on by the agent service.
         # 
         # This parameter is required.
         self.port = port
@@ -1677,24 +1690,42 @@ class GetCustomAgentResponseBodyDataArtifact(DaraModel):
 class GetCustomAgentResponseBodyDataArtifactContainer(DaraModel):
     def __init__(
         self,
+        account_type: str = None,
         entrypoint: str = None,
+        image: str = None,
         instance_id: str = None,
+        instance_name: str = None,
         namespace: str = None,
+        pull_role_arn: str = None,
         repo: str = None,
+        resolved_digest: str = None,
         tag: str = None,
         type: str = None,
     ):
-        # The custom executable program and startup parameters. If not configured, the default startup method of the image is used.
+        # The account to which the ACR image belongs. The default value is current. Set this parameter to other for cross-account access.
+        self.account_type = account_type
+        # The custom executable program and startup parameters. If this parameter is not configured, the default startup method of the image is used.
         self.entrypoint = entrypoint
+        # The original image address for cross-account ACR. This parameter is required when the source is explicitly submitted. Specify the address in the format of registry/namespace/repo:tag or registry/namespace/repo@sha256:<64-character lowercase hexadecimal string>, and omit the protocol prefix. Both address formats support direct pull and caching.
+        self.image = image
         # The ID of the ACR instance to which the image repository belongs.
         self.instance_id = instance_id
+        # The instance name in the current workspace mapping. This parameter is empty if the mapping is missing.
+        self.instance_name = instance_name
         # The namespace to which the ACR image repository belongs.
         self.namespace = namespace
+        # The ARN of the pull role in the current workspace mapping. A new value is returned after the role is changed. This parameter is empty if the mapping is missing.
+        self.pull_role_arn = pull_role_arn
         # The name of the image repository in the ACR namespace.
         self.repo = repo
+        # The digest of the latest saved agent version. For a tag source, the digest resolved at submission is returned. For a digest source, the digest specified at submission is returned. The actual existence of the image is subject to the actual pull or cache task result. This parameter is empty if the digest is missing for historical versions.
+        self.resolved_digest = resolved_digest
         # The latest submitted image tag.
         self.tag = tag
-        # The source type of the image. A value of acr indicates an ACR image, and custom indicates a custom image source. For the corresponding source configurations, refer to the descriptions of artifact.container and customImage.
+        # The source type of the image. Valid values:
+        # - acr: ACR image.
+        # - custom: Custom image source.
+        # For the corresponding source configurations, refer to the descriptions of artifact.container and customImage.
         # 
         # This parameter is required.
         self.type = type
@@ -1707,17 +1738,32 @@ class GetCustomAgentResponseBodyDataArtifactContainer(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.account_type is not None:
+            result['accountType'] = self.account_type
+
         if self.entrypoint is not None:
             result['entrypoint'] = self.entrypoint
+
+        if self.image is not None:
+            result['image'] = self.image
 
         if self.instance_id is not None:
             result['instanceId'] = self.instance_id
 
+        if self.instance_name is not None:
+            result['instanceName'] = self.instance_name
+
         if self.namespace is not None:
             result['namespace'] = self.namespace
 
+        if self.pull_role_arn is not None:
+            result['pullRoleArn'] = self.pull_role_arn
+
         if self.repo is not None:
             result['repo'] = self.repo
+
+        if self.resolved_digest is not None:
+            result['resolvedDigest'] = self.resolved_digest
 
         if self.tag is not None:
             result['tag'] = self.tag
@@ -1729,17 +1775,32 @@ class GetCustomAgentResponseBodyDataArtifactContainer(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('accountType') is not None:
+            self.account_type = m.get('accountType')
+
         if m.get('entrypoint') is not None:
             self.entrypoint = m.get('entrypoint')
+
+        if m.get('image') is not None:
+            self.image = m.get('image')
 
         if m.get('instanceId') is not None:
             self.instance_id = m.get('instanceId')
 
+        if m.get('instanceName') is not None:
+            self.instance_name = m.get('instanceName')
+
         if m.get('namespace') is not None:
             self.namespace = m.get('namespace')
 
+        if m.get('pullRoleArn') is not None:
+            self.pull_role_arn = m.get('pullRoleArn')
+
         if m.get('repo') is not None:
             self.repo = m.get('repo')
+
+        if m.get('resolvedDigest') is not None:
+            self.resolved_digest = m.get('resolvedDigest')
 
         if m.get('tag') is not None:
             self.tag = m.get('tag')
@@ -1760,7 +1821,7 @@ class GetCustomAgentResponseBodyDataArtifactCode(DaraModel):
         # 
         # This parameter is required.
         self.entrypoint = entrypoint
-        # The code runtime environment identifier of the currently saved configuration. The runtime image uses a saved snapshot, and adding a new version to the directory does not automatically change the existing configuration.
+        # The code runtime environment identifier of the currently saved configuration. The runtime image uses the saved snapshot. Adding a new version to the directory does not automatically change the existing configuration.
         # 
         # This parameter is required.
         self.language_runtime = language_runtime
@@ -1813,7 +1874,7 @@ class GetCustomAgentResponseBodyDataAgenticFsMounts(DaraModel):
         self.mount_path = mount_path
         # The relative directory within the mounted access point.
         self.path = path
-        # Specifies whether the mount is read-only. A value of true indicates a read-only mount, and a value of false indicates a read/write mount.
+        # Specifies whether the mount is read-only. A value of true indicates read-only, and a value of false indicates read and write.
         self.read_only = read_only
         # The AgenticFS access point domain name used for mounting.
         self.server = server

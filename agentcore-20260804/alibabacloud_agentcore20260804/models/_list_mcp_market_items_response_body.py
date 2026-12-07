@@ -26,7 +26,7 @@ class ListMcpMarketItemsResponseBody(DaraModel):
         self.http_status_code = http_status_code
         # The list of query results.
         self.items = items
-        # The maximum number of records to return for this query.
+        # The maximum number of records to return in this query.
         self.max_results = max_results
         # The response message.
         self.message = message
@@ -36,7 +36,7 @@ class ListMcpMarketItemsResponseBody(DaraModel):
         self.request_id = request_id
         # Indicates whether the request is successful.
         self.success = success
-        # The total number of records that meet the conditions.
+        # The total number of records that match the conditions.
         self.total_count = total_count
 
     def validate(self):
@@ -156,13 +156,13 @@ class ListMcpMarketItemsResponseBodyItems(DaraModel):
         self.official_tag = official_tag
         # The MCP protocol.
         self.protocol = protocol
-        # The usage instructions for the MCP marketplace template.
+        # The readme of the MCP marketplace template.
         self.readme = readme
-        # The template schema version.
+        # The schema version of the template.
         self.schema_version = schema_version
-        # The template input schema, represented as a JSON Schema string.
+        # The input schema of the template, represented as a JSON Schema string.
         self.template_input_schema = template_input_schema
-        # The MCP marketplace template version.
+        # The version of the MCP marketplace template.
         self.template_version = template_version
 
     def validate(self):

@@ -13,9 +13,9 @@ class UpdateCustomAgentRequest(DaraModel):
         body: main_models.UpdateCustomAgentRequestBody = None,
         client_token: str = None,
     ):
-        # The update configuration of the custom code or image agent. You must provide at least one top-level field. Omitted top-level fields retain their original values. When submitting `artifact`, specify `port` and the required fields for the corresponding artifact source. When submitting `runtime`, specify `compute` and `sessionPolicy`, and include the complete `hpa` that needs to be retained. `environment.variables` and other arrays are replaced as complete lists.
+        # The update configuration for the custom code or image agent. Specify at least one top-level field. Omitted top-level fields retain their original values. When submitting `artifact`, specify `port` and the required fields for the corresponding artifact source. When submitting `runtime`, specify `compute` and `sessionPolicy`, and include the complete `hpa` object if you want to retain it. `environment.variables` and other arrays are replaced in their entirety.
         self.body = body
-        # The idempotency token passed as a query parameter. This parameter is required when you explicitly submit a customImage or set container.type to custom. It is optional when you submit an ACR image or a code package. The token must be 1 to 128 characters in length and can contain letters, digits, periods, underscores, colons, and hyphens. Reuse the same token for retries of the same submission. Requests with the same token but different parameters are rejected.
+        # The idempotency token passed as a query parameter. This field is required when explicitly submitting customImage or when container.type is set to custom. It is optional for ACR image and code package submissions. The token must be 1 to 128 characters in length and can contain letters, digits, periods, underscores, colons, and hyphens. Reuse the same token for retries of the same submission. Using the same token with different parameters will be rejected.
         self.client_token = client_token
 
     def validate(self):
@@ -71,35 +71,35 @@ class UpdateCustomAgentRequestBody(DaraModel):
         self.access_mode = access_mode
         # The user access scope.
         self.access_scope = access_scope
-        # The NAS storage mount configuration. Currently, the AgenticFS type is supported and used to mount file directories in access points to agent runtime instances. The AgenticFS directory mount list and `ossMounts` can contain a maximum of 10 items in total. If omitted or set to `[]` during creation, it indicates no mounts. If omitted during an update, the original value is retained. If set to `[]`, the list is cleared. `null` is not accepted.
+        # The NAS storage mount configuration. Currently, only the AgenticFS type is supported, which is used to mount file directories in access points to agent runtime instances. The AgenticFS directory mount list and `ossMounts` can contain a maximum of 10 items in total. If omitted or set to `[]` during creation, no mounts are configured. During an update, if omitted, the original value is retained. If set to `[]`, the list is cleared. `null` is not accepted.
         self.agentic_fs_mounts = agentic_fs_mounts
-        # The update configuration for the deployment artifact. If the entire artifact object is omitted, the original configuration is retained. When submitting this object, specify the port and the required fields for the selected source. Only one source, either code or container, can be specified.
+        # The deployment artifact update configuration. If the entire artifact object is omitted, the original configuration is retained. When submitting this object, specify the port and the required fields for the selected source. Only one source, either code or container, can be specified.
         self.artifact = artifact
-        # If omitted, the original source is retained. A complete submission indicates an active update of the custom image. If only the port and startup command change, you do not need to submit this parameter.
+        # If omitted, the original source is retained. Submit the complete object to actively update the custom image. You do not need to submit this object if only the port and startup command change.
         self.custom_image = custom_image
-        # The description of the agent purpose. The maximum length is 1024 characters after leading and trailing spaces are removed. If omitted, the original value is retained. Pass `null` to clear the description.
+        # The description of the agent purpose. The maximum length is 1024 characters after leading and trailing spaces are removed. If omitted, the original value is retained. Set to `null` to clear the description.
         self.description = description
         # The user environment variable configuration for the agent process. If the entire environment object is omitted, the original values are retained. If variables is provided, the entire list is replaced, and any variables to be retained must be submitted together. Setting variables to an empty array, setting environment to null, or providing environment while omitting variables clears the user-configured environment variables.
         self.environment = environment
-        # The optional HTTP health check configuration. When this object is provided, port must be specified. Unspecified items use default values. Omitting this object during creation means no health check is configured. During an update, omitting this top-level field retains the original configuration, while passing null removes the health check.
+        # The optional HTTP health check configuration. If this object is provided, the port field is required, and other unspecified fields use default values. Omitting this field during creation means no health check is configured. During an update, omitting this top-level field retains the original configuration, and passing null removes the health check.
         self.health_check = health_check
-        # The log delivery configuration for the agent. You can specify the Simple Log Service project and Logstore. After a successful creation or update, verify whether the logs are delivered properly.
+        # The agent log delivery configuration. You can specify the Simple Log Service project and Logstore. After a successful creation or update, verify whether the logs are delivered properly.
         self.logging = logging
-        # The name of the custom code or image agent. The length is 1 to 128 characters after leading and trailing spaces are removed. The name must be unique within the same workspace. If omitted, the original value is retained. It cannot be `null` or a blank name.
+        # The name of the custom code or image agent. The length is 1 to 128 characters after leading and trailing spaces are removed. The name must be unique within the same workspace. If omitted, the original value is retained. It cannot be `null` or an empty string.
         self.name = name
-        # The network access configuration for the agent. When this object is provided, omitted access items are treated as allowed. The actual accessible scope is still restricted by the workspace network configuration. To retain the original restrictions during an update, specify both accessInternet and accessVpc.
+        # The network access configuration of the agent. When this object is provided, omitted access items are treated as allowed. The actual accessible range is still restricted by the workspace network configuration. To retain the original restrictions during an update, specify both accessInternet and accessVpc.
         self.network = network
         # The high-code agent observability configuration.
         self.observability = observability
-        # The list of OSS directory mounts. A maximum of 10 items can be configured in total for OSS mounts and AgenticFS mounts. When you update this parameter, the entire list is replaced. Pass an empty array to clear the mounts.
+        # The list of OSS directory mounts. The total number of items in this list and agenticFsMounts cannot exceed 10. During an update, this list is replaced entirely. Pass an empty array to clear the mounts.
         self.oss_mounts = oss_mounts
-        # The list of invocation protocols supported by the agent. Each item includes the protocol type and optional paths and request headers. When you update this parameter, the entire list is replaced.
+        # The list of invocation protocols supported by the agent. Each item includes the protocol type and optional paths and request headers. During an update, this list is replaced entirely.
         self.protocol = protocol
-        # The ARN of the RAM role used by the agent to access user cloud resources. The role must have the permissions to access the cloud resources.
+        # The ARN of the RAM role that the agent uses to access user cloud resources. The role must have the permissions to access the cloud resources.
         self.role_arn = role_arn
-        # The runtime configuration. If the entire object is omitted, the original configuration is retained. If provided, you must specify both compute and sessionPolicy. Omitted fields in hpa use default values.
+        # The runtime configuration. If the entire object is omitted, the original configuration is retained. If this object is provided, you must specify both compute and sessionPolicy. Omitted fields in hpa use default values.
         self.runtime = runtime
-        # If this parameter is not passed during an update, the original value is retained. Explicit true or false settings do not automatically default to false. New contracts reject null and invalid types. Existing compatible portals are processed according to migration agreements. In the current phase, the custom source is normalized to false by the console and omitted by the frontend. Explicit true is rejected. Platform copies are still retained.
+        # If omitted during an update, the original value is retained. Explicitly set to `true` or `false`. The system does not automatically default to `false`. New contracts reject `null` and invalid types. Existing compatibility endpoints are handled according to migration agreements.
         self.use_image_cache = use_image_cache
 
     def validate(self):
@@ -275,7 +275,7 @@ class UpdateCustomAgentRequestBodyRuntime(DaraModel):
         hpa: main_models.UpdateCustomAgentRequestBodyRuntimeHpa = None,
         session_policy: main_models.UpdateCustomAgentRequestBodyRuntimeSessionPolicy = None,
     ):
-        # The compute resource configuration for the agent runtime instance.
+        # The compute resource configuration of the agent runtime instance.
         # 
         # This parameter is required.
         self.compute = compute
@@ -332,13 +332,13 @@ class UpdateCustomAgentRequestBodyRuntimeSessionPolicy(DaraModel):
         header_name: str = None,
         type: str = None,
     ):
-        # The name of the request header used for session identification. This parameter is required when type is set to ISOLATED_HEADER_FIELD and must be a valid HTTP request header name. Do not specify this parameter for other policies.
+        # The name of the request header for session identification. This parameter is required when type is set to ISOLATED_HEADER_FIELD and must be a valid HTTP request header name. Do not specify this parameter for other policies.
         self.header_name = header_name
         # The session policy type. Valid values:
-        # - AFFINITY: Session affinity.
-        # - ISOLATED_HEADER_FIELD: Associates sessions by using the request header specified by headerName.
-        # - ISOLATED_COOKIE: Not recommended.
-        # - DISABLED: A compatibility option. The response returns AFFINITY.
+        # - AFFINITY: session affinity.
+        # - ISOLATED_HEADER_FIELD: associates sessions by using the request header specified by headerName.
+        # - ISOLATED_COOKIE: not recommended.
+        # - DISABLED: a compatibility option. The response returns AFFINITY.
         # 
         # This parameter is required.
         self.type = type
@@ -440,7 +440,7 @@ class UpdateCustomAgentRequestBodyRuntimeCompute(DaraModel):
         self,
         compute_class: str = None,
     ):
-        # The compute specification. Valid values:
+        # The computing specification. Valid values:
         # - INTERACTIVE: 1 vCPU and 2 GiB of memory.
         # - STANDARD: 2 vCPUs and 4 GiB of memory.
         # - HEAVY: 4 vCPUs and 8 GiB of memory.
@@ -475,14 +475,14 @@ class UpdateCustomAgentRequestBodyProtocol(DaraModel):
         paths: List[main_models.UpdateCustomAgentRequestBodyProtocolPaths] = None,
         type: str = None,
     ):
-        # The request header configurations for the current protocol. The key is a non-empty request header name, and the value must be a string.
+        # The request header configuration for the current protocol. The key is a non-empty request header name, and the value must be a string.
         self.headers = headers
         # The list of API paths corresponding to the current protocol.
         self.paths = paths
-        # The invoke Protocol Type. Valid values:
+        # The invocation protocol type. Valid values:
         # - agui: AG-UI protocol.
         # - openai-chat-completion: OpenAI Chat Completions compatible protocol.
-        # - custom: custom protocol.
+        # - custom: Custom protocol.
         # 
         # This parameter is required.
         self.type = type
@@ -574,13 +574,13 @@ class UpdateCustomAgentRequestBodyOssMounts(DaraModel):
         path: str = None,
         read_only: bool = None,
     ):
-        # The name of the OSS bucket. This parameter is required for each mount item. The name must be 3 to 63 characters in length and can contain only lowercase letters, digits, and hyphens. It cannot start or end with a hyphen.
+        # The name of the OSS bucket. This field is required for each mount item. The name must be 3 to 63 characters in length and can contain only lowercase letters, digits, and hyphens. It cannot start or end with a hyphen.
         self.bucket_name = bucket_name
-        # The absolute mount path in the container, such as `/data/train`. Mount targets must not be duplicated or form parent-child directory overwrites, and must avoid platform reserved directories.
+        # The absolute mount path in the container, such as `/data/train`. Mount targets must not be duplicated or form parent-child directory overrides, and must avoid platform-reserved directories.
         self.mount_path = mount_path
-        # The non-empty relative object directory prefix in the bucket. This parameter is required for each mount item.
+        # The non-empty relative object directory prefix in the bucket. This field is required for each mount item.
         self.path = path
-        # Specifies whether the mount is read-only. A value of true indicates read-only, and a value of false indicates read and write. If omitted, the default value is false.
+        # Specifies whether the mount is read-only. `true` indicates read-only, and `false` indicates read and write. If omitted, the default value is `false`.
         self.read_only = read_only
 
     def validate(self):
@@ -696,7 +696,7 @@ class UpdateCustomAgentRequestBodyNetworkAccessVpc(DaraModel):
         self,
         enabled: bool = None,
     ):
-        # Specifies whether to allow the agent to access the user VPC configured in the workspace. A Boolean value must be provided when configuring accessVpc. For this configuration to take effect, the workspace must also allow VPC access.
+        # Specifies whether to allow the agent to access the user VPC configured in the workspace. A Boolean value must be provided when you configure accessVpc. For this configuration to take effect, the workspace must also allow VPC access.
         self.enabled = enabled
 
     def validate(self):
@@ -724,7 +724,7 @@ class UpdateCustomAgentRequestBodyNetworkAccessInternet(DaraModel):
         self,
         enabled: bool = None,
     ):
-        # Specifies whether to allow the agent to access the Internet. A Boolean value must be provided when configuring accessInternet. For this configuration to take effect, the workspace must also allow Internet access.
+        # Specifies whether to allow the agent to access the Internet. A Boolean value must be provided when you configure accessInternet. For this configuration to take effect, the workspace must also allow Internet access.
         self.enabled = enabled
 
     def validate(self):
@@ -752,7 +752,7 @@ class UpdateCustomAgentRequestBodyLogging(DaraModel):
         self,
         sls: main_models.UpdateCustomAgentRequestBodyLoggingSls = None,
     ):
-        # The Simple Log Service log delivery destination. When updating this object, you must specify both project and logstore, and neither can be empty.
+        # The Simple Log Service log delivery destination. When you update this object, you must specify both project and logstore, and neither can be empty.
         self.sls = sls
 
     def validate(self):
@@ -824,17 +824,17 @@ class UpdateCustomAgentRequestBodyHealthCheck(DaraModel):
         timeout_seconds: int = None,
         unhealthy_threshold: int = None,
     ):
-        # This parameter does not take effect. Omit this parameter.
+        # This parameter does not take effect. Omit this field.
         self.healthy_threshold = healthy_threshold
-        # The interval between two health checks, in seconds. This parameter must be a positive integer. Default value: 10.
+        # The interval between two health checks, in seconds. It must be a positive integer. If omitted, the default value is 10.
         self.interval_seconds = interval_seconds
-        # The HTTP health check path. This parameter must start with a forward slash (/). Default value: /healthz.
+        # The HTTP health check path. It must start with a forward slash (/). If omitted, the default value is /healthz.
         self.path = path
-        # The port accessed for health checks. This parameter is required when configuring a health check. Valid values: 1 to 65535.
+        # The port accessed for health checks. This field is required when configuring a health check. Valid values: 1 to 65535.
         self.port = port
-        # The timeout period for a single health check, in seconds. This parameter must be a positive integer and less than intervalSeconds. Default value: 2.
+        # The timeout for a single health check, in seconds. It must be a positive integer and less than intervalSeconds. If omitted, the default value is 2.
         self.timeout_seconds = timeout_seconds
-        # The number of consecutive health check failures required to mark the instance as unhealthy. This parameter must be a positive integer. Default value: 3.
+        # The number of consecutive health check failures required to mark the instance as unhealthy. It must be a positive integer. If omitted, the default value is 3.
         self.unhealthy_threshold = unhealthy_threshold
 
     def validate(self):
@@ -892,7 +892,7 @@ class UpdateCustomAgentRequestBodyEnvironment(DaraModel):
         self,
         variables: List[main_models.UpdateCustomAgentRequestBodyEnvironmentVariables] = None,
     ):
-        # The complete list of user environment variables. A non-empty list replaces the original list entirely, while an empty array clears the list. The name of each item must be non-empty and unique within the list. The value must be a string, and empty strings are allowed.
+        # The complete list of user environment variables. A non-empty list replaces the original list entirely, and an empty array clears the list. The name of each item must be non-empty and unique within the list. The value must be a string, and empty strings are allowed.
         self.variables = variables
 
     def validate(self):
@@ -973,11 +973,11 @@ class UpdateCustomAgentRequestBodyCustomImage(DaraModel):
         skip_tls_verify: bool = None,
         username: str = None,
     ):
-        # This parameter is required and verified by the backend when submitting `customImage`. The value is the complete `registry[:port]/repository:tag` or `registry[:port]/repository@sha256:digest`. Multi-level paths are supported. It does not include a protocol or user information.
+        # Required when submitting `customImage`. Validated by the backend. The format is `registry[:port]/repository:tag` or `registry[:port]/repository@sha256:digest`. Multi-level paths are supported. It must not contain a protocol or user information.
         self.image = image
         # The password or token for the current repository.
         self.password = password
-        # This parameter is required and verified by the backend when submitting `customImage`. It is the complete independent pull network configuration. For public networks, only pass `type=public`.
+        # Required when submitting `customImage`. Validated by the backend. The complete dedicated pull network configuration. For public network pulling, only pass `type=public`.
         self.pull_network = pull_network
         # Specifies whether to skip HTTPS certificate verification.
         self.skip_tls_verify = skip_tls_verify
@@ -1038,13 +1038,13 @@ class UpdateCustomAgentRequestBodyCustomImagePullNetwork(DaraModel):
         v_switch_id: str = None,
         vpc_id: str = None,
     ):
-        # This parameter is required when `type=vpc`. The vSwitch must belong to the selected VPC.
+        # Required when `type=vpc`. It must belong to the selected VPC.
         self.security_group_id = security_group_id
-        # This parameter is required and verified by the backend when submitting `pullNetwork`. The default value for new creations is public network, which is independent of the agent runtime network.
+        # Required when submitting `pullNetwork`. Validated by the backend. The default value for new creations is public network, which is independent of the agent runtime network.
         self.type = type
-        # This parameter is required when `type=vpc`. The vSwitch must belong to the selected VPC.
+        # Required when `type=vpc`. It must belong to the selected VPC.
         self.v_switch_id = v_switch_id
-        # This parameter is required when `type=vpc`. The associated account and region are verified by the backend.
+        # Required when `type=vpc`. The associated account and region are validated by the backend.
         self.vpc_id = vpc_id
 
     def validate(self):
@@ -1092,11 +1092,11 @@ class UpdateCustomAgentRequestBodyArtifact(DaraModel):
         container: main_models.UpdateCustomAgentRequestBodyArtifactContainer = None,
         port: int = None,
     ):
-        # The code package deployment configuration. This parameter is mutually exclusive with container. You must specify sourceUri, languageRuntime, and entrypoint, and set artifact.port. ZIP and TAR.GZ formats are supported. Dependencies must be provided by the caller within the package.
+        # The code package deployment configuration. This parameter is mutually exclusive with container. You must specify sourceUri, languageRuntime, and entrypoint, and set artifact.port. ZIP and TAR.GZ formats are supported. Dependencies must be included in the package by the caller.
         self.code = code
-        # The container image deployment configuration. This parameter is mutually exclusive with code. For an ACR source, set type to acr and specify instanceId, namespace, repo, and tag. For a custom source, set type to custom and provide the complete customImage.
+        # The container image deployment configuration. This parameter is mutually exclusive with code. For an ACR source, set type to acr and specify instanceId, namespace, repo, and tag. For a custom source, set type to custom and submit the complete customImage.
         self.container = container
-        # The TCP port on which the agent service listens. Valid values: 1 to 65535. This parameter is required when submitting the artifact object. If the entire artifact object is omitted, the original artifact configuration is retained.
+        # The TCP port that the agent service listens on. Valid values: 1 to 65535. This parameter is required when you submit the artifact object. If the entire artifact object is omitted, the original artifact configuration is retained.
         self.port = port
 
     def validate(self):
@@ -1139,26 +1139,32 @@ class UpdateCustomAgentRequestBodyArtifact(DaraModel):
 class UpdateCustomAgentRequestBodyArtifactContainer(DaraModel):
     def __init__(
         self,
+        account_type: str = None,
         entrypoint: str = None,
+        image: str = None,
         instance_id: str = None,
         namespace: str = None,
         repo: str = None,
         tag: str = None,
         type: str = None,
     ):
+        # The account to which the ACR image belongs. By default, this parameter is processed as current. For cross-account access, set this parameter to other.
+        self.account_type = account_type
         # The optional executable program and startup parameters. If specified, this parameter must be a non-empty string. If you submit the container configuration without specifying entrypoint, the default startup method of the image is used. Quotes and escape characters are supported. Variables, pipes, and logical operations are not automatically expanded.
         self.entrypoint = entrypoint
+        # The original image address for cross-account ACR. This parameter is required when you explicitly submit the source. Specify the address in the registry/namespace/repo:tag or registry/namespace/repo@sha256:<64-character lowercase hexadecimal> format, and omit the protocol prefix. Both address formats support direct pull and caching.
+        self.image = image
         # The ID of the ACR instance to which the image repository belongs. This parameter cannot be empty.
         self.instance_id = instance_id
         # The namespace to which the ACR image repository belongs. This parameter cannot be empty.
         self.namespace = namespace
         # The name of the image repository in the ACR namespace. This parameter cannot be empty.
         self.repo = repo
-        # The ACR image tag. This parameter is required when submitting the ACR container configuration and must be a non-empty string, such as v1.0.1. When updating the tag, you must also specify artifact.port and the type, instanceId, namespace, and repo parameters in the container configuration.
+        # The ACR image tag. This parameter is required when you submit the ACR container configuration and must be a non-empty string, such as v1.0.1. When you update the tag, you must also specify artifact.port and the type, instanceId, namespace, and repo parameters in the container configuration.
         self.tag = tag
         # The type of the image source. Valid values:
         # - acr: ACR image.
-        # - custom: Custom image source.
+        # - custom: custom image source.
         # For the corresponding source configurations, refer to the descriptions of artifact.container and customImage.
         self.type = type
 
@@ -1170,8 +1176,14 @@ class UpdateCustomAgentRequestBodyArtifactContainer(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.account_type is not None:
+            result['accountType'] = self.account_type
+
         if self.entrypoint is not None:
             result['entrypoint'] = self.entrypoint
+
+        if self.image is not None:
+            result['image'] = self.image
 
         if self.instance_id is not None:
             result['instanceId'] = self.instance_id
@@ -1192,8 +1204,14 @@ class UpdateCustomAgentRequestBodyArtifactContainer(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('accountType') is not None:
+            self.account_type = m.get('accountType')
+
         if m.get('entrypoint') is not None:
             self.entrypoint = m.get('entrypoint')
+
+        if m.get('image') is not None:
+            self.image = m.get('image')
 
         if m.get('instanceId') is not None:
             self.instance_id = m.get('instanceId')
@@ -1221,9 +1239,9 @@ class UpdateCustomAgentRequestBodyArtifactCode(DaraModel):
     ):
         # The startup command for the code package. This parameter is required in code package mode. The working directory is the root directory of the extracted code, which is /code. Example: python main.py. Quotes and escape characters are supported. Environment variables, pipes, and logical operations are not automatically expanded. For complex commands, use a script within the package.
         self.entrypoint = entrypoint
-        # The identifier of the code runtime environment, such as python3.12. When creating or switching environments, use the identifier returned by ListAgentCodeRuntimes. The identifier is validated against the current version catalog and is not a fixed enumeration.
+        # The identifier of the code runtime environment, such as python3.12. When you create or switch the environment, use the identifier returned by ListAgentCodeRuntimes. The identifier is verified by the current version catalog and is not a fixed enum value.
         self.language_runtime = language_runtime
-        # The source URI of the code package. OSS URIs (oss://) or HTTPS object URLs of standard OSS public domain names, including OSS signed URLs, are supported. External sites, custom domain names, or additional authentication request headers are not supported. For local uploads, use the sourceUri returned by GetAgentCodePackageUploadUrl. The URI is re-validated and transferred during creation or update. After saving, a fixed oss:// URI provided by the platform is returned. This fixed URI can be reused for regular updates.
+        # The source URI of the code package. OSS URIs (oss://) and HTTPS object URLs of standard OSS public domain names, including OSS signed URLs, are supported. External sites, custom domain names, and additional authentication request headers are not supported. For local uploads, use the sourceUri returned by GetAgentCodePackageUploadUrl. The URI is re-verified and transferred during creation or update. After the package is saved, the platform returns a fixed oss:// URI. You can reuse this fixed URI for regular updates.
         self.source_uri = source_uri
 
     def validate(self):
@@ -1266,13 +1284,13 @@ class UpdateCustomAgentRequestBodyAgenticFsMounts(DaraModel):
         read_only: bool = None,
         server: str = None,
     ):
-        # The absolute mount path in the container, such as `/data/train`. Mount targets must not be duplicated or form parent-child directory overwrites, and must avoid platform reserved directories.
+        # The absolute mount path in the container, such as `/data/train`. Mount targets must not be duplicated or form parent-child directory overrides, and must avoid platform-reserved directories.
         self.mount_path = mount_path
-        # The existing non-empty relative directory under the access point. This parameter is required for each mount item. Root directories, absolute paths, or parent directory jumps are not allowed.
+        # The existing non-empty relative directory under the access point. This field is required for each mount item. Root directories, absolute paths, and parent directory traversals are not allowed.
         self.path = path
-        # Specifies whether the mount is read-only. A value of true indicates read-only, and a value of false indicates read and write. If omitted, the default value is false.
+        # Specifies whether the mount is read-only. `true` indicates read-only, and `false` indicates read and write. If omitted, the default value is `false`.
         self.read_only = read_only
-        # The domain name of the access point. This parameter is required for each mount item. The value is the DomainName in the response of the NAS ListAccessPoints operation. It does not include a protocol, port, or path.
+        # The domain name of the access point. This field is required for each mount item. Use the `DomainName` from the NAS ListAccessPoints response. It must not contain a protocol, port, or path.
         self.server = server
 
     def validate(self):

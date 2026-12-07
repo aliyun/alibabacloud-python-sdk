@@ -36,7 +36,7 @@ class ListWorkspacesResponseBody(DaraModel):
         self.request_id = request_id
         # Indicates whether the request is successful.
         self.success = success
-        # The total number of workspaces that meet the query conditions.
+        # The total number of workspaces that match the query conditions.
         self.total_count = total_count
 
     def validate(self):
@@ -126,13 +126,13 @@ class ListWorkspacesResponseBodyItems(DaraModel):
         tenant_id: str = None,
         workspace_id: str = None,
     ):
-        # The creation time. The time follows the RFC 3339 format. The Z at the end of the example indicates the UTC time zone.
+        # The creation time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.
         self.create_time = create_time
         # The workspace name.
         self.name = name
         # The network configuration of the workspace.
         self.network_configuration = network_configuration
-        # The ID of the region where the workspace resides.
+        # The ID of the region where the workspace is located.
         self.region_id = region_id
         # The workspace status. Valid values: Initializing, Initialized, Deleting, and Deleted.
         self.status = status
@@ -202,15 +202,18 @@ class ListWorkspacesResponseBodyItems(DaraModel):
 class ListWorkspacesResponseBodyItemsNetworkConfiguration(DaraModel):
     def __init__(
         self,
+        private_ingress_enabled: bool = None,
         public_egress_enabled: bool = None,
         public_ingress_enabled: bool = None,
         vpc: main_models.ListWorkspacesResponseBodyItemsNetworkConfigurationVpc = None,
     ):
-        # Returns the target configuration value. Updating indicates that the change is still being executed, and UpdateFailed indicates that the current change failed. This parameter only controls whether the latest versions of managed and custom agents use the public network egress of the platform. It does not control fixed historical versions, model or MCP proxy egresses, or the public network egress of the user VPC.
+        # The configuration value of the private ingress switch.
+        self.private_ingress_enabled = private_ingress_enabled
+        # Returns the target configuration value. Updating indicates that the change is still in progress, and UpdateFailed indicates that the current change failed. This parameter only controls whether the latest versions of managed and custom agents use the public egress of the platform. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.
         self.public_egress_enabled = public_egress_enabled
-        # Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. After this feature is disabled, the public network ingress of all agent endpoints in the workspace is closed. After it is re-enabled, the original public network ingress is restored. INNER_DIRECT and user VPC ingresses are not affected. Collaboration and Element Web ingresses are not controlled by this parameter.
+        # Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. After this feature is disabled, the public ingress for all agent endpoints in the workspace is closed. After it is re-enabled, the original public ingress is restored. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this parameter.
         self.public_ingress_enabled = public_ingress_enabled
-        # The VPC network configuration of the user.
+        # The network configuration of the user VPC.
         self.vpc = vpc
 
     def validate(self):
@@ -222,6 +225,9 @@ class ListWorkspacesResponseBodyItemsNetworkConfiguration(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.private_ingress_enabled is not None:
+            result['privateIngressEnabled'] = self.private_ingress_enabled
+
         if self.public_egress_enabled is not None:
             result['publicEgressEnabled'] = self.public_egress_enabled
 
@@ -235,6 +241,9 @@ class ListWorkspacesResponseBodyItemsNetworkConfiguration(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('privateIngressEnabled') is not None:
+            self.private_ingress_enabled = m.get('privateIngressEnabled')
+
         if m.get('publicEgressEnabled') is not None:
             self.public_egress_enabled = m.get('publicEgressEnabled')
 

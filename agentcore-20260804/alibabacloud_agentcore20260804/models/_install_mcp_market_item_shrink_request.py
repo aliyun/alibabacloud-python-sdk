@@ -13,9 +13,9 @@ class InstallMcpMarketItemShrinkRequest(DaraModel):
     ):
         # The MCP configuration submitted when installing the template. The configuration must comply with the input schema of the template.
         self.body_shrink = body_shrink
-        # The reserved query request identifier. The console backend does not read this parameter and does not provide idempotency guarantees for deduplication or restoration of original processing results based on this identifier.
+        # The reserved query request identifier. The console backend does not read this parameter and does not provide idempotency guarantees for deduplication or restoring the original processing result based on this identifier.
         self.client_token = client_token
-        # The version of the template to install. You can call GetMcpMarketItem to query available versions.
+        # The version of the template to install. You can query available versions by calling GetMcpMarketItem.
         # 
         # This parameter is required.
         self.template_version = template_version

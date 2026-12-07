@@ -13,7 +13,7 @@ class UpdateMcpTemplateConfigShrinkRequest(DaraModel):
     ):
         # The MCP configuration updated based on the specified template version, which must comply with the input schema of the template.
         self.body_shrink = body_shrink
-        # The reserved query request identifier. The console backend does not read this parameter and does not provide idempotency guarantees such as deduplication or restoring the original processing result based on this identifier.
+        # The reserved query request identifier. The console backend does not read this parameter and does not provide idempotency guarantees such as deduplication or returning the original processing result based on this identifier.
         self.client_token = client_token
         # The template version used for this update.
         # 

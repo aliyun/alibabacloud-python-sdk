@@ -95,7 +95,7 @@ class UpdateWorkspaceResponseBodyData(DaraModel):
         tenant_id: str = None,
         workspace_id: str = None,
     ):
-        # The authorization status of OSS storage.
+        # The OSS storage authorization status.
         self.authorization_status = authorization_status
         # The name of the private OSS bucket.
         self.bucket_name = bucket_name
@@ -103,7 +103,7 @@ class UpdateWorkspaceResponseBodyData(DaraModel):
         self.name = name
         # The workspace network configuration.
         self.network_configuration = network_configuration
-        # The ID of the region where the workspace resides.
+        # The region ID of the workspace.
         self.region_id = region_id
         # The workspace status. Valid values: Initializing, Initialized, Deleting, and Deleted.
         self.status = status
@@ -187,15 +187,18 @@ class UpdateWorkspaceResponseBodyData(DaraModel):
 class UpdateWorkspaceResponseBodyDataNetworkConfiguration(DaraModel):
     def __init__(
         self,
+        private_ingress_enabled: bool = None,
         public_egress_enabled: bool = None,
         public_ingress_enabled: bool = None,
         vpc: main_models.UpdateWorkspaceResponseBodyDataNetworkConfigurationVpc = None,
     ):
+        # The configuration value of the private ingress switch.
+        self.private_ingress_enabled = private_ingress_enabled
         # Returns the target configuration value. Updating indicates that the change is still in progress, and UpdateFailed indicates that the current change failed. This parameter only controls whether the latest versions of managed and custom agents use the public egress of the platform. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.
         self.public_egress_enabled = public_egress_enabled
-        # Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. When disabled, the public ingress for all agent endpoints in the workspace is closed, and the original public ingress is restored when re-enabled. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this parameter.
+        # Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. After this parameter is disabled, the public ingress of all agent endpoints in the workspace is disabled. After it is re-enabled, the original public ingress is restored. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this parameter.
         self.public_ingress_enabled = public_ingress_enabled
-        # The VPC network configuration of the user.
+        # The user VPC network configuration.
         self.vpc = vpc
 
     def validate(self):
@@ -207,6 +210,9 @@ class UpdateWorkspaceResponseBodyDataNetworkConfiguration(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.private_ingress_enabled is not None:
+            result['privateIngressEnabled'] = self.private_ingress_enabled
+
         if self.public_egress_enabled is not None:
             result['publicEgressEnabled'] = self.public_egress_enabled
 
@@ -220,6 +226,9 @@ class UpdateWorkspaceResponseBodyDataNetworkConfiguration(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('privateIngressEnabled') is not None:
+            self.private_ingress_enabled = m.get('privateIngressEnabled')
+
         if m.get('publicEgressEnabled') is not None:
             self.public_egress_enabled = m.get('publicEgressEnabled')
 

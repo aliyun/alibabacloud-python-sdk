@@ -25,7 +25,7 @@ class GetMcpMarketItemResponseBody(DaraModel):
         self.http_status_code = http_status_code
         # The response message.
         self.message = message
-        # The request ID, which is used to locate and troubleshoot the request.
+        # The request ID used to locate and troubleshoot requests.
         self.request_id = request_id
         # Indicates whether the request is successful.
         self.success = success
@@ -107,11 +107,11 @@ class GetMcpMarketItemResponseBodyData(DaraModel):
         self.description = description
         # The display metadata of the template.
         self.display_metadata = display_metadata
-        # The multilingual display content, organized by BCP-47 language tags. If a language is not matched, the system falls back to the default fields.
+        # The multilingual display content organized by BCP-47 language tags. If a language is not matched, the system falls back to the default fields.
         self.i_18n = i_18n
         # The icon URL of the MCP marketplace template.
         self.icon_url = icon_url
-        # The number of times the template has been installed.
+        # The template installation count.
         self.install_count = install_count
         # The MCP marketplace template ID.
         self.market_item_id = market_item_id
@@ -123,7 +123,7 @@ class GetMcpMarketItemResponseBodyData(DaraModel):
         self.official_tag = official_tag
         # The MCP protocol.
         self.protocol = protocol
-        # The instructions for the MCP marketplace template.
+        # The usage instructions for the MCP marketplace template.
         self.readme = readme
         # The schema version of the template.
         self.schema_version = schema_version
