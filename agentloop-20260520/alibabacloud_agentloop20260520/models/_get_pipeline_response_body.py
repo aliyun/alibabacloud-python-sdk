@@ -38,15 +38,15 @@ class GetPipelineResponseBody(DaraModel):
         self.create_time = create_time
         # The pipeline description.
         self.description = description
-        # The scheduling policy.
+        # The execution policy.
         self.execute_policy = execute_policy
         # The ID of the last run.
         self.last_run_id = last_run_id
         # The status of the last run.
         self.last_run_status = last_run_status
-        # The next scheduling trigger time. The value is a UNIX timestamp in seconds.
+        # The next schedule trigger time. The value is a UNIX timestamp in seconds.
         self.next_trigger_time = next_trigger_time
-        # The pipeline configuration, which defines the node orchestration.
+        # The pipeline configuration, including node orchestration.
         self.pipeline = pipeline
         # The pipeline type.
         self.pipeline_kind = pipeline_kind
@@ -56,9 +56,9 @@ class GetPipelineResponseBody(DaraModel):
         self.region_id = region_id
         # The request ID, which is used to locate the request when troubleshooting issues.
         self.request_id = request_id
-        # The scheduling status. Valid values: None (no scheduling), Active (active), Paused (paused), and Terminated (terminated).
+        # The schedule status. Valid values: None, Active, Paused, and Terminated.
         self.schedule_status = schedule_status
-        # The schedule type. Valid values: RunOnce (single execution), Scheduled (periodic scheduling), and Continuous (continuous execution, driven by trace source signals).
+        # The schedule type. Valid values: RunOnce, Scheduled, and Continuous. Continuous indicates continuous execution driven by trace source signals.
         self.schedule_type = schedule_type
         # The pipeline sink, which specifies the destination for writing data.
         self.sink = sink
@@ -68,7 +68,7 @@ class GetPipelineResponseBody(DaraModel):
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
         self.update_time = update_time
-        # The version number of the pipeline configuration.
+        # The version of the pipeline configuration.
         self.version = version
         # The workspace associated with the pipeline.
         self.workspace = workspace
@@ -224,15 +224,15 @@ class GetPipelineResponseBodySource(DaraModel):
     ):
         # The Dataset datasource config under the current AgentSpace.
         self.dataset = dataset
-        # The input fields and their types. For OSS sources, the fields are inferred based on the file structure.
+        # The input fields and their data types. For OSS sources, the fields are inferred based on the file structure.
         self.input_fields = input_fields
-        # The SLS Logstore datasource config.
+        # The Simple Log Service (SLS) Logstore datasource config.
         self.logstore = logstore
-        # The OSS data source configuration. This parameter is returned when source.type is set to oss. The source.oss object echoes format, region, roleArn, and uri. The initial version does not support formatOptions configuration keys, and empty configurations are not included in the response.
+        # When source.type is set to oss, source.oss returns format, region, roleArn, and uri. In the initial version, no formatOptions configuration keys are available, and empty configurations are not included in the response.
         self.oss = oss
-        # The trajectory data configuration. This parameter is optional and takes effect when the type is set to trace. It obtains ATIF standard trajectory data from the trajectory cleaning service and extends it based on features.
+        # The trajectory data configuration. This parameter is optional and takes effect only when the type is set to trace. It obtains ATIF standard trajectory data from the trajectory cleaning service and extends it based on features.
         self.trajectory = trajectory
-        # The data source type. Valid values: logstore, dataset, trace, and oss. The trace value indicates the trace signal-driven processing mode. The server validates the enum values.
+        # The data source type. Valid values: logstore, dataset, trace, and oss. The trace value indicates the trace signal-driven processing mode. The validity of the enumerated values is verified by the server.
         self.type = type
 
     def validate(self):
@@ -310,7 +310,7 @@ class GetPipelineResponseBodySourceTrajectory(DaraModel):
         self,
         enrich: main_models.GetPipelineResponseBodySourceTrajectoryEnrich = None,
     ):
-        # The trajectory enrichment configuration. It mounts trajectory data into the cleaning results based on trace_id. When writing to a dataset, the data is stored in the fixed column agent_trajectory, where the column value is the trajectory JSON content.
+        # The trajectory enrichment configuration. It mounts trajectory data into the cleaning result based on the trace_id. When writing to a dataset, the data is stored in the fixed agent_trajectory column, and the column value is the trajectory JSON content.
         self.enrich = enrich
 
     def validate(self):
@@ -341,7 +341,7 @@ class GetPipelineResponseBodySourceTrajectoryEnrich(DaraModel):
         columns: List[str] = None,
         enabled: bool = None,
     ):
-        # The list of enrichment columns. This parameter is retained for compatibility. The current implementation outputs a single fixed column agent_trajectory, and this parameter no longer affects the output.
+        # The list of enrichment columns. This parameter is retained for compatibility. The current implementation outputs a single fixed agent_trajectory column, and this parameter no longer affects the output.
         self.columns = columns
         # Specifies whether to enable trajectory enrichment.
         self.enabled = enabled
@@ -424,7 +424,7 @@ class GetPipelineResponseBodySourceInputFields(DaraModel):
         name: str = None,
         type: str = None,
     ):
-        # The name of the field.
+        # The field name.
         self.name = name
         # The field type. Valid values: text, long, double, and json.
         self.type = type
@@ -508,7 +508,7 @@ class GetPipelineResponseBodySink(DaraModel):
         dataset: main_models.GetPipelineResponseBodySinkDataset = None,
         type: str = None,
     ):
-        # The conditional routing configuration. This parameter is used only when sink.type is set to condition.
+        # The condition-based routing configuration. It is used only when sink.type is set to condition.
         self.condition = condition
         # The destination dataset configuration.
         self.dataset = dataset
@@ -596,11 +596,11 @@ class GetPipelineResponseBodySinkCondition(DaraModel):
         match_mode: str = None,
         routes: List[main_models.GetPipelineResponseBodySinkConditionRoutes] = None,
     ):
-        # The default write destination used when no conditional route is matched.
+        # The default write destination used when no condition route is matched.
         self.default_sink = default_sink
         # The route matching mode. Currently, only all is supported.
         self.match_mode = match_mode
-        # The list of conditional routes.
+        # The list of condition routes.
         self.routes = routes
 
     def validate(self):
@@ -657,7 +657,7 @@ class GetPipelineResponseBodySinkConditionRoutes(DaraModel):
         self.expression = expression
         # The route ID.
         self.id = id
-        # The write destination of the route.
+        # The write destination for the route.
         self.sink = sink
 
     def validate(self):
@@ -700,7 +700,7 @@ class GetPipelineResponseBodySinkConditionRoutesSink(DaraModel):
         dataset: main_models.GetPipelineResponseBodySinkConditionRoutesSinkDataset = None,
         type: str = None,
     ):
-        # The destination dataset of the route.
+        # The destination dataset for the route.
         self.dataset = dataset
         # The route destination type. Currently, only dataset is supported.
         self.type = type
@@ -891,7 +891,7 @@ class GetPipelineResponseBodyPipelineNodes(DaraModel):
     ):
         # The ID of the node.
         self.id = id
-        # The parameters of the node. The parameters use a key-value structure and vary based on the node type.
+        # The parameters of the node. It uses a key-value structure and varies based on the node type.
         self.parameters = parameters
         # The type of the node.
         self.type = type
@@ -936,11 +936,11 @@ class GetPipelineResponseBodyExecutePolicy(DaraModel):
         run_once: main_models.GetPipelineResponseBodyExecutePolicyRunOnce = None,
         scheduled: main_models.GetPipelineResponseBodyExecutePolicyScheduled = None,
     ):
-        # The continuous execution configuration. This parameter is used when type is set to trace. The processing frequency is a fixed value managed by the server.
+        # The configuration for continuous execution. This configuration is used when the type is trace. The processing frequency is a fixed value managed by the server.
         self.continuous = continuous
-        # The scheduling mode. Valid values: RunOnce, Scheduled, and Continuous. Continuous is supported only for trace data sources. The processing frequency is a fixed value managed by the server, and traces are automatically processed at minute-level intervals after completion.
+        # The execution mode, such as Scheduled or RunOnce.
         self.mode = mode
-        # The run-once configuration. This parameter is required only when mode is set to RunOnce.
+        # The configuration for running the task only once.
         self.run_once = run_once
         # The timed scheduling configuration.
         self.scheduled = scheduled
@@ -994,12 +994,15 @@ class GetPipelineResponseBodyExecutePolicy(DaraModel):
 class GetPipelineResponseBodyExecutePolicyScheduled(DaraModel):
     def __init__(
         self,
+        data_window: str = None,
         from_time: int = None,
         interval: str = None,
     ):
+        # The data timestamp range for each execute. The format is [start,end), which includes the start time but excludes the end time. The calculation is based on the scheduled execute time from left to right. ±integer s/m/h/d indicates an offset, @s/m/h/d indicates rounding down, and 0s indicates the base time. The time is calculated in the UTC+8 time zone. For example, [-1d@d+12h,-1d@d+18h) indicates 12:00 to 18:00 on the previous day. This parameter applies only to epoch nodes that query Logstore data by data timestamp. It cannot be enabled together with border extension, and the end time cannot be later than the execute time.
+        self.data_window = data_window
         # The scheduling start time. The value is a UNIX timestamp in milliseconds.
         self.from_time = from_time
-        # The scheduling interval. Valid values: 1h, 6h, 12h, and 1d.
+        # The scheduling interval, such as 1h.
         self.interval = interval
 
     def validate(self):
@@ -1010,6 +1013,9 @@ class GetPipelineResponseBodyExecutePolicyScheduled(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.data_window is not None:
+            result['dataWindow'] = self.data_window
+
         if self.from_time is not None:
             result['fromTime'] = self.from_time
 
@@ -1020,6 +1026,9 @@ class GetPipelineResponseBodyExecutePolicyScheduled(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('dataWindow') is not None:
+            self.data_window = m.get('dataWindow')
+
         if m.get('fromTime') is not None:
             self.from_time = m.get('fromTime')
 
@@ -1034,9 +1043,9 @@ class GetPipelineResponseBodyExecutePolicyRunOnce(DaraModel):
         from_time: int = None,
         to_time: int = None,
     ):
-        # The start time of data processing. The value is a UNIX timestamp in milliseconds.
+        # The start time for data processing. The value is a UNIX timestamp in milliseconds.
         self.from_time = from_time
-        # The end time of data processing. The value is a UNIX timestamp in milliseconds.
+        # The end time for data processing. The value is a UNIX timestamp in milliseconds.
         self.to_time = to_time
 
     def validate(self):
@@ -1070,7 +1079,7 @@ class GetPipelineResponseBodyExecutePolicyContinuous(DaraModel):
         self,
         from_time: int = None,
     ):
-        # The bootstrap history start time. The value is a UNIX timestamp in seconds and shares the same precision as runOnce/scheduled.fromTime. Millisecond values greater than or equal to 1e12 are automatically converted. The cursor starts from this time aligned to the grid and catches up window by window. After catching up, it switches to minute-level intervals. By default, it starts from the current time and processes only incremental data.
+        # The bootstrap history start time. The value is a UNIX timestamp in seconds and shares the same precision as the start time in run-once or scheduled modes. Millisecond values greater than or equal to 1e12 are automatically converted. The cursor starts from this time, aligns with the grid, and catches up window by window. After catching up, it switches to minute intervals. By default, it starts from the current time and processes only incremental data.
         self.from_time = from_time
 
     def validate(self):

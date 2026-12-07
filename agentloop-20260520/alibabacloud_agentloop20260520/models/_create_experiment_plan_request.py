@@ -2,7 +2,7 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
-from typing import List, Dict, Any
+from typing import Dict, Any, List
 
 from alibabacloud_agentloop20260520 import models as main_models
 from darabonba.model import DaraModel
@@ -10,6 +10,7 @@ from darabonba.model import DaraModel
 class CreateExperimentPlanRequest(DaraModel):
     def __init__(
         self,
+        config: Dict[str, Any] = None,
         dataset_id: str = None,
         description: str = None,
         evaluators: List[main_models.Evaluator] = None,
@@ -21,23 +22,25 @@ class CreateExperimentPlanRequest(DaraModel):
         query_sql: str = None,
         selected_item_ids: List[str] = None,
     ):
+        # The experiment-level general configuration. The evaluation.scoringCount parameter specifies the number of evaluation times for each data entry. Valid values: 1, 3, and 5. Default value: 1. When you update the configuration, omit the config parameter to retain the original value, or pass an empty object to reset to the default settings.
+        self.config = config
         # The ID of the associated dataset. If this parameter is not specified, the execution phase is processed in simple mode.
         self.dataset_id = dataset_id
         # The description of the experiment plan.
         self.description = description
-        # The list of evaluators. After configuration, evaluation can be automatically triggered when the experiment is completed.
+        # The list of evaluators. After configuration, evaluation is automatically triggered when the experiment is completed.
         self.evaluators = evaluators
-        # The type of the experiment. Valid values: `OFFLINE` and `ONLINE`.
+        # The type of the experiment. Set the value to `OFFLINE` or `ONLINE`.
         # 
         # This parameter is required.
         self.experiment_type = experiment_type
-        # The list of experiment configurations. A maximum of five configurations can be specified. This parameter is optional or can be an empty array for offline experiments. For online experiments, at least one configuration must be specified.
+        # The list of experiment configurations. You can specify up to 5 configurations. For offline experiments, this parameter is optional or can be an empty array. For online experiments, at least one configuration must be specified.
         # 
         # This parameter is required.
         self.experiments = experiments
         # Optional.
         self.input = input
-        # The name of the associated data processing pipeline. This parameter is optional. After association, when the experiment execution under this plan is completed and the experiment results are written to the Logstore, the system filters by the traceId of the current experiment trace and calls PreviewPipeline to write the results processed by the pipeline together.
+        # The name of the associated data processing pipeline. This parameter is optional. After the association, when the experiment execution under this plan is completed and the experiment results are written to the Logstore, the system filters by the traceId of the current experiment trace and calls PreviewPipeline to write the results processed by the pipeline together.
         self.pipeline_name = pipeline_name
         # The name of the experiment plan. The name must be unique within the same account in the same AgentSpace.
         # 
@@ -63,6 +66,9 @@ class CreateExperimentPlanRequest(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.config is not None:
+            result['config'] = self.config
+
         if self.dataset_id is not None:
             result['datasetId'] = self.dataset_id
 
@@ -101,6 +107,9 @@ class CreateExperimentPlanRequest(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('config') is not None:
+            self.config = m.get('config')
+
         if m.get('datasetId') is not None:
             self.dataset_id = m.get('datasetId')
 

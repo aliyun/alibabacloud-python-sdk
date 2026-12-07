@@ -1166,6 +1166,8 @@ class Client(OpenApiClient):
     ) -> main_models.CreateExperimentPlanResponse:
         request.validate()
         body = {}
+        if not DaraCore.is_null(request.config):
+            body['config'] = request.config
         if not DaraCore.is_null(request.dataset_id):
             body['datasetId'] = request.dataset_id
         if not DaraCore.is_null(request.description):
@@ -1215,6 +1217,8 @@ class Client(OpenApiClient):
     ) -> main_models.CreateExperimentPlanResponse:
         request.validate()
         body = {}
+        if not DaraCore.is_null(request.config):
+            body['config'] = request.config
         if not DaraCore.is_null(request.dataset_id):
             body['datasetId'] = request.dataset_id
         if not DaraCore.is_null(request.description):
@@ -7567,6 +7571,8 @@ class Client(OpenApiClient):
     ) -> main_models.UpdateExperimentPlanResponse:
         request.validate()
         body = {}
+        if not DaraCore.is_null(request.config):
+            body['config'] = request.config
         if not DaraCore.is_null(request.dataset_id):
             body['datasetId'] = request.dataset_id
         if not DaraCore.is_null(request.dataset_project):
@@ -7619,6 +7625,8 @@ class Client(OpenApiClient):
     ) -> main_models.UpdateExperimentPlanResponse:
         request.validate()
         body = {}
+        if not DaraCore.is_null(request.config):
+            body['config'] = request.config
         if not DaraCore.is_null(request.dataset_id):
             body['datasetId'] = request.dataset_id
         if not DaraCore.is_null(request.dataset_project):

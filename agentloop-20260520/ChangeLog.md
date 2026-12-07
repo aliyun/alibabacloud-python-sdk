@@ -1,3 +1,13 @@
+2026-12-07 Version: 2.8.4
+- Update API CreateExperimentPlan: add request parameters body.config.
+- Update API CreatePipeline: add request parameters body.executePolicy.scheduled.dataWindow.
+- Update API GetExperimentPlan: add response parameters Body.config.
+- Update API GetPipeline: add response parameters Body.executePolicy.scheduled.dataWindow.
+- Update API ListPipelines: add response parameters Body.pipelines.$.executePolicy.scheduled.dataWindow.
+- Update API UpdateExperimentPlan: add request parameters body.config.
+- Update API UpdatePipeline: add request parameters body.executePolicy.scheduled.dataWindow.
+
+
 2026-12-04 Version: 2.8.3
 - Update API CreateDataset: add request parameters body.ttlDays.
 - Update API GetDataset: add response parameters Body.ttlDays.

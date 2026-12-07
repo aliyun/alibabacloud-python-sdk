@@ -12,7 +12,7 @@ class CreateExperimentPlanResponseBody(DaraModel):
         request_id: str = None,
         status: str = None,
     ):
-        # The message.
+        # The prompt message.
         self.message = message
         # The ID of the experiment plan.
         self.plan_id = plan_id

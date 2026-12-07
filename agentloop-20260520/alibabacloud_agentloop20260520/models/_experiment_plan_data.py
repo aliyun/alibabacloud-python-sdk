@@ -2,11 +2,14 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
+from typing import Dict, Any
+
 from darabonba.model import DaraModel
 
 class ExperimentPlanData(DaraModel):
     def __init__(
         self,
+        config: Dict[str, Any] = None,
         created_at: int = None,
         dataset_id: str = None,
         description: str = None,
@@ -19,27 +22,29 @@ class ExperimentPlanData(DaraModel):
         status: str = None,
         updated_at: int = None,
     ):
-        # The creation time, in milliseconds.
+        # The experiment-level common configuration. The experiment record returns the configuration snapshot captured when the execution was created.
+        self.config = config
+        # The creation time. The value is a millisecond timestamp.
         self.created_at = created_at
         # The ID of the associated dataset.
         self.dataset_id = dataset_id
         # The description.
         self.description = description
-        # The number of experiment executions under this plan.
+        # The number of experiment executions under the plan.
         self.experiment_count = experiment_count
-        # The experiment type: offline (offline experiment) or online (online experiment).
+        # The experiment type. Valid values: offline (offline experiment) and online (online experiment).
         self.experiment_type = experiment_type
-        # The name of the associated data processing pipeline. This field is empty if no pipeline is associated. After a pipeline is associated, when an experiment under this plan completes and writes experiment results to the Logstore, the system filters by the traceId of the current experiment trace and calls PreviewPipeline to write the results processed by the pipeline.
+        # The name of the associated data processing pipeline. This field is empty if no pipeline is associated. After a pipeline is associated, when an experiment execution under this plan completes and writes experiment results to the Logstore, the system filters by the traceId of the current experiment trace and calls PreviewPipeline to write the pipeline-processed trace results together.
         self.pipeline_name = pipeline_name
-        # The experiment plan ID.
+        # The ID of the experiment plan.
         self.plan_id = plan_id
-        # The experiment plan name.
+        # The name of the experiment plan.
         self.plan_name = plan_name
         # The custom query SQL clause in dataset-partial mode.
         self.query_sql = query_sql
-        # The status: pending, running, or stopped.
+        # The status. Valid values: pending, running, and stopped.
         self.status = status
-        # The update time, in milliseconds.
+        # The update time. The value is a millisecond timestamp.
         self.updated_at = updated_at
 
     def validate(self):
@@ -50,6 +55,9 @@ class ExperimentPlanData(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.config is not None:
+            result['config'] = self.config
+
         if self.created_at is not None:
             result['createdAt'] = self.created_at
 
@@ -87,6 +95,9 @@ class ExperimentPlanData(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('config') is not None:
+            self.config = m.get('config')
+
         if m.get('createdAt') is not None:
             self.created_at = m.get('createdAt')
 

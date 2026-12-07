@@ -2,7 +2,7 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
-from typing import List, Dict, Any
+from typing import Dict, Any, List
 
 from alibabacloud_agentloop20260520 import models as main_models
 from darabonba.model import DaraModel
@@ -10,6 +10,7 @@ from darabonba.model import DaraModel
 class GetExperimentPlanResponseBody(DaraModel):
     def __init__(
         self,
+        config: Dict[str, Any] = None,
         created_at: int = None,
         dataset_id: str = None,
         description: str = None,
@@ -26,6 +27,8 @@ class GetExperimentPlanResponseBody(DaraModel):
         status: str = None,
         updated_at: int = None,
     ):
+        # The experiment-level common configuration. The evaluation.scoringCount field specifies the number of evaluation times for each data item.
+        self.config = config
         # The creation time. The value is a UNIX timestamp in milliseconds.
         self.created_at = created_at
         # The ID of the associated dataset.
@@ -72,6 +75,9 @@ class GetExperimentPlanResponseBody(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.config is not None:
+            result['config'] = self.config
+
         if self.created_at is not None:
             result['createdAt'] = self.created_at
 
@@ -125,6 +131,9 @@ class GetExperimentPlanResponseBody(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('config') is not None:
+            self.config = m.get('config')
+
         if m.get('createdAt') is not None:
             self.created_at = m.get('createdAt')
 

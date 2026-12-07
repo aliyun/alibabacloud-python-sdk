@@ -2,7 +2,7 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
-from typing import List, Dict, Any
+from typing import Dict, Any, List
 
 from alibabacloud_agentloop20260520 import models as main_models
 from darabonba.model import DaraModel
@@ -12,6 +12,7 @@ class ExperimentRecord(DaraModel):
         self,
         completed_at: int = None,
         completed_tasks: int = None,
+        config: Dict[str, Any] = None,
         data_source_type: str = None,
         dataset_id: str = None,
         dataset_project: str = None,
@@ -33,10 +34,12 @@ class ExperimentRecord(DaraModel):
         status: str = None,
         total_tasks: int = None,
     ):
-        # The completion timestamp in milliseconds.
+        # The completion time in milliseconds.
         self.completed_at = completed_at
         # The number of completed tasks.
         self.completed_tasks = completed_tasks
+        # The experiment-level general configuration. The experiment record returns the configuration snapshot at the time of execution creation.
+        self.config = config
         # The data source type. Valid values: simple, dataset-full, and dataset-partial.
         self.data_source_type = data_source_type
         # The dataset ID.
@@ -49,7 +52,7 @@ class ExperimentRecord(DaraModel):
         self.evaluation_task_id = evaluation_task_id
         # The list of evaluators.
         self.evaluators = evaluators
-        # The execution timestamp in milliseconds.
+        # The execution time in milliseconds.
         self.executed_at = executed_at
         # The list of experiment configurations.
         self.experiment_config = experiment_config
@@ -98,6 +101,9 @@ class ExperimentRecord(DaraModel):
 
         if self.completed_tasks is not None:
             result['completedTasks'] = self.completed_tasks
+
+        if self.config is not None:
+            result['config'] = self.config
 
         if self.data_source_type is not None:
             result['dataSourceType'] = self.data_source_type
@@ -172,6 +178,9 @@ class ExperimentRecord(DaraModel):
 
         if m.get('completedTasks') is not None:
             self.completed_tasks = m.get('completedTasks')
+
+        if m.get('config') is not None:
+            self.config = m.get('config')
 
         if m.get('dataSourceType') is not None:
             self.data_source_type = m.get('dataSourceType')

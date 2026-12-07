@@ -2,7 +2,7 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
-from typing import List, Dict, Any
+from typing import Dict, Any, List
 
 from alibabacloud_agentloop20260520 import models as main_models
 from darabonba.model import DaraModel
@@ -10,6 +10,7 @@ from darabonba.model import DaraModel
 class UpdateExperimentPlanRequest(DaraModel):
     def __init__(
         self,
+        config: Dict[str, Any] = None,
         dataset_id: str = None,
         dataset_project: str = None,
         description: str = None,
@@ -22,6 +23,8 @@ class UpdateExperimentPlanRequest(DaraModel):
         query_sql: str = None,
         selected_item_ids: List[str] = None,
     ):
+        # The experiment-level common configuration. evaluation.scoringCount specifies the number of evaluations per data entry. Valid values: 1, 3, and 5. Default value: 1. If config is omitted during an update, the original value is retained. If an empty object is passed, the default settings are restored.
+        self.config = config
         # The ID of the associated dataset.
         self.dataset_id = dataset_id
         # Optional.
@@ -32,11 +35,11 @@ class UpdateExperimentPlanRequest(DaraModel):
         self.evaluators = evaluators
         # The type of the experiment.
         self.experiment_type = experiment_type
-        # The list of experiment configurations. When passed, the entire list is replaced. The number of items must be between 1 and 5.
+        # The list of experiment configurations. When passed, the entire list is replaced. The number of items must be 1 to 5.
         self.experiments = experiments
         # Optional.
         self.input = input
-        # The name of the associated data processing pipeline. This parameter is optional. If this parameter is not specified, the pipeline is not updated. If an empty character string is specified, the association is dissociated. After the association, when an experiment under this plan executes and completes writing experiment results to the Logstore, the system filters by the traceId of the current experiment trace and invokes PreviewPipeline to write the results processed by the pipeline.
+        # The name of the associated data processing pipeline. This parameter is optional. If it is not passed, the pipeline is not updated. If an empty character string is passed, the pipeline is dissociated. After association, when an experiment under this plan executes and completes writing experiment results to the Logstore, it filters by the traceId of the current experiment trace and invokes PreviewPipeline to write the results processed by the pipeline together.
         self.pipeline_name = pipeline_name
         # The name of the experiment plan.
         self.plan_name = plan_name
@@ -60,6 +63,9 @@ class UpdateExperimentPlanRequest(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.config is not None:
+            result['config'] = self.config
+
         if self.dataset_id is not None:
             result['datasetId'] = self.dataset_id
 
@@ -101,6 +107,9 @@ class UpdateExperimentPlanRequest(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('config') is not None:
+            self.config = m.get('config')
+
         if m.get('datasetId') is not None:
             self.dataset_id = m.get('datasetId')
 
