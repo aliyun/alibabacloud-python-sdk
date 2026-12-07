@@ -24209,6 +24209,8 @@ class Client(OpenApiClient):
             request.digital_employee_name_shrink = Utils.array_to_string_with_specified_style(tmp_req.digital_employee_name, 'digitalEmployeeName', 'json')
         if not DaraCore.is_null(tmp_req.files):
             request.files_shrink = Utils.array_to_string_with_specified_style(tmp_req.files, 'files', 'json')
+        if not DaraCore.is_null(tmp_req.mcp_credential_parameters):
+            request.mcp_credential_parameters_shrink = Utils.array_to_string_with_specified_style(tmp_req.mcp_credential_parameters, 'mcpCredentialParameters', 'json')
         if not DaraCore.is_null(tmp_req.segments):
             request.segments_shrink = Utils.array_to_string_with_specified_style(tmp_req.segments, 'segments', 'json')
         if not DaraCore.is_null(tmp_req.task_execution):
@@ -24243,6 +24245,8 @@ class Client(OpenApiClient):
             body['files'] = request.files_shrink
         if not DaraCore.is_null(request.locale):
             body['locale'] = request.locale
+        if not DaraCore.is_null(request.mcp_credential_parameters_shrink):
+            body['mcpCredentialParameters'] = request.mcp_credential_parameters_shrink
         if not DaraCore.is_null(request.model):
             body['model'] = request.model
         if not DaraCore.is_null(request.reuse_last_session):
@@ -24297,6 +24301,8 @@ class Client(OpenApiClient):
             request.digital_employee_name_shrink = Utils.array_to_string_with_specified_style(tmp_req.digital_employee_name, 'digitalEmployeeName', 'json')
         if not DaraCore.is_null(tmp_req.files):
             request.files_shrink = Utils.array_to_string_with_specified_style(tmp_req.files, 'files', 'json')
+        if not DaraCore.is_null(tmp_req.mcp_credential_parameters):
+            request.mcp_credential_parameters_shrink = Utils.array_to_string_with_specified_style(tmp_req.mcp_credential_parameters, 'mcpCredentialParameters', 'json')
         if not DaraCore.is_null(tmp_req.segments):
             request.segments_shrink = Utils.array_to_string_with_specified_style(tmp_req.segments, 'segments', 'json')
         if not DaraCore.is_null(tmp_req.task_execution):
@@ -24331,6 +24337,8 @@ class Client(OpenApiClient):
             body['files'] = request.files_shrink
         if not DaraCore.is_null(request.locale):
             body['locale'] = request.locale
+        if not DaraCore.is_null(request.mcp_credential_parameters_shrink):
+            body['mcpCredentialParameters'] = request.mcp_credential_parameters_shrink
         if not DaraCore.is_null(request.model):
             body['model'] = request.model
         if not DaraCore.is_null(request.reuse_last_session):
@@ -24401,6 +24409,8 @@ class Client(OpenApiClient):
             request.digital_employee_name_shrink = Utils.array_to_string_with_specified_style(tmp_req.digital_employee_name, 'digitalEmployeeName', 'json')
         if not DaraCore.is_null(tmp_req.files):
             request.files_shrink = Utils.array_to_string_with_specified_style(tmp_req.files, 'files', 'json')
+        if not DaraCore.is_null(tmp_req.mcp_credential_parameters):
+            request.mcp_credential_parameters_shrink = Utils.array_to_string_with_specified_style(tmp_req.mcp_credential_parameters, 'mcpCredentialParameters', 'json')
         if not DaraCore.is_null(tmp_req.segments):
             request.segments_shrink = Utils.array_to_string_with_specified_style(tmp_req.segments, 'segments', 'json')
         if not DaraCore.is_null(tmp_req.task_execution):
@@ -24435,6 +24445,8 @@ class Client(OpenApiClient):
             body['files'] = request.files_shrink
         if not DaraCore.is_null(request.locale):
             body['locale'] = request.locale
+        if not DaraCore.is_null(request.mcp_credential_parameters_shrink):
+            body['mcpCredentialParameters'] = request.mcp_credential_parameters_shrink
         if not DaraCore.is_null(request.model):
             body['model'] = request.model
         if not DaraCore.is_null(request.reuse_last_session):
@@ -24498,6 +24510,8 @@ class Client(OpenApiClient):
             request.digital_employee_name_shrink = Utils.array_to_string_with_specified_style(tmp_req.digital_employee_name, 'digitalEmployeeName', 'json')
         if not DaraCore.is_null(tmp_req.files):
             request.files_shrink = Utils.array_to_string_with_specified_style(tmp_req.files, 'files', 'json')
+        if not DaraCore.is_null(tmp_req.mcp_credential_parameters):
+            request.mcp_credential_parameters_shrink = Utils.array_to_string_with_specified_style(tmp_req.mcp_credential_parameters, 'mcpCredentialParameters', 'json')
         if not DaraCore.is_null(tmp_req.segments):
             request.segments_shrink = Utils.array_to_string_with_specified_style(tmp_req.segments, 'segments', 'json')
         if not DaraCore.is_null(tmp_req.task_execution):
@@ -24532,6 +24546,8 @@ class Client(OpenApiClient):
             body['files'] = request.files_shrink
         if not DaraCore.is_null(request.locale):
             body['locale'] = request.locale
+        if not DaraCore.is_null(request.mcp_credential_parameters_shrink):
+            body['mcpCredentialParameters'] = request.mcp_credential_parameters_shrink
         if not DaraCore.is_null(request.model):
             body['model'] = request.model
         if not DaraCore.is_null(request.reuse_last_session):
@@ -24595,6 +24611,8 @@ class Client(OpenApiClient):
             request.digital_employee_name_shrink = Utils.array_to_string_with_specified_style(tmp_req.digital_employee_name, 'digitalEmployeeName', 'json')
         if not DaraCore.is_null(tmp_req.files):
             request.files_shrink = Utils.array_to_string_with_specified_style(tmp_req.files, 'files', 'json')
+        if not DaraCore.is_null(tmp_req.mcp_credential_parameters):
+            request.mcp_credential_parameters_shrink = Utils.array_to_string_with_specified_style(tmp_req.mcp_credential_parameters, 'mcpCredentialParameters', 'json')
         if not DaraCore.is_null(tmp_req.segments):
             request.segments_shrink = Utils.array_to_string_with_specified_style(tmp_req.segments, 'segments', 'json')
         if not DaraCore.is_null(tmp_req.task_execution):
@@ -24629,6 +24647,8 @@ class Client(OpenApiClient):
             body['files'] = request.files_shrink
         if not DaraCore.is_null(request.locale):
             body['locale'] = request.locale
+        if not DaraCore.is_null(request.mcp_credential_parameters_shrink):
+            body['mcpCredentialParameters'] = request.mcp_credential_parameters_shrink
         if not DaraCore.is_null(request.model):
             body['model'] = request.model
         if not DaraCore.is_null(request.reuse_last_session):
@@ -24683,6 +24703,8 @@ class Client(OpenApiClient):
             request.digital_employee_name_shrink = Utils.array_to_string_with_specified_style(tmp_req.digital_employee_name, 'digitalEmployeeName', 'json')
         if not DaraCore.is_null(tmp_req.files):
             request.files_shrink = Utils.array_to_string_with_specified_style(tmp_req.files, 'files', 'json')
+        if not DaraCore.is_null(tmp_req.mcp_credential_parameters):
+            request.mcp_credential_parameters_shrink = Utils.array_to_string_with_specified_style(tmp_req.mcp_credential_parameters, 'mcpCredentialParameters', 'json')
         if not DaraCore.is_null(tmp_req.segments):
             request.segments_shrink = Utils.array_to_string_with_specified_style(tmp_req.segments, 'segments', 'json')
         if not DaraCore.is_null(tmp_req.task_execution):
@@ -24717,6 +24739,8 @@ class Client(OpenApiClient):
             body['files'] = request.files_shrink
         if not DaraCore.is_null(request.locale):
             body['locale'] = request.locale
+        if not DaraCore.is_null(request.mcp_credential_parameters_shrink):
+            body['mcpCredentialParameters'] = request.mcp_credential_parameters_shrink
         if not DaraCore.is_null(request.model):
             body['model'] = request.model
         if not DaraCore.is_null(request.reuse_last_session):
@@ -25607,6 +25631,114 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.submit_todo_with_options_async(request, headers, runtime)
+
+    def submit_workflow_node_message_with_options(
+        self,
+        request: main_models.SubmitWorkflowNodeMessageRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.SubmitWorkflowNodeMessageResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.app_token):
+            query['appToken'] = request.app_token
+        if not DaraCore.is_null(request.ops_user_code):
+            query['opsUserCode'] = request.ops_user_code
+        if not DaraCore.is_null(request.ops_user_id):
+            query['opsUserId'] = request.ops_user_id
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        body = {}
+        if not DaraCore.is_null(request.collaboration_group_id):
+            body['collaborationGroupId'] = request.collaboration_group_id
+        if not DaraCore.is_null(request.content):
+            body['content'] = request.content
+        if not DaraCore.is_null(request.instance_id):
+            body['instanceId'] = request.instance_id
+        if not DaraCore.is_null(request.node_id):
+            body['nodeId'] = request.node_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'SubmitWorkflowNodeMessage',
+            version = '2026-05-12',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/submitWorkflowNodeMessage',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SubmitWorkflowNodeMessageResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def submit_workflow_node_message_with_options_async(
+        self,
+        request: main_models.SubmitWorkflowNodeMessageRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.SubmitWorkflowNodeMessageResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.app_token):
+            query['appToken'] = request.app_token
+        if not DaraCore.is_null(request.ops_user_code):
+            query['opsUserCode'] = request.ops_user_code
+        if not DaraCore.is_null(request.ops_user_id):
+            query['opsUserId'] = request.ops_user_id
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        body = {}
+        if not DaraCore.is_null(request.collaboration_group_id):
+            body['collaborationGroupId'] = request.collaboration_group_id
+        if not DaraCore.is_null(request.content):
+            body['content'] = request.content
+        if not DaraCore.is_null(request.instance_id):
+            body['instanceId'] = request.instance_id
+        if not DaraCore.is_null(request.node_id):
+            body['nodeId'] = request.node_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'SubmitWorkflowNodeMessage',
+            version = '2026-05-12',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/submitWorkflowNodeMessage',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SubmitWorkflowNodeMessageResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def submit_workflow_node_message(
+        self,
+        request: main_models.SubmitWorkflowNodeMessageRequest,
+    ) -> main_models.SubmitWorkflowNodeMessageResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.submit_workflow_node_message_with_options(request, headers, runtime)
+
+    async def submit_workflow_node_message_async(
+        self,
+        request: main_models.SubmitWorkflowNodeMessageRequest,
+    ) -> main_models.SubmitWorkflowNodeMessageResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.submit_workflow_node_message_with_options_async(request, headers, runtime)
 
     def sync_org_structure_with_options(
         self,

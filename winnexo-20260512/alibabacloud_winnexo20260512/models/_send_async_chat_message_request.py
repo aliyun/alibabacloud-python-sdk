@@ -2,7 +2,7 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
-from typing import List, Any
+from typing import List, Any, Dict
 
 from alibabacloud_winnexo20260512 import models as main_models
 from darabonba.model import DaraModel
@@ -21,6 +21,7 @@ class SendAsyncChatMessageRequest(DaraModel):
         enable_web_search: bool = None,
         files: List[main_models.SendAsyncChatMessageRequestFiles] = None,
         locale: str = None,
+        mcp_credential_parameters: Dict[str, str] = None,
         model: str = None,
         ops_user_code: str = None,
         ops_user_id: str = None,
@@ -36,7 +37,7 @@ class SendAsyncChatMessageRequest(DaraModel):
     ):
         # The platform application token issued by the console. If this parameter is provided, the operation is executed as the user specified by opsUserId or opsUserCode.
         self.app_token = app_token
-        # The AUTO preference. Valid values: none (default), performance (prioritizes effectiveness), and credit (prioritizes cost). If this parameter is not specified or is null, the session setting is inherited. An empty value resets the preference to none.
+        # The preference for the auto tier. Valid values: none (default), performance (prioritizes effectiveness), and credit (prioritizes cost). If this parameter is not specified or is set to null, the session setting is inherited. An empty value resets the preference to none.
         self.auto_preference = auto_preference
         # The body of the user message.
         # 
@@ -50,37 +51,39 @@ class SendAsyncChatMessageRequest(DaraModel):
         self.digital_employee_name = digital_employee_name
         # **[Deprecated]** Use workMode=direct instead. If this parameter is set to true, winnexo_chat is retained and the request is processed in direct mode at the request level.
         self.direct_chat = direct_chat
-        # The maximum number of historical rounds referenced in the current turn for the direct mode. The value must be an integer from 0 to 100. Default value: 0. Invalid values fall back to the original single-round path. This parameter is ignored in non-direct modes.
+        # The maximum number of historical turns referenced in the current turn for the direct mode. The value must be an integer ranging from 0 to 100. Default value: 0. Invalid values fall back to the original single-turn path. This parameter is ignored in non-direct modes.
         self.direct_max_history_rounds = direct_max_history_rounds
-        # Specifies whether to enable web search. Default value: false. In the task execution scenario (when taskExecution is provided), the task configuration prevails.
+        # Specifies whether to enable web search. Default value: false. In task execution scenarios where taskExecution is provided, the task configuration takes precedence.
         self.enable_web_search = enable_web_search
-        # The list of file references. Each item is an object, and fileId is required (returned by uploadChatFile).
+        # The list of file references. Each item is an object, and the fileId parameter is required. The file ID is returned by the uploadChatFile operation.
         self.files = files
         # The language for the current turn. Valid values: zh-CN and en-US. This parameter is used for API error messages and passed through to CodeAgent. If this parameter is omitted, the current language behavior is retained and the user settings are not modified.
         self.locale = locale
-        # The model tier. Valid values: quick, standard, flagship, auto, or other currently available model names (case-insensitive). If this parameter is not provided, the session setting is inherited. For a new session, the default value is standard.
+        # The Model Context Protocol (MCP) credential parameters used for the current chat turn. The keys are case-sensitive placeholder names, and the values are strings. After the asynchronous receipt is returned, the backend continues to use the values of the current turn. You must pass these parameters again for the next turn in the same session.
+        self.mcp_credential_parameters = mcp_credential_parameters
+        # The model tier. Valid values: quick, standard, flagship, auto, or other currently available model names. The value is case-insensitive. If this parameter is not provided, the session setting is inherited. For a new session, the default value is standard.
         self.model = model
-        # The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+        # The proxy user identifier, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or a user attribute code. You must provide either opsUserId or opsUserCode. If both are provided, opsUserId takes precedence.
         self.ops_user_code = ops_user_code
-        # The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+        # The proxy user identifier, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or a user attribute code. You must provide either opsUserId or opsUserCode. If both are provided, opsUserId takes precedence.
         self.ops_user_id = ops_user_id
-        # Specifies whether to reuse the most recent session under the digital employee when sessionId is not provided (CLI scenario). Default value: false, which means a new session is created.
+        # Specifies whether to reuse the most recent session under the digital employee when sessionId is not provided, which is typically used in CLI scenarios. Default value: false. If this parameter is set to false, a new session is created.
         self.reuse_last_session = reuse_last_session
         # The structured segments in the message, such as session or object mentions.
         self.segments = segments
         # The session ID. If this parameter is not provided, a new session is created.
         self.session_id = session_id
-        # Specifies whether to use streaming generation. This API always generates background content in streaming mode and writes it to the message stream. The value of this parameter does not change the response structure.
+        # Specifies whether to use streaming generation. This API always generates backend content in streaming mode and writes it to the message stream. The value of this parameter does not change the response structure.
         self.stream = stream
-        # The task execution metadata returned by executeScheduledTask. If this parameter is provided, the request is processed through the task execution pipeline.
+        # The task execution metadata returned by the executeScheduledTask operation. If this parameter is provided, the request is processed through the task execution pipeline.
         self.task_execution = task_execution
         # The tenant ID. This is a common parameter. If this parameter is not specified, the default tenant of the caller is used.
         self.tenant_id = tenant_id
-        # Specifies whether to explicitly override the thinking mode for the current turn. If the AUTO tier is used and this parameter is not provided, the decision model determines the behavior. If a fixed tier is used and this parameter is not provided, the personal settings are retained. The final behavior complies with the model capabilities and tenant switches.
+        # Specifies whether to explicitly override the thinking mode for the current turn. If this parameter is not provided for the auto tier, the decision model determines the behavior. If this parameter is not provided for a fixed tier, the personal settings are used. The final behavior is subject to the model capabilities and tenant switches.
         self.thinking_enabled = thinking_enabled
-        # The explicit override for the thinking intensity in the current turn. If the AUTO tier is used and this parameter is not provided, the decision model determines the behavior. If a fixed tier is used and this parameter is not provided, the personal settings are retained. The final behavior complies with the model capabilities and tenant switches.
+        # The thinking intensity explicitly overridden for the current turn. If this parameter is not provided for the auto tier, the decision model determines the behavior. If this parameter is not provided for a fixed tier, the personal settings are used. The final behavior is subject to the model capabilities and tenant switches.
         self.thinking_level = thinking_level
-        # The session work mode. Valid values: ask (quick Q&A), work (deep work, default), and direct (direct connection mode, which does not start the sandbox, uses independent direct history controlled by directMaxHistoryRounds, and is equivalent to directChat=true). The ask and work modes are session-level. For continued chats, the session mode is inherited by default. To switch modes, create a new session or fork the current one. In multi-digital-employee or task execution scenarios, if ask is passed, it takes effect as work. If directChat is set to true, this parameter is ignored.
+        # The session work mode. Valid values: ask (quick Q&A), work (deep work, default), and direct (direct connection mode, which does not start the sandbox, uses independent direct history controlled by directMaxHistoryRounds, and is equivalent to directChat=true). The ask and work modes are session-level. By default, continued chats inherit the session mode. To switch modes, create a new session or fork the current one. In multi-digital-employee or task execution scenarios, if ask is provided, it takes effect as work. If directChat is set to true, this parameter is ignored.
         self.work_mode = work_mode
 
     def validate(self):
@@ -140,6 +143,9 @@ class SendAsyncChatMessageRequest(DaraModel):
 
         if self.locale is not None:
             result['locale'] = self.locale
+
+        if self.mcp_credential_parameters is not None:
+            result['mcpCredentialParameters'] = self.mcp_credential_parameters
 
         if self.model is not None:
             result['model'] = self.model
@@ -221,6 +227,9 @@ class SendAsyncChatMessageRequest(DaraModel):
 
         if m.get('locale') is not None:
             self.locale = m.get('locale')
+
+        if m.get('mcpCredentialParameters') is not None:
+            self.mcp_credential_parameters = m.get('mcpCredentialParameters')
 
         if m.get('model') is not None:
             self.model = m.get('model')
@@ -465,7 +474,7 @@ class SendAsyncChatMessageRequestFiles(DaraModel):
         file_id: str = None,
         type: str = None,
     ):
-        # The file ID returned by uploadChatFile.
+        # The file ID, which is returned by the uploadChatFile operation.
         # 
         # This parameter is required.
         self.file_id = file_id
@@ -513,9 +522,9 @@ class SendAsyncChatMessageRequestContextItems(DaraModel):
     ):
         # The annotation content entered by the user.
         self.annotation = annotation
-        # The list of attachments associated with the output annotation. This parameter is only used when type is output_annotation.
+        # The list of attachments associated with the output annotation. This parameter is only applicable when type is set to output_annotation.
         self.annotation_files = annotation_files
-        # The content corresponding to the reference or annotation. For output_annotation, this parameter is optional, but annotationFiles must be provided at the same time.
+        # The content corresponding to the reference or annotation. For output_annotation, this parameter is optional, but annotationFiles must be provided.
         self.content = content
         # The ID of the referenced or annotated output file.
         self.file_id = file_id
@@ -527,7 +536,7 @@ class SendAsyncChatMessageRequestContextItems(DaraModel):
         self.message_id = message_id
         # The name of the sender of the referenced or annotated message.
         self.sender_name = sender_name
-        # The context type. Valid values: message_reference, message_selection, message_annotation, output_selection, or output_annotation.
+        # The context type. Valid values: message_reference, message_selection, message_annotation, output_selection, and output_annotation.
         self.type = type
 
     def validate(self):
@@ -614,7 +623,7 @@ class SendAsyncChatMessageRequestContextItemsAnnotationFiles(DaraModel):
         file_record_id: str = None,
         file_url: str = None,
     ):
-        # The file name of the attachment.
+        # The name of the attachment file.
         self.file_name = file_name
         # The public access URL of the attachment. This parameter is optional.
         self.file_public_url = file_public_url

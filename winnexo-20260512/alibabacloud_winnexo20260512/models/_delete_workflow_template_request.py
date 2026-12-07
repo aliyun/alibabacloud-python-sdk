@@ -16,15 +16,15 @@ class DeleteWorkflowTemplateRequest(DaraModel):
     ):
         # The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
         self.app_token = app_token
-        # The collaboration space ID.
+        # The ID of the collaboration workspace.
         # 
         # This parameter is required.
         self.collaboration_group_id = collaboration_group_id
-        # The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+        # The identifier of the proxy user, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
         self.ops_user_code = ops_user_code
-        # The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+        # The identifier of the proxy user, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
         self.ops_user_id = ops_user_id
-        # The template ID.
+        # The ID of the template.
         # 
         # This parameter is required.
         self.template_id = template_id

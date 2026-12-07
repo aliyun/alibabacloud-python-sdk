@@ -2,7 +2,7 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
-from typing import List, Any
+from typing import List, Any, Dict
 
 from alibabacloud_winnexo20260512 import models as main_models
 from darabonba.model import DaraModel
@@ -21,6 +21,7 @@ class SendChatMessageRequest(DaraModel):
         enable_web_search: bool = None,
         files: List[main_models.SendChatMessageRequestFiles] = None,
         locale: str = None,
+        mcp_credential_parameters: Dict[str, str] = None,
         model: str = None,
         ops_user_code: str = None,
         ops_user_id: str = None,
@@ -34,9 +35,9 @@ class SendChatMessageRequest(DaraModel):
         thinking_level: str = None,
         work_mode: str = None,
     ):
-        # The platform application token issued by the console. If this parameter is passed, the operation is executed as the user specified by opsUserId or opsUserCode.
+        # The platform application token (issued by the console). If provided, the operation is executed with the identity of the user specified by opsUserId or opsUserCode.
         self.app_token = app_token
-        # The AUTO preference. Valid values: none (default), performance (effect first), and credit (cost first). If this parameter is omitted or set to null, the session preference is inherited. If it is left blank, it is reset to none.
+        # The AUTO preference. Valid values: none (default), performance (effect first), and credit (cost first). If omitted or null, the session preference is inherited. An empty value resets the preference to none.
         self.auto_preference = auto_preference
         # The body of the user message.
         # 
@@ -46,41 +47,43 @@ class SendChatMessageRequest(DaraModel):
         self.content_type = content_type
         # The message or file entries referenced as context for the current turn.
         self.context_items = context_items
-        # The list of digital employee names. For compatibility with the old format, a single string can also be passed.
+        # The list of digital employee names. For compatibility with the legacy format, a single string can also be passed.
         self.digital_employee_name = digital_employee_name
-        # Specifies whether to enable direct connection mode. If this parameter is set to true, regular scenario routing is skipped and the direct conversation scenario is entered directly.
+        # Specifies whether to enable direct connection mode. If set to true, regular scenario routing is skipped and the direct conversation scenario is entered directly.
         self.direct_chat = direct_chat
-        # The number of recent complete direct Q&A rounds carried in the current turn, excluding the input of the current turn. This parameter takes effect only when workMode is set to direct or directChat is set to true. Valid values: JSON integers from 0 to 100. If this parameter is omitted, the backend processes it as 0, carrying no history but still saving the current turn. Null, Boolean values, strings, decimals, and out-of-bounds values are processed through the original direct path, and the gateway retains the original values for backend determination. This field is ignored in work and ask modes. This parameter does not limit the history range when switching to the work mode.
+        # The number of recent complete direct Q&A rounds carried in the current turn, excluding the input of the current turn. This parameter takes effect only when workMode is set to direct or directChat is set to true. Valid values: JSON integers from 0 to 100. If omitted, the backend processes it as 0, carrying no history but still saving the current turn. Null, Boolean values, strings, decimals, and out-of-bound values are processed through the original direct path, and the gateway retains the original values for backend determination. This field is ignored in work or ask mode. This parameter does not limit the history range when converted to work mode.
         self.direct_max_history_rounds = direct_max_history_rounds
-        # Specifies whether to enable web search. Default value: false. In the task execution scenario where taskExecution is passed, the task configuration prevails.
+        # Specifies whether to enable web search. Default value: false. In the task execution scenario (when taskExecution is passed), the task configuration prevails.
         self.enable_web_search = enable_web_search
-        # The list of file references. Each item is an object, and fileId is required, which is returned by uploadChatFile.
+        # The list of file references. Each item is an object, and fileId is required (returned by uploadChatFile).
         self.files = files
-        # The language for the current turn. Valid values: zh-CN and en-US. This parameter is used for API error messages and passed through to CodeAgent. If this parameter is omitted, the current language behavior is retained and the user settings are not modified.
+        # The language for the current turn. Valid values: zh-CN and en-US. This parameter is used for API error messages and passed through to CodeAgent. If omitted, the current language behavior is retained and user settings are not modified.
         self.locale = locale
-        # The abstract model tier. Valid values: quick, standard, and flagship. If this parameter is omitted, standard is used for new sessions, and the current tier is retained for existing sessions.
+        # The MCP credential parameters used for the current chat turn. The key is a case-sensitive placeholder name, and the value is a string. After the asynchronous receipt is returned, the backend continues to use the values of the current turn. You must pass them again for the next turn in the same session.
+        self.mcp_credential_parameters = mcp_credential_parameters
+        # The abstract model tier. Valid values: quick, standard, and flagship. If omitted, standard is used for new sessions, and the current tier is retained for existing sessions.
         self.model = model
-        # The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+        # The proxy user identifier value, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserId. If both are passed, opsUserId takes precedence.
         self.ops_user_code = ops_user_code
-        # The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+        # The proxy user identifier value, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserCode. If both are passed, opsUserId takes precedence.
         self.ops_user_id = ops_user_id
-        # Specifies whether to reuse the most recent session under the digital employee when sessionId is not passed, which applies to CLI scenarios. Default value: false, which means a new session is created.
+        # Specifies whether to reuse the most recent session under the digital employee when sessionId is not passed (CLI scenario). Default value: false, which means a new session is created.
         self.reuse_last_session = reuse_last_session
-        # The structured segments in the message, such as session or object mentions.
+        # The structured segments in the message, such as sessions or object mentions.
         self.segments = segments
         # The session ID.
         self.session_id = session_id
         # Specifies whether to use streaming output.
         self.stream = stream
-        # The task execution metadata returned by executeScheduledTask. If this parameter is passed, the request is processed through the task execution pipeline.
+        # The task execution metadata returned by executeScheduledTask. If passed, the request is processed through the task execution pipeline.
         self.task_execution = task_execution
         # The effective tenant ID.
         self.tenant_id = tenant_id
-        # Specifies whether to explicitly override the thinking mode for the current turn. If this parameter is not passed in AUTO mode, the decision model determines the behavior. If it is not passed in fixed tier mode, the personal settings are retained. The final behavior complies with the model capabilities and tenant switches.
+        # Specifies whether to explicitly override the thinking mode for the current turn. If not passed in AUTO mode, the decision model determines it. If not passed in a fixed tier, the personal settings are retained. The final behavior complies with the model capabilities and tenant switches.
         self.thinking_enabled = thinking_enabled
-        # The explicit override for the thinking intensity in the current turn. If this parameter is not passed in AUTO mode, the decision model determines the behavior. If it is not passed in fixed tier mode, the personal settings are retained. The final behavior complies with the model capabilities and tenant switches.
+        # The explicit override for the thinking intensity for the current turn. If not passed in AUTO mode, the decision model determines it. If not passed in a fixed tier, the personal settings are retained. The final behavior complies with the model capabilities and tenant switches.
         self.thinking_level = thinking_level
-        # The session work mode. Valid values: ask (quick Q&A, which trims tools, skills, and connectors for single-turn direct answers), work (deep work, which is the default), and direct (direct connection mode at the request level, which does not start the sandbox and prevents context pollution, equivalent to directChat=true). The ask and work modes are session-level. The mode is fixed when a new session is created. Subsequent chats inherit the session mode by default. If the explicitly passed value is inconsistent with the session mode, a parameter error is returned. To switch modes, create a new session or fork the current one. If ask is passed in multi-digital employee or task execution scenarios, it takes effect as work. If directChat is set to true, this parameter is ignored.
+        # The session work mode. Valid values: ask (quick Q&A, which trims tools, skills, and connectors for single-turn direct answers), work (deep work, which is the default), and direct (direct connection mode at the request level, which does not start the sandbox and prevents context pollution, equivalent to directChat=true). The ask and work modes are session-level: the mode is fixed when a new session is created, and subsequent chats inherit the session mode by default. If the explicitly passed value is inconsistent with the session mode, a parameter error is returned. To switch modes, create a new session or fork the session. In multi-digital-employee or task execution scenarios, if ask is passed, it takes effect as work. If directChat is set to true, this parameter is ignored.
         self.work_mode = work_mode
 
     def validate(self):
@@ -140,6 +143,9 @@ class SendChatMessageRequest(DaraModel):
 
         if self.locale is not None:
             result['locale'] = self.locale
+
+        if self.mcp_credential_parameters is not None:
+            result['mcpCredentialParameters'] = self.mcp_credential_parameters
 
         if self.model is not None:
             result['model'] = self.model
@@ -221,6 +227,9 @@ class SendChatMessageRequest(DaraModel):
 
         if m.get('locale') is not None:
             self.locale = m.get('locale')
+
+        if m.get('mcpCredentialParameters') is not None:
+            self.mcp_credential_parameters = m.get('mcpCredentialParameters')
 
         if m.get('model') is not None:
             self.model = m.get('model')

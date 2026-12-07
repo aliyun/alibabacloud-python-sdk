@@ -25,7 +25,7 @@ class RerunNodeAIResponseBody(DaraModel):
         self.node_id = node_id
         # The request tracking ID.
         self.request_id = request_id
-        # Indicates whether the rerun request is accepted. A value of true indicates acceptance but does not mean that the AI task is complete. Failures are returned in the Code and Message fields.
+        # Indicates whether the rerun request is accepted. A value of true indicates that the request is accepted, but does not mean that the AI task is completed. Failures are returned in the code and message fields.
         self.rerun_accepted = rerun_accepted
         # The state version.
         self.state_version = state_version

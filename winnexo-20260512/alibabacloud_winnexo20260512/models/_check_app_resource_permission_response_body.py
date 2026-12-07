@@ -23,11 +23,11 @@ class CheckAppResourcePermissionResponseBody(DaraModel):
         self.message = message
         # The target permission.
         self.permission = permission
-        # The request tracking ID.
+        # The request ID.
         self.request_id = request_id
-        # The dot-separated resource key, where the first segment is the APP application key.
+        # The dot-separated resource key starting with the APP application key.
         self.resource_key = resource_key
-        # The resource type. Set this parameter to APP_RESOURCE.
+        # The resource type. Set the value to APP_RESOURCE.
         self.resource_type = resource_type
 
     def validate(self):

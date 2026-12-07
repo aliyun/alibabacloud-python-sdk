@@ -28,7 +28,7 @@ class CreateGroupTextResponseBody(DaraModel):
         self.group_id = group_id
         # The message.
         self.message = message
-        # The mirror name.
+        # The image name.
         self.name = name
         # The request ID.
         self.request_id = request_id

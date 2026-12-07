@@ -85,7 +85,7 @@ class SaveGroupOutputFileToGroupResourceResponseBodyResults(DaraModel):
         self.error_message = error_message
         # The deliverable detail ID.
         self.item_id = item_id
-        # The source ID of the newly created resource, returned when the operation is successful.
+        # The sourceId of the newly created resource, returned when the operation is successful.
         self.source_id = source_id
         # Indicates whether the operation is successful.
         self.success = success

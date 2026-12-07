@@ -14,19 +14,19 @@ class ResetPasswordRequest(DaraModel):
         tenant_id: str = None,
         wn_user_id: str = None,
     ):
-        # The platform application token issued by the console. If this parameter is passed, the operation is performed as the user specified by opsUserId or opsUserCode.
+        # The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
         self.app_token = app_token
-        # The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+        # The identifier value of the proxy user, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
         self.ops_user_code = ops_user_code
-        # The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+        # The identifier value of the proxy user, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
         self.ops_user_id = ops_user_id
-        # The Base64-encoded password ciphertext encrypted by using RSA-OAEP-SHA256. This parameter is required and cannot be empty.
+        # The Base64-encoded ciphertext of the password encrypted by using RSA-OAEP-SHA256. This parameter is required and cannot be empty.
         # 
         # This parameter is required.
         self.password_encrypted = password_encrypted
         # The tenant ID.
         self.tenant_id = tenant_id
-        # The target user ID, which is the WINNEXO platform user ID.
+        # The ID of the target user (WINNEXO platform user ID).
         # 
         # This parameter is required.
         self.wn_user_id = wn_user_id

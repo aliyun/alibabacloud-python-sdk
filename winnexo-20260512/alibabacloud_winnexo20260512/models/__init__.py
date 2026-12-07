@@ -750,6 +750,9 @@ from ._submit_todo_request import SubmitTodoRequest
 from ._submit_todo_shrink_request import SubmitTodoShrinkRequest
 from ._submit_todo_response_body import SubmitTodoResponseBody
 from ._submit_todo_response import SubmitTodoResponse
+from ._submit_workflow_node_message_request import SubmitWorkflowNodeMessageRequest
+from ._submit_workflow_node_message_response_body import SubmitWorkflowNodeMessageResponseBody
+from ._submit_workflow_node_message_response import SubmitWorkflowNodeMessageResponse
 from ._sync_org_structure_request import SyncOrgStructureRequest
 from ._sync_org_structure_shrink_request import SyncOrgStructureShrinkRequest
 from ._sync_org_structure_response_body import SyncOrgStructureResponseBody
@@ -1837,6 +1840,9 @@ __all__ = [
     SubmitTodoShrinkRequest,
     SubmitTodoResponseBody,
     SubmitTodoResponse,
+    SubmitWorkflowNodeMessageRequest,
+    SubmitWorkflowNodeMessageResponseBody,
+    SubmitWorkflowNodeMessageResponse,
     SyncOrgStructureRequest,
     SyncOrgStructureShrinkRequest,
     SyncOrgStructureResponseBody,

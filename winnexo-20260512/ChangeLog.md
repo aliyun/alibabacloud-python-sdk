@@ -1,3 +1,9 @@
+2026-12-07 Version: 1.13.0
+- Support API SubmitWorkflowNodeMessage.
+- Update API SendAsyncChatMessage: add request parameters mcpCredentialParameters.
+- Update API SendChatMessage: add request parameters mcpCredentialParameters.
+
+
 2026-12-04 Version: 1.12.0
 - Support API DeleteAgent.
 - Support API DeleteAgentSession.

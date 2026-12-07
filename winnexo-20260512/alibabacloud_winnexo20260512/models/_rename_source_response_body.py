@@ -17,7 +17,7 @@ class RenameSourceResponseBody(DaraModel):
     ):
         # The response status code.
         self.code = code
-        # The last modified time in ISO8601 format.
+        # The last modified time in ISO 8601 format.
         self.gmt_modified = gmt_modified
         # The status code description.
         self.message = message
@@ -25,7 +25,7 @@ class RenameSourceResponseBody(DaraModel):
         self.name = name
         # The request tracking ID.
         self.request_id = request_id
-        # The data source ID.
+        # The ID of the data source.
         self.source_id = source_id
         # The data source status.
         self.status = status

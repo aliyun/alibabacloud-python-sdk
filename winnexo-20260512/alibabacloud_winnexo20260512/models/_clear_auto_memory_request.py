@@ -17,17 +17,17 @@ class ClearAutoMemoryRequest(DaraModel):
     ):
         # The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
         self.app_token = app_token
-        # The ID of the collaboration workspace. This parameter is required when ownerType is set to group.
+        # The collaboration workspace ID. This parameter is required when ownerType is set to group.
         self.group_id = group_id
-        # The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+        # The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
         self.ops_user_code = ops_user_code
-        # The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+        # The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
         self.ops_user_id = ops_user_id
-        # The owner type. Set the value to user for the personal memory of the authenticated user, or group for the memory of a specified collaboration workspace.
+        # The owner type. A value of user indicates the personal memory of the authenticated user. A value of group indicates the memory of a specified collaboration workspace.
         self.owner_type = owner_type
         # The tenant ID. This is a common parameter. If not specified, the default tenant of the caller is used.
         self.tenant_id = tenant_id
-        # The type of memory to clear. Valid values: user, feedback, reference, project, and all. If you set this parameter to all, manual memory is not cleared.
+        # The type of memory to clear. Valid values: user, feedback, reference, project, and all. A value of all does not clear manual memory.
         # 
         # This parameter is required.
         self.type = type

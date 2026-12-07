@@ -18,7 +18,7 @@ class CreateGroupTextRequest(DaraModel):
         tenant_id: str = None,
         text_content: str = None,
     ):
-        # The platform application token issued by the console. If this parameter is specified, the operation is performed as the user specified by opsUserId or opsUserCode.
+        # The platform application token issued by the console. If specified, the operation is performed as the user identified by opsUserId or opsUserCode.
         self.app_token = app_token
         # The description of the AI assistant.
         self.description = description
@@ -28,17 +28,17 @@ class CreateGroupTextRequest(DaraModel):
         # 
         # This parameter is required.
         self.group_id = group_id
-        # The mirror name.
+        # The image name.
         # 
         # This parameter is required.
         self.name = name
-        # The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+        # The identifier value of the proxy user, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Pass either this parameter or opsUserId. If both are passed, opsUserId takes precedence.
         self.ops_user_code = ops_user_code
-        # The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+        # The identifier value of the proxy user, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Pass either this parameter or opsUserCode. If both are passed, opsUserId takes precedence.
         self.ops_user_id = ops_user_id
         # The source tags.
         self.source_tags = source_tags
-        # The tenant ID. This is a common parameter. If this parameter is not specified, the default tenant of the caller is used.
+        # The tenant ID. This is a common parameter. If not specified, the default tenant of the caller is used.
         self.tenant_id = tenant_id
         # The message content for text messages.
         # 

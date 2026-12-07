@@ -18,25 +18,25 @@ class ResetWorkflowNodeConfigurationRequest(DaraModel):
     ):
         # The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
         self.app_token = app_token
-        # The collaboration workspace ID.
+        # The collaboration space ID.
         # 
         # This parameter is required.
         self.collaboration_group_id = collaboration_group_id
-        # The configuration version returned by the read operation. The value must be a non-negative integer. If a version conflict occurs, you must refresh the version.
+        # The configVersion returned by the read operation. The value must be a non-negative integer. If a version conflict occurs, you must refresh the version.
         # 
         # This parameter is required.
         self.expected_version = expected_version
-        # The ID of the current physical plan.
+        # The current physical plan ID.
         # 
         # This parameter is required.
         self.instance_id = instance_id
-        # The key of the business node.
+        # The business node key.
         # 
         # This parameter is required.
         self.node_id = node_id
-        # The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+        # The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or a user attribute code. You must specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
         self.ops_user_code = ops_user_code
-        # The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+        # The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or a user attribute code. You must specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
         self.ops_user_id = ops_user_id
         # The tenant ID. If not specified, the default tenant of the caller is used.
         self.tenant_id = tenant_id

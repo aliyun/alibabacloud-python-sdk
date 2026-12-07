@@ -18,7 +18,7 @@ class CreateCustomOrgResponseBody(DaraModel):
         self.code = code
         # The enterprise ID.
         self.corp_id = corp_id
-        # The name of the organization.
+        # The organization name.
         self.corp_name = corp_name
         # The message.
         self.message = message

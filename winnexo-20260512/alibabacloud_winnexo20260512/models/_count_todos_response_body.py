@@ -17,11 +17,11 @@ class CountTodosResponseBody(DaraModel):
         self.code = code
         # The error description.
         self.message = message
-        # The number of pending items with the PENDING primary status.
+        # The number of pending items with the primary status of PENDING.
         self.pending_count = pending_count
         # The request tracking ID.
         self.request_id = request_id
-        # The number of unread items where the readAt field of the handler is empty.
+        # The number of unread items where the readAt field of the assignee is empty.
         self.unread_count = unread_count
 
     def validate(self):

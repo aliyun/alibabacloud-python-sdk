@@ -33,7 +33,7 @@ class ConvertDirectConversationToWorkResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether retries are supported.
+        # Specifies whether retries are supported.
         self.retryable = retryable
         # The source session version identifier.
         self.source_epoch = source_epoch
@@ -43,7 +43,7 @@ class ConvertDirectConversationToWorkResponseBody(DaraModel):
         self.status = status
         # The target work session ID.
         self.target_session_id = target_session_id
-        # The message sequence number up to which the conversion is performed.
+        # The sequence number of the last converted message.
         self.through_sequence = through_sequence
         # The work session mode.
         self.work_mode = work_mode

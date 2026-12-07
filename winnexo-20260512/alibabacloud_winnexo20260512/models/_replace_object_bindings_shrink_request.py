@@ -16,19 +16,19 @@ class ReplaceObjectBindingsShrinkRequest(DaraModel):
     ):
         # The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
         self.app_token = app_token
-        # The new list of object bindings for full replacement. Passing an empty list clears all bindings.
+        # The new list of object bindings for full replacement. Pass an empty list to clear all bindings.
         # 
         # This parameter is required.
         self.object_bindings_shrink = object_bindings_shrink
-        # The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+        # The proxy user identifier value, which corresponds to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
         self.ops_user_code = ops_user_code
-        # The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+        # The proxy user identifier value, which corresponds to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
         self.ops_user_id = ops_user_id
-        # The ID of the personal FILE data source to be replaced, which is unique within the tenant.
+        # The ID of the personal FILE data source whose object bindings are to be replaced. The ID is unique within the tenant.
         # 
         # This parameter is required.
         self.source_id = source_id
-        # The tenant ID. This is a common parameter and is explicitly passed by winnexo-cli through the --tenant-id option.
+        # The tenant ID. This is a common parameter. For winnexo-cli, pass it explicitly by using --tenant-id.
         self.tenant_id = tenant_id
 
     def validate(self):

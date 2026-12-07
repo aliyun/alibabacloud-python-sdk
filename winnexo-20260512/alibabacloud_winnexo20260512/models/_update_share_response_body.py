@@ -26,7 +26,7 @@ class UpdateShareResponseBody(DaraModel):
     ):
         # The business status code. A value of 200 indicates success.
         self.code = code
-        # The message.
+        # The response message.
         self.message = message
         # The output item ID.
         self.output_item_id = output_item_id
@@ -34,26 +34,26 @@ class UpdateShareResponseBody(DaraModel):
         self.request_id = request_id
         # The unique identifier of the function session.
         self.session_id = session_id
-        # The current sharing scope. Valid values: PUBLIC and SPECIFIED.
+        # The current sharing scope: PUBLIC or SPECIFIED.
         self.share_access_type = share_access_type
-        # Specifies whether sharing is enabled.
+        # Specifies whether to enable sharing.
         self.share_enabled = share_enabled
         # The time when sharing was last enabled, in ISO 8601 format.
         self.share_enabled_at = share_enabled_at
-        # The relative path for in-site sharing. This parameter is empty when sharing is disabled.
+        # The relative path for internal sharing. This parameter is empty when sharing is disabled.
         self.share_path = share_path
-        # The sharing token. This token is returned when sharing is enabled and can be used to access the public sharing preview API operation.
+        # The sharing token. This parameter is returned when sharing is enabled. You can use this token to access the public sharing preview API operation.
         self.share_token = share_token
-        # The current absolute sharing URL. This parameter is empty when sharing is disabled.
+        # The absolute URL of the current share. This parameter is empty when sharing is disabled.
         self.share_url = share_url
-        # The current list of specified user group IDs.
+        # The list of currently specified user group IDs.
         self.share_user_group_ids = share_user_group_ids
-        # The current list of specified user IDs.
+        # The list of currently specified user IDs.
         self.share_user_ids = share_user_ids
         # The type of the current permission. Valid values:
-        # - period: period type
-        # - objective: objective type
-        # - kr: key result type
+        # - period: Period type.
+        # - objective: Objective type.
+        # - kr: Key result type.
         self.target_type = target_type
 
     def validate(self):

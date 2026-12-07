@@ -28,11 +28,11 @@ class ResetWorkflowNodeConfigurationResponseBody(DaraModel):
         updated_at: str = None,
         updated_by: int = None,
     ):
-        # Specifies whether the current user can edit this node.
+        # Indicates whether the current user can edit this node.
         self.can_edit = can_edit
         # The common business status code.
         self.code = code
-        # The configuration version. This value is used as the expectedVersion parameter when you update or restore the configuration.
+        # The configuration version. This value is used as the expectedVersion when you update or restore the configuration.
         self.config_version = config_version
         # The default executor for the template.
         self.default_executor = default_executor
@@ -46,21 +46,21 @@ class ResetWorkflowNodeConfigurationResponseBody(DaraModel):
         self.effective_model = effective_model
         # The list of user IDs of the currently effective responsible users.
         self.effective_responsible_user_ids = effective_responsible_user_ids
-        # The ID of the current physical plan.
+        # The current physical plan ID.
         self.instance_id = instance_id
         # The common error description.
         self.message = message
-        # The key of the business node.
+        # The business node key.
         self.node_id = node_id
-        # The override values for the instance. If a field is null, the default value from the template is used.
+        # The instance override values. If a field is null, the default value from the template is used.
         self.overrides = overrides
         # The request tracking ID.
         self.request_id = request_id
         # The state refresh cursor. This value cannot be used as a configuration version.
         self.state_version = state_version
-        # The time when the configuration was last updated, in ISO 8601 format. This value is empty if the configuration has never been updated.
+        # The time when the configuration was last updated, in ISO 8601 format. This field is empty if the configuration has never been updated.
         self.updated_at = updated_at
-        # The platform user ID of the user who last updated the configuration. This value is empty if the configuration has never been updated.
+        # The platform user ID of the user who last updated the configuration. This field is empty if the configuration has never been updated.
         self.updated_by = updated_by
 
     def validate(self):
@@ -194,11 +194,11 @@ class ResetWorkflowNodeConfigurationResponseBodyOverrides(DaraModel):
         model: str = None,
         responsible_user_ids: List[int] = None,
     ):
-        # The overridden executor. A null value indicates that the default value is used.
+        # The overridden executor. A null value indicates that the default is used.
         self.executor = executor
-        # The overridden model runtime profile. A null value indicates that the default value is used.
+        # The overridden model runtime profile. A null value indicates that the default is used.
         self.model = model
-        # The list of overridden responsible user IDs. A null value indicates that the default value is used.
+        # The list of overridden responsible user IDs. A null value indicates that the default is used.
         self.responsible_user_ids = responsible_user_ids
 
     def validate(self):
@@ -241,9 +241,9 @@ class ResetWorkflowNodeConfigurationResponseBodyOverridesExecutor(DaraModel):
         id: str = None,
         type: str = None,
     ):
-        # The ID of the executor. If the type is USER, the value is a positive integer string representing the platform user ID. If the type is AGENT, the value is the technical name of the digital worker in the workspace.
+        # The ID of the executor. For USER, this is a string representing a positive integer platform user ID. For AGENT, this is the technical name of the digital worker in the workspace.
         self.id = id
-        # The type of the executor. Valid values: USER (human user), AGENT (digital worker), and SYSTEM (legacy system executor). The SYSTEM value is used only in responses.
+        # The type of the executor. Valid values: USER (human user), AGENT (digital worker), or SYSTEM (legacy system executor). The SYSTEM value is used only in responses.
         self.type = type
 
     def validate(self):
@@ -278,9 +278,9 @@ class ResetWorkflowNodeConfigurationResponseBodyEffectiveExecutor(DaraModel):
         id: str = None,
         type: str = None,
     ):
-        # The ID of the executor. If the type is USER, the value is a positive integer string representing the platform user ID. If the type is AGENT, the value is the technical name of the digital worker in the workspace.
+        # The ID of the executor. For USER, this is a string representing a positive integer platform user ID. For AGENT, this is the technical name of the digital worker in the workspace.
         self.id = id
-        # The type of the executor. Valid values: USER (human user), AGENT (digital worker), and SYSTEM (legacy system executor). The SYSTEM value is used only in responses.
+        # The type of the executor. Valid values: USER (human user), AGENT (digital worker), or SYSTEM (legacy system executor). The SYSTEM value is used only in responses.
         self.type = type
 
     def validate(self):
@@ -315,9 +315,9 @@ class ResetWorkflowNodeConfigurationResponseBodyDefaultExecutor(DaraModel):
         id: str = None,
         type: str = None,
     ):
-        # The ID of the executor. If the type is USER, the value is a positive integer string representing the platform user ID. If the type is AGENT, the value is the technical name of the digital worker in the workspace.
+        # The ID of the executor. For USER, this is a string representing a positive integer platform user ID. For AGENT, this is the technical name of the digital worker in the workspace.
         self.id = id
-        # The type of the executor. Valid values: USER (human user), AGENT (digital worker), and SYSTEM (legacy system executor). The SYSTEM value is used only in responses.
+        # The type of the executor. Valid values: USER (human user), AGENT (digital worker), or SYSTEM (legacy system executor). The SYSTEM value is used only in responses.
         self.type = type
 
     def validate(self):

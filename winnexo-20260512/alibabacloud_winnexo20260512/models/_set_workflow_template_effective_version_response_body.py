@@ -36,17 +36,17 @@ class SetWorkflowTemplateEffectiveVersionResponseBody(DaraModel):
         self.description = description
         # The node dependency edges. Each item contains from and to fields that reference stable step IDs.
         self.edges = edges
-        # The current effective version number of the template. An empty value indicates that only a draft exists and the template cannot be used for work items.
+        # The current effective version number of the template. An empty value indicates that only a draft exists and it cannot be used for work items.
         self.effective_version = effective_version
         # The creation time in ISO 8601 format.
         self.gmt_create = gmt_create
         # The modification time in ISO 8601 format.
         self.gmt_modified = gmt_modified
-        # The optional canvas layout, indexed by step ID. This field only affects the display and does not determine dependencies.
+        # The optional canvas layout, indexed by step ID. This only affects the display and does not determine dependencies.
         self.layout = layout
         # The error description.
         self.message = message
-        # The step name. This field can be empty for drafts but is required upon submission.
+        # The step name. This can be empty for drafts but is required upon submission.
         self.name = name
         # The request tracking ID.
         self.request_id = request_id
@@ -56,7 +56,7 @@ class SetWorkflowTemplateEffectiveVersionResponseBody(DaraModel):
         self.steps = steps
         # The template ID.
         self.template_id = template_id
-        # The version number to which the returned content belongs.
+        # The version number of the requested content.
         self.version = version
         # The change description for this version. An empty value indicates that no description is provided.
         self.version_description = version_description
@@ -204,15 +204,15 @@ class SetWorkflowTemplateEffectiveVersionResponseBodySteps(DaraModel):
     ):
         # The model tier.
         self.model_mode = model_mode
-        # The step name. This field can be empty for drafts but is required upon submission.
+        # The step name. This can be empty for drafts but is required upon submission.
         self.name = name
-        # The name of the agent owner.
+        # The name of the AI agent owner.
         self.owner_agent_name = owner_agent_name
-        # The owner type. Valid values: MEMBER (human) and AGENT (agent).
+        # The owner type. Valid values: MEMBER (human) and AGENT (AI agent).
         self.owner_type = owner_type
         # The user ID of the human owner.
         self.owner_user_id = owner_user_id
-        # Specifies whether to manually review the output. Default value: false. This feature can be enabled only for digital employees, and review tasks are automatically sent to the owner.
+        # Specifies whether to manually review deliverables. Default value: false. This can only be enabled for digital workers. Review tasks are automatically sent to the owner.
         self.review_output = review_output
         # The list of reviewer user IDs.
         self.reviewer_user_ids = reviewer_user_ids
@@ -220,7 +220,7 @@ class SetWorkflowTemplateEffectiveVersionResponseBodySteps(DaraModel):
         self.sort_order = sort_order
         # The display text derived from ordered segments. Fixed titles are not added, and the text is not stored independently.
         self.specification = specification
-        # The array of ordered segments. Supported types include text, mention, skill, app, files, and web_search. The referenced identities and order are preserved.
+        # The array of ordered segments. Supports text, mention, skill, app, files, and web_search. Preserves reference identities and order.
         self.specification_json = specification_json
         # The step ID.
         self.step_id = step_id

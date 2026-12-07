@@ -20,7 +20,7 @@ class StreamChatMessageResponseBody(DaraModel):
         self.code = code
         # The incremental content of the current SSE frame.
         self.content = content
-        # The Server-Sent Events (SSE) event stream payload. Upon success, the response consists of raw text/event-stream frames and must be consumed frame by frame in a streaming manner.
+        # The Server-Sent Events (SSE) event stream payload. On success, the response is a raw text/event-stream frame, which must be consumed frame by frame in a streaming manner.
         self.data = data
         # The status code description.
         self.message = message

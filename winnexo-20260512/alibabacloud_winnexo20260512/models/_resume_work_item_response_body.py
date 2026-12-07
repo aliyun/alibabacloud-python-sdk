@@ -63,55 +63,55 @@ class ResumeWorkItemResponseBody(DaraModel):
         self.acceptance_criteria = acceptance_criteria
         # The applied status version.
         self.applied_status_version = applied_status_version
-        # The list of attachments.
+        # The list of input attachments.
         self.attachments = attachments
         # The business status (seven states).
         self.business_status = business_status
-        # Specifies whether the caller can delete the work item.
+        # Indicates whether the caller can delete the work item.
         self.can_delete = can_delete
-        # Specifies whether the caller can manage the work item.
+        # Indicates whether the caller can manage the work item.
         self.can_manage = can_manage
-        # Specifies whether the visibility scope can be adjusted independently.
+        # Indicates whether the visibility scope can be adjusted independently.
         self.can_manage_visibility = can_manage_visibility
-        # Specifies whether the caller can rename the work item.
+        # Indicates whether the caller can rename the work item.
         self.can_rename = can_rename
         # The business status code. A value of 200 indicates success.
         self.code = code
-        # The collaboration workspace ID.
+        # The ID of the collaboration space.
         self.collaboration_group_id = collaboration_group_id
         # The list of user IDs of the collaborators.
         self.collaborator_user_ids = collaborator_user_ids
-        # The associated conversation ID.
+        # The ID of the associated conversation.
         self.conversation_id = conversation_id
         # The creation time, in ISO 8601 format.
         self.created_at = created_at
         # The user ID of the creator.
         self.created_by_user_id = created_by_user_id
-        # The creation source. Valid values: DEFAULT and TASK.
+        # The creation source. Valid values: DEFAULT, TASK.
         self.creation_type = creation_type
-        # The current physical plan ID.
+        # The ID of the current physical plan.
         self.current_plan_id = current_plan_id
         # The current revision number.
         self.current_revision = current_revision
-        # The current run ID.
+        # The ID of the current run.
         self.current_run_id = current_run_id
-        # The current run sequence number.
+        # The sequence number of the current run.
         self.current_run_seq = current_run_seq
-        # The current step name.
+        # The name of the current step.
         self.current_step_name = current_step_name
         # The description.
         self.description = description
         # The input snapshot version.
         self.input_version = input_version
-        # The work item type.
+        # The type of the work item.
         self.item_type = item_type
         # The time when the work item last entered the processing state, in ISO 8601 format.
         self.last_processing_at = last_processing_at
-        # Specifies whether the topic is a free exploration topic during the compatibility period.
+        # Indicates whether the topic is a free exploration topic during the compatibility period.
         self.legacy_topic = legacy_topic
-        # The list of user IDs of visible members.
+        # The list of user IDs of the visible members.
         self.member_user_ids = member_user_ids
-        # The error message.
+        # The error description.
         self.message = message
         # The modification time, in ISO 8601 format.
         self.modified_at = modified_at
@@ -147,13 +147,13 @@ class ResumeWorkItemResponseBody(DaraModel):
         self.version = version
         # The visibility scope.
         self.visibility = visibility
-        # The source of the visibility scope. Valid values: SELF, TASK, and TEMPLATE.
+        # The source of the visibility scope. Valid values: SELF, TASK, TEMPLATE.
         self.visibility_source = visibility_source
-        # The work item ID.
+        # The ID of the work item.
         self.work_item_id = work_item_id
         # The workflow status projection (four states).
         self.workflow_status = workflow_status
-        # The list of bound workflow template IDs.
+        # The list of IDs of the bound workflow templates.
         self.workflow_template_ids = workflow_template_ids
 
     def validate(self):
@@ -477,11 +477,11 @@ class ResumeWorkItemResponseBodyAttachments(DaraModel):
         size_bytes: int = None,
         title: str = None,
     ):
-        # The attachment ID.
+        # The ID of the attachment.
         self.attachment_id = attachment_id
         # The content type.
         self.content_type = content_type
-        # The access URL of the attachment, which uses an OpenAPI 302 redirect.
+        # The access endpoint of the attachment (prefixed with an OpenAPI 302 redirect).
         self.ref_url = ref_url
         # The resource ID of the attachment.
         self.resource_id = resource_id

@@ -36,7 +36,7 @@ class CreateGroupAliDingDocResponseBody(DaraModel):
         self.scope = scope
         # The source project ID.
         self.source_id = source_id
-        # The running status of the task.
+        # The task execution status.
         self.status = status
 
     def validate(self):

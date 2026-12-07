@@ -24,7 +24,7 @@ class ReplaceObjectBindingsResponseBody(DaraModel):
         self.object_bindings = object_bindings
         # The request ID.
         self.request_id = request_id
-        # The ID of the personal FILE data source to be replaced, which is unique within the tenant.
+        # The ID of the personal FILE data source whose object bindings are to be replaced. The ID is unique within the tenant.
         self.source_id = source_id
 
     def validate(self):
@@ -90,7 +90,7 @@ class ReplaceObjectBindingsResponseBodyObjectBindings(DaraModel):
         self.graph_name = graph_name
         # The ID of the bound object.
         self.object_id = object_id
-        # The object type to attach, such as customer or project.
+        # The object type of the attached object, such as customer or project.
         self.object_type = object_type
 
     def validate(self):

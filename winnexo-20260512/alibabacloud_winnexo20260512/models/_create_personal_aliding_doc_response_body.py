@@ -22,7 +22,7 @@ class CreatePersonalAlidingDocResponseBody(DaraModel):
         self.code = code
         # The directory ID.
         self.directory_id = directory_id
-        # The publicly accessible URL of the AliDing online document.
+        # The publicly accessible URL of the DingTalk online document.
         self.file_public_url = file_public_url
         # The timestamp when the customer group was created, in milliseconds.
         self.gmt_create = gmt_create
@@ -38,7 +38,7 @@ class CreatePersonalAlidingDocResponseBody(DaraModel):
         self.source_id = source_id
         # The call status. Valid values:
         # - **PENDING**: Waiting for receipt.
-        # - **SUCCESS**: Successful.
+        # - **SUCCESS**: Succeeded.
         # - **FAILED**: Failed.
         # - **TIMEOUT**: Timed out.
         self.status = status
