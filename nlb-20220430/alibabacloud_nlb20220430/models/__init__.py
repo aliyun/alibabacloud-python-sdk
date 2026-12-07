@@ -129,6 +129,9 @@ from ._tag_resources_response import TagResourcesResponse
 from ._untag_resources_request import UntagResourcesRequest
 from ._untag_resources_response_body import UntagResourcesResponseBody
 from ._untag_resources_response import UntagResourcesResponse
+from ._update_address_ip_version_request import UpdateAddressIpVersionRequest
+from ._update_address_ip_version_response_body import UpdateAddressIpVersionResponseBody
+from ._update_address_ip_version_response import UpdateAddressIpVersionResponse
 from ._update_listener_attribute_request import UpdateListenerAttributeRequest
 from ._update_listener_attribute_shrink_request import UpdateListenerAttributeShrinkRequest
 from ._update_listener_attribute_response_body import UpdateListenerAttributeResponseBody
@@ -347,6 +350,9 @@ __all__ = [
     UntagResourcesRequest,
     UntagResourcesResponseBody,
     UntagResourcesResponse,
+    UpdateAddressIpVersionRequest,
+    UpdateAddressIpVersionResponseBody,
+    UpdateAddressIpVersionResponse,
     UpdateListenerAttributeRequest,
     UpdateListenerAttributeShrinkRequest,
     UpdateListenerAttributeResponseBody,

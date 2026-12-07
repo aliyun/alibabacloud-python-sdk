@@ -3841,6 +3841,92 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.untag_resources_with_options_async(request, runtime)
 
+    def update_address_ip_version_with_options(
+        self,
+        request: main_models.UpdateAddressIpVersionRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateAddressIpVersionResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.address_ip_version):
+            body['AddressIpVersion'] = request.address_ip_version
+        if not DaraCore.is_null(request.client_token):
+            body['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.dry_run):
+            body['DryRun'] = request.dry_run
+        if not DaraCore.is_null(request.load_balancer_id):
+            body['LoadBalancerId'] = request.load_balancer_id
+        if not DaraCore.is_null(request.region_id):
+            body['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateAddressIpVersion',
+            version = '2022-04-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateAddressIpVersionResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_address_ip_version_with_options_async(
+        self,
+        request: main_models.UpdateAddressIpVersionRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateAddressIpVersionResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.address_ip_version):
+            body['AddressIpVersion'] = request.address_ip_version
+        if not DaraCore.is_null(request.client_token):
+            body['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.dry_run):
+            body['DryRun'] = request.dry_run
+        if not DaraCore.is_null(request.load_balancer_id):
+            body['LoadBalancerId'] = request.load_balancer_id
+        if not DaraCore.is_null(request.region_id):
+            body['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateAddressIpVersion',
+            version = '2022-04-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateAddressIpVersionResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_address_ip_version(
+        self,
+        request: main_models.UpdateAddressIpVersionRequest,
+    ) -> main_models.UpdateAddressIpVersionResponse:
+        runtime = RuntimeOptions()
+        return self.update_address_ip_version_with_options(request, runtime)
+
+    async def update_address_ip_version_async(
+        self,
+        request: main_models.UpdateAddressIpVersionRequest,
+    ) -> main_models.UpdateAddressIpVersionResponse:
+        runtime = RuntimeOptions()
+        return await self.update_address_ip_version_with_options_async(request, runtime)
+
     def update_listener_attribute_with_options(
         self,
         tmp_req: main_models.UpdateListenerAttributeRequest,

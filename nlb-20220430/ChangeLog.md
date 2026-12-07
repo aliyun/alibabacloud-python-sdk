@@ -1,3 +1,7 @@
+2026-12-07 Version: 4.2.0
+- Support API UpdateAddressIpVersion.
+
+
 2026-11-11 Version: 4.1.4
 - Generated python 2022-04-30 for Nlb.
 
