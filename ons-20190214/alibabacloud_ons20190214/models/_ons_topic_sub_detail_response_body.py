@@ -13,9 +13,9 @@ class OnsTopicSubDetailResponseBody(DaraModel):
         data: main_models.OnsTopicSubDetailResponseBodyData = None,
         request_id: str = None,
     ):
-        # The data returned.
+        # The data object.
         self.data = data
-        # The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+        # The request ID. Each request has a unique ID that can be used for troubleshooting and locating issues.
         self.request_id = request_id
 
     def validate(self):
@@ -53,7 +53,7 @@ class OnsTopicSubDetailResponseBodyData(DaraModel):
         topic: str = None,
     ):
         self.subscription_data_list = subscription_data_list
-        # The topic name.
+        # The name of the topic.
         self.topic = topic
 
     def validate(self):

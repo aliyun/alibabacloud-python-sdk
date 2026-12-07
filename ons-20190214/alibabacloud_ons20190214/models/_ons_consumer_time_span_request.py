@@ -11,13 +11,13 @@ class OnsConsumerTimeSpanRequest(DaraModel):
         instance_id: str = None,
         topic: str = None,
     ):
-        # The ID of the consumer group whose reset time range you want to query.
+        # The ID of the consumer group to query.
         # 
         # This parameter is required.
         self.group_id = group_id
-        # The ID of the instance to which the consumer group belongs.
+        # The instance ID corresponding to the consumer group ID to query.
         self.instance_id = instance_id
-        # The topic to which the consumer group subscribes.
+        # The topic subscribed to by the consumer group to query.
         # 
         # This parameter is required.
         self.topic = topic

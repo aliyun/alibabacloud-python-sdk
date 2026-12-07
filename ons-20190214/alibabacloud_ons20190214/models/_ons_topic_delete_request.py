@@ -10,9 +10,9 @@ class OnsTopicDeleteRequest(DaraModel):
         instance_id: str = None,
         topic: str = None,
     ):
-        # The ID of the instance to which the topic you want to delete belongs.
+        # The ID of the instance that contains the topic to delete.
         self.instance_id = instance_id
-        # The name of the topic that you want to delete.
+        # The topic to delete.
         # 
         # This parameter is required.
         self.topic = topic

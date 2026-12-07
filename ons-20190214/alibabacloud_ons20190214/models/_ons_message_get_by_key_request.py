@@ -11,13 +11,13 @@ class OnsMessageGetByKeyRequest(DaraModel):
         key: str = None,
         topic: str = None,
     ):
-        # The ID of the instance to which the messages that you want to query belong.
+        # The ID of the instance to which the message belongs.
         self.instance_id = instance_id
-        # The key of the messages that you want to query.
+        # The message key of the message to query.
         # 
         # This parameter is required.
         self.key = key
-        # The topic that contains the messages that you want to query.
+        # The topic of the message to query.
         # 
         # This parameter is required.
         self.topic = topic

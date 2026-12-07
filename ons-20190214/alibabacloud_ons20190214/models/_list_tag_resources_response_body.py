@@ -14,11 +14,11 @@ class ListTagResourcesResponseBody(DaraModel):
         request_id: str = None,
         tag_resources: List[main_models.ListTagResourcesResponseBodyTagResources] = None,
     ):
-        # The token that determines the start point of the next query.
+        # The token used to start the next query.
         self.next_token = next_token
-        # The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+        # The common parameter. The ID of each request is unique and can be used to troubleshoot and locate issues.
         self.request_id = request_id
-        # Details of the resource and tags, including the resource ID, the resource type, tag keys, and tag values.
+        # The collection of resources and their tags, which includes information such as the resource ID, resource type, and tag key-value pairs.
         self.tag_resources = tag_resources
 
     def validate(self):
@@ -70,15 +70,15 @@ class ListTagResourcesResponseBodyTagResources(DaraModel):
         tag_key: str = None,
         tag_value: str = None,
     ):
-        # The ID of the instance
+        # The instance ID.
         self.instance_id = instance_id
-        # Indicates the ID of the resource.
+        # The resource ID.
         self.resource_id = resource_id
-        # The type of the resource whose tags you want to query.
+        # The resource type.
         # 
-        # *   ALIYUN::MQ::INSTANCE: indicates that the resource is a ApsaraMQ for RocketMQ instance.
-        # *   ALIYUN::MQ::TOPIC: indicates that the resource is a topic.
-        # *   ALIYUN::MQ::GROUP: indicates that the resource is a group.
+        # - ALIYUN::MQ::INSTANCE: The resource is an instance.
+        # - ALIYUN::MQ::TOPIC: The resource is a topic.
+        # - ALIYUN::MQ::GROUP: The resource is a group.
         self.resource_type = resource_type
         # The tag key.
         self.tag_key = tag_key

@@ -11,14 +11,20 @@ class OnsTopicListRequest(DaraModel):
     def __init__(
         self,
         instance_id: str = None,
+        max_results: int = None,
+        next_token: str = None,
         tag: List[main_models.OnsTopicListRequestTag] = None,
         topic: str = None,
     ):
-        # The ID of the instance that contains the topics you want to query.
+        # The instance ID corresponding to the topic list to retrieve.
         self.instance_id = instance_id
-        # The list of tags that are attached to the topic. A maximum of 20 tags can be included in the list.
+        # The maximum number of entries to return on each page. Valid values: 1 to 1000. If you do not specify this parameter, all data is returned without pagination, which is compatible with legacy calls. If you specify this parameter, pagination is enabled.
+        self.max_results = max_results
+        # The next token returned from the previous call. Do not specify this parameter for the first query. This parameter must be specified together with MaxResults. If you specify only this parameter, a parameter error is reported.
+        self.next_token = next_token
+        # The list of tags bound to the topics. The list can contain a maximum of 20 elements.
         self.tag = tag
-        # The name of the topic that you want to query. This parameter is required if you want to query a specific topic. If you do not include this parameter in a request, all topics that you can access are queried.
+        # Specifies the topic to query. If this parameter is not specified, all topics are queried.
         self.topic = topic
 
     def validate(self):
@@ -35,6 +41,12 @@ class OnsTopicListRequest(DaraModel):
         if self.instance_id is not None:
             result['InstanceId'] = self.instance_id
 
+        if self.max_results is not None:
+            result['MaxResults'] = self.max_results
+
+        if self.next_token is not None:
+            result['NextToken'] = self.next_token
+
         result['Tag'] = []
         if self.tag is not None:
             for k1 in self.tag:
@@ -49,6 +61,12 @@ class OnsTopicListRequest(DaraModel):
         m = m or dict()
         if m.get('InstanceId') is not None:
             self.instance_id = m.get('InstanceId')
+
+        if m.get('MaxResults') is not None:
+            self.max_results = m.get('MaxResults')
+
+        if m.get('NextToken') is not None:
+            self.next_token = m.get('NextToken')
 
         self.tag = []
         if m.get('Tag') is not None:
@@ -67,17 +85,17 @@ class OnsTopicListRequestTag(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The key of the tag that is attached to the topics you want to query. This parameter is not required. If you configure this parameter, you must also configure the **Value** parameter.**** If you include the Key and Value parameters in a request, this operation queries only the topics that use the specified tag. If you do not include these parameters in a request, this operation queries all topics that you can access.
+        # The tag key of the topic. **Key** and **Value** must be both specified or both left empty. If both are specified, topics are filtered based on the tag. If neither is specified, all topics are queried.
         # 
-        # *   The value of this parameter cannot be an empty string.
-        # *   A tag value can be up to 128 characters in length and cannot start with `acs:` or `aliyun`. It cannot contain `http://` or `https://`.
+        # - If this parameter is specified, the value cannot be an empty string.
+        # - The value can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`, or contain `http://` or `https://`.
         # 
         # This parameter is required.
         self.key = key
-        # The value of the tag that is attached to the topics you want to query. This parameter is not required. If you configure this parameter, you must also configure the **Key** parameter.**** If you include the Key and Value parameters in a request, this operation queries only the topics that use the specified tag. If you do not include these parameters in a request, this operation queries all topics that you can access.
+        # The tag value of the topic. **Key** and **Value** must be both specified or both left empty. If both are specified, topics are filtered based on the tag. If neither is specified, all topics are queried.
         # 
-        # *   The value of this parameter can be an empty string.
-        # *   A tag key can be up to 128 characters in length and cannot contain `http://` or `https://`. It cannot start with `acs:` or `aliyun`.
+        # - If this parameter is specified, the value can be an empty string.
+        # - The value can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`, or contain `http://` or `https://`.
         # 
         # This parameter is required.
         self.value = value

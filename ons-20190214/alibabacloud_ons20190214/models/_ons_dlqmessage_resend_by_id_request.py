@@ -11,13 +11,13 @@ class OnsDLQMessageResendByIdRequest(DaraModel):
         instance_id: str = None,
         msg_id: str = None,
     ):
-        # The ID of the consumer group in which you want to query dead-letter messages.
+        # The ID of the consumer group.
         # 
         # This parameter is required.
         self.group_id = group_id
-        # The ID of the instance in which the dead-letter message you want to query resides.
+        # The ID of the instance corresponding to the message to be queried.
         self.instance_id = instance_id
-        # The ID of the dead-letter message that you want to send to a consumer group for consumption.
+        # The ID of the message.
         # 
         # This parameter is required.
         self.msg_id = msg_id

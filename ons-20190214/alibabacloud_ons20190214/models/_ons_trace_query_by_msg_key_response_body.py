@@ -10,9 +10,9 @@ class OnsTraceQueryByMsgKeyResponseBody(DaraModel):
         query_id: str = None,
         request_id: str = None,
     ):
-        # The ID of the query task. You can call the [OnsTraceGetResult](https://help.aliyun.com/document_detail/59832.html) operation to query the details of the message trace based on the task ID.
+        # The ID of the query task. You must call the [OnsTraceGetResult](https://help.aliyun.com/document_detail/59832.html) operation with this task ID to obtain the detailed results.
         self.query_id = query_id
-        # The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+        # The ID of the request. This is a common parameter. Each request has a unique ID that you can use to troubleshoot and locate issues.
         self.request_id = request_id
 
     def validate(self):

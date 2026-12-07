@@ -10,11 +10,11 @@ class OnsGroupDeleteRequest(DaraModel):
         group_id: str = None,
         instance_id: str = None,
     ):
-        # The ID of the consumer group that you want to delete.
+        # The ID of the consumer group to be deleted.
         # 
         # This parameter is required.
         self.group_id = group_id
-        # The ID of the ApsaraMQ for RocketMQ instance to which the specified consumer group belongs.
+        # The ID of the instance to which the group to be deleted belongs.
         self.instance_id = instance_id
 
     def validate(self):

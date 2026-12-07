@@ -13,9 +13,9 @@ class OnsConsumerGetConnectionResponseBody(DaraModel):
         data: main_models.OnsConsumerGetConnectionResponseBodyData = None,
         request_id: str = None,
     ):
-        # The data returned.
+        # The response data structure.
         self.data = data
-        # The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+        # The request ID. This is a common parameter. Each request has a unique ID that can be used to troubleshoot and locate issues.
         self.request_id = request_id
 
     def validate(self):
@@ -53,6 +53,9 @@ class OnsConsumerGetConnectionResponseBodyData(DaraModel):
         message_model: str = None,
     ):
         self.connection_list = connection_list
+        # The consumption mode. Valid values:
+        # - CLUSTERING: clustered consumption.
+        # - BROADCASTING: broadcast consumption.
         self.message_model = message_model
 
     def validate(self):

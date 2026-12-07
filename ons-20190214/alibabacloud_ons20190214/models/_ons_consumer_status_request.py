@@ -12,24 +12,23 @@ class OnsConsumerStatusRequest(DaraModel):
         instance_id: str = None,
         need_jstack: bool = None,
     ):
-        # Specifies whether to query the details of the consumer group. Valid values:
+        # Specifies whether to query detailed information. Valid values:
         # 
-        # *   **true**: The details of the consumer group are queried. You can obtain details from the **ConsumerConnectionInfoList** and **DetailInTopicList** response parameters.
-        # *   **false**: The details of the consumer group are not queried. The values of the **ConsumerConnectionInfoList** and **DetailInTopicList** response parameters are empty. This value is the default value of the Detail parameter.
+        # - **true**: Queries detailed information. You can obtain the **ConsumerConnectionInfoList** and **DetailInTopicList** response parameters.
+        # 
+        # - **false**: Does not query detailed information. The **ConsumerConnectionInfoList** and **DetailInTopicList** response parameters are empty. This is the default value.
         self.detail = detail
-        # The ID of the consumer group whose details you want to query.
+        # The ID of the consumer group to query.
         # 
         # This parameter is required.
         self.group_id = group_id
-        # The ID of the instance to which the consumer group belongs.
+        # The instance ID corresponding to the group ID to query.
         self.instance_id = instance_id
-        # Specifies whether to query the information about thread stack traces. Valid values:
+        # Specifies whether to print Jstack information. Valid values:
+        # - **true**: Prints Jstack information. You can obtain the stack information from the **Jstack** response parameter.
+        #  > To print Jstack information, make sure that the **Detail** request parameter is set to **true**.
         # 
-        # *   **true**: The information about thread stack traces is queried. You can obtain the information from the **Jstack** response parameter.
-        # 
-        # > If you want to obtain the information about thread stack traces, make sure that the **Detail** parameter in the request is set to **true**.
-        # 
-        # *   **false**: The information about thread stack traces is not queried. The value of the **Jstack** response parameter is empty. This value is the default value of the NeedJstack parameter.
+        # - **false**: Does not print Jstack information. The **Jstack** response parameter is empty. This is the default value.
         self.need_jstack = need_jstack
 
     def validate(self):

@@ -11,16 +11,17 @@ class OnsConsumerAccumulateRequest(DaraModel):
         group_id: str = None,
         instance_id: str = None,
     ):
-        # Specifies whether to query the details of each topic to which the consumer group subscribes. Valid values:
+        # Specifies whether to query the details of each topic. Valid values:
         # 
-        # *   **true**: The details of each topic are queried. You can obtain the details from the **DetailInTopicList** response parameter.
-        # *   **false**: The details of each topic are not queried. This is the default value. If you use this value, the value of the **DetailInTopicList** response parameter is empty.
+        # - **true**: queries the details and returns the details of the **DetailInTopicList** parameter.
+        # 
+        # - **false**: does not query the details. This is the default value. The **DetailInTopicList** parameter is empty.
         self.detail = detail
-        # The ID of the consumer group.
+        # The ID of the consumer group to query.
         # 
         # This parameter is required.
         self.group_id = group_id
-        # The ID of the instance.
+        # The instance ID.
         self.instance_id = instance_id
 
     def validate(self):

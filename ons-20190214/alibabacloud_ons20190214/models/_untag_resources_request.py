@@ -15,23 +15,25 @@ class UntagResourcesRequest(DaraModel):
         resource_type: str = None,
         tag_key: List[str] = None,
     ):
-        # Specifies whether to remove all tags that are attached to the specified resource. This parameter takes effect only if the **TagKey** parameter is empty. Default value: **false**.
+        # Specifies whether to delete all tags that are attached to the resource. This parameter is valid only when the **TagKey** parameter is not set in the request. The default value is **false**.
         self.all = all
-        # This parameter is required when you detach tags from a topic or a group.
+        # This parameter is required to detach tags from topics and group IDs.
         self.instance_id = instance_id
-        # The resource IDs.
+        # A list of resource IDs.
         # 
         # This parameter is required.
         self.resource_id = resource_id
-        # The type of the resource from which you want to detach tags. Valid values:
+        # The type of the resource. This is an enumeration. Supported resource types:
         # 
-        # *   **INSTANCE**
-        # *   **TOPIC**
-        # *   **GROUP**
+        # - **INSTANCE**
+        # 
+        # - **TOPIC**
+        # 
+        # - **GROUP**
         # 
         # This parameter is required.
         self.resource_type = resource_type
-        # The tag keys of the resource.
+        # A list of tag keys of the resource.
         self.tag_key = tag_key
 
     def validate(self):

@@ -13,9 +13,9 @@ class OnsMessageDetailResponseBody(DaraModel):
         data: main_models.OnsMessageDetailResponseBodyData = None,
         request_id: str = None,
     ):
-        # The data returned.
+        # The query result.
         self.data = data
-        # The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+        # A common parameter. The ID of the request. Each request has a unique ID. Use this ID to troubleshoot issues.
         self.request_id = request_id
 
     def validate(self):
@@ -63,29 +63,29 @@ class OnsMessageDetailResponseBodyData(DaraModel):
         store_timestamp: int = None,
         topic: str = None,
     ):
-        # The string that is obtained after the message body is encrypted by using the Base 64 algorithm.
+        # The message body, which is a Base64-encoded string.
         self.body = body
         # The cyclic redundancy check (CRC) value of the message body.
         self.body_crc = body_crc
-        # The information about the message body.
+        # The content of the message body.
         self.body_str = body_str
-        # The producer instance that generated the message.
+        # The client instance that generated the message.
         self.born_host = born_host
-        # The timestamp that indicates the point in time when the message was generated. Unit: milliseconds.
+        # The UNIX timestamp when the message was generated. Unit: milliseconds.
         self.born_timestamp = born_timestamp
-        # The ID of the ApsaraMQ for RocketMQ Instance.
+        # The ID of the ApsaraMQ for RocketMQ instance.
         self.instance_id = instance_id
-        # The ID of the message.
+        # The message ID.
         self.msg_id = msg_id
-        # The attributes of the message.
+        # The list of message attributes.
         self.property_list = property_list
-        # The number of retries that ApsaraMQ for RocketMQ performed to send the message to consumers.
+        # The number of times the message consumption is retried.
         self.reconsume_times = reconsume_times
-        # The ApsaraMQ for RocketMQ broker that stores the message.
+        # The server instance where the message is stored.
         self.store_host = store_host
         # The size of the message. Unit: KB.
         self.store_size = store_size
-        # The timestamp that indicates the point in time when the ApsaraMQ for RocketMQ broker stored the message. Unit: milliseconds.
+        # The UNIX timestamp when the message was stored on the server-side. Unit: milliseconds.
         self.store_timestamp = store_timestamp
         # The topic to which the message belongs.
         self.topic = topic
@@ -196,17 +196,21 @@ class OnsMessageDetailResponseBodyDataPropertyList(DaraModel):
         name: str = None,
         value: str = None,
     ):
-        # The name of the attribute. Valid values:
+        # The message attribute. Valid values:
         # 
-        # *   **TRACE_ON**: indicates whether the trace of the message exists.
-        # *   **MSG_REGION**: The region ID of the instance to which the topic belongs.
-        # *   **__MESSAGE_DECODED_TIME**: The time when the message was decoded.
-        # *   **__BORNHOST**: The IP address of the producer client.
-        # *   **UNIQ_KEY**: The ID of the message.
+        # - **TRACE_ON**: Indicates whether a message trace exists.
         # 
-        # For information about the terms that are used in ApsaraMQ for RocketMQ, see [Terms](https://help.aliyun.com/document_detail/29533.html).
+        # - **MSG_REGION**: The region ID of the instance that contains the message topic.
+        # 
+        # - **__MESSAGE_DECODED_TIME**: The time when the message was decoded.
+        # 
+        # - **__BORNHOST**: The IP address of the producer client.
+        # 
+        # - **UNIQ_KEY**: The unique identifier of the message. This is the message ID.
+        # 
+        # For more information, see [Terms](https://help.aliyun.com/document_detail/29533.html).
         self.name = name
-        # The value of the attribute.
+        # The value of the message attribute.
         self.value = value
 
     def validate(self):

@@ -10,9 +10,9 @@ class OnsTopicStatusRequest(DaraModel):
         instance_id: str = None,
         topic: str = None,
     ):
-        # The ID of the instance that contains the topic you want to query.
+        # The instance ID corresponding to the topic to query.
         self.instance_id = instance_id
-        # The name of the topic that you want to query.
+        # The name of the topic to query.
         # 
         # This parameter is required.
         self.topic = topic

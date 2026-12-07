@@ -13,9 +13,9 @@ class OnsTrendGroupOutputTpsResponseBody(DaraModel):
         data: main_models.OnsTrendGroupOutputTpsResponseBodyData = None,
         request_id: str = None,
     ):
-        # The data returned.
+        # The returned data.
         self.data = data
-        # The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use the ID to troubleshoot issues.
+        # The ID of the request. This is a common parameter. Each request has a unique ID that you can use to troubleshoot issues.
         self.request_id = request_id
 
     def validate(self):
@@ -57,9 +57,9 @@ class OnsTrendGroupOutputTpsResponseBodyData(DaraModel):
         self.records = records
         # The name of the table.
         self.title = title
-        # The unit of the timestamp.
+        # The unit of the x-axis. The time is measured in ms.
         self.xunit = xunit
-        # The total number of messages.
+        # The unit of the y-axis. The value can be the number of consumed messages (msg) or the TPS for message consumption (msg/min).
         self.yunit = yunit
 
     def validate(self):

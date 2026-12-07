@@ -11,13 +11,13 @@ class OnsMessageTraceRequest(DaraModel):
         msg_id: str = None,
         topic: str = None,
     ):
-        # The ID of the instance to which the message you want to query belongs.
+        # The ID of the instance to which the message belongs.
         self.instance_id = instance_id
-        # The ID of the message that you want to query.
+        # The ID of the message whose trace you want to query. This is the message ID.
         # 
         # This parameter is required.
         self.msg_id = msg_id
-        # The topic to which the message belongs.
+        # The topic of the message.
         # 
         # This parameter is required.
         self.topic = topic

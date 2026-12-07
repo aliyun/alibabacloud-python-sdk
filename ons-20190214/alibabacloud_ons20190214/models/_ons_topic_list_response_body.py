@@ -11,10 +11,13 @@ class OnsTopicListResponseBody(DaraModel):
     def __init__(
         self,
         data: main_models.OnsTopicListResponseBodyData = None,
+        next_token: str = None,
         request_id: str = None,
     ):
         self.data = data
-        # The ID of the request. This is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+        # The next token. If this parameter is empty, no next page exists. The client uses this value as the NextToken parameter for the next request.
+        self.next_token = next_token
+        # The common parameter. Each request ID is a unique parameter that remains active for troubleshooting and locating issues.
         self.request_id = request_id
 
     def validate(self):
@@ -29,6 +32,9 @@ class OnsTopicListResponseBody(DaraModel):
         if self.data is not None:
             result['Data'] = self.data.to_map()
 
+        if self.next_token is not None:
+            result['NextToken'] = self.next_token
+
         if self.request_id is not None:
             result['RequestId'] = self.request_id
 
@@ -39,6 +45,9 @@ class OnsTopicListResponseBody(DaraModel):
         if m.get('Data') is not None:
             temp_model = main_models.OnsTopicListResponseBodyData()
             self.data = temp_model.from_map(m.get('Data'))
+
+        if m.get('NextToken') is not None:
+            self.next_token = m.get('NextToken')
 
         if m.get('RequestId') is not None:
             self.request_id = m.get('RequestId')

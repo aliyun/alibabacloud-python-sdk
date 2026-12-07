@@ -9,7 +9,7 @@ class OnsGroupDeleteResponseBody(DaraModel):
         self,
         request_id: str = None,
     ):
-        # The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+        # The request ID. This is a common parameter. Each request has a unique ID that you can use to troubleshoot and locate issues.
         self.request_id = request_id
 
     def validate(self):

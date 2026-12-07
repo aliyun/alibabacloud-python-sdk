@@ -13,17 +13,17 @@ class OnsMessagePushRequest(DaraModel):
         msg_id: str = None,
         topic: str = None,
     ):
-        # The ID of the consumer client. You can call the [OnsConsumerGetConnection](https://help.aliyun.com/document_detail/29598.html) operation to query client IDs.
+        # The ID of the consumer instance. Call the [OnsConsumerGetConnection](https://help.aliyun.com/document_detail/29598.html) operation to obtain this ID.
         # 
         # This parameter is required.
         self.client_id = client_id
-        # The ID of the consumer group. For information about what a consumer group is, see [Terms](https://help.aliyun.com/document_detail/29533.html).
+        # The group ID. For more information, see [Terms](https://help.aliyun.com/document_detail/29533.html).
         # 
         # This parameter is required.
         self.group_id = group_id
-        # The ID of the ApsaraMQ for RocketMQ instance to which the specified consumer group belongs.
+        # The ID of the instance that contains the message that you want to push.
         self.instance_id = instance_id
-        # The ID of the message.
+        # The message ID.
         # 
         # This parameter is required.
         self.msg_id = msg_id

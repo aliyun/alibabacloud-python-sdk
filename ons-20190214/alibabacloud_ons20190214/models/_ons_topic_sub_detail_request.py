@@ -10,11 +10,11 @@ class OnsTopicSubDetailRequest(DaraModel):
         instance_id: str = None,
         topic: str = None,
     ):
-        # The ID of the instance that contains the topic you want to query.
+        # The ID of the instance to which the topic to query belongs.
         # 
         # This parameter is required.
         self.instance_id = instance_id
-        # The name of the topic that you want to query.
+        # The topic to query.
         # 
         # This parameter is required.
         self.topic = topic

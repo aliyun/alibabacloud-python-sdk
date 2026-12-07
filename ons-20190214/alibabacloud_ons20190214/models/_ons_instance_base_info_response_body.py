@@ -11,9 +11,9 @@ class OnsInstanceBaseInfoResponseBody(DaraModel):
         instance_base_info: main_models.OnsInstanceBaseInfoResponseBodyInstanceBaseInfo = None,
         request_id: str = None,
     ):
-        # The information about the instance.
+        # The instance information object.
         self.instance_base_info = instance_base_info
-        # The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+        # The common parameter. The ID of each request is unique and can be used for troubleshooting and locating issues.
         self.request_id = request_id
 
     def validate(self):
@@ -62,53 +62,63 @@ class OnsInstanceBaseInfoResponseBodyInstanceBaseInfo(DaraModel):
         sp_instance_id: str = None,
         sp_instance_type: int = None,
     ):
-        # The time when the instance was created. The value of this parameter is a UNIX timestamp in milliseconds.
+        # The time when the instance was created.
+        # The value of this parameter is a UNIX timestamp in milliseconds.
         self.create_time = create_time
-        # The endpoints used to access ApsaraMQ for RocketMQ over different protocols.
+        # The endpoints for different protocols.
         self.endpoints = endpoints
-        # Indicates whether the instance uses a namespace. Valid values:
+        # Specifies whether the instance has a namespace. Valid values:
         # 
-        # *   **true**: The instance uses a separate namespace. The name of each resource must be unique in the instance. The names of resources in different instances can be the same.
-        # *   **false**: The instance does not use a separate namespace. The name of each resource must be globally unique within the instance and across all instances.
+        # - **true**: The instance has an independent namespace. Resource names must be unique within the instance but can be duplicated across instances.
+        # 
+        # - **false**: The instance does not have an independent namespace. Resource names must be globally unique within and across instances.
         self.independent_naming = independent_naming
-        # The ID of the instance
+        # The instance ID.
         self.instance_id = instance_id
         # The name of the instance.
         # 
         # The name must be 3 to 64 characters in length and can contain letters, digits, hyphens (-), and underscores (_).
         self.instance_name = instance_name
-        # The status of the instance. Valid values:
+        # The instance status. Valid values:
         # 
-        # *   **0**: The instance is being deployed. This value is valid only for Enterprise Platinum Edition instances.
-        # *   **2**: The instance has overdue payments. This value is valid only for Standard Edition instances.
-        # *   **5**: The instance is running. This value is valid for Standard Edition instances and Enterprise Platinum Edition instances.
-        # *   **7**: The instance is being upgraded and is running. This value is valid only for Enterprise Platinum Edition instances.
+        # - **0**: The Enterprise Platinum Edition instance is in deployment.
+        # 
+        # - **2**: The standard instance has an overdue payment.
+        # 
+        # - **5**: The standard instance or Enterprise Platinum Edition instance is running.
+        # 
+        # - **7**: The Enterprise Platinum Edition instance is being upgraded and is active.
         self.instance_status = instance_status
-        # The instance type. Valid values:
+        # The type of the instance. Valid values:
         # 
-        # *   **1**: Standard Edition instances that use the pay-as-you-go billing method.
-        # *   **2**: Enterprise Platinum Edition instances that use the subscription billing method.
+        # - **1**: standard (pay-as-you-go) instance
         # 
-        # For information about the editions and specifications of ApsaraMQ for RocketMQ instances, see [Instance editions](https://help.aliyun.com/document_detail/185261.html).
+        # - **2**: Enterprise Platinum Edition (subscription) instance
+        # 
+        # For more information about the instance types and specifications of ApsaraMQ for RocketMQ, see [Instance specifications](https://help.aliyun.com/document_detail/185261.html).
         self.instance_type = instance_type
-        # The maximum messaging transactions per second (TPS). Valid values: 5000, 10000, 20000, 50000, 100000, 200000, 300000, 500000, 800000, and 1000000.
+        # The maximum transactions per second (TPS) for sending and receiving messages. Valid values:
+        # 5000, 10000, 20000, 50000, 100000, 200000, 300000, 500000, 800000, and 1000000.
         # 
-        # You can view the details about messaging TPS on the buy page of ApsaraMQ for RocketMQ.
-        # 
-        # > This parameter is available only to the ApsaraMQ for RocketMQ Enterprise Platinum Edition instances.
+        # For more information, see the buy page.
+        # > This parameter applies only to ApsaraMQ for RocketMQ Enterprise Platinum Edition instances.
         self.max_tps = max_tps
-        # The time when the Enterprise Platinum Edition instance expires.
+        # The expiration time of the Enterprise Platinum Edition instance.
         self.release_time = release_time
-        # The description of the instance.
+        # The remarks.
         self.remark = remark
+        # Specifies whether the classic network is supported. Valid values:
+        # 0: Unknown
+        # 1: Supported
+        # 2: Not supported
         self.support_classic = support_classic
-        # The maximum number of topics that can be created on the instance. Valid values: 25, 50, 100, 300, and 500.
-        # 
-        # > This parameter is available only to the ApsaraMQ for RocketMQ Enterprise Platinum Edition instances.
+        # The maximum number of topics that can be created in the instance. Valid values:
+        # 25, 50, 100, 300, and 500.
+        # > This parameter applies only to ApsaraMQ for RocketMQ Enterprise Platinum Edition instances.
         self.topic_capacity = topic_capacity
         # The commodity ID of the instance.
         self.sp_instance_id = sp_instance_id
-        # The commodity type of the instance.
+        # The sales type of the instance.
         self.sp_instance_type = sp_instance_type
 
     def validate(self):
@@ -220,24 +230,20 @@ class OnsInstanceBaseInfoResponseBodyInstanceBaseInfoEndpoints(DaraModel):
         tcp_endpoint: str = None,
         tcp_internet_endpoint: str = None,
     ):
-        # The private HTTP endpoint of the instance.
+        # The internal endpoint for the HTTP protocol.
         self.http_internal_endpoint = http_internal_endpoint
-        # The public HTTP endpoint of the instance.
+        # The public endpoint for the HTTP protocol.
         self.http_internet_endpoint = http_internet_endpoint
-        # The public HTTPS endpoint of the instance.
+        # The public endpoint for the HTTPS protocol.
         self.http_internet_secure_endpoint = http_internet_secure_endpoint
-        # The private TCP endpoint of the instance.
+        # The internal endpoint for the TCP protocol.
         self.tcp_endpoint = tcp_endpoint
-        # The public TCP endpoint of the instance.
-        # 
-        # *   Only instances that are deployed in the China (Chengdu), China (Qingdao), or China (Shenzhen) region can be accessed by using public TCP endpoints.
-        # 
-        # *   Before you use a public TCP endpoint, make sure that your client SDK meets the following requirements:
-        # 
-        #     *   TCP client SDK for Java: V2.0.0.Final or later For more information, see [Release notes for the SDK for Java](https://help.aliyun.com/document_detail/325569.html).
-        #     *   TCP client SDK for C++: V3.0.0 or later For more information, see [Release notes for the SDK for C++](https://help.aliyun.com/document_detail/325570.html).
-        # 
-        # *   You are charged for Internet traffic when you use a public TCP endpoint. For more information, see [Internet traffic fee](https://help.aliyun.com/document_detail/325571.html).
+        # The public endpoint for the TCP protocol.
+        # - Only instances in the China (Chengdu), China (Qingdao), or China (Shenzhen) region support public endpoints for the TCP protocol.
+        # - To use a public endpoint for the TCP protocol, you must upgrade the client SDK to the corresponding version:
+        #      - TCP SDK for Java: version 2.0.0.Final or later. For more information, see [Release notes for TCP SDK for Java](https://help.aliyun.com/document_detail/325569.html).
+        #      - TCP SDK for C++: version 3.0.0 or later. For more information, see [Release notes for TCP SDK for C++](https://help.aliyun.com/document_detail/325570.html).
+        # - You are charged for Internet traffic when you use a public endpoint for the TCP protocol. For more information about billing, see [Internet traffic fees](https://help.aliyun.com/document_detail/325571.html).
         self.tcp_internet_endpoint = tcp_internet_endpoint
 
     def validate(self):

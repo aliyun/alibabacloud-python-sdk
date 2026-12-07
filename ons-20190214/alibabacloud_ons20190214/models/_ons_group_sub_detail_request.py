@@ -10,11 +10,11 @@ class OnsGroupSubDetailRequest(DaraModel):
         group_id: str = None,
         instance_id: str = None,
     ):
-        # The ID of the consumer group that you want to query.
+        # The ID of the group to query.
         # 
         # This parameter is required.
         self.group_id = group_id
-        # The ID of the instance to which the consumer group you want to query belongs.
+        # The instance ID to which the group ID to query belongs.
         # 
         # This parameter is required.
         self.instance_id = instance_id

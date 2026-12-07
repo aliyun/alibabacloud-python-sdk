@@ -11,13 +11,13 @@ class OnsTraceGetResultRequest(DaraModel):
         query_id: str = None,
         topic: str = None,
     ):
-        # The ID of the instance to which the message you want to query belongs.
+        # The ID of the instance that contains the message you want to query.
         self.instance_id = instance_id
-        # The ID of the task that was created to query the trace of the message.
+        # The ID of the task for which to fetch the message trace query results.
         # 
         # This parameter is required.
         self.query_id = query_id
-        # The topic to which the message belongs.
+        # The topic of the message you want to query.
         self.topic = topic
 
     def validate(self):

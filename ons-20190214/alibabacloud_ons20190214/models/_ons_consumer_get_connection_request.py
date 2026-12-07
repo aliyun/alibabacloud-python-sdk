@@ -10,11 +10,11 @@ class OnsConsumerGetConnectionRequest(DaraModel):
         group_id: str = None,
         instance_id: str = None,
     ):
-        # The ID of the consumer group whose client connection status you want to query.
+        # The ID of the group.
         # 
         # This parameter is required.
         self.group_id = group_id
-        # The ID of the instance to which the consumer group belongs.
+        # The instance ID corresponding to the group ID.
         self.instance_id = instance_id
 
     def validate(self):

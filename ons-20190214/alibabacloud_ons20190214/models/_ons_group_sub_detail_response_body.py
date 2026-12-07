@@ -13,9 +13,9 @@ class OnsGroupSubDetailResponseBody(DaraModel):
         data: main_models.OnsGroupSubDetailResponseBodyData = None,
         request_id: str = None,
     ):
-        # The data returned.
+        # The returned Data object.
         self.data = data
-        # The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+        # The common parameter. The ID of each request is unique and can be used to troubleshoot and locate issues.
         self.request_id = request_id
 
     def validate(self):
@@ -54,16 +54,17 @@ class OnsGroupSubDetailResponseBodyData(DaraModel):
         online: bool = None,
         subscription_data_list: main_models.OnsGroupSubDetailResponseBodyDataSubscriptionDataList = None,
     ):
-        # The ID of the consumer group that you want to query.
+        # The ID of the group to query.
         self.group_id = group_id
         # The consumption mode. Valid values:
         # 
-        # *   **CLUSTERING**: the clustering consumption mode
-        # *   **BROADCASTING**: the broadcasting consumption mode
+        # - **CLUSTERING**: Cluster subscription.
         # 
-        # For more information about consumption modes, see [Clustering consumption and broadcasting consumption](https://help.aliyun.com/document_detail/43163.html).
+        # - **BROADCASTING**: Broadcast subscription.
+        # 
+        # For more information about consumption modes, see [Cluster consumption and broadcast consumption](https://help.aliyun.com/document_detail/43163.html).
         self.message_model = message_model
-        # Indicates whether consumers in the group are online.
+        # Indicates whether the consumer is online.
         self.online = online
         self.subscription_data_list = subscription_data_list
 

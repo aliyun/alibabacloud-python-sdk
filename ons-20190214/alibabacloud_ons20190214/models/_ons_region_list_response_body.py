@@ -14,7 +14,7 @@ class OnsRegionListResponseBody(DaraModel):
         request_id: str = None,
     ):
         self.data = data
-        # The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+        # The unique ID of the request. This is a common parameter. Use this ID to troubleshoot and locate issues.
         self.request_id = request_id
 
     def validate(self):

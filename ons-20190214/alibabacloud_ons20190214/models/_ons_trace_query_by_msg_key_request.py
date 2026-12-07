@@ -13,21 +13,21 @@ class OnsTraceQueryByMsgKeyRequest(DaraModel):
         msg_key: str = None,
         topic: str = None,
     ):
-        # The start of the time range to query. The value of this parameter is a UNIX timestamp in milliseconds.
+        # The beginning of the time range to query. The value is a UNIX timestamp in milliseconds.
         # 
         # This parameter is required.
         self.begin_time = begin_time
-        # The end of the time range to query. The value of this parameter is a UNIX timestamp in milliseconds.
+        # The end of the time range to query. The value is a UNIX timestamp in milliseconds.
         # 
         # This parameter is required.
         self.end_time = end_time
-        # The ID of the ApsaraMQ for RocketMQ instance that contains the specified topic.
+        # The ID of the instance to which the topic of the message belongs.
         self.instance_id = instance_id
-        # The key of the message that you want to query.
+        # The message key of the message to query.
         # 
         # This parameter is required.
         self.msg_key = msg_key
-        # The topic that contains the message you want to query.
+        # The topic of the message to query.
         # 
         # This parameter is required.
         self.topic = topic

@@ -12,30 +12,35 @@ class OnsTopicCreateRequest(DaraModel):
         remark: str = None,
         topic: str = None,
     ):
-        # The ID of the instance in which you want to create the topic.
+        # The ID of the instance where the topic resides.
         self.instance_id = instance_id
-        # The type of messages that you want to publish to the topic. Valid values:
+        # The message type. Valid values:
         # 
-        # *   **0**: normal messages
-        # *   **1**: partitionally ordered messages
-        # *   **2**: globally ordered messages
-        # *   **4**: transactional messages
-        # *   **5**: scheduled or delayed messages
+        # - **0**: Normal message
         # 
-        # For more information about message types, see [Message types](https://help.aliyun.com/document_detail/155952.html).
+        # - **1**: Partitionally ordered message
+        # 
+        # - **4**: Transactional message
+        # 
+        # - **5**: Scheduled and delayed message
+        # 
+        # For more information, see [Message types](https://help.aliyun.com/document_detail/155952.html).
         # 
         # This parameter is required.
         self.message_type = message_type
-        # The description of the topic that you want to create.
+        # The description of the topic.
         self.remark = remark
-        # The name of the topic that you want to create. The name must meet the following rules:
+        # The name of the topic to create. The name must meet the following requirements:
         # 
-        # *   The name must be 3 to 64 characters in length and can contain letters, digits, hyphens (-), and underscores (_).
-        # *   The topic name cannot start with CID or GID because CID and GID are reserved prefixes for group IDs.
-        # *   If the ApsaraMQ for RocketMQ instance in which you want to create the topic uses a namespace, the topic name must be unique in the instance. The topic name cannot be the same as an existing topic name or a group ID in the instance. The topic name can be the same as a topic name or a group ID in another instance that uses a different namespace. For example, if Instance A and Instance B use different namespaces, a topic name in Instance A can be the same as a topic name or a group ID in Instance B.
-        # *   If the instance in which you want to create the topic does not use a namespace, the topic name must be globally unique across instances and regions. The topic name cannot be the same as an existing topic name or group ID in all ApsaraMQ for RocketMQ instances that belong to your Alibaba Cloud account.
+        # - The name must be 3 to 64 characters long. It can contain only letters, digits, hyphens (-), and underscores (_).
         # 
-        # > To check whether an instance uses a namespace, log on to the ApsaraMQ for RocketMQ console, go to the **Instance Details** page, and then view the value of the Namespace field in the **Basic Information** section.
+        # - The name cannot start with CID or GID. These prefixes are reserved for group IDs.
+        # 
+        # - If the instance has a namespace, the topic name must be unique within the instance. The name cannot match an existing topic name or group ID in the same instance. However, topic names can be reused across different instances. For example, a topic in instance A can have the same name as a topic in instance B.
+        # 
+        # - If the instance does not have a namespace, the topic name must be globally unique across all instances and regions. The name cannot match any existing topic name or group ID.
+        # 
+        # > To check if an instance has a namespace, go to the **Instance Details** page in the ApsaraMQ for RocketMQ console. The information is in the **Basic Information** section.
         # 
         # This parameter is required.
         self.topic = topic

@@ -13,9 +13,9 @@ class OnsConsumerAccumulateResponseBody(DaraModel):
         data: main_models.OnsConsumerAccumulateResponseBodyData = None,
         request_id: str = None,
     ):
-        # The message accumulation information about topics to which the specified consumer subscribes.
+        # The message consumption backlog of the specified consumer.
         self.data = data
-        # The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+        # The common parameter. Each request has a unique ID that can be used for troubleshooting and locating issues.
         self.request_id = request_id
 
     def validate(self):
@@ -56,19 +56,24 @@ class OnsConsumerAccumulateResponseBodyData(DaraModel):
         online: bool = None,
         total_diff: int = None,
     ):
-        # The transactions per second (TPS) for message consumption performed by consumers in the group.
+        # The total transactions per second (TPS) of messages received by the consumer instance group under the group ID.
         self.consume_tps = consume_tps
-        # The consumption latency.
+        # The maximum delay time for message consumption under the group ID. The value is the maximum delay time among all topics to which the group ID subscribes.
+        # 
+        # Unit: milliseconds.
         self.delay_time = delay_time
         self.detail_in_topic_list = detail_in_topic_list
-        # The point in time when the latest message consumed by a consumer in the consumer group was produced.
-        self.last_timestamp = last_timestamp
-        # Indicates whether the consumer group is online. The consumer group is online if one of the consumers in the group is online. Valid values:
+        # The production time of the most recently consumed message in the consumer instance group under the group ID.
         # 
-        # *   **true**: The consumer group is online.
-        # *   **false**: The consumer group is offline.
+        # Unit: UNIX timestamp in milliseconds.
+        self.last_timestamp = last_timestamp
+        # Indicates whether a consumer instance is online under the group ID. If at least one consumer instance is online, the group ID is considered online. Valid values:
+        # 
+        # - **true**: The group ID is online.
+        # 
+        # - **false**: The group ID is offline.
         self.online = online
-        # The total number of accumulated messages in all topics to which the consumer group subscribes.
+        # The total number of backlogged messages for all topics to which the group ID subscribes.
         self.total_diff = total_diff
 
     def validate(self):

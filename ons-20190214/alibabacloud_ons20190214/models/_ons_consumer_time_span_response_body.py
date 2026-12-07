@@ -11,9 +11,9 @@ class OnsConsumerTimeSpanResponseBody(DaraModel):
         data: main_models.OnsConsumerTimeSpanResponseBodyData = None,
         request_id: str = None,
     ):
-        # The data returned.
+        # The query result.
         self.data = data
-        # The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+        # The request ID. This is a common parameter. The ID of each request is unique and can be used to troubleshoot and locate issues.
         self.request_id = request_id
 
     def validate(self):
@@ -53,15 +53,15 @@ class OnsConsumerTimeSpanResponseBodyData(DaraModel):
         min_time_stamp: int = None,
         topic: str = None,
     ):
-        # The most recent point in time when a message in the topic was consumed by the customer group.
+        # The latest time when the current consumer group consumed messages from the topic.
         self.consume_time_stamp = consume_time_stamp
-        # The ID of the instance to which the consumer group belongs.
+        # The instance ID corresponding to the consumer group ID to query.
         self.instance_id = instance_id
-        # The point in time when the most recently stored message was published to the topic.
+        # The production time of the latest message currently stored in the topic.
         self.max_time_stamp = max_time_stamp
-        # The point in time when the earliest stored message was published to the topic.
+        # The production time of the earliest message currently stored in the topic.
         self.min_time_stamp = min_time_stamp
-        # The name of the topic that you want to query.
+        # The topic to query.
         self.topic = topic
 
     def validate(self):

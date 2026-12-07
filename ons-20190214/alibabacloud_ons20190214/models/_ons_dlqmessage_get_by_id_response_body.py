@@ -13,9 +13,9 @@ class OnsDLQMessageGetByIdResponseBody(DaraModel):
         data: main_models.OnsDLQMessageGetByIdResponseBodyData = None,
         request_id: str = None,
     ):
-        # The data returned.
+        # The query result.
         self.data = data
-        # The ID of the request. This parameter is a common parameter. Each request has a unique ID.
+        # The common parameter. The request ID is unique for each request.
         self.request_id = request_id
 
     def validate(self):
@@ -61,26 +61,26 @@ class OnsDLQMessageGetByIdResponseBodyData(DaraModel):
         store_timestamp: int = None,
         topic: str = None,
     ):
-        # The cyclic redundancy check (CRC) value of the message body.
+        # The CRC checksum of the message body.
         self.body_crc = body_crc
-        # The producer instance that generated the message.
+        # The producer instance that generates the message.
         self.born_host = born_host
-        # The timestamp that indicates the point in time when the message was generated. Unit: milliseconds.
+        # The timestamp when the message is generated. Unit: milliseconds.
         self.born_timestamp = born_timestamp
-        # The ID of the instance
+        # The instance ID.
         self.instance_id = instance_id
-        # The ID of the dead-letter message.
+        # The message ID.
         self.msg_id = msg_id
         self.property_list = property_list
-        # The number of retries that were performed to send the message to consumers.
+        # The number of times the message is retried for consumption.
         self.reconsume_times = reconsume_times
-        # The ApsaraMQ for RocketMQ broker that stores the message.
+        # The server instance that stores the message.
         self.store_host = store_host
         # The size of the message. Unit: KB.
         self.store_size = store_size
-        # The timestamp that indicates the point in time when the ApsaraMQ for RocketMQ broker stored the message. Unit: milliseconds.
+        # The timestamp when the message is stored on the server. Unit: milliseconds.
         self.store_timestamp = store_timestamp
-        # The topic to which the message belongs.
+        # The topic of the message.
         self.topic = topic
 
     def validate(self):

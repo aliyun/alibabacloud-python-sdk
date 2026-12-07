@@ -12,28 +12,29 @@ class OnsGroupCreateRequest(DaraModel):
         instance_id: str = None,
         remark: str = None,
     ):
-        # The ID of the consumer group that you want to create. The group ID must meet the following rules:
+        # The ID of the consumer group that you want to create. The value must meet the following requirements:
         # 
-        # *   The group ID must be 2 to 64 characters in length and can contain only letters, digits, hyphens (-), and underscores (_).
-        # *   If the ApsaraMQ for RocketMQ instance in which you want to create the consumer group uses a namespace, the group ID must be unique in the instance. The group ID cannot be the same as an existing group ID or a topic name in the instance. The group ID can be the same as a group ID or a topic name in another instance that uses a different namespace. For example, if Instance A and Instance B use different namespaces, a group ID in Instance A can be the same as a group ID or a topic name in Instance B.
-        # *   If the instance does not use a namespace, the group ID must be globally unique across instances and regions. The group ID cannot be the same as an existing group ID or topic name in ApsaraMQ for RocketMQ instances that belong to your Alibaba Cloud account.
+        # - The value must be 2 to 64 characters in length and can contain only letters, digits, hyphens (-), and underscores (_).
         # 
-        # > 
+        # - If the instance for which you want to create the group has a namespace, the group ID must be unique within the instance. It cannot be the same as an existing group ID or topic name in the instance. Group IDs can be the same across different instances. For example, a group ID in Instance A can be the same as a group ID or a topic name in Instance B.
         # 
-        # *   After the consumer group is created, the group ID cannot be changed.
+        # - If the instance for which you want to create the group does not have a namespace, the group ID must be globally unique across all instances and regions. It cannot be the same as any existing group ID or topic name.
         # 
-        # *   To check whether an instance uses a namespace, log on to the ApsaraMQ for RocketMQ console, go to the **Instance Details** page, and then view the value of the Namespace field in the **Basic Information** section.
+        # > * The group ID cannot be changed after the group is created.
+        # 
+        # - To check whether an instance has a namespace, go to the **Basic Information** section on the **Instance Details** page in the ApsaraMQ for RocketMQ console.
         # 
         # This parameter is required.
         self.group_id = group_id
-        # The protocol over which clients in the consumer group communicate with the ApsaraMQ for RocketMQ broker. All clients in a consumer group communicate with the ApsaraMQ for RocketMQ broker over the same protocol. You must create different groups for TCP clients and HTTP clients. Valid values:
+        # The protocol to which the group ID applies. Group IDs for the TCP and HTTP protocols cannot be used interchangeably. Create a separate group ID for each protocol. Valid values:
         # 
-        # *   **tcp**: Clients in the consumer group consume messages over TCP. This is the default value.
-        # *   **http**: Clients in the consumer group consume messages over HTTP.
+        # - **tcp**: This is the default value. The created group ID applies only to message sending and receiving over the TCP protocol.
+        # 
+        # - **http**: The created group ID applies only to message sending and receiving over the HTTP protocol.
         self.group_type = group_type
-        # The ID of the instance in which you want to create the consumer group.
+        # The ID of the instance to which the group belongs.
         self.instance_id = instance_id
-        # The description of the consumer group.
+        # The remarks on the group.
         self.remark = remark
 
     def validate(self):

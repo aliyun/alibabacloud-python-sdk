@@ -11,9 +11,9 @@ class OnsInstanceCreateResponseBody(DaraModel):
         data: main_models.OnsInstanceCreateResponseBodyData = None,
         request_id: str = None,
     ):
-        # The result returned.
+        # The data returned.
         self.data = data
-        # The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+        # The ID of the request. This ID is unique to each request. You can use this ID to troubleshoot issues.
         self.request_id = request_id
 
     def validate(self):
@@ -50,11 +50,11 @@ class OnsInstanceCreateResponseBodyData(DaraModel):
         instance_id: str = None,
         instance_type: int = None,
     ):
-        # The ID of the instance that you created.
+        # The ID of the created instance.
         self.instance_id = instance_id
-        # The edition of the instance that you created. Valid value:
+        # The type of the created instance. Valid value:
         # 
-        # *   **1**: Standard Edition instances
+        # - **1**: standard instance
         self.instance_type = instance_type
 
     def validate(self):

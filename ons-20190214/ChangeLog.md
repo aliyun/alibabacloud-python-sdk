@@ -1,3 +1,12 @@
+2026-12-07 Version: 3.0.1
+- Update API OnsGroupList: add request parameters MaxResults.
+- Update API OnsGroupList: add request parameters NextToken.
+- Update API OnsGroupList: add response parameters Body.NextToken.
+- Update API OnsTopicList: add request parameters MaxResults.
+- Update API OnsTopicList: add request parameters NextToken.
+- Update API OnsTopicList: add response parameters Body.NextToken.
+
+
 2026-02-12 Version: 3.0.0
 - Update API OnsConsumerStatus: add response parameters Body.Data.ConnectionSet.$.Diff.
 - Update API OnsInstanceBaseInfo: add response parameters Body.InstanceBaseInfo.SupportClassic.

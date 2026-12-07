@@ -11,15 +11,15 @@ class OnsMessageDetailRequest(DaraModel):
         msg_id: str = None,
         topic: str = None,
     ):
-        # The ID of the ApsaraMQ for RocketMQ Instance.
+        # The ID of the ApsaraMQ for RocketMQ instance.
         # 
         # This parameter is required.
         self.instance_id = instance_id
-        # The ID of the message that you want to query.
+        # The ID of the message to query. This is the message ID.
         # 
         # This parameter is required.
         self.msg_id = msg_id
-        # The name of the topic in which the message you want to query is stored.
+        # The topic of the message to query.
         # 
         # This parameter is required.
         self.topic = topic

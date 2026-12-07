@@ -24,7 +24,7 @@ from setuptools import setup, find_packages
 """
 setup module for alibabacloud_ons20190214.
 
-Created on 12/02/2026
+Created on 07/12/2026
 
 @author: Alibaba Cloud SDK
 """
@@ -38,7 +38,8 @@ URL = "https://github.com/aliyun/alibabacloud-python-sdk"
 VERSION = __import__(PACKAGE).__version__
 REQUIRES = [
     "darabonba-core>=1.0.0, <2.0.0",
-    "alibabacloud_tea_openapi>=0.4.3, <1.0.0"
+    "alibabacloud_gateway_pop>=0.0.8, <1.0.0",
+    "alibabacloud_tea_openapi>=0.4.8, <1.0.0"
 ]
 
 LONG_DESCRIPTION = ''

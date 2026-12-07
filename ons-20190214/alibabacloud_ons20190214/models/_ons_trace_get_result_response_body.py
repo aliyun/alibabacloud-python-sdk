@@ -13,9 +13,9 @@ class OnsTraceGetResultResponseBody(DaraModel):
         request_id: str = None,
         trace_data: main_models.OnsTraceGetResultResponseBodyTraceData = None,
     ):
-        # The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+        # The ID of the request. This is a common parameter. Each request has a unique ID that you can use to troubleshoot issues.
         self.request_id = request_id
-        # The details of the message trace.
+        # The details of the query task results.
         self.trace_data = trace_data
 
     def validate(self):
@@ -60,28 +60,30 @@ class OnsTraceGetResultResponseBodyTraceData(DaraModel):
         update_time: int = None,
         user_id: str = None,
     ):
-        # The point in time when the task was created.
+        # The creation time of the query task.
         self.create_time = create_time
-        # The ID of the instance
+        # The instance ID.
         self.instance_id = instance_id
-        # The ID of the message that is queried.
+        # The message ID that corresponds to the query task.
         self.msg_id = msg_id
-        # The key of the message that is queried.
+        # The message key that corresponds to the query task.
         self.msg_key = msg_key
-        # The ID of the task.
+        # The ID of the query task.
         self.query_id = query_id
-        # The status of the task. Valid values:
+        # The result of the query task. Valid values:
         # 
-        # *   **finish**: The task is complete.
-        # *   **working**: The task is in progress.
-        # *   **removed**: The task is deleted.
+        # - **finish**: The query is complete.
+        # 
+        # - **working**: The query is in progress.
+        # 
+        # - **removed**: The task is deleted.
         self.status = status
-        # The topic in which the message is stored.
+        # The topic of the query task.
         self.topic = topic
         self.trace_list = trace_list
-        # The most recent point in time when the task was updated.
+        # The last update time of the query task.
         self.update_time = update_time
-        # The ID of the user who created the task.
+        # The ID of the user who initiated the query.
         self.user_id = user_id
 
     def validate(self):

@@ -11,16 +11,17 @@ class OnsGroupConsumerUpdateRequest(DaraModel):
         instance_id: str = None,
         read_enable: bool = None,
     ):
-        # The ID of the consumer group for which you want to configure read permissions.
+        # The ID of the group to configure.
         # 
         # This parameter is required.
         self.group_id = group_id
-        # The ID of the instance to which the consumer group you want to configure belongs.
+        # The instance ID associated with the group ID to configure.
         self.instance_id = instance_id
-        # Specifies whether to authorize the consumer group to read messages. Valid values:
+        # Specifies whether the consumer cluster associated with the group ID has the permission to read messages. Valid values:
         # 
-        # *   **true**: The consumer group can read messages.
-        # *   **false**: The consumer group cannot read messages.
+        # - **true**: The consumer cluster associated with the specified group ID has the permission to read messages.
+        # 
+        # - **false**: The consumer cluster associated with the specified group ID does not have the permission to read messages.
         # 
         # Default value: **true**.
         # 

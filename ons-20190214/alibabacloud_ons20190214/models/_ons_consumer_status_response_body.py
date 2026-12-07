@@ -13,9 +13,9 @@ class OnsConsumerStatusResponseBody(DaraModel):
         data: main_models.OnsConsumerStatusResponseBodyData = None,
         request_id: str = None,
     ):
-        # The data returned.
+        # The query results.
         self.data = data
-        # The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+        # The common parameter. Each request ID is unique and active for troubleshooting and locating issues.
         self.request_id = request_id
 
     def validate(self):
@@ -63,35 +63,37 @@ class OnsConsumerStatusResponseBodyData(DaraModel):
         total_diff: int = None,
     ):
         self.connection_set = connection_set
-        # The consumption mode. Valid values:
+        # The consumption model. Valid values:
         # 
-        # *   **CLUSTERING**: the clustering consumption mode
-        # *   **BROADCASTING**: the broadcasting consumption mode
+        # -  **CLUSTERING**: Clustering consumption mode.
         # 
-        # For more information about consumption modes, see [Clustering consumption and broadcasting consumption](https://help.aliyun.com/document_detail/43163.html).
+        # - **BROADCASTING**: Broadcasting consumption mode.
+        # 
+        # For more information about the two subscription modes, see [Clustering consumption and broadcasting consumption](https://help.aliyun.com/document_detail/43163.html).
         self.consume_model = consume_model
-        # The TPS for message consumption.
+        # The total consumption TPS.
         self.consume_tps = consume_tps
         self.consumer_connection_info_list = consumer_connection_info_list
-        # The maximum latency of message consumption in all topics to which the consumer group subscribes. Unit: milliseconds.
+        # The maximum consumption delay time among all topics subscribed by the specified group ID. Unit: milliseconds.
         self.delay_time = delay_time
         self.detail_in_topic_list = detail_in_topic_list
-        # The ID of the instance
+        # The instance ID.
         self.instance_id = instance_id
-        # The most recent point in time when a message was consumed.
+        # The last consumption time.
         # 
-        # The value of this parameter is a UNIX timestamp in milliseconds.
+        # The value is a UNIX timestamp in milliseconds.
         self.last_timestamp = last_timestamp
-        # Indicates whether the consumer group is online.
+        # Indicates whether the client is online.
         self.online = online
-        # Indicates whether load balancing is performed as expected. Valid values:
+        # Indicates whether client rebalancing is normal. Valid values:
         # 
-        # *   **true**: Load balancing is performed as expected.
-        # *   **false**: Load balancing is not performed as expected.
+        # - **true**: Normal.
+        # 
+        # - **false**: Abnormal.
         self.rebalance_ok = rebalance_ok
-        # Indicates whether all consumers in the consumer group subscribe to the same topics and tags.
+        # Indicates whether the subscription relationships are consistent.
         self.subscription_same = subscription_same
-        # The total number of accumulated messages.
+        # The total number of accumulated messages in the cluster.
         self.total_diff = total_diff
 
     def validate(self):

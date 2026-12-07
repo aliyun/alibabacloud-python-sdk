@@ -10,9 +10,9 @@ class OpenOnsServiceResponseBody(DaraModel):
         order_id: str = None,
         request_id: str = None,
     ):
-        # The ID of the order.
+        # The order ID.
         self.order_id = order_id
-        # The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+        # The common parameter. Each request has a unique ID, which is active for troubleshooting.
         self.request_id = request_id
 
     def validate(self):

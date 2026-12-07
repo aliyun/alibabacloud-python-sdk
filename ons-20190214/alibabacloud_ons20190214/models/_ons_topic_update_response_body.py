@@ -9,7 +9,7 @@ class OnsTopicUpdateResponseBody(DaraModel):
         self,
         request_id: str = None,
     ):
-        # The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+        # The common parameter. Each request has a unique ID that is used to troubleshoot and locate issues.
         self.request_id = request_id
 
     def validate(self):
