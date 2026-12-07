@@ -13,9 +13,9 @@ class GetInstanceGroupInspectReportListRequest(DaraModel):
         report_type: str = None,
         start_time: int = None,
     ):
-        # Optional. The default agent is used by default. Alternatively, you can specify an agent that was generated after DAS Agent was activated or manually created.
+        # Optional. By default, the default agent is used. You can also specify an agent that is generated after DAS Agent is activated or manually created.
         self.agent_id = agent_id
-        # The end time of the query, which is a UNIX timestamp in milliseconds.
+        # The end time of the query. Specify a UNIX timestamp in milliseconds.
         # 
         # This parameter is required.
         self.end_time = end_time
@@ -23,7 +23,7 @@ class GetInstanceGroupInspectReportListRequest(DaraModel):
         self.group_id = group_id
         # The type of the inspection report.
         self.report_type = report_type
-        # The start time of the query, which is a UNIX timestamp in milliseconds.
+        # The start time of the query. Specify a UNIX timestamp in milliseconds.
         # 
         # This parameter is required.
         self.start_time = start_time

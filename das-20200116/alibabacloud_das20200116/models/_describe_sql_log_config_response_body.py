@@ -19,9 +19,9 @@ class DescribeSqlLogConfigResponseBody(DaraModel):
         # The returned data.
         self.data = data
         # The returned message.
-        # >If the request is successful, **Successful** is returned. If the request fails, an error message is returned, such as an error code.
+        # > If the request is successful, **Successful** is returned. If the request fails, an error message such as an error code is returned.
         self.message = message
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
         # Indicates whether the request was successful. Valid values:
         # * **true**: The request was successful.
@@ -101,13 +101,14 @@ class DescribeSqlLogConfigResponseBodyData(DaraModel):
     ):
         # Indicates whether cold data storage is enabled. Valid values:
         # - **true**: Enabled.
-        # - **false**: Not enabled.
+        # - **false**: Disabled.
         self.cold_enable = cold_enable
         # The cold data storage duration. Unit: days.
         self.cold_retention = cold_retention
-        # The start time of cold data storage. The value is a UNIX timestamp. Unit: milliseconds.
+        # The start time of cold data storage. The value is a UNIX timestamp in milliseconds.
         self.cold_start_time = cold_start_time
         # The collector version. Valid values:
+        # 
         # - **MYSQL_V0**: MySQL V0.
         # - **MYSQL_V1**: MySQL V1.
         # - **MYSQL_V2**: MySQL V2.
@@ -120,43 +121,43 @@ class DescribeSqlLogConfigResponseBodyData(DaraModel):
         self.enable = enable
         # Indicates whether hot data storage is enabled. Valid values:
         # - **true**: Enabled.
-        # - **false**: Not enabled.
+        # - **false**: Disabled.
         self.hot_enable = hot_enable
         # The hot data storage duration. Unit: days.
         self.hot_retention = hot_retention
-        # The start time of hot data storage. The value is a UNIX timestamp. Unit: milliseconds.
+        # The start time of hot data storage. The value is a UNIX timestamp in milliseconds.
         self.hot_start_time = hot_start_time
-        # A reserved parameter.
+        # The reserved parameter.
         self.log_filter = log_filter
         # Indicates whether SQL Explorer is enabled. Valid values:
         # - **true**: Enabled.
-        # - **false**: Not enabled.
+        # - **false**: Disabled.
         self.request_enable = request_enable
-        # The time when SQL Explorer was enabled. The value is a UNIX timestamp. Unit: milliseconds.
+        # The time when SQL Explorer was enabled. The value is a UNIX timestamp in milliseconds.
         self.request_start_time = request_start_time
-        # The expiration time of DAS Enterprise Edition V1. The value is a UNIX timestamp. Unit: milliseconds.
+        # The expiration time of DAS Enterprise Edition V1. The value is a UNIX timestamp in milliseconds.
         self.request_stop_time = request_stop_time
         # The total data storage duration, which is the sum of **HotRetention** and **ColdRetention**. Unit: days.
         self.retention = retention
         # Indicates whether DAS Enterprise Edition is enabled. Valid values:
         # - **true**: Enabled.
-        # - **false**: Not enabled.
+        # - **false**: Disabled.
         self.sql_log_enable = sql_log_enable
-        # A reserved parameter.
+        # The reserved parameter.
         self.sql_log_source = sql_log_source
         # The data migration status. Valid values:
         # 
-        # - **FINISH**: Historical data migration is complete.
+        # - **FINISH**: Historical data migration is completed.
         # - **RUNNING**: Historical data migration is in progress.
         # - **FAILURE**: Historical data migration failed.
         self.sql_log_state = sql_log_state
-        # The time when DAS Enterprise Edition was enabled. The value is a UNIX timestamp. Unit: milliseconds.
+        # The time when DAS Enterprise Edition was enabled. The value is a UNIX timestamp in milliseconds.
         self.sql_log_visible_time = sql_log_visible_time
-        # A reserved parameter.
+        # The reserved parameter.
         self.support_migration = support_migration
-        # Indicates whether the engine and region of the current instance support security audit activation. This field only indicates product capability and does not indicate that security audit is already enabled.
+        # Indicates whether the engine and region of the current instance support security audit. This field only indicates the product support capability and does not indicate that security audit is enabled.
         self.support_security_audit = support_security_audit
-        # The latest DAS Enterprise Edition version supported by the current instance. Valid values:
+        # The latest supported DAS Enterprise Edition version. Valid values:
         # - **SQL_LOG_V0**: Enterprise Edition V0.
         # - **SQL_LOG_V1**: Enterprise Edition V1.
         # - **SQL_LOG_V2**: Enterprise Edition V2.
@@ -164,7 +165,7 @@ class DescribeSqlLogConfigResponseBodyData(DaraModel):
         # - **SQL_LOG_NOT_ENABLE**: Enterprise Edition is not enabled.
         # - **SQL_LOG_NOT_SUPPORT**: Enterprise Edition is not supported.
         self.support_version = support_version
-        # The current DAS Enterprise Edition version that is enabled. Valid values:
+        # The enabled DAS Enterprise Edition version. Valid values:
         # - **SQL_LOG_V0**: Enterprise Edition V0.
         # - **SQL_LOG_V1**: Enterprise Edition V1.
         # - **SQL_LOG_V2**: Enterprise Edition V2.

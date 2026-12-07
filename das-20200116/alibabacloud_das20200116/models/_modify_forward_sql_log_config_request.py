@@ -28,7 +28,7 @@ class ModifyForwardSqlLogConfigRequest(DaraModel):
         # 
         # This parameter is required.
         self.service = service
-        # The source of the task. Valid values:
+        # The task source. Valid values:
         # - TOP_KEY: enables top key delivery.
         # 
         # This parameter is required.

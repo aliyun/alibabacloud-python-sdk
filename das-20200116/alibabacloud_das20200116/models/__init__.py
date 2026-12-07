@@ -141,6 +141,9 @@ from ._describe_top_big_keys_response import DescribeTopBigKeysResponse
 from ._describe_top_hot_keys_request import DescribeTopHotKeysRequest
 from ._describe_top_hot_keys_response_body import DescribeTopHotKeysResponseBody
 from ._describe_top_hot_keys_response import DescribeTopHotKeysResponse
+from ._describe_top_keys_request import DescribeTopKeysRequest
+from ._describe_top_keys_response_body import DescribeTopKeysResponseBody
+from ._describe_top_keys_response import DescribeTopKeysResponse
 from ._disable_all_sql_concurrency_control_rules_request import DisableAllSqlConcurrencyControlRulesRequest
 from ._disable_all_sql_concurrency_control_rules_response_body import DisableAllSqlConcurrencyControlRulesResponseBody
 from ._disable_all_sql_concurrency_control_rules_response import DisableAllSqlConcurrencyControlRulesResponse
@@ -461,6 +464,9 @@ from ._describe_top_big_keys_response_body import DescribeTopBigKeysResponseBody
 from ._describe_top_big_keys_response_body import DescribeTopBigKeysResponseBodyData
 from ._describe_top_hot_keys_response_body import DescribeTopHotKeysResponseBodyDataHotKey
 from ._describe_top_hot_keys_response_body import DescribeTopHotKeysResponseBodyData
+from ._describe_top_keys_request import DescribeTopKeysRequestFilters
+from ._describe_top_keys_response_body import DescribeTopKeysResponseBodyDataList
+from ._describe_top_keys_response_body import DescribeTopKeysResponseBodyData
 from ._disable_auto_resource_optimize_rules_response_body import DisableAutoResourceOptimizeRulesResponseBodyDataConfigFailInstanceList
 from ._disable_auto_resource_optimize_rules_response_body import DisableAutoResourceOptimizeRulesResponseBodyDataConfigSuccessInstanceList
 from ._disable_auto_resource_optimize_rules_response_body import DisableAutoResourceOptimizeRulesResponseBodyData
@@ -730,6 +736,9 @@ __all__ = [
     DescribeTopHotKeysRequest,
     DescribeTopHotKeysResponseBody,
     DescribeTopHotKeysResponse,
+    DescribeTopKeysRequest,
+    DescribeTopKeysResponseBody,
+    DescribeTopKeysResponse,
     DisableAllSqlConcurrencyControlRulesRequest,
     DisableAllSqlConcurrencyControlRulesResponseBody,
     DisableAllSqlConcurrencyControlRulesResponse,
@@ -1050,6 +1059,9 @@ __all__ = [
     DescribeTopBigKeysResponseBodyData,
     DescribeTopHotKeysResponseBodyDataHotKey,
     DescribeTopHotKeysResponseBodyData,
+    DescribeTopKeysRequestFilters,
+    DescribeTopKeysResponseBodyDataList,
+    DescribeTopKeysResponseBodyData,
     DisableAutoResourceOptimizeRulesResponseBodyDataConfigFailInstanceList,
     DisableAutoResourceOptimizeRulesResponseBodyDataConfigSuccessInstanceList,
     DisableAutoResourceOptimizeRulesResponseBodyData,

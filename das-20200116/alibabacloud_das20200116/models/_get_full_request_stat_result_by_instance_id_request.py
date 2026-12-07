@@ -21,7 +21,6 @@ class GetFullRequestStatResultByInstanceIdRequest(DaraModel):
         sql_id: str = None,
         sql_type: str = None,
         start: int = None,
-        user_id: str = None,
     ):
         # Specifies whether to sort the results in ascending order. Default value: false.
         self.asc = asc
@@ -29,7 +28,7 @@ class GetFullRequestStatResultByInstanceIdRequest(DaraModel):
         self.db_name = db_name
         # The end time of the query. The time is a UNIX timestamp in milliseconds.
         # 
-        # > The end time must be later than the start time, and the interval between the start time and the end time cannot exceed one day.
+        # > The end time must be later than the start time, and the interval between the start time and the end time cannot exceed 1 day.
         # 
         # This parameter is required.
         self.end = end
@@ -41,35 +40,37 @@ class GetFullRequestStatResultByInstanceIdRequest(DaraModel):
         self.keyword = keyword
         # The node ID.
         # 
-        # > For PolarDB for MySQL instances, the node ID is required.
+        # > For a PolarDB for MySQL instance, you must specify the node ID.
         self.node_id = node_id
-        # The field by which to sort the results. Default value: **count**.
+        # The field by which to sort the results. Valid values:
         # 
         # - **count**: the number of executions.
         # 
         # - **avgRt**: the average execution time.
         # 
-        # - **rtRate**: the execution time proportion.
+        # - **rtRate**: the proportion of execution time.
         # 
         # - **rowsExamined**: the total number of scanned rows.
         # 
         # - **avgRowsExamined**: the average number of scanned rows.
         # 
         # - **avgRowsReturned**: the average number of returned rows.
+        # 
+        # Default value: **count**.
         self.order_by = order_by
-        # The IP address of the client that executed the SQL statement.
+        # The IP address of the client that executes the SQL statement.
         # 
         # > This parameter is optional. If you specify a client IP address, the full request data of the specified client IP address is aggregated. If you leave this parameter empty, the full request data of the entire database instance is aggregated.
         self.origin_host = origin_host
-        # The page number for the paged query. The paging starts from 1. Default value: 1.
+        # The page number for paging in a paged query. Pages start from 1. Default value: 1.
         # 
         # This parameter is required.
         self.page_no = page_no
-        # The data volume per page for paging in a paged query. Default value: 20.
+        # The number of entries per page for paging in a paged query. Default value: 20.
         # 
         # This parameter is required.
         self.page_size = page_size
-        # The node information of the PolarDB-X 2.0 database instance. Valid values:
+        # The node type of the PolarDB-X 2.0 database instance. Valid values:
         # 
         # - **polarx_cn**: compute node.
         # 
@@ -83,16 +84,12 @@ class GetFullRequestStatResultByInstanceIdRequest(DaraModel):
         # 
         # > If the database instance is an ApsaraDB RDS for MySQL, PolarDB for MySQL, or PolarDB-X 2.0 instance, you can aggregate data by SQL statement type.
         self.sql_type = sql_type
-        # The start time of the query. The format is a UNIX timestamp, in milliseconds.
+        # The start time of the query. The format is a UNIX timestamp in milliseconds.
         # 
-        # > The start time must be within the SQL Explorer storage duration for the database instance and cannot be more than 90 days earlier than the current time.
+        # > The start time must be within the storage duration of SQL Explorer data for the database instance and cannot be more than 90 days earlier than the current time.
         # 
         # This parameter is required.
         self.start = start
-        # The instance ID, which is the ID of the Alibaba Cloud account that created the database instance.
-        # 
-        # > This parameter is optional. After you enter the ID of the target database instance, the system automatically obtains the instance ID when you call the API operation.
-        self.user_id = user_id
 
     def validate(self):
         pass
@@ -144,9 +141,6 @@ class GetFullRequestStatResultByInstanceIdRequest(DaraModel):
         if self.start is not None:
             result['Start'] = self.start
 
-        if self.user_id is not None:
-            result['UserId'] = self.user_id
-
         return result
 
     def from_map(self, m: dict = None):
@@ -192,9 +186,6 @@ class GetFullRequestStatResultByInstanceIdRequest(DaraModel):
 
         if m.get('Start') is not None:
             self.start = m.get('Start')
-
-        if m.get('UserId') is not None:
-            self.user_id = m.get('UserId')
 
         return self
 

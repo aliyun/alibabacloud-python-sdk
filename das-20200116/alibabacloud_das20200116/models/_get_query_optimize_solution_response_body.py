@@ -16,19 +16,18 @@ class GetQueryOptimizeSolutionResponseBody(DaraModel):
         request_id: str = None,
         success: str = None,
     ):
-        # The HTTP status code returned.
+        # The returned status code.
         self.code = code
-        # The data returned.
+        # The list of details.
         self.data = data
         # The returned message.
         self.message = message
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
         # Indicates whether the request was successful. Valid values:
         # 
-        # - **true**
-        # 
-        # - **false**
+        # - **true**: The request was successful.
+        # - **false**: The request failed.
         self.success = success
 
     def validate(self):
@@ -86,15 +85,15 @@ class GetQueryOptimizeSolutionResponseBodyData(DaraModel):
         page_size: int = None,
         total: int = None,
     ):
-        # The reserved parameter.
+        # A reserved parameter.
         self.extra = extra
-        # The optimization suggestions.
+        # The list of governance suggestions.
         self.list = list
-        # The reserved parameter.
+        # A reserved parameter.
         self.page_no = page_no
-        # The reserved parameter.
+        # A reserved parameter.
         self.page_size = page_size
-        # The total number of entries returned.
+        # The total number of entries.
         self.total = total
 
     def validate(self):
@@ -157,17 +156,16 @@ class GetQueryOptimizeSolutionResponseBodyDataList(DaraModel):
         solution: str = None,
         solution_ext: str = None,
     ):
-        # The severity level. Valid values:
+        # The suggestion level. Valid values:
         # 
-        # - **INFO**
-        # 
-        # - **WARN**
+        # - **INFO**: Information.
+        # - **WARN**: Warning.
         self.level = level
-        # The tag ID.
+        # The IDs of the rules. For more information, see [Query Governance](https://help.aliyun.com/document_detail/290038.html).
         self.rule_id = rule_id
-        # The suggestion.
+        # The Solutions. For more information, see [Query Governance](https://help.aliyun.com/document_detail/290038.html).
         self.solution = solution
-        # The reserved parameter.
+        # A reserved parameter.
         self.solution_ext = solution_ext
 
     def validate(self):

@@ -16,9 +16,9 @@ class GetQueryOptimizeRuleListResponseBody(DaraModel):
         request_id: str = None,
         success: str = None,
     ):
-        # The HTTP status code returned.
+        # The returned status code.
         self.code = code
-        # The detailed information.
+        # The list of details.
         self.data = data
         # The returned message.
         self.message = message
@@ -26,9 +26,8 @@ class GetQueryOptimizeRuleListResponseBody(DaraModel):
         self.request_id = request_id
         # Indicates whether the request was successful. Valid values:
         # 
-        # - **true**
-        # 
-        # - **false**
+        # - **true**: The request was successful.
+        # - **false**: The request failed.
         self.success = success
 
     def validate(self):
@@ -86,15 +85,15 @@ class GetQueryOptimizeRuleListResponseBodyData(DaraModel):
         page_size: int = None,
         total: int = None,
     ):
-        # A reserved parameter.
+        # The reserved parameter.
         self.extra = extra
-        # The information about tags.
+        # The list of rules.
         self.list = list
-        # A reserved parameter.
+        # The reserved parameter.
         self.page_no = page_no
-        # A reserved parameter.
+        # The reserved parameter.
         self.page_size = page_size
-        # The total number of entries returned.
+        # The total number of entries.
         self.total = total
 
     def validate(self):
@@ -156,11 +155,11 @@ class GetQueryOptimizeRuleListResponseBodyDataList(DaraModel):
         rule_id: str = None,
         type: str = None,
     ):
-        # The name of the tag.
+        # The rule name. For more information, see [Query Governance](https://help.aliyun.com/document_detail/290038.html).
         self.name = name
-        # A reserved parameter.
+        # The reserved parameter.
         self.rule_id = rule_id
-        # The type of the tag. **Predefined** is returned, which indicates that the tag is added by the system.
+        # The rule type. Currently, only **Predefined** (system-defined) is supported.
         self.type = type
 
     def validate(self):

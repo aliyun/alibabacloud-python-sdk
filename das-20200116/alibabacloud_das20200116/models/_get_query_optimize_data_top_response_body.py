@@ -16,9 +16,9 @@ class GetQueryOptimizeDataTopResponseBody(DaraModel):
         request_id: str = None,
         success: str = None,
     ):
-        # The HTTP status code returned.
+        # The returned status code.
         self.code = code
-        # The detailed information.
+        # The list of detailed information.
         self.data = data
         # The returned message.
         self.message = message
@@ -27,7 +27,6 @@ class GetQueryOptimizeDataTopResponseBody(DaraModel):
         # Indicates whether the request was successful. Valid values:
         # 
         # - **true**: The request was successful.
-        # 
         # - **false**: The request failed.
         self.success = success
 
@@ -88,13 +87,13 @@ class GetQueryOptimizeDataTopResponseBodyData(DaraModel):
     ):
         # The reserved parameter.
         self.extra = extra
-        # The information about the instances.
+        # The list of ranking information.
         self.list = list
         # The reserved parameter.
         self.page_no = page_no
         # The reserved parameter.
         self.page_size = page_size
-        # The total number of entries returned.
+        # The total number of data entries.
         self.total = total
 
     def validate(self):
@@ -160,11 +159,10 @@ class GetQueryOptimizeDataTopResponseBodyDataList(DaraModel):
         self.instance_id = instance_id
         # The metric name. Valid values:
         # 
-        # - **sqlExecuteCount**: the number of slow SQL executions.
-        # 
-        # - **optimizedSqlExecuteCount**: the number of slow SQL executions that need to be optimized.
+        # - **sqlExecuteCount**: the number of slow SQL query executions.
+        # - **optimizedSqlExecuteCount**: the number of executions of slow SQL queries that are recommended for optimization.
         self.type = type
-        # The metric value.
+        # The value of the metric.
         self.value = value
 
     def validate(self):

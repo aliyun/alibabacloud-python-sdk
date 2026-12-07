@@ -16,9 +16,9 @@ class GetQueryOptimizeExecErrorSampleResponseBody(DaraModel):
         request_id: str = None,
         success: str = None,
     ):
-        # The HTTP status code returned.
+        # The returned status code.
         self.code = code
-        # The detailed information.
+        # The list of detailed information.
         self.data = data
         # The returned message.
         self.message = message
@@ -26,9 +26,8 @@ class GetQueryOptimizeExecErrorSampleResponseBody(DaraModel):
         self.request_id = request_id
         # Indicates whether the request was successful. Valid values:
         # 
-        # - **true**
-        # 
-        # - **false**
+        # - **true**: The request was successful.
+        # - **false**: The request failed.
         self.success = success
 
     def validate(self):
@@ -88,13 +87,13 @@ class GetQueryOptimizeExecErrorSampleResponseBodyData(DaraModel):
     ):
         # A reserved parameter.
         self.extra = extra
-        # The queried data.
+        # The list of returned information.
         self.list = list
         # A reserved parameter.
         self.page_no = page_no
         # A reserved parameter.
         self.page_size = page_size
-        # The total number of entries returned.
+        # The total number of entries.
         self.total = total
 
     def validate(self):
@@ -162,15 +161,15 @@ class GetQueryOptimizeExecErrorSampleResponseBodyDataList(DaraModel):
     ):
         # The name of the database.
         self.dbname = dbname
-        # The error code returned.
+        # The error code.
         self.error_code = error_code
         # The IP address of the client that executes the SQL statement.
         self.orig_host = orig_host
         # The SQL template ID.
         self.sql_id = sql_id
-        # The content of the SQL statement that failed to be executed.
+        # The text of the failed SQL statement.
         self.sql_text = sql_text
-        # The point in time when the failed SQL statement was executed. The value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+        # The time when the failed SQL statement was executed. The value is a UNIX timestamp in milliseconds.
         self.timestamp = timestamp
         # The username of the client that executes the SQL statement.
         self.user = user

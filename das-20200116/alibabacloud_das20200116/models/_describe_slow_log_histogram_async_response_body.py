@@ -16,11 +16,11 @@ class DescribeSlowLogHistogramAsyncResponseBody(DaraModel):
         request_id: str = None,
         success: str = None,
     ):
-        # The returned status code.
+        # The status code.
         self.code = code
-        # The AsyncResult<Histogram>.
+        # The returned histogram data for slow query log statistics.
         self.data = data
-        # The message returned for the request.
+        # The message returned.
         # > If the request is successful, **Successful** is returned. If the request fails, an error message such as an error code is returned.
         self.message = message
         # The request ID.
@@ -92,7 +92,7 @@ class DescribeSlowLogHistogramAsyncResponseBodyData(DaraModel):
         self.data = data
         # The error code.
         self.error_code = error_code
-        # Indicates whether the task is completed.
+        # Indicates whether the operation is complete.
         self.is_finish = is_finish
         # The error message.
         self.message = message
@@ -101,9 +101,9 @@ class DescribeSlowLogHistogramAsyncResponseBodyData(DaraModel):
         # The result ID.
         self.result_id = result_id
         # The current state. Valid values:
-        # - **RUNNING**: The task is running.
-        # - **SUCCESS**: The task was successful.
-        # - **FAIL**: The task failed.
+        # - **RUNNING**: Running.
+        # - **SUCCESS**: Successful.
+        # - **FAIL**: Failed.
         self.state = state
         # The request time. The value is a UNIX timestamp in milliseconds.
         self.timestamp = timestamp
@@ -230,38 +230,38 @@ class DescribeSlowLogHistogramAsyncResponseBodyDataData(DaraModel):
         ts: List[int] = None,
         ts_end: List[int] = None,
     ):
-        # The average CPU processing time. Unit: seconds.
-        # >Only ApsaraDB RDS for SQL Server instances are supported.
+        # The average CPU time. Unit: seconds.
+        # > Supported only for ApsaraDB RDS for SQL Server instances.
         self.avg_cputime = avg_cputime
         # The average number of scanned documents.
-        # > This field is supported only by ApsaraDB for MongoDB instances.
+        # > Supported only by ApsaraDB for MongoDB instances.
         self.avg_doc_examined = avg_doc_examined
-        # The average number of fetched rows.
+        # The average number of pulled rows.
         self.avg_frows = avg_frows
         # The average number of I/O writes.
-        # >Only ApsaraDB RDS for SQL Server instances are supported.
+        # > Supported only for ApsaraDB RDS for SQL Server instances.
         self.avg_iowrites = avg_iowrites
-        # The average number of scanned index rows.
-        # > This field is supported only by ApsaraDB for MongoDB instances.
+        # The average number of scanned index keys.
+        # > Supported only by ApsaraDB for MongoDB instances.
         self.avg_keys_examined = avg_keys_examined
         # The average number of rows affected by the last statement.
-        # >Only ApsaraDB RDS for SQL Server instances are supported.
+        # > Supported only for ApsaraDB RDS for SQL Server instances.
         self.avg_last_rows_count_affected = avg_last_rows_count_affected
         # The average lock wait time, in seconds.
         self.avg_lock_time = avg_lock_time
         # The average number of logical reads.
-        # >Only ApsaraDB RDS for SQL Server instances are supported.
+        # > Supported only for ApsaraDB RDS for SQL Server instances.
         self.avg_logical_ioreads = avg_logical_ioreads
         # The average number of physical reads.
-        # >Only ApsaraDB RDS for SQL Server instances are supported.
+        # > Supported only for ApsaraDB RDS for SQL Server instances.
         self.avg_physical_ioreads = avg_physical_ioreads
         # The average number of returned rows.
-        # > This field is supported only by ApsaraDB for MongoDB instances.
+        # > Supported only by ApsaraDB for MongoDB instances.
         self.avg_return_num = avg_return_num
         # The average number of rows.
         self.avg_rows = avg_rows
         # The average number of affected rows.
-        # >Only ApsaraDB RDS for SQL Server instances are supported.
+        # > Supported only for ApsaraDB RDS for SQL Server instances.
         self.avg_rows_count_affected = avg_rows_count_affected
         # The average number of scanned rows.
         self.avg_rows_examined = avg_rows_examined
@@ -271,66 +271,66 @@ class DescribeSlowLogHistogramAsyncResponseBodyDataData(DaraModel):
         self.avg_rt = avg_rt
         # The average number of requests.
         self.avg_scnt = avg_scnt
-        # The CPU processing time. Unit: seconds.
-        # >Only ApsaraDB RDS for SQL Server instances are supported.
+        # The CPU time. Unit: seconds.
+        # > Supported only for ApsaraDB RDS for SQL Server instances.
         self.cputime = cputime
         # The trend of the number of slow query logs.
         self.count = count
         # The number of scanned documents.
-        # > This field is supported only by ApsaraDB for MongoDB instances.
+        # > Supported only by ApsaraDB for MongoDB instances.
         self.doc_examined = doc_examined
-        # The number of rows fetched by the compute nodes (CN) of a PolarDB-X 2.0 database instance.
+        # The number of rows pulled by the compute nodes (CN) of a PolarDB-X 2.0 database.
         # 
-        # > Only ApsaraDB PolarDB-X 2.0 database instances are supported.
+        # > Supported only for ApsaraDB for PolarDB-X 2.0 database instances.
         self.frows = frows
         # The number of I/O writes.
-        # >Only ApsaraDB RDS for SQL Server instances are supported.
+        # > Supported only for ApsaraDB RDS for SQL Server instances.
         self.iowrites = iowrites
         # The trend metrics.
         self.item = item
-        # The number of scanned index rows.
-        # > This field is supported only by ApsaraDB for MongoDB instances.
+        # The number of scanned index keys.
+        # > Supported only by ApsaraDB for MongoDB instances.
         self.keys_examined = keys_examined
         # The number of rows affected by the last statement.
-        # >Only ApsaraDB RDS for SQL Server instances are supported.
+        # > Supported only for ApsaraDB RDS for SQL Server instances.
         self.last_rows_count_affected = last_rows_count_affected
         # The total lock wait time, in seconds.
         self.lock_time = lock_time
         # The number of logical reads.
-        # >Only ApsaraDB RDS for SQL Server instances are supported.
+        # > Supported only for ApsaraDB RDS for SQL Server instances.
         self.logical_ioreads = logical_ioreads
-        # The maximum CPU processing time. Unit: seconds.
-        # >Only ApsaraDB RDS for SQL Server instances are supported.
+        # The maximum CPU time. Unit: seconds.
+        # > Supported only for ApsaraDB RDS for SQL Server instances.
         self.max_cputime = max_cputime
         # The maximum number of scanned documents.
-        # > This field is supported only by ApsaraDB for MongoDB instances.
+        # > Supported only by ApsaraDB for MongoDB instances.
         self.max_doc_examined = max_doc_examined
-        # The maximum number of fetched rows.
+        # The maximum number of pulled rows.
         self.max_frows = max_frows
         # The maximum number of I/O writes.
-        # >Only ApsaraDB RDS for SQL Server instances are supported.
+        # > Supported only for ApsaraDB RDS for SQL Server instances.
         self.max_iowrites = max_iowrites
-        # The maximum number of scanned index rows.
-        # > This field is supported only by ApsaraDB for MongoDB instances.
+        # The maximum number of scanned index keys.
+        # > Supported only by ApsaraDB for MongoDB instances.
         self.max_keys_examined = max_keys_examined
         # The maximum number of rows affected by the last statement.
-        # >Only ApsaraDB RDS for SQL Server instances are supported.
+        # > Supported only for ApsaraDB RDS for SQL Server instances.
         self.max_last_rows_count_affected = max_last_rows_count_affected
         # The maximum lock wait time, in seconds.
         self.max_lock_time = max_lock_time
         # The maximum number of logical reads.
-        # >Only ApsaraDB RDS for SQL Server instances are supported.
+        # > Supported only for ApsaraDB RDS for SQL Server instances.
         self.max_logical_ioreads = max_logical_ioreads
         # The maximum number of physical reads.
-        # >Only ApsaraDB RDS for SQL Server instances are supported.
+        # > Supported only for ApsaraDB RDS for SQL Server instances.
         self.max_physical_ioreads = max_physical_ioreads
         # The maximum number of returned rows.
-        # > This field is supported only by ApsaraDB for MongoDB instances.
+        # > Supported only by ApsaraDB for MongoDB instances.
         self.max_return_num = max_return_num
         # The maximum number of rows.
         self.max_rows = max_rows
         # The maximum number of affected rows.
-        # >Only ApsaraDB RDS for SQL Server instances are supported.
+        # > Supported only for ApsaraDB RDS for SQL Server instances.
         self.max_rows_count_affected = max_rows_count_affected
         # The maximum number of scanned rows.
         self.max_rows_examined = max_rows_examined
@@ -341,34 +341,34 @@ class DescribeSlowLogHistogramAsyncResponseBodyDataData(DaraModel):
         # The maximum number of requests.
         self.max_scnt = max_scnt
         # The number of physical reads.
-        # >Only ApsaraDB RDS for SQL Server instances are supported.
+        # > Supported only for ApsaraDB RDS for SQL Server instances.
         self.physical_ioreads = physical_ioreads
         # The number of returned rows.
-        # > This field is supported only by ApsaraDB for MongoDB instances.
+        # > Supported only by ApsaraDB for MongoDB instances.
         self.return_num = return_num
         # The total number of rows updated or returned by the compute nodes of a PolarDB-X 2.0 database instance.
         # 
-        # > Only ApsaraDB PolarDB-X 2.0 database instances are supported.
+        # > Supported only for ApsaraDB for PolarDB-X 2.0 database instances.
         self.rows = rows
         # The number of affected rows.
-        # >Only ApsaraDB RDS for SQL Server instances are supported.
+        # > Supported only for ApsaraDB RDS for SQL Server instances.
         self.rows_count_affected = rows_count_affected
         # The total number of scanned rows.
-        # > This field is supported by the following databases: ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and PolarDB for MySQL.
+        # > This field is currently supported by the following databases: ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and PolarDB for MySQL.
         self.rows_examined = rows_examined
         # The number of returned rows.
         self.rows_sent = rows_sent
         # The total execution duration, in seconds.
         self.rt = rt
-        # The number of requests sent to data nodes (DN) by the compute nodes (CN) of a PolarDB-X 2.0 database instance.
+        # The number of requests sent to data nodes (DN) by the compute nodes (CN) of a PolarDB-X 2.0 database.
         # 
-        # > Only ApsaraDB PolarDB-X 2.0 database instances are supported.
+        # > Supported only for ApsaraDB for PolarDB-X 2.0 database instances.
         self.scnt = scnt
-        # The total number of records queried.
+        # The total number of queried records.
         self.total = total
         # The total number of slow query logs.
         self.total_count = total_count
-        # The timestamp. This field is used only for relational databases.
+        # This field is used only for relational databases.
         self.ts = ts
         # Unused. Reserved field.
         self.ts_end = ts_end
@@ -731,10 +731,10 @@ class DescribeSlowLogHistogramAsyncResponseBodyDataDataItem(DaraModel):
         # The number of slow query logs.
         self.count = count
         # The trend metrics.
-        # > This field is supported only by ApsaraDB for MongoDB instances.
+        # > Supported only by ApsaraDB for MongoDB instances.
         self.ins_items = ins_items
         # The instance role.
-        # > This field is supported only by ApsaraDB for MongoDB instances.
+        # > Supported only by ApsaraDB for MongoDB instances.
         self.ins_role = ins_role
         # The node ID.
         self.node_id = node_id
@@ -804,10 +804,10 @@ class DescribeSlowLogHistogramAsyncResponseBodyDataDataItemInsItems(DaraModel):
         # The number of executions.
         self.count = count
         # The instance role ID.
-        # > This field is supported only by ApsaraDB for MongoDB instances.
+        # > Supported only by ApsaraDB for MongoDB instances.
         self.ins_id = ins_id
         # The instance role.
-        # > This field is supported only by ApsaraDB for MongoDB instances.
+        # > Supported only by ApsaraDB for MongoDB instances.
         self.ins_role = ins_role
         # The number of slow query logs on the physical node.
         self.total_count = total_count

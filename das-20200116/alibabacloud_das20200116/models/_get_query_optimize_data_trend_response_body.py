@@ -16,9 +16,9 @@ class GetQueryOptimizeDataTrendResponseBody(DaraModel):
         request_id: str = None,
         success: str = None,
     ):
-        # The HTTP status code returned.
+        # The returned status code.
         self.code = code
-        # The detailed information.
+        # The list of detailed information.
         self.data = data
         # The returned message.
         self.message = message
@@ -26,9 +26,8 @@ class GetQueryOptimizeDataTrendResponseBody(DaraModel):
         self.request_id = request_id
         # Indicates whether the request was successful. Valid values:
         # 
-        # - **true**
-        # 
-        # - **false**
+        # - **true**: The request was successful.
+        # - **false**: The request failed.
         self.success = success
 
     def validate(self):
@@ -88,13 +87,13 @@ class GetQueryOptimizeDataTrendResponseBodyData(DaraModel):
     ):
         # The reserved parameter.
         self.extra = extra
-        # The details of the trend data.
+        # The list of trend data.
         self.list = list
         # The reserved parameter.
         self.page_no = page_no
         # The reserved parameter.
         self.page_size = page_size
-        # The total number of entries returned.
+        # The total number of data entries.
         self.total = total
 
     def validate(self):
@@ -156,25 +155,18 @@ class GetQueryOptimizeDataTrendResponseBodyDataList(DaraModel):
         timestamp: int = None,
         value: float = None,
     ):
-        # The name of the metric. Valid values:
+        # The name of the metric. The metrics and their meanings are as follows:
         # 
-        # - **sqlExecuteCount**: the number of executions of slow SQL queries.
-        # 
-        # - **sqlExecuteCountDiff**: the difference in the number of executions of slow SQL queries compared to the previous day.
-        # 
+        # - **sqlExecuteCount**: the number of executions of slow SQL statements.
+        # - **sqlExecuteCountDiff**: the difference in the number of executions of slow SQL statements compared to the previous day.
         # - **sqlCount**: the number of slow SQL templates.
-        # 
         # - **sqlCountDiff**: the difference in the number of slow SQL templates compared to the previous day.
-        # 
-        # - **optimizedSqlExecuteCount**: the number of optimizable executions of slow SQL queries.
-        # 
-        # - **optimizedSqlExecuteCountDiff**: the difference in the number of optimizable executions of slow SQL queries compared to the previous day.
-        # 
-        # - **optimizedSqlCount**: the number of optimizable slow SQL templates.
-        # 
-        # - **optimizedSqlCountDiff**: the difference in the number of optimizable slow SQL templates compared to the previous day.
+        # - **optimizedSqlExecuteCount**: the number of executions of slow SQL statements recommended for optimization.
+        # - **optimizedSqlExecuteCountDiff**: the difference in the number of executions of slow SQL statements recommended for optimization compared to the previous day.
+        # - **optimizedSqlCount**: the number of slow SQL statements recommended for optimization.
+        # - **optimizedSqlCountDiff**: the difference in the number of slow SQL statements recommended for optimization compared to the previous day.
         self.kpi = kpi
-        # The data timestamp. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+        # The data timestamp. Specify the time in the UNIX timestamp format. Unit: milliseconds.
         self.timestamp = timestamp
         # The value of the metric.
         self.value = value

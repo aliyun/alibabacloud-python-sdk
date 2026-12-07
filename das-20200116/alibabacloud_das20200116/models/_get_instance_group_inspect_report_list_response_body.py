@@ -20,7 +20,7 @@ class GetInstanceGroupInspectReportListResponseBody(DaraModel):
         self.code = code
         # List<ReportStatus>
         self.data = data
-        # The returned message.
+        # The message returned for the request.
         # >If the request is successful, **Successful** is returned. If the request fails, an exception message such as an error code is returned.
         self.message = message
         # The ID of the request.
@@ -86,17 +86,26 @@ class GetInstanceGroupInspectReportListResponseBodyData(DaraModel):
     def __init__(
         self,
         create_time: str = None,
+        end_date: str = None,
         report_date: str = None,
         report_id: str = None,
+        report_type: str = None,
+        start_date: str = None,
         status: str = None,
     ):
-        # The time when the task was created, in the YYYY-MM-DD HH:mm:ss format.
+        # The time when the task was created. The format is YYYY-MM-DD HH:mm:ss.
         self.create_time = create_time
-        # The date of diagnosis, in the YYYY-MM-DD format.
+        # The end date of the report period. The format is yyyy-MM-dd. This parameter may return null for daily reports.
+        self.end_date = end_date
+        # The diagnosis date. The format is YYYY-MM-DD.
         self.report_date = report_date
         # The ID of the report.
         self.report_id = report_id
-        # The status of the task. Valid values: WAITING_UNREADY = 0, WAITING_READY = 1, PROCESSING = 2, FINISHED = 3, ERROR = 4, and STOPPED = -1.
+        # The report type. Valid values: daily, weekly, and monthly. Historical data may return null, which is treated as a daily report.
+        self.report_type = report_type
+        # The start date of the report period. The format is yyyy-MM-dd. This parameter may return null for daily reports.
+        self.start_date = start_date
+        # The task status. Valid values: WAITING_UNREADY = 0, WAITING_READY = 1, PROCESSING = 2, FINISHED = 3, ERROR = 4, and STOPPED = -1.
         self.status = status
 
     def validate(self):
@@ -110,11 +119,20 @@ class GetInstanceGroupInspectReportListResponseBodyData(DaraModel):
         if self.create_time is not None:
             result['CreateTime'] = self.create_time
 
+        if self.end_date is not None:
+            result['EndDate'] = self.end_date
+
         if self.report_date is not None:
             result['ReportDate'] = self.report_date
 
         if self.report_id is not None:
             result['ReportId'] = self.report_id
+
+        if self.report_type is not None:
+            result['ReportType'] = self.report_type
+
+        if self.start_date is not None:
+            result['StartDate'] = self.start_date
 
         if self.status is not None:
             result['Status'] = self.status
@@ -126,11 +144,20 @@ class GetInstanceGroupInspectReportListResponseBodyData(DaraModel):
         if m.get('CreateTime') is not None:
             self.create_time = m.get('CreateTime')
 
+        if m.get('EndDate') is not None:
+            self.end_date = m.get('EndDate')
+
         if m.get('ReportDate') is not None:
             self.report_date = m.get('ReportDate')
 
         if m.get('ReportId') is not None:
             self.report_id = m.get('ReportId')
+
+        if m.get('ReportType') is not None:
+            self.report_type = m.get('ReportType')
+
+        if m.get('StartDate') is not None:
+            self.start_date = m.get('StartDate')
 
         if m.get('Status') is not None:
             self.status = m.get('Status')

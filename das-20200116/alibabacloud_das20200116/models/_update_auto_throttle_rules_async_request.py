@@ -61,7 +61,7 @@ class UpdateAutoThrottleRulesAsyncRequest(DaraModel):
         self.cpu_usage = cpu_usage
         # The database instance IDs.
         # 
-        # > The data format is JSONArray, such as `[\\"Instance ID 1\\",\\"Instance ID 2\\"]`. Separate instance IDs with commas (,).
+        # > The data format is JSONArray, such as `[\"Instance ID 1\",\"Instance ID 2\"]`. Separate instance IDs with commas (,).
         # 
         # This parameter is required.
         self.instance_ids = instance_ids

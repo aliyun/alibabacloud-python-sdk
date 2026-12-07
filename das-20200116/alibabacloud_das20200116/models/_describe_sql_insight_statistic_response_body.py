@@ -92,7 +92,7 @@ class DescribeSqlInsightStatisticResponseBodyData(DaraModel):
         # 
         # > Returned only when **State** is **SUCCESS**.
         self.data = data
-        # The error code for the failed asynchronous query.
+        # The error code returned when the asynchronous query fails.
         # 
         # > This field is returned only when the query fails.
         self.error_code = error_code
@@ -101,7 +101,7 @@ class DescribeSqlInsightStatisticResponseBodyData(DaraModel):
         # - **true**: **State** is **SUCCESS** or **FAIL**.
         # - **false**: **State** is **RUNNING**.
         self.is_finish = is_finish
-        # The error description for the failed asynchronous query.
+        # The error description returned when the asynchronous query fails.
         # 
         # > This field is returned only when the query fails.
         self.message = message
@@ -111,7 +111,7 @@ class DescribeSqlInsightStatisticResponseBodyData(DaraModel):
         self.request_key = request_key
         # The asynchronous query result ID, which is in the format of an async_ prefix followed by a hash value. It is calculated based on all business parameters of the current request.
         # 
-        # > Repeated calls with the same parameters hit the same query result. Therefore, you must carry the exact same request parameters as the first call when polling. Any parameter change generates a different **ResultId** and triggers a new query.
+        # > Repeated calls with the same parameters hit the same query result. Therefore, you must carry the exact same request parameters as the initial call when polling. Any parameter change generates a different **ResultId** and triggers a new query.
         self.result_id = result_id
         # The current state of the asynchronous query. Valid values:
         # 
@@ -399,11 +399,11 @@ class DescribeSqlInsightStatisticResponseBodyDataDataList(DaraModel):
         self.avg_rows_returned = avg_rows_returned
         # The average number of updated rows per execution.
         self.avg_rows_updated = avg_rows_updated
-        # The average execution time per execution, in milliseconds.
+        # The average execution time, in milliseconds.
         self.avg_rt = avg_rt
         # The average number of scanned rows.
         # 
-        # > This operation does not return this field. To obtain the average number of scanned rows, use **AvgRowsExamined**.
+        # > This operation does not return this field. Use **AvgRowsExamined** for the average number of scanned rows.
         self.avg_scan_rows = avg_scan_rows
         # The average number of requests sent from PolarDB-X compute nodes to data nodes.
         # 
@@ -413,9 +413,9 @@ class DescribeSqlInsightStatisticResponseBodyDataDataList(DaraModel):
         # 
         # > This is an exclusive metric for SQL Server instances. For other engines, the value is null.
         self.avg_writes = avg_writes
-        # The total number of executions for the SQL template within the statistical period.
+        # The total number of executions for the SQL template within the statistical interval.
         self.count = count
-        # The ratio of the number of times the SQL template in this entry is executed to the total number of times SQL statements execute on the instance. Valid values: 0 to 1.
+        # The ratio of the executions in this statistic to the total number of SQL statements that execute on the instance. Valid values: 0 to 1.
         self.count_rate = count_rate
         # The total CPU time consumed by SQL execution, in microseconds.
         # 
@@ -425,9 +425,9 @@ class DescribeSqlInsightStatisticResponseBodyDataDataList(DaraModel):
         self.database = database
         # The error code returned by the SQL execution.
         # 
-        # > Error codes belong to the details of a single SQL statement. This operation returns aggregated statistics at the template level and does not return this field. To check error occurrences, use **ErrorCount**.
+        # > Error codes belong to the details of a single SQL statement. This operation returns aggregated statistics at the template dimension and does not return this field. Use **ErrorCount** for error statistics.
         self.error_code = error_code
-        # The number of execution errors for the SQL template within the statistical period.
+        # The number of execution errors for the SQL template within the statistical interval.
         self.error_count = error_count
         # The time when the SQL template first appeared. The time is a UNIX timestamp in milliseconds.
         # 
@@ -443,7 +443,7 @@ class DescribeSqlInsightStatisticResponseBodyDataDataList(DaraModel):
         self.hash = hash
         # The endpoint of the instance to which the statistical data belongs.
         # 
-        # > Whether this field is returned depends on the converged storage link of the instance. For some links, the value is null.
+        # > Whether this field is returned depends on the aggregated storage link of the instance. For some links, the value is null.
         self.ip = ip
         # The total lock wait time, in milliseconds.
         # 
@@ -453,7 +453,7 @@ class DescribeSqlInsightStatisticResponseBodyDataDataList(DaraModel):
         # 
         # > Data is available only when **Version** is **1**.
         self.logical_read = logical_read
-        # The maximum CPU time consumed in a single execution, in microseconds.
+        # The maximum CPU time in a single execution, in microseconds.
         # 
         # > This is an exclusive metric for SQL Server instances. For other engines, the value is null.
         self.max_cpu_time = max_cpu_time
@@ -467,7 +467,7 @@ class DescribeSqlInsightStatisticResponseBodyDataDataList(DaraModel):
         self.max_physical_read = max_physical_read
         # The maximum number of scanned rows in a single execution.
         # 
-        # > This operation does not return this field. To obtain the number of scanned rows, use **RowsExamined** and **AvgRowsExamined**.
+        # > This operation does not return this field. Use **RowsExamined** and **AvgRowsExamined** for the number of scanned rows.
         self.max_rows_examined = max_rows_examined
         # The maximum number of returned rows in a single execution.
         self.max_rows_returned = max_rows_returned
@@ -477,7 +477,7 @@ class DescribeSqlInsightStatisticResponseBodyDataDataList(DaraModel):
         # 
         # > This is an exclusive metric for SQL Server instances. For other engines, the value is null.
         self.max_writes = max_writes
-        # The minimum CPU time consumed in a single execution, in microseconds.
+        # The minimum CPU time in a single execution, in microseconds.
         # 
         # > This is an exclusive metric for SQL Server instances. For other engines, the value is null.
         self.min_cpu_time = min_cpu_time
@@ -499,15 +499,15 @@ class DescribeSqlInsightStatisticResponseBodyDataDataList(DaraModel):
         self.min_writes = min_writes
         # The display alias configured for the source access address.
         # 
-        # > Returned only when aggregated by access source (when **Type** is **FullRequestOrigin**). In other scenarios, the value is null.
+        # > Returned only when aggregated by access source (when **Type** is **FullRequestOrigin**). For other scenarios, the value is null.
         self.origin_alias = origin_alias
         # The source address of the client that initiated the SQL statement.
         # 
-        # > When **Type** is **FullRequestOrigin**, this field is the aggregation dimension for the statistics.
+        # > When **Type** is **FullRequestOrigin**, this field is the aggregation dimension for the statistic.
         self.origin_host = origin_host
         # The parameter content of the SQL sample.
         # 
-        # > This operation returns aggregated statistics at the template level and does not return this field.
+        # > This operation returns aggregated statistics at the template dimension and does not return this field.
         self.params = params
         # The total number of physical asynchronous reads.
         # 
@@ -523,11 +523,11 @@ class DescribeSqlInsightStatisticResponseBodyDataDataList(DaraModel):
         self.physical_sync_read = physical_sync_read
         # The connection port of the instance to which the statistical data belongs.
         # 
-        # > Whether this field is returned depends on the converged storage link of the instance. For some links, the value is null.
+        # > Whether this field is returned depends on the aggregated storage link of the instance. For some links, the value is null.
         self.port = port
         # The parameterized SQL template text, which is the statement with constants in the SQL replaced by placeholders.
         self.psql = psql
-        # The total number of updated and returned rows for PolarDB-X compute nodes.
+        # The total number of updated and returned rows on PolarDB-X compute nodes.
         # 
         # > This is an exclusive metric for PolarDB-X compute nodes. For other engines, the value is null or 0.
         self.rows = rows
@@ -535,15 +535,15 @@ class DescribeSqlInsightStatisticResponseBodyDataDataList(DaraModel):
         self.rows_examined = rows_examined
         # The total number of returned rows for the SQL template within the statistical period.
         self.rows_returned = rows_returned
-        # The total execution time of the SQL template within the statistical period, in milliseconds.
+        # The total execution duration for the SQL template within the statistical period, in milliseconds.
         # 
         # > For PolarDB-X compute nodes (where **Role** is **polarx_cn**) with a kernel version earlier than 5.4.13, this value is converted from microseconds to milliseconds.
         self.rt = rt
-        # The number of times the execution duration exceeded 1 second.
+        # The number of times the SQL statement takes more than 1 second to execute.
         # 
-        # > Whether this field is returned depends on the aggregated storage link of the instance. For some links, the value is null.
+        # > Whether this field is returned depends on the aggregated storage link of the instance. The value may be null for some links.
         self.rt_greater_than_one_second_count = rt_greater_than_one_second_count
-        # The ratio of the total execution time of this statistic to the total execution time of all SQL statements for the instance. Valid values: 0 to 1.
+        # The ratio of the total execution duration of this record to the total execution duration of all SQL statements on the instance. Valid values: 0 to 1.
         self.rt_rate = rt_rate
         # The type identifier of the sample data.
         # 
@@ -551,7 +551,7 @@ class DescribeSqlInsightStatisticResponseBodyDataDataList(DaraModel):
         self.sample_type = sample_type
         # The number of scanned rows for a single SQL statement.
         # 
-        # > This operation returns aggregated statistics at the template dimension and does not return this field. Use the aggregated metrics **RowsExamined** and **AvgRowsExamined** instead.
+        # > This operation returns aggregated statistics at the template level and does not return this field. Use the aggregated metrics **RowsExamined** and **AvgRowsExamined** instead.
         self.scan_rows = scan_rows
         # The total number of requests sent from PolarDB-X compute nodes to data nodes.
         # 
@@ -561,9 +561,9 @@ class DescribeSqlInsightStatisticResponseBodyDataDataList(DaraModel):
         # 
         # > The statistical results return the SQL template (**Psql**) and do not return this field.
         self.sql = sql
-        # The SQL template ID, which uniquely identifies a category of parameterized SQL statements. Multiple executions under the same template are aggregated into a single statistic. You can use this ID to associate the same category of SQL statements across multi-dimensional queries.
+        # The SQL template ID, which uniquely identifies a type of parameterized SQL statement. Multiple executions under the same template are aggregated into a single statistical record. You can use this ID to associate the same type of SQL statement across multi-dimensional queries.
         self.sql_id = sql_id
-        # The SQL text after unified processing of parameter values, used in sample data scenarios.
+        # The SQL text with unified processing applied to parameter values, used in sample data scenarios.
         # 
         # > This operation does not return this field.
         self.sql_new = sql_new
@@ -585,50 +585,50 @@ class DescribeSqlInsightStatisticResponseBodyDataDataList(DaraModel):
         self.tables = tables
         # The database thread ID that executed the SQL statement.
         # 
-        # > The thread ID belongs to the details of a single SQL statement. This operation returns aggregated statistics at the template dimension and does not return this field.
+        # > The thread ID belongs to the details of a single SQL statement. This operation returns aggregated statistics at the template level and does not return this field.
         self.thread_id = thread_id
-        # The execution time proportion.
+        # The execution duration proportion.
         # 
-        # > This operation returns the execution time proportion through **RtRate** and does not return this field.
+        # > This operation returns the execution duration proportion through **RtRate** and does not return this field.
         self.time_rate = time_rate
         # The data timestamp, which is a UNIX timestamp in milliseconds.
         # 
-        # > The statistical results are aggregated at the SQL template dimension and do not return this field.
+        # > The statistical results are aggregated at the SQL template level and do not return this field.
         self.timestamp = timestamp
         # The total number of affected rows.
         # 
         # > This field is returned only for Lindorm instances. For other engines, the value is null.
         self.total_affect_rows = total_affect_rows
-        # The total execution time of the SQL statement.
+        # The total execution duration of the SQL statement.
         # 
-        # > This operation does not return this field. Use **Rt** for the total execution time.
+        # > This operation does not return this field. Use **Rt** for the total execution duration.
         self.total_rt = total_rt
         # The total number of scanned rows.
         # 
         # > This operation does not return this field. Use **RowsExamined** for the total number of scanned rows.
         self.total_scan_rows = total_scan_rows
-        # The trend sequence of execution counts for the SQL template, divided by time slices within the query time window.
+        # The trend sequence of the number of times the SQL statements execute within the query time window, divided by time slices.
         # 
         # > This field is returned only when the request parameter **DoFillTrend** is set to **true** and the trend padding feature is enabled for the instance. The time slice interval is automatically determined by the query span. Time slices with no data may be padded with zeros.
         self.trend = trend
         # The number of updated rows for a single SQL statement.
         # 
-        # > This operation returns aggregated statistics at the template dimension and does not return this field. Use the aggregated metrics **SumRowsUpdated** and **AvgRowsUpdated** instead.
+        # > This operation returns aggregated statistics at the template level and does not return this field. Use the aggregated metrics **SumRowsUpdated** and **AvgRowsUpdated** instead.
         self.update_rows = update_rows
         # The database username that executed the SQL statement.
         # 
-        # > When **Type** is **FullRequestUser**, this field is the aggregation dimension for this statistic.
+        # > When **Type** is **FullRequestUser**, this field is the aggregation dimension for the statistical record.
         self.user = user
-        # The version of the SQL Explorer data collection link. If the instance collects logical read or lock wait data, the value is **1**. Otherwise, the value is **0**. Valid values:
+        # The version of the SQL Explorer data collection link. The value **1** is returned when the instance collects logical read or lock wait data. Otherwise, **0** is returned. Valid values:
         # 
         # - **0**: V0 basic collection link.
-        # - **1**: V1 collection link, which collects four additional metrics based on V0: **LockWaitTime**, **LogicalRead**, **PhysicalSyncRead**, and **PhysicalAsyncRead**.
+        # - **1**: V1 collection link, which collects four additional metrics (**LockWaitTime**, **LogicalRead**, **PhysicalSyncRead**, and **PhysicalAsyncRead**) based on V0.
         # 
         # > When **0** is returned, the preceding extended metrics have no data.
         self.version = version
         # The VPC ID of the instance to which the statistical data belongs.
         # 
-        # > Whether this field is returned depends on the aggregated storage link of the instance. For some links, the value is null.
+        # > Whether this field is returned depends on the aggregated storage link of the instance. The value may be null for some links.
         self.vpc_id = vpc_id
         # The total number of logical writes.
         # 

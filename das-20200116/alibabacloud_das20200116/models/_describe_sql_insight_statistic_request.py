@@ -29,63 +29,63 @@ class DescribeSqlInsightStatisticRequest(DaraModel):
         template_id: str = None,
         type: str = None,
     ):
-        # The sort order. Default value: **false** (descending order). Valid values:
+        # The sorting order. Default value: **false** (descending order). Valid values:
         # 
         # - **true**: ascending order.
         # - **false**: descending order.
         self.asc = asc
         # The reserved parameter.
         self.console_context = console_context
-        # The name of the database used to filter the results.
+        # The database name used for filtering.
         # 
         # > In the aggregation storage links of some instances, you can specify multiple database names separated by commas. In other links, you can specify only a single database name.
         self.db_name = db_name
-        # Specifies whether to populate time series trend data for each statistical result, which corresponds to the **Trend** field in the response. Default value: **true**. Valid values:
+        # Specifies whether to fill time series trend data for each statistical result, which corresponds to the **Trend** field in the response. Default value: **true**. Valid values:
         # 
-        # - **true**: populates trend data.
-        # - **false**: does not populate trend data.
+        # - **true**: fills trend data.
+        # - **false**: does not fill trend data.
         # 
         # > If this parameter is set to true, the system additionally queries data for each time slice for each result, which significantly increases the query overhead. If the trend filling capability is not enabled for the instance, this parameter does not take effect.
         self.do_fill_trend = do_fill_trend
         # The end time of the query. The value is a UNIX timestamp in milliseconds. The system rounds up the value to the nearest minute.
         # 
-        # > The time span between **EndTime** and **StartTime** cannot exceed 7 days. If **EndTime** is earlier than the time when the SQL Explorer feature was enabled for the instance, an error indicating that the query time is earlier than the available time is returned.
+        # > The interval between **EndTime** and **StartTime** cannot exceed 7 days. If **EndTime** is earlier than the time when the SQL Explorer feature was enabled for the instance, an error indicating that the query time is earlier than the available time is returned.
         # 
-        # > Due to delays in data aggregation, the actual effective value is truncated to a few minutes before the current time. Therefore, data from the most recent few minutes may not be queried.
+        # > Due to data aggregation delays, the actual effective value is truncated to a few minutes before the current time. Therefore, data from the most recent minutes may not be queried.
         # 
         # This parameter is required.
         self.end_time = end_time
         # The list of structured filter conditions. The conditions are passed as key-value pairs. The POP format is **Filters.N.Key** and **Filters.N.Value**. A maximum of 100 pairs can be specified. **Key** is not case-sensitive. Entries with an empty **Value** are ignored. Valid values of **Key** that take effect in this operation:
         # 
-        # - **keyWord**: the keywords. The keywords are split into multiple words by whitespace characters and take effect together with the **Keyword** parameter.
-        # - **hostAddress**: the access source addresses. Separate multiple addresses with commas. This key takes effect together with **TemplateId** when **Type** is set to **OriginHost**.
-        # - **accountName**: the database usernames. Separate multiple usernames with commas.
-        # - **dbName**: the database names. Separate multiple names with commas. This key takes effect together with the **DbName** parameter.
-        # - **sqlType**: the SQL statement types. Separate multiple types with commas. This key takes effect together with the **SqlType** parameter.
-        # - **sqlId**: the SQL template IDs. Separate multiple IDs with commas. This key takes effect together with **TemplateId** when **Type** is set to **SQL**.
+        # - **keyWord**: the keyword. It is split into multiple words by whitespace characters and takes effect together with the **Keyword** parameter.
+        # - **hostAddress**: the access source address. Multiple addresses are separated by commas. It takes effect together with **TemplateId** when **Type** is set to **OriginHost**.
+        # - **accountName**: the database username. Multiple usernames are separated by commas.
+        # - **dbName**: the database name. Multiple names are separated by commas. It takes effect together with the **DbName** parameter.
+        # - **sqlType**: the SQL type. Multiple types are separated by commas. It takes effect together with the **SqlType** parameter.
+        # - **sqlId**: the SQL template ID. Multiple IDs are separated by commas. It takes effect together with **TemplateId** when **Type** is set to **SQL**.
         # - **insRole**: the primary/secondary role. Valid values are **master** and **slave**. This value is case-sensitive.
         # 
-        # > If you specify a **Key** other than the preceding values, the key is ignored.
+        # > If you specify a **Key** other than the preceding values, it is ignored.
         # 
-        # > This parameter takes effect only in the aggregation storage links of some instances. In other links, this parameter is completely ignored.
+        # > This parameter takes effect only in the aggregation storage links of some instances. It is completely ignored in other links.
         self.filters = filters
         # The database instance ID.
         # 
-        # > This operation supports ApsaraDB RDS for MySQL, PolarDB for MySQL, PolarDB-X, ApsaraDB RDS for PostgreSQL, PolarDB for PostgreSQL, ApsaraDB RDS for SQL Server, and Lindorm instances that have the SQL Explorer feature enabled. MongoDB and Redis instances are not supported. If you invoke this operation for unsupported instances, a fault indicating that the operation is not supported is returned.
+        # > This operation supports ApsaraDB RDS for MySQL, PolarDB for MySQL, PolarDB-X, ApsaraDB RDS for PostgreSQL, PolarDB for PostgreSQL, ApsaraDB RDS for SQL Server, and Lindorm instances that have the SQL Explorer feature enabled. MongoDB and Redis instances are not supported. If you invoke this operation for them, an unsupported operation error is returned.
         # 
         # This parameter is required.
         self.instance_id = instance_id
         # The idempotent ID for querying SQL Explorer data. You do not need to specify this parameter for common queries.
         self.job_id = job_id
-        # The keywords used to retrieve SQL templates by fuzzy match based on the SQL template content. Separate multiple keywords with spaces. The system first performs keyword match to retrieve up to 1,000 corresponding SQL templates, and then performs aggregation statistics based on these templates. If no matching templates are found, an empty list is returned.
+        # The keyword used to retrieve SQL template content through fuzzy match. Separate multiple keywords with spaces. The system first performs a keyword match based on the keywords to obtain the corresponding SQL templates (up to 1,000 templates) and then performs aggregation statistics based on these templates. If no matching template is found, an empty list is returned.
         # 
         # > This parameter does not take effect when **Type** is set to **SQL** and **TemplateId** is specified.
         self.keyword = keyword
-        # The ID of the node in the instance. This parameter is used to narrow the statistics scope to the specified node. Only a single node ID is supported. Multiple node IDs separated by commas are not supported.
+        # The ID of the node in the instance. This parameter is used to narrow the statistical scope to the specified node. Only a single node ID is supported. Multiple node IDs separated by commas are not supported.
         # 
-        # > This parameter is required only for instances that consist of multiple nodes, such as PolarDB-X and Lindorm instances. You can ignore this parameter for single-node instances.
+        # > This parameter is required only for multi-node instances such as PolarDB-X and Lindorm. You can ignore this parameter for single-node instances.
         self.node_id = node_id
-        # The field by which to sort the results. If this parameter is not specified or an unsupported value is specified, the results are sorted by **rt** (total response time). Valid values:
+        # The field used for sorting. If this parameter is not specified or an unsupported value is specified, the data is sorted by **rt** (total response time). Valid values:
         # 
         # - Response time: **rt**, **avgRt**, **maxRt**, **minRt**, and **rtRate**.
         # - Executions: **count**, **countRate**, and **timestamp**.
@@ -98,41 +98,41 @@ class DescribeSqlInsightStatisticRequest(DaraModel):
         # - PolarDB-X compute nodes (valid only when **Role** is set to **polarx_cn**): **scnt**, **avgScnt**, **rows**, **avgRows**, **frows**, and **avgFrows**.
         # - Affected rows (valid only for Lindorm instances): **totalAffectRows** and **avgAffectRows**.
         # 
-        # > **timestamp** indicates that the results are sorted by data timestamp. The timestamp is a UNIX timestamp in milliseconds.
+        # > **timestamp** indicates that the data is sorted by data timestamp, which is a UNIX timestamp in milliseconds.
         # 
         # > Only the first letter is case-insensitive. The remaining characters must exactly match the preceding values. For example, **AvgRt** is valid, but **avgrt** is invalid.
         self.order_by = order_by
-        # The page number. Pages start from page 1. If this parameter is not specified, the default value 1 is used.
+        # The page number. Pages start from 1. Default value: 1.
         self.page_no = page_no
-        # The number of statistical entries to return on each page. If this parameter is not specified, the default value 10 is used. The maximum value is 2000.
+        # The number of statistical entries to return on each page. If this parameter is not specified, the default value is 10. The maximum value is 2000.
         # 
         # > If the value exceeds 2000, an InvalidParams error is returned instead of being truncated.
         # 
-        # > When statistics are aggregated by access source or database user (when **Type** is set to **FullRequestOrigin** or **FullRequestUser**), a value greater than 100 is reset to 10 in some aggregation storage links.
+        # > When data is aggregated by access source or database user (when **Type** is set to **FullRequestOrigin** or **FullRequestUser**), a value greater than 100 is reset to 10 in some aggregation storage links.
         self.page_size = page_size
-        # The role of the instance node. The value is not case-sensitive. If this parameter is not specified, the role is automatically parsed based on **InstanceId**. Valid values:
+        # The role of the instance node. The value is not case-sensitive. If this parameter is not specified, the value is automatically parsed based on **InstanceId**. Valid values:
         # 
         # - **polarx_cn**: PolarDB-X compute node.
         # - **polarx_dn**: PolarDB-X storage node.
         # 
-        # > This value affects the scope of returned fields. For example, **Scnt**, **Rows**, and **Frows** are returned only when the value is **polarx_cn**.
+        # > This value affects the filling scope of the returned fields. For example, **Scnt**, **Rows**, and **Frows** are returned only when the value is **polarx_cn**.
         self.role = role
-        # The SQL statement type used to filter the results. Valid values:
+        # The SQL type used for filtering. Valid values:
         # 
         # - **select**
         # - **insert**
         # - **update**
         # - **delete**
         # 
-        # > The values must be in lowercase. In the aggregation storage links of some instances, you can specify multiple values separated by commas. In other links, you can specify only a single value.
+        # > The value must be in lowercase. In the aggregation storage links of some instances, you can specify multiple values separated by commas. In other links, you can specify only a single value.
         self.sql_type = sql_type
         # The start time of the query. The value is a UNIX timestamp in milliseconds. The system rounds down the value to the nearest minute.
         # 
-        # > The start time cannot be more than 30 days before the current time. If the specified start time is earlier than the time when the SQL Explorer feature was enabled for the instance, the start time is automatically adjusted to the enabling time.
+        # > The interval between the start time and the current time cannot exceed 30 days. If the start time is earlier than the time when the SQL Explorer feature was enabled for the instance, the start time is automatically converged to the enabling time.
         # 
         # This parameter is required.
         self.start_time = start_time
-        # The identifier of the statistics object. The meaning varies based on the value of **Type**. Valid values:
+        # The identifier of the statistical object. The meaning varies based on the value of **Type**. Valid values:
         # 
         # - When **Type** is set to **SQL**: specify the SQL template ID, which is the **SqlId** in the response.
         # - When **Type** is set to **OriginHost**: specify the access source address.
@@ -142,13 +142,13 @@ class DescribeSqlInsightStatisticRequest(DaraModel):
         # 
         # > When **Type** is set to **SQL**, you can specify multiple template IDs separated by commas. In this case, **Keyword** does not take effect.
         self.template_id = template_id
-        # The aggregation or filter dimension for statistics. The value is not case-sensitive. If this parameter is not specified, the statistics are aggregated by SQL template by default. Valid values:
+        # The aggregation or filtering dimension for statistics. The value is not case-sensitive. If this parameter is not specified, the default aggregation dimension is the SQL template. Valid values:
         # 
-        # - **FullRequestOrigin**: aggregates statistics by access source address.
-        # - **FullRequestUser**: aggregates statistics by database user.
-        # - **SQL**: filters statistics by SQL template. You must also specify **TemplateId** as the SQL template ID.
-        # - **OriginHost**: filters statistics by access source. You must also specify **TemplateId** as the source address.
-        # - **User**: filters statistics by database user. You must also specify **TemplateId** as the username.
+        # - **FullRequestOrigin**: aggregates data by access source address.
+        # - **FullRequestUser**: aggregates data by database user.
+        # - **SQL**: filters data by SQL template. You must also specify **TemplateId** as the SQL template ID.
+        # - **OriginHost**: filters data by access source. You must also specify **TemplateId** as the source address.
+        # - **User**: filters data by database user. You must also specify **TemplateId** as the username.
         # 
         # > If you specify a value other than the preceding values, an InvalidParams error is returned.
         self.type = type
@@ -289,9 +289,9 @@ class DescribeSqlInsightStatisticRequestFilters(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The key of the conditional filter. The key is not case-sensitive. For active values, see the metric description of the **Filters** parameter.
+        # The key of the conditional filter. The key is not case-sensitive. For valid values, see the description of the **Filters** parameter.
         self.key = key
-        # The value of the filter condition. If the value is null or an empty string, the filter condition is ignored. Separate multiple values with commas. The specific upper limit depends on the corresponding key.
+        # The value of the filter condition. If the value is null or an empty string, the filter condition is ignored. Multiple values are separated by commas. The specific upper limit depends on the corresponding key.
         self.value = value
 
     def validate(self):

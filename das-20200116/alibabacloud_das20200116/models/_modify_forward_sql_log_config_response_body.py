@@ -25,8 +25,8 @@ class ModifyForwardSqlLogConfigResponseBody(DaraModel):
         # The ID of the request.
         self.request_id = request_id
         # Indicates whether the request was successful. Valid values:
-        # - true: The request was successful.
-        # - false: The request failed.
+        # * true: The request was successful.
+        # * false: The request failed.
         self.success = success
 
     def validate(self):
@@ -82,7 +82,7 @@ class ModifyForwardSqlLogConfigResponseBodyData(DaraModel):
         project: str = None,
         vpc_endpoint: str = None,
     ):
-        # The name of the Simple Log Service Logstore for real-time log delivery.
+        # The name of the Simple Log Service Logstore used for real-time log delivery.
         self.logstore = logstore
         # The project.
         self.project = project

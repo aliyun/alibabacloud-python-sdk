@@ -7,6 +7,7 @@ import json
 from typing import Dict, Generator, AsyncGenerator
 
 from alibabacloud_das20200116 import models as main_models
+from alibabacloud_gateway_pop.client import Client as GatewayClientClient
 from alibabacloud_tea_openapi import utils_models as open_api_util_models
 from alibabacloud_tea_openapi.client import Client as OpenApiClient
 from alibabacloud_tea_openapi.utils import Utils
@@ -22,9 +23,45 @@ class Client(OpenApiClient):
         config: open_api_util_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'DAS'
+        gateway_client = GatewayClientClient()
+        self._spi = gateway_client
         self._endpoint_rule = 'central'
         self._endpoint_map = {
-            'cn-shanghai': 'das.cn-shanghai.aliyuncs.com'
+            'cn-shanghai': 'das.cn-shanghai.aliyuncs.com',
+            'cn-beijing': 'das.cn-beijing.aliyuncs.com',
+            'cn-wulanchabu': 'das.cn-wulanchabu.aliyuncs.com',
+            'cn-qingdao': 'das.cn-qingdao.aliyuncs.com',
+            'cn-hongkong': 'das.cn-hongkong.aliyuncs.com',
+            'cn-heyuan': 'das.cn-heyuan.aliyuncs.com',
+            'cn-zhangjiakou': 'das.cn-zhangjiakou.aliyuncs.com',
+            'cn-shenzhen': 'das.cn-shenzhen.aliyuncs.com',
+            'ap-northeast-2': 'das.ap-northeast-2.aliyuncs.com',
+            'ap-northeast-1': 'das.ap-northeast-1.aliyuncs.com',
+            'cn-chengdu': 'das.cn-chengdu.aliyuncs.com',
+            'cn-guangzhou': 'das.cn-guangzhou.aliyuncs.com',
+            'ap-southeast-1': 'das.ap-southeast-1.aliyuncs.com',
+            'ap-southeast-3': 'das.ap-southeast-3.aliyuncs.com',
+            'cn-huhehaote': 'das.cn-huhehaote.aliyuncs.com',
+            'ap-southeast-5': 'das.ap-southeast-5.aliyuncs.com',
+            'ap-southeast-6': 'das.ap-southeast-6.aliyuncs.com',
+            'ap-southeast-7': 'das.ap-southeast-7.aliyuncs.com',
+            'ap-southeast-8': 'das.ap-southeast-8.aliyuncs.com',
+            'cn-hangzhou': 'das.cn-hangzhou.aliyuncs.com',
+            'us-east-1': 'das.us-east-1.aliyuncs.com',
+            'sa-east-1': 'das.sa-east-1.aliyuncs.com',
+            'eu-west-1': 'das.eu-west-1.aliyuncs.com',
+            'eu-west-2': 'das.eu-west-2.aliyuncs.com',
+            'us-west-1': 'das.us-west-1.aliyuncs.com',
+            'eu-central-1': 'das.eu-central-1.aliyuncs.com',
+            'na-south-1': 'das.na-south-1.aliyuncs.com',
+            'me-east-1': 'das.me-east-1.aliyuncs.com',
+            'me-central-1': 'das.me-central-1.aliyuncs.com',
+            'cn-hangzhou-finance': 'das.cn-hangzhou-finance.aliyuncs.com',
+            'cn-shenzhen-finance-1': 'das.cn-shenzhen-finance-1.aliyuncs.com',
+            'cn-beijing-finance-1': 'das.cn-beijing-finance-1.aliyuncs.com',
+            'cn-shanghai-finance-1': 'das.cn-shanghai-finance-1.aliyuncs.com',
+            'cn-north-2-gov-1': 'das.cn-north-2-gov-1.aliyuncs.com'
         }
         self.check_config(config)
         self._endpoint = self.get_endpoint('das', self._region_id, self._endpoint_rule, self._network, self._suffix, self._endpoint_map, self._endpoint)
@@ -4101,6 +4138,100 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.describe_top_hot_keys_with_options_async(request, runtime)
 
+    def describe_top_keys_with_options(
+        self,
+        request: main_models.DescribeTopKeysRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeTopKeysResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.end_time):
+            query['EndTime'] = request.end_time
+        if not DaraCore.is_null(request.filters):
+            query['Filters'] = request.filters
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.page_no):
+            query['PageNo'] = request.page_no
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.start_time):
+            query['StartTime'] = request.start_time
+        if not DaraCore.is_null(request.type):
+            query['Type'] = request.type
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeTopKeys',
+            version = '2020-01-16',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeTopKeysResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def describe_top_keys_with_options_async(
+        self,
+        request: main_models.DescribeTopKeysRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeTopKeysResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.end_time):
+            query['EndTime'] = request.end_time
+        if not DaraCore.is_null(request.filters):
+            query['Filters'] = request.filters
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.page_no):
+            query['PageNo'] = request.page_no
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.start_time):
+            query['StartTime'] = request.start_time
+        if not DaraCore.is_null(request.type):
+            query['Type'] = request.type
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeTopKeys',
+            version = '2020-01-16',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeTopKeysResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def describe_top_keys(
+        self,
+        request: main_models.DescribeTopKeysRequest,
+    ) -> main_models.DescribeTopKeysResponse:
+        runtime = RuntimeOptions()
+        return self.describe_top_keys_with_options(request, runtime)
+
+    async def describe_top_keys_async(
+        self,
+        request: main_models.DescribeTopKeysRequest,
+    ) -> main_models.DescribeTopKeysResponse:
+        runtime = RuntimeOptions()
+        return await self.describe_top_keys_with_options_async(request, runtime)
+
     def disable_all_sql_concurrency_control_rules_with_options(
         self,
         request: main_models.DisableAllSqlConcurrencyControlRulesRequest,
@@ -6732,8 +6863,6 @@ class Client(OpenApiClient):
             query['SqlType'] = request.sql_type
         if not DaraCore.is_null(request.start):
             query['Start'] = request.start
-        if not DaraCore.is_null(request.user_id):
-            query['UserId'] = request.user_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -6788,8 +6917,6 @@ class Client(OpenApiClient):
             query['SqlType'] = request.sql_type
         if not DaraCore.is_null(request.start):
             query['Start'] = request.start
-        if not DaraCore.is_null(request.user_id):
-            query['UserId'] = request.user_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )

@@ -1,3 +1,11 @@
+2026-12-07 Version: 5.0.0
+- Support API DescribeTopKeys.
+- Update API GetFullRequestStatResultByInstanceId: delete request parameters UserId.
+- Update API GetInstanceGroupInspectReportList: add response parameters Body.Data.$.EndDate.
+- Update API GetInstanceGroupInspectReportList: add response parameters Body.Data.$.ReportType.
+- Update API GetInstanceGroupInspectReportList: add response parameters Body.Data.$.StartDate.
+
+
 2026-10-30 Version: 4.1.0
 - Generated python 2020-01-16 for DAS.
 

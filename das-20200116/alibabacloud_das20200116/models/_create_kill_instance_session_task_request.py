@@ -25,7 +25,7 @@ class CreateKillInstanceSessionTaskRequest(DaraModel):
         self.db_user_password = db_user_password
         # The list of accounts whose sessions will not be terminated.
         # 
-        # > The data is in JSONArray format, such as [\\"DatabaseAccount1\\",\\"DatabaseAccount2\\"\\]. Separate multiple database accounts with commas (,).
+        # > The data is in JSONArray format, such as [\"DatabaseAccount1\",\"DatabaseAccount2\"\]. Separate multiple database accounts with commas (,).
         self.ignored_users = ignored_users
         # The instance ID.
         # 
@@ -47,7 +47,7 @@ class CreateKillInstanceSessionTaskRequest(DaraModel):
         self.node_id = node_id
         # The list of session IDs to be terminated.
         # 
-        # > The data is in JSONArray format, such as [SessionID1,SessionID2\\]. Separate multiple session IDs with commas (,). If the **KillAllSessions** request parameter is set to **true** (terminate all sessions), this list is ignored.
+        # > The data is in JSONArray format, such as [SessionID1,SessionID2\]. Separate multiple session IDs with commas (,). If the **KillAllSessions** request parameter is set to **true** (terminate all sessions), this list is ignored.
         self.session_ids = session_ids
 
     def validate(self):

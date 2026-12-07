@@ -16,15 +16,15 @@ class GetFullRequestStatResultByInstanceIdResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The returned status code.
+        # The returned HTTP status code.
         self.code = code
         # The returned data.
         self.data = data
-        # The message returned for the request.
+        # The returned message.
         # 
         # > If the request is successful, **Successful** is returned. If the request fails, an error message such as an error code is returned.
         self.message = message
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
         # Indicates whether the request was successful. Valid values:
         # 
@@ -106,11 +106,11 @@ class GetFullRequestStatResultByInstanceIdResponseBodyData(DaraModel):
         self.result_id = result_id
         # The execution status of the asynchronous request. Valid values:
         # 
-        # - **RUNNING**: running.
+        # - **RUNNING**: The request is running.
         # 
-        # - **SUCCESS**: successful.
+        # - **SUCCESS**: The request succeeded.
         # 
-        # - **FAIL**: failed.
+        # - **FAIL**: The request failed.
         self.state = state
         # The execution time. The time is a UNIX timestamp in milliseconds.
         self.timestamp = timestamp
@@ -250,9 +250,9 @@ class GetFullRequestStatResultByInstanceIdResponseBodyDataResultList(DaraModel):
     ):
         # The average number of scanned rows.
         # 
-        # > This field is supported by the following databases: ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and PolarDB for MySQL.
+        # > This field is supported by ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and PolarDB for MySQL.
         self.avg_examined_rows = avg_examined_rows
-        # The average number of rows pulled by the compute node from the data node in the PolarDB-X 2.0 database instance.
+        # The average number of rows pulled by the compute node from the data node of the PolarDB-X 2.0 database instance.
         self.avg_fetch_rows = avg_fetch_rows
         # The average lock wait time, in seconds.
         self.avg_lock_wait_time = avg_lock_wait_time
@@ -264,17 +264,17 @@ class GetFullRequestStatResultByInstanceIdResponseBodyDataResultList(DaraModel):
         self.avg_physical_sync_read = avg_physical_sync_read
         # The average number of returned rows.
         self.avg_returned_rows = avg_returned_rows
-        # The average time to execute.
+        # The average execution duration.
         self.avg_rt = avg_rt
         # The average SQL count.
         self.avg_sql_count = avg_sql_count
         # The average number of updated rows.
         # 
-        # > This field is supported by the following databases: ApsaraDB RDS for MySQL and PolarDB-X 2.0.
+        # > This field is supported by ApsaraDB RDS for MySQL and PolarDB-X 2.0.
         self.avg_updated_rows = avg_updated_rows
         # The total number of executions.
         self.count = count
-        # The proportion of times the statements execute.
+        # The proportion of executions.
         self.count_rate = count_rate
         # The name of the database.
         self.database = database
@@ -282,9 +282,9 @@ class GetFullRequestStatResultByInstanceIdResponseBodyDataResultList(DaraModel):
         self.error_count = error_count
         # The total number of scanned rows.
         # 
-        # > This field is supported by the following databases: ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and PolarDB for MySQL.
+        # > This field is supported by ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and PolarDB for MySQL.
         self.examined_rows = examined_rows
-        # The number of rows pulled by the compute node from the data node in the PolarDB-X 2.0 database instance.
+        # The number of rows pulled by the compute node from the data node of the PolarDB-X 2.0 database instance.
         self.fetch_rows = fetch_rows
         # The network address of the instance.
         self.ip = ip
@@ -300,17 +300,17 @@ class GetFullRequestStatResultByInstanceIdResponseBodyDataResultList(DaraModel):
         self.port = port
         # The SQL template.
         self.psql = psql
-        # The total number of rows updated or returned by the compute node in the PolarDB-X 2.0 database instance.
+        # The total number of rows updated or returned by the compute node of the PolarDB-X 2.0 database instance.
         self.rows = rows
         # The number of SQL statements whose execution time is greater than 1 second.
         self.rt_greater_than_one_second_count = rt_greater_than_one_second_count
-        # The execution time proportion.
+        # The proportion of execution time.
         self.rt_rate = rt_rate
         # The number of SQL statements.
         self.sql_count = sql_count
         # The SQL ID.
         self.sql_id = sql_id
-        # The total number of changed rows.
+        # The total number of updated rows.
         self.sum_updated_rows = sum_updated_rows
         # The name of the database table.
         self.tables = tables

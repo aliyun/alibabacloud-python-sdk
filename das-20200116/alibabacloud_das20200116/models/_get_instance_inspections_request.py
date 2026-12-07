@@ -16,8 +16,7 @@ class GetInstanceInspectionsRequest(DaraModel):
         search_map: str = None,
         start_time: str = None,
     ):
-        # The end of the time range to query. Set this parameter to a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
-        # 
+        # The end time of the task. The value is a UNIX timestamp in milliseconds.
         # > The end time must be later than the start time.
         # 
         # This parameter is required.
@@ -25,44 +24,38 @@ class GetInstanceInspectionsRequest(DaraModel):
         # The database engine. Valid values:
         # 
         # - **MySQL**
-        # 
         # - **Redis**
-        # 
-        # - **PolarDBMySQL**
+        # - **PolarDB MySQL**
         # 
         # This parameter is required.
         self.engine = engine
-        # The type of the instance on which the database is deployed. Valid values:
+        # The database service to which the instance belongs. Valid values:
         # 
-        # - **RDS**: an Alibaba Cloud database instance.
+        # * **RDS**: cloud instances.
+        # * **ECS**: self-managed instances on ECS instances.
+        # * **IDC**: self-managed instances in data centers.
         # 
-        # - **ECS**: an ECS instance on which a self-managed database is deployed.
-        # 
-        # - **IDC**: a self-managed database instance that is not deployed on Alibaba Cloud.
-        # 
-        # > The value IDC specifies that the instance is deployed in a data center.
+        # > IDC refers to a user data center.
         # 
         # This parameter is required.
         self.instance_area = instance_area
-        # The page number. The value must be a positive integer. Default value: 1.
+        # The page number. The value must be an integer greater than 0 and less than or equal to the maximum value of the Integer data type. Default value: 1.
         # 
         # This parameter is required.
         self.page_no = page_no
-        # The number of entries per page. Default value: 10.
+        # The maximum number of entries per page. Default value: 10.
         # 
         # This parameter is required.
         self.page_size = page_size
-        # The resource group ID.
+        # The ID of the resource group.
         self.resource_group_id = resource_group_id
-        # The filter condition, which can be specified in one of the following formats:
+        # The filter conditions. You can filter data based on the following conditions:
         # 
-        # - Specify the ID of a single instance in the {"InstanceId":"Instance ID"} format.
-        # 
-        # - Specify the IDs of multiple instances in the {"InstanceIds":["Instance ID1","Instance ID2"]} format. Separate the instance IDs with commas (,).
-        # 
-        # - Specify the region in which the instance resides in the {"region":"Region of the instance"} format.
+        # - To filter by a single instance ID, use the following format: {"InstanceId":"Instance ID"}.
+        # - To filter by multiple instance IDs, use the following format: {"InstanceIds":["Instance ID 1","Instance ID 2"]}. Separate multiple instance IDs with commas (,).
+        # - To filter by the region where the instance is located, use the following format: {"region":"Region ID"}.
         self.search_map = search_map
-        # The beginning of the time range to query. Set this parameter to a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+        # The start time of the task. The value is a UNIX timestamp in milliseconds.
         # 
         # This parameter is required.
         self.start_time = start_time

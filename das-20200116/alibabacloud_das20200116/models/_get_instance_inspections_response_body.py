@@ -16,21 +16,19 @@ class GetInstanceInspectionsResponseBody(DaraModel):
         request_id: str = None,
         success: str = None,
     ):
-        # The HTTP status code returned.
+        # The returned status code.
         self.code = code
         # The details.
         self.data = data
         # The returned message.
-        # 
-        # > If the request was successful, Successful is returned. If the request failed, an error message such as an error code is returned.
+        # > If the request is successful, Successful is returned. If the request fails, an error message such as an error code is returned.
         self.message = message
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
+        # Specifies whether the request was successful. Valid values:
         # 
-        # - **true**
-        # 
-        # - **false**
+        # - **true**: Successful.
+        # - **false**: Failed.
         self.success = success
 
     def validate(self):
@@ -87,13 +85,13 @@ class GetInstanceInspectionsResponseBodyData(DaraModel):
         page_size: int = None,
         total: int = None,
     ):
-        # The detailed information.
+        # The list of details.
         self.list = list
-        # The page number. The value returned is a positive integer. Default value: 1.
+        # The page number. The value must be an integer greater than 0 and less than or equal to the maximum value of the Integer data type. Default value: 1.
         self.page_no = page_no
-        # The number of entries per page. Default value: 10.
+        # The maximum number of entries per page. Default value: 10.
         self.page_size = page_size
-        # The total number of entries returned.
+        # The total number of entries.
         self.total = total
 
     def validate(self):
@@ -157,45 +155,39 @@ class GetInstanceInspectionsResponseBodyDataList(DaraModel):
         state: int = None,
         task_type: int = None,
     ):
-        # Indicates whether the autonomy service is enabled.
+        # The enabling status of autonomy features.
         self.auto_function = auto_function
-        # The data returned.
+        # The returned data.
         self.data = data
-        # Indicates whether DAS Enterprise Edition is enabled. Valid values:
+        # The DAS Enterprise Edition status. Valid values:
         # 
-        # - **0**: disabled.
-        # 
-        # - **1**: enabled.
-        # 
-        # - **2**: not supported.
+        # - **0**: Disabled.
+        # - **1**: Enabled.
+        # - **2**: Not supported.
         self.enable_das_pro = enable_das_pro
-        # The end time of the inspection and scoring task. The value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
-        # 
+        # The end time of the task. The value is a UNIX timestamp in milliseconds.
         # > The end time must be later than the start time.
         self.end_time = end_time
-        # The time when the task was created. The value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+        # The creation time of the task. The value is a UNIX timestamp in milliseconds.
         self.gmt_create = gmt_create
-        # The information about the instance.
+        # The instance information.
         self.instance = instance
-        # The inspection score of the instance.
+        # The inspection score.
         self.score = score
-        # The scores that are deducted for the instance.
+        # The details of score deductions.
         self.score_map = score_map
-        # The start time of the inspection and scoring task. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+        # The start time of the task. The value is a UNIX timestamp in milliseconds.
         self.start_time = start_time
-        # The state of the inspection and scoring task. Valid values:
+        # The inspection task status. Valid values:
         # 
-        # - **0**: The task is waiting for execution.
-        # 
-        # - **1**: The task is in progress.
-        # 
-        # - **2**: The task is complete.
+        # - **0**: Pending execution.
+        # - **1**: Executing.
+        # - **2**: Inspection completed.
         self.state = state
-        # The mode in which the inspection and scoring task was initiated. Valid values:
+        # The initiation type of the inspection task. Valid values:
         # 
-        # - **0**: automatic mode.
-        # 
-        # - **1**: manual mode.
+        # - **0**: Automatic.
+        # - **1**: Manual.
         self.task_type = task_type
 
     def validate(self):
@@ -303,55 +295,48 @@ class GetInstanceInspectionsResponseBodyDataListInstance(DaraModel):
         uuid: str = None,
         vpc_id: str = None,
     ):
-        # The account ID. You can view the ID of the logon account by moving the pointer over the profile in the Alibaba Cloud management console.
+        # The account ID. You can obtain the logon account ID on the **Security Settings** page of **Account Management** in the Alibaba Cloud Management Console.
         self.account_id = account_id
-        # The connection mode of the instance. Valid values:
-        # 
-        # - **standard**: standard mode.
-        # 
+        # The access mode of the instance. Valid values:
+        # - **standard**: standard access mode.
         # - **safe**: database proxy mode.
         self.category = category
-        # The CPU specification of the instance. For example, if a value of 8 is returned, the instance has eight CPU cores.
+        # The CPU specifications. For example, a value of 8 indicates 8 CPU cores.
         self.cpu = cpu
         # The database engine. Valid values:
         # 
         # - **MySQL**
-        # 
         # - **Redis**
-        # 
         # - **PolarDBMySQL**
         self.engine = engine
-        # The version number of the database engine.
+        # The database engine version.
         self.engine_version = engine_version
         # The instance name.
         self.instance_alias = instance_alias
-        # The type of the instance on which the database is deployed. Valid values:
+        # The database service to which the instance belongs. Valid values:
         # 
-        # - **RDS**: an Alibaba Cloud database instance.
-        # 
-        # - **ECS**: an Elastic Compute Service (ECS) instance on which a self-managed database is deployed.
-        # 
-        # - **IDC**: a self-managed database instance that is not deployed on Alibaba Cloud.
-        # 
-        # > The value IDC indicates that the instance is deployed in a data center.
+        # - **RDS**: cloud instances.
+        # - **ECS**: self-managed instances on ECS instances.
+        # - **IDC**: self-managed instances in data centers.
+        # > IDC refers to a user data center.
         self.instance_area = instance_area
         # The instance type.
         self.instance_class = instance_class
         # The instance ID.
         self.instance_id = instance_id
-        # The memory capacity of the database that is deployed on the instance. Unit: MB.
+        # The memory size of the database. Unit: MB.
         self.memory = memory
         # The network type of the instance.
         self.network_type = network_type
-        # The ID of the node on the instance.
+        # The node ID of the instance.
         self.node_id = node_id
         # The region ID of the instance.
         self.region = region
-        # The storage space of the instance. Unit: GB.
+        # The storage capacity. Unit: GB.
         self.storage = storage
-        # The unique identifier of the instance.
+        # The UUID of the instance.
         self.uuid = uuid
-        # The ID of the virtual private cloud (VPC) in which the instance is deployed.
+        # The VPC ID of the instance.
         self.vpc_id = vpc_id
 
     def validate(self):
@@ -473,45 +458,35 @@ class GetInstanceInspectionsResponseBodyDataListAutoFunction(DaraModel):
         auto_scale: int = None,
         event_subscription: int = None,
     ):
-        # Indicates whether the feature of automatically creating and deleting indexes is enabled. Valid values:
+        # The auto index creation and deletion status. Valid values:
         # 
-        # - **0**: disabled.
-        # 
-        # - **1**: enabled.
-        # 
-        # - **2**: not supported.
+        # - **0**: Disabled.
+        # - **1**: Enabled.
+        # - **2**: Not supported.
         self.auto_index = auto_index
-        # Indicates whether the automatic throttling feature is enabled. Valid values:
+        # The automatic SQL throttling status. Valid values:
         # 
-        # - **0**: disabled.
-        # 
-        # - **1**: enabled.
-        # 
-        # - **2**: not supported.
+        # - **0**: Disabled.
+        # - **1**: Enabled.
+        # - **2**: Not supported.
         self.auto_limited_sql = auto_limited_sql
-        # Indicates whether the automatic fragment recycling feature is enabled. Valid values:
+        # The automatic fragment reclamation status. Valid values:
         # 
-        # - **0**: disabled.
-        # 
-        # - **1**: enabled.
-        # 
-        # - **2**: not supported.
+        # - **0**: Disabled.
+        # - **1**: Enabled.
+        # - **2**: Not supported.
         self.auto_resource_optimize = auto_resource_optimize
-        # Indicates whether the auto scaling feature is enabled. Valid values:
+        # The automatic elastic scaling status. Valid values:
         # 
-        # - **0**: disabled.
-        # 
-        # - **1**: enabled.
-        # 
-        # - **2**: not supported.
+        # - **0**: Disabled.
+        # - **1**: Enabled.
+        # - **2**: Not supported.
         self.auto_scale = auto_scale
-        # Indicates whether the event subscription feature is enabled. Valid values:
+        # The event subscription status. Valid values:
         # 
-        # - **0**: disabled.
-        # 
-        # - **1**: enabled.
-        # 
-        # - **2**: not supported.
+        # - **0**: Disabled.
+        # - **1**: Enabled.
+        # - **2**: Not supported.
         self.event_subscription = event_subscription
 
     def validate(self):

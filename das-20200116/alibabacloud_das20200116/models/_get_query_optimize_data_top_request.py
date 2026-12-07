@@ -17,38 +17,33 @@ class GetQueryOptimizeDataTopRequest(DaraModel):
         # The database engine. Valid values:
         # 
         # - **MySQL**
-        # 
         # - **PolarDBMySQL**
-        # 
         # - **PostgreSQL**
         # 
         # This parameter is required.
         self.engine = engine
-        # The instance IDs. Separate multiple IDs with commas (,).
+        # The instance IDs. Separate multiple instance IDs with commas (,).
         self.instance_ids = instance_ids
-        # The region in which the instance resides. Valid values:
+        # The region where the instance resides. Valid values:
         # 
-        # - **cn-china**: Chinese mainland
+        # - **cn-china**: the Chinese mainland.
+        # - **cn-hongkong**: Hong Kong (China).
+        # - **ap-southeast-1**: Singapore.
         # 
-        # - **cn-hongkong**: China (Hong Kong)
+        # This parameter takes effect only when the **InstanceIds** request parameter is left empty. If the **InstanceIds** request parameter is left empty, data is retrieved based on the region specified by the **Region** parameter. By default, the system sets the region to **cn-china**. If the **InstanceIds** request parameter is not empty, data is retrieved based on the region of the first instance specified by **InstanceIds**, regardless of whether the **Region** parameter is specified.
         # 
-        # - **ap-southeast-1**: Singapore
-        # 
-        # This parameter takes effect only if **InstanceIds** is left empty. If you leave **InstanceIds** empty, the system obtains data from the region set by **Region**. By default, Region is set to **cn-china**. If you specify **InstanceIds**, **Region** does not take effect and the system obtains data from the region in which the first specified instance resides.\\*\\*\\*\\*
-        # 
-        # > Set this parameter to **cn-china** for all your instances that reside in the regions in the Chinese mainland.
+        # > For instances created in regions in the Chinese mainland, set this parameter to **cn-china**.
         self.region = region
         # The reserved parameter.
         self.tag_names = tag_names
-        # The time range to query. Set this parameter to a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+        # The date when the data is queried. Specify the time in the UNIX timestamp format. Unit: milliseconds.
         # 
         # This parameter is required.
         self.time = time
-        # The type of instances that you want to query. Valid values:
+        # The type of the list to query. Valid values:
         # 
-        # - **RED**: the best-performing instances
-        # 
-        # - **BLACK**: the worst-performing instances
+        # - **RED**: Best-performing Instances.
+        # - **BLACK**: Worst-performing Instances.
         # 
         # This parameter is required.
         self.type = type

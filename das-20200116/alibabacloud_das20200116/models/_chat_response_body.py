@@ -43,11 +43,11 @@ class ChatResponseBody(DaraModel):
         self.code = code
         # The response content.
         self.content = content
-        # Specifies whether the content is incremental.
+        # Indicates whether the content is incremental.
         self.delta = delta
         # The step type for STEP_STARTED, such as task.
         self.kind = kind
-        # The display name of the sub-agent for STEP_STARTED.
+        # The display name of the child agent for STEP_STARTED.
         self.label = label
         # [HdmApiClient] instance is not managed by the agent
         self.message = message
@@ -55,7 +55,7 @@ class ChatResponseBody(DaraModel):
         self.message_id = message_id
         # The extension key.
         self.name = name
-        # The original ID of the tool call.
+        # The originating ID of the tool call.
         self.originating_tool_call_id = originating_tool_call_id
         # The parent agent ID.
         self.parent_agent_id = parent_agent_id
@@ -65,7 +65,7 @@ class ChatResponseBody(DaraModel):
         self.role = role
         # The run ID.
         self.run_id = run_id
-        # The name of the execution step.
+        # The execution step name.
         self.step_name = step_name
         # The step status for STEP_FINISHED, such as completed.
         self.step_status = step_status
@@ -75,9 +75,9 @@ class ChatResponseBody(DaraModel):
         self.thread_id = thread_id
         # The event timestamp.
         self.timestamp = timestamp
-        # The fault that occurs when you invoke tool calling.
+        # The fault that occurred during the tool calling invoke.
         self.tool_call_error = tool_call_error
-        # The ID of the tool calling to invoke.
+        # The tool calling invoke ID.
         self.tool_call_id = tool_call_id
         # The tool name.
         self.tool_call_name = tool_call_name

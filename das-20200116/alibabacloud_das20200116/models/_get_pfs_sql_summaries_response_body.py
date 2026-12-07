@@ -16,21 +16,19 @@ class GetPfsSqlSummariesResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Response status code.
+        # The response status code.
         self.code = code
-        # Response data.
+        # The response data.
         self.data = data
-        # Response message.
-        # 
-        # > If the request succeeds, this parameter returns **Successful**. If it fails, it returns error details such as an error code.
+        # The response message.
+        # >If the request is successful, this parameter returns **Successful**. If the request fails, this parameter returns the exception information, such as the error code.
         self.message = message
-        # Request ID.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the request succeeded:
+        # Indicates whether the request is successful. Valid values:
         # 
-        # - **true**: Succeeded.
-        # 
-        # - **false**: Failed.
+        # - **true**: The request is successful.
+        # - **false**: The request fails.
         self.success = success
 
     def validate(self):
@@ -88,15 +86,15 @@ class GetPfsSqlSummariesResponseBodyData(DaraModel):
         page_size: int = None,
         total: int = None,
     ):
-        # Reserved parameter.
+        # The reserved parameter.
         self.extra = extra
-        # Detailed information list.
+        # The list of details.
         self.list = list
-        # Page number.
+        # The page number.
         self.page_no = page_no
-        # Maximum number of records per page.
+        # The maximum number of entries per page.
         self.page_size = page_size
-        # Total number of records.
+        # The total number of entries.
         self.total = total
 
     def validate(self):
@@ -218,152 +216,145 @@ class GetPfsSqlSummariesResponseBodyDataList(DaraModel):
         user_id: str = None,
         warn_count: int = None,
     ):
-        # Average SQL execution duration, in milliseconds.
+        # The average SQL execution duration. Unit: milliseconds.
         self.avg_latency = avg_latency
-        # Total number of executions.
+        # The total number of executions.
         self.count = count
-        # Percentage of total executions.
+        # The proportion of executions.
         self.count_rate = count_rate
-        # Ratio of CPU execution time to total SQL execution time.
+        # The ratio of the CPU execution time to the total SQL execution time.
         self.cpu_rate = cpu_rate
-        # CPU runtime, in milliseconds.
+        # The CPU execution time. Unit: milliseconds.
         self.cpu_time = cpu_time
-        # Data read time, in milliseconds.
+        # The readable data timestamp. Unit: milliseconds.
         self.data_read_time = data_read_time
-        # Number of readable data nodes.
+        # The number of readable data nodes.
         self.data_reads = data_reads
-        # Data write time, in milliseconds.
+        # The data write time. Unit: milliseconds.
         self.data_write_time = data_write_time
-        # Number of writable data nodes.
+        # The number of writable data nodes.
         self.data_writes = data_writes
-        # Database name.
+        # The database name.
         self.db = db
-        # Actual runtime, in milliseconds.
+        # The actual execution time. Unit: milliseconds.
         self.elapsed_time = elapsed_time
-        # Number of errors.
+        # The number of errors.
         self.err_count = err_count
-        # First execution time, in Unix time format, in milliseconds.
+        # The first execution time in the UNIX timestamp format. Unit: milliseconds.
         self.first_time = first_time
-        # Indicates whether a full table scan occurred. Valid values:
+        # Specifies whether a full table scan is performed. Valid values:
         # 
         # - **true**: Yes.
-        # 
         # - **false**: No.
         self.full_scan = full_scan
-        # Primary key ID.
+        # The primary key ID.
         self.id = id
-        # Instance ID.
+        # The instance ID.
         self.instance_id = instance_id
-        # Last update time, in Unix time format, in milliseconds.
+        # The last modification time in the UNIX timestamp format. Unit: milliseconds.
         self.last_time = last_time
-        # Average lock wait time, in milliseconds.
+        # The average lock wait time. Unit: milliseconds.
         self.lock_latency_avg = lock_latency_avg
-        # Logical database ID.
+        # The logical database ID.
         self.logic_id = logic_id
-        # Number of logical nodes.
+        # The number of logical nodes.
         self.logic_reads = logic_reads
-        # Maximum execution duration, in milliseconds.
+        # The maximum execution duration. Unit: milliseconds.
         self.max_latency = max_latency
-        # Number of mutex spins.
+        # The number of mutex spins.
         self.mutex_spins = mutex_spins
-        # Number of mutex waits.
+        # The number of mutex waits.
         self.mutex_waits = mutex_waits
-        # Node ID.
-        # 
-        # > This parameter is returned for ApsaraDB RDS for MySQL Cluster Edition or PolarDB for MySQL database instances.
+        # The node ID.
+        # > This parameter is returned for ApsaraDB RDS for MySQL Cluster Edition or PolarDB for MySQL instances.
         self.node_id = node_id
-        # Number of physical asynchronous nodes.
+        # The number of physical asynchronous nodes.
         self.physical_async_reads = physical_async_reads
-        # Number of physical nodes.
+        # The number of physical nodes.
         self.physical_reads = physical_reads
-        # SQL template.
+        # The SQL template.
         self.psql = psql
-        # Number of redo nodes.
+        # The number of redo nodes.
         self.redo_writes = redo_writes
-        # Number of rows affected.
+        # The number of affected rows.
         self.rows_affected = rows_affected
-        # Average number of rows affected.
+        # The average number of affected rows.
         self.rows_affected_avg = rows_affected_avg
-        # Total number of rows scanned.
+        # The total number of scanned rows.
         self.rows_examined = rows_examined
-        # Average number of rows scanned.
+        # The average number of scanned rows.
         self.rows_examined_avg = rows_examined_avg
-        # Average number of rows sent.
+        # The average number of sent rows.
         self.rows_send_avg = rows_send_avg
-        # Number of rows returned.
+        # The number of returned rows.
         self.rows_sent = rows_sent
-        # Average number of rows returned per SQL statement.
+        # The average number of rows returned per SQL statement.
         self.rows_sent_avg = rows_sent_avg
-        # Number of rows sorted.
+        # The number of sorted rows.
         self.rows_sorted = rows_sorted
-        # Percentage of total execution duration.
+        # The proportion of the execution duration.
         self.rt_rate = rt_rate
-        # Indicates whether read/write splitting is enabled. Valid values:
+        # Specifies whether read/write splitting is enabled. Valid values:
         # 
         # - **0**: Disabled.
-        # 
         # - **1**: Enabled.
         self.rwlock_os_waits = rwlock_os_waits
-        # Read/write splitting parameter.
+        # The read/write splitting parameter.
         self.rwlock_spin_rounds = rwlock_spin_rounds
-        # Indicates whether multiple index scans are enabled. Valid values:
+        # Specifies whether multiple index scanning is enabled. Valid values:
         # 
         # - **0**: Disabled.
-        # 
         # - **1**: Enabled.
         self.rwlock_spin_waits = rwlock_spin_waits
-        # The average number of connections that perform table scans without using an index.
-        # >Notice: If this parameter value is not 0, carefully check the indexes of the table.
+        # The average number of joins that perform table scans without using indexes.
+        # >Notice: If the value of this parameter is not 0, carefully check the indexes of the table.
         self.select_full_join_avg = select_full_join_avg
-        # Average number of range joins.
+        # The average number of range joins.
         self.select_full_range_join_avg = select_full_range_join_avg
-        # Average range selection.
+        # The average selection range.
         self.select_range_avg = select_range_avg
-        # Average number of scans.
+        # The average number of scans.
         self.select_scan_avg = select_scan_avg
-        # Semi-synchronous replication delay, in milliseconds.
+        # The semi-synchronous delay time. Unit: milliseconds.
         self.semisync_delay_time = semisync_delay_time
-        # Server lock time, in milliseconds.
+        # The server lock time. Unit: milliseconds.
         self.server_lock_time = server_lock_time
-        # Number of merge passes required by the sort algorithm.
+        # The number of merge passes that the sorting algorithm must perform.
         self.sort_merge_passes = sort_merge_passes
-        # Average number of range-based sorts.
+        # The average number of range sorts.
         self.sort_range_avg = sort_range_avg
-        # Average number of sorted rows.
+        # The average number of sorted rows.
         self.sort_rows_avg = sort_rows_avg
-        # Average number of sorted scans.
+        # The average number of sort scans.
         self.sort_scan_avg = sort_scan_avg
-        # SQL template ID.
+        # The SQL template ID.
         self.sql_id = sql_id
-        # SQL type. Valid values:
-        # 
+        # The SQL type. Valid values:
         # - **SELECT**
-        # 
         # - **UPDATE**
-        # 
         # - **DELETE**
         self.sql_type = sql_type
-        # Database table names.
+        # The database table name.
         self.tables = tables
-        # Reserved parameter.
+        # The reserved parameter.
         self.timer_wait_avg = timer_wait_avg
-        # Data timestamp in Unix time format, in milliseconds.
+        # The data date in the UNIX timestamp format. Unit: milliseconds.
         self.timestamp = timestamp
-        # Number of temporary disk tables.
+        # The number of temporary disk tables.
         self.tmp_disk_tables = tmp_disk_tables
-        # Average number of temporary disk tables.
+        # The average number of temporary disk tables.
         self.tmp_disk_tables_avg = tmp_disk_tables_avg
-        # Number of temporary tables.
+        # The number of temporary tables.
         self.tmp_tables = tmp_tables
-        # Average number of temporary tables.
+        # The average number of temporary tables.
         self.tmp_tables_avg = tmp_tables_avg
-        # Total execution duration, in milliseconds.
+        # The total execution duration. Unit: milliseconds.
         self.total_latency = total_latency
-        # Transaction lock time, in milliseconds.
+        # The storage transaction lock time. Unit: milliseconds.
         self.transaction_lock_time = transaction_lock_time
-        # User ID.
+        # The user ID.
         self.user_id = user_id
-        # Number of warnings.
+        # The number of warnings.
         self.warn_count = warn_count
 
     def validate(self):

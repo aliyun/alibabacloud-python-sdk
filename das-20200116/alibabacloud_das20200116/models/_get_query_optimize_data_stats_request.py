@@ -90,7 +90,7 @@ class GetQueryOptimizeDataStatsRequest(DaraModel):
         # 
         # - **ap-southeast-1**: Singapore
         # 
-        # This parameter takes effect only if **InstanceIds** is left empty. If you leave **InstanceIds** empty, the system obtains data from the region set by **Region**. By default, Region is set to **cn-china**. If you specify **InstanceIds**, **Region** does not take effect and the system obtains data from the region in which the first specified instance resides.\\*\\*\\*\\*
+        # This parameter takes effect only if **InstanceIds** is left empty. If you leave **InstanceIds** empty, the system obtains data from the region set by **Region**. By default, Region is set to **cn-china**. If you specify **InstanceIds**, **Region** does not take effect and the system obtains data from the region in which the first specified instance resides.\*\*\*\*
         # 
         # > Set this parameter to **cn-china** for the instances that are created in the regions in the Chinese mainland.
         self.region = region
