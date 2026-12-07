@@ -17,13 +17,14 @@ class CreateLifecycleRetrieveJobRequest(DaraModel):
         # 
         # This parameter is required.
         self.file_system_id = file_system_id
-        # The list of paths of the directories or files to retrieve. You can specify up to 10 paths.
+        # The list of directories or file paths to retrieve. You can specify up to 10 paths.
         # 
         # This parameter is required.
         self.paths = paths
-        # The tiered storage type. Valid values:
-        # - InfrequentAccess (default): IA storage class.
-        # - Archive: Archive storage.
+        # The tiered storage class. Valid values:
+        # - InfrequentAccess: IA storage class.
+        # - Archive: Archive storage class.
+        # Default value: InfrequentAccess.
         self.storage_type = storage_type
 
     def validate(self):

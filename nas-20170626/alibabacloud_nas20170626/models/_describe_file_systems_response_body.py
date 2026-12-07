@@ -19,7 +19,7 @@ class DescribeFileSystemsResponseBody(DaraModel):
         self.file_systems = file_systems
         # The page number of the file system list.
         self.page_number = page_number
-        # The number of file systems on each page.
+        # The number of file systems per page.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
@@ -132,6 +132,7 @@ class DescribeFileSystemsResponseBodyFileSystemsFileSystem(DaraModel):
         packages: main_models.DescribeFileSystemsResponseBodyFileSystemsFileSystemPackages = None,
         protocol_type: str = None,
         quorum_vsw_id: str = None,
+        read_cache: main_models.DescribeFileSystemsResponseBodyFileSystemsFileSystemReadCache = None,
         redundancy_type: str = None,
         redundancy_vswitch_ids: main_models.DescribeFileSystemsResponseBodyFileSystemsFileSystemRedundancyVSwitchIds = None,
         region_id: str = None,
@@ -168,6 +169,7 @@ class DescribeFileSystemsResponseBodyFileSystemsFileSystem(DaraModel):
         self.packages = packages
         self.protocol_type = protocol_type
         self.quorum_vsw_id = quorum_vsw_id
+        self.read_cache = read_cache
         self.redundancy_type = redundancy_type
         self.redundancy_vswitch_ids = redundancy_vswitch_ids
         self.region_id = region_id
@@ -193,6 +195,8 @@ class DescribeFileSystemsResponseBodyFileSystemsFileSystem(DaraModel):
             self.options.validate()
         if self.packages:
             self.packages.validate()
+        if self.read_cache:
+            self.read_cache.validate()
         if self.redundancy_vswitch_ids:
             self.redundancy_vswitch_ids.validate()
         if self.supported_features:
@@ -272,6 +276,9 @@ class DescribeFileSystemsResponseBodyFileSystemsFileSystem(DaraModel):
 
         if self.quorum_vsw_id is not None:
             result['QuorumVswId'] = self.quorum_vsw_id
+
+        if self.read_cache is not None:
+            result['ReadCache'] = self.read_cache.to_map()
 
         if self.redundancy_type is not None:
             result['RedundancyType'] = self.redundancy_type
@@ -386,6 +393,10 @@ class DescribeFileSystemsResponseBodyFileSystemsFileSystem(DaraModel):
 
         if m.get('QuorumVswId') is not None:
             self.quorum_vsw_id = m.get('QuorumVswId')
+
+        if m.get('ReadCache') is not None:
+            temp_model = main_models.DescribeFileSystemsResponseBodyFileSystemsFileSystemReadCache()
+            self.read_cache = temp_model.from_map(m.get('ReadCache'))
 
         if m.get('RedundancyType') is not None:
             self.redundancy_type = m.get('RedundancyType')
@@ -580,6 +591,49 @@ class DescribeFileSystemsResponseBodyFileSystemsFileSystemRedundancyVSwitchIds(D
         m = m or dict()
         if m.get('RedundancyVSwitchId') is not None:
             self.redundancy_vswitch_id = m.get('RedundancyVSwitchId')
+
+        return self
+
+class DescribeFileSystemsResponseBodyFileSystemsFileSystemReadCache(DaraModel):
+    def __init__(
+        self,
+        read_cache_capacity: int = None,
+        status: str = None,
+        update_time: str = None,
+    ):
+        self.read_cache_capacity = read_cache_capacity
+        self.status = status
+        self.update_time = update_time
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.read_cache_capacity is not None:
+            result['ReadCacheCapacity'] = self.read_cache_capacity
+
+        if self.status is not None:
+            result['Status'] = self.status
+
+        if self.update_time is not None:
+            result['UpdateTime'] = self.update_time
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('ReadCacheCapacity') is not None:
+            self.read_cache_capacity = m.get('ReadCacheCapacity')
+
+        if m.get('Status') is not None:
+            self.status = m.get('Status')
+
+        if m.get('UpdateTime') is not None:
+            self.update_time = m.get('UpdateTime')
 
         return self
 

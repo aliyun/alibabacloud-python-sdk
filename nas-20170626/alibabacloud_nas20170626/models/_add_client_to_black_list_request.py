@@ -16,13 +16,13 @@ class AddClientToBlackListRequest(DaraModel):
         # 
         # This parameter is required.
         self.client_ip = client_ip
-        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
         # 
         # For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
         # 
         # This parameter is required.
         self.client_token = client_token
-        # The file system ID.
+        # The ID of the file system.
         # 
         # This parameter is required.
         self.file_system_id = file_system_id

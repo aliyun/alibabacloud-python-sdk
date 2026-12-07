@@ -18,9 +18,9 @@ class ListLifecycleRetrieveJobsResponseBody(DaraModel):
     ):
         # The collection of data retrieval task information.
         self.lifecycle_retrieve_jobs = lifecycle_retrieve_jobs
-        # The page number of the list.
+        # The page number.
         self.page_number = page_number
-        # The number of data retrieval tasks on each page.
+        # The number of data retrieval tasks per page.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
@@ -96,15 +96,15 @@ class ListLifecycleRetrieveJobsResponseBodyLifecycleRetrieveJobs(DaraModel):
         # 
         # The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format.
         self.create_time = create_time
-        # The total number of files read by the data retrieval task.
+        # The total number of files read during the execution of the data retrieval task.
         self.discovered_file_count = discovered_file_count
-        # The file system ID.
+        # The ID of the file system.
         self.file_system_id = file_system_id
-        # The data retrieval task ID.
+        # The ID of the data retrieval task.
         self.job_id = job_id
-        # The execution paths of the data retrieval task.
+        # The execution paths specified for the retrieval task.
         self.paths = paths
-        # The number of files successfully retrieved by the data retrieval task.
+        # The number of files successfully retrieved during the execution of the data retrieval task.
         self.retrieved_file_count = retrieved_file_count
         # The status of the data retrieval task. Valid values:
         # - active: Running.
@@ -112,11 +112,11 @@ class ListLifecycleRetrieveJobsResponseBodyLifecycleRetrieveJobs(DaraModel):
         # - completed: Completed.
         # - failed: Failed.
         self.status = status
-        # The storage class. Valid values:
+        # The tiered storage type. Valid values:
         # - InfrequentAccess: IA storage class.
         # - Archive: Archive storage class.
         self.storage_type = storage_type
-        # The time when the task was last updated.
+        # The time when the task was updated.
         # 
         # The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format.
         self.update_time = update_time

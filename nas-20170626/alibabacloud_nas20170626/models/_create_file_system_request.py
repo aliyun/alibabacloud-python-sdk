@@ -22,6 +22,7 @@ class CreateFileSystemRequest(DaraModel):
         hpn_zone: str = None,
         kms_key_id: str = None,
         protocol_type: str = None,
+        read_cache_capacity: int = None,
         redundancy_type: str = None,
         redundancy_vswitch_ids: List[str] = None,
         resource_group_id: str = None,
@@ -33,29 +34,29 @@ class CreateFileSystemRequest(DaraModel):
         zone_id: str = None,
     ):
         # The maximum throughput of the file system. Unit: MB/s.
-        # For valid values, refer to the specifications on the buy page.
+        # For available values, refer to the specifications on the buy page.
         # <props="china">
-        # [Buy page for pay-as-you-go Parallel file systems](https://common-buy.aliyun.com/?commodityCode=nas_cpfs_post#/buy)
+        # [parallel file system CPFS pay-as-you-go buy page](https://common-buy.aliyun.com/?commodityCode=nas_cpfs_post#/buy)
         # 
         # <props="intl">
-        # [Buy page for pay-as-you-go Parallel file systems](https://common-buy-intl.alibabacloud.com/?spm=5176.nas_overview.0.0.7ea01dbft0dTui&commodityCode=nas_cpfspost_public_intl#/buy)
+        # [parallel file system CPFS pay-as-you-go buy page](https://common-buy-intl.alibabacloud.com/?spm=5176.nas_overview.0.0.7ea01dbft0dTui&commodityCode=nas_cpfspost_public_intl#/buy)
         self.bandwidth = bandwidth
         # The capacity of the file system. Unit: GiB.
-        # This parameter is required and takes effect only when FileSystemType is set to extreme, cpfs, or cpfsse.
-        # For valid values, refer to the specifications on the buy page:
+        # This parameter is required and valid only when FileSystemType is set to extreme, cpfs, or cpfsse.
+        # For available values, refer to the specifications on the buy page:
         # <props="china">
-        # - [Buy page for pay-as-you-go Extreme NAS file systems](https://common-buy.aliyun.com/?commodityCode=nas_extreme_post#/buy)
-        # - [Buy page for pay-as-you-go Parallel file systems](https://common-buy.aliyun.com/?commodityCode=nas_cpfs_post#/buy)
+        # - [Extreme NAS pay-as-you-go buy page](https://common-buy.aliyun.com/?commodityCode=nas_extreme_post#/buy)
+        # - [parallel file system CPFS pay-as-you-go buy page](https://common-buy.aliyun.com/?commodityCode=nas_cpfs_post#/buy)
         # 
         # <props="intl">
-        # - [Buy page for pay-as-you-go Extreme NAS file systems](https://common-buy-intl.alibabacloud.com/?commodityCode=nas_extpost_public_intl#/buy)
-        # - [Buy page for pay-as-you-go Parallel file systems](https://common-buy-intl.alibabacloud.com/?spm=5176.nas_overview.0.0.7ea01dbft0dTui&commodityCode=nas_cpfspost_public_intl#/buy)
+        # - [Extreme NAS pay-as-you-go buy page](https://common-buy-intl.alibabacloud.com/?commodityCode=nas_extpost_public_intl#/buy)
+        # - [parallel file system CPFS pay-as-you-go buy page](https://common-buy-intl.alibabacloud.com/?spm=5176.nas_overview.0.0.7ea01dbft0dTui&commodityCode=nas_cpfspost_public_intl#/buy)
         self.capacity = capacity
         # The billing method. Valid values:
         # - PayAsYouGo: pay-as-you-go. This is the default value.
         # - Subscription: subscription.
         self.charge_type = charge_type
-        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [Ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
+        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that the value is unique among different requests. The client token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [Ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
         # > If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId of each API request may be different.
         self.client_token = client_token
         # The description of the file system.
@@ -65,31 +66,33 @@ class CreateFileSystemRequest(DaraModel):
         # - The description can contain digits, colons (:), underscores (_), and hyphens (-).
         self.description = description
         # Specifies whether to perform a dry run on the creation request.
-        # A dry run helps you check parameter validity and inventory, but does not actually create the instance or incur fees. Valid values:
-        # - true: performs a dry run and does not create the instance. The system checks whether required parameters are specified, the request format, service limits, and NAS inventory. If the request fails the dry run, the corresponding error code is returned. If the request passes the dry run, the 200 HTTP status code is returned, but FileSystemId is empty.
+        # A dry run helps you check parameter validity and inventory without actually creating the instance or incurring fees.
+        # Valid values:
+        # - true: performs a dry run without creating the instance. The system checks whether required parameters are specified, the request format, service limits, and File Storage NAS inventory. If the request fails the dry run, the corresponding error is returned. If the request passes the dry run, the 200 HTTP status code is returned, but FileSystemId is empty.
         # - false: performs a normal request and creates the instance directly after the request passes the check. This is the default value.
         self.dry_run = dry_run
-        # The subscription duration. Unit: months. This parameter is required and takes effect only when ChargeType is set to Subscription.
+        # The subscription duration. Unit: months. This parameter is required and valid only when ChargeType is set to Subscription.
         # If no renewal is performed when the subscription instance expires, the instance is automatically released.
         self.duration = duration
         # Specifies whether to encrypt the file system.
-        # You can use a key managed by Key Management Service (KMS) to encrypt data stored on the file system. You do not need to decrypt the data when you read or write the encrypted data. Valid values:
+        # Uses Key Management Service (KMS) to manage keys and encrypts data at rest in the file system. You do not need to decrypt the data when reading or writing encrypted data.
+        # Valid values:
         # - 0: Not encrypted. This is the default value.
-        # - 1: NAS-managed key. NAS-managed keys are supported when FileSystemType is set to standard or extreme.
-        # - 2: custom key. Custom keys are supported when FileSystemType is set to standard or extreme.
-        # > - Extreme NAS file systems: The custom key (KMS) feature is supported in all regions except China East 1 Finance.
-        # > - General-purpose NAS file systems: The custom key (KMS) feature is supported in all regions.
+        # - 1: NAS-managed key. Supported when FileSystemType is set to standard or extreme.
+        # - 2: Custom key. Supported when FileSystemType is set to standard or extreme.
+        # > - Extreme NAS: The custom key (KMS) feature is supported in all regions except China East 1 Finance.
+        # > - General-purpose NAS: The custom key (KMS) feature is supported in all regions.
         self.encrypt_type = encrypt_type
         # The file system type. Valid values:
-        # - standard: General-purpose NAS file system. This is the default value.
-        # - extreme: Extreme NAS file system.
-        # - cpfs: Cloud Parallel File Storage (CPFS) (locally redundant storage (LRS) version).
-        # - cpfsse: Cloud Parallel File Storage (CPFS) SE (zone-redundant storage (ZRS) version).
+        # - standard: General-purpose NAS. This is the default value.
+        # - extreme: Extreme NAS.
+        # - cpfs: Cloud Parallel File Storage (locally redundant).
+        # - cpfsse: Cloud Parallel File Storage SE (zone-redundant).
         # - bmcpfs: CPFS for Lingjun.
         self.file_system_type = file_system_type
-        # The cluster ID of the high-performance network zone. This parameter is required when FileSystemType is set to bmcpfs and cannot be modified after creation. You can call the DescribeSpecifications operation to query available values. Example value: B1.
+        # The cluster ID (high-performance network zone). This parameter is required when FileSystemType is set to bmcpfs and cannot be modified after creation. You can call the DescribeSpecifications operation to query available values. Example: B1.
         self.hpn_zone = hpn_zone
-        # The ID of the KMS key.
+        # The KMS key ID.
         # This parameter is required only when EncryptType is set to 2.
         self.kms_key_id = kms_key_id
         # The file transfer protocol type.
@@ -100,44 +103,46 @@ class CreateFileSystemRequest(DaraModel):
         # 
         # This parameter is required.
         self.protocol_type = protocol_type
-        # The storage redundancy type. This parameter takes effect only for CPFS SE. Valid value: ZRS.
+        # The read cache capacity.
+        self.read_cache_capacity = read_cache_capacity
+        # The storage redundancy type. This parameter takes effect only for Cloud Parallel File Storage SE. Valid value: ZRS.
         self.redundancy_type = redundancy_type
-        # The zone-redundant vSwitch IDs.
-        # When RedundancyType is set to ZRS, this parameter is required. You must specify three vSwitch IDs, and the vSwitches must reside in three different zones.
+        # The list of zone-redundant vSwitch IDs.
+        # This parameter is required when RedundancyType is set to ZRS. You must specify three vSwitch IDs, and the vSwitches must reside in three different zones.
         self.redundancy_vswitch_ids = redundancy_vswitch_ids
         # The resource group ID.
         # You can view the resource group ID in the [Resource Management console](https://resourcemanager.console.aliyun.com/resource-groups?).
         self.resource_group_id = resource_group_id
         # The snapshot ID.
-        # This parameter is supported only for Extreme NAS file systems whose storage type is Advanced.
-        # > When you create a file system from a snapshot, the version of the created file system is the same as the version of the source file system of the snapshot. For example, if the source file system of the snapshot is of version 1 and you want to create a file system of version 2, you can first create File System A from the snapshot, and then create File System B that meets the configurations of version 2. After you copy the data from File System A to File System B, migrate your business to File System B.
+        # This parameter is supported only for Advanced Extreme NAS.
+        # > When you create a file system from a snapshot, the version of the created file system is the same as the version of the source file system of the snapshot. For example, if the source file system of the snapshot is version 1 and you want to create a version 2 file system, you can first create File System A from the snapshot, then create File System B that meets the version 2 configuration, copy the data from File System A to File System B, and migrate your business to File System B after the copy is complete.
         self.snapshot_id = snapshot_id
         # The storage type.
-        # - When FileSystemType is set to standard, valid values are Performance, Capacity, Premium, and Agentic (AgenticFS).
-        # - When FileSystemType is set to extreme, valid values are standard (Standard) and advance (Advanced).
+        # - When FileSystemType is set to standard, valid values are Performance (Performance NAS), Capacity (Capacity NAS), Premium (Premium NAS), and Agentic (AgenticFS).
+        # - When FileSystemType is set to extreme, valid values are standard (Standard Extreme NAS) and advance (Advanced Extreme NAS).
         # - When FileSystemType is set to cpfs, valid values are advance_100 (100 MB/s/TiB baseline), advance_200 (200 MB/s/TiB baseline), and economic (Economy).
         # - When FileSystemType is set to cpfsse, the valid value is advance_100 (100 MB/s/TiB baseline).
-        # - When FileSystemType is set to bmcpfs, valid values are bm_advance_100 (100 MB/s/TiB baseline), bm_advance_400 (400 MB/s/TiB baseline), bm_advance_400_large (400 MB/s/TiB large capacity), bm_advance_new (compute-optimized small capacity), bm_advance_new_large (compute-optimized large capacity), cpfslight_100 (Lite), bm_p100_stepsize_300 (P100_300TiB step size), bm_p400_stepsize_1 (P400_1TiB step size), and bm_p400_stepsize_300 (P400_300TiB step size).
+        # - When FileSystemType is set to bmcpfs, valid values are bm_advance_100 (100 MB/s/TiB baseline), bm_advance_400 (400 MB/s/TiB baseline), bm_advance_400_large (400 MB/s/TiB large capacity), bm_advance_new (performance small capacity), bm_advance_new_large (performance large capacity), cpfslight_100 (lite edition), bm_p100_stepsize_300 (P100 300 TiB step size), bm_p400_stepsize_1 (P400 1 TiB step size), and bm_p400_stepsize_300 (P400 300 TiB step size).
         # 
         # This parameter is required.
         self.storage_type = storage_type
         # The tags.
-        # Array length: 1 to 20. If the array contains multiple tag objects, the tag keys cannot be duplicate.
+        # Array length: 1 to 20. If the array contains multiple tag objects, the tag keys must be unique.
         self.tag = tag
         # The vSwitch ID.
-        # - When FileSystemType is set to cpfs, this parameter is required.
-        # - When FileSystemType is not set to cpfs, this parameter is reserved and does not take effect. You do not need to configure this parameter.
+        # - This parameter is required when FileSystemType is set to cpfs.
+        # - This parameter is reserved for the API and does not take effect when FileSystemType is not set to cpfs. You do not need to configure it.
         self.v_switch_id = v_switch_id
         # The virtual private cloud (VPC) ID.
-        # - When FileSystemType is set to cpfs or cpfsse, this parameter is required.
-        # - When FileSystemType is set to standard or extreme, this parameter is reserved and does not take effect. You do not need to configure this parameter.
+        # - This parameter is required when FileSystemType is set to cpfs or cpfsse.
+        # - This parameter is reserved for the API and does not take effect when FileSystemType is set to standard or extreme. You do not need to configure it.
         self.vpc_id = vpc_id
         # The zone ID.
-        # A zone is a physical area with independent power grids and networks in a region.
-        # When FileSystemType is set to standard, this parameter is optional. By default, a conditional active zone is randomly selected based on the ProtocolType and StorageType settings.
+        # A zone is a physical area with independent power and network resources in a region.
+        # When FileSystemType is set to standard, this parameter is optional. By default, the system randomly selects an active zone that meets the conditional criteria based on the ProtocolType and StorageType settings.
         # When FileSystemType is set to extreme or cpfs, this parameter is required.
-        # > - File systems and Elastic Compute Service (ECS) instances in different zones of the same region can communicate with each other.
-        # > - Deploy the file system and the ECS instance in the same zone to avoid cross-zone latency.
+        # > - File systems and Elastic Computing Service server instances in different zones of the same region can communicate with each other.
+        # > - Deploy the file system and the Elastic Computing Service server in the same zone to avoid cross-zone latency.
         self.zone_id = zone_id
 
     def validate(self):
@@ -186,6 +191,9 @@ class CreateFileSystemRequest(DaraModel):
 
         if self.protocol_type is not None:
             result['ProtocolType'] = self.protocol_type
+
+        if self.read_cache_capacity is not None:
+            result['ReadCacheCapacity'] = self.read_cache_capacity
 
         if self.redundancy_type is not None:
             result['RedundancyType'] = self.redundancy_type
@@ -255,6 +263,9 @@ class CreateFileSystemRequest(DaraModel):
 
         if m.get('ProtocolType') is not None:
             self.protocol_type = m.get('ProtocolType')
+
+        if m.get('ReadCacheCapacity') is not None:
+            self.read_cache_capacity = m.get('ReadCacheCapacity')
 
         if m.get('RedundancyType') is not None:
             self.redundancy_type = m.get('RedundancyType')

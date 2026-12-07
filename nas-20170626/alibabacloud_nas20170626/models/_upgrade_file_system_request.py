@@ -11,34 +11,35 @@ class UpgradeFileSystemRequest(DaraModel):
         client_token: str = None,
         dry_run: bool = None,
         file_system_id: str = None,
+        read_cache_capacity: int = None,
     ):
-        # The storage capacity of the file system after the scale-up.
+        # The capacity of the file system after the expansion.
         # 
-        # The new capacity must be greater than the current capacity of the file system. Unit: GiB.
-        # 
-        # This parameter is required.
+        # The new capacity must be greater than the original capacity of the file system. Unit: GiB.
         self.capacity = capacity
-        # The client token that is used to ensure the idempotency of the request. Generate a unique value from your client to ensure that the value is unique among different requests.
+        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, and you must make sure that the value is unique among different requests.
         # 
-        # The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotency](https://help.aliyun.com/document_detail/25693.html).
+        # The client token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
         # 
-        # > If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId may differ for each API request.
+        # > If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request may be different.
         self.client_token = client_token
-        # Specifies whether to perform a dry run for this request.
+        # Specifies whether to perform a dry run on the request.
         # 
-        # A dry run checks parameter validity and resource availability without actually creating an instance or incurring charges.
+        # A dry run checks whether the parameters are valid and whether resources are available. The system does not actually perform the operation or generate fees.
         # 
         # Valid values:  
-        # - true: Sends a dry run request without creating an instance. The check items include required parameters, request format, business limits, and NAS inventory. If the check fails, the corresponding error is returned. If the check passes, HTTP status code 200 is returned, but FileSystemId is empty.  
-        # - false (default): Sends a normal request. After the check passes, the instance is created.
+        # - true: performs a dry run. The system checks the required parameters, request format, service limits, and NAS resource availability. If the request fails the dry run, an error message is returned. If the request passes the dry run, the HTTP status code 200 is returned and the FileSystemId parameter is empty.  
+        # - false (default): sends a normal request and directly creates the instance after the request passes the check.
         self.dry_run = dry_run
-        # The file system ID.
+        # The ID of the file system.
         # 
-        # - Extreme NAS: The ID must start with `extreme-`, for example, extreme-0015\*\*\*\*.
-        # - CPFS: The ID must start with `cpfs-`, for example, cpfs-125487\*\*\*\*.
+        # - Extreme NAS: The ID must start with `extreme-`, such as extreme-0015\*\*\*\*.
+        # - CPFS: The ID must start with `cpfs-`, such as cpfs-125487\*\*\*\*.
         # 
         # This parameter is required.
         self.file_system_id = file_system_id
+        # The read cache capacity.
+        self.read_cache_capacity = read_cache_capacity
 
     def validate(self):
         pass
@@ -60,6 +61,9 @@ class UpgradeFileSystemRequest(DaraModel):
         if self.file_system_id is not None:
             result['FileSystemId'] = self.file_system_id
 
+        if self.read_cache_capacity is not None:
+            result['ReadCacheCapacity'] = self.read_cache_capacity
+
         return result
 
     def from_map(self, m: dict = None):
@@ -75,6 +79,9 @@ class UpgradeFileSystemRequest(DaraModel):
 
         if m.get('FileSystemId') is not None:
             self.file_system_id = m.get('FileSystemId')
+
+        if m.get('ReadCacheCapacity') is not None:
+            self.read_cache_capacity = m.get('ReadCacheCapacity')
 
         return self
 

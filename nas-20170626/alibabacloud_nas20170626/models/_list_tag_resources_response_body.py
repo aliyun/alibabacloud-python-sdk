@@ -14,7 +14,7 @@ class ListTagResourcesResponseBody(DaraModel):
         request_id: str = None,
         tag_resources: main_models.ListTagResourcesResponseBodyTagResources = None,
     ):
-        # The token for the next query. If NextToken is empty, it indicates that the current page is the last page.
+        # The token for the next query. If NextToken is empty, it indicates that the last page is returned.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id

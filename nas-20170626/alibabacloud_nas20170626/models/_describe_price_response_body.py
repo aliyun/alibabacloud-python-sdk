@@ -13,7 +13,7 @@ class DescribePriceResponseBody(DaraModel):
         price: main_models.DescribePriceResponseBodyPrice = None,
         request_id: str = None,
     ):
-        # The price information, including the order price, commodity details, and discount rules.
+        # The pricing information, including the order price, commodity details, and discount rules.
         self.price = price
         # The request ID.
         self.request_id = request_id
@@ -52,7 +52,7 @@ class DescribePriceResponseBodyPrice(DaraModel):
         order: main_models.DescribePriceResponseBodyPriceOrder = None,
         rules: main_models.DescribePriceResponseBodyPriceRules = None,
     ):
-        # The order price information.
+        # The order pricing information.
         self.order = order
         self.rules = rules
 

@@ -13,13 +13,13 @@ class ListLifecycleRetrieveJobsRequest(DaraModel):
         status: str = None,
         storage_type: str = None,
     ):
-        # The file system ID.
+        # The ID of the file system.
         self.file_system_id = file_system_id
-        # The page number of the list.
+        # The page number.
         # 
-        # Start value (default value): 1.
+        # Starting value (default value): 1.
         self.page_number = page_number
-        # The number of data retrieval tasks on each page.
+        # The number of data retrieval tasks per page.
         # 
         # Valid values: 1 to 100.
         # 
@@ -31,10 +31,11 @@ class ListLifecycleRetrieveJobsRequest(DaraModel):
         # - completed: Completed.
         # - failed: Failed.
         self.status = status
-        # The storage class. Valid values:
+        # The tiered storage type. Valid values:
         # - InfrequentAccess: IA storage class.
         # - Archive: Archive storage class.
-        # > If StorageType is not specified, data retrieval tasks of all storage classes are returned.
+        # 
+        # > If StorageType is not specified, data retrieval tasks of all storage types are returned.
         self.storage_type = storage_type
 
     def validate(self):

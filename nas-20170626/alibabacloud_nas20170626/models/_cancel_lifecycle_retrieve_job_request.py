@@ -7,8 +7,11 @@ from darabonba.model import DaraModel
 class CancelLifecycleRetrieveJobRequest(DaraModel):
     def __init__(
         self,
+        file_system_id: str = None,
         job_id: str = None,
     ):
+        # The ID of the file system.
+        self.file_system_id = file_system_id
         # The ID of the data retrieval task.
         # 
         # This parameter is required.
@@ -22,6 +25,9 @@ class CancelLifecycleRetrieveJobRequest(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.file_system_id is not None:
+            result['FileSystemId'] = self.file_system_id
+
         if self.job_id is not None:
             result['JobId'] = self.job_id
 
@@ -29,6 +35,9 @@ class CancelLifecycleRetrieveJobRequest(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('FileSystemId') is not None:
+            self.file_system_id = m.get('FileSystemId')
+
         if m.get('JobId') is not None:
             self.job_id = m.get('JobId')
 

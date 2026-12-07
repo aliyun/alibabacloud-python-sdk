@@ -17,17 +17,17 @@ class TagResourcesRequest(DaraModel):
     ):
         # Specifies whether to perform a dry run on the request.
         self.dry_run = dry_run
-        # The resource ID. Valid values: 1 to 50.
+        # The resource IDs. You can specify 1 to 50 resource IDs.
         # 
         # This parameter is required.
         self.resource_id = resource_id
         # The resource type. Valid values:
-        # - filesystem: File system.
-        # - accesspoint: Access point.
+        # - filesystem: file system
+        # - accesspoint: access point
         # 
         # This parameter is required.
         self.resource_type = resource_type
-        # The tag array. Length: 1 to 20. If the array contains multiple tag objects, tag keys must be unique.
+        # The tag array. Array length: 1 to 20. If the array contains multiple tag objects, the tag keys must be unique.
         # 
         # This parameter is required.
         self.tag = tag
@@ -88,10 +88,10 @@ class TagResourcesRequestTag(DaraModel):
         # 
         # Limits:
         # 
-        # - Cannot be empty or an empty string. 
-        # - Maximum length: 128 characters.
-        # - Cannot start with `aliyun` or `acs:`.
-        # - Cannot contain `http://` or `https://`.
+        # - It cannot be empty or an empty string. 
+        # - It can be up to 128 characters in length.
+        # - It cannot start with `aliyun` or `acs:`.
+        # - It cannot contain `http://` or `https://`.
         # 
         # This parameter is required.
         self.key = key
@@ -99,8 +99,8 @@ class TagResourcesRequestTag(DaraModel):
         # 
         # Limits:
         # 
-        # - Maximum length: 128 characters.
-        # - Cannot contain `http://` or `https://`.
+        # - It can be up to 128 characters in length.
+        # - It cannot contain `http://` or `https://`.
         # 
         # This parameter is required.
         self.value = value

@@ -909,6 +909,8 @@ class Client(OpenApiClient):
     ) -> main_models.CancelLifecycleRetrieveJobResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.file_system_id):
+            query['FileSystemId'] = request.file_system_id
         if not DaraCore.is_null(request.job_id):
             query['JobId'] = request.job_id
         req = open_api_util_models.OpenApiRequest(
@@ -937,6 +939,8 @@ class Client(OpenApiClient):
     ) -> main_models.CancelLifecycleRetrieveJobResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.file_system_id):
+            query['FileSystemId'] = request.file_system_id
         if not DaraCore.is_null(request.job_id):
             query['JobId'] = request.job_id
         req = open_api_util_models.OpenApiRequest(
@@ -2237,6 +2241,8 @@ class Client(OpenApiClient):
             query['KmsKeyId'] = request.kms_key_id
         if not DaraCore.is_null(request.protocol_type):
             query['ProtocolType'] = request.protocol_type
+        if not DaraCore.is_null(request.read_cache_capacity):
+            query['ReadCacheCapacity'] = request.read_cache_capacity
         if not DaraCore.is_null(request.redundancy_type):
             query['RedundancyType'] = request.redundancy_type
         if not DaraCore.is_null(request.redundancy_vswitch_ids):
@@ -2305,6 +2311,8 @@ class Client(OpenApiClient):
             query['KmsKeyId'] = request.kms_key_id
         if not DaraCore.is_null(request.protocol_type):
             query['ProtocolType'] = request.protocol_type
+        if not DaraCore.is_null(request.read_cache_capacity):
+            query['ReadCacheCapacity'] = request.read_cache_capacity
         if not DaraCore.is_null(request.redundancy_type):
             query['RedundancyType'] = request.redundancy_type
         if not DaraCore.is_null(request.redundancy_vswitch_ids):
@@ -6643,6 +6651,8 @@ class Client(OpenApiClient):
             query['HpnZone'] = request.hpn_zone
         if not DaraCore.is_null(request.protocol_type):
             query['ProtocolType'] = request.protocol_type
+        if not DaraCore.is_null(request.read_cache_capacity):
+            query['ReadCacheCapacity'] = request.read_cache_capacity
         if not DaraCore.is_null(request.region_id):
             query['RegionId'] = request.region_id
         if not DaraCore.is_null(request.storage_type):
@@ -6691,6 +6701,8 @@ class Client(OpenApiClient):
             query['HpnZone'] = request.hpn_zone
         if not DaraCore.is_null(request.protocol_type):
             query['ProtocolType'] = request.protocol_type
+        if not DaraCore.is_null(request.read_cache_capacity):
+            query['ReadCacheCapacity'] = request.read_cache_capacity
         if not DaraCore.is_null(request.region_id):
             query['RegionId'] = request.region_id
         if not DaraCore.is_null(request.storage_type):
@@ -10679,6 +10691,8 @@ class Client(OpenApiClient):
     ) -> main_models.RetryLifecycleRetrieveJobResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.file_system_id):
+            query['FileSystemId'] = request.file_system_id
         if not DaraCore.is_null(request.job_id):
             query['JobId'] = request.job_id
         req = open_api_util_models.OpenApiRequest(
@@ -10707,6 +10721,8 @@ class Client(OpenApiClient):
     ) -> main_models.RetryLifecycleRetrieveJobResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.file_system_id):
+            query['FileSystemId'] = request.file_system_id
         if not DaraCore.is_null(request.job_id):
             query['JobId'] = request.job_id
         req = open_api_util_models.OpenApiRequest(
@@ -11675,6 +11691,8 @@ class Client(OpenApiClient):
             query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.file_system_id):
             query['FileSystemId'] = request.file_system_id
+        if not DaraCore.is_null(request.read_cache_capacity):
+            query['ReadCacheCapacity'] = request.read_cache_capacity
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -11709,6 +11727,8 @@ class Client(OpenApiClient):
             query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.file_system_id):
             query['FileSystemId'] = request.file_system_id
+        if not DaraCore.is_null(request.read_cache_capacity):
+            query['ReadCacheCapacity'] = request.read_cache_capacity
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )

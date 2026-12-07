@@ -15,23 +15,24 @@ class DescribePriceRequest(DaraModel):
         file_system_type: str = None,
         hpn_zone: str = None,
         protocol_type: str = None,
+        read_cache_capacity: int = None,
         region_id: str = None,
         storage_type: str = None,
         zone_id: str = None,
     ):
         # The capacity of the file system. Unit: GiB. The value must be a positive integer and meet the capacity constraints (minimum, maximum, and step size) of the corresponding StorageType.
         # 
-        # The minimum capacity is 500 GiB for General-purpose NAS, 100 GiB for Extreme NAS, and 10,240 GiB for General-purpose CPFS. For CPFS for Lingjun, the capacity tiers vary based on StorageType. You can call DescribeSpecifications to query the capacity tiers.
+        # The minimum capacity is 500 GiB for General-purpose NAS, 100 GiB for Extreme NAS, and 10240 GiB for General-purpose CPFS. For CPFS for Lingjun, the capacity tiers vary based on StorageType. You can call DescribeSpecifications to query the capacity tiers.
         # 
         # This parameter is required.
         self.capacity = capacity
         # Specifies whether to perform a trial calculation (lightweight price inquiry). Valid values:
-        # - true: Trial calculation mode. Only returns the display price for estimation. Price.Order.OrderLines.ModuleInstance and Price.Rules are empty arrays. This mode is applicable to pure display scenarios such as calculators.
-        # - false (default): Order inquiry mode. The pricing result is completely consistent with the order placement process, and returns the billing module details and discount rules.
+        # - true: Trial calculation mode. Only the display price is returned as an estimated bill. Price.Order.OrderLines.ModuleInstance and Price.Rules are empty arrays. This mode is applicable to pure display scenarios such as calculators.
+        # - false (default): Order price inquiry mode. The pricing result is completely consistent with the order placement process, and the billing module details and discount rules are returned.
         # 
         # Neither mode verifies inventory.
         self.dry_run = dry_run
-        # Specifies whether to enable lifecycle management rules. Default value: false. This parameter is supported only for Capacity General-purpose NAS.
+        # Specifies whether to enable lifecycle management rules. Default value: false. This parameter is supported only for Capacity NAS.
         self.enable_lifecycle_rules = enable_lifecycle_rules
         # Specifies whether to enable the recycle bin feature. Default value: false.
         self.enable_recycle_bin = enable_recycle_bin
@@ -58,6 +59,8 @@ class DescribePriceRequest(DaraModel):
         # 
         # This parameter is required.
         self.protocol_type = protocol_type
+        # The read cache capacity.
+        self.read_cache_capacity = read_cache_capacity
         # The region ID.
         # 
         # You can call DescribeRegions to query the most recent region list.
@@ -68,7 +71,7 @@ class DescribePriceRequest(DaraModel):
         # - If FileSystemType is set to standard, valid values are Performance, Capacity, Premium, and AgenticFS.
         # - If FileSystemType is set to extreme, valid values are Standard and Advanced.
         # - If FileSystemType is set to cpfs, valid values are Standard, Advanced, Economic, and different baseline specifications.
-        # - If FileSystemType is set to bmcpfs, valid values are the storage specifications for CPFS for Lingjun.
+        # - If FileSystemType is set to bmcpfs, valid values are storage specifications for CPFS for Lingjun.
         # 
         # You can call DescribeSpecifications to query the available storage types for the current configurations.
         # 
@@ -111,6 +114,9 @@ class DescribePriceRequest(DaraModel):
         if self.protocol_type is not None:
             result['ProtocolType'] = self.protocol_type
 
+        if self.read_cache_capacity is not None:
+            result['ReadCacheCapacity'] = self.read_cache_capacity
+
         if self.region_id is not None:
             result['RegionId'] = self.region_id
 
@@ -147,6 +153,9 @@ class DescribePriceRequest(DaraModel):
 
         if m.get('ProtocolType') is not None:
             self.protocol_type = m.get('ProtocolType')
+
+        if m.get('ReadCacheCapacity') is not None:
+            self.read_cache_capacity = m.get('ReadCacheCapacity')
 
         if m.get('RegionId') is not None:
             self.region_id = m.get('RegionId')

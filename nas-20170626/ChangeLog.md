@@ -1,3 +1,12 @@
+2026-12-07 Version: 3.8.1
+- Update API CancelLifecycleRetrieveJob: add request parameters FileSystemId.
+- Update API CreateFileSystem: add request parameters ReadCacheCapacity.
+- Update API DescribeFileSystems: add response parameters Body.FileSystems.$.ReadCache.
+- Update API DescribePrice: add request parameters ReadCacheCapacity.
+- Update API RetryLifecycleRetrieveJob: add request parameters FileSystemId.
+- Update API UpgradeFileSystem: add request parameters ReadCacheCapacity.
+
+
 2026-12-03 Version: 3.8.0
 - Generated python 2017-06-26 for NAS.
 

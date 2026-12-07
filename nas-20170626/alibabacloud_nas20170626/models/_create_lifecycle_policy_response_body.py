@@ -15,7 +15,7 @@ class CreateLifecyclePolicyResponseBody(DaraModel):
         self.lifecycle_policy_id = lifecycle_policy_id
         # The ID of the request.
         self.request_id = request_id
-        # The request status.
+        # The status of the request.
         # 
         # Valid values:
         # 
