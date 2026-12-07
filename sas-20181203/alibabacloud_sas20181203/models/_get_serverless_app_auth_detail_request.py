@@ -12,9 +12,11 @@ class GetServerlessAppAuthDetailRequest(DaraModel):
         machine_type: str = None,
         vendor_type: str = None,
     ):
-        # The ID of the Serverless App Engine (SAE) application. You can obtain the ID by calling the [ListMachineApps](~~ListMachineApps~~) operation. This parameter is required. If you do not specify this parameter, the API returns an HTTP 400 error with the error code missingParams.
+        # The SAE application ID. You can call the [ListMachineApps](~~ListMachineApps~~) operation to obtain the ID. This parameter is required. If this parameter is not provided, the API returns an HTTP 400 error with the error code missingParams.
         self.app_id = app_id
-        # The region ID of the application. This parameter is required. If you do not specify this parameter, the API returns an HTTP 400 error with the error code missingParams.
+        # The region ID of the application.
+        # 
+        # This parameter is required. If this parameter is not provided, the API returns an HTTP 400 error with the error code missingParams.
         self.app_region_id = app_region_id
         # The server type. Valid values:
         # - **RunD**

@@ -12,13 +12,13 @@ class EnableCustomInstanceBlockRecordRequest(DaraModel):
         resource_owner_id: int = None,
         uuid: str = None,
     ):
-        # The IP address on the server for which to enable protection against brute-force attacks.
+        # The IP address for which to enable protection against brute-force attacks on the server.
         # 
         # This parameter is required.
         self.block_ip = block_ip
-        # The direction of the IP address blocked by the interception policy for brute-force attacks on the server. Valid values:
-        # - **in**: inbound
-        # - **out**: outbound
+        # The direction of the IP address blocked by the blocking policy for brute-force attacks on the server. Valid values:
+        # - **in**: Inbound.
+        # - **out**: Outbound.
         self.bound = bound
         self.resource_owner_id = resource_owner_id
         # The UUID of the server.

@@ -19,16 +19,15 @@ class ListContainerDefenseRuleRequest(DaraModel):
     ):
         # The list of conditions.
         self.conditions = conditions
-        # Specifies the page number from which to display the query results. Default value: **1**.
+        # The page number of the page to return. Default value: **1**.
         self.current_page = current_page
-        # Specifies whether the rule is a system default rule. <notice>**[Deprecated]**</notice>
+        # Specifies whether the rule is a default system rule. >Notice: This parameter is deprecated.
         self.is_default_rule = is_default_rule
         # The language of the request and response. Default value: **zh**. Valid values:
         # - **zh**: Chinese
         # - **en**: English
         self.lang = lang
-        # Specifies the maximum number of entries to return on each page in a paging query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
-        # > Specify a value for PageSize.
+        # The maximum number of entries to return per page in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned during paging. We recommend that you do not leave this parameter empty.
         self.page_size = page_size
         # The rule type. Valid values:
         # - 1: system rule
@@ -101,9 +100,9 @@ class ListContainerDefenseRuleRequestConditions(DaraModel):
     ):
         # The condition type. The following types are supported:
         # 
-        # - **ruleName**: the rule name.
+        # - **ruleName**: rule name
         self.type = type
-        # The condition content.
+        # The condition value.
         self.value = value
 
     def validate(self):

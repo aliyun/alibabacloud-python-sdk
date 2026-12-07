@@ -15,28 +15,27 @@ class CreateBinarySecurityPolicyRequest(DaraModel):
         source_ip: str = None,
         status: str = None,
     ):
-        # The information about the cluster.
+        # The cluster information.
         # 
         # This parameter is required.
         self.clusters = clusters
-        # The name of the policy.
+        # The policy name.
         self.name = name
-        # The content of the policy. Specify a value in the JSON format. You can specify the following keys:
-        # 
-        # *   **policyMode**: the type of the policy. Default value: requireAttestor.
-        # *   **requiredAttestors**: the required witnesses.
+        # The policy content in JSON format. Valid keys:
+        # - **policyMode**: the policy type. Default value: requireAttestor.
+        # - **requiredAttestors**: the required attestors.
         # 
         # This parameter is required.
         self.policy = policy
-        # The description.
+        # The remark.
+        # > Note: This parameter is actually required. If it is not provided, the API returns InvalidParam (HTTP 400) with the error message The parameter Remark should not be empty.
         self.remark = remark
         self.resource_owner_id = resource_owner_id
         # The source IP address.
         self.source_ip = source_ip
-        # The status of the policy. Valid values:
-        # 
-        # *   **enable**
-        # *   **disable**
+        # The policy status. Valid values:
+        # - **enabled**: Enables the policy.
+        # - **disabled**: Disables the policy.
         self.status = status
 
     def validate(self):

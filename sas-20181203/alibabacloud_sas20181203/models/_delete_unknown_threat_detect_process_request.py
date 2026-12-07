@@ -11,7 +11,7 @@ class DeleteUnknownThreatDetectProcessRequest(DaraModel):
         self,
         process_id_list: List[str] = None,
     ):
-        # The list of process IDs.
+        # The list of process IDs. This parameter is required. If it is not provided, the service returns InvalidId (HTTP 400) with the error message: Id must not be null idList must not be null!
         self.process_id_list = process_id_list
 
     def validate(self):

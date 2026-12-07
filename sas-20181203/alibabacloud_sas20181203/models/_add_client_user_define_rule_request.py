@@ -29,14 +29,14 @@ class AddClientUserDefineRuleRequest(DaraModel):
     ):
         # The action type. Valid values:
         # 
-        # - **0**: Add to allowlist
-        # - **1**: Add to blocklist
+        # - **0**: allowlist
+        # - **1**: blocklist
         # 
         # This parameter is required.
         self.action_type = action_type
         # The command line.
         self.cmdline = cmdline
-        # The traffic direction for standard IP rules (when Type is set to 9). A value of in indicates inbound traffic, and a value of out indicates outbound traffic.
+        # The traffic direction for common IP rules (Type is 9). in indicates inbound traffic, and out indicates outbound traffic.
         self.direction = direction
         # The domain name.
         self.domain = domain
@@ -50,7 +50,7 @@ class AddClientUserDefineRuleRequest(DaraModel):
         # 
         # This parameter is required.
         self.name = name
-        # The new file path for the renamed file.
+        # The new file path for file renaming.
         self.new_file_path = new_file_path
         # The parent command line.
         self.parent_cmdline = parent_cmdline
@@ -60,9 +60,9 @@ class AddClientUserDefineRuleRequest(DaraModel):
         # 
         # - **windows**: Windows
         # - **linux**: Linux
-        # - **all**: All
+        # - **all**: all
         self.platform = platform
-        # The port number. **[Deprecated]**
+        # The port number. This parameter is deprecated.
         self.port = port
         # The port number. Valid values: **1** to **65535**.
         self.port_str = port_str
@@ -72,23 +72,23 @@ class AddClientUserDefineRuleRequest(DaraModel):
         self.registry_content = registry_content
         # The registry key.
         self.registry_key = registry_key
-        # Specifies whether machines are automatically added to the rule. Default value: add. Valid values:
+        # Specifies whether to automatically add the machine to the rule. Default value: add. Valid values:
         # 
-        # - **add**: Added by default.
-        # - **del**: Not added by default.
+        # - **add**: add by default
+        # - **del**: do not add by default
         self.target_default = target_default
         # The rule type. Valid values:
         # 
-        # - **1**: Process hash
-        # - **2**: Command line
-        # - **3**: Process network
-        # - **4**: File read and write
-        # - **5**: Registry operation
-        # - **6**: Dynamic-link library loading
-        # - **7**: File renaming
-        # - **8**: Network domain name
-        # - **9**: Network IP address
-        # - **10**: File path
+        # - **1**: process hash
+        # - **2**: command line
+        # - **3**: process network
+        # - **4**: file read and write
+        # - **5**: registry operation
+        # - **6**: dynamic-link library loading
+        # - **7**: file renaming
+        # - **8**: network domain name
+        # - **9**: network IP address
+        # - **10**: file path
         # 
         # This parameter is required.
         self.type = type

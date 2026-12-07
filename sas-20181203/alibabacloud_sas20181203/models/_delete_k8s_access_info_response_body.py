@@ -11,8 +11,8 @@ class DeleteK8sAccessInfoResponseBody(DaraModel):
         request_id: str = None,
     ):
         # The processing result. Valid values:
-        # - **true**: Success.
-        # - **false**: Failure.
+        # - **true**: Succeeded.
+        # - **false**: Failed.
         self.data = data
         # The ID of the request.
         self.request_id = request_id

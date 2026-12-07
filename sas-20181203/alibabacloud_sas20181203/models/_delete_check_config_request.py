@@ -14,8 +14,8 @@ class DeleteCheckConfigRequest(DaraModel):
         # 
         # This parameter is required.
         self.config_id = config_id
-        # The Alibaba Cloud account ID of the member accounts in the resource folder.
-        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        # The ID of the Alibaba Cloud account of the member accounts in the resource folder.
+        # You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

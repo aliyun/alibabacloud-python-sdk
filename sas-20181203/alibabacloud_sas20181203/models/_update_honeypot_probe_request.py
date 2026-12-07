@@ -18,7 +18,7 @@ class UpdateHoneypotProbeRequest(DaraModel):
     ):
         # The ARP check type.
         self.arp = arp
-        # The name of the probe.
+        # The probe name.
         self.display_name = display_name
         # The language of the request and response. Default value: **zh**. Valid values:
         # 
@@ -27,8 +27,8 @@ class UpdateHoneypotProbeRequest(DaraModel):
         self.lang = lang
         # The ping detection type.
         self.ping = ping
-        # The ID of the probe.
-        # > You can call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to obtain the value.
+        # The probe ID.
+        # >You can call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.probe_id = probe_id

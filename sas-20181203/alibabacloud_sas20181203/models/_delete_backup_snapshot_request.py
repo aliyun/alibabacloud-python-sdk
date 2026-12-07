@@ -75,7 +75,7 @@ class DeleteBackupSnapshotRequestBackupSnapshotList(DaraModel):
     ):
         # The ID of the backup client.
         # 
-        # > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain this parameter.
+        # > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to query the value of this parameter.
         # 
         # This parameter is required.
         self.client_id = client_id
@@ -91,22 +91,22 @@ class DeleteBackupSnapshotRequestBackupSnapshotList(DaraModel):
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The ID of the snapshot to be deleted.
-        # > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain this parameter.
+        # The ID of the snapshot to delete.
+        # > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to query the value of this parameter.
         # 
         # This parameter is required.
         self.snapshot_id = snapshot_id
         # The type of the data source. Valid values:
         # 
-        # - **ECS_FILE**: backup snapshots of ECS files
-        # - **OSS**: backup snapshots of Alibaba Cloud OSS
-        # - **NAS**: backup snapshots of Alibaba Cloud NAS
-        # - **OTS_TABLE**: backup snapshots of Alibaba Cloud Tablestore
+        # - **ECS_FILE**: backup snapshots of ECS files.
+        # - **OSS**: backup snapshots of Alibaba Cloud OSS.
+        # - **NAS**: backup snapshots of Alibaba Cloud NAS.
+        # - **OTS_TABLE**: backup snapshots of Alibaba Cloud Tablestore.
         # 
         # This parameter is required.
         self.source_type = source_type
         # The ID of the backup vault for the restoration task.
-        # > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain this parameter.
+        # > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to query the value of this parameter.
         # 
         # This parameter is required.
         self.vault_id = vault_id

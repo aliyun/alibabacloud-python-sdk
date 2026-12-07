@@ -25,14 +25,14 @@ class UpdateOpaStrategyNewRequest(DaraModel):
         un_scaned_image: bool = None,
         white_list: List[str] = None,
     ):
-        # The alert content details included in the policy.
+        # The details of the alert content included in the policy.
         self.alarm_detail = alarm_detail
         # The cluster ID.
         # 
-        # >Notice: This parameter is deprecated. Use the Scopes parameter to specify the scope of clusters to which the policy applies..
+        # >Notice: This parameter is deprecated. Use the Scopes parameter to specify the clusters to which the policy applies.</notice>
         self.cluster_id = cluster_id
         # The cluster name.
-        # >Notice: This parameter is deprecated..
+        # >Notice: This parameter is deprecated.</notice>
         self.cluster_name = cluster_name
         # The policy description.
         self.description = description
@@ -40,26 +40,26 @@ class UpdateOpaStrategyNewRequest(DaraModel):
         self.image_name = image_name
         # The list of image tags included in the policy.
         self.label = label
-        # Specifies whether the policy supports Internet malicious images. Valid values:
+        # Specifies whether the policy supports malicious images from the Internet. Valid values:
         # 
         # - **true**: Supported.
         # - **false**: Not supported.
         self.malicious_image = malicious_image
-        # The action to take when the policy is hit. Valid values:
+        # The action to perform when the policy is triggered. Valid values:
         # 
         # - **1**: Alert.
         # - **2**: Block.
         # - **3**: Allow.
         self.rule_action = rule_action
-        # The scope of the policy.
+        # The scope.
         self.scopes = scopes
         # The policy ID.
-        # >Call the [ListOpaClusterStrategyNew](https://help.aliyun.com/document_detail/2623574.html) operation to obtain this parameter.
+        # > You can call the [ListOpaClusterStrategyNew](https://help.aliyun.com/document_detail/2623574.html) operation to query this parameter.
         self.strategy_id = strategy_id
         # The policy name.
         self.strategy_name = strategy_name
         # The policy template ID.
-        # >Call the [GetOpaStrategyTemplateSummary](https://help.aliyun.com/document_detail/2539952.html) operation to obtain this parameter.
+        # > You can call the [GetOpaStrategyTemplateSummary](https://help.aliyun.com/document_detail/2539952.html) operation to query this parameter.
         self.strategy_template_id = strategy_template_id
         # Specifies whether the policy supports unscanned images. Valid values:
         # 
@@ -186,20 +186,20 @@ class UpdateOpaStrategyNewRequestScopes(DaraModel):
         cluster_id: str = None,
         namespace_list: List[str] = None,
     ):
-        # The policy instance ID in the cluster.
-        # > Call the [GetOpaStrategyDetailNew](~~GetOpaStrategyDetailNew~~) operation to obtain this parameter.
+        # The instance ID of the policy in the cluster.
+        # > You can invoke the [GetOpaStrategyDetailNew](~~GetOpaStrategyDetailNew~~) operation to obtain this parameter.
         self.ack_policy_instance_id = ack_policy_instance_id
         # Specifies whether all namespaces are included. Valid values:
         # 
-        # - **0**: No.
-        # - **1**: Yes.
+        # - **0**: no
+        # - **1**: yes
         self.all_namespace = all_namespace
         # The ID of the container cluster.
-        # > Call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
+        # > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
         self.cluster_id = cluster_id
         # The list of namespaces.
         # 
-        # >Notice: This parameter takes effect only when AllNamespace is set to 0..
+        # >Notice: This parameter is valid only when AllNamespace is set to 0.</notice>
         self.namespace_list = namespace_list
 
     def validate(self):
@@ -251,13 +251,13 @@ class UpdateOpaStrategyNewRequestAlarmDetail(DaraModel):
     ):
         # The baseline risk information.
         self.baseline = baseline
-        # The risky image build command information.
+        # The information about risky image build commands.
         self.build_risk = build_risk
         # The malicious sample information.
         self.malicious_file = malicious_file
         # The sensitive file information.
         self.sensitive_file = sensitive_file
-        # The vulnerability item information.
+        # The vulnerability information.
         self.vul = vul
 
     def validate(self):
@@ -325,7 +325,7 @@ class UpdateOpaStrategyNewRequestAlarmDetailVul(DaraModel):
         risk_class: List[main_models.UpdateOpaStrategyNewRequestAlarmDetailVulRiskClass] = None,
         risk_level: List[str] = None,
     ):
-        # The vulnerability list.
+        # The list of vulnerabilities.
         self.item = item
         # The list of vulnerability types.
         self.risk_class = risk_class
@@ -387,13 +387,13 @@ class UpdateOpaStrategyNewRequestAlarmDetailVulRiskClass(DaraModel):
         id: str = None,
         name: str = None,
     ):
-        # The vulnerability type ID. Valid values:
+        # The ID of the vulnerability type. Valid values:
         # - **cve**: system vulnerability
-        # - **app**: application vulnerability.
+        # - **app**: application vulnerability
         self.id = id
-        # The vulnerability type name. Valid values:
-        # - **system vulnerability**
-        # - **application vulnerability**
+        # The name of the vulnerability type. Valid values:
+        # - **System vulnerability**
+        # - **Application vulnerability**
         self.name = name
 
     def validate(self):
@@ -429,10 +429,10 @@ class UpdateOpaStrategyNewRequestAlarmDetailVulItem(DaraModel):
         name: str = None,
     ):
         # The vulnerability ID.
-        # > Call the [DescribeVulListPage](https://help.aliyun.com/document_detail/471928.html) operation to query this value.
+        # > You can call the [DescribeVulListPage](https://help.aliyun.com/document_detail/471928.html) operation to query this value.
         self.id = id
         # The vulnerability name.
-        # > Call the [DescribeVulListPage](https://help.aliyun.com/document_detail/471928.html) operation to query this value.
+        # > You can call the [DescribeVulListPage](https://help.aliyun.com/document_detail/471928.html) operation to query this value.
         self.name = name
 
     def validate(self):
@@ -512,11 +512,11 @@ class UpdateOpaStrategyNewRequestAlarmDetailSensitiveFileItem(DaraModel):
         id: str = None,
         name: str = None,
     ):
-        # The sensitive file type ID.
-        # > Call the [GetSensitiveDefineRuleConfig](~~GetSensitiveDefineRuleConfig~~) operation to query this value.
+        # The ID of the sensitive file type.
+        # > You can call the [GetSensitiveDefineRuleConfig](~~GetSensitiveDefineRuleConfig~~) operation to query this value.
         self.id = id
-        # The sensitive file type name.
-        # > Call the [GetSensitiveDefineRuleConfig](~~GetSensitiveDefineRuleConfig~~) operation to query this value.
+        # The name of the sensitive file type.
+        # > You can call the [GetSensitiveDefineRuleConfig](~~GetSensitiveDefineRuleConfig~~) operation to query this value.
         self.name = name
 
     def validate(self):
@@ -551,7 +551,7 @@ class UpdateOpaStrategyNewRequestAlarmDetailMaliciousFile(DaraModel):
         item: List[main_models.UpdateOpaStrategyNewRequestAlarmDetailMaliciousFileItem] = None,
         risk_level: List[str] = None,
     ):
-        # The malicious sample list.
+        # The list of malicious samples.
         self.item = item
         # The list of risk levels.
         self.risk_level = risk_level
@@ -596,11 +596,11 @@ class UpdateOpaStrategyNewRequestAlarmDetailMaliciousFileItem(DaraModel):
         id: str = None,
         name: str = None,
     ):
-        # The malicious sample ID.
-        # > Call the [DescribeMatchedMaliciousNames](~~DescribeMatchedMaliciousNames~~) operation to query this value.
+        # The ID of the malicious sample.
+        # > You can call the [DescribeMatchedMaliciousNames](~~DescribeMatchedMaliciousNames~~) operation to query this value.
         self.id = id
-        # The malicious sample name.
-        # > Call the [DescribeMatchedMaliciousNames](~~DescribeMatchedMaliciousNames~~) operation to query this value.
+        # The name of the malicious sample.
+        # > You can call the [DescribeMatchedMaliciousNames](~~DescribeMatchedMaliciousNames~~) operation to query this value.
         self.name = name
 
     def validate(self):
@@ -680,11 +680,11 @@ class UpdateOpaStrategyNewRequestAlarmDetailBuildRiskItem(DaraModel):
         id: str = None,
         name: str = None,
     ):
-        # The risky image build command type ID.
-        # > Call the [ListImageBuildRiskItem](~~ListImageBuildRiskItem~~) operation to query this value.
+        # The ID of the risky image build command type.
+        # > You can call the [ListImageBuildRiskItem](~~ListImageBuildRiskItem~~) operation to query this value.
         self.id = id
-        # The risky image build command type name.
-        # > Call the [ListImageBuildRiskItem](~~ListImageBuildRiskItem~~) operation to query this value.
+        # The name of the risky image build command type.
+        # > You can call the [ListImageBuildRiskItem](~~ListImageBuildRiskItem~~) operation to query this value.
         self.name = name
 
     def validate(self):
@@ -764,11 +764,11 @@ class UpdateOpaStrategyNewRequestAlarmDetailBaselineItem(DaraModel):
         id: str = None,
         name: str = None,
     ):
-        # The baseline check item ID.
-        # > Call the [GetOpaClusterBaseLineList](https://help.aliyun.com/document_detail/2539883.html) operation to query this value.
+        # The ID of the baseline check item.
+        # > You can call the [GetOpaClusterBaseLineList](https://help.aliyun.com/document_detail/2539883.html) operation to query this value.
         self.id = id
-        # The baseline check item name.
-        # > Call the [GetOpaClusterBaseLineList](https://help.aliyun.com/document_detail/2539883.html) operation to query this value.
+        # The name of the baseline check item.
+        # > You can call the [GetOpaClusterBaseLineList](https://help.aliyun.com/document_detail/2539883.html) operation to query this value.
         self.name = name
 
     def validate(self):

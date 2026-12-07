@@ -16,7 +16,7 @@ class DescribeEventOnStageRequest(DaraModel):
         # - **en**: English
         self.lang = lang
         # The ID of the Alibaba Cloud account to which the member accounts in the resource folder belong.
-        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

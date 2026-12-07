@@ -12,13 +12,13 @@ class DescribeTotalStatisticsRequest(DaraModel):
         remark: str = None,
     ):
         # The source of the data request. Default value: **aqs**. Valid values:
-        # - **sas**: The data request comes from Security Center.
-        # - **aqs**: The data request comes from Server Guard.
+        # - **sas**: The data request source is Security Center.
+        # - **aqs**: The data request source is Server Guard.
         self.from_ = from_
         # The ID of the asset group to query.
-        # > You can call the [DescribeAllGroups](https://help.aliyun.com/document_detail/130972.html) operation to obtain this parameter.
+        # > You can call the [DescribeAllGroups](https://help.aliyun.com/document_detail/130972.html) operation to obtain the value of this parameter.
         self.group_id = group_id
-        # The asset name or public IP address.
+        # The name or public IP address of the asset.
         self.remark = remark
 
     def validate(self):

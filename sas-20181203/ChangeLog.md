@@ -1,3 +1,7 @@
+2026-12-07 Version: 12.1.1
+- Update API DescribeCheckWarningDetail: add request parameters Source.
+
+
 2026-12-04 Version: 12.1.0
 - Support API CreateCheckConfig.
 - Support API DeleteCheckConfig.

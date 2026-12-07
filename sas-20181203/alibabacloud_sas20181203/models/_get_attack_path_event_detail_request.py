@@ -12,7 +12,7 @@ class GetAttackPathEventDetailRequest(DaraModel):
         lang: str = None,
     ):
         # The event ID.
-        # > You can call [ListAttackPathEvent](~~ListAttackPathEvent~~) to query the event ID.
+        # > You can call the [ListAttackPathEvent](~~ListAttackPathEvent~~) operation to query the event ID.
         # > Note: This parameter is actually required. If it is not provided, the API returns InvalidParam (HTTP 400) with the error message "The parameter EventId should not be null".
         self.event_id = event_id
         # The data source. Default value: **default**. Valid values:

@@ -14,12 +14,12 @@ class DescribeAccesskeyLeakListRequest(DaraModel):
         start_ts: int = None,
         status: str = None,
     ):
-        # Specifies the page number of the current page during paging in a paged query. Default value: **1**.
+        # Specifies the page number of the current page in a paged query. Default value: **1**.
         # 
         # This parameter is required.
         self.current_page = current_page
         # Specifies the maximum number of entries to return on each page in a paged query.  
-        # The maximum value of the PageSize parameter is 100. The default number of entries displayed per page during paging is 20. If the PageSize parameter is left empty, 20 entries are returned by default.
+        # The maximum value of the PageSize parameter is 100. The default value is 20. If you leave this parameter empty, 20 entries are returned by default.
         # > Do not leave the PageSize parameter empty.
         # 
         # This parameter is required.
@@ -29,7 +29,7 @@ class DescribeAccesskeyLeakListRequest(DaraModel):
         # The ID of the member accounts in the resource folder (Alibaba Cloud account).
         # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
-        # Specifies the discovery time of the leak information to query. You can query all AccessKey leak information discovered after this point in time. The value is a timestamp in milliseconds.
+        # Specifies the discovery time of the leak information to query. You can query all AccessKey leak information discovered after this point in time. This parameter is a timestamp in milliseconds.
         self.start_ts = start_ts
         # Specifies the processing status of the leaked AccessKey information to query. Valid values:
         # - **pending**: Unprocessed.

@@ -54,14 +54,14 @@ class CreateOpaStrategyNewShrinkRequest(DaraModel):
         # The list of policy scopes.
         self.scopes = scopes
         # The policy ID.
-        # >You can call the [ListOpaClusterStrategyNew](https://help.aliyun.com/document_detail/2623574.html) operation to obtain this parameter.
+        # > You can call the [ListOpaClusterStrategyNew](https://help.aliyun.com/document_detail/2623574.html) operation to obtain this parameter.
         # 
-        # <notice>This parameter does not take effect when you create a policy.
+        # <notice>This parameter does not take effect when you create a policy.</notice>
         self.strategy_id = strategy_id
         # The policy name.
         self.strategy_name = strategy_name
         # The policy template ID.
-        # >You can call the [GetOpaStrategyTemplateSummary](https://help.aliyun.com/document_detail/2539952.html) operation to obtain this parameter.
+        # > You can call the [GetOpaStrategyTemplateSummary](https://help.aliyun.com/document_detail/2539952.html) operation to obtain this parameter.
         self.strategy_template_id = strategy_template_id
         # Specifies whether the policy supports unscanned images. Valid values:
         # 
@@ -187,7 +187,7 @@ class CreateOpaStrategyNewShrinkRequestScopes(DaraModel):
     ):
         # The instance ID of the policy in the cluster.
         # 
-        # >Notice: This parameter is not required when you create a policy.
+        # >Notice: This parameter is not required during creation.
         self.ack_policy_instance_id = ack_policy_instance_id
         # Specifies whether all namespaces are included. Valid values:
         # 
@@ -195,11 +195,11 @@ class CreateOpaStrategyNewShrinkRequestScopes(DaraModel):
         # - **0**: No.
         self.all_namespace = all_namespace
         # The ID of the cluster included in the policy.
-        # >You can call the [DescribeGroupedContainerInstances](https://help.aliyun.com/document_detail/421736.html) operation to obtain this parameter.
+        # > You can call the [DescribeGroupedContainerInstances](https://help.aliyun.com/document_detail/421736.html) operation to obtain this parameter.
         self.cluster_id = cluster_id
         # The list of namespaces.
         # 
-        # >Notice: This parameter takes effect only when AllNamespace is set to 0.
+        # >Notice: This parameter takes effect only when AllNamespace is set to 0.</notice>
         self.namespace_list = namespace_list
 
     def validate(self):

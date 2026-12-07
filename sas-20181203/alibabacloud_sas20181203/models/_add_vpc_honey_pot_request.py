@@ -9,9 +9,8 @@ class AddVpcHoneyPotRequest(DaraModel):
         self,
         vpc_id: str = None,
     ):
-        # The ID of the virtual private cloud (VPC) in which you want to create a honeypot.
-        # 
-        # > You can call the [DescribeVpcList](~~DescribeVpcList~~) operation to obtain the VPC ID. The VPC ID is the value of the InstanceId parameter.
+        # The ID of the VPC where the cloud honeypot is created.
+        # > You can call the [DescribeVpcList](~~DescribeVpcList~~) operation to obtain the VPC ID from the InstanceId response parameter.
         # 
         # This parameter is required.
         self.vpc_id = vpc_id

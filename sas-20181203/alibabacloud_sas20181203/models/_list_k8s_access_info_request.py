@@ -19,9 +19,9 @@ class ListK8sAccessInfoRequest(DaraModel):
         self.aliyun_yundun_gateway_pop_name = aliyun_yundun_gateway_pop_name
         # **[Deprecated]** This parameter is deprecated and can be ignored.
         self.aliyun_yundun_gateway_project_name = aliyun_yundun_gateway_project_name
-        # Optional. If you specify this parameter, the system queries only the independent installation records for the current multi-cloud lifecycle under the trusted tenant.
+        # Optional. If you specify this parameter, only the standalone installation records for the current multi-cloud lifecycle under the trusted tenant are queried.
         self.cluster_id = cluster_id
-        # The language type of the request and response messages. Valid values:
+        # The language of the request and response messages. Valid values:
         # - **zh**: Chinese.
         # - **en**: English.
         self.lang = lang

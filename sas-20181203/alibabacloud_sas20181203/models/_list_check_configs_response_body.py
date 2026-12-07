@@ -87,7 +87,7 @@ class ListCheckConfigsResponseBodyCheckConfigs(DaraModel):
         self.cloud_product_count = cloud_product_count
         # The policy ID.
         self.config_id = config_id
-        # The specific days of the month for reminders. Valid values: 1 to 31.
+        # The specific days of the month for monthly reminders. Valid values: 1 to 31.
         self.days_of_month = days_of_month
         # The check cycle. You can specify multiple days, separated by commas. Valid values:
         # 
@@ -127,7 +127,7 @@ class ListCheckConfigsResponseBodyCheckConfigs(DaraModel):
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mmZ
         self.gmt_modified_time = gmt_modified_time
-        # Indicates whether the policy is the default policy.
+        # Specifies whether the policy is the default policy.
         self.is_default = is_default
         # The start time of the check. The value is the hour of the day (on the hour, 0 to 23). Valid values:
         # 
@@ -140,7 +140,7 @@ class ListCheckConfigsResponseBodyCheckConfigs(DaraModel):
         self.start_time_seconds = start_time_seconds
         # The policy name.
         self.strategy_name = strategy_name
-        # Leave this parameter empty.
+        # Do not specify this parameter.
         self.type = type
 
     def validate(self):

@@ -12,16 +12,17 @@ class DescribeCheckWarningDetailRequest(DaraModel):
         container_name: str = None,
         lang: str = None,
         resource_directory_account_id: int = None,
+        source: str = None,
         source_ip: str = None,
         uuid: str = None,
     ):
         # The ID of the check item.
-        # > You can call the [ListCheckItemWarningSummary](~~ListCheckItemWarningSummary~~) operation to obtain the check item ID.>Notice: If this parameter is specified, the Uuid parameter is required.
+        # > You can call the [ListCheckItemWarningSummary](~~ListCheckItemWarningSummary~~) operation to obtain the check item ID.>Notice: If this parameter is not empty, the Uuid parameter is required.
         self.check_id = check_id
         # The ID of the check item alert.
         # 
         # > To query the details of a specified check item, you must provide the check item alert ID. You can call the [DescribeCheckWarnings](~~DescribeCheckWarnings~~) operation to obtain the ID.
-        # >Notice: This parameter is required if both the Uuid and CheckId parameters are left empty.
+        # >Notice: If both the Uuid and CheckId parameters are left empty, this parameter is required.
         self.check_warning_id = check_warning_id
         # The name of the container.
         self.container_name = container_name
@@ -29,13 +30,19 @@ class DescribeCheckWarningDetailRequest(DaraModel):
         # - **zh**: Chinese
         # - **en**: English
         self.lang = lang
-        # The ID of the Alibaba Cloud account for the member accounts in the resource folder.
+        # The primary account ID of the member accounts in the resource folder.
         # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
+        # The business source. Valid values:
+        # - default: Server baseline
+        # - agentless: AI full-disk investigation - server security check
+        # - ecs_image: AI full-disk investigation - custom image security check
+        # - ecs_snapshot: AI full-disk investigation - snapshot security check
+        self.source = source
         # The source IP address.
         self.source_ip = source_ip
         # The UUID of the server to query.
-        # > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.>Notice: If this parameter is specified, the CheckId parameter is required.
+        # > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.>Notice: If this parameter is not empty, the CheckId parameter is required.
         self.uuid = uuid
 
     def validate(self):
@@ -61,6 +68,9 @@ class DescribeCheckWarningDetailRequest(DaraModel):
         if self.resource_directory_account_id is not None:
             result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
 
+        if self.source is not None:
+            result['Source'] = self.source
+
         if self.source_ip is not None:
             result['SourceIp'] = self.source_ip
 
@@ -85,6 +95,9 @@ class DescribeCheckWarningDetailRequest(DaraModel):
 
         if m.get('ResourceDirectoryAccountId') is not None:
             self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
+
+        if m.get('Source') is not None:
+            self.source = m.get('Source')
 
         if m.get('SourceIp') is not None:
             self.source_ip = m.get('SourceIp')

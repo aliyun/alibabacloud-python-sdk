@@ -15,14 +15,14 @@ class ListCheckConfigsRequest(DaraModel):
     ):
         # The page number.
         self.page_number = page_number
-        # The maximum number of entries to return on each page during paging.
+        # The maximum number of entries to return on each page.
         self.page_size = page_size
-        # The ID of the resource folder member accounts (Alibaba Cloud account).
-        # >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        # The ID of the member account in the resource directory (Alibaba Cloud account).
+        # >You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The policy name.
         self.strategy_name = strategy_name
-        # Leave this parameter empty.
+        # Do not specify this parameter.
         self.type = type
 
     def validate(self):

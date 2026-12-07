@@ -51,11 +51,7 @@ class DescribeEventOnStageResponseBodySecurityEventStageResponse(DaraModel):
         self,
         security_event_on_stag: Dict[str, Any] = None,
     ):
-        # The platforms supported by threat detection. Valid values:
-        # 
-        # - **container**: Container
-        # - **linux**: Linux
-        # - **windows**: Windows
+        # The threat detection events supported in each attack stage. The key is the stage sequence number (incrementing from 1), and the value is a JSON string that maps tactics to event lists. Each event includes displayEventType, displayEventName, and stageSupportType (the platforms supported by the event: container, linux, or windows).
         self.security_event_on_stag = security_event_on_stag
 
     def validate(self):

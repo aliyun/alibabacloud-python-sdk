@@ -11,10 +11,12 @@ class DeleteBinarySecurityPolicyRequest(DaraModel):
         resource_owner_id: int = None,
         source_ip: str = None,
     ):
-        # The name of the binary security policy.
+        # The name of the binary policy.
+        # 
+        # This parameter is required. If this parameter is not specified, the service returns InvalidParam (HTTP 400) with the error message The parameter Name should not be empty.
         self.name = name
         self.resource_owner_id = resource_owner_id
-        # The source IP address of the request.
+        # The source IP address.
         self.source_ip = source_ip
 
     def validate(self):

@@ -11,10 +11,10 @@ class DescribeVulNumStatisticsRequest(DaraModel):
         resource_directory_account_id: int = None,
     ):
         # The source of the request.
-        # * When querying data related to Security Center, set this parameter to **sas**.
-        # * When querying data related to Server Guard, you do not need to specify this parameter.
+        # * To query data related to Security Center, set this parameter to **sas**.
+        # * To query data related to Server Guard, you do not need to specify this parameter.
         self.from_ = from_
-        # The ID of the member accounts (Alibaba Cloud accounts) in the resource folder.
+        # The ID of the member accounts (Alibaba Cloud account) in the resource folder.
         # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 

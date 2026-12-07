@@ -31,24 +31,24 @@ class CreateCheckConfigRequest(DaraModel):
     ):
         # The list of check items added to the policy.
         self.added_check = added_check
-        # Configures the check policy by passing the regulation IDs.
+        # Configures the check policy by using the specified regulation IDs.
         # 
         # > You can call the [ListCheckResult](~~ListCheckResult~~) operation to obtain the regulation IDs. If the ConfigStandardIds parameter is configured, this parameter does not take effect.
         self.config_requirement_ids = config_requirement_ids
-        # Configures the check policy by passing the standard IDs.
+        # Configures the check policy by using the specified standard IDs.
         # 
         # > You can call the [ListCheckResult](~~ListCheckResult~~) operation to obtain the standard IDs.
         self.config_standard_ids = config_standard_ids
         # The execution time in a cycle. The value indicates the day of the week.
         self.cycle_days = cycle_days
-        # The specific day of the month for reminders. Valid values: 1 to 31.
+        # The specific days of the month for reminders. Valid values: 1 to 31.
         self.days_of_month = days_of_month
         # Specifies whether to check new check items by default when new check items are added to the selected regulations. Valid values:
         # 
         # - **true**: Enabled.
         # - **false**: Disabled.
         self.enable_add_check = enable_add_check
-        # Specifies whether to enable automatic periodic checks. Valid values:
+        # Specifies whether to enable automatic periodic detection. Valid values:
         # 
         # - **true**: Enabled.
         # - **false**: Disabled.
@@ -57,7 +57,7 @@ class CreateCheckConfigRequest(DaraModel):
         # 
         # > The interval between the start timestamp and the end timestamp cannot exceed **7** days.
         self.end_time = end_time
-        # The end time of policy execution.
+        # The end time of the policy execution.
         self.end_time_seconds = end_time_seconds
         # The frequency type. Valid values:
         # - DAILY: Daily.
@@ -74,7 +74,7 @@ class CreateCheckConfigRequest(DaraModel):
         # 
         # > The interval between the start timestamp and the end timestamp cannot exceed **7** days.
         self.start_time = start_time
-        # The start time of policy execution.
+        # The start time of the policy execution.
         self.start_time_seconds = start_time_seconds
         # The policy name.
         self.strategy_name = strategy_name

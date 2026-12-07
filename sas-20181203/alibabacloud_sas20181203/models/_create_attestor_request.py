@@ -17,13 +17,16 @@ class CreateAttestorRequest(DaraModel):
     ):
         # The ID of the KMS key.
         self.key_id = key_id
-        # The region ID of the Key Management Service (KMS) key.
+        # The region ID of the KMS key.
         self.key_region_id = key_region_id
         # The version ID of the KMS key.
         self.key_version_id = key_version_id
-        # The name of the witness.
+        # The name of the attester.
+        # > Note: This parameter is required. If you do not specify this parameter, the API returns an InvalidParam fault (HTTP 400) with the error message "The parameter Name should not be empty".
         self.name = name
-        # The description.
+        # The remark.
+        # 
+        # This parameter is required. If you do not specify this parameter, the service returns an InvalidParam fault (HTTP 400) with the error message "The parameter Remark should not be empty".
         self.remark = remark
         self.resource_owner_id = resource_owner_id
         # The source IP address.

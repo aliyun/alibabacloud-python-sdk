@@ -85,7 +85,6 @@ class GenerateK8sAccessInfoResponseBodyData(DaraModel):
         self.cluster_name = cluster_name
         # The CPU architecture, which can be the ARM architecture or the x86 architecture. Examples:
         # - arm64
-        # 
         # - x86
         self.cpu_arch = cpu_arch
         # The normalized deployment JSON snapshot, which includes the template version, profile, and declarative node selection expression.
@@ -98,7 +97,7 @@ class GenerateK8sAccessInfoResponseBodyData(DaraModel):
         # - **ASSIGN_SELECTED_GROUP**: Uses the selected group.
         # - **KEEP_EXISTING_DEFAULT_FOR_NEW**: Retains the existing group or uses the default group.
         self.group_policy = group_policy
-        # The installation key for the server.
+        # The key used for server installation.
         self.install_key = install_key
         # The installation policy version. If omitted, historical records retain the v1 semantics.
         self.install_policy_version = install_policy_version

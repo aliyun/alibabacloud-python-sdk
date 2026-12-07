@@ -159,7 +159,7 @@ class DescribeTraceInfoDetailResponseBodyTraceInfoDetailVertexList(DaraModel):
     ):
         # The number of occurrences.
         self.count = count
-        # The vertex ID.
+        # The ID of the vertex.
         self.id = id
         # The name of the entity represented by the vertex.
         self.name = name
@@ -237,7 +237,7 @@ class DescribeTraceInfoDetailResponseBodyTraceInfoDetailVertexListNeighborList(D
     ):
         # The number of neighbor nodes.
         self.count = count
-        # Indicates whether a next page exists.
+        # Indicates whether more pages exist.
         self.has_more = has_more
         # The type of the neighbor node. The value is fixed as **alert**.
         self.type = type
@@ -285,8 +285,8 @@ class DescribeTraceInfoDetailResponseBodyTraceInfoDetailRelationTypeList(DaraMod
     ):
         # Indicates whether the edge is directed. Valid values:
         # 
-        # - **1**: Yes
-        # - **0**: No
+        # - **1**: Yes.
+        # - **0**: No.
         self.directed = directed
         # The rendering color of the edge.
         self.display_color = display_color

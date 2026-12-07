@@ -36,7 +36,7 @@ class GenerateK8sAccessInfoRequest(DaraModel):
         self.audit_project = audit_project
         # The region of the audit log.
         self.audit_region_id = audit_region_id
-        # The multi-cloud cluster ID generated synchronously by the server. This parameter is optional. If provided, the cluster must belong to the current trusted tenant and remain valid.
+        # The multi-cloud cluster ID generated and synchronized by the server. This parameter is optional. If provided, the cluster must belong to the current trusted tenant and remain valid.
         self.cluster_id = cluster_id
         # The name of the Kubernetes cluster.
         self.cluster_name = cluster_name
@@ -50,7 +50,7 @@ class GenerateK8sAccessInfoRequest(DaraModel):
         self.expire_date = expire_date
         # The ID of the host group.
         self.group_id = group_id
-        # The new multi-cloud policy cloud-k8s-install-v2. If omitted, the historical behavior is retained.
+        # The new multi-cloud policy cloud-k8s-install-v2. If this parameter is omitted, the historical behavior is retained.
         self.install_policy_version = install_policy_version
         # The cloud asset provider. Valid values:
         # - **Tencent**

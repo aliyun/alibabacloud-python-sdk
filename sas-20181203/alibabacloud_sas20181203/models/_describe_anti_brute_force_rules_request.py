@@ -14,14 +14,14 @@ class DescribeAntiBruteForceRulesRequest(DaraModel):
         resource_owner_id: int = None,
         source_ip: str = None,
     ):
-        # The page number of the page to return. Default value: **1**, which indicates the first page.
+        # Specifies the number of the page to return. Default value: **1**.
         self.current_page = current_page
-        # The ID of the brute-force attacks prevention rule.
+        # The ID of the rule against brute-force attacks.
         # >You can invoke the [DescribeAntiBruteForceRules](~~DescribeAntiBruteForceRules~~) operation to obtain this parameter.
         self.id = id
-        # The name of the brute-force attacks prevention rule.
+        # The name of the rule against brute-force attacks.
         self.name = name
-        # The maximum number of entries to return on each page in a paged query. This parameter is used for paging.
+        # The maximum number of entries to display per page during paging in a paged query.
         self.page_size = page_size
         self.resource_owner_id = resource_owner_id
         # The IP address of the access source.

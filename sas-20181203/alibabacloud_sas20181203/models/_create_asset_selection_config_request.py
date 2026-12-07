@@ -16,42 +16,39 @@ class CreateAssetSelectionConfigRequest(DaraModel):
     ):
         # The business type of the asset selection. Valid values:
         # 
-        # - **VIRUS_SCAN_CYCLE_CONFIG**: virus scan configuration
-        # - **VIRUS_SCAN_ONCE_TASK**: one-time virus scan task
-        # - **AGENTLESS_MALICIOUS_WHITE_LIST_[ID]**: agentless detection alert whitelist rule
-        # - **AGENTLESS_VUL_WHITE_LIST_[ID]**: agentless detection vulnerability whitelist rule
-        # - **FILE_PROTECT_RULE_SWITCH_TYPE_[ID]**: core file protection
+        # - **VIRUS_SCAN_CYCLE_CONFIG**: Virus scan configuration.
+        # - **VIRUS_SCAN_ONCE_TASK**: One-time virus scan task.
+        # - **AGENTLESS_MALICIOUS_WHITE_LIST_[ID]**: Agentless detection alert whitelist rule.
+        # - **AGENTLESS_VUL_WHITE_LIST_[ID]**: Agentless detection vulnerability whitelist rule.
+        # - **FILE_PROTECT_RULE_SWITCH_TYPE_[ID]**: Core file protection.
         # 
         # This parameter is required.
         self.business_type = business_type
         # The client token that is used to ensure the idempotence of the request. You can use different tokens for different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
         self.client_token = client_token
-        # Specifies whether to only precheck the request. Valid values:
-        # - true: prechecks the request without performing the actual operation.
-        # - false: performs the actual operation.
-        # Default value: false.
+        # Specifies whether to only precheck the request. A value of true indicates that only the request is checked and no actual operations are performed. A value of false indicates that the request is normally executed. Default value: false.
         self.dry_run = dry_run
         # The operating system of the target asset. Valid values:
         # 
-        # - **all**: all operating systems
-        # - **windows**: Windows operating system
-        # - **linux**: Linux operating system
-        # > If this parameter is left empty, the default value is matched based on the **BusinessType** parameter.
-        # >- **VIRUS_SCAN_CYCLE_CONFIG**: The value is **all**.
-        # >- **VIRUS_SCAN_ONCE_TASK**: The value is **all**.
-        # >- **AGENTLESS_MALICIOUS_WHITE_LIST_[ID]**: The value is **all**.
-        # >- **AGENTLESS_VUL_WHITE_LIST_[ID]**: The value is **all**.
-        # >- **FILE_PROTECT_RULE_SWITCH_TYPE_[ID]**: The value is **linux**.
+        # - **all**: All operating systems.
+        # - **windows**: Windows operating system.
+        # - **linux**: Linux operating system.
+        # If this parameter is left empty, the default value is matched based on the **BusinessType** parameter.
+        # - **VIRUS_SCAN_CYCLE_CONFIG**: The value is **all**.
+        # - **VIRUS_SCAN_ONCE_TASK**: The value is **all**.
+        # - **AGENTLESS_MALICIOUS_WHITE_LIST_[ID]**: The value is **all**.
+        # - **AGENTLESS_VUL_WHITE_LIST_[ID]**: The value is **all**.
+        # - **FILE_PROTECT_RULE_SWITCH_TYPE_[ID]**: The value is **linux**.
         self.platform = platform
-        # The Alibaba Cloud account ID of the member accounts in the resource folder.
+        # The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
         # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The target Asset Type. Valid values:
         # 
-        # - **all_instance**: all servers
-        # - **instance**: specific servers
-        # - **group**: specific groups
-        # - **vpc**: specific VPCs
+        # - **all_instance**: All servers.
+        # - **instance**: Selected by server.
+        # - **group**: Selected by group.
+        # - **vpc**: Selected by VPC.
         # 
         # This parameter is required.
         self.target_type = target_type
