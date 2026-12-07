@@ -15,8 +15,8 @@ class GetEditingProjectRequest(DaraModel):
         # This parameter is required.
         self.project_id = project_id
         # The identifier of the request source. Valid values:
-        # - OpenAPI: Default. No timeline conversion is performed.
-        # - WebSDK: If this field is passed, the project timeline is automatically converted to the frontend style, and the associated media assets in the timeline are bound to the project for preview in the frontend WebSDK.
+        # - OpenAPI: Default value. No timeline conversion is performed.
+        # - WebSDK: If this value is specified, the project timeline is automatically converted to the frontend style, and the associated media assets in the timeline are bound to the project for preview in the frontend WebSDK.
         self.request_source = request_source
 
     def validate(self):

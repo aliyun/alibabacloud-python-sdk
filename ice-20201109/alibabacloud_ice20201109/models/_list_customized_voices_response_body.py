@@ -14,7 +14,7 @@ class ListCustomizedVoicesResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The returned data.
+        # The returned result.
         self.data = data
         # The request ID.
         self.request_id = request_id
@@ -107,26 +107,29 @@ class ListCustomizedVoicesResponseBodyDataCustomizedVoiceList(DaraModel):
         self,
         demo_audio_media_id: str = None,
         gender: str = None,
+        model_id: str = None,
         scenario: str = None,
         type: str = None,
         voice_desc: str = None,
         voice_id: str = None,
         voice_name: str = None,
     ):
-        # The media asset ID of the demo audio.
+        # The ID of the demo audio media asset.
         self.demo_audio_media_id = demo_audio_media_id
         # The gender. Valid values:
         # - female: Female.
         # - male: Male.
         self.gender = gender
+        # The ID of the voice cloning model.
+        self.model_id = model_id
         # The scenario. Valid values:
         # - story: Story.
         # - interaction: Interaction.
         # - navigation: Navigation.
         self.scenario = scenario
         # The voice type. Valid values:
-        # - Basic: Basic edition.
-        # - Standard: Standard edition.
+        #   - Basic: Basic edition.
+        #   - Standard: Standard edition.
         self.type = type
         # The voice description.
         self.voice_desc = voice_desc
@@ -148,6 +151,9 @@ class ListCustomizedVoicesResponseBodyDataCustomizedVoiceList(DaraModel):
 
         if self.gender is not None:
             result['Gender'] = self.gender
+
+        if self.model_id is not None:
+            result['ModelId'] = self.model_id
 
         if self.scenario is not None:
             result['Scenario'] = self.scenario
@@ -173,6 +179,9 @@ class ListCustomizedVoicesResponseBodyDataCustomizedVoiceList(DaraModel):
 
         if m.get('Gender') is not None:
             self.gender = m.get('Gender')
+
+        if m.get('ModelId') is not None:
+            self.model_id = m.get('ModelId')
 
         if m.get('Scenario') is not None:
             self.scenario = m.get('Scenario')

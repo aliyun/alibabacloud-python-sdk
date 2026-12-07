@@ -17,21 +17,21 @@ class ListMediaInfoJobsRequest(DaraModel):
     ):
         # The end time of the job creation time filter. Format: yyyy-MM-ddTHH:mm:ssZ.
         self.end_of_create_time = end_of_create_time
-        # The job ID used to filter results.
+        # The job ID.
         self.job_id = job_id
-        # The mark for the next page during consecutive paging. This parameter is not required for the first paged query.
+        # The mark for the next page in a paged query. This parameter is not required for the first paging request.
         self.next_page_token = next_page_token
         # The sort order. Valid values:
         # - CreateTimeDesc: Sorts by creation time in descending order.
         # - CreateTimeAsc: Sorts by creation time in ascending order.
         self.order_by = order_by
-        # The number of entries per page. Default value: 10.
+        # The page size. Default value: 10.
         self.page_size = page_size
         # The start time of the job creation time filter. Format: yyyy-MM-ddTHH:mm:ssZ.
         self.start_of_create_time = start_of_create_time
         # The job status. Valid values:
         # - Init: Submitted.
-        # - Success: Succeeded.
+        # - Success: Successful.
         # - Fail: Failed.
         self.status = status
 

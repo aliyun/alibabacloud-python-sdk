@@ -96,17 +96,17 @@ class ListMediaInfoJobsResponseBodyJobs(DaraModel):
         self.schedule_config = schedule_config
         # The job status. Valid values:
         # - Init: Submitted.
-        # - Success: Succeeded.
+        # - Success: Successful.
         # - Fail: Failed.
         self.status = status
         # The job submission information.
         self.submit_result_json = submit_result_json
         # The job submission time. Format: yyyy-MM-ddTHH:mm:ssZ.
         self.submit_time = submit_time
-        # The job source. Valid values:
+        # The source of the job. Valid values:
         # - API: API.
-        # - WorkFlow: workflow.
-        # - Console: console.
+        # - WorkFlow: Workflow.
+        # - Console: Console.
         self.trigger_source = trigger_source
         # The user data.
         self.user_data = user_data
@@ -345,9 +345,9 @@ class ListMediaInfoJobsResponseBodyJobsMediaInfoPropertyVideoStreamInfoList(Dara
         self.avg_fps = avg_fps
         # The bitrate.
         self.bit_rate = bit_rate
-        # The full codec name.
+        # The codec long name.
         self.codec_long_name = codec_long_name
-        # The codec format.
+        # The codec name.
         self.codec_name = codec_name
         # The codec tag.
         self.codec_tag = codec_tag
@@ -357,13 +357,13 @@ class ListMediaInfoJobsResponseBodyJobsMediaInfoPropertyVideoStreamInfoList(Dara
         self.codec_time_base = codec_time_base
         # The display aspect ratio.
         self.dar = dar
-        # The duration, in seconds.
+        # The duration. Unit: seconds.
         self.duration = duration
         # The frame rate.
         self.fps = fps
-        # Indicates whether B-frames are present. Valid values:
-        # - 0: No B-frames.
-        # - 1: One B-frame.
+        # Specifies whether B-frames are included. Valid values:
+        # - 0: No B-frames. 
+        # - 1: One B-frame. 
         # - 2: Multiple consecutive B-frames.
         self.has_bframes = has_bframes
         # The height.
@@ -387,7 +387,7 @@ class ListMediaInfoJobsResponseBodyJobsMediaInfoPropertyVideoStreamInfoList(Dara
         self.rotate = rotate
         # The sample aspect ratio.
         self.sar = sar
-        # The start time, in seconds.
+        # The start time. Unit: seconds.
         self.start_time = start_time
         # The time base.
         self.time_base = time_base
@@ -573,8 +573,8 @@ class ListMediaInfoJobsResponseBodyJobsMediaInfoPropertyFileBasicInfo(DaraModel)
         # The file status.
         self.file_status = file_status
         # The file type. Valid values:
-        # - source_file: source file.
-        # - transcode_file: transcoded file.
+        # - source_file: Source file.
+        # - transcode_file: Transcoded file.
         self.file_type = file_type
         # The file URL.
         self.file_url = file_url
@@ -700,9 +700,9 @@ class ListMediaInfoJobsResponseBodyJobsMediaInfoPropertyAudioStreamInfoList(Dara
         self.channel_layout = channel_layout
         # The number of channels.
         self.channels = channels
-        # The full codec name.
+        # The codec long name.
         self.codec_long_name = codec_long_name
-        # The codec format.
+        # The codec name.
         self.codec_name = codec_name
         # The codec tag.
         self.codec_tag = codec_tag
@@ -710,7 +710,7 @@ class ListMediaInfoJobsResponseBodyJobsMediaInfoPropertyAudioStreamInfoList(Dara
         self.codec_tag_string = codec_tag_string
         # The codec time base.
         self.codec_time_base = codec_time_base
-        # The duration, in seconds.
+        # The duration. Unit: seconds.
         self.duration = duration
         # The stream index.
         self.index = index
@@ -720,9 +720,9 @@ class ListMediaInfoJobsResponseBodyJobsMediaInfoPropertyAudioStreamInfoList(Dara
         self.sample_fmt = sample_fmt
         # The sample rate. Unit: Hz.
         self.sample_rate = sample_rate
-        # The start time, in seconds.
+        # The start time. Unit: seconds.
         self.start_time = start_time
-        # The time base.
+        # The time base. It is a fractional string in the format of numerator/denominator, which represents the time scale unit of the audio stream. Time values such as StartTime and Duration are expressed in this time base and must be converted to actual time accordingly. This is not a date and time field.
         self.timebase = timebase
 
     def validate(self):
@@ -836,12 +836,12 @@ class ListMediaInfoJobsResponseBodyJobsInput(DaraModel):
         type: str = None,
     ):
         # The media value.
-        # - If the type is OSS, the value is a URL that supports the OSS and HTTP protocols.
-        # - If the type is Media, the value is a media asset ID.
+        # - If Type is set to OSS, the value is a URL that supports the OSS and HTTP protocols.
+        # - If Type is set to Media, the value is a media asset ID.
         self.media = media
         # The media object type. Valid values:
         # - OSS: OSS file.
-        # - Media: media asset ID.
+        # - Media: Media asset ID.
         self.type = type
 
     def validate(self):

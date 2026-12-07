@@ -1,3 +1,9 @@
+2026-12-07 Version: 6.20.5
+- Update API GetCustomizedVoice: add response parameters Body.Data.CustomizedVoice.ModelId.
+- Update API GetCustomizedVoice: add response parameters Body.Data.CustomizedVoice.Type.
+- Update API ListCustomizedVoices: add response parameters Body.Data.CustomizedVoiceList.$.ModelId.
+
+
 2026-12-01 Version: 6.20.4
 - Generated python 2020-11-09 for ICE.
 

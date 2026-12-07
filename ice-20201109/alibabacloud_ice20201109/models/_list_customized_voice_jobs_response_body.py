@@ -18,9 +18,7 @@ class ListCustomizedVoiceJobsResponseBody(DaraModel):
         self.data = data
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the operation was successful. Valid values:
-        # - true: Successful.
-        # - false: Failed.
+        # Indicates whether the operation is successful. Valid values: true: Successful. false: Failed.
         self.success = success
 
     def validate(self):
@@ -65,7 +63,7 @@ class ListCustomizedVoiceJobsResponseBodyData(DaraModel):
     ):
         # The list of voice cloning tasks.
         self.customized_voice_job_list = customized_voice_job_list
-        # The total number of entries.
+        # The total number of records.
         self.total_count = total_count
 
     def validate(self):
@@ -117,7 +115,8 @@ class ListCustomizedVoiceJobsResponseBodyDataCustomizedVoiceJobList(DaraModel):
         voice_id: str = None,
         voice_name: str = None,
     ):
-        # The time when the task was created. The time is in UTC.
+        # The time when the task was created.
+        # - The time is in UTC.
         self.create_time = create_time
         # The gender. Valid values:
         # - female: Female.
@@ -134,7 +133,7 @@ class ListCustomizedVoiceJobsResponseBodyDataCustomizedVoiceJobList(DaraModel):
         # - interaction: Interaction.
         # - navigation: Navigation.
         self.scenario = scenario
-        # The status of the task. Valid values:
+        # The task status. Valid values:
         # - Initialization: Initialized.
         # - AudioDetecting: Audio detection in progress.
         # - PreTraining: Submitted and pending training.
@@ -143,8 +142,8 @@ class ListCustomizedVoiceJobsResponseBodyDataCustomizedVoiceJobList(DaraModel):
         # - Fail: Training failed.
         self.status = status
         # The voice type. Valid values:
-        # - Basic: Basic edition.
-        # - Standard: Standard edition.
+        #   - Basic: Basic Edition.
+        #   - Standard: Standard Edition.
         self.type = type
         # The description of the voice.
         # - The description cannot exceed 256 characters in length.

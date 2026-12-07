@@ -17,11 +17,11 @@ class VodPackagingConfig(DaraModel):
     ):
         # The DRM encryption provider configuration.
         self.drm_provider = drm_provider
-        # The manifest name. The value must match the regular expression [A-Za-z0-9_]+ and cannot exceed 128 characters in length.
+        # The manifest name. The value must match the regular expression [A-Za-z0-9_]+ and be up to 128 characters in length.
         self.manifest_name = manifest_name
-        # The duration of each segment in seconds. The actual segment duration is rounded to the nearest multiple of the source segment duration. Valid values: 1 to 30.
+        # The duration of each segment, in seconds. The actual segment duration is rounded to the nearest multiple of the source segment duration. Valid values: 1 to 30.
         self.segment_duration = segment_duration
-        # The stream selection configuration for packaging output.
+        # The packaging output stream selection configuration.
         self.stream_selection = stream_selection
 
     def validate(self):
@@ -74,14 +74,14 @@ class VodPackagingConfigStreamSelection(DaraModel):
         min_video_bits_per_second: int = None,
         stream_order: str = None,
     ):
-        # The maximum video stream bitrate in bps.
+        # The maximum video stream bitrate, in bps.
         self.max_video_bits_per_second = max_video_bits_per_second
-        # The minimum video stream bitrate in bps.
+        # The minimum video stream bitrate, in bps.
         self.min_video_bits_per_second = min_video_bits_per_second
-        # The stream sorting rule. Valid values:
-        # - ORIGINAL: Keeps the input sequence number.
-        # - VIDEO_BITRATE_ASCENDING: Sorts streams by video bitrate in ascending order.
-        # - VIDEO_BITRATE_DESCENDING: Sorts streams by video bitrate in descending order.
+        # The stream sorting rules. Valid values:
+        # - ORIGINAL: Keeps the input ordinal numbers.
+        # - VIDEO_BITRATE_ASCENDING: Sorts by video stream bitrate in ascending order.
+        # - VIDEO_BITRATE_DESCENDING: Sorts by video stream bitrate in descending order.
         self.stream_order = stream_order
 
     def validate(self):
@@ -128,13 +128,13 @@ class VodPackagingConfigDrmProvider(DaraModel):
         # - AES_128
         # - SAMPLE_AES
         self.encryption_method = encryption_method
-        # The optional 128-bit (16-byte) hexadecimal value represented by a 32-character string, which is used with the key for encrypted data blocks. If you do not specify this value, MediaPackage creates a constant initialization vector (IV). Default value: empty. If specified, the value is passed through to the provider as a constant initialization vector.
+        # The optional 128-bit (16-byte) hexadecimal value, represented by a 32-character string, used with the key for encrypted data blocks. If you do not specify this value, MediaPackage creates a constant initialization vector (IV). Default value: empty. If specified, the value is passed through to the provider as a constant initialization vector.
         self.iv = iv
-        # The DRM system IDs. The number of system IDs depends on the protocol type used:
-        # - DASH: up to two
-        # - HLS: one
-        # - HLS_CMAF: up to two
-        # Only the following three DRM systems are supported: Apple FairPlay, Google Widevine, and Microsoft PlayReady. The corresponding system IDs are:
+        # The DRM system IDs. The number of system IDs is determined by the protocol type used:
+        # - DASH: up to two.
+        # - HLS: one.
+        # - HLS_CMAF: up to two.
+        # Only Apple FairPlay, Google Widevine, and Microsoft PlayReady DRM systems are supported. The corresponding SystemIds are:
         # Apple FairPlay:
         # 94ce86fb-07ff-4f43-adb8-93d2fa968ca2
         # Google Widevine:
@@ -142,7 +142,7 @@ class VodPackagingConfigDrmProvider(DaraModel):
         # Microsoft PlayReady:
         # 9a04f079-9840-4286-ab92-e65be0885f95.
         self.system_ids = system_ids
-        # The URL of the DRM key provider.
+        # The service URL of the DRM key provider. Specify this parameter based on the provider\"s integration plan when configuring DRM encryption.
         self.url = url
 
     def validate(self):

@@ -16,11 +16,11 @@ class ListAlertsResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The alert list.
+        # The list of alerts.
         self.alerts = alerts
         # The current page number. Default value: 1.
         self.page_no = page_no
-        # The number of entries per page. Default value: 10. Maximum value: 100.
+        # The page size, which is the number of entries per page. Default value: 10. Maximum value: 100.
         self.page_size = page_size
         # **The request ID.**
         self.request_id = request_id
@@ -90,10 +90,10 @@ class ListAlertsResponseBodyAlerts(DaraModel):
         related_resource_arns: str = None,
         resource_arn: str = None,
     ):
-        # The category. Valid values:
-        # - Scheduling Error: An error occurred while building the schedule.
-        # - PlayBack Warning: An exception occurred while pulling the address when adding a source.
-        # - info: Information.
+        # The alert category identifier, returned as a number by the server. Valid values:
+        # - 0: Scheduling error (SchedulingError).
+        # - 1: Playback alert (PlayBackWarning).
+        # - 2: Information (Info).
         self.category = category
         # The error code.
         self.code = code
@@ -105,7 +105,7 @@ class ListAlertsResponseBodyAlerts(DaraModel):
         self.message = message
         # The ARNs of related resources.
         self.related_resource_arns = related_resource_arns
-        # The resource ARN.
+        # The ARN of the resource.
         self.resource_arn = resource_arn
 
     def validate(self):

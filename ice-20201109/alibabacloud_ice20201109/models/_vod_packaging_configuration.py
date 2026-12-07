@@ -15,14 +15,15 @@ class VodPackagingConfiguration(DaraModel):
         package_config: main_models.VodPackagingConfig = None,
         protocol: str = None,
     ):
-        # The name of the packaging configuration. The name can be up to 128 characters in length, must match the [A-Za-z0-9_-]+ format, and must be unique per user.
+        # The name of the packaging configuration. The name must be unique per user, can be up to 128 characters in length, and must be in the `[A-Za-z0-9_-]+` format.
         self.configuration_name = configuration_name
-        # The creation time.
+        # The time when the configuration was created. This value is returned by the service.
         self.create_time = create_time
-        # The description of the packaging configuration.
+        # The description of the packaging configuration, which specifies the protocol, segment, or business purpose.
         self.description = description
-        # The name of the packaging group. The name can be up to 128 characters in length and must match the [A-Za-z0-9_-]+ format.
+        # The name of the packaging group to which the configuration belongs. It can be up to 128 characters in length and must be in the `[A-Za-z0-9_-]+` format.
         self.group_name = group_name
+        # The specific packaging parameters of the `VodPackagingConfig` type.
         self.package_config = package_config
         # The packaging type. Valid values:
         # - HLS: HLS protocol playback format.

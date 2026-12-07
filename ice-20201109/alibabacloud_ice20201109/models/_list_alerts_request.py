@@ -16,10 +16,10 @@ class ListAlertsRequest(DaraModel):
         sort_by: str = None,
         sort_by_modified_time: str = None,
     ):
-        # The alert type. Valid values:
-        # - Scheduling Error: An error occurred while building the schedule.
-        # - PlayBack Warning: An exception occurred while pulling the address when adding a source.
-        # - info: Information.
+        # Filters alerts by category. Pass the category identifier numbers, separated by commas. Valid values:
+        # - 0: Scheduling error (SchedulingError).
+        # - 1: Playback alert (PlayBackWarning).
+        # - 2: Information (Info).
         self.category = category
         # The end time.
         self.gmt_end = gmt_end
@@ -29,13 +29,13 @@ class ListAlertsRequest(DaraModel):
         self.page_no = page_no
         # The page size.
         self.page_size = page_size
-        # The resource ARN of the source or program.
+        # The ARN of the resource to which the alert belongs. The server performs an exact match query based on the entire string. A source resource ARN is in the format of acs:ims:mediaWeaver:<regionId>:<userId>:vodSource/<sourceLocationName>/<sourceName> (use liveSource for live sources). A program resource ARN is in the format of acs:ims:mediaWeaver:<regionId>:<userId>:program/<channelName>/<programName>. Image quality consistency alerts between a source and a program are recorded under the program resource. To query alerts by channel, use ListChannelAlerts.
         # 
         # This parameter is required.
         self.resource_arn = resource_arn
-        # The sorting parameter. By default, items are sorted in descending order of creation time.
+        # The sorting parameter. By default, alerts are sorted in descending order of creation time.
         self.sort_by = sort_by
-        # Sorts items by modification time.
+        # Sorts the results by modification time.
         self.sort_by_modified_time = sort_by_modified_time
 
     def validate(self):

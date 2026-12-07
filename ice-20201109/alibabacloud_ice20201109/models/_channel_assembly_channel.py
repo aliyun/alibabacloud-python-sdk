@@ -23,29 +23,29 @@ class ChannelAssemblyChannel(DaraModel):
         playback_mode: str = None,
         state: int = None,
     ):
-        # Specifies whether to enable access control.
+        # Specifies whether access control is enabled.
         self.access_policy = access_policy
-        # The token for accessing the channel.
+        # The playback token of the channel.
         self.access_token = access_token
-        # The ARN of the channel.
+        # The ARN of the resource.
         self.arn = arn
         # The name of the channel.
         self.channel_name = channel_name
-        # The tier of the channel. Valid values: basic and standard.
+        # The tier of the channel.
         self.channel_tier = channel_tier
-        # The source location of the filler slate.
+        # The name of the filler source location.
         self.filler_source_location_name = filler_source_location_name
-        # The source name of the filler slate.
+        # The name of the filler source.
         self.filler_source_name = filler_source_name
-        # The time when the channel was created.
+        # The creation time.
         self.gmt_create = gmt_create
-        # The time when the channel was last modified.
+        # The modification time.
         self.gmt_modified = gmt_modified
-        # The channel output configurations.
+        # The output configurations of the channel.
         self.out_put_config_list = out_put_config_list
-        # The playback mode. Valid values: loop and linear.
+        # The playback mode.
         self.playback_mode = playback_mode
-        # The channel status. A value of 0 specifies stopped. A value of 1 specifies running.
+        # The status of the channel.
         self.state = state
 
     def validate(self):
@@ -154,9 +154,9 @@ class ChannelAssemblyChannelOutPutConfigList(DaraModel):
     ):
         # The name of the channel.
         self.channel_name = channel_name
-        # The streaming protocol. Only HTTP Live Streaming (HLS) is supported.
+        # The output format.
         self.format = format
-        # The name of the manifest file.
+        # The name of the manifest.
         self.manifest_name = manifest_name
         # The manifest settings.
         self.manifest_settings = manifest_settings

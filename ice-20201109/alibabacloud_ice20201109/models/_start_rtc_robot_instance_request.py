@@ -15,7 +15,7 @@ class StartRtcRobotInstanceRequest(DaraModel):
         user_data: str = None,
         user_id: str = None,
     ):
-        # The RTC join token. You must generate this token by using the RTC AppKey.
+        # The RTC access token, which you must generate by using the RTC AppKey.
         # 
         # This parameter is required.
         self.auth_token = auth_token
@@ -23,7 +23,7 @@ class StartRtcRobotInstanceRequest(DaraModel):
         # 
         # This parameter is required.
         self.channel_id = channel_id
-        # The advanced call configuration. If specified, this configuration overwrites the default configurations that were set when the AI agent was created. If not specified, the default configurations are used.
+        # The advanced call configurations. If specified, these configurations override the default configurations set when the AI agent was created. Otherwise, the default configurations are used.
         self.config = config
         # The AI agent ID.
         # 
@@ -101,17 +101,26 @@ class StartRtcRobotInstanceRequestConfig(DaraModel):
         voiceprint_id: str = None,
         volume: int = None,
     ):
+        # The maximum silence threshold at the end of an Automatic Speech Recognition (ASR) sentence, in milliseconds. When the user stops speaking and the silence duration reaches this threshold, the speech recognition service determines that the current sentence has ended. A smaller value enables faster responses, while a larger value helps preserve pauses within a sentence. This is not the timeout for hanging up due to user unresponsiveness. The default value for standard engines is `400`. The actual behavior may vary based on the specific ASR model and sentence segmentation strategy.
         self.asr_max_silence = asr_max_silence
         # Specifies whether voice interruption is allowed.
         self.enable_voice_interrupt = enable_voice_interrupt
-        # The greeting message that the AI agent proactively speaks after the user joins the call.
+        # The greeting message, which is the first sentence the AI agent proactively speaks after the user joins the call.
         self.greeting = greeting
+        # Specifies whether to enable voiceprint recognition and primary speaker identification to help distinguish the primary speaker from other speakers and reduce interference from non-primary speakers. Valid values:
+        # - true: Enabled.
+        # - false: Disabled.
+        # Default value: false. The effectiveness depends on the voiceprint registration status and the recognition results of the engine. This parameter does not act as an authentication switch.
         self.use_voiceprint = use_voiceprint
+        # The tolerance duration after a remote user leaves the call, in seconds. If the user does not reconnect within this duration, the agent instance automatically stops. This parameter can be used to tolerate brief disconnections. The default value for standard engines is `5`.
         self.user_offline_timeout = user_offline_timeout
+        # The timeout duration for waiting for the remote user to be ready after the agent successfully joins the call, in seconds. If the user does not become ready within this duration, the instance automatically stops. The default value for standard engines is `60`. This applies only to the initial wait for the user to be ready and does not represent the maximum duration of the entire call.
         self.user_online_timeout = user_online_timeout
         # The voice ID.
         self.voice_id = voice_id
+        # The voiceprint profile identifier, used to locate voiceprint storage within the same account and support subsequent read or update operations. This parameter is typically used with `UseVoiceprint=true`. It is not a text-to-speech (TTS) voice ID or voiceprint vector content. There is no fixed default ID. Use a stable business identifier that does not contain sensitive plaintext information.
         self.voiceprint_id = voiceprint_id
+        # The audio volume parameter for the audio published by the agent to the RTC channel. This parameter adjusts the volume of the agent\"s voice heard by remote users. It does not control the microphone capture volume or the device system volume. The default value for the RTC transmission node is `100`, but the actual value depends on the workflow configuration. Use `100` as the recommended example value. Do not interpret `0` as the default value.
         self.volume = volume
 
     def validate(self):

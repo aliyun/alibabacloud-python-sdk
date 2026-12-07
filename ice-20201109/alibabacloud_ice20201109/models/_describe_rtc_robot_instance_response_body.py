@@ -16,23 +16,21 @@ class DescribeRtcRobotInstanceResponseBody(DaraModel):
         user_data: str = None,
         user_id: str = None,
     ):
-        # The authentication token for joining the RTC channel.
+        # The token for joining the RTC channel.
         self.auth_token = auth_token
         # The channel ID.
         self.channel_id = channel_id
-        # The advanced configuration of the AI agent.
+        # The advanced configuration of the agent.
         self.config = config
         # The request ID.
         self.request_id = request_id
         # The instance status. Valid values:
-        # 
         # - Executing: Running.
-        # 
         # - Finished: Finished.
         self.status = status
-        # The custom user information.
+        # The custom user data.
         self.user_data = user_data
-        # The ID of the AI agent in the channel.
+        # The ID of the agent in the channel.
         self.user_id = user_id
 
     def validate(self):

@@ -14,17 +14,17 @@ class UpdateChannelRequest(DaraModel):
         filler_source_name: str = None,
         out_put_config_list: str = None,
     ):
-        # Specifies whether to enable access control.
+        # Specifies whether access control is enabled.
         self.access_policy = access_policy
-        # The token for accessing the channel.
+        # The access token for channel playback.
         self.access_token = access_token
-        # The name of the channel.
+        # The channel name.
         # 
         # This parameter is required.
         self.channel_name = channel_name
-        # The source location of the filler slate.
+        # The filler source location.
         self.filler_source_location_name = filler_source_location_name
-        # The name of the filler slate.
+        # The filler source name.
         self.filler_source_name = filler_source_name
         # The channel output configurations.
         # 

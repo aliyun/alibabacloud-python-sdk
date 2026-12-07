@@ -90,12 +90,14 @@ class GetCustomizedVoiceResponseBodyDataCustomizedVoice(DaraModel):
         self,
         demo_audio_media_id: str = None,
         gender: str = None,
+        model_id: str = None,
         scenario: str = None,
+        type: str = None,
         voice_desc: str = None,
         voice_id: str = None,
         voice_name: str = None,
     ):
-        # The ID of the sample audio media asset.
+        # The ID of the demo audio media asset.
         self.demo_audio_media_id = demo_audio_media_id
         # The gender. Valid values:
         # 
@@ -103,12 +105,16 @@ class GetCustomizedVoiceResponseBodyDataCustomizedVoice(DaraModel):
         # 
         # - male: Male.
         self.gender = gender
-        # The demonstration scenario. Valid values:
+        # The ID of the voice cloning model.
+        self.model_id = model_id
+        # The demo scenario. Valid values:
         # 
         # - **story**: Story.
         # - **interaction**: Interaction.
         # - **navigation**: Navigation.
         self.scenario = scenario
+        # The voice cloning timbre type.
+        self.type = type
         # The voice description.
         self.voice_desc = voice_desc
         # The voice ID.
@@ -130,8 +136,14 @@ class GetCustomizedVoiceResponseBodyDataCustomizedVoice(DaraModel):
         if self.gender is not None:
             result['Gender'] = self.gender
 
+        if self.model_id is not None:
+            result['ModelId'] = self.model_id
+
         if self.scenario is not None:
             result['Scenario'] = self.scenario
+
+        if self.type is not None:
+            result['Type'] = self.type
 
         if self.voice_desc is not None:
             result['VoiceDesc'] = self.voice_desc
@@ -152,8 +164,14 @@ class GetCustomizedVoiceResponseBodyDataCustomizedVoice(DaraModel):
         if m.get('Gender') is not None:
             self.gender = m.get('Gender')
 
+        if m.get('ModelId') is not None:
+            self.model_id = m.get('ModelId')
+
         if m.get('Scenario') is not None:
             self.scenario = m.get('Scenario')
+
+        if m.get('Type') is not None:
+            self.type = m.get('Type')
 
         if m.get('VoiceDesc') is not None:
             self.voice_desc = m.get('VoiceDesc')

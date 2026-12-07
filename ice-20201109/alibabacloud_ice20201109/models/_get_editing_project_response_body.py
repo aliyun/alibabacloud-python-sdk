@@ -67,46 +67,46 @@ class GetEditingProjectResponseBodyProject(DaraModel):
         timeline_convert_status: str = None,
         title: str = None,
     ):
-        # The business configuration of the project. This can be ignored for standard editing projects.
+        # The business configuration of the project. You can ignore this parameter for regular editing projects.
         self.business_config = business_config
-        # The business status of the project. This can be ignored for standard editing projects. Valid values:
-        # - Reserving: Reserving.
-        # - ReservationCanceled: Reservation canceled.
-        # - BroadCasting: Broadcasting.
+        # The business status of the project. You can ignore this parameter for regular editing projects. Valid values:
+        # - Reserving: The reservation is in progress.
+        # - ReservationCanceled: The reservation is canceled.
+        # - BroadCasting: The live streaming is in progress.
         # - LoadingFailed: Loading failed.
-        # - LiveFinished: Live streaming finished.
+        # - LiveFinished: The live streaming is finished.
         self.business_status = business_status
-        # The media asset parameters corresponding to the template, in JSON format. When TemplateId is not empty, ClipsParam cannot be empty. For the specific format, see [Create and use standard templates](https://help.aliyun.com/document_detail/445399.html) and [Create and use advanced templates](https://help.aliyun.com/document_detail/445389.html).
+        # The media asset parameters corresponding to the template, in JSON format. If TemplateId is not empty, ClipsParam cannot be empty. For more information about the specific format, see [Create and use basic templates](https://help.aliyun.com/document_detail/445399.html) and [Create and use advanced templates](https://help.aliyun.com/document_detail/445389.html).
         self.clips_param = clips_param
         # The cover of the cloud editing project.
         self.cover_url = cover_url
-        # The creation method of the cloud editing project. Valid values:
+        # The method used to create the cloud editing project. Valid values:
         # - OpenAPI
         # - AliyunConsole
         # - WebSDK
         # - LiveEditingOpenAPI
         # - LiveEditingConsole
         self.create_source = create_source
-        # The creation time of the cloud editing project. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
+        # The time when the cloud editing project was created. The time follows the ISO 8601 standard in UTC (ending with Z).
         self.create_time = create_time
         # The description of the cloud editing project.
         self.description = description
         # The total duration of the cloud editing project.
         self.duration = duration
-        # The editing method of the cloud editing project. Valid values:
+        # The method used to edit the cloud editing project. Valid values:
         # - OpenAPI
         # - AliyunConsole
         # - WebSDK
         # - LiveEditingOpenAPI
         # - LiveEditingConsole
         self.modified_source = modified_source
-        # The last modified time of the cloud editing project. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
+        # The time when the cloud editing project was last modified. The time follows the ISO 8601 standard in UTC (ending with Z).
         self.modified_time = modified_time
         # The ID of the cloud editing project.
         self.project_id = project_id
         # The type of the editing project. Default value: EditingProject. Valid values:
-        # - EditingProject: Standard editing project.
-        # - LiveEditingProject: Live editing project.
+        # - EditingProject: A regular editing project.
+        # - LiveEditingProject: A live editing project.
         self.project_type = project_type
         # The status of the cloud editing project. Valid values:
         # - Draft
@@ -124,12 +124,12 @@ class GetEditingProjectResponseBodyProject(DaraModel):
         self.template_type = template_type
         # The timeline of the cloud editing project.
         self.timeline = timeline
-        # The error message for project conversion failure. This is returned only when TimelineConvertStatus is ConvertFailed and contains detailed information about the conversion failure.
+        # The error message for project conversion failure. This parameter is returned only when TimelineConvertStatus is ConvertFailed. It contains the detailed failure information of the project conversion.
         self.timeline_convert_error_message = timeline_convert_error_message
-        # The timeline conversion status of the project. Converting an API-style timeline to a frontend-style timeline is an asynchronous process and takes effect only when RequestSource is set to WebSDK. Valid values:
+        # The timeline conversion status of the project. Converting an API-style timeline to a frontend-style timeline is an asynchronous process. This parameter takes effect only when RequestSource is set to WebSDK. Valid values:
         # - Unconverted: The timeline is not converted.
         # - Converting: The project is being converted.
-        # - Converted: The project conversion is completed.
+        # - Converted: The project is converted.
         # - ConvertFailed: The project conversion failed.
         self.timeline_convert_status = timeline_convert_status
         # The title of the cloud editing project.

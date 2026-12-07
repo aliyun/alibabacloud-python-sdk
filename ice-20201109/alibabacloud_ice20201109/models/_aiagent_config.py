@@ -41,7 +41,7 @@ class AIAgentConfig(DaraModel):
         self.ambient_sound_config = ambient_sound_config
         # The automatic speech recognition (ASR) configuration.
         self.asr_config = asr_config
-        # The automatic speech configuration module for the agent, including LLM wait prompts and user long-silence inquiries.
+        # The automatic speech configuration module for the agent, including LLM wait prompts and user idle inquiries.
         self.auto_speech_config = auto_speech_config
         # The digital human configuration. This configuration takes effect only when the workflow includes a digital human node.
         self.avatar_config = avatar_config
@@ -49,11 +49,11 @@ class AIAgentConfig(DaraModel):
         self.avatar_url = avatar_url
         # The type of the agent avatar URL. Default value: none.
         self.avatar_url_type = avatar_url_type
-        # **[Deprecated]** Use BackChannelingConfigs instead.
+        # >Notice: **[Deprecated]** Use BackChannelingConfigs instead.</notice>
         self.back_channeling_config = back_channeling_config
-        # The backchanneling feature configuration module. When enabled, the system randomly broadcasts short backchanneling phrases at specific trigger moments.
+        # The backchanneling configuration module. When enabled, the system randomly broadcasts short backchanneling phrases at specific trigger points.
         self.back_channeling_configs = back_channeling_configs
-        # Specifies whether to enable intelligent segmentation. When enabled, fragmented speech from the user is intelligently merged into a single sentence. Default value: true.
+        # Specifies whether to enable intelligent segmentation. When enabled, fragmented sentences spoken by the user are intelligently merged into a single sentence. Default value: true.
         self.enable_intelligent_segment = enable_intelligent_segment
         # Specifies whether to enable the push-to-talk mode. Default value: false.
         self.enable_push_to_talk = enable_push_to_talk
@@ -61,7 +61,7 @@ class AIAgentConfig(DaraModel):
         self.experimental_config = experimental_config
         # Specifies whether to enable graceful shutdown. Default value: false.
         # 
-        # Graceful shutdown: When the agent is stopped, it finishes speaking the current sentence before stopping, with a maximum speaking duration of 10 seconds.
+        # Graceful shutdown: When the agent is stopped, it finishes speaking the current sentence before shutting down, with a maximum speaking time of 10 seconds.
         self.graceful_shutdown = graceful_shutdown
         # The greeting message. Changes take effect in the next session. Default value: none.
         self.greeting = greeting
@@ -69,9 +69,9 @@ class AIAgentConfig(DaraModel):
         self.interrupt_config = interrupt_config
         # The large language model (LLM) configuration.
         self.llm_config = llm_config
-        # The maximum idle time without interaction with the agent. The agent goes offline upon timeout. Unit: seconds. Default value: 600.
+        # The maximum idle time without interaction with the agent. The agent goes offline when this time expires. Unit: seconds. Default value: 600.
         self.max_idle_time = max_idle_time
-        # The RTC call transfer configuration. When you call ForwardAIAgentCall to transfer an RTC call (CallMode=0) to a regular phone call, this configuration specifies the line and the caller number. The transfer requires CallerNumber to be configured. If CallerNumber is not configured, calling the transfer API returns a 400 error. This configuration is read only once when the instance starts. Modifications during a call do not take effect. This configuration does not apply to inbound or outbound call transfers. For inbound and outbound calls, use InboundCallConfig and OutboundCallConfig respectively.
+        # The RTC call transfer configuration. When you call the ForwardAIAgentCall operation to transfer an RTC call (CallMode=0) to a regular phone call, this configuration specifies the line and the caller number. The transfer is allowed only if CallerNumber is configured. If CallerNumber is not configured, calling the transfer operation returns a 400 error. This configuration is read only once when the instance starts. Modifications during a call do not take effect. This configuration does not apply to inbound or outbound call transfers. For inbound and outbound call transfers, use InboundCallConfig and OutboundCallConfig respectively.
         self.transfer_call_config = transfer_call_config
         # The speech synthesis configuration.
         self.tts_config = tts_config
@@ -81,15 +81,15 @@ class AIAgentConfig(DaraModel):
         self.user_offline_timeout = user_offline_timeout
         # The timeout period for the agent to close the task if the user does not join the session. Unit: seconds. Default value: 60.
         self.user_online_timeout = user_online_timeout
-        # The video content recognition feature configuration. This configuration supports calling back the content recognized by the algorithm in the video to the client.
+        # The video content recognition configuration, which supports sending callbacks to the client with the content recognized by the algorithm in the video.
         self.vcr_config = vcr_config
         # The voiceprint configuration.
         self.voiceprint_config = voiceprint_config
-        # The volume of the agent\"s speech.
+        # The volume of the agent\"s voice.
         # 
-        # - If not specified: The adaptive volume mode recommended by Alibaba Cloud is used by default.
+        # - If left empty: The adaptive volume mode recommended by Alibaba Cloud is used by default.
         # 
-        # - If specified: The valid range is 0 to 400. Output volume = Speech output volume in the workflow × volume / 100. Examples:
+        # - If specified: The valid range is 0 to 400. Output volume = Voice output volume in the workflow × volume/100. Examples:
         # 1. If volume=0, the output volume is 0.
         # 
         # 2. If volume=100, the output volume is the original volume.
@@ -332,12 +332,12 @@ class AIAgentConfigVoiceprintConfig(DaraModel):
         # 
         #   | Value | Description |
         #   |-------|-------------|
-        #   | Explicit | Explicit registration mode. The user must upload audio through the voiceprint registration API in advance to complete the registration. |
-        #   | Implicit | Implicit registration mode. The user\"s voice is automatically collected during the conversation to generate voiceprint features. |
+        #   | Explicit | Explicit registration mode. Users must upload audio through the voiceprint registration API in advance to complete the registration. |
+        #   | Implicit | Implicit registration mode. User voice is automatically collected and voiceprint features are generated during the conversation. |
         self.registration_mode = registration_mode
-        # Specifies whether to enable voiceprint recognition. Default value: false. When voiceprint recognition is enabled, a valid voiceprint ID must be passed.
+        # Specifies whether to enable voiceprint recognition. Default value: false. When voiceprint recognition is enabled, a valid voiceprint ID must be provided.
         self.use_voiceprint = use_voiceprint
-        # The unique identity ID for voiceprint recognition. Default value: empty. The passed voiceprint ID must have been registered through the voiceprint registration API. For the API documentation, refer to [Register voiceprint](https://help.aliyun.com/document_detail/2964738.html).
+        # The unique identity ID for voiceprint recognition. Default value: empty. The provided voiceprint ID must be registered through the voiceprint registration API. For API documentation, refer to [Register voiceprint](https://help.aliyun.com/document_detail/2964738.html).
         self.voiceprint_id = voiceprint_id
 
     def validate(self):
@@ -390,7 +390,7 @@ class AIAgentConfigVcrConfig(DaraModel):
         self.invalid_frame_motion = invalid_frame_motion
         # The look-away detection configuration.
         self.look_away = look_away
-        # The people counting feature configuration.
+        # The people counting configuration.
         self.people_count = people_count
         # The still frame detection configuration.
         self.still_frame_motion = still_frame_motion
@@ -468,9 +468,9 @@ class AIAgentConfigVcrConfigStillFrameMotion(DaraModel):
         callback_delay: int = None,
         enabled: bool = None,
     ):
-        # The delay for still frame detection notifications. If specified, the notification is triggered only after the still frame persists for the specified duration. Unit: milliseconds. Default value: null. If left empty, the configuration in the console is used during the call. Valid values: 200 to 5000.
+        # The delay for sending a still frame detection notification. After this parameter is set, the notification is triggered only after a still frame lasts for the specified duration. Unit: milliseconds. Default value: null. If this parameter is left empty, the configuration in the console is used during the call. Valid values: 200 to 5000.
         self.callback_delay = callback_delay
-        # Specifies whether still frame detection is enabled. Default value: false.
+        # Specifies whether to enable still frame detection. Default value: false.
         self.enabled = enabled
 
     def validate(self):
@@ -504,7 +504,7 @@ class AIAgentConfigVcrConfigPeopleCount(DaraModel):
         self,
         enabled: bool = None,
     ):
-        # Specifies whether people counting is enabled. Default value: false.
+        # Specifies whether to enable people counting. Default value: false.
         self.enabled = enabled
 
     def validate(self):
@@ -532,7 +532,7 @@ class AIAgentConfigVcrConfigLookAway(DaraModel):
         self,
         enabled: bool = None,
     ):
-        # Specifies whether look-away detection is enabled. Default value: false.
+        # Specifies whether to enable look-away detection. Default value: false.
         self.enabled = enabled
 
     def validate(self):
@@ -561,9 +561,9 @@ class AIAgentConfigVcrConfigInvalidFrameMotion(DaraModel):
         callback_delay: int = None,
         enabled: bool = None,
     ):
-        # The delay for invalid frame detection notifications. If specified, the notification is triggered only after the invalid frame persists for the specified duration. Unit: milliseconds. Default value: null. If left empty, the configuration in the console is used during the call. Valid values: 200 to 5000.
+        # The delay for sending an invalid frame detection notification. After this parameter is set, the notification is triggered only after an invalid frame lasts for the specified duration. Unit: milliseconds. Default value: null. If this parameter is left empty, the configuration in the console is used during the call. Valid values: 200 to 5000.
         self.callback_delay = callback_delay
-        # Specifies whether invalid frame detection is enabled.
+        # Specifies whether to enable invalid frame detection.
         self.enabled = enabled
 
     def validate(self):
@@ -597,7 +597,7 @@ class AIAgentConfigVcrConfigHeadMotion(DaraModel):
         self,
         enabled: bool = None,
     ):
-        # Specifies whether head motion recognition is enabled. Default value: false.
+        # Specifies whether to enable head motion recognition. Default value: false.
         self.enabled = enabled
 
     def validate(self):
@@ -625,7 +625,7 @@ class AIAgentConfigVcrConfigEquipment(DaraModel):
         self,
         enabled: bool = None,
     ):
-        # Specifies whether prohibited device detection is enabled. Default value: false.
+        # Specifies whether to enable prohibited device detection. Default value: false.
         self.enabled = enabled
 
     def validate(self):
@@ -657,23 +657,23 @@ class AIAgentConfigTurnDetectionConfig(DaraModel):
         turn_end_words: List[str] = None,
     ):
         # The eagerness level. This parameter takes effect only in Semantic mode. It controls how quickly the AI starts responding after detecting a pause:
-        # - "Low": Patient waiting. The maximum waiting time is 6 seconds, which reduces the risk of being interrupted.
-        # - "Medium": Balanced waiting. The maximum waiting time is 4 seconds, which is suitable for most scenarios.
-        # - "High": Fast response. The maximum waiting time is 2 seconds, which improves speed but may increase the risk of false cuts.
+        # - "Low": Patient waiting, with a maximum waiting time of 6 seconds, reducing the risk of being interrupted.
+        # - "Medium": Balanced waiting, with a maximum waiting time of 4 seconds, suitable for most scenarios.
+        # - "High": Fast response, with a maximum waiting time of 2 seconds, improving speed but potentially increasing the risk of false cuts.
         # 
         # Default value: empty.
         self.eagerness = eagerness
         # The turn detection mode.
         # 
-        # - Normal (default): Normal mode. AI is not used to determine semantics.
+        # - Normal (default): Normal mode, which does not use AI to determine semantics.
         # 
-        # - Semantic: Semantic mode. AI is used to determine whether the user has finished speaking based on the context semantics.
+        # - Semantic: Semantic mode, which uses AI to determine whether the user has finished speaking based on the context semantics.
         self.mode = mode
         # The pause determination time in AI mode. Unit: milliseconds. Default value: -1.
         # 
         # - -1: AI automatically determines the appropriate waiting time.
         # 
-        # - 0 to 10000: Custom waiting time. Recommended range: 0 to 1500 milliseconds.
+        # - 0 to 10000: Custom waiting time. We recommend setting it to 0 to 1500 milliseconds.
         # 
         # > This parameter is invalid in Normal mode.
         self.semantic_wait_duration = semantic_wait_duration
@@ -733,19 +733,19 @@ class AIAgentConfigTtsConfig(DaraModel):
     ):
         # The emotion. Currently, only minimax is supported. minimax supports the following 7 emotions:
         # 
-        # - happy: happy
-        # - sad: sad
-        # - angry: angry
-        # - fearful: fearful
-        # - disgusted: disgusted
-        # - surprised: surprised
-        # - calm: neutral
+        # - happy: Happy
+        # - sad: Sad
+        # - angry: Angry
+        # - fearful: Fearful
+        # - disgusted: Disgusted
+        # - surprised: Surprised
+        # - calm: Neutral
         self.emotion = emotion
         # The TTS pronunciation correction and text replacement.
         self.hot_fix = hot_fix
         # The TTS natural language instruction control.
         self.instruction = instruction
-        # The language ID. Currently, only minimax is supported. Default value: empty. This parameter enhances the recognition capability for specified minority languages and dialects, improving speech performance in those scenarios. If the specific minority language is unknown, you can set this parameter to "auto", and the model will automatically determine the language type. Valid values:
+        # The language ID. Currently, only minimax is supported. Default value: empty. This parameter enhances the recognition capability for specified minority languages and dialects, improving voice performance in those scenarios. If the specific minority language is unknown, you can set this parameter to "auto", and the model will automatically determine the language. Valid values:
         # <details>
         # <summary>Supported languages</summary>
         # 
@@ -773,10 +773,10 @@ class AIAgentConfigTtsConfig(DaraModel):
         # - Czech: Czech
         # - Finnish: Finnish
         # - Hindi: Hindi
-        # - auto: auto-detect
+        # - auto: Automatic detection
         # </details>
         self.language_id = language_id
-        # The model ID. Currently, only minimax is supported. Valid values:
+        # The TTS model ID. Currently, only minimax is supported. Valid values:
         # speech-01-turbo and speech-02-turbo.
         self.model_id = model_id
         # The TTS pronunciation rules. The array length cannot exceed 20. The rules are executed in sequence.
@@ -878,7 +878,7 @@ class AIAgentConfigTtsConfigPronunciationRules(DaraModel):
         # The specific pronunciation rule type.
         # Valid values:
         # 
-        # - replacement: directly replaces the Word with the Pronunciation.
+        # - replacement: Directly replaces the Word with the Pronunciation.
         self.type = type
         # The word to be replaced. The length must be less than 10 characters. It must consist of Chinese characters and cannot contain spaces.
         self.word = word
@@ -924,19 +924,19 @@ class AIAgentConfigTransferCallConfig(DaraModel):
         sip_domain: str = None,
         type: int = None,
     ):
-        # The default transfer number. This is a backup number. You must still explicitly pass the called number when calling the transfer API.
+        # The default callee number. This is a backup number. You must still explicitly specify the callee number when you call the transfer operation.
         self.called_number = called_number
-        # The caller number used for call transfers. Configuring this field enables the RTC call transfer capability. If this field is not configured, the behavior remains exactly the same as before the change.
+        # The caller number used for call transfers. Configuring this parameter enables the RTC call transfer capability. If this parameter is not configured, the behavior remains the same as before the modification.
         self.caller_number = caller_number
-        # Specifies whether to perform real-time speech recognition for both parties (the RTC user and the transferred phone party) after the transfer is connected. When enabled, the recognition results are pushed to the client as subtitles through the RTC message channel and written to the call record. Valid values:
-        # * true (default): Enabled.
-        # * false: Disabled. No subtitles or call records are generated during the transfer.
+        # Specifies whether to perform real-time speech recognition for both parties (the RTC user and the transferred phone user) after the transfer is connected. When enabled, the recognition results are pushed to the client as subtitles through the RTC message channel and written to the call record. Valid values:
+        # - true: Enabled. This is the default value.
+        # - false: Disabled. Subtitles and call records are not generated during the transfer.
         self.forward_transcription_enabled = forward_transcription_enabled
         # The custom SIP egress gateway address. This parameter is required only when Type is set to 1.
         self.sip_domain = sip_domain
-        # Valid values:
-        # * 0 (default): Alibaba Cloud communication line.
-        # * 1: Custom SIP line.
+        # The line type. Valid values:
+        # - 0: Alibaba Cloud communication line. This is the default value.
+        # - 1: Custom SIP line.
         self.type = type
 
     def validate(self):
@@ -998,25 +998,25 @@ class AIAgentConfigLlmConfig(DaraModel):
         output_min_length: int = None,
     ):
         # The parameters for Alibaba Cloud Model Studio Application Center. The type is a JSON string. For the parameter format, refer to:
-        # [Alibaba Cloud Model Studio Application Center parameters](https://help.aliyun.com/document_detail/2858132.html).
+        # [Alibaba Cloud Model Studio Application Center parameters](https://help.aliyun.com/document_detail/2858132.html)
         self.bailian_app_params = bailian_app_params
         # The function mapping list, used to map agent capabilities to LLM functions. Currently, only function calling with user-defined OpenAI-compatible LLMs is supported.
         self.function_map = function_map
-        # Specifies whether to keep the LLM message history consistent with the TTS playback content. Default value: false. When enabled, the saved LLM messages remain consistent with the TTS playback content.
+        # Specifies whether to keep the LLM message history consistent with the TTS playback content. Default value: false. When enabled, the saved LLM messages match the TTS playback content.
         # 
-        # > In the LLM message history, when the user interrupts the agent, the next message sent to the LLM will include the <ims_agent_interrupted> tag inserted at the interruption point. Example:
+        # > In the LLM message history, when the user interrupts the agent, the next message sent to the LLM will include the `<ims_agent_interrupted>` tag inserted at the interruption point. Example:
         # 
         # ```
         # [
         #   {"role": "user", "content": "Tell me a story."},
-        #   {"role": "assistant", "content": "Sure, let me tell you a story about Romance of the Three Kingdoms. Do you<ims_agent_interrupted> want to listen?"},
+        #   {"role": "assistant", "content": "Sure, let me tell you a story about the Romance of the Three Kingdoms. Do<ims_agent_interrupted> you want to listen?"},
         #   {"role": "user", "content": "Tell me another one."}
         # ]
         # ```
         self.history_sync_with_tts = history_sync_with_tts
-        # Specifies whether to send the complete LLM result to the client after the LLM generates the full response. When enabled, the agent sends the complete result. This switch does not affect the streaming generation of subtitles.
+        # Specifies whether to send the complete LLM response to the client after the LLM finishes generating the response. Enabling this feature does not affect the streaming generation of subtitles.
         self.llm_complete_reply = llm_complete_reply
-        # The LLM or multimodal LLM (MLLM) historical conversation context.
+        # The LLM or MLLM historical conversation context.
         self.llm_history = llm_history
         # The maximum number of retained turns for the LLM or MLLM historical conversation context. Default value: 10.
         self.llm_history_limit = llm_history_limit
@@ -1026,7 +1026,7 @@ class AIAgentConfigLlmConfig(DaraModel):
         self.open_aiextra_query = open_aiextra_query
         # The maximum delay time for text output in milliseconds. If this time is exceeded, the cached text is forcibly output. Valid values: 1000 to 10000. A value of 0 or empty indicates no limit. Default value: empty.
         self.output_max_delay = output_max_delay
-        # The minimum length of text output in characters. Text shorter than this length is cached and waiting to be concatenated. Valid values: 0 to 100. A value of 0 or empty indicates no limit. Default value: empty.
+        # The minimum length of text output in characters. Text shorter than this length is cached and waiting for concatenation. Valid values: 0 to 100. A value of 0 or empty indicates no limit. Default value: empty.
         self.output_min_length = output_min_length
 
     def validate(self):
@@ -1130,17 +1130,17 @@ class AIAgentConfigLlmConfigLlmHistory(DaraModel):
         self.content = content
         # The role of the conversation participant. Valid values:
         # 
-        # - user: user
+        # - user: User
         # 
-        # - assistant: assistant
+        # - assistant: Assistant
         # 
-        # - system: system
+        # - system: System
         # 
-        # - function: function
+        # - function: Function
         # 
-        # - plugin: plugin
+        # - plugin: Plugin
         # 
-        # - tool: tool
+        # - tool: Tool
         self.role = role
 
     def validate(self):
@@ -1175,9 +1175,9 @@ class AIAgentConfigLlmConfigFunctionMap(DaraModel):
         function: str = None,
         match_function: str = None,
     ):
-        # The name of the built-in feature provided by the Alibaba Cloud agent system. Currently, only hangup (hang up) is supported.
+        # The name of the built-in feature provided by the Alibaba Cloud agent system. Currently, only hangup (hang up the call) is supported.
         self.function = function
-        # The name of the LLM function that corresponds to this feature. This name is customized by the user and used to call the corresponding feature in the LLM. For the user-defined LLM protocol, refer to [LLM standard API](https://help.aliyun.com/document_detail/2839094.html).
+        # The name of the LLM function that corresponds to this feature. This name is user-defined and used to call the corresponding feature in the LLM. For user-defined LLM protocols, refer to [LLM standard API](https://help.aliyun.com/document_detail/2839094.html).
         self.match_function = match_function
 
     def validate(self):
@@ -1220,7 +1220,7 @@ class AIAgentConfigInterruptConfig(DaraModel):
         self.interrupt_words = interrupt_words
         # Specifies whether to retain the interruption words and send them to the LLM. Default value: discard.
         # 
-        # > Example: If the interruption word is "wait", the phrase "wait how is the weather today" becomes "how is the weather today" after the interruption word is discarded and sent to the LLM.
+        # > Example: If the interruption word is "wait", the sentence "wait how is the weather today" becomes "how is the weather today" after the interruption word is discarded and sent to the LLM.
         self.keep_interrupt_words_for_llm = keep_interrupt_words_for_llm
         # The ASR processing policy in <No Interrupting> mode.
         # 
@@ -1277,12 +1277,12 @@ class AIAgentConfigBackChannelingConfigs(DaraModel):
         trigger_stage: str = None,
         words: List[main_models.AIAgentConfigBackChannelingConfigsWords] = None,
     ):
-        # Specifies whether the backchanneling feature is enabled. This parameter is required. Valid values: true and false.
+        # Specifies whether to enable the backchanneling feature. This parameter is required. Valid values: true and false.
         self.enabled = enabled
         # The trigger probability of the feature. Valid values: 0.0 to 1.0. This parameter is required.
         self.probability = probability
-        # The trigger moment for backchanneling. Valid values:
-        # * pause_detected: A short pause in speech is detected.
+        # The trigger point for backchanneling. Valid values:
+        # - pause_detected: A short pause in speech is detected.
         self.trigger_stage = trigger_stage
         # The collection of backchanneling phrases. A maximum of 10 phrases are supported. Each phrase can be up to 20 characters in length. The sum of probabilities must be 1.0.
         self.words = words
@@ -1339,7 +1339,7 @@ class AIAgentConfigBackChannelingConfigsWords(DaraModel):
         probability: float = None,
         text: str = None,
     ):
-        # The trigger probability of this phrase. Valid values: 0.0 to 1.0. This parameter is required.
+        # The trigger probability of the phrase. Valid values: 0.0 to 1.0. This parameter is required.
         self.probability = probability
         # The text of the phrase. Maximum length: 20 characters. Multiple languages are supported. This parameter is required.
         self.text = text
@@ -1378,12 +1378,12 @@ class AIAgentConfigBackChannelingConfig(DaraModel):
         trigger_stage: str = None,
         words: List[main_models.AIAgentConfigBackChannelingConfigWords] = None,
     ):
-        # Specifies whether the backchanneling feature is enabled. This parameter is required. Valid values: true and false.
+        # Specifies whether to enable the backchanneling feature. This parameter is required. Valid values: true and false.
         self.enabled = enabled
         # The trigger probability of the feature. Valid values: 0.0 to 1.0. This parameter is required.
         self.probability = probability
-        # The trigger moment for backchanneling. Valid values:
-        # * pause_detected: A short pause in speech is detected.
+        # The trigger point for backchanneling. Valid values:
+        # - pause_detected: A short pause in speech is detected.
         self.trigger_stage = trigger_stage
         # The collection of backchanneling phrases. A maximum of 10 phrases are supported. Each phrase can be up to 20 characters in length. The sum of probabilities must be 1.0.
         self.words = words
@@ -1440,7 +1440,7 @@ class AIAgentConfigBackChannelingConfigWords(DaraModel):
         probability: float = None,
         text: str = None,
     ):
-        # The trigger probability of this phrase. Valid values: 0.0 to 1.0. This parameter is required.
+        # The trigger probability of the phrase. Valid values: 0.0 to 1.0. This parameter is required.
         self.probability = probability
         # The text of the phrase. Maximum length: 20 characters. Multiple languages are supported. This parameter is required.
         self.text = text
@@ -1480,13 +1480,13 @@ class AIAgentConfigAvatarConfig(DaraModel):
     ):
         # The model ID of the digital human.
         self.avatar_id = avatar_id
-        # The resolution of the digital human video stream. The value must be strictly in lowercase and must be passed together with AvatarId. Valid values:
+        # The resolution of the digital human video stream. The value must be strictly lowercase and must be passed together with `AvatarId`. Valid values:
         # * 360p
         # * 480p
         # * 720p
         # * 1080p
         self.resolution = resolution
-        # The digital human template ID, used to specify which template to use when the digital human starts. The template is provided by the digital human service provider, and the validity of the value is also verified by the provider.
+        # The digital human template ID, used to specify the template used when the digital human starts. The template is provided by the digital human service provider, and the validity of the value is also verified by the provider.
         self.template_id = template_id
 
     def validate(self):
@@ -1529,7 +1529,7 @@ class AIAgentConfigAutoSpeechConfig(DaraModel):
     ):
         # The broadcast configuration for LLM response delays.
         self.llm_pending = llm_pending
-        # The inquiry broadcast configuration for long user silence.
+        # The inquiry broadcast configuration for prolonged user silence.
         self.user_idle = user_idle
 
     def validate(self):
@@ -1571,13 +1571,13 @@ class AIAgentConfigAutoSpeechConfigUserIdle(DaraModel):
         messages: List[main_models.AIAgentConfigAutoSpeechConfigUserIdleMessages] = None,
         wait_time: int = None,
     ):
-        # The hang-up closing remark. This remark is broadcast before hanging up after a long period of user unresponsiveness. Maximum length: 200 characters.
+        # The closing remark played before hanging up due to prolonged user unresponsiveness. Maximum length: 200 characters.
         self.hangup_end_word = hangup_end_word
-        # The maximum number of inquiries. Valid values: 0 to 10. This parameter is required. If this limit is exceeded, no more inquiries are triggered and the call is closed directly.
+        # The maximum number of inquiries. Valid values: 0 to 10. This parameter is required. If the number of inquiries exceeds this value, no more inquiries are triggered and the call is disconnected.
         self.max_repeats = max_repeats
         # The collection of inquiry prompts. A maximum of 10 prompts are supported. Each prompt can be up to 100 characters in length. The sum of probabilities must be 100%.
         self.messages = messages
-        # The silence duration threshold. Unit: milliseconds. This parameter is required. An inquiry is triggered when the silence exceeds this duration. Valid values: 5000 to 600000.
+        # The silence duration threshold. Unit: milliseconds. This parameter is required. An inquiry is triggered when the silence duration exceeds this threshold. Valid values: 5000 to 600000.
         self.wait_time = wait_time
 
     def validate(self):
@@ -1672,11 +1672,11 @@ class AIAgentConfigAutoSpeechConfigLlmPending(DaraModel):
     ):
         # The collection of inquiry prompts. A maximum of 10 prompts are supported. Each prompt can be up to 100 characters in length. The sum of probabilities must be 100%.
         self.messages = messages
-        # The mode for selecting the soothing message (LlmPending.Messages) to broadcast while waiting for the agent to reply. Valid values:
-        # * ai_select (default): The AI selects the most appropriate message from Messages based on the current conversation. This mode does not check whether the sum of Probability values equals 1, but WaitTime must not be less than 800 milliseconds.
-        # * probability: A message is randomly selected based on the Probability weight of each message. The sum of all Probability values must equal 1.0.
+        # The mode for selecting a soothing message from LlmPending.Messages to broadcast while waiting for the agent to reply. Valid values:
+        # - ai_select: The AI selects the most appropriate message from Messages based on the current conversation. This mode does not check whether the sum of Probability values is 1, but WaitTime must not be less than 800 milliseconds. This is the default value.
+        # - probability: A message is randomly selected based on the Probability weight of each message. The sum of all Probability values must be exactly 1.0.
         self.mode = mode
-        # The wait time threshold for LLM responses. A broadcast prompt is triggered when the wait time exceeds this threshold. This parameter is required. Unit: milliseconds. Valid values: 500 to 10000. Configure this parameter based on the actual usage of the large language model.
+        # The wait time threshold for LLM responses. A broadcast prompt is triggered when the wait time exceeds this threshold. This parameter is required. Unit: milliseconds. Valid values: 500 to 10000. Set this parameter based on the actual usage of the LLM.
         self.wait_time = wait_time
 
     def validate(self):
@@ -1775,15 +1775,15 @@ class AIAgentConfigAsrConfig(DaraModel):
         self.asr_hot_words = asr_hot_words
         # The ASR language ID. Valid values:
         # 
-        # - zh_mandarin: Chinese
+        # - zh_mandarin: Chinese.
         # 
-        # - en: English
+        # - en: English.
         # 
-        # - zh_en: mixed Chinese and English
+        # - zh_en: Mixed Chinese and English.
         # 
-        # - es: Spanish
+        # - es: Spanish.
         # 
-        # - jp: Japanese
+        # - jp: Japanese.
         self.asr_language_id = asr_language_id
         # The silence duration threshold for speech segmentation. Silence exceeding this threshold is considered a pause. Valid values: 200 to 1200. Unit: milliseconds. Default value: 400.
         self.asr_max_silence = asr_max_silence
@@ -1797,8 +1797,11 @@ class AIAgentConfigAsrConfig(DaraModel):
         # 
         # - 0: Disables the voice activity detection (VAD) feature.
         # - 1 to 10: A higher value indicates that it is more difficult to interrupt the agent.
-        # - 11: Significantly different from previous values, providing lower speech distortion during pre-processing and stronger anti-interference capability.
+        # - 11: Significantly different from previous values, providing lower voice damage during pre-processing and stronger anti-interference capability.
         self.vad_level = vad_level
+        # The near-field or far-field VAD model for speech recognition. If not specified, the default value `far_field_meeting_16k` is used. The value is case-sensitive and cannot contain leading or trailing spaces.
+        # * near_meeting_16k
+        # * far_field_meeting_16k
         self.vad_model = vad_model
 
     def validate(self):
@@ -1877,9 +1880,9 @@ class AIAgentConfigAmbientSoundConfig(DaraModel):
         resource_id: str = None,
         volume: int = None,
     ):
-        # The ID of the ambient sound for calls. You can obtain this ID in the advanced settings of the agent configuration in the console.
+        # The ID of the ambient sound resource. You can obtain the ID from the advanced settings of the agent configuration in the console.
         self.resource_id = resource_id
-        # The volume of the background sound for calls. Valid values: 0 to 100. A value of 0 indicates that the background sound is turned off.
+        # The volume of the background sound during the call. Valid values: 0 to 100. A value of 0 indicates that the background sound is disabled.
         self.volume = volume
 
     def validate(self):

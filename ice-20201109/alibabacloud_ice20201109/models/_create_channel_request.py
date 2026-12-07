@@ -18,25 +18,25 @@ class CreateChannelRequest(DaraModel):
     ):
         # Specifies whether to enable access control.
         self.access_policy = access_policy
-        # The token for accessing the channel.
+        # The access token for the channel.
         self.access_token = access_token
         # The name of the channel.
         # 
         # This parameter is required.
         self.channel_name = channel_name
-        # The tier of the channel. Valid values: basic and standard.
+        # The tier of the channel.
         # 
         # This parameter is required.
         self.channel_tier = channel_tier
-        # The source location of the filler slate.
+        # The name of the filler source location.
         self.filler_source_location_name = filler_source_location_name
-        # The name of the filler slate.
+        # The name of the filler source.
         self.filler_source_name = filler_source_name
-        # The channel output configurations.
+        # The output configurations of the channel.
         # 
         # This parameter is required.
         self.out_put_config_list = out_put_config_list
-        # The playback mode. Valid values: loop and linear.
+        # The playback mode.
         # 
         # This parameter is required.
         self.playback_mode = playback_mode
