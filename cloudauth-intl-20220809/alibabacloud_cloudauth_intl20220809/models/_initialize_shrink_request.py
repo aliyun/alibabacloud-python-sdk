@@ -119,7 +119,7 @@ class InitializeShrinkRequest(DaraModel):
         # 
         # - N: Not required. This is the default value.
         # 
-        # - Y: A video of the user\\"s face scanning process (a 1 to 2-second video file) is captured during the authentication process and returned through the query API.
+        # - Y: A video of the user\"s face scanning process (a 1 to 2-second video file) is captured during the authentication process and returned through the query API.
         # 
         # > Because video files are large, the system discards video files when the network is unstable to prioritize the transmission of images required for authentication.
         self.doc_video = doc_video

@@ -27,8 +27,8 @@ class DocOcrMaxRequest(DaraModel):
         # - **T**: Enabled.
         # - **F**: Not enabled (default).
         # > 
-        # > - **Applicable identity document types**: Chinese resident identity card (CHN01001) and Chinese mainland driver\\"s license (CHN02001).
-        # > - **Data transmission statement**: Enabling this parameter indicates that you agree to transmit the user\\"s name and identity document number to an authoritative data source in the Chinese mainland for consistency verification.
+        # > - **Applicable identity document types**: Chinese resident identity card (CHN01001) and Chinese mainland driver\"s license (CHN02001).
+        # > - **Data transmission statement**: Enabling this parameter indicates that you agree to transmit the user\"s name and identity document number to an authoritative data source in the Chinese mainland for consistency verification.
         # > - **Performance impact**: After this parameter is enabled, the API response time increases by about 1 to 2 seconds. Adjust the timeout settings accordingly.
         self.authorize = authorize
         # The page to be recognized. Valid values:

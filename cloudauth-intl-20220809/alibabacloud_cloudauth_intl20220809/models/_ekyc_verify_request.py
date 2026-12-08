@@ -30,10 +30,10 @@ class EkycVerifyRequest(DaraModel):
         # - T: Detection is required.
         # - F: Detection is required. (Default value: F)
         self.crop = crop
-        # The real name of the user. When Authorize=\\"T\\" and the document type is a mainland China ID card, either the key document information (DocName, DocNo) or the document image (IdOcrPictureBase64/URL) must be provided.
+        # The real name of the user. When Authorize=\"T\" and the document type is a mainland China ID card, either the key document information (DocName, DocNo) or the document image (IdOcrPictureBase64/URL) must be provided.
         # Note: Supports a combination of Chinese characters with a minimum length of one character. No special characters are allowed, except for the middle dot (·) used in ethnic minority names.
         self.doc_name = doc_name
-        # The document number of the user. When Authorize=\\"T\\" and the document type is a mainland China ID card, either the key document information (DocName, DocNo) or the document image (IdOcrPictureBase64/URL) must be provided.
+        # The document number of the user. When Authorize=\"T\" and the document type is a mainland China ID card, either the key document information (DocName, DocNo) or the document image (IdOcrPictureBase64/URL) must be provided.
         # Note: Supports a combination of letters and numbers with a length of 18 characters.
         self.doc_no = doc_no
         # The document type.

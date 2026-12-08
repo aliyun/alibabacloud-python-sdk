@@ -1,3 +1,9 @@
+2026-12-08 Version: 3.24.0
+- Support API FaceAttributeCheck.
+- Support API FaceQualityCheck.
+- Support API FaceSearch.
+
+
 2026-11-17 Version: 3.23.2
 - Generated python 2022-08-09 for Cloudauth-intl.
 

@@ -91,6 +91,10 @@ from ._ekyc_verify_v2request import EkycVerifyV2Request
 from ._ekyc_verify_v2advance_request import EkycVerifyV2AdvanceRequest
 from ._ekyc_verify_v2response_body import EkycVerifyV2ResponseBody
 from ._ekyc_verify_v2response import EkycVerifyV2Response
+from ._face_attribute_check_request import FaceAttributeCheckRequest
+from ._face_attribute_check_advance_request import FaceAttributeCheckAdvanceRequest
+from ._face_attribute_check_response_body import FaceAttributeCheckResponseBody
+from ._face_attribute_check_response import FaceAttributeCheckResponse
 from ._face_compare_request import FaceCompareRequest
 from ._face_compare_response_body import FaceCompareResponseBody
 from ._face_compare_response import FaceCompareResponse
@@ -114,6 +118,14 @@ from ._face_liveness_v2request import FaceLivenessV2Request
 from ._face_liveness_v2advance_request import FaceLivenessV2AdvanceRequest
 from ._face_liveness_v2response_body import FaceLivenessV2ResponseBody
 from ._face_liveness_v2response import FaceLivenessV2Response
+from ._face_quality_check_request import FaceQualityCheckRequest
+from ._face_quality_check_advance_request import FaceQualityCheckAdvanceRequest
+from ._face_quality_check_response_body import FaceQualityCheckResponseBody
+from ._face_quality_check_response import FaceQualityCheckResponse
+from ._face_search_request import FaceSearchRequest
+from ._face_search_advance_request import FaceSearchAdvanceRequest
+from ._face_search_response_body import FaceSearchResponseBody
+from ._face_search_response import FaceSearchResponse
 from ._face_verify_intl_request import FaceVerifyIntlRequest
 from ._face_verify_intl_advance_request import FaceVerifyIntlAdvanceRequest
 from ._face_verify_intl_response_body import FaceVerifyIntlResponseBody
@@ -191,6 +203,7 @@ from ._doc_ocr_v2response_body import DocOcrV2ResponseBodyResult
 from ._download_verify_record_intl_response_body import DownloadVerifyRecordIntlResponseBodyData
 from ._ekyc_verify_response_body import EkycVerifyResponseBodyResult
 from ._ekyc_verify_v2response_body import EkycVerifyV2ResponseBodyResult
+from ._face_attribute_check_response_body import FaceAttributeCheckResponseBodyResult
 from ._face_compare_response_body import FaceCompareResponseBodyResultExtFaceInfo
 from ._face_compare_response_body import FaceCompareResponseBodyResult
 from ._face_compare_v2response_body import FaceCompareV2ResponseBodyResultExtFaceInfo
@@ -203,6 +216,10 @@ from ._face_liveness_response_body import FaceLivenessResponseBodyResultExtFaceI
 from ._face_liveness_response_body import FaceLivenessResponseBodyResult
 from ._face_liveness_v2response_body import FaceLivenessV2ResponseBodyResultExtFaceInfo
 from ._face_liveness_v2response_body import FaceLivenessV2ResponseBodyResult
+from ._face_quality_check_response_body import FaceQualityCheckResponseBodyResultExtFaceInfo
+from ._face_quality_check_response_body import FaceQualityCheckResponseBodyResult
+from ._face_search_response_body import FaceSearchResponseBodyResultExtFaceInfo
+from ._face_search_response_body import FaceSearchResponseBodyResult
 from ._face_verify_intl_response_body import FaceVerifyIntlResponseBodyResultExtFaceInfo
 from ._face_verify_intl_response_body import FaceVerifyIntlResponseBodyResult
 from ._id_2meta_period_verify_intl_response_body import Id2MetaPeriodVerifyIntlResponseBodyResult
@@ -308,6 +325,10 @@ __all__ = [
     EkycVerifyV2AdvanceRequest,
     EkycVerifyV2ResponseBody,
     EkycVerifyV2Response,
+    FaceAttributeCheckRequest,
+    FaceAttributeCheckAdvanceRequest,
+    FaceAttributeCheckResponseBody,
+    FaceAttributeCheckResponse,
     FaceCompareRequest,
     FaceCompareResponseBody,
     FaceCompareResponse,
@@ -331,6 +352,14 @@ __all__ = [
     FaceLivenessV2AdvanceRequest,
     FaceLivenessV2ResponseBody,
     FaceLivenessV2Response,
+    FaceQualityCheckRequest,
+    FaceQualityCheckAdvanceRequest,
+    FaceQualityCheckResponseBody,
+    FaceQualityCheckResponse,
+    FaceSearchRequest,
+    FaceSearchAdvanceRequest,
+    FaceSearchResponseBody,
+    FaceSearchResponse,
     FaceVerifyIntlRequest,
     FaceVerifyIntlAdvanceRequest,
     FaceVerifyIntlResponseBody,
@@ -408,6 +437,7 @@ __all__ = [
     DownloadVerifyRecordIntlResponseBodyData,
     EkycVerifyResponseBodyResult,
     EkycVerifyV2ResponseBodyResult,
+    FaceAttributeCheckResponseBodyResult,
     FaceCompareResponseBodyResultExtFaceInfo,
     FaceCompareResponseBodyResult,
     FaceCompareV2ResponseBodyResultExtFaceInfo,
@@ -420,6 +450,10 @@ __all__ = [
     FaceLivenessResponseBodyResult,
     FaceLivenessV2ResponseBodyResultExtFaceInfo,
     FaceLivenessV2ResponseBodyResult,
+    FaceQualityCheckResponseBodyResultExtFaceInfo,
+    FaceQualityCheckResponseBodyResult,
+    FaceSearchResponseBodyResultExtFaceInfo,
+    FaceSearchResponseBodyResult,
     FaceVerifyIntlResponseBodyResultExtFaceInfo,
     FaceVerifyIntlResponseBodyResult,
     Id2MetaPeriodVerifyIntlResponseBodyResult,
