@@ -9,7 +9,7 @@ class DescribeDataAgentThemeRequest(DaraModel):
         self,
         theme_id: str = None,
     ):
-        # The business ID of the theme.
+        # The business identifier of the theme.
         self.theme_id = theme_id
 
     def validate(self):

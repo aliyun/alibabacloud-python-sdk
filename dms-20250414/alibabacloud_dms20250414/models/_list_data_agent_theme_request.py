@@ -16,31 +16,24 @@ class ListDataAgentThemeRequest(DaraModel):
         theme_type: str = None,
         workspace_id: str = None,
     ):
-        # The common scenario of the theme. Valid values: report, infographic, and others.
+        # The common scenarios, such as report or infographic.
         self.category = category
-        # **[Not currently supported]** The maximum number of entries per page. Maximum value: 100.
+        # **[Not supported]** The page size. Maximum value: 100.
         self.max_results = max_results
-        # **[Not currently supported]** The pagination token for the next query. Valid values:
+        # **[Not supported]** The pagination token for the next query. Valid values:
         # 
-        # - If **NextToken** is empty, no next query exists.
-        # - If **NextToken** has a return value, the value is the token for the next query.
+        # - If **NextToken** is empty, no subsequent query is available.
+        # - If **NextToken** returns a value, the value is the token used to start the next query.
         self.next_token = next_token
         # The current page number.
         self.page_number = page_number
-        # The number of entries per page.
+        # The page size.
         self.page_size = page_size
-        # The source of the theme. Valid values:
-        # 
-        # - system
-        # - custom
-        # - derived
+        # The source. Valid values: system, custom, and derived.
         self.theme_from = theme_from
-        # The theme stage. Valid values:
-        # 
-        # - design: The theme contains only design.md.
-        # - template: The theme is complete and renderable.
+        # The theme stage. Valid values: design (design.md only) and template (complete and renderable).
         self.theme_type = theme_type
-        # The workspace context. If this parameter is left empty or set to personal, the personal workspace is used. To query themes in a collaborative workspace, specify the workspace ID.
+        # The workspace context. If this parameter is left empty or set to personal, the personal workspace is queried. To query a specific collaborative workspace, specify its ID.
         self.workspace_id = workspace_id
 
     def validate(self):

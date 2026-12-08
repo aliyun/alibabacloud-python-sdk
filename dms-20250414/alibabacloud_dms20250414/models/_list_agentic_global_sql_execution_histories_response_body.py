@@ -19,13 +19,15 @@ class ListAgenticGlobalSqlExecutionHistoriesResponseBody(DaraModel):
     ):
         # The list of SQL execution history.
         self.data = data
-        # The error code. This parameter is empty when the request is successful.
+        # The error code. This field is empty when the request is successful.
         self.error_code = error_code
         # The error message returned when the call fails.
         self.error_message = error_message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request is successful. Valid values: true and false.
+        # Indicates whether the request is successful. Valid values:
+        # - true: The request is successful.
+        # - false: The request fails.
         self.success = success
         # The total number of entries that meet the conditions.
         self.total_count = total_count
@@ -96,6 +98,8 @@ class ListAgenticGlobalSqlExecutionHistoriesResponseBodyData(DaraModel):
         actor_type: str = None,
         affected_rows: int = None,
         agent_owner_id: str = None,
+        api_id: str = None,
+        api_name: str = None,
         catalog_uuid: str = None,
         client_ip: str = None,
         cost: int = None,
@@ -112,45 +116,56 @@ class ListAgenticGlobalSqlExecutionHistoriesResponseBodyData(DaraModel):
         start_time: str = None,
         workflow_id: str = None,
     ):
-        # The ID of the executor. User IDs start with usr_, and agent IDs start with agt_.
+        # The ID of the actor. User IDs start with usr_, and agent IDs start with agt_.
         self.actor_id = actor_id
-        # The name of the executor.
+        # The name of the actor.
         self.actor_name = actor_name
-        # The type of the executor. Valid values: HUMAN (user) and AGENT (agent).
+        # The type of the actor. Valid values:
+        # - HUMAN: User.
+        # - AGENT: Agent.
         self.actor_type = actor_type
         # The number of affected rows.
         self.affected_rows = affected_rows
-        # The ID of the user to which the agent belongs. The ID starts with usr_.
+        # The ID of the user to whom the agent belongs, starting with usr_.
         self.agent_owner_id = agent_owner_id
-        # The Catalog UUID to which the current execution belongs.
+        # The API ID of the data service.
+        self.api_id = api_id
+        # The name of the data service API.
+        self.api_name = api_name
+        # The catalog UUID to which this execution belongs.
         self.catalog_uuid = catalog_uuid
-        # The IP address of the client that initiates the execution, excluding the port. This parameter is empty in workflow scenarios or when not recorded.
+        # The IP address of the client that initiated the execution, excluding the port. This field is empty in workflow scenarios or when the IP address is not recorded.
         self.client_ip = client_ip
         # The execution duration of the SQL statement.
         self.cost = cost
         # The search name of the database.
         self.database_search_name = database_search_name
-        # The Database UUID to which the current execution belongs.
+        # The database UUID to which this execution belongs.
         self.database_uuid = database_uuid
-        # The error message when the execution fails.
+        # The error message returned when the execution fails.
         self.error = error
-        # The actually executed SQL statement.
+        # The actual SQL statement executed.
         self.executed_sql = executed_sql
-        # The execution status. Valid values: SUCCESS, FAILED, and BLOCKED (intercepted or not actually executed).
+        # The execution status. Valid values:
+        # - SUCCESS: The execution is successful.
+        # - FAILED: The execution fails.
+        # - BLOCKED: The execution is intercepted or not actually executed.
         self.execution_status = execution_status
         # The original SQL statement.
         self.original_sql = original_sql
-        # The query ID of the current execution.
+        # The query ID of this execution.
         self.query_id = query_id
         # The number of returned rows.
         self.returned_rows = returned_rows
-        # The execution scenario. Valid values: AGENT_QUERY (the agent directly executes the SQL statement) and WORKFLOW_QUERY (the SQL statement is asynchronously executed through a workflow).
+        # The execution scenario. Valid values:
+        # - AGENT_QUERY: The agent directly executes the SQL statement.
+        # - WORKFLOW_QUERY: The SQL statement is asynchronously executed through a workflow.
         self.scenario = scenario
         # The SQL type.
         self.sql_type = sql_type
         # The execution start time. Format: yyyy-MM-dd HH:mm:ss.
         self.start_time = start_time
-        # The workflow ID. This parameter may be empty in non-workflow scenarios.
+        # The workflow ID. This field may be empty in non-workflow scenarios.
         self.workflow_id = workflow_id
 
     def validate(self):
@@ -175,6 +190,12 @@ class ListAgenticGlobalSqlExecutionHistoriesResponseBodyData(DaraModel):
 
         if self.agent_owner_id is not None:
             result['AgentOwnerId'] = self.agent_owner_id
+
+        if self.api_id is not None:
+            result['ApiId'] = self.api_id
+
+        if self.api_name is not None:
+            result['ApiName'] = self.api_name
 
         if self.catalog_uuid is not None:
             result['CatalogUuid'] = self.catalog_uuid
@@ -239,6 +260,12 @@ class ListAgenticGlobalSqlExecutionHistoriesResponseBodyData(DaraModel):
 
         if m.get('AgentOwnerId') is not None:
             self.agent_owner_id = m.get('AgentOwnerId')
+
+        if m.get('ApiId') is not None:
+            self.api_id = m.get('ApiId')
+
+        if m.get('ApiName') is not None:
+            self.api_name = m.get('ApiName')
 
         if m.get('CatalogUuid') is not None:
             self.catalog_uuid = m.get('CatalogUuid')

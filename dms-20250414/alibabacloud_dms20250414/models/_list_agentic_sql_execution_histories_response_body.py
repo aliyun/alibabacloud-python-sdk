@@ -19,7 +19,7 @@ class ListAgenticSqlExecutionHistoriesResponseBody(DaraModel):
     ):
         # The list of SQL execution history.
         self.data = data
-        # The error code. This field is empty when the request is successful.
+        # The error code. This parameter is empty when the request is successful.
         self.error_code = error_code
         # The error message returned when the call fails.
         self.error_message = error_message
@@ -98,6 +98,8 @@ class ListAgenticSqlExecutionHistoriesResponseBodyData(DaraModel):
         actor_type: str = None,
         affected_rows: int = None,
         agent_owner_id: str = None,
+        api_id: str = None,
+        api_name: str = None,
         catalog_uuid: str = None,
         client_ip: str = None,
         cost: int = None,
@@ -124,11 +126,15 @@ class ListAgenticSqlExecutionHistoriesResponseBodyData(DaraModel):
         self.actor_type = actor_type
         # The number of affected rows.
         self.affected_rows = affected_rows
-        # The ID of the user to whom the agent belongs, starting with usr_.
+        # The ID of the user to which the agent belongs. The ID starts with usr_.
         self.agent_owner_id = agent_owner_id
+        # The API ID of the data service.
+        self.api_id = api_id
+        # The name of the data service API.
+        self.api_name = api_name
         # The catalog UUID to which this execution belongs.
         self.catalog_uuid = catalog_uuid
-        # The IP address of the client that initiated the execution, excluding the port. This field is empty in workflow scenarios or when not recorded.
+        # The IP address of the client that initiated the execution, excluding the port. This parameter is empty in workflow scenarios or when not recorded.
         self.client_ip = client_ip
         # The execution duration of the SQL statement.
         self.cost = cost
@@ -153,13 +159,13 @@ class ListAgenticSqlExecutionHistoriesResponseBodyData(DaraModel):
         self.returned_rows = returned_rows
         # The execution scenario. Valid values:
         # - AGENT_QUERY: The agent directly executes the SQL statement.
-        # - WORKFLOW_QUERY: The SQL statement is executed asynchronously through a workflow.
+        # - WORKFLOW_QUERY: The SQL statement is asynchronously executed through a workflow.
         self.scenario = scenario
         # The SQL type.
         self.sql_type = sql_type
-        # The execution start time, in the yyyy-MM-dd HH:mm:ss format.
+        # The execution start time. Format: yyyy-MM-dd HH:mm:ss.
         self.start_time = start_time
-        # The workflow ID. This field may be empty in non-workflow scenarios.
+        # The workflow ID. This parameter may be empty in non-workflow scenarios.
         self.workflow_id = workflow_id
 
     def validate(self):
@@ -184,6 +190,12 @@ class ListAgenticSqlExecutionHistoriesResponseBodyData(DaraModel):
 
         if self.agent_owner_id is not None:
             result['AgentOwnerId'] = self.agent_owner_id
+
+        if self.api_id is not None:
+            result['ApiId'] = self.api_id
+
+        if self.api_name is not None:
+            result['ApiName'] = self.api_name
 
         if self.catalog_uuid is not None:
             result['CatalogUuid'] = self.catalog_uuid
@@ -248,6 +260,12 @@ class ListAgenticSqlExecutionHistoriesResponseBodyData(DaraModel):
 
         if m.get('AgentOwnerId') is not None:
             self.agent_owner_id = m.get('AgentOwnerId')
+
+        if m.get('ApiId') is not None:
+            self.api_id = m.get('ApiId')
+
+        if m.get('ApiName') is not None:
+            self.api_name = m.get('ApiName')
 
         if m.get('CatalogUuid') is not None:
             self.catalog_uuid = m.get('CatalogUuid')

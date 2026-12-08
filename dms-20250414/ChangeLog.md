@@ -1,3 +1,12 @@
+2026-12-08 Version: 5.0.2
+- Update API DescribeDataAgentTheme: add response parameters Body.Data.RelatedCustomAgentIds.
+- Update API ListAgenticGlobalSqlExecutionHistories: add response parameters Body.Data.$.ApiId.
+- Update API ListAgenticGlobalSqlExecutionHistories: add response parameters Body.Data.$.ApiName.
+- Update API ListAgenticSqlExecutionHistories: add response parameters Body.Data.$.ApiId.
+- Update API ListAgenticSqlExecutionHistories: add response parameters Body.Data.$.ApiName.
+- Update API ListDataAgentTheme: add response parameters Body.Data.$.RelatedCustomAgentIds.
+
+
 2026-12-03 Version: 5.0.1
 - Generated python 2025-04-14 for Dms.
 

@@ -24,26 +24,26 @@ class ListDataAgentThemeResponseBody(DaraModel):
     ):
         # The response struct.
         self.data = data
-        # The error code returned if the request failed.
+        # The error code returned when an exception occurs.
         self.error_code = error_code
-        # The error message returned if the request failed.
+        # The error message returned when the call fails.
         self.error_message = error_message
-        # The number of entries per page.
+        # The page size.
         self.max_results = max_results
         # The pagination token.
         self.next_token = next_token
         # The current page number.
         self.page_number = page_number
-        # The number of entries per page.
+        # The page size.
         self.page_size = page_size
-        # The request ID, which is used to locate logs and troubleshoot issues.
+        # The request ID. You can use this ID to locate logs and troubleshoot issues.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
+        # Indicates whether the request is successful. Valid values:
         # 
-        # - **true**: The request was successful.
+        # - **true**: The request is successful.
         # - **false**: The request failed.
         self.success = success
-        # The total number of records.
+        # The total number of entries.
         self.total = total
         # The total number of pages.
         self.total_pages = total_pages
@@ -144,12 +144,13 @@ class ListDataAgentThemeResponseBodyData(DaraModel):
         description: str = None,
         modified_at: str = None,
         refer_to: str = None,
+        related_custom_agent_ids: List[str] = None,
         theme_from: str = None,
         theme_id: str = None,
         theme_name: str = None,
         theme_type: str = None,
     ):
-        # The common scenario of the theme. Valid values: report, infographic, and others.
+        # The common scenarios, such as report or infographic.
         self.category = category
         # The creation time in ISO 8601 format.
         self.created_at = created_at
@@ -157,22 +158,17 @@ class ListDataAgentThemeResponseBodyData(DaraModel):
         self.description = description
         # The modification time in ISO 8601 format.
         self.modified_at = modified_at
-        # The traceability reference that points to the UUID of the source theme.
+        # The tracing information, which points to the UUID of the source theme.
         self.refer_to = refer_to
-        # The source of the theme. Valid values:
-        # 
-        # - system
-        # - custom
-        # - derived
+        # The list of custom agents associated with the theme.
+        self.related_custom_agent_ids = related_custom_agent_ids
+        # The source. Valid values: system, custom, and derived.
         self.theme_from = theme_from
         # The business identifier of the theme.
         self.theme_id = theme_id
-        # The display name of the theme.
+        # The display name.
         self.theme_name = theme_name
-        # The theme stage. Valid values:
-        # 
-        # - design: The theme contains only design.md.
-        # - template: The theme is complete and renderable.
+        # The theme stage. Valid values: design (design.md only) and template (complete and renderable).
         self.theme_type = theme_type
 
     def validate(self):
@@ -197,6 +193,9 @@ class ListDataAgentThemeResponseBodyData(DaraModel):
 
         if self.refer_to is not None:
             result['ReferTo'] = self.refer_to
+
+        if self.related_custom_agent_ids is not None:
+            result['RelatedCustomAgentIds'] = self.related_custom_agent_ids
 
         if self.theme_from is not None:
             result['ThemeFrom'] = self.theme_from
@@ -228,6 +227,9 @@ class ListDataAgentThemeResponseBodyData(DaraModel):
 
         if m.get('ReferTo') is not None:
             self.refer_to = m.get('ReferTo')
+
+        if m.get('RelatedCustomAgentIds') is not None:
+            self.related_custom_agent_ids = m.get('RelatedCustomAgentIds')
 
         if m.get('ThemeFrom') is not None:
             self.theme_from = m.get('ThemeFrom')

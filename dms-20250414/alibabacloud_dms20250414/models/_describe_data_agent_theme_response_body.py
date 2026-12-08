@@ -2,6 +2,8 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
+from typing import List
+
 from alibabacloud_dms20250414 import models as main_models
 from darabonba.model import DaraModel
 
@@ -16,13 +18,13 @@ class DescribeDataAgentThemeResponseBody(DaraModel):
     ):
         # The response struct.
         self.data = data
-        # The error code returned when the request fails.
+        # The error code returned when an exception occurs.
         self.error_code = error_code
         # The error message returned when the call fails.
         self.error_message = error_message
         # The request ID, which is used to locate logs and troubleshoot issues.
         self.request_id = request_id
-        # Indicates whether the request is successful. Valid values:
+        # Specifies whether the request is successful. Valid values:
         # 
         # - **true**: The request is successful.
         # - **false**: The request fails.
@@ -82,12 +84,13 @@ class DescribeDataAgentThemeResponseBodyData(DaraModel):
         description: str = None,
         modified_at: str = None,
         refer_to: str = None,
+        related_custom_agent_ids: List[str] = None,
         theme_from: str = None,
         theme_id: str = None,
         theme_name: str = None,
         theme_type: str = None,
     ):
-        # The common scenarios. Valid values: report, infographic, and others.
+        # The common scenarios of the theme, such as report or infographic.
         self.category = category
         # The creation time in ISO 8601 format.
         self.created_at = created_at
@@ -95,17 +98,17 @@ class DescribeDataAgentThemeResponseBodyData(DaraModel):
         self.description = description
         # The modification time in ISO 8601 format.
         self.modified_at = modified_at
-        # The tracing information of the theme. This field is currently not enabled.
+        # The tracing information of the theme. This feature is currently disabled.
         self.refer_to = refer_to
-        # The source of the theme. Valid values: system, custom.
+        # The list of custom agents associated with the theme.
+        self.related_custom_agent_ids = related_custom_agent_ids
+        # The source of the theme: system or custom.
         self.theme_from = theme_from
-        # The business ID of the theme.
+        # The business identifier of the theme.
         self.theme_id = theme_id
         # The display name of the theme.
         self.theme_name = theme_name
-        # The stage of the theme. Valid values:
-        # - design: The theme contains only design.md.
-        # - template: The theme is complete and renderable.
+        # The stage of the theme: design (design.md only) or template (complete and renderable).
         self.theme_type = theme_type
 
     def validate(self):
@@ -130,6 +133,9 @@ class DescribeDataAgentThemeResponseBodyData(DaraModel):
 
         if self.refer_to is not None:
             result['ReferTo'] = self.refer_to
+
+        if self.related_custom_agent_ids is not None:
+            result['RelatedCustomAgentIds'] = self.related_custom_agent_ids
 
         if self.theme_from is not None:
             result['ThemeFrom'] = self.theme_from
@@ -161,6 +167,9 @@ class DescribeDataAgentThemeResponseBodyData(DaraModel):
 
         if m.get('ReferTo') is not None:
             self.refer_to = m.get('ReferTo')
+
+        if m.get('RelatedCustomAgentIds') is not None:
+            self.related_custom_agent_ids = m.get('RelatedCustomAgentIds')
 
         if m.get('ThemeFrom') is not None:
             self.theme_from = m.get('ThemeFrom')
