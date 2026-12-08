@@ -22,31 +22,32 @@ class CreatePrivateAccessApplicationShrinkRequest(DaraModel):
         l_7proxy_domain_custom: str = None,
         name: str = None,
         port_ranges: List[main_models.CreatePrivateAccessApplicationShrinkRequestPortRanges] = None,
+        portal_display_shrink: str = None,
         protocol: str = None,
         status: str = None,
         tag_ids: List[str] = None,
         unauthorized_access_config_shrink: str = None,
     ):
-        # The application address groups. This parameter is required when ConfigMode is set to Precise, and cannot be specified when ConfigMode is an empty string.
+        # The application address groups. This parameter is required when ConfigMode is set to Precise. This parameter cannot be specified when ConfigMode is set to an empty string.
         self.address_groups = address_groups
         # The collection of private access application addresses. You can enter up to 1,000 private access application addresses.
         self.addresses = addresses
-        # The browser access status of the private access application. After you enable this feature, you can access private access applications in clientless mode. Default value: **Disabled**. Valid values:
+        # The browser access status of the private access application. After you enable this feature, you can access the private access application without a client. Default value: **Disabled**. Valid values:
         # - **Enabled**: enabled.
         # - **Disabled**: disabled.
         self.browser_access_status = browser_access_status
         # The configuration mode. Valid values:
-        # * Empty string: default mode.
-        # * Precise: precise mode.
+        # * Empty string: the default mode.
+        # * Precise: the precise mode.
         self.config_mode = config_mode
         # The description of the private access application. The description must be 1 to 128 characters in length, and can contain Chinese characters, uppercase and lowercase letters, digits, periods (.), underscores (_), hyphens (-), and spaces.
         self.description = description
-        # The health check configuration. This parameter is required when HealthCheckMode is set to Continuous, and cannot be specified when HealthCheckMode is set to OnAccess.
+        # The health check configuration. This parameter is required when HealthCheckMode is set to Continuous. This parameter cannot be specified when HealthCheckMode is set to OnAccess.
         self.health_check_config_shrink = health_check_config_shrink
         # The health check mode. Valid values:
-        # * OnAccess: checks upon access without proactive probing.
-        # * Continuous: performs continuous checks and proactive probing based on the configurations in HealthCheckConfig.
-        # If this parameter is not specified, the default value is OnAccess. When the application addresses include wildcard domain names or CIDR blocks, or when the number of application addresses exceeds 10, only OnAccess is supported.
+        # * OnAccess: Checks upon access without proactive probing.
+        # * Continuous: Performs continuous checks and periodically probes based on the configurations in HealthCheckConfig.
+        # If this parameter is left empty, the default value is OnAccess. If the application addresses include wildcard domain names or CIDR blocks, or if the number of application addresses exceeds 10, only OnAccess is supported.
         self.health_check_mode = health_check_mode
         # The application configuration in browser access mode.
         self.l_7config_shrink = l_7config_shrink
@@ -60,6 +61,8 @@ class CreatePrivateAccessApplicationShrinkRequest(DaraModel):
         self.name = name
         # The collection of port ranges for the private access application. You can enter up to 65,535 port ranges. Multiple port ranges cannot be duplicate or overlap.
         self.port_ranges = port_ranges
+        # The display tags for the application portal by client type. If Web is selected, the application must be configured with only one address and one port.
+        self.portal_display_shrink = portal_display_shrink
         # The protocol of the private access application. Valid values:
         # - **All**: all protocols.
         # - **TCP**
@@ -133,6 +136,9 @@ class CreatePrivateAccessApplicationShrinkRequest(DaraModel):
             for k1 in self.port_ranges:
                 result['PortRanges'].append(k1.to_map() if k1 else None)
 
+        if self.portal_display_shrink is not None:
+            result['PortalDisplay'] = self.portal_display_shrink
+
         if self.protocol is not None:
             result['Protocol'] = self.protocol
 
@@ -190,6 +196,9 @@ class CreatePrivateAccessApplicationShrinkRequest(DaraModel):
             for k1 in m.get('PortRanges'):
                 temp_model = main_models.CreatePrivateAccessApplicationShrinkRequestPortRanges()
                 self.port_ranges.append(temp_model.from_map(k1))
+
+        if m.get('PortalDisplay') is not None:
+            self.portal_display_shrink = m.get('PortalDisplay')
 
         if m.get('Protocol') is not None:
             self.protocol = m.get('Protocol')

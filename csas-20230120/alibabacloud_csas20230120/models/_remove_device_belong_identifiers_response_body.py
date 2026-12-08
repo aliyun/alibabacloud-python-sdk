@@ -9,7 +9,7 @@ class RemoveDeviceBelongIdentifiersResponseBody(DaraModel):
         self,
         request_id: str = None,
     ):
-        # The request ID, which can be used to locate the call.
+        # The request ID. You can use this ID to locate the call.
         self.request_id = request_id
 
     def validate(self):

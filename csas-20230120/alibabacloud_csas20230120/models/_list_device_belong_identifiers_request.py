@@ -21,17 +21,17 @@ class ListDeviceBelongIdentifiersRequest(DaraModel):
         # 
         # This parameter is required.
         self.current_page = current_page
-        # The list of record IDs to query. You can specify 1 to 100 positive integer decimal strings at a time. If this parameter is specified along with other filter parameters, the records that meet all the conditions are returned.
+        # The list of record IDs to query. You can pass 1 to 100 decimal strings of positive integers at a time. When passed with other filter parameters, records that meet all conditions are returned.
         self.identifier_ids = identifier_ids
-        # The identifier type. MAC indicates the MAC address of the network interface controller (NIC), SystemSN indicates the system serial number, and BIOSSN indicates the BIOS serial number. This parameter is required when IdentifierValues is specified.
+        # The identifier type. MAC indicates the MAC address of the network interface controller (NIC), SystemSN indicates the system serial number, and BIOSSN indicates the BIOS serial number. You must specify this parameter when you pass IdentifierValues.
         self.identifier_type = identifier_type
-        # The list of identifier values for exact match. You can specify 1 to 100 items at a time, and each item can contain 1 to 128 characters. You must specify IdentifierType at the same time. Records that match any value in the array are returned. MAC addresses are uniformly converted to the lowercase colon-separated format. System serial numbers and BIOS serial numbers are case-sensitive and space-sensitive.
+        # The list of identifier values for exact match. You can pass 1 to 100 items at a time, and each item contains 1 to 128 characters. You must specify IdentifierType at the same time. Records that match any value in the array are returned. MAC addresses are uniformly converted to the lowercase colon-separated format. System serial numbers and BIOS serial numbers are case-sensitive and space-sensitive.
         self.identifier_values = identifier_values
-        # A reserved pagination parameter. This value is not used in the current version. Use PageSize to specify the number of entries per page.
+        # A reserved pagination parameter. This value is not used in the current version. Specify the number of records per page by using PageSize.
         self.max_results = max_results
-        # A reserved pagination cursor. This value is not used in the current version. Use CurrentPage to specify the page number.
+        # A reserved pagination token. This value is not used in the current version. Specify the page number by using CurrentPage.
         self.next_token = next_token
-        # The maximum number of records to return per page. Valid values: 1 to 1000.
+        # The maximum number of records returned per page. Valid values: 1 to 1000.
         # 
         # This parameter is required.
         self.page_size = page_size

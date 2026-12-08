@@ -66,6 +66,7 @@ class GetPrivateAccessApplicationResponseBodyApplication(DaraModel):
         name: str = None,
         policy_ids: List[str] = None,
         port_ranges: List[main_models.GetPrivateAccessApplicationResponseBodyApplicationPortRanges] = None,
+        portal_display: main_models.GetPrivateAccessApplicationResponseBodyApplicationPortalDisplay = None,
         protocol: str = None,
         status: str = None,
         tag_ids: List[str] = None,
@@ -78,16 +79,16 @@ class GetPrivateAccessApplicationResponseBodyApplication(DaraModel):
         # The ID of the private access application.
         self.application_id = application_id
         # Specifies whether the application is automatically created. Valid values:
-        # * 0: Manual creation.
-        # * 1: Automatic creation.
+        # * 0: Manually created.
+        # * 1: Automatically created.
         self.auto_generated = auto_generated
         # The browser access mode. Valid values:
         # - **Enabled**: Enabled.
         # - **Disabled**: Disabled.
         self.browser_access_status = browser_access_status
         # The configuration mode. Valid values:
-        # * Empty string: Default mode.
-        # * Precise: Precise mode.
+        # * Empty string: default mode.
+        # * Precise: precise mode.
         self.config_mode = config_mode
         # The IDs of the connectors.
         self.connector_ids = connector_ids
@@ -98,7 +99,7 @@ class GetPrivateAccessApplicationResponseBodyApplication(DaraModel):
         # The health check configuration. This parameter contains a valid configuration only when the health check mode is set to Continuous.
         self.health_check_config = health_check_config
         # The health check mode. Valid values:
-        # * OnAccess: On-access check.
+        # * OnAccess: Check on access.
         # * Continuous: Continuous check.
         self.health_check_mode = health_check_mode
         # The application configuration for the browser access mode.
@@ -111,8 +112,10 @@ class GetPrivateAccessApplicationResponseBodyApplication(DaraModel):
         self.name = name
         # The IDs of the private access policies.
         self.policy_ids = policy_ids
-        # The port ranges of the private access application. Multiple port ranges cannot be duplicate or overlap.
+        # The port ranges of the private access application. Multiple port ranges cannot overlap or be duplicated.
         self.port_ranges = port_ranges
+        # The application portal display flag.
+        self.portal_display = portal_display
         # The protocol of the private access application. Valid values:
         # - **All**: All protocols.
         # - **TCP**.
@@ -124,7 +127,7 @@ class GetPrivateAccessApplicationResponseBodyApplication(DaraModel):
         self.status = status
         # The IDs of the private access tags.
         self.tag_ids = tag_ids
-        # The configuration for unauthorized application access requests.
+        # The unauthorized application access request configuration.
         self.unauthorized_access_config = unauthorized_access_config
 
     def validate(self):
@@ -140,6 +143,8 @@ class GetPrivateAccessApplicationResponseBodyApplication(DaraModel):
             for v1 in self.port_ranges:
                  if v1:
                     v1.validate()
+        if self.portal_display:
+            self.portal_display.validate()
         if self.unauthorized_access_config:
             self.unauthorized_access_config.validate()
 
@@ -202,6 +207,9 @@ class GetPrivateAccessApplicationResponseBodyApplication(DaraModel):
         if self.port_ranges is not None:
             for k1 in self.port_ranges:
                 result['PortRanges'].append(k1.to_map() if k1 else None)
+
+        if self.portal_display is not None:
+            result['PortalDisplay'] = self.portal_display.to_map()
 
         if self.protocol is not None:
             result['Protocol'] = self.protocol
@@ -278,6 +286,10 @@ class GetPrivateAccessApplicationResponseBodyApplication(DaraModel):
                 temp_model = main_models.GetPrivateAccessApplicationResponseBodyApplicationPortRanges()
                 self.port_ranges.append(temp_model.from_map(k1))
 
+        if m.get('PortalDisplay') is not None:
+            temp_model = main_models.GetPrivateAccessApplicationResponseBodyApplicationPortalDisplay()
+            self.portal_display = temp_model.from_map(m.get('PortalDisplay'))
+
         if m.get('Protocol') is not None:
             self.protocol = m.get('Protocol')
 
@@ -290,6 +302,52 @@ class GetPrivateAccessApplicationResponseBodyApplication(DaraModel):
         if m.get('UnauthorizedAccessConfig') is not None:
             temp_model = main_models.PAApplicationUnauthorizedAccessConfig()
             self.unauthorized_access_config = temp_model.from_map(m.get('UnauthorizedAccessConfig'))
+
+        return self
+
+class GetPrivateAccessApplicationResponseBodyApplicationPortalDisplay(DaraModel):
+    def __init__(
+        self,
+        client: bool = None,
+        mobile: bool = None,
+        web: bool = None,
+    ):
+        # Specifies whether to display the application on the desktop client portal.
+        self.client = client
+        # Specifies whether to display the application on the mobile client portal.
+        self.mobile = mobile
+        # Specifies whether to display the application on the web portal.
+        self.web = web
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.client is not None:
+            result['Client'] = self.client
+
+        if self.mobile is not None:
+            result['Mobile'] = self.mobile
+
+        if self.web is not None:
+            result['Web'] = self.web
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('Client') is not None:
+            self.client = m.get('Client')
+
+        if m.get('Mobile') is not None:
+            self.mobile = m.get('Mobile')
+
+        if m.get('Web') is not None:
+            self.web = m.get('Web')
 
         return self
 

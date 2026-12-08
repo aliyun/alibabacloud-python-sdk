@@ -67,14 +67,14 @@ class GetDeviceGroupResponseBodyDeviceGroup(DaraModel):
         # The matching rule for the dynamic device group.
         self.dynamic_rule = dynamic_rule
         # The type of the device group. Valid values:
-        # - **static**: A static device group. Members are terminal devices that are manually added.
+        # - **static**: A static device group. Its members are terminal devices that are manually added.
         # - **dynamic**: A dynamic device group.
         self.group_type = group_type
         # Indicates whether the device group is a built-in system device group. Valid values:
         # - **true**: The device group is a built-in system device group.
         # - **false**: The device group is a custom device group.
         self.is_default = is_default
-        # The IDs of the devices associated with the device group.
+        # The IDs of the terminal devices associated with the device group.
         self.match_dev_tags = match_dev_tags
         # The name of the device group.
         self.name = name

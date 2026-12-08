@@ -1,3 +1,11 @@
+2026-12-08 Version: 1.26.2
+- Update API CreateBackendReport: add request parameters ReportObjects.$.ChannelId.
+- Update API CreatePrivateAccessApplication: add request parameters PortalDisplay.
+- Update API GetPrivateAccessApplication: add response parameters Body.Application.PortalDisplay.
+- Update API ListPrivateAccessApplications: add response parameters Body.Applications.$.PortalDisplay.
+- Update API UpdatePrivateAccessApplication: add request parameters PortalDisplay.
+
+
 2026-11-26 Version: 1.26.1
 - Update API ListDeviceBelongIdentifiers: add request parameters IdentifierValues.
 

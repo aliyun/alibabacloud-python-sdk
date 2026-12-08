@@ -17,15 +17,15 @@ class CreateBackendReportRequest(DaraModel):
         targets: List[main_models.CreateBackendReportRequestTargets] = None,
         validity_type: str = None,
     ):
-        # The expiration time of the report, which is a UNIX timestamp in seconds. This parameter is required when ValidityType is set to FixedTime or is not specified, and the value must be later than the current time. When ValidityType is set to Permanent, do not specify this parameter or set it to 0.
+        # The report expiration time. It is a UNIX timestamp in seconds. Required when ValidityType is set to FixedTime or not specified, and must be later than the current time. Do not specify this parameter or set it to 0 when ValidityType is set to Permanent.
         self.end_timestamp = end_timestamp
-        # The policy type. Valid values:
+        # The report policy type. Valid values:
         # * PrivateAccessBlock: private network access
         # * DomainWhitelist: domain name whitelist
         # * DomainBlacklist: domain name blacklist
         # * SoftwareBlock: software blocking
         # * DlpSend: outbound file transfer
-        # * PeripheralBlock: peripheral control
+        # * PeripheralBlock: peripheral device control
         # 
         # This parameter is required.
         self.policy_type = policy_type
@@ -33,17 +33,17 @@ class CreateBackendReportRequest(DaraModel):
         # 
         # This parameter is required.
         self.reason = reason
-        # The list of report objects in flat serialization format. You can specify 1 to 100 report objects of the same policy type. The object fields must match the policy type.
+        # The list of report objects in flat serialization format. Supports 1 to 100 report objects of the same policy type. The object fields must match the PolicyType.
         # 
         # This parameter is required.
         self.report_objects = report_objects
-        # The list of target users in flat serialization format. You can specify 1 to 100 users. Only specific SASE users under the current Alibaba Cloud account are supported. The product of the number of deduplicated users and the number of report objects cannot exceed 100.
+        # The list of reported users in flat serialization format. Supports 1 to 100 users. Only specific SASE users under the current Alibaba Cloud account are supported. The product of the number of deduplicated users and the number of report objects cannot exceed 100.
         # 
         # This parameter is required.
         self.targets = targets
-        # The validity type. If you do not specify this parameter, the default value is FixedTime. Valid values:
-        # * FixedTime: The exemption expires at the specified time.
-        # * Permanent: The exemption is permanently valid.
+        # The validity duration type. If not specified, the default value is FixedTime. Valid values:
+        # * FixedTime: expires at a specified time
+        # * Permanent: valid permanently
         self.validity_type = validity_type
 
     def validate(self):
@@ -118,7 +118,7 @@ class CreateBackendReportRequestTargets(DaraModel):
         self,
         user_id: str = None,
     ):
-        # The SASE user ID. You can call ListUsers to query the user ID.
+        # The SASE user ID. You can call ListUsers to query the ID.
         # 
         # This parameter is required.
         self.user_id = user_id
@@ -147,6 +147,7 @@ class CreateBackendReportRequestReportObjects(DaraModel):
     def __init__(
         self,
         application_id: str = None,
+        channel_id: str = None,
         dev_type: str = None,
         device_type: str = None,
         file_md_5: str = None,
@@ -154,21 +155,23 @@ class CreateBackendReportRequestReportObjects(DaraModel):
         scope: str = None,
         software_id: str = None,
     ):
-        # The ID of the private access application. This parameter is required when PolicyType is set to PrivateAccessBlock. You can call ListPrivateAccessApplications to query the application ID.
+        # The private network application ID. Required when PolicyType is set to PrivateAccessBlock. You can call ListPrivateAccessApplications to query the ID.
         self.application_id = application_id
-        # The operating system of the endpoint. This parameter is required when PolicyType is set to PeripheralBlock. Valid values:
+        # The full outbound file transfer channel ID. Required when PolicyType is set to DlpSend and Scope is set to FileChannel or Channel. Retain the full built-in or custom channel ID.
+        self.channel_id = channel_id
+        # The endpoint operating system. Required when PolicyType is set to PeripheralBlock. Valid values:
         # * windows: Windows
         # * macOS: macOS
         self.dev_type = dev_type
-        # The peripheral channel. This parameter is required when PolicyType is set to PeripheralBlock. Windows supports usbStorage, printer, mobile, cardReader, cdrom, and bluetooth. macOS supports usbStorage, airDrop, mobile, and bluetooth.
+        # The peripheral channel. Required when PolicyType is set to PeripheralBlock. Windows supports usbStorage, printer, mobile, cardReader, cdrom, and bluetooth. macOS supports usbStorage, airDrop, mobile, and bluetooth.
         self.device_type = device_type
-        # The MD5 hash of the file. This parameter is required when PolicyType is set to DlpSend. The value must be a 32-character hexadecimal string and is not case-sensitive.
+        # The MD5 hash of the file. Required when PolicyType is set to DlpSend. The value must be a 32-character hexadecimal string and is case-insensitive.
         self.file_md_5 = file_md_5
-        # The domain name to be reported. This parameter is required when PolicyType is set to DomainWhitelist or DomainBlacklist. Regular domain names and wildcard domain names starting with *. are supported. Protocols, ports, and paths are not supported.
+        # The report domain name. Required when PolicyType is set to DomainWhitelist or DomainBlacklist. Supports regular domain names or wildcard domain names starting with *. Protocols, ports, and paths are not supported.
         self.report_domain = report_domain
-        # The reporting granularity for peripherals. This parameter is required when PolicyType is set to PeripheralBlock. Only Channel is supported, which indicates reporting by peripheral channel.
+        # The report granularity for peripheral devices. Required when PolicyType is set to PeripheralBlock. Currently, only Channel is supported, which indicates reporting by peripheral channel.
         self.scope = scope
-        # The ID of the blocked software. This parameter is required when PolicyType is set to SoftwareBlock.
+        # The blocked software ID. Required when PolicyType is set to SoftwareBlock.
         self.software_id = software_id
 
     def validate(self):
@@ -181,6 +184,9 @@ class CreateBackendReportRequestReportObjects(DaraModel):
             result = _map
         if self.application_id is not None:
             result['ApplicationId'] = self.application_id
+
+        if self.channel_id is not None:
+            result['ChannelId'] = self.channel_id
 
         if self.dev_type is not None:
             result['DevType'] = self.dev_type
@@ -206,6 +212,9 @@ class CreateBackendReportRequestReportObjects(DaraModel):
         m = m or dict()
         if m.get('ApplicationId') is not None:
             self.application_id = m.get('ApplicationId')
+
+        if m.get('ChannelId') is not None:
+            self.channel_id = m.get('ChannelId')
 
         if m.get('DevType') is not None:
             self.dev_type = m.get('DevType')

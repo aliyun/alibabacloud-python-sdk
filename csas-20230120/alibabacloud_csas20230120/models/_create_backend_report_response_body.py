@@ -20,7 +20,7 @@ class CreateBackendReportResponseBody(DaraModel):
     ):
         # The number of failed combinations.
         self.failed_count = failed_count
-        # The processing results of each combination of user and report object. If some combinations fail, the operation still returns the results of all combinations.
+        # The processing results of each user × report object combination. If some combinations fail, the operation still returns the results of all combinations.
         self.items = items
         # The number of deduplicated report objects.
         self.object_count = object_count
@@ -28,9 +28,9 @@ class CreateBackendReportResponseBody(DaraModel):
         self.request_id = request_id
         # The number of successfully created combinations.
         self.success_count = success_count
-        # The number of deduplicated target users.
+        # The number of deduplicated reported users.
         self.target_count = target_count
-        # The total number of combinations of users and report objects after expansion.
+        # The total number of expanded user × report object combinations.
         self.total_count = total_count
 
     def validate(self):
@@ -110,23 +110,23 @@ class CreateBackendReportResponseBodyItems(DaraModel):
         success: bool = None,
         target: main_models.CreateBackendReportResponseBodyItemsTarget = None,
     ):
-        # The ID of the approval instance generated after the combination is successfully created. This parameter is not returned if the creation fails.
+        # The approval instance ID generated after successful creation. Not returned if the creation fails.
         self.approval_id = approval_id
-        # The error code returned when the current combination fails to be created. This parameter is not returned if the creation is successful.
+        # The error code returned when the creation of the current combination fails. Not returned if the creation is successful.
         self.code = code
-        # The effective status of the report. If the creation is successful, Enabled is returned, which indicates that the report is valid.
+        # The effective status of the report. Returns Enabled when the creation is successful, indicating that the report is valid.
         self.effect_status = effect_status
-        # The error message returned when the current combination fails to be created. This parameter is not returned if the creation is successful.
+        # The error message returned when the creation of the current combination fails. Not returned if the creation is successful.
         self.message = message
-        # The report object corresponding to the current combination. The fields vary based on the policy type.
+        # The report object corresponding to the current combination. The fields vary based on the PolicyType.
         self.report_object = report_object
-        # The report type. If the creation is successful, BackendReport is returned, which indicates a backend report.
+        # The report type. Fixed to BackendReport when the creation is successful, indicating a backend report.
         self.report_type = report_type
-        # The approval status. If the creation is successful, Approved is returned, which indicates that the request is approved.
+        # The approval status. Returns Approved when the creation is successful, indicating that the request is approved.
         self.status = status
         # Indicates whether the current combination is successfully created.
         self.success = success
-        # The target user corresponding to the current combination.
+        # The reported user corresponding to the current combination.
         self.target = target
 
     def validate(self):

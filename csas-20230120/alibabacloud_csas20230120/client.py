@@ -2089,6 +2089,8 @@ class Client(OpenApiClient):
             request.health_check_config_shrink = Utils.array_to_string_with_specified_style(tmp_req.health_check_config, 'HealthCheckConfig', 'json')
         if not DaraCore.is_null(tmp_req.l_7config):
             request.l_7config_shrink = Utils.array_to_string_with_specified_style(tmp_req.l_7config, 'L7Config', 'json')
+        if not DaraCore.is_null(tmp_req.portal_display):
+            request.portal_display_shrink = Utils.array_to_string_with_specified_style(tmp_req.portal_display, 'PortalDisplay', 'json')
         if not DaraCore.is_null(tmp_req.unauthorized_access_config):
             request.unauthorized_access_config_shrink = Utils.array_to_string_with_specified_style(tmp_req.unauthorized_access_config, 'UnauthorizedAccessConfig', 'json')
         body = {}
@@ -2117,6 +2119,8 @@ class Client(OpenApiClient):
             body['Name'] = request.name
         if not DaraCore.is_null(request.port_ranges):
             body_flat['PortRanges'] = request.port_ranges
+        if not DaraCore.is_null(request.portal_display_shrink):
+            body['PortalDisplay'] = request.portal_display_shrink
         if not DaraCore.is_null(request.protocol):
             body['Protocol'] = request.protocol
         if not DaraCore.is_null(request.status):
@@ -2157,6 +2161,8 @@ class Client(OpenApiClient):
             request.health_check_config_shrink = Utils.array_to_string_with_specified_style(tmp_req.health_check_config, 'HealthCheckConfig', 'json')
         if not DaraCore.is_null(tmp_req.l_7config):
             request.l_7config_shrink = Utils.array_to_string_with_specified_style(tmp_req.l_7config, 'L7Config', 'json')
+        if not DaraCore.is_null(tmp_req.portal_display):
+            request.portal_display_shrink = Utils.array_to_string_with_specified_style(tmp_req.portal_display, 'PortalDisplay', 'json')
         if not DaraCore.is_null(tmp_req.unauthorized_access_config):
             request.unauthorized_access_config_shrink = Utils.array_to_string_with_specified_style(tmp_req.unauthorized_access_config, 'UnauthorizedAccessConfig', 'json')
         body = {}
@@ -2185,6 +2191,8 @@ class Client(OpenApiClient):
             body['Name'] = request.name
         if not DaraCore.is_null(request.port_ranges):
             body_flat['PortRanges'] = request.port_ranges
+        if not DaraCore.is_null(request.portal_display_shrink):
+            body['PortalDisplay'] = request.portal_display_shrink
         if not DaraCore.is_null(request.protocol):
             body['Protocol'] = request.protocol
         if not DaraCore.is_null(request.status):
@@ -16185,6 +16193,8 @@ class Client(OpenApiClient):
             request.health_check_config_shrink = Utils.array_to_string_with_specified_style(tmp_req.health_check_config, 'HealthCheckConfig', 'json')
         if not DaraCore.is_null(tmp_req.l_7config):
             request.l_7config_shrink = Utils.array_to_string_with_specified_style(tmp_req.l_7config, 'L7Config', 'json')
+        if not DaraCore.is_null(tmp_req.portal_display):
+            request.portal_display_shrink = Utils.array_to_string_with_specified_style(tmp_req.portal_display, 'PortalDisplay', 'json')
         if not DaraCore.is_null(tmp_req.unauthorized_access_config):
             request.unauthorized_access_config_shrink = Utils.array_to_string_with_specified_style(tmp_req.unauthorized_access_config, 'UnauthorizedAccessConfig', 'json')
         body = {}
@@ -16217,6 +16227,8 @@ class Client(OpenApiClient):
             body['Name'] = request.name
         if not DaraCore.is_null(request.port_ranges):
             body_flat['PortRanges'] = request.port_ranges
+        if not DaraCore.is_null(request.portal_display_shrink):
+            body['PortalDisplay'] = request.portal_display_shrink
         if not DaraCore.is_null(request.protocol):
             body['Protocol'] = request.protocol
         if not DaraCore.is_null(request.status):
@@ -16257,6 +16269,8 @@ class Client(OpenApiClient):
             request.health_check_config_shrink = Utils.array_to_string_with_specified_style(tmp_req.health_check_config, 'HealthCheckConfig', 'json')
         if not DaraCore.is_null(tmp_req.l_7config):
             request.l_7config_shrink = Utils.array_to_string_with_specified_style(tmp_req.l_7config, 'L7Config', 'json')
+        if not DaraCore.is_null(tmp_req.portal_display):
+            request.portal_display_shrink = Utils.array_to_string_with_specified_style(tmp_req.portal_display, 'PortalDisplay', 'json')
         if not DaraCore.is_null(tmp_req.unauthorized_access_config):
             request.unauthorized_access_config_shrink = Utils.array_to_string_with_specified_style(tmp_req.unauthorized_access_config, 'UnauthorizedAccessConfig', 'json')
         body = {}
@@ -16289,6 +16303,8 @@ class Client(OpenApiClient):
             body['Name'] = request.name
         if not DaraCore.is_null(request.port_ranges):
             body_flat['PortRanges'] = request.port_ranges
+        if not DaraCore.is_null(request.portal_display_shrink):
+            body['PortalDisplay'] = request.portal_display_shrink
         if not DaraCore.is_null(request.protocol):
             body['Protocol'] = request.protocol
         if not DaraCore.is_null(request.status):
