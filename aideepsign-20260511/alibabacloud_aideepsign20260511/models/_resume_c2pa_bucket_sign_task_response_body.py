@@ -19,15 +19,15 @@ class ResumeC2paBucketSignTaskResponseBody(DaraModel):
         self.code = code
         # The HTTP status code.
         self.http_status_code = http_status_code
-        # The response message.
+        # The returned message.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # The task status after resumption. The value PROCESSING is returned.
+        # The task status after resumption. The value is PROCESSING.
         self.status = status
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
-        # The Bucket batch signing task ID.
+        # The ID of the batch signing task for the bucket.
         self.task_id = task_id
 
     def validate(self):

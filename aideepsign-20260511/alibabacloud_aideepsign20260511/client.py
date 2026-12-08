@@ -211,14 +211,30 @@ class Client(OpenApiClient):
     ) -> main_models.CreateC2paSignTaskResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.allow_overwrite):
+            query['AllowOverwrite'] = request.allow_overwrite
+        if not DaraCore.is_null(request.bucket_name):
+            query['BucketName'] = request.bucket_name
+        if not DaraCore.is_null(request.bucket_region_id):
+            query['BucketRegionId'] = request.bucket_region_id
+        if not DaraCore.is_null(request.cawg_credential_id):
+            query['CawgCredentialId'] = request.cawg_credential_id
         if not DaraCore.is_null(request.custom_assertions):
             query['CustomAssertions'] = request.custom_assertions
         if not DaraCore.is_null(request.file_url):
             query['FileUrl'] = request.file_url
+        if not DaraCore.is_null(request.object_key):
+            query['ObjectKey'] = request.object_key
         if not DaraCore.is_null(request.software_agent):
             query['SoftwareAgent'] = request.software_agent
         if not DaraCore.is_null(request.source_type):
             query['SourceType'] = request.source_type
+        if not DaraCore.is_null(request.target_bucket_name):
+            query['TargetBucketName'] = request.target_bucket_name
+        if not DaraCore.is_null(request.target_bucket_region):
+            query['TargetBucketRegion'] = request.target_bucket_region
+        if not DaraCore.is_null(request.target_object_key):
+            query['TargetObjectKey'] = request.target_object_key
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -245,14 +261,30 @@ class Client(OpenApiClient):
     ) -> main_models.CreateC2paSignTaskResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.allow_overwrite):
+            query['AllowOverwrite'] = request.allow_overwrite
+        if not DaraCore.is_null(request.bucket_name):
+            query['BucketName'] = request.bucket_name
+        if not DaraCore.is_null(request.bucket_region_id):
+            query['BucketRegionId'] = request.bucket_region_id
+        if not DaraCore.is_null(request.cawg_credential_id):
+            query['CawgCredentialId'] = request.cawg_credential_id
         if not DaraCore.is_null(request.custom_assertions):
             query['CustomAssertions'] = request.custom_assertions
         if not DaraCore.is_null(request.file_url):
             query['FileUrl'] = request.file_url
+        if not DaraCore.is_null(request.object_key):
+            query['ObjectKey'] = request.object_key
         if not DaraCore.is_null(request.software_agent):
             query['SoftwareAgent'] = request.software_agent
         if not DaraCore.is_null(request.source_type):
             query['SourceType'] = request.source_type
+        if not DaraCore.is_null(request.target_bucket_name):
+            query['TargetBucketName'] = request.target_bucket_name
+        if not DaraCore.is_null(request.target_bucket_region):
+            query['TargetBucketRegion'] = request.target_bucket_region
+        if not DaraCore.is_null(request.target_object_key):
+            query['TargetObjectKey'] = request.target_object_key
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -970,6 +1002,124 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.create_watermark_extract_task_with_options_async(request, runtime)
 
+    def create_watermark_sign_task_with_options(
+        self,
+        request: main_models.CreateWatermarkSignTaskRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateWatermarkSignTaskResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.allow_overwrite):
+            query['AllowOverwrite'] = request.allow_overwrite
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.custom_assertions):
+            query['CustomAssertions'] = request.custom_assertions
+        if not DaraCore.is_null(request.file_type):
+            query['FileType'] = request.file_type
+        if not DaraCore.is_null(request.file_url):
+            query['FileUrl'] = request.file_url
+        if not DaraCore.is_null(request.level):
+            query['Level'] = request.level
+        if not DaraCore.is_null(request.reserved):
+            query['Reserved'] = request.reserved
+        if not DaraCore.is_null(request.software_agent):
+            query['SoftwareAgent'] = request.software_agent
+        if not DaraCore.is_null(request.source_type):
+            query['SourceType'] = request.source_type
+        if not DaraCore.is_null(request.target_bucket_name):
+            query['TargetBucketName'] = request.target_bucket_name
+        if not DaraCore.is_null(request.target_bucket_region):
+            query['TargetBucketRegion'] = request.target_bucket_region
+        if not DaraCore.is_null(request.target_object_key):
+            query['TargetObjectKey'] = request.target_object_key
+        if not DaraCore.is_null(request.watermark_content):
+            query['WatermarkContent'] = request.watermark_content
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateWatermarkSignTask',
+            version = '2026-05-11',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateWatermarkSignTaskResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_watermark_sign_task_with_options_async(
+        self,
+        request: main_models.CreateWatermarkSignTaskRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateWatermarkSignTaskResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.allow_overwrite):
+            query['AllowOverwrite'] = request.allow_overwrite
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.custom_assertions):
+            query['CustomAssertions'] = request.custom_assertions
+        if not DaraCore.is_null(request.file_type):
+            query['FileType'] = request.file_type
+        if not DaraCore.is_null(request.file_url):
+            query['FileUrl'] = request.file_url
+        if not DaraCore.is_null(request.level):
+            query['Level'] = request.level
+        if not DaraCore.is_null(request.reserved):
+            query['Reserved'] = request.reserved
+        if not DaraCore.is_null(request.software_agent):
+            query['SoftwareAgent'] = request.software_agent
+        if not DaraCore.is_null(request.source_type):
+            query['SourceType'] = request.source_type
+        if not DaraCore.is_null(request.target_bucket_name):
+            query['TargetBucketName'] = request.target_bucket_name
+        if not DaraCore.is_null(request.target_bucket_region):
+            query['TargetBucketRegion'] = request.target_bucket_region
+        if not DaraCore.is_null(request.target_object_key):
+            query['TargetObjectKey'] = request.target_object_key
+        if not DaraCore.is_null(request.watermark_content):
+            query['WatermarkContent'] = request.watermark_content
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateWatermarkSignTask',
+            version = '2026-05-11',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateWatermarkSignTaskResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_watermark_sign_task(
+        self,
+        request: main_models.CreateWatermarkSignTaskRequest,
+    ) -> main_models.CreateWatermarkSignTaskResponse:
+        runtime = RuntimeOptions()
+        return self.create_watermark_sign_task_with_options(request, runtime)
+
+    async def create_watermark_sign_task_async(
+        self,
+        request: main_models.CreateWatermarkSignTaskRequest,
+    ) -> main_models.CreateWatermarkSignTaskResponse:
+        runtime = RuntimeOptions()
+        return await self.create_watermark_sign_task_with_options_async(request, runtime)
+
     def detect_aigc_image_with_options(
         self,
         request: main_models.DetectAigcImageRequest,
@@ -1109,6 +1259,334 @@ class Client(OpenApiClient):
     ) -> main_models.DetectImageBasicInfoResponse:
         runtime = RuntimeOptions()
         return await self.detect_image_basic_info_with_options_async(request, runtime)
+
+    def embed_multi_channel_text_watermark_with_options(
+        self,
+        request: main_models.EmbedMultiChannelTextWatermarkRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.EmbedMultiChannelTextWatermarkResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.content):
+            query['Content'] = request.content
+        if not DaraCore.is_null(request.prompt):
+            query['Prompt'] = request.prompt
+        if not DaraCore.is_null(request.reasoning_content):
+            query['ReasoningContent'] = request.reasoning_content
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'EmbedMultiChannelTextWatermark',
+            version = '2026-05-11',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.EmbedMultiChannelTextWatermarkResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def embed_multi_channel_text_watermark_with_options_async(
+        self,
+        request: main_models.EmbedMultiChannelTextWatermarkRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.EmbedMultiChannelTextWatermarkResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.content):
+            query['Content'] = request.content
+        if not DaraCore.is_null(request.prompt):
+            query['Prompt'] = request.prompt
+        if not DaraCore.is_null(request.reasoning_content):
+            query['ReasoningContent'] = request.reasoning_content
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'EmbedMultiChannelTextWatermark',
+            version = '2026-05-11',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.EmbedMultiChannelTextWatermarkResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def embed_multi_channel_text_watermark(
+        self,
+        request: main_models.EmbedMultiChannelTextWatermarkRequest,
+    ) -> main_models.EmbedMultiChannelTextWatermarkResponse:
+        runtime = RuntimeOptions()
+        return self.embed_multi_channel_text_watermark_with_options(request, runtime)
+
+    async def embed_multi_channel_text_watermark_async(
+        self,
+        request: main_models.EmbedMultiChannelTextWatermarkRequest,
+    ) -> main_models.EmbedMultiChannelTextWatermarkResponse:
+        runtime = RuntimeOptions()
+        return await self.embed_multi_channel_text_watermark_with_options_async(request, runtime)
+
+    def embed_streaming_text_watermark_with_options(
+        self,
+        request: main_models.EmbedStreamingTextWatermarkRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.EmbedStreamingTextWatermarkResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.content):
+            query['Content'] = request.content
+        if not DaraCore.is_null(request.content_committed_bytes):
+            query['ContentCommittedBytes'] = request.content_committed_bytes
+        if not DaraCore.is_null(request.is_final):
+            query['IsFinal'] = request.is_final
+        if not DaraCore.is_null(request.prompt):
+            query['Prompt'] = request.prompt
+        if not DaraCore.is_null(request.reasoning_closed):
+            query['ReasoningClosed'] = request.reasoning_closed
+        if not DaraCore.is_null(request.reasoning_committed_bytes):
+            query['ReasoningCommittedBytes'] = request.reasoning_committed_bytes
+        if not DaraCore.is_null(request.reasoning_content):
+            query['ReasoningContent'] = request.reasoning_content
+        if not DaraCore.is_null(request.watermarked_content):
+            query['WatermarkedContent'] = request.watermarked_content
+        if not DaraCore.is_null(request.watermarked_reasoning_content):
+            query['WatermarkedReasoningContent'] = request.watermarked_reasoning_content
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'EmbedStreamingTextWatermark',
+            version = '2026-05-11',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.EmbedStreamingTextWatermarkResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def embed_streaming_text_watermark_with_options_async(
+        self,
+        request: main_models.EmbedStreamingTextWatermarkRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.EmbedStreamingTextWatermarkResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.content):
+            query['Content'] = request.content
+        if not DaraCore.is_null(request.content_committed_bytes):
+            query['ContentCommittedBytes'] = request.content_committed_bytes
+        if not DaraCore.is_null(request.is_final):
+            query['IsFinal'] = request.is_final
+        if not DaraCore.is_null(request.prompt):
+            query['Prompt'] = request.prompt
+        if not DaraCore.is_null(request.reasoning_closed):
+            query['ReasoningClosed'] = request.reasoning_closed
+        if not DaraCore.is_null(request.reasoning_committed_bytes):
+            query['ReasoningCommittedBytes'] = request.reasoning_committed_bytes
+        if not DaraCore.is_null(request.reasoning_content):
+            query['ReasoningContent'] = request.reasoning_content
+        if not DaraCore.is_null(request.watermarked_content):
+            query['WatermarkedContent'] = request.watermarked_content
+        if not DaraCore.is_null(request.watermarked_reasoning_content):
+            query['WatermarkedReasoningContent'] = request.watermarked_reasoning_content
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'EmbedStreamingTextWatermark',
+            version = '2026-05-11',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.EmbedStreamingTextWatermarkResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def embed_streaming_text_watermark(
+        self,
+        request: main_models.EmbedStreamingTextWatermarkRequest,
+    ) -> main_models.EmbedStreamingTextWatermarkResponse:
+        runtime = RuntimeOptions()
+        return self.embed_streaming_text_watermark_with_options(request, runtime)
+
+    async def embed_streaming_text_watermark_async(
+        self,
+        request: main_models.EmbedStreamingTextWatermarkRequest,
+    ) -> main_models.EmbedStreamingTextWatermarkResponse:
+        runtime = RuntimeOptions()
+        return await self.embed_streaming_text_watermark_with_options_async(request, runtime)
+
+    def embed_text_watermark_with_options(
+        self,
+        request: main_models.EmbedTextWatermarkRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.EmbedTextWatermarkResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.content):
+            query['Content'] = request.content
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'EmbedTextWatermark',
+            version = '2026-05-11',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.EmbedTextWatermarkResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def embed_text_watermark_with_options_async(
+        self,
+        request: main_models.EmbedTextWatermarkRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.EmbedTextWatermarkResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.content):
+            query['Content'] = request.content
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'EmbedTextWatermark',
+            version = '2026-05-11',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.EmbedTextWatermarkResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def embed_text_watermark(
+        self,
+        request: main_models.EmbedTextWatermarkRequest,
+    ) -> main_models.EmbedTextWatermarkResponse:
+        runtime = RuntimeOptions()
+        return self.embed_text_watermark_with_options(request, runtime)
+
+    async def embed_text_watermark_async(
+        self,
+        request: main_models.EmbedTextWatermarkRequest,
+    ) -> main_models.EmbedTextWatermarkResponse:
+        runtime = RuntimeOptions()
+        return await self.embed_text_watermark_with_options_async(request, runtime)
+
+    def extract_text_watermark_with_options(
+        self,
+        request: main_models.ExtractTextWatermarkRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ExtractTextWatermarkResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.from_start):
+            query['FromStart'] = request.from_start
+        if not DaraCore.is_null(request.include_points):
+            query['IncludePoints'] = request.include_points
+        if not DaraCore.is_null(request.text):
+            query['Text'] = request.text
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ExtractTextWatermark',
+            version = '2026-05-11',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ExtractTextWatermarkResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def extract_text_watermark_with_options_async(
+        self,
+        request: main_models.ExtractTextWatermarkRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ExtractTextWatermarkResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.from_start):
+            query['FromStart'] = request.from_start
+        if not DaraCore.is_null(request.include_points):
+            query['IncludePoints'] = request.include_points
+        if not DaraCore.is_null(request.text):
+            query['Text'] = request.text
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ExtractTextWatermark',
+            version = '2026-05-11',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ExtractTextWatermarkResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def extract_text_watermark(
+        self,
+        request: main_models.ExtractTextWatermarkRequest,
+    ) -> main_models.ExtractTextWatermarkResponse:
+        runtime = RuntimeOptions()
+        return self.extract_text_watermark_with_options(request, runtime)
+
+    async def extract_text_watermark_async(
+        self,
+        request: main_models.ExtractTextWatermarkRequest,
+    ) -> main_models.ExtractTextWatermarkResponse:
+        runtime = RuntimeOptions()
+        return await self.extract_text_watermark_with_options_async(request, runtime)
 
     def get_c2pa_sign_result_with_options(
         self,
@@ -1759,6 +2237,80 @@ class Client(OpenApiClient):
     ) -> main_models.GetWatermarkExtractTaskResultResponse:
         runtime = RuntimeOptions()
         return await self.get_watermark_extract_task_result_with_options_async(request, runtime)
+
+    def get_watermark_sign_task_result_with_options(
+        self,
+        request: main_models.GetWatermarkSignTaskResultRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetWatermarkSignTaskResultResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.task_id):
+            query['TaskId'] = request.task_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetWatermarkSignTaskResult',
+            version = '2026-05-11',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetWatermarkSignTaskResultResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_watermark_sign_task_result_with_options_async(
+        self,
+        request: main_models.GetWatermarkSignTaskResultRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetWatermarkSignTaskResultResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.task_id):
+            query['TaskId'] = request.task_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetWatermarkSignTaskResult',
+            version = '2026-05-11',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetWatermarkSignTaskResultResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_watermark_sign_task_result(
+        self,
+        request: main_models.GetWatermarkSignTaskResultRequest,
+    ) -> main_models.GetWatermarkSignTaskResultResponse:
+        runtime = RuntimeOptions()
+        return self.get_watermark_sign_task_result_with_options(request, runtime)
+
+    async def get_watermark_sign_task_result_async(
+        self,
+        request: main_models.GetWatermarkSignTaskResultRequest,
+    ) -> main_models.GetWatermarkSignTaskResultResponse:
+        runtime = RuntimeOptions()
+        return await self.get_watermark_sign_task_result_with_options_async(request, runtime)
 
     def pause_c2pa_bucket_sign_task_with_options(
         self,

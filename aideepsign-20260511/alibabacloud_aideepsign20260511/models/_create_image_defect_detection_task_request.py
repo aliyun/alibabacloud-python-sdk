@@ -10,9 +10,9 @@ class CreateImageDefectDetectionTaskRequest(DaraModel):
         client_token: str = None,
         image_url: str = None,
     ):
-        # The idempotency token.
+        # The idempotency parameter.
         self.client_token = client_token
-        # The URL of the image to be detected. Only HTTP/HTTPS protocols are supported.
+        # The URL of the image to be detected. Only HTTP and HTTPS protocols are supported.
         self.image_url = image_url
 
     def validate(self):

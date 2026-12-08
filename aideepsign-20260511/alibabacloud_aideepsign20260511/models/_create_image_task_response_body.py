@@ -14,17 +14,17 @@ class CreateImageTaskResponseBody(DaraModel):
         success: bool = None,
         task_id: str = None,
     ):
-        # The business error code. The value `OK` is returned if the request was successful.
+        # The business error code. `OK` is returned if the request is successful.
         self.code = code
-        # The HTTP status code. The value `200` is returned if the request was successful.
+        # The HTTP status code. `200` is returned if the request is successful.
         self.http_status_code = http_status_code
-        # The additional information. The value `success` is returned if the request was successful.
+        # The additional information. `success` is returned if the request is successful.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the call was successful. Valid values: true and false.
+        # Indicates whether the call was successful. Valid values: true: The call was successful. false: The call failed.
         self.success = success
-        # The task ID. Use this ID to call the GetImageTaskResult operation to query the results.
+        # The task ID, which is used to call the `GetImageTaskResult` operation to query the result.
         self.task_id = task_id
 
     def validate(self):

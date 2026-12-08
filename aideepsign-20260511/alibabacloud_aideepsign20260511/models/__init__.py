@@ -35,12 +35,27 @@ from ._create_watermark_embed_task_response import CreateWatermarkEmbedTaskRespo
 from ._create_watermark_extract_task_request import CreateWatermarkExtractTaskRequest
 from ._create_watermark_extract_task_response_body import CreateWatermarkExtractTaskResponseBody
 from ._create_watermark_extract_task_response import CreateWatermarkExtractTaskResponse
+from ._create_watermark_sign_task_request import CreateWatermarkSignTaskRequest
+from ._create_watermark_sign_task_response_body import CreateWatermarkSignTaskResponseBody
+from ._create_watermark_sign_task_response import CreateWatermarkSignTaskResponse
 from ._detect_aigc_image_request import DetectAigcImageRequest
 from ._detect_aigc_image_response_body import DetectAigcImageResponseBody
 from ._detect_aigc_image_response import DetectAigcImageResponse
 from ._detect_image_basic_info_request import DetectImageBasicInfoRequest
 from ._detect_image_basic_info_response_body import DetectImageBasicInfoResponseBody
 from ._detect_image_basic_info_response import DetectImageBasicInfoResponse
+from ._embed_multi_channel_text_watermark_request import EmbedMultiChannelTextWatermarkRequest
+from ._embed_multi_channel_text_watermark_response_body import EmbedMultiChannelTextWatermarkResponseBody
+from ._embed_multi_channel_text_watermark_response import EmbedMultiChannelTextWatermarkResponse
+from ._embed_streaming_text_watermark_request import EmbedStreamingTextWatermarkRequest
+from ._embed_streaming_text_watermark_response_body import EmbedStreamingTextWatermarkResponseBody
+from ._embed_streaming_text_watermark_response import EmbedStreamingTextWatermarkResponse
+from ._embed_text_watermark_request import EmbedTextWatermarkRequest
+from ._embed_text_watermark_response_body import EmbedTextWatermarkResponseBody
+from ._embed_text_watermark_response import EmbedTextWatermarkResponse
+from ._extract_text_watermark_request import ExtractTextWatermarkRequest
+from ._extract_text_watermark_response_body import ExtractTextWatermarkResponseBody
+from ._extract_text_watermark_response import ExtractTextWatermarkResponse
 from ._get_c2pa_sign_result_request import GetC2paSignResultRequest
 from ._get_c2pa_sign_result_response_body import GetC2paSignResultResponseBody
 from ._get_c2pa_sign_result_response import GetC2paSignResultResponse
@@ -68,6 +83,9 @@ from ._get_watermark_embed_task_result_response import GetWatermarkEmbedTaskResu
 from ._get_watermark_extract_task_result_request import GetWatermarkExtractTaskResultRequest
 from ._get_watermark_extract_task_result_response_body import GetWatermarkExtractTaskResultResponseBody
 from ._get_watermark_extract_task_result_response import GetWatermarkExtractTaskResultResponse
+from ._get_watermark_sign_task_result_request import GetWatermarkSignTaskResultRequest
+from ._get_watermark_sign_task_result_response_body import GetWatermarkSignTaskResultResponseBody
+from ._get_watermark_sign_task_result_response import GetWatermarkSignTaskResultResponse
 from ._pause_c2pa_bucket_sign_task_request import PauseC2paBucketSignTaskRequest
 from ._pause_c2pa_bucket_sign_task_response_body import PauseC2paBucketSignTaskResponseBody
 from ._pause_c2pa_bucket_sign_task_response import PauseC2paBucketSignTaskResponse
@@ -82,6 +100,7 @@ from ._verify_image_signature_response_body import VerifyImageSignatureResponseB
 from ._verify_image_signature_response import VerifyImageSignatureResponse
 from ._create_video_task_request import CreateVideoTaskRequestMedia
 from ._detect_aigc_image_response_body import DetectAigcImageResponseBodyBody
+from ._extract_text_watermark_response_body import ExtractTextWatermarkResponseBodyPointSummary
 from ._get_image_detection_task_result_response_body import GetImageDetectionTaskResultResponseBodyLabels
 from ._get_image_detection_task_result_response_body import GetImageDetectionTaskResultResponseBodyTamperBaseResultsAigc
 from ._get_image_detection_task_result_response_body import GetImageDetectionTaskResultResponseBodyTamperBaseResultsAips
@@ -136,12 +155,27 @@ __all__ = [
     CreateWatermarkExtractTaskRequest,
     CreateWatermarkExtractTaskResponseBody,
     CreateWatermarkExtractTaskResponse,
+    CreateWatermarkSignTaskRequest,
+    CreateWatermarkSignTaskResponseBody,
+    CreateWatermarkSignTaskResponse,
     DetectAigcImageRequest,
     DetectAigcImageResponseBody,
     DetectAigcImageResponse,
     DetectImageBasicInfoRequest,
     DetectImageBasicInfoResponseBody,
     DetectImageBasicInfoResponse,
+    EmbedMultiChannelTextWatermarkRequest,
+    EmbedMultiChannelTextWatermarkResponseBody,
+    EmbedMultiChannelTextWatermarkResponse,
+    EmbedStreamingTextWatermarkRequest,
+    EmbedStreamingTextWatermarkResponseBody,
+    EmbedStreamingTextWatermarkResponse,
+    EmbedTextWatermarkRequest,
+    EmbedTextWatermarkResponseBody,
+    EmbedTextWatermarkResponse,
+    ExtractTextWatermarkRequest,
+    ExtractTextWatermarkResponseBody,
+    ExtractTextWatermarkResponse,
     GetC2paSignResultRequest,
     GetC2paSignResultResponseBody,
     GetC2paSignResultResponse,
@@ -169,6 +203,9 @@ __all__ = [
     GetWatermarkExtractTaskResultRequest,
     GetWatermarkExtractTaskResultResponseBody,
     GetWatermarkExtractTaskResultResponse,
+    GetWatermarkSignTaskResultRequest,
+    GetWatermarkSignTaskResultResponseBody,
+    GetWatermarkSignTaskResultResponse,
     PauseC2paBucketSignTaskRequest,
     PauseC2paBucketSignTaskResponseBody,
     PauseC2paBucketSignTaskResponse,
@@ -183,6 +220,7 @@ __all__ = [
     VerifyImageSignatureResponse,
     CreateVideoTaskRequestMedia,
     DetectAigcImageResponseBodyBody,
+    ExtractTextWatermarkResponseBodyPointSummary,
     GetImageDetectionTaskResultResponseBodyLabels,
     GetImageDetectionTaskResultResponseBodyTamperBaseResultsAigc,
     GetImageDetectionTaskResultResponseBodyTamperBaseResultsAips,

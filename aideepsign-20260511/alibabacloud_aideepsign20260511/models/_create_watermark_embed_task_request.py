@@ -14,25 +14,23 @@ class CreateWatermarkEmbedTaskRequest(DaraModel):
         reserved: str = None,
         watermark_content: str = None,
     ):
-        # A reserved idempotency field. This field is not supported. Passing a value does not cause an error, but it does not produce an idempotency effect.
+        # The reserved idempotency field, which is currently not supported. Passing this field does not cause an error, but it does not take effect for idempotency.
         self.client_token = client_token
-        # The file type. Valid values:
-        # - image: image.
-        # - video: video.
-        # 
-        # The value must match the actual file type.
+        # The file type. Valid values: image, video, and audio. The value must match the actual file type. When the input is an audio file, the output is always in WAV format.
         # 
         # This parameter is required.
         self.file_type = file_type
-        # The URL of the file to be processed. Images and videos are supported. Only the HTTP and HTTPS protocols are supported. Videos must be no longer than 10 minutes and no larger than 100 MB.
+        # The URL of the file to be processed. The URL must be publicly accessible. Provide a presigned URL of an Alibaba Cloud OSS object in the same region as the called site (Hangzhou site -> regions in the Chinese mainland, Singapore site -> ap-southeast-1). For more information, see the request description.
         self.file_url = file_url
-        # The embedding strength. Valid values: 0 to 5. A higher strength provides better robustness but lower visual quality.
+        # The embedding strength. Valid values: integers from 0 to 3. A higher strength indicates better robustness but lower visual quality.
         # 
         # This parameter is required.
         self.level = level
-        # A reserved field. No valid values are available. Do not specify this parameter.
+        # The reserved field, which currently has no valid values. Do not pass this field when calling the operation.
         self.reserved = reserved
-        # The watermark content. The embedded content can be restored to the original text by calling the extraction operation.
+        # The content of the watermark. This text can be restored from the embedded output by calling the extraction operation.
+        # 
+        # This parameter is required.
         self.watermark_content = watermark_content
 
     def validate(self):

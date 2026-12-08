@@ -14,19 +14,19 @@ class CreateImageDefectDetectionTaskResponseBody(DaraModel):
         success: bool = None,
         task_id: str = None,
     ):
-        # The business error code. The value `OK` is returned if the request was successful.
+        # The business error code. The value `OK` is returned if the request is successful.
         self.code = code
-        # The HTTP status code. The value `200` is returned if the request was successful.
+        # The HTTP status code. The value `200` is returned if the request is successful.
         self.http_status_code = http_status_code
-        # The additional information. The value `success` is returned if the request was successful.
+        # The additional information. The value `success` is returned if the request is successful.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the call was successful. Valid values:
-        # - true: The call was successful.
+        # Indicates whether the call is successful. Valid values:
+        # - true: The call is successful.
         # - false: The call failed.
         self.success = success
-        # The defect detection task ID, used for subsequent queries through the GetImageDefectDetectionTaskResult operation.
+        # The ID of the defect detection task. You can use this ID to call the GetImageDefectDetectionTaskResult operation to query the task result.
         self.task_id = task_id
 
     def validate(self):

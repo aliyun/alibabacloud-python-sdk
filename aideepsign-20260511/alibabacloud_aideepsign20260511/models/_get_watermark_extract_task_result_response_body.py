@@ -18,28 +18,28 @@ class GetWatermarkExtractTaskResultResponseBody(DaraModel):
         task_id: str = None,
         watermark_content: str = None,
     ):
-        # The average extraction confidence, ranging from 0 to 1. This parameter is returned only when Status is succeeded.
+        # The average extraction confidence level. Valid values: 0 to 1. This parameter is returned only when Status is succeeded.
         self.avg_acc = avg_acc
         # The business error code. OK is returned if the request is successful.
         self.code = code
         # Indicates whether a watermark is detected.
         self.detected = detected
-        # The HTTP status code. 200 is returned if the request is successful.
+        # The HTTP status code. A value of 200 is returned if the request is successful.
         self.http_status_code = http_status_code
-        # The failure reason when the task fails. This parameter is returned only when Status is failed.
+        # The cause of the task failure. This parameter is returned only when Status is failed.
         self.message = message
         # Id of the request
         self.request_id = request_id
         # The task status. Valid values:
-        # - running: In progress.
-        # - succeeded: Completed.
-        # - failed: Failed.
+        # - running: The task is running.
+        # - succeeded: The task is completed.
+        # - failed: The task failed.
         self.status = status
         # Indicates whether the request is successful.
         self.success = success
-        # The dark watermark extraction task ID.
+        # The ID of the invisible watermark extraction task.
         self.task_id = task_id
-        # The extracted watermark content. This parameter is returned only when `Status` is `succeeded` and `Detected=true`.
+        # The extracted watermark content. This parameter is returned only when Status is succeeded and Detected is true.
         self.watermark_content = watermark_content
 
     def validate(self):

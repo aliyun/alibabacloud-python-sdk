@@ -9,7 +9,7 @@ class GetSensitiveScanResultRequest(DaraModel):
         self,
         task_id: str = None,
     ):
-        # The task ID returned by `CreateSensitiveScanTask`.
+        # The task ID, which is returned by `CreateSensitiveScanTask`.
         # 
         # This parameter is required.
         self.task_id = task_id

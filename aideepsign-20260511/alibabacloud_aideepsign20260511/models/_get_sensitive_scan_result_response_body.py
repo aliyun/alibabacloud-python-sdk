@@ -18,22 +18,19 @@ class GetSensitiveScanResultResponseBody(DaraModel):
         status: str = None,
         success: bool = None,
     ):
-        # The business error code. The value "OK" is returned when the request succeeds.
+        # The business error code. If the request is successful, "OK" is returned.
         self.code = code
-        # The HTTP status code. The value 200 is returned when the request succeeds.
+        # The HTTP status code. If the request is successful, 200 is returned.
         self.http_status_code = http_status_code
-        # The additional information. The value "success" is returned when the request succeeds.
+        # The additional information. If the request is successful, "success" is returned.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # The scan result. This parameter is returned only when the status is completed.
+        # The scan results. This parameter is returned only when the task status is `completed`.
         self.result = result
-        # The task status. Valid values:
-        # - running: The task is running.
-        # - completed: The task is completed.
-        # - terminated: The task is terminated or failed.
+        # The task status. Valid values: `running` (running), `completed` (completed), and `terminated` (terminated or failed).
         self.status = status
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -99,7 +96,7 @@ class GetSensitiveScanResultResponseBodyResult(DaraModel):
         self,
         oss_object_detail: main_models.GetSensitiveScanResultResponseBodyResultOssObjectDetail = None,
     ):
-        # The name of the scanned object.
+        # The scan object name.
         self.oss_object_detail = oss_object_detail
 
     def validate(self):
@@ -133,15 +130,15 @@ class GetSensitiveScanResultResponseBodyResultOssObjectDetail(DaraModel):
         risk_level_name: str = None,
         rule_list: List[main_models.GetSensitiveScanResultResponseBodyResultOssObjectDetailRuleList] = None,
     ):
-        # The name of the bucket to which the object belongs.
+        # **The name of the bucket to which the object belongs.**
         self.bucket_name = bucket_name
-        # The sensitive data category name.
+        # **The sensitive data category name.**
         self.category_name = category_name
-        # The name of the scanned object.
+        # **The name of the scanned object.**
         self.name = name
-        # The overall risk level name.
+        # **The overall risk level name.**
         self.risk_level_name = risk_level_name
-        # The list of sensitive data rules that are hit.
+        # The list of matched sensitive data rules.
         self.rule_list = rule_list
 
     def validate(self):

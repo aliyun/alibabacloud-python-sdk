@@ -19,15 +19,15 @@ class CancelC2paBucketSignTaskResponseBody(DaraModel):
         self.code = code
         # The HTTP status code.
         self.http_status_code = http_status_code
-        # The response message.
+        # The returned message.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # The stop processing status. CANCELING indicates that the stop process is being finalized. Repeated requests may return the completed CANCELED status.
+        # The cancellation status. A value of CANCELING indicates that the task is being canceled. Repeated requests may return the completed CANCELED status.
         self.status = status
         # Indicates whether the request was successful.
         self.success = success
-        # The ID of the bucket batch signing task.
+        # The ID of the batch bucket signing task.
         self.task_id = task_id
 
     def validate(self):

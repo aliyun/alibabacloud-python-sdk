@@ -14,17 +14,17 @@ class CreateWatermarkExtractTaskResponseBody(DaraModel):
         success: bool = None,
         task_id: str = None,
     ):
-        # The business error code. OK is returned if the request is successful.
+        # The business error code. If the request is successful, OK is returned.
         self.code = code
-        # The HTTP status code. `200` is returned if the request is successful.
+        # The **HTTP status code**. If the request is successful, `200` is returned.
         self.http_status_code = http_status_code
-        # The additional information. "success" is returned if the request is successful.
+        # The additional information. If the request is successful, "success" is returned.
         self.message = message
         # The request ID.
         self.request_id = request_id
         # Indicates whether the request is successful.
         self.success = success
-        # The dark watermark extraction task ID, which is used to call GetWatermarkExtractTaskResult to query the result.
+        # The ID of the invisible watermark extraction task. You can use this ID to call GetWatermarkExtractTaskResult to query the result.
         self.task_id = task_id
 
     def validate(self):

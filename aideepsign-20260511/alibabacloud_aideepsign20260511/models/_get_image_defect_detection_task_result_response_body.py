@@ -19,28 +19,28 @@ class GetImageDefectDetectionTaskResultResponseBody(DaraModel):
         success: bool = None,
         task_id: str = None,
     ):
-        # **The image abnormality reason.** This field is returned only when `Status` is `succeeded`.
+        # **The image abnormality reason.** This parameter is returned only when `Status` is `succeeded`.
         self.abnormality_reason = abnormality_reason
-        # **The image abnormality score.** The value ranges from 0 to 1. A higher value indicates a more severe image abnormality. This field is returned only when `Status` is `succeeded`.
+        # **The image abnormality score.** Valid values: 0 to 1. A higher value indicates a more severe image abnormality. This parameter is returned only when `Status` is `succeeded`.
         self.abnormality_score = abnormality_score
-        # **The business error code.** The value "OK" is returned for successful requests.
+        # **Business error code.** "OK" is returned if the request is successful.
         self.code = code
-        # **The HTTP status code.** The value 200 is returned for successful requests.
+        # **HTTP status code.** The value 200 is returned if the request is successful.
         self.http_status_code = http_status_code
-        # The failure reason. This field is returned only when `Status` is `failed`.
+        # The failure reason when the task fails. This parameter is returned only when `Status` is `failed`.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # The raw downstream detection result (JSON string). The `AbnormalityScore` and `AbnormalityReason` fields are parsed from this raw result. The raw result is retained for debugging and passing through newly added upstream fields.
+        # The original downstream detection result as a JSON string. `AbnormalityScore` and `AbnormalityReason` are parsed from this original result. The original result is retained for troubleshooting and to pass through new fields added by the upstream service.
         self.result = result
-        # The risk code. **This field is deprecated and has no meaning.** Determine whether an abnormality exists based on the AbnormalityScore, AbnormalityReason, and Result fields.
+        # The risk code. **[Deprecated]** This field is deprecated and meaningless. To determine whether an abnormality exists, check fields such as AbnormalityScore, AbnormalityReason, and Result.
         self.risk_code = risk_code
         # **The task status.** Valid values:
         # - `running`: The task is running.
         # - `succeeded`: The task is completed.
         # - `failed`: The task failed.
         self.status = status
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
         # **The task ID.**
         self.task_id = task_id

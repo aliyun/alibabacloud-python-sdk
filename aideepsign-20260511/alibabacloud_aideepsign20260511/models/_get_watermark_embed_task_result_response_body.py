@@ -16,25 +16,21 @@ class GetWatermarkEmbedTaskResultResponseBody(DaraModel):
         task_id: str = None,
         url: str = None,
     ):
-        # **The business error code.** The value OK is returned if the request is successful.
+        # **The business error code.** OK is returned if the request is successful.
         self.code = code
-        # **The HTTP status code.** The value 200 is returned if the request is successful.
+        # **The HTTP status code.** 200 is returned if the request is successful.
         self.http_status_code = http_status_code
-        # The failure reason when the task fails. This parameter is returned only when Status is failed.
+        # The cause of the task failure. This parameter is returned only when Status is failed.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # The task status. The processing time is approximately equal to the media duration. Valid values:
-        # - pending: The task is waiting.
-        # - running: The task is running.
-        # - succeeded: The task succeeded.
-        # - failed: The task failed.
+        # The task status. Valid values: pending, running, succeeded, and failed. The processing time is approximately equal to the media duration.
         self.status = status
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
-        # The invisible watermark embedding task ID.
+        # The ID of the invisible watermark embedding task.
         self.task_id = task_id
-        # The pre-signed URL for accessing the watermarked file. This parameter is returned only when Status is succeeded.
+        # The pre-signed URL of the watermarked file. This parameter is returned only when Status is succeeded.
         self.url = url
 
     def validate(self):

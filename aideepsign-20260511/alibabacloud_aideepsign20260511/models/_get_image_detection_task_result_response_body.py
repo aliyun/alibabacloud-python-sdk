@@ -21,31 +21,30 @@ class GetImageDetectionTaskResultResponseBody(DaraModel):
         tamper: main_models.GetImageDetectionTaskResultResponseBodyTamper = None,
         task_id: str = None,
     ):
-        # The business error code. The value "OK" is returned when the request succeeds.
+        # **Business error code**. If the request is successful, OK is returned.
         self.code = code
-        # The detection mode that was actually executed. Valid values:
-        # - aigc: AIGC only.
-        # - tamper: tamper detection.
-        # 
-        # This field is returned only when Status is succeeded.
+        # The actual detection mode executed. Valid values:
+        # - aigc: AIGC detection only.
+        # - tamper: Tampering detection.
+        # This parameter is returned only when Status is succeeded.
         self.detect_mode = detect_mode
-        # The HTTP status code. The value 200 is returned when the request succeeds.
+        # **HTTP status code**. If the request is successful, 200 is returned.
         self.http_status_code = http_status_code
-        # The list of detection result labels. This field is returned only when Status is succeeded and AIGC detection is included. The label values and confidence ranges vary depending on DetectMode. In aigc mode, AIGC generation identification labels are returned (see the table below). In tamper mode, aigc/aips labels are returned (confidence range: 0 to 1).
+        # The list of detection result labels. This parameter is returned only when Status is succeeded and AIGC detection is included. The label values and confidence ranges vary based on DetectMode. In aigc mode, AIGC generation identification labels are returned. In tamper mode, aigc or aips labels are returned with a confidence range of 0 to 1.
         self.labels = labels
-        # The additional information. The value "success" is returned when the request succeeds. The error message is returned when the task fails. This field is returned only when Status is failed.
+        # **Additional information**. If the request is successful, success is returned. If the task fails, the error message is returned. This parameter is returned only when Status is failed.
         self.message = message
         # The request ID.
         self.request_id = request_id
         # The task status. Valid values:
-        # - pending: waiting.
-        # - running: in progress.
-        # - succeeded: completed.
-        # - failed: failed.
+        # - pending: The task is waiting.
+        # - running: The task is running.
+        # - succeeded: The task is completed.
+        # - failed: The task failed.
         self.status = status
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
-        # The tamper detection result.
+        # **Tampering detection results**.
         self.tamper = tamper
         # The task ID.
         self.task_id = task_id
@@ -146,19 +145,19 @@ class GetImageDetectionTaskResultResponseBodyTamper(DaraModel):
         metadata_ai_source: str = None,
         risk_level: str = None,
     ):
-        # The AI visible watermark. This field is returned only in large model mode. It is empty in small model mode.
+        # The AI visible watermark. This parameter is generated only in large model mode and is empty in small model mode.
         self.ai_watermark = ai_watermark
-        # The basic algorithm detection results, including multi-dimensional detection scores and risk labels.
+        # **Basic algorithm detection results**, which include multi-dimensional detection scores and risk labels.
         self.base_results = base_results
         # The final conclusion.
         self.final_conclusion = final_conclusion
-        # The comprehensive analysis result from the large language model.
+        # The comprehensive analysis results of the large model.
         self.llm_result = llm_result
-        # The metadata AI flag. This field is always returned.
+        # The metadata AI flag. This parameter is always returned.
         self.metadata_ai_flag = metadata_ai_flag
-        # The source of the metadata AI flag. This field is returned only in large model mode. It is empty in small model mode.
+        # The source of the metadata AI flag. This parameter is generated only in large model mode and is empty in small model mode.
         self.metadata_ai_source = metadata_ai_source
-        # The determination result. This field is always returned.
+        # **Determination result**. This parameter is always returned.
         self.risk_level = risk_level
 
     def validate(self):
@@ -228,15 +227,15 @@ class GetImageDetectionTaskResultResponseBodyTamperBaseResults(DaraModel):
         ps_loc: main_models.GetImageDetectionTaskResultResponseBodyTamperBaseResultsPsLoc = None,
         recap: main_models.GetImageDetectionTaskResultResponseBodyTamperBaseResultsRecap = None,
     ):
-        # The AIGC detection result.
+        # **AIGC detection**.
         self.aigc = aigc
         # The AI post-processing detection score.
         self.aips = aips
         # The image type.
         self.img_type = img_type
-        # The PS tamper localization result.
+        # The PS tampering localization results.
         self.ps_loc = ps_loc
-        # The recapture/copy detection result.
+        # **Recapture/copy detection**.
         self.recap = recap
 
     def validate(self):
@@ -301,11 +300,11 @@ class GetImageDetectionTaskResultResponseBodyTamperBaseResultsRecap(DaraModel):
         risk: str = None,
         score: float = None,
     ):
-        # The recapture/copy detection result description.
+        # The description of the recapture/copy detection result.
         self.desc = desc
         # The recapture/copy dimension risk label.
         self.risk = risk
-        # The recapture/copy detection score. Value range: 0 to 1. A higher value indicates a greater likelihood of recapture or copying.
+        # **Recapture/copy detection score**. Valid values: 0 to 1. A higher value indicates a higher probability of recapture or copying.
         self.score = score
 
     def validate(self):
@@ -346,7 +345,7 @@ class GetImageDetectionTaskResultResponseBodyTamperBaseResultsPsLoc(DaraModel):
         desc: str = None,
         items: List[main_models.GetImageDetectionTaskResultResponseBodyTamperBaseResultsPsLocItems] = None,
     ):
-        # The PS tamper localization result description.
+        # The description of the PS tampering localization result.
         self.desc = desc
         # The list of tampered regions.
         self.items = items
@@ -391,9 +390,9 @@ class GetImageDetectionTaskResultResponseBodyTamperBaseResultsPsLocItems(DaraMod
         bbox: List[float] = None,
         score: float = None,
     ):
-        # The bounding box coordinates of the tampered region, in the format `[x1, y1, x2, y2]`.
+        # The bounding box coordinates of the tampered region, in the format of [x1, y1, x2, y2].
         self.bbox = bbox
-        # The tamper confidence of the region. Value range: 0 to 1.
+        # The tampering confidence of the region. Valid values: 0 to 1.
         self.score = score
 
     def validate(self):
@@ -429,11 +428,11 @@ class GetImageDetectionTaskResultResponseBodyTamperBaseResultsAips(DaraModel):
         risk: str = None,
         score: float = None,
     ):
-        # The AI post-processing detection result description.
+        # The description of the AI post-processing detection result.
         self.desc = desc
         # The local PS/AI editing dimension risk label.
         self.risk = risk
-        # The AI post-processing detection score. Value range: 0 to 1. A higher value indicates a greater likelihood of AI post-processing.
+        # The AI post-processing detection score. Valid values: 0 to 1. A higher value indicates a higher probability of AI post-processing.
         self.score = score
 
     def validate(self):
@@ -475,11 +474,11 @@ class GetImageDetectionTaskResultResponseBodyTamperBaseResultsAigc(DaraModel):
         risk: str = None,
         score: float = None,
     ):
-        # The AIGC detection result description.
+        # The description of the AIGC detection result.
         self.desc = desc
-        # The AIGC dimension risk label.
+        # **AIGC dimension risk label**.
         self.risk = risk
-        # The AIGC detection score. Value range: 0 to 1. A higher value indicates a greater likelihood of AI generation.
+        # The AIGC detection score. Valid values: 0 to 1. A higher value indicates a higher probability that the image is generated by AI.
         self.score = score
 
     def validate(self):
@@ -520,9 +519,9 @@ class GetImageDetectionTaskResultResponseBodyLabels(DaraModel):
         confidence: float = None,
         label: str = None,
     ):
-        # The confidence level. Value range: 0 to 1.
+        # The confidence level. Valid values: 0 to 1.
         self.confidence = confidence
-        # The detection label. When DetectMode is aigc, valid values are: risk_aigc (the image is suspected to be AIGC-generated), risk_fake (the image is suspected to be a composite image), risk_edit (the image is suspected to be AI-edited). When DetectMode is tamper, valid values are: aigc (AIGC detection score), aips (AI post-processing detection score).
+        # The detection label. When DetectMode is aigc, valid values are risk_aigc (the image is suspected to be generated by AIGC), risk_fake (the image is suspected to be a synthetic image), and risk_edit (the image is suspected to be edited by AI). When DetectMode is tamper, valid values are aigc (the AIGC detection score) and aips (the AI post-processing detection score).
         self.label = label
 
     def validate(self):

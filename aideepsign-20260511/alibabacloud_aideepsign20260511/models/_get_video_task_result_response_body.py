@@ -19,15 +19,15 @@ class GetVideoTaskResultResponseBody(DaraModel):
         task_id: str = None,
         videos: List[main_models.GetVideoTaskResultResponseBodyVideos] = None,
     ):
-        # **Business error code.** Returns "OK" if the request succeeds.
+        # **The business error code.** "OK" is returned if the request is successful.
         self.code = code
         # The HTTP status code.
         self.http_status_code = http_status_code
-        # The cause of the failure. This parameter is returned only when the task status is failed.
+        # The reason for the failure. This parameter is returned only when the task status is failed.
         self.message = message
         # Id of the request
         self.request_id = request_id
-        # The task status. Valid values: `running`, `succeeded`, and `failed`. Set the polling interval to at least 5 seconds.
+        # The node status. Valid values: running, succeeded, and failed. Poll the node status at a polling interval of no less than 5 seconds.
         self.status = status
         # Indicates whether the request is successful.
         self.success = success
@@ -112,9 +112,9 @@ class GetVideoTaskResultResponseBodyVideos(DaraModel):
         object_key: str = None,
         url: str = None,
     ):
-        # The OSS key of the output object.
+        # The OSS object key of the generated video.
         self.object_key = object_key
-        # The presigned download URL of the C2PA-signed object stored in OSS.
+        # The presigned download URL for the video stored in OSS after C2PA signing.
         self.url = url
 
     def validate(self):

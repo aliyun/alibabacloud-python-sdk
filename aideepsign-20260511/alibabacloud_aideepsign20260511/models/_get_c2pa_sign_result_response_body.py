@@ -13,6 +13,7 @@ class GetC2paSignResultResponseBody(DaraModel):
         failed_count: int = None,
         http_status_code: int = None,
         message: str = None,
+        object_key: str = None,
         report_file_url: str = None,
         report_object_key: str = None,
         request_id: str = None,
@@ -24,37 +25,39 @@ class GetC2paSignResultResponseBody(DaraModel):
         task_type: str = None,
         total_count: int = None,
     ):
-        # The business error code for the API call. OK is returned when the call succeeds.
+        # The business error code of the API call. `OK` is returned when the call succeeds.
         self.code = code
-        # The error code for task failure. This parameter is returned only when Status is FAILED.
+        # The error code for a failed task. This parameter is returned only when `Status` is `FAILED`.
         self.error_code = error_code
-        # The error message for task failure. This parameter is returned only when Status is FAILED.
+        # The error message for a failed task. This parameter is returned only when `Status` is `FAILED`.
         self.error_message = error_message
-        # The number of objects that failed to be signed, were skipped, or were terminated in the Bucket task. This parameter is returned only when the Bucket task is in the SUCCEEDED or CANCELED state.
+        # The number of objects that failed to be signed, were skipped, or were terminated in a bucket task. This parameter is returned only when the bucket task is in the `SUCCEEDED` or `CANCELED` state.
         self.failed_count = failed_count
-        # The HTTP status code. 200 is returned when the API call succeeds.
+        # The HTTP status code. `200` is returned when the API call succeeds.
         self.http_status_code = http_status_code
-        # The additional information. success is returned when the API call succeeds.
+        # The additional information. `success` is returned when the API call succeeds.
         self.message = message
-        # The temporary download URL returned when a Bucket task enters the CANCELED state and the JSON report is successfully generated. The report covers only the objects discovered before termination.
+        # The destination object key returned when the signing result is written to the user\"s bucket. This parameter is returned only when a single-file task succeeds.
+        self.object_key = object_key
+        # The temporary download URL returned when a bucket task enters the `CANCELED` state and the JSON report is successfully generated. The report covers only the objects discovered before the task was terminated.
         self.report_file_url = report_file_url
-        # The object key of the final standard JSON report for the Bucket task. This parameter is returned only when the Bucket task succeeds.
+        # The object key of the final standard JSON report for a bucket task. This parameter is returned only when the bucket task succeeds.
         self.report_object_key = report_object_key
         # The request ID of the OpenAPI call.
         self.request_id = request_id
-        # The temporary download URL of the signature file. This parameter is returned only when Status is SUCCEEDED.
+        # The temporary download URL of the signature file. This parameter is returned only when `Status` is `SUCCEEDED`.
         self.signed_file_url = signed_file_url
-        # The task status. Valid values: PROCESSING, SUCCEEDED, and FAILED.
+        # The task status. Valid values: `PROCESSING`, `SUCCEEDED`, and `FAILED`.
         self.status = status
-        # The number of successfully signed objects in the Bucket task. This parameter is returned only when the Bucket task is in the SUCCEEDED or CANCELED state.
+        # The number of successfully signed objects in a bucket task. This parameter is returned only when the bucket task is in the `SUCCEEDED` or `CANCELED` state.
         self.succeeded_count = succeeded_count
-        # Indicates whether the query call is successful. This value may still be true even if the task itself fails.
+        # Indicates whether the query call was successful. This value may still be `true` even if the task itself failed.
         self.success = success
         # The C2PA signing task ID.
         self.task_id = task_id
-        # The task type. Valid values: FILE and BUCKET.
+        # The task type. Valid values: `FILE` and `BUCKET`.
         self.task_type = task_type
-        # The total number of objects scanned by the Bucket task. This parameter is returned only when the Bucket task is in the SUCCEEDED or CANCELED state.
+        # The total number of objects scanned in a bucket task. This parameter is returned only when the bucket task is in the `SUCCEEDED` or `CANCELED` state.
         self.total_count = total_count
 
     def validate(self):
@@ -82,6 +85,9 @@ class GetC2paSignResultResponseBody(DaraModel):
 
         if self.message is not None:
             result['Message'] = self.message
+
+        if self.object_key is not None:
+            result['ObjectKey'] = self.object_key
 
         if self.report_file_url is not None:
             result['ReportFileUrl'] = self.report_file_url
@@ -134,6 +140,9 @@ class GetC2paSignResultResponseBody(DaraModel):
 
         if m.get('Message') is not None:
             self.message = m.get('Message')
+
+        if m.get('ObjectKey') is not None:
+            self.object_key = m.get('ObjectKey')
 
         if m.get('ReportFileUrl') is not None:
             self.report_file_url = m.get('ReportFileUrl')

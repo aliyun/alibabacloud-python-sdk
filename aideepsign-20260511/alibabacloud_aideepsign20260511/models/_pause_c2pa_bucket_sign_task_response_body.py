@@ -23,9 +23,9 @@ class PauseC2paBucketSignTaskResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # The pause processing status. PAUSING is returned if submitted files exist. Otherwise, PAUSED is returned.
+        # The pause processing status. The value is PAUSING if files have been submitted, or PAUSED otherwise.
         self.status = status
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
         # The bucket batch signing task ID.
         self.task_id = task_id

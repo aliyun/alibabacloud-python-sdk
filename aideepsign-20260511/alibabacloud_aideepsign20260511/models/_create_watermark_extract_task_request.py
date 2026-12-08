@@ -12,15 +12,15 @@ class CreateWatermarkExtractTaskRequest(DaraModel):
         file_url: str = None,
         reserved: str = None,
     ):
-        # A reserved idempotency field. Idempotency is not supported. Passing in a value does not cause an error, but it does not produce an idempotency effect.
+        # The reserved idempotency field. This field is not supported. Passing this field does not cause an error, but it does not produce an idempotency effect.
         self.client_token = client_token
-        # The file type. Valid values: `image` and `video`. The value must be the same as the `FileType` used when the watermark was embedded.
+        # The file type. Valid values: `image`, `video`, and `audio`. The value must be the same as the `FileType` used when the watermark was embedded.
         # 
         # This parameter is required.
         self.file_type = file_type
-        # The URL of the file from which the watermark is to be extracted. Images and videos are supported. Only the `http/https` protocol is supported. Videos must be no longer than 10 minutes and no larger than 100 MB.
+        # The URL of the file from which the watermark is to be extracted. Images, videos, and audio files are supported. Only HTTP and HTTPS protocols are supported. The maximum file size is 150 MB. **The URL must be publicly accessible. Provide a presigned URL of an Alibaba Cloud OSS object in the same region as the site you are calling (Hangzhou site -> regions in the Chinese mainland, Singapore site -> ap-southeast-1).**
         self.file_url = file_url
-        # A reserved field. No valid values are available. Do not pass in this parameter.
+        # The reserved field. No valid values are available. Do not pass this field when you call the operation.
         self.reserved = reserved
 
     def validate(self):

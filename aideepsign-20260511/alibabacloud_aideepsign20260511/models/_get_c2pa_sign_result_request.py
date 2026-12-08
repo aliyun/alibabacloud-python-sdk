@@ -9,7 +9,7 @@ class GetC2paSignResultRequest(DaraModel):
         self,
         task_id: str = None,
     ):
-        # The opaque task ID returned by CreateC2paSignTask, up to 64 characters in length.
+        # The opaque task ID returned by `CreateC2paSignTask`, which contains a maximum of 64 characters.
         # 
         # This parameter is required.
         self.task_id = task_id

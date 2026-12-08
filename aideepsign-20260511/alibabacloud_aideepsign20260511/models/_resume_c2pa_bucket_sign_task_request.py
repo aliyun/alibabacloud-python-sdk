@@ -9,7 +9,7 @@ class ResumeC2paBucketSignTaskRequest(DaraModel):
         self,
         task_id: str = None,
     ):
-        # The Bucket parent task ID returned by CreateC2paBucketSignTask.
+        # The parent task ID for the bucket returned by CreateC2paBucketSignTask.
         # 
         # This parameter is required.
         self.task_id = task_id

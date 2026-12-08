@@ -14,11 +14,11 @@ class CreateImageIncomeTaxDetectionTaskResponseBody(DaraModel):
         success: bool = None,
         task_id: str = None,
     ):
-        # The business error code. The value `OK` is returned if the request was successful.
+        # The business error code. `OK` is returned when the request is successful.
         self.code = code
-        # The HTTP status code. The value `200` is returned if the request was successful.
+        # The HTTP status code. `200` is returned when the request is successful.
         self.http_status_code = http_status_code
-        # The additional information. The value `success` is returned if the request was successful.
+        # The additional information. `success` is returned when the request is successful.
         self.message = message
         # The request ID.
         self.request_id = request_id
@@ -26,7 +26,7 @@ class CreateImageIncomeTaxDetectionTaskResponseBody(DaraModel):
         # - true: The call was successful.
         # - false: The call failed.
         self.success = success
-        # The income tax screenshot detection task ID. Use this ID to query the result by calling GetImageIncomeTaxDetectionTaskResult.
+        # The ID of the individual income tax screenshot detection task. This ID is used to query the task result by calling the GetImageIncomeTaxDetectionTaskResult operation.
         self.task_id = task_id
 
     def validate(self):

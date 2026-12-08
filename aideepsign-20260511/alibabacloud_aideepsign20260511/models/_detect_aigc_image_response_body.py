@@ -19,17 +19,17 @@ class DetectAigcImageResponseBody(DaraModel):
     ):
         # The list of AIGC detection result labels.
         self.body = body
-        # The business error code. The value `OK` is returned if the request is successful.
+        # The business error code. If the request is successful, OK is returned.
         self.code = code
-        # The HTTP status code. The value `200` is returned if the request is successful.
+        # The HTTP status code. If the request is successful, 200 is returned.
         self.http_status_code = http_status_code
-        # The additional information. The value `success` is returned if the request is successful.
+        # The additional information. If the request is successful, success is returned.
         self.message = message
         # The request ID.
         self.request_id = request_id
         # Indicates whether the call was successful. Valid values:
-        # - true: Successful.
-        # - false: Failed.
+        # - true: The call was successful.
+        # - false: The call failed.
         self.success = success
 
     def validate(self):
@@ -96,11 +96,11 @@ class DetectAigcImageResponseBodyBody(DaraModel):
         confidence: str = None,
         label: str = None,
     ):
-        # The confidence score. Value range: 0 to 1. A higher value indicates a higher probability.
+        # **Confidence score**. Valid values: 0 to 1. A larger value indicates a higher probability.
         self.confidence = confidence
-        # The detection label. Valid values:
-        # - `ai_generated`: AI-generated.
-        # - `non_ai_generated`: Not AI-generated.
+        # **Detection label**. Valid values:
+        # - ai_generated: AI-generated.
+        # - non_ai_generated: Non-AI-generated.
         self.label = label
 
     def validate(self):

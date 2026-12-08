@@ -1,3 +1,10 @@
+2026-12-08 Version: 2.2.0
+- Support API EmbedMultiChannelTextWatermark.
+- Support API EmbedStreamingTextWatermark.
+- Support API EmbedTextWatermark.
+- Support API ExtractTextWatermark.
+
+
 2026-11-06 Version: 2.0.2
 - Generated python 2026-05-11 for AIDeepSign.
 
