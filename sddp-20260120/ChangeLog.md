@@ -1,3 +1,7 @@
+2026-12-08 Version: 1.1.0
+- Support API ListAuditRiskRules.
+
+
 2026-11-17 Version: 1.0.8
 - Update API ListDataAssetAccounts: add response parameters Body.Items.$.Description.
 

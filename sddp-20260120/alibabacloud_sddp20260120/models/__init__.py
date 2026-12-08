@@ -22,6 +22,9 @@ from ._get_data_masking_column_count_response import GetDataMaskingColumnCountRe
 from ._get_instance_attribute_request import GetInstanceAttributeRequest
 from ._get_instance_attribute_response_body import GetInstanceAttributeResponseBody
 from ._get_instance_attribute_response import GetInstanceAttributeResponse
+from ._list_audit_risk_rules_request import ListAuditRiskRulesRequest
+from ._list_audit_risk_rules_response_body import ListAuditRiskRulesResponseBody
+from ._list_audit_risk_rules_response import ListAuditRiskRulesResponse
 from ._list_columns_request import ListColumnsRequest
 from ._list_columns_response_body import ListColumnsResponseBody
 from ._list_columns_response import ListColumnsResponse
@@ -82,6 +85,7 @@ from ._create_data_masking_rule_request import CreateDataMaskingRuleRequestUserL
 from ._delete_data_masking_rule_request import DeleteDataMaskingRuleRequestSubRuleList
 from ._get_data_masking_account_count_response_body import GetDataMaskingAccountCountResponseBodyAccountCount
 from ._get_data_masking_column_count_response_body import GetDataMaskingColumnCountResponseBodyColumnCount
+from ._list_audit_risk_rules_response_body import ListAuditRiskRulesResponseBodyItems
 from ._list_columns_response_body import ListColumnsResponseBodyItems
 from ._list_data_asset_accounts_response_body import ListDataAssetAccountsResponseBodyItems
 from ._list_data_masking_columns_response_body import ListDataMaskingColumnsResponseBodyItemsModelTags
@@ -124,6 +128,9 @@ __all__ = [
     GetInstanceAttributeRequest,
     GetInstanceAttributeResponseBody,
     GetInstanceAttributeResponse,
+    ListAuditRiskRulesRequest,
+    ListAuditRiskRulesResponseBody,
+    ListAuditRiskRulesResponse,
     ListColumnsRequest,
     ListColumnsResponseBody,
     ListColumnsResponse,
@@ -184,6 +191,7 @@ __all__ = [
     DeleteDataMaskingRuleRequestSubRuleList,
     GetDataMaskingAccountCountResponseBodyAccountCount,
     GetDataMaskingColumnCountResponseBodyColumnCount,
+    ListAuditRiskRulesResponseBodyItems,
     ListColumnsResponseBodyItems,
     ListDataAssetAccountsResponseBodyItems,
     ListDataMaskingColumnsResponseBodyItemsModelTags,

@@ -591,6 +591,128 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.get_instance_attribute_with_options_async(request, runtime)
 
+    def list_audit_risk_rules_with_options(
+        self,
+        request: main_models.ListAuditRiskRulesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListAuditRiskRulesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.alarm_source):
+            query['AlarmSource'] = request.alarm_source
+        if not DaraCore.is_null(request.current_page):
+            query['CurrentPage'] = request.current_page
+        if not DaraCore.is_null(request.handle_end_time):
+            query['HandleEndTime'] = request.handle_end_time
+        if not DaraCore.is_null(request.handle_start_time):
+            query['HandleStartTime'] = request.handle_start_time
+        if not DaraCore.is_null(request.handle_status):
+            query['HandleStatus'] = request.handle_status
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.product_code):
+            query['ProductCode'] = request.product_code
+        if not DaraCore.is_null(request.rule_category_id):
+            query['RuleCategoryId'] = request.rule_category_id
+        if not DaraCore.is_null(request.rule_category_ids):
+            query['RuleCategoryIds'] = request.rule_category_ids
+        if not DaraCore.is_null(request.rule_id):
+            query['RuleId'] = request.rule_id
+        if not DaraCore.is_null(request.rule_name):
+            query['RuleName'] = request.rule_name
+        if not DaraCore.is_null(request.warn_level):
+            query['WarnLevel'] = request.warn_level
+        if not DaraCore.is_null(request.warn_level_name):
+            query['WarnLevelName'] = request.warn_level_name
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListAuditRiskRules',
+            version = '2026-01-20',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListAuditRiskRulesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_audit_risk_rules_with_options_async(
+        self,
+        request: main_models.ListAuditRiskRulesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListAuditRiskRulesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.alarm_source):
+            query['AlarmSource'] = request.alarm_source
+        if not DaraCore.is_null(request.current_page):
+            query['CurrentPage'] = request.current_page
+        if not DaraCore.is_null(request.handle_end_time):
+            query['HandleEndTime'] = request.handle_end_time
+        if not DaraCore.is_null(request.handle_start_time):
+            query['HandleStartTime'] = request.handle_start_time
+        if not DaraCore.is_null(request.handle_status):
+            query['HandleStatus'] = request.handle_status
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.product_code):
+            query['ProductCode'] = request.product_code
+        if not DaraCore.is_null(request.rule_category_id):
+            query['RuleCategoryId'] = request.rule_category_id
+        if not DaraCore.is_null(request.rule_category_ids):
+            query['RuleCategoryIds'] = request.rule_category_ids
+        if not DaraCore.is_null(request.rule_id):
+            query['RuleId'] = request.rule_id
+        if not DaraCore.is_null(request.rule_name):
+            query['RuleName'] = request.rule_name
+        if not DaraCore.is_null(request.warn_level):
+            query['WarnLevel'] = request.warn_level
+        if not DaraCore.is_null(request.warn_level_name):
+            query['WarnLevelName'] = request.warn_level_name
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListAuditRiskRules',
+            version = '2026-01-20',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListAuditRiskRulesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_audit_risk_rules(
+        self,
+        request: main_models.ListAuditRiskRulesRequest,
+    ) -> main_models.ListAuditRiskRulesResponse:
+        runtime = RuntimeOptions()
+        return self.list_audit_risk_rules_with_options(request, runtime)
+
+    async def list_audit_risk_rules_async(
+        self,
+        request: main_models.ListAuditRiskRulesRequest,
+    ) -> main_models.ListAuditRiskRulesResponse:
+        runtime = RuntimeOptions()
+        return await self.list_audit_risk_rules_with_options_async(request, runtime)
+
     def list_columns_with_options(
         self,
         request: main_models.ListColumnsRequest,
