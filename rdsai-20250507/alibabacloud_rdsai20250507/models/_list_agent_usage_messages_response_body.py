@@ -13,7 +13,7 @@ class ListAgentUsageMessagesResponseBody(DaraModel):
         data: main_models.ListAgentUsageMessagesResponseBodyData = None,
         request_id: str = None,
     ):
-        # The settled message usage for the specified conversation. The usage type can be free, postpay, included, or mixed.
+        # The settled message usage of the specified conversation. The usage type can be free, postpay, included, or mixed.
         self.data = data
         # The unique identifier of the API request.
         self.request_id = request_id
@@ -54,7 +54,7 @@ class ListAgentUsageMessagesResponseBodyData(DaraModel):
     ):
         # The settled message usage records on the current page.
         self.items = items
-        # The cursor for the next page. This parameter is empty when the end of the list is reached.
+        # The cursor for the next page. This parameter is empty when the list ends.
         self.next_cursor = next_cursor
 
     def validate(self):
@@ -103,9 +103,9 @@ class ListAgentUsageMessagesResponseBodyDataItems(DaraModel):
         total_credits: str = None,
         usage_type: str = None,
     ):
-        # The UUID of the associated instant messaging (IM) channel. This parameter can be empty if there is no associated IM channel or if the channel is invisible to the caller.
+        # The UUID of the associated IM channel. This parameter is empty if there is no associated IM channel or if it is invisible to the caller.
         self.channel_id = channel_id
-        # The ID of the associated flow. This parameter can be empty if no visible association exists.
+        # The ID of the associated connection flow. This parameter is empty if there is no visible association.
         self.flow_id = flow_id
         # The execution completion time corresponding to the most recent usage settlement for the record. The time is recorded in UTC, with the date and time separated by T. Fractional seconds are allowed, and the time zone suffix is omitted.
         self.last_used_at = last_used_at
@@ -113,11 +113,11 @@ class ListAgentUsageMessagesResponseBodyDataItems(DaraModel):
         self.message_id = message_id
         # The list of model IDs that generated the usage.
         self.models = models
-        # The message source. A value of chat indicates a regular conversation, im indicates instant messaging, and scheduled_task indicates a scheduled task.
+        # The message source. A value of chat indicates a regular conversation, im indicates an IM message, and scheduled_task indicates a scheduled task.
         self.source = source
-        # The settled usage for the record, in credits, rounded to one decimal place.
+        # The settled usage of the record in credits, rounded to one decimal place.
         self.total_credits = total_credits
-        # The usage type. A value of free indicates free quota, postpay indicates pay-as-you-go, included indicates usage within a plan, and mixed indicates a combination of multiple usage types.
+        # The usage type. A value of free indicates free quota, postpay indicates pay-as-you-go billing, included indicates usage within a plan, and mixed indicates a combination of multiple usage types.
         self.usage_type = usage_type
 
     def validate(self):

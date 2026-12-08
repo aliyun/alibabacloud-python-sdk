@@ -17,7 +17,7 @@ class DescribeCommonSandboxTemplatesResponseBody(DaraModel):
     ):
         # A reserved parameter. You can ignore this parameter.
         self.max_results = max_results
-        # The token that specifies the starting position for the query. If you leave this parameter empty, the query starts from the beginning.
+        # The token that specifies the starting position for the query. Leave this parameter empty to start from the beginning.
         self.next_token = next_token
         # Id of the request
         self.request_id = request_id
@@ -84,7 +84,7 @@ class DescribeCommonSandboxTemplatesResponseBodyTemplates(DaraModel):
         self.default_cpu = default_cpu
         # The default disk space for sandboxes created by using this template.
         self.default_disk = default_disk
-        # The default memory size for sandboxes created by using this template, in Gi.
+        # The default memory size for sandboxes created by using this template. The unit is Gi.
         self.default_memory = default_memory
         # The default number of pre-warmed sandboxes.
         self.default_replicas = default_replicas

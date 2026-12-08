@@ -17,9 +17,9 @@ class ListAgentUsageMessagesRequest(DaraModel):
         # 
         # This parameter is required.
         self.conversation_id = conversation_id
-        # The cursor returned by the previous query.
+        # The NextCursor returned by the previous query.
         self.cursor = cursor
-        # The number of entries per page. Valid values: 1 to 100. Default value: 50.
+        # The number of items per page. Valid values: 1 to 100. Default value: 50.
         self.limit = limit
         # The model IDs, separated by commas. If a match is found, the total consumption of the conversation or message is displayed.
         self.model_ids = model_ids

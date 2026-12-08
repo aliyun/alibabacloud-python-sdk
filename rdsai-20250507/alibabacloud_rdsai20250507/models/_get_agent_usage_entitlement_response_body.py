@@ -13,9 +13,9 @@ class GetAgentUsageEntitlementResponseBody(DaraModel):
         data: main_models.GetAgentUsageEntitlementResponseBodyData = None,
         request_id: str = None,
     ):
-        # The current plan, free quota, and pay-as-you-go instances. If a subscription plan is active, the plan edition is returned. Otherwise, the free quota for the current month and available pay-as-you-go instances are returned. The credit value is returned as a string with one decimal place.
+        # The active subscription plan version if a subscription is active. Otherwise, the free quota and available pay-as-you-go instances for the current month, with credits returned as a string with one decimal place.
         self.data = data
-        # The ID of the request.
+        # The unique identifier of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -63,15 +63,15 @@ class GetAgentUsageEntitlementResponseBodyData(DaraModel):
         self.deducted_credits = deducted_credits
         # The list of available pay-as-you-go instance IDs.
         self.instance_ids = instance_ids
-        # The month to which the free quota belongs, in YYYY-MM format.
+        # The month to which the free quota belongs, in the YYYY-MM format.
         self.period = period
-        # The edition of the currently active subscription plan. For example, PRO indicates the Professional Edition.
+        # The version of the active subscription plan. For example, PRO indicates the Professional Edition.
         self.plan = plan
         # Indicates whether available pay-as-you-go instances exist.
         self.postpay_available = postpay_available
         # The remaining available free quota for the current month, in credits.
         self.remaining_credits = remaining_credits
-        # The date when the free quota is next reset, in YYYY-MM-DD format, calculated based on the time zone specified by Timezone.
+        # The next reset date for the free quota, in the YYYY-MM-DD format, calculated based on the specified time zone.
         self.reset_date = reset_date
         # The time zone used to calculate the free quota cycle.
         self.timezone = timezone

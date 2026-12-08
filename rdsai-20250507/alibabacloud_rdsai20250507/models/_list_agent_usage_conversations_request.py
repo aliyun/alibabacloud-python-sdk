@@ -14,17 +14,17 @@ class ListAgentUsageConversationsRequest(DaraModel):
         month: str = None,
         sources: str = None,
     ):
-        # The UUIDs of the IM channels. Separate multiple values with commas. This parameter takes effect only when the IM source is selected.
+        # The UUIDs of the IM channels. Separate multiple UUIDs with commas (,). This parameter takes effect only when the IM source is selected.
         self.channel_ids = channel_ids
-        # The NextCursor value returned from the previous query.
+        # The cursor returned from the previous query.
         self.cursor = cursor
         # The number of entries per page. Valid values: 1 to 100. Default value: 50.
         self.limit = limit
-        # The model IDs. Separate multiple values with commas. If a match is found, the total consumption of the session or message is displayed.
+        # The model IDs. Separate multiple IDs with commas (,). If a match is found, the total consumption of the session or message is displayed.
         self.model_ids = model_ids
         # The calendar month in the YYYY-MM format. If omitted, the current month is queried.
         self.month = month
-        # The usage sources. Valid values: chat, im, scheduled_task, and ai_post. Separate multiple values with commas.
+        # The sources. Valid values: chat, im, scheduled_task, and ai_post. Separate multiple values with commas (,).
         self.sources = sources
 
     def validate(self):

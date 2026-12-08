@@ -55,15 +55,15 @@ class GetAgentUsageOverviewResponseBodyData(DaraModel):
         total_credits: str = None,
         totals: main_models.GetAgentUsageOverviewResponseBodyDataTotals = None,
     ):
-        # The grouping dimension for usage trends. Valid values: source (source), model (model), or usage_type (usage type).
+        # The grouping dimension for usage trends. Valid values: source, model, and usage_type.
         self.group_by = group_by
-        # The month to which the usage belongs in YYYY-MM format.
+        # The month to which the usage belongs, in YYYY-MM format.
         self.month = month
         # The usage records grouped by day and the specified dimension.
         self.series = series
-        # The sum of free, pay-as-you-go, and plan-included usage for the specified month, measured in Credits.
+        # The sum of free, pay-as-you-go, and plan-included usage for the specified month, in Credits.
         self.total_credits = total_credits
-        # The Credits aggregated by usage type for the specified month.
+        # The Credit usage aggregated by usage type for the specified month.
         self.totals = totals
 
     def validate(self):
@@ -128,11 +128,11 @@ class GetAgentUsageOverviewResponseBodyDataTotals(DaraModel):
         included: str = None,
         postpay: str = None,
     ):
-        # The free quota deducted for the specified month, measured in Credits.
+        # The free quota deducted in the specified month, in Credits.
         self.free = free
-        # The settled plan-included usage for the specified month, measured in Credits.
+        # The settled plan-included usage for the specified month, in Credits.
         self.included = included
-        # The settled pay-as-you-go usage for the specified month, measured in Credits.
+        # The settled pay-as-you-go usage for the specified month, in Credits.
         self.postpay = postpay
 
     def validate(self):
@@ -174,11 +174,11 @@ class GetAgentUsageOverviewResponseBodyDataSeries(DaraModel):
         day: str = None,
         key: str = None,
     ):
-        # The settled usage for the grouping item on the specified day, measured in Credits.
+        # The settled daily usage for the grouping item, in Credits.
         self.credits = credits
-        # The date to which the usage belongs in YYYY-MM-DD format.
+        # The date to which the usage belongs, in YYYY-MM-DD format.
         self.day = day
-        # The grouping item. The value is determined by GroupBy. For example, when grouped by source, chat indicates a regular conversation.
+        # The grouping item. The value is determined by the GroupBy parameter. For example, when grouped by source, chat indicates a regular conversation.
         self.key = key
 
     def validate(self):

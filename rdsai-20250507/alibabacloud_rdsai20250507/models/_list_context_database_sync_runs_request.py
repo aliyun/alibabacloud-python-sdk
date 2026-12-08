@@ -14,7 +14,7 @@ class ListContextDatabaseSyncRunsRequest(DaraModel):
     ):
         # The job ID, which is a system-generated UUID.
         self.job_id = job_id
-        # The page number. Pages start from 1.
+        # The page number, starting from 1.
         self.page = page
         # The number of entries per page.
         self.page_size = page_size

@@ -27,7 +27,7 @@ class ListContextDatabaseSyncRunsResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -90,7 +90,7 @@ class ListContextDatabaseSyncRunsResponseBodyData(DaraModel):
         runs: List[main_models.ListContextDatabaseSyncRunsResponseBodyDataRuns] = None,
         total: int = None,
     ):
-        # The page number. Pages start from 1.
+        # The page number, starting from 1.
         self.page = page
         # The number of entries per page.
         self.page_size = page_size
@@ -152,6 +152,7 @@ class ListContextDatabaseSyncRunsResponseBodyDataRuns(DaraModel):
         cancel_requested_at: str = None,
         dry_run: bool = None,
         finished_at: str = None,
+        force: bool = None,
         job_config_version: int = None,
         job_id: str = None,
         job_name: str = None,
@@ -174,6 +175,8 @@ class ListContextDatabaseSyncRunsResponseBodyDataRuns(DaraModel):
         self.dry_run = dry_run
         # The end time.
         self.finished_at = finished_at
+        # Specifies whether this run is a forced resynchronization. Runs created before the forced resynchronization feature was released return false.
+        self.force = force
         # The configuration version number of the import job.
         self.job_config_version = job_config_version
         # The job ID, which is a system-generated UUID.
@@ -221,6 +224,9 @@ class ListContextDatabaseSyncRunsResponseBodyDataRuns(DaraModel):
 
         if self.finished_at is not None:
             result['FinishedAt'] = self.finished_at
+
+        if self.force is not None:
+            result['Force'] = self.force
 
         if self.job_config_version is not None:
             result['JobConfigVersion'] = self.job_config_version
@@ -276,6 +282,9 @@ class ListContextDatabaseSyncRunsResponseBodyDataRuns(DaraModel):
 
         if m.get('FinishedAt') is not None:
             self.finished_at = m.get('FinishedAt')
+
+        if m.get('Force') is not None:
+            self.force = m.get('Force')
 
         if m.get('JobConfigVersion') is not None:
             self.job_config_version = m.get('JobConfigVersion')
@@ -346,7 +355,7 @@ class ListContextDatabaseSyncRunsResponseBodyDataRunsSummary(DaraModel):
         self.skipped = skipped
         # The number of unchanged items.
         self.unchanged = unchanged
-        # The number of accepted uploads.
+        # The number of accepted items.
         self.upload_accepted = upload_accepted
         # The number of uploaded items.
         self.uploaded = uploaded

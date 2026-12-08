@@ -21,11 +21,11 @@ class GetContextDatabaseSyncDiscoveryTaskResponseBody(DaraModel):
         self.data = data
         # The HTTP status code.
         self.http_status_code = http_status_code
-        # The response message.
+        # The message.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -102,23 +102,23 @@ class GetContextDatabaseSyncDiscoveryTaskResponseBodyData(DaraModel):
         self.connection_id = connection_id
         # The number of containers.
         self.containers = containers
-        # The time when the task was created.
+        # The creation time.
         self.created_at = created_at
         # The error message.
         self.error = error
-        # The plug-in reference.
+        # The plugin reference.
         self.plugin_ref = plugin_ref
         # The number of scanned items.
         self.scanned = scanned
-        # The datasource config. The structure varies depending on the plug-in.
+        # The datasource config. The structure varies depending on the plugin.
         self.source_config = source_config
         # The data source ID, which is a system-generated UUID.
         self.source_id = source_id
-        # The discovery task status. Valid values: queued, running, succeeded, cancelled, and failed.
+        # The status of the discovery task. Valid values: queued, running, succeeded, cancelled, and failed. The queued status indicates that the task is enqueued for execution. This is a normal state when concurrent discovery tasks for the same data source reach the limit. Continue polling.
         self.state = state
         # The discovery task ID, which is a system-generated UUID.
         self.task_id = task_id
-        # The time when the task was last updated.
+        # The update time.
         self.updated_at = updated_at
 
     def validate(self):

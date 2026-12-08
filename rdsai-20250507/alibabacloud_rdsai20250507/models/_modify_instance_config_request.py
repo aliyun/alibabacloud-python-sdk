@@ -14,13 +14,13 @@ class ModifyInstanceConfigRequest(DaraModel):
         instance_name: str = None,
         region_id: str = None,
     ):
-        # The reserved parameter.
+        # A reserved parameter.
         self.branch_name = branch_name
-        # The idempotency parameter.
+        # The client token.
         self.client_token = client_token
-        # The name of the configuration item to modify. This parameter must be used together with ConfigValue.
+        # The name of the configuration item to be modified. This parameter must be used together with ConfigValue.
         self.config_name = config_name
-        # The value of the configuration item to modify. This parameter must be used together with ConfigName.
+        # The value of the configuration item to be modified. This parameter must be used together with ConfigName.
         self.config_value = config_value
         # The ID of the AI application instance.
         # 

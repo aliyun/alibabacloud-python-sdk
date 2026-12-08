@@ -11,7 +11,7 @@ class ModifyScheduledTaskResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The response message.
+        # The returned message.
         self.message = message
         # The request ID.
         self.request_id = request_id

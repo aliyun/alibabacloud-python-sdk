@@ -7541,6 +7541,12 @@ class Client(OpenApiClient):
     ) -> main_models.ListContextDatabaseSyncSourceTreeNodesResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.discovery_scope):
+            query['DiscoveryScope'] = request.discovery_scope
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.parent_key):
+            query['ParentKey'] = request.parent_key
         if not DaraCore.is_null(request.source_id):
             query['SourceId'] = request.source_id
         if not DaraCore.is_null(request.workspace_id):
@@ -7571,6 +7577,12 @@ class Client(OpenApiClient):
     ) -> main_models.ListContextDatabaseSyncSourceTreeNodesResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.discovery_scope):
+            query['DiscoveryScope'] = request.discovery_scope
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.parent_key):
+            query['ParentKey'] = request.parent_key
         if not DaraCore.is_null(request.source_id):
             query['SourceId'] = request.source_id
         if not DaraCore.is_null(request.workspace_id):
@@ -10035,6 +10047,8 @@ class Client(OpenApiClient):
             query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.dry_run):
             query['DryRun'] = request.dry_run
+        if not DaraCore.is_null(request.force):
+            query['Force'] = request.force
         if not DaraCore.is_null(request.job_id):
             query['JobId'] = request.job_id
         if not DaraCore.is_null(request.workspace_id):
@@ -10069,6 +10083,8 @@ class Client(OpenApiClient):
             query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.dry_run):
             query['DryRun'] = request.dry_run
+        if not DaraCore.is_null(request.force):
+            query['Force'] = request.force
         if not DaraCore.is_null(request.job_id):
             query['JobId'] = request.job_id
         if not DaraCore.is_null(request.workspace_id):
@@ -10115,6 +10131,10 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.client_token):
             query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.discovery_scope):
+            query['DiscoveryScope'] = request.discovery_scope
+        if not DaraCore.is_null(request.parent_key):
+            query['ParentKey'] = request.parent_key
         if not DaraCore.is_null(request.source_id):
             query['SourceId'] = request.source_id
         if not DaraCore.is_null(request.workspace_id):
@@ -10147,6 +10167,10 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.client_token):
             query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.discovery_scope):
+            query['DiscoveryScope'] = request.discovery_scope
+        if not DaraCore.is_null(request.parent_key):
+            query['ParentKey'] = request.parent_key
         if not DaraCore.is_null(request.source_id):
             query['SourceId'] = request.source_id
         if not DaraCore.is_null(request.workspace_id):

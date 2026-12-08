@@ -13,7 +13,7 @@ class DescribeCommonSandboxTemplatesRequest(DaraModel):
     ):
         # A reserved parameter. You can ignore this parameter.
         self.max_results = max_results
-        # The token that specifies the starting position for the query. If you leave this parameter empty, the query starts from the beginning.
+        # The token that specifies the starting position for the query. Leave this parameter empty to start from the beginning.
         self.next_token = next_token
         # The region ID.
         # 

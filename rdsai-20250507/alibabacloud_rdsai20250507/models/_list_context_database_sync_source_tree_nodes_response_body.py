@@ -91,7 +91,9 @@ class ListContextDatabaseSyncSourceTreeNodesResponseBody(DaraModel):
 class ListContextDatabaseSyncSourceTreeNodesResponseBodyData(DaraModel):
     def __init__(
         self,
+        children_discovered_at: str = None,
         discovered_at: str = None,
+        expanded: bool = None,
         extension: str = None,
         has_children: bool = None,
         kind: str = None,
@@ -101,8 +103,12 @@ class ListContextDatabaseSyncSourceTreeNodesResponseBodyData(DaraModel):
         title: str = None,
         unsupported_reason: str = None,
     ):
+        # The time when the most recent expansion and discovery of the direct child nodes of the node was completed. The time is in UTC and formatted as yyyy-MM-ddTHH:mm:ss.SSSZ. This field is empty if the nodes have not been expanded.
+        self.children_discovered_at = children_discovered_at
         # The discovery time.
         self.discovered_at = discovered_at
+        # Indicates whether the direct child nodes of the node have been expanded and discovered. A value of true indicates that the nodes have been expanded, and you can use DiscoveryScope=children to directly read the cache for this level. A value of false indicates that the nodes have not been expanded, and you must first initiate a children discovery task. This field does not indicate whether the cache is up to date.
+        self.expanded = expanded
         # The file name extension.
         self.extension = extension
         # Indicates whether the node has child nodes.
@@ -128,8 +134,14 @@ class ListContextDatabaseSyncSourceTreeNodesResponseBodyData(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.children_discovered_at is not None:
+            result['ChildrenDiscoveredAt'] = self.children_discovered_at
+
         if self.discovered_at is not None:
             result['DiscoveredAt'] = self.discovered_at
+
+        if self.expanded is not None:
+            result['Expanded'] = self.expanded
 
         if self.extension is not None:
             result['Extension'] = self.extension
@@ -159,8 +171,14 @@ class ListContextDatabaseSyncSourceTreeNodesResponseBodyData(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('ChildrenDiscoveredAt') is not None:
+            self.children_discovered_at = m.get('ChildrenDiscoveredAt')
+
         if m.get('DiscoveredAt') is not None:
             self.discovered_at = m.get('DiscoveredAt')
+
+        if m.get('Expanded') is not None:
+            self.expanded = m.get('Expanded')
 
         if m.get('Extension') is not None:
             self.extension = m.get('Extension')

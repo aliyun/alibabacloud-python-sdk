@@ -13,7 +13,7 @@ class ListAgentUsageConversationsResponseBody(DaraModel):
         data: main_models.ListAgentUsageConversationsResponseBodyData = None,
         request_id: str = None,
     ):
-        # The settled usage. Intelligent O&M usage is aggregated by TaskId, while usage from other sources is aggregated by session. The usage type can be free, postpay, included, or mixed.
+        # The settled usage. Intelligent O&M usage is aggregated by TaskId, and usage from other sources is aggregated by session. The usage type can be free, postpay, included, or mixed.
         self.data = data
         # The unique identifier of the API request.
         self.request_id = request_id
@@ -117,15 +117,15 @@ class ListAgentUsageConversationsResponseBodyDataItems(DaraModel):
         self.alert_time = alert_time
         # The UUID of the associated IM channel. This field can be empty if there is no association with an IM channel or if the channel is invisible to the caller.
         self.channel_id = channel_id
-        # The type of the visible IM channel. Valid values: dingtalk for DingTalk, feishu for Lark, and wechat for WeCom. This field is empty when the type is unknown.
+        # The type of the visible IM channel. Valid values: dingtalk (DingTalk), feishu (Lark), and wechat (WeCom). This field is empty if the type is unknown.
         self.channel_type = channel_type
         # The UUID of the session. Inspection or alert analysis records are identified by TaskId.
         self.conversation_id = conversation_id
-        # The ID of the associated connection flow. This field can be empty when there is no visible association.
+        # The ID of the associated flow. This field can be empty if there is no visible association.
         self.flow_id = flow_id
         # Indicates whether the associated scheduled task or IM channel is deleted. If deleted, you can still view the usage details, but the related redirect fields are empty. This field is not returned for other sources or when the association is missing.
         self.is_deleted = is_deleted
-        # The execution completion time corresponding to the most recent usage settlement for the record. The time is recorded in UTC, with the date and time separated by T. Fractional seconds are allowed, and the time zone suffix is omitted.
+        # The execution completion time corresponding to the most recent usage settlement of the record. The time is recorded in UTC, with the date and time separated by T. Fractional seconds are allowed, and the time zone suffix is omitted.
         self.last_used_at = last_used_at
         # The list of model IDs that generated the usage.
         self.models = models
@@ -135,19 +135,19 @@ class ListAgentUsageConversationsResponseBodyDataItems(DaraModel):
         self.record_type = record_type
         # The ID of the scheduled task associated with the current session. You can use this ID together with ConversationId to open the task run records.
         self.schedule_id = schedule_id
-        # The name of the scheduled task. This field is returned only for scheduled task sessions that are associated with tasks under the same primary account and application.
+        # The name of the scheduled task. This field is returned only for scheduled task sessions that are associated with tasks under the same Alibaba Cloud account and application.
         self.schedule_name = schedule_name
-        # The ID of the scheduled inspection plan. You can use this ID to navigate to the inspection report list of the plan. This field is empty for manual inspections.
+        # The ID of the scheduled inspection plan. You can use this ID to go to the inspection report list of the plan. This field is empty for manual inspections.
         self.scheduled_id = scheduled_id
-        # The usage source. Valid values: chat for regular conversations, im for IM, scheduled_task for scheduled tasks, and ai_post for inspection or alert analysis.
+        # The usage source. Valid values: chat (normal conversation), im (IM), scheduled_task (scheduled task), and ai_post (inspection or alert analysis).
         self.source = source
         # The time when the inspection record was generated, in UTC ISO 8601 format. You can use this time to locate the inspection report.
         self.started_at = started_at
         # The ID of the task executed by intelligent O&M.
         self.task_id = task_id
-        # The settled usage for the record, in credits, rounded to one decimal place.
+        # The settled usage of the record, in Credits. The value is rounded to one decimal place.
         self.total_credits = total_credits
-        # The usage type. Valid values: free for free quota, postpay for pay-as-you-go, included for usage within a plan, and mixed for a combination of multiple usage types.
+        # The usage type. Valid values: free (free quota), postpay (pay-as-you-go), included (usage within a plan), and mixed (multiple usage types).
         self.usage_type = usage_type
 
     def validate(self):

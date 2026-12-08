@@ -1,3 +1,16 @@
+2026-12-08 Version: 3.13.1
+- Update API GetContextDatabaseSyncRun: add response parameters Body.Data.Force.
+- Update API ListContextDatabaseSyncRuns: add response parameters Body.Data.Runs.$.Force.
+- Update API ListContextDatabaseSyncSourceTreeNodes: add request parameters DiscoveryScope.
+- Update API ListContextDatabaseSyncSourceTreeNodes: add request parameters PageSize.
+- Update API ListContextDatabaseSyncSourceTreeNodes: add request parameters ParentKey.
+- Update API ListContextDatabaseSyncSourceTreeNodes: add response parameters Body.Data.$.ChildrenDiscoveredAt.
+- Update API ListContextDatabaseSyncSourceTreeNodes: add response parameters Body.Data.$.Expanded.
+- Update API StartContextDatabaseSyncRun: add request parameters Force.
+- Update API StartContextDatabaseSyncSourceDiscovery: add request parameters DiscoveryScope.
+- Update API StartContextDatabaseSyncSourceDiscovery: add request parameters ParentKey.
+
+
 2026-12-04 Version: 3.13.0
 - Generated python 2025-05-07 for RdsAi.
 
