@@ -11,17 +11,17 @@ class DescribeGroupProductionsRequest(DaraModel):
         role_for: int = None,
         role_type: str = None,
     ):
-        # The language of the content within the response. Valid values:
+        # The language type of the received message. Valid values:
         # 
-        # *   **zh** (default)
-        # *   **en**
+        # - **zh** (default): Chinese.
+        # - **en**: English.
         self.lang = lang
-        # The ID of the user who switches from the current view to the destination view by using the management account.
+        # The user ID used when an administrator switches to the perspective of another member.
         self.role_for = role_for
-        # The type of the view. Valid values:
+        # The view type. Valid values:
         # 
-        # *  **0**  (default): the view of the current Alibaba Cloud account.
-        # *   **1**: the view of all accounts for the enterprise.
+        # - 0 (default): the view of the current Alibaba Cloud account.
+        # - 1: the view of all accounts within the enterprise.
         self.role_type = role_type
 
     def validate(self):

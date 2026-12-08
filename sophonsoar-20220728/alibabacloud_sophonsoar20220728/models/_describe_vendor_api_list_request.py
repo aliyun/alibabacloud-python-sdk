@@ -14,21 +14,21 @@ class DescribeVendorApiListRequest(DaraModel):
         product_code: str = None,
         vendor_code: str = None,
     ):
-        # The name of the Alibaba Cloud product interface, supporting fuzzy search.
+        # The name of the Alibaba Cloud product API. Fuzzy search is supported.
         self.api_name = api_name
-        # Keyword.
+        # The keyword.
         self.key_word = key_word
-        # The current page number for pagination. The default value is 1.
+        # The page number of the current page. Default value: 1.
         self.page_number = page_number
-        # The number of items per page when displaying paginated results. The default is 10.
+        # The number of entries per page. Default value: 10.
         self.page_size = page_size
-        # Vendor\\"s product identifier:
-        # - **waf**: Web Application Firewall.
+        # The product code of the vendor. Valid values:
+        # - **waf**: Web Application Firewall (WAF).
         # - **cfw**: Cloud Firewall.
         self.product_code = product_code
-        # Vendor code:
+        # The vendor code. Valid values:
         # - **Tencent**: Tencent.
-        # - **HUAWEICLOUD**: Huawei.
+        # - **HUAWEICLOUD:** Huawei.
         # - **Azure**: Microsoft Azure.
         # - **AWS**: Amazon Web Services.
         # - **Chaitin**: Chaitin.

@@ -21,51 +21,46 @@ class RunNotifyComponentWithEmailRequest(DaraModel):
         role_type: str = None,
         subject: str = None,
     ):
-        # The name of the component action.
+        # The action name of the component.
         # 
         # This parameter is required.
         self.action_name = action_name
-        # The ID of the asset that is used to send the email.
-        # 
-        # > Call the [DescribeComponentAssets](~~DescribeComponentAssets~~) operation to obtain this parameter.
+        # The resource instance ID of the email sender.
+        # >You can call the [DescribeComponentAssets](~~DescribeComponentAssets~~) operation to obtain this parameter.
         self.asset_id = asset_id
-        # The name of the playbook component.
+        # The component name of the playbook.
         # 
         # This parameter is required.
         self.component_name = component_name
-        # The body of the email.
+        # The email body.
         # 
         # This parameter is required.
         self.content = content
         # The language of the request and response. Valid values:
-        # 
         # - **zh** (default): Chinese
-        # 
         # - **en**: English
         self.lang = lang
-        # The name of the playbook node.
+        # The node name of the playbook.
         # 
         # This parameter is required.
         self.node_name = node_name
-        # The UUID of the playbook.
-        # 
-        # > Call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
+        # The playbook UUID.
+        # >You can call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.playbook_uuid = playbook_uuid
-        # A list of email addresses.
+        # The list of email addresses.
         # 
         # This parameter is required.
         self.receivers = receivers
-        # The UID of the member whose data an administrator wants to access.
+        # The user ID of the member to which the administrator switches the view.
         self.role_for = role_for
         # The view type. Valid values:
         # 
-        # - 0: The view of the current Alibaba Cloud account.
-        # 
-        # - 1: The view of all accounts that belong to the enterprise.
+        # - 0: the view of the current Alibaba Cloud account.
+        # - 1: the view of all accounts within the enterprise.
         self.role_type = role_type
-        # The title of the email.
+        # The email subject.
         # 
         # This parameter is required.
         self.subject = subject

@@ -22,63 +22,53 @@ class RunNotifyComponentWithMessageCenterRequest(DaraModel):
         role_for: int = None,
         role_type: str = None,
     ):
-        # The name of the playbook action.
+        # The action name of the playbook.
         # 
         # This parameter is required.
         self.action_name = action_name
-        # The ID of the user who receives the message.
+        # The user ID of the message recipient.
         # 
         # This parameter is required.
         self.aliuid = aliuid
-        # The ID of the asset. This parameter is deprecated.
+        # **[Deprecated]** The resource instance ID. This parameter is deprecated and no longer used.
         self.asset_id = asset_id
-        # A collection of channel types. If you do not specify this parameter, messages are sent through all channels by default.
+        # The list of channel types. If this parameter is not specified, messages are sent through all channels configured for the message event. By default, this parameter is left empty.
         self.channel_type_list = channel_type_list
-        # The name of the playbook component.
+        # The component name of the playbook.
         # 
         # This parameter is required.
         self.component_name = component_name
-        # The ID of the message event in Message Center. Valid values:
-        # 
-        # - yundun_soar_incident_generate: An event is generated.
-        # 
-        # - yundun_soar_alert_generate: An alert is generated.
-        # 
-        # - yundun_soar_incident_update: An event is updated.
+        # The message event ID. Valid values:
+        # - yundun_soar_incident_generate: incident generation
+        # - yundun_soar_alert_generate: alert generation
+        # - yundun_soar_incident_update: incident update
         # 
         # This parameter is required.
         self.event_id = event_id
-        # The language of the request and response. Valid values:
-        # 
+        # The language type for the request and response messages. Valid values:
         # - **zh** (default): Chinese
-        # 
         # - **en**: English
         self.lang = lang
-        # The name of the playbook node.
+        # The node name of the playbook.
         # 
         # This parameter is required.
         self.node_name = node_name
-        # The template parameters for the message event.
-        # 
-        # - Event generation: aliyunUID, incidentName, incidentID, startTime
-        # 
+        # The template parameters of the message event.
+        # - Incident generation: aliyunUID, incidentName, incidentID, startTime
         # - Alert generation: aliyunUID, alertName, alertID, startTime
-        # 
-        # - Event update: aliyunUID, incidentName, incidentID, startTime, endTime, status, level
+        # - Incident update: aliyunUID, incidentName, incidentID, startTime, endTime, status, level
         self.params = params
         # The UUID of the playbook.
-        # 
-        # > Call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain the value of this parameter.
+        # >You can call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.playbook_uuid = playbook_uuid
-        # The user ID of the member. This parameter is used when an administrator calls the operation on behalf of a member.
+        # The user ID of the member to which the administrator switches the view.
         self.role_for = role_for
         # The view type. Valid values:
         # 
-        # - 0 (default): The view of the current Alibaba Cloud account.
-        # 
-        # - 1: The view of all accounts that belong to the enterprise.
+        # - 0 (default): the view of the current Alibaba Cloud account.
+        # - 1: the view of all accounts within the enterprise.
         self.role_type = role_type
 
     def validate(self):

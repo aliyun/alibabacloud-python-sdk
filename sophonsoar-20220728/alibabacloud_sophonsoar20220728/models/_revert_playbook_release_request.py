@@ -11,21 +11,17 @@ class RevertPlaybookReleaseRequest(DaraModel):
         play_release_id: int = None,
         playbook_uuid: str = None,
     ):
-        # Specifies whether to publish the playbook after the rollback.
-        # 
-        # - **true** (default): Publishes the playbook after the rollback.
-        # 
-        # - **false**: Rolls back the playbook without publishing it.
+        # Specifies whether to publish the version directly after the rollback.
+        # - **true** (default): Publish and roll back.
+        # - **false**: Only roll back without publishing.
         self.is_publish = is_publish
-        # The ID of the published playbook version.
-        # 
-        # > Call the [DescribePlaybookReleases](~~DescribePlaybookReleases~~) operation to obtain this parameter.
+        # The ID of the playbook release version.
+        # >You can call the [DescribePlaybookReleases](~~DescribePlaybookReleases~~) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.play_release_id = play_release_id
         # The UUID of the playbook.
-        # 
-        # > Call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
+        # >You can call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.playbook_uuid = playbook_uuid

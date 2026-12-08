@@ -17,8 +17,7 @@ class DeletePlaybookRequest(DaraModel):
         # - **en**: English.
         self.lang = lang
         # The UUID of the playbook.
-        # 
-        # > Call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
+        # You can call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.playbook_uuid = playbook_uuid

@@ -12,27 +12,22 @@ class ComparePlaybooksRequest(DaraModel):
         old_playbook_release_id: int = None,
         playbook_uuid: str = None,
     ):
-        # The language of the request and response.
-        # 
+        # The language of the request and response. Valid values:
         # - **zh** (default): Chinese
-        # 
         # - **en**: English
         self.lang = lang
-        # The UUID of the second published version for comparison.
-        # 
-        # > To obtain the UUID of a historical version, call the [DescribePlaybookReleases](~~DescribePlaybookReleases~~) operation. The system automatically generates a UUID for a new version.
+        # The UUID of the second published version used for comparison.
+        # You can call the [DescribePlaybookReleases](~~DescribePlaybookReleases~~) operation to obtain this parameter for historical versions. The system automatically generates this parameter for newly published versions.
         # 
         # This parameter is required.
         self.new_playbook_release_id = new_playbook_release_id
-        # The UUID of the first published version for comparison.
-        # 
-        # > To obtain the UUID of a historical version, call the [DescribePlaybookReleases](~~DescribePlaybookReleases~~) operation. The system automatically generates a UUID for a new version.
+        # The UUID of the first published version used for comparison.
+        # You can call the [DescribePlaybookReleases](~~DescribePlaybookReleases~~) operation to obtain this parameter for historical versions. The system automatically generates this parameter for newly published versions.
         # 
         # This parameter is required.
         self.old_playbook_release_id = old_playbook_release_id
         # The UUID of the playbook.
-        # 
-        # > Call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
+        # You can call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.playbook_uuid = playbook_uuid

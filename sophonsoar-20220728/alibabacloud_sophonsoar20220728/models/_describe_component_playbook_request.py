@@ -16,9 +16,8 @@ class DescribeComponentPlaybookRequest(DaraModel):
         # 
         # - **en**: English.
         self.lang = lang
-        # The UUID of the component playbook.
-        # 
-        # > Call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
+        # The UUID of the playbook.
+        # You can call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to retrieve this parameter.
         # 
         # This parameter is required.
         self.playbook_uuid = playbook_uuid

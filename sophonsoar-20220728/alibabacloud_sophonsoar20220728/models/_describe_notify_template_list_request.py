@@ -11,17 +11,19 @@ class DescribeNotifyTemplateListRequest(DaraModel):
         role_for: int = None,
         role_type: str = None,
     ):
-        # The language of the content within the request and the response. Valid values:
+        # The language type for the request and response messages. Valid values:
         # 
-        # *   **zh** (default): Chinese.
-        # *   **en**: English.
+        # - **zh** (default): Chinese.
+        # 
+        # - **en**: English.
         self.lang = lang
-        # The ID of the user who switches from the current view to the destination view by using the management account.
+        # The user ID used when an administrator switches to the perspective of another member.
         self.role_for = role_for
-        # The type of the view. Default value: 0. Valid values:
+        # The view type. Default value: 0. Valid values:
         # 
-        # *   0: the view of the current Alibaba Cloud account.
-        # *   1: the view of all accounts for the enterprise.
+        # - 0: the view of the current Alibaba Cloud account.
+        # - 1: the view of all accounts within the enterprise.
+        # Note: The actual value of this parameter is an integer in string format (such as "0" or "1"). Pass a string value instead of an integer type.
         self.role_type = role_type
 
     def validate(self):

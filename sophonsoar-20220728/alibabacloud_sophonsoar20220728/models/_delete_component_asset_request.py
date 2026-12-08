@@ -11,8 +11,7 @@ class DeleteComponentAssetRequest(DaraModel):
         lang: str = None,
     ):
         # The asset ID of the component.
-        # 
-        # > Call the [DescribeComponentAssets](~~DescribeComponentAssets~~) operation to obtain this parameter.
+        # >Call the [DescribeComponentAssets](~~DescribeComponentAssets~~) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.asset_id = asset_id

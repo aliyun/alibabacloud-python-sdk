@@ -10,15 +10,15 @@ class DescribeFieldRequest(DaraModel):
         lang: str = None,
         query_key: str = None,
     ):
-        # The language of the request and response messages. Valid values:
+        # The language of the request and response. Valid values:
         # 
         # - **zh** (default): Chinese.
         # 
         # - **en**: English.
         self.lang = lang
-        # The key of the global configuration. Valid value:
+        # The key of the global configuration. Valid values:
         # 
-        # - **soar_filed_tags**: Obtains the input field template for a playbook.
+        # - **soar_filed_tags**: retrieves the input template for playbooks.
         # 
         # This parameter is required.
         self.query_key = query_key

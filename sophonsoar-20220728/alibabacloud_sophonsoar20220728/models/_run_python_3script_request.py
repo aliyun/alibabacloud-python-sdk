@@ -13,15 +13,16 @@ class RunPython3ScriptRequest(DaraModel):
         python_script: str = None,
         python_version: str = None,
     ):
-        # The name of the playbook node.
+        # The name of the node in the playbook.
         self.node_name = node_name
         # The input parameters for the Python 3 script.
         self.params = params
         # The UUID of the playbook.
-        # 
-        # > Call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
+        # > You can call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
+        # >
+        # > When you call this operation, you must specify both PlaybookUuid and NodeName to locate the Python 3 node to be executed in the playbook.
         self.playbook_uuid = playbook_uuid
-        # The Python 3 script.
+        # The Python 3 script. The entry function of the script must be named execute with the signature execute(params), where params is the dictionary parsed from the Params parameter (a JSON string). The script must return a tuple of (success, message, data), which indicates whether the execution is successful, the prompt message, and the returned data.
         self.python_script = python_script
         # The Python version.
         self.python_version = python_version

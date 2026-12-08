@@ -20,57 +20,50 @@ class RunNotifyComponentWithWebhookRequest(DaraModel):
         secret: str = None,
         webhook: str = None,
     ):
-        # The name of the playbook action.
+        # The action name of the playbook.
         # 
         # This parameter is required.
         self.action_name = action_name
-        # The ID of the resource. This parameter is deprecated and no longer used.
+        # The resource instance ID. This parameter is deprecated and no longer used.
         self.asset_id = asset_id
-        # The name of the playbook component.
+        # The component name of the playbook.
         # 
         # This parameter is required.
         self.component_name = component_name
-        # The content of the message sent by the webhook of the DingTalk group robot.
+        # The message body sent by the DingTalk group robot webhook.
         # 
         # This parameter is required.
         self.content = content
-        # The language of the request and response. Valid values:
-        # 
+        # The language type for the request and response messages. Valid values:
         # - **zh** (default): Chinese.
-        # 
         # - **en**: English.
         self.lang = lang
-        # The message type of the webhook. Valid values:
-        # 
+        # The webhook message type. Valid values:
         # - text
-        # 
         # - markdown
-        # 
         # - actionCard
         # 
         # This parameter is required.
         self.msg_type = msg_type
-        # The name of the playbook node.
+        # The node name of the playbook.
         # 
         # This parameter is required.
         self.node_name = node_name
         # The UUID of the playbook.
-        # 
-        # > Call the [DescribePlaybooks](https://help.aliyun.com/document_detail/3000306.html) operation to obtain this parameter.
+        # >You can call the [DescribePlaybooks](https://help.aliyun.com/document_detail/3000306.html) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.playbook_uuid = playbook_uuid
-        # The UID of the member that the administrator wants to switch to.
+        # The user ID of the member whose perspective the administrator switches to.
         self.role_for = role_for
         # The view type. Valid values:
         # 
         # - 0 (default): the view of the current Alibaba Cloud account.
-        # 
-        # - 1: the view of all accounts that belong to the enterprise.
+        # - 1: the view of all accounts within the enterprise.
         self.role_type = role_type
-        # The secret key for the webhook of the DingTalk group robot. This parameter is deprecated and no longer used.
+        # The DingTalk group robot webhook message secret. This parameter is deprecated and no longer used.
         self.secret = secret
-        # The IDs of the DingTalk robots. Obtain the IDs on the robot management page in Message Center.
+        # The collection of robot IDs configured on the Message Center - Robot Receiving Management page. Currently, only DingTalk robot type is supported.
         # 
         # This parameter is required.
         self.webhook = webhook

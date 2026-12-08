@@ -14,16 +14,16 @@ class TriggerSophonPlaybookRequest(DaraModel):
         trigger_type: str = None,
         uuid: str = None,
     ):
-        # The idempotency token.
+        # The client token that is used to ensure the idempotence of the request.
         self.client_token = client_token
-        # The name of the command that you want to trigger.
-        # >You can call the [DescribeSophonCommands](~~DescribeSophonCommands~~) operation to obtain this parameter.
+        # The name of the command to trigger.
+        # >You can call the [DescribeSophonCommands](~~DescribeSophonCommands~~) operation to obtain the value of this parameter.
         self.command_name = command_name
         # The input parameters for triggering the command or playbook.
         # 
         # This parameter is required.
         self.input_params = input_params
-        # The custom ID of the task. If you do not specify this parameter when triggering a playbook, a random ID is generated. This ID is used for troubleshooting.
+        # The custom ID of the business. If you do not specify this parameter when triggering a playbook, a random ID is generated for troubleshooting.
         self.sophon_task_id = sophon_task_id
         # The trigger type. Valid values:
         # 
@@ -31,7 +31,7 @@ class TriggerSophonPlaybookRequest(DaraModel):
         # - **playbook**: Triggers a playbook task.
         self.trigger_type = trigger_type
         # The UUID of the playbook.
-        # >You can call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
+        # >You can call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain the value of this parameter.
         self.uuid = uuid
 
     def validate(self):

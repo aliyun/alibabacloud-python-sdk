@@ -10,14 +10,12 @@ class DescribeComponentAssetsRequest(DaraModel):
         component_name: str = None,
         lang: str = None,
     ):
-        # The component name.
+        # The name of the component, such as python3, sts_openapi, sophon_common_hsf, or AliyunCloudOpenAPI. You can obtain the component name by calling the DescribeComponentList operation. When you call this operation, you must provide the PlaybookUuid of the playbook.
         # 
         # This parameter is required.
         self.component_name = component_name
-        # The language of the request and response.
-        # 
+        # The language of the request and response. Valid values:
         # - **zh**: Chinese
-        # 
         # - **en**: English
         self.lang = lang
 

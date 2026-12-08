@@ -14,31 +14,27 @@ class DescribeOpenApiListRequest(DaraModel):
         role_for: int = None,
         role_type: str = None,
     ):
-        # The API name.
+        # The name of the API.
         self.api_name = api_name
-        # The API version number.
-        # 
-        # > Call the [DescribeGroupProductions](~~DescribeGroupProductions~~) API to get this parameter.
+        # The version number of the API.
+        # >Call the [DescribeGroupProductions](~~DescribeGroupProductions~~) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.api_version = api_version
-        # The language type for requests and responses. The default value is **zh**. Values:
-        # 
+        # The language type for requests and responses. Default value: **zh**. Valid values:
         # - **zh**: Chinese
-        # 
         # - **en**: English
         self.lang = lang
-        # The POP CODE of the Alibaba Cloud product API.
+        # The POP code of the Alibaba Cloud product API.
         # 
         # This parameter is required.
         self.pop_code = pop_code
-        # The user ID of the member whose perspective the administrator switches to.
+        # The user ID used when an administrator switches to the perspective of another member.
         self.role_for = role_for
-        # The view type. The default is 0. Values:
+        # The view type. Default value: 0. Valid values:
         # 
-        # - 0: Current Alibaba Cloud account view.
-        # 
-        # - 1: View of all accounts under the enterprise.
+        # - 0: the view of the current Alibaba Cloud account.
+        # - 1: the view of all accounts within the enterprise.
         self.role_type = role_type
 
     def validate(self):

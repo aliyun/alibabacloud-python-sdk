@@ -11,8 +11,8 @@ class VerifyPlaybookRequest(DaraModel):
         task_flow: str = None,
     ):
         # The UUID of the playbook.
-        # 
-        # > Call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
+        # >Call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
+        # Note: You must specify at least one of PlaybookUuid and TaskFlow. You can call the DescribePlaybooks operation to obtain a valid PlaybookUuid.
         self.playbook_uuid = playbook_uuid
         # The XML configuration of the playbook.
         self.task_flow = task_flow

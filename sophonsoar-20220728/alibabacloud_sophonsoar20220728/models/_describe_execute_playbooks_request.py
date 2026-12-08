@@ -13,37 +13,27 @@ class DescribeExecutePlaybooksRequest(DaraModel):
         playbook_name: str = None,
         uuid: str = None,
     ):
-        # The entity type of the input parameter for the playbook. To query multiple entity types, separate them with commas.
-        # 
+        # The entity types of the playbook input parameters. To query multiple entity types, separate them with commas. Valid values:
         # - **ip**: IP entity.
-        # 
-        # - **file**: file entity.
-        # 
-        # - **process**: process entity.
-        # 
-        # - **incident**: event entity.
+        # - **file**: File entity.
+        # - **process**: Process entity.
+        # - **incident**: Incident entity.
         self.input_mode = input_mode
         # The language of the request and response. Valid values:
         # 
-        # - **zh** (default): Chinese
-        # 
-        # - **en**: English
+        # - **zh** (default): Chinese.
+        # - **en**: English.
         self.lang = lang
-        # The type of the input parameter for the playbook.
-        # 
+        # The input parameter type of the playbook. Valid values:
         # - **template-ip**: IP request template.
-        # 
-        # - **template-file**: file request template.
-        # 
-        # - **template-process**: process request template.
-        # 
-        # - **custom**: custom parameter.
+        # - **template-file**: File request template.
+        # - **template-process**: Process request template.
+        # - **custom**: Custom parameter.
         self.param_type = param_type
         # The name of the playbook. Fuzzy search is supported.
         self.playbook_name = playbook_name
         # The UUID of the playbook.
-        # 
-        # > Call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
+        # >You can call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
         self.uuid = uuid
 
     def validate(self):

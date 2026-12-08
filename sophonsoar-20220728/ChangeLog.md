@@ -1,3 +1,7 @@
+2026-12-08 Version: 4.0.3
+- Update API DescribeProcessTasks: add response parameters Body.ProcessTasks.$.ProtectionConfig.
+
+
 2026-09-01 Version: 4.0.2
 - Update API DescribeProcessStatistics: add request parameters ProcessActionEnd.
 - Update API DescribeProcessStatistics: add request parameters ProcessActionStart.

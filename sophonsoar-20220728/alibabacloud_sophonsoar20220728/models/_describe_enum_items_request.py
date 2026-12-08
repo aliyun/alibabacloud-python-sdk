@@ -10,17 +10,14 @@ class DescribeEnumItemsRequest(DaraModel):
         enum_type: str = None,
         lang: str = None,
     ):
-        # The type of the enumeration. Valid value:
-        # 
-        # - **process**: The enumeration for response scenarios.
+        # The type of the enumeration value. Valid values:
+        # - **process**: the enumeration for handling scenarios.
         # 
         # This parameter is required.
         self.enum_type = enum_type
-        # The language of the request and response. Valid values:
-        # 
-        # - **zh_cn**: The default value. Simplified Chinese.
-        # 
-        # - **en_us**: American English.
+        # The language of the request and response messages. Valid values:
+        # - **zh_cn**: Simplified Chinese. This is the default value.
+        # - **en_us**: English (US).
         self.lang = lang
 
     def validate(self):

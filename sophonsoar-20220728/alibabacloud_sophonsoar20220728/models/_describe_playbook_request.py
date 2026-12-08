@@ -12,25 +12,22 @@ class DescribePlaybookRequest(DaraModel):
         playbook_uuid: str = None,
         taskflow_md_5: str = None,
     ):
-        # A flag that indicates whether the version is a published version or a debug version. Valid values:
+        # Specifies whether to retrieve the online version or the debug version. Valid values:
         # 
-        # - **1**: retrieves the debug version.
-        # 
-        # - **0**: retrieves the published version.
+        # - **1**: debug version
+        # - **0**: online release version
         self.debug_flag = debug_flag
-        # The language of the request and response. The default value is **zh**. Valid values:
+        # Specifies the language type of the request and response messages. Default value: **zh**. Valid values:
         # 
         # - **zh**: Chinese
-        # 
         # - **en**: English
         self.lang = lang
         # The UUID of the playbook.
-        # 
-        # > Call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
+        # >Call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.playbook_uuid = playbook_uuid
-        # The MD5 value of the playbook configuration.
+        # The MD5 hash value of the playbook configuration.
         self.taskflow_md_5 = taskflow_md_5
 
     def validate(self):

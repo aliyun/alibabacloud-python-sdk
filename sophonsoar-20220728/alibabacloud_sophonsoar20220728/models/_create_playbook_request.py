@@ -22,18 +22,14 @@ class CreatePlaybookRequest(DaraModel):
         self.display_name = display_name
         # The input configuration of the playbook.
         self.input_params = input_params
-        # The language of the messages to receive. Valid values:
-        # 
+        # The language in which messages are received. Valid values:
         # - **zh** (default): Chinese.
-        # 
         # - **en**: English.
         self.lang = lang
         # The output configuration of the playbook.
         self.output_params = output_params
-        # The configuration format of the playbook.
-        # 
+        # The configuration format of the playbook. Valid values:
         # - **xml**: XML format.
-        # 
         # - **x6**: JSON format.
         self.taskflow_type = taskflow_type
 

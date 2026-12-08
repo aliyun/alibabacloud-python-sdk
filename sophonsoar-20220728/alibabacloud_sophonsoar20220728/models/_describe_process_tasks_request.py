@@ -33,90 +33,93 @@ class DescribeProcessTasksRequest(DaraModel):
         trigger_source: str = None,
         yun_code: str = None,
     ):
+        # The alert ID.
         self.alert_id = alert_id
-        # The sort direction. Valid values:
+        # The sort order. Valid values:
         # 
         # - **desc**: Descending (default).
         # - **asc**: Ascending.
         self.direction = direction
-        # The name of the entity to be disposed.
+        # The name of the entity.
         self.entity_name = entity_name
-        # The type of the entity to be disposed. Valid values:
+        # The type of the entity. Valid values:
         # 
-        # - **ip**: IP address entity.
-        # - **file**: File entity.
-        # - **process**: Process entity.
+        # - **ip**: IP address.
+        # - **file**: File.
+        # - **process**: Process.
         self.entity_type = entity_type
         # The UUID of the entity.
         self.entity_uuid = entity_uuid
         # The UUID of the event.
         self.event_uuid = event_uuid
+        # The UUID of the workflow task execution record.
         self.execute_uuid = execute_uuid
-        # The field used to sort the results.
+        # The field by which to sort the results.
         # 
-        # > You can obtain the sort field from the response of this operation.
+        # > You can obtain the field name from the response of the relevant operation.
         self.order_field = order_field
-        # The page number of the page to return. Default value: 1, which indicates the first page.
+        # The page number of the page to return. Default value: 1.
         self.page_number = page_number
-        # The maximum number of entries to return on each page for paging queries. Default value: 20. If the PageSize parameter is left empty, 10 entries are returned by default.
-        # > Do not leave PageSize empty.
+        # The maximum number of entries to return on each page in a paged query. The default number of entries per page is 20. If this parameter is left empty, 10 entries are returned by default during paging.
+        # > Do not leave this parameter empty.
         self.page_size = page_size
-        # The fuzzy match content. This parameter queries the entity, disposal scene, and disposal parameter fields.
+        # Specifies the keyword for fuzzy match. The system searches entities, response scenarios, and response parameter fields.
         self.param_content = param_content
-        # The end time of the query range for the disposal time. Format: 13-digit timestamp.
+        # The end time of the query for the response time. The value is a 13-digit timestamp.
         self.process_action_end = process_action_end
-        # The start time of the query range for the disposal time. Format: 13-digit timestamp.
+        # The start time of the query for the response time. The value is a 13-digit timestamp.
         self.process_action_start = process_action_start
-        # The end time of the query range for the unblocking time. Format: 13-digit timestamp.
+        # The end time of the query for the unblocking time. The value is a 13-digit timestamp.
         self.process_remove_end = process_remove_end
-        # The start time of the query range for the unblocking time. Format: 13-digit timestamp.
+        # The start time of the query for the unblocking time. The value is a 13-digit timestamp.
         self.process_remove_start = process_remove_start
-        # The UUID of the disposal strategy.
-        # >You can call the [ListDisposeStrategy](https://help.aliyun.com/document_detail/2584440.html) operation to obtain this parameter.
+        # The UUID of the response strategy.
+        # > You can call the [ListDisposeStrategy](https://help.aliyun.com/document_detail/2584440.html) operation to query this parameter.
         self.process_strategy_uuid = process_strategy_uuid
-        # The trigger ID of the playbook.
+        # The ID of the playbook trigger.
         self.req_uuid = req_uuid
+        # The ID of the response rule.
         self.response_rule_id = response_rule_id
-        # The scene code of the disposal task.
-        # >You can call the [DescribeEnumItems](~~DescribeEnumItems~~) operation to obtain this parameter.
+        # The scenario code of the response task.
+        # > You can call the [DescribeEnumItems](~~DescribeEnumItems~~) operation to query this parameter.
         self.scene_code = scene_code
-        # The Alibaba Cloud account ID for the disposal.
+        # The ID of the Alibaba Cloud account for the response task.
         self.scope = scope
-        # The trigger source of the disposal task, in array string format. Valid values:
+        # The trigger sources of the response tasks. The value is a string array. Valid values:
         # 
-        # - **system**: Triggered by manual event disposal.
-        # - **custom**: Triggered by an automatic response rule based on an event.
-        # - **custom_alert**: Triggered by an automatic response rule based on an alert.
-        # - **soar-manual**: Triggered by manually invoking a SOAR playbook.
-        # - **soar-mdr**: Triggered by the Managed Security Service.
+        # - **system**: Triggered by manual event response.
+        # - **custom**: Triggered by an event based on an automatic response rule.
+        # - **custom_alert**: Triggered by an alert based on an automatic response rule.
+        # - **soar-manual**: Triggered by manually calling a playbook in SOAR.
+        # - **soar-mdr**: Triggered by Managed Security Service.
         self.source = source
-        # The unique identifier of the disposal task.
+        # The unique identifier of the response task.
         # 
-        # > This parameter is used to query a specific task. You can obtain the value from the response of this operation.
+        # > This parameter is used to query a specific task. You can obtain the value from the response of the relevant operation.
         self.task_id = task_id
-        # The status list of the disposal task, in data string format. Valid values:
+        # The statuses of the response tasks. The value is a string. Valid values:
         # 
-        # - **11**: Disposing.
+        # - **11**: Processing.
         # - **21**: Blocking.
         # - **22**: Isolating.
-        # - **23**: Ended.
+        # - **23**: Completed.
         # - **24**: Whitelisted.
-        # - **20**: Succeeded.
+        # - **20**: Successful.
         # - **90**: Failed.
         # - **91**: Unblocking failed.
-        # - **92**: Unisolation failed.
+        # - **92**: De-isolation failed.
         self.task_status = task_status
-        # The trigger source of the disposal task. Valid values:
+        # The trigger source of the response task. Valid values:
         # 
-        # - **system**: Triggered by manual event disposal.
-        # - **custom**: Triggered by an automatic response rule based on an event.
-        # - **custom_alert**: Triggered by an automatic response rule based on an alert.
-        # - **soar-manual**: Triggered by manually invoking a SOAR playbook.
-        # - **soar-mdr**: Triggered by the Managed Security Service.
+        # - **system**: Triggered by manual event response.
+        # - **custom**: Triggered by an event based on an automatic response rule.
+        # - **custom_alert**: Triggered by an alert based on an automatic response rule.
+        # - **soar-manual**: Triggered by manually calling a playbook in SOAR.
+        # - **soar-mdr**: Triggered by Managed Security Service.
         self.trigger_source = trigger_source
-        # The cloud product associated with the disposal task, in data string format. Valid values:
+        # The cloud service associated with the response tasks. The value is a string. Valid values:
         # 
-        # - **WAF**: Web Application Firewall.
+        # - **WAF**: Web Application Firewall (WAF).
         # - **CFW**: Cloud Firewall.
         # - **Aegis**: Security Center.
         self.yun_code = yun_code

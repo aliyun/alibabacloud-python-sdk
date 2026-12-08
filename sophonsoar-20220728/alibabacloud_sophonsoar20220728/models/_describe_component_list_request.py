@@ -10,15 +10,14 @@ class DescribeComponentListRequest(DaraModel):
         lang: str = None,
         playbook_uuid: str = None,
     ):
-        # The language of the request and response. Valid values:
+        # The language type of the request and response messages. Valid values:
         # 
         # - **zh** (default): Chinese.
         # 
         # - **en**: English.
         self.lang = lang
         # The UUID of the playbook.
-        # 
-        # > Call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to get this parameter.
+        # >You can call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.playbook_uuid = playbook_uuid

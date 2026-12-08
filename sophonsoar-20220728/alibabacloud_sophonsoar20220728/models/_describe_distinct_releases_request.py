@@ -18,12 +18,11 @@ class DescribeDistinctReleasesRequest(DaraModel):
         # - **en**: English.
         self.lang = lang
         # The UUID of the playbook.
-        # 
-        # > Call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
+        # >You can call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.playbook_uuid = playbook_uuid
-        # The MD5 value of the playbook\\"s XML configuration.
+        # The MD5 hash value of the playbook XML configuration.
         self.taskflow_md_5 = taskflow_md_5
 
     def validate(self):
