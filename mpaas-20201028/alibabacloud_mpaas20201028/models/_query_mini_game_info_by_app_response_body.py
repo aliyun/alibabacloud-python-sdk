@@ -97,7 +97,9 @@ class QueryMiniGameInfoByAppResponseBodyContent(DaraModel):
         mini_program_code: str = None,
         mini_program_id: int = None,
         mini_program_name: str = None,
+        monetization_type: str = None,
         slogan: str = None,
+        sub_type: str = None,
         user_profile_data: main_models.QueryMiniGameInfoByAppResponseBodyContentUserProfileData = None,
         version: str = None,
     ):
@@ -113,7 +115,9 @@ class QueryMiniGameInfoByAppResponseBodyContent(DaraModel):
         self.mini_program_code = mini_program_code
         self.mini_program_id = mini_program_id
         self.mini_program_name = mini_program_name
+        self.monetization_type = monetization_type
         self.slogan = slogan
+        self.sub_type = sub_type
         self.user_profile_data = user_profile_data
         self.version = version
 
@@ -162,8 +166,14 @@ class QueryMiniGameInfoByAppResponseBodyContent(DaraModel):
         if self.mini_program_name is not None:
             result['MiniProgramName'] = self.mini_program_name
 
+        if self.monetization_type is not None:
+            result['MonetizationType'] = self.monetization_type
+
         if self.slogan is not None:
             result['Slogan'] = self.slogan
+
+        if self.sub_type is not None:
+            result['SubType'] = self.sub_type
 
         if self.user_profile_data is not None:
             result['UserProfileData'] = self.user_profile_data.to_map()
@@ -211,8 +221,14 @@ class QueryMiniGameInfoByAppResponseBodyContent(DaraModel):
         if m.get('MiniProgramName') is not None:
             self.mini_program_name = m.get('MiniProgramName')
 
+        if m.get('MonetizationType') is not None:
+            self.monetization_type = m.get('MonetizationType')
+
         if m.get('Slogan') is not None:
             self.slogan = m.get('Slogan')
+
+        if m.get('SubType') is not None:
+            self.sub_type = m.get('SubType')
 
         if m.get('UserProfileData') is not None:
             temp_model = main_models.QueryMiniGameInfoByAppResponseBodyContentUserProfileData()
