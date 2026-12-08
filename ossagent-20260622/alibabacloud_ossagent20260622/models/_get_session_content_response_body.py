@@ -11,15 +11,21 @@ class GetSessionContentResponseBody(DaraModel):
     def __init__(
         self,
         content: List[main_models.GetSessionContentResponseBodyContent] = None,
+        content_sync: str = None,
         request_id: str = None,
         session_id: str = None,
+        status: str = None,
     ):
-        # The conversation text content.
+        # The text content of the conversation.
         self.content = content
+        # The synchronization status of the session content. Use this status to determine whether the content returned in the next round of the session is complete.
+        self.content_sync = content_sync
         # Id of the request
         self.request_id = request_id
         # The session ID.
         self.session_id = session_id
+        # The session status. Note that the idle status does not indicate that the session content has been completely returned.
+        self.status = status
 
     def validate(self):
         if self.content:
@@ -37,11 +43,17 @@ class GetSessionContentResponseBody(DaraModel):
             for k1 in self.content:
                 result['content'].append(k1.to_map() if k1 else None)
 
+        if self.content_sync is not None:
+            result['contentSync'] = self.content_sync
+
         if self.request_id is not None:
             result['requestId'] = self.request_id
 
         if self.session_id is not None:
             result['sessionId'] = self.session_id
+
+        if self.status is not None:
+            result['status'] = self.status
 
         return result
 
@@ -53,11 +65,17 @@ class GetSessionContentResponseBody(DaraModel):
                 temp_model = main_models.GetSessionContentResponseBodyContent()
                 self.content.append(temp_model.from_map(k1))
 
+        if m.get('contentSync') is not None:
+            self.content_sync = m.get('contentSync')
+
         if m.get('requestId') is not None:
             self.request_id = m.get('requestId')
 
         if m.get('sessionId') is not None:
             self.session_id = m.get('sessionId')
+
+        if m.get('status') is not None:
+            self.status = m.get('status')
 
         return self
 
@@ -130,7 +148,7 @@ class GetSessionContentResponseBodyContentAgentContents(DaraModel):
         agent_content: str = None,
         timestamp: str = None,
     ):
-        # The detailed conversation chunk content. All chunks compose the complete response.
+        # The detailed conversation chunk content. All chunks form the complete response.
         self.agent_content = agent_content
         # The time when the content was generated, in the yyyy-MM-dd HH:mm:ss,SSS format.
         self.timestamp = timestamp

@@ -7,8 +7,11 @@ from darabonba.model import DaraModel
 class GetSessionContentRequest(DaraModel):
     def __init__(
         self,
+        env: str = None,
         session_id: str = None,
     ):
+        # The name of the dedicated environment for the agent.
+        self.env = env
         # The session ID.
         self.session_id = session_id
 
@@ -20,6 +23,9 @@ class GetSessionContentRequest(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.env is not None:
+            result['env'] = self.env
+
         if self.session_id is not None:
             result['sessionId'] = self.session_id
 
@@ -27,6 +33,9 @@ class GetSessionContentRequest(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('env') is not None:
+            self.env = m.get('env')
+
         if m.get('sessionId') is not None:
             self.session_id = m.get('sessionId')
 

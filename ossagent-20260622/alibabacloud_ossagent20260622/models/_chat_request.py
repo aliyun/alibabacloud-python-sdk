@@ -12,11 +12,14 @@ class ChatRequest(DaraModel):
         self,
         messages: List[main_models.ChatRequestMessages] = None,
         session_id: str = None,
+        env: str = None,
     ):
         # The messages.
         self.messages = messages
         # The ID of the Q&A session.
         self.session_id = session_id
+        # The name of the dedicated environment for the agent.
+        self.env = env
 
     def validate(self):
         if self.messages:
@@ -37,6 +40,9 @@ class ChatRequest(DaraModel):
         if self.session_id is not None:
             result['sessionId'] = self.session_id
 
+        if self.env is not None:
+            result['env'] = self.env
+
         return result
 
     def from_map(self, m: dict = None):
@@ -50,6 +56,9 @@ class ChatRequest(DaraModel):
         if m.get('sessionId') is not None:
             self.session_id = m.get('sessionId')
 
+        if m.get('env') is not None:
+            self.env = m.get('env')
+
         return self
 
 
@@ -60,7 +69,7 @@ class ChatRequestMessages(DaraModel):
         content: str = None,
         role: str = None,
     ):
-        # The conversation text content.
+        # The text content of the conversation.
         self.content = content
         # The role of the message.
         self.role = role

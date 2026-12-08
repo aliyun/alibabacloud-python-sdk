@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import Dict, Generator, AsyncGenerator
 
+from alibabacloud_gateway_pop.client import Client as GatewayClientClient
 from alibabacloud_ossagent20260622 import models as main_models
 from alibabacloud_tea_openapi import utils_models as open_api_util_models
 from alibabacloud_tea_openapi.client import Client as OpenApiClient
@@ -21,6 +22,9 @@ class Client(OpenApiClient):
         config: open_api_util_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'OssAgent'
+        gateway_client = GatewayClientClient()
+        self._spi = gateway_client
         self._endpoint_rule = 'regional'
         self.check_config(config)
         self._endpoint = self.get_endpoint('ossagent', self._region_id, self._endpoint_rule, self._network, self._suffix, self._endpoint_map, self._endpoint)
@@ -48,6 +52,9 @@ class Client(OpenApiClient):
         runtime: RuntimeOptions,
     ) -> Generator[main_models.ChatResponse, None, None]:
         request.validate()
+        query = {}
+        if not DaraCore.is_null(request.env):
+            query['env'] = request.env
         body = {}
         if not DaraCore.is_null(request.messages):
             body['messages'] = request.messages
@@ -55,6 +62,7 @@ class Client(OpenApiClient):
             body['sessionId'] = request.session_id
         req = open_api_util_models.OpenApiRequest(
             headers = headers,
+            query = Utils.query(query),
             body = Utils.parse_to_map(body)
         )
         params = open_api_util_models.Params(
@@ -89,6 +97,9 @@ class Client(OpenApiClient):
         runtime: RuntimeOptions,
     ) -> AsyncGenerator[main_models.ChatResponse, None, None]:
         request.validate()
+        query = {}
+        if not DaraCore.is_null(request.env):
+            query['env'] = request.env
         body = {}
         if not DaraCore.is_null(request.messages):
             body['messages'] = request.messages
@@ -96,6 +107,7 @@ class Client(OpenApiClient):
             body['sessionId'] = request.session_id
         req = open_api_util_models.OpenApiRequest(
             headers = headers,
+            query = Utils.query(query),
             body = Utils.parse_to_map(body)
         )
         params = open_api_util_models.Params(
@@ -130,6 +142,9 @@ class Client(OpenApiClient):
         runtime: RuntimeOptions,
     ) -> main_models.ChatResponse:
         request.validate()
+        query = {}
+        if not DaraCore.is_null(request.env):
+            query['env'] = request.env
         body = {}
         if not DaraCore.is_null(request.messages):
             body['messages'] = request.messages
@@ -137,6 +152,7 @@ class Client(OpenApiClient):
             body['sessionId'] = request.session_id
         req = open_api_util_models.OpenApiRequest(
             headers = headers,
+            query = Utils.query(query),
             body = Utils.parse_to_map(body)
         )
         params = open_api_util_models.Params(
@@ -162,6 +178,9 @@ class Client(OpenApiClient):
         runtime: RuntimeOptions,
     ) -> main_models.ChatResponse:
         request.validate()
+        query = {}
+        if not DaraCore.is_null(request.env):
+            query['env'] = request.env
         body = {}
         if not DaraCore.is_null(request.messages):
             body['messages'] = request.messages
@@ -169,6 +188,7 @@ class Client(OpenApiClient):
             body['sessionId'] = request.session_id
         req = open_api_util_models.OpenApiRequest(
             headers = headers,
+            query = Utils.query(query),
             body = Utils.parse_to_map(body)
         )
         params = open_api_util_models.Params(
@@ -210,6 +230,9 @@ class Client(OpenApiClient):
         runtime: RuntimeOptions,
     ) -> Generator[main_models.ConfirmResponse, None, None]:
         request.validate()
+        query = {}
+        if not DaraCore.is_null(request.env):
+            query['env'] = request.env
         body = {}
         if not DaraCore.is_null(request.confirmed):
             body['confirmed'] = request.confirmed
@@ -223,6 +246,7 @@ class Client(OpenApiClient):
             body['toolCalls'] = request.tool_calls
         req = open_api_util_models.OpenApiRequest(
             headers = headers,
+            query = Utils.query(query),
             body = Utils.parse_to_map(body)
         )
         params = open_api_util_models.Params(
@@ -257,6 +281,9 @@ class Client(OpenApiClient):
         runtime: RuntimeOptions,
     ) -> AsyncGenerator[main_models.ConfirmResponse, None, None]:
         request.validate()
+        query = {}
+        if not DaraCore.is_null(request.env):
+            query['env'] = request.env
         body = {}
         if not DaraCore.is_null(request.confirmed):
             body['confirmed'] = request.confirmed
@@ -270,6 +297,7 @@ class Client(OpenApiClient):
             body['toolCalls'] = request.tool_calls
         req = open_api_util_models.OpenApiRequest(
             headers = headers,
+            query = Utils.query(query),
             body = Utils.parse_to_map(body)
         )
         params = open_api_util_models.Params(
@@ -304,6 +332,9 @@ class Client(OpenApiClient):
         runtime: RuntimeOptions,
     ) -> main_models.ConfirmResponse:
         request.validate()
+        query = {}
+        if not DaraCore.is_null(request.env):
+            query['env'] = request.env
         body = {}
         if not DaraCore.is_null(request.confirmed):
             body['confirmed'] = request.confirmed
@@ -317,6 +348,7 @@ class Client(OpenApiClient):
             body['toolCalls'] = request.tool_calls
         req = open_api_util_models.OpenApiRequest(
             headers = headers,
+            query = Utils.query(query),
             body = Utils.parse_to_map(body)
         )
         params = open_api_util_models.Params(
@@ -342,6 +374,9 @@ class Client(OpenApiClient):
         runtime: RuntimeOptions,
     ) -> main_models.ConfirmResponse:
         request.validate()
+        query = {}
+        if not DaraCore.is_null(request.env):
+            query['env'] = request.env
         body = {}
         if not DaraCore.is_null(request.confirmed):
             body['confirmed'] = request.confirmed
@@ -355,6 +390,7 @@ class Client(OpenApiClient):
             body['toolCalls'] = request.tool_calls
         req = open_api_util_models.OpenApiRequest(
             headers = headers,
+            query = Utils.query(query),
             body = Utils.parse_to_map(body)
         )
         params = open_api_util_models.Params(
@@ -389,6 +425,142 @@ class Client(OpenApiClient):
         headers = {}
         return await self.confirm_with_options_async(request, headers, runtime)
 
+    def get_credits_quota_with_options(
+        self,
+        request: main_models.GetCreditsQuotaRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetCreditsQuotaResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetCreditsQuota',
+            version = '2026-06-22',
+            protocol = 'HTTPS',
+            pathname = f'/api/oss/agent/get_credits_quota.json',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetCreditsQuotaResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_credits_quota_with_options_async(
+        self,
+        request: main_models.GetCreditsQuotaRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetCreditsQuotaResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetCreditsQuota',
+            version = '2026-06-22',
+            protocol = 'HTTPS',
+            pathname = f'/api/oss/agent/get_credits_quota.json',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetCreditsQuotaResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_credits_quota(
+        self,
+        request: main_models.GetCreditsQuotaRequest,
+    ) -> main_models.GetCreditsQuotaResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_credits_quota_with_options(request, headers, runtime)
+
+    async def get_credits_quota_async(
+        self,
+        request: main_models.GetCreditsQuotaRequest,
+    ) -> main_models.GetCreditsQuotaResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_credits_quota_with_options_async(request, headers, runtime)
+
+    def get_credits_usage_with_options(
+        self,
+        request: main_models.GetCreditsUsageRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetCreditsUsageResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetCreditsUsage',
+            version = '2026-06-22',
+            protocol = 'HTTPS',
+            pathname = f'/api/oss/agent/get_credits_usage.json',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetCreditsUsageResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_credits_usage_with_options_async(
+        self,
+        request: main_models.GetCreditsUsageRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetCreditsUsageResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetCreditsUsage',
+            version = '2026-06-22',
+            protocol = 'HTTPS',
+            pathname = f'/api/oss/agent/get_credits_usage.json',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetCreditsUsageResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_credits_usage(
+        self,
+        request: main_models.GetCreditsUsageRequest,
+    ) -> main_models.GetCreditsUsageResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_credits_usage_with_options(request, headers, runtime)
+
+    async def get_credits_usage_async(
+        self,
+        request: main_models.GetCreditsUsageRequest,
+    ) -> main_models.GetCreditsUsageResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_credits_usage_with_options_async(request, headers, runtime)
+
     def get_session_content_with_options(
         self,
         request: main_models.GetSessionContentRequest,
@@ -397,6 +569,8 @@ class Client(OpenApiClient):
     ) -> main_models.GetSessionContentResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.env):
+            query['env'] = request.env
         if not DaraCore.is_null(request.session_id):
             query['sessionId'] = request.session_id
         req = open_api_util_models.OpenApiRequest(
@@ -427,6 +601,8 @@ class Client(OpenApiClient):
     ) -> main_models.GetSessionContentResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.env):
+            query['env'] = request.env
         if not DaraCore.is_null(request.session_id):
             query['sessionId'] = request.session_id
         req = open_api_util_models.OpenApiRequest(
@@ -473,8 +649,12 @@ class Client(OpenApiClient):
         runtime: RuntimeOptions,
     ) -> main_models.InterruptResponse:
         request.validate()
+        query = {}
+        if not DaraCore.is_null(request.env):
+            query['env'] = request.env
         req = open_api_util_models.OpenApiRequest(
-            headers = headers
+            headers = headers,
+            query = Utils.query(query)
         )
         params = open_api_util_models.Params(
             action = 'Interrupt',
@@ -500,8 +680,12 @@ class Client(OpenApiClient):
         runtime: RuntimeOptions,
     ) -> main_models.InterruptResponse:
         request.validate()
+        query = {}
+        if not DaraCore.is_null(request.env):
+            query['env'] = request.env
         req = open_api_util_models.OpenApiRequest(
-            headers = headers
+            headers = headers,
+            query = Utils.query(query)
         )
         params = open_api_util_models.Params(
             action = 'Interrupt',
@@ -536,3 +720,79 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.interrupt_with_options_async(session_id, request, headers, runtime)
+
+    def set_credits_quota_with_options(
+        self,
+        request: main_models.SetCreditsQuotaRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.SetCreditsQuotaResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.quota):
+            body['quota'] = request.quota
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'SetCreditsQuota',
+            version = '2026-06-22',
+            protocol = 'HTTPS',
+            pathname = f'/api/oss/agent/set_credits_quota.json',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SetCreditsQuotaResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def set_credits_quota_with_options_async(
+        self,
+        request: main_models.SetCreditsQuotaRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.SetCreditsQuotaResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.quota):
+            body['quota'] = request.quota
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'SetCreditsQuota',
+            version = '2026-06-22',
+            protocol = 'HTTPS',
+            pathname = f'/api/oss/agent/set_credits_quota.json',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SetCreditsQuotaResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def set_credits_quota(
+        self,
+        request: main_models.SetCreditsQuotaRequest,
+    ) -> main_models.SetCreditsQuotaResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.set_credits_quota_with_options(request, headers, runtime)
+
+    async def set_credits_quota_async(
+        self,
+        request: main_models.SetCreditsQuotaRequest,
+    ) -> main_models.SetCreditsQuotaResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.set_credits_quota_with_options_async(request, headers, runtime)
