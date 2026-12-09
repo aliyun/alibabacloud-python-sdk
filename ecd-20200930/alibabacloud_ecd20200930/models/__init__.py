@@ -667,6 +667,9 @@ from ._get_export_transfer_file_records_result_response import GetExportTransfer
 from ._get_office_site_sso_status_request import GetOfficeSiteSsoStatusRequest
 from ._get_office_site_sso_status_response_body import GetOfficeSiteSsoStatusResponseBody
 from ._get_office_site_sso_status_response import GetOfficeSiteSsoStatusResponse
+from ._get_p2ptoken_request import GetP2PTokenRequest
+from ._get_p2ptoken_response_body import GetP2PTokenResponseBody
+from ._get_p2ptoken_response import GetP2PTokenResponse
 from ._get_peripheral_driver_switch_status_request import GetPeripheralDriverSwitchStatusRequest
 from ._get_peripheral_driver_switch_status_response_body import GetPeripheralDriverSwitchStatusResponseBody
 from ._get_peripheral_driver_switch_status_response import GetPeripheralDriverSwitchStatusResponse
@@ -2045,6 +2048,9 @@ __all__ = [
     GetOfficeSiteSsoStatusRequest,
     GetOfficeSiteSsoStatusResponseBody,
     GetOfficeSiteSsoStatusResponse,
+    GetP2PTokenRequest,
+    GetP2PTokenResponseBody,
+    GetP2PTokenResponse,
     GetPeripheralDriverSwitchStatusRequest,
     GetPeripheralDriverSwitchStatusResponseBody,
     GetPeripheralDriverSwitchStatusResponse,

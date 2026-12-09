@@ -21249,6 +21249,80 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.get_office_site_sso_status_with_options_async(request, runtime)
 
+    def get_p2ptoken_with_options(
+        self,
+        request: main_models.GetP2PTokenRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetP2PTokenResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.desktop_id):
+            query['DesktopId'] = request.desktop_id
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetP2PToken',
+            version = '2020-09-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetP2PTokenResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_p2ptoken_with_options_async(
+        self,
+        request: main_models.GetP2PTokenRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetP2PTokenResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.desktop_id):
+            query['DesktopId'] = request.desktop_id
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetP2PToken',
+            version = '2020-09-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetP2PTokenResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_p2ptoken(
+        self,
+        request: main_models.GetP2PTokenRequest,
+    ) -> main_models.GetP2PTokenResponse:
+        runtime = RuntimeOptions()
+        return self.get_p2ptoken_with_options(request, runtime)
+
+    async def get_p2ptoken_async(
+        self,
+        request: main_models.GetP2PTokenRequest,
+    ) -> main_models.GetP2PTokenResponse:
+        runtime = RuntimeOptions()
+        return await self.get_p2ptoken_with_options_async(request, runtime)
+
     def get_peripheral_driver_switch_status_with_options(
         self,
         request: main_models.GetPeripheralDriverSwitchStatusRequest,
