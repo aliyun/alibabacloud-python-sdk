@@ -57,18 +57,18 @@ class ListDetectionRulesRequest(DaraModel):
         # The status of the detection rule.
         self.detection_rule_status = detection_rule_status
         # The type of the detection rule. Valid values:
-        # - preset: Preset detection rules.
-        # - custom: Custom detection rules.
-        # - custom_template: Rule templates.
+        # - preset: Preset detection rule.
+        # - custom: Custom detection rule.
+        # - custom_template: Rule template.
         self.detection_rule_type = detection_rule_type
         # The event summaries type. Valid values:
         # - none: No events are generated.
-        # - graph_compute: Graph computing (supported by preset rules).
+        # - graph_compute: Graph computing. Supported by preset rules.
         # - expert: Expert rules.
-        # - passthrough: Alerting pass-through (one-to-one).
-        # - window: Same-type aggregation (window).
+        # - passthrough: alerting pass-through (one-to-one).
+        # - window: Similar event aggregation (window).
         self.incident_aggregation_type = incident_aggregation_type
-        # The language of the response message. Valid values:
+        # The language of the returned message. Valid values:
         # - **zh** (default): Chinese.
         # - **en**: English.
         # 
@@ -78,13 +78,14 @@ class ListDetectionRulesRequest(DaraModel):
         self.log_category_id = log_category_id
         # The ID of the log normalization schema.
         self.log_schema_id = log_schema_id
-        # The collection of log schema IDs. Matches any schema by its full ID. If this parameter is not provided, this condition is not added. If an explicit empty array is passed, zero records are returned. If this parameter and LogSchemaId are passed together, the intersection is used.
+        # Filters detection rules by log schema IDs. You can specify multiple log schema IDs.
         self.log_schema_ids = log_schema_ids
-        # The maximum number of results to return in this request.
+        # The maximum number of entries to return in the current request.
         self.max_results = max_results
-        # The token for the next query.
+        # The token used to start the next query.
         self.next_token = next_token
-        # The sorting direction. Valid values:
+        # The sort order. Valid values:
+        # 
         # - **asc**: Ascending order. This is the default value.
         # - **desc**: Descending order.
         self.order_direction = order_direction
@@ -94,13 +95,13 @@ class ListDetectionRulesRequest(DaraModel):
         self.order_field_name = order_field_name
         # The current page number.
         self.page_number = page_number
-        # The number of entries per page.
+        # The number of entries to return on each page.
         self.page_size = page_size
-        # The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
-        # - cn-hangzhou: The assets are located in the Chinese mainland.
-        # - ap-southeast-1: The assets are located outside the Chinese mainland.
+        # The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets reside. Valid values:
+        # - cn-hangzhou: Assets reside in the Chinese mainland.
+        # - ap-southeast-1: Assets reside outside the Chinese mainland.
         self.region_id = region_id
-        # The ID of the user whose view the administrator switches to.
+        # The ID of the user whose perspective the administrator assumes.
         self.role_for = role_for
 
     def validate(self):

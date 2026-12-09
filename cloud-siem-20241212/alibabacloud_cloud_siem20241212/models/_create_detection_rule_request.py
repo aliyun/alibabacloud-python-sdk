@@ -50,42 +50,42 @@ class CreateDetectionRuleRequest(DaraModel):
         self.alert_att_ck = alert_att_ck
         # The MITRE ATT&CK technique mapping.
         self.alert_att_ck_mapping = alert_att_ck_mapping
-        # The description of the alert. You can use $$ to reference query output fields.
+        # The alert description. You can use $$ to reference query output fields.
         self.alert_description = alert_description
         # The threat level of the alert. Valid values:
-        # - 5: critical.
-        # - 4: high.
-        # - 3: medium.
-        # - 2: low.
-        # - 1: informational.
+        # - 5: critical
+        # - 4: high
+        # - 3: medium
+        # - 2: low
+        # - 1: informational
         self.alert_level = alert_level
         # The alert level mapping.
         self.alert_level_mapping = alert_level_mapping
-        # The name of the alert. You can use $$ to reference query output fields.
+        # The alert name. You can use $$ to reference query output fields.
         self.alert_name = alert_name
         # The ID of the alert template for the detection rule. Valid values:
-        # - ALERT_ACTIVITY: other alerts.
-        # - EDR_ALERT_ACTIVITY: endpoint detection and response (EDR) alerts.
-        # - FIREWALL_ALERT_ACTIVITY: firewall alerts.
-        # - WAF_ALERT_ACTIVITY: Web Application Firewall (WAF) alerts.
+        # - ALERT_ACTIVITY: other alerts
+        # - EDR_ALERT_ACTIVITY: endpoint detection and response (EDR) alerts
+        # - FIREWALL_ALERT_ACTIVITY: firewall alerts
+        # - WAF_ALERT_ACTIVITY: Web Application Firewall (WAF) alerts
         self.alert_schema_id = alert_schema_id
         # The tactic phase of the alert.
         self.alert_tactic_id = alert_tactic_id
         # The alert threshold count.
         self.alert_threshold_count = alert_threshold_count
-        # The list of fields for the alert threshold. Separate multiple fields with commas (,).
+        # The list of alert threshold fields, separated by commas.
         self.alert_threshold_group = alert_threshold_group
-        # The period length of the alert threshold.
+        # The length of the alert threshold period.
         self.alert_threshold_period = alert_threshold_period
-        # The alert type.
+        # The alerting type.
         self.alert_type = alert_type
-        # The alert type mapping.
+        # The alerting type mapping.
         self.alert_type_mapping = alert_type_mapping
         # The expression content of the detection rule.
         self.detection_expression_content = detection_expression_content
         # The expression type of the detection rule. Valid values:
-        # - sql: SQL.
-        # - playbook: playbook.
+        # - sql: SQL
+        # - playbook: playbook
         self.detection_expression_type = detection_expression_type
         # The description of the detection rule.
         self.detection_rule_description = detection_rule_description
@@ -98,22 +98,22 @@ class CreateDetectionRuleRequest(DaraModel):
         # The version of the detection rule template.
         self.detection_rule_template_version = detection_rule_template_version
         # The type of the detection rule. Valid values:
-        # - preset: preset detection rule.
-        # - custom: custom detection rule.
-        # - custom_template: rule template.
+        # - preset: preset detection rule
+        # - custom: custom detection rule
+        # - custom_template: rule template
         self.detection_rule_type = detection_rule_type
         # The list of detection rule conditions.
         self.detection_rules = detection_rules
         # The entity mapping configuration.
         self.entity_mappings = entity_mappings
-        # The event aggregation period configuration.
+        # The configuration of the event aggregation period.
         self.incident_aggregation_expression = incident_aggregation_expression
         # The event aggregation type. Valid values:
-        # - none: no event is generated.
-        # - graph_compute: graph computing, supported by predefined rules.
-        # - expert: expert rules.
-        # - passthrough: alert pass-through (one-to-one).
-        # - window: homogeneous aggregation (window).
+        # - none: No events are generated.
+        # - graph_compute: graph computing, supported by predefined rules
+        # - expert: expert rules
+        # - passthrough: alerting pass-through, one-to-one mapping
+        # - window: homogeneous aggregation within a window
         self.incident_aggregation_type = incident_aggregation_type
         # The language of the response message. Valid values:
         # - **zh** (default): Chinese.
@@ -125,11 +125,11 @@ class CreateDetectionRuleRequest(DaraModel):
         self.log_category_id = log_category_id
         # The ID of the log normalization schema.
         self.log_schema_id = log_schema_id
-        # The custom parameters of the playbook.
+        # The custom parameters for the playbook.
         self.playbook_parameters = playbook_parameters
         # The UUID of the playbook.
         self.playbook_uuid = playbook_uuid
-        # The region of the data management center for Threat Analysis. Select the region of the management center based on the region where your assets are located. Valid values:
+        # The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
         # - cn-hangzhou: The assets are located in the Chinese mainland.
         # - ap-southeast-1: The assets are located outside the Chinese mainland.
         self.region_id = region_id
@@ -144,8 +144,8 @@ class CreateDetectionRuleRequest(DaraModel):
         # The maximum timeout period. Unit: seconds. Valid values: 60 to 1800.
         self.schedule_max_timeout = schedule_max_timeout
         # The scheduling type. Valid values:
-        # - fixed_rate: fixed interval.
-        # - cron: cron expression.
+        # - fixed_rate: fixed interval
+        # - cron: cron expression
         self.schedule_type = schedule_type
         # The length of the scheduling window.
         self.schedule_window = schedule_window

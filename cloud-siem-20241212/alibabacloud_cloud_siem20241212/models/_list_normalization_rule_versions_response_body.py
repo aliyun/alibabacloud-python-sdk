@@ -16,15 +16,15 @@ class ListNormalizationRuleVersionsResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The maximum number of entries returned for this request.
+        # The maximum number of entries returned for the current request.
         self.max_results = max_results
-        # The token for the next query. Valid values: Leave this parameter empty for the first query and when no subsequent query is required. If a subsequent query is required, set this parameter to the NextToken value returned by the previous API call.
+        # The pagination token for the next query. You do not need to specify this parameter for the first query or when no subsequent query is required. If a subsequent query is required, set this parameter to the NextToken value returned by the previous API call.
         self.next_token = next_token
         # The list of normalization rule versions.
         self.normalization_rule_versions = normalization_rule_versions
         # The ID of the request.
         self.request_id = request_id
-        # The total number of records. The current operation response does not return this field.
+        # The total number of records. This field is not returned in the response of the current API operation.
         self.total_count = total_count
 
     def validate(self):

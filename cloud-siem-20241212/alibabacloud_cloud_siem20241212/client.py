@@ -6377,6 +6377,8 @@ class Client(OpenApiClient):
             body['DetectionRuleIds'] = request.detection_rule_ids
         if not DaraCore.is_null(request.end_time):
             body['EndTime'] = request.end_time
+        if not DaraCore.is_null(request.flow):
+            body['Flow'] = request.flow
         if not DaraCore.is_null(request.incident_status):
             body['IncidentStatus'] = request.incident_status
         if not DaraCore.is_null(request.incident_status_list):
@@ -6409,6 +6411,8 @@ class Client(OpenApiClient):
             body['RoleFor'] = request.role_for
         if not DaraCore.is_null(request.role_type):
             body['RoleType'] = request.role_type
+        if not DaraCore.is_null(request.snapshot_id):
+            body['SnapshotId'] = request.snapshot_id
         if not DaraCore.is_null(request.start_time):
             body['StartTime'] = request.start_time
         if not DaraCore.is_null(request.threat_level):
@@ -6455,6 +6459,8 @@ class Client(OpenApiClient):
             body['DetectionRuleIds'] = request.detection_rule_ids
         if not DaraCore.is_null(request.end_time):
             body['EndTime'] = request.end_time
+        if not DaraCore.is_null(request.flow):
+            body['Flow'] = request.flow
         if not DaraCore.is_null(request.incident_status):
             body['IncidentStatus'] = request.incident_status
         if not DaraCore.is_null(request.incident_status_list):
@@ -6487,6 +6493,8 @@ class Client(OpenApiClient):
             body['RoleFor'] = request.role_for
         if not DaraCore.is_null(request.role_type):
             body['RoleType'] = request.role_type
+        if not DaraCore.is_null(request.snapshot_id):
+            body['SnapshotId'] = request.snapshot_id
         if not DaraCore.is_null(request.start_time):
             body['StartTime'] = request.start_time
         if not DaraCore.is_null(request.threat_level):

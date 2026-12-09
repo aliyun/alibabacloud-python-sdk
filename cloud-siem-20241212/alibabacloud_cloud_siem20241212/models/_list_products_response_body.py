@@ -18,11 +18,11 @@ class ListProductsResponseBody(DaraModel):
     ):
         # The maximum number of entries to return in the current request.
         self.max_results = max_results
-        # The pagination token for the next query. Valid values: If this is the first query or no subsequent query exists, you do not need to specify this parameter. If a subsequent query exists, set this parameter to the NextToken value returned in the previous API call.
+        # The token used to query the next page of results. You do not need to specify this parameter for the first query or when no subsequent queries are required. If a subsequent query is required, set this parameter to the NextToken value returned by the previous API call.
         self.next_token = next_token
         # The list of products.
         self.products = products
-        # The request message ID.
+        # The ID of the request.
         self.request_id = request_id
         # The total number of records.
         self.total_count = total_count
@@ -97,37 +97,37 @@ class ListProductsResponseBodyProducts(DaraModel):
         vendor_id: str = None,
         vendor_name: str = None,
     ):
-        # The number of abnormal data ingestion entries.
+        # The number of abnormal data ingestion records.
         self.abnormal_data_ingestion_count = abnormal_data_ingestion_count
         # The activation time. The value is a UNIX timestamp in milliseconds.
         self.active_time = active_time
-        # Indicates whether data ingestion can be added.
+        # Indicates whether data collection can be added.
         self.allow_add_data_ingestion = allow_add_data_ingestion
         # The creation time. The value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
         # The data ingestion status. Valid values:
-        # - enabled: enabled.
-        # - disabled: disabled.
+        # - enabled: Enabled.
+        # - disabled: Disabled.
         self.data_ingestion_status = data_ingestion_status
-        # The number of enabled data ingestion entries.
+        # The number of enabled data ingestion records.
         self.enabled_data_ingestion_count = enabled_data_ingestion_count
-        # The product alias.
+        # The alias of the product.
         self.product_alias = product_alias
         # The product ID.
         self.product_id = product_id
-        # This parameter is deprecated. You can ignore this parameter.
+        # **[Deprecated]** This parameter is deprecated and can be ignored.
         self.product_name = product_name
         # The product type. Valid values:
         # - preset
         # - custom
         self.product_type = product_type
-        # The total number of data ingestion entries.
+        # The total number of data ingestion records.
         self.total_data_ingestion_count = total_data_ingestion_count
         # The update time. The value is a UNIX timestamp in milliseconds.
         self.update_time = update_time
         # The vendor ID.
         self.vendor_id = vendor_id
-        # The vendor name.
+        # The name of the vendor.
         self.vendor_name = vendor_name
 
     def validate(self):

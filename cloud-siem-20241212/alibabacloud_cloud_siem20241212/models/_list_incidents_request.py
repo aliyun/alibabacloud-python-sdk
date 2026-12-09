@@ -12,6 +12,7 @@ class ListIncidentsRequest(DaraModel):
         alert_uuid: str = None,
         detection_rule_ids: List[str] = None,
         end_time: int = None,
+        flow: str = None,
         incident_name: str = None,
         incident_status: int = None,
         incident_status_list: List[str] = None,
@@ -30,6 +31,7 @@ class ListIncidentsRequest(DaraModel):
         relate_entity_id: str = None,
         role_for: int = None,
         role_type: int = None,
+        snapshot_id: str = None,
         start_time: int = None,
         threat_level: List[str] = None,
     ):
@@ -39,36 +41,38 @@ class ListIncidentsRequest(DaraModel):
         self.detection_rule_ids = detection_rule_ids
         # The timestamp of the end time, accurate to milliseconds.
         self.end_time = end_time
+        # The drill-down filter for the operations panorama. The value format is flow:domain:<id> or flow:source:<id>.
+        self.flow = flow
         # The name of the incident.
         self.incident_name = incident_name
         # The status of the incident. Valid values:
         # - 0: Unhandled.
         # - 1: Processing.
-        # - 5: Processing failed.
+        # - 5: Failed.
         # - 10: Handled.
         self.incident_status = incident_status
         # The list of incident statuses.
         self.incident_status_list = incident_status_list
         # The tags of the incident.
         self.incident_tags = incident_tags
-        # The UUIDs of the incidents. Separate multiple UUIDs with commas (,).
+        # The list of incident UUIDs. Separate multiple UUIDs with commas.
         self.incident_uuids = incident_uuids
-        # The language of the response message. Valid values:
+        # The language of the returned message. Valid values:
         # - **zh** (default): Chinese.
         # - **en**: English.
         # 
-        # Note: This parameter is required for actual API calls. If it is not provided, the service returns a 400 error with the message "The specified Lang can not be empty." Explicitly specify the language code.
+        # Note: This parameter is required in actual calls. If it is not provided, the service returns a 400 error "The specified Lang can not be empty.". Explicitly pass the language code.
         self.lang = lang
-        # The maximum number of entries to return in this request.
+        # The maximum number of entries to return in this call.
         self.max_results = max_results
-        # The token for the next query. You do not need to specify this parameter for the first query or when no next query is required. If a next query is required, set this parameter to the value of NextToken returned by the previous API call.
+        # The token used to retrieve the next page of results. If this is the first call or no subsequent calls are required, leave this parameter empty. If a subsequent call is required, set this parameter to the value of NextToken returned in the previous API call.
         self.next_token = next_token
         # The sort direction. Valid values:
         # - **desc** (default): Descending order.
         # - **asc**: Ascending order.
         self.order_direction = order_direction
-        # The field used to sort the list. Valid values:
-        # - GmtModified: The time when the incident was updated (default).
+        # The name of the field used to sort the list. Valid values:
+        # - GmtModified: The time when the incident was updated. This is the default value.
         # - ThreatScore: The threat score.
         self.order_field_name = order_field_name
         # The UIDs of the accounts of the incident owners.
@@ -77,13 +81,13 @@ class ListIncidentsRequest(DaraModel):
         # 
         # This parameter is required.
         self.page_number = page_number
-        # The number of entries to return on each page.
+        # The number of entries per page.
         # 
         # This parameter is required.
         self.page_size = page_size
-        # The region of the data management center for Threat Analysis. Select the region based on the location of your assets. Valid values:
-        # - cn-hangzhou: Assets are located in the Chinese mainland.
-        # - ap-southeast-1: Assets are located outside the Chinese mainland.
+        # The region of the data management center for threat analysis. Select the region of the management center based on the region where your assets are located. Valid values:
+        # - cn-hangzhou: The assets are located in the Chinese mainland.
+        # - ap-southeast-1: The assets are located outside the Chinese mainland.
         self.region_id = region_id
         # The ID of the asset associated with the incident.
         self.relate_asset_id = relate_asset_id
@@ -95,6 +99,8 @@ class ListIncidentsRequest(DaraModel):
         # - 0: The view of the current Alibaba Cloud account.
         # - 1: The view of all accounts in the enterprise.
         self.role_type = role_type
+        # The snapshot ID returned by the operations panorama. It is used together with Flow for incident drill-down.
+        self.snapshot_id = snapshot_id
         # The timestamp of the start time, accurate to milliseconds.
         self.start_time = start_time
         # The threat level. Valid values:
@@ -121,6 +127,9 @@ class ListIncidentsRequest(DaraModel):
 
         if self.end_time is not None:
             result['EndTime'] = self.end_time
+
+        if self.flow is not None:
+            result['Flow'] = self.flow
 
         if self.incident_name is not None:
             result['IncidentName'] = self.incident_name
@@ -176,6 +185,9 @@ class ListIncidentsRequest(DaraModel):
         if self.role_type is not None:
             result['RoleType'] = self.role_type
 
+        if self.snapshot_id is not None:
+            result['SnapshotId'] = self.snapshot_id
+
         if self.start_time is not None:
             result['StartTime'] = self.start_time
 
@@ -194,6 +206,9 @@ class ListIncidentsRequest(DaraModel):
 
         if m.get('EndTime') is not None:
             self.end_time = m.get('EndTime')
+
+        if m.get('Flow') is not None:
+            self.flow = m.get('Flow')
 
         if m.get('IncidentName') is not None:
             self.incident_name = m.get('IncidentName')
@@ -248,6 +263,9 @@ class ListIncidentsRequest(DaraModel):
 
         if m.get('RoleType') is not None:
             self.role_type = m.get('RoleType')
+
+        if m.get('SnapshotId') is not None:
+            self.snapshot_id = m.get('SnapshotId')
 
         if m.get('StartTime') is not None:
             self.start_time = m.get('StartTime')

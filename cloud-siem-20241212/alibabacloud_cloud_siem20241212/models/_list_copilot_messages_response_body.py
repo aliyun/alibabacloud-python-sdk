@@ -17,13 +17,12 @@ class ListCopilotMessagesResponseBody(DaraModel):
         request_id: str = None,
     ):
         # The API version.
-        # > You can call the [DescribeGroupProductions](~~DescribeGroupProductions~~) operation to obtain this parameter.
         self.api_version = api_version
-        # The list of session messages.
+        # The list of conversation messages.
         self.items = items
-        # The maximum amount of data read in the current request.
+        # The maximum number of results returned in the current query.
         self.max_results = max_results
-        # The token for the start of the next query.
+        # The token that specifies the starting position for the next query.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
@@ -94,9 +93,9 @@ class ListCopilotMessagesResponseBodyItems(DaraModel):
     ):
         # The client message ID.
         self.client_message_id = client_message_id
-        # The sent content.
+        # The content of the message.
         self.content = content
-        # The creation time.
+        # The creation time in ISO 8601 format and UTC time zone.
         self.created_at = created_at
         # The message ID.
         self.message_id = message_id

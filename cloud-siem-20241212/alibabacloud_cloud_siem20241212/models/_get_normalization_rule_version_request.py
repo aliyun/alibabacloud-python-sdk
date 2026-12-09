@@ -19,13 +19,13 @@ class GetNormalizationRuleVersionRequest(DaraModel):
         # 
         # Note: This parameter is required in actual API calls. If this parameter is not provided, the service returns a 400 error with the message "The specified Lang can not be empty." Explicitly pass the language code.
         self.lang = lang
-        # The ID of the standardization rule.
+        # The ID of the normalization rule.
         self.normalization_rule_id = normalization_rule_id
-        # The version of the standardization rule.
+        # The version of the normalization rule.
         self.normalization_rule_version = normalization_rule_version
         # The region where the data management center of Threat Analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:
-        # - cn-hangzhou: The assets are located in the Chinese mainland.
-        # - ap-southeast-1: The assets are located outside the Chinese mainland.
+        # - cn-hangzhou: Assets are located in the Chinese mainland.
+        # - ap-southeast-1: Assets are located outside the Chinese mainland.
         self.region_id = region_id
         # The ID of the user whose perspective the administrator switches to.
         self.role_for = role_for

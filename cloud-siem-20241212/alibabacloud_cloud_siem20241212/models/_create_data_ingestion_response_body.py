@@ -10,7 +10,7 @@ class CreateDataIngestionResponseBody(DaraModel):
         data_ingestion_id: str = None,
         request_id: str = None,
     ):
-        # The data ingestion ID.
+        # The ID of the data ingestion.
         self.data_ingestion_id = data_ingestion_id
         # The ID of the request.
         self.request_id = request_id

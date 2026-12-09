@@ -23,15 +23,15 @@ class UpdateDataStorageTtlRequest(DaraModel):
         self.log_store_cold_ttl = log_store_cold_ttl
         # The hot storage duration in Simple Log Service.
         self.log_store_hot_ttl = log_store_hot_ttl
-        # The name of the user Logstore for Threat Analysis. Valid values are the Logstore names returned in NormalizationLogStores (normalized data Logstores) or SasLogStores (Security Center raw Logstores) by the GetDataStorage operation. You cannot configure the storage duration for record Logstores in RecordLogStores.
+        # The name of the Threat Analysis Logstore for which you want to set the storage duration. You can obtain the name from the NormalizationLogStores, SasLogStores, or RecordLogStores parameter returned by the GetDataStorage operation. If you have not purchased valid log storage capacity, you can only set the total storage duration for record Logstores, and the maximum duration is 180 days.
         self.log_store_name = log_store_name
         # The storage duration of the Logstore.
         self.log_store_ttl = log_store_ttl
-        # The region of the data management center for Threat Analysis. Select the region of the management center based on the region where your assets are located. Valid values:
-        # - cn-hangzhou: Assets are located in the Chinese mainland.
-        # - ap-southeast-1: Assets are located outside China.
+        # The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
+        # - cn-hangzhou: The assets are located in the Chinese mainland.
+        # - ap-southeast-1: The assets are located outside the Chinese mainland.
         self.region_id = region_id
-        # The ID of the user whose perspective the administrator switches to.
+        # The ID of the member whose perspective the administrator switches to.
         self.role_for = role_for
 
     def validate(self):

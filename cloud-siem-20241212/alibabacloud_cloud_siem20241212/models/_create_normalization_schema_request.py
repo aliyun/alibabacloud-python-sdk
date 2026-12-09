@@ -29,7 +29,7 @@ class CreateNormalizationSchemaRequest(DaraModel):
         # - **zh** (default): Chinese.
         # - **en**: English.
         # 
-        # Note: This parameter is required in actual API calls. If it is not provided, the service returns a 400 error "The specified Lang can not be empty.". Explicitly pass the language code.
+        # Note: This parameter is required in actual API calls. If this parameter is not provided, the service returns a 400 error with the message "The specified Lang can not be empty." Explicitly pass the language code.
         self.lang = lang
         # The ID of the normalization category.
         self.normalization_category_id = normalization_category_id
@@ -39,7 +39,7 @@ class CreateNormalizationSchemaRequest(DaraModel):
         self.normalization_fields = normalization_fields
         # The description of the normalization schema.
         self.normalization_schema_description = normalization_schema_description
-        # The ID of the normalization schema. When you create a custom schema, the ID must start with custom- and can contain only lowercase letters, digits, and hyphens. Example: custom-my-log-schema.
+        # The ID of the normalization schema. When you create a custom schema, the ID must start with `custom-` and can contain only lowercase letters, digits, and hyphens (-). Example: custom-my-log-schema.
         # 
         # This parameter is required.
         self.normalization_schema_id = normalization_schema_id
@@ -59,11 +59,11 @@ class CreateNormalizationSchemaRequest(DaraModel):
         self.product_id = product_id
         # The region where the data management center of Threat Analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:
         # - cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).
-        # - ap-southeast-1: Assets are located in regions outside China.
+        # - ap-southeast-1: Assets are located outside China.
         self.region_id = region_id
         # The ID of the user whose perspective the administrator switches to.
         self.role_for = role_for
-        # The Logstore of Simple Log Service.
+        # The name of the destination Logstore used by the custom normalization schema. The name must start with `custom-`, be up to 64 characters in length, and can contain lowercase letters, digits, underscores (_), and hyphens (-).
         # 
         # This parameter is required.
         self.target_log_store = target_log_store
@@ -195,11 +195,11 @@ class CreateNormalizationSchemaRequestNormalizationFields(DaraModel):
         self.normalization_field_description = normalization_field_description
         # The example of the normalization field.
         self.normalization_field_example = normalization_field_example
-        # The source of the key for the JSON normalization field.
+        # The source of the key for a JSON-type normalization field.
         self.normalization_field_from = normalization_field_from
-        # Specifies whether to create indexes for all keys of the JSON normalization field.
+        # Specifies whether indexes are created for all keys of a JSON-type normalization field.
         self.normalization_field_json_index_all = normalization_field_json_index_all
-        # The list of keys for the JSON normalization field.
+        # The list of keys for a JSON-type normalization field.
         self.normalization_field_json_keys = normalization_field_json_keys
         # The name of the normalization field.
         # 
@@ -317,21 +317,21 @@ class CreateNormalizationSchemaRequestNormalizationFieldsNormalizationFieldJsonK
         normalization_field_tokenize: bool = None,
         normalization_field_type: str = None,
     ):
-        # The description of the key for the JSON normalization field.
+        # The description of the key for a JSON-type normalization field.
         self.normalization_field_description = normalization_field_description
-        # The example of the key for the JSON normalization field.
+        # The example of the key for a JSON-type normalization field.
         self.normalization_field_example = normalization_field_example
-        # The source of the key for the JSON normalization field.
+        # The source of the key for a JSON-type normalization field.
         self.normalization_field_from = normalization_field_from
-        # The name of the key for the JSON normalization field.
+        # The name of the key for a JSON-type normalization field.
         # 
         # This parameter is required.
         self.normalization_field_name = normalization_field_name
-        # Specifies whether the key for the JSON normalization field is required.
+        # Specifies whether the key for a JSON-type normalization field is required.
         self.normalization_field_required = normalization_field_required
-        # Specifies whether the key for the JSON normalization field is tokenized.
+        # Specifies whether the key for a JSON-type normalization field is tokenized.
         self.normalization_field_tokenize = normalization_field_tokenize
-        # The type of the key for the JSON normalization field. Valid values: text, long, double, and json.
+        # The type of the key for a JSON-type normalization field. Valid values: text, long, double, and json.
         # 
         # This parameter is required.
         self.normalization_field_type = normalization_field_type

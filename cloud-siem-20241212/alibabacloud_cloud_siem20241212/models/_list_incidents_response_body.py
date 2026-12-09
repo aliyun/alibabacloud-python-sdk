@@ -20,15 +20,15 @@ class ListIncidentsResponseBody(DaraModel):
     ):
         # The list of incidents.
         self.incidents = incidents
-        # The maximum number of entries to return in this request.
+        # The maximum number of entries to return in this call.
         self.max_results = max_results
-        # The token for the next query. You do not need to specify this parameter for the first query or when no next query is required. If a next query is required, set this parameter to the value of NextToken returned by the previous API call.
+        # The token used to retrieve the next page of results. If this is the first call or no subsequent calls are required, leave this parameter empty. If a subsequent call is required, set this parameter to the value of NextToken returned in the previous API call.
         self.next_token = next_token
         # The page number of the current page.
         self.page_number = page_number
-        # The number of entries to return on each page.
+        # The number of entries per page.
         self.page_size = page_size
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
         # The total number of records.
         self.total_count = total_count
@@ -145,7 +145,7 @@ class ListIncidentsResponseBodyIncidents(DaraModel):
         # The status of the incident. Valid values:
         # - 0: Unhandled.
         # - 1: Processing.
-        # - 5: Processing failed.
+        # - 5: Failed.
         # - 10: Handled.
         self.incident_status = incident_status
         # The tags of the incident.
