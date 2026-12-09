@@ -1229,6 +1229,8 @@ class Client(OpenApiClient):
             query['InstanceName'] = request.instance_name
         if not DaraCore.is_null(request.region_id):
             query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.security_group):
+            query['SecurityGroup'] = request.security_group
         if not DaraCore.is_null(request.v_switch_ids_shrink):
             query['VSwitchIds'] = request.v_switch_ids_shrink
         if not DaraCore.is_null(request.vpc_id):
@@ -1269,6 +1271,8 @@ class Client(OpenApiClient):
             query['InstanceName'] = request.instance_name
         if not DaraCore.is_null(request.region_id):
             query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.security_group):
+            query['SecurityGroup'] = request.security_group
         if not DaraCore.is_null(request.v_switch_ids_shrink):
             query['VSwitchIds'] = request.v_switch_ids_shrink
         if not DaraCore.is_null(request.vpc_id):
@@ -1487,6 +1491,8 @@ class Client(OpenApiClient):
             query['JobName'] = request.job_name
         if not DaraCore.is_null(request.region_id):
             query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.stop_strategy):
+            query['StopStrategy'] = request.stop_strategy
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -1519,6 +1525,8 @@ class Client(OpenApiClient):
             query['JobName'] = request.job_name
         if not DaraCore.is_null(request.region_id):
             query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.stop_strategy):
+            query['StopStrategy'] = request.stop_strategy
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )

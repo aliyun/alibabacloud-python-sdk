@@ -17,7 +17,7 @@ class GetComputeInstanceResponseBody(DaraModel):
     ):
         # The return code.
         self.code = code
-        # The returned data.
+        # The response data.
         self.data = data
         # The request ID.
         self.request_id = request_id
@@ -77,6 +77,7 @@ class GetComputeInstanceResponseBodyData(DaraModel):
         instance_name: str = None,
         region_id: str = None,
         resource_group_id: str = None,
+        security_group_id: str = None,
         service_status: str = None,
         total_jobs: int = None,
         total_running_jobs: int = None,
@@ -107,6 +108,8 @@ class GetComputeInstanceResponseBodyData(DaraModel):
         self.region_id = region_id
         # The resource group ID.
         self.resource_group_id = resource_group_id
+        # The ID of the security group configured during the deployment of the stream compute instance.
+        self.security_group_id = security_group_id
         # The service status of the instance.
         self.service_status = service_status
         # The total number of jobs.
@@ -156,6 +159,9 @@ class GetComputeInstanceResponseBodyData(DaraModel):
         if self.resource_group_id is not None:
             result['ResourceGroupId'] = self.resource_group_id
 
+        if self.security_group_id is not None:
+            result['SecurityGroupId'] = self.security_group_id
+
         if self.service_status is not None:
             result['ServiceStatus'] = self.service_status
 
@@ -204,6 +210,9 @@ class GetComputeInstanceResponseBodyData(DaraModel):
 
         if m.get('ResourceGroupId') is not None:
             self.resource_group_id = m.get('ResourceGroupId')
+
+        if m.get('SecurityGroupId') is not None:
+            self.security_group_id = m.get('SecurityGroupId')
 
         if m.get('ServiceStatus') is not None:
             self.service_status = m.get('ServiceStatus')

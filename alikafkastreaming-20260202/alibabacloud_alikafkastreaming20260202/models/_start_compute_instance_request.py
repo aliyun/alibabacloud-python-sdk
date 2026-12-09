@@ -12,10 +12,11 @@ class StartComputeInstanceRequest(DaraModel):
         instance_id: str = None,
         instance_name: str = None,
         region_id: str = None,
+        security_group: str = None,
         v_switch_ids: List[str] = None,
         vpc_id: str = None,
     ):
-        # The ID of the instance.
+        # The instance ID.
         # 
         # This parameter is required.
         self.instance_id = instance_id
@@ -25,6 +26,8 @@ class StartComputeInstanceRequest(DaraModel):
         # 
         # This parameter is required.
         self.region_id = region_id
+        # The ID of the existing security group for the stream compute instance. The security group must belong to the selected VPC. If this parameter is not specified, the system creates a default security group for the instance.
+        self.security_group = security_group
         # The list of vSwitch IDs.
         # 
         # This parameter is required.
@@ -51,6 +54,9 @@ class StartComputeInstanceRequest(DaraModel):
         if self.region_id is not None:
             result['RegionId'] = self.region_id
 
+        if self.security_group is not None:
+            result['SecurityGroup'] = self.security_group
+
         if self.v_switch_ids is not None:
             result['VSwitchIds'] = self.v_switch_ids
 
@@ -69,6 +75,9 @@ class StartComputeInstanceRequest(DaraModel):
 
         if m.get('RegionId') is not None:
             self.region_id = m.get('RegionId')
+
+        if m.get('SecurityGroup') is not None:
+            self.security_group = m.get('SecurityGroup')
 
         if m.get('VSwitchIds') is not None:
             self.v_switch_ids = m.get('VSwitchIds')

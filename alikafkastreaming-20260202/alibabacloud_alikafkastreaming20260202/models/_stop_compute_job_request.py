@@ -10,12 +10,13 @@ class StopComputeJobRequest(DaraModel):
         instance_id: str = None,
         job_name: str = None,
         region_id: str = None,
+        stop_strategy: str = None,
     ):
-        # The ID of the compute instance, excluding the region name.
+        # The ID of the computing instance, excluding the region name.
         # 
         # This parameter is required.
         self.instance_id = instance_id
-        # The name of the compute job.
+        # The name of the computing job.
         # 
         # This parameter is required.
         self.job_name = job_name
@@ -23,6 +24,14 @@ class StopComputeJobRequest(DaraModel):
         # 
         # This parameter is required.
         self.region_id = region_id
+        # The job stop strategy. Default value: `CANCEL` if omitted.
+        # 
+        # - `CANCEL`: Stops the job directly and skips the current savepoint.
+        # - `STOP_WITH_SAVEPOINT`: Creates a savepoint and then stops the job.
+        # - `STOP_WITH_DRAIN`: Stops the job in drain mode and creates a savepoint, triggering the output of event time windows.
+        # 
+        # Strategies with savepoints apply only to running production jobs.
+        self.stop_strategy = stop_strategy
 
     def validate(self):
         pass
@@ -41,6 +50,9 @@ class StopComputeJobRequest(DaraModel):
         if self.region_id is not None:
             result['RegionId'] = self.region_id
 
+        if self.stop_strategy is not None:
+            result['StopStrategy'] = self.stop_strategy
+
         return result
 
     def from_map(self, m: dict = None):
@@ -53,6 +65,9 @@ class StopComputeJobRequest(DaraModel):
 
         if m.get('RegionId') is not None:
             self.region_id = m.get('RegionId')
+
+        if m.get('StopStrategy') is not None:
+            self.stop_strategy = m.get('StopStrategy')
 
         return self
 

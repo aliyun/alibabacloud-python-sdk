@@ -1,3 +1,8 @@
+2026-12-09 Version: 2.0.4
+- Update API GetComputeInstance: add response parameters Body.Data.SecurityGroupId.
+- Update API StartComputeInstance: add request parameters SecurityGroup.
+
+
 2026-11-24 Version: 2.0.2
 - Generated python 2026-02-02 for AlikafkaStreaming.
 

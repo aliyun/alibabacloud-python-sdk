@@ -13,21 +13,21 @@ class UpdateComputeJobCuRequest(DaraModel):
         job_name: str = None,
         region_id: str = None,
     ):
-        # **The CU limit for the job.**
+        # **The CU limit of the job.**
         # 
         # This parameter is required.
         self.cu_limit = cu_limit
-        # **The reserved CUs for the job.**
+        # **The reserved CUs of the job.**
         # 
-        # > The number of reserved CUs must not exceed the CU limit.
+        # > The reserved CUs must not exceed the CU limit.
         # 
         # This parameter is required.
         self.cu_reserved = cu_reserved
-        # **The compute instance ID.**
+        # **The computing instance ID.**
         # 
         # This parameter is required.
         self.instance_id = instance_id
-        # **The name of the compute job.**
+        # **The name of the computing job.**
         # 
         # This parameter is required.
         self.job_name = job_name
