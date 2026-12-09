@@ -29,61 +29,61 @@ class ListTensorboardsRequest(DaraModel):
         workspace_id: str = None,
     ):
         # The visibility of the job. Valid values:
-        # - PUBLIC: The job is visible to all users in the workspace.
-        # - PRIVATE: The job is visible only to you and administrators in the workspace.
+        # - PUBLIC: visible to all users in the workspace
+        # - PRIVATE: visible only to you and administrators in the workspace
         self.accessibility = accessibility
-        # The display name of the TensorBoard instance.
+        # The display name of the Tensorboard.
         self.display_name = display_name
-        # The end time of the query interval. Filters instances by the UTC creation time of the TensorBoard instance. If this parameter is left empty, the default value is the current time.
+        # The end time of the query interval. Filters results by the UTC creation time of the Tensorboard. If left empty, the default value is the current time.
         self.end_time = end_time
-        # Filters TensorBoard instances by the DLC job ID. Refer to [ListJobs](https://help.aliyun.com/document_detail/459676.html) to obtain the job ID.
+        # Filters Tensorboard jobs by DLC job ID. Refer to [ListJobs](https://help.aliyun.com/document_detail/459676.html) to obtain the job ID.
         self.job_id = job_id
         # The sort order. Valid values:
-        # - desc: Descending order.
-        # - asc: Ascending order.
+        # - desc: descending order
+        # - asc: ascending order
         self.order = order
-        # The page number of the current page in the paged query. Pages start from 1.
+        # The page number for the paging query. The starting value is 1.
         self.page_number = page_number
-        # The number of TensorBoard instances to return on each page in the paged query.
+        # The number of Tensorboards to return per page in the paging query.
         self.page_size = page_size
-        # The billing method of the TensorBoard instance. Valid values:
-        # - Free: The instance uses free resources.
-        # - Postpaid: The instance uses pay-as-you-go resources.
+        # The billing type of the Tensorboard job. Valid values:
+        # - Free: The Tensorboard job uses free resources.
+        # - Postpaid: The Tensorboard job uses pay-as-you-go resources.
         self.payment_type = payment_type
         # The resource quota ID.
-        # > - Currently, only whitelisted users can use resource quotas to create TensorBoard instances. To use this feature, contact us.
-        # > - This parameter is valid only when the TensorBoard instance uses resources from a resource quota.
+        # > - Currently, only whitelisted users can use resource quotas to create Tensorboard jobs. Contact us to use this feature.
+        # > - This value is valid only when the Tensorboard job uses resources from a resource quota.
         self.quota_id = quota_id
-        # Specifies whether to return only the TensorBoard instances created by the current logged-on user.
+        # Specifies whether to return only the Tensorboards created by the current logged-in user.
         self.show_own = show_own
         # The field by which to sort the returned results. Valid values:
-        # - DisplayName: The name of the job.
-        # - GmtCreateTime: The creation time of the job.
+        # - DisplayName: the job name
+        # - GmtCreateTime: the job creation time
         self.sort_by = sort_by
         # The data source ID. Refer to [ListJobs](https://help.aliyun.com/document_detail/459676.html) to obtain the job ID.
         self.source_id = source_id
         # The data source. Currently, only DLC training jobs are supported.
         self.source_type = source_type
-        # The start time of the query interval. Filters instances by the UTC creation time of the TensorBoard instance. If this parameter is left empty, the default value is 7 days before the current time.
+        # The start time of the query interval. Filters results by the UTC creation time of the Tensorboard. If left empty, the default value is 7 days before the current time.
         self.start_time = start_time
-        # The status of the TensorBoard instance. Valid values:
-        # - Creating: The instance is being created.
-        # - Running: The instance is running.
-        # - Stopped: The instance is stopped.
-        # - Succeeded: The instance succeeded.
-        # - Failed: The instance failed.
+        # The Tensorboard status. Valid values:
+        # - Creating: The Tensorboard is being created.
+        # - Running: The Tensorboard is running.
+        # - Stopped: The Tensorboard is stopped.
+        # - Succeeded: The Tensorboard has succeeded.
+        # - Failed: The Tensorboard has failed.
         self.status = status
-        # Filters TensorBoard instances by the TensorBoard ID.
+        # Filters the Tensorboard list by Tensorboard ID.
         self.tensorboard_id = tensorboard_id
         # The user ID.
         self.user_id = user_id
         # The username.
         self.username = username
-        # Specifies whether to display details. Valid values:
-        # - true: Displays details.
-        # - false: Does not display details.
+        # Specifies whether to show details. Valid values:
+        # - true: Shows details.
+        # - false: Does not show details.
         self.verbose = verbose
-        # The workspace ID. Retrieves the list of TensorBoard instances based on the workspace ID. <props="china">Refer to [ListWorkspaces](https://help.aliyun.com/document_detail/449124.html) to obtain the workspace ID.
+        # The workspace ID. Queries the Tensorboard list based on the workspace ID. <props="china">Refer to [ListWorkspaces](https://help.aliyun.com/document_detail/449124.html) to obtain the workspace ID.
         self.workspace_id = workspace_id
 
     def validate(self):

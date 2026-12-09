@@ -55,6 +55,7 @@ class GetJobResponseBody(DaraModel):
         tenant_id: str = None,
         thirdparty_lib_dir: str = None,
         thirdparty_libs: List[str] = None,
+        update_job_context: main_models.UpdateJobContext = None,
         user_command: str = None,
         user_id: str = None,
         user_vpc: main_models.GetJobResponseBodyUserVpc = None,
@@ -63,10 +64,10 @@ class GetJobResponseBody(DaraModel):
         supported_profiling_types: str = None,
     ):
         # The visibility of the job. Valid values:
-        # - PUBLIC: Visible to all users in the workspace.
-        # - PRIVATE: Visible only to you and administrators in the workspace. Default value: PRIVATE.
+        # - PUBLIC: Visible to all users in this workspace.
+        # - PRIVATE: Visible only to you and administrators in this workspace. This is the default value.
         self.accessibility = accessibility
-        # The cluster ID.
+        # The ID of the cluster.
         self.cluster_id = cluster_id
         # The code source.
         self.code_source = code_source
@@ -82,25 +83,25 @@ class GetJobResponseBody(DaraModel):
         self.display_name = display_name
         # The duration of the job, in seconds.
         self.duration = duration
-        # The elastic parameters for the job.
+        # The parameters for the elastic job.
         self.elastic_spec = elastic_spec
-        # Indicates whether the debugger task is enabled.
+        # Specifies whether the debugger task is enabled.
         self.enabled_debugger = enabled_debugger
         # The environment variable configurations.
         self.envs = envs
-        # The time when the job was created (UTC).
+        # The time when the job was created. The time is displayed in UTC.
         self.gmt_create_time = gmt_create_time
         # The time when the job failed (UTC).
         self.gmt_failed_time = gmt_failed_time
-        # The job end time in UTC.
+        # The end time of the job in UTC.
         self.gmt_finish_time = gmt_finish_time
-        # The time when the job started running (UTC).
+        # The time when the job started to run. The time is displayed in UTC.
         self.gmt_running_time = gmt_running_time
-        # The time when the job was stopped (UTC).
+        # The time when the job was stopped. The time is displayed in UTC.
         self.gmt_stopped_time = gmt_stopped_time
-        # The time when the job was submitted to the cluster (UTC).
+        # The time when the job was submitted to the cluster. The time is displayed in UTC.
         self.gmt_submitted_time = gmt_submitted_time
-        # The time when the job ended normally (UTC).
+        # The time when the job ended normally. The time is displayed in UTC.
         self.gmt_successed_time = gmt_successed_time
         # The job ID.
         self.job_id = job_id
@@ -108,23 +109,23 @@ class GetJobResponseBody(DaraModel):
         self.job_replica_statuses = job_replica_statuses
         # The node configurations in the job. For more information, see **JobSpecs** in the CreateJob API.
         self.job_specs = job_specs
-        # The job type. This is specified by the JobType parameter in the [CreateJob](https://help.aliyun.com/document_detail/459672.html) API.
+        # The job type. It is specified by the JobType parameter in the [CreateJob](https://help.aliyun.com/document_detail/459672.html) API.
         self.job_type = job_type
         # All pods that run the job.
         self.pods = pods
         # The priority of the job. Valid values: 1 to 9.
         self.priority = priority
-        # The reason code, which classifies the sub-status under the current status.
+        # The reason code, which categorizes the sub-status under the current status.
         self.reason_code = reason_code
         # The detailed description of the status.
         self.reason_message = reason_message
-        # The amount of CPU resources required by the job.
+        # The amount of CPU resources requested by the job.
         self.request_cpu = request_cpu
-        # The amount of GPU resources required by the job.
+        # The amount of GPU resources requested by the job.
         self.request_gpu = request_gpu
-        # The request ID, which is used for troubleshooting and diagnostics.
+        # The ID of the request, which is used for troubleshooting and support.
         self.request_id = request_id
-        # The amount of memory resources required by the job.
+        # The amount of memory resources requested by the job.
         self.request_memory = request_memory
         # The ID of the resource group where the job runs.
         self.resource_id = resource_id
@@ -145,7 +146,7 @@ class GetJobResponseBody(DaraModel):
         # The running status of the job. Valid values:
         # - Creating
         # - Queuing
-        # - Bidding (currently only for Lingjun spot jobs)
+        # - Bidding (currently applicable only to Lingjun spot jobs)
         # - EnvPreparing
         # - SanityChecking
         # - Running
@@ -161,12 +162,14 @@ class GetJobResponseBody(DaraModel):
         self.status_history = status_history
         # The sub-status of the job, such as the preemption retry status.
         self.sub_status = sub_status
-        # The tenant ID.
+        # The ID of the tenant.
         self.tenant_id = tenant_id
-        # The folder where the third-party library file (requirements.txt) is located.
+        # The directory where the requirements.txt file is located.
         self.thirdparty_lib_dir = thirdparty_lib_dir
         # The list of third-party Python libraries to be installed.
         self.thirdparty_libs = thirdparty_libs
+        # The UpdateJob asynchronous operation record.
+        self.update_job_context = update_job_context
         # The startup command for each node.
         self.user_command = user_command
         # The Alibaba Cloud UID of the user who submitted the job.
@@ -217,6 +220,8 @@ class GetJobResponseBody(DaraModel):
             for v1 in self.status_history:
                  if v1:
                     v1.validate()
+        if self.update_job_context:
+            self.update_job_context.validate()
         if self.user_vpc:
             self.user_vpc.validate()
 
@@ -373,6 +378,9 @@ class GetJobResponseBody(DaraModel):
 
         if self.thirdparty_libs is not None:
             result['ThirdpartyLibs'] = self.thirdparty_libs
+
+        if self.update_job_context is not None:
+            result['UpdateJobContext'] = self.update_job_context.to_map()
 
         if self.user_command is not None:
             result['UserCommand'] = self.user_command
@@ -556,6 +564,10 @@ class GetJobResponseBody(DaraModel):
         if m.get('ThirdpartyLibs') is not None:
             self.thirdparty_libs = m.get('ThirdpartyLibs')
 
+        if m.get('UpdateJobContext') is not None:
+            temp_model = main_models.UpdateJobContext()
+            self.update_job_context = temp_model.from_map(m.get('UpdateJobContext'))
+
         if m.get('UserCommand') is not None:
             self.user_command = m.get('UserCommand')
 
@@ -586,10 +598,9 @@ class GetJobResponseBodyUserVpc(DaraModel):
         switch_id: str = None,
         vpc_id: str = None,
     ):
-        # The default routing. This parameter is valid only for general computing resources. Valid values:
-        # 
-        # eth0: uses the default network interface controller (NIC) to access external networks through the public gateway.
-        # eth1: uses the user elastic network interfaces (ENIs) to access external networks through the private gateway.
+        # The default route. This parameter is valid only for general compute resources. Valid values:
+        # - eth0: uses the default network interface controller (NIC) to access the external network through the public gateway.
+        # - eth1: uses user elastic network interfaces (ENIs) to access the external network through the private gateway.
         self.default_route = default_route
         # The extended CIDR block. Example: 192.168.0.1/24.
         self.extended_cidrs = extended_cidrs
@@ -664,7 +675,7 @@ class GetJobResponseBodyRestartRecord(DaraModel):
         self.job_restart_count = job_restart_count
         # The occurrence phase.
         self.occur_phase = occur_phase
-        # The occurrence time.
+        # The time when the event occurred.
         self.occur_time = occur_time
         # The reason.
         self.reason = reason
@@ -894,15 +905,15 @@ class GetJobResponseBodyPods(DaraModel):
         self.ip = ip
         # The name of the node.
         self.node_name = node_name
-        # The pod ID. You can use this ID to call the GetPodLogs and GetPodEvents operations to obtain detailed logs and events of the pod.
+        # The ID of the pod. You can use this ID to call the GetPodLogs and GetPodEvents operations to obtain the detailed logs and events of the pod.
         self.pod_id = pod_id
         # The IP addresses of the pod.
         self.pod_ips = pod_ips
         # The Pod UID.
         self.pod_uid = pod_uid
-        # The resource type of the pod.
+        # The resource usage type of the pod.
         self.resource_type = resource_type
-        # The pod status. Valid values:
+        # The status of the pod. Valid values:
         # 
         # - Pending
         # - Running
@@ -914,7 +925,7 @@ class GetJobResponseBodyPods(DaraModel):
         # - Normal
         # - Evicted
         self.sub_status = sub_status
-        # The pod type, which corresponds to a JobSpec in the JobSpecs parameter of the CreateJob operation.
+        # The type of the pod, which corresponds to a JobSpec in the JobSpecs parameter of the CreateJob operation.
         self.type = type
         # The list of supported profiling types, separated by commas, such as sysom. An empty string indicates that profiling is not supported.
         self.supported_profiling_types = supported_profiling_types
@@ -1076,15 +1087,15 @@ class GetJobResponseBodyPodsHistoryPods(DaraModel):
         self.pod_ips = pod_ips
         # The Pod UID.
         self.pod_uid = pod_uid
-        # The resource type of the pod.
+        # The resource usage type of the pod.
         self.resource_type = resource_type
-        # The pod status.
+        # The status of the pod.
         self.status = status
         # The sub-status of the pod, such as the preemption status. Valid values:
         # - Normal
         # - Evicted
         self.sub_status = sub_status
-        # The pod type.
+        # The type of the pod.
         self.type = type
         # The list of supported profiling types, separated by commas, such as sysom. An empty string indicates that profiling is not supported.
         self.supported_profiling_types = supported_profiling_types
@@ -1202,11 +1213,11 @@ class GetJobResponseBodyDataSources(DaraModel):
         mount_path: str = None,
         uri: str = None,
     ):
-        # The data source ID.
+        # The ID of the data source.
         self.data_source_id = data_source_id
-        # The local mount path. This parameter is optional. Default value: empty (indicating that the mount path in the data source is used).
+        # The local mount path. This parameter is optional. Default value: empty, which indicates that the mount path in the data source is used.
         self.mount_path = mount_path
-        # The data source path.
+        # The URI of the data source.
         self.uri = uri
 
     def validate(self):
@@ -1252,7 +1263,7 @@ class GetJobResponseBodyCustomEnvs(DaraModel):
         self.key = key
         # The value of the environment variable.
         self.value = value
-        # The visibility of the environment variable. A value of public indicates that the variable is public, and a value of private indicates that the variable is private.
+        # The visibility of the environment variable. A value of public indicates public visibility, and a value of private indicates private visibility.
         self.visible = visible
 
     def validate(self):
@@ -1297,9 +1308,9 @@ class GetJobResponseBodyCodeSource(DaraModel):
     ):
         # The code branch.
         self.branch = branch
-        # The code source ID.
+        # The ID of the code source.
         self.code_source_id = code_source_id
-        # The code commit ID.
+        # The commit ID of the code.
         self.commit = commit
         # The local mount path.
         self.mount_path = mount_path

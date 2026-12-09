@@ -20,23 +20,23 @@ class RLFlowTransition(DaraModel):
         p_99: float = None,
         slowest: List[main_models.RLFlowSlowestItem] = None,
     ):
-        # The average duration in seconds.
+        # The average execution duration in seconds.
         self.avg = avg
         # The number of trajectories included in the statistics.
         self.count = count
-        # The phase identifier. Valid values: dispatch_wait, start_wait, env_prepare, generation, agent_finish, reward, buffer_wait, logprob, ref_logprob, advantage, update, and e2e.
+        # The stage identifier: dispatch_wait / start_wait / env_prepare / generation / agent_finish / reward / buffer_wait / logprob / ref_logprob / advantage / update / e2e.
         self.key = key
-        # The Chinese name of the phase.
+        # The Chinese name of the stage.
         self.label = label
-        # The maximum duration in seconds.
+        # The maximum execution duration in seconds.
         self.max = max
-        # The P50 duration in seconds.
+        # The P50 execution duration in seconds.
         self.p_50 = p_50
-        # The P90 duration in seconds.
+        # The P90 execution duration in seconds.
         self.p_90 = p_90
-        # The P99 duration in seconds.
+        # The P99 execution duration in seconds.
         self.p_99 = p_99
-        # The slowest 5 trajectories.
+        # The top 5 slowest trajectories.
         self.slowest = slowest
 
     def validate(self):

@@ -77,49 +77,49 @@ class JobItem(DaraModel):
         self.accessibility = accessibility
         # The cluster ID.
         self.cluster_id = cluster_id
-        # The code source configuration used by this job.
+        # The code source configuration used by the job.
         self.code_source = code_source
         # The access credential configuration associated with the job.
         self.credential_config = credential_config
-        # The list of all datasource configs used by this job.
+        # The list of all datasource configs used by the job.
         self.data_sources = data_sources
         # The job name.
         self.display_name = display_name
-        # The job duration in seconds.
+        # The runtime of the job, in seconds.
         self.duration = duration
-        # The elastic job parameters.
+        # The parameters for the elastic job.
         self.elastic_spec = elastic_spec
-        # Specifies whether the preemptible job is enabled.
+        # Specifies whether the preemptible job feature is enabled.
         self.enable_preemptible_job = enable_preemptible_job
         # Specifies whether debugger analysis is enabled.
         self.enabled_debugger = enabled_debugger
-        # The environment variables injected during job execution.
+        # The environment variables injected when the job runs.
         self.envs = envs
-        # The job creation time in UTC format.
+        # The time when the job was created, in UTC format.
         self.gmt_create_time = gmt_create_time
-        # The job failure time in UTC.
+        # The time when the job failed (UTC).
         self.gmt_failed_time = gmt_failed_time
-        # The job end time in UTC.
+        # The time when the job was completed (UTC).
         self.gmt_finish_time = gmt_finish_time
-        # The job modification time in UTC.
+        # The time when the job was modified (UTC).
         self.gmt_modified_time = gmt_modified_time
-        # The job start time in UTC.
+        # The time when the job started running, in UTC format.
         self.gmt_running_time = gmt_running_time
-        # The job stop time in UTC.
+        # The time when the job was stopped (UTC).
         self.gmt_stopped_time = gmt_stopped_time
-        # The job submission time in UTC.
+        # The time when the job was submitted, in UTC format.
         self.gmt_submitted_time = gmt_submitted_time
-        # The job success time in UTC.
+        # The time when the job was successfully completed, in UTC format.
         self.gmt_successed_time = gmt_successed_time
         # Specifies whether the job is deleted.
         self.is_deleted = is_deleted
         # The job ID.
         self.job_id = job_id
-        # The maximum job running time.
+        # The maximum runtime of the job.
         self.job_max_running_time_minutes = job_max_running_time_minutes
-        # The list of replica running statuses for each task role.
+        # The running statuses of replicas for each job role.
         self.job_replica_statuses = job_replica_statuses
-        # The node configuration during job execution.
+        # The node configurations when the job runs.
         self.job_specs = job_specs
         # The job type. Valid values:
         # - TFJob
@@ -137,14 +137,14 @@ class JobItem(DaraModel):
         self.node_names = node_names
         # The pods.
         self.pods = pods
-        # The job priority.
+        # The priority of the job.
         self.priority = priority
-        # The reason code for the current job status. Valid values:
+        # The reason code for the current status of the job. Valid values:
         # - InvalidParameter
         # - JobSucceeded
         # - JobStoppedByUser
         self.reason_code = reason_code
-        # The detailed description of the reason for the current job status.
+        # The detailed description of the reason for the current status of the job.
         self.reason_message = reason_message
         # The requested CPU resources.
         self.request_cpu = request_cpu
@@ -158,15 +158,15 @@ class JobItem(DaraModel):
         self.resource_level = resource_level
         # The name of the resource where the job runs.
         self.resource_name = resource_name
-        # The name of the resource.
+        # The name of the resource quota.
         self.resource_quota_name = resource_quota_name
-        # The resource type, such as ECS, Lingjun, or ACS.
+        # The type of the resource. Valid values include ECS, Lingjun, and ACS.
         self.resource_type = resource_type
-        # The number of times the job is restarted.
+        # The number of times the job has been restarted.
         self.restart_times = restart_times
-        # The number of retries configured for the node.
+        # The configured number of retries for the job.
         self.retry_count = retry_count
-        # The scheduling strategy of the node.
+        # The scheduling strategy of the job.
         self.scheduling_strategy = scheduling_strategy
         # The additional parameters of the job.
         self.settings = settings
@@ -176,21 +176,21 @@ class JobItem(DaraModel):
         self.status = status
         # The status transition information of the job.
         self.status_history = status_history
-        # The substatus of the job, such as the preemptible retry status.
+        # The substatus of the job, such as the preemption retry status.
         self.sub_status = sub_status
-        # The system environment variable configuration.
+        # The system environment variables.
         self.system_envs = system_envs
-        # The ID of the node template used to create the node.
+        # The ID of the job template used to create the job.
         self.template_id = template_id
-        # The name of the node template used to create the node.
+        # The name of the job template used to create the job.
         self.template_name = template_name
         # The tenant ID.
         self.tenant_id = tenant_id
-        # The directory where the third-party library file requirements.txt is located.
+        # The directory where the requirements.txt file for third-party libraries is located.
         self.thirdparty_lib_dir = thirdparty_lib_dir
         # The list of third-party Python libraries installed before the job runs.
         self.thirdparty_libs = thirdparty_libs
-        # Specifies whether the job uses idle resources.
+        # Specifies whether the job uses oversold resources.
         self.use_oversold_resource = use_oversold_resource
         # The startup command run by each node of the job.
         self.user_command = user_command
@@ -728,7 +728,7 @@ class JobItemDataSources(DaraModel):
         data_source_id: str = None,
         mount_path: str = None,
     ):
-        # The datasource config ID.
+        # The ID of the datasource config.
         self.data_source_id = data_source_id
         # The local mount path of the data source.
         self.mount_path = mount_path
@@ -769,11 +769,11 @@ class JobItemCodeSource(DaraModel):
         commit: str = None,
         mount_path: str = None,
     ):
-        # The code repository branch.
+        # The branch of the code repository.
         self.branch = branch
-        # The code source configuration ID.
+        # The ID of the code source configuration.
         self.code_source_id = code_source_id
-        # The commit ID of the code repository used by this job.
+        # The commit ID of the code repository used by the job.
         self.commit = commit
         # The local mount path of the code.
         self.mount_path = mount_path

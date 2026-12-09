@@ -14,9 +14,9 @@ class ListJobSanityCheckResultsResponseBody(DaraModel):
         sanity_check_results: List[List[main_models.SanityCheckResultItem]] = None,
         total_count: int = None,
     ):
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # All computing power health check results.
+        # The computing power health check results.
         self.sanity_check_results = sanity_check_results
         # The total number of health check results that meet the filter conditions.
         self.total_count = total_count

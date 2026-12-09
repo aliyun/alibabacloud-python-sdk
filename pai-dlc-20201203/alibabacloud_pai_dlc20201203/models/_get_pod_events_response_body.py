@@ -25,7 +25,7 @@ class GetPodEventsResponseBody(DaraModel):
         self.pod_id = pod_id
         # The instance UID.
         self.pod_uid = pod_uid
-        # The request ID, which is used for diagnostics and troubleshooting.
+        # The request ID used for diagnostics and troubleshooting.
         self.request_id = request_id
 
     def validate(self):

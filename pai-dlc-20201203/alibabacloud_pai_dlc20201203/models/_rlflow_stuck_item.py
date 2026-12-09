@@ -14,24 +14,17 @@ class RLFlowStuckItem(DaraModel):
         prompt_uid: str = None,
         sample_index: str = None,
     ):
-        # The number of idle seconds since NowMs. This value is the descending sort key of the Stuck list.
+        # The number of idle seconds since NowMs (the descending sort key for the stuck list).
         self.idle_sec = idle_sec
-        # The UNIX timestamp of the last event, in milliseconds.
+        # The millisecond timestamp of the last event.
         self.last_ts_ms = last_ts_ms
-        # The current milestone where the entry is staying. Valid values:
-        # - 已生成未下发: Generated but not delivered.
-        # - 已下发未启动: Delivered but not started.
-        # - 已启动待生成: Started and pending generation.
-        # - 生成中: Generating.
-        # - Rollout完成待打分: Rollout completed and pending scoring.
-        # - 已打分待采样: Scored and pending sampling.
-        # - 已采样待训练: Sampled and pending training.
+        # The current milestone: generated but not dispatched, dispatched but not started, started but pending generation, generating, rollout completed pending scoring, scored pending sampling, or sampled pending training.
         self.milestone = milestone
-        # The number of completed generation rounds.
+        # The number of completed generation turns.
         self.nturns = nturns
-        # The UID of the sample.
+        # The sample UID.
         self.prompt_uid = prompt_uid
-        # The ordinal number of the trajectory.
+        # The trajectory index.
         self.sample_index = sample_index
 
     def validate(self):

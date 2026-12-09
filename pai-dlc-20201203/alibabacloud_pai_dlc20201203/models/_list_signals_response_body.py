@@ -25,7 +25,7 @@ class ListSignalsResponseBody(DaraModel):
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
-        # The list of signal records for the job. Each element has the same structure as the response of GetSignal.
+        # The list of signal records for the job. The structure of each element is the same as the response of GetSignal.
         self.signals = signals
         # The total number of records.
         self.total_count = total_count
@@ -106,7 +106,7 @@ class ListSignalsResponseBodySignals(DaraModel):
         self.gmt_created = gmt_created
         # The modification time.
         self.gmt_modified = gmt_modified
-        # The message of the returned result.
+        # The prompt message of the returned result.
         self.message = message
         # The list of pod names.
         self.pod_names = pod_names

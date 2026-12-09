@@ -16,9 +16,9 @@ class ListTensorboardsResponseBody(DaraModel):
     ):
         # The request ID.
         self.request_id = request_id
-        # The list and details of TensorBoard instances.
+        # The Tensorboard list and details.
         self.tensorboards = tensorboards
-        # The total number of data sources that meet the filter conditions.
+        # The total number of data sources that meet the conditions.
         self.total_count = total_count
 
     def validate(self):

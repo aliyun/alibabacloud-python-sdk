@@ -18,19 +18,19 @@ class GetPodLogsResponseBody(DaraModel):
         pod_uid: str = None,
         request_id: str = None,
     ):
-        # The container information that may be associated with the node.
+        # The information about the containers that may be associated with the node.
         self.container_info = container_info
-        # The containers used to filter logs. Separate multiple container names with commas (,).
+        # The containers whose logs are filtered. Separate multiple container names with commas (,).
         self.containers = containers
         # The job ID.
         self.job_id = job_id
-        # The log list.
+        # The list of logs.
         self.logs = logs
         # The node ID.
         self.pod_id = pod_id
         # The instance UID.
         self.pod_uid = pod_uid
-        # The request ID of this call, used for diagnostics and troubleshooting.
+        # The ID of the request. You can use this ID for troubleshooting and diagnostics.
         self.request_id = request_id
 
     def validate(self):

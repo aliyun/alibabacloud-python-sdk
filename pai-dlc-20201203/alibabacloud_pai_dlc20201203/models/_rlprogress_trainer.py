@@ -15,7 +15,7 @@ class RLProgressTrainer(DaraModel):
     ):
         # The micro-batch progress.
         self.micro = micro
-        # The current mini-batch ordinal number.
+        # The current mini-batch index.
         self.mini_idx = mini_idx
         # The total number of mini-batches.
         self.num_minibatches = num_minibatches

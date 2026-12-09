@@ -16,11 +16,11 @@ class ListJobTemplatesResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The list of templates.
+        # The template list.
         self.job_templates = job_templates
         # The current page number.
         self.page_number = page_number
-        # The number of entries per page.
+        # The number of items per page.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
@@ -99,21 +99,21 @@ class ListJobTemplatesResponseBodyJobTemplates(DaraModel):
         self.default_version = default_version
         # The template description.
         self.description = description
-        # The time when the template was created.
+        # The creation time.
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mmZ
         self.gmt_create_time = gmt_create_time
-        # The time when the template was last modified.
+        # The modification time.
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mmZ
         self.gmt_modify_time = gmt_modify_time
-        # The most recent time when a task was successfully created by using this template.
+        # The most recent time a task was successfully created by using this template.
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mmZ
         self.last_used_time = last_used_time
         # The custom metadata.
         self.metadata = metadata
-        # The ID of the user who last modified the template.
+        # The last modifier ID.
         self.modified_by = modified_by
         # The template ID.
         self.template_id = template_id
@@ -121,7 +121,7 @@ class ListJobTemplatesResponseBodyJobTemplates(DaraModel):
         self.template_name = template_name
         # The tenant ID.
         self.tenant_id = tenant_id
-        # The ID of the user who created the template.
+        # The creator ID.
         self.user_id = user_id
         # The workspace ID.
         self.workspace_id = workspace_id

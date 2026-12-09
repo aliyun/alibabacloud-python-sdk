@@ -25,31 +25,31 @@ class ListRayHistoryServersRequest(DaraModel):
         username: str = None,
         workspace_id: str = None,
     ):
-        # The display name of the node.
+        # The display name of the job.
         self.display_name = display_name
-        # The end time of the query range. The node creation time is used for filtering.
+        # The end time of the query interval. The creation time of the job is used for filtering.
         self.end_time = end_time
         # The ID prefix.
         self.id_prefix = id_prefix
-        # Filters results by the time after which the resource was last modified.
+        # The modification time used for filtering.
         self.modified_after = modified_after
         # The sort order. Valid values:
         # - desc: descending order
         # - asc: ascending order
         self.order = order
-        # The page number for a paging query. Paging starts from page 1.
+        # The page number for a paging query. Pages start from 1.
         self.page_number = page_number
-        # The number of RayHistoryServers to return per page in a paging query.
+        # The number of RayHistoryServer resources to return on each page in a paging query.
         self.page_size = page_size
-        # The payment method. Valid values:
+        # The billing method. Valid values:
         # - PrePaid
         # - PostPaid
         self.payment_type = payment_type
-        # The resource group ID. To query the ID of a dedicated resource group, see [Manage resource quotas](https://help.aliyun.com/document_detail/2651299.html).
+        # The resource group ID. For more information about how to query the ID of a dedicated resource group, see [Manage resource quotas](https://help.aliyun.com/document_detail/2651299.html).
         self.resource_id = resource_id
-        # Specifies whether to return only the RayHistoryServers created by the current user.
+        # Specifies whether to return only the RayHistoryServer resources created by the current logon user.
         self.show_own = show_own
-        # The field by which to sort the results. Valid values:
+        # The field by which to sort the returned results. Valid values:
         # - DisplayName
         # - GmtCreateTime
         # - UserId
@@ -61,18 +61,18 @@ class ListRayHistoryServersRequest(DaraModel):
         self.start_time = start_time
         # The status of the RayHistoryServer. Valid values:
         # - Creating: The RayHistoryServer is being created.
-        # - Queuing: The RayHistoryServer is queuing.
+        # - Queuing: The RayHistoryServer is in the queue.
         # - Running: The RayHistoryServer is running.
         # - Stopped: The RayHistoryServer is stopped.
-        # - Failed: The RayHistoryServer has failed.
+        # - Failed: The RayHistoryServer failed.
         self.status = status
         # The storage path for Ray logs.
         self.storage_path = storage_path
-        # Filters results by user ID.
+        # The user ID used for filtering.
         self.user_id_for_filter = user_id_for_filter
-        # Filters results by username.
+        # The username used for filtering.
         self.username = username
-        # The workspace ID. <props="china">To obtain the workspace ID, see [ListWorkspaces](https://help.aliyun.com/document_detail/449124.html).
+        # The workspace ID. <props="china">For information about how to obtain the workspace ID, see [ListWorkspaces](https://help.aliyun.com/document_detail/449124.html).
         self.workspace_id = workspace_id
 
     def validate(self):

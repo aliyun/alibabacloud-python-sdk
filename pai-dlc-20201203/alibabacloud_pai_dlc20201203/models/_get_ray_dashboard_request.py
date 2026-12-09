@@ -10,7 +10,7 @@ class GetRayDashboardRequest(DaraModel):
         is_shared: bool = None,
         token: str = None,
     ):
-        # Specifies whether the link is a shared link. If set to true, the token parameter is also required.
+        # Specifies whether the link is shared. If you set this parameter to true, the token parameter is also required.
         self.is_shared = is_shared
         # The token obtained from the GetToken operation.
         self.token = token

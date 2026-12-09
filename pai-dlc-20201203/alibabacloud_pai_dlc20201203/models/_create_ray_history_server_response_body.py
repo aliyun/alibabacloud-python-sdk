@@ -12,7 +12,7 @@ class CreateRayHistoryServerResponseBody(DaraModel):
     ):
         # The ID of the created Ray History Server.
         self.ray_history_server_id = ray_history_server_id
-        # The request ID of this call, used for diagnostics and troubleshooting.
+        # The ID of the request. You can use this ID for troubleshooting and support.
         self.request_id = request_id
 
     def validate(self):

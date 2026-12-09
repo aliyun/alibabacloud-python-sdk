@@ -14,11 +14,11 @@ class ListRayHistoryServersResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The list of RayHistoryServers.
+        # The list of RayHistoryServer resources.
         self.ray_history_servers = ray_history_servers
-        # The request ID of this call, used for diagnostics and troubleshooting.
+        # The ID of the request.
         self.request_id = request_id
-        # The total number of nodes that match the filter conditions.
+        # The total number of jobs that meet the filter conditions.
         self.total_count = total_count
 
     def validate(self):
@@ -85,39 +85,39 @@ class ListRayHistoryServersResponseBodyRayHistoryServers(DaraModel):
         workspace_id: str = None,
     ):
         # The visibility of the job. Valid values:
-        # - PUBLIC: Visible to all users in the workspace.
-        # - PRIVATE (default): Visible only to you and administrators in the workspace.
+        # - PUBLIC: The job is visible to all users in the workspace.
+        # - PRIVATE: The job is visible only to you and administrators in the workspace. This is the default value.
         self.accessibility = accessibility
-        # The display name of the node.
+        # The display name of the job.
         self.display_name = display_name
-        # The hardware specifications of the public resource group. To access a detailed list of specifications, see [PAI-DLC billing overview](https://help.aliyun.com/document_detail/171758.html).>Notice: Prices vary by specification.
+        # The hardware specifications of the public resource group. To access the detailed list of specifications, see [PAI-DLC billing](https://help.aliyun.com/document_detail/171758.html).>Notice: Prices vary by specification.
         self.ecs_spec = ecs_spec
-        # The time when the job was created, in UTC.
+        # The time when the job was created. The time is in UTC.
         self.gmt_create_time = gmt_create_time
-        # The time when the job finished, in UTC.
+        # The end time. The time is in UTC.
         self.gmt_finish_time = gmt_finish_time
-        # The time when the job was last modified, in UTC.
+        # The time when the job was last modified. The time is in UTC.
         self.gmt_modify_time = gmt_modify_time
-        # The maximum runtime in minutes.
+        # The maximum runtime duration.
         self.max_runtime_minutes = max_runtime_minutes
-        # The ID of the created Ray History Server.
+        # The ID of the created RayHistoryServer.
         self.ray_history_server_id = ray_history_server_id
-        # Ray Dashboard URL。
+        # The Ray Dashboard URL.
         self.ray_history_server_url = ray_history_server_url
         # The status detail code.
         self.reason_code = reason_code
         # The status details.
         self.reason_message = reason_message
-        # The resource group ID. To query the ID of a dedicated resource group, see [Manage resource quotas](https://help.aliyun.com/document_detail/2651299.html).
+        # The resource group ID. For more information about how to query the ID of a dedicated resource group, see [Manage resource quotas](https://help.aliyun.com/document_detail/2651299.html).
         self.resource_id = resource_id
         # The name of the resource on which the job runs.
         self.resource_name = resource_name
-        # The status of the Tensorboard. Valid values:
-        # - Creating: The Tensorboard is being created.
-        # - Running: The Tensorboard is running.
-        # - Stopped: The Tensorboard is stopped.
-        # - Succeeded: The Tensorboard has succeeded.
-        # - Failed: The Tensorboard has failed.
+        # The status of the TensorBoard. Valid values:
+        # - Creating: The TensorBoard is being created.
+        # - Running: The TensorBoard is running.
+        # - Stopped: The TensorBoard is stopped.
+        # - Succeeded: The TensorBoard succeeded.
+        # - Failed: The TensorBoard failed.
         self.status = status
         # The storage path for Ray logs.
         self.storage_path = storage_path
@@ -127,7 +127,7 @@ class ListRayHistoryServersResponseBodyRayHistoryServers(DaraModel):
         self.user_id = user_id
         # The username.
         self.username = username
-        # The workspace ID. <props="china">To obtain the workspace ID, see [ListWorkspaces](https://help.aliyun.com/document_detail/449124.html).
+        # The workspace ID. <props="china">For information about how to obtain the workspace ID, see [ListWorkspaces](https://help.aliyun.com/document_detail/449124.html).
         self.workspace_id = workspace_id
 
     def validate(self):

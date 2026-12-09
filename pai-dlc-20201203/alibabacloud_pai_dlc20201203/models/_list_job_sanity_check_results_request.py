@@ -10,8 +10,8 @@ class ListJobSanityCheckResultsRequest(DaraModel):
         order: str = None,
     ):
         # The sort order. Valid values:
-        # - desc: Descending order.
-        # - asc: Ascending order.
+        # - desc: descending order
+        # - asc: ascending order
         self.order = order
 
     def validate(self):

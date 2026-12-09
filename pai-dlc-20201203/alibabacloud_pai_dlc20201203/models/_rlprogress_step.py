@@ -16,15 +16,15 @@ class RLProgressStep(DaraModel):
     ):
         # The current step.
         self.current = current
-        # The estimated remaining seconds, calculated as (Total - Current) × PaceSec.
+        # The estimated time remaining, in seconds. This value is not provided when it cannot be estimated. A value of 0 may be returned when the training is confirmed to be complete, even if PaceSec is not provided.
         self.eta_sec = eta_sec
-        # The per-step duration, calculated as the differential between contiguous step marks, in seconds.
+        # The average time per step over the recent step progress, in seconds. This value is not provided when there is insufficient information.
         self.pace_sec = pace_sec
-        # The progress percentage, which is the ratio of Current to Total.
+        # The training progress percentage. A value of 100% may be returned for confirmed completed progress, where Current may be less than Total. Do not determine whether the training is complete based solely on the current step number.
         self.pct = pct
-        # The latest step mark time, in UNIX seconds.
+        # The timestamp of the latest step (in UNIX seconds).
         self.time = time
-        # The total number of steps, obtained from the configuration dump.
+        # The total number of steps (retrieved from the configuration dump).
         self.total = total
 
     def validate(self):

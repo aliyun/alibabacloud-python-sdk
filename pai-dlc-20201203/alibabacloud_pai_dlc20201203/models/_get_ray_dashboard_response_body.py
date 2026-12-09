@@ -10,7 +10,7 @@ class GetRayDashboardResponseBody(DaraModel):
         metrics_enabled: str = None,
         url: str = None,
     ):
-        # Indicates whether the dashboard has integrated CloudMonitor to display Ray metrics.
+        # Indicates whether the dashboard is integrated with CloudMonitor to display Ray metrics.
         self.metrics_enabled = metrics_enabled
         # The URL of the Ray Dashboard.
         self.url = url

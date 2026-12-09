@@ -17,19 +17,19 @@ class ListJobTemplatesRequest(DaraModel):
         user_id: str = None,
         workspace_id: str = None,
     ):
-        # Filters the list by a fuzzy match of the template description.
+        # Filters the list by fuzzy match on the template description.
         self.description = description
         # The sort order.
         self.order = order
         # The page number.
         self.page_number = page_number
-        # The number of entries per page.
+        # The number of items per page.
         self.page_size = page_size
-        # The field by which to sort the results.
+        # The sort field.
         self.sort_by = sort_by
-        # Filters the list by an exact match of the template ID.
+        # Filters the list by exact template ID.
         self.template_id = template_id
-        # Filters the list by a fuzzy match of the template name.
+        # Filters the list by fuzzy match on the template name.
         self.template_name = template_name
         # The user ID.
         self.user_id = user_id

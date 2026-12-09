@@ -41,9 +41,9 @@ class Tensorboard(DaraModel):
         username: str = None,
         workspace_id: str = None,
     ):
-        # The visibility.
+        # The accessibility.
         self.accessibility = accessibility
-        # The CPU resources.
+        # The CPU resource.
         self.cpu = cpu
         # The data source ID.
         self.data_source_id = data_source_id
@@ -61,17 +61,17 @@ class Tensorboard(DaraModel):
         self.gmt_modify_time = gmt_modify_time
         # The job ID.
         self.job_id = job_id
-        # The maximum running duration in minutes.
+        # The maximum runtime in minutes.
         self.max_running_time_minutes = max_running_time_minutes
         # The memory size in GB.
         self.memory = memory
         # The extended fields of the dataset in JSON format. Currently, MountPath is supported to specify the mount path for a custom dataset.
         self.options = options
-        # The priority of the Tensorboard job.
+        # The priority of the TensorBoard job.
         self.priority = priority
-        # The ID of the resource group used by Tensorboard.
+        # The ID of the resource group used by TensorBoard.
         self.quota_id = quota_id
-        # The name of the resource quota used by Tensorboard.
+        # The name of the resource quota used by TensorBoard.
         self.quota_name = quota_name
         # The status detail code.
         self.reason_code = reason_code
@@ -85,13 +85,13 @@ class Tensorboard(DaraModel):
         self.summary_path = summary_path
         # The absolute path of the summary.
         self.summary_relative_path = summary_relative_path
-        # The datasets mounted to the Tensorboard job.
+        # The datasets mounted to the TensorBoard job.
         self.tensorboard_data_sources = tensorboard_data_sources
-        # The Tensorboard ID.
+        # The TensorBoard ID.
         self.tensorboard_id = tensorboard_id
-        # The pay-as-you-go configuration for the Tensorboard job.
+        # The pay-as-you-go configuration for the TensorBoard job.
         self.tensorboard_spec = tensorboard_spec
-        # The Tensorboard URL.
+        # The TensorBoard URL.
         self.tensorboard_url = tensorboard_url
         # The token value.
         self.token = token

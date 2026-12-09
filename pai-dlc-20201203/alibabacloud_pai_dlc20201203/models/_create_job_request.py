@@ -42,20 +42,20 @@ class CreateJobRequest(DaraModel):
         # - PUBLIC: Visible to all users in the workspace.
         # - PRIVATE: Visible only to you and administrators in the workspace.
         self.accessibility = accessibility
-        # The code source used by the job. Before the nodes of the job start, DLC automatically downloads the code configured in the code source and mounts it to the local directory of the container.
+        # The code source used by this job. Before the nodes of the job start, DLC automatically downloads the code configured in the code source and mounts it to the local directory of the container.
         self.code_source = code_source
         # The access credential configuration.
         self.credential_config = credential_config
         # The list of custom environment variables.
         self.custom_envs = custom_envs
-        # The list of data sources used for running the job.
+        # The list of data sources used for job execution.
         self.data_sources = data_sources
         # This parameter is not supported. Ignore this parameter.
         self.debugger_config_content = debugger_config_content
-        # The description of the job.
+        # The description of the task.
         self.description = description
-        # The name of the job. The name must meet the following requirements:
-        # - The name cannot exceed 256 characters in length.
+        # The name of the job. The naming conventions are as follows:
+        # - The name can be up to 256 characters in length.
         # - The name can contain digits, letters, underscores (_), periods (.), and hyphens (-).
         # 
         # This parameter is required.
@@ -68,9 +68,9 @@ class CreateJobRequest(DaraModel):
         self.envs = envs
         # The maximum running duration of the job, in minutes.
         self.job_max_running_time_minutes = job_max_running_time_minutes
-        # **JobSpecs** describes various configurations for the job at runtime, such as the image address, startup command, node resource declaration, and number of replicas.
+        # **JobSpecs** describes various configurations for job execution, such as the image address, startup command, node resource declaration, and number of replicas.
         # 
-        # A DLC job consists of different types of nodes. Nodes of the same type have identical configurations, which are referred to as a JobSpec. **JobSpecs** describes the configurations for all types of nodes and is an array of JobSpec objects.
+        # A DLC job consists of different types of nodes. Nodes of the same type share the exact same configuration, which is called a JobSpec. **JobSpecs** describes the configurations for all types of nodes and is an array of JobSpec objects.
         # 
         # This parameter is required.
         self.job_specs = job_specs
@@ -87,27 +87,28 @@ class CreateJobRequest(DaraModel):
         # 
         # This parameter is required.
         self.job_type = job_type
-        # The additional configuration for the job. You can use this parameter to adjust the behavior of mounted data sources. For example, if the job mounts an OSS data source, you can set this parameter to `fs.oss.download.thread.concurrency=4,fs.oss.download.queue.size=16` to overwrite the default parameter settings of JindoFS.
+        # The additional configuration for this node. You can use this parameter to adjust the behavior of mounted data sources. For example, if the node mounts an OSS data source, you can set this parameter to `fs.oss.download.thread.concurrency=4,fs.oss.download.queue.size=16` to overwrite the default parameter settings of JindoFS.
         self.options = options
         # The priority of the job. This parameter is optional. Default value: 1. Valid values: 1 to 9.
+        # 
         # - 1: the lowest priority.
         # - 9: the highest priority.
         self.priority = priority
         # The ID of the resource group. This parameter is optional.
         # - If this parameter is left empty, the job is submitted to the public resource group.
-        # - If the current workspace is attached to a resource quota, you can specify the corresponding resource quota ID here. For details about how to query the resource quota ID, see [Manage resource quotas](https://help.aliyun.com/document_detail/2651299.html).
+        # - If the current workspace is attached to a resource quota, you can specify the corresponding resource quota ID here. For details on how to query the resource quota ID, see [Manage resource quotas](https://help.aliyun.com/document_detail/2651299.html).
         self.resource_id = resource_id
         # The scheduling strategy.
         self.scheduling_strategy = scheduling_strategy
         # The additional parameter settings for the job.
         self.settings = settings
         # The success policy for distributed multi-node jobs. Currently, only multi-node TensorFlow jobs are supported. Valid values:
-        # - ChiefWorker: If this value is specified, the entire job is considered successful as long as the chief pod ends successfully.
-        # - AllWorkers (default): The entire job is considered successful only when all worker pods end successfully.
+        # - ChiefWorker: the entire job is considered successful as long as the chief pod ends successfully.
+        # - AllWorkers (default): the entire job is considered successful only when all worker pods succeed.
         self.success_policy = success_policy
-        # The ID of the job template.
+        # The ID of the task template.
         self.template_id = template_id
-        # The version of the job template.
+        # The version of the task template.
         self.template_version = template_version
         # The name of the folder where the Python third-party library file (requirements.txt) is located. Before each node runs the specified UserCommand, PAI-DLC retrieves the requirements.txt file from the specified folder and runs the `pip install -r` command to install the libraries.
         self.thirdparty_lib_dir = thirdparty_lib_dir
@@ -117,7 +118,7 @@ class CreateJobRequest(DaraModel):
         # 
         # This parameter is required.
         self.user_command = user_command
-        # The VPC configuration of the user.
+        # The user VPC configuration.
         self.user_vpc = user_vpc
         # The ID of the workspace. <props="china">For more information about how to obtain the workspace ID, see [ListWorkspaces](https://help.aliyun.com/document_detail/449124.html).
         self.workspace_id = workspace_id
@@ -350,11 +351,11 @@ class CreateJobRequestUserVpc(DaraModel):
     ):
         # The default routing. Valid values:
         # - eth0: uses the default network interface controller (NIC) to access external networks through the public gateway.
-        # - eth1: uses the user elastic network interface (ENI) to access external networks through the private gateway. For more information about the configuration method, see [Configure a DSW instance to access the Internet through a dedicated public gateway](https://help.aliyun.com/document_detail/2525343.html).
+        # - eth1: uses elastic network interfaces (ENIs) to access external networks through the private gateway. For more information about the configuration method, see [Configure a DSW instance to access the Internet through a dedicated public gateway](https://help.aliyun.com/document_detail/2525343.html).
         self.default_route = default_route
         # The extended CIDR blocks.
-        # - If the vSwitch ID is empty, this parameter is optional and the system automatically obtains all CIDR blocks under the VPC.
-        # - If the vSwitch ID is not empty, this parameter is required. We recommend that you specify all CIDR blocks under the VPC.
+        # - If the vSwitch ID is empty, this parameter is optional and the system automatically retrieves all CIDR blocks under the VPC.
+        # - If the vSwitch ID is not empty, this parameter is required. Specify all CIDR blocks under the VPC.
         self.extended_cidrs = extended_cidrs
         # The ID of the user security group.
         self.security_group_id = security_group_id
@@ -427,21 +428,21 @@ class CreateJobRequestDataSources(DaraModel):
         self.access_point_id = access_point_id
         # The ID of the data source. <props="china">For more information about how to view the data source ID, see [ListDatasets](https://help.aliyun.com/document_detail/457222.html).
         self.data_source_id = data_source_id
-        # The version of the dataset.
+        # The dataset version.
         self.data_source_version = data_source_version
-        # Specifies whether to enable the cache service for the data source. This parameter takes effect only when the cluster supports it and a resource group is configured.
+        # Specifies whether to enable the cache service for this data source. This parameter takes effect only when the cluster supports it and a resource group is configured.
         self.enable_cache = enable_cache
         # The permissions when the dataset is mounted. Valid values:
         # - RO: read-only mount.
-        # - RW: read-write mount.
+        # - RW: read/write mount.
         self.mount_access = mount_access
-        # The path to be mounted for the job. This parameter is optional. By default, the mount path in the data source is used.
+        # The path to be mounted for this job. This parameter is optional. By default, the mount path in the data source is used.
         self.mount_path = mount_path
-        # The mount property of the custom dataset. Currently, only OSS is supported.
+        # The custom dataset mount property. Currently, only OSS is supported.
         self.options = options
-        # The ARN of the data source role. This parameter is required when OSS and CPFS access point authentication are enabled.
+        # The ARN of the data source role. This parameter is required when OSS and CPFS access point authentication is enabled.
         self.role_arn = role_arn
-        # The role chain, which is a JSON-formatted string. Example: [{"roleType":"service","roleArn":"acs:ram::Cloud service resource account UID:role/xxxtodlcrole","assumeRoleFor":"Cloud service resource account UID"},{"roleType":"user","roleArn":"acs:ram::Cloud service account UID:role/roletoassumecustomerrole"},{"roleType":"service","roleArn":"acs:ram::End user UID:role/use-bmcpfs-access-ap-role","assumeRoleFor":"End user UID"}]
+        # The role chain, which is a JSON-formatted string. Example: [{"roleType":"service","roleArn":"acs:ram::cloud product resource account UID:role/xxxtodlcrole","assumeRoleFor":"cloud product resource account UID"},{"roleType":"user","roleArn":"acs:ram::cloud product service account UID:role/roletoassumecustomerrole"},{"roleType":"service","roleArn":"acs:ram::end user UID:role/use-bmcpfs-access-ap-role","assumeRoleFor":"end user UID"}]
         self.role_chain = role_chain
         # The path of the data source.
         self.uri = uri
@@ -531,7 +532,7 @@ class CreateJobRequestCustomEnvs(DaraModel):
         self.key = key
         # The value of the environment variable.
         self.value = value
-        # The visibility of the environment variable. Valid values: public and private.
+        # The visibility of the environment variable. A value of public indicates that the variable is public, and a value of private indicates that the variable is private.
         self.visible = visible
 
     def validate(self):
@@ -575,15 +576,15 @@ class CreateJobRequestCodeSource(DaraModel):
         is_shared_mount_path: bool = None,
         mount_path: str = None,
     ):
-        # The branch of the referenced code repository when the job runs. This parameter is optional. By default, the branch configured in the code source is used.
+        # The branch of the code repository referenced when this job runs. This parameter is optional. By default, the branch configured in the code source is used.
         self.branch = branch
         # The ID of the code source. <props="china">For more information about how to obtain the code source ID, see [ListCodeSources](https://help.aliyun.com/document_detail/459922.html).
         self.code_source_id = code_source_id
-        # The commit ID of the code to be downloaded for the job. This parameter is optional. By default, the commit ID configured in the code source is used.
+        # The commit ID of the code to be downloaded for this job. This parameter is optional. By default, the commit ID configured in the code source is used.
         self.commit = commit
-        # Specifies whether the mount path configured in access code source is a shared cloud storage path. If this parameter is set to true, code clone optimization is enabled in the background. In multi-node job scenarios, the clone operation is performed on only one node, and other nodes can directly access access code through the shared cloud storage path.
+        # Specifies whether the MountPath configured in access code source is a shared cloud storage path. If this parameter is set to true, the system enables code clone optimization. In multi-node job scenarios, the clone operation is performed on only one node, and other nodes can directly access access code through the shared cloud storage path.
         self.is_shared_mount_path = is_shared_mount_path
-        # The path to be mounted for the job. This parameter is optional. By default, the mount path configured in the code source is used.
+        # The path to be mounted for this job. This parameter is optional. By default, the mount path configured in the code source is used.
         self.mount_path = mount_path
 
     def validate(self):

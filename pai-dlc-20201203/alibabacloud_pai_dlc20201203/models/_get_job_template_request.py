@@ -9,7 +9,7 @@ class GetJobTemplateRequest(DaraModel):
         self,
         version: str = None,
     ):
-        # If this parameter is not specified, the default version is returned. If a specific number is specified, the corresponding version is returned. If all is specified, all versions are returned.
+        # The version number. If you do not specify this parameter, the default version is returned. If you specify a number, the specified version is returned. If you specify all, all versions are returned.
         self.version = version
 
     def validate(self):

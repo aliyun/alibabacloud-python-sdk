@@ -21,25 +21,25 @@ class RLProgressBuffer(DaraModel):
         train_batch_size: int = None,
         training: bool = None,
     ):
-        # The total number of consumed samples in incomplete buffers.
+        # The total number of consumed samples in unfinished buffers.
         self.consumed = consumed
         # The buffer details split by tag.
         self.detail = detail
-        # The estimated number of remaining seconds to fill the buffer.
+        # The estimated number of seconds remaining to fill the buffer.
         self.eta_sec = eta_sec
         # The fill rate in entries per minute, estimated by using the rollout completion rate as a proxy.
         self.fill_rate_per_min = fill_rate_per_min
-        # The total number of finished samples in incomplete buffers.
+        # The total number of finished samples in unfinished buffers.
         self.finished = finished
-        # The readiness percentage, which is the ratio of Ready to Target.
+        # The completion percentage of the finished count relative to the target count, up to 100%. Provided when the target count is greater than 0. This value does not represent the proportion of currently available samples indicated by the ready count.
         self.pct = pct
-        # The total number of ready samples in incomplete buffers.
+        # The total number of ready samples in unfinished buffers.
         self.ready = ready
-        # The total number of target samples in incomplete buffers.
+        # The total number of target samples in unfinished buffers.
         self.target = target
         # The configured training batch size.
         self.train_batch_size = train_batch_size
-        # Indicates whether Consumed is greater than 0, which means the batch has been fetched and the trainer is updating.
+        # The training indicator. A consumed count greater than 0 indicates that batches have been retrieved and the trainer is updating.
         self.training = training
 
     def validate(self):

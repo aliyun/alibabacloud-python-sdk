@@ -1,3 +1,8 @@
+2026-12-09 Version: 1.14.1
+- Update API GetJob: add response parameters Body.UpdateJobContext.
+- Update API UpdateJob: add request parameters body.HotReplaceSpec.
+
+
 2026-11-06 Version: 1.11.8
 - Update API GetWebTerminal: add request parameters ContainerName.
 

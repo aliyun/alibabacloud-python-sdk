@@ -9,7 +9,7 @@ class SetJobTemplateDefaultVersionRequest(DaraModel):
         self,
         version: int = None,
     ):
-        # The version number to set as the default.
+        # The target version number.
         # 
         # This parameter is required.
         self.version = version

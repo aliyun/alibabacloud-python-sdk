@@ -26,41 +26,41 @@ class RLFlowStep(DaraModel):
         tupdate_ms: int = None,
         train_sec: float = None,
     ):
-        # The P50 latency in seconds from when trajectories of the step enter the buffer to when batching occurs.
+        # The P50 duration in seconds from when trajectories of the step enter the buffer to when they are batched.
         self.buffer_wait_p50 = buffer_wait_p50
-        # The gap duration in seconds, calculated as train started − rollout finished. This represents batching or transfer wait time.
+        # The gap duration in seconds, calculated as train started minus rollout finished, representing batching or transfer wait time.
         self.gap_sec = gap_sec
-        # The training idle time in seconds, calculated as the current step training start − the previous step training end. If no marker is present, the value falls back to the current step forward computation start − the previous step optimizer end. A value greater than 0 indicates that the trainer is waiting for data.
+        # The idle time in seconds between the training phases of adjacent steps. This value only reflects the time interval and cannot be used alone to determine data waiting or other specific causes.
         self.idle_sec = idle_sec
         # The number of samples (UIDs) consumed by the step.
         self.nsamples = nsamples
-        # The number of trajectories executed in the step.
+        # The number of trajectories belonging to the current execution of the step.
         self.ntrajs = ntrajs
-        # The latest time when trajectories of the step enter the buffer, in milliseconds.
+        # The latest time a trajectory of the step enters the buffer in milliseconds.
         self.prod_end_ms = prod_end_ms
-        # The earliest time when trajectories of the step enter the buffer, in milliseconds.
+        # The earliest time a trajectory of the step enters the buffer in milliseconds.
         self.prod_start_ms = prod_start_ms
-        # The P50 latency in seconds from when trajectories of the step start execution to when they enter the buffer.
+        # The P50 duration in seconds from when trajectories of the step start execution to when they enter the buffer.
         self.rollout_p50 = rollout_p50
-        # The rollout duration in seconds, calculated as rollout finished − rollout started. This value is null if no marker is present.
+        # The rollout duration in seconds, calculated as rollout finished minus rollout started. This value is empty when no markers are available.
         self.rollout_sec = rollout_sec
-        # The global step ordinal number.
+        # The global step number.
         self.step = step
-        # The forward computation start time, in milliseconds.
+        # The start time of the forward computation in milliseconds.
         self.tfwd_start_ms = tfwd_start_ms
-        # The optimizer end time, in milliseconds.
+        # The end time of the optimizer in milliseconds.
         self.topt_end_ms = topt_end_ms
-        # The node operation log "Step N rollout finished" time, in milliseconds.
+        # The time of the "Step N rollout finished" entry in the node logs in milliseconds.
         self.trollout_end_ms = trollout_end_ms
-        # The node operation log "Step N rollout started" time, in milliseconds (taken from agent_collect_time).
+        # The observed rollout start time for the current step as a millisecond timestamp.
         self.trollout_start_ms = trollout_start_ms
-        # The node operation log "Step N train finished" time, in milliseconds.
+        # The time of the "Step N train finished" entry in the node logs in milliseconds.
         self.ttrain_end_ms = ttrain_end_ms
-        # The node operation log "Step N train started" time, in milliseconds.
+        # The time of the "Step N train started" entry in the node logs in milliseconds.
         self.ttrain_start_ms = ttrain_start_ms
-        # The TRAIN_UPDATE (parameter update) time, in milliseconds.
+        # The time of the TRAIN_UPDATE (parameter update) event in milliseconds.
         self.tupdate_ms = tupdate_ms
-        # The training duration in seconds. This value is preferentially calculated as train finished − train started. If no marker is present, the value falls back to the duration from batching to training completion. This value is null if global_step is duplicated because of a job restart.
+        # The duration of the training phase for the step in seconds. This value is not provided when the training start and end times are unavailable.
         self.train_sec = train_sec
 
     def validate(self):

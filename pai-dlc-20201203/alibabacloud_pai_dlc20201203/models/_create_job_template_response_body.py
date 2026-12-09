@@ -35,11 +35,11 @@ class CreateJobTemplateResponseBody(DaraModel):
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mmZ
         self.gmt_modify_time = gmt_modify_time
-        # The most recent time when a node was successfully created by using this template. This parameter is not returned if you create a template that has not been used.
+        # The time when the template was last used.
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mmZ
         self.last_used_time = last_used_time
-        # The custom key-value pair metadata defined by the user.
+        # The user-defined key-value pair metadata.
         self.metadata = metadata
         # The ID of the request, which is used for diagnostics and troubleshooting.
         self.request_id = request_id
@@ -51,7 +51,7 @@ class CreateJobTemplateResponseBody(DaraModel):
         self.tenant_id = tenant_id
         # The ID of the user who created the template.
         self.user_id = user_id
-        # The version number of the currently returned version.
+        # The version number returned in the current response.
         self.version = version
         # The ID of the workspace to which the template belongs.
         self.workspace_id = workspace_id

@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 from ._aimaster_message import AIMasterMessage
+from ._agent_platform_job import AgentPlatformJob
+from ._agent_sandbox_info import AgentSandboxInfo
 from ._aliyun_accounts import AliyunAccounts
 from ._assign_node_spec import AssignNodeSpec
 from ._assume_user_info import AssumeUserInfo
@@ -30,6 +32,7 @@ from ._free_resource_cluster_control_item import FreeResourceClusterControlItem
 from ._free_resource_detail import FreeResourceDetail
 from ._free_resource_item import FreeResourceItem
 from ._gpudetail import GPUDetail
+from ._hot_replace_spec import HotReplaceSpec
 from ._hyper_node_scheduling_config import HyperNodeSchedulingConfig
 from ._hyper_node_spec import HyperNodeSpec
 from ._image_config import ImageConfig
@@ -67,7 +70,20 @@ from ._rlflow_totals import RLFlowTotals
 from ._rlflow_transition import RLFlowTransition
 from ._rlflow_turns import RLFlowTurns
 from ._rlflow_waste import RLFlowWaste
+from ._rljob_agent_service_config import RLJobAgentServiceConfig
+from ._rljob_agent_service_env_var import RLJobAgentServiceEnvVar
+from ._rljob_checkpoint_config import RLJobCheckpointConfig
+from ._rljob_data_source_config import RLJobDataSourceConfig
+from ._rljob_dataset_config import RLJobDatasetConfig
+from ._rljob_item import RLJobItem
+from ._rljob_model_config import RLJobModelConfig
+from ._rljob_observability_config import RLJobObservabilityConfig
+from ._rljob_settings import RLJobSettings
+from ._rljob_spec import RLJobSpec
 from ._rllog_context_line import RLLogContextLine
+from ._rlmetric_point import RLMetricPoint
+from ._rlmetric_scalar import RLMetricScalar
+from ._rlmetric_series import RLMetricSeries
 from ._rlprogress_buffer import RLProgressBuffer
 from ._rlprogress_buffer_detail import RLProgressBufferDetail
 from ._rlprogress_config import RLProgressConfig
@@ -86,6 +102,14 @@ from ._rlprogress_trainer import RLProgressTrainer
 from ._rlsample import RLSample
 from ._rlsample_event import RLSampleEvent
 from ._rltrajectory import RLTrajectory
+from ._recipe_eval_detail import RecipeEvalDetail
+from ._recipe_eval_detail_view import RecipeEvalDetailView
+from ._recipe_resource import RecipeResource
+from ._recipe_resource_view import RecipeResourceView
+from ._recipe_spec import RecipeSpec
+from ._recipe_summary import RecipeSummary
+from ._recipe_train_detail import RecipeTrainDetail
+from ._recipe_train_detail_view import RecipeTrainDetailView
 from ._resource_config import ResourceConfig
 from ._resource_limit import ResourceLimit
 from ._resource_requirements import ResourceRequirements
@@ -106,6 +130,9 @@ from ._tensorboard import Tensorboard
 from ._tensorboard_data_source_spec import TensorboardDataSourceSpec
 from ._tensorboard_spec import TensorboardSpec
 from ._token_settings import TokenSettings
+from ._update_job_context import UpdateJobContext
+from ._update_job_field import UpdateJobField
+from ._user_vpc import UserVpc
 from ._workspace import Workspace
 from ._create_job_request import CreateJobRequest
 from ._create_job_response_body import CreateJobResponseBody
@@ -145,6 +172,12 @@ from ._get_job_events_response import GetJobEventsResponse
 from ._get_job_metrics_request import GetJobMetricsRequest
 from ._get_job_metrics_response_body import GetJobMetricsResponseBody
 from ._get_job_metrics_response import GetJobMetricsResponse
+from ._get_job_paged_events_request import GetJobPagedEventsRequest
+from ._get_job_paged_events_response_body import GetJobPagedEventsResponseBody
+from ._get_job_paged_events_response import GetJobPagedEventsResponse
+from ._get_job_paged_logs_request import GetJobPagedLogsRequest
+from ._get_job_paged_logs_response_body import GetJobPagedLogsResponseBody
+from ._get_job_paged_logs_response import GetJobPagedLogsResponse
 from ._get_job_sanity_check_result_request import GetJobSanityCheckResultRequest
 from ._get_job_sanity_check_result_response_body import GetJobSanityCheckResultResponseBody
 from ._get_job_sanity_check_result_response import GetJobSanityCheckResultResponse
@@ -154,12 +187,39 @@ from ._get_job_template_response import GetJobTemplateResponse
 from ._get_metrics_request import GetMetricsRequest
 from ._get_metrics_response_body import GetMetricsResponseBody
 from ._get_metrics_response import GetMetricsResponse
+from ._get_pod_context_events_request import GetPodContextEventsRequest
+from ._get_pod_context_events_response_body import GetPodContextEventsResponseBody
+from ._get_pod_context_events_response import GetPodContextEventsResponse
+from ._get_pod_context_logs_request import GetPodContextLogsRequest
+from ._get_pod_context_logs_response_body import GetPodContextLogsResponseBody
+from ._get_pod_context_logs_response import GetPodContextLogsResponse
 from ._get_pod_events_request import GetPodEventsRequest
 from ._get_pod_events_response_body import GetPodEventsResponseBody
 from ._get_pod_events_response import GetPodEventsResponse
 from ._get_pod_logs_request import GetPodLogsRequest
 from ._get_pod_logs_response_body import GetPodLogsResponseBody
 from ._get_pod_logs_response import GetPodLogsResponse
+from ._get_pod_paged_events_request import GetPodPagedEventsRequest
+from ._get_pod_paged_events_response_body import GetPodPagedEventsResponseBody
+from ._get_pod_paged_events_response import GetPodPagedEventsResponse
+from ._get_pod_paged_logs_request import GetPodPagedLogsRequest
+from ._get_pod_paged_logs_response_body import GetPodPagedLogsResponseBody
+from ._get_pod_paged_logs_response import GetPodPagedLogsResponse
+from ._get_rlflow_analysis_request import GetRLFlowAnalysisRequest
+from ._get_rlflow_analysis_response_body import GetRLFlowAnalysisResponseBody
+from ._get_rlflow_analysis_response import GetRLFlowAnalysisResponse
+from ._get_rllog_context_request import GetRLLogContextRequest
+from ._get_rllog_context_response_body import GetRLLogContextResponseBody
+from ._get_rllog_context_response import GetRLLogContextResponse
+from ._get_rlsample_request import GetRLSampleRequest
+from ._get_rlsample_response_body import GetRLSampleResponseBody
+from ._get_rlsample_response import GetRLSampleResponse
+from ._get_rltraining_progress_request import GetRLTrainingProgressRequest
+from ._get_rltraining_progress_response_body import GetRLTrainingProgressResponseBody
+from ._get_rltraining_progress_response import GetRLTrainingProgressResponse
+from ._get_rltrajectory_request import GetRLTrajectoryRequest
+from ._get_rltrajectory_response_body import GetRLTrajectoryResponseBody
+from ._get_rltrajectory_response import GetRLTrajectoryResponse
 from ._get_ray_dashboard_request import GetRayDashboardRequest
 from ._get_ray_dashboard_response_body import GetRayDashboardResponseBody
 from ._get_ray_dashboard_response import GetRayDashboardResponse
@@ -193,6 +253,12 @@ from ._list_jobs_request import ListJobsRequest
 from ._list_jobs_shrink_request import ListJobsShrinkRequest
 from ._list_jobs_response_body import ListJobsResponseBody
 from ._list_jobs_response import ListJobsResponse
+from ._list_rlsamples_request import ListRLSamplesRequest
+from ._list_rlsamples_response_body import ListRLSamplesResponseBody
+from ._list_rlsamples_response import ListRLSamplesResponse
+from ._list_rltrajectories_request import ListRLTrajectoriesRequest
+from ._list_rltrajectories_response_body import ListRLTrajectoriesResponseBody
+from ._list_rltrajectories_response import ListRLTrajectoriesResponse
 from ._list_ray_history_servers_request import ListRayHistoryServersRequest
 from ._list_ray_history_servers_response_body import ListRayHistoryServersResponseBody
 from ._list_ray_history_servers_response import ListRayHistoryServersResponse
@@ -262,6 +328,8 @@ from ._tag_resources_request import TagResourcesRequestTag
 
 __all__ = [
     AIMasterMessage,
+    AgentPlatformJob,
+    AgentSandboxInfo,
     AliyunAccounts,
     AssignNodeSpec,
     AssumeUserInfo,
@@ -289,6 +357,7 @@ __all__ = [
     FreeResourceDetail,
     FreeResourceItem,
     GPUDetail,
+    HotReplaceSpec,
     HyperNodeSchedulingConfig,
     HyperNodeSpec,
     ImageConfig,
@@ -326,7 +395,20 @@ __all__ = [
     RLFlowTransition,
     RLFlowTurns,
     RLFlowWaste,
+    RLJobAgentServiceConfig,
+    RLJobAgentServiceEnvVar,
+    RLJobCheckpointConfig,
+    RLJobDataSourceConfig,
+    RLJobDatasetConfig,
+    RLJobItem,
+    RLJobModelConfig,
+    RLJobObservabilityConfig,
+    RLJobSettings,
+    RLJobSpec,
     RLLogContextLine,
+    RLMetricPoint,
+    RLMetricScalar,
+    RLMetricSeries,
     RLProgressBuffer,
     RLProgressBufferDetail,
     RLProgressConfig,
@@ -345,6 +427,14 @@ __all__ = [
     RLSample,
     RLSampleEvent,
     RLTrajectory,
+    RecipeEvalDetail,
+    RecipeEvalDetailView,
+    RecipeResource,
+    RecipeResourceView,
+    RecipeSpec,
+    RecipeSummary,
+    RecipeTrainDetail,
+    RecipeTrainDetailView,
     ResourceConfig,
     ResourceLimit,
     ResourceRequirements,
@@ -365,6 +455,9 @@ __all__ = [
     TensorboardDataSourceSpec,
     TensorboardSpec,
     TokenSettings,
+    UpdateJobContext,
+    UpdateJobField,
+    UserVpc,
     Workspace,
     CreateJobRequest,
     CreateJobResponseBody,
@@ -404,6 +497,12 @@ __all__ = [
     GetJobMetricsRequest,
     GetJobMetricsResponseBody,
     GetJobMetricsResponse,
+    GetJobPagedEventsRequest,
+    GetJobPagedEventsResponseBody,
+    GetJobPagedEventsResponse,
+    GetJobPagedLogsRequest,
+    GetJobPagedLogsResponseBody,
+    GetJobPagedLogsResponse,
     GetJobSanityCheckResultRequest,
     GetJobSanityCheckResultResponseBody,
     GetJobSanityCheckResultResponse,
@@ -413,12 +512,39 @@ __all__ = [
     GetMetricsRequest,
     GetMetricsResponseBody,
     GetMetricsResponse,
+    GetPodContextEventsRequest,
+    GetPodContextEventsResponseBody,
+    GetPodContextEventsResponse,
+    GetPodContextLogsRequest,
+    GetPodContextLogsResponseBody,
+    GetPodContextLogsResponse,
     GetPodEventsRequest,
     GetPodEventsResponseBody,
     GetPodEventsResponse,
     GetPodLogsRequest,
     GetPodLogsResponseBody,
     GetPodLogsResponse,
+    GetPodPagedEventsRequest,
+    GetPodPagedEventsResponseBody,
+    GetPodPagedEventsResponse,
+    GetPodPagedLogsRequest,
+    GetPodPagedLogsResponseBody,
+    GetPodPagedLogsResponse,
+    GetRLFlowAnalysisRequest,
+    GetRLFlowAnalysisResponseBody,
+    GetRLFlowAnalysisResponse,
+    GetRLLogContextRequest,
+    GetRLLogContextResponseBody,
+    GetRLLogContextResponse,
+    GetRLSampleRequest,
+    GetRLSampleResponseBody,
+    GetRLSampleResponse,
+    GetRLTrainingProgressRequest,
+    GetRLTrainingProgressResponseBody,
+    GetRLTrainingProgressResponse,
+    GetRLTrajectoryRequest,
+    GetRLTrajectoryResponseBody,
+    GetRLTrajectoryResponse,
     GetRayDashboardRequest,
     GetRayDashboardResponseBody,
     GetRayDashboardResponse,
@@ -452,6 +578,12 @@ __all__ = [
     ListJobsShrinkRequest,
     ListJobsResponseBody,
     ListJobsResponse,
+    ListRLSamplesRequest,
+    ListRLSamplesResponseBody,
+    ListRLSamplesResponse,
+    ListRLTrajectoriesRequest,
+    ListRLTrajectoriesResponseBody,
+    ListRLTrajectoriesResponse,
     ListRayHistoryServersRequest,
     ListRayHistoryServersResponseBody,
     ListRayHistoryServersResponse,

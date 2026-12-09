@@ -15,7 +15,7 @@ class EventInfo(DaraModel):
     ):
         # The text content of the event.
         self.content = content
-        # The ID of the event, which is used to obtain the related context.
+        # The ID of the event, which is used to retrieve the related context.
         self.id = id
         # The ID of the pod to which the event belongs.
         self.pod_id = pod_id

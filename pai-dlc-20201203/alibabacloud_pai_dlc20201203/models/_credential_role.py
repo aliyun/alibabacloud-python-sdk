@@ -22,7 +22,7 @@ class CredentialRole(DaraModel):
         self.policy = policy
         # The ARN of the RAM role.
         self.role_arn = role_arn
-        # The role type. Valid values: service and user.
+        # The role type. Valid values: service, user.
         self.role_type = role_type
 
     def validate(self):

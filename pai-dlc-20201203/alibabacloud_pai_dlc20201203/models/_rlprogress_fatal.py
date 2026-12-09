@@ -13,7 +13,7 @@ class RLProgressFatal(DaraModel):
         subsec_ns: int = None,
         time: int = None,
     ):
-        # The agent_collect_time of the anchor line, represented as a nanosecond string that exceeds the JavaScript safe integer limit.
+        # The agent_collect_time of the anchor line, which is a nanosecond string exceeding the JavaScript safe integer limit.
         self.collect_ns = collect_ns
         # The error message, truncated to 500 characters.
         self.message = message

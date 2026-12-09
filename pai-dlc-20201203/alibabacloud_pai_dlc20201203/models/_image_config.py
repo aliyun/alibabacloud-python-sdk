@@ -9,16 +9,19 @@ class ImageConfig(DaraModel):
         self,
         auth: str = None,
         docker_registry: str = None,
+        image_pull_policy: str = None,
         password: str = None,
         username: str = None,
     ):
-        # Image repository authentication information
+        # The image repository authentication information.
         self.auth = auth
-        # Image repository address
+        # The image repository address.
         self.docker_registry = docker_registry
-        # Image repository password
+        # The image pull policy for the main container. If not specified, the system default policy (usually Always) is used. Valid values: Always, Never, IfNotPresent.
+        self.image_pull_policy = image_pull_policy
+        # The image repository password.
         self.password = password
-        # Image repository username
+        # The image repository username.
         self.username = username
 
     def validate(self):
@@ -35,6 +38,9 @@ class ImageConfig(DaraModel):
         if self.docker_registry is not None:
             result['DockerRegistry'] = self.docker_registry
 
+        if self.image_pull_policy is not None:
+            result['ImagePullPolicy'] = self.image_pull_policy
+
         if self.password is not None:
             result['Password'] = self.password
 
@@ -50,6 +56,9 @@ class ImageConfig(DaraModel):
 
         if m.get('DockerRegistry') is not None:
             self.docker_registry = m.get('DockerRegistry')
+
+        if m.get('ImagePullPolicy') is not None:
+            self.image_pull_policy = m.get('ImagePullPolicy')
 
         if m.get('Password') is not None:
             self.password = m.get('Password')

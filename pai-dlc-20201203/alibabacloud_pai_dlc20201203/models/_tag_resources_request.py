@@ -19,7 +19,7 @@ class TagResourcesRequest(DaraModel):
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The resource IDs. A maximum of 50 items can be specified.
+        # The resource IDs. You can specify up to 50 resource IDs.
         # 
         # This parameter is required.
         self.resource_id = resource_id
@@ -28,7 +28,7 @@ class TagResourcesRequest(DaraModel):
         # 
         # This parameter is required.
         self.resource_type = resource_type
-        # The tags to be created and attached. A maximum of 20 items can be specified.
+        # The tags to be added. You can specify up to 20 tags.
         self.tag = tag
 
     def validate(self):
@@ -83,7 +83,7 @@ class TagResourcesRequestTag(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The tag key of the resource. The tag key can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.
+        # The tag key of the resource. The key can be up to 128 characters in length, cannot start with aliyun or acs:, and cannot contain http:// or https://.
         self.key = key
         # The tag value.
         self.value = value

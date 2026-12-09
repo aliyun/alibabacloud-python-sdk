@@ -13,7 +13,7 @@ class SetJobTemplateDefaultVersionResponseBody(DaraModel):
     ):
         # The current default version number.
         self.default_version = default_version
-        # The time the template was last modified.
+        # The modification time.
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mmZ
         self.gmt_modify_time = gmt_modify_time

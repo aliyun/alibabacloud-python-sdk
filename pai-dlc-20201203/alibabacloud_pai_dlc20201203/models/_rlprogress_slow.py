@@ -18,7 +18,7 @@ class RLProgressSlow(DaraModel):
         self.details = details
         # The elapsed time of the slowest entry in seconds.
         self.elapsed = elapsed
-        # The log timestamp of the slowest entry in UNIX seconds.
+        # The log time of the slowest entry in UNIX seconds.
         self.time = time
 
     def validate(self):

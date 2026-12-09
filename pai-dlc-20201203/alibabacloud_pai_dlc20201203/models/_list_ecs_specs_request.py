@@ -15,25 +15,25 @@ class ListEcsSpecsRequest(DaraModel):
         resource_type: str = None,
         sort_by: str = None,
     ):
-        # The accelerator type. Valid values:
+        # Filters by accelerator type. Valid values:
         # - CPU
         # - GPU
         self.accelerator_type = accelerator_type
-        # The instance types to query. Separate multiple instance types with commas (,).
+        # The list of instance types to query. Separate multiple instance types with commas (,).
         self.instance_types = instance_types
         # The sort order. Valid values:
         # - desc: Descending order.
         # - asc: Ascending order.
         self.order = order
-        # The page number. Minimum value: 1.
+        # The page number. Pages start from 1.
         self.page_number = page_number
-        # The number of entries to return per page in a paging query.
+        # The number of entries to return on each page during paging in a paged query.
         self.page_size = page_size
         # The resource type. Valid values:
         # - ECS
         # - Lingjun
         self.resource_type = resource_type
-        # The field by which to sort the returned results. Valid values:
+        # Sorts the results by the specified response field. Valid values:
         # - CPU
         # - GPU
         # - Memory

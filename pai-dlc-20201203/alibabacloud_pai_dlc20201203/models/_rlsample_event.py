@@ -14,17 +14,17 @@ class RLSampleEvent(DaraModel):
         timestamp_ms: int = None,
         to: str = None,
     ):
-        # The details. For Megatron rows, the value is rank=..,global_step=..,ppo_epoch=..
+        # The supplementary information for the event. The specific content depends on the event type.
         self.detail = detail
-        # The event source component. For Megatron rows, the value is "{phase} {status}".
+        # The source component or execution stage of the event.
         self.from_ = from_
-        # The training step to which the event belongs (raw string). For Megatron rows, this is empty because the step is included in Detail.
+        # The decimal string of the training step. An empty string is used when the corresponding information is not collected.
         self.global_step = global_step
-        # The stage. For Megatron rows, this is normalized to TRAIN.
+        # The training or sampling stage to which the event belongs.
         self.stage = stage
         # The millisecond timestamp.
         self.timestamp_ms = timestamp_ms
-        # The event target component. For Megatron rows, the value is the function name.
+        # The destination component or execution action of the event.
         self.to = to
 
     def validate(self):

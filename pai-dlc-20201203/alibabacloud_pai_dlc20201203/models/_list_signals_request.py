@@ -20,7 +20,7 @@ class ListSignalsRequest(DaraModel):
         self.page_number = page_number
         # The page size.
         self.page_size = page_size
-        # The field used for sorting.
+        # The sort field.
         self.sort_by = sort_by
         # The signal status.
         self.status = status

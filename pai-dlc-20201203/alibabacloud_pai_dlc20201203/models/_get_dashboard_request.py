@@ -10,9 +10,9 @@ class GetDashboardRequest(DaraModel):
         is_shared: bool = None,
         token: str = None,
     ):
-        # Specifies whether the link is a shared link. If set to true, the token parameter is also required.
+        # Specifies whether the link is shared. If true, the token parameter is currently required.
         self.is_shared = is_shared
-        # The token obtained from the GetToken operation.
+        # The token obtained from GetToken.
         self.token = token
 
     def validate(self):

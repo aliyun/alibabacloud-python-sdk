@@ -31,38 +31,37 @@ class GetRayHistoryServerResponseBody(DaraModel):
         self.accessibility = accessibility
         # The display name of the job.
         self.display_name = display_name
-        # The hardware specifications of the public resource group. For the detailed list of specifications, see [PAI-DLC billing](https://help.aliyun.com/document_detail/171758.html).
-        # >Notice: Prices vary depending on the specifications.
+        # The hardware specifications of the public resource group. For a detailed list of specifications, access [PAI-DLC billing](https://help.aliyun.com/document_detail/171758.html).>Notice: Prices vary by specification.
         self.ecs_spec = ecs_spec
-        # The creation time (UTC).
+        # The creation time in UTC.
         self.gmt_create_time = gmt_create_time
-        # The end time (UTC).
+        # The completion time in UTC.
         self.gmt_finish_time = gmt_finish_time
-        # The modification time (UTC).
+        # The modification time in UTC.
         self.gmt_modify_time = gmt_modify_time
-        # The maximum runtime duration.
+        # The maximum runtime in minutes.
         self.max_runtime_minutes = max_runtime_minutes
-        # The ID of the RayHistoryServer.
+        # The ID of the Ray history server.
         self.ray_history_server_id = ray_history_server_id
-        # Ray Dashboard URL。
+        # The Ray Dashboard URL.
         self.ray_history_server_url = ray_history_server_url
         # The status detail code.
         self.reason_code = reason_code
         # The status details.
         self.reason_message = reason_message
-        # The ID of the resource group in which the job runs.
+        # The ID of the resource group where the job runs.
         self.resource_id = resource_id
-        # The name of the resource in which the job runs.
+        # The name of the resource where the job runs.
         self.resource_name = resource_name
         # The status.
         self.status = status
-        # The storage path of Ray logs.
+        # The storage path for Ray logs.
         self.storage_path = storage_path
-        # The tenant ID.
+        # The ID of the tenant.
         self.tenant_id = tenant_id
-        # The user ID used to filter results.
+        # The ID of the user to which the job belongs.
         self.user_id = user_id
-        # The username used to filter results.
+        # The username of the user to which the job belongs.
         self.username = username
         # The ID of the workspace to which the job belongs.
         self.workspace_id = workspace_id

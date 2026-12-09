@@ -38,7 +38,7 @@ class GetJobTemplateResponseBody(DaraModel):
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mmZ
         self.gmt_modify_time = gmt_modify_time
-        # The most recent time when a task was successfully created by using this template. This parameter is not returned if the template has not been used.
+        # The time when the template was last used.
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mmZ
         self.last_used_time = last_used_time
@@ -46,7 +46,7 @@ class GetJobTemplateResponseBody(DaraModel):
         self.metadata = metadata
         # The ID of the user who last modified the template.
         self.modified_by = modified_by
-        # The ID of the request. This ID is used for diagnostics and troubleshooting.
+        # The ID of the request, which is used for diagnostics and troubleshooting.
         self.request_id = request_id
         # The unique identifier of the task template.
         self.template_id = template_id
@@ -54,11 +54,11 @@ class GetJobTemplateResponseBody(DaraModel):
         self.template_name = template_name
         # The ID of the tenant to which the template belongs.
         self.tenant_id = tenant_id
-        # The total number of versions. If a single version is queried, the value 1 is returned. If all versions are queried, the actual total number is returned.
+        # The total number of versions. If a single version is queried, 1 is returned. If all versions are queried, the actual total number is returned.
         self.total_count = total_count
         # The ID of the user who created the template.
         self.user_id = user_id
-        # The list of template version details. If a single version is queried, one element is returned. If all versions are queried, all elements are returned.
+        # The list of template version details. When a single version is queried, one element is returned. When all versions are queried, all elements are returned.
         self.versions = versions
         # The ID of the workspace to which the template belongs.
         self.workspace_id = workspace_id

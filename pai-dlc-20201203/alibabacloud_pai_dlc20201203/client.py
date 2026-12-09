@@ -1340,6 +1340,234 @@ class Client(OpenApiClient):
         headers = {}
         return await self.get_job_metrics_with_options_async(job_id, request, headers, runtime)
 
+    def get_job_paged_events_with_options(
+        self,
+        job_id: str,
+        request: main_models.GetJobPagedEventsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetJobPagedEventsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.end_time):
+            query['EndTime'] = request.end_time
+        if not DaraCore.is_null(request.key_words):
+            query['KeyWords'] = request.key_words
+        if not DaraCore.is_null(request.max_lines):
+            query['MaxLines'] = request.max_lines
+        if not DaraCore.is_null(request.offset):
+            query['Offset'] = request.offset
+        if not DaraCore.is_null(request.pods):
+            query['Pods'] = request.pods
+        if not DaraCore.is_null(request.reverse):
+            query['Reverse'] = request.reverse
+        if not DaraCore.is_null(request.start_time):
+            query['StartTime'] = request.start_time
+        if not DaraCore.is_null(request.token):
+            query['Token'] = request.token
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetJobPagedEvents',
+            version = '2020-12-03',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/jobs/{DaraURL.percent_encode(job_id)}/pagedevents',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetJobPagedEventsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_job_paged_events_with_options_async(
+        self,
+        job_id: str,
+        request: main_models.GetJobPagedEventsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetJobPagedEventsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.end_time):
+            query['EndTime'] = request.end_time
+        if not DaraCore.is_null(request.key_words):
+            query['KeyWords'] = request.key_words
+        if not DaraCore.is_null(request.max_lines):
+            query['MaxLines'] = request.max_lines
+        if not DaraCore.is_null(request.offset):
+            query['Offset'] = request.offset
+        if not DaraCore.is_null(request.pods):
+            query['Pods'] = request.pods
+        if not DaraCore.is_null(request.reverse):
+            query['Reverse'] = request.reverse
+        if not DaraCore.is_null(request.start_time):
+            query['StartTime'] = request.start_time
+        if not DaraCore.is_null(request.token):
+            query['Token'] = request.token
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetJobPagedEvents',
+            version = '2020-12-03',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/jobs/{DaraURL.percent_encode(job_id)}/pagedevents',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetJobPagedEventsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_job_paged_events(
+        self,
+        job_id: str,
+        request: main_models.GetJobPagedEventsRequest,
+    ) -> main_models.GetJobPagedEventsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_job_paged_events_with_options(job_id, request, headers, runtime)
+
+    async def get_job_paged_events_async(
+        self,
+        job_id: str,
+        request: main_models.GetJobPagedEventsRequest,
+    ) -> main_models.GetJobPagedEventsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_job_paged_events_with_options_async(job_id, request, headers, runtime)
+
+    def get_job_paged_logs_with_options(
+        self,
+        job_id: str,
+        request: main_models.GetJobPagedLogsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetJobPagedLogsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.containers):
+            query['Containers'] = request.containers
+        if not DaraCore.is_null(request.end_time):
+            query['EndTime'] = request.end_time
+        if not DaraCore.is_null(request.ignore_truncate):
+            query['IgnoreTruncate'] = request.ignore_truncate
+        if not DaraCore.is_null(request.key_words):
+            query['KeyWords'] = request.key_words
+        if not DaraCore.is_null(request.max_lines):
+            query['MaxLines'] = request.max_lines
+        if not DaraCore.is_null(request.offset):
+            query['Offset'] = request.offset
+        if not DaraCore.is_null(request.pods):
+            query['Pods'] = request.pods
+        if not DaraCore.is_null(request.reverse):
+            query['Reverse'] = request.reverse
+        if not DaraCore.is_null(request.source):
+            query['Source'] = request.source
+        if not DaraCore.is_null(request.start_time):
+            query['StartTime'] = request.start_time
+        if not DaraCore.is_null(request.token):
+            query['Token'] = request.token
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetJobPagedLogs',
+            version = '2020-12-03',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/jobs/{DaraURL.percent_encode(job_id)}/pagedlogs',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetJobPagedLogsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_job_paged_logs_with_options_async(
+        self,
+        job_id: str,
+        request: main_models.GetJobPagedLogsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetJobPagedLogsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.containers):
+            query['Containers'] = request.containers
+        if not DaraCore.is_null(request.end_time):
+            query['EndTime'] = request.end_time
+        if not DaraCore.is_null(request.ignore_truncate):
+            query['IgnoreTruncate'] = request.ignore_truncate
+        if not DaraCore.is_null(request.key_words):
+            query['KeyWords'] = request.key_words
+        if not DaraCore.is_null(request.max_lines):
+            query['MaxLines'] = request.max_lines
+        if not DaraCore.is_null(request.offset):
+            query['Offset'] = request.offset
+        if not DaraCore.is_null(request.pods):
+            query['Pods'] = request.pods
+        if not DaraCore.is_null(request.reverse):
+            query['Reverse'] = request.reverse
+        if not DaraCore.is_null(request.source):
+            query['Source'] = request.source
+        if not DaraCore.is_null(request.start_time):
+            query['StartTime'] = request.start_time
+        if not DaraCore.is_null(request.token):
+            query['Token'] = request.token
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetJobPagedLogs',
+            version = '2020-12-03',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/jobs/{DaraURL.percent_encode(job_id)}/pagedlogs',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetJobPagedLogsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_job_paged_logs(
+        self,
+        job_id: str,
+        request: main_models.GetJobPagedLogsRequest,
+    ) -> main_models.GetJobPagedLogsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_job_paged_logs_with_options(job_id, request, headers, runtime)
+
+    async def get_job_paged_logs_async(
+        self,
+        job_id: str,
+        request: main_models.GetJobPagedLogsRequest,
+    ) -> main_models.GetJobPagedLogsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_job_paged_logs_with_options_async(job_id, request, headers, runtime)
+
     def get_job_sanity_check_result_with_options(
         self,
         job_id: str,
@@ -1620,6 +1848,202 @@ class Client(OpenApiClient):
         headers = {}
         return await self.get_metrics_with_options_async(request, headers, runtime)
 
+    def get_pod_context_events_with_options(
+        self,
+        job_id: str,
+        pod_id: str,
+        request: main_models.GetPodContextEventsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetPodContextEventsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.back_lines):
+            query['BackLines'] = request.back_lines
+        if not DaraCore.is_null(request.forward_lines):
+            query['ForwardLines'] = request.forward_lines
+        if not DaraCore.is_null(request.id):
+            query['Id'] = request.id
+        if not DaraCore.is_null(request.token):
+            query['Token'] = request.token
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetPodContextEvents',
+            version = '2020-12-03',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/jobs/{DaraURL.percent_encode(job_id)}/pods/{DaraURL.percent_encode(pod_id)}/contextevents',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetPodContextEventsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_pod_context_events_with_options_async(
+        self,
+        job_id: str,
+        pod_id: str,
+        request: main_models.GetPodContextEventsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetPodContextEventsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.back_lines):
+            query['BackLines'] = request.back_lines
+        if not DaraCore.is_null(request.forward_lines):
+            query['ForwardLines'] = request.forward_lines
+        if not DaraCore.is_null(request.id):
+            query['Id'] = request.id
+        if not DaraCore.is_null(request.token):
+            query['Token'] = request.token
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetPodContextEvents',
+            version = '2020-12-03',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/jobs/{DaraURL.percent_encode(job_id)}/pods/{DaraURL.percent_encode(pod_id)}/contextevents',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetPodContextEventsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_pod_context_events(
+        self,
+        job_id: str,
+        pod_id: str,
+        request: main_models.GetPodContextEventsRequest,
+    ) -> main_models.GetPodContextEventsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_pod_context_events_with_options(job_id, pod_id, request, headers, runtime)
+
+    async def get_pod_context_events_async(
+        self,
+        job_id: str,
+        pod_id: str,
+        request: main_models.GetPodContextEventsRequest,
+    ) -> main_models.GetPodContextEventsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_pod_context_events_with_options_async(job_id, pod_id, request, headers, runtime)
+
+    def get_pod_context_logs_with_options(
+        self,
+        job_id: str,
+        pod_id: str,
+        request: main_models.GetPodContextLogsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetPodContextLogsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.back_lines):
+            query['BackLines'] = request.back_lines
+        if not DaraCore.is_null(request.forward_lines):
+            query['ForwardLines'] = request.forward_lines
+        if not DaraCore.is_null(request.id):
+            query['Id'] = request.id
+        if not DaraCore.is_null(request.ignore_truncate):
+            query['IgnoreTruncate'] = request.ignore_truncate
+        if not DaraCore.is_null(request.token):
+            query['Token'] = request.token
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetPodContextLogs',
+            version = '2020-12-03',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/jobs/{DaraURL.percent_encode(job_id)}/pods/{DaraURL.percent_encode(pod_id)}/contextlogs',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetPodContextLogsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_pod_context_logs_with_options_async(
+        self,
+        job_id: str,
+        pod_id: str,
+        request: main_models.GetPodContextLogsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetPodContextLogsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.back_lines):
+            query['BackLines'] = request.back_lines
+        if not DaraCore.is_null(request.forward_lines):
+            query['ForwardLines'] = request.forward_lines
+        if not DaraCore.is_null(request.id):
+            query['Id'] = request.id
+        if not DaraCore.is_null(request.ignore_truncate):
+            query['IgnoreTruncate'] = request.ignore_truncate
+        if not DaraCore.is_null(request.token):
+            query['Token'] = request.token
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetPodContextLogs',
+            version = '2020-12-03',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/jobs/{DaraURL.percent_encode(job_id)}/pods/{DaraURL.percent_encode(pod_id)}/contextlogs',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetPodContextLogsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_pod_context_logs(
+        self,
+        job_id: str,
+        pod_id: str,
+        request: main_models.GetPodContextLogsRequest,
+    ) -> main_models.GetPodContextLogsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_pod_context_logs_with_options(job_id, pod_id, request, headers, runtime)
+
+    async def get_pod_context_logs_async(
+        self,
+        job_id: str,
+        pod_id: str,
+        request: main_models.GetPodContextLogsRequest,
+    ) -> main_models.GetPodContextLogsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_pod_context_logs_with_options_async(job_id, pod_id, request, headers, runtime)
+
     def get_pod_events_with_options(
         self,
         job_id: str,
@@ -1819,6 +2243,682 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.get_pod_logs_with_options_async(job_id, pod_id, request, headers, runtime)
+
+    def get_pod_paged_events_with_options(
+        self,
+        job_id: str,
+        pod_id: str,
+        request: main_models.GetPodPagedEventsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetPodPagedEventsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.end_time):
+            query['EndTime'] = request.end_time
+        if not DaraCore.is_null(request.key_words):
+            query['KeyWords'] = request.key_words
+        if not DaraCore.is_null(request.max_lines):
+            query['MaxLines'] = request.max_lines
+        if not DaraCore.is_null(request.offset):
+            query['Offset'] = request.offset
+        if not DaraCore.is_null(request.pod_uids):
+            query['PodUids'] = request.pod_uids
+        if not DaraCore.is_null(request.reverse):
+            query['Reverse'] = request.reverse
+        if not DaraCore.is_null(request.start_time):
+            query['StartTime'] = request.start_time
+        if not DaraCore.is_null(request.token):
+            query['Token'] = request.token
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetPodPagedEvents',
+            version = '2020-12-03',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/jobs/{DaraURL.percent_encode(job_id)}/pods/{DaraURL.percent_encode(pod_id)}/pagedevents',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetPodPagedEventsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_pod_paged_events_with_options_async(
+        self,
+        job_id: str,
+        pod_id: str,
+        request: main_models.GetPodPagedEventsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetPodPagedEventsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.end_time):
+            query['EndTime'] = request.end_time
+        if not DaraCore.is_null(request.key_words):
+            query['KeyWords'] = request.key_words
+        if not DaraCore.is_null(request.max_lines):
+            query['MaxLines'] = request.max_lines
+        if not DaraCore.is_null(request.offset):
+            query['Offset'] = request.offset
+        if not DaraCore.is_null(request.pod_uids):
+            query['PodUids'] = request.pod_uids
+        if not DaraCore.is_null(request.reverse):
+            query['Reverse'] = request.reverse
+        if not DaraCore.is_null(request.start_time):
+            query['StartTime'] = request.start_time
+        if not DaraCore.is_null(request.token):
+            query['Token'] = request.token
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetPodPagedEvents',
+            version = '2020-12-03',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/jobs/{DaraURL.percent_encode(job_id)}/pods/{DaraURL.percent_encode(pod_id)}/pagedevents',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetPodPagedEventsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_pod_paged_events(
+        self,
+        job_id: str,
+        pod_id: str,
+        request: main_models.GetPodPagedEventsRequest,
+    ) -> main_models.GetPodPagedEventsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_pod_paged_events_with_options(job_id, pod_id, request, headers, runtime)
+
+    async def get_pod_paged_events_async(
+        self,
+        job_id: str,
+        pod_id: str,
+        request: main_models.GetPodPagedEventsRequest,
+    ) -> main_models.GetPodPagedEventsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_pod_paged_events_with_options_async(job_id, pod_id, request, headers, runtime)
+
+    def get_pod_paged_logs_with_options(
+        self,
+        job_id: str,
+        pod_id: str,
+        request: main_models.GetPodPagedLogsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetPodPagedLogsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.containers):
+            query['Containers'] = request.containers
+        if not DaraCore.is_null(request.end_time):
+            query['EndTime'] = request.end_time
+        if not DaraCore.is_null(request.ignore_truncate):
+            query['IgnoreTruncate'] = request.ignore_truncate
+        if not DaraCore.is_null(request.key_words):
+            query['KeyWords'] = request.key_words
+        if not DaraCore.is_null(request.max_lines):
+            query['MaxLines'] = request.max_lines
+        if not DaraCore.is_null(request.offset):
+            query['Offset'] = request.offset
+        if not DaraCore.is_null(request.pod_uids):
+            query['PodUids'] = request.pod_uids
+        if not DaraCore.is_null(request.reverse):
+            query['Reverse'] = request.reverse
+        if not DaraCore.is_null(request.source):
+            query['Source'] = request.source
+        if not DaraCore.is_null(request.start_time):
+            query['StartTime'] = request.start_time
+        if not DaraCore.is_null(request.token):
+            query['Token'] = request.token
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetPodPagedLogs',
+            version = '2020-12-03',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/jobs/{DaraURL.percent_encode(job_id)}/pods/{DaraURL.percent_encode(pod_id)}/pagedlogs',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetPodPagedLogsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_pod_paged_logs_with_options_async(
+        self,
+        job_id: str,
+        pod_id: str,
+        request: main_models.GetPodPagedLogsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetPodPagedLogsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.containers):
+            query['Containers'] = request.containers
+        if not DaraCore.is_null(request.end_time):
+            query['EndTime'] = request.end_time
+        if not DaraCore.is_null(request.ignore_truncate):
+            query['IgnoreTruncate'] = request.ignore_truncate
+        if not DaraCore.is_null(request.key_words):
+            query['KeyWords'] = request.key_words
+        if not DaraCore.is_null(request.max_lines):
+            query['MaxLines'] = request.max_lines
+        if not DaraCore.is_null(request.offset):
+            query['Offset'] = request.offset
+        if not DaraCore.is_null(request.pod_uids):
+            query['PodUids'] = request.pod_uids
+        if not DaraCore.is_null(request.reverse):
+            query['Reverse'] = request.reverse
+        if not DaraCore.is_null(request.source):
+            query['Source'] = request.source
+        if not DaraCore.is_null(request.start_time):
+            query['StartTime'] = request.start_time
+        if not DaraCore.is_null(request.token):
+            query['Token'] = request.token
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetPodPagedLogs',
+            version = '2020-12-03',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/jobs/{DaraURL.percent_encode(job_id)}/pods/{DaraURL.percent_encode(pod_id)}/pagedlogs',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetPodPagedLogsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_pod_paged_logs(
+        self,
+        job_id: str,
+        pod_id: str,
+        request: main_models.GetPodPagedLogsRequest,
+    ) -> main_models.GetPodPagedLogsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_pod_paged_logs_with_options(job_id, pod_id, request, headers, runtime)
+
+    async def get_pod_paged_logs_async(
+        self,
+        job_id: str,
+        pod_id: str,
+        request: main_models.GetPodPagedLogsRequest,
+    ) -> main_models.GetPodPagedLogsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_pod_paged_logs_with_options_async(job_id, pod_id, request, headers, runtime)
+
+    def get_rlflow_analysis_with_options(
+        self,
+        job_id: str,
+        request: main_models.GetRLFlowAnalysisRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetRLFlowAnalysisResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.end_time):
+            query['EndTime'] = request.end_time
+        if not DaraCore.is_null(request.start_time):
+            query['StartTime'] = request.start_time
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetRLFlowAnalysis',
+            version = '2020-12-03',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/jobs/{DaraURL.percent_encode(job_id)}/rltrace/flowanalysis',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetRLFlowAnalysisResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_rlflow_analysis_with_options_async(
+        self,
+        job_id: str,
+        request: main_models.GetRLFlowAnalysisRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetRLFlowAnalysisResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.end_time):
+            query['EndTime'] = request.end_time
+        if not DaraCore.is_null(request.start_time):
+            query['StartTime'] = request.start_time
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetRLFlowAnalysis',
+            version = '2020-12-03',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/jobs/{DaraURL.percent_encode(job_id)}/rltrace/flowanalysis',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetRLFlowAnalysisResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_rlflow_analysis(
+        self,
+        job_id: str,
+        request: main_models.GetRLFlowAnalysisRequest,
+    ) -> main_models.GetRLFlowAnalysisResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_rlflow_analysis_with_options(job_id, request, headers, runtime)
+
+    async def get_rlflow_analysis_async(
+        self,
+        job_id: str,
+        request: main_models.GetRLFlowAnalysisRequest,
+    ) -> main_models.GetRLFlowAnalysisResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_rlflow_analysis_with_options_async(job_id, request, headers, runtime)
+
+    def get_rllog_context_with_options(
+        self,
+        job_id: str,
+        request: main_models.GetRLLogContextRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetRLLogContextResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.anchor_message):
+            query['AnchorMessage'] = request.anchor_message
+        if not DaraCore.is_null(request.anchor_time):
+            query['AnchorTime'] = request.anchor_time
+        if not DaraCore.is_null(request.collect_time):
+            query['CollectTime'] = request.collect_time
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetRLLogContext',
+            version = '2020-12-03',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/jobs/{DaraURL.percent_encode(job_id)}/rltrace/logcontext',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetRLLogContextResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_rllog_context_with_options_async(
+        self,
+        job_id: str,
+        request: main_models.GetRLLogContextRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetRLLogContextResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.anchor_message):
+            query['AnchorMessage'] = request.anchor_message
+        if not DaraCore.is_null(request.anchor_time):
+            query['AnchorTime'] = request.anchor_time
+        if not DaraCore.is_null(request.collect_time):
+            query['CollectTime'] = request.collect_time
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetRLLogContext',
+            version = '2020-12-03',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/jobs/{DaraURL.percent_encode(job_id)}/rltrace/logcontext',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetRLLogContextResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_rllog_context(
+        self,
+        job_id: str,
+        request: main_models.GetRLLogContextRequest,
+    ) -> main_models.GetRLLogContextResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_rllog_context_with_options(job_id, request, headers, runtime)
+
+    async def get_rllog_context_async(
+        self,
+        job_id: str,
+        request: main_models.GetRLLogContextRequest,
+    ) -> main_models.GetRLLogContextResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_rllog_context_with_options_async(job_id, request, headers, runtime)
+
+    def get_rlsample_with_options(
+        self,
+        job_id: str,
+        request: main_models.GetRLSampleRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetRLSampleResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.end_time):
+            query['EndTime'] = request.end_time
+        if not DaraCore.is_null(request.prompt_uid):
+            query['PromptUid'] = request.prompt_uid
+        if not DaraCore.is_null(request.sample_index):
+            query['SampleIndex'] = request.sample_index
+        if not DaraCore.is_null(request.start_time):
+            query['StartTime'] = request.start_time
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetRLSample',
+            version = '2020-12-03',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/jobs/{DaraURL.percent_encode(job_id)}/rltrace/sample',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetRLSampleResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_rlsample_with_options_async(
+        self,
+        job_id: str,
+        request: main_models.GetRLSampleRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetRLSampleResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.end_time):
+            query['EndTime'] = request.end_time
+        if not DaraCore.is_null(request.prompt_uid):
+            query['PromptUid'] = request.prompt_uid
+        if not DaraCore.is_null(request.sample_index):
+            query['SampleIndex'] = request.sample_index
+        if not DaraCore.is_null(request.start_time):
+            query['StartTime'] = request.start_time
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetRLSample',
+            version = '2020-12-03',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/jobs/{DaraURL.percent_encode(job_id)}/rltrace/sample',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetRLSampleResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_rlsample(
+        self,
+        job_id: str,
+        request: main_models.GetRLSampleRequest,
+    ) -> main_models.GetRLSampleResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_rlsample_with_options(job_id, request, headers, runtime)
+
+    async def get_rlsample_async(
+        self,
+        job_id: str,
+        request: main_models.GetRLSampleRequest,
+    ) -> main_models.GetRLSampleResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_rlsample_with_options_async(job_id, request, headers, runtime)
+
+    def get_rltraining_progress_with_options(
+        self,
+        job_id: str,
+        request: main_models.GetRLTrainingProgressRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetRLTrainingProgressResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.end_time):
+            query['EndTime'] = request.end_time
+        if not DaraCore.is_null(request.start_time):
+            query['StartTime'] = request.start_time
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetRLTrainingProgress',
+            version = '2020-12-03',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/jobs/{DaraURL.percent_encode(job_id)}/rltrace/progress',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetRLTrainingProgressResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_rltraining_progress_with_options_async(
+        self,
+        job_id: str,
+        request: main_models.GetRLTrainingProgressRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetRLTrainingProgressResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.end_time):
+            query['EndTime'] = request.end_time
+        if not DaraCore.is_null(request.start_time):
+            query['StartTime'] = request.start_time
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetRLTrainingProgress',
+            version = '2020-12-03',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/jobs/{DaraURL.percent_encode(job_id)}/rltrace/progress',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetRLTrainingProgressResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_rltraining_progress(
+        self,
+        job_id: str,
+        request: main_models.GetRLTrainingProgressRequest,
+    ) -> main_models.GetRLTrainingProgressResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_rltraining_progress_with_options(job_id, request, headers, runtime)
+
+    async def get_rltraining_progress_async(
+        self,
+        job_id: str,
+        request: main_models.GetRLTrainingProgressRequest,
+    ) -> main_models.GetRLTrainingProgressResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_rltraining_progress_with_options_async(job_id, request, headers, runtime)
+
+    def get_rltrajectory_with_options(
+        self,
+        job_id: str,
+        request: main_models.GetRLTrajectoryRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetRLTrajectoryResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.end_time):
+            query['EndTime'] = request.end_time
+        if not DaraCore.is_null(request.prompt_uid):
+            query['PromptUid'] = request.prompt_uid
+        if not DaraCore.is_null(request.sample_index):
+            query['SampleIndex'] = request.sample_index
+        if not DaraCore.is_null(request.start_time):
+            query['StartTime'] = request.start_time
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetRLTrajectory',
+            version = '2020-12-03',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/jobs/{DaraURL.percent_encode(job_id)}/rltrace/trajectory',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetRLTrajectoryResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_rltrajectory_with_options_async(
+        self,
+        job_id: str,
+        request: main_models.GetRLTrajectoryRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetRLTrajectoryResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.end_time):
+            query['EndTime'] = request.end_time
+        if not DaraCore.is_null(request.prompt_uid):
+            query['PromptUid'] = request.prompt_uid
+        if not DaraCore.is_null(request.sample_index):
+            query['SampleIndex'] = request.sample_index
+        if not DaraCore.is_null(request.start_time):
+            query['StartTime'] = request.start_time
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetRLTrajectory',
+            version = '2020-12-03',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/jobs/{DaraURL.percent_encode(job_id)}/rltrace/trajectory',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetRLTrajectoryResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_rltrajectory(
+        self,
+        job_id: str,
+        request: main_models.GetRLTrajectoryRequest,
+    ) -> main_models.GetRLTrajectoryResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_rltrajectory_with_options(job_id, request, headers, runtime)
+
+    async def get_rltrajectory_async(
+        self,
+        job_id: str,
+        request: main_models.GetRLTrajectoryRequest,
+    ) -> main_models.GetRLTrajectoryResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_rltrajectory_with_options_async(job_id, request, headers, runtime)
 
     def get_ray_dashboard_with_options(
         self,
@@ -2924,6 +4024,194 @@ class Client(OpenApiClient):
         headers = {}
         return await self.list_jobs_with_options_async(request, headers, runtime)
 
+    def list_rlsamples_with_options(
+        self,
+        job_id: str,
+        request: main_models.ListRLSamplesRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListRLSamplesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.end_time):
+            query['EndTime'] = request.end_time
+        if not DaraCore.is_null(request.page_number):
+            query['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.start_time):
+            query['StartTime'] = request.start_time
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListRLSamples',
+            version = '2020-12-03',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/jobs/{DaraURL.percent_encode(job_id)}/rltrace/samples',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListRLSamplesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_rlsamples_with_options_async(
+        self,
+        job_id: str,
+        request: main_models.ListRLSamplesRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListRLSamplesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.end_time):
+            query['EndTime'] = request.end_time
+        if not DaraCore.is_null(request.page_number):
+            query['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.start_time):
+            query['StartTime'] = request.start_time
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListRLSamples',
+            version = '2020-12-03',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/jobs/{DaraURL.percent_encode(job_id)}/rltrace/samples',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListRLSamplesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_rlsamples(
+        self,
+        job_id: str,
+        request: main_models.ListRLSamplesRequest,
+    ) -> main_models.ListRLSamplesResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_rlsamples_with_options(job_id, request, headers, runtime)
+
+    async def list_rlsamples_async(
+        self,
+        job_id: str,
+        request: main_models.ListRLSamplesRequest,
+    ) -> main_models.ListRLSamplesResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_rlsamples_with_options_async(job_id, request, headers, runtime)
+
+    def list_rltrajectories_with_options(
+        self,
+        job_id: str,
+        request: main_models.ListRLTrajectoriesRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListRLTrajectoriesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.end_time):
+            query['EndTime'] = request.end_time
+        if not DaraCore.is_null(request.page_number):
+            query['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.prompt_uid):
+            query['PromptUid'] = request.prompt_uid
+        if not DaraCore.is_null(request.start_time):
+            query['StartTime'] = request.start_time
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListRLTrajectories',
+            version = '2020-12-03',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/jobs/{DaraURL.percent_encode(job_id)}/rltrace/trajectories',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListRLTrajectoriesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_rltrajectories_with_options_async(
+        self,
+        job_id: str,
+        request: main_models.ListRLTrajectoriesRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListRLTrajectoriesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.end_time):
+            query['EndTime'] = request.end_time
+        if not DaraCore.is_null(request.page_number):
+            query['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.prompt_uid):
+            query['PromptUid'] = request.prompt_uid
+        if not DaraCore.is_null(request.start_time):
+            query['StartTime'] = request.start_time
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListRLTrajectories',
+            version = '2020-12-03',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/jobs/{DaraURL.percent_encode(job_id)}/rltrace/trajectories',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListRLTrajectoriesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_rltrajectories(
+        self,
+        job_id: str,
+        request: main_models.ListRLTrajectoriesRequest,
+    ) -> main_models.ListRLTrajectoriesResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_rltrajectories_with_options(job_id, request, headers, runtime)
+
+    async def list_rltrajectories_async(
+        self,
+        job_id: str,
+        request: main_models.ListRLTrajectoriesRequest,
+    ) -> main_models.ListRLTrajectoriesResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_rltrajectories_with_options_async(job_id, request, headers, runtime)
+
     def list_ray_history_servers_with_options(
         self,
         request: main_models.ListRayHistoryServersRequest,
@@ -3967,6 +5255,8 @@ class Client(OpenApiClient):
             body['Accessibility'] = request.accessibility
         if not DaraCore.is_null(request.description):
             body['Description'] = request.description
+        if not DaraCore.is_null(request.hot_replace_spec):
+            body['HotReplaceSpec'] = request.hot_replace_spec
         if not DaraCore.is_null(request.job_specs):
             body['JobSpecs'] = request.job_specs
         if not DaraCore.is_null(request.priority):
@@ -4006,6 +5296,8 @@ class Client(OpenApiClient):
             body['Accessibility'] = request.accessibility
         if not DaraCore.is_null(request.description):
             body['Description'] = request.description
+        if not DaraCore.is_null(request.hot_replace_spec):
+            body['HotReplaceSpec'] = request.hot_replace_spec
         if not DaraCore.is_null(request.job_specs):
             body['JobSpecs'] = request.job_specs
         if not DaraCore.is_null(request.priority):

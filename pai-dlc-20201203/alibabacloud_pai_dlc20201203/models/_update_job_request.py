@@ -12,25 +12,30 @@ class UpdateJobRequest(DaraModel):
         self,
         accessibility: str = None,
         description: str = None,
+        hot_replace_spec: main_models.HotReplaceSpec = None,
         job_specs: List[main_models.JobSpec] = None,
         priority: int = None,
         user_command: str = None,
     ):
-        # The visibility of the job can only be increased, not decreased. Valid values:
+        # The visibility of the job. You can only increase the visibility scope, but cannot decrease it. Valid values:
         # - PUBLIC: The job is visible to all users in the workspace.
         self.accessibility = accessibility
         # The description of the job.
         self.description = description
+        # The hot replacement configuration.
+        self.hot_replace_spec = hot_replace_spec
         # The job specifications.
         self.job_specs = job_specs
         # The priority of the job. Valid values: 1 to 9.
-        # - 1: The lowest priority.
-        # - 9: The highest priority.
+        # - 1: lowest priority.
+        # - 9: highest priority.
         self.priority = priority
         # The user command.
         self.user_command = user_command
 
     def validate(self):
+        if self.hot_replace_spec:
+            self.hot_replace_spec.validate()
         if self.job_specs:
             for v1 in self.job_specs:
                  if v1:
@@ -46,6 +51,9 @@ class UpdateJobRequest(DaraModel):
 
         if self.description is not None:
             result['Description'] = self.description
+
+        if self.hot_replace_spec is not None:
+            result['HotReplaceSpec'] = self.hot_replace_spec.to_map()
 
         result['JobSpecs'] = []
         if self.job_specs is not None:
@@ -67,6 +75,10 @@ class UpdateJobRequest(DaraModel):
 
         if m.get('Description') is not None:
             self.description = m.get('Description')
+
+        if m.get('HotReplaceSpec') is not None:
+            temp_model = main_models.HotReplaceSpec()
+            self.hot_replace_spec = temp_model.from_map(m.get('HotReplaceSpec'))
 
         self.job_specs = []
         if m.get('JobSpecs') is not None:

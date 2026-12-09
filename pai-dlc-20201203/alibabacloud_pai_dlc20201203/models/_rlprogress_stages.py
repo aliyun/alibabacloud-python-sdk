@@ -17,11 +17,11 @@ class RLProgressStages(DaraModel):
     ):
         # The index of the current stage.
         self.current_index = current_index
-        # The disagg, colocate, or empty string.
+        # The disagg, colocate, or empty string mode.
         self.mode = mode
         # The list of stages in pipeline order.
         self.stages = stages
-        # Indicates whether the stage pipeline for this step is completed.
+        # Indicates whether the stage pipeline for the current step is completed.
         self.step_done = step_done
 
     def validate(self):

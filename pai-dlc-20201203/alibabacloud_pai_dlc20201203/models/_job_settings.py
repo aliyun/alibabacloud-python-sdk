@@ -2,7 +2,7 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
-from typing import Dict, Any
+from typing import Dict, Any, List
 
 from alibabacloud_pai_dlc20201203 import models as main_models
 from darabonba.model import DaraModel
@@ -15,6 +15,7 @@ class JobSettings(DaraModel):
         allow_unschedulable_nodes: bool = None,
         business_user_id: str = None,
         caller: str = None,
+        cross_account_vpcs: List[main_models.UserVpc] = None,
         data_juicer_config: main_models.DataJuicerConfig = None,
         disable_ecs_stock_check: bool = None,
         driver: str = None,
@@ -40,7 +41,7 @@ class JobSettings(DaraModel):
     ):
         # The additional advanced parameter settings.
         self.advanced_settings = advanced_settings
-        # Specifies whether to mount all RDMA NICs.
+        # Specifies whether to mount all RDMA network interface controllers (NICs).
         self.allocate_all_rdmadevices = allocate_all_rdmadevices
         # Specifies whether to allow the job to be scheduled to nodes that are marked as unschedulable or included in the workspace blacklist. If enabled, node status checks are skipped and corresponding bypass configurations are applied.
         self.allow_unschedulable_nodes = allow_unschedulable_nodes
@@ -48,9 +49,11 @@ class JobSettings(DaraModel):
         self.business_user_id = business_user_id
         # The caller.
         self.caller = caller
+        # The cross-account VPC configuration. Currently, only one VPC is allowed.
+        self.cross_account_vpcs = cross_account_vpcs
         # The DataJuicer job configuration.
         self.data_juicer_config = data_juicer_config
-        # Specifies whether to skip the inventory check. Valid values:
+        # Specifies whether to skip the ECS inventory check. Valid values:
         # - true
         # - false
         self.disable_ecs_stock_check = disable_ecs_stock_check
@@ -66,11 +69,11 @@ class JobSettings(DaraModel):
         # - true
         # - false
         self.enable_error_monitoring_in_aimaster = enable_error_monitoring_in_aimaster
-        # Specifies whether to allow job nodes to communicate with each other over SSH. The image must have SSHD built-in. This parameter takes effect only for PyTorch jobs that use self-managed computing resources. Valid values:
+        # Specifies whether to allow job nodes to communicate with each other over SSH. The image must have SSHD built in. This parameter takes effect only for PyTorch jobs that use self-managed computing resources. Valid values:
         # - true
         # - false
         self.enable_intra_job_ssh = enable_intra_job_ssh
-        # Specifies whether to allow OSS append operations. Valid values:
+        # Specifies whether to allow OSS append writes. Valid values:
         # - true
         # - false
         self.enable_oss_append = enable_oss_append
@@ -82,7 +85,7 @@ class JobSettings(DaraModel):
         # - true
         # - false
         self.enable_sanity_check = enable_sanity_check
-        # Specifies whether to allow the job to use tidal resources. Valid values:
+        # Specifies whether to allow the job to use tide resources. Valid values:
         # - true
         # - false
         self.enable_tide_resource = enable_tide_resource
@@ -94,13 +97,13 @@ class JobSettings(DaraModel):
         self.job_reserved_policy = job_reserved_policy
         # The output model configuration. This parameter takes effect only in joint training scenarios.
         self.model_config = model_config
-        # The oversold resource usage mode for the job, which can be not accepted, accepted, or only accepted.
+        # The oversold resource usage mode for the job, such as not accepted, accepted, or only accepted.
         self.oversold_type = oversold_type
         # The pipeline ID.
         self.pipeline_id = pipeline_id
         # The configuration parameters for the computing power health check.
         self.sanity_check_args = sanity_check_args
-        # The shell used to execute job commands, such as /bin/sh or /bin/bash.
+        # The shell used to execute job commands. Valid values: /bin/sh and /bin/bash.
         self.shell = shell
         # The custom tags.
         self.tags = tags
@@ -108,6 +111,10 @@ class JobSettings(DaraModel):
         self.termination_grace_period_seconds = termination_grace_period_seconds
 
     def validate(self):
+        if self.cross_account_vpcs:
+            for v1 in self.cross_account_vpcs:
+                 if v1:
+                    v1.validate()
         if self.data_juicer_config:
             self.data_juicer_config.validate()
         if self.model_config:
@@ -132,6 +139,11 @@ class JobSettings(DaraModel):
 
         if self.caller is not None:
             result['Caller'] = self.caller
+
+        result['CrossAccountVpcs'] = []
+        if self.cross_account_vpcs is not None:
+            for k1 in self.cross_account_vpcs:
+                result['CrossAccountVpcs'].append(k1.to_map() if k1 else None)
 
         if self.data_juicer_config is not None:
             result['DataJuicerConfig'] = self.data_juicer_config.to_map()
@@ -217,6 +229,12 @@ class JobSettings(DaraModel):
 
         if m.get('Caller') is not None:
             self.caller = m.get('Caller')
+
+        self.cross_account_vpcs = []
+        if m.get('CrossAccountVpcs') is not None:
+            for k1 in m.get('CrossAccountVpcs'):
+                temp_model = main_models.UserVpc()
+                self.cross_account_vpcs.append(temp_model.from_map(k1))
 
         if m.get('DataJuicerConfig') is not None:
             temp_model = main_models.DataJuicerConfig()
