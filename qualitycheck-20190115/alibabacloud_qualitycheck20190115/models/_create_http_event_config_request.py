@@ -10,7 +10,9 @@ class CreateHttpEventConfigRequest(DaraModel):
         base_me_agent_id: int = None,
         json_str: str = None,
     ):
+        # The workspace ID.
         self.base_me_agent_id = base_me_agent_id
+        # The request parameters as a complete JSON string.
         self.json_str = json_str
 
     def validate(self):

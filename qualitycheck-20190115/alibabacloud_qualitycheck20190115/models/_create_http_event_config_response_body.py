@@ -13,10 +13,15 @@ class CreateHttpEventConfigResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
+        # The result code. A value of 200 indicates success, and other values indicate failure. You can use this code to determine the cause of the failure.
         self.code = code
+        # The configuration ID returned after the configuration is successfully created.
         self.data = data
+        # The error details returned when the request fails, or "successful" when the request succeeds.
         self.message = message
+        # Id of the request
         self.request_id = request_id
+        # Indicates whether the request is successful. A value of true indicates success, and a value of false or null indicates failure.
         self.success = success
 
     def validate(self):

@@ -16,15 +16,15 @@ class GetNextResultToVerifyResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The result code. A value of **200** indicates success. Other values indicate failure. The caller can determine the cause of failure using this field.
+        # The result code. A value of **200** indicates success. Any other value indicates failure. You can use this field to determine the cause of the failure.
         self.code = code
-        # File details.
+        # The file details.
         self.data = data
-        # Error details if an error occurs. If successful, the value is \"successful\".
+        # The error details if an error occurs, or successful if the request succeeds.
         self.message = message
-        # Request ID.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful. The caller can determine if the request was successful using this field: \`true\` indicates success; \`false\`/\`null\` indicates failure.
+        # Indicates whether the request is successful. A value of true indicates success, and a value of false or null indicates failure.
         self.success = success
 
     def validate(self):
@@ -91,30 +91,36 @@ class GetNextResultToVerifyResponseBodyData(DaraModel):
         verified: bool = None,
         verified_count: int = None,
     ):
-        # The protocol of the audio URL. Possible values: http, https.
+        # The protocol of the audio URL. Valid values: http and https.
         self.audio_scheme = audio_scheme
-        # The audio URL, excluding http/https.
+        # The audio URL, excluding the http or https prefix.
         self.audio_url = audio_url
         self.dialogues = dialogues
-        # The total duration of files in the current task, in seconds.
+        # The total duration of the files in the current task, in seconds.
         self.duration = duration
-        # File ID.
+        # The file ID.
         self.file_id = file_id
-        # File name.
+        # The file name.
         self.file_name = file_name
-        # The number of incorrect words in the transcription.
+        # The number of incorrectly transcribed words.
         self.incorrect_words = incorrect_words
-        # The index of the current file. Pass this value when manually verifying the next data entry. It starts from 1, so the first entry has a value of 1.
+        # The index of the current file. Pass this value to retrieve the next file for manual verification. The index starts from 1, which means the index of the first file is 1.
         self.index = index
-        # Current recognition accuracy.
+        # The current recognition accuracy.
         self.precision = precision
-        # File status. Possible values: 0: Not completed; 1: Not completed; 2: Completed; 3: Completed.
+        # The file status. Valid values:
+        # - 0: Incomplete.
+        # - 1: Incomplete.
+        # - 2: Complete.
+        # - 3: Complete.
         self.status = status
-        # The total number of files for this task.
+        # The total number of files in the task.
         self.total_count = total_count
-        # Last update time.
+        # The last update time.
         self.update_time = update_time
-        # Indicates whether manual verification has been performed. Possible values: \`false\`: Not yet verified; \`true\`: Already verified.
+        # Indicates whether manual verification is performed. Valid values:
+        # - false: Not verified.
+        # - true: Verified.
         self.verified = verified
         # The total number of verified files.
         self.verified_count = verified_count

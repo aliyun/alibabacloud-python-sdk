@@ -14,10 +14,15 @@ class GetHttpEventConfigResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
+        # The result code. A value of 200 indicates success, and other values indicate failure. You can use this code to determine the cause of the failure.
         self.code = code
+        # The HTTP callback event configuration.
         self.data = data
+        # The error details returned when the request fails, or "successful" when the request succeeds.
         self.message = message
+        # Id of the request
         self.request_id = request_id
+        # Indicates whether the request is successful. A value of true indicates success, and a value of false or null indicates failure.
         self.success = success
 
     def validate(self):
@@ -74,9 +79,13 @@ class GetHttpEventConfigResponseBodyData(DaraModel):
         http_method: str = None,
         switch_flag: bool = None,
     ):
+        # The callback URL.
         self.callback_url = callback_url
+        # The collection of event subscription switches. Each field in the collection is a Boolean value. A value of true indicates that the corresponding event is subscribed to, and a value of false indicates that the event is not subscribed to.
         self.event_config = event_config
+        # The callback request method.
         self.http_method = http_method
+        # Specifies whether HTTP callback push is enabled.
         self.switch_flag = switch_flag
 
     def validate(self):
@@ -127,9 +136,13 @@ class GetHttpEventConfigResponseBodyDataEventConfig(DaraModel):
         sync_task_complete_event: bool = None,
         task_complete_event: bool = None,
     ):
+        # The appeal event.
         self.complaint_handled_event = complaint_handled_event
+        # The file review event.
         self.file_reviewed_event = file_reviewed_event
+        # The real-time quality inspection completion event.
         self.sync_task_complete_event = sync_task_complete_event
+        # The offline quality inspection completion event.
         self.task_complete_event = task_complete_event
 
     def validate(self):

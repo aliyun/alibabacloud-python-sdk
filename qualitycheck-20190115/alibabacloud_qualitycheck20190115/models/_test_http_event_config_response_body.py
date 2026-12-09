@@ -13,10 +13,15 @@ class TestHttpEventConfigResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
+        # The result code. A value of 200 indicates success, and other values indicate failure. You can determine the cause of the failure based on this code.
         self.code = code
+        # The raw response from the callback URL.
         self.data = data
+        # Returns error details when the request fails, and returns successful when the request succeeds.
         self.message = message
+        # Id of the request
         self.request_id = request_id
+        # Indicates whether the request is successful. A value of true indicates success, and a value of false or null indicates failure.
         self.success = success
 
     def validate(self):

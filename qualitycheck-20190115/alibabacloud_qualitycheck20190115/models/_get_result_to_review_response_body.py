@@ -673,6 +673,8 @@ class GetResultToReviewResponseBodyDataManualScoreInfoListManualScoreInfo(DaraMo
         self,
         complain_histories: main_models.GetResultToReviewResponseBodyDataManualScoreInfoListManualScoreInfoComplainHistories = None,
         complainable: bool = None,
+        rid: int = None,
+        rule_name: str = None,
         score_id: int = None,
         score_num: int = None,
         score_sub_id: int = None,
@@ -680,6 +682,8 @@ class GetResultToReviewResponseBodyDataManualScoreInfoListManualScoreInfo(DaraMo
     ):
         self.complain_histories = complain_histories
         self.complainable = complainable
+        self.rid = rid
+        self.rule_name = rule_name
         self.score_id = score_id
         self.score_num = score_num
         self.score_sub_id = score_sub_id
@@ -699,6 +703,12 @@ class GetResultToReviewResponseBodyDataManualScoreInfoListManualScoreInfo(DaraMo
 
         if self.complainable is not None:
             result['Complainable'] = self.complainable
+
+        if self.rid is not None:
+            result['Rid'] = self.rid
+
+        if self.rule_name is not None:
+            result['RuleName'] = self.rule_name
 
         if self.score_id is not None:
             result['ScoreId'] = self.score_id
@@ -722,6 +732,12 @@ class GetResultToReviewResponseBodyDataManualScoreInfoListManualScoreInfo(DaraMo
 
         if m.get('Complainable') is not None:
             self.complainable = m.get('Complainable')
+
+        if m.get('Rid') is not None:
+            self.rid = m.get('Rid')
+
+        if m.get('RuleName') is not None:
+            self.rule_name = m.get('RuleName')
 
         if m.get('ScoreId') is not None:
             self.score_id = m.get('ScoreId')
