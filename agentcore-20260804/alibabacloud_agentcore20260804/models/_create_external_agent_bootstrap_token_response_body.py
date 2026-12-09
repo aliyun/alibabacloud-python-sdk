@@ -15,11 +15,11 @@ class CreateExternalAgentBootstrapTokenResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The business status code. A value of SUCCESS indicates success.
+        # The business status code. The value is SUCCESS if the request is successful.
         self.code = code
-        # The bootstrap token and CMS configuration required for the managed agent onboarding.
+        # The bootstrap token and CMS configuration required for the managed agent to access the service.
         self.data = data
-        # The HTTP status code. A value of 200 indicates success.
+        # The HTTP status code. The value is 200 if the request is successful.
         self.http_status_code = http_status_code
         # The message about the request processing result.
         self.message = message
@@ -92,11 +92,11 @@ class CreateExternalAgentBootstrapTokenResponseBodyData(DaraModel):
     ):
         # The managed agent ID.
         self.agent_id = agent_id
-        # The bootstrap token used for the managed agent onboarding.
+        # The bootstrap token used for the managed agent to access the service.
         self.bootstrap_token = bootstrap_token
-        # The CMS configuration used for the managed agent onboarding.
+        # The CMS configuration used for the managed agent to access the service.
         self.cms = cms
-        # The network type for access. Valid values: INTRANET (internal network) and INTERNET (Internet).
+        # The access network type. Valid values: INTRANET (internal network) and INTERNET (Internet).
         self.network_type = network_type
         # The fingerprint of the bootstrap token.
         self.token_fingerprint = token_fingerprint

@@ -38,10 +38,13 @@ class OfflineSkillRequest(DaraModel):
 class OfflineSkillRequestBody(DaraModel):
     def __init__(
         self,
+        force: bool = None,
         scope: str = None,
         skill_version: str = None,
     ):
-        # The scope of the operation. Valid values: skill (the entire skill) and version (a specified version).
+        # Specifies whether to ignore associated agents and agent templates and forcibly take the skill offline.
+        self.force = force
+        # The operation scope. Valid values: skill (the entire skill) and version (a specified version).
         self.scope = scope
         # The skill version number.
         self.skill_version = skill_version
@@ -54,6 +57,9 @@ class OfflineSkillRequestBody(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.force is not None:
+            result['force'] = self.force
+
         if self.scope is not None:
             result['scope'] = self.scope
 
@@ -64,6 +70,9 @@ class OfflineSkillRequestBody(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('force') is not None:
+            self.force = m.get('force')
+
         if m.get('scope') is not None:
             self.scope = m.get('scope')
 

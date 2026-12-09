@@ -75,13 +75,13 @@ class GetSkillDetailResponseBodyData(DaraModel):
         self.description = description
         # The total number of downloads.
         self.download_count = download_count
-        # The draft pattern. HEAD indicates that the skill has a persistent draft, and VERSIONED indicates that a draft with a version number is created for each edit. This is determined by the server, and clients invoke What to do next by routing based on this value.
+        # The draft pattern. HEAD indicates that the skill has a persistent draft, and VERSIONED indicates that each edit creates a draft with a version number. This is determined by the server, and the invoker determines the routing for What to do next based on this value.
         self.draft_mode = draft_mode
-        # Indicates whether the root data is editable.
+        # Specifies whether the root data is editable.
         self.editable = editable
-        # The version being edited. The value is HEAD in HEAD draft mode.
+        # The version being edited.
         self.editing_version = editing_version
-        # Indicates whether the skill is enabled.
+        # Specifies whether the skill is enabled.
         self.enable = enable
         # The source tag.
         self.from_ = from_
@@ -95,7 +95,7 @@ class GetSkillDetailResponseBodyData(DaraModel):
         self.online_cnt = online_cnt
         # The resource owner.
         self.owner = owner
-        # The version under review. The value is HEAD in HEAD draft mode.
+        # The version under review.
         self.reviewing_version = reviewing_version
         # The visibility scope.
         self.scope = scope
@@ -105,7 +105,7 @@ class GetSkillDetailResponseBodyData(DaraModel):
         self.versions = versions
         # The workspace ID.
         self.workspace_id = workspace_id
-        # Indicates whether the current user has write permissions.
+        # Specifies whether the current user has write permissions.
         self.writeable = writeable
 
     def validate(self):
@@ -276,7 +276,7 @@ class GetSkillDetailResponseBodyDataVersions(DaraModel):
         self.status = status
         # The update time. It is a UNIX timestamp in milliseconds.
         self.update_time = update_time
-        # The version number. A value of HEAD indicates a persistent draft, which should be displayed as a draft in the user interface.
+        # The version number.
         self.version = version
 
     def validate(self):

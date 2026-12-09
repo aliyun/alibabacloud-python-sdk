@@ -15,7 +15,7 @@ class CreateExternalAgentRequest(DaraModel):
     ):
         # The request body.
         self.body = body
-        # The reserved query parameter. The backend does not provide idempotency guarantees for deduplication or restoring the original acceptance result based on this identifier at this time.
+        # The reserved query parameter. Currently, the backend does not provide idempotency guarantees for deduplication or restoration of the original acceptance result based on this identifier.
         self.client_token = client_token
 
     def validate(self):
@@ -49,30 +49,39 @@ class CreateExternalAgentRequest(DaraModel):
 class CreateExternalAgentRequestBody(DaraModel):
     def __init__(
         self,
+        adopt_runtime: str = None,
+        adoption_mode: str = None,
         description: str = None,
         environment: main_models.CreateExternalAgentRequestBodyEnvironment = None,
         instruction: str = None,
         model: main_models.CreateExternalAgentRequestBodyModel = None,
         model_source: str = None,
         name: str = None,
+        operating_system: str = None,
         skills: List[main_models.CreateExternalAgentRequestBodySkills] = None,
         template: main_models.CreateExternalAgentRequestBodyTemplate = None,
         tools: List[main_models.CreateExternalAgentRequestBodyTools] = None,
     ):
+        # The managed runtime. workbuddy and qwen-work-cn use the collection-only mode. claude-code, openclaw, qodercli, codex, pi, dsh, hermes, and opencode use standard management. Null or empty strings are not accepted.
+        self.adopt_runtime = adopt_runtime
+        # The legacy client compatibility field. If omitted, it is derived from adoptRuntime. The explicit value must match the derived result. Null or empty strings are not accepted.
+        self.adoption_mode = adoption_mode
         # The description of the managed agent.
         self.description = description
-        # Optional. Credentials can be bound to both PLATFORM and RUNTIME model sources. When passing the object, you must explicitly provide a non-null credentialReferences list. Common environment variables are not supported.
+        # Optional. Credentials can be bound to both PLATFORM and RUNTIME model sources. When passing this object, you must explicitly provide a non-null credentialReferences list. Common environment variables are not supported.
         self.environment = environment
-        # The agent instruction, used to guide the behavior of the agent.
+        # The agent instruction, which is used to guide the behavior of the agent.
         self.instruction = instruction
-        # The model configuration. Available only when modelSource is PLATFORM.
+        # The model configuration. This parameter is available only when modelSource is set to PLATFORM.
         self.model = model
-        # The source of the model configuration. PLATFORM indicates that the platform parses and delivers the model configuration. RUNTIME indicates that the external runtime manages the model itself, and the model parameter cannot be passed at the same time. Valid values: PLATFORM (platform model) and RUNTIME (runtime model).
+        # The source of the model configuration. PLATFORM indicates that the platform parses and delivers the model configuration. RUNTIME indicates that the external runtime manages the model independently, and the model parameter cannot be passed at the same time. Valid values: PLATFORM (platform model) and RUNTIME (runtime model).
         self.model_source = model_source
         # The name of the managed agent.
         # 
         # This parameter is required.
         self.name = name
+        # The managed operating system, such as linux-macos or windows. It must be provided or omitted together with adoptRuntime. Null or empty strings are not accepted.
+        self.operating_system = operating_system
         # The list of skill configurations.
         self.skills = skills
         # The agent template configuration.
@@ -101,6 +110,12 @@ class CreateExternalAgentRequestBody(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.adopt_runtime is not None:
+            result['adoptRuntime'] = self.adopt_runtime
+
+        if self.adoption_mode is not None:
+            result['adoptionMode'] = self.adoption_mode
+
         if self.description is not None:
             result['description'] = self.description
 
@@ -119,6 +134,9 @@ class CreateExternalAgentRequestBody(DaraModel):
         if self.name is not None:
             result['name'] = self.name
 
+        if self.operating_system is not None:
+            result['operatingSystem'] = self.operating_system
+
         result['skills'] = []
         if self.skills is not None:
             for k1 in self.skills:
@@ -136,6 +154,12 @@ class CreateExternalAgentRequestBody(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('adoptRuntime') is not None:
+            self.adopt_runtime = m.get('adoptRuntime')
+
+        if m.get('adoptionMode') is not None:
+            self.adoption_mode = m.get('adoptionMode')
+
         if m.get('description') is not None:
             self.description = m.get('description')
 
@@ -155,6 +179,9 @@ class CreateExternalAgentRequestBody(DaraModel):
 
         if m.get('name') is not None:
             self.name = m.get('name')
+
+        if m.get('operatingSystem') is not None:
+            self.operating_system = m.get('operatingSystem')
 
         self.skills = []
         if m.get('skills') is not None:
@@ -220,7 +247,7 @@ class CreateExternalAgentRequestBodyTemplate(DaraModel):
         self,
         ai_registry: main_models.CreateExternalAgentRequestBodyTemplateAiRegistry = None,
     ):
-        # The AI Registry template configuration.
+        # The AI registry template configuration.
         self.ai_registry = ai_registry
 
     def validate(self):
@@ -251,11 +278,11 @@ class CreateExternalAgentRequestBodyTemplateAiRegistry(DaraModel):
         name: str = None,
         version: str = None,
     ):
-        # The name of the template in the AI Registry.
+        # The name of the template in the AI registry.
         # 
         # This parameter is required.
         self.name = name
-        # The version of the template in the AI Registry.
+        # The version of the template in the AI registry.
         # 
         # This parameter is required.
         self.version = version
@@ -298,11 +325,11 @@ class CreateExternalAgentRequestBodySkills(DaraModel):
         # 
         # This parameter is required.
         self.name = name
-        # The skill source type. REFERENCE references the AI Registry. STATIC is statically provided with the deployment package.
+        # The skill source type. REFERENCE references the AI registry. STATIC is statically provided with the deployment artifact.
         self.source_type = source_type
-        # The skill version field for compatibility with legacy requests. Use sourceType and versionSelector for new requests. Do not submit it in combination with sourceType.
+        # The skill version field compatible with legacy requests. New requests use sourceType and versionSelector, and this parameter is not submitted in combination with sourceType.
         self.version = version
-        # The skill reference version selector. Supports LABEL tags and VERSION specific versions. Defaults to LABEL/latest if omitted. Selectors are not provided for STATIC sources.
+        # The skill reference version selector, which supports the LABEL tag and the specific VERSION. If omitted, LABEL/latest is used. STATIC sources do not provide a selector.
         self.version_selector = version_selector
 
     def validate(self):
@@ -353,7 +380,7 @@ class CreateExternalAgentRequestBodySkillsVersionSelector(DaraModel):
     ):
         # The version selector type. LABEL selects by tag. VERSION selects by specific version.
         self.type = type
-        # The selector value. For LABEL, it is the tag name (such as latest). For VERSION, it is the specific version number.
+        # The selector value. For LABEL, it is the tag name, such as latest. For VERSION, it is the specific version number.
         self.value = value
 
     def validate(self):
@@ -397,7 +424,7 @@ class CreateExternalAgentRequestBodyModel(DaraModel):
         # 
         # This parameter is required.
         self.model_name = model_name
-        # The model token quota configuration. If not passed, no quota is configured.
+        # The model token quota configuration. If this parameter is not passed, no quota is configured.
         self.quota = quota
 
     def validate(self):
@@ -442,13 +469,13 @@ class CreateExternalAgentRequestBodyModelQuota(DaraModel):
         period_type: str = None,
         usage_limit: int = None,
     ):
-        # Specifies whether to enable the token quota. Defaults to true if not specified. Passing false disables and deletes existing quota rules.
+        # Specifies whether to enable the token quota. If this parameter is not specified, the default value is true. If you set this parameter to false, the quota is disabled and existing quota rules are deleted.
         self.enabled = enabled
-        # The quota limit type. Required and validated by the backend when the quota is enabled. Fixed value: token.
+        # The quota limit type. This parameter is required and verified by the backend when the quota is enabled. Fixed value: token.
         self.limit_type = limit_type
-        # The quota statistical period. Required and validated by the backend when the quota is enabled. Valid values: day (daily) and month (monthly).
+        # The quota statistical period. This parameter is required and verified by the backend when the quota is enabled. Valid values: day (daily) and month (monthly).
         self.period_type = period_type
-        # The maximum number of tokens allowed to be consumed in a single period. Required and validated by the backend when the quota is enabled, and must be greater than 0.
+        # The maximum number of tokens allowed to be consumed in a single period. This parameter is required and verified by the backend when the quota is enabled. The value must be greater than 0.
         self.usage_limit = usage_limit
 
     def validate(self):
@@ -494,7 +521,7 @@ class CreateExternalAgentRequestBodyEnvironment(DaraModel):
         self,
         credential_references: List[main_models.CreateExternalAgentRequestBodyEnvironmentCredentialReferences] = None,
     ):
-        # This list must be explicitly provided and cannot be null when the environment object is passed. The list is replaced as a whole. If environment is not passed during an update, the original binding is retained. If an empty list is passed or environment is null, the binding is cleared. Only the credential ID is passed, not the actual secret key.
+        # This list must be explicitly provided and cannot be null when the environment object is passed. The list is replaced as a whole. If environment is not passed during an update, the original binding is retained. If an empty list is passed or environment is null, the binding is cleared. Only the credential ID is passed, not the actual key.
         self.credential_references = credential_references
 
     def validate(self):
@@ -530,7 +557,7 @@ class CreateExternalAgentRequestBodyEnvironmentCredentialReferences(DaraModel):
         self,
         credential_id: str = None,
     ):
-        # Required when a credential reference item is passed. Validated by the backend.
+        # Required when a credential reference item is passed. Verified by the backend.
         self.credential_id = credential_id
 
     def validate(self):

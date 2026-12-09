@@ -15,7 +15,7 @@ class UpdateExternalAgentRequest(DaraModel):
     ):
         # The request body.
         self.body = body
-        # The reserved query parameter. The backend does not currently provide idempotence guarantees for deduplication or recovery of original acceptance results based on this identifier.
+        # The reserved query parameter. The backend does not currently provide idempotency guarantees for deduplication or restoration of original acceptance results based on this identifier.
         self.client_token = client_token
 
     def validate(self):
@@ -49,28 +49,34 @@ class UpdateExternalAgentRequest(DaraModel):
 class UpdateExternalAgentRequestBody(DaraModel):
     def __init__(
         self,
+        adopt_runtime: str = None,
         description: str = None,
         environment: main_models.UpdateExternalAgentRequestBodyEnvironment = None,
         instruction: str = None,
         model: main_models.UpdateExternalAgentRequestBodyModel = None,
         model_source: str = None,
         name: str = None,
+        operating_system: str = None,
         skills: List[main_models.UpdateExternalAgentRequestBodySkills] = None,
         template: main_models.UpdateExternalAgentRequestBodyTemplate = None,
         tools: List[main_models.UpdateExternalAgentRequestBodyTools] = None,
     ):
+        # The managed runtime. If this parameter is omitted, the saved value is retained. An explicit null or empty string is rejected by business validation. After the saved value and the request are merged, both the operating system and the runtime must be specified.
+        self.adopt_runtime = adopt_runtime
         # The description of the managed agent.
         self.description = description
-        # The credential binding configuration. If you do not pass this parameter, the original binding is retained. If you pass an object, you must explicitly provide a non-null credentialReferences list, and the list is replaced in its entirety. If the list is empty or environment is null, the binding is cleared. Empty objects and objects that contain only common environment variables are invalid.
+        # If this parameter is not passed, the original binding is retained. When an object is passed, you must explicitly provide a non-null credentialReferences list, and the list is replaced in its entirety. An empty list or a null environment clears the binding. Empty objects and objects containing only common environment variables are invalid.
         self.environment = environment
         # The agent instruction, which is used to guide the behavior of the agent.
         self.instruction = instruction
         # The model configuration. This parameter is available only when modelSource is set to PLATFORM.
         self.model = model
-        # The source of the model configuration. PLATFORM indicates that the platform parses and delivers the model configuration. RUNTIME indicates that the external runtime manages the model itself, and the model parameter cannot be passed at the same time. Valid values: PLATFORM (platform model) and RUNTIME (runtime model).
+        # The source of the model configuration. PLATFORM indicates that the platform parses and delivers the model configuration. RUNTIME indicates that the external runtime manages the model independently, and the model parameter cannot be passed at the same time. Valid values: PLATFORM (platform model) and RUNTIME (runtime model).
         self.model_source = model_source
         # The name of the managed agent.
         self.name = name
+        # The managed operating system, which can be updated to linux-macos or windows. If this parameter is omitted, the saved value is retained. An explicit null or empty string is rejected by business validation.
+        self.operating_system = operating_system
         # The list of skill configurations.
         self.skills = skills
         # The agent template configuration.
@@ -99,6 +105,9 @@ class UpdateExternalAgentRequestBody(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.adopt_runtime is not None:
+            result['adoptRuntime'] = self.adopt_runtime
+
         if self.description is not None:
             result['description'] = self.description
 
@@ -117,6 +126,9 @@ class UpdateExternalAgentRequestBody(DaraModel):
         if self.name is not None:
             result['name'] = self.name
 
+        if self.operating_system is not None:
+            result['operatingSystem'] = self.operating_system
+
         result['skills'] = []
         if self.skills is not None:
             for k1 in self.skills:
@@ -134,6 +146,9 @@ class UpdateExternalAgentRequestBody(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('adoptRuntime') is not None:
+            self.adopt_runtime = m.get('adoptRuntime')
+
         if m.get('description') is not None:
             self.description = m.get('description')
 
@@ -153,6 +168,9 @@ class UpdateExternalAgentRequestBody(DaraModel):
 
         if m.get('name') is not None:
             self.name = m.get('name')
+
+        if m.get('operatingSystem') is not None:
+            self.operating_system = m.get('operatingSystem')
 
         self.skills = []
         if m.get('skills') is not None:
@@ -300,7 +318,7 @@ class UpdateExternalAgentRequestBodySkills(DaraModel):
         self.source_type = source_type
         # The skill version field for compatibility with legacy requests. For new requests, use sourceType and versionSelector. Do not submit this parameter in combination with sourceType.
         self.version = version
-        # The skill reference version selector, which supports LABEL tags and VERSION specific versions. If omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.
+        # The skill reference version selector, which supports LABEL tags and specific VERSION numbers. If this parameter is omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.
         self.version_selector = version_selector
 
     def validate(self):
@@ -395,7 +413,7 @@ class UpdateExternalAgentRequestBodyModel(DaraModel):
         # 
         # This parameter is required.
         self.model_name = model_name
-        # The model token quota configuration. If you do not pass this parameter, no quota is configured.
+        # The model token quota configuration. If this parameter is not passed, no quota is configured.
         self.quota = quota
 
     def validate(self):
@@ -442,11 +460,11 @@ class UpdateExternalAgentRequestBodyModelQuota(DaraModel):
     ):
         # Specifies whether to enable the token quota. Default value: true. If you set this parameter to false, the quota is disabled and existing quota rules are deleted.
         self.enabled = enabled
-        # The quota limit type. This parameter is required and verified by the backend when the quota is enabled. Fixed value: token.
+        # The quota limit type. This parameter is required and validated by the backend when the quota is enabled. Fixed value: token.
         self.limit_type = limit_type
-        # The statistical period of the quota. This parameter is required and verified by the backend when the quota is enabled. Valid values: day (daily) and month (monthly).
+        # The statistical period of the quota. This parameter is required and validated by the backend when the quota is enabled. Valid values: day (daily) and month (monthly).
         self.period_type = period_type
-        # The maximum number of tokens that can be consumed in a single period. This parameter is required and verified by the backend when the quota is enabled. The value must be greater than 0.
+        # The maximum number of tokens allowed to be consumed in a single period. This parameter is required and validated by the backend when the quota is enabled. The value must be greater than 0.
         self.usage_limit = usage_limit
 
     def validate(self):
@@ -492,7 +510,7 @@ class UpdateExternalAgentRequestBodyEnvironment(DaraModel):
         self,
         credential_references: List[main_models.UpdateExternalAgentRequestBodyEnvironmentCredentialReferences] = None,
     ):
-        # The list of credential references. You must explicitly provide this list when passing the environment object, and it cannot be null. The list is replaced in its entirety. If you do not pass environment during an update, the original binding is retained. If you pass an empty list or set environment to null, the binding is cleared. Pass only the credential ID, not the actual key.
+        # When the environment object is passed, you must explicitly provide this list, and it cannot be null. The list is replaced in its entirety. If the environment parameter is not passed during an update, the original binding is retained. If an empty list is passed or the environment parameter is null, the binding is cleared. Pass only the credential ID, not the actual key.
         self.credential_references = credential_references
 
     def validate(self):
@@ -528,7 +546,7 @@ class UpdateExternalAgentRequestBodyEnvironmentCredentialReferences(DaraModel):
         self,
         credential_id: str = None,
     ):
-        # The credential ID. This parameter is required when passing a credential reference item and is verified by the backend.
+        # This parameter is required when a credential reference item is passed and is validated by the backend.
         self.credential_id = credential_id
 
     def validate(self):

@@ -20,23 +20,23 @@ class ListMemoriesResponseBody(DaraModel):
         success: bool = None,
         total_count: int = None,
     ):
-        # The business status code.
+        # The result code of the request.
         self.code = code
-        # The HTTP status code.
+        # The HTTP status code of the request result.
         self.http_status_code = http_status_code
-        # The list of memories.
+        # The records on the current page.
         self.items = items
-        # The maximum number of records per page.
+        # The maximum number of records to return per page. Default value: 50. Valid values: 1 to 100.
         self.max_results = max_results
-        # The response message.
+        # The description of the request result.
         self.message = message
-        # The pagination token for the next page.
+        # The pagination token for the next page. If this token is not returned, no more results are available.
         self.next_token = next_token
-        # The request ID.
+        # The unique identifier of the request. Provide this value when troubleshooting issues.
         self.request_id = request_id
         # Indicates whether the request is successful.
         self.success = success
-        # The total number of records.
+        # The total number of records that meet the filter conditions. This field may be empty if statistics are not provided.
         self.total_count = total_count
 
     def validate(self):
@@ -128,30 +128,23 @@ class ListMemoriesResponseBodyItems(DaraModel):
         updated_at: str = None,
         valid: bool = None,
     ):
-        # The memory content.
+        # The main content of the memory.
         self.content = content
-        # The creation time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.
+        # The creation time in RFC 3339 format with time zone.
         self.created_at = created_at
-        # The long-term memory ID.
+        # The unique identifier of the memory.
         self.memory_id = memory_id
-        # The memory metadata.
+        # The string key-value tags set by the caller. A maximum of 16 tags are supported. A key can contain up to 64 Unicode characters, and a value can contain up to 1,024 Unicode characters. Empty strings are allowed. Nested objects or arrays are not supported.
         self.metadata = metadata
-        # The memory scope.
+        # The business scope associated with the content. Each dimension is defined by the caller.
         self.scope = scope
-        # The source of the memory. Valid values:
-        # - session_extraction: Extracted from session events.
-        # - content_extraction: Extracted from text or messages.
-        # - direct: Written directly.
+        # The source of the memory. Valid values: session_extraction (extracted from session events), content_extraction (extracted from text or messages), and direct (written directly).
         self.source = source
-        # The memory content type. Valid values:
-        # - semantic: Semantic memory.
-        # - skill: Skill.
-        # - user_profile: User preference.
-        # - session_summary: Session summary.
+        # The content type of the memory. Valid values: semantic (semantics), skill (skill), user_profile (user preference), and session_summary (session summary).
         self.type = type
-        # The last update time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.
+        # The last update time in RFC 3339 format with time zone.
         self.updated_at = updated_at
-        # Indicates whether the memory is valid. A value of false indicates that the memory is revoked and is not included in valid memory retrieval.
+        # Specifies whether the memory is valid. A value of false indicates that the memory is revoked and is excluded from valid memory retrieval.
         self.valid = valid
 
     def validate(self):
@@ -235,13 +228,13 @@ class ListMemoriesResponseBodyItemsScope(DaraModel):
         team_id: str = None,
         user_id: str = None,
     ):
-        # The agent ID. The length is limited to 1 to 128 UTF-8 bytes. The value cannot contain a forward slash (/) or an asterisk (*). This field is not returned if the memory is not associated with an agent ID.
+        # The agent ID defined by the caller. It cannot be empty when provided and can contain up to 128 UTF-8 bytes.
         self.agent_id = agent_id
-        # The session ID. The length is limited to 1 to 128 UTF-8 bytes. The value cannot contain a forward slash (/) or an asterisk (*). This field is not returned if the memory is not associated with a session ID.
+        # The session ID defined by the caller. It cannot be empty when provided and can contain up to 128 UTF-8 bytes.
         self.session_id = session_id
-        # The business team ID defined by the caller. This field cannot be empty when provided and can be up to 128 UTF-8 bytes in length.
+        # The business team ID defined by the caller. It cannot be empty when provided and can contain up to 128 UTF-8 bytes.
         self.team_id = team_id
-        # The user ID. The length is limited to 1 to 128 UTF-8 bytes. The value cannot contain a forward slash (/) or an asterisk (*). This field is not returned if the memory is not associated with a user ID.
+        # The business user ID defined by the caller. It cannot be empty when provided and can contain up to 128 UTF-8 bytes.
         self.user_id = user_id
 
     def validate(self):
@@ -287,7 +280,7 @@ class ListMemoriesResponseBodyItemsContent(DaraModel):
         self,
         text: str = None,
     ):
-        # The memory text.
+        # The text content of the memory.
         # 
         # This parameter is required.
         self.text = text

@@ -17,13 +17,13 @@ class GetExternalAgentBootstrapOptionsResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The business status code. The value is SUCCESS for a successful request.
+        # The business status code. The value is SUCCESS if the request is successful.
         self.code = code
         # The available access network information for the managed agent.
         self.data = data
-        # The HTTP status code. The value is 200 for a successful request.
+        # The HTTP status code. The value is 200 if the request is successful.
         self.http_status_code = http_status_code
-        # The request processing result message.
+        # The message about the request result.
         self.message = message
         # The request ID.
         self.request_id = request_id
@@ -141,11 +141,14 @@ class GetExternalAgentBootstrapOptionsResponseBodyDataNetworkOptions(DaraModel):
         self,
         available: bool = None,
         network_type: str = None,
+        unavailable_reason_code: str = None,
     ):
         # Indicates whether the access network is available.
         self.available = available
-        # The access network type. Valid values: INTRANET (internal network) and INTERNET (public network).
+        # The access network type. Valid values: INTRANET (internal network) and INTERNET (Internet)
         self.network_type = network_type
+        # The CMS reason code when the network is unavailable.
+        self.unavailable_reason_code = unavailable_reason_code
 
     def validate(self):
         pass
@@ -161,6 +164,9 @@ class GetExternalAgentBootstrapOptionsResponseBodyDataNetworkOptions(DaraModel):
         if self.network_type is not None:
             result['networkType'] = self.network_type
 
+        if self.unavailable_reason_code is not None:
+            result['unavailableReasonCode'] = self.unavailable_reason_code
+
         return result
 
     def from_map(self, m: dict = None):
@@ -170,6 +176,9 @@ class GetExternalAgentBootstrapOptionsResponseBodyDataNetworkOptions(DaraModel):
 
         if m.get('networkType') is not None:
             self.network_type = m.get('networkType')
+
+        if m.get('unavailableReasonCode') is not None:
+            self.unavailable_reason_code = m.get('unavailableReasonCode')
 
         return self
 

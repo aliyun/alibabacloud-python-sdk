@@ -20,23 +20,23 @@ class ListMemorySessionsResponseBody(DaraModel):
         success: bool = None,
         total_count: int = None,
     ):
-        # The business status code.
+        # The code of the request processing result.
         self.code = code
-        # The HTTP status code.
+        # The HTTP status code corresponding to the request processing result.
         self.http_status_code = http_status_code
-        # The list of sessions.
+        # A record on the current page.
         self.items = items
-        # The maximum number of records per page.
+        # The maximum number of records to return per page. Default value: 100. Valid values: 1 to 100.
         self.max_results = max_results
-        # The response message.
+        # The description of the request processing result.
         self.message = message
-        # The pagination token for the next page.
+        # The token for the next page. If this parameter is not returned, no more results are available.
         self.next_token = next_token
-        # The request ID.
+        # The unique ID of the request. You can provide this value when troubleshooting call issues.
         self.request_id = request_id
         # Indicates whether the request is successful.
         self.success = success
-        # The total number of records.
+        # The total number of records that meet the filter conditions. This field may be empty if statistics are not provided.
         self.total_count = total_count
 
     def validate(self):
@@ -126,19 +126,19 @@ class ListMemorySessionsResponseBodyItems(DaraModel):
         title: str = None,
         user_id: str = None,
     ):
-        # The agent ID. This field is not returned if the session is not associated with an agent ID.
+        # The agent ID defined by the caller. If specified, it cannot be empty and can be up to 128 UTF-8 bytes in length.
         self.agent_id = agent_id
         # The creation time in RFC 3339 format with time zone.
         self.created_at = created_at
         # The string key-value tags set by the caller. A maximum of 16 tags are supported. A key can be up to 64 Unicode characters in length, and a value can be up to 1,024 Unicode characters in length. Empty strings are allowed. Nested objects or arrays are not supported.
         self.metadata = metadata
-        # The session ID.
+        # The session ID defined by the caller. If specified, it cannot be empty and can be up to 128 UTF-8 bytes in length.
         self.session_id = session_id
-        # The business team ID defined by the caller. If specified, the value cannot be empty and can be up to 128 UTF-8 bytes in length.
+        # The business team ID defined by the caller. If specified, it cannot be empty and can be up to 128 UTF-8 bytes in length.
         self.team_id = team_id
-        # The session title.
+        # The title of the session.
         self.title = title
-        # The user ID. This field is not returned if the session is not associated with a user ID.
+        # The business user ID defined by the caller. If specified, it cannot be empty and can be up to 128 UTF-8 bytes in length.
         self.user_id = user_id
 
     def validate(self):

@@ -36,7 +36,7 @@ class ListExternalAgentsResponseBody(DaraModel):
         self.request_id = request_id
         # Indicates whether the request is successful.
         self.success = success
-        # The total number of records that meet the conditions.
+        # The total number of records that meet the filter conditions.
         self.total_count = total_count
 
     def validate(self):
@@ -118,6 +118,8 @@ class ListExternalAgentsResponseBody(DaraModel):
 class ListExternalAgentsResponseBodyItems(DaraModel):
     def __init__(
         self,
+        adopt_runtime: str = None,
+        adoption_mode: str = None,
         agent_id: str = None,
         create_mode: str = None,
         created_at: str = None,
@@ -130,7 +132,11 @@ class ListExternalAgentsResponseBodyItems(DaraModel):
         updated_at: str = None,
         workspace_id: str = None,
     ):
-        # The managed agent ID.
+        # The runtime selected during adoption. This field may be omitted in historical records.
+        self.adopt_runtime = adopt_runtime
+        # The adoption mode, which is determined by the server. Valid values: CONNECTED and COLLECTION_ONLY.
+        self.adoption_mode = adoption_mode
+        # The ID of the managed agent.
         self.agent_id = agent_id
         # The creation mode.
         self.create_mode = create_mode
@@ -161,6 +167,12 @@ class ListExternalAgentsResponseBodyItems(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.adopt_runtime is not None:
+            result['adoptRuntime'] = self.adopt_runtime
+
+        if self.adoption_mode is not None:
+            result['adoptionMode'] = self.adoption_mode
+
         if self.agent_id is not None:
             result['agentId'] = self.agent_id
 
@@ -198,6 +210,12 @@ class ListExternalAgentsResponseBodyItems(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('adoptRuntime') is not None:
+            self.adopt_runtime = m.get('adoptRuntime')
+
+        if m.get('adoptionMode') is not None:
+            self.adoption_mode = m.get('adoptionMode')
+
         if m.get('agentId') is not None:
             self.agent_id = m.get('agentId')
 

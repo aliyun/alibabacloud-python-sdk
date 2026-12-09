@@ -1,3 +1,24 @@
+2026-12-09 Version: 3.10.1
+- Update API CreateExternalAgent: add request parameters body.adoptRuntime.
+- Update API CreateExternalAgent: add request parameters body.adoptionMode.
+- Update API CreateExternalAgent: add request parameters body.operatingSystem.
+- Update API CreateExternalAgent: add response parameters Body.data.adoptRuntime.
+- Update API CreateExternalAgent: add response parameters Body.data.adoptionMode.
+- Update API CreateExternalAgent: add response parameters Body.data.operatingSystem.
+- Update API GetExternalAgent: add response parameters Body.data.adoptRuntime.
+- Update API GetExternalAgent: add response parameters Body.data.adoptionMode.
+- Update API GetExternalAgent: add response parameters Body.data.operatingSystem.
+- Update API GetExternalAgentBootstrapOptions: add response parameters Body.data.networkOptions.$.unavailableReasonCode.
+- Update API ListExternalAgents: add response parameters Body.items.$.adoptRuntime.
+- Update API ListExternalAgents: add response parameters Body.items.$.adoptionMode.
+- Update API OfflineSkill: add request parameters body.force.
+- Update API UpdateExternalAgent: add request parameters body.adoptRuntime.
+- Update API UpdateExternalAgent: add request parameters body.operatingSystem.
+- Update API UpdateExternalAgent: add response parameters Body.data.adoptRuntime.
+- Update API UpdateExternalAgent: add response parameters Body.data.adoptionMode.
+- Update API UpdateExternalAgent: add response parameters Body.data.operatingSystem.
+
+
 2026-12-07 Version: 3.10.0
 - Support API BatchDeleteAgentFiles.
 - Support API CancelAgentFileUpload.

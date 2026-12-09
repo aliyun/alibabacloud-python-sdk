@@ -17,11 +17,11 @@ class UpdateExternalAgentResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The business status code. The value is SUCCESS for a successful request.
+        # The business status code. A value of SUCCESS indicates success.
         self.code = code
         # The details of the updated managed agent.
         self.data = data
-        # The HTTP status code. The value is 200 for a successful request.
+        # The HTTP status code. A value of 200 indicates success.
         self.http_status_code = http_status_code
         # The request processing result message.
         self.message = message
@@ -85,6 +85,8 @@ class UpdateExternalAgentResponseBody(DaraModel):
 class UpdateExternalAgentResponseBodyData(DaraModel):
     def __init__(
         self,
+        adopt_runtime: str = None,
+        adoption_mode: str = None,
         agent_id: str = None,
         configured_skills: List[main_models.UpdateExternalAgentResponseBodyDataConfiguredSkills] = None,
         create_mode: str = None,
@@ -99,6 +101,7 @@ class UpdateExternalAgentResponseBodyData(DaraModel):
         model: main_models.UpdateExternalAgentResponseBodyDataModel = None,
         model_source: str = None,
         name: str = None,
+        operating_system: str = None,
         region_id: str = None,
         runtime: str = None,
         skills: List[main_models.UpdateExternalAgentResponseBodyDataSkills] = None,
@@ -108,6 +111,10 @@ class UpdateExternalAgentResponseBodyData(DaraModel):
         updated_at: str = None,
         workspace_id: str = None,
     ):
+        # The runtime selected during onboarding. This field may be omitted in historical records.
+        self.adopt_runtime = adopt_runtime
+        # The adoption mode, such as CONNECTED or COLLECTION_ONLY. This value is determined by the server.
+        self.adoption_mode = adoption_mode
         # The managed agent ID.
         self.agent_id = agent_id
         # The explicitly configured skills.
@@ -132,10 +139,12 @@ class UpdateExternalAgentResponseBodyData(DaraModel):
         self.latest_version_status = latest_version_status
         # The model configuration. This parameter is available only when modelSource is set to PLATFORM.
         self.model = model
-        # The source of the model configuration. PLATFORM indicates that the platform parses and delivers the model configuration. RUNTIME indicates that the external runtime manages the model itself, and the model parameter cannot be passed at the same time. Valid values: PLATFORM (platform model) and RUNTIME (runtime model).
+        # The source of the model configuration. PLATFORM indicates that the platform parses and delivers the model configuration. RUNTIME indicates that the external runtime manages the model independently, and the model parameter cannot be passed at the same time. Valid values: PLATFORM (platform model) and RUNTIME (runtime model).
         self.model_source = model_source
         # The name of the managed agent.
         self.name = name
+        # The managed operating system, such as Linux, macOS, or Windows. This field may be omitted in historical records.
+        self.operating_system = operating_system
         # The region ID.
         self.region_id = region_id
         # The runtime type reported by the managed agent.
@@ -180,6 +189,12 @@ class UpdateExternalAgentResponseBodyData(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.adopt_runtime is not None:
+            result['adoptRuntime'] = self.adopt_runtime
+
+        if self.adoption_mode is not None:
+            result['adoptionMode'] = self.adoption_mode
+
         if self.agent_id is not None:
             result['agentId'] = self.agent_id
 
@@ -224,6 +239,9 @@ class UpdateExternalAgentResponseBodyData(DaraModel):
         if self.name is not None:
             result['name'] = self.name
 
+        if self.operating_system is not None:
+            result['operatingSystem'] = self.operating_system
+
         if self.region_id is not None:
             result['regionId'] = self.region_id
 
@@ -256,6 +274,12 @@ class UpdateExternalAgentResponseBodyData(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('adoptRuntime') is not None:
+            self.adopt_runtime = m.get('adoptRuntime')
+
+        if m.get('adoptionMode') is not None:
+            self.adoption_mode = m.get('adoptionMode')
+
         if m.get('agentId') is not None:
             self.agent_id = m.get('agentId')
 
@@ -303,6 +327,9 @@ class UpdateExternalAgentResponseBodyData(DaraModel):
 
         if m.get('name') is not None:
             self.name = m.get('name')
+
+        if m.get('operatingSystem') is not None:
+            self.operating_system = m.get('operatingSystem')
 
         if m.get('regionId') is not None:
             self.region_id = m.get('regionId')
@@ -460,9 +487,9 @@ class UpdateExternalAgentResponseBodyDataSkills(DaraModel):
         version: str = None,
         version_selector: main_models.UpdateExternalAgentResponseBodyDataSkillsVersionSelector = None,
     ):
-        # The effective version applied at runtime. This field is read-only.
+        # The effective runtime version. This field is read-only.
         self.applied_version = applied_version
-        # Indicates whether the skill is from a fixed template. This field is read-only, and template items cannot be removed.
+        # Indicates whether the skill is from a fixed template. This field is read-only. Template items cannot be removed.
         self.from_template = from_template
         # The skill name.
         self.name = name
@@ -470,9 +497,9 @@ class UpdateExternalAgentResponseBodyDataSkills(DaraModel):
         self.resolved_version = resolved_version
         # The skill source type. Valid values: REFERENCE (references AI Registry) and STATIC (statically provided with the package).
         self.source_type = source_type
-        # The current target version for compatibility with legacy clients. New clients use resolvedVersion and determine the effective runtime version based on appliedVersion.
+        # The current target version compatible with legacy clients. New clients use resolvedVersion and determine the effective runtime version based on appliedVersion.
         self.version = version
-        # The skill reference version selector, which supports LABEL tags and VERSION specific versions. If omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.
+        # The skill reference version selector, which supports LABEL tags and specific VERSION numbers. If this parameter is omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.
         self.version_selector = version_selector
 
     def validate(self):
@@ -581,7 +608,7 @@ class UpdateExternalAgentResponseBodyDataModel(DaraModel):
         self.model_connection_id = model_connection_id
         # The upstream model name.
         self.model_name = model_name
-        # The model token quota configuration and usage status for the current period. This field is empty if no quota is configured.
+        # The model token quota configuration and the quota usage status for the current period. This field is empty if no quota is configured.
         self.quota = quota
 
     def validate(self):
@@ -772,7 +799,7 @@ class UpdateExternalAgentResponseBodyDataEnvironment(DaraModel):
         self,
         credential_references: List[main_models.UpdateExternalAgentResponseBodyDataEnvironmentCredentialReferences] = None,
     ):
-        # The list of credential references. You must explicitly provide this list when passing the environment object, and it cannot be null. The list is replaced in its entirety. If you do not pass environment during an update, the original binding is retained. If you pass an empty list or set environment to null, the binding is cleared. Pass only the credential ID, not the actual key.
+        # When the environment object is passed, you must explicitly provide this list, and it cannot be null. The list is replaced in its entirety. If the environment parameter is not passed during an update, the original binding is retained. If an empty list is passed or the environment parameter is null, the binding is cleared. Pass only the credential ID, not the actual key.
         self.credential_references = credential_references
 
     def validate(self):
@@ -808,7 +835,7 @@ class UpdateExternalAgentResponseBodyDataEnvironmentCredentialReferences(DaraMod
         self,
         credential_id: str = None,
     ):
-        # The credential ID. This parameter is required when passing a credential reference item and is verified by the backend.
+        # This parameter is required when a credential reference item is passed and is validated by the backend.
         self.credential_id = credential_id
 
     def validate(self):
@@ -845,9 +872,9 @@ class UpdateExternalAgentResponseBodyDataConfiguredSkills(DaraModel):
         self.name = name
         # The skill source type. Valid values: REFERENCE (references AI Registry) and STATIC (statically provided with the package).
         self.source_type = source_type
-        # The legacy compatibility field. For new requests, use sourceType and versionSelector.
+        # The legacy compatibility field. Use sourceType and versionSelector for new requests.
         self.version = version
-        # The skill reference version selector, which supports LABEL tags and VERSION specific versions. If omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.
+        # The skill reference version selector, which supports LABEL tags and specific VERSION numbers. If this parameter is omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.
         self.version_selector = version_selector
 
     def validate(self):

@@ -17,13 +17,13 @@ class GetExternalAgentResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The business status code. A value of SUCCESS indicates success.
+        # The business status code. The value is SUCCESS for a successful request.
         self.code = code
         # The details of the managed agent.
         self.data = data
-        # The HTTP status code. A value of 200 indicates success.
+        # The HTTP status code. The value is 200 for a successful request.
         self.http_status_code = http_status_code
-        # The message about the request processing result.
+        # The request processing result message.
         self.message = message
         # The request ID.
         self.request_id = request_id
@@ -85,6 +85,8 @@ class GetExternalAgentResponseBody(DaraModel):
 class GetExternalAgentResponseBodyData(DaraModel):
     def __init__(
         self,
+        adopt_runtime: str = None,
+        adoption_mode: str = None,
         agent_id: str = None,
         configured_skills: List[main_models.GetExternalAgentResponseBodyDataConfiguredSkills] = None,
         create_mode: str = None,
@@ -99,6 +101,7 @@ class GetExternalAgentResponseBodyData(DaraModel):
         model: main_models.GetExternalAgentResponseBodyDataModel = None,
         model_source: str = None,
         name: str = None,
+        operating_system: str = None,
         region_id: str = None,
         runtime: str = None,
         skills: List[main_models.GetExternalAgentResponseBodyDataSkills] = None,
@@ -108,6 +111,10 @@ class GetExternalAgentResponseBodyData(DaraModel):
         updated_at: str = None,
         workspace_id: str = None,
     ):
+        # The runtime selected during adoption. This field may be omitted in historical records.
+        self.adopt_runtime = adopt_runtime
+        # The adoption mode, which is determined by the server. Valid values: CONNECTED and COLLECTION_ONLY.
+        self.adoption_mode = adoption_mode
         # The managed agent ID.
         self.agent_id = agent_id
         # The explicitly configured skills.
@@ -128,21 +135,23 @@ class GetExternalAgentResponseBodyData(DaraModel):
         self.instruction = instruction
         # The latest specification version number.
         self.latest_spec_version = latest_spec_version
-        # The processing status of the latest specification version. Valid values: pending (pending), processing (processing), waiting_retry (waiting for retry), succeeded (succeeded), failed (failed), and superseded (superseded by a new version).
+        # The processing status of the latest specification version. Valid values: pending, processing, waiting_retry, succeeded, failed, and superseded.
         self.latest_version_status = latest_version_status
         # The model configuration. This parameter is available only when modelSource is set to PLATFORM.
         self.model = model
-        # The source of the model configuration. A value of PLATFORM indicates that the platform parses and delivers the model configuration. A value of RUNTIME indicates that the external runtime manages the model, and the model parameter cannot be passed at the same time. Valid values: PLATFORM (platform model) and RUNTIME (runtime model).
+        # The source of the model configuration. PLATFORM indicates that the platform parses and delivers the model configuration. RUNTIME indicates that the external runtime manages the model independently, and the model parameter cannot be passed at the same time. Valid values: PLATFORM and RUNTIME.
         self.model_source = model_source
         # The name of the managed agent.
         self.name = name
+        # The managed operating system, such as linux-macos or windows. This field may be omitted in historical records.
+        self.operating_system = operating_system
         # The region ID.
         self.region_id = region_id
         # The runtime type reported by the managed agent.
         self.runtime = runtime
         # The list of skill configurations.
         self.skills = skills
-        # The status of the managed agent. Valid values: Creating (creating), Running (running), Failed (failed), Updating (updating), Deleting (deleting), and Deleted (deleted).
+        # The status of the managed agent. Valid values: Creating, Running, Failed, Updating, Deleting, and Deleted.
         self.status = status
         # The agent template configuration.
         self.template = template
@@ -180,6 +189,12 @@ class GetExternalAgentResponseBodyData(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.adopt_runtime is not None:
+            result['adoptRuntime'] = self.adopt_runtime
+
+        if self.adoption_mode is not None:
+            result['adoptionMode'] = self.adoption_mode
+
         if self.agent_id is not None:
             result['agentId'] = self.agent_id
 
@@ -224,6 +239,9 @@ class GetExternalAgentResponseBodyData(DaraModel):
         if self.name is not None:
             result['name'] = self.name
 
+        if self.operating_system is not None:
+            result['operatingSystem'] = self.operating_system
+
         if self.region_id is not None:
             result['regionId'] = self.region_id
 
@@ -256,6 +274,12 @@ class GetExternalAgentResponseBodyData(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('adoptRuntime') is not None:
+            self.adopt_runtime = m.get('adoptRuntime')
+
+        if m.get('adoptionMode') is not None:
+            self.adoption_mode = m.get('adoptionMode')
+
         if m.get('agentId') is not None:
             self.agent_id = m.get('agentId')
 
@@ -304,6 +328,9 @@ class GetExternalAgentResponseBodyData(DaraModel):
         if m.get('name') is not None:
             self.name = m.get('name')
 
+        if m.get('operatingSystem') is not None:
+            self.operating_system = m.get('operatingSystem')
+
         if m.get('regionId') is not None:
             self.region_id = m.get('regionId')
 
@@ -347,7 +374,7 @@ class GetExternalAgentResponseBodyDataTools(DaraModel):
         # 
         # This parameter is required.
         self.name = name
-        # The tool type. Valid values: MCP (MCP tool).
+        # The tool type. Valid values: MCP.
         # 
         # This parameter is required.
         self.type = type
@@ -460,19 +487,19 @@ class GetExternalAgentResponseBodyDataSkills(DaraModel):
         version: str = None,
         version_selector: main_models.GetExternalAgentResponseBodyDataSkillsVersionSelector = None,
     ):
-        # The version applied at runtime. This field is read-only.
+        # The effective version at runtime. This field is read-only.
         self.applied_version = applied_version
-        # Indicates whether the skill is from a fixed template. This field is read-only. Items from a template cannot be removed.
+        # Indicates whether the skill originates from a fixed template. This field is read-only. Items from templates cannot be removed.
         self.from_template = from_template
         # The skill name.
         self.name = name
         # The current target version. This field is read-only.
         self.resolved_version = resolved_version
-        # The skill source type. Valid values: REFERENCE (references AI Registry assets) and STATIC (statically provided with the deployment artifact).
+        # The skill source type. REFERENCE indicates referencing AI Registry assets. STATIC indicates static provision with the package. Valid values: REFERENCE and STATIC.
         self.source_type = source_type
         # The current target version for compatibility with legacy clients. New clients use resolvedVersion and determine the effective runtime version based on appliedVersion.
         self.version = version
-        # The skill reference version selector, which supports LABEL and VERSION. If omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.
+        # The version selector referenced by the skill. Supports LABEL for tags and VERSION for specific versions. Defaults to LABEL/latest when omitted. Selectors are not provided for STATIC sources.
         self.version_selector = version_selector
 
     def validate(self):
@@ -539,9 +566,9 @@ class GetExternalAgentResponseBodyDataSkillsVersionSelector(DaraModel):
         type: str = None,
         value: str = None,
     ):
-        # The version selector type. A value of LABEL indicates selection by label, and a value of VERSION indicates selection by specific version.
+        # The type of the version selector.
         self.type = type
-        # The value of the selector. If the type is LABEL, the value is a label name such as latest. If the type is VERSION, the value is a specific version number.
+        # The value of the version selector. For LABEL, this is the tag name, such as latest. For VERSION, this is the specific version number.
         self.value = value
 
     def validate(self):
@@ -581,7 +608,7 @@ class GetExternalAgentResponseBodyDataModel(DaraModel):
         self.model_connection_id = model_connection_id
         # The upstream model name.
         self.model_name = model_name
-        # The model token quota configuration and usage status in the current cycle. This field is empty if no quota is configured.
+        # The model token quota configuration and the quota usage status in the current cycle. This field is empty if no quota is configured.
         self.quota = quota
 
     def validate(self):
@@ -635,7 +662,7 @@ class GetExternalAgentResponseBodyDataModelQuota(DaraModel):
         self.limit_type = limit_type
         # Indicates whether the quota is exceeded in the current cycle. This field is read-only and returned by the backend.
         self.over_limit = over_limit
-        # The quota statistical period. A value of day indicates daily statistics, and a value of month indicates monthly statistics.
+        # The quota statistical period. Valid values: day and month.
         self.period_type = period_type
         # The gateway quota rule status. This field is read-only and returned by the backend.
         self.rule_status = rule_status
@@ -709,14 +736,11 @@ class GetExternalAgentResponseBodyDataExternalAgentStatus(DaraModel):
         local_ip: str = None,
         runtime: str = None,
     ):
-        # The heartbeat status. ONLINE indicates that the most recent heartbeat did not exceed the configured timeout threshold. STALE indicates that the heartbeat has timed out. UNKNOWN indicates that the heartbeat is missing or the format is invalid. Valid values:
-        # - ONLINE: Online.
-        # - STALE: Heartbeat expired.
-        # - UNKNOWN: Unknown.
+        # The heartbeat status. ONLINE indicates that the latest heartbeat is within the configured timeout threshold. STALE indicates that the heartbeat has timed out. UNKNOWN indicates that the heartbeat is missing or the format is invalid. Valid values: ONLINE, STALE, and UNKNOWN.
         self.heartbeat_status = heartbeat_status
         # The time when the managed agent was last active, in RFC 3339 format.
         self.last_active_at = last_active_at
-        # The time of the most recent heartbeat from the managed agent, in RFC 3339 format.
+        # The time of the last heartbeat from the managed agent, in RFC 3339 format.
         self.last_heartbeat = last_heartbeat
         # The local IP address reported by the managed agent.
         self.local_ip = local_ip
@@ -772,7 +796,7 @@ class GetExternalAgentResponseBodyDataEnvironment(DaraModel):
         self,
         credential_references: List[main_models.GetExternalAgentResponseBodyDataEnvironmentCredentialReferences] = None,
     ):
-        # The list of credential references. You must explicitly provide this list when passing the environment object, and it cannot be null. The list is replaced as a whole. If you do not pass the environment object during an update, the original bindings are retained. If you pass an empty list or set environment to null, the bindings are cleared. Pass only the credential ID, not the actual secret.
+        # This list must be explicitly provided when the environment object is passed and cannot be null. The entire list is replaced during updates. If the environment object is omitted during an update, the original bindings are retained. If an empty list is passed or the environment object is null, the bindings are cleared. Only the credential ID is passed, not the actual secret.
         self.credential_references = credential_references
 
     def validate(self):
@@ -808,7 +832,7 @@ class GetExternalAgentResponseBodyDataEnvironmentCredentialReferences(DaraModel)
         self,
         credential_id: str = None,
     ):
-        # Required when passing a credential reference item. This field is validated by the backend.
+        # Required when a credential reference item is passed. Validated by the backend.
         self.credential_id = credential_id
 
     def validate(self):
@@ -843,11 +867,11 @@ class GetExternalAgentResponseBodyDataConfiguredSkills(DaraModel):
         # 
         # This parameter is required.
         self.name = name
-        # The skill source type. Valid values: REFERENCE (references AI Registry assets) and STATIC (statically provided with the deployment artifact).
+        # The skill source type. REFERENCE indicates referencing AI Registry assets. STATIC indicates static provision with the package. Valid values: REFERENCE and STATIC.
         self.source_type = source_type
-        # The version. This is a legacy compatibility field. For new requests, use sourceType and versionSelector.
+        # A legacy compatibility field. For new requests, use sourceType and versionSelector.
         self.version = version
-        # The skill reference version selector, which supports LABEL and VERSION. If omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.
+        # The version selector referenced by the skill. Supports LABEL for tags and VERSION for specific versions. Defaults to LABEL/latest when omitted. Selectors are not provided for STATIC sources.
         self.version_selector = version_selector
 
     def validate(self):
@@ -896,9 +920,9 @@ class GetExternalAgentResponseBodyDataConfiguredSkillsVersionSelector(DaraModel)
         type: str = None,
         value: str = None,
     ):
-        # The version selector type. A value of LABEL indicates selection by label, and a value of VERSION indicates selection by specific version.
+        # The type of the version selector.
         self.type = type
-        # The value of the selector. If the type is LABEL, the value is a label name such as latest. If the type is VERSION, the value is a specific version number.
+        # The value of the version selector. For LABEL, this is the tag name, such as latest. For VERSION, this is the specific version number.
         self.value = value
 
     def validate(self):

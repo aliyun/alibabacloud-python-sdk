@@ -12,7 +12,7 @@ class UpdateExternalAgentShrinkRequest(DaraModel):
     ):
         # The request body.
         self.body_shrink = body_shrink
-        # The reserved query parameter. The backend does not currently provide idempotence guarantees for deduplication or recovery of original acceptance results based on this identifier.
+        # The reserved query parameter. The backend does not currently provide idempotency guarantees for deduplication or restoration of original acceptance results based on this identifier.
         self.client_token = client_token
 
     def validate(self):

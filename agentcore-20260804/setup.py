@@ -24,7 +24,7 @@ from setuptools import setup, find_packages
 """
 setup module for alibabacloud_agentcore20260804.
 
-Created on 07/12/2026
+Created on 09/12/2026
 
 @author: Alibaba Cloud SDK
 """
