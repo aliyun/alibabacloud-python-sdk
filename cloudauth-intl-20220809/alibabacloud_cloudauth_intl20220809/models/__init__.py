@@ -12,6 +12,9 @@ from ._address_compare_intl_response import AddressCompareIntlResponse
 from ._address_verify_intl_request import AddressVerifyIntlRequest
 from ._address_verify_intl_response_body import AddressVerifyIntlResponseBody
 from ._address_verify_intl_response import AddressVerifyIntlResponse
+from ._address_verify_pro_request import AddressVerifyProRequest
+from ._address_verify_pro_response_body import AddressVerifyProResponseBody
+from ._address_verify_pro_response import AddressVerifyProResponse
 from ._address_verify_v2intl_request import AddressVerifyV2IntlRequest
 from ._address_verify_v2intl_response_body import AddressVerifyV2IntlResponseBody
 from ._address_verify_v2intl_response import AddressVerifyV2IntlResponse
@@ -181,6 +184,7 @@ from ._temp_oss_url_intl_response import TempOssUrlIntlResponse
 from ._add_face_record_response_body import AddFaceRecordResponseBodyResult
 from ._address_compare_intl_response_body import AddressCompareIntlResponseBodyResult
 from ._address_verify_intl_response_body import AddressVerifyIntlResponseBodyResultObject
+from ._address_verify_pro_response_body import AddressVerifyProResponseBodyResult
 from ._address_verify_v2intl_response_body import AddressVerifyV2IntlResponseBodyResult
 from ._bank_meta_verify_intl_response_body import BankMetaVerifyIntlResponseBodyResultObject
 from ._card_ocr_response_body import CardOcrResponseBodyResult
@@ -246,6 +250,9 @@ __all__ = [
     AddressVerifyIntlRequest,
     AddressVerifyIntlResponseBody,
     AddressVerifyIntlResponse,
+    AddressVerifyProRequest,
+    AddressVerifyProResponseBody,
+    AddressVerifyProResponse,
     AddressVerifyV2IntlRequest,
     AddressVerifyV2IntlResponseBody,
     AddressVerifyV2IntlResponse,
@@ -415,6 +422,7 @@ __all__ = [
     AddFaceRecordResponseBodyResult,
     AddressCompareIntlResponseBodyResult,
     AddressVerifyIntlResponseBodyResultObject,
+    AddressVerifyProResponseBodyResult,
     AddressVerifyV2IntlResponseBodyResult,
     BankMetaVerifyIntlResponseBodyResultObject,
     CardOcrResponseBodyResult,

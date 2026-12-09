@@ -657,6 +657,84 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.address_verify_intl_with_options_async(request, runtime)
 
+    def address_verify_pro_with_options(
+        self,
+        request: main_models.AddressVerifyProRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.AddressVerifyProResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.allowed_country):
+            body['AllowedCountry'] = request.allowed_country
+        if not DaraCore.is_null(request.device_token):
+            body['DeviceToken'] = request.device_token
+        if not DaraCore.is_null(request.product_code):
+            body['ProductCode'] = request.product_code
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'AddressVerifyPro',
+            version = '2022-08-09',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.AddressVerifyProResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def address_verify_pro_with_options_async(
+        self,
+        request: main_models.AddressVerifyProRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.AddressVerifyProResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.allowed_country):
+            body['AllowedCountry'] = request.allowed_country
+        if not DaraCore.is_null(request.device_token):
+            body['DeviceToken'] = request.device_token
+        if not DaraCore.is_null(request.product_code):
+            body['ProductCode'] = request.product_code
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'AddressVerifyPro',
+            version = '2022-08-09',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.AddressVerifyProResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def address_verify_pro(
+        self,
+        request: main_models.AddressVerifyProRequest,
+    ) -> main_models.AddressVerifyProResponse:
+        runtime = RuntimeOptions()
+        return self.address_verify_pro_with_options(request, runtime)
+
+    async def address_verify_pro_async(
+        self,
+        request: main_models.AddressVerifyProRequest,
+    ) -> main_models.AddressVerifyProResponse:
+        runtime = RuntimeOptions()
+        return await self.address_verify_pro_with_options_async(request, runtime)
+
     def address_verify_v2intl_with_options(
         self,
         request: main_models.AddressVerifyV2IntlRequest,

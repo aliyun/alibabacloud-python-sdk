@@ -13,9 +13,13 @@ class FaceQualityCheckResponseBody(DaraModel):
         request_id: str = None,
         result: main_models.FaceQualityCheckResponseBodyResult = None,
     ):
+        # The return code.
         self.code = code
+        # The return message.
         self.message = message
+        # The request ID.
         self.request_id = request_id
+        # The return result.
         self.result = result
 
     def validate(self):
@@ -66,9 +70,15 @@ class FaceQualityCheckResponseBodyResult(DaraModel):
         sub_code: str = None,
         transaction_id: str = None,
     ):
+        # The related result information.
         self.ext_face_info = ext_face_info
+        # Indicates whether the verification is passed. Valid values:
+        # - Y: Passed.
+        # - N: Failed.
         self.passed = passed
+        # The description of the verification result.
         self.sub_code = sub_code
+        # The unique identifier of the verification request.
         self.transaction_id = transaction_id
 
     def validate(self):
@@ -120,10 +130,15 @@ class FaceQualityCheckResponseBodyResultExtFaceInfo(DaraModel):
         occlusion_score: float = None,
         sharpness_score: float = None,
     ):
+        # The overall quality score.
         self.face_quality_score = face_quality_score
+        # The illumination score.
         self.illumination_score = illumination_score
+        # The key area occlusion score.
         self.ka_occlusion_score = ka_occlusion_score
+        # The occlusion score.
         self.occlusion_score = occlusion_score
+        # The sharpness score.
         self.sharpness_score = sharpness_score
 
     def validate(self):

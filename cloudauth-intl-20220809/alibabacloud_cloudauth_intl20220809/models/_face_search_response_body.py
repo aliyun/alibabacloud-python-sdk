@@ -13,9 +13,13 @@ class FaceSearchResponseBody(DaraModel):
         request_id: str = None,
         result: main_models.FaceSearchResponseBodyResult = None,
     ):
+        # The return code.
         self.code = code
+        # The returned message.
         self.message = message
+        # The request ID.
         self.request_id = request_id
+        # The returned result.
         self.result = result
 
     def validate(self):
@@ -67,10 +71,25 @@ class FaceSearchResponseBodyResult(DaraModel):
         sub_code: str = None,
         transaction_id: str = None,
     ):
+        # The duplicate face search result. This parameter is returned when a similar face is retrieved.
+        # 
+        # The following fields are returned:
+        # 
+        # - faceGroupCode: the code of the face database to which the similar face belongs.
+        # - faceId: the ID of the similar face.
+        # - merchantUserId: the unique user ID of the similar face.
+        # - score: the similarity score of the similar face.
         self.duplicate_face = duplicate_face
+        # The related result information.
         self.ext_face_info = ext_face_info
+        # Indicates whether the authentication is passed. Valid values:
+        # 
+        # - Y: passed
+        # - N: failed
         self.passed = passed
+        # The description of the authentication result.
         self.sub_code = sub_code
+        # The unique identifier of the authentication request.
         self.transaction_id = transaction_id
 
     def validate(self):
@@ -128,10 +147,15 @@ class FaceSearchResponseBodyResultExtFaceInfo(DaraModel):
         occlusion_score: float = None,
         sharpness_score: float = None,
     ):
+        # The overall quality score.
         self.face_quality_score = face_quality_score
+        # The illumination score.
         self.illumination_score = illumination_score
+        # The key area occlusion score.
         self.ka_occlusion_score = ka_occlusion_score
+        # The occlusion score.
         self.occlusion_score = occlusion_score
+        # The sharpness score.
         self.sharpness_score = sharpness_score
 
     def validate(self):
