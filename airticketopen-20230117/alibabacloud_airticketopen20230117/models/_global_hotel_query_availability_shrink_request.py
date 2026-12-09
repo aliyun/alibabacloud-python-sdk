@@ -35,7 +35,7 @@ class GlobalHotelQueryAvailabilityShrinkRequest(DaraModel):
         self.check_out_date = check_out_date
         # The number of children.
         self.child_count = child_count
-        # The list of children\\"s ages.
+        # The list of children\"s ages.
         self.children_ages_shrink = children_ages_shrink
         # The number of rooms.
         # 

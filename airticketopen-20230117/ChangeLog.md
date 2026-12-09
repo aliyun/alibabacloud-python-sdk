@@ -1,3 +1,8 @@
+2026-12-09 Version: 9.0.1
+- Update API TicketPageQueryProduct: add response parameters Body.Data.Products.$.Description.
+- Update API TicketQueryProduct: add response parameters Body.Data.Product.Description.
+
+
 2026-09-26 Version: 9.0.0
 - Update API TicketPageQueryProduct: add response parameters Body.Data.Products.$.SellerAgent.
 - Update API TicketPageQueryProduct: delete response parameters Body.Data.Products.$.SupplierName.

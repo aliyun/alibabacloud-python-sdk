@@ -14,11 +14,17 @@ class BatchGetHotelDetailRequest(DaraModel):
         standard_hotel_ids: List[str] = None,
         tracer_id: str = None,
     ):
+        # The ID of the distributor account.
+        # 
         # This parameter is required.
         self.account_no = account_no
+        # The language, such as en or zh.
         self.language = language
+        # The list of standard hotel IDs. You can specify a maximum of 100 IDs.
+        # 
         # This parameter is required.
         self.standard_hotel_ids = standard_hotel_ids
+        # TraceId
         self.tracer_id = tracer_id
 
     def validate(self):

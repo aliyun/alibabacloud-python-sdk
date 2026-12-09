@@ -21,13 +21,13 @@ class BookShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.out_order_num = out_order_num
-        # The mapping between passengers and ancillary purchases.
+        # The passenger-ancillary purchase relationship.
         self.passenger_ancillary_purchase_map_list_shrink = passenger_ancillary_purchase_map_list_shrink
-        # The list of passengers.
+        # The passenger list.
         # 
         # This parameter is required.
         self.passenger_list_shrink = passenger_list_shrink
-        # solution_id.
+        # solution_id
         # 
         # This parameter is required.
         self.solution_id = solution_id

@@ -10,8 +10,12 @@ class TicketQueryProductRequest(DaraModel):
         account_no: int = None,
         product_id: str = None,
     ):
+        # The distributor account.
+        # 
         # This parameter is required.
         self.account_no = account_no
+        # The product ID.
+        # 
         # This parameter is required.
         self.product_id = product_id
 

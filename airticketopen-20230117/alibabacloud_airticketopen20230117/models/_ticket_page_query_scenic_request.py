@@ -11,9 +11,13 @@ class TicketPageQueryScenicRequest(DaraModel):
         page_no: int = None,
         page_size: int = None,
     ):
+        # The reseller account number.
+        # 
         # This parameter is required.
         self.account_no = account_no
+        # The page number.
         self.page_no = page_no
+        # The number of entries per page.
         self.page_size = page_size
 
     def validate(self):

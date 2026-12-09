@@ -9,7 +9,7 @@ class ChangeCancelRequest(DaraModel):
         self,
         change_order_num: int = None,
     ):
-        # Change order number
+        # The change order number.
         # 
         # This parameter is required.
         self.change_order_num = change_order_num

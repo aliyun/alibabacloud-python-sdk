@@ -18,17 +18,29 @@ class CreateOrderRequest(DaraModel):
         room_count: int = None,
         tracer_id: str = None,
     ):
+        # The reseller account ID.
+        # 
         # This parameter is required.
         self.account_no = account_no
+        # The contact information.
+        # 
         # This parameter is required.
         self.contact = contact
+        # The external order number.
         self.external_order_no = external_order_no
+        # The guests, grouped by room.
+        # 
         # This parameter is required.
         self.guests = guests
+        # The offer ID.
+        # 
         # This parameter is required.
         self.item_offer_id = item_offer_id
+        # The number of rooms.
+        # 
         # This parameter is required.
         self.room_count = room_count
+        # TraceId
         self.tracer_id = tracer_id
 
     def validate(self):
@@ -112,8 +124,11 @@ class CreateOrderRequestGuests(DaraModel):
         last_name: str = None,
         tracer_id: str = None,
     ):
+        # The first name.
         self.first_name = first_name
+        # The last name.
         self.last_name = last_name
+        # TraceId
         self.tracer_id = tracer_id
 
     def validate(self):
@@ -157,10 +172,15 @@ class CreateOrderRequestContact(DaraModel):
         phone: str = None,
         tracer_id: str = None,
     ):
+        # The mailbox of the contact.
         self.email = email
+        # The first name of the contact.
         self.first_name = first_name
+        # The last name of the contact.
         self.last_name = last_name
+        # The phone number of the contact.
         self.phone = phone
+        # TraceId
         self.tracer_id = tracer_id
 
     def validate(self):

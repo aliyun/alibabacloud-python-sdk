@@ -24,11 +24,11 @@ class TicketingResponseBody(DaraModel):
         self.data = data
         # The business error code.
         self.error_code = error_code
-        # The data returned for a failed request.
+        # The data returned when an error occurs.
         self.error_data = error_data
         # The error message.
         self.error_msg = error_msg
-        # The HTTP status code. The value is always 200 for successful requests.
+        # The HTTP status code. A value of 200 indicates that the request is successful.
         self.status = status
         # Indicates whether the request is successful.
         self.success = success
@@ -100,8 +100,9 @@ class TicketingResponseBodyData(DaraModel):
     ):
         # The order number.
         self.order_num = order_num
+        # The payment time. The value is a 13-digit timestamp.
         self.pay_time = pay_time
-        # The transaction number.
+        # The transaction serial number.
         self.transaction_no = transaction_no
 
     def validate(self):

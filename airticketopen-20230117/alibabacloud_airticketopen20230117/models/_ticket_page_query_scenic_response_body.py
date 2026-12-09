@@ -16,10 +16,15 @@ class TicketPageQueryScenicResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
+        # The response data.
         self.data = data
+        # The error code.
         self.error_code = error_code
+        # The error message.
         self.error_msg = error_msg
+        # The request ID.
         self.request_id = request_id
+        # Indicates whether the request was successful.
         self.success = success
 
     def validate(self):
@@ -74,7 +79,9 @@ class TicketPageQueryScenicResponseBodyData(DaraModel):
         scenics: List[main_models.TicketPageQueryScenicResponseBodyDataScenics] = None,
         total_size: int = None,
     ):
+        # The list of scenic spots.
         self.scenics = scenics
+        # The total number of entries.
         self.total_size = total_size
 
     def validate(self):
@@ -131,21 +138,37 @@ class TicketPageQueryScenicResponseBodyDataScenics(DaraModel):
         scenic_id: int = None,
         timezone: str = None,
     ):
+        # The address of the scenic spot.
         self.address = address
+        # The city where the scenic spot is located.
         self.city = city
+        # The country where the scenic spot is located.
         self.country = country
+        # The description of the scenic spot.
         self.description = description
+        # The list of image URLs for the scenic spot.
         self.images = images
+        # The latitude of the scenic spot. The number of decimal places is consistent with the upstream.
         self.latitude = latitude
+        # The level of the scenic spot.
         self.level = level
+        # The longitude of the scenic spot. The number of decimal places is consistent with the upstream.
         self.longitude = longitude
+        # The name of the scenic spot.
         self.name = name
+        # The opening hours of the scenic spot. No fixed format.
         self.opening_time = opening_time
+        # The contact phone number of the scenic spot.
         self.phone = phone
+        # The preferential policy of the scenic spot, in JSON string format.
         self.preferential_policy = preferential_policy
+        # The province where the scenic spot is located.
         self.province = province
+        # The recommended duration for visiting the scenic spot.
         self.residence_time = residence_time
+        # The ID of the scenic spot.
         self.scenic_id = scenic_id
+        # The time zone where the scenic spot is located.
         self.timezone = timezone
 
     def validate(self):

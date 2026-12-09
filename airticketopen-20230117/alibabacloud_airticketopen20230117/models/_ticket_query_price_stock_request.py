@@ -12,11 +12,17 @@ class TicketQueryPriceStockRequest(DaraModel):
         product_id: str = None,
         start_date: str = None,
     ):
+        # The distributor account.
+        # 
         # This parameter is required.
         self.account_no = account_no
+        # The end date of the query. Format: yyyy-MM-dd.
         self.end_date = end_date
+        # The product ID.
+        # 
         # This parameter is required.
         self.product_id = product_id
+        # The start date of the query. Format: yyyy-MM-dd.
         self.start_date = start_date
 
     def validate(self):

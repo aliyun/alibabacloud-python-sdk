@@ -149,9 +149,9 @@ class GlobalHotelBatchGetHotelDetailResponseBodyDataHotels(DaraModel):
     ):
         # The address of the hotel.
         self.address = address
-        # The default check-in time in HH:mm format, based on the hotel\\"s local time zone.
+        # The default check-in time in HH:mm format, based on the hotel\"s local time zone.
         self.check_in_time = check_in_time
-        # The default check-out time in HH:mm format, based on the hotel\\"s local time zone.
+        # The default check-out time in HH:mm format, based on the hotel\"s local time zone.
         self.check_out_time = check_out_time
         # The city name.
         self.city_name = city_name

@@ -17,11 +17,17 @@ class ValidatePriceResponseBody(DaraModel):
         success: bool = None,
         tracer_id: str = None,
     ):
+        # The business data.
         self.data = data
+        # The error code.
         self.error_code = error_code
+        # The error message.
         self.error_msg = error_msg
+        # The unique identifier of the request.
         self.request_id = request_id
+        # Indicates whether the request was successful.
         self.success = success
+        # traceId
         self.tracer_id = tracer_id
 
     def validate(self):
@@ -84,9 +90,13 @@ class ValidatePriceResponseBodyData(DaraModel):
         pricing: main_models.ValidatePriceResponseBodyDataPricing = None,
         tracer_id: str = None,
     ):
+        # The cancellation policies.
         self.cancellation_policies = cancellation_policies
+        # The price validation result ID, used for subsequent order creation.
         self.item_offer_id = item_offer_id
+        # The pricing information.
         self.pricing = pricing
+        # traceId
         self.tracer_id = tracer_id
 
     def validate(self):
@@ -146,9 +156,13 @@ class ValidatePriceResponseBodyDataPricing(DaraModel):
         total_amount: str = None,
         tracer_id: str = None,
     ):
+        # The currency.
         self.currency = currency
+        # The nightly price breakdown.
         self.nightly_prices = nightly_prices
+        # The total amount, expressed in the smallest currency unit.
         self.total_amount = total_amount
+        # traceId
         self.tracer_id = tracer_id
 
     def validate(self):
@@ -204,8 +218,11 @@ class ValidatePriceResponseBodyDataPricingNightlyPrices(DaraModel):
         date: str = None,
         tracer_id: str = None,
     ):
+        # The amount, expressed in the smallest currency unit.
         self.amount = amount
+        # The date in yyyy-MM-dd format.
         self.date = date
+        # traceId
         self.tracer_id = tracer_id
 
     def validate(self):
@@ -247,8 +264,11 @@ class ValidatePriceResponseBodyDataCancellationPolicies(DaraModel):
         policy_type: str = None,
         tracer_id: str = None,
     ):
+        # The list of cancellation penalty details.
         self.penalties = penalties
+        # The cancellation policy type.
         self.policy_type = policy_type
+        # traceId
         self.tracer_id = tracer_id
 
     def validate(self):
@@ -301,11 +321,17 @@ class ValidatePriceResponseBodyDataCancellationPoliciesPenalties(DaraModel):
         start: int = None,
         tracer_id: str = None,
     ):
+        # The currency. This field has a value only when the penalty type is AMOUNT.
         self.currency = currency
+        # The effective end time, expressed as a UTC millisecond timestamp.
         self.end = end
+        # The penalty type.
         self.penalty_type = penalty_type
+        # The penalty value, expressed as a ratio, amount, or number of nights.
         self.penalty_value = penalty_value
+        # The effective start time, expressed as a UTC millisecond timestamp.
         self.start = start
+        # traceId
         self.tracer_id = tracer_id
 
     def validate(self):

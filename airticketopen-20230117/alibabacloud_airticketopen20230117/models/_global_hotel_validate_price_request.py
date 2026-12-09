@@ -27,7 +27,7 @@ class GlobalHotelValidatePriceRequest(DaraModel):
         self.adults = adults
         # The total number of children.
         self.children = children
-        # The list of children\\"s ages.
+        # The list of children\"s ages.
         self.children_ages = children_ages
         # The offer key.
         # 

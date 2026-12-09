@@ -17,11 +17,17 @@ class QueryOrderResponseBody(DaraModel):
         success: bool = None,
         tracer_id: str = None,
     ):
+        # The business data.
         self.data = data
+        # The error code.
         self.error_code = error_code
+        # The error message.
         self.error_msg = error_msg
+        # The request ID.
         self.request_id = request_id
+        # Indicates whether the request is successful.
         self.success = success
+        # TracerId
         self.tracer_id = tracer_id
 
     def validate(self):
@@ -91,16 +97,27 @@ class QueryOrderResponseBodyData(DaraModel):
         status: str = None,
         tracer_id: str = None,
     ):
+        # The buyer ID.
         self.buyer_id = buyer_id
+        # The external order number of the buyer.
         self.external_order_no = external_order_no
+        # The creation time (UTC timestamp in milliseconds).
         self.gmt_create = gmt_create
+        # The item information.
         self.item_info = item_info
+        # The order number.
         self.order_no = order_no
+        # The payment information.
         self.payment = payment
+        # The list of refund orders.
         self.refund_orders = refund_orders
+        # The list of room stays.
         self.room_stays = room_stays
+        # The sales channel.
         self.sales_channel = sales_channel
+        # The unified order status.
         self.status = status
+        # TracerId
         self.tracer_id = tracer_id
 
     def validate(self):
@@ -214,9 +231,13 @@ class QueryOrderResponseBodyDataRoomStays(DaraModel):
         room_index: int = None,
         room_name: str = None,
     ):
+        # The room confirmation ID.
         self.confirmation_id = confirmation_id
+        # The list of guests.
         self.guests = guests
+        # The room index, starting from 1.
         self.room_index = room_index
+        # The room name.
         self.room_name = room_name
 
     def validate(self):
@@ -272,8 +293,11 @@ class QueryOrderResponseBodyDataRoomStaysGuests(DaraModel):
         last_name: str = None,
         tracer_id: str = None,
     ):
+        # The first name.
         self.first_name = first_name
+        # The last name.
         self.last_name = last_name
+        # TraceId
         self.tracer_id = tracer_id
 
     def validate(self):
@@ -319,12 +343,19 @@ class QueryOrderResponseBodyDataRefundOrders(DaraModel):
         total_penalty_amount: main_models.QueryOrderResponseBodyDataRefundOrdersTotalPenaltyAmount = None,
         total_refund_amount: main_models.QueryOrderResponseBodyDataRefundOrdersTotalRefundAmount = None,
     ):
+        # The creation time of the refund order. The value is a UTC timestamp in milliseconds.
         self.gmt_create = gmt_create
+        # The refund transaction ID.
         self.refund_transaction_id = refund_transaction_id
+        # The rejection reason.
         self.reject_reason = reject_reason
+        # The external refund order number.
         self.sell_refund_order_no = sell_refund_order_no
+        # The unified refund status.
         self.status = status
+        # The total penalty amount on the sales side.
         self.total_penalty_amount = total_penalty_amount
+        # The actual refund amount.
         self.total_refund_amount = total_refund_amount
 
     def validate(self):
@@ -395,8 +426,11 @@ class QueryOrderResponseBodyDataRefundOrdersTotalRefundAmount(DaraModel):
         currency: str = None,
         tracer_id: str = None,
     ):
+        # The amount in the smallest currency unit.
         self.amount = amount
+        # The currency code based on ISO 4217.
         self.currency = currency
+        # TracerId
         self.tracer_id = tracer_id
 
     def validate(self):
@@ -438,8 +472,11 @@ class QueryOrderResponseBodyDataRefundOrdersTotalPenaltyAmount(DaraModel):
         currency: str = None,
         tracer_id: str = None,
     ):
+        # The amount in the smallest currency unit.
         self.amount = amount
+        # The currency code based on ISO 4217.
         self.currency = currency
+        # TracerId
         self.tracer_id = tracer_id
 
     def validate(self):
@@ -482,9 +519,13 @@ class QueryOrderResponseBodyDataPayment(DaraModel):
         payment_method: str = None,
         payment_transaction_id: str = None,
     ):
+        # The payment amount.
         self.amount = amount
+        # The payment completion time (UTC timestamp in milliseconds).
         self.gmt_paid = gmt_paid
+        # The payment method.
         self.payment_method = payment_method
+        # The payment transaction ID.
         self.payment_transaction_id = payment_transaction_id
 
     def validate(self):
@@ -534,8 +575,11 @@ class QueryOrderResponseBodyDataPaymentAmount(DaraModel):
         currency: str = None,
         tracer_id: str = None,
     ):
+        # The amount in the smallest currency unit.
         self.amount = amount
+        # The currency code based on ISO 4217.
         self.currency = currency
+        # TracerId
         self.tracer_id = tracer_id
 
     def validate(self):
@@ -582,13 +626,21 @@ class QueryOrderResponseBodyDataItemInfo(DaraModel):
         room_count: int = None,
         selling_total_price: main_models.QueryOrderResponseBodyDataItemInfoSellingTotalPrice = None,
     ):
+        # The cancellation and modification policy.
         self.cancel_policy = cancel_policy
+        # The check-in date in yyyy-MM-dd format.
         self.check_in = check_in
+        # The number of guests.
         self.check_in_number = check_in_number
+        # The check-out date in yyyy-MM-dd format.
         self.check_out = check_out
+        # The daily room rates.
         self.daily_prices = daily_prices
+        # The meal information.
         self.meal = meal
+        # The number of rooms.
         self.room_count = room_count
+        # The total selling price.
         self.selling_total_price = selling_total_price
 
     def validate(self):
@@ -677,8 +729,11 @@ class QueryOrderResponseBodyDataItemInfoSellingTotalPrice(DaraModel):
         currency: str = None,
         tracer_id: str = None,
     ):
+        # The amount in the smallest currency unit.
         self.amount = amount
+        # The currency code based on ISO 4217.
         self.currency = currency
+        # TracerId
         self.tracer_id = tracer_id
 
     def validate(self):
@@ -720,8 +775,11 @@ class QueryOrderResponseBodyDataItemInfoMeal(DaraModel):
         meal_type: str = None,
         tracer_id: str = None,
     ):
+        # The description.
         self.description = description
+        # The meal type.
         self.meal_type = meal_type
+        # TracerId
         self.tracer_id = tracer_id
 
     def validate(self):
@@ -762,7 +820,9 @@ class QueryOrderResponseBodyDataItemInfoDailyPrices(DaraModel):
         date: str = None,
         price: main_models.QueryOrderResponseBodyDataItemInfoDailyPricesPrice = None,
     ):
+        # The date.
         self.date = date
+        # The price.
         self.price = price
 
     def validate(self):
@@ -799,7 +859,9 @@ class QueryOrderResponseBodyDataItemInfoDailyPricesPrice(DaraModel):
         cent: int = None,
         currency: main_models.QueryOrderResponseBodyDataItemInfoDailyPricesPriceCurrency = None,
     ):
+        # cent
         self.cent = cent
+        # The currency.
         self.currency = currency
 
     def validate(self):
@@ -837,8 +899,11 @@ class QueryOrderResponseBodyDataItemInfoDailyPricesPriceCurrency(DaraModel):
         default_fraction_digits: int = None,
         numeric_code: int = None,
     ):
+        # The currency code.
         self.currency_code = currency_code
+        # DefaultFractionDigits
         self.default_fraction_digits = default_fraction_digits
+        # NumericCode
         self.numeric_code = numeric_code
 
     def validate(self):
@@ -880,8 +945,11 @@ class QueryOrderResponseBodyDataItemInfoCancelPolicy(DaraModel):
         policy_type: str = None,
         tracer_id: str = None,
     ):
+        # The details of the cancellation and modification penalties.
         self.penalties = penalties
+        # The type of the cancellation and modification policy.
         self.policy_type = policy_type
+        # TracerId
         self.tracer_id = tracer_id
 
     def validate(self):
@@ -934,11 +1002,17 @@ class QueryOrderResponseBodyDataItemInfoCancelPolicyPenalties(DaraModel):
         start: int = None,
         tracer_id: str = None,
     ):
+        # The currency code. This parameter has a value only when the penalty type is AMOUNT.
         self.currency = currency
+        # The effective end time (UTC timestamp in milliseconds).
         self.end = end
+        # The penalty type.
         self.penalty_type = penalty_type
+        # The penalty value, which can be a percentage, an amount, or a number of nights.
         self.penalty_value = penalty_value
+        # The effective start time (UTC timestamp in milliseconds).
         self.start = start
+        # TracerId
         self.tracer_id = tracer_id
 
     def validate(self):

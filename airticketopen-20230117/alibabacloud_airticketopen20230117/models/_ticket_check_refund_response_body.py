@@ -16,10 +16,15 @@ class TicketCheckRefundResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
+        # The response data.
         self.data = data
+        # The error code.
         self.error_code = error_code
+        # The error message.
         self.error_msg = error_msg
+        # The request ID.
         self.request_id = request_id
+        # Indicates whether the request was successful.
         self.success = success
 
     def validate(self):
@@ -75,8 +80,11 @@ class TicketCheckRefundResponseBodyData(DaraModel):
         refund_amount: main_models.TicketCheckRefundResponseBodyDataRefundAmount = None,
         refund_rule: main_models.TicketCheckRefundResponseBodyDataRefundRule = None,
     ):
+        # Indicates whether the order is eligible for a refund.
         self.can_refund = can_refund
+        # The amount eligible for refund.
         self.refund_amount = refund_amount
+        # The refund rule.
         self.refund_rule = refund_rule
 
     def validate(self):
@@ -122,7 +130,9 @@ class TicketCheckRefundResponseBodyDataRefundRule(DaraModel):
         refund_stage_rules: List[main_models.TicketCheckRefundResponseBodyDataRefundRuleRefundStageRules] = None,
         refund_type: int = None,
     ):
+        # The tiered refund rules.
         self.refund_stage_rules = refund_stage_rules
+        # The refund type. Valid values: 1: refundable at any time. 2: conditionally refundable. 3: non-refundable.
         self.refund_type = refund_type
 
     def validate(self):
@@ -168,10 +178,15 @@ class TicketCheckRefundResponseBodyDataRefundRuleRefundStageRules(DaraModel):
         from_: main_models.TicketCheckRefundResponseBodyDataRefundRuleRefundStageRulesFrom_ = None,
         to: main_models.TicketCheckRefundResponseBodyDataRefundRuleRefundStageRulesTo = None,
     ):
+        # The service fee value. The meaning of this field depends on the value of feeType.
         self.fee = fee
+        # The billing basis. Valid values: 1: per ticket. 2: per order.
         self.fee_base = fee_base
+        # The type of refund service fee. Valid values: 1: percentage. 2: fixed amount.
         self.fee_type = fee_type
+        # The start time of the tier. A null value indicates no restriction.
         self.from_ = from_
+        # The end time of the tier. A null value indicates no restriction.
         self.to = to
 
     def validate(self):
@@ -232,10 +247,15 @@ class TicketCheckRefundResponseBodyDataRefundRuleRefundStageRulesTo(DaraModel):
         offset_unit: int = None,
         offset_value: int = None,
     ):
+        # The anchor type. Valid values: 1: fixed time. 2: selected travel date. 3: ticket issuance time. 4: expiration date.
         self.anchor = anchor
+        # The fixed time. Required when anchor is set to 1. Format: yyyy-MM-dd.
         self.fixed_time = fixed_time
+        # The time of day on the offset date, in HH:MM format.
         self.offset_day_of_time = offset_day_of_time
+        # The offset unit. An empty value indicates no offset. Valid values: 1: days. 2: hours. 3: minutes.
         self.offset_unit = offset_unit
+        # The offset value.
         self.offset_value = offset_value
 
     def validate(self):
@@ -291,10 +311,15 @@ class TicketCheckRefundResponseBodyDataRefundRuleRefundStageRulesFrom(DaraModel)
         offset_unit: int = None,
         offset_value: int = None,
     ):
+        # The anchor type. Valid values: 1: fixed time. 2: selected travel date. 3: ticket issuance time. 4: expiration date.
         self.anchor = anchor
+        # The fixed time. Required when anchor is set to 1. Format: yyyy-MM-dd.
         self.fixed_time = fixed_time
+        # The time of day on the offset date, in HH:MM format.
         self.offset_day_of_time = offset_day_of_time
+        # The offset unit. An empty value indicates no offset. Valid values: 1: days. 2: hours. 3: minutes.
         self.offset_unit = offset_unit
+        # The offset value.
         self.offset_value = offset_value
 
     def validate(self):
@@ -347,7 +372,9 @@ class TicketCheckRefundResponseBodyDataRefundAmount(DaraModel):
         amount: int = None,
         currency_code: str = None,
     ):
+        # The amount in the smallest unit of the currency.
         self.amount = amount
+        # The currency code, such as USD or CNY.
         self.currency_code = currency_code
 
     def validate(self):

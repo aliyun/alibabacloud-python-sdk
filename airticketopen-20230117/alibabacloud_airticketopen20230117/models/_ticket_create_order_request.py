@@ -18,18 +18,31 @@ class TicketCreateOrderRequest(DaraModel):
         total_distribution_price: main_models.TicketCreateOrderRequestTotalDistributionPrice = None,
         travelers: List[main_models.TicketCreateOrderRequestTravelers] = None,
     ):
+        # The distributor account.
+        # 
         # This parameter is required.
         self.account_no = account_no
+        # The contact person.
+        # 
         # This parameter is required.
         self.contact = contact
+        # The distributor order ID. This value must be unique.
+        # 
         # This parameter is required.
         self.distributor_order_id = distributor_order_id
+        # The ticket product.
+        # 
         # This parameter is required.
         self.order_product = order_product
+        # The purchase quantity.
+        # 
         # This parameter is required.
         self.quantity = quantity
+        # The total distribution price of the order.
+        # 
         # This parameter is required.
         self.total_distribution_price = total_distribution_price
+        # The list of travelers.
         self.travelers = travelers
 
     def validate(self):
@@ -120,16 +133,48 @@ class TicketCreateOrderRequestTravelers(DaraModel):
         name: str = None,
         nationality: str = None,
     ):
+        # The birthday. Format: yyyy-MM-dd.
         self.birthday = birthday
+        # The certificate number.
         self.certificate_no = certificate_no
+        # The certificate type. Valid values:
+        # - 1: ID card.
+        # - 2: Passport.
+        # - 3: Student ID card.
+        # - 4: Military ID card.
+        # - 5: Home Return Permit.
+        # - 6: Mainland Travel Permit for Taiwan Residents.
+        # - 7: Exit-Entry Permit for Travelling to and from Hong Kong and Macao.
+        # - 8: International Seafarer Certificate.
+        # - 9: Permanent Residence Identity Card for Aliens.
+        # - 10: Police Officer Certificate.
+        # - 11: Soldier Certificate.
+        # - 12: Exit-Entry Permit for Travelling to and from Taiwan.
+        # - 13: Entry Permit for Taiwan.
+        # - 14: Household register.
+        # - 15: Birth certificate.
+        # - 16: Driver\"s license.
+        # - 17: Residence Permit for Hong Kong and Macao Residents.
+        # - 18: Residence Permit for Taiwan Residents.
+        # - 1000: Other.
         self.certificate_type = certificate_type
+        # The country calling code.
         self.dialing_code = dialing_code
+        # The email address.
         self.email = email
+        # The last name in English.
         self.first_name = first_name
+        # The gender. Valid values:
+        # - 1: Male.
+        # - 2: Female.
         self.gender = gender
+        # The first name in English.
         self.last_name = last_name
+        # The mobile phone number.
         self.mobile = mobile
+        # The full name.
         self.name = name
+        # The nationality.
         self.nationality = nationality
 
     def validate(self):
@@ -218,8 +263,12 @@ class TicketCreateOrderRequestTotalDistributionPrice(DaraModel):
         amount: int = None,
         currency_code: str = None,
     ):
+        # The amount in the smallest unit of the currency.
+        # 
         # This parameter is required.
         self.amount = amount
+        # The currency code, such as USD or CNY.
+        # 
         # This parameter is required.
         self.currency_code = currency_code
 
@@ -256,10 +305,16 @@ class TicketCreateOrderRequestOrderProduct(DaraModel):
         product_id: str = None,
         travel_date: str = None,
     ):
+        # The distribution unit price.
+        # 
         # This parameter is required.
         self.distribution_price = distribution_price
+        # The product ID.
+        # 
         # This parameter is required.
         self.product_id = product_id
+        # The travel date. Format: yyyy-MM-dd.
+        # 
         # This parameter is required.
         self.travel_date = travel_date
 
@@ -303,8 +358,12 @@ class TicketCreateOrderRequestOrderProductDistributionPrice(DaraModel):
         amount: int = None,
         currency_code: str = None,
     ):
+        # The amount in the smallest unit of the currency.
+        # 
         # This parameter is required.
         self.amount = amount
+        # The currency code, such as USD or CNY.
+        # 
         # This parameter is required.
         self.currency_code = currency_code
 
@@ -346,13 +405,40 @@ class TicketCreateOrderRequestContact(DaraModel):
         mobile: str = None,
         name: str = None,
     ):
+        # The certificate number.
         self.certificate_no = certificate_no
+        # The certificate type. Valid values:
+        # - 1: ID card.
+        # - 2: Passport.
+        # - 3: Student ID card.
+        # - 4: Military ID card.
+        # - 5: Home Return Permit.
+        # - 6: Mainland Travel Permit for Taiwan Residents.
+        # - 7: Exit-Entry Permit for Travelling to and from Hong Kong and Macao.
+        # - 8: International Seafarer Certificate.
+        # - 9: Permanent Residence Identity Card for Aliens.
+        # - 10: Police Officer Certificate.
+        # - 11: Soldier Certificate.
+        # - 12: Exit-Entry Permit for Travelling to and from Taiwan.
+        # - 13: Entry Permit for Taiwan.
+        # - 14: Household register.
+        # - 15: Birth certificate.
+        # - 16: Driver\"s license.
+        # - 17: Residence Permit for Hong Kong and Macao Residents.
+        # - 18: Residence Permit for Taiwan Residents.
+        # - 1000: Other.
         self.certificate_type = certificate_type
+        # The country calling code.
         self.dialing_code = dialing_code
+        # The email address.
         self.email = email
+        # The last name in English.
         self.first_name = first_name
+        # The first name in English.
         self.last_name = last_name
+        # The mobile phone number.
         self.mobile = mobile
+        # The full name.
         self.name = name
 
     def validate(self):

@@ -17,11 +17,17 @@ class BatchGetHotelDetailResponseBody(DaraModel):
         success: bool = None,
         tracer_id: str = None,
     ):
+        # The business data.
         self.data = data
+        # The error code.
         self.error_code = error_code
+        # The error message.
         self.error_msg = error_msg
+        # The request ID.
         self.request_id = request_id
+        # Indicates whether the request is successful.
         self.success = success
+        # TraceId
         self.tracer_id = tracer_id
 
     def validate(self):
@@ -81,6 +87,7 @@ class BatchGetHotelDetailResponseBodyData(DaraModel):
         self,
         hotels: List[main_models.BatchGetHotelDetailResponseBodyDataHotels] = None,
     ):
+        # The list of hotel details.
         self.hotels = hotels
 
     def validate(self):
@@ -140,30 +147,55 @@ class BatchGetHotelDetailResponseBodyDataHotels(DaraModel):
         tel: str = None,
         timezone: str = None,
     ):
+        # The address.
         self.address = address
+        # The default check-in time.
         self.check_in_time = check_in_time
+        # The default check-out time.
         self.check_out_time = check_out_time
+        # The city name.
         self.city_name = city_name
+        # The country name.
         self.country_name = country_name
+        # The hotel description.
         self.description = description
+        # The single hotel error code.
         self.error_code = error_code
+        # The single hotel error description.
         self.error_message = error_message
+        # The list of facilities.
         self.facilities = facilities
+        # The hotel name.
         self.hotel_name = hotel_name
+        # The Chinese hotel name.
         self.hotel_name_cn = hotel_name_cn
+        # The hotel type (LUXURY/DELUXE/COMFORT).
         self.hotel_type = hotel_type
+        # The latitude.
         self.latitude = latitude
+        # The longitude.
         self.longitude = longitude
+        # The opening year.
         self.opening_time = opening_time
+        # The list of pictures.
         self.pictures = pictures
+        # The hotel policy information.
         self.policies = policies
+        # The source of the coordinates.
         self.position_type = position_type
+        # The renovation year.
         self.renovation_time = renovation_time
+        # The room type list.
         self.room_types = room_types
+        # The standard hotel ID on the platform.
         self.standard_hotel_id = standard_hotel_id
+        # The star rating.
         self.star = star
+        # The hotel status (ONLINE/OFFLINE).
         self.status = status
+        # The contact number.
         self.tel = tel
+        # The hotel time zone (IANA ID).
         self.timezone = timezone
 
     def validate(self):
@@ -378,14 +410,23 @@ class BatchGetHotelDetailResponseBodyDataHotelsRoomTypes(DaraModel):
         window_type: str = None,
         window_type_defect: str = None,
     ):
+        # The bed type list.
         self.bed_type = bed_type
+        # The room type image list.
         self.pictures = pictures
+        # The room type name.
         self.room_name = room_name
+        # The Chinese room type name.
         self.room_name_cn = room_name_cn
+        # The room size.
         self.room_size = room_size
+        # The area unit (SQM/SQFT).
         self.room_size_unit = room_size_unit
+        # The platform standard room type ID.
         self.standard_room_id = standard_room_id
+        # The window type.
         self.window_type = window_type
+        # The defect window type code.
         self.window_type_defect = window_type_defect
 
     def validate(self):
@@ -485,13 +526,21 @@ class BatchGetHotelDetailResponseBodyDataHotelsRoomTypesPictures(DaraModel):
         second_category_name: str = None,
         url: str = None,
     ):
+        # The picture description.
         self.description = description
+        # The level-1 category code.
         self.first_category_code = first_category_code
+        # The level-1 category name.
         self.first_category_name = first_category_name
+        # Indicates whether the picture is the cover image.
         self.is_head_pic = is_head_pic
+        # The picture ID (based on the URL).
         self.picture_id = picture_id
+        # The level-2 category code.
         self.second_category_code = second_category_code
+        # The level-2 category name.
         self.second_category_name = second_category_name
+        # The picture URL.
         self.url = url
 
     def validate(self):
@@ -563,8 +612,11 @@ class BatchGetHotelDetailResponseBodyDataHotelsRoomTypesBedType(DaraModel):
         bed_size: str = None,
         bed_type: str = None,
     ):
+        # The number of beds.
         self.bed_count = bed_count
+        # The bed width in meters.
         self.bed_size = bed_size
+        # The bed type name.
         self.bed_type = bed_type
 
     def validate(self):
@@ -606,8 +658,11 @@ class BatchGetHotelDetailResponseBodyDataHotelsPolicies(DaraModel):
         group_type_id: str = None,
         items: List[main_models.BatchGetHotelDetailResponseBodyDataHotelsPoliciesItems] = None,
     ):
+        # The group name.
         self.group_name = group_name
+        # The group type ID.
         self.group_type_id = group_type_id
+        # The policy item list.
         self.items = items
 
     def validate(self):
@@ -658,9 +713,13 @@ class BatchGetHotelDetailResponseBodyDataHotelsPoliciesItems(DaraModel):
         item_type_id: str = None,
         value: str = None,
     ):
+        # The sub-item list.
         self.children = children
+        # The item name.
         self.item_name = item_name
+        # The item type ID.
         self.item_type_id = item_type_id
+        # The text value.
         self.value = value
 
     def validate(self):
@@ -713,13 +772,21 @@ class BatchGetHotelDetailResponseBodyDataHotelsPictures(DaraModel):
         second_category_name: str = None,
         url: str = None,
     ):
+        # The picture description.
         self.description = description
+        # The level-1 category code.
         self.first_category_code = first_category_code
+        # The level-1 category name.
         self.first_category_name = first_category_name
+        # Indicates whether the picture is the cover image.
         self.is_head_pic = is_head_pic
+        # The picture ID (based on the URL).
         self.picture_id = picture_id
+        # The level-2 category code.
         self.second_category_code = second_category_code
+        # The level-2 category name.
         self.second_category_name = second_category_name
+        # The picture URL.
         self.url = url
 
     def validate(self):
@@ -791,8 +858,11 @@ class BatchGetHotelDetailResponseBodyDataHotelsFacilities(DaraModel):
         facility_id: str = None,
         name: str = None,
     ):
+        # The facility description.
         self.description = description
+        # The facility ID.
         self.facility_id = facility_id
+        # The facility name.
         self.name = name
 
     def validate(self):

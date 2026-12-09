@@ -16,10 +16,15 @@ class TicketQueryShelfResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
+        # The data.
         self.data = data
+        # The error code.
         self.error_code = error_code
+        # The error message.
         self.error_msg = error_msg
+        # The request ID.
         self.request_id = request_id
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -73,6 +78,7 @@ class TicketQueryShelfResponseBodyData(DaraModel):
         self,
         shelves: List[main_models.TicketQueryShelfResponseBodyDataShelves] = None,
     ):
+        # The shelves.
         self.shelves = shelves
 
     def validate(self):
@@ -111,9 +117,13 @@ class TicketQueryShelfResponseBodyDataShelves(DaraModel):
         shelf_name: str = None,
         tabs: List[main_models.TicketQueryShelfResponseBodyDataShelvesTabs] = None,
     ):
+        # The shelf ID.
         self.shelf_id = shelf_id
+        # The shelf index.
         self.shelf_index = shelf_index
+        # The shelf name.
         self.shelf_name = shelf_name
+        # The shelf tabs.
         self.tabs = tabs
 
     def validate(self):
@@ -169,8 +179,11 @@ class TicketQueryShelfResponseBodyDataShelvesTabs(DaraModel):
         tab_index: int = None,
         tab_name: str = None,
     ):
+        # The shelf cells, which are combinations of SPUs and ticket types.
         self.cells = cells
+        # The tab index.
         self.tab_index = tab_index
+        # The tab name.
         self.tab_name = tab_name
 
     def validate(self):
@@ -219,7 +232,9 @@ class TicketQueryShelfResponseBodyDataShelvesTabsCells(DaraModel):
         spu_id: int = None,
         ticket_kind_id: int = None,
     ):
+        # The standard product unit (SPU) ID of the charge item.
         self.spu_id = spu_id
+        # The ticket type ID.
         self.ticket_kind_id = ticket_kind_id
 
     def validate(self):

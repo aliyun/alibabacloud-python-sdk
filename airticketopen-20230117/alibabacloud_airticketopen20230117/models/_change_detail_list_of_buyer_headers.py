@@ -14,11 +14,11 @@ class ChangeDetailListOfBuyerHeaders(DaraModel):
         x_acs_airticket_language: str = None,
     ):
         self.common_headers = common_headers
-        # The access_token.
+        # access_token
         # 
         # This parameter is required.
         self.x_acs_airticket_access_token = x_acs_airticket_access_token
-        # The language. Default value: the language configured for the buyer account.
+        # The language. By default, the language configured for the buyer account is used.
         self.x_acs_airticket_language = x_acs_airticket_language
 
     def validate(self):

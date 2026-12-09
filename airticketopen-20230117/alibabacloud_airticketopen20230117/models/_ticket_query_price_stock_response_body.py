@@ -16,10 +16,15 @@ class TicketQueryPriceStockResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
+        # The data.
         self.data = data
+        # The error code.
         self.error_code = error_code
+        # The error message.
         self.error_msg = error_msg
+        # The request ID.
         self.request_id = request_id
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -76,9 +81,13 @@ class TicketQueryPriceStockResponseBodyData(DaraModel):
         product_id: str = None,
         stock_type: int = None,
     ):
+        # The calendar inventory pricing information.
         self.calendar_price_stocks = calendar_price_stocks
+        # The regular inventory pricing information.
         self.normal_price_stock = normal_price_stock
+        # The product ID.
         self.product_id = product_id
+        # The inventory type.
         self.stock_type = stock_type
 
     def validate(self):
@@ -138,9 +147,13 @@ class TicketQueryPriceStockResponseBodyDataNormalPriceStock(DaraModel):
         stock: int = None,
         suggested_price: main_models.TicketQueryPriceStockResponseBodyDataNormalPriceStockSuggestedPrice = None,
     ):
+        # The distribution price.
         self.distribution_price = distribution_price
+        # The market price.
         self.market_price = market_price
+        # The inventory quantity.
         self.stock = stock
+        # The suggested selling price.
         self.suggested_price = suggested_price
 
     def validate(self):
@@ -195,7 +208,9 @@ class TicketQueryPriceStockResponseBodyDataNormalPriceStockSuggestedPrice(DaraMo
         amount: int = None,
         currency_code: str = None,
     ):
+        # The amount in the smallest unit of the currency.
         self.amount = amount
+        # The currency code, such as USD or CNY.
         self.currency_code = currency_code
 
     def validate(self):
@@ -230,7 +245,9 @@ class TicketQueryPriceStockResponseBodyDataNormalPriceStockMarketPrice(DaraModel
         amount: int = None,
         currency_code: str = None,
     ):
+        # The amount in the smallest unit of the currency.
         self.amount = amount
+        # The currency code, such as USD or CNY.
         self.currency_code = currency_code
 
     def validate(self):
@@ -265,7 +282,9 @@ class TicketQueryPriceStockResponseBodyDataNormalPriceStockDistributionPrice(Dar
         amount: int = None,
         currency_code: str = None,
     ):
+        # The amount in the smallest unit of the currency.
         self.amount = amount
+        # The currency code, such as USD or CNY.
         self.currency_code = currency_code
 
     def validate(self):
@@ -303,10 +322,15 @@ class TicketQueryPriceStockResponseBodyDataCalendarPriceStocks(DaraModel):
         stock: int = None,
         suggested_price: main_models.TicketQueryPriceStockResponseBodyDataCalendarPriceStocksSuggestedPrice = None,
     ):
+        # The date. Format: yyyy-MM-dd.
         self.date = date
+        # The distribution price.
         self.distribution_price = distribution_price
+        # The market price.
         self.market_price = market_price
+        # The inventory quantity.
         self.stock = stock
+        # The suggested retail price.
         self.suggested_price = suggested_price
 
     def validate(self):
@@ -367,7 +391,9 @@ class TicketQueryPriceStockResponseBodyDataCalendarPriceStocksSuggestedPrice(Dar
         amount: int = None,
         currency_code: str = None,
     ):
+        # The amount in the smallest unit of the currency.
         self.amount = amount
+        # The currency code, such as USD or CNY.
         self.currency_code = currency_code
 
     def validate(self):
@@ -402,7 +428,9 @@ class TicketQueryPriceStockResponseBodyDataCalendarPriceStocksMarketPrice(DaraMo
         amount: int = None,
         currency_code: str = None,
     ):
+        # The amount in the smallest unit of the currency.
         self.amount = amount
+        # The currency code, such as USD or CNY.
         self.currency_code = currency_code
 
     def validate(self):
@@ -437,7 +465,9 @@ class TicketQueryPriceStockResponseBodyDataCalendarPriceStocksDistributionPrice(
         amount: int = None,
         currency_code: str = None,
     ):
+        # The amount in the smallest unit of the currency.
         self.amount = amount
+        # The currency code, such as USD or CNY.
         self.currency_code = currency_code
 
     def validate(self):

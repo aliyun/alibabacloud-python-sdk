@@ -18,16 +18,17 @@ class FlightChangeOfOrderResponseBody(DaraModel):
         status: int = None,
         success: bool = None,
     ):
+        # The request ID.
         self.request_id = request_id
-        # The data returned for a successful request.
+        # The response data returned when the request is successful.
         self.data = data
         # The business error code.
         self.error_code = error_code
-        # The data returned with the error.
+        # The data returned when an error occurs.
         self.error_data = error_data
         # The error message.
         self.error_msg = error_msg
-        # The HTTP status code. The value is always 200 for successful requests.
+        # The HTTP status code. A value of 200 indicates that the request is successful.
         self.status = status
         # Indicates whether the request is successful.
         self.success = success
@@ -154,29 +155,27 @@ class FlightChangeOfOrderResponseBodyDataFlightChangeDetail(DaraModel):
     ):
         # The reason for the flight change.
         self.change_reason = change_reason
-        # The time of the flight change in string format (yyyy-MM-dd HH:mm:ss).
+        # The time when the flight change occurred in the yyyy-MM-dd HH:mm:ss format.
         self.change_time = change_time
-        # The type of the flight change. Valid values:
-        # - 1: cancellation
-        # - 2: schedule change.
+        # The type of the flight change. Valid values: 1: Canceled. 2: Changed.
         self.change_type = change_type
-        # The three-letter IATA code of the new arrival airport (uppercase).
+        # The three-letter IATA code of the new arrival airport in uppercase.
         self.new_arrival_airport = new_arrival_airport
-        # The arrival date and time of the new flight in string format (yyyy-MM-dd HH:mm:ss).
+        # The new arrival date and time in the yyyy-MM-dd HH:mm:ss format.
         self.new_arrival_time = new_arrival_time
-        # The three-letter IATA code of the new departure airport (uppercase).
+        # The three-letter IATA code of the new departure airport in uppercase.
         self.new_departure_airport = new_departure_airport
-        # The departure date and time of the new flight in string format (yyyy-MM-dd HH:mm:ss).
+        # The new departure date and time in the yyyy-MM-dd HH:mm:ss format.
         self.new_departure_time = new_departure_time
         # The new flight number.
         self.new_flight_no = new_flight_no
-        # The three-letter IATA code of the original arrival airport (uppercase).
+        # The three-letter IATA code of the original arrival airport in uppercase.
         self.old_arrival_airport = old_arrival_airport
-        # The arrival date and time of the original flight in string format (yyyy-MM-dd HH:mm:ss).
+        # The original arrival date and time in the yyyy-MM-dd HH:mm:ss format.
         self.old_arrival_time = old_arrival_time
-        # The three-letter IATA code of the original departure airport (uppercase).
+        # The three-letter IATA code of the original departure airport in uppercase.
         self.old_departure_airport = old_departure_airport
-        # The departure date and time of the original flight in string format (yyyy-MM-dd HH:mm:ss).
+        # The original departure date and time in the yyyy-MM-dd HH:mm:ss format.
         self.old_departure_time = old_departure_time
         # The original flight number.
         self.old_flight_no = old_flight_no

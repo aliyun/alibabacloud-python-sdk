@@ -18,16 +18,17 @@ class ChangeDetailListOfBuyerResponseBody(DaraModel):
         status: int = None,
         success: bool = None,
     ):
+        # The ID of the request.
         self.request_id = request_id
-        # The data returned for a successful request.
+        # The data returned when the request is successful.
         self.data = data
         # The business error code.
         self.error_code = error_code
-        # The data returned with the error.
+        # The data returned in the error response.
         self.error_data = error_data
         # The error message.
         self.error_msg = error_msg
-        # The HTTP status code. The value is always 200 for successful HTTP requests.
+        # The HTTP status code. A value of 200 indicates that the request is successful.
         self.status = status
         # Indicates whether the request is successful.
         self.success = success
@@ -96,7 +97,7 @@ class ChangeDetailListOfBuyerResponseBodyData(DaraModel):
         list: List[main_models.ChangeDetailListOfBuyerResponseBodyDataList] = None,
         pagination: main_models.ChangeDetailListOfBuyerResponseBodyDataPagination = None,
     ):
-        # The data list.
+        # The list of data.
         self.list = list
         # The pagination information.
         self.pagination = pagination
@@ -148,9 +149,9 @@ class ChangeDetailListOfBuyerResponseBodyDataPagination(DaraModel):
     ):
         # The current page number.
         self.current_page = current_page
-        # The number of records per page.
+        # The number of entries per page.
         self.page_size = page_size
-        # The total number of records.
+        # The total number of entries.
         self.total_count = total_count
         # The total number of pages.
         self.total_page = total_page
@@ -207,12 +208,12 @@ class ChangeDetailListOfBuyerResponseBodyDataList(DaraModel):
         self.change_order_num = change_order_num
         # The order number.
         self.order_num = order_num
-        # The application order status. Valid values:
+        # The status of the application. Valid values:
         # - 0: initial state
         # - 1: pending payment
         # - 2: payment successful
         # - 3: change successful
-        # - 4: change closed.
+        # - 4: change closed
         self.order_status = order_status
         # The payment status. Valid values:
         # - 0: initial state
@@ -220,11 +221,11 @@ class ChangeDetailListOfBuyerResponseBodyDataList(DaraModel):
         # - 2: payment successful
         # - 3: transaction successful
         # - 4: paid order closed successfully
-        # - 5: unpaid order closed successfully.
+        # - 5: unpaid order closed successfully
         self.pay_status = pay_status
-        # The transaction number.
+        # The transaction serial number.
         self.transaction_no = transaction_no
-        # The order creation time. The value is a UTC timestamp.
+        # The time when the order was created, specified as a UTC timestamp.
         self.utc_create_time = utc_create_time
 
     def validate(self):

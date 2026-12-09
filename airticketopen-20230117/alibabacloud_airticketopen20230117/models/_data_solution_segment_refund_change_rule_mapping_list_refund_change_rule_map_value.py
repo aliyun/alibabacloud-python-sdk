@@ -15,13 +15,13 @@ class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValue(Dar
         change_rule_in_unused_list: List[main_models.DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValueChangeRuleInUnusedList] = None,
         change_rule_out_unused_list: List[main_models.DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValueChangeRuleOutUnusedList] = None,
     ):
-        # 全程未使用退票规则
+        # The refund rules for the entirely unused trip.
         self.refund_rule_all_unused_list = refund_rule_all_unused_list
-        # 部分未使用退票规则
+        # The refund rules for the partially unused trip.
         self.refund_rule_part_unused_list = refund_rule_part_unused_list
-        # 回程未使用改签规则
+        # The change rules for the unused return trip.
         self.change_rule_in_unused_list = change_rule_in_unused_list
-        # 去程未使用改签规则
+        # The change rules for the unused outbound trip.
         self.change_rule_out_unused_list = change_rule_out_unused_list
 
     def validate(self):
@@ -107,17 +107,17 @@ class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValueChan
         can_change: bool = None,
         change_fee: float = None,
     ):
-        # 该改签规则适用航程使用类型 2:去程未使用; 3:回程未使用
+        # The trip usage type to which the change rule applies. Valid values: 2: outbound trip unused; 3: return trip unused.
         self.type = type
-        # 时间单位：day/hour
+        # The unit of time: day/hour.
         self.time_unit = time_unit
-        # 该退票规则适用于的退票时间区间开始时间，单位（天/小时）
+        # The start time of the refund time range to which the refund rule applies. Unit: day/hour.
         self.rule_start_time = rule_start_time
-        # 该退票规则适用于的退票时间区间结束时间，单位（天/小时）
+        # The end time of the refund time range to which the refund rule applies. Unit: day/hour.
         self.rule_end_time = rule_end_time
-        # 起飞前X-Y小时(天) 可否可以改签
+        # Indicates whether the ticket can be changed within X-Y hours (days) before departure.
         self.can_change = can_change
-        # 起飞前X-Y小时(天) 改签费
+        # The change fee within X-Y hours (days) before departure.
         self.change_fee = change_fee
 
     def validate(self):
@@ -180,17 +180,17 @@ class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValueChan
         can_change: bool = None,
         change_fee: float = None,
     ):
-        # 该改签规则适用航程使用类型 2:去程未使用; 3:回程未使用
+        # The trip usage type to which the change rule applies. Valid values: 2: outbound trip unused; 3: return trip unused.
         self.type = type
-        # 时间单位：day/hour
+        # The unit of time: day/hour.
         self.time_unit = time_unit
-        # 该退票规则适用于的退票时间区间开始时间，单位（天/小时）
+        # The start time of the refund time range to which the refund rule applies. Unit: day/hour.
         self.rule_start_time = rule_start_time
-        # 该退票规则适用于的退票时间区间结束时间，单位（天/小时）
+        # The end time of the refund time range to which the refund rule applies. Unit: day/hour.
         self.rule_end_time = rule_end_time
-        # 起飞前X-Y小时(天) 可否可以改签
+        # Indicates whether the ticket can be changed within X-Y hours (days) before departure.
         self.can_change = can_change
-        # 起飞前X-Y小时(天) 改签费
+        # The change fee within X-Y hours (days) before departure.
         self.change_fee = change_fee
 
     def validate(self):
@@ -255,21 +255,21 @@ class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValueRefu
         can_return_all_tax: bool = None,
         return_part_tax_fee: float = None,
     ):
-        # 该退票规则适用航程使用类型 0:全程未使用; 1:部分未使用
+        # The trip usage type to which the refund rule applies. Valid values: 0: entire trip unused; 1: partially unused.
         self.type = type
-        # 时间单位：day/hour
+        # The unit of time: day/hour.
         self.time_unit = time_unit
-        # 该退票规则适用于的退票时间区间开始时间，单位（天/小时）
+        # The start time of the refund time range to which the refund rule applies. Unit: day/hour.
         self.rule_start_time = rule_start_time
-        # 该退票规则适用于的退票时间区间结束时间，单位（天/小时）
+        # The end time of the refund time range to which the refund rule applies. Unit: day/hour.
         self.rule_end_time = rule_end_time
-        # 起飞前X-Y小时(天) 可否退票
+        # Indicates whether the ticket can be refunded within X-Y hours (days) before departure.
         self.can_refund = can_refund
-        # 起飞前X-Y小时(天) 退票手续费
+        # The refund handling fee within X-Y hours (days) before departure.
         self.refund_fee = refund_fee
-        # 起飞前X-Y小时(天) 是否全额退税
+        # Indicates whether the full tax amount can be refunded within X-Y hours (days) before departure.
         self.can_return_all_tax = can_return_all_tax
-        # 起飞前X-Y小时(天) 可部分退税金额
+        # The partially refundable tax amount within X-Y hours (days) before departure.
         self.return_part_tax_fee = return_part_tax_fee
 
     def validate(self):
@@ -346,21 +346,21 @@ class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValueRefu
         can_return_all_tax: bool = None,
         return_part_tax_fee: float = None,
     ):
-        # 该退票规则适用航程使用类型 0:全程未使用; 1:部分未使用
+        # The trip usage type to which the refund rule applies. Valid values: 0: entire trip unused; 1: partially unused.
         self.type = type
-        # 时间单位：day/hour
+        # The unit of time: day/hour.
         self.time_unit = time_unit
-        # 该退票规则适用于的退票时间区间开始时间，单位（天/小时）
+        # The start time of the refund time range to which the refund rule applies. Unit: day/hour.
         self.rule_start_time = rule_start_time
-        # 该退票规则适用于的退票时间区间结束时间，单位（天/小时）
+        # The end time of the refund time range to which the refund rule applies. Unit: day/hour.
         self.rule_end_time = rule_end_time
-        # 起飞前X-Y小时(天) 可否退票
+        # Indicates whether the ticket can be refunded within X-Y hours (days) before departure.
         self.can_refund = can_refund
-        # 起飞前X-Y小时(天) 退票手续费
+        # The refund handling fee within X-Y hours (days) before departure.
         self.refund_fee = refund_fee
-        # 起飞前X-Y小时(天) 是否全额退税
+        # Indicates whether the full tax amount can be refunded within X-Y hours (days) before departure.
         self.can_return_all_tax = can_return_all_tax
-        # 起飞前X-Y小时(天) 可部分退税金额
+        # The partially refundable tax amount within X-Y hours (days) before departure.
         self.return_part_tax_fee = return_part_tax_fee
 
     def validate(self):

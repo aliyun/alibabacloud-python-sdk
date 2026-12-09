@@ -14,11 +14,11 @@ class ChangeDetailListOfBuyerRequest(DaraModel):
     ):
         # The page index.
         self.page_index = page_index
-        # The page size.
+        # The number of entries per page.
         self.page_size = page_size
-        # The start time for change order creation. The value is a 13-digit UTC timestamp.
+        # The start time of change order creation, specified as a 13-digit UTC timestamp.
         self.utc_create_begin = utc_create_begin
-        # The end time for change order creation. The value is a 13-digit UTC timestamp.
+        # The end time of change order creation, specified as a 13-digit UTC timestamp.
         self.utc_create_end = utc_create_end
 
     def validate(self):

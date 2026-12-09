@@ -15,18 +15,31 @@ class TicketCreateOrderShrinkRequest(DaraModel):
         total_distribution_price_shrink: str = None,
         travelers_shrink: str = None,
     ):
+        # The distributor account.
+        # 
         # This parameter is required.
         self.account_no = account_no
+        # The contact person.
+        # 
         # This parameter is required.
         self.contact_shrink = contact_shrink
+        # The distributor order ID. This value must be unique.
+        # 
         # This parameter is required.
         self.distributor_order_id = distributor_order_id
+        # The ticket product.
+        # 
         # This parameter is required.
         self.order_product_shrink = order_product_shrink
+        # The purchase quantity.
+        # 
         # This parameter is required.
         self.quantity = quantity
+        # The total distribution price of the order.
+        # 
         # This parameter is required.
         self.total_distribution_price_shrink = total_distribution_price_shrink
+        # The list of travelers.
         self.travelers_shrink = travelers_shrink
 
     def validate(self):

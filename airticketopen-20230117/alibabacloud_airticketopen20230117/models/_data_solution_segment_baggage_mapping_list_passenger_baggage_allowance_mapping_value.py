@@ -24,21 +24,21 @@ class DataSolutionSegmentBaggageMappingListPassengerBaggageAllowanceMappingValue
         height: int = None,
         sum_of_length_width_height: int = None,
     ):
-        # 托运行李件数
+        # The number of checked baggage pieces.
         self.baggage_amount = baggage_amount
-        # 托运行李重量
+        # The weight of checked baggage.
         self.baggage_weight = baggage_weight
-        # 托运行李重量单位
+        # The unit of the weight of checked baggage.
         self.baggage_weight_unit = baggage_weight_unit
-        # 是否所有托运行李重量
+        # Indicates whether the weight applies to all checked baggage.
         self.is_all_weight = is_all_weight
-        # 手提行李件数
+        # The number of carry-on baggage pieces.
         self.carry_on_amount = carry_on_amount
-        # 手提行李重量
+        # The weight of carry-on baggage.
         self.carry_on_weight = carry_on_weight
-        # 手提行李重量单位
+        # The unit of the weight of carry-on baggage.
         self.carry_on_weight_unit = carry_on_weight_unit
-        # 是否所有手提行李重量
+        # Indicates whether the weight applies to all carry-on baggage.
         self.is_all_carry_on_weight = is_all_carry_on_weight
         self.carry_length = carry_length
         self.carry_width = carry_width

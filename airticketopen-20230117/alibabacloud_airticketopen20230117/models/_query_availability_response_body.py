@@ -17,11 +17,17 @@ class QueryAvailabilityResponseBody(DaraModel):
         success: bool = None,
         tracer_id: str = None,
     ):
+        # The business data.
         self.data = data
+        # The error code.
         self.error_code = error_code
+        # The error message.
         self.error_msg = error_msg
+        # The unique ID of the request.
         self.request_id = request_id
+        # Indicates whether the request is successful.
         self.success = success
+        # traceId
         self.tracer_id = tracer_id
 
     def validate(self):
@@ -82,7 +88,9 @@ class QueryAvailabilityResponseBodyData(DaraModel):
         hotels: Dict[str, List[main_models.DataHotelsValue]] = None,
         tracer_id: str = None,
     ):
+        # The room type rates grouped by standard hotel ID.
         self.hotels = hotels
+        # traceId
         self.tracer_id = tracer_id
 
     def validate(self):

@@ -16,10 +16,15 @@ class TicketQueryOrderResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
+        # The returned data.
         self.data = data
+        # The error code.
         self.error_code = error_code
+        # The error message.
         self.error_msg = error_msg
+        # The request ID.
         self.request_id = request_id
+        # Indicates whether the request was successful.
         self.success = success
 
     def validate(self):
@@ -74,7 +79,9 @@ class TicketQueryOrderResponseBodyData(DaraModel):
         order: main_models.TicketQueryOrderResponseBodyDataOrder = None,
         vouchers: List[main_models.TicketQueryOrderResponseBodyDataVouchers] = None,
     ):
+        # The order information.
         self.order = order
+        # The list of vouchers.
         self.vouchers = vouchers
 
     def validate(self):
@@ -122,9 +129,16 @@ class TicketQueryOrderResponseBodyDataVouchers(DaraModel):
         type: int = None,
         url: str = None,
     ):
+        # The voucher code.
         self.code = code
+        # The total number of times the voucher can be redeemed.
         self.total_times = total_times
+        # The voucher type. Valid values:
+        # - 1: Voucher code.
+        # - 2: Image.
+        # - 3: PDF.
         self.type = type
+        # The URL of the QR code voucher image.
         self.url = url
 
     def validate(self):
@@ -172,8 +186,19 @@ class TicketQueryOrderResponseBodyDataOrder(DaraModel):
         order_id: str = None,
         order_status: int = None,
     ):
+        # The fund status. Valid values:
+        # - 1: Unpaid.
+        # - 2: Payment in progress.
+        # - 3: Completed.
+        # - 4: Refunded.
         self.fund_status = fund_status
+        # The Alibaba Travel order ID.
         self.order_id = order_id
+        # The order status. Valid values:
+        # - 1: Pending payment.
+        # - 2: Pending ticketing.
+        # - 3: Completed.
+        # - 4: Closed.
         self.order_status = order_status
 
     def validate(self):

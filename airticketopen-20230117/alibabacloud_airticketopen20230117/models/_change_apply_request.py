@@ -220,9 +220,9 @@ class ChangeApplyRequestChangedJourneysSegmentList(DaraModel):
         self.arrival_city = arrival_city
         # The arrival terminal of the flight.
         self.arrive_terminal = arrive_terminal
-        # (该属性废弃)航班到达日期时间，utc时间戳
+        # (Deprecated) The arrival date and time of the flight. The value is a UTC timestamp.
         self.arrive_time = arrive_time
-        # (必填参数)航班到达日期时间，航班的旅行时间，格式：yyyy-MM-dd HH:mm:ss
+        # (Required) The arrival date and time of the flight. Format: yyyy-MM-dd HH:mm:ss.
         self.arrive_time_str = arrive_time_str
         # Indicates whether the flight is a codeshare flight.
         self.code_share = code_share
@@ -242,9 +242,9 @@ class ChangeApplyRequestChangedJourneysSegmentList(DaraModel):
         self.departure_date = departure_date
         # The departure terminal of the flight.
         self.departure_terminal = departure_terminal
-        # (该属性废弃)航班起飞日期，utc时间戳
+        # (Deprecated) The departure date of the flight. The value is a UTC timestamp.
         self.departure_time = departure_time
-        # (必填参数)航班起飞日期时间，航班的旅行时间，格式：yyyy-MM-dd HH:mm:ss
+        # (Required) The departure date and time of the flight. Format: yyyy-MM-dd HH:mm:ss.
         self.departure_time_str = departure_time_str
         # The marketing flight number (such as KA5809).
         # 

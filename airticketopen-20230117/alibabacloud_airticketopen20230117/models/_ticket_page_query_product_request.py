@@ -12,10 +12,15 @@ class TicketPageQueryProductRequest(DaraModel):
         page_size: int = None,
         scenic_id: int = None,
     ):
+        # The account number of the distributor.
+        # 
         # This parameter is required.
         self.account_no = account_no
+        # The page number.
         self.page_no = page_no
+        # The number of entries per page.
         self.page_size = page_size
+        # The ID of the scenic spot.
         self.scenic_id = scenic_id
 
     def validate(self):

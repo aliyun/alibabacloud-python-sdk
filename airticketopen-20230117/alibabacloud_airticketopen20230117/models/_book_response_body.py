@@ -20,15 +20,15 @@ class BookResponseBody(DaraModel):
     ):
         # The request ID.
         self.request_id = request_id
-        # The data returned for a successful request.
+        # The data returned when the request is successfully processed.
         self.data = data
         # The business error code.
         self.error_code = error_code
-        # The data returned with the error.
+        # The data carried in the error response.
         self.error_data = error_data
         # The error message.
         self.error_msg = error_msg
-        # The HTTP status code. The value is always 200 for successful HTTP requests.
+        # The HTTP request status. The value is always 200.
         self.status = status
         # Indicates whether the request is successful.
         self.success = success
@@ -99,7 +99,7 @@ class BookResponseBodyErrorData(DaraModel):
         self,
         order_list: List[main_models.BookResponseBodyErrorDataOrderList] = None,
     ):
-        # The list of order information. If you call the Book operation again with the same parameters after a successful booking, the order number is returned.
+        # The list of order information. If a booking request is repeatedly submitted with the same input parameters and the previous booking was successful, the order number is returned.
         self.order_list = order_list
 
     def validate(self):
@@ -136,6 +136,7 @@ class BookResponseBodyErrorDataOrderList(DaraModel):
         order_attribute: main_models.BookResponseBodyErrorDataOrderListOrderAttribute = None,
         order_num: int = None,
     ):
+        # The order attributes.
         self.order_attribute = order_attribute
         # The order number.
         self.order_num = order_num
@@ -173,6 +174,7 @@ class BookResponseBodyErrorDataOrderListOrderAttribute(DaraModel):
         self,
         aba_pay_lock_rate_info: main_models.BookResponseBodyErrorDataOrderListOrderAttributeAbaPayLockRateInfo = None,
     ):
+        # The ABA locked exchange rate information. This parameter has a value only when the payment method is ABA payment and the quotation currency is different from the deduction currency.
         self.aba_pay_lock_rate_info = aba_pay_lock_rate_info
 
     def validate(self):
@@ -205,9 +207,13 @@ class BookResponseBodyErrorDataOrderListOrderAttributeAbaPayLockRateInfo(DaraMod
         quotation_currency_code: str = None,
         to_pay_currency_rate: str = None,
     ):
+        # The intended payment amount, which is the deduction price converted from the quotation price.
         self.pay_intended_amount = pay_intended_amount
+        # The intended payment currency code, which is the deduction currency and the actual currency paid by the user.
         self.pay_intended_currency_code = pay_intended_currency_code
+        # The quotation currency code.
         self.quotation_currency_code = quotation_currency_code
+        # The locked exchange rate, which is the exchange rate used to convert the quotation price to the actual payment price.
         self.to_pay_currency_rate = to_pay_currency_rate
 
     def validate(self):
@@ -290,6 +296,7 @@ class BookResponseBodyDataOrderList(DaraModel):
         order_attribute: main_models.BookResponseBodyDataOrderListOrderAttribute = None,
         order_num: int = None,
     ):
+        # The order attributes.
         self.order_attribute = order_attribute
         # The order number.
         self.order_num = order_num
@@ -327,6 +334,7 @@ class BookResponseBodyDataOrderListOrderAttribute(DaraModel):
         self,
         aba_pay_lock_rate_info: main_models.BookResponseBodyDataOrderListOrderAttributeAbaPayLockRateInfo = None,
     ):
+        # The ABA locked exchange rate information. This parameter has a value only when the payment method is ABA payment and the quotation currency is different from the deduction currency.
         self.aba_pay_lock_rate_info = aba_pay_lock_rate_info
 
     def validate(self):
@@ -359,9 +367,13 @@ class BookResponseBodyDataOrderListOrderAttributeAbaPayLockRateInfo(DaraModel):
         quotation_currency_code: str = None,
         to_pay_currency_rate: str = None,
     ):
+        # The intended payment amount, which is the deduction price converted from the quotation price.
         self.pay_intended_amount = pay_intended_amount
+        # The intended payment currency code, which is the deduction currency and the actual currency paid by the user.
         self.pay_intended_currency_code = pay_intended_currency_code
+        # The quotation currency code.
         self.quotation_currency_code = quotation_currency_code
+        # The locked exchange rate, which is the exchange rate used to convert the quotation price to the actual payment price.
         self.to_pay_currency_rate = to_pay_currency_rate
 
     def validate(self):

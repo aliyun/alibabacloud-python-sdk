@@ -10,8 +10,12 @@ class TicketQueryScenicRequest(DaraModel):
         account_no: int = None,
         scenic_id: int = None,
     ):
+        # The distributor account.
+        # 
         # This parameter is required.
         self.account_no = account_no
+        # The ID of the scenic spot.
+        # 
         # This parameter is required.
         self.scenic_id = scenic_id
 

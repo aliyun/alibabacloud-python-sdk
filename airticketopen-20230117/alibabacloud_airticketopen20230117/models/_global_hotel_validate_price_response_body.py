@@ -219,7 +219,7 @@ class GlobalHotelValidatePriceResponseBodyDataDailyPrices(DaraModel):
         price: main_models.GlobalHotelValidatePriceResponseBodyDataDailyPricesPrice = None,
         tracer_id: str = None,
     ):
-        # The date in yyyy-MM-dd format, based on the hotel\\"s local time zone.
+        # The date in yyyy-MM-dd format, based on the hotel\"s local time zone.
         self.date = date
         # The price for the night.
         self.price = price

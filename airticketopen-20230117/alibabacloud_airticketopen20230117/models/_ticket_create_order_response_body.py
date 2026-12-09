@@ -14,10 +14,15 @@ class TicketCreateOrderResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
+        # The data.
         self.data = data
+        # The error code.
         self.error_code = error_code
+        # The error message.
         self.error_msg = error_msg
+        # The request ID.
         self.request_id = request_id
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -71,6 +76,7 @@ class TicketCreateOrderResponseBodyData(DaraModel):
         self,
         order_id: str = None,
     ):
+        # The Fliggy order ID.
         self.order_id = order_id
 
     def validate(self):

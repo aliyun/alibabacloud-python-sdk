@@ -17,11 +17,17 @@ class SearchHotelListResponseBody(DaraModel):
         success: bool = None,
         tracer_id: str = None,
     ):
+        # The business data.
         self.data = data
+        # The error code.
         self.error_code = error_code
+        # The error message.
         self.error_msg = error_msg
+        # The unique ID of the request.
         self.request_id = request_id
+        # Indicates whether the request is successful.
         self.success = success
+        # traceId
         self.tracer_id = tracer_id
 
     def validate(self):
@@ -82,7 +88,9 @@ class SearchHotelListResponseBodyData(DaraModel):
         hotels: List[main_models.SearchHotelListResponseBodyDataHotels] = None,
         total: int = None,
     ):
+        # The list of hotels.
         self.hotels = hotels
+        # The total number of entries.
         self.total = total
 
     def validate(self):
@@ -128,10 +136,15 @@ class SearchHotelListResponseBodyDataHotels(DaraModel):
         standard_hotel_id: str = None,
         status: str = None,
     ):
+        # The name of the city.
         self.city_name = city_name
+        # The name of the country.
         self.country_name = country_name
+        # The name of the hotel.
         self.hotel_name = hotel_name
+        # The standard hotel ID on the platform.
         self.standard_hotel_id = standard_hotel_id
+        # The status of the hotel. Valid values: ONLINE and OFFLINE.
         self.status = status
 
     def validate(self):

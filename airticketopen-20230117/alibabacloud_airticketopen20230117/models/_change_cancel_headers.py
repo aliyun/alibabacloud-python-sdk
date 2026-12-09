@@ -18,7 +18,7 @@ class ChangeCancelHeaders(DaraModel):
         # 
         # This parameter is required.
         self.x_acs_airticket_access_token = x_acs_airticket_access_token
-        # Language. Uses the buyer account configuration by default.
+        # The language. By default, the language configured for the buyer account is used.
         self.x_acs_airticket_language = x_acs_airticket_language
 
     def validate(self):

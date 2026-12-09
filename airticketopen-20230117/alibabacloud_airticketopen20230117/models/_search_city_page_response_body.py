@@ -17,11 +17,17 @@ class SearchCityPageResponseBody(DaraModel):
         success: bool = None,
         tracer_id: str = None,
     ):
+        # The business data.
         self.data = data
+        # The error code.
         self.error_code = error_code
+        # The error message.
         self.error_msg = error_msg
+        # The unique ID of the request.
         self.request_id = request_id
+        # Indicates whether the request is successful.
         self.success = success
+        # TraceId
         self.tracer_id = tracer_id
 
     def validate(self):
@@ -83,8 +89,11 @@ class SearchCityPageResponseBodyData(DaraModel):
         has_next: bool = None,
         total: int = None,
     ):
+        # The list of cities.
         self.cities = cities
+        # Indicates whether a next page is available.
         self.has_next = has_next
+        # The total count.
         self.total = total
 
     def validate(self):
@@ -140,14 +149,23 @@ class SearchCityPageResponseBodyDataCities(DaraModel):
         region: int = None,
         type: int = None,
     ):
+        # The Chinese name.
         self.cn_name = cn_name
+        # The city code.
         self.code = code
+        # The country code.
         self.country = country
+        # The country code based on ISO 3166-1 alpha-2.
         self.country_code = country_code
+        # The English name.
         self.en_name = en_name
+        # The administrative level.
         self.level = level
+        # The code of the parent city.
         self.parent_code = parent_code
+        # The region.
         self.region = region
+        # The type.
         self.type = type
 
     def validate(self):

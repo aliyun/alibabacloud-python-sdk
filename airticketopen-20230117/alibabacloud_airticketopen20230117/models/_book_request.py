@@ -24,13 +24,13 @@ class BookRequest(DaraModel):
         # 
         # This parameter is required.
         self.out_order_num = out_order_num
-        # The mapping between passengers and ancillary purchases.
+        # The passenger-ancillary purchase relationship.
         self.passenger_ancillary_purchase_map_list = passenger_ancillary_purchase_map_list
-        # The list of passengers.
+        # The passenger list.
         # 
         # This parameter is required.
         self.passenger_list = passenger_list
-        # solution_id.
+        # solution_id
         # 
         # This parameter is required.
         self.solution_id = solution_id
@@ -112,23 +112,21 @@ class BookRequestPassengerList(DaraModel):
         nationality: str = None,
         type: int = None,
     ):
-        # The date of birth in yyyyMMdd format.
+        # The birthday in yyyyMMdd format.
         self.birthday = birthday
-        # The credential information.
+        # The identity document.
         self.credential = credential
         # The first name.
         # 
         # This parameter is required.
         self.first_name = first_name
-        # The gender. Valid values:
-        # - 0: MALE
-        # - 1: FEMALE.
+        # The gender. Valid values: 0: male; 1: female.
         self.gender = gender
         # The last name.
         # 
         # This parameter is required.
         self.last_name = last_name
-        # The country calling code for the mobile phone number.
+        # The country calling code for the mobile phone.
         # 
         # This parameter is required.
         self.mobile_country_code = mobile_country_code
@@ -136,12 +134,9 @@ class BookRequestPassengerList(DaraModel):
         # 
         # This parameter is required.
         self.mobile_phone_number = mobile_phone_number
-        # The nationality. Use a two-letter country code.
+        # The two-letter nationality code.
         self.nationality = nationality
-        # The passenger type. Valid values:
-        # - 0: adult
-        # - 1: child
-        # - 8: infant.
+        # The passenger type. Valid values: 0: adult; 1: child; 8: infant.
         # 
         # This parameter is required.
         self.type = type
@@ -224,20 +219,13 @@ class BookRequestPassengerListCredential(DaraModel):
         credential_type: int = None,
         expire_date: str = None,
     ):
-        # The place of issue. Use a two-letter country code.
+        # The two-letter code for the place of issue.
         self.cert_issue_place = cert_issue_place
-        # The credential number.
+        # The document number.
         self.credential_num = credential_num
-        # The credential type. Valid values:
-        # - 0: ID card
-        # - 1: passport
-        # - 4: Home Return Permit
-        # - 5: Taiwan Compatriot Permit
-        # - 6: Hong Kong and Macau Travel Permit
-        # - 12: Taiwan Travel Permit
-        # - 19: no credential.
+        # The credential type. Valid values: 0: ID card; 1: passport; 4: Home Return Permit; 5: Mainland Travel Permit for Taiwan Residents; 6: Exit-Entry Permit for Travelling to and from Hong Kong and Macao; 12: Exit-Entry Permit for Travelling to and from Taiwan; 19: no document.
         self.credential_type = credential_type
-        # The expiration date of the credential.
+        # The document expiration date.
         self.expire_date = expire_date
 
     def validate(self):
@@ -284,9 +272,9 @@ class BookRequestPassengerAncillaryPurchaseMapList(DaraModel):
         book_ancillary_req_item: main_models.BookRequestPassengerAncillaryPurchaseMapListBookAncillaryReqItem = None,
         passenger_list: List[main_models.BookRequestPassengerAncillaryPurchaseMapListPassengerList] = None,
     ):
-        # The ancillary product object for the booking request.
+        # The ancillary service object in the order creation request parameters.
         self.book_ancillary_req_item = book_ancillary_req_item
-        # The list of passengers who purchase the same ancillary product.
+        # The list of passengers purchasing the same ancillary service.
         self.passenger_list = passenger_list
 
     def validate(self):
@@ -339,23 +327,21 @@ class BookRequestPassengerAncillaryPurchaseMapListPassengerList(DaraModel):
         nationality: str = None,
         type: int = None,
     ):
-        # The date of birth in yyyyMMdd format.
+        # The birthday in yyyyMMdd format.
         self.birthday = birthday
-        # The credential information.
+        # The identity document.
         self.credential = credential
         # The first name.
         # 
         # This parameter is required.
         self.first_name = first_name
-        # The gender. Valid values:
-        # - 0: MALE
-        # - 1: FEMALE.
+        # The gender. Valid values: 0: male; 1: female.
         self.gender = gender
         # The last name.
         # 
         # This parameter is required.
         self.last_name = last_name
-        # The country calling code for the mobile phone number.
+        # The country calling code for the mobile phone.
         # 
         # This parameter is required.
         self.mobile_country_code = mobile_country_code
@@ -365,10 +351,7 @@ class BookRequestPassengerAncillaryPurchaseMapListPassengerList(DaraModel):
         self.mobile_phone_number = mobile_phone_number
         # The nationality.
         self.nationality = nationality
-        # The passenger type. Valid values:
-        # - 0: adult
-        # - 1: child
-        # - 8: infant.
+        # The passenger type. Valid values: 0: adult; 1: child; 8: infant.
         # 
         # This parameter is required.
         self.type = type
@@ -451,31 +434,31 @@ class BookRequestPassengerAncillaryPurchaseMapListPassengerListCredential(DaraMo
         credential_type: int = None,
         expire_date: str = None,
     ):
-        # The place of issue. Use a two-letter country code.
+        # The two-letter code for the place of issue.
         self.cert_issue_place = cert_issue_place
-        # The credential number.
+        # The document number.
         self.credential_num = credential_num
         # The credential type. Valid values:
         # - 0: ID card
-        # - 1: passport
-        # - 2: student ID
-        # - 3: military ID
+        # - 1: Passport
+        # - 2: Student ID card
+        # - 3: Military ID card
         # - 4: Home Return Permit
-        # - 5: Taiwan Compatriot Permit
-        # - 6: Hong Kong and Macau Travel Permit
-        # - 7: international seafarer certificate
-        # - 8: foreigner permanent residence permit
-        # - 10: police officer certificate
-        # - 11: soldier certificate
-        # - 12: Taiwan Travel Permit
-        # - 13: Taiwan Entry Permit
-        # - 14: household register
-        # - 15: birth certificate
-        # - 16: driver license
-        # - 17: Hong Kong and Macau resident residence permit
-        # - 18: Taiwan resident residence permit.
+        # - 5: Mainland Travel Permit for Taiwan Residents
+        # - 6: Exit-Entry Permit for Hong Kong and Macao
+        # - 7: International seafarer
+        # - 8: Foreign permanent resident ID card
+        # - 10: Police officer ID card
+        # - 11: Soldier ID card
+        # - 12: Travel permit to Taiwan
+        # - 13: Entry permit for Taiwan
+        # - 14: Household register
+        # - 15: Birth certificate
+        # - 16: Driver\"s license
+        # - 17: Residence permit for Hong Kong and Macao residents
+        # - 18: Residence permit for Taiwan residents
         self.credential_type = credential_type
-        # The expiration date of the credential.
+        # The document expiration date.
         self.expire_date = expire_date
 
     def validate(self):
@@ -522,9 +505,9 @@ class BookRequestPassengerAncillaryPurchaseMapListBookAncillaryReqItem(DaraModel
         ancillary_id: str = None,
         ancillary_type: int = None,
     ):
-        # The ancillary product ID.
+        # The ID of the ancillary product.
         self.ancillary_id = ancillary_id
-        # The ancillary product type. Currently supported value: 4 (paid baggage). More types will be supported in the future.
+        # The type of the ancillary product. Currently, only 4 (paid baggage) is supported. More types will be supported in the future.
         self.ancillary_type = ancillary_type
 
     def validate(self):

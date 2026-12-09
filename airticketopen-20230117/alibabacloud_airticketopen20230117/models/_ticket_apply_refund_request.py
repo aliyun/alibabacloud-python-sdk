@@ -12,12 +12,19 @@ class TicketApplyRefundRequest(DaraModel):
         refund_reason: str = None,
         refund_remark: str = None,
     ):
+        # The distributor account.
+        # 
         # This parameter is required.
         self.account_no = account_no
+        # The distributor order ID.
+        # 
         # This parameter is required.
         self.distributor_order_id = distributor_order_id
+        # The refund reason.
+        # 
         # This parameter is required.
         self.refund_reason = refund_reason
+        # The refund remark.
         self.refund_remark = refund_remark
 
     def validate(self):

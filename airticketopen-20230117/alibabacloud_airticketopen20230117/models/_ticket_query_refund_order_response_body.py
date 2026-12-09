@@ -16,10 +16,15 @@ class TicketQueryRefundOrderResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
+        # The data.
         self.data = data
+        # The error code.
         self.error_code = error_code
+        # The error message.
         self.error_msg = error_msg
+        # The request ID.
         self.request_id = request_id
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -73,6 +78,7 @@ class TicketQueryRefundOrderResponseBodyData(DaraModel):
         self,
         refund_orders: List[main_models.TicketQueryRefundOrderResponseBodyDataRefundOrders] = None,
     ):
+        # The list of refund orders.
         self.refund_orders = refund_orders
 
     def validate(self):
@@ -109,7 +115,9 @@ class TicketQueryRefundOrderResponseBodyDataRefundOrders(DaraModel):
         fund_status: int = None,
         order_status: int = None,
     ):
+        # The fund status. Valid values: 1: Not refunded. 2: Refunding. 3: Refunded. 4: Refund failed.
         self.fund_status = fund_status
+        # The order status. Valid values: 1: Pending review. 2: Pending refund. 3: Completed. 4: Rejected. 5: Canceled.
         self.order_status = order_status
 
     def validate(self):

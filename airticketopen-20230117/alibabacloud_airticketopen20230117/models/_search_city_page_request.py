@@ -13,12 +13,19 @@ class SearchCityPageRequest(DaraModel):
         start: int = None,
         tracer_id: str = None,
     ):
+        # The ID of the reseller account.
+        # 
         # This parameter is required.
         self.account_no = account_no
+        # The number of items per page.
+        # 
         # This parameter is required.
         self.count = count
+        # The country code based on ISO 3166-1 alpha-2.
         self.country_code = country_code
+        # The pagination offset, starting from 0.
         self.start = start
+        # traceId
         self.tracer_id = tracer_id
 
     def validate(self):

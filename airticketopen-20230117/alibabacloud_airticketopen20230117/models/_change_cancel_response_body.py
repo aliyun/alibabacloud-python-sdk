@@ -17,16 +17,17 @@ class ChangeCancelResponseBody(DaraModel):
         status: int = None,
         success: bool = None,
     ):
+        # The request ID.
         self.request_id = request_id
         # The data returned for a successful request.
         self.data = data
-        # Business error code
+        # The business error code.
         self.error_code = error_code
         # The data returned for a failed request.
         self.error_data = error_data
-        # Error message
+        # The error message.
         self.error_msg = error_msg
-        # If the HTTP request is successful, the status value is 200.
+        # The HTTP status code. A value of 200 indicates that the request is successful.
         self.status = status
         # Indicates whether the request is successful.
         self.success = success

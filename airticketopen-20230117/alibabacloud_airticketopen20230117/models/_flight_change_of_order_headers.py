@@ -14,11 +14,11 @@ class FlightChangeOfOrderHeaders(DaraModel):
         x_acs_airticket_language: str = None,
     ):
         self.common_headers = common_headers
-        # access_token.
+        # access_token
         # 
         # This parameter is required.
         self.x_acs_airticket_access_token = x_acs_airticket_access_token
-        # The language setting. Defaults to the buyer account configuration.
+        # The multi-language setting. By default, the configuration of the buyer account is used.
         self.x_acs_airticket_language = x_acs_airticket_language
 
     def validate(self):

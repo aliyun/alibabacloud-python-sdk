@@ -14,11 +14,11 @@ class BookHeaders(DaraModel):
         x_acs_airticket_language: str = None,
     ):
         self.common_headers = common_headers
-        # access_token.
+        # access_token
         # 
         # This parameter is required.
         self.x_acs_airticket_access_token = x_acs_airticket_access_token
-        # The language setting. Uses the buyer account configuration by default.
+        # The language. The default value is the language configured for the buyer account.
         self.x_acs_airticket_language = x_acs_airticket_language
 
     def validate(self):

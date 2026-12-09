@@ -18,16 +18,17 @@ class ChangeConfirmResponseBody(DaraModel):
         status: int = None,
         success: bool = None,
     ):
+        # The request ID.
         self.request_id = request_id
-        # The data returned for a successful request.
+        # The data returned when the request is processed successfully.
         self.data = data
         # The business error code.
         self.error_code = error_code
-        # The data returned for a failed request.
+        # The data returned when an error occurs.
         self.error_data = error_data
         # The error message.
         self.error_msg = error_msg
-        # The HTTP status code. The value is always 200 for successful requests.
+        # The HTTP status code. A value of 200 indicates that the request is successful.
         self.status = status
         # Indicates whether the request is successful.
         self.success = success
@@ -97,10 +98,11 @@ class ChangeConfirmResponseBodyData(DaraModel):
         pay_time: int = None,
         transaction_no: str = None,
     ):
-        # The payment amount for the flight change.
+        # The payment amount for the change order.
         self.pay_amount = pay_amount
+        # The payment time for the change order. The value is a 13-digit timestamp.
         self.pay_time = pay_time
-        # The payment transaction number for the flight change.
+        # The payment transaction number for the change order.
         self.transaction_no = transaction_no
 
     def validate(self):

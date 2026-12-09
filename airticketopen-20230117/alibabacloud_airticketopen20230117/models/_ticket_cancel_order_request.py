@@ -10,8 +10,12 @@ class TicketCancelOrderRequest(DaraModel):
         account_no: int = None,
         distributor_order_id: str = None,
     ):
+        # The distributor account.
+        # 
         # This parameter is required.
         self.account_no = account_no
+        # The distributor order ID.
+        # 
         # This parameter is required.
         self.distributor_order_id = distributor_order_id
 
