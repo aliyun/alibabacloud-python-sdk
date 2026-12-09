@@ -1,3 +1,8 @@
+2026-12-09 Version: 5.13.1
+- Update API DescribeClientEvents: add response parameters Body.Events.$.City.
+- Update API DescribeClientEvents: add response parameters Body.Events.$.CityEn.
+
+
 2026-12-07 Version: 5.13.0
 - Support API CreateUserOssPath.
 - Support API DescribeUserOssPath.

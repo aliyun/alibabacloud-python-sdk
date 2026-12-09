@@ -11,9 +11,9 @@ class GetExportTransferFileRecordsResultResponseBody(DaraModel):
         request_id: str = None,
         url: str = None,
     ):
-        # Indicates whether the export task is completed.
+        # Indicates whether the export task is complete.
         self.is_completed = is_completed
-        # The ID of the request.
+        # The unique identifier of the API request.
         self.request_id = request_id
         # The URL of the exported result file.
         self.url = url

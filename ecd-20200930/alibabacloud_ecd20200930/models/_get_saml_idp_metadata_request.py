@@ -10,7 +10,7 @@ class GetSamlIdpMetadataRequest(DaraModel):
         directory_id: str = None,
         region_id: str = None,
     ):
-        # The ID of the office network for which to query the SAML IdP metadata.
+        # The ID of the office network for which you want to query the SAML IdP metadata.
         self.directory_id = directory_id
         # The region ID.
         # 

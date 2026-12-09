@@ -17,11 +17,11 @@ class DescribeClientEventsResponseBody(DaraModel):
     ):
         # The user events.
         self.events = events
-        # The pagination token for the next query. If NextToken is empty, no more results exist.
+        # The token used to start the next query. An empty NextToken indicates that no more results are available.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
-        # The total number of entries.
+        # The total count.
         self.total_count = total_count
 
     def validate(self):
@@ -76,6 +76,8 @@ class DescribeClientEventsResponseBodyEvents(DaraModel):
         ali_uid: str = None,
         bytes_received: str = None,
         bytes_send: str = None,
+        city: str = None,
+        city_en: str = None,
         client_ip: str = None,
         client_os: str = None,
         client_version: str = None,
@@ -98,12 +100,16 @@ class DescribeClientEventsResponseBodyEvents(DaraModel):
         status: str = None,
         terminal_info: main_models.DescribeClientEventsResponseBodyEventsTerminalInfo = None,
     ):
-        # The Alibaba Cloud account associated with the event.
+        # The information about the Alibaba Cloud account associated with the event.
         self.ali_uid = ali_uid
-        # The number of bytes received. Unit: bytes.
+        # The number of received bytes. Unit: bytes.
         self.bytes_received = bytes_received
-        # The number of bytes sent. Unit: bytes.
+        # The number of sent bytes. Unit: bytes.
         self.bytes_send = bytes_send
+        # The Chinese name of the city to which the client IP address belongs.
+        self.city = city
+        # The English name of the city to which the client IP address belongs.
+        self.city_en = city_en
         # The client IP address.
         self.client_ip = client_ip
         # The client operating system.
@@ -112,29 +118,29 @@ class DescribeClientEventsResponseBodyEvents(DaraModel):
         self.client_version = client_version
         # The description.
         self.description = description
-        # The cloud computer pool ID.
+        # The ID of the cloud desktop group.
         self.desktop_group_id = desktop_group_id
-        # The cloud computer pool name.
+        # The name of the cloud desktop group.
         self.desktop_group_name = desktop_group_name
-        # The cloud computer ID.
+        # The ID of the cloud desktop.
         self.desktop_id = desktop_id
-        # The IP address of the cloud computer.
+        # The IP address of the cloud desktop.
         self.desktop_ip = desktop_ip
-        # The name of the cloud computer.
+        # The name of the cloud desktop.
         self.desktop_name = desktop_name
-        # The directory ID to which the cloud computer belongs.
+        # The ID of the directory to which the cloud desktop belongs.
         self.directory_id = directory_id
         # The directory type.
         self.directory_type = directory_type
-        # The logon user information, which is a Resource Access Management (RAM) user ID or AD username.
+        # The logon user information, which is the Resource Access Management (RAM) user ID or the Active Directory (AD) username.
         self.end_user_id = end_user_id
         # The event ID.
         self.event_id = event_id
-        # The time when the event occurred. The time is in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format (UTC).
+        # The time when the event occurred. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
         self.event_time = event_time
         # The event type.
         self.event_type = event_type
-        # The ID of the office network to which the cloud computer belongs.
+        # The ID of the office network to which the cloud desktop belongs.
         self.office_site_id = office_site_id
         # The name of the office network.
         self.office_site_name = office_site_name
@@ -142,8 +148,8 @@ class DescribeClientEventsResponseBodyEvents(DaraModel):
         self.office_site_type = office_site_type
         # The region ID.
         self.region_id = region_id
-        # The status of the event action. This field typically appears in `DESKTOP_DISCONNECT` and `GET_CONNECTION_TICKET` events. Valid values:
-        # - 200: success.
+        # The status of the event action. This field is generally included in `DESKTOP_DISCONNECT` and `GET_CONNECTION_TICKET` events. Valid values:
+        # - 200: Success.
         # - A failure message, such as FailedToGetConnectionTicket.
         self.status = status
         # The terminal information.
@@ -166,6 +172,12 @@ class DescribeClientEventsResponseBodyEvents(DaraModel):
 
         if self.bytes_send is not None:
             result['BytesSend'] = self.bytes_send
+
+        if self.city is not None:
+            result['City'] = self.city
+
+        if self.city_en is not None:
+            result['CityEn'] = self.city_en
 
         if self.client_ip is not None:
             result['ClientIp'] = self.client_ip
@@ -243,6 +255,12 @@ class DescribeClientEventsResponseBodyEvents(DaraModel):
         if m.get('BytesSend') is not None:
             self.bytes_send = m.get('BytesSend')
 
+        if m.get('City') is not None:
+            self.city = m.get('City')
+
+        if m.get('CityEn') is not None:
+            self.city_en = m.get('CityEn')
+
         if m.get('ClientIp') is not None:
             self.client_ip = m.get('ClientIp')
 
@@ -316,7 +334,7 @@ class DescribeClientEventsResponseBodyEventsTerminalInfo(DaraModel):
         product_name: str = None,
         serial_number: str = None,
     ):
-        # The terminal device model.
+        # The terminal device type.
         self.model = model
         # The terminal type.
         self.product_name = product_name

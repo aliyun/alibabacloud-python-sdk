@@ -12,7 +12,7 @@ class CreateUserOssPathResponseBody(DaraModel):
     ):
         # The Object Storage Service (OSS) path created for the user.
         self.oss_path = oss_path
-        # The unique identifier of the request.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
