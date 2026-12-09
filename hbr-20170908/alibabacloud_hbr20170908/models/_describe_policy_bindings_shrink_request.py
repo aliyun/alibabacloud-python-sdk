@@ -21,11 +21,9 @@ class DescribePolicyBindingsShrinkRequest(DaraModel):
         self.data_source_ids_shrink = data_source_ids_shrink
         # The query filters.
         self.filters = filters
-        # The number of results for each query.
-        # 
-        # Valid values: 10 to 100. Default value: 10.
+        # The number of results returned per query. Valid values: 10 to 100. Default value: 10.
         self.max_results = max_results
-        # The token required to obtain the next page of policy-data source associations.
+        # The token used to retrieve the next page of policy and data source bindings.
         self.next_token = next_token
         # The policy ID.
         self.policy_id = policy_id
@@ -34,10 +32,11 @@ class DescribePolicyBindingsShrinkRequest(DaraModel):
         # - **OSS**: OSS backup.
         # - **NAS**: Alibaba Cloud NAS backup.
         # - **COMMON_NAS**: On-premises NAS backup.
-        # - **ECS_FILE**: ECS File Backup Essential Edition.
+        # - **ECS_FILE**: ECS File Backup Standard Edition.
         # - **File**: On-premises file backup.
         # - **COMMON_FILE_SYSTEM**: CPFS backup.
         # - **OTS**: Tablestore backup.
+        # - **CPFS**: Agentless CPFS backup.
         self.source_type = source_type
 
     def validate(self):
@@ -106,23 +105,21 @@ class DescribePolicyBindingsShrinkRequestFilters(DaraModel):
         values: List[str] = None,
     ):
         # The key in the query filter. Valid values:
-        # 
-        # - **PolicyId**: backup policy ID
-        # - **DataSourceId**: ECS instance ID
-        # - **DataSourceType**: data source type
+        # - **PolicyId**: The backup policy ID.
+        # - **DataSourceId**: The ECS instance ID.
+        # - **DataSourceType**: The data source type.
         self.key = key
-        # The matching method. Default value: IN. The matching operation (Operator) supported by the Key and Value in the filter. Valid values:
-        # 
-        # - **EQUAL**: equal to
-        # - **NOT_EQUAL**: not equal to
-        # - **GREATER_THAN**: greater than
-        # - **GREATER_THAN_OR_EQUAL**: greater than or equal to
-        # - **LESS_THAN**: less than
-        # - **LESS_THAN_OR_EQUAL**: less than or equal to
-        # - **BETWEEN**: range. The value is a JSON array `[lower bound, upper bound]`.
-        # - **IN**: in a set. The value is an array.
+        # The matching method. Default value: IN. This parameter specifies the matching operator for the key and value in the filter. Valid values:
+        # - **EQUAL**: Equal to.
+        # - **NOT_EQUAL**: Not equal to.
+        # - **GREATER_THAN**: Greater than.
+        # - **GREATER_THAN_OR_EQUAL**: Greater than or equal to.
+        # - **LESS_THAN**: Less than.
+        # - **LESS_THAN_OR_EQUAL**: Less than or equal to.
+        # - **BETWEEN**: Within a range. The value is a JSON array in the `[lower_bound,upper_bound]` format.
+        # - **IN**: In a set. The value is an array.
         self.operator = operator
-        # The values to match in the query filter.
+        # The values to be matched in the query filter.
         self.values = values
 
     def validate(self):

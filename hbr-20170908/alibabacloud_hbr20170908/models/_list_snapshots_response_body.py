@@ -23,7 +23,7 @@ class ListSnapshotsResponseBody(DaraModel):
         self.code = code
         # The maximum number of returned results.
         self.max_results = max_results
-        # The returned message. A value of successful indicates success. If an error occurs, the corresponding error message is returned.
+        # The returned message. If the request is successful, "successful" is returned. If an error occurs, the corresponding error message is returned.
         self.message = message
         # The token for the next page. If NextToken is empty, no more pages exist.
         self.next_token = next_token
@@ -150,11 +150,11 @@ class ListSnapshotsResponseBodySnapshots(DaraModel):
         self.actual_bytes = actual_bytes
         # The actual number of items.
         self.actual_items = actual_items
-        # The archive time.
+        # The time when the data is archived.
         self.archive_time = archive_time
         # The backup type. A value of **COMPLETE** indicates a full backup.
         self.backup_type = backup_type
-        # The amount of backed up data, in bytes.
+        # The amount of data backed up, in bytes.
         self.bytes_done = bytes_done
         # The total amount of data to back up, in bytes.
         self.bytes_total = bytes_total
@@ -162,9 +162,9 @@ class ListSnapshotsResponseBodySnapshots(DaraModel):
         self.client_id = client_id
         # The backup completion time. The value is a UNIX timestamp in seconds.
         self.complete_time = complete_time
-        # The creation time of the backup point, in seconds.
+        # The time when the backup point was created, in seconds.
         self.create_time = create_time
-        # The backup creation time.
+        # The time when the backup was created.
         self.created_time = created_time
         # The file that records backup failure information, including information about partially completed backups.
         self.error_file = error_file
@@ -178,7 +178,7 @@ class ListSnapshotsResponseBodySnapshots(DaraModel):
         self.instance_id = instance_id
         # The name of the Tablestore instance.
         self.instance_name = instance_name
-        # The number of backed up items.
+        # The number of items backed up.
         self.items_done = items_done
         # The total number of items to back up.
         self.items_total = items_total
@@ -190,7 +190,7 @@ class ListSnapshotsResponseBodySnapshots(DaraModel):
         self.paths = paths
         # The ID of the backup plan.
         self.plan_id = plan_id
-        # The size of the protected source data, in bytes. When the value of SourceType is ECS_FILE, this parameter indicates the capacity of the protected cloud disk.
+        # The size of the protected source data, in bytes. When SourceType is set to ECS_FILE, this parameter indicates the capacity of the protected cloud disk.
         self.protected_data_size = protected_data_size
         # The end time of the Tablestore backup job. The value is a UNIX timestamp in milliseconds.
         self.range_end = range_end
@@ -204,18 +204,19 @@ class ListSnapshotsResponseBodySnapshots(DaraModel):
         self.snapshot_id = snapshot_id
         # The data source type. Valid values:
         # 
-        # - **ECS_FILE**: ECS file backup
-        # - **File**: on-premises file backup
-        # - **OSS**: OSS backup
-        # - **NAS**: Alibaba Cloud NAS backup
-        # - **COMMON_NAS**: on-premises NAS backup
-        # - **CONTAINER**: container backup
-        # - **OTS_TABLE**: Tablestore backup
-        # - **COMMON_FILE_SYSTEM**: CPFS backup
+        # - **ECS_FILE**: ECS file backup.
+        # - **File**: On-premises file backup.
+        # - **OSS**: OSS backup.
+        # - **NAS**: Alibaba Cloud NAS backup.
+        # - **COMMON_NAS**: On-premises NAS backup.
+        # - **CONTAINER**: Container backup.
+        # - **OTS_TABLE**: Tablestore backup.
+        # - **COMMON_FILE_SYSTEM**: Agent-based CPFS backup.
+        # - **CPFS**: Agentless CPFS backup.
         self.source_type = source_type
-        # The status of the backup point. Valid values:
+        # The status of the backup point.
         self.status = status
-        # The storage class. Valid values:
+        # The storage class.
         self.storage_class = storage_class
         # The name of the data table in the Tablestore instance.
         self.table_name = table_name

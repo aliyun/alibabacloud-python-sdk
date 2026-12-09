@@ -9,7 +9,7 @@ class DescribeFeatureTrialInfoRequest(DaraModel):
         self,
         feature_type: str = None,
     ):
-        # The feature type. Currently, only the free trial information of Tablestore backup can be queried.
+        # The feature type. Currently, only free trial information for Tablestore backup is supported.
         # 
         # This parameter is required.
         self.feature_type = feature_type

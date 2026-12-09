@@ -27,13 +27,13 @@ class UpdatePolicyBindingRequest(DaraModel):
         # 
         # This parameter is required.
         self.data_source_id = data_source_id
-        # Specifies whether the policy is suspended for the data source.
+        # Specifies whether the policy is suspended for the data source. Valid values:
         # - true: Suspended.
         # - false: Not suspended.
         self.disabled = disabled
-        # This parameter is valid only when **SourceType** is set to **ECS_FILE**, **File**, **NAS**, **COMMON_NAS**, or **COMMON_FILE_SYSTEM**. Specifies the file types to back up. All files of these types are backed up. The value can be up to 255 characters in length.
+        # The file types to back up. This parameter is available when **SourceType** is set to **ECS_FILE**, **File**, **NAS**, **COMMON_NAS**, **COMMON_FILE_SYSTEM**, or **CPFS**. All files of the specified types are backed up. The value can be up to 255 characters in length.
         self.exclude = exclude
-        # This parameter is valid only when **SourceType** is set to **ECS_FILE**, **File**, **NAS**, **COMMON_NAS**, or **COMMON_FILE_SYSTEM**. Specifies the file types to back up. All files of these types are backed up. The value can be up to 255 characters in length.
+        # The file types to back up. This parameter is available when **SourceType** is set to **ECS_FILE**, **File**, **NAS**, **COMMON_NAS**, **COMMON_FILE_SYSTEM**, or **CPFS**. All files of the specified types are backed up. The value can be up to 255 characters in length.
         self.include = include
         # The description of the policy binding.
         self.policy_binding_description = policy_binding_description
@@ -41,31 +41,34 @@ class UpdatePolicyBindingRequest(DaraModel):
         # 
         # This parameter is required.
         self.policy_id = policy_id
-        # The meaning varies depending on the SourceType value:
-        # - **OSS**: The prefix to back up. If not specified, the entire root directory of the bucket is backed up. Only a single prefix is supported. To back up /backup, set this parameter to /backup.
-        # - **ECS_FILE**: The file directories to back up. If not specified, all directories are backed up. Multiple directories are supported. To back up files in /a and /b, set this parameter to ["/a", "/b"].
-        # - **File**: The file directories to back up. If not specified, all directories are backed up. Multiple directories are supported. To back up files in /a and /b, set this parameter to ["/a", "/b"].
-        # - **COMMON_FILE_SYSTEM**: Required. The source paths to back up. Multiple paths are supported. To back up /a and /b, set this parameter to ["/a", "/b"]. To back up the root path, set this parameter to ["/"].
-        # - **COMMON_NAS**: Required. The source path to back up. Only a single path is supported. To back up /a, set this parameter to ["/a"]. To back up the root path, set this parameter to ["/"].
-        # - **OTS**: The list of data tables to back up. If not specified, all data tables are backed up. Multiple data tables are supported. To back up data tables a and b, set this parameter to ["a", "b"].
+        # The source path or object to back up. The meaning varies based on the value of SourceType.
+        # - **OSS**: The prefix to back up. If not specified, the entire root directory of the bucket is backed up. Only a single prefix is supported. To back up objects with the data prefix, enter data instead of /data.
+        # - **ECS_FILE**: The file directories to back up. If not specified, all directories are backed up. Multiple directories can be specified at the same time. To back up files in the /a and /b directories, enter ["/a", "/b"].
+        # - **File**: The file directories to back up. If not specified, all directories are backed up. Multiple directories can be specified at the same time. To back up files in the /a and /b directories, enter ["/a", "/b"].
+        # - **COMMON_FILE_SYSTEM**: Required. The backup paths. Multiple paths can be specified at the same time. To back up the /a and /b paths, enter ["/a", "/b"]. To back up the root path, enter ["/"].
+        # - **COMMON_NAS**: Required. The backup path. Only a single path is supported. To back up the /a path, enter ["/a"]. To back up the root path, enter ["/"].
+        # - **NAS**: Required. The backup path. Only a single path is supported. To back up the /a path, enter /a. To back up the root path, enter /.
+        # - **OTS**: The data tables to back up. If not specified, all data tables are backed up. Multiple data tables can be specified at the same time. To back up data table a and data table b, enter ["a", "b"].
+        # - **CPFS**: Required. The backup paths. Multiple paths can be specified at the same time. To back up the /a and /b paths, enter ["/a", "/b"]. To back up the root path, enter ["/"].
         self.source = source
         # The data source type. Valid values:
         # - **UDM_ECS**: ECS instance backup.
         # - **OSS**: OSS backup.
         # - **NAS**: Alibaba Cloud NAS backup.
         # - **COMMON_NAS**: On-premises NAS backup.
-        # - **ECS_FILE**: ECS File Backup Essential Edition.
+        # - **ECS_FILE**: ECS File Backup Standard Edition.
         # - **File**: On-premises file backup.
-        # - **COMMON_FILE_SYSTEM**: CPFS backup.
+        # - **COMMON_FILE_SYSTEM**: CPFS agent-based backup.
         # - **OTS**: Tablestore backup.
+        # - **CPFS**: CPFS agentless backup.
         # 
         # This parameter is required.
         self.source_type = source_type
-        # This parameter is required only when **SourceType** is set to **ECS_FILE** or **File**. Specifies the backup traffic control. The format is `{start}{end}{bandwidth}`. Multiple traffic control configurations are separated by delimiters, and the time ranges cannot overlap.
+        # The backup traffic throttling. This parameter is required when **SourceType** is set to **ECS_FILE** or **File**. The format is `{start}{end}{bandwidth}`. Multiple traffic throttling configurations are separated by commas, and the configured time periods cannot overlap.
         # 
         # - **start**: The start hour.
         # - **end**: The end hour.
-        # - **bandwidth**: The rate limit, in KB/s.
+        # - **bandwidth**: The bandwidth limit. Unit: KB/s.
         self.speed_limit = speed_limit
 
     def validate(self):
@@ -151,11 +154,11 @@ class UpdatePolicyBindingRequestAdvancedOptions(DaraModel):
         oss_detail: main_models.UpdatePolicyBindingRequestAdvancedOptionsOssDetail = None,
         udm_detail: main_models.UpdatePolicyBindingRequestAdvancedOptionsUdmDetail = None,
     ):
-        # The large-scale file system backup details.
+        # The details of the large-scale file system backup.
         self.common_file_system_detail = common_file_system_detail
-        # The OSS backup details.
+        # The details of the OSS backup.
         self.oss_detail = oss_detail
-        # The ECS instance backup details.
+        # The details of the ECS instance backup.
         self.udm_detail = udm_detail
 
     def validate(self):
@@ -212,29 +215,29 @@ class UpdatePolicyBindingRequestAdvancedOptionsUdmDetail(DaraModel):
         snapshot_group: bool = None,
         timeout_in_seconds: int = None,
     ):
-        # Specifies whether to create an application-consistent snapshot. Application-consistent snapshots are supported only when all cloud disk types are ESSD.
+        # Specifies whether to enable application consistency. Application-consistent snapshots are supported only when all cloud disks are ESSDs.
         self.app_consistent = app_consistent
-        # The list of cloud disk IDs that need to be protected. This value is empty when all cloud disks are protected.
+        # The IDs of the cloud disks to be protected. This value is empty when all cloud disks are protected.
         self.disk_id_list = disk_id_list
-        # This parameter is required only when **AppConsistent** is set to **true**. Specifies whether to use the Linux FsFreeze mechanism to ensure the file system is in read consistency before creating an application-consistent snapshot. Default value: true.
+        # Specifies whether to use the Linux FsFreeze mechanism to ensure read consistency of the file system before creating an application-consistent snapshot. This parameter is required when **AppConsistent** is set to **true**. Default value: true.
         self.enable_fs_freeze = enable_fs_freeze
-        # This parameter is required only when **AppConsistent** is set to **true**. Specifies whether to create an application-consistent snapshot:
-        # - true: Creates an application-consistent snapshot.
-        # - false: Creates a file system-consistent snapshot.
+        # Specifies whether to configure application-consistent snapshots. This parameter is required when **AppConsistent** is set to **true**. Valid values:
+        # - true: Creates application-consistent snapshots.
+        # - false: Creates file system-consistent snapshots.
         # 
         # Default value: true.
         self.enable_writers = enable_writers
-        # The list of cloud disk IDs that do not need to be protected. This parameter is ignored when DiskIdList is not empty.
+        # The IDs of the cloud disks that do not need to be protected. This parameter is ignored if DiskIdList is not empty.
         self.exclude_disk_id_list = exclude_disk_id_list
-        # This parameter is required only when **AppConsistent** is set to **true**. The path of the post-thaw script to run after creating an application-consistent snapshot.
+        # The path of the post-thaw script to execute after creating an application-consistent snapshot. This parameter is required when **AppConsistent** is set to **true**.
         self.post_script_path = post_script_path
-        # This parameter is required only when **AppConsistent** is set to **true**. The path of the pre-freeze script to run before creating an application-consistent snapshot.
+        # The path of the pre-freeze script to execute before creating an application-consistent snapshot. This parameter is required when **AppConsistent** is set to **true**.
         self.pre_script_path = pre_script_path
-        # This parameter is required only when **AppConsistent** is set to **true**. The RAM role name required for creating application-consistent snapshots.
+        # The name of the RAM role configured for creating application-consistent snapshots. This parameter is required when **AppConsistent** is set to **true**.
         self.ram_role_name = ram_role_name
-        # Specifies whether to create a snapshot-consistent group. Snapshot-consistent groups are supported only when all cloud disk types are ESSD.
+        # Specifies whether to create a snapshot-consistent group. Snapshot-consistent groups are supported only when all cloud disks are ESSDs.
         self.snapshot_group = snapshot_group
-        # This parameter is required only when **AppConsistent** is set to **true**. The I/O freeze timeout period. Unit: seconds. Default value: 30.
+        # The I/O freeze timeout period. Unit: seconds. This parameter is required when **AppConsistent** is set to **true**. Default value: 30.
         self.timeout_in_seconds = timeout_in_seconds
 
     def validate(self):
@@ -318,16 +321,16 @@ class UpdatePolicyBindingRequestAdvancedOptionsOssDetail(DaraModel):
         inventory_cleanup_policy: str = None,
         inventory_id: str = None,
     ):
-        # Specifies whether to exclude archive objects from job statistics and failed file lists.
+        # Specifies whether to exclude archive objects from task statistics and failed file lists.
         self.ignore_archive_object = ignore_archive_object
-        # Specifies whether to delete inventory files after backup. This parameter is valid only when OSS inventory is used. Valid values:
-        # - **NO_CLEANUP**: Do not delete.
-        # - **DELETE_CURRENT**: Delete the current file.
-        # - **DELETE_CURRENT_AND_PREVIOUS**: Delete all files.
+        # Specifies whether to delete the inventory file after the backup. This parameter is valid only when an OSS inventory is used. Valid values:
+        # - **NO_CLEANUP**: Does not delete the file.
+        # - **DELETE_CURRENT**: Deletes the current file.
+        # - **DELETE_CURRENT_AND_PREVIOUS**: Deletes all files.
         self.inventory_cleanup_policy = inventory_cleanup_policy
-        # The OSS inventory name. When this value is not empty, the OSS inventory is used for performance optimization.
-        # - For more than 100 million OSS objects, use an inventory to improve incremental performance. Storage fees generated by inventory files are charged separately by OSS.
-        # - OSS inventory files take time to generate. Backup jobs may fail before the inventory files are generated. Wait for the next cycle to execute.
+        # The name of the OSS inventory. If this value is not empty, the OSS inventory is used for performance tuning.
+        # - Use an inventory to improve incremental backup performance when backing up more than 100 million OSS objects. Storage fees generated by inventory files are charged separately by OSS.
+        # - Generating an OSS inventory file takes time. Backups may fail before the inventory file is generated. Wait for the next backup cycle.
         self.inventory_id = inventory_id
 
     def validate(self):
@@ -368,7 +371,7 @@ class UpdatePolicyBindingRequestAdvancedOptionsCommonFileSystemDetail(DaraModel)
         fetch_slice_size: int = None,
         full_on_increment_fail: bool = None,
     ):
-        # The sub-task slice size (number of files).
+        # The sub-task slice size. Unit: number of files.
         self.fetch_slice_size = fetch_slice_size
         # Specifies whether to switch to a full backup when an incremental backup fails. Valid values:
         # - **true**: Switches to a full backup upon failure.

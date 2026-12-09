@@ -30,41 +30,34 @@ class UpdateBackupPlanShrinkRequest(DaraModel):
         update_paths: bool = None,
         vault_id: str = None,
     ):
-        # The configuration for the incremental file synchronization list. (This parameter is required only for file synchronization.)
+        # The configuration of the incremental file synchronization list. This parameter is required only for synchronization.
         self.change_list_path = change_list_path
-        # The details of the ECS instance backup. This is a JSON string.
+        # The details of the ECS instance backup. The value is a JSON string.
         # 
-        # - snapshotGroup: Specifies whether to use a snapshot-consistent group. This feature is available only when all disks of the instance are Enhanced Solid-State Drives (ESSDs).
-        # 
-        # - appConsistent: Specifies whether to enable application consistency. You must also configure the preScriptPath and postScriptPath parameters.
-        # 
-        # - preScriptPath: The path to the pre-freeze script.
-        # 
-        # - postScriptPath: The path to the post-thaw script.
+        # * snapshotGroup: Specifies whether to use a consistent snapshot group. This is valid only when all cloud disks of the instance are ESSDs.
+        # * appConsistent: Specifies whether to use application consistency. This parameter must be used together with the preScriptPath and postScriptPath parameters.
+        # * preScriptPath: The path of the pre-freeze script.
+        # * postScriptPath: The path of the post-thaw script.
         self.detail_shrink = detail_shrink
-        # The edition. Valid values are BASIC and STANDARD. The default value is STANDARD.
+        # The edition type. Valid values: BASIC and STANDARD. Default value: STANDARD.
         self.edition = edition
-        # This parameter is required only when **SourceType** is set to **ECS_FILE**. This parameter specifies the paths to the files to exclude from the backup. All files in the specified paths are not backed up. The value can be up to 255 characters in length.
+        # The paths to be excluded from backup. All files in the specified paths are not backed up. This parameter is required only when **SourceType** is set to **ECS_FILE**. The value can be up to 255 characters in length.
         self.exclude = exclude
-        # This parameter is required only when **SourceType** is set to **ECS_FILE**. This parameter specifies the paths to the files to back up. All files in the specified paths are backed up. The value can be up to 255 characters in length.
+        # The paths to be backed up. All files in the specified paths are backed up. This parameter is required only when **SourceType** is set to **ECS_FILE**. The value can be up to 255 characters in length.
         self.include = include
-        # Specifies whether to permanently retain the latest backup version.
-        # 
-        # - 0: No
-        # 
-        # - 1: Yes
+        # Specifies whether to retain at least one backup version. Valid values:
+        # - 0: does not retain.
+        # - 1: retains.
         self.keep_latest_snapshots = keep_latest_snapshots
-        # This parameter is required only when **SourceType** is set to **ECS_FILE**. This parameter specifies whether to use Volume Shadow Copy Service (VSS) to define the backup path.
+        # Specifies whether to use Volume Shadow Copy Service (VSS) to define backup paths for Windows. This parameter is required only when **SourceType** is set to **ECS_FILE**.
         # 
-        # - This feature is available only for Windows ECS instances.
-        # 
-        # - If data changes occur in the backup source, set this parameter to `["UseVSS":true]` to ensure data consistency.
-        # 
-        # - If you enable VSS, you cannot back up multiple file directories at the same time.
+        # - This feature is supported only for Windows ECS instances.
+        # - If data in the backup source changes and you need to ensure consistency between the backup data and the source data, set this parameter to `["UseVSS":true]`.
+        # - If you use VSS, you cannot back up multiple file folders at the same time.
         self.options = options
         # The details of the Tablestore instance.
         self.ots_detail_shrink = ots_detail_shrink
-        # The backup paths.
+        # The backup path.
         self.path = path
         # The ID of the backup plan.
         # 
@@ -72,45 +65,37 @@ class UpdateBackupPlanShrinkRequest(DaraModel):
         self.plan_id = plan_id
         # The name of the backup plan.
         self.plan_name = plan_name
-        # This parameter is required only when **SourceType** is set to **OSS**. This parameter specifies the prefix of objects to back up. After you specify a prefix, only objects that match the prefix are backed up.
+        # The backup prefix. This parameter is required only when **SourceType** is set to **OSS**. After this parameter is specified, only objects whose names match the prefix are backed up.
         self.prefix = prefix
-        # The number of days to retain backups. The minimum value is 1.
+        # The retention period of backups in days. The minimum value is 1.
         self.retention = retention
         # The rules of the backup plan.
         self.rule = rule
-        # The backup policy. Use the `I|{startTime}|{interval}` format. This specifies that a backup job runs at a recurring interval. The `{startTime}` is when the backup starts. The `{interval}` is the time between jobs. HBR does not run overdue backup jobs. If the previous backup job is not finished, the next one does not start. For example, `I|1631685600|P1D` means the backup runs once a day, starting at 14:00:00 on September 15, 2021.
+        # The backup policy. Valid format: `I|{startTime}|{interval}`. This format specifies that a backup job is executed at an interval of `{interval}` starting from `{startTime}`. Backup jobs for past time are not compensated. If the previous backup job is not completed, the next backup job is not triggered. For example, `I|1631685600|P1D` specifies that a backup is performed every day starting from 2021-09-15 14:00:00.
         # 
-        # - **startTime**: The start time of the backup. This is a UNIX timestamp in seconds.
-        # 
-        # - **interval**: The time interval. Use the ISO 8601 standard. For example, PT1H specifies an interval of one hour. P1D specifies an interval of one day.
+        # - **startTime**: The start time of the backup. The value is a UNIX timestamp in seconds.
+        # - **interval**: The ISO 8601 time interval. For example, PT1H specifies an interval of one hour. P1D specifies an interval of one day.
         self.schedule = schedule
         # The type of the data source. Valid values:
         # 
-        # - **ECS_FILE**: Backs up ECS files.
-        # 
-        # - **OSS**: Backs up Alibaba Cloud OSS.
-        # 
-        # - **NAS**: Backs up Alibaba Cloud NAS.
-        # 
-        # - **OTS**: Backs up Alibaba Cloud Tablestore.
-        # 
-        # - **UDM_ECS**: Backs up an entire ECS instance.
+        # - **ECS_FILE**: ECS files.
+        # - **OSS**: Alibaba Cloud OSS.
+        # - **NAS**: Alibaba Cloud NAS.
+        # - **OTS**: Alibaba Cloud Tablestore.
+        # - **UDM_ECS**: ECS instances.
         self.source_type = source_type
-        # This parameter is required only when **SourceType** is set to **ECS_FILE**. This parameter specifies traffic shaping for backups. Traffic shaping helps you control backup traffic during peak business hours to avoid affecting your services. The format is `{start}|{end}|{bandwidth}`. You can specify multiple traffic shaping rules. Separate them with vertical bars (|). The time ranges of the rules cannot overlap.
+        # The throttling for backup traffic. This parameter is required only when **SourceType** is set to **ECS_FILE**. Throttling helps you control the traffic of backup files during peak hours to prevent impacts on normal business. The format is `{start}|{end}|{bandwidth}`. Multiple throttling configurations are separated by vertical bars (|), and the configured time periods cannot overlap.
         # 
         # - **start**: The start hour.
-        # 
         # - **end**: The end hour.
-        # 
-        # - **bandwidth**: The maximum speed. Unit: KB/s.
+        # - **bandwidth**: The bandwidth limit in KB/s.
         self.speed_limit = speed_limit
-        # Specifies whether to update the backup paths if the Path parameter is empty.
+        # Specifies whether to update the source paths when the source paths are empty. Valid values:
         # 
-        # - true: Updates the backup paths based on the paths specified in this call.
-        # 
-        # - false: Does not update the backup paths. The backup paths that were configured when the backup plan was created are used.
+        # - true: updates the source paths based on the paths defined in this operation.
+        # - false: does not update the source paths. The backup continues based on the paths specified when the backup plan was created.
         self.update_paths = update_paths
-        # The ID of the backup repository.
+        # The ID of the backup vault.
         self.vault_id = vault_id
 
     def validate(self):
@@ -261,23 +246,23 @@ class UpdateBackupPlanShrinkRequestRule(DaraModel):
         rule_name: str = None,
         schedule: str = None,
     ):
-        # The backup type. Set the value to **COMPLETE**. This indicates a full backup.
+        # The backup type. Valid value: **COMPLETE**, which specifies a full backup.
         self.backup_type = backup_type
-        # The ID of the destination region for the geo-redundant backup.
+        # The ID of the destination region for geo-redundant backups.
         self.destination_region_id = destination_region_id
-        # The number of days to retain the geo-redundant backup.
+        # The retention period of geo-redundant backups in days.
         self.destination_retention = destination_retention
-        # Specifies whether to disable the policy.
+        # Specifies whether the policy is disabled.
         self.disabled = disabled
-        # Specifies whether to enable geo-redundant replication.
+        # Specifies whether to enable cross-region replication.
         self.do_copy = do_copy
-        # The number of days to retain backups. The minimum value is 1.
+        # The retention period of backups in days. The minimum value is 1.
         self.retention = retention
-        # The name of the policy.
+        # The policy name.
         self.rule_name = rule_name
-        # The backup policy. Use the I|{startTime}|{interval} format. This specifies that a backup job runs at a recurring interval. The {startTime} is when the backup starts. The {interval} is the time between jobs. HBR does not run overdue backup jobs. If the previous backup job is not finished, the next one does not start. For example, I|1631685600|P1D means the backup runs once a day, starting at 14:00:00 on September 15, 2021.
+        # The backup policy. Valid format: I|{startTime}|{interval}. This format specifies that a backup job is executed at an interval of {interval} starting from {startTime}. Backup jobs for past time are not executed. If the previous backup job is not completed, the next backup job is not triggered. For example, I|1631685600|P1D specifies that a backup is performed every day starting from 2021-09-15 14:00:00.
         # 
-        # startTime: The start time of the backup. This is a UNIX timestamp in seconds. interval: The time interval. Use the ISO 8601 standard. For example, PT1H specifies an interval of one hour. P1D specifies an interval of one day.
+        # startTime: The start time of the backup. The value is a UNIX timestamp in seconds. interval: The ISO 8601 time interval. For example, PT1H specifies an interval of one hour. P1D specifies an interval of one day.
         self.schedule = schedule
 
     def validate(self):

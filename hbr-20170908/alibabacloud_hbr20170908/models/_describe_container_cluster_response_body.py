@@ -19,25 +19,23 @@ class DescribeContainerClusterResponseBody(DaraModel):
         success: bool = None,
         total_count: int = None,
     ):
-        # The information of clusters.
+        # The list of clusters.
         self.clusters = clusters
-        # The HTTP status code. The status code 200 indicates that the call is successful.
+        # The return code. A value of 200 indicates success.
         self.code = code
-        # The message that is returned. If the call is successful, "successful" is returned. If the call fails, an error message is returned.
+        # The return message. If the request is successful, "successful" is returned. If an error occurs, the corresponding error message is returned.
         self.message = message
-        # The page number of the returned page. Pages start from page 1. Default value: 1.
+        # The page number. Pages start from 1. Default value: 1.
         self.page_number = page_number
-        # The number of entries returned on each page. Valid values: 1 to 99. Default value: 10.
+        # The number of entries per page. Valid values: 1 to 99. Default value: 10.
         self.page_size = page_size
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the call is successful. Valid values:
-        # 
-        # - true: The call is successful.
-        # 
-        # - false: The call fails.
+        # Indicates whether the request is successful. Valid values:
+        # - true: The request is successful.
+        # - false: The request fails.
         self.success = success
-        # The total number of returned entries.
+        # The total number of entries.
         self.total_count = total_count
 
     def validate(self):
@@ -122,31 +120,26 @@ class DescribeContainerClusterResponseBodyClusters(DaraModel):
         network_type: str = None,
         token: str = None,
     ):
-        # The status of the client. Valid values:
-        # 
-        # - **MISS**: The client is disconnected.
-        # 
-        # - **UNKNOWN**: The client is in an unknown state.
-        # 
-        # - **READY**: The client is ready.
+        # The client status. Valid values:
+        # - **MISS**: Disconnected.
+        # - **UNKNOWN**: Unknown.
+        # - **READY**: Ready.
         self.agent_status = agent_status
-        # The ID of the cluster.
+        # The cluster ID.
         self.cluster_id = cluster_id
-        # The type of the cluster. Valid value: ACK, which indicates ACK clusters.
+        # The cluster type. Only ACK is supported, which indicates a container cluster in Container Service for Kubernetes.
         self.cluster_type = cluster_type
         # The description.
         self.description = description
-        # The identifier of the cluster.
+        # The cluster identifier.
         self.identifier = identifier
         # The cluster name.
         self.name = name
-        # The network type of the cluster. Valid values:
-        # 
-        # - **CLASSIC**: the classic network
-        # 
-        # - **VPC**: virtual private cloud (VPC)
+        # The network type. Valid values:
+        # * **CLASSIC**: Classic network.
+        # * **VPC**: VPC.
         self.network_type = network_type
-        # The token that is used to register the Hybrid Backup Recovery (HBR) client in the cluster.
+        # The cluster token, which is used to register the Hybrid Backup Recovery (HBR) client in the cluster.
         self.token = token
 
     def validate(self):

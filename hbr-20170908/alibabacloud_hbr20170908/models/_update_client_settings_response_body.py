@@ -12,16 +12,15 @@ class UpdateClientSettingsResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The response code. 200 indicates success.
+        # The return code. A value of 200 indicates success.
         self.code = code
-        # The response message. "successful" is returned for success. An error message is returned for failure.
+        # The return message. The value successful is returned for successful requests, and an error message is returned for failed requests.
         self.message = message
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the request was successful.
-        # 
-        # - true: The request was successful.
-        # - false: The request failed.
+        # Indicates whether the request is successful. Valid values:
+        # - true: The request is successful.
+        # - false: The request fails.
         self.success = success
 
     def validate(self):

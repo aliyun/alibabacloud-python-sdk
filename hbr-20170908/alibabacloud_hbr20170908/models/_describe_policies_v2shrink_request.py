@@ -14,16 +14,19 @@ class DescribePoliciesV2ShrinkRequest(DaraModel):
         policy_id: str = None,
         rule_scope: str = None,
     ):
+        # The scope of accounts to which the policy applies.
         self.account_scope = account_scope
+        # The list of account information specified when querying policies.
         self.accounts_shrink = accounts_shrink
-        # The number of results per query.
+        # The maximum number of entries to return for a single request.
         # 
         # Valid values: 10 to 100. Default value: 10.
         self.max_results = max_results
-        # The token required to retrieve the next page of policies.
+        # The token used to retrieve the next page of policies.
         self.next_token = next_token
-        # The policy ID.
+        # The ID of the policy.
         self.policy_id = policy_id
+        # The scope used to filter rules when querying policies.
         self.rule_scope = rule_scope
 
     def validate(self):

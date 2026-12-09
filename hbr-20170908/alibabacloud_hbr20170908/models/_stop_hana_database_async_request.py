@@ -11,11 +11,11 @@ class StopHanaDatabaseAsyncRequest(DaraModel):
         database_name: str = None,
         vault_id: str = None,
     ):
-        # The ID of the SAP HANA instance.
+        # The SAP HANA instance ID.
         # 
         # This parameter is required.
         self.cluster_id = cluster_id
-        # The database name.
+        # The name of the database.
         # 
         # This parameter is required.
         self.database_name = database_name

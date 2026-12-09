@@ -12,17 +12,15 @@ class DeleteVaultReplicationResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The return code. A value of 200 indicates that the request is successful.
+        # The return code. A value of 200 indicates success.
         self.code = code
-        # The message returned. If the request is successful, `successful` is returned. If the request fails, an error message is returned.
+        # The returned message. Generally, successful is returned for a successful request, and the corresponding error message is returned for a failed request.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request is successful.
-        # 
-        # - true: The request is successful.
-        # 
-        # - false: The request fails.
+        # Indicates whether the request is successful. Valid values:
+        # - true: Successful.
+        # - false: Failed.
         self.success = success
 
     def validate(self):

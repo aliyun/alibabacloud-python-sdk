@@ -11,7 +11,7 @@ class DescribeHanaBackupSettingRequest(DaraModel):
         database_name: str = None,
         vault_id: str = None,
     ):
-        # The ID of the SAP HANA instance.
+        # The SAP HANA instance ID.
         # 
         # This parameter is required.
         self.cluster_id = cluster_id

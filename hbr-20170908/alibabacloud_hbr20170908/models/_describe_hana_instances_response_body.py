@@ -19,23 +19,23 @@ class DescribeHanaInstancesResponseBody(DaraModel):
         success: bool = None,
         total_count: int = None,
     ):
-        # The response code. The status code 200 indicates that the request was successful.
+        # The return code. A value of 200 indicates that the request is successful.
         self.code = code
         self.hanas = hanas
-        # The returned message. If the request was successful, "successful" is returned. If the request failed, an error message is returned.
+        # The returned message. If the request is successful, "successful" is returned. If the request fails, an error message is returned.
         self.message = message
-        # The page number. Pages start from page 1. Default value: 1.
+        # The page number. Pages start from 1. Default value: 1.
         self.page_number = page_number
         # The number of entries per page. Valid values: 1 to 99. Default value: 10.
         self.page_size = page_size
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
+        # Indicates whether the request is successful. Valid values:
         # 
-        # *   true
-        # *   false
+        # - true: The request is successful.
+        # - false: The request fails.
         self.success = success
-        # The total number of entries returned.
+        # The total number of entries.
         self.total_count = total_count
 
     def validate(self):

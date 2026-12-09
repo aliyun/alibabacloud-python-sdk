@@ -13,19 +13,17 @@ class DetachNasFileSystemRequest(DaraModel):
         cross_account_user_id: int = None,
         file_system_id: str = None,
     ):
-        # The time when the file system was created. The value must be a UNIX timestamp. Unit: seconds.
+        # The time when the file system was created. The value is a UNIX timestamp in seconds.
         # 
         # This parameter is required.
         self.create_time = create_time
-        # The name of the RAM role that is created within the source Alibaba Cloud account and assigned to the current Alibaba Cloud account to authorize the current Alibaba Cloud account to back up and restore data across Alibaba Cloud accounts.
+        # The name of the RAM role created in the source account for cross-account backup managed by the current account.
         self.cross_account_role_name = cross_account_role_name
-        # Specifies whether data is backed up and restored within the same Alibaba Cloud account or across Alibaba Cloud accounts. Valid values:
-        # 
-        # - SELF_ACCOUNT: Data is backed up and restored within the same Alibaba Cloud account.
-        # 
-        # - CROSS_ACCOUNT: Data is backed up and restored across Alibaba Cloud accounts.
+        # The cross-account backup type. Valid values: 
+        # - SELF_ACCOUNT: current account backup. 
+        # - CROSS_ACCOUNT: cross-account backup.
         self.cross_account_type = cross_account_type
-        # The ID of the source Alibaba Cloud account that authorizes the current Alibaba Cloud account to back up and restore data across Alibaba Cloud accounts.
+        # The ID of the source account for cross-account backup managed by the current account.
         self.cross_account_user_id = cross_account_user_id
         # The ID of the file system.
         # 

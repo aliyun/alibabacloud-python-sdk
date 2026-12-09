@@ -10,9 +10,9 @@ class DescribeVaultReplicationRegionsRequest(DaraModel):
         token: str = None,
         vault_id: str = None,
     ):
-        # This parameter is deprecated.
+        # **[Deprecated]**
         self.token = token
-        # This parameter is deprecated.
+        # **[Deprecated]**
         self.vault_id = vault_id
 
     def validate(self):

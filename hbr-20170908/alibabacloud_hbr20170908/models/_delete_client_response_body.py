@@ -12,16 +12,14 @@ class DeleteClientResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The return code. A value of 200 indicates that the request was successful.
+        # The return code. A value of 200 indicates success.
         self.code = code
-        # The returned message. If the request is successful, \\`successful\\` is returned. If the request fails, an error message is returned.
+        # The returned message. successful is returned if the request is successful, and an error message is returned if the request fails.
         self.message = message
         # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the request was successful.
-        # 
-        # - true: The request was successful.
-        # 
+        # Indicates whether the request is successful. Valid values:
+        # - true: The request is successful.
         # - false: The request failed.
         self.success = success
 

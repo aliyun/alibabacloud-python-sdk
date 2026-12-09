@@ -15,26 +15,25 @@ class DeleteSnapshotRequest(DaraModel):
         token: str = None,
         vault_id: str = None,
     ):
-        # The client ID. When deleting a backup snapshot of ECS File Backup Essential Edition, you must specify either this parameter or **InstanceId**.
+        # The client ID. When you delete a snapshot of ECS File Backup Standard Edition, you must specify either this parameter or **InstanceId**.
         self.client_id = client_id
         # Deprecated.
         self.force = force
-        # The ECS instance ID. When deleting a backup snapshot of ECS File Backup Essential Edition, you must specify either this parameter or **ClientId**.
+        # The ECS instance ID. When you delete a snapshot of ECS File Backup Standard Edition, you must specify either this parameter or **ClientId**.
         self.instance_id = instance_id
-        # The backup snapshot ID.
+        # The ID of the backup snapshot.
         # 
         # This parameter is required.
         self.snapshot_id = snapshot_id
         # The backup source type. Valid values:
-        # 
-        # * **ECS_FILE**: backup snapshot of ECS File Backup Essential Edition.
-        # * **OSS**: backup snapshot of Alibaba Cloud OSS.
-        # * **NAS**: backup snapshot of Alibaba Cloud NAS.
-        # * **UDM_ECS**: backup snapshot of an entire ECS instance.
+        # * **ECS_FILE**: backup snapshots of ECS File Backup Standard Edition.
+        # * **OSS**: backup snapshots of Alibaba Cloud OSS.
+        # * **NAS**: backup snapshots of Alibaba Cloud NAS.
+        # * **UDM_ECS**: backup snapshots of entire ECS instances.
         self.source_type = source_type
-        # The token for the deletion.
+        # The deletion token.
         self.token = token
-        # The backup vault ID.
+        # The ID of the backup vault.
         self.vault_id = vault_id
 
     def validate(self):

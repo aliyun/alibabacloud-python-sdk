@@ -13,18 +13,18 @@ class CreateHanaBackupPlanResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The HTTP status code. The status code 200 indicates that the request was successful.
+        # The return code. A value of 200 indicates success.
         self.code = code
-        # The returned message. If the request was successful, "successful" is returned. If the request failed, an error message is returned.
+        # The return message. A value of successful is returned for a successful request, and an error message is returned for a failed request.
         self.message = message
         # The ID of the backup plan.
         self.plan_id = plan_id
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
+        # Indicates whether the request is successful. Valid values:
         # 
-        # *   true
-        # *   false
+        # - true: Successful.
+        # - false: Failed.
         self.success = success
 
     def validate(self):

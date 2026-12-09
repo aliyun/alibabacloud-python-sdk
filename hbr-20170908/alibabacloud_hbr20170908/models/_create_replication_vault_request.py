@@ -17,20 +17,21 @@ class CreateReplicationVaultRequest(DaraModel):
         vault_region_id: str = None,
         vault_storage_class: str = None,
     ):
-        # The description of the backup vault. The description must be 0 to 255 characters in length.
+        # The description of the backup vault. The description can be 0 to 255 characters in length.
         self.description = description
-        # The encryption type of the replication target vault. This parameter is valid only when VaultType is set to STANDARD. The encryption type must be the same as that of the source backup repository. Valid values:
-        # - **HBR_PRIVATE**: fully managed by Cloud Backup. The built-in secret key encryption method of the backup service is used.
-        # - **KMS**: uses a custom key from Alibaba Cloud Key Management Service (KMS) for encryption.
-        self.encrypt_type = encrypt_type
-        # The custom key or alias from Alibaba Cloud KMS. This parameter is required only when EncryptType is set to KMS.
-        self.kms_key_id = kms_key_id
-        # The data redundancy storage method of the backup vault. Valid values:
+        # The encryption type of the replication target backup vault. This parameter is valid only when VaultType is set to STANDARD. The encryption type must be the same as that of the source backup vault. Valid values:
         # 
-        # - LRS: locally redundant storage (LRS). The data redundancy storage mechanism is used to store redundant copies of each object on multiple devices across multiple facilities within the same zone, ensuring data durability and availability in the event of hardware failure.
-        # - ZRS: zone-redundant storage (ZRS). The multi-zone mechanism is used to distribute user data across three zones in the same region. If one zone becomes unavailable, the data can still be accessed normally.
+        # - **HBR_PRIVATE**: fully managed by Cloud Backup. The built-in encryption method of Cloud Backup is used.
+        # - **KMS**: uses a custom key from Alibaba Cloud KMS for encryption.
+        self.encrypt_type = encrypt_type
+        # The ID or alias of the custom key in Alibaba Cloud KMS. This parameter is required only when EncryptType is set to KMS.
+        self.kms_key_id = kms_key_id
+        # The data redundancy type of the backup vault. Valid values:
+        # 
+        # - LRS: locally redundant storage. This mechanism stores multiple replicas of each object across multiple devices in multiple facilities within the same zone to ensure data durability and availability in case of hardware failures.
+        # - ZRS: zone-redundant storage. This mechanism distributes your data across three zones in the same region. If one zone becomes unavailable, your data remains accessible.
         self.redundancy_type = redundancy_type
-        # The region ID of the source vault.
+        # The ID of the region where the source vault resides.
         # 
         # This parameter is required.
         self.replication_source_region_id = replication_source_region_id
@@ -42,11 +43,11 @@ class CreateReplicationVaultRequest(DaraModel):
         # 
         # This parameter is required.
         self.vault_name = vault_name
-        # The region ID of the backup vault.
+        # The ID of the region where the backup vault resides.
         # 
         # This parameter is required.
         self.vault_region_id = vault_region_id
-        # The storage class of the backup vault. The value can only be **STANDARD**, which indicates standard storage.
+        # The storage class of the backup vault. Valid value: **STANDARD**, which indicates standard storage.
         self.vault_storage_class = vault_storage_class
 
     def validate(self):

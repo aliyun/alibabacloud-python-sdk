@@ -13,18 +13,17 @@ class UninstallClientResponseBody(DaraModel):
         success: bool = None,
         task_id: str = None,
     ):
-        # The HTTP status code. The status code 200 indicates that the call is successful.
+        # The return code. A value of 200 indicates success.
         self.code = code
-        # The message that is returned. If the call is successful, "successful" is returned. If the call fails, an error message is returned.
+        # The return message. A value of successful indicates success. If an error occurs, the corresponding error message is returned.
         self.message = message
         # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the call is successful. Valid values:
-        # 
-        # *   true: The call is successful.
-        # *   false: The call fails.
+        # Indicates whether the request is successful. Valid values:
+        # - true: The request is successful.
+        # - false: The request failed.
         self.success = success
-        # The ID of the asynchronous job. You can call the DescribeTask operation to query the execution result of an asynchronous job.
+        # The ID of the asynchronous task. You can call the DescribeTask operation to obtain the task result.
         self.task_id = task_id
 
     def validate(self):

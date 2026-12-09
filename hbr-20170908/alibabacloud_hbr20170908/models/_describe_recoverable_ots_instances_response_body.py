@@ -16,18 +16,17 @@ class DescribeRecoverableOtsInstancesResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The response code. The status code 200 indicates that the request was successful.
+        # The return code. A value of 200 indicates success.
         self.code = code
-        # The returned message. If the request was successful, "successful" is returned. If the request failed, an error message is returned.
+        # The return message. A value of successful indicates success, and an error message is returned when an error occurs.
         self.message = message
-        # The list of Tablestore instances that can be restored and the tables in the instances.
+        # The list of recoverable Tablestore instances and tables.
         self.ots_instances = ots_instances
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
-        # 
-        # *   true
-        # *   false
+        # Indicates whether the request is successful. Valid values:
+        # - true: The request is successful.
+        # - false: The request fails.
         self.success = success
 
     def validate(self):
@@ -88,9 +87,9 @@ class DescribeRecoverableOtsInstancesResponseBodyOtsInstances(DaraModel):
         instance_name: str = None,
         table_names: List[str] = None,
     ):
-        # The name of the Tablestore instance that can be restored.
+        # The name of the recoverable Tablestore instance.
         self.instance_name = instance_name
-        # The names of the tables in the Tablestore instance.
+        # The list of recoverable Tablestore tables.
         self.table_names = table_names
 
     def validate(self):

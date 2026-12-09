@@ -21,23 +21,22 @@ class DescribeContainerResourceResponseBody(DaraModel):
     ):
         # The return code. A value of 200 indicates success.
         self.code = code
-        # The response message. Returns "successful" on success or an error message on failure.
+        # The returned message. If the request is successful, "successful" is returned. If an error occurs, the corresponding error message is returned.
         self.message = message
         # The page number.
         self.page_number = page_number
-        # The number of entries per page in a paged query.
+        # The number of entries per page in the paging Settings for a paged query.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
         # The list of resources.
         self.resources = resources
-        # Indicates whether the request succeeded.
+        # Indicates whether the request is successful. Valid values:
         # 
-        # - true: succeeded
-        # 
-        # - false: failed
+        # - true: The request is successful.
+        # - false: The request failed.
         self.success = success
-        # The total number of records.
+        # The total number of entries.
         self.total_count = total_count
 
     def validate(self):
@@ -125,7 +124,7 @@ class DescribeContainerResourceResponseBodyResources(DaraModel):
         self.cluster_identifier = cluster_identifier
         # The resource ID.
         self.resource_id = resource_id
-        # Resource details.
+        # The resource details.
         self.resource_info = resource_info
         # The resource type.
         self.resource_type = resource_type

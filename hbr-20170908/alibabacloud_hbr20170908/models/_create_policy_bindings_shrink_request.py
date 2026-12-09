@@ -10,7 +10,7 @@ class CreatePolicyBindingsShrinkRequest(DaraModel):
         policy_binding_list_shrink: str = None,
         policy_id: str = None,
     ):
-        # The list of policy bindings.
+        # The policy binding list.
         self.policy_binding_list_shrink = policy_binding_list_shrink
         # The policy ID.
         self.policy_id = policy_id

@@ -88,13 +88,13 @@ class UpdatePolicyV2RequestRules(DaraModel):
         tag_filters: List[main_models.UpdatePolicyV2RequestRulesTagFilters] = None,
         vault_id: str = None,
     ):
-        # This parameter is required only when **RuleType** is set to **TRANSITION**. The number of days after which the backup is converted to archive storage. Unit: days.
+        # This parameter is required only when **RuleType** is set to **TRANSITION**. The number of days after which backups are transitioned to archive storage. Unit: days.
         self.archive_days = archive_days
-        # This parameter is required only when **RuleType** is set to **BACKUP**. The backup type. Set the value to **COMPLETE**, which indicates full backup.
+        # This parameter is required only when **RuleType** is set to **BACKUP**. The backup type. A value of **COMPLETE** indicates a full backup.
         self.backup_type = backup_type
-        # This parameter is required only when **RuleType** is set to **TRANSITION**. The number of days after which the backup is converted to cold archive storage. Unit: days.
+        # This parameter is required only when **RuleType** is set to **TRANSITION**. The number of days after which backups are transitioned to cold archive storage. Unit: days.
         self.cold_archive_days = cold_archive_days
-        # This parameter is required only when **RuleType** is set to **TAG**. The data source filter rules.
+        # This parameter is required only when **RuleType** is set to **TAG**. The data source filtering rules.
         self.data_source_filters = data_source_filters
         # This parameter is required only when **PolicyType** is set to **UDM_ECS_ONLY** and **RuleType** is set to **SECURITY**. Specifies whether to enable backup locking.
         self.immutable = immutable
@@ -105,30 +105,30 @@ class UpdatePolicyV2RequestRules(DaraModel):
         # This parameter is required only when **RuleType** is set to **REPLICATION**. The ID of the destination region for replication.
         self.replication_region_id = replication_region_id
         # This parameter is required only when **RuleType** is set to **TRANSITION** or **REPLICATION**.
-        # - If **RuleType** is set to **TRANSITION**: the retention period of the backup. Minimum value: 1. Unit: days.
-        # - If **RuleType** is set to **REPLICATION**: the retention period of the cross-region backup. Minimum value: 1. Unit: days.
+        # - If **RuleType** is set to **TRANSITION**: the retention period of backups. The minimum value is 1. Unit: days.
+        # - If **RuleType** is set to **REPLICATION**: the retention period for cross-region backups. The minimum value is 1. Unit: days.
         self.retention = retention
         # This parameter is required only when **RuleType** is set to **TRANSITION**. The special retention rules.
         self.retention_rules = retention_rules
         # The rule ID.
         self.rule_id = rule_id
-        # The rule type. Each policy must have at least one **BACKUP** rule and exactly one **TRANSITION** rule. Valid values:
+        # The rule type. Each policy must contain at least one **BACKUP** rule and exactly one **TRANSITION** rule. Valid values:
         # - **BACKUP**: backup rule.
         # - **TRANSITION**: lifecycle rule.
         # - **REPLICATION**: replication rule.
         self.rule_type = rule_type
-        # This parameter is required only when **RuleType** is set to **BACKUP**. The backup schedule settings. Supported formats:
-        # - `I|{startTime}|{interval}`: specifies that a backup job is run at the {interval} from the {startTime}. Example: `I|1631685600|P1D` specifies that a backup job is run once a day starting from 2021-09-15 14:00:00.
+        # This parameter is required only when **RuleType** is set to **BACKUP**. The backup schedule. Valid formats:
+        # - `I|{startTime}|{interval}`: executes a backup job at an interval of {interval} starting from {startTime}. For example, `I|1631685600|P1D` indicates that a backup is executed every day starting from 14:00:00 on September 15, 2021.
         # 
-        #   * startTime: the start time of the backup. This value is a UNIX timestamp. Unit: seconds.
-        #   * interval: the ISO 8601 time interval. Example: `PT1H` specifies an interval of one hour. `P1D` specifies an interval of one day.
-        # - `C|{startTime}|{crontab}`: specifies that a backup job is run based on the {crontab} expression from the {startTime}. Example: `C|1631685600|0 0 2 ? * 3,5,7` specifies that a backup job is run at 02:00:00 every Tuesday, Thursday, and Saturday starting from 2021-09-15 14:00:00.
-        #   * startTime: the start time of the backup. This value is a UNIX timestamp. Unit: seconds.
-        #   * crontab: the crontab expression. Example: `0 0 2 ? * 3,5,7` specifies every Tuesday, Thursday, and Saturday at 02:00:00.
+        #   * startTime: the start time of the backup. It is a UNIX timestamp in seconds.
+        #   * interval: the ISO 8601 time interval. For example, `PT1H` indicates an interval of one hour, and `P1D` indicates an interval of one day.
+        # - `C|{startTime}|{crontab}`: executes a backup job based on the {crontab} expression starting from {startTime}. For example, `C|1631685600|0 0 2 ? * 3,5,7` indicates that a backup is executed at 02:00:00 every Tuesday, Thursday, and Saturday starting from 14:00:00 on September 15, 2021.
+        #   * startTime: the start time of the backup. It is a UNIX timestamp in seconds.
+        #   * crontab: the crontab expression. For example, `0 0 2 ? * 3,5,7` indicates 02:00:00 every Tuesday, Thursday, and Saturday.
         # 
-        # Backup jobs for elapsed time periods are not compensated. If the previous backup job is not completed, the next backup job is not triggered.
+        # Missed backup jobs are not compensated. If the previous backup job is not completed, the next backup job is not triggered.
         self.schedule = schedule
-        # This parameter is required only when **RuleType** is set to **TAG**. The resource tag filter rules.
+        # This parameter is required only when **RuleType** is set to **TAG**. The resource tag filtering rules.
         self.tag_filters = tag_filters
         # This parameter is required only when RuleType is set to BACKUP. The backup vault ID.
         self.vault_id = vault_id
@@ -267,7 +267,7 @@ class UpdatePolicyV2RequestRulesTagFilters(DaraModel):
         # The tag key.
         self.key = key
         # The tag matching rule. Valid values:
-        # - **EQUAL**: matches both the tag key and tag value.
+        # - **EQUAL**: matches both the tag key and the tag value.
         # - **NOT**: matches the tag key but not the tag value.
         self.operator = operator
         # The tag value. An empty value indicates any value.
@@ -312,14 +312,14 @@ class UpdatePolicyV2RequestRulesRetentionRules(DaraModel):
         retention: int = None,
         which_snapshot: int = None,
     ):
-        # The type of the special retention rule. Valid values:
+        # The special retention rule type. Valid values:
         # - **WEEKLY**: weekly backup.
         # - **MONTHLY**: monthly backup.
         # - **YEARLY**: yearly backup.
         self.advanced_retention_type = advanced_retention_type
-        # The special retention period of the backup. Minimum value: 1. Unit: days.
+        # The special retention period for the backup. The minimum value is 1. Unit: days.
         self.retention = retention
-        # The backup to which the rule applies. Currently, only the first backup is supported. Set the value to 1.
+        # The sequence number of the backup to which the rule applies. Currently, only the first backup is supported. Set the value to 1.
         self.which_snapshot = which_snapshot
 
     def validate(self):
@@ -362,16 +362,19 @@ class UpdatePolicyV2RequestRulesDataSourceFilters(DaraModel):
         data_source_ids: List[str] = None,
         source_type: str = None,
     ):
+        # The account scope to which the policy applies.
         self.account_scope = account_scope
+        # The list of account information in the data source filtering conditions.
         self.accounts = accounts
-        # Deprecated.
+        # **[Deprecated]**
         self.data_source_ids = data_source_ids
         # The data source type. Valid values:
         # - **UDM_ECS**: ECS instance backup. This data source type is supported only when **RuleType** is set to **UDM_ECS_ONLY**.
         # - **OSS**: OSS backup. This data source type is supported only when **RuleType** is set to **STANDARD**.
         # - **NAS**: Alibaba Cloud NAS backup. This data source type is supported only when **RuleType** is set to **STANDARD**.
-        # - **ECS_FILE**: ECS File Backup Essential Edition. This data source type is supported only when **RuleType** is set to **STANDARD**.
+        # - **ECS_FILE**: ECS File Backup Standard Edition. This data source type is supported only when **RuleType** is set to **STANDARD**.
         # - **OTS**: Tablestore backup. This data source type is supported only when **RuleType** is set to **STANDARD**.
+        # - **CPFS**: agentless CPFS backup. This data source type is supported only when **RuleType** is set to **STANDARD**.
         self.source_type = source_type
 
     def validate(self):
@@ -427,8 +430,11 @@ class UpdatePolicyV2RequestRulesDataSourceFiltersAccounts(DaraModel):
         cross_account_type: str = None,
         cross_account_user_id: int = None,
     ):
+        # The name of the RAM role created in the account that owns the resources to be backed up.
         self.cross_account_role_name = cross_account_role_name
+        # The account association type, which is used to distinguish between the current account and cross-account scenarios.
         self.cross_account_type = cross_account_type
+        # The Alibaba Cloud account ID of the account that owns the resources to be backed up.
         self.cross_account_user_id = cross_account_user_id
 
     def validate(self):

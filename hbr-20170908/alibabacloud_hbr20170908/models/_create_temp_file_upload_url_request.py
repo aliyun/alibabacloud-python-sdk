@@ -9,7 +9,7 @@ class CreateTempFileUploadUrlRequest(DaraModel):
         self,
         file_name: str = None,
     ):
-        # The name of the file to be uploaded.
+        # The name of the file to upload.
         # 
         # This parameter is required.
         self.file_name = file_name

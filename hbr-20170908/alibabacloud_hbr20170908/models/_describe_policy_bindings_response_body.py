@@ -19,22 +19,19 @@ class DescribePolicyBindingsResponseBody(DaraModel):
         success: bool = None,
         total_count: int = None,
     ):
-        # The response code. 200 indicates success.
+        # The return code. A value of 200 indicates success.
         self.code = code
-        # The number of results for each query.
-        # 
-        # Valid values: 10 to 100. Default value: 10.
+        # The number of results returned per query. Valid values: 10 to 100. Default value: 10.
         self.max_results = max_results
-        # The returned message. "successful" is returned for success. An error message is returned for failure.
+        # The return message. "successful" is returned for successful requests, and specific error messages are returned for failed requests.
         self.message = message
-        # The token required to obtain the next page of policy-data source bindings.
+        # The token used to retrieve the next page of policy and data source bindings.
         self.next_token = next_token
         # The list of policy bindings.
         self.policy_bindings = policy_bindings
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
-        # 
+        # Indicates whether the request is successful. Valid values:
         # - true: Successful.
         # - false: Failed.
         self.success = success
@@ -135,29 +132,29 @@ class DescribePolicyBindingsResponseBodyPolicyBindings(DaraModel):
     ):
         # The advanced options.
         self.advanced_options = advanced_options
-        # Indicates whether the resource is automatically associated through a backup policy resource tag.
+        # Indicates whether the resource is automatically associated through the resource tags of the backup policy.
         self.created_by_tag = created_by_tag
-        # The creation time. UNIX timestamp, in seconds.
+        # The creation time. The value is a UNIX timestamp in seconds.
         self.created_time = created_time
-        # The RAM role name created in the source account for cross-account backup.
+        # The name of the RAM role created in the source account for cross-account backup.
         self.cross_account_role_name = cross_account_role_name
         # The cross-account backup type. Valid values: 
-        # - SELF_ACCOUNT: backup within the current account.
-        # - CROSS_ACCOUNT: cross-account backup.
+        # - SELF_ACCOUNT: Same-account backup.
+        # - CROSS_ACCOUNT: Cross-account backup.
         self.cross_account_type = cross_account_type
         # The ID of the source account for cross-account backup.
         self.cross_account_user_id = cross_account_user_id
         # The data source ID.
         self.data_source_id = data_source_id
-        # Indicates whether the policy is effective for the data source.
-        # - true: paused.
-        # - false: not paused.
+        # Specifies whether the policy is disabled for the data source. Valid values:
+        # - true: Disabled.
+        # - false: Enabled.
         self.disabled = disabled
-        # This parameter is required only when **SourceType** is set to **ECS_FILE** or **File**. Specifies the file types to exclude from backup. All files of these types are not backed up. Maximum of 255 characters.
+        # The file types to exclude from the backup. All files of these types are excluded. This parameter is required only when **SourceType** is set to **ECS_FILE** or **File**. The value can be up to 255 characters in length.
         self.exclude = exclude
         # The matched tag rules.
         self.hit_tags = hit_tags
-        # This parameter is required only when **SourceType** is set to **ECS_FILE** or **File**. Specifies the file types to back up. All files of these types are backed up. Maximum of 255 characters.
+        # The file types to include in the backup. All files of these types are backed up. This parameter is required only when **SourceType** is set to **ECS_FILE** or **File**. The value can be up to 255 characters in length.
         self.include = include
         # The description of the policy binding.
         self.policy_binding_description = policy_binding_description
@@ -165,26 +162,27 @@ class DescribePolicyBindingsResponseBodyPolicyBindings(DaraModel):
         self.policy_binding_id = policy_binding_id
         # The policy ID.
         self.policy_id = policy_id
-        # - If SourceType is set to **OSS**, this parameter specifies the prefix to back up. If not specified, the entire Bucket root directory is backed up.
-        # - If SourceType is set to **ECS_FILE** or **File**, this parameter specifies the file directory to back up. If not specified, all directories are backed up.
+        # The backup source.
+        # - If **SourceType** is set to **OSS**, this parameter specifies the prefix to back up. If this parameter is not specified, the root directory of the entire bucket is backed up.
+        # - If **SourceType** is set to **ECS_FILE** or **File**, this parameter specifies the file directory to back up. If this parameter is not specified, all directories are backed up.
         self.source = source
         # The data source type. Valid values:
         # - **UDM_ECS**: ECS instance backup.
         # - **OSS**: OSS backup.
         # - **NAS**: Alibaba Cloud NAS backup.
         # - **COMMON_NAS**: On-premises NAS backup.
-        # - **ECS_FILE**: ECS File Backup Essential Edition.
+        # - **ECS_FILE**: ECS File Backup Standard Edition.
         # - **File**: On-premises file backup.
         # - **COMMON_FILE_SYSTEM**: CPFS backup.
         # - **OTS**: Tablestore backup.
+        # - **CPFS**: Agentless CPFS backup.
         self.source_type = source_type
-        # This parameter is required only when **SourceType** is set to **ECS_FILE** or **File**. Specifies the backup traffic control. Format: `{start}{end}{bandwidth}`. Multiple traffic control configurations are separated by delimiters, and configuration times cannot overlap.
-        # 
-        # - **start**: start hour.
-        # - **end**: end hour.
-        # - **bandwidth**: rate limit, in KB/s.
+        # The backup traffic throttling. This parameter is required only when **SourceType** is set to **ECS_FILE** or **File**. The format is `{start}{end}{bandwidth}`. Multiple throttling configurations are separated by delimiters, and the configured time ranges cannot overlap.
+        # - **start**: The start hour.
+        # - **end**: The end hour.
+        # - **bandwidth**: The bandwidth limit, in KB/s.
         self.speed_limit = speed_limit
-        # The update time. UNIX timestamp, in seconds.
+        # The update time. The value is a UNIX timestamp in seconds.
         self.updated_time = updated_time
 
     def validate(self):
@@ -329,9 +327,9 @@ class DescribePolicyBindingsResponseBodyPolicyBindingsHitTags(DaraModel):
     ):
         # The tag key.
         self.key = key
-        # The tag matching rule.
-        # - **EQUAL**: Matches both the tag key and tag value.
-        # - **NOT**: Matches the tag key but does not match the tag value.
+        # The tag matching rule. Valid values:
+        # - **EQUAL**: Matches both the tag key and the tag value.
+        # - **NOT**: Matches the tag key but not the tag value.
         self.operator = operator
         # The tag value.
         self.value = value
@@ -379,7 +377,7 @@ class DescribePolicyBindingsResponseBodyPolicyBindingsAdvancedOptions(DaraModel)
     ):
         # The advanced options for large-scale file system backup.
         self.common_file_system_detail = common_file_system_detail
-        # The advanced options for on-premises NAS.
+        # The advanced options for on-premises NAS backup.
         self.common_nas_detail = common_nas_detail
         # The advanced options for file backup.
         self.file_detail = file_detail
@@ -461,31 +459,30 @@ class DescribePolicyBindingsResponseBodyPolicyBindingsAdvancedOptionsUdmDetail(D
         snapshot_group: bool = None,
         timeout_in_seconds: int = None,
     ):
-        # Specifies whether to create an application-consistent snapshot. Creating an application-consistent snapshot is supported only when all cloud disk types are ESSD.
+        # Specifies whether to enable application consistency. You can enable application consistency for snapshots only when all cloud disks are ESSDs.
         self.app_consistent = app_consistent
-        # The custom KMS key ID in the destination region. If this field is not empty and cross-region replication is enabled, this key is used to encrypt the cross-region replication.
+        # The ID of the custom KMS key in the destination region. If this field is not empty and cross-region replication is enabled, this key is used to encrypt the cross-region replication data.
         self.destination_kms_key_id = destination_kms_key_id
-        # The list of cloud disk IDs that need to be protected. This value is empty when all cloud disks are protected.
+        # The list of cloud disk IDs to be protected. This value is empty when all cloud disks are protected.
         self.disk_id_list = disk_id_list
-        # This parameter is required only when **AppConsistent** is set to **true**. Specifies whether to use the Linux FsFreeze mechanism to ensure the file system is in read consistency before creating an application-consistent snapshot. Default value: true.
+        # Specifies whether to use the Linux FsFreeze mechanism to ensure read consistency of the file system before creating an application-consistent snapshot. This parameter is required only when **AppConsistent** is set to **true**. Default value: true.
         self.enable_fs_freeze = enable_fs_freeze
-        # This parameter is required only when **AppConsistent** is set to **true**. Specifies whether to create an application-consistent snapshot:
+        # Specifies whether to create an application-consistent snapshot. This parameter is required only when **AppConsistent** is set to **true**. Valid values:
         # - true: Creates an application-consistent snapshot.
         # - false: Creates a file system-consistent snapshot.
-        # 
         # Default value: true.
         self.enable_writers = enable_writers
-        # The list of cloud disk IDs that do not need to be protected. This parameter is ignored when DiskIdList is not empty.
+        # The list of cloud disk IDs that do not need to be protected. This parameter is ignored if DiskIdList is not empty.
         self.exclude_disk_id_list = exclude_disk_id_list
-        # This parameter is required only when **AppConsistent** is set to **true**. The path of the post-thaw script to execute after creating an application-consistent snapshot.
+        # The path of the post-thaw script executed after creating an application-consistent snapshot. This parameter is required only when **AppConsistent** is set to **true**.
         self.post_script_path = post_script_path
-        # This parameter is required only when **AppConsistent** is set to **true**. The path of the pre-freeze script to execute before creating an application-consistent snapshot.
+        # The path of the pre-freeze script executed before creating an application-consistent snapshot. This parameter is required only when **AppConsistent** is set to **true**.
         self.pre_script_path = pre_script_path
-        # This parameter is required only when **AppConsistent** is set to **true**. The RAM role name required for creating application-consistent snapshots.
+        # The name of the RAM role configured for creating application-consistent snapshots. This parameter is required only when **AppConsistent** is set to **true**.
         self.ram_role_name = ram_role_name
-        # Specifies whether to create a snapshot-consistent group. Creating a snapshot-consistent group is supported only when all cloud disk types are ESSD.
+        # Specifies whether to create a snapshot-consistent group. You can create a snapshot-consistent group only when all cloud disks are ESSDs.
         self.snapshot_group = snapshot_group
-        # This parameter is required only when **AppConsistent** is set to **true**. The I/O freeze timeout period. Unit: seconds. Default value: 30.
+        # The I/O freeze timeout period. Unit: seconds. This parameter is required only when **AppConsistent** is set to **true**. Default value: 30.
         self.timeout_in_seconds = timeout_in_seconds
 
     def validate(self):
@@ -575,16 +572,16 @@ class DescribePolicyBindingsResponseBodyPolicyBindingsAdvancedOptionsOssDetail(D
         inventory_cleanup_policy: str = None,
         inventory_id: str = None,
     ):
-        # Specifies whether to exclude archive objects from task statistics and failed file lists.
+        # Excludes archive objects from task statistics and failed file lists.
         self.ignore_archive_object = ignore_archive_object
-        # Specifies whether to delete inventory files after backup. This parameter is valid only when OSS inventory is used. Valid values:
-        # - **NO_CLEANUP**: Do not delete.
-        # - **DELETE_CURRENT**: Delete the current file.
-        # - **DELETE_CURRENT_AND_PREVIOUS**: Delete all files.
+        # Specifies whether to delete the inventory file after the backup. This parameter is valid only when an OSS inventory is used. Valid values:
+        # - **NO_CLEANUP**: Does not delete the file.
+        # - **DELETE_CURRENT**: Deletes the current file.
+        # - **DELETE_CURRENT_AND_PREVIOUS**: Deletes all files.
         self.inventory_cleanup_policy = inventory_cleanup_policy
-        # The OSS inventory name. If this value is not empty, the OSS inventory is used for performance tuning.
-        # - Using an inventory to improve incremental performance is recommended when backing up more than 100 million OSS objects. Storage fees generated by inventory files are charged separately by OSS.
-        # - OSS inventory files take time to generate. Backup may fail before the OSS inventory file is generated. Wait for the next cycle to execute.
+        # The name of the OSS inventory. If this value is not empty, the OSS inventory is used for performance tuning.
+        # - We recommend that you use an inventory to improve incremental backup performance when backing up more than 100 million OSS objects. Storage fees generated by inventory files are charged separately by OSS.
+        # - It takes time to generate an OSS inventory file. Backups may fail before the inventory file is generated. You can wait for the next backup cycle.
         self.inventory_id = inventory_id
 
     def validate(self):
@@ -625,11 +622,11 @@ class DescribePolicyBindingsResponseBodyPolicyBindingsAdvancedOptionsFileDetail(
         adv_policy: bool = None,
         use_vss: bool = None,
     ):
-        # Specifies whether to use an advanced policy. Valid values:
+        # Specifies whether to use the advanced policy. Valid values:
         # - **true**: Used.
         # - **false**: Not used.
         self.adv_policy = adv_policy
-        # Specifies whether to enable the Volume Shadow Copy Service (VSS) feature (Windows). Valid values:
+        # Specifies whether to enable the Volume Shadow Copy Service (VSS) feature for Windows. Valid values:
         # - **true**: Enabled.
         # - **false**: Disabled.
         self.use_vss = use_vss

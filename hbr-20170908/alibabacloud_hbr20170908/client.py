@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import Dict
 
+from alibabacloud_gateway_pop.client import Client as GatewayClientClient
 from alibabacloud_hbr20170908 import models as main_models
 from alibabacloud_tea_openapi import utils_models as open_api_util_models
 from alibabacloud_tea_openapi.client import Client as OpenApiClient
@@ -21,6 +22,9 @@ class Client(OpenApiClient):
         config: open_api_util_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'hbr'
+        gateway_client = GatewayClientClient()
+        self._spi = gateway_client
         self._endpoint_rule = 'regional'
         self._endpoint_map = {
             'ap-northeast-2-pop': 'hbr.aliyuncs.com',
@@ -6471,6 +6475,8 @@ class Client(OpenApiClient):
     ) -> main_models.ExecutePolicyV2Response:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.all):
+            query['All'] = request.all
         if not DaraCore.is_null(request.rule_id):
             query['RuleId'] = request.rule_id
         if not DaraCore.is_null(request.source_type):
@@ -6507,6 +6513,8 @@ class Client(OpenApiClient):
     ) -> main_models.ExecutePolicyV2Response:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.all):
+            query['All'] = request.all
         if not DaraCore.is_null(request.rule_id):
             query['RuleId'] = request.rule_id
         if not DaraCore.is_null(request.source_type):

@@ -12,17 +12,16 @@ class UpdateBackupPlanResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The return code. A value of 200 indicates that the request was successful.
+        # The HTTP status code. A value of 200 indicates that the request is successful.
         self.code = code
-        # The message returned. If the request is successful, \\`successful\\` is returned. If the request fails, an error message is returned.
+        # The returned message. If the request is successful, "successful" is returned. If an error occurs, the corresponding error message is returned.
         self.message = message
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful. Valid values:
         # 
-        # - true: The request was successful.
-        # 
-        # - false: The request failed.
+        # - true: The request is successful.
+        # - false: The request fails.
         self.success = success
 
     def validate(self):

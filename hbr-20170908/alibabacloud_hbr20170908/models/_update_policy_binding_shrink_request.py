@@ -24,13 +24,13 @@ class UpdatePolicyBindingShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.data_source_id = data_source_id
-        # Specifies whether the policy is suspended for the data source.
+        # Specifies whether the policy is suspended for the data source. Valid values:
         # - true: Suspended.
         # - false: Not suspended.
         self.disabled = disabled
-        # This parameter is valid only when **SourceType** is set to **ECS_FILE**, **File**, **NAS**, **COMMON_NAS**, or **COMMON_FILE_SYSTEM**. Specifies the file types to back up. All files of these types are backed up. The value can be up to 255 characters in length.
+        # The file types to back up. This parameter is available when **SourceType** is set to **ECS_FILE**, **File**, **NAS**, **COMMON_NAS**, **COMMON_FILE_SYSTEM**, or **CPFS**. All files of the specified types are backed up. The value can be up to 255 characters in length.
         self.exclude = exclude
-        # This parameter is valid only when **SourceType** is set to **ECS_FILE**, **File**, **NAS**, **COMMON_NAS**, or **COMMON_FILE_SYSTEM**. Specifies the file types to back up. All files of these types are backed up. The value can be up to 255 characters in length.
+        # The file types to back up. This parameter is available when **SourceType** is set to **ECS_FILE**, **File**, **NAS**, **COMMON_NAS**, **COMMON_FILE_SYSTEM**, or **CPFS**. All files of the specified types are backed up. The value can be up to 255 characters in length.
         self.include = include
         # The description of the policy binding.
         self.policy_binding_description = policy_binding_description
@@ -38,31 +38,34 @@ class UpdatePolicyBindingShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.policy_id = policy_id
-        # The meaning varies depending on the SourceType value:
-        # - **OSS**: The prefix to back up. If not specified, the entire root directory of the bucket is backed up. Only a single prefix is supported. To back up /backup, set this parameter to /backup.
-        # - **ECS_FILE**: The file directories to back up. If not specified, all directories are backed up. Multiple directories are supported. To back up files in /a and /b, set this parameter to ["/a", "/b"].
-        # - **File**: The file directories to back up. If not specified, all directories are backed up. Multiple directories are supported. To back up files in /a and /b, set this parameter to ["/a", "/b"].
-        # - **COMMON_FILE_SYSTEM**: Required. The source paths to back up. Multiple paths are supported. To back up /a and /b, set this parameter to ["/a", "/b"]. To back up the root path, set this parameter to ["/"].
-        # - **COMMON_NAS**: Required. The source path to back up. Only a single path is supported. To back up /a, set this parameter to ["/a"]. To back up the root path, set this parameter to ["/"].
-        # - **OTS**: The list of data tables to back up. If not specified, all data tables are backed up. Multiple data tables are supported. To back up data tables a and b, set this parameter to ["a", "b"].
+        # The source path or object to back up. The meaning varies based on the value of SourceType.
+        # - **OSS**: The prefix to back up. If not specified, the entire root directory of the bucket is backed up. Only a single prefix is supported. To back up objects with the data prefix, enter data instead of /data.
+        # - **ECS_FILE**: The file directories to back up. If not specified, all directories are backed up. Multiple directories can be specified at the same time. To back up files in the /a and /b directories, enter ["/a", "/b"].
+        # - **File**: The file directories to back up. If not specified, all directories are backed up. Multiple directories can be specified at the same time. To back up files in the /a and /b directories, enter ["/a", "/b"].
+        # - **COMMON_FILE_SYSTEM**: Required. The backup paths. Multiple paths can be specified at the same time. To back up the /a and /b paths, enter ["/a", "/b"]. To back up the root path, enter ["/"].
+        # - **COMMON_NAS**: Required. The backup path. Only a single path is supported. To back up the /a path, enter ["/a"]. To back up the root path, enter ["/"].
+        # - **NAS**: Required. The backup path. Only a single path is supported. To back up the /a path, enter /a. To back up the root path, enter /.
+        # - **OTS**: The data tables to back up. If not specified, all data tables are backed up. Multiple data tables can be specified at the same time. To back up data table a and data table b, enter ["a", "b"].
+        # - **CPFS**: Required. The backup paths. Multiple paths can be specified at the same time. To back up the /a and /b paths, enter ["/a", "/b"]. To back up the root path, enter ["/"].
         self.source = source
         # The data source type. Valid values:
         # - **UDM_ECS**: ECS instance backup.
         # - **OSS**: OSS backup.
         # - **NAS**: Alibaba Cloud NAS backup.
         # - **COMMON_NAS**: On-premises NAS backup.
-        # - **ECS_FILE**: ECS File Backup Essential Edition.
+        # - **ECS_FILE**: ECS File Backup Standard Edition.
         # - **File**: On-premises file backup.
-        # - **COMMON_FILE_SYSTEM**: CPFS backup.
+        # - **COMMON_FILE_SYSTEM**: CPFS agent-based backup.
         # - **OTS**: Tablestore backup.
+        # - **CPFS**: CPFS agentless backup.
         # 
         # This parameter is required.
         self.source_type = source_type
-        # This parameter is required only when **SourceType** is set to **ECS_FILE** or **File**. Specifies the backup traffic control. The format is `{start}{end}{bandwidth}`. Multiple traffic control configurations are separated by delimiters, and the time ranges cannot overlap.
+        # The backup traffic throttling. This parameter is required when **SourceType** is set to **ECS_FILE** or **File**. The format is `{start}{end}{bandwidth}`. Multiple traffic throttling configurations are separated by commas, and the configured time periods cannot overlap.
         # 
         # - **start**: The start hour.
         # - **end**: The end hour.
-        # - **bandwidth**: The rate limit, in KB/s.
+        # - **bandwidth**: The bandwidth limit. Unit: KB/s.
         self.speed_limit = speed_limit
 
     def validate(self):

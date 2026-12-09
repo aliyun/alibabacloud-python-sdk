@@ -17,12 +17,12 @@ class CreatePolicyV2ShrinkRequest(DaraModel):
         # The policy name.
         self.policy_name = policy_name
         # The policy type. Valid values:
-        # - **STANDARD**: general backup policy. Supports backing up data sources other than ECS instances.
-        # - **UDM_ECS_ONLY**: ECS instance backup policy. Supports backing up only ECS instances.
+        # - **STANDARD**: general backup policy that supports backing up data sources other than ECS instances.
+        # - **UDM_ECS_ONLY**: ECS instance backup policy that supports backing up only ECS instances.
         # 
         # If you do not specify the policy type, Cloud Backup automatically sets the policy type based on whether a backup vault is specified in the policy rules:
-        # - A backup vault is specified in the policy rules: **STANDARD**
-        # - No backup vault is specified in the policy rules: **UDM_ECS_ONLY**
+        # - If a backup vault is specified in the policy rules: **STANDARD**.
+        # - If no backup vault is specified in the policy rules: **UDM_ECS_ONLY**.
         self.policy_type = policy_type
         # The list of policy rules.
         self.rules_shrink = rules_shrink

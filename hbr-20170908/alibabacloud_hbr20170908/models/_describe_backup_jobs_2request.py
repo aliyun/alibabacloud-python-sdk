@@ -17,39 +17,32 @@ class DescribeBackupJobs2Request(DaraModel):
         sort_direction: str = None,
         source_type: str = None,
     ):
-        # The edition. Valid values: BASIC and STANDARD. The default value is STANDARD.
+        # The edition type. Valid values: BASIC and STANDARD. Default value: STANDARD.
         self.edition = edition
-        # The key-value pairs of the filter.
+        # The key-value pairs in the query filter.
         self.filters = filters
-        # The page number. Pages start from page 1. The default value is 1.
+        # The page number. Pages start from 1. Default value: 1.
         self.page_number = page_number
-        # The number of entries per page. Valid values: 1 to 99. The default value is 10.
+        # The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.
         self.page_size = page_size
         # The sort direction. Valid values:
         # 
         # - **ASCEND**: Ascending order.
-        # 
-        # - **DESCEND** (Default): Descending order.
+        # - **DESCEND**: Descending order. This is the default value.
         self.sort_direction = sort_direction
-        # The type of the data source. Valid values:
+        # The data source type. Valid values:
         # 
-        # - **ECS_FILE**: Backs up Elastic Compute Service (ECS) files.
-        # 
-        # - **OSS**: Backs up Alibaba Cloud Object Storage Service (OSS) buckets.
-        # 
-        # - **NAS**: Backs up Alibaba Cloud Apsara File Storage NAS (NAS) file systems.
-        # 
-        # - **OTS**: Backs up Alibaba Cloud Tablestore instances.
-        # 
-        # - **UDM_ECS**: Backs up entire ECS instances.
-        # 
-        # - **UDM_ECS_DISK**: A sub-task for disk backup in an ECS instance backup job.
-        # 
-        # - **COMMON_NAS**: A generic NAS data source. This includes archive NAS and on-premises NAS data sources. Use the Values parameter of Filters to specify the data source type.
-        # 
-        # - **File**: Backs up on-premises files.
-        # 
+        # - **ECS_FILE**: ECS File Backup.
+        # - **OSS**: Alibaba Cloud OSS.
+        # - **NAS**: Alibaba Cloud NAS.
+        # - **OTS**: Alibaba Cloud OTS.
+        # - **UDM_ECS**: ECS instances.
+        # - **UDM_ECS_DISK**: Cloud disk backup sub-nodes for ECS instance backups.
+        # - **COMMON_NAS**: General NAS data sources, including archive NAS data sources and on-premises NAS data sources. You must use the Values parameter of Filters to specify the data source type.
+        # - **File**: On-premises File Backup.
         # - **SYNC**: Data synchronization.
+        # - **COMMON_FILE_SYSTEM**: CPFS backup with agents.
+        # - **CPFS**: Agentless CPFS backup.
         self.source_type = source_type
 
     def validate(self):
@@ -117,55 +110,36 @@ class DescribeBackupJobs2RequestFilters(DaraModel):
         operator: str = None,
         values: List[str] = None,
     ):
-        # The key of the filter. Valid values:
+        # The key in the query filter. Valid values:
         # 
         # - **RegionId**: The region ID.
-        # 
         # - **PlanId**: The backup plan ID.
-        # 
         # - **JobId**: The backup job ID.
-        # 
-        # - **VaultId**: The repository ID.
-        # 
+        # - **VaultId**: The vault ID.
         # - **InstanceId**: The ECS instance ID.
-        # 
-        # - **Bucket**: The name of the OSS bucket.
-        # 
+        # - **Bucket**: The OSS bucket name.
         # - **FileSystemId**: The file system ID.
-        # 
         # - **Status**: The job status.
-        # 
         # - **CreatedTime**: The start time of the job.
-        # 
         # - **CompleteTime**: The end time of the job.
-        # 
-        # - **InstanceName**: The name of the Tablestore instance.
-        # 
-        # - **BackupType**: The backup job. This parameter is required only when SourceType is set to COMMON_NAS.
-        # 
-        # - **ParentId**: The ID of the parent job. This parameter is required when you query sub-tasks. For example, if you set SourceType to UDM_ECS_DISK, you must specify the ID of the UDM_ECS job.
+        # - **InstanceName**: The Tablestore instance name.
+        # - **BackupType**: The backup job type. This parameter is required only when SourceType is set to COMMON_NAS.
+        # - **ParentId**: The ID of the parent job. This parameter is required when you query subtasks. For example, when SourceType is set to UDM_ECS_DISK, you must specify the ID of a UDM_ECS job.
         self.key = key
-        # The matching operator. The default value is IN. This parameter specifies the operator to use for matching the Key and Value. Valid values:
+        # The matching mode. Default value: IN. This parameter specifies the matching operator for the key and value in the filter. Valid values:
         # 
         # - **EQUAL**: Equal to.
-        # 
         # - **NOT_EQUAL**: Not equal to.
-        # 
         # - **GREATER_THAN**: Greater than.
-        # 
         # - **GREATER_THAN_OR_EQUAL**: Greater than or equal to.
-        # 
         # - **LESS_THAN**: Less than.
-        # 
         # - **LESS_THAN_OR_EQUAL**: Less than or equal to.
+        # - **BETWEEN**: Between. The value is a JSON array in the `[lower bound, upper bound]` format.
+        # - **IN**: In. The value is an array.
         # 
-        # - **BETWEEN**: The value is a JSON array in the format of `[start,end]`.
-        # 
-        # - **IN**: The value is an array.
-        # 
-        # > The IN operator is not supported when you use **CompleteTime** as the key for a query.
+        # > When you use **CompleteTime** as the key, the IN operator is not supported.
         self.operator = operator
-        # The value of the filter.
+        # The values of the query filter.
         self.values = values
 
     def validate(self):

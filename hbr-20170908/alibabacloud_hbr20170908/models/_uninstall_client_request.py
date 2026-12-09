@@ -11,7 +11,7 @@ class UninstallClientRequest(DaraModel):
         resource_group_id: str = None,
         vault_id: str = None,
     ):
-        # The ID of the HBR client.
+        # The ID of the backup client.
         # 
         # This parameter is required.
         self.client_id = client_id

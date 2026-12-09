@@ -12,17 +12,15 @@ class InstallBackupClientsShrinkRequest(DaraModel):
         cross_account_user_id: int = None,
         instance_ids_shrink: str = None,
     ):
-        # The name of the RAM role that is created in the source account for cross-account backup.
+        # The name of the RAM role created in the source account for cross-account backup.
         self.cross_account_role_name = cross_account_role_name
-        # The type of cross-account backup. Valid values:
-        # 
-        # - SELF_ACCOUNT: Backs up data within the current account.
-        # 
-        # - CROSS_ACCOUNT: Backs up data across accounts.
+        # The cross-account backup type. Valid values: 
+        # - SELF_ACCOUNT: backup within the current account 
+        # - CROSS_ACCOUNT: cross-account backup
         self.cross_account_type = cross_account_type
-        # The ID of the source account that is used for cross-account backup.
+        # The ID of the source account used for cross-account backup.
         self.cross_account_user_id = cross_account_user_id
-        # The IDs of the ECS instances. You can specify a maximum of 20 instance IDs.
+        # The IDs of the ECS instances. Up to 20 instance IDs are supported.
         # 
         # This parameter is required.
         self.instance_ids_shrink = instance_ids_shrink

@@ -13,18 +13,17 @@ class StartHanaDatabaseAsyncResponseBody(DaraModel):
         success: bool = None,
         task_id: str = None,
     ):
-        # The response code. The status code 200 indicates that the request was successful.
+        # The return code. A value of 200 indicates success.
         self.code = code
-        # The returned message. If the request was successful, "successful" is returned. If the request failed, an error message is returned.
+        # The returned message. If the call is successful, "successful" is returned. If an error occurs, the corresponding error message is returned.
         self.message = message
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
-        # 
-        # *   true
-        # *   false
+        # Indicates whether the request is successful. Valid values:
+        # - true: Successful.
+        # - false: Failed.
         self.success = success
-        # The ID of the job that is used to initialize the backup vault. You can call the DescribeTask operation to query the job status.
+        # The ID of the backup vault initialization task. You can call the DescribeTask operation to query the task status.
         self.task_id = task_id
 
     def validate(self):

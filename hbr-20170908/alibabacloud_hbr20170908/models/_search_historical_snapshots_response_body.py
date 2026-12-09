@@ -19,18 +19,18 @@ class SearchHistoricalSnapshotsResponseBody(DaraModel):
         success: bool = None,
         total_count: int = None,
     ):
-        # The response code. A value of 200 indicates success.
+        # The return code. 200 indicates success.
         self.code = code
         # The number of historical snapshots displayed on the current page.
         self.limit = limit
-        # The returned message. The value "successful" is returned for successful requests. An error message is returned for failed requests.
+        # The return message. successful is returned for successful requests, and an error message is returned for failed requests.
         self.message = message
-        # The token required to retrieve the next page of snapshots.
+        # The token that is used to retrieve the next page of snapshots.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
         self.snapshots = snapshots
-        # Indicates whether the request was successful.
+        # Indicates whether the request was successful. Valid values:
         # 
         # - true: The request was successful.
         # - false: The request failed.

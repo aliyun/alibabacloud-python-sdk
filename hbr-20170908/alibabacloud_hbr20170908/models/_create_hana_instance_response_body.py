@@ -13,18 +13,18 @@ class CreateHanaInstanceResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The ID of the SAP HANA instance.
+        # The SAP HANA instance ID.
         self.cluster_id = cluster_id
-        # The response code. The status code 200 indicates that the request was successful.
+        # The return code. A value of 200 indicates success.
         self.code = code
-        # The returned message. If the request was successful, "successful" is returned. If the request failed, an error message is returned.
+        # The return message. A value of successful indicates success, and an error message is returned if an error occurs.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
+        # Indicates whether the request is successful. Valid values:
         # 
-        # *   true
-        # *   false
+        # - true: The request is successful.
+        # - false: The request fails.
         self.success = success
 
     def validate(self):

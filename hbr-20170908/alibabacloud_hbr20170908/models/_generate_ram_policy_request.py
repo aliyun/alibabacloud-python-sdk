@@ -12,17 +12,17 @@ class GenerateRamPolicyRequest(DaraModel):
         resource_group_id: str = None,
         vault_id: str = None,
     ):
-        # The type of policy that you want to generate. Valid values:
+        # The type of access policy Settings. Valid values:
         # 
-        # *   BACKUP: the permission to back up data to a backup vault
-        # *   RESTORE: the permission to restore data from a backup vault
+        # - BACKUP: The permissions to back up data to a backup vault.
+        # - RESTORE: The permissions to recover data from a backup vault.
         # 
         # This parameter is required.
         self.action_type = action_type
-        # Specifies whether to generate the policy based on an existing instance-specific rule. Valid values:
+        # Specifies whether the policy is based on existing instance rules. Valid values:
         # 
-        # *   true
-        # *   false
+        # - true: Yes.
+        # - false: No.
         self.require_base_policy = require_base_policy
         # The ID of the resource group.
         self.resource_group_id = resource_group_id

@@ -19,25 +19,24 @@ class DescribeDataSourcesResponseBody(DaraModel):
         success: bool = None,
         total_count: int = None,
     ):
-        # The HTTP status code. A value of 200 indicates success.
+        # The return code. A value of 200 indicates success.
         self.code = code
-        # The data sources.
+        # The list of data sources.
         self.data_sources = data_sources
-        # The response message. The value is "successful" if the request was successful, or an error message if the request failed.
+        # The message returned. If the request is successful, "successful" is returned. If an error occurs, the corresponding error message is returned.
         self.message = message
-        # The page number. Pages start from page 1. Default value: 1.
+        # The page number. Pages start from 1. Default value: 1.
         self.page_number = page_number
-        # The page size. Valid values: 1 to 99. Default value: 10.
+        # The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.
         self.page_size = page_size
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
+        # Indicates whether the request is successful. Valid values:
         # 
-        # - true: The request was successful.
-        # 
-        # - false: The request failed.
+        # - true: The request is successful.
+        # - false: The request fails.
         self.success = success
-        # The total number of returned data sources.
+        # The total number of data sources.
         self.total_count = total_count
 
     def validate(self):
@@ -132,47 +131,45 @@ class DescribeDataSourcesResponseBodyDataSources(DaraModel):
         speed_limit: str = None,
         updated_time: int = None,
     ):
-        # The client group ID used to access the data source.
+        # The ID of the client group used to access the data source.
         self.cluster_id = cluster_id
         # The connection information of the data source, which describes how to access the data source.
         self.connection_info = connection_info
-        # The time when the data source was created. UNIX timestamp in seconds.
+        # The creation time.
         self.created_time = created_time
-        # The data source ID.
+        # The ID of the data source.
         self.data_source_id = data_source_id
-        # The data source name.
+        # The name of the data source.
         self.data_source_name = data_source_name
-        # The data source type.
+        # The type of the data source.
         self.data_source_type = data_source_type
-        # The paths excluded from analysis. Archiving feature only.
+        # The filter that specifies the files to exclude. This parameter is used only for data source analysis in the archiving feature. Do not use it in other scenarios.
         self.exclude = exclude
-        # The paths included in the analysis. Archiving feature only.
+        # The filter that specifies the files to include. This parameter is used only for data source analysis in the archiving feature. Do not use it in other scenarios.
         self.include = include
-        # Whether the index is available. Archiving feature only.
+        # Indicates whether the index is available. This parameter is used only for data source analysis in the archiving feature. Do not use it in other scenarios.
         self.index_available = index_available
         # The index level. Valid values:
         # 
         # - OFF: No index is created.
-        # 
-        # - META: A metadata index is created.
-        # 
-        # - ALL: A full-text index is created. This value is deprecated.
+        # - META: Metadata index.
+        # - ALL: Full-text index. **[Deprecated]**
         self.index_level = index_level
-        # The time when the index was last updated. UNIX timestamp in seconds. Archiving feature only.
+        # The index update time. This parameter is used only for data source analysis in the archiving feature. Do not use it in other scenarios.
         self.index_update_time = index_update_time
-        # Whether an index is being built. Archiving feature only.
+        # Indicates whether an index is being created. This parameter is used only for data source analysis in the archiving feature. Do not use it in other scenarios.
         self.indexing = indexing
-        # The analysis options. Archiving feature only.
+        # The data source analysis options. This parameter is used only for data source analysis in the archiving feature. Do not use it in other scenarios.
         self.options = options
-        # The analysis paths. Archiving feature only.
+        # The list of paths for data source analysis. This parameter is used only for data source analysis in the archiving feature. Do not use it in other scenarios.
         self.paths = paths
-        # The analysis plan ID. Archiving feature only.
+        # The ID of the analysis plan. This parameter is used only for data source analysis in the archiving feature. Do not use it in other scenarios.
         self.plan_id = plan_id
-        # The analysis schedule. Archiving feature only. Format: `I|{startTime}|{interval}`. `{startTime}` is the start time as a UNIX timestamp in seconds. `{interval}` is the execution interval in ISO 8601 format. Example: PT1H for one hour, P1D for one day.
+        # The execution cycle. This parameter is used only for data source analysis in the archiving feature. Do not use it in other scenarios. Format: I{startTime}{interval}. This indicates that a task is executed every {interval} starting from {startTime}. startTime: the start time, which is a UNIX timestamp in seconds. interval: an ISO 8601 time interval. For example, PT1H indicates an interval of one hour, and P1D indicates an interval of one day.
         self.schedule = schedule
-        # The rate limit configuration. Archiving feature only.
+        # The throttling limit. This parameter is used only for data source analysis in the archiving feature. Do not use it in other scenarios.
         self.speed_limit = speed_limit
-        # The time when the data source was last updated. UNIX timestamp in seconds.
+        # The update time.
         self.updated_time = updated_time
 
     def validate(self):

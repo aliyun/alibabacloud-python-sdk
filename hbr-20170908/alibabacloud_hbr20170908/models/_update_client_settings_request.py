@@ -22,44 +22,43 @@ class UpdateClientSettingsRequest(DaraModel):
         use_https: bool = None,
         vault_id: str = None,
     ):
-        # Specifies whether to trigger an alert for partially completed jobs. This parameter takes effect only for local File Backup and ECS File Backup Essential Edition.
+        # Specifies whether to send alerts for partially completed jobs. This parameter takes effect only for local file backup and ECS File Backup Standard Edition.
         self.alert_on_partial_complete = alert_on_partial_complete
-        # The backup client ID.
+        # The ID of the backup client.
         # 
         # This parameter is required.
         self.client_id = client_id
-        # The data plane access point type. Valid values:
+        # The type of the data plane access point. Valid values:
         # * **PUBLIC**: public network
-        # * **VPC**: VPC network
+        # * **VPC**: VPC
         # * **CLASSIC**: classic network
         self.data_network_type = data_network_type
-        # The data plane proxy setting. Valid values:
-        # * **DISABLE**: does not use a proxy.
-        # * **USE_CONTROL_PROXY** (default): uses the same configuration as the control plane.
-        # * **CUSTOM**: uses a custom configuration (HTTP protocol).
+        # The data plane proxy settings. Valid values:
+        # * **DISABLE**: Disables the proxy.
+        # * **USE_CONTROL_PROXY** (default): Uses the same configuration as the control plane.
+        # * **CUSTOM**: Uses a custom configuration (HTTP protocol).
         self.data_proxy_setting = data_proxy_setting
         # The number of CPU cores used by a single backup job. A value of 0 indicates no limit.
         self.max_cpu_core = max_cpu_core
-        # The maximum memory that the client can use, in bytes. Only version 2.13.0 and later are supported.
+        # The maximum memory that the client can use, in bytes. This parameter is supported only in version 2.13.0 and later.
         self.max_memory = max_memory
         # The number of concurrent workers for a single backup job. A value of 0 indicates no limit.
         self.max_worker = max_worker
-        # The IP address of the custom data plane proxy server host.
+        # The IP address of the custom data plane proxy server.
         self.proxy_host = proxy_host
         # The password of the custom data plane proxy server.
         self.proxy_password = proxy_password
-        # The port of the custom data plane proxy server host.
+        # The port of the custom data plane proxy server.
         self.proxy_port = proxy_port
         # The username of the custom data plane proxy server.
         self.proxy_user = proxy_user
-        # The resource group ID.
+        # The ID of the resource group.
         self.resource_group_id = resource_group_id
-        # Specifies whether to use HTTPS to transmit data plane data.
-        # 
+        # Specifies whether to use HTTPS to transmit data plane data. Valid values:
         # - true: Uses HTTPS for transmission.
         # - false: Uses HTTP for transmission.
         self.use_https = use_https
-        # The backup vault ID. This parameter is required for legacy clients.
+        # The ID of the backup vault. This parameter is required for legacy clients.
         self.vault_id = vault_id
 
     def validate(self):

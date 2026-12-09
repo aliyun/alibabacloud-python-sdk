@@ -36,37 +36,38 @@ class CreateRestoreJobShrinkRequest(DaraModel):
         udm_region_id: str = None,
         vault_id: str = None,
     ):
-        # The name of the RAM role created in the source account for cross-account backup managed by the current account.
+        # The name of the RAM role created in the original account for the cross-account backup managed by the current account.
         self.cross_account_role_name = cross_account_role_name
         # The cross-account backup type. Valid values: 
-        # - SELF_ACCOUNT: backup within the current account.
-        # - CROSS_ACCOUNT: cross-account backup.
+        # - SELF_ACCOUNT: current account backup
+        # - CROSS_ACCOUNT: cross-account backup
         self.cross_account_type = cross_account_type
-        # The ID of the source account for cross-account backup managed by the current account.
+        # The ID of the original account for the cross-account backup managed by the current account.
         self.cross_account_user_id = cross_account_user_id
-        # The Cloud Backup feature edition. Valid values:
+        # The edition of Cloud Backup. Valid values:
         # - **STANDARD**: Standard Edition. This is the default value.
-        # - **BASIC**: Essential Edition. Currently, only ECS File Backup Essential Edition is supported.
+        # - **BASIC**: Basic Edition. Only ECS File Backup Essential Edition is supported.
         self.edition = edition
-        # The path to exclude from restoration. All files under this path are not restored. Maximum length: 255 characters.
+        # The paths to exclude from the restoration. All files in the specified paths are not restored. The value can be up to 255 characters in length.
         self.exclude = exclude
-        # The details of the restoration to the local host.
+        # The details of the restoration to the on-premises environment.
         self.failback_detail_shrink = failback_detail_shrink
-        # The path to restore. All files under this path are restored. Maximum length: 255 characters.
+        # The paths to restore. All files in the specified paths are restored. The value can be up to 255 characters in length.
         self.include = include
-        # Specifies whether the operation is invoked by Container Service. Default value: false.
+        # Specifies whether the service invocation is invoked by Container Service. Default value: false.
         self.initiated_by_ack = initiated_by_ack
-        # The restore job parameters.
+        # The parameters of the restore job.
         self.options = options
         # The details of the Tablestore instance.
         self.ots_detail_shrink = ots_detail_shrink
         # The data source type of the restore destination. Valid values:
-        #   - **ECS_FILE**: restores to an ECS file.
-        #   - **OSS**: restores to Alibaba Cloud OSS.
-        #   - **NAS**: restores to Alibaba Cloud NAS.
-        #   - **COMMON_FILE_SYSTEM**: restores to CPFS.
-        #   - **OTS_TABLE**: restores to Alibaba Cloud OTS.
-        #   - **UDM_ECS_ROLLBACK**: restores to an Alibaba Cloud ECS instance (full-copy migration).
+        #   - **ECS_FILE**: Restores data to ECS files.
+        #   - **OSS**: Restores data to Alibaba Cloud OSS.
+        #   - **NAS**: Restores data to Alibaba Cloud NAS.
+        #   - **COMMON_FILE_SYSTEM**: Restores data to CPFS.
+        #   - **OTS_TABLE**: Restores data to Alibaba Cloud Tablestore.
+        #   - **UDM_ECS_ROLLBACK**: Restores data to an entire Alibaba Cloud ECS instance.
+        #   - **CPFS**: Restores data to CPFS (agentless).
         # 
         # This parameter is required.
         self.restore_type = restore_type
@@ -75,63 +76,64 @@ class CreateRestoreJobShrinkRequest(DaraModel):
         # The ID of the backup snapshot.
         self.snapshot_id = snapshot_id
         # The data source type. Valid values:
-        #   - **ECS_FILE**: restores ECS files.
-        #   - **OSS**: restores Alibaba Cloud OSS.
-        #   - **NAS**: restores Alibaba Cloud NAS.
-        #   - **COMMON_FILE_SYSTEM**: restores to CPFS.
-        #   - **OTS_TABLE**: restores to Alibaba Cloud OTS.
-        #   - **UDM_ECS**: restores to an Alibaba Cloud ECS instance (full-copy migration).
+        #   - **ECS_FILE**: Restores ECS files.
+        #   - **OSS**: Restores data from Alibaba Cloud OSS.
+        #   - **NAS**: Restores data from Alibaba Cloud NAS.
+        #   - **COMMON_FILE_SYSTEM**: Restores data from CPFS with agent-based backup.
+        #   - **OTS_TABLE**: Restores data from Alibaba Cloud Tablestore.
+        #   - **UDM_ECS**: Restores data from an entire Alibaba Cloud ECS instance.
+        #   - **CPFS**: Restores data from CPFS with agentless backup.
         # 
         # This parameter is required.
         self.source_type = source_type
-        # This parameter is valid only when **RestoreType** is set to **OSS**. The name of the destination OSS bucket.
+        # The name of the OSS bucket at the restore destination. This parameter is valid only when **RestoreType** is set to **OSS**.
         self.target_bucket = target_bucket
-        # The details of the target container for restoration.
+        # The details of the destination container for the restoration.
         self.target_container = target_container
-        # The ID of the target container cluster for restoration.
+        # The ID of the destination container cluster for the restoration.
         self.target_container_cluster_id = target_container_cluster_id
-        # This parameter is valid only when **RestoreType** is set to **NAS**. The creation time of the destination file system. This value is a UNIX timestamp. Unit: seconds.
+        # The creation time of the file system at the restore destination. This parameter is valid only when **RestoreType** is set to **NAS**. The value is a UNIX timestamp in seconds.
         self.target_create_time = target_create_time
-        # This parameter is valid only when **RestoreType** is set to **NAS**. The file system ID of the restore destination.
+        # The ID of the file system at the restore destination. This parameter is valid only when **RestoreType** is set to **NAS** or **CPFS**.
         self.target_file_system_id = target_file_system_id
-        # This parameter is valid only when **RestoreType** is set to **ECS_FILE**. The ECS instance ID of the restore destination.
+        # The instance ID of the ECS instance at the recover destination. This parameter is valid only when **RestoreType** is set to **ECS_FILE**.
         self.target_instance_id = target_instance_id
-        # The name of the target Tablestore instance for restoration.
+        # The name of the destination Tablestore instance for the restoration.
         self.target_instance_name = target_instance_name
-        # This parameter is valid only when **RestoreType** is set to **ECS_FILE**. The file path of the restore destination.
+        # The file path at the restore destination. This parameter is valid only when **RestoreType** is set to **ECS_FILE**.
         self.target_path = target_path
-        # This parameter is valid only when **RestoreType** is set to **OSS**. The object prefix of the restore destination.
+        # The object prefix at the restore destination. This parameter is valid only when **RestoreType** is set to **OSS**.
         self.target_prefix = target_prefix
-        # The name of the target data table in Tablestore for restoration.
+        # The name of the destination Tablestore table for the restoration.
         self.target_table_name = target_table_name
-        # The point in time to which the Tablestore data is restored. This value is a UNIX timestamp. Unit: seconds.
+        # The point in time to which Tablestore data is restored. The value is a UNIX timestamp in seconds.
         self.target_time = target_time
-        # This parameter is valid only when SourceType is set to UDM_ECS. The details of the full-copy migration backup. This parameter is a JSON string. The details vary depending on the value of RestoreType:
-        # - **UDM_ECS_DISK**: ECS cloud disk clone.
-        #   - **targetInstanceId**: string type, required. Instance ID of the target ECS instance to which the cloned cloud disk is attached.
-        #   - **diskCategory**: string type, required. The type of the target cloud disk.
-        #   - **diskPerformanceLevel**: string type. If diskCategory is set to essd, this parameter specifies the performance level (PL) of the cloud disk. Valid values: PL0, PL1, PL2, and PL3. Default value: PL1.
+        # The details of the full-copy backup. This parameter is valid only when SourceType is set to UDM_ECS. The value is a JSON string. The details to be passed vary based on the value of RestoreType:
+        # - **UDM_ECS_DISK**: ECS cloud disk cloning.
+        #   - **targetInstanceId**: string. Required. Instance ID of the destination ECS instance to which the cloned cloud disk is to be mounted.
+        #   - **diskCategory**: string. Required. The type of the destination cloud disk.
+        #   - **diskPerformanceLevel**: string. The performance level of the cloud disk. This parameter is valid when diskCategory is set to essd. Valid values: PL0, PL1, PL2, and PL3. Default value: PL1.
         # - **UDM_ECS_DISK_ROLLBACK**: ECS cloud disk restoration.
-        #   - **sourceInstanceId**: string type, required. Instance ID of the source ECS instance.
-        #   - **foreceRestore**: bool type. Default value: false. Specifies whether to forcibly restore. If foreceRestore is set to true, the restore job still restores the cloud disk even if the backed-up cloud disk has been unmounted from the original ECS instance or attached to a new ECS instance. Proceed with caution.
-        #   - **bootAfterRestore**: bool type. Default value: false. Specifies whether to start the ECS instance after restoration.
-        # - **UDM_ECS**: ECS full-copy clone.
-        #   - **bootAfterRestore**: bool type. Default value: false. Specifies whether to start the ECS instance after restoration.
-        #   - **diskCategory**: string type, required. The type of the target cloud disk.
-        #   - **diskPerformanceLevel**: string type. If diskCategory is set to essd, this parameter specifies the performance level (PL) of the cloud disk. Valid values: PL0, PL1, PL2, and PL3. Default value: PL1.
-        #   - **instanceType**: string type, required. The instance type of the target ECS instance.
-        #   - **restoredNetwork**: string type, required. The vSwitch ID of the target ECS instance.
-        #   - **securityGroup**: string type, required. The security group ID of the target ECS instance.
-        #   - **restoredName**: string type, required. The instance name of the target ECS instance.
-        #   - **restoredHostName**: string type, required. The hostname of the target ECS instance.
-        #   - **allocatePublicIp**: bool type. Default value: false. Specifies whether to assign a public IP address to the target ECS instance.
-        #   - **privateIpAddress**: string type. The internal IP address of the target ECS instance. If this parameter is not specified, DHCP is used to randomly assign an IP address.
-        # - **UDM_ECS_ROLLBACK**: ECS full-copy restoration.
-        #   - **sourceInstanceId**: string type, required. Instance ID of the source ECS instance.
-        #   - **forceRestore**: bool type. Default value: false. Specifies whether to forcibly restore. If foreceRestore is set to true, the restore job still restores the cloud disk even if the backed-up cloud disk has been unmounted from the original ECS instance or attached to a new ECS instance. Proceed with caution.
-        #   - **bootAfterRestore**: bool type. Default value: false. Specifies whether to start the ECS instance after restoration.
+        #   - **sourceInstanceId**: string. Required. Instance ID of the source ECS instance.
+        #   - **foreceRestore**: bool. Default value: false. Specifies whether to force the restoration. If foreceRestore is set to true and the backed-up cloud disk has been unmounted from the original ECS instance or mounted to a new ECS instance, the restore job still restores the cloud disk. Proceed with caution.
+        #   - **bootAfterRestore**: bool. Default value: false. Specifies whether to start the ECS instance after the restoration.
+        # - **UDM_ECS**: Entire ECS instance cloning.
+        #   - **bootAfterRestore**: bool. Default value: false. Specifies whether to start the ECS instance after the restoration.
+        #   - **diskCategory**: string. Required. The type of the destination cloud disk.
+        #   - **diskPerformanceLevel**: string. The performance level of the cloud disk. This parameter is valid when diskCategory is set to essd. Valid values: PL0, PL1, PL2, and PL3. Default value: PL1.
+        #   - **instanceType**: string. Required. The instance type of the destination ECS instance.
+        #   - **restoredNetwork**: string. Required. The vSwitch ID of the destination ECS instance.
+        #   - **securityGroup**: string. Required. The security group ID of the destination ECS instance.
+        #   - **restoredName**: string. Required. The name of the destination ECS instance.
+        #   - **restoredHostName**: string. Required. The hostname of the destination ECS instance.
+        #   - **allocatePublicIp**: bool. Default value: false. Specifies whether to assign a public IP address to the destination ECS instance.
+        #   - **privateIpAddress**: string. The internal IP address of the destination ECS instance. If this parameter is not specified, an IP address is randomly assigned by using DHCP.
+        # - **UDM_ECS_ROLLBACK**: Entire ECS instance restoration.
+        #   - **sourceInstanceId**: string. Required. Instance ID of the source ECS instance.
+        #   - **forceRestore**: bool. Default value: false. Specifies whether to force the restoration. If forceRestore is set to true and the backed-up cloud disk has been unmounted from the original ECS instance or mounted to a new ECS instance, the restore job still restores the cloud disk. Proceed with caution.
+        #   - **bootAfterRestore**: bool. Default value: false. Specifies whether to start the ECS instance after the restoration.
         self.udm_detail_shrink = udm_detail_shrink
-        # This parameter is valid only when **SourceType** is set to **UDM_ECS**. The destination region for restoration.
+        # The destination region for the restoration. This parameter is valid only when **SourceType** is set to **UDM_ECS**.
         self.udm_region_id = udm_region_id
         # The ID of the backup vault to which the backup snapshot belongs.
         self.vault_id = vault_id

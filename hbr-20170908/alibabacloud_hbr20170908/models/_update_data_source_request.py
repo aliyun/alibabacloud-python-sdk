@@ -40,7 +40,7 @@ class UpdateDataSourceRequest(DaraModel):
         #   }
         # 
         # - Intelligent Computing CPFS data source:
-        #   {"vpcMountTarget":"cpfs-010wn\\*\\*\\*wy-vpc-ta\\*\\*\\*8.cn-shanghai.cpfs.aliyuncs.com","sharePath":"/"}
+        #   {"vpcMountTarget":"cpfs-010wn\*\*\*wy-vpc-ta\*\*\*8.cn-shanghai.cpfs.aliyuncs.com","sharePath":"/"}
         # 
         # - Other large-scale file system data sources:
         #   {"path":"/mnt"}
@@ -49,14 +49,14 @@ class UpdateDataSourceRequest(DaraModel):
         # 
         # - On-premises NAS data source (SMB protocol):
         #   {
-        #   "mountUsername": "\\*\\*\\*\\*\\*",
-        #   "mountPassword": "\\*\\*\\*\\*\\*"
+        #   "mountUsername": "\*\*\*\*\*",
+        #   "mountPassword": "\*\*\*\*\*"
         #   }
         # 
         # - OSS protocol-compatible data source/S3 protocol-compatible data source:
         #   {
-        #   "accessKeyId": "\\*\\*\\*\\*\\*",
-        #   "accessKeySecret": "\\*\\*\\*\\*\\*"
+        #   "accessKeyId": "\*\*\*\*\*",
+        #   "accessKeySecret": "\*\*\*\*\*"
         #   }
         self.credential = credential
         # The ID of the data source.

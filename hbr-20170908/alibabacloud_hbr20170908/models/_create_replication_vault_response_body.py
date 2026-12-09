@@ -16,16 +16,16 @@ class CreateReplicationVaultResponseBody(DaraModel):
     ):
         # The return code. A value of 200 indicates success.
         self.code = code
-        # The returned message. The value "successful" is returned for successful requests. An error message is returned for failed requests.
+        # The return message. If the request is successful, "successful" is returned. If an error occurs, the corresponding error message is returned.
         self.message = message
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful. Valid values:
         # 
-        # - true: The request was successful.
-        # - false: The request failed.
+        # - true: The request is successful.
+        # - false: The request fails.
         self.success = success
-        # The initialization task ID of the backup vault. You can call DescribeTask to query the task status.
+        # The ID of the backup vault initialization task. You can call the DescribeTask operation to query the task status.
         self.task_id = task_id
         # The ID of the backup vault.
         self.vault_id = vault_id

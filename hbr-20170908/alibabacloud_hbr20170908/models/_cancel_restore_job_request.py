@@ -11,13 +11,13 @@ class CancelRestoreJobRequest(DaraModel):
         restore_id: str = None,
         vault_id: str = None,
     ):
-        # The edition. Valid values: BASIC and STANDARD. The default value is STANDARD.
+        # The edition type. Valid values: BASIC and STANDARD. Default value: STANDARD.
         self.edition = edition
         # The ID of the restore job.
         # 
         # This parameter is required.
         self.restore_id = restore_id
-        # The ID of the backup repository.
+        # The ID of the backup vault.
         self.vault_id = vault_id
 
     def validate(self):

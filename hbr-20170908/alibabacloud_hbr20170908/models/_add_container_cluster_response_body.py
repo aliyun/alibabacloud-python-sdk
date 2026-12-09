@@ -14,20 +14,19 @@ class AddContainerClusterResponseBody(DaraModel):
         success: bool = None,
         token: str = None,
     ):
-        # The ID of the cluster.
+        # The cluster ID.
         self.cluster_id = cluster_id
-        # The HTTP status code. The status code 200 indicates that the request is successful.
+        # The return code. A value of 200 indicates success.
         self.code = code
-        # The message that is returned. If the request is successful, a value of successful is returned. If the request fails, an error message is returned.
+        # The returned message. If the request is successful, successful is returned. If an error occurs, the corresponding error message is returned.
         self.message = message
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the request is successful.
-        # 
-        # *   true: The request is successful.
-        # *   false: The request fails.
+        # Indicates whether the request is successful. Valid values:
+        # - true: Successful.
+        # - false: Failed.
         self.success = success
-        # The token that is used to register the Hybrid Backup Recovery (HBR) client in the cluster.
+        # The cluster token, which is used to register the HBR client in the cluster.
         self.token = token
 
     def validate(self):

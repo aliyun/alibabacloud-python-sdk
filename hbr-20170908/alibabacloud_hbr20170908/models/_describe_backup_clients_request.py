@@ -22,12 +22,12 @@ class DescribeBackupClientsRequest(DaraModel):
         page_size: int = None,
         tag: List[main_models.DescribeBackupClientsRequestTag] = None,
     ):
-        # The list of backup client IDs.
+        # The IDs of the backup clients.
         self.client_ids = client_ids
         # The type of the backup client. Valid values:
-        # - **ECS_CLIENT**: ECS File Backup client.
+        # - **ECS_CLIENT**: ECS file backup client.
         # - **CONTAINER_CLIENT**: container backup client.
-        # - **LOCAL_CLIENT**: local NAS backup, CPFS backup, archive, or data synchronization client.
+        # - **LOCAL_CLIENT**: local NAS backup, CPFS backup, archiving, or data synchronization client.
         # 
         # This parameter is required.
         self.client_type = client_type
@@ -35,21 +35,21 @@ class DescribeBackupClientsRequest(DaraModel):
         self.cluster_id = cluster_id
         # The name of the RAM role created in the source account for cross-account backup.
         self.cross_account_role_name = cross_account_role_name
-        # The type of cross-account backup. Valid values: 
-        # - SELF_ACCOUNT: backup within the current account. 
+        # The cross-account backup type. Valid values: 
+        # - SELF_ACCOUNT: same-account backup. 
         # - CROSS_ACCOUNT: cross-account backup.
         self.cross_account_type = cross_account_type
         # The ID of the source account used for cross-account backup.
         self.cross_account_user_id = cross_account_user_id
         # The query filters.
         self.filters = filters
-        # The list of ECS instance IDs.
+        # The ECS instance IDs.
         self.instance_ids = instance_ids
         # The page number. Pages start from 1. Default value: 1.
         self.page_number = page_number
-        # The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.
+        # The number of entries per page. Valid values: 1 to 99. Default value: 10.
         self.page_size = page_size
-        # The tag information to return.
+        # The tag information.
         self.tag = tag
 
     def validate(self):
@@ -155,13 +155,13 @@ class DescribeBackupClientsRequestTag(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The tag key of the backup vault. Valid values of N: 1 to 20.
+        # The tag key of the vault. Valid values of N: 1 to 20.
         # 
         # - The tag key cannot start with `aliyun` or `acs:`. 
         # - The tag key cannot contain `http://` or `https://`.
         # - The tag key cannot be an empty string.
         self.key = key
-        # The tag value of the backup vault. Valid values of N: 1 to 20.
+        # The tag value of the vault. Valid values of N: 1 to 20.
         # 
         # - The tag value cannot start with `aliyun` or `acs:`. 
         # - The tag value cannot contain `http://` or `https://`.
@@ -200,7 +200,7 @@ class DescribeBackupClientsRequestFilters(DaraModel):
         key: str = None,
         values: List[str] = None,
     ):
-        # The key of the query filter.
+        # The key in the query filter.
         self.key = key
         # The values to match in the query filter.
         self.values = values

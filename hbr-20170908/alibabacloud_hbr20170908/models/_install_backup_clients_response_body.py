@@ -17,21 +17,19 @@ class InstallBackupClientsResponseBody(DaraModel):
         success: bool = None,
         task_id: str = None,
     ):
-        # The return code. A value of 200 indicates that the operation is successful.
+        # The return code. A value of 200 indicates success.
         self.code = code
-        # The status of the ECS instances.
+        # The ECS instance status.
         self.instance_statuses = instance_statuses
-        # The message that is returned. If the request is successful, successful is returned. If the request fails, an error message is returned.
+        # The return message. Generally, successful is returned when the request is successful, and a specific error message is returned when an error occurs.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request is successful.
-        # 
+        # Indicates whether the request is successful. Valid values:
         # - true: The request is successful.
-        # 
-        # - false: The request failed.
+        # - false: The request fails.
         self.success = success
-        # The ID of the asynchronous task. Call the DescribeTask operation to query the task result.
+        # The ID of the asynchronous task. You can call DescribeTask to obtain the task result.
         self.task_id = task_id
 
     def validate(self):
@@ -99,22 +97,16 @@ class InstallBackupClientsResponseBodyInstanceStatuses(DaraModel):
         instance_id: str = None,
         valid_instance: bool = None,
     ):
-        # The error code. Valid values:
-        # 
-        # - An empty value indicates that the operation is successful.
-        # 
+        # The error code returned. Valid values:
+        # - Empty: The request is successful.
         # - **InstanceNotExists**: The ECS instance does not exist.
-        # 
         # - **InstanceNotRunning**: The ECS instance is not in the Running state.
-        # 
-        # - **CloudAssistNotRunningOnInstance**: Cloud Assistant is not available.
+        # - **CloudAssistNotRunningOnInstance**: Cloud Assistant is unavailable.
         self.error_code = error_code
-        # The ID of the ECS instance.
+        # The ECS instance ID.
         self.instance_id = instance_id
-        # Indicates whether a backup client can be installed on the ECS instance.
-        # 
+        # Indicates whether the backup client can be installed on the ECS instance. Valid values:
         # - true: The backup client can be installed.
-        # 
         # - false: The backup client cannot be installed.
         self.valid_instance = valid_instance
 

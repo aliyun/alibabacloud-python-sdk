@@ -20,19 +20,22 @@ class DescribeBackupPlansResponseBody(DaraModel):
         total_count: int = None,
     ):
         self.backup_plans = backup_plans
-        # The return code. A value of 200 indicates success.
+        # The response code. A value of 200 indicates success.
         self.code = code
-        # The returned message. If the request was successful, "successful" is returned. If the request failed, the corresponding error message is returned.
+        # The response message. If the request is successful, "successful" is returned. If an error occurs, the corresponding error message is returned.
         self.message = message
-        # The page number. Pages start from 1. Default value: 1.
+        # The number of the page to return. Pages start from 1. Default value: 1.
         self.page_number = page_number
-        # The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.
+        # The number of entries to return on each page. Minimum value: 1. Maximum value: 99. Default value: 10.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful. Valid values:
+        # 
+        # - true: The request is successful.
+        # - false: The request failed.
         self.success = success
-        # The total number of backup plans that meet the specified conditions.
+        # The total number of backup plans that meet the query conditions.
         self.total_count = total_count
 
     def validate(self):

@@ -10,11 +10,11 @@ class DeleteContainerClusterRequest(DaraModel):
         cluster_id: str = None,
         force: bool = None,
     ):
-        # The cluster ID.
+        # The ID of the cluster.
         # 
         # This parameter is required.
         self.cluster_id = cluster_id
-        # Specifies whether to forcibly delete active container backup clients.
+        # Specifies whether active container backup clients are forcibly deleted.
         self.force = force
 
     def validate(self):

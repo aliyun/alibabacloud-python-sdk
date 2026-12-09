@@ -19,24 +19,23 @@ class DescribeBackupClientsResponseBody(DaraModel):
         success: bool = None,
         total_count: int = None,
     ):
-        # The list of backup clients.
+        # The backup clients.
         self.clients = clients
-        # The response code. 200 indicates success.
+        # The return code. A value of 200 indicates success.
         self.code = code
-        # The returned message. The value "successful" is returned for successful requests. An error message is returned for failed requests.
+        # The return message. If the request is successful, "successful" is returned. If the request fails, an error message is returned.
         self.message = message
         # The page number. Pages start from 1. Default value: 1.
         self.page_number = page_number
-        # The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.
+        # The number of entries per page. Valid values: 1 to 99. Default value: 10.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
-        # 
-        # - true: The request was successful.
-        # - false: The request failed.
+        # Indicates whether the request is successful. Valid values:
+        # - true: The request is successful.
+        # - false: The request fails.
         self.success = success
-        # The total number of backup clients that meet the specified conditions.
+        # The total number of backup clients that meet the query conditions.
         self.total_count = total_count
 
     def validate(self):
@@ -132,67 +131,66 @@ class DescribeBackupClientsResponseBodyClients(DaraModel):
         updated_time: int = None,
         zone_id: str = None,
     ):
-        # Indicates whether the client is a hardware monitoring appliance client.
-        # 
-        # - true: The client is a hardware monitoring appliance client.
-        # - false: The client is not a hardware monitoring appliance client.
+        # Indicates whether the client is a hardware monitoring all-in-one client. Valid values:
+        # - true: The client is a hardware monitoring all-in-one client.
+        # - false: The client is not a hardware monitoring all-in-one client.
         self.appliance = appliance
-        # This parameter is valid only when **ClientType** is set to **ECS_CLIENT**. The system architecture of the backup client. Valid values:
+        # The system architecture of the backup client. This parameter is valid only when **ClientType** is set to **ECS_CLIENT**. Valid values:
         # * **amd64**
         # * **386**
         self.arch_type = arch_type
         # The protection status of the backup client. Valid values:
-        # * **UNPROTECTED**: The server is not protected.
-        # * **PROTECTED**: The server is protected.
+        # * **UNPROTECTED**: unprotected
+        # * **PROTECTED**: protected
         self.backup_status = backup_status
         # The ID of the backup client.
         self.client_id = client_id
-        # The type of the backup client. The value **ECS_CLIENT** indicates an ECS File Backup client.
+        # The type of the backup client. A value of **ECS_CLIENT** indicates an ECS file backup client.
         self.client_type = client_type
         # The version number of the backup client.
         self.client_version = client_version
-        # The time when the backup client was created. This value is a UNIX timestamp. Unit: seconds.
+        # The time when the backup client was created. The time is a UNIX timestamp. Unit: seconds.
         self.created_time = created_time
-        # The hostname of the backup client.
+        # The hostname of the host where the backup client resides.
         self.hostname = hostname
         # The instance ID.
         # 
-        # - If the client type is ECS File Backup client, this parameter indicates the ECS instance ID.
+        # - If the client type is ECS file backup client, this parameter indicates the ECS instance ID.
         # - If the client type is local file backup client, this parameter indicates the hardware fingerprint generated based on system information.
         self.instance_id = instance_id
-        # This parameter is valid only when **ClientType** is set to **ECS_CLIENT**. The name of the ECS instance.
+        # The name of the ECS instance. This parameter is valid only when **ClientType** is set to **ECS_CLIENT**.
         self.instance_name = instance_name
-        # The time of the last heartbeat of the backup client. This value is a UNIX timestamp. Unit: seconds.
+        # The last heartbeat time of the backup client. The time is a UNIX timestamp. Unit: seconds.
         self.last_heart_beat_time = last_heart_beat_time
         # The latest version number of the backup client.
         self.max_client_version = max_client_version
-        # This parameter is valid only when **ClientType** is set to **ECS_CLIENT**. The operating system type of the client. Valid values:
+        # The operating system type of the client. This parameter is valid only when **ClientType** is set to **ECS_CLIENT**. Valid values:
         # * **windows**
         # * **linux**
         self.os_type = os_type
-        # This parameter is valid only when **ClientType** is set to **ECS_CLIENT**. The internal IP address of the ECS instance.
+        # The internal IP address of the ECS instance. This parameter is valid only when **ClientType** is set to **ECS_CLIENT**.
         self.private_ip_v4 = private_ip_v4
         # The configuration information of the backup client.
         self.settings = settings
         # The status of the backup client. Valid values:
-        # * **REGISTERED**: The client is registered.
-        # * **ACTIVATED**: The client is activated.
-        # * **DEACTIVATED**: The client activation has expired.
-        # * **INSTALLING**: The client is being installed.
-        # * **INSTALL_FAILED**: The client installation failed.
-        # * **NOT_INSTALLED**: The client is not installed.
-        # * **UPGRADING**: The client is being upgraded.
-        # * **UPGRADE_FAILED**: The client upgrade failed.
-        # * **UNINSTALLING**: The client is being uninstalled.
-        # * **UNINSTALL_FAILED**: The client uninstallation failed.
-        # * **STOPPED**: The client service is stopped.
-        # * **UNKNOWN**: The client is disconnected.
+        # * **REGISTERED**: registered
+        # * **ACTIVATED**: activated
+        # * **DEACTIVATED**: deactivated
+        # * **INSTALLING**: installing
+        # * **INSTALL_FAILED**: installation failed
+        # * **NOT_INSTALLED**: not installed
+        # * **UPGRADING**: upgrading
+        # * **UPGRADE_FAILED**: upgrade failed
+        # * **UNINSTALLING**: uninstalling
+        # * **UNINSTALL_FAILED**: uninstallation failed
+        # * **STOPPED**: client service stopped
+        # * **UNKNOWN**: client disconnected
         self.status = status
         # The tag information.
         self.tags = tags
-        # The time when the backup client was last updated. This value is a UNIX timestamp. Unit: seconds.
+        # The time when the backup client was updated. The time is a UNIX timestamp. Unit: seconds.
         self.updated_time = updated_time
-        # This parameter is valid only when **ClientType** is set to **ECS_CLIENT**. The zone ID.
+        # The region. This parameter is valid only when **ClientType** is set to **ECS_CLIENT**.
         self.zone_id = zone_id
 
     def validate(self):
@@ -340,13 +338,13 @@ class DescribeBackupClientsResponseBodyClientsTags(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The tag key of the backup vault. Valid values of N: 1 to 20.
+        # The tag key of the vault. Valid values of N: 1 to 20.
         # 
         # - The tag key cannot start with `aliyun` or `acs:`. 
         # - The tag key cannot contain `http://` or `https://`.
         # - The tag key cannot be an empty string.
         self.key = key
-        # The tag value of the backup vault. Valid values of N: 1 to 20.
+        # The tag value of the vault. Valid values of N: 1 to 20.
         # 
         # - The tag value cannot start with `aliyun` or `acs:`. 
         # - The tag value cannot contain `http://` or `https://`.
@@ -394,23 +392,23 @@ class DescribeBackupClientsResponseBodyClientsSettings(DaraModel):
         proxy_user: str = None,
         use_https: str = None,
     ):
-        # Specifies whether to send alerts for partially completed jobs. This setting applies only to File Backup and ECS File Backup Essential Edition.
+        # Indicates whether to trigger an alert for partially completed jobs. This parameter takes effect only for local file backup and ECS File Backup Standard Edition.
         self.alert_on_partial_complete = alert_on_partial_complete
-        # The type of the data plane endpoint. Valid values:
+        # The type of the data plane access point. Valid values:
         # 
-        # - **PUBLIC**: public network.
-        # - **VPC**: VPC network.
-        # - **CLASSIC**: classic network.
+        # - **PUBLIC**: public network
+        # - **VPC**: VPC
+        # - **CLASSIC**: classic network
         self.data_network_type = data_network_type
-        # The data plane proxy setting. Valid values:
+        # The data plane proxy settings. Valid values:
         # 
-        # - **DISABLE**: No proxy is used.
-        # - **USE_CONTROL_PROXY** (default): The same configuration as the control plane is used.
-        # - **CUSTOM**: A custom configuration is used (HTTP protocol).
+        # - **DISABLE**: no proxy
+        # - **USE_CONTROL_PROXY** (default): same as the control plane configuration
+        # - **CUSTOM**: custom configuration (HTTP protocol)
         self.data_proxy_setting = data_proxy_setting
         # The number of CPU cores used by a single backup job. A value of 0 indicates no limit.
         self.max_cpu_core = max_cpu_core
-        # The maximum memory that the client can use. Unit: bytes. Only versions 2.13.0 and later are supported.
+        # The maximum memory that the client can use. Unit: bytes. This parameter is supported only in version 2.13.0 and later.
         self.max_memory = max_memory
         # The number of concurrent workers for a single backup job. A value of 0 indicates no limit.
         self.max_worker = max_worker
@@ -422,10 +420,9 @@ class DescribeBackupClientsResponseBodyClientsSettings(DaraModel):
         self.proxy_port = proxy_port
         # The username of the custom data plane proxy server.
         self.proxy_user = proxy_user
-        # Indicates whether HTTPS is used to transmit data plane data.
-        # 
-        # - true: HTTPS is used for transmission.
-        # - false: HTTP is used for transmission.
+        # Indicates whether to use HTTPS to transmit data plane data. Valid values:
+        # - true: HTTPS is used.
+        # - false: HTTP is used.
         self.use_https = use_https
 
     def validate(self):

@@ -9,7 +9,7 @@ class GetTempFileDownloadLinkRequest(DaraModel):
         self,
         temp_file_key: str = None,
     ):
-        # The key that is used to download a file.
+        # The key of the file to download.
         # 
         # This parameter is required.
         self.temp_file_key = temp_file_key

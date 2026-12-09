@@ -17,17 +17,15 @@ class CreateVaultRequest(DaraModel):
         vault_type: str = None,
         worm_enabled: bool = None,
     ):
-        # The description of the backup vault. The description can be 0 to 255 characters in length.
+        # The description of the backup vault. The description must be 0 to 255 characters in length.
         self.description = description
-        # The encryption type of the source data. This parameter is valid only if you set VaultType to STANDARD or OTS_BACKUP. Valid values:
-        # 
-        # - **HBR_PRIVATE**: The backup vault is encrypted using the built-in encryption method of Cloud Backup.
-        # 
-        # - **KMS**: The backup vault is encrypted using a customer master key (CMK) from Key Management Service (KMS).
+        # The encryption type of the source. This parameter is valid only when VaultType is set to STANDARD or OTS_BACKUP. Valid values:
+        # - **HBR_PRIVATE**: fully managed by HBR, using the built-in encryption method of the backup service
+        # - **KMS**: custom secret key encryption by using Alibaba Cloud KMS
         self.encrypt_type = encrypt_type
-        # The ID or alias of the KMS key. This parameter is required only if you set EncryptType to KMS.
+        # The ID or alias of the custom key in Alibaba Cloud KMS. This parameter is required only when EncryptType is set to KMS.
         self.kms_key_id = kms_key_id
-        # Specifies whether to create a replication vault.
+        # Specifies whether to create a replication target vault.
         self.replication = replication
         # The name of the backup vault. The name must be 1 to 64 characters in length.
         # 
@@ -37,21 +35,15 @@ class CreateVaultRequest(DaraModel):
         # 
         # This parameter is required.
         self.vault_region_id = vault_region_id
-        # The storage class of the backup vault.
-        # 
-        # - **STANDARD**: Standard.
-        # 
-        # - **ARCHIVE**: This value is deprecated.
-        # 
-        # - **COLD_ARCHIVE**: This value is deprecated.
-        # 
-        # - **IA**: This value is deprecated.
+        # The storage class of the backup vault. Valid values:
+        # - **STANDARD**: Standard storage
+        # - **ARCHIVE**: deprecated
+        # - **COLD_ARCHIVE**: deprecated
+        # - **IA**: deprecated
         self.vault_storage_class = vault_storage_class
         # The type of the backup vault. Valid values:
-        # 
-        # - **STANDARD**: a standard backup vault.
-        # 
-        # - **OTS_BACKUP**: a Tablestore backup vault.
+        # - **STANDARD**: general vault
+        # - **OTS_BACKUP**: OTS backup vault
         self.vault_type = vault_type
         # Specifies whether to enable backup locking.
         self.worm_enabled = worm_enabled

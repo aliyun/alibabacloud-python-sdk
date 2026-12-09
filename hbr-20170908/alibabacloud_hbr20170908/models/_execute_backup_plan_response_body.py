@@ -17,14 +17,13 @@ class ExecuteBackupPlanResponseBody(DaraModel):
         self.code = code
         # The ID of the backup job.
         self.job_id = job_id
-        # The returned message. If the request is successful, \\`successful\\` is returned. If the request fails, an error message is returned.
+        # The returned message. successful is returned for successful requests, and the corresponding error message is returned for failed requests.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful. Valid values:
         # 
         # - true: successful
-        # 
         # - false: failed
         self.success = success
 

@@ -28,79 +28,67 @@ class CreateBackupJobRequest(DaraModel):
         speed_limit: str = None,
         vault_id: str = None,
     ):
-        # The backup type. This parameter is required only if you set the SourceType parameter to UDM_ECS.
-        # 
-        # *   **COMPLETE**: full backup
+        # The backup type. This parameter is required when SourceType is set to UDM_ECS. Valid values:
+        # * **COMPLETE**: full backup.
         self.backup_type = backup_type
-        # You do not need to specify this parameter.
+        # Not required.
         self.cluster_id = cluster_id
-        # You do not need to specify this parameter.
+        # Not required.
         self.container_cluster_id = container_cluster_id
-        # You do not need to specify this parameter.
+        # Not required.
         self.container_resources = container_resources
-        # The name of the RAM role that is created within the source Alibaba Cloud account and assigned to the current Alibaba Cloud account to authorize the current Alibaba Cloud account to back up data across Alibaba Cloud accounts.
+        # The name of the RAM role created in the original account for the cross-account backup managed by the current account.
         self.cross_account_role_name = cross_account_role_name
-        # Specifies whether data is backed up within the same Alibaba Cloud account or across Alibaba Cloud accounts. Valid values:
-        # 
-        # *   SELF_ACCOUNT: Data is backed up within the same Alibaba Cloud account.
-        # *   CROSS_ACCOUNT: Data is backed up across Alibaba Cloud accounts.
+        # The cross-account backup type. Valid values: 
+        # - SELF_ACCOUNT: backup within the current account.
+        # - CROSS_ACCOUNT: cross-account backup.
         self.cross_account_type = cross_account_type
-        # The ID of the source Alibaba Cloud account that authorizes the current Alibaba Cloud account to back up data across Alibaba Cloud accounts.
+        # The ID of the original account for the cross-account backup managed by the current account.
         self.cross_account_user_id = cross_account_user_id
-        # This parameter is required only if you set the **SourceType** parameter to **UDM_ECS**. The value is a JSON string. Valid values:
+        # The details of the backup job. This parameter is required when **SourceType** is set to **UDM_ECS**.
+        # The value is a JSON character string.
         # 
-        # *   doCopy: specifies whether to enable remote replication.
-        # 
-        # *   destinationRegionId: the destination region for remote replication.
-        # 
-        # *   destinationRetention: the retention period of the backup point for remote replication.
-        # 
-        # *   diskIdList: the IDs of the disks that are to be backed up. If this parameter is left empty, all disks are backed up.
-        # 
-        # *   snapshotGroup: specifies whether to use a snapshot-consistent group. This parameter is valid only if all disks of the ECS instance are Enterprise SSDs (ESSDs).
-        # 
-        # *   appConsistent: specifies whether to use the application-consistent backup feature. This parameter must be used with the preScriptPath and postScriptPath parameters.
-        # 
-        # *   preScriptPath: the path to the pre-freeze scripts.
-        # 
-        # *   postScriptPath: the path to the post-thaw scripts.
-        # 
-        # *   enableWriters: This parameter is required only if you set the **AppConsistent** parameter to **true**. This parameter specifies whether to create application-consistent snapshots.
-        # 
-        #     *   true: creates application-consistent snapshots.
-        #     *   false: creates file system-consistent snapshots.
-        # 
-        # *   enableFsFreeze: This parameter is required only if you set the **AppConsistent** parameter to **true**. This parameter specifies whether to enable Linux fsfreeze to put file systems into the read-only state before application-consistent snapshots are created. Default value: true.
-        # 
-        # *   timeoutSeconds: This parameter is required only if you set the **AppConsistent** parameter to **true**. This parameter specifies the I/O freeze timeout period. Default value: 30. Unit: seconds.
+        # * doCopy: Specifies whether to enable cross-region replication.
+        # * destinationRegionId: The destination region for cross-region replication.
+        # * destinationRetention: The retention period of copy backup points for cross-region replication.
+        # * diskIdList: The IDs of the cloud disks to be backed up. If this parameter is left empty, all cloud disks are backed up.
+        # * snapshotGroup: Specifies whether to use a consistent snapshot group. This takes effect only when all cloud disks of the instance are ESSDs.
+        # * appConsistent: Specifies whether to enable application consistency. This parameter must be used together with the preScriptPath and postScriptPath parameters.
+        # * preScriptPath: The path of the pre-freeze script.
+        # * postScriptPath: The path of the post-thaw script.
+        # * enableWriters: This parameter is required only when **AppConsistent** is set to **true**. Specifies whether to configure the Settings for application-consistent snapshots. Default value: true.
+        #   * true: creates an application-consistent snapshot.
+        #   * false: creates a file system-consistent snapshot.
+        # * enableFsFreeze: This parameter is required only when **AppConsistent** is set to **true**. Specifies whether to use the FsFreeze mechanism of Linux to ensure read consistency of the file system before an application-consistent snapshot is created. Default value: true.
+        # * timeoutSeconds: This parameter is required only when **AppConsistent** is set to **true**. The I/O freeze timeout period. Default value: 30. Unit: seconds.
         self.detail = detail
-        # This parameter does not take effect if you set the **SourceType** parameter to **UDM_ECS**. This parameter specifies the paths to the files that are excluded from the backup job. The value can be up to 255 characters in length.
+        # The paths to be excluded from the backup. All files in the specified paths are not backed up. This parameter does not take effect when **SourceType** is set to **UDM_ECS**. The value can be up to 255 characters in length.
         self.exclude = exclude
-        # This parameter does not take effect if you set the **SourceType** parameter to **UDM_ECS**. This parameter specifies the paths to the files that are backed up. The value can be up to 255 characters in length.
+        # The paths to be backed up. All files in the specified paths are backed up. This parameter does not take effect when **SourceType** is set to **UDM_ECS**. The value can be up to 255 characters in length.
         self.include = include
-        # false or left empty
+        # Set this parameter to false or leave it empty.
         self.initiated_by_ack = initiated_by_ack
-        # This parameter is required only if you set the **SourceType** parameter to **UDM_ECS**. This parameter specifies the ID of the ECS instance.
+        # The ECS instance ID. This parameter is required when **SourceType** is set to **UDM_ECS**.
         self.instance_id = instance_id
         # The name of the backup job.
         self.job_name = job_name
-        # You do not need to specify this parameter.
+        # Not required.
         self.options = options
-        # The retention period of the backup data. Unit: days.
+        # The retention period of the backup. Unit: days. Valid values: 1 to 364635, which is approximately 999 years. A value of -1 indicates that the backup never expires. If you set this parameter to 0 or other invalid values, the request is rejected and a BadRequest error is returned.
         self.retention = retention
         # The type of the data source. Valid values:
-        # 
-        # *   **UDM_ECS**: Elastic Compute Service (ECS) instance
+        #   - **UDM_ECS**: full backup of an ECS instance.
         # 
         # This parameter is required.
         self.source_type = source_type
-        # This parameter does not take effect if you set the **SourceType** parameter to **UDM_ECS**. This parameter specifies the throttling rules. Format: `{start}|{end}|{bandwidth}`. Separate multiple throttling rules with vertical bars (|). A specified time range cannot overlap with another time range.
+        # The throttling for backup traffic. This parameter does not take effect when **SourceType** is set to **UDM_ECS**. The format is `{start}|{end}|{bandwidth}`. Separate multiple throttling configurations with vertical bars (|). The time periods of different configurations cannot overlap.
         # 
-        # *   **start**: the start hour.
-        # *   **end**: the end hour.
-        # *   **bandwidth**: the bandwidth. Unit: KB/s.
+        # - **start**: The start hour.
+        # - **end**: The end hour.
+        # - **bandwidth**: The bandwidth limit. Unit: KB/s.
         self.speed_limit = speed_limit
-        # The ID of the backup vault. This parameter is not required if you set the SourceType parameter to UDM_ECS.
+        # The ID of the backup vault.
+        # This parameter is not required when SourceType is set to UDM_ECS.
         self.vault_id = vault_id
 
     def validate(self):

@@ -7,24 +7,28 @@ from darabonba.model import DaraModel
 class ExecutePolicyV2Request(DaraModel):
     def __init__(
         self,
+        all: bool = None,
         data_source_id: str = None,
         policy_id: str = None,
         rule_id: str = None,
         source_type: str = None,
     ):
-        # Data source ID.
+        # Specifies whether to execute the backup for all data sources associated with the policy. This parameter is valid only when DataSourceId is empty.
+        self.all = all
+        # The data source ID.
         self.data_source_id = data_source_id
-        # Policy ID.
+        # The policy ID.
         # 
         # This parameter is required.
         self.policy_id = policy_id
-        # Rule ID, limited to executing rules of **RuleType** **BACKUP**.
+        # The rule ID. Only rules with a **RuleType** of **BACKUP** can be executed.
         # 
         # This parameter is required.
         self.rule_id = rule_id
-        # Data source type, with the value range as follows:
+        # The data source type. Valid values:
         # 
-        # - **UDM_ECS**: Represents ECS full machine backup.
+        # - **UDM_ECS**: ECS full backup.
+        # - **CPFS**: CPFS agentless backup.
         self.source_type = source_type
 
     def validate(self):
@@ -35,6 +39,9 @@ class ExecutePolicyV2Request(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.all is not None:
+            result['All'] = self.all
+
         if self.data_source_id is not None:
             result['DataSourceId'] = self.data_source_id
 
@@ -51,6 +58,9 @@ class ExecutePolicyV2Request(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('All') is not None:
+            self.all = m.get('All')
+
         if m.get('DataSourceId') is not None:
             self.data_source_id = m.get('DataSourceId')
 

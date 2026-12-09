@@ -13,18 +13,17 @@ class CreateHanaRestoreResponseBody(DaraModel):
         restore_id: str = None,
         success: bool = None,
     ):
-        # The HTTP status code. The status code 200 indicates that the call is successful.
+        # The return code. A value of 200 indicates success.
         self.code = code
-        # The message that is returned. If the call is successful, "successful" is returned. If the call fails, an error message is returned.
+        # The return message. A value of successful indicates success. If an error occurs, the corresponding error message is returned.
         self.message = message
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
         # The ID of the restore job.
         self.restore_id = restore_id
-        # Indicates whether the call is successful. Valid values:
-        # 
-        # *   true: The call is successful.
-        # *   false: The call fails.
+        # Indicates whether the request is successful. Valid values:
+        # - true: Successful.
+        # - false: Failed.
         self.success = success
 
     def validate(self):

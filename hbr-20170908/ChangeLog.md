@@ -1,3 +1,7 @@
+2026-12-09 Version: 2.7.2
+- Update API ExecutePolicyV2: add request parameters All.
+
+
 2026-10-23 Version: 2.7.1
 - Update API DescribeVaults: add response parameters Body.Vaults.$.BackupPlanStatistics.Cpfs.
 

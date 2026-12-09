@@ -15,17 +15,16 @@ class DescribeContainerResourceRequest(DaraModel):
     ):
         # The cluster ID.
         self.cluster_id = cluster_id
-        # The page number for paged queries. Pages start from 1. Default value: 1.
+        # The page number. Pages start from 1. Default value: 1.
         self.page_number = page_number
         # The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.
         self.page_size = page_size
         # The resource ID.
-        # 
-        # - **ResourceType=PV**: The persistent volume ID.
+        # - If **ResourceType** is set to **PV**, the value indicates the persistent volume ID.
         self.resource_id = resource_id
-        # The resource type. Valid value:
+        # The resource type. Valid values:
         # 
-        # - **PV**: persistent volume (PV).
+        # - **PV**: persistent volume.
         self.resource_type = resource_type
 
     def validate(self):

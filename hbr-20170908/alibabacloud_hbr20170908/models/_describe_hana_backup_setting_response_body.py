@@ -14,18 +14,17 @@ class DescribeHanaBackupSettingResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The HTTP status code. The status code 200 indicates that the call is successful.
+        # The return code. A value of 200 indicates success.
         self.code = code
         # The backup settings.
         self.hana_backup_setting = hana_backup_setting
-        # The message that is returned. If the call is successful, "successful" is returned. If the call fails, an error message is returned.
+        # The returned message. If the request is successful, "successful" is returned. If an error occurs, the corresponding error message is returned.
         self.message = message
         # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the call is successful. Valid values:
-        # 
-        # *   true: The call is successful.
-        # *   false: The call fails.
+        # Indicates whether the request is successful. Valid values:
+        # - true: Successful.
+        # - false: Failed.
         self.success = success
 
     def validate(self):
@@ -86,30 +85,27 @@ class DescribeHanaBackupSettingResponseBodyHanaBackupSetting(DaraModel):
         log_backup_timeout: int = None,
         log_backup_using_backint: bool = None,
     ):
-        # The configuration file for catalog backup.
+        # The configuration file for catalog backups.
         self.catalog_backup_parameter_file = catalog_backup_parameter_file
-        # Indicates whether Backint is used to back up catalogs. Valid values:
-        # 
-        # *   true: Backint is used to back up catalogs.
-        # *   false: Backint is not used to back up catalogs.
+        # Indicates whether Backint is used for catalog backups. Valid values:
+        # - true: Backint is used.
+        # - false: Backint is not used.
         self.catalog_backup_using_backint = catalog_backup_using_backint
-        # The configuration file for data backup.
+        # The configuration file for data backups.
         self.data_backup_parameter_file = data_backup_parameter_file
         # The name of the database.
         self.database_name = database_name
         # Indicates whether automatic log backup is enabled. Valid values:
-        # 
-        # *   **true**: Automatic log backup is enabled.
-        # *   **false**: Automatic log backup is disabled.
+        # - **true**: Automatic log backup is enabled.
+        # - **false**: Automatic log backup is not enabled.
         self.enable_auto_log_backup = enable_auto_log_backup
-        # The configuration file for log backup.
+        # The configuration file for log backups.
         self.log_backup_parameter_file = log_backup_parameter_file
-        # The interval at which logs are backed up. Unit: seconds.
+        # The log backup time interval, in seconds.
         self.log_backup_timeout = log_backup_timeout
-        # Indicates whether Backint is used to back up logs. Valid values:
-        # 
-        # *   true: Backint is used to back up logs.
-        # *   false: Backint is not used to back up logs.
+        # Indicates whether log backups are stored in Backint. Valid values:
+        # - true: Log backups are stored in Backint.
+        # - false: Log backups are not stored in Backint.
         self.log_backup_using_backint = log_backup_using_backint
 
     def validate(self):

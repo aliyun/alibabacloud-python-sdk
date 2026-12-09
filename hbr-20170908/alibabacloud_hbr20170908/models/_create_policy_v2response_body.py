@@ -13,18 +13,17 @@ class CreatePolicyV2ResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The response code. 200 indicates success.
+        # The return code. A value of 200 indicates success.
         self.code = code
-        # The returned message. The value "successful" is returned for a successful request. An error message is returned for a failed request.
+        # The return message. Generally, "successful" is returned for a successful request, and an error message is returned for a failed request.
         self.message = message
         # The policy ID.
         self.policy_id = policy_id
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
-        # 
-        # - true
-        # - false
+        # Indicates whether the request is successful. Valid values:
+        # - true: successful.
+        # - false: failed.
         self.success = success
 
     def validate(self):

@@ -18,24 +18,22 @@ class GetBasicStatisticsResponseBody(DaraModel):
         source_type: str = None,
         success: bool = None,
     ):
-        # The HTTP status code. A value of 200 indicates that the request was successful.
+        # The return code. A value of 200 indicates success.
         self.code = code
-        # The Backup statistics for all regions.
+        # The backup statistics across all regions.
         self.global_statistics = global_statistics
-        # The response message. If the request is successful, `successful` is returned. If the request fails, an error message is returned.
+        # The return message. successful is returned if the request is successful. If an error occurs, the corresponding error message is returned.
         self.message = message
-        # The Backup statistics for each region.
+        # The backup statistics for each region.
         self.region_statistics = region_statistics
-        # The Request ID.
+        # The request ID.
         self.request_id = request_id
-        # The data source type. The valid value is:
-        # 
-        # - **ECS_FILE**: ECS File Backup.
+        # The backup type. Valid values:
+        # * **ECS_FILE**: ECS file backup.
         self.source_type = source_type
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         # 
-        # - true: The request was successful.
-        # 
+        # - true: The request is successful.
         # - false: The request failed.
         self.success = success
 
@@ -113,15 +111,13 @@ class GetBasicStatisticsResponseBodyRegionStatistics(DaraModel):
         protected_resource_count: int = None,
         region_id: str = None,
     ):
-        # The backed-up data size, in bytes.
-        # 
-        # - When `SourceType` is set to `ECS_FILE`, this parameter represents the total capacity of backed-up Cloud Disks.
+        # The size of backed-up data. Unit: bytes.
+        # - If SourceType is set to ECS_FILE, this parameter indicates the capacity of backed-up cloud disks.
         self.protected_data_size = protected_data_size
-        # The number of backed-up resources.
-        # 
-        # - When `SourceType` is set to `ECS_FILE`, this parameter represents the number of backed-up ECS instances.
+        # The backup resource count.
+        # - If SourceType is set to ECS_FILE, this parameter indicates the number of backup ECS instances.
         self.protected_resource_count = protected_resource_count
-        # The Region ID.
+        # The region ID.
         self.region_id = region_id
 
     def validate(self):
@@ -162,13 +158,11 @@ class GetBasicStatisticsResponseBodyGlobalStatistics(DaraModel):
         protected_data_size: int = None,
         protected_resource_count: int = None,
     ):
-        # The backed-up data size, in bytes.
-        # 
-        # - When `SourceType` is set to `ECS_FILE`, this parameter represents the total capacity of backed-up Cloud Disks.
+        # The size of backed-up data. Unit: bytes.
+        # - If SourceType is set to ECS_FILE, this parameter indicates the capacity of backed-up cloud disks.
         self.protected_data_size = protected_data_size
-        # The number of backed-up resources.
-        # 
-        # - When `SourceType` is set to `ECS_FILE`, this parameter represents the number of backed-up ECS instances.
+        # The backup resource count.
+        # - If SourceType is set to ECS_FILE, this parameter indicates the number of backup ECS instances.
         self.protected_resource_count = protected_resource_count
 
     def validate(self):

@@ -13,18 +13,18 @@ class ExecutePolicyV2ResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Return code, 200 indicates success.
+        # The return code. A value of 200 indicates success.
         self.code = code
-        # Backup job ID.
+        # The backup job ID.
         self.job_id = job_id
-        # Description of the return message, usually returns \\"successful\\" on success, and corresponding error messages on failure.
+        # The return message. A value of successful indicates success. If an error occurs, the corresponding error message is returned.
         self.message = message
-        # Request ID.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful. Valid values:
         # 
-        # - true: Success
-        # - false: Failure
+        # - true: Successful.
+        # - false: Failed.
         self.success = success
 
     def validate(self):

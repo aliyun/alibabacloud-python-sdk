@@ -25,9 +25,9 @@ class ListProtectedResourcesResponseBody(DaraModel):
         # 
         # Valid values: 10 to 100. Default value: 10.
         self.max_results = max_results
-        # The return message. A value of successful indicates success. If an error occurs, the corresponding error message is returned.
+        # The response message. successful is returned for a successful request. If an error occurs, the corresponding error message is returned.
         self.message = message
-        # The pagination token for the next page. If NextToken is empty, no next page exists.
+        # The pagination token for the next page. If NextToken is empty, no more pages are available.
         self.next_token = next_token
         # The list of protected resources.
         self.protected_resources = protected_resources
@@ -131,17 +131,18 @@ class ListProtectedResourcesResponseBodyProtectedResources(DaraModel):
         # - **BASIC**: ECS File Backup Essential Edition.
         self.created_by_product = created_by_product
         # The protected data volume, in bytes. This parameter is supported only for ECS File Backup Essential Edition.
-        # - **SourceType=ECS_FILE**: the storage capacity of the backed-up block storage.
+        # - **SourceType=ECS_FILE**: the backed-up block storage capacity.
         self.protected_data_size = protected_data_size
         # The ID of the protected resource.
         self.protected_resource_id = protected_resource_id
-        # The resource ID. The meaning of this parameter varies based on the value of SourceType:
+        # The resource ID.
         # - **SourceType=ECS_FILE**: the ECS instance ID.
         # - **SourceType=COMMON_FILE_SYSTEM**: the CPFS data source ID.
         # - **SourceType=COMMON_NAS**: the on-premises NAS data source ID.
         # - **SourceType=File**: the on-premises server client ID.
         # - **SourceType=NAS**: the Alibaba Cloud NAS file system ID.
         # - **SourceType=OSS**: the OSS bucket.
+        # - **SourceType=CPFS**: the CPFS file system ID.
         self.resource_id = resource_id
         # The UID of the user to whom the resource belongs.
         self.resource_owner_id = resource_owner_id
@@ -151,11 +152,12 @@ class ListProtectedResourcesResponseBodyProtectedResources(DaraModel):
         self.snapshot_count = snapshot_count
         # The type of backup feature. Valid values:
         # - **ECS_FILE**: ECS file backup.
-        # - **COMMON_FILE_SYSTEM**: CPFS backup.
+        # - **COMMON_FILE_SYSTEM**: CPFS backup with agent.
         # - **COMMON_NAS**: On-premises NAS backup.
         # - **File**: On-premises file backup.
         # - **NAS**: Alibaba Cloud NAS backup.
         # - **OSS**: OSS backup.
+        # - **CPFS**: CPFS agentless backup.
         self.source_type = source_type
 
     def validate(self):

@@ -13,22 +13,22 @@ class DeletePolicyBindingRequest(DaraModel):
         policy_id: str = None,
         source_type: str = None,
     ):
-        # The list of data source IDs to dissociate from the policy.
+        # The IDs of the data sources to dissociate from the policy.
         self.data_source_ids = data_source_ids
         # The policy ID.
         # 
         # This parameter is required.
         self.policy_id = policy_id
         # The data source type. Valid values:
-        # 
         # - **UDM_ECS**: ECS instance backup.
         # - **OSS**: OSS backup.
         # - **NAS**: Alibaba Cloud NAS backup.
         # - **COMMON_NAS**: On-premises NAS backup.
-        # - **ECS_FILE**: ECS File Backup Essential Edition.
+        # - **ECS_FILE**: ECS File Backup Standard Edition.
         # - **File**: On-premises file backup.
-        # - **COMMON_FILE_SYSTEM**: CPFS backup.
+        # - **COMMON_FILE_SYSTEM**: CPFS agent-based backup.
         # - **OTS**: Tablestore backup.
+        # - **CPFS**: CPFS agentless backup.
         self.source_type = source_type
 
     def validate(self):

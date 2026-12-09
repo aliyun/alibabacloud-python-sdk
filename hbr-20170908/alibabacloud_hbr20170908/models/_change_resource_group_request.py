@@ -11,19 +11,19 @@ class ChangeResourceGroupRequest(DaraModel):
         resource_id: str = None,
         resource_type: str = None,
     ):
-        # The ID of the new resource group. You can view the available resource groups in the Resource Management console.
+        # The ID of the new resource group. You can view available resource groups in the Resource Group console.
         # 
         # This parameter is required.
         self.new_resource_group_id = new_resource_group_id
-        # The ID of the resource. The value of this parameter varies with the resource type. For example, if the ResourceType parameter is set to vault, the ResourceId parameter specifies the ID of the backup vault.
+        # The ID of the resource. For example, if ResourceType is set to vault, ResourceId refers to the ID of the backup vault.
         # 
         # This parameter is required.
         self.resource_id = resource_id
         # The resource type. Valid values:
         # 
-        # *   **vault**: backup vault
-        # *   **client**: backup client
-        # *   **hanainstance**: SAP HANA instance
+        # - **vault**: backup vault
+        # - **client**: backup client
+        # - **hanainstance**: SAP HANA instance
         # 
         # This parameter is required.
         self.resource_type = resource_type

@@ -19,16 +19,15 @@ class SearchHistoricalSnapshotsRequest(DaraModel):
     ):
         # The edition type. Valid values: BASIC and STANDARD. Default value: STANDARD.
         self.edition = edition
-        # The maximum number of results to return for this query.
-        # If you only want to obtain the row count without actual data, set `limit=0` to return no rows.
+        # The maximum number of entries to return for this query. If you only want to obtain the total number of entries without retrieving specific data, set Limit to 0. In this case, no entries are returned.
         self.limit = limit
-        # The token required to retrieve the next page of snapshots.
+        # The token that is used to retrieve the next page of snapshots.
         self.next_token = next_token
-        # The sort order. Default value: ASC.
+        # The sort order. Default value: ASC. Valid values:
         # - ASC: ascending order.
         # - DESC: descending order.
         self.order = order
-        # The query conditions. Example of Query:
+        # The query conditions. The following code provides an example of the Query parameter:
         # 
         # ```
         # [
@@ -58,11 +57,11 @@ class SearchHistoricalSnapshotsRequest(DaraModel):
         # - Supported fields:
         # 
         #     - VaultId: required. The vault ID.
-        #     - InstanceId: required only when SourceType=ECS_FILE. The ECS instance ID.
-        #     - Bucket: required only when SourceType=OSS. The OSS bucket name.
-        #     - FileSystemId: required only when SourceType=NAS. The NAS file system ID.
-        #     - CreateTime: required only when SourceType=NAS. The creation time of the NAS file system.
-        #     - CompleteTime: the time when the snapshot is completed.
+        #     - InstanceId: required only when SourceType is set to ECS_FILE. The ECS instance ID.
+        #     - Bucket: required only when SourceType is set to OSS. The OSS bucket name.
+        #     - FileSystemId: required only when SourceType is set to NAS. The NAS file system ID.
+        #     - CreateTime: required only when SourceType is set to NAS. The time when the NAS file system was created.
+        #     - CompleteTime: the time when the snapshot was completed.
         #     - PlanId: the backup plan ID.
         # 
         # - Supported operations:
@@ -72,16 +71,16 @@ class SearchHistoricalSnapshotsRequest(DaraModel):
         #     - GREATER_THAN_OR_EQUAL: greater than or equal to.
         #     - LESS_THAN: less than.
         #     - LESS_THAN_OR_EQUAL: less than or equal to.
-        #     - BETWEEN: range. The value is a JSON array `[lower bound, upper bound]`.
-        #     - IN: in the set. The value is an array.
-        #     - NOT_IN: not in the set. The value is an array.
+        #     - BETWEEN: range. The value is a JSON array in the format of `[lower bound, upper bound]`.
+        #     - IN: in a set. The value is an array.
+        #     - NOT_IN: not in a set. The value is an array.
         self.query = query
         # The field used for sorting.
         self.sort_by = sort_by
-        # The type of the data source. Valid values:
-        # * **ECS_FILE**: backup snapshots of ECS files.
-        # * **OSS**: backup snapshots of Alibaba Cloud OSS.
-        # * **NAS**: backup snapshots of Alibaba Cloud NAS.
+        # The data source type. Valid values:
+        # * **ECS_FILE**: ECS file backup snapshots.
+        # * **OSS**: Alibaba Cloud OSS backup snapshots.
+        # * **NAS**: Alibaba Cloud NAS backup snapshots.
         self.source_type = source_type
 
     def validate(self):

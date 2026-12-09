@@ -17,30 +17,29 @@ class DescribeHanaRestoresRequest(DaraModel):
         restore_status: str = None,
         vault_id: str = None,
     ):
-        # The backup ID.
+        # The ID of the backup.
         self.backup_id = backup_id
-        # The ID of the SAP HANA instance.
+        # The instance ID of the SAP HANA instance.
         # 
         # This parameter is required.
         self.cluster_id = cluster_id
-        # The database name.
+        # The name of the database.
         self.database_name = database_name
-        # The page number. Pages start from page 1. Default value: 1.
+        # The page number. Pages start from 1. Default value: 1.
         self.page_number = page_number
-        # The number of entries per page. Valid values: 1 to 99. Default value: 10.\\`
+        # The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.
         self.page_size = page_size
         # The ID of the resource group.
         self.resource_group_id = resource_group_id
         # The ID of the restore job.
         self.restore_id = restore_id
         # The status of the restore job. Valid values:
-        # 
-        # *   **RUNNING**: The job is running.
-        # *   **COMPLETE**: The job is completed.
-        # *   **PARTIAL_COMPLETE**: The job is partially completed.
-        # *   **FAILED**: The job failed.
-        # *   **CANCELED**: The job is canceled.
-        # *   **EXPIRED**: The job timed out.
+        #   - **RUNNING**: The restore job is running.
+        #   - **COMPLETE**: The restore job is successful.
+        #   - **PARTIAL_COMPLETE**: The restore job is partially successful.
+        #   - **FAILED**: The restore job failed.
+        #   - **CANCELED**: The restore job is canceled.
+        #   - **EXPIRED**: The restore job has expired.
         self.restore_status = restore_status
         # The ID of the backup vault.
         self.vault_id = vault_id

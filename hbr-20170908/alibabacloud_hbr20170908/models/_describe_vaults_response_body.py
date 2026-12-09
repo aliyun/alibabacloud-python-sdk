@@ -19,13 +19,13 @@ class DescribeVaultsResponseBody(DaraModel):
         total_count: int = None,
         vaults: main_models.DescribeVaultsResponseBodyVaults = None,
     ):
-        # The return code. 200 indicates success.
+        # The return code. A value of 200 indicates success.
         self.code = code
-        # The returned message. "successful" is returned for a successful request, and the corresponding error message is returned if an error occurs.
+        # The response message. "successful" is returned if the request is successful, and the corresponding error message is returned if an error occurs.
         self.message = message
-        # The page number. Pages start from page 1. Default value: 1.
+        # The page number. Pages start from 1. Default value: 1.
         self.page_number = page_number
-        # The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.
+        # The number of entries per page. Valid values: 1 to 99. Default value: 10.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
@@ -33,7 +33,7 @@ class DescribeVaultsResponseBody(DaraModel):
         # - true: Successful.
         # - false: Failed.
         self.success = success
-        # The total number of backup vaults returned.
+        # The total number of backup vaults.
         self.total_count = total_count
         self.vaults = vaults
 

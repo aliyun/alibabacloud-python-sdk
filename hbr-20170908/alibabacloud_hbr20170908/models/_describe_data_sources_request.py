@@ -14,17 +14,17 @@ class DescribeDataSourcesRequest(DaraModel):
         page_number: int = None,
         page_size: int = None,
     ):
-        # The client group ID used to access the data source.
+        # The ID of the client group used to access the data source.
         self.cluster_id = cluster_id
-        # The data source ID.
+        # The ID of the data source.
         self.data_source_id = data_source_id
-        # The data source name.
+        # The name of the data source.
         self.data_source_name = data_source_name
-        # The data source type.
+        # The type of the data source.
         self.data_source_type = data_source_type
-        # The page number. Pages start from page 1. Default value: 1.
+        # The page number. Pages start from 1. Default value: 1.
         self.page_number = page_number
-        # The number of data sources to return on each page.
+        # The number of entries to return on each page.
         self.page_size = page_size
 
     def validate(self):

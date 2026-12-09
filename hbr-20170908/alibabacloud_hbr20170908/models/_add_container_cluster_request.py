@@ -13,22 +13,21 @@ class AddContainerClusterRequest(DaraModel):
         name: str = None,
         network_type: str = None,
     ):
-        # The type of the cluster. Only Container Service for Kubernetes (ACK) clusters are supported.
+        # The cluster type. Only ACK is supported, which indicates Container Service for Kubernetes.
         # 
         # This parameter is required.
         self.cluster_type = cluster_type
-        # The description of the cluster.
+        # The description.
         self.description = description
-        # The ID of the cluster that you want to register.
+        # The cluster ID.
         # 
         # This parameter is required.
         self.identifier = identifier
-        # The name of the cluster.
+        # The cluster name.
         self.name = name
-        # The network type of the cluster. Valid values:
-        # 
-        # *   **CLASSIC**: the classic network
-        # *   **VPC**: a virtual private cloud (VPC)
+        # The network type. Valid values:
+        # * **CLASSIC**: classic network.
+        # * **VPC**: VPC.
         # 
         # This parameter is required.
         self.network_type = network_type

@@ -11,17 +11,15 @@ class DeleteCrossAccountRequest(DaraModel):
         cross_account_type: str = None,
         cross_account_user_id: int = None,
     ):
-        # The name of the RAM role of the account to back up. This parameter is required when you configure cross-account backup by assuming a RAM role.
+        # Specifies the name of the RAM role for the account to be backed up when cross-account backup is configured based on RAM role assumption.
         # 
         # This parameter is required.
         self.cross_account_role_name = cross_account_role_name
-        # The type of cross-account backup. Valid values:
-        # 
-        # - **CROSS_ACCOUNT**: Cross-account backup is configured by assuming a RAM role.
-        # 
-        # - **CROSS_ACCOUNT_BY_RD**: Cross-account backup is configured based on a resource directory.
+        # The cross-account backup type. Valid values:
+        # - **CROSS_ACCOUNT**: cross-account backup based on RAM role assumption
+        # - **CROSS_ACCOUNT_BY_RD**: cross-account backup based on a resource directory
         self.cross_account_type = cross_account_type
-        # The UID of the account to back up.
+        # The UID of the account to be backed up.
         # 
         # This parameter is required.
         self.cross_account_user_id = cross_account_user_id

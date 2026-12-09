@@ -9,7 +9,7 @@ class DeleteBackupClientResourceShrinkRequest(DaraModel):
         self,
         client_ids_shrink: str = None,
     ):
-        # A list of client IDs. The list can contain up to 100 client IDs.
+        # The list of client IDs. You can specify up to 100 client IDs.
         # 
         # This parameter is required.
         self.client_ids_shrink = client_ids_shrink

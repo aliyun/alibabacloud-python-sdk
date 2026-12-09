@@ -13,7 +13,7 @@ class DeleteVaultRequest(DaraModel):
     ):
         # The ID of the resource group.
         self.resource_group_id = resource_group_id
-        # The token.
+        # The token content.
         self.token = token
         # The ID of the backup vault.
         self.vault_id = vault_id

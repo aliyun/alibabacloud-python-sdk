@@ -12,16 +12,15 @@ class CheckRoleResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The response code. 200 indicates success.
+        # The return code. A value of 200 indicates success.
         self.code = code
-        # The response message. "successful" is returned if the request is successful. An error message is returned if the request fails.
+        # The return message. successful is returned for a successful request, and an error message is returned for a failed request.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request is successful.
-        # 
+        # Indicates whether the request is successful. Valid values:
         # - true: The request is successful.
-        # - false: The request failed.
+        # - false: The request fails.
         self.success = success
 
     def validate(self):

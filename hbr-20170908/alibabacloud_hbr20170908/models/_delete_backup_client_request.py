@@ -9,7 +9,7 @@ class DeleteBackupClientRequest(DaraModel):
         self,
         client_id: str = None,
     ):
-        # The ID of the Cloud Backup client.
+        # The client ID.
         # 
         # This parameter is required.
         self.client_id = client_id

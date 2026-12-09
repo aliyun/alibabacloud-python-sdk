@@ -14,7 +14,7 @@ class DeleteAirEcsInstanceRequest(DaraModel):
     ):
         # The instance ID of the ECS instance.
         self.ecs_instance_id = ecs_instance_id
-        # The list of data sources for which the client needs to be uninstalled.
+        # The list of data sources from which to uninstall the client.
         self.uninstall_client_source_types = uninstall_client_source_types
 
     def validate(self):

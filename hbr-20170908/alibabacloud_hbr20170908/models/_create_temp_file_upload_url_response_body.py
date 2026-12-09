@@ -19,30 +19,30 @@ class CreateTempFileUploadUrlResponseBody(DaraModel):
         success: bool = None,
         temp_file_key: str = None,
     ):
-        # The name of the OSS bucket to which the file is uploaded.
+        # The name of the OSS bucket used to upload the file.
         self.bucket_name = bucket_name
-        # The HTTP status code. The status code 200 indicates that the call is successful.
+        # The return code. A value of 200 indicates success.
         self.code = code
-        # The endpoint that is used to upload the file to OSS.
+        # The OSS endpoint used to upload the file to OSS.
         self.endpoint = endpoint
-        # The expiration time of the signature that is used to upload the file to OSS. This value is a UNIX timestamp. Unit: seconds.
+        # The expiration time of the signature used to upload the file to OSS. The value is a UNIX timestamp in seconds.
         self.expire_time = expire_time
-        # The message that is returned. If the call is successful, "successful" is returned. If the call fails, an error message is returned.
+        # The return message. A value of successful is returned for a successful request, and the corresponding error message is returned for a failed request.
         self.message = message
-        # The AccessKey ID that is used to upload the file to OSS.
+        # The AccessKey ID used to upload the file to OSS.
         self.oss_access_key_id = oss_access_key_id
-        # The policy that is used to upload the file to OSS.
+        # The policy used to upload the file to OSS.
         self.policy = policy
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # The signature that is used to upload the file to OSS.
+        # The signature used to upload the file to OSS.
         self.signature = signature
-        # Indicates whether the call is successful. Valid values:
+        # Indicates whether the request is successful. Valid values:
         # 
-        # *   true: The call is successful.
-        # *   false: The call fails.
+        # - true: Successful.
+        # - false: Failed.
         self.success = success
-        # The key that is used to upload the file to OSS.
+        # The key used to upload the file to OSS.
         self.temp_file_key = temp_file_key
 
     def validate(self):

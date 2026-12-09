@@ -22,19 +22,17 @@ class DescribeCrossAccountsResponseBody(DaraModel):
         # The return code. A value of 200 indicates success.
         self.code = code
         self.cross_accounts = cross_accounts
-        # A description of the response. Successful requests return "successful". Failed requests return an error message.
+        # The returned message. If the request is successful, "successful" is returned. If an error occurs, the corresponding error message is returned.
         self.message = message
-        # The page number for paging. Pages start from 1. Default value: 1.
+        # The page number. Pages start from 1. Default value: 1.
         self.page_number = page_number
-        # The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.
+        # The number of entries to return on each page. Minimum value: 1. Maximum value: 99. Default value: 10.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request succeeded.
-        # 
-        # - true: succeeded
-        # 
-        # - false: failed
+        # Indicates whether the request is successful. Valid values:
+        # - true: The request is successful.
+        # - false: The request failed.
         self.success = success
         # The total number of records.
         self.total_count = total_count

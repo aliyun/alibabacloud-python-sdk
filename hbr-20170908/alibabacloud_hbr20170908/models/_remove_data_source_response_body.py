@@ -12,17 +12,16 @@ class RemoveDataSourceResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The HTTP status code. A value of 200 indicates that the request was successful.
+        # The return code. A value of 200 indicates success.
         self.code = code
-        # The message returned. If the request was successful, `successful` is returned. Otherwise, an error message is returned.
+        # The return message. successful is returned for a successful request, and the corresponding error message is returned when an error occurs.
         self.message = message
         # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful. Valid values:
         # 
-        # - true
-        # 
-        # - false
+        # - true: Successful.
+        # - false: Failed.
         self.success = success
 
     def validate(self):

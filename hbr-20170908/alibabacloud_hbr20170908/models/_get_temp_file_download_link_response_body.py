@@ -13,18 +13,18 @@ class GetTempFileDownloadLinkResponseBody(DaraModel):
         success: bool = None,
         url: str = None,
     ):
-        # The HTTP status code. The status code 200 indicates that the request is successful.
+        # The return code. A value of 200 indicates success.
         self.code = code
-        # The message that is returned. If the request is successful, a value of successful is returned. If the request fails, an error message is returned.
+        # The response message. "successful" is returned if the request is successful, and the corresponding error message is returned if an error occurs.
         self.message = message
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the request is successful.
+        # Indicates whether the request is successful. Valid values:
         # 
-        # *   true: The request is successful.
-        # *   false: The request fails.
+        # - true: Successful.
+        # - false: Failed.
         self.success = success
-        # The download URL of the file.
+        # The download URL.
         self.url = url
 
     def validate(self):

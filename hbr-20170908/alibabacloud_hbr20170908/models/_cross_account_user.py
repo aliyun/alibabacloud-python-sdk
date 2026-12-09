@@ -11,8 +11,11 @@ class CrossAccountUser(DaraModel):
         cross_account_type: str = None,
         cross_account_user_id: int = None,
     ):
+        # The name of the RAM role created in the resource account to be backed up.
         self.cross_account_role_name = cross_account_role_name
+        # The account association type used to distinguish between the current account and the cross-account.
         self.cross_account_type = cross_account_type
+        # The Alibaba Cloud account ID of the resource account to be backed up.
         self.cross_account_user_id = cross_account_user_id
 
     def validate(self):

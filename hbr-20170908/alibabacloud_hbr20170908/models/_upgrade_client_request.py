@@ -11,7 +11,7 @@ class UpgradeClientRequest(DaraModel):
         resource_group_id: str = None,
         vault_id: str = None,
     ):
-        # The ID of the Cloud Backup client.
+        # The ID of the backup client.
         self.client_id = client_id
         # The ID of the resource group.
         self.resource_group_id = resource_group_id

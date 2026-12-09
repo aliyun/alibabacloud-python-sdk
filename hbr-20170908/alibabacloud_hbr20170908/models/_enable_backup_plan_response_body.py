@@ -14,7 +14,7 @@ class EnableBackupPlanResponseBody(DaraModel):
     ):
         # The response code. A value of 200 indicates success.
         self.code = code
-        # The response message. If the call is successful, \\`successful\\` is returned. If the call fails, an error message is returned.
+        # The response message. If the call is successful, \`successful\` is returned. If the call fails, an error message is returned.
         self.message = message
         # The request ID.
         self.request_id = request_id

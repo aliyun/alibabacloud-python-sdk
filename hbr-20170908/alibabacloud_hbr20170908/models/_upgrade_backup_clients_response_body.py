@@ -17,20 +17,20 @@ class UpgradeBackupClientsResponseBody(DaraModel):
         success: bool = None,
         task_id: str = None,
     ):
-        # The HTTP status code. The status code 200 indicates that the call is successful.
+        # The return code. A value of 200 indicates success.
         self.code = code
-        # The status of the ECS instance. If the status of an ECS instance cannot meet the requirements to install an HBR client and the value of the InstanceIds parameter is greater than 1, an error message is returned based on the value of this parameter.
+        # Instance status of the ECS instances. If instance status of an ECS instance does not meet the requirements for installing the client and the request contains more than one InstanceId, this field returns the error message.
         self.instance_statuses = instance_statuses
-        # The message that is returned. If the call is successful, "successful" is returned. If the call fails, an error message is returned.
+        # The return message. successful is returned for success, and the corresponding error message is returned if an error occurs.
         self.message = message
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the call is successful. Valid values:
+        # Indicates whether the request is successful. Valid values:
         # 
-        # *   true: The call is successful.
-        # *   false: The call fails.
+        # - true: The request is successful.
+        # - false: The request fails.
         self.success = success
-        # The ID of the asynchronous job. You can call the DescribeTask operation to query the execution result of an asynchronous job.
+        # The ID of the asynchronous task. You can call DescribeTask to obtain the task result.
         self.task_id = task_id
 
     def validate(self):
@@ -98,19 +98,19 @@ class UpgradeBackupClientsResponseBodyInstanceStatuses(DaraModel):
         instance_id: str = None,
         valid_instance: bool = None,
     ):
-        # The error code that is returned. Valid values:
+        # The returned error code. Valid values:
         # 
-        # *   If the value is empty, the call is successful.
-        # *   **InstanceNotExists**: The ECS instance does not exist.
-        # *   **InstanceNotRunning**: The ECS instance is not running.
-        # *   **CloudAssistNotRunningOnInstance**: Cloud Assistant is unavailable.
+        # - Empty: Indicates success.
+        # - **InstanceNotExists**: Indicates that the ECS instance does not exist.
+        # - **InstanceNotRunning**: Indicates that the ECS instance is not in the Running state.
+        # - **CloudAssistNotRunningOnInstance**: Indicates that Cloud Assistant is unavailable.
         self.error_code = error_code
-        # The ID of the ECS instance.
+        # The ECS instance ID.
         self.instance_id = instance_id
-        # Indicates whether an HBR client can be installed on the ECS instance. Valid values:
+        # Indicates whether the backup client can be installed on the ECS instance. Valid values:
         # 
-        # *   true: An HBR client can be installed on the ECS instance.
-        # *   false: An HBR client cannot be installed on the ECS instance.
+        # - true: The backup client can be installed.
+        # - false: The backup client cannot be installed.
         self.valid_instance = valid_instance
 
     def validate(self):

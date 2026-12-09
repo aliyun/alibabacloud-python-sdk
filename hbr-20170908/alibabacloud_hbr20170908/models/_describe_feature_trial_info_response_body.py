@@ -15,22 +15,22 @@ class DescribeFeatureTrialInfoResponseBody(DaraModel):
         success: bool = None,
         trial_expire_time: int = None,
     ):
-        # The return code. The value 200 indicates success.
+        # The return code. A value of 200 indicates success.
         self.code = code
-        # Indicates whether the feature is activated. The value false is returned if the feature is not activated. In this case, InTrialPeriod is false and TrialExpireTime is 0.
+        # Indicates whether the feature is activated. Returns false if the feature is not activated. In this case, InTrialPeriod is false and TrialExpireTime is 0.
         self.feature_enabled = feature_enabled
-        # Indicates whether the feature is within the free trial period. The value false is returned if the feature is not activated or the free trial has expired.
+        # Indicates whether the feature is in the free trial period. Returns false if the feature is not activated or the free trial has expired.
         self.in_trial_period = in_trial_period
-        # The returned message. The value "successful" is returned upon success. An error message is returned upon failure.
+        # The return message. Generally, successful is returned for a successful request, and the corresponding error message is returned when an error occurs.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
+        # Indicates whether the request is successful. Valid values:
         # 
-        # - true: The request was successful.
-        # - false: The request failed.
+        # - true: Successful.
+        # - false: Failed.
         self.success = success
-        # The expiration time of the free trial. The value is a UNIX timestamp, in seconds. The value 0 is returned if the feature is not activated.
+        # The expiration time of the free trial. The value is a UNIX timestamp in seconds. Returns 0 if the feature is not activated.
         self.trial_expire_time = trial_expire_time
 
     def validate(self):

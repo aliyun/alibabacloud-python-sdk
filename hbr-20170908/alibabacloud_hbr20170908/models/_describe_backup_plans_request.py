@@ -20,11 +20,18 @@ class DescribeBackupPlansRequest(DaraModel):
         self.edition = edition
         # The query filters.
         self.filters = filters
-        # The page number. Pages start from 1. Default value: 1.
+        # The number of the page to return. Pages start from 1. Default value: 1.
         self.page_number = page_number
-        # The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.
+        # The number of entries to return on each page. Minimum value: 1. Maximum value: 99. Default value: 10.
         self.page_size = page_size
-        # The type of the data source. Valid values:
+        # The data source type. Valid values:
+        # 
+        # - **ECS_FILE**: ECS files.
+        # - **OSS**: Alibaba Cloud OSS.
+        # - **NAS**: Alibaba Cloud NAS.
+        # - **OTS**: Alibaba Cloud Tablestore.
+        # - **UDM_ECS**: Alibaba Cloud ECS instances.
+        # - **SYNC**: Data synchronization.
         self.source_type = source_type
 
     def validate(self):
@@ -86,6 +93,14 @@ class DescribeBackupPlansRequestFilters(DaraModel):
         values: List[str] = None,
     ):
         # The key of the query filter. Valid values:
+        # 
+        # - **regionId**: The region ID.
+        # - **planId**: The plan ID.
+        # - **sourceType**: The backup source type.
+        # - **vaultId**: The vault ID.
+        # - **instanceName**: The instance name.
+        # - **instanceId**: The instance ID.
+        # - **planName**: The plan name.
         self.key = key
         # The values to match in the query filter.
         self.values = values

@@ -21,11 +21,11 @@ class ListSnapshotsRequest(DaraModel):
         self.complete_time_end = complete_time_end
         # The start completion time. The value is a UNIX timestamp in seconds. Only backup points whose completion time is greater than or equal to this value are returned.
         self.complete_time_start = complete_time_start
-        # The maximum number of results to return for a paged query. Default value: 10. The value must be greater than 1.
+        # The maximum number of entries to return for a paged query. Default value: 10. The value must be greater than 1.
         self.max_results = max_results
         # The pagination token. You do not need to specify this parameter for the first query. When you query the next page, set this parameter to the **NextToken** value returned from the previous page. If **NextToken** is empty, no more pages exist. This parameter cannot be used together with **Skip**.
         self.next_token = next_token
-        # The ID of the backup plan. This is an optional filter. If you specify this parameter, only the backup points under the specified backup plan are returned.
+        # The plan ID. This is an optional filter. If you specify this parameter, only the backup points under the specified backup plan are returned.
         self.plan_id = plan_id
         # The ID of the protected resource. The protected resource must exist, and its data source type must be the same as the value of the **SourceType** parameter.
         # 
@@ -33,11 +33,11 @@ class ListSnapshotsRequest(DaraModel):
         self.protected_resource_id = protected_resource_id
         # The number of entries to skip. The value must be a non-negative integer and a multiple of **MaxResults**. This parameter cannot be used together with **NextToken**.
         self.skip = skip
-        # The data source type. It must be the same as the data source type of the protected resource specified by ProtectedResourceId. Valid values:
+        # The data source type. The value must be the same as the data source type of the protected resource specified by ProtectedResourceId. The supported data source types are described in the valid values.
         # 
         # This parameter is required.
         self.source_type = source_type
-        # The ID of the vault. This is an optional filter. If you specify this parameter, only the backup points in the specified vault are returned.
+        # The vault ID. This is an optional filter. If you specify this parameter, only the backup points in the specified vault are returned.
         self.vault_id = vault_id
 
     def validate(self):

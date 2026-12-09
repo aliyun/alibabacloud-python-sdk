@@ -13,7 +13,7 @@ class ExecuteBackupPlanRequest(DaraModel):
         source_type: str = None,
         vault_id: str = None,
     ):
-        # The edition. Valid values: BASIC and STANDARD. Default value: STANDARD.
+        # The edition type. Valid values: BASIC and STANDARD. Default value: STANDARD.
         self.edition = edition
         # The ID of the backup plan.
         # 
@@ -21,12 +21,10 @@ class ExecuteBackupPlanRequest(DaraModel):
         self.plan_id = plan_id
         # The ID of the backup rule.
         self.rule_id = rule_id
-        # The type of the data source. Valid values:
+        # The data source type. Valid values:
         # 
         # - **ECS_FILE**: Backs up ECS files.
-        # 
         # - **OSS**: Backs up Alibaba Cloud OSS.
-        # 
         # - **NAS**: Backs up Alibaba Cloud NAS.
         self.source_type = source_type
         # The ID of the backup vault.

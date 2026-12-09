@@ -15,16 +15,16 @@ class DeleteAirEcsInstanceResponseBody(DaraModel):
     ):
         # The return code. A value of 200 indicates success.
         self.code = code
-        # The returned message. The value "successful" is returned for a successful request. An error message is returned for a failed request.
+        # The return message. successful is returned for a successful request, and an error message is returned for a failed request.
         self.message = message
         # Id of the request
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
+        # Indicates whether the request is successful. Valid values:
         # 
-        # - true: The request was successful.
-        # - false: The request failed.
+        # - true: The request is successful.
+        # - false: The request fails.
         self.success = success
-        # The asynchronous task ID. You can call DescribeTask to obtain the task result.
+        # The ID of the asynchronous task. You can call the DescribeTask operation to query the task result.
         self.task_id = task_id
 
     def validate(self):

@@ -14,15 +14,14 @@ class AddCrossAccountResponseBody(DaraModel):
     ):
         # The return code. A value of 200 indicates success.
         self.code = code
-        # The message returned. If the call is successful, \\`successful\\` is returned. If the call fails, an error message is returned.
+        # The response message. successful is returned for successful requests, and the corresponding error message is returned for failed requests.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful. Valid values:
         # 
-        # - true: The request was successful.
-        # 
-        # - false: The request failed.
+        # - true: Successful.
+        # - false: Failed.
         self.success = success
 
     def validate(self):

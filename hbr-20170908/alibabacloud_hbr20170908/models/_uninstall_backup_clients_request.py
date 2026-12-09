@@ -15,18 +15,17 @@ class UninstallBackupClientsRequest(DaraModel):
         cross_account_user_id: int = None,
         instance_ids: Dict[str, Any] = None,
     ):
-        # The IDs of Cloud Backup clients. The sum of the number of Cloud Backup client IDs and the number of ECS instance IDs cannot exceed 20. Otherwise, an error occurs.
+        # The IDs of the backup clients. The total number of client IDs and ECS instance IDs cannot exceed 20. Otherwise, an error is reported.
         self.client_ids = client_ids
-        # The name of the RAM role that is created within the source Alibaba Cloud account and assigned to the current Alibaba Cloud account to authorize the current Alibaba Cloud account to back up and restore data across Alibaba Cloud accounts.
+        # The name of the role created in Resource Access Management (RAM) of the source account for cross-account backup.
         self.cross_account_role_name = cross_account_role_name
-        # Specifies whether data is backed up and restored within the same Alibaba Cloud account or across Alibaba Cloud accounts. Valid values:
-        # 
-        # *   SELF_ACCOUNT: Data is backed up and restored within the same Alibaba Cloud account.
-        # *   CROSS_ACCOUNT: Data is backed up and restored across Alibaba Cloud accounts.
+        # The cross-account backup type. Valid values: 
+        # - SELF_ACCOUNT: backup within the current account
+        # - CROSS_ACCOUNT: cross-account backup
         self.cross_account_type = cross_account_type
-        # The ID of the source Alibaba Cloud account that authorizes the current Alibaba Cloud account to back up and restore data across Alibaba Cloud accounts.
+        # The ID of the source account used for the cross-account backup feature.
         self.cross_account_user_id = cross_account_user_id
-        # The IDs of Elastic Compute Service (ECS) instances. You can specify a maximum of 20 ECS instances.
+        # The ECS instance IDs. You can specify up to 20 instance IDs.
         self.instance_ids = instance_ids
 
     def validate(self):

@@ -17,19 +17,18 @@ class CreateClientsResponseBody(DaraModel):
         success: bool = None,
         task_id: str = None,
     ):
-        # The HTTP status code. The status code 200 indicates that the call is successful.
+        # The return code. A value of 200 indicates success.
         self.code = code
         self.instance_statuses = instance_statuses
-        # The message that is returned. If the call is successful, "successful" is returned. If the call fails, an error message is returned.
+        # The returned message. A value of successful indicates success, and an error message is returned if an error occurs.
         self.message = message
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the call is successful. Valid values:
-        # 
-        # *   true: The call is successful.
-        # *   false: The call fails.
+        # Indicates whether the request is successful. Valid values:
+        # - true: The request is successful.
+        # - false: The request fails.
         self.success = success
-        # The ID of the asynchronous job. You can call the DescribeTask operation to query the execution result of an asynchronous job.
+        # The ID of the asynchronous task. You can call the DescribeTask operation to obtain the task result.
         self.task_id = task_id
 
     def validate(self):

@@ -16,17 +16,16 @@ class DescribeRegionsResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The return code. 200 indicates success.
+        # The return code. A value of 200 indicates success.
         self.code = code
-        # The returned message. "successful" is returned for a successful request. An error message is returned for a failed request.
+        # The return message. The value successful is returned for successful requests, and specific error messages are returned for failed requests.
         self.message = message
         self.regions = regions
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
-        # 
-        # - true: The request was successful.
-        # - false: The request failed.
+        # Indicates whether the request is successful. Valid values:
+        # - true: Successful.
+        # - false: Failed.
         self.success = success
 
     def validate(self):

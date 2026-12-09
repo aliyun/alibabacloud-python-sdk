@@ -14,14 +14,14 @@ class UpdatePolicyBindingResponseBody(DaraModel):
     ):
         # The return code. A value of 200 indicates success.
         self.code = code
-        # The returned message. The value "successful" is returned for successful requests. An error message is returned for failed requests.
+        # The return message. "successful" is returned for successful requests, and specific error messages are returned for failed requests.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful. Valid values:
         # 
-        # - true: Successful.
-        # - false: Failed.
+        # - true: The request is successful.
+        # - false: The request fails.
         self.success = success
 
     def validate(self):

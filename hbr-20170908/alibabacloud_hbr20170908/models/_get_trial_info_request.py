@@ -14,11 +14,11 @@ class GetTrialInfoRequest(DaraModel):
     ):
         # This parameter is required only when **SourceType** is set to **OSS**. The name of the OSS bucket.
         self.bucket = bucket
-        # This parameter is required only when **SourceType** is set to **NAS**. The time when the file system was created. UNIX timestamp, in seconds.
+        # This parameter is required only when **SourceType** is set to **NAS**. The creation time of the file system. The time is a UNIX timestamp in seconds.
         self.create_time = create_time
         # This parameter is required only when **SourceType** is set to **NAS**. The ID of the file system.
         self.file_system_id = file_system_id
-        # The data source type. Only free trial information of OSS backup and NAS backup can be queried.
+        # The data source type. Only free trial information for OSS backups and NAS backups is supported.
         # 
         # This parameter is required.
         self.source_type = source_type

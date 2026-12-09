@@ -14,13 +14,13 @@ class DeleteSnapshotResponseBody(DaraModel):
     ):
         # The return code. A value of 200 indicates success.
         self.code = code
-        # The returned message. The value "successful" is returned for a success response. An error message is returned for a failure response.
+        # The returned message. Generally, successful is returned for a successful request, and a specific error message is returned for a failed request.
         self.message = message
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful. Valid values:
         # 
-        # - true: The request was successful.
+        # - true: The request is successful.
         # - false: The request failed.
         self.success = success
 
