@@ -78,7 +78,7 @@ class DescribeSecurityIPListResponseBodyGroupItems(DaraModel):
         self.aecurity_iptype = aecurity_iptype
         # The name of the whitelist group.
         self.group_name = group_name
-        # The group tag.
+        # The tag of the group.
         self.group_tag = group_tag
         # The IP addresses in the whitelist of the instance. Separate multiple IP addresses with commas (,).
         self.security_iplist = security_iplist

@@ -19,7 +19,7 @@ class DescribeDBInstancesResponseBody(DaraModel):
         # The list of instance details.
         self.items = items
         # The number of entries per page. Valid values:
-        # - **30**: Default value.
+        # - **30** (default)
         # - **50**
         # - **100**
         self.page_number = page_number
@@ -130,13 +130,13 @@ class DescribeDBInstancesResponseBodyItems(DaraModel):
         zone_id: str = None,
         connection_string: str = None,
     ):
-        # The edition of the instance. Default value: basic.
+        # The instance edition. Default value: basic.
         self.category = category
         # The billing method of the instance. Valid values:
         # 
-        # - **Postpaid**: pay-as-you-go
+        # - **Postpaid**: pay-as-you-go.
         # 
-        # - **Prepaid**: subscription
+        # - **Prepaid**: subscription.
         self.charge_type = charge_type
         # The total number of clusters.
         self.cluster_count = cluster_count
@@ -144,8 +144,8 @@ class DescribeDBInstancesResponseBodyItems(DaraModel):
         self.dbinstance_id = dbinstance_id
         # The deployment mode of the instance. Valid values:
         # 
-        # - multi_az: zone-redundant
-        # - single_az: locally redundant
+        # - multi_az: zone-redundant.
+        # - single_az: locally redundant.
         self.deploy_scheme = deploy_scheme
         # The description of the instance.
         self.description = description
@@ -155,22 +155,22 @@ class DescribeDBInstancesResponseBodyItems(DaraModel):
         self.engine_minor_version = engine_minor_version
         # The database engine version.
         self.engine_version = engine_version
-        # The expiration time of the cluster. The time is displayed in ISO 8601 format and includes the time zone.
+        # The expiration time of the cluster. The time follows the ISO 8601 standard and includes time zone information.
         # > This parameter is returned only for clusters whose billing method is **Prepaid** (subscription). For clusters whose billing method is **Postpaid** (pay-as-you-go), an empty value is returned.
         self.expire_time = expire_time
-        # The FE cluster list.
+        # The list of FE clusters.
         self.fecluster_list = fecluster_list
         # The time when the task was created (GMT).
         self.gmt_created = gmt_created
         # The time when the task was modified (GMT).
         self.gmt_modified = gmt_modified
-        # The usage type of the instance.
+        # The instance usage type.
         self.instance_used_type = instance_used_type
         # Indicates whether the instance is deleted. Valid values:
         # 
-        # - **true**: deleted
+        # - **true**: The instance is deleted.
         # 
-        # - **fasle**: not deleted
+        # - **fasle**: The instance is not deleted.
         self.is_deleted = is_deleted
         # The lock mode of the instance.
         self.lock_mode = lock_mode
@@ -178,11 +178,11 @@ class DescribeDBInstancesResponseBodyItems(DaraModel):
         self.lock_reason = lock_reason
         # The end timestamp of the maintenance window.
         self.maintain_end_time_str = maintain_end_time_str
-        # Reserved parameter. Not returned. Therefore, the time format does not apply.
+        # A reserved parameter. It is not returned at the moment, so the time format does not apply.
         self.maintain_endtime = maintain_endtime
         # The start timestamp of the maintenance window.
         self.maintain_start_time_str = maintain_start_time_str
-        # Reserved parameter. Not returned. Therefore, the time format does not apply.
+        # A reserved parameter. It is not returned at the moment, so the time format does not apply.
         self.maintain_starttime = maintain_starttime
         # The multi-zone configuration.
         self.multi_zone = multi_zone
@@ -198,23 +198,23 @@ class DescribeDBInstancesResponseBodyItems(DaraModel):
         self.resource_group_id = resource_group_id
         # The memory resources.
         self.resource_memory = resource_memory
-        # The maximum value of the automatic scaling range for the RDS Capacity Unit (RCU) of the instance.
+        # The maximum number of RDS capacity units (RCUs) for automatic scaling of the instance.
         self.scale_max = scale_max
-        # The minimum value of the automatic scaling range for the RDS Capacity Unit (RCU) of the instance.
+        # The minimum number of RDS capacity units (RCUs) for automatic scaling of the instance.
         self.scale_min = scale_min
-        # The redundant field.
+        # A redundant field.
         self.scale_replica = scale_replica
         # Indicates whether the instance is a serverless instance.
         self.serverless = serverless
         # The status of the instance. Valid values:
-        # - **CREATING**: Creating.
-        # - **ACTIVATION**: Running.
-        # - **RESOURCE_CHANGING**: Changing specifications.
-        # - **ORDER_PREPARING**: Confirming order.
-        # - **READONLY_RESOURCE_CHANGING**: Changing resources (the instance is locked for write operations).
-        # - **DELETING**: Deleting.
+        # - **CREATING**: The instance is being created.
+        # - **ACTIVATION**: The instance is running.
+        # - **RESOURCE_CHANGING**: The instance specifications are being changed.
+        # - **ORDER_PREPARING**: The order is being confirmed.
+        # - **READONLY_RESOURCE_CHANGING**: The instance resources are being changed and the instance is locked for writes.
+        # - **DELETING**: The instance is being deleted.
         self.status = status
-        # The storage space size.
+        # The storage capacity.
         self.storage_size = storage_size
         # The instance storage type.
         self.storage_type = storage_type
@@ -234,7 +234,7 @@ class DescribeDBInstancesResponseBodyItems(DaraModel):
         self.vswitch_id = vswitch_id
         # The zone ID.
         self.zone_id = zone_id
-        # The connection endpoint.
+        # The endpoint.
         self.connection_string = connection_string
 
     def validate(self):

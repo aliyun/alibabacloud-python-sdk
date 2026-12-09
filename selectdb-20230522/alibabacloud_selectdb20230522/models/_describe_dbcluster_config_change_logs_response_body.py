@@ -20,9 +20,9 @@ class DescribeDBClusterConfigChangeLogsResponseBody(DaraModel):
         self.access_denied_detail = access_denied_detail
         # The returned data.
         self.data = data
-        # The dynamic code. This parameter is not in use and can be ignored.
+        # The dynamic code. This parameter is not used and can be ignored.
         self.dynamic_code = dynamic_code
-        # The dynamic message. This parameter is not in use and can be ignored.
+        # The dynamic message. This parameter is not used and can be ignored.
         self.dynamic_message = dynamic_message
         # The request ID.
         self.request_id = request_id

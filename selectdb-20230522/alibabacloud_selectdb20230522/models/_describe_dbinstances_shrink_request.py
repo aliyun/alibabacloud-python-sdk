@@ -22,17 +22,17 @@ class DescribeDBInstancesShrinkRequest(DaraModel):
         # The instance IDs. Separate multiple instance IDs with commas (,).
         self.dbinstance_ids = dbinstance_ids
         # The status of the instance. Valid values:
-        # - **CREATING**: Creating.
-        # - **ACTIVATION**: Running.
-        # - **RESOURCE_CHANGING**: Changing specifications.
-        # - **ORDER_PREPARING**: Confirming order.
-        # - **READONLY_RESOURCE_CHANGING**: Changing resources (the instance is locked for write operations).
-        # - **DELETING**: Deleting.
+        # - **CREATING**: The instance is being created.
+        # - **ACTIVATION**: The instance is running.
+        # - **RESOURCE_CHANGING**: The instance specifications are being changed.
+        # - **ORDER_PREPARING**: The order is being confirmed.
+        # - **READONLY_RESOURCE_CHANGING**: The instance resources are being changed and the instance is locked for writes.
+        # - **DELETING**: The instance is being deleted.
         self.dbinstance_status = dbinstance_status
         # The page number.
         self.page_number = page_number
         # The number of entries per page. Valid values:
-        # - **30**: Default value.
+        # - **30** (default)
         # - **50**
         # - **100**
         self.page_size = page_size

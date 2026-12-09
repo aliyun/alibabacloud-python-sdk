@@ -12,7 +12,9 @@ class DescribeDBClusterConfigRequest(DaraModel):
         dbinstance_id: str = None,
         region_id: str = None,
     ):
-        # The configuration file to modify. - For compute clusters: be.conf. - For FE clusters: fe.conf.
+        # The configuration file to modify.
+        # - For compute clusters: be.conf.
+        # - For FE clusters: fe.conf.
         # 
         # This parameter is required.
         self.config_key = config_key

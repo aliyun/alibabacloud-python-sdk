@@ -57,7 +57,7 @@ class GetModifyBEClusterInquiryResponseBodyData(DaraModel):
     ):
         # The currency.
         self.currency = currency
-        # The coupon ID.
+        # The coupon codes.
         self.optional_promotions = optional_promotions
         # The unit price results of billable items.
         self.pricing_rules = pricing_rules
@@ -128,7 +128,6 @@ class GetModifyBEClusterInquiryResponseBodyDataOptionalPromotions(DaraModel):
         promotion_option_no: str = None,
     ):
         # The discount amount.
-        # 
         # > This parameter is not applicable to the China site.
         self.can_prom_fee = can_prom_fee
         # The description of the promotion rule.
@@ -137,7 +136,7 @@ class GetModifyBEClusterInquiryResponseBodyDataOptionalPromotions(DaraModel):
         self.promotion_desc = promotion_desc
         # The coupon name.
         self.promotion_name = promotion_name
-        # The coupon ID.
+        # The coupon code.
         self.promotion_option_no = promotion_option_no
 
     def validate(self):

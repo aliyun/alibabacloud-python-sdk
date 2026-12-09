@@ -24,7 +24,7 @@ class DescribeDBClusterConfigChangeLogsRequest(DaraModel):
         # 
         # This parameter is required.
         self.dbinstance_id = dbinstance_id
-        # The end time to query change records. Format: yyyy-MM-dd HH:mm:ss.
+        # The end time of the query for change records. Format: yyyy-MM-dd HH:mm:ss.
         # 
         # This parameter is required.
         self.end_time = end_time
@@ -32,7 +32,7 @@ class DescribeDBClusterConfigChangeLogsRequest(DaraModel):
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The start time to query change records. Format: yyyy-MM-dd HH:mm:ss.
+        # The start time of the query for change records. Format: yyyy-MM-dd HH:mm:ss.
         # 
         # This parameter is required.
         self.start_time = start_time

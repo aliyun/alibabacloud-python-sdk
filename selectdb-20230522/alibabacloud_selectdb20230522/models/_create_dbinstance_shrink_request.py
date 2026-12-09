@@ -39,8 +39,8 @@ class CreateDBInstanceShrinkRequest(DaraModel):
         zone_id: str = None,
     ):
         # Specifies whether to add the VPC CIDR block to the whitelist. Valid values:
-        # - 1: yes
-        # - 0: no
+        # - 1: yes.
+        # - 0: no.
         self.add_vpcips = add_vpcips
         # The reserved cache size.
         # 
@@ -48,9 +48,9 @@ class CreateDBInstanceShrinkRequest(DaraModel):
         self.cache_size = cache_size
         # The billing method of the instance. Valid values:
         # 
-        # - **Postpaid**: pay-as-you-go
+        # - **Postpaid**: pay-as-you-go.
         # 
-        # - **Prepaid**: subscription
+        # - **Prepaid**: subscription.
         # 
         # This parameter is required.
         self.charge_type = charge_type
@@ -82,19 +82,19 @@ class CreateDBInstanceShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.engine_version = engine_version
-        # The node specifications of a single node in the frontend (FE) cluster. This parameter takes effect only when you create a pay-as-you-go or subscription instance. Default value: selectdb_fe.xlarge16.
+        # The single node specifications of the FE cluster. This parameter takes effect only when you create a pay-as-you-go or subscription instance. Default value: selectdb_fe.xlarge16.
         self.feclass_code = feclass_code
-        # The number of nodes in the FE cluster. This parameter takes effect only when you create a pay-as-you-go or subscription instance. Default value: 3. Valid values: 1 to 11. The value must be an odd number.
+        # The number of FE cluster nodes. This parameter takes effect only when you create a pay-as-you-go or subscription instance. Default value: 3. Valid values: 1 to 11, and the value must be an odd number.
         self.fenode_count = fenode_count
         # The multi-zone configuration.
         # 
         # > 
         # > - This parameter takes effect and is required when DeployScheme is set to multi_az.
         self.multi_zone_shrink = multi_zone_shrink
-        # Specifies the billing cycle of the subscription cluster. Valid values:
+        # The subscription period unit of the subscription cluster. Valid values:
         # 
-        # - **Year**: yearly.
-        # - **Month**: monthly.
+        # - **Year**: yearly subscription.
+        # - **Month**: monthly subscription.
         # > This parameter takes effect and is required only when **ChargeType** is set to **Prepaid**.
         self.period = period
         # The region ID.
@@ -110,15 +110,15 @@ class CreateDBInstanceShrinkRequest(DaraModel):
         self.scale_min = scale_min
         # The IP address whitelist of the instance. Separate multiple IP addresses with commas (,).
         self.security_iplist = security_iplist
-        # The tag list information of the instance.
+        # The instance label list information.
         self.tag_shrink = tag_shrink
-        # Specifies whether to enable TDE on the instance.
+        # Specifies whether to enable TDE for the instance.
         self.tde_enabled = tde_enabled
-        # The mode for enabling Transparent Data Encryption (TDE) on the instance.
+        # The specific mode for enabling TDE on the instance.
         self.tde_mode = tde_mode
-        # The subscription duration of the instance. The unit is specified by the Period parameter. Year indicates years, and Month indicates months. Valid values:
-        # - If Period is set to Year, valid values are 1, 2, 3, 4, and 5.
-        # - If Period is set to Month, valid values are 1 to 12.
+        # The subscription duration of the subscription instance. The unit is specified by the Period parameter. Year indicates years, and Month indicates months. Valid values:
+        # - If Period is set to Year, valid values of UsedTime are 1, 2, 3, 4, and 5.
+        # - If Period is set to Month, valid values of UsedTime are 1 to 12.
         # > This parameter takes effect and is required only when **ChargeType** is set to **Prepaid**.
         self.used_time = used_time
         # The vSwitch ID.

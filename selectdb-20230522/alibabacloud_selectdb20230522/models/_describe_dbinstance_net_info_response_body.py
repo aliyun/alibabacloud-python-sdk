@@ -14,7 +14,7 @@ class DescribeDBInstanceNetInfoResponseBody(DaraModel):
         dbinstance_net_infos: List[main_models.DescribeDBInstanceNetInfoResponseBodyDBInstanceNetInfos] = None,
         request_id: str = None,
     ):
-        # The network information of the BE instances.
+        # The network list of BE instances.
         self.dbclusters_net_infos = dbclusters_net_infos
         # The network information of the instance.
         self.dbinstance_net_infos = dbinstance_net_infos
@@ -95,7 +95,7 @@ class DescribeDBInstanceNetInfoResponseBodyDBInstanceNetInfos(DaraModel):
         #                               
         # - **PUBLIC**: Internet.
         self.net_type = net_type
-        # The ports.
+        # The port objects.
         self.port_list = port_list
         # Indicates whether the network information is visible to users. Valid values:
         # 
@@ -105,7 +105,7 @@ class DescribeDBInstanceNetInfoResponseBodyDBInstanceNetInfos(DaraModel):
         self.user_visible = user_visible
         # The VPC ID.
         self.vpc_id = vpc_id
-        # The VPC instance ID.
+        # The VPC-connected instance ID.
         self.vpc_instance_id = vpc_instance_id
         # The vSwitch ID.
         self.vswitch_id = vswitch_id
@@ -248,13 +248,13 @@ class DescribeDBInstanceNetInfoResponseBodyDBClustersNetInfos(DaraModel):
         self.ip = ip
         # The network type.
         self.net_type = net_type
-        # The ports.
+        # The port list.
         self.port_list = port_list
-        # Indicates whether the network information is visible to users.
+        # Indicates whether the network information is visible to users. Example values include true and false.
         self.user_visible = user_visible
         # The VPC ID.
         self.vpc_id = vpc_id
-        # The VPC instance ID.
+        # The VPC-connected instance ID.
         self.vpc_instance_id = vpc_instance_id
         # The vSwitch ID.
         self.vswitch_id = vswitch_id
@@ -341,7 +341,7 @@ class DescribeDBInstanceNetInfoResponseBodyDBClustersNetInfosPortList(DaraModel)
         port: int = None,
         protocol: str = None,
     ):
-        # The connection port number.
+        # The connection port number. Example values include 9030 and 8080.
         self.port = port
         # The port type.
         self.protocol = protocol

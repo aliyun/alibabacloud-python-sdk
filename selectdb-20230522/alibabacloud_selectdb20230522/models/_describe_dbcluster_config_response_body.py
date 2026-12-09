@@ -161,9 +161,9 @@ class DescribeDBClusterConfigResponseBodyDataParams(DaraModel):
         self.comment = comment
         # The default value of the parameter.
         self.default_value = default_value
-        # Specifies whether the parameter takes effect dynamically without a restart.
+        # Indicates whether the parameter takes effect dynamically without a restart.
         self.is_dynamic = is_dynamic
-        # Specifies whether users are allowed to modify the parameter.
+        # Indicates whether the parameter can be modified by users.
         self.is_user_modifiable = is_user_modifiable
         # The name of the configuration item.
         self.name = name

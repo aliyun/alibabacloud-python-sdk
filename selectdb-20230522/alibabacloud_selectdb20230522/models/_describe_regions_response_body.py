@@ -13,7 +13,7 @@ class DescribeRegionsResponseBody(DaraModel):
         region_model_list: List[main_models.DescribeRegionsResponseBodyRegionModelList] = None,
         request_id: str = None,
     ):
-        # The list of region data.
+        # The list of regions.
         self.region_model_list = region_model_list
         # The request ID.
         self.request_id = request_id
@@ -109,13 +109,13 @@ class DescribeRegionsResponseBodyRegionModelListZones(DaraModel):
         vpc_enabled: bool = None,
         zone_id: str = None,
     ):
-        # The zone description.
+        # The description of the zone.
         self.description = description
         # Indicates whether the zone is disabled.
         self.disabled = disabled
         # The label.
         self.label = label
-        # The zone name.
+        # The name of the zone.
         self.name = name
         # The region ID.
         self.region_id = region_id

@@ -108,7 +108,7 @@ class DescribeElasticRulesResponseBodyDataRules(DaraModel):
         execution_period: str = None,
         rule_id: int = None,
     ):
-        # The target compute resource rule of the cluster.
+        # The target compute resource rule for the cluster.
         self.cluster_class = cluster_class
         # The start time of the time-based elastic rule, in the HH:mm format.
         self.elastic_rule_start_time = elastic_rule_start_time

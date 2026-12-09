@@ -54,21 +54,21 @@ class DescribeDBInstanceAttributeResponseBody(DaraModel):
         vpc_id: str = None,
         zone_id: str = None,
     ):
-        # The community versions corresponding to the upgradable versions.
+        # The community editions corresponding to the upgradable versions.
         self.can_upgrade_version_community_map = can_upgrade_version_community_map
-        # The list of upgradable versions.
+        # The versions to which the instance can be upgraded.
         self.can_upgrade_versions = can_upgrade_versions
         # The billing method of the instance. Valid values:
         # 
-        # - **Postpaid**: pay-as-you-go.
+        # - **Postpaid**: Pay-as-you-go.
         # 
-        # - **Prepaid**: subscription.
+        # - **Prepaid**: Subscription.
         self.charge_type = charge_type
         # The community version corresponding to the current version.
         self.community_version = community_version
         # The configuration template applied to the instance.
         self.config_pattern_type = config_pattern_type
-        # The creation time in ISO 8601 format with time zone information.
+        # The time when the instance was created, in ISO 8601 format with time zone information.
         self.create_time = create_time
         # The list of clusters to which the instance belongs.
         self.dbcluster_list = dbcluster_list
@@ -82,34 +82,37 @@ class DescribeDBInstanceAttributeResponseBody(DaraModel):
         self.engine = engine
         # The minor engine version of the instance.
         self.engine_minor_version = engine_minor_version
-        # The database version.
+        # The database engine version.
         self.engine_version = engine_version
         # The time when the instance expires, in ISO 8601 format with time zone information.
         self.expire_time = expire_time
-        # The list of FE clusters.
+        # The FE cluster list.
         self.fecluster_list = fecluster_list
-        # The time when the instance was modified, such as restart or public network application. The time is in the yyyy-MM-ddTHH:mmZ format (UTC time).
+        # The time when the instance was modified, such as restart or public network application. The format is yyyy-MM-ddTHH:mmZ (UTC time).
         self.gmt_modified = gmt_modified
         # The list of Langfuse instance IDs associated with the SelectDB instance.
         self.langfuse_instance_ids = langfuse_instance_ids
-        # The lock mode of the instance. A value of **lock** indicates that the instance is locked due to expiration or overdue payment.
+        # The instance lock mode. The instance is locked when it expires. Valid values:
+        # - **0**: Unlocked.
+        # 
+        # - **1**: Locked.
         self.lock_mode = lock_mode
         # The reason why the instance is locked.
         self.lock_reason = lock_reason
-        # The service status of the MCP Server.
+        # The MCP Server service status.
         self.mcpserver_service_status = mcpserver_service_status
-        # Reserved parameter. This parameter is not returned and does not apply to the time format.
+        # A reserved parameter. It is not returned and does not apply to the time format.
         self.maintain_endtime = maintain_endtime
-        # Reserved parameter. This parameter is not returned and does not apply to the time format.
+        # A reserved parameter. It is not returned and does not apply to the time format.
         self.maintain_starttime = maintain_starttime
-        # The multi-zone configuration.
+        # The multi-zone configurations.
         # 
         # > 
-        # > - This parameter is valid when DeployScheme is set to multi_az.
+        # > - This parameter is valid only when DeployScheme is set to multi_az.
         self.multi_zone = multi_zone
         # The OTel collector bearer token.
         self.otel_bearer_token = otel_bearer_token
-        # The service status of the OTel collector and Grafana.
+        # The status of the OTel collector and Grafana services.
         self.otel_grafana_service_status = otel_grafana_service_status
         # The storage space.
         self.object_store_size = object_store_size
@@ -117,33 +120,33 @@ class DescribeDBInstanceAttributeResponseBody(DaraModel):
         self.region_id = region_id
         # The request ID.
         self.request_id = request_id
-        # The number of CPU cores.
+        # The number of CPUs for the resource.
         self.resource_cpu = resource_cpu
         # The ID of the resource group to which the instance belongs.
         self.resource_group_id = resource_group_id
-        # Indicates whether the port direct connection feature is enabled for the VPC where the current instance resides.
+        # Indicates whether the port direct connection feature is enabled for the VPC where the instance is deployed.
         # 
-        # - A value of true indicates that the feature is enabled.
-        # - A value of false indicates that the feature is disabled.
+        # - true: The port direct connection feature is enabled.
+        # - false: The port direct connection feature is disabled.
         self.sec_group_conn_valid = sec_group_conn_valid
-        # Indicates whether the serverless feature is enabled for the current instance.
+        # Indicates whether the Serverless feature is enabled for the instance.
         # 
-        # - A value of true indicates that the feature is enabled.
-        # - A value of false indicates that the feature is disabled.
+        # - true: The Serverless feature is enabled.
+        # - false: The Serverless feature is disabled.
         self.serverless = serverless
-        # The status of the instance. Valid values:
+        # The instance status. Valid values:
         # 
-        # - **CREATING**: The instance is being created.
+        # - **CREATING**: Creating.
         # 
-        # - **ACTIVE**: The instance is running.
+        # - **ACTIVE**: Running.
         # 
-        # - **RESOURCE_CHANGING**: The instance specifications are being changed.
+        # - **RESOURCE_CHANGING**: Changing specifications.
         # 
-        # - **ORDER_PREPARING**: The order is being confirmed.
+        # - **ORDER_PREPARING**: Confirming order.
         # 
-        # - **READONLY_RESOURCE_CHANGING**: The resources are being changed and the instance is locked for writes.
+        # - **READONLY_RESOURCE_CHANGING**: Changing resources (the instance is locked for write operations).
         # 
-        # - **DELETING**: The instance is being deleted.
+        # - **DELETING**: Deleting.
         self.status = status
         # The size of the storage space.
         self.storage_size = storage_size
@@ -159,11 +162,11 @@ class DescribeDBInstanceAttributeResponseBody(DaraModel):
         self.tde_mode = tde_mode
         # The vSwitch ID.
         self.v_switch_id = v_switch_id
-        # The list of virtual clusters.
+        # The virtual clusters.
         self.virtual_cluster_list = virtual_cluster_list
-        # The VPC ID of the instance.
+        # The ID of the virtual private cloud (VPC) where the instance is deployed.
         self.vpc_id = vpc_id
-        # The zone ID of the instance.
+        # The ID of the zone where the instance is deployed.
         self.zone_id = zone_id
 
     def validate(self):
@@ -498,15 +501,15 @@ class DescribeDBInstanceAttributeResponseBodyVirtualClusterList(DaraModel):
         self.active_cluster_id = active_cluster_id
         # The name of the primary cluster.
         self.active_cluster_name = active_cluster_name
-        # The creation time in ISO 8601 format with time zone information.
+        # The time when the instance was created, in ISO 8601 format with time zone information.
         self.created_time = created_time
         # The cluster ID.
         self.db_cluster_id = db_cluster_id
         # The cluster name.
         self.db_cluster_name = db_cluster_name
-        # The ID of the standby cluster.
+        # The ID of the secondary cluster.
         self.standby_cluster_id = standby_cluster_id
-        # The name of the standby cluster.
+        # The name of the secondary cluster.
         self.standby_cluster_name = standby_cluster_name
         # The status of the instance. Valid values:
         # 
@@ -586,7 +589,7 @@ class DescribeDBInstanceAttributeResponseBodyTags(DaraModel):
     ):
         # The key of the tag.
         self.tag_key = tag_key
-        # The tag value.
+        # The value of the tag.
         self.tag_value = tag_value
 
     def validate(self):
@@ -625,9 +628,9 @@ class DescribeDBInstanceAttributeResponseBodyMultiZone(DaraModel):
     ):
         # The number of available IP addresses in the zone.
         self.available_ip_count = available_ip_count
-        # The CIDR block information of the prefix list entry.
+        # The Classless Inter-Domain Routing block information of the prefix list entry.
         self.cidr = cidr
-        # The list of vSwitch IDs.
+        # The IDs of the vSwitches.
         self.v_switch_ids = v_switch_ids
         # The zone ID.
         self.zone_id = zone_id
@@ -685,7 +688,7 @@ class DescribeDBInstanceAttributeResponseBodyFEClusterList(DaraModel):
         self.node_count = node_count
         # The number of CPU cores per node in the FE cluster.
         self.single_node_cpu_cores = single_node_cpu_cores
-        # The memory size per node in the FE cluster. Unit: GB.
+        # The memory per node in the FE cluster, in GB.
         self.single_node_memory_in_gb = single_node_memory_in_gb
         # The status of the FE cluster.
         self.status = status
@@ -767,49 +770,35 @@ class DescribeDBInstanceAttributeResponseBodyDBClusterList(DaraModel):
         self.cache_storage_type = cache_storage_type
         # The billing method of the cluster. Valid values:
         # 
-        # - **Postpaid**: pay-as-you-go.
+        # - **Postpaid**: Pay-as-you-go.
         # 
-        # - **Prepaid**: subscription.
+        # - **Prepaid**: Subscription.
         self.charge_type = charge_type
         # The bound target cluster.
         self.cluster_binding = cluster_binding
-        # The number of nodes in the cluster. This parameter takes effect only in serverless mode.
+        # The number of cluster nodes. This parameter takes effect only in serverless mode.
         self.cluster_node_count = cluster_node_count
-        # The node type of the cluster. This parameter takes effect only in serverless mode.
+        # The cluster node type. This parameter takes effect only in serverless mode.
         self.cluster_node_type = cluster_node_type
         # The number of CPU cores.
         self.cpu_cores = cpu_cores
-        # The creation time of the cluster in ISO 8601 format with time zone information.
+        # The time when the cluster was created. The time is displayed in the ISO 8601 format and includes time zone information.
         self.created_time = created_time
         # The cluster specifications. Valid values:
-        # 
-        # - **selectdb.xlarge**: 4 cores and 16 GB memory
-        # 
-        # - **selectdb.2xlarge**: 8 cores and 32 GB memory
-        # 
-        # - **selectdb.4xlarge**: 16 cores and 64 GB memory
-        # 
-        # - **selectdb.8xlarge**: 32 cores and 128 GB memory
-        # 
-        # - **selectdb.16xlarge**: 64 cores and 256 GB memory
-        # 
-        # - **selectdb.24xlarge**: 96 cores and 384 GB memory
-        # 
-        # - **selectdb.32xlarge**: 128 cores and 512 GB memory
-        # 
-        # - **selectdb.g.xlarge**: 4 cores and 16 GB memory
-        # 
-        # - **selectdb.g.2xlarge**: 8 cores and 32 GB memory
-        # 
-        # - **selectdb.g.4xlarge**: 16 cores and 64 GB memory
-        # 
-        # - **selectdb.g.8xlarge**: 32 cores and 128 GB memory
-        # 
-        # - **selectdb.g.16xlarge**: 64 cores and 256 GB memory
-        # 
-        # - **selectdb.g.24xlarge**: 96 cores and 384 GB memory
-        # 
-        # - **selectdb.g.32xlarge**: 128 cores and 512 GB memory
+        # - **selectdb.xlarge**: 4 cores, 16 GB.
+        # - **selectdb.2xlarge**: 8 cores, 32 GB.
+        # - **selectdb.4xlarge**: 16 cores, 64 GB.
+        # - **selectdb.8xlarge**: 32 cores, 128 GB.
+        # - **selectdb.16xlarge**: 64 cores, 256 GB.
+        # - **selectdb.24xlarge**: 96 cores, 384 GB.
+        # - **selectdb.32xlarge**: 128 cores, 512 GB.
+        # - **selectdb.g.xlarge**: 4 cores, 16 GB.
+        # - **selectdb.g.2xlarge**: 8 cores, 32 GB.
+        # - **selectdb.g.4xlarge**: 16 cores, 64 GB.
+        # - **selectdb.g.8xlarge**: 32 cores, 128 GB.
+        # - **selectdb.g.16xlarge**: 64 cores, 256 GB.
+        # - **selectdb.g.24xlarge**: 96 cores, 384 GB.
+        # - **selectdb.g.32xlarge**: 128 cores, 512 GB.
         self.db_cluster_class = db_cluster_class
         # The cluster ID.
         self.db_cluster_id = db_cluster_id
@@ -819,31 +808,30 @@ class DescribeDBInstanceAttributeResponseBodyDBClusterList(DaraModel):
         self.db_instance_name = db_instance_name
         # The memory size.
         self.memory = memory
-        # The modification time in ISO 8601 format with time zone information.
+        # The modification time. The time is displayed in the ISO 8601 format and includes time zone information.
         self.modified_time = modified_time
         # The performance level (PL).
         self.performance_level = performance_level
-        # The maximum number of RDS Capacity Units (RCUs) for auto-scaling.
+        # The maximum value of the auto-scaling range for the instance RDS Capacity Unit (RCU).
         self.scale_max = scale_max
-        # The minimum number of RDS Capacity Units (RCUs) for auto-scaling.
+        # The minimum value of the auto-scaling range for the instance RDS Capacity Unit (RCU).
         self.scale_min = scale_min
-        # Specifies whether the time-based elastic policy is enabled.
+        # Indicates whether the time-based elastic policy is enabled.
         self.scaling_rules_enable = scaling_rules_enable
-        # The start time of the cluster in ISO 8601 format with time zone information.
+        # The time when the cluster was started. The time is displayed in the ISO 8601 format and includes time zone information.
         self.start_time = start_time
-        # The status of the cluster. Valid values:
+        # The cluster status. Valid values:
+        # - **CREATING**: Creating.
         # 
-        # - **CREATING**: The cluster is being created.
+        # - **ACTIVATION**: Running.
         # 
-        # - **ACTIVATION**: The cluster is running.
+        # - **RESOURCE_CHANGING**: Changing specifications.
         # 
-        # - **RESOURCE_CHANGING**: The cluster specifications are being changed.
+        # - **ORDER_PREPARING**: Confirming order.
         # 
-        # - **ORDER_PREPARING**: The order is being confirmed.
+        # - **READONLY_RESOURCE_CHANGING**: Changing resources (the instance is locked for write operations).
         # 
-        # - **READONLY_RESOURCE_CHANGING**: The cluster resources are being changed and the instance is locked for writes.
-        # 
-        # - **DELETING**: The cluster is being deleted.
+        # - **DELETING**: Deleting.
         self.status = status
         # The subdomain.
         self.sub_domain = sub_domain

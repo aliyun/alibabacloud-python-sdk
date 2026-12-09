@@ -17,6 +17,9 @@ from ._check_ip_exists_in_security_ip_list_response import CheckIpExistsInSecuri
 from ._check_service_linked_role_request import CheckServiceLinkedRoleRequest
 from ._check_service_linked_role_response_body import CheckServiceLinkedRoleResponseBody
 from ._check_service_linked_role_response import CheckServiceLinkedRoleResponse
+from ._create_airesource_request import CreateAIResourceRequest
+from ._create_airesource_response_body import CreateAIResourceResponseBody
+from ._create_airesource_response import CreateAIResourceResponse
 from ._create_dbcluster_request import CreateDBClusterRequest
 from ._create_dbcluster_response_body import CreateDBClusterResponseBody
 from ._create_dbcluster_response import CreateDBClusterResponse
@@ -51,6 +54,9 @@ from ._delete_elastic_rule_response import DeleteElasticRuleResponse
 from ._delete_virtual_cluster_request import DeleteVirtualClusterRequest
 from ._delete_virtual_cluster_response_body import DeleteVirtualClusterResponseBody
 from ._delete_virtual_cluster_response import DeleteVirtualClusterResponse
+from ._describe_airesource_request import DescribeAIResourceRequest
+from ._describe_airesource_response_body import DescribeAIResourceResponseBody
+from ._describe_airesource_response import DescribeAIResourceResponse
 from ._describe_all_dbinstance_class_request import DescribeAllDBInstanceClassRequest
 from ._describe_all_dbinstance_class_response_body import DescribeAllDBInstanceClassResponseBody
 from ._describe_all_dbinstance_class_response import DescribeAllDBInstanceClassResponse
@@ -124,6 +130,9 @@ from ._modify_dbinstance_attribute_response import ModifyDBInstanceAttributeResp
 from ._modify_elastic_rule_request import ModifyElasticRuleRequest
 from ._modify_elastic_rule_response_body import ModifyElasticRuleResponseBody
 from ._modify_elastic_rule_response import ModifyElasticRuleResponse
+from ._modify_fecluster_request import ModifyFEClusterRequest
+from ._modify_fecluster_response_body import ModifyFEClusterResponseBody
+from ._modify_fecluster_response import ModifyFEClusterResponse
 from ._modify_security_iplist_request import ModifySecurityIPListRequest
 from ._modify_security_iplist_response_body import ModifySecurityIPListResponseBody
 from ._modify_security_iplist_response import ModifySecurityIPListResponse
@@ -159,6 +168,7 @@ from ._upgrade_dbinstance_engine_version_request import UpgradeDBInstanceEngineV
 from ._upgrade_dbinstance_engine_version_response_body import UpgradeDBInstanceEngineVersionResponseBody
 from ._upgrade_dbinstance_engine_version_response import UpgradeDBInstanceEngineVersionResponse
 from ._check_ip_exists_in_security_ip_list_response_body import CheckIpExistsInSecurityIpListResponseBodyData
+from ._create_airesource_response_body import CreateAIResourceResponseBodyData
 from ._create_dbcluster_response_body import CreateDBClusterResponseBodyData
 from ._create_dbcluster_binding_response_body import CreateDBClusterBindingResponseBodyData
 from ._create_dbinstance_request import CreateDBInstanceRequestMultiZone
@@ -168,6 +178,8 @@ from ._create_elastic_rule_response_body import CreateElasticRuleResponseBodyDat
 from ._create_virtual_cluster_response_body import CreateVirtualClusterResponseBodyData
 from ._delete_dbcluster_response_body import DeleteDBClusterResponseBodyData
 from ._delete_virtual_cluster_response_body import DeleteVirtualClusterResponseBodyData
+from ._describe_airesource_response_body import DescribeAIResourceResponseBodyDataItems
+from ._describe_airesource_response_body import DescribeAIResourceResponseBodyData
 from ._describe_all_dbinstance_class_response_body import DescribeAllDBInstanceClassResponseBodyClassCodeList
 from ._describe_dbcluster_config_response_body import DescribeDBClusterConfigResponseBodyDataParams
 from ._describe_dbcluster_config_response_body import DescribeDBClusterConfigResponseBodyData
@@ -225,6 +237,9 @@ __all__ = [
     CheckServiceLinkedRoleRequest,
     CheckServiceLinkedRoleResponseBody,
     CheckServiceLinkedRoleResponse,
+    CreateAIResourceRequest,
+    CreateAIResourceResponseBody,
+    CreateAIResourceResponse,
     CreateDBClusterRequest,
     CreateDBClusterResponseBody,
     CreateDBClusterResponse,
@@ -259,6 +274,9 @@ __all__ = [
     DeleteVirtualClusterRequest,
     DeleteVirtualClusterResponseBody,
     DeleteVirtualClusterResponse,
+    DescribeAIResourceRequest,
+    DescribeAIResourceResponseBody,
+    DescribeAIResourceResponse,
     DescribeAllDBInstanceClassRequest,
     DescribeAllDBInstanceClassResponseBody,
     DescribeAllDBInstanceClassResponse,
@@ -332,6 +350,9 @@ __all__ = [
     ModifyElasticRuleRequest,
     ModifyElasticRuleResponseBody,
     ModifyElasticRuleResponse,
+    ModifyFEClusterRequest,
+    ModifyFEClusterResponseBody,
+    ModifyFEClusterResponse,
     ModifySecurityIPListRequest,
     ModifySecurityIPListResponseBody,
     ModifySecurityIPListResponse,
@@ -367,6 +388,7 @@ __all__ = [
     UpgradeDBInstanceEngineVersionResponseBody,
     UpgradeDBInstanceEngineVersionResponse,
     CheckIpExistsInSecurityIpListResponseBodyData,
+    CreateAIResourceResponseBodyData,
     CreateDBClusterResponseBodyData,
     CreateDBClusterBindingResponseBodyData,
     CreateDBInstanceRequestMultiZone,
@@ -376,6 +398,8 @@ __all__ = [
     CreateVirtualClusterResponseBodyData,
     DeleteDBClusterResponseBodyData,
     DeleteVirtualClusterResponseBodyData,
+    DescribeAIResourceResponseBodyDataItems,
+    DescribeAIResourceResponseBodyData,
     DescribeAllDBInstanceClassResponseBodyClassCodeList,
     DescribeDBClusterConfigResponseBodyDataParams,
     DescribeDBClusterConfigResponseBodyData,

@@ -50,7 +50,7 @@ class GetModifyBEClusterInquiryRequest(DaraModel):
         # 
         # This parameter is required.
         self.pricing_cycle = pricing_cycle
-        # The coupon ID.
+        # The coupon code.
         self.promotion_option_no = promotion_option_no
         # The quantity.
         # 

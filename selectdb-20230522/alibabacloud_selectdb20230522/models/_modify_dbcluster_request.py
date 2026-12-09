@@ -26,13 +26,11 @@ class ModifyDBClusterRequest(DaraModel):
         # The cluster node type. This parameter takes effect only in Serverless mode.
         self.cluster_node_type = cluster_node_type
         # The cluster specifications. Valid values:
-        # - **selectdb.xlarge**: 4 cores and 32 GB.
-        # - **selectdb.2xlarge**: 8 cores and 64 GB.
-        # - **selectdb.4xlarge**: 16 cores and 128 GB.
-        # - **selectdb.8xlarge**: 32 cores and 256 GB.
-        # - **selectdb.16xlarge**: 16 cores and 512 GB.
-        # - **selectdb.24xlarge**: 24 cores and 768 GB.
-        # - **selectdb.32xlarge**: 32 cores and 1024 GB.
+        # - **selectdb.g.xlarge**: 4 vCPUs and 16 GB of memory.
+        # - **selectdb.g.2xlarge**: 8 vCPUs and 32 GB of memory.
+        # - **selectdb.g.4xlarge**: 16 vCPUs and 64 GB of memory.
+        # - **selectdb.g.8xlarge**: 32 vCPUs and 128 GB of memory.
+        # - **selectdb.g.16xlarge**: 64 vCPUs and 256 GB of memory.
         # 
         # This parameter is required.
         self.dbcluster_class = dbcluster_class
@@ -51,9 +49,9 @@ class ModifyDBClusterRequest(DaraModel):
         # This parameter is required.
         self.region_id = region_id
         self.resource_owner_id = resource_owner_id
-        # The maximum value of the auto-scaling range for the instance RCU (RDS Capacity Unit).
+        # The maximum value of the auto-scaling range for instance RCUs (RDS Capacity Units).
         self.scale_max = scale_max
-        # The minimum value of the auto-scaling range for the instance RCU (RDS Capacity Unit).
+        # The minimum value of the auto-scaling range for instance RCUs (RDS Capacity Units).
         self.scale_min = scale_min
 
     def validate(self):

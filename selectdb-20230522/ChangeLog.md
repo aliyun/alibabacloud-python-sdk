@@ -1,3 +1,8 @@
+2026-12-09 Version: 5.3.0
+- Support API CreateAIResource.
+- Support API DescribeAIResource.
+
+
 2026-10-28 Version: 5.1.4
 - Update API DescribeDBInstances: add response parameters Body.Items.$.TdeEnabled.
 

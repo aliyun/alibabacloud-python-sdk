@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import Dict
 
+from alibabacloud_gateway_pop.client import Client as GatewayClientClient
 from alibabacloud_selectdb20230522 import models as main_models
 from alibabacloud_tea_openapi import utils_models as open_api_util_models
 from alibabacloud_tea_openapi.client import Client as OpenApiClient
@@ -20,6 +21,9 @@ class Client(OpenApiClient):
         config: open_api_util_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'selectdb'
+        gateway_client = GatewayClientClient()
+        self._spi = gateway_client
         self._endpoint_rule = 'regional'
         self._endpoint_map = {
             'ap-southeast-3': 'selectdb.aliyuncs.com',
@@ -488,6 +492,84 @@ class Client(OpenApiClient):
     ) -> main_models.CheckServiceLinkedRoleResponse:
         runtime = RuntimeOptions()
         return await self.check_service_linked_role_with_options_async(request, runtime)
+
+    def create_airesource_with_options(
+        self,
+        request: main_models.CreateAIResourceRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateAIResourceResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dbinstance_id):
+            query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.product):
+            query['Product'] = request.product
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateAIResource',
+            version = '2023-05-22',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateAIResourceResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_airesource_with_options_async(
+        self,
+        request: main_models.CreateAIResourceRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateAIResourceResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dbinstance_id):
+            query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.product):
+            query['Product'] = request.product
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateAIResource',
+            version = '2023-05-22',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateAIResourceResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_airesource(
+        self,
+        request: main_models.CreateAIResourceRequest,
+    ) -> main_models.CreateAIResourceResponse:
+        runtime = RuntimeOptions()
+        return self.create_airesource_with_options(request, runtime)
+
+    async def create_airesource_async(
+        self,
+        request: main_models.CreateAIResourceRequest,
+    ) -> main_models.CreateAIResourceResponse:
+        runtime = RuntimeOptions()
+        return await self.create_airesource_with_options_async(request, runtime)
 
     def create_dbcluster_with_options(
         self,
@@ -1590,6 +1672,84 @@ class Client(OpenApiClient):
     ) -> main_models.DeleteVirtualClusterResponse:
         runtime = RuntimeOptions()
         return await self.delete_virtual_cluster_with_options_async(request, runtime)
+
+    def describe_airesource_with_options(
+        self,
+        request: main_models.DescribeAIResourceRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeAIResourceResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dbinstance_id):
+            query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.product):
+            query['Product'] = request.product
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeAIResource',
+            version = '2023-05-22',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeAIResourceResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def describe_airesource_with_options_async(
+        self,
+        request: main_models.DescribeAIResourceRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeAIResourceResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dbinstance_id):
+            query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.product):
+            query['Product'] = request.product
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeAIResource',
+            version = '2023-05-22',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeAIResourceResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def describe_airesource(
+        self,
+        request: main_models.DescribeAIResourceRequest,
+    ) -> main_models.DescribeAIResourceResponse:
+        runtime = RuntimeOptions()
+        return self.describe_airesource_with_options(request, runtime)
+
+    async def describe_airesource_async(
+        self,
+        request: main_models.DescribeAIResourceRequest,
+    ) -> main_models.DescribeAIResourceResponse:
+        runtime = RuntimeOptions()
+        return await self.describe_airesource_with_options_async(request, runtime)
 
     def describe_all_dbinstance_class_with_options(
         self,
@@ -3602,6 +3762,96 @@ class Client(OpenApiClient):
     ) -> main_models.ModifyElasticRuleResponse:
         runtime = RuntimeOptions()
         return await self.modify_elastic_rule_with_options_async(request, runtime)
+
+    def modify_fecluster_with_options(
+        self,
+        request: main_models.ModifyFEClusterRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ModifyFEClusterResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dbinstance_id):
+            query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.feclass_code):
+            query['FEClassCode'] = request.feclass_code
+        if not DaraCore.is_null(request.fecluster_id):
+            query['FEClusterId'] = request.fecluster_id
+        if not DaraCore.is_null(request.fenode_count):
+            query['FENodeCount'] = request.fenode_count
+        if not DaraCore.is_null(request.product):
+            query['Product'] = request.product
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ModifyFECluster',
+            version = '2023-05-22',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ModifyFEClusterResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def modify_fecluster_with_options_async(
+        self,
+        request: main_models.ModifyFEClusterRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ModifyFEClusterResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dbinstance_id):
+            query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.feclass_code):
+            query['FEClassCode'] = request.feclass_code
+        if not DaraCore.is_null(request.fecluster_id):
+            query['FEClusterId'] = request.fecluster_id
+        if not DaraCore.is_null(request.fenode_count):
+            query['FENodeCount'] = request.fenode_count
+        if not DaraCore.is_null(request.product):
+            query['Product'] = request.product
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ModifyFECluster',
+            version = '2023-05-22',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ModifyFEClusterResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def modify_fecluster(
+        self,
+        request: main_models.ModifyFEClusterRequest,
+    ) -> main_models.ModifyFEClusterResponse:
+        runtime = RuntimeOptions()
+        return self.modify_fecluster_with_options(request, runtime)
+
+    async def modify_fecluster_async(
+        self,
+        request: main_models.ModifyFEClusterRequest,
+    ) -> main_models.ModifyFEClusterResponse:
+        runtime = RuntimeOptions()
+        return await self.modify_fecluster_with_options_async(request, runtime)
 
     def modify_security_iplist_with_options(
         self,
