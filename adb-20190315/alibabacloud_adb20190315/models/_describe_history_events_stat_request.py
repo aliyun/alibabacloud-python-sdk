@@ -18,13 +18,12 @@ class DescribeHistoryEventsStatRequest(DaraModel):
         security_token: str = None,
         to_start_time: str = None,
     ):
-        # The status of the event. Valid values:
-        # 
-        # *   Archived
-        # *   UnArchived
-        # *   All
+        # The event status. Valid values:
+        # - Archived: Archived.
+        # - UnArchived: Unarchived.
+        # - All: All.
         self.archive_status = archive_status
-        # The beginning of the time range to query. Only tasks that have a start time later than or equal to the time specified by this parameter are queried. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC. The start time can be up to 30 days earlier than the current time. If you set this parameter to a time more than 30 days earlier than the current time, this time is automatically converted to a time that is exactly 30 days earlier than the current time.
+        # The start time of the time range for task start times. This parameter specifies that only tasks that started after this time are queried. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC. The earliest supported time is 30 days ago. If the specified time is more than 30 days before the current time, it is automatically adjusted to 30 days ago.
         self.from_start_time = from_start_time
         self.owner_account = owner_account
         self.owner_id = owner_id
@@ -35,7 +34,8 @@ class DescribeHistoryEventsStatRequest(DaraModel):
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
         self.security_token = security_token
-        # The end of the time range to query. Only tasks that have a start time earlier than or equal to the time specified by this parameter are queried. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+        # The end time of the time range for task start times. This parameter specifies that only tasks that started before this time are queried. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+        # > This parameter is required. If this parameter is not specified, the API returns the Param.Invalid (400) error.
         self.to_start_time = to_start_time
 
     def validate(self):

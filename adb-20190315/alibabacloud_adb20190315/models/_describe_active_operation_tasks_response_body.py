@@ -16,7 +16,7 @@ class DescribeActiveOperationTasksResponseBody(DaraModel):
         request_id: str = None,
         total_record_count: int = None,
     ):
-        # The queried O\\&M tasks.
+        # The list of items.
         self.items = items
         # The page number.
         self.page_number = page_number
@@ -24,7 +24,7 @@ class DescribeActiveOperationTasksResponseBody(DaraModel):
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
-        # The total number of entries returned.
+        # The total number of entries.
         self.total_record_count = total_record_count
 
     def validate(self):
@@ -111,70 +111,73 @@ class DescribeActiveOperationTasksResponseBodyItems(DaraModel):
         task_type_en: str = None,
         task_type_zh: str = None,
     ):
-        # Indicates whether the O\\&M task can be canceled. Valid values:
+        # Specifies whether the event can be canceled. Valid values:
         # 
-        # *   0: no.
-        # *   1: yes.
+        # - 0: no
+        # 
+        # - 1: yes
         self.allow_cancel = allow_cancel
-        # Indicates whether the execution time of the O\\&M task can be changed. Valid values:
+        # Specifies whether the time can be modified. Valid values:
         # 
-        # *   0: no.
-        # *   1: yes.
+        # - 0: no
+        # 
+        # - 1: yes
         self.allow_change = allow_change
-        # The trigger level of the O\\&M task.
+        # The change level.
         self.change_level = change_level
-        # The trigger level of the O\\&M task.
+        # The change level in English.
         self.change_level_en = change_level_en
-        # The trigger level of the O\\&M task in Chinese.
+        # The change level in Chinese.
         self.change_level_zh = change_level_zh
-        # The time when the O\\&M task was created.
+        # The creation time.
         self.created_time = created_time
-        # The zone ID.
+        # The current availability zone.
         self.current_avz = current_avz
         # The database type.
         self.db_type = db_type
         # The database version.
         self.db_version = db_version
-        # The end time of the O\\&M task.
+        # The deadline.
         self.deadline = deadline
-        # The O\\&M task ID.
+        # The task ID.
         self.id = id
-        # The impact of the O\\&M task.
+        # The impact.
         self.impact = impact
-        # The impact of the O\\&M task.
+        # The impact description in English.
         self.impact_en = impact_en
-        # The impact of the O\\&M task in Chinese.
+        # The impact description in Chinese.
         self.impact_zh = impact_zh
-        # The description of the O\\&M task.
+        # The description.
         self.ins_comment = ins_comment
-        # The name of the cluster.
+        # The cluster name.
         self.ins_name = ins_name
-        # The time when the O\\&M task was modified.
+        # The modification time.
         self.modified_time = modified_time
-        # The preparation time period for the O\\&M task.
+        # The preparation interval.
         self.prepare_interval = prepare_interval
-        # The region ID.
+        # The region.
         self.region = region
-        # The response message.
+        # The result information.
         self.result_info = result_info
-        # The start time of the O\\&M task.
+        # The start time.
         self.start_time = start_time
-        # The status of the O\\&M task. Valid values:
+        # The status. Valid values:
         # 
-        # *   3: pending.
-        # *   4: executing.
+        # - 3: pending
+        # 
+        # - 4: running
         self.status = status
-        # The child instance IDs.
+        # The list of sub-instances.
         self.sub_ins_names = sub_ins_names
-        # The time when the switchover was performed.
+        # The switchover time.
         self.switch_time = switch_time
-        # The parameters of the O\\&M task.
+        # The task parameters.
         self.task_params = task_params
-        # The type of the O\\&M task.
+        # The task type.
         self.task_type = task_type
-        # The type of the O\\&M task.
+        # The task type in English.
         self.task_type_en = task_type_en
-        # The type of the O\\&M task in Chinese.
+        # The task type in Chinese.
         self.task_type_zh = task_type_zh
 
     def validate(self):

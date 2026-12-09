@@ -21,16 +21,17 @@ class DescribeAccountsRequest(DaraModel):
     ):
         # The name of the database account.
         # 
-        # >  If you do not specify this parameter, the information about all database accounts is returned.
+        # > If you omit this parameter, information about all database accounts is returned.
         self.account_name = account_name
-        # The type of the database account. If you do not specify this parameter, the information about all account types is returned. Valid values:
+        # The account type. By default, accounts of all types are returned. Valid values:
         # 
-        # *   **Normal**: standard account.
-        # *   **Super**: privileged account.
+        # - **Normal**: a standard account.
+        # 
+        # - **Super**: a privileged account.
         self.account_type = account_type
-        # The ID of the AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.
+        # The ID of the AnalyticDB for MySQL cluster.
         # 
-        # >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters within a region.
+        # > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all AnalyticDB for MySQL clusters in a specific region.
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
@@ -38,6 +39,7 @@ class DescribeAccountsRequest(DaraModel):
         self.owner_id = owner_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
+        # The resource tags.
         self.tags = tags
 
     def validate(self):
@@ -116,7 +118,11 @@ class DescribeAccountsRequestTags(DaraModel):
         key: str = None,
         value: str = None,
     ):
+        # The key of the tag.
+        # 
+        # > You can call the [TagResources](https://help.aliyun.com/document_detail/179253.html) operation to create a tag for a cluster.
         self.key = key
+        # The value of the tag.
         self.value = value
 
     def validate(self):

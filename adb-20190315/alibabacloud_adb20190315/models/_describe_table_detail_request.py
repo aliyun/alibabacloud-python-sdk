@@ -18,15 +18,15 @@ class DescribeTableDetailRequest(DaraModel):
     ):
         # The cluster ID.
         # 
-        # >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/454250.html) operation to query the IDs of all AnalyticDB for MySQL clusters within a region.
+        # > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/454250.html) operation to query the cluster ID.
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The region ID of the cluster.
+        # The region ID.
         # 
-        # >  You can call the DescribeRegions operation to query the available region list.[](~~612393~~)
+        # > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/612393.html) operation to query the region ID.
         self.region_id = region_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
@@ -34,7 +34,7 @@ class DescribeTableDetailRequest(DaraModel):
         # 
         # This parameter is required.
         self.schema_name = schema_name
-        # The name of the table.
+        # The table name.
         # 
         # This parameter is required.
         self.table_name = table_name

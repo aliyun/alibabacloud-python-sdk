@@ -17,11 +17,11 @@ class DescribeLogHubAttributeRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # The ID of the AnalyticDB for MySQL Data Warehouse Edition cluster.
+        # The ID of the Data Warehouse Edition cluster.
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
-        # The name of the log shipping job.
+        # The delivery name.
         # 
         # This parameter is required.
         self.deliver_name = deliver_name
@@ -31,7 +31,7 @@ class DescribeLogHubAttributeRequest(DaraModel):
         self.log_store_name = log_store_name
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The name of the Simple Log Service project.
+        # The name of the log project.
         # 
         # This parameter is required.
         self.project_name = project_name

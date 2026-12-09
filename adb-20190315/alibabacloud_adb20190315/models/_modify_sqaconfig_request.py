@@ -16,25 +16,25 @@ class ModifySQAConfigRequest(DaraModel):
         resource_owner_id: int = None,
         sqastatus: str = None,
     ):
-        # The ID of the AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.
+        # The ID of the Data Warehouse Edition cluster.
         # 
-        # >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters within a region.
+        # > Call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all Data Warehouse Edition clusters in a specific region.
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
         # The name of the resource group.
         # 
-        # >  You can call the [DescribeDBResourceGroup](https://help.aliyun.com/document_detail/459446.html) operation to query the resource group name of a cluster.
+        # > Call the [DescribeDBResourceGroup](https://help.aliyun.com/document_detail/459446.html) operation to view the name of the resource group for a specific cluster.
         # 
         # This parameter is required.
         self.group_name = group_name
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The resource group ID.
+        # The ID of the resource group.
         self.resource_group_id = resource_group_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # Specifies whether to enable short query acceleration (SQA).
+        # Specifies whether to enable SQA.
         # 
         # This parameter is required.
         self.sqastatus = sqastatus

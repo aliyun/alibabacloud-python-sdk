@@ -19,17 +19,15 @@ class DescribeInclinedTablesRequest(DaraModel):
         resource_owner_id: int = None,
         table_type: str = None,
     ):
-        # The ID of the AnalyticDB for MySQL Data Warehouse Edition cluster.
+        # The ID of the Data Warehouse Edition cluster.
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
-        # The language in which you want to send requests and receive messages. Default value: zh. Valid values:
-        # - **zh**: Chinese.
-        # - **en**: English.
+        # The language of the request and response. Default value: **zh**. Valid values:
+        # - **zh**: Chinese
+        # - **en**: English
         self.lang = lang
-        # The order by which to sort query results. Specify the parameter value in the JSON format.
-        # 
-        # Example:
+        # The sort order of the results. The value must be an ordered JSON array. Specify the fields and the sort order in sequence. Example:
         # 
         # ```
         # [
@@ -45,13 +43,14 @@ class DescribeInclinedTablesRequest(DaraModel):
         # ]
         # ```
         # 
-        # Field specifies the field by which to sort the query results. Set the value to Name. Type specifies the sorting order. Valid values: Desc and Asc.
+        # Field: the name of the field by which to sort the results. Only the Name field is supported.
+        # Type: the sort order. Valid values: Desc for descending order, and Asc for ascending order.
         # 
-        # Field and Type are case-insensitive.
+        # The values are not case-sensitive.
         self.order = order
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The page number. Pages start from page 1. Default value: 1.
+        # The page number. The value must be a positive integer that does not exceed the maximum value of the INTEGER data type. Default value: 1.
         self.page_number = page_number
         # The number of entries per page. Valid values:
         # 
@@ -62,16 +61,13 @@ class DescribeInclinedTablesRequest(DaraModel):
         # Default value: 30.
         self.page_size = page_size
         # The region ID.
-        # 
-        # > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+        # > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the regions and zones supported by AnalyticDB for MySQL, including region IDs.
         self.region_id = region_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The type of the table. Valid values:
-        # 
-        # 
-        # - **FactTable**: the partitioned table.
-        # - **DimensionTable**: the dimension table.
+        # The table type. Valid values:
+        # - **FactTable**: partitioned table
+        # - **DimensionTable**: dimension table
         # 
         # This parameter is required.
         self.table_type = table_type

@@ -15,10 +15,11 @@ class DescribeDBClusterNetInfoRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # The cluster ID.
+        # Cluster ID.
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
+        # Database engine.
         self.engine = engine
         self.owner_account = owner_account
         self.owner_id = owner_id

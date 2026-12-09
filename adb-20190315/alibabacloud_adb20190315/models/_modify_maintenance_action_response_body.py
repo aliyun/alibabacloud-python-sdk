@@ -10,7 +10,7 @@ class ModifyMaintenanceActionResponseBody(DaraModel):
         ids: str = None,
         request_id: str = None,
     ):
-        # The O\\&M event ID.
+        # The O\&M event ID.
         self.ids = ids
         # The request ID.
         self.request_id = request_id

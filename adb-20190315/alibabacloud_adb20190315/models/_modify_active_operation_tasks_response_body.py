@@ -10,7 +10,7 @@ class ModifyActiveOperationTasksResponseBody(DaraModel):
         ids: str = None,
         request_id: str = None,
     ):
-        # The O\\&M event IDs that are separated by commas (,).
+        # The O\&M event IDs that are separated by commas (,).
         self.ids = ids
         # The request ID.
         self.request_id = request_id

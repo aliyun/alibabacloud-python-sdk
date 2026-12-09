@@ -20,7 +20,7 @@ class ModifyResubmitConfigRequest(DaraModel):
     ):
         # The cluster ID.
         # 
-        # >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the information about all AnalyticDB for MySQL clusters within a region, including cluster IDs.
+        # > Call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to view the details of all AnalyticDB for MySQL clusters in the destination region. The details include the cluster ID.
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
@@ -30,7 +30,7 @@ class ModifyResubmitConfigRequest(DaraModel):
         self.resource_group_id = resource_group_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The job resubmission rules.
+        # The job delivery rules.
         # 
         # This parameter is required.
         self.rules = rules
@@ -108,15 +108,15 @@ class ModifyResubmitConfigRequestRules(DaraModel):
         query_time: str = None,
         target_group_name: str = None,
     ):
-        # Specifies whether to configure out-of-memory (OOM) check.
+        # Specifies whether to configure a memory overflow exception.
         self.exceed_memory_exception = exceed_memory_exception
         # The name of the source resource group.
         self.group_name = group_name
         # The peak memory usage.
         self.peak_memory = peak_memory
-        # The duration of the SQL statement. Unit: milliseconds.
+        # The execution duration of the SQL statement. Unit: milliseconds (ms).
         self.query_time = query_time
-        # The name of the destination resource group.
+        # The name of the target resource group.
         self.target_group_name = target_group_name
 
     def validate(self):

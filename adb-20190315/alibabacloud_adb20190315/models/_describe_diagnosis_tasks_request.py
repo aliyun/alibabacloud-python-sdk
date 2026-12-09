@@ -19,47 +19,40 @@ class DescribeDiagnosisTasksRequest(DaraModel):
     ):
         # The cluster ID.
         # 
-        # > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters within a region.
+        # > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the cluster ID of an AnalyticDB for MySQL Data Warehouse Edition cluster in your account.
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
-        # The IP address from which the query was initiated.
+        # The IP address from which the query is initiated.
         self.host = host
-        # The order in which to sort the tasks by field. Specify the value in the JSON format. Example: `[{"Field":"CreateTime", "Type":"desc"}]`.
+        # Sorts tasks in ascending or descending order based on a specified field. The parameter value must be a JSON string. Example: `[{"Field":"CreateTime", "Type":"desc"}]`
         # 
-        # > 
-        # 
-        # *   `Field` specifies the field that is used to sort the tasks. Valid values of Field: `State`, `CreateTime`, `DBName`, `ProcessID`, `UpdateTime`, `JobName`, and `ProcessRows`.
-        # 
-        # *   `Type` specifies the sort order. Valid values of Type: `Desc` and `Asc`. The values are case-insensitive.
+        # > * `Field`: the name of the field to sort by. Valid fields: `State`, `CreateTime`, `DBName`, `ProcessID`, `UpdateTime`, `JobName`, and `ProcessRows`.
+        # > * `Type`: the sort order. Valid values: `Desc` (descending order) and `Asc` (ascending order). The value is case-insensitive.
         self.order = order
         # The page number.
         self.page_number = page_number
         # The number of entries per page. Valid values:
-        # 
-        # *   30 (default)
-        # *   50
-        # *   100
+        # - 30 (default).
+        # - 50.
+        # - 100.
         self.page_size = page_size
-        # The query ID.
-        # 
-        # > You can call the [DescribeProcessList](https://help.aliyun.com/document_detail/190092.html) operation to query the IDs of queries that are being executed.
+        # The task ID.
+        # > You can call the [DescribeProcessList](https://help.aliyun.com/document_detail/190092.html) operation to query the task ID of the target SQL query.
         # 
         # This parameter is required.
         self.process_id = process_id
-        # The region ID of the cluster.
-        # 
-        # > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+        # The region ID.
+        # > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the region IDs supported by AnalyticDB for MySQL Data Warehouse Edition.
         self.region_id = region_id
-        # The ID of a stage in the query that is specified by the `ProcessId` parameter.
+        # The ID of a stage in the query that corresponds to the specified ProcessId.
         # 
         # This parameter is required.
         self.stage_id = stage_id
-        # The state of the asynchronous import or export task to be queried. Valid values:
-        # 
-        # *   **RUNNING**
-        # *   **FINISHED**
-        # *   **FAILED**
+        # The status of the asynchronous import or export task to query. Valid values:
+        # * **RUNNING**: The task is running.
+        # * **FINISHED**: The task is successful.
+        # * **FAILED**: The task failed.
         self.state = state
 
     def validate(self):

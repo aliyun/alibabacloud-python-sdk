@@ -20,7 +20,7 @@ class DescribeOversizeNonPartitionTableInfosResponseBody(DaraModel):
     ):
         # The cluster ID.
         self.dbcluster_id = dbcluster_id
-        # The queried detection items and detection results.
+        # The list of check items and check results.
         self.detection_items = detection_items
         # The page number.
         self.page_number = page_number
@@ -28,9 +28,9 @@ class DescribeOversizeNonPartitionTableInfosResponseBody(DaraModel):
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
-        # The queried oversized non-partitioned tables.
+        # The list of tables.
         self.tables = tables
-        # The total number of entries returned.
+        # The total number of entries.
         self.total_count = total_count
 
     def validate(self):
@@ -119,25 +119,25 @@ class DescribeOversizeNonPartitionTableInfosResponseBodyTables(DaraModel):
         space_ratio: float = None,
         table_name: str = None,
     ):
-        # The data size of table records. Unit: bytes.
+        # The amount of table record data. Unit: bytes.
         # 
-        # >  The data size of table records does not include the data size of regular and primary key indexes.
+        # > The amount of table record data does not include the data of normal indexes and primary key indexes.
         self.data_size = data_size
-        # The data size of regular indexes. Unit: bytes.
+        # The amount of normal index data. Unit: bytes.
         self.index_size = index_size
-        # The size of hot data. Unit: bytes.
+        # The amount of hot data. Unit: bytes.
         self.local_data_size = local_data_size
-        # The data size of the primary key index. Unit: bytes.
+        # The amount of primary key index data. Unit: bytes.
         self.primary_key_size = primary_key_size
-        # The size of cold data. Unit: bytes.
+        # The amount of cold data. Unit: bytes.
         self.remote_data_size = remote_data_size
         # The number of rows in the table.
         self.row_count = row_count
         # The name of the database.
         self.schema_name = schema_name
-        # The storage percentage of the table. Unit: %.
+        # The storage space usage ratio of the table. Unit: %.
         # 
-        # >  Formula: Table storage percentage = Total data size of a table/Total data size of the cluster × 100%.
+        # > Calculation formula: Storage space usage ratio of the table = (Total data size of the table / Total data size of the instance) × 100.
         self.space_ratio = space_ratio
         # The name of the table.
         self.table_name = table_name
@@ -217,15 +217,15 @@ class DescribeOversizeNonPartitionTableInfosResponseBodyDetectionItems(DaraModel
         name: str = None,
         status: str = None,
     ):
-        # The information about the detection result.
+        # The check result message.
         self.message = message
-        # The name of the detection item.
+        # The name of the check item.
         self.name = name
-        # The severity level of the detection result. Valid values:
+        # The status of the check result. Valid values:
         # 
-        # *   NORMAL
-        # *   WARNING
-        # *   CRITICAL
+        # - NORMAL
+        # - WARNING
+        # - CRITICAL
         self.status = status
 
     def validate(self):

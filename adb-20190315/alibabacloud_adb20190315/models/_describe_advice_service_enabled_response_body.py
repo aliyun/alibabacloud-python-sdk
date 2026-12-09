@@ -11,17 +11,15 @@ class DescribeAdviceServiceEnabledResponseBody(DaraModel):
         request_id: str = None,
         result: bool = None,
     ):
-        # The returned message.
-        # 
-        # *   If the request was successful, **Success** is returned.
-        # *   If the request failed, an error message is returned.
+        # The message about the call result. Valid values:
+        # - **Success**: The request is successful. 
+        # - Other values: The specific error message returned when an exception occurs.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the suggestion feature is enabled. Valid values:
-        # 
-        # *   **True**
-        # *   **False**
+        # Indicates whether the advice service is enabled. Valid values:
+        # - **True**: Enabled. 
+        # - **False**: Disabled.
         self.result = result
 
     def validate(self):

@@ -13,7 +13,7 @@ class DescribeEIURangeResponseBody(DaraModel):
         eiuinfo: main_models.DescribeEIURangeResponseBodyEIUInfo = None,
         request_id: str = None,
     ):
-        # The queried information about the number of EIUs.
+        # The list of elastic I/O resource quantities.
         self.eiuinfo = eiuinfo
         # The request ID.
         self.request_id = request_id
@@ -58,19 +58,21 @@ class DescribeEIURangeResponseBodyEIUInfo(DaraModel):
         step: str = None,
         storage_resource_range: List[str] = None,
     ):
+        # Reserved parameter. Not applicable.
         self.default_reserved_node_size = default_reserved_node_size
-        # The suggested value for the number of EIUs.
+        # The recommended elastic I/O resource count.
         self.default_value = default_value
-        # The queried range for the number of EIUs.
+        # The list of valid ranges for the elastic I/O resource count.
         self.eiurange = eiurange
-        # A reserved parameter.
+        # Reserved parameter. Not applicable.
         self.max_value = max_value
-        # A reserved parameter.
+        # Reserved parameter. Not applicable.
         self.min_value = min_value
+        # Reserved parameter. Not applicable.
         self.reserved_node_size_range = reserved_node_size_range
-        # A reserved parameter.
+        # Reserved parameter. Not applicable.
         self.step = step
-        # A reserved parameter.
+        # Reserved parameter. Not applicable.
         self.storage_resource_range = storage_resource_range
 
     def validate(self):

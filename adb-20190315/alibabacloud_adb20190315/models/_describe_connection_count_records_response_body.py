@@ -15,13 +15,13 @@ class DescribeConnectionCountRecordsResponseBody(DaraModel):
         request_id: str = None,
         user_records: List[main_models.DescribeConnectionCountRecordsResponseBodyUserRecords] = None,
     ):
-        # The queried client IP addresses.
+        # The client IP address information.
         self.access_ip_records = access_ip_records
         # The cluster ID.
         self.dbcluster_id = dbcluster_id
         # The request ID.
         self.request_id = request_id
-        # The queried database accounts.
+        # The list of user information.
         self.user_records = user_records
 
     def validate(self):
@@ -87,7 +87,7 @@ class DescribeConnectionCountRecordsResponseBodyUserRecords(DaraModel):
     ):
         # The number of connections.
         self.count = count
-        # The username of the database account.
+        # The username.
         self.user = user
 
     def validate(self):
@@ -122,7 +122,7 @@ class DescribeConnectionCountRecordsResponseBodyAccessIpRecords(DaraModel):
         access_ip: str = None,
         count: int = None,
     ):
-        # The IP address of the client.
+        # The client IP address.
         self.access_ip = access_ip
         # The number of connections.
         self.count = count

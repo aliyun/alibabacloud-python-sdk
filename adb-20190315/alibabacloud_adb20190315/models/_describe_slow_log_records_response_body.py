@@ -20,13 +20,13 @@ class DescribeSlowLogRecordsResponseBody(DaraModel):
         # The ID of the AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.
         self.dbcluster_id = dbcluster_id
         self.items = items
-        # The page number of the returned page.
+        # The page number.
         self.page_number = page_number
-        # The number of entries returned on the current page.
+        # The number of entries on the current page.
         self.page_size = page_size
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # The total number of entries returned.
+        # The total number of entries.
         self.total_count = total_count
 
     def validate(self):

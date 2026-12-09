@@ -22,53 +22,45 @@ class DescribeLoadTasksRecordsRequest(DaraModel):
         state: str = None,
     ):
         # The cluster ID.
-        # 
-        # > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the information about all AnalyticDB for MySQL clusters in a region, including cluster IDs.
+        # > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the details of all AnalyticDB for MySQL Data Warehouse Edition clusters in a specified region, including the cluster IDs.
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
-        # The name of the database that is involved in the import or export task.
+        # The name of the database involved in the import and export task.
         self.dbname = dbname
-        # The end of the time range to query. The end time must be later than the start time. Specify the time in the ISO 8601 standard in the *yyyy-MM-ddTHH:mm:ssZ* format. The time must be in UTC.
+        # The end time of the query, which must be later than the start time. Format: <i>yyyy-MM-ddTHH:mm:ssZ</i> (UTC time).
         # 
         # This parameter is required.
         self.end_time = end_time
-        # The order in which to sort the tasks by field. Specify the field and the sort order in the JSON format. Example: `[{"Field":"CreateTime", "Type":"desc"}]`.
+        # Sorts tasks in ascending or descending order based on a specified field. The parameter value must be a JSON string. Example: `[{"Field":"CreateTime", "Type":"desc"}]`.
         # 
-        # > 
-        # 
-        # *   `Field` specifies the field that is used to sort the tasks. Valid values of Field: `State`, `CreateTime`, `DBName`, `ProcessID`, `UpdateTime`, `JobName`, and `ProcessRows`.
-        # 
-        # *   `Type` specifies the sort order. Valid values of Type: `Desc` and `Asc`. The values are case-insensitive.
+        # > * `Field` specifies the name of the field to sort by. Supported fields: `State`, `CreateTime`, `DBName`, `ProcessID`, `UpdateTime`, `JobName`, and `ProcessRows`.
+        # > * `Type` specifies the sort order. Valid values: `Desc` (descending order) and `Asc` (ascending order). The value is case-insensitive.
         self.order = order
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The page number. Pages start from page 1. Default value: 1.
+        # The page number. The value must be a positive integer that does not exceed the maximum value of the Integer data type. Default value: 1.
         self.page_number = page_number
         # The number of entries per page. Valid values:
-        # 
-        # *   **30** (default)
-        # *   **50**
-        # *   **100**
+        # * **30** (default).
+        # * **50**.
+        # * **100**.
         self.page_size = page_size
         # The region ID.
-        # 
-        # >  You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+        # > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the region IDs supported by AnalyticDB for MySQL Data Warehouse Edition.
         self.region_id = region_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The beginning of the time range to query. Specify the time in the ISO 8601 standard in the *yyyy-MM-ddTHH:mm:ssZ* format. The time must be in UTC.
-        # 
-        # > We recommend that you set the query start time to any point in time within 30 days.
+        # The start time of the query. Format: <i>yyyy-MM-ddTHH:mm:ssZ</i> (UTC time).
+        # > Set the start time to a point in time within the last 30 days.
         # 
         # This parameter is required.
         self.start_time = start_time
-        # The state of the asynchronous import or export task to be queried. Valid values:
-        # 
-        # *   **INIT**: The task is being initialized.
-        # *   **RUNNING**: The task is running.
-        # *   **FINISH**: The task is successful.
-        # *   **FAILED**: The task fails.
+        # The status of the asynchronous import or export task to query. Valid values:
+        # * **INIT**: The task is initialized.
+        # * **RUNNING**: The task is running.
+        # * **FINISH**: The task succeeded.
+        # * **FAILED**: The task failed.
         self.state = state
 
     def validate(self):

@@ -19,13 +19,13 @@ class ModifyActiveOperationMaintainConfRequest(DaraModel):
         security_token: str = None,
         status: int = None,
     ):
-        # The days on which you want to execute O\\&M events. Valid values: 1 to 7.
+        # The day of the week. Valid values: 1 to 7.
         self.cycle_time = cycle_time
-        # The unit of the O\\&M cycle. Set the value to Week.
+        # The cycle type. Valid values: Week.
         self.cycle_type = cycle_type
-        # The end time of the maintenance window.
+        # The end time. Format: HH:mm:ssZ.
         self.maintain_end_time = maintain_end_time
-        # The start time of the maintenance window.
+        # The start time. Format: HH:mm:ssZ.
         self.maintain_start_time = maintain_start_time
         self.owner_account = owner_account
         self.owner_id = owner_id
@@ -34,10 +34,11 @@ class ModifyActiveOperationMaintainConfRequest(DaraModel):
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
         self.security_token = security_token
-        # Specifies whether to enable O\\&M events.
+        # Specifies whether the feature is enabled. Valid values:
         # 
-        # *   1: yes.
-        # *   0: no.
+        # - 1: Enabled.
+        # 
+        # - 0: Disabled.
         self.status = status
 
     def validate(self):

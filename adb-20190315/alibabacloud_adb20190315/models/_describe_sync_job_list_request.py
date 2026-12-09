@@ -20,35 +20,31 @@ class DescribeSyncJobListRequest(DaraModel):
         source_dbcluster_id: str = None,
         source_dbtype: str = None,
     ):
-        # The ID of the AnalyticDB for MySQL Data Warehouse Edition cluster.
-        # 
-        # >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition clusters within a region.
+        # The ID of the Data Warehouse Edition cluster.
+        # > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all Data Warehouse Edition clusters in the specified region.
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
-        # Specifies whether to obtain details about the source instance or cluster.
+        # Specifies whether to retrieve the details of the source instance.
         self.get_source_detail = get_source_detail
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The page number. Pages start from page 1. Default value: 1.
+        # The page number. Valid values: an integer greater than 0 and less than or equal to the maximum value of the Integer data type. Default value: 1.
         self.page_number = page_number
         # The number of entries per page.
         self.page_size = page_size
         # The region ID.
-        # 
-        # >  You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+        # > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query information about supported regions and zones, including region IDs.
         # 
         # This parameter is required.
         self.region_id = region_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The description of the source cluster.
+        # The description of the source instance.
         self.source_dbcluster_description = source_dbcluster_description
-        # The ID of the source cluster. You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/170879.html) operation to query backup set IDs.
-        # 
-        # >  If you want to restore the data of an ApsaraDB for ClickHouse cluster, this parameter is required.
+        # The source instance ID.
         self.source_dbcluster_id = source_dbcluster_id
-        # The source database type.
+        # The type of the source database.
         self.source_dbtype = source_dbtype
 
     def validate(self):

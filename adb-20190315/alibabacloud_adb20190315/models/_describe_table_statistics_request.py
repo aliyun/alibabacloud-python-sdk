@@ -21,37 +21,33 @@ class DescribeTableStatisticsRequest(DaraModel):
     ):
         # The cluster ID.
         # 
-        # >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query a list of cluster IDs.
+        # > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the cluster ID.
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
-        # The keyword that is used to query information by table name.
+        # The search keyword. Fuzzy match by table name is supported.
         self.keyword = keyword
-        # The order in which to sort the queried information. Specify this parameter as an ordered JSON array that consists of the `Field` and `Type` fields. Example: `[{ "Field":"TableName", "Type":"Asc" }]`.
-        # 
-        # *   `Field` specifies the field that is used to sort the queried information. The following fields are supported: `TableName`, ColdDataSize, DataSize, PrimaryKeyIndexSize, RowCount, IndexSize, SchemaName, and PartitionCount.
-        # 
-        # *   `Type` specifies the sorting order. Valid values (case-insensitive):
-        # 
-        #     *   **Desc**: descending order.
-        #     *   **Asc**: ascending order.
+        # The sorting rule based on specified fields. The value is in JSON format and is an ordered JSON array. Composite sorting is performed in the sequence of the input array. The value contains the Field and Type fields. Example: `[{"Field":"TableName", "Type":"Asc"}]`. Details:
+        # * Field: the name of the field to sort by. Valid values: TableName, ColdDataSize, DataSize, PrimaryKeyIndexSize, RowCount, IndexSize, SchemaName, and PartitionCount.
+        # * Type: the sorting order. Valid values (case-insensitive):
+        #     * **Desc**: descending order.
+        #     * **Asc**: ascending order.
         self.order = order
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The page number. Pages start from page 1. Default value: **1**.
+        # The page number. The value must be a positive integer greater than 0. Default value: **1**.
         self.page_number = page_number
         # The number of entries per page. Valid values:
-        # 
-        # *   **30** (default)
-        # *   **50**
-        # *   **100**
+        # - **30** (default)
+        # - **50**
+        # - **100**
         self.page_size = page_size
-        # The region ID of the cluster.
-        # 
-        # >  You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+        # The region ID.
+        # > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the region ID.
         self.region_id = region_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
+        # The database name.
         self.schema_name = schema_name
 
     def validate(self):

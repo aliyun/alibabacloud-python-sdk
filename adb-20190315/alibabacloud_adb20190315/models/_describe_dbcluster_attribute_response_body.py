@@ -2,7 +2,7 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
-from typing import List
+from typing import List, Dict
 
 from alibabacloud_adb20190315 import models as main_models
 from darabonba.model import DaraModel
@@ -116,6 +116,7 @@ class DescribeDBClusterAttributeResponseBodyItemsDBCluster(DaraModel):
         lock_mode: str = None,
         lock_reason: str = None,
         maintain_time: str = None,
+        mcp_access_enabled: bool = None,
         mode: str = None,
         pay_type: str = None,
         port: int = None,
@@ -129,6 +130,7 @@ class DescribeDBClusterAttributeResponseBodyItemsDBCluster(DaraModel):
         secondary_vswitch_id: str = None,
         secondary_zone_id: str = None,
         storage_resource: str = None,
+        supported_features: Dict[str, str] = None,
         tags: main_models.DescribeDBClusterAttributeResponseBodyItemsDBClusterTags = None,
         task_info: main_models.DescribeDBClusterAttributeResponseBodyItemsDBClusterTaskInfo = None,
         user_enistatus: bool = None,
@@ -170,6 +172,8 @@ class DescribeDBClusterAttributeResponseBodyItemsDBCluster(DaraModel):
         self.lock_mode = lock_mode
         self.lock_reason = lock_reason
         self.maintain_time = maintain_time
+        # 部署在 ASI 上的普通实例返回 MCP 访问开关。true 表示已开启，false 表示已关闭。
+        self.mcp_access_enabled = mcp_access_enabled
         self.mode = mode
         self.pay_type = pay_type
         self.port = port
@@ -183,6 +187,8 @@ class DescribeDBClusterAttributeResponseBodyItemsDBCluster(DaraModel):
         self.secondary_vswitch_id = secondary_vswitch_id
         self.secondary_zone_id = secondary_zone_id
         self.storage_resource = storage_resource
+        # 实例支持的功能。McpAccess 与 AutoMC、ClickhouseEngine 取值格式相同。true 表示该普通实例部署在 ASI 上，支持 MCP；false 表示不支持。当前开关状态见 McpAccessEnabled。
+        self.supported_features = supported_features
         self.tags = tags
         self.task_info = task_info
         self.user_enistatus = user_enistatus
@@ -301,6 +307,9 @@ class DescribeDBClusterAttributeResponseBodyItemsDBCluster(DaraModel):
         if self.maintain_time is not None:
             result['MaintainTime'] = self.maintain_time
 
+        if self.mcp_access_enabled is not None:
+            result['McpAccessEnabled'] = self.mcp_access_enabled
+
         if self.mode is not None:
             result['Mode'] = self.mode
 
@@ -339,6 +348,9 @@ class DescribeDBClusterAttributeResponseBodyItemsDBCluster(DaraModel):
 
         if self.storage_resource is not None:
             result['StorageResource'] = self.storage_resource
+
+        if self.supported_features is not None:
+            result['SupportedFeatures'] = self.supported_features
 
         if self.tags is not None:
             result['Tags'] = self.tags.to_map()
@@ -464,6 +476,9 @@ class DescribeDBClusterAttributeResponseBodyItemsDBCluster(DaraModel):
         if m.get('MaintainTime') is not None:
             self.maintain_time = m.get('MaintainTime')
 
+        if m.get('McpAccessEnabled') is not None:
+            self.mcp_access_enabled = m.get('McpAccessEnabled')
+
         if m.get('Mode') is not None:
             self.mode = m.get('Mode')
 
@@ -502,6 +517,9 @@ class DescribeDBClusterAttributeResponseBodyItemsDBCluster(DaraModel):
 
         if m.get('StorageResource') is not None:
             self.storage_resource = m.get('StorageResource')
+
+        if m.get('SupportedFeatures') is not None:
+            self.supported_features = m.get('SupportedFeatures')
 
         if m.get('Tags') is not None:
             temp_model = main_models.DescribeDBClusterAttributeResponseBodyItemsDBClusterTags()

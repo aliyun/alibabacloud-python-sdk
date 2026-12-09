@@ -16,13 +16,13 @@ class DescribeTableAccessCountResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # Details about the table usage.
+        # The table usage details.
         self.items = items
-        # The page number of the returned page.
+        # The page number.
         self.page_number = page_number
-        # The number of entries returned on the current page.
+        # The number of entries on the current page.
         self.page_size = page_size
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
         # The total number of entries.
         self.total_count = total_count
@@ -94,7 +94,7 @@ class DescribeTableAccessCountResponseBodyItems(DaraModel):
         self.instance_name = instance_name
         # The date when the table was used.
         self.report_date = report_date
-        # The name of the table.
+        # The table name.
         self.table_name = table_name
         # The database to which the table belongs.
         self.table_schema = table_schema

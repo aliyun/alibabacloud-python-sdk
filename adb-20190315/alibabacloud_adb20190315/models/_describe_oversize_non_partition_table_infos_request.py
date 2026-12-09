@@ -24,38 +24,33 @@ class DescribeOversizeNonPartitionTableInfosRequest(DaraModel):
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
-        # The end of the time range to query. Specify the time in the ISO 8601 standard in the *yyyy-MM-ddTHH:mm:ssZ* format. The time must be in UTC.
+        # The end time of the query. The time is in UTC. Format: <i>yyyy-MM-ddTHH:mm:ssZ</i>.
         self.end_time = end_time
-        # The language of file titles and error messages. Valid values:
-        # 
-        # *   **zh**: simplified Chinese.
-        # *   **en**: English.
-        # *   **ja**: Japanese.
-        # *   **zh-tw**: traditional Chinese.
+        # The language of the file title for downloaded files and specific error messages. Valid values:
+        # - **zh**: Simplified Chinese.
+        # - **en**: English.
+        # - **ja**: Japanese.
+        # - **zh-tw**: Traditional Chinese.
         self.lang = lang
-        # The order by which to sort query results. Specify the parameter value in the JSON format. Example: `[{"Field":"SchemaName","Type":"Desc"}]`.
+        # Sorts the query results by a specified field. The value is a JSON string. Example: `[{"Field":"SchemaName","Type":"Desc"}]`. Parameters:
+        # - `Field`: the field by which to sort the query results. Valid values:
+        #     - `SchemaName`: the name of the database to which the table belongs.
+        #     - `RowCount`: the number of rows in the table.
+        #     - `IndexSize`: the amount of normal index data.
+        #     - `PrimaryKeySize`: the amount of primary key index data.
+        #     - `DataSize`: the amount of table record data.
+        #     - `LocalDataSize`: the amount of hot data.
+        #     - `RemoteDataSize`: the amount of cold data.
+        #     - `SpaceRatio`: the storage space usage ratio.
+        # - `Type`: the sort order. Valid values:
+        #     - `Asc`: ascending order.
+        #     - `Desc`: descending order.
         # 
-        # *   `Field` specifies the field by which to sort the query results. Valid values:
-        # 
-        #     *   `SchemaName`: the name of the database to which the table belongs.
-        #     *   `TableName`: the name of the table.
-        #     *   `IndexSize`: the data size of regular indexes.
-        #     *   `PrimaryKeySize`: the data size of the primary key index.
-        #     *   `DataSize`: the data size of table records.
-        #     *   `LocalDataSize`: the size of hot data.
-        #     *   `RemoteDataSize`: the size of cold data.
-        #     *   `SpaceRatio`: the storage percentage of the table.
-        # 
-        # *   `Type` specifies the sorting order. Valid values:
-        # 
-        #     *   `Asc`: ascending order.
-        #     *   `Desc`: descending order.
-        # 
-        # >  If you do not specify this parameter, the query results are sorted by the total data size of each table in descending order.
+        # > If this parameter is not specified, the results are sorted in descending order of the total data size of the target tables by default.
         self.order = order
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The page number. Pages start from page 1.
+        # The page number.
         self.page_number = page_number
         # The number of entries per page.
         self.page_size = page_size
@@ -65,7 +60,7 @@ class DescribeOversizeNonPartitionTableInfosRequest(DaraModel):
         self.region_id = region_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The beginning of the time range to query. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+        # The start time of the query. The time is in UTC. Format: yyyy-MM-ddTHH:mm:ssZ.
         self.start_time = start_time
 
     def validate(self):

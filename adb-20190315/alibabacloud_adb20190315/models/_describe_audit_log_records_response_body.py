@@ -19,15 +19,15 @@ class DescribeAuditLogRecordsResponseBody(DaraModel):
     ):
         # The cluster ID.
         self.dbcluster_id = dbcluster_id
-        # The queried SQL audit logs.
+        # The details of the SQL audit logs.
         self.items = items
-        # The page number of the returned page.
+        # The page number.
         self.page_number = page_number
-        # The number of entries returned per page.
+        # The number of entries per page.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
-        # The total number of entries returned.
+        # The total number of entries.
         self.total_count = total_count
 
     def validate(self):
@@ -103,29 +103,29 @@ class DescribeAuditLogRecordsResponseBodyItems(DaraModel):
         total_time: str = None,
         user: str = None,
     ):
-        # This parameter is unavailable.
+        # This parameter is invalid.
         self.conn_id = conn_id
-        # The name of the database on which the SQL statement was executed.
+        # The name of the database where the target SQL statement is executed.
         self.dbname = dbname
-        # The start time of the execution of the SQL statement. The time is displayed in the ISO 8601 standard in the yyyy-MM-dd HH:mm:ss format. The time must be in UTC.
+        # The start time of the target SQL statement execution. The time is in the local time zone and follows the yyyy-MM-dd HH:mm:ss format.
         self.execute_time = execute_time
+        # The start time of the target SQL statement execution. The value is a millisecond timestamp.
         self.execute_timestamp = execute_timestamp
-        # The IP address and port number of the client that is used to execute the SQL statement.
+        # The IP address and port number of the client that executed the target SQL statement.
         self.host_address = host_address
         # The task ID.
         self.process_id = process_id
-        # Details of the SQL statement.
+        # The details of the SQL statement.
         self.sqltext = sqltext
-        # The type of the SQL statement.
+        # The type of the target SQL statement.
         self.sqltype = sqltype
-        # Indicates whether the SQL statement was successfully executed. Valid values:
-        # 
-        # *   **true**
-        # *   **false**
+        # Indicates whether the target SQL statement was executed successfully. Valid values:
+        # - **true**: The execution was successful.
+        # - **false**: The execution failed.
         self.succeed = succeed
-        # The amount of time that is consumed to execute the SQL statement. Unit: milliseconds.
+        # The execution duration of the target SQL statement. Unit: milliseconds.
         self.total_time = total_time
-        # The name of the user who executed the SQL statement.
+        # The username of the user who executed the target SQL statement.
         self.user = user
 
     def validate(self):

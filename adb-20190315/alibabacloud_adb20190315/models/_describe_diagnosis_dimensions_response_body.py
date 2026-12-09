@@ -15,15 +15,15 @@ class DescribeDiagnosisDimensionsResponseBody(DaraModel):
         resource_groups: List[str] = None,
         user_names: List[str] = None,
     ):
-        # The source IP addresses.
+        # The list of source IP addresses.
         self.client_ips = client_ips
-        # The databases.
+        # The list of databases.
         self.databases = databases
         # The request ID.
         self.request_id = request_id
-        # The resource groups.
+        # The list of resource groups.
         self.resource_groups = resource_groups
-        # The usernames.
+        # The list of usernames.
         self.user_names = user_names
 
     def validate(self):

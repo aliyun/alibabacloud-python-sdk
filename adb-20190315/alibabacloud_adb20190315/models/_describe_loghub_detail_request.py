@@ -16,13 +16,13 @@ class DescribeLoghubDetailRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # The name of the log shipping job.
+        # The name of the Simple Log Service delivery task.
         # 
         # This parameter is required.
         self.export_name = export_name
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The name of the Simple Log Service project.
+        # The name of the log project.
         # 
         # This parameter is required.
         self.project_name = project_name

@@ -17,31 +17,27 @@ class DescribeAvailableResourceRequest(DaraModel):
         resource_owner_id: int = None,
         zone_id: str = None,
     ):
-        # The language of query results. Valid values:
-        # 
-        # *   **zh-CN** (default): Chinese.
-        # *   **en-US**: English.
+        # The language of the response. Valid values:
+        # - **zh-CN** (default): Chinese
+        # - **en-US**: English
         self.accept_language = accept_language
         # The billing method. Valid values:
-        # 
-        # *   **PrePaid**: subscription.
-        # *   **PostPaid**: pay-as-you-go.
+        # - **PrePaid**: subscription
+        # - **PostPaid**: pay-as-you-go
         self.charge_type = charge_type
-        # The version of the AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.
+        # The cluster version of the Data Warehouse Edition.
         self.dbcluster_version = dbcluster_version
         self.owner_account = owner_account
         self.owner_id = owner_id
         # The region ID.
-        # 
-        # >  You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+        # > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query regions.
         # 
         # This parameter is required.
         self.region_id = region_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
         # The zone ID.
-        # 
-        # >  You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent zone list.
+        # > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query zones.
         self.zone_id = zone_id
 
     def validate(self):

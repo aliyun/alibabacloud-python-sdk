@@ -13,7 +13,7 @@ class DescribeTaskInfoResponseBody(DaraModel):
     ):
         # The request ID.
         self.request_id = request_id
-        # The queried task.
+        # The task information.
         self.task_info = task_info
 
     def validate(self):
@@ -53,23 +53,23 @@ class DescribeTaskInfoResponseBodyTaskInfo(DaraModel):
         status: str = None,
         task_id: int = None,
     ):
-        # The start time of the task. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
+        # The start time. Format: yyyy-MM-ddTHH:mm:ssZ.
         self.begin_time = begin_time
-        # The end time of the task. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
+        # The end time. Format: yyyy-MM-ddTHH:mm:ssZ.
         self.finish_time = finish_time
-        # The progress of the task. Unit: %.
+        # The progress. Unit: percentage (%).
         self.progress = progress
         # The status. Valid values:
         # 
-        # *   Waiting
-        # *   Running
-        # *   Finished
-        # *   Failed
-        # *   Closed
-        # *   Cancel
-        # *   Retry
-        # *   Pause
-        # *   Stop
+        # - Waiting: waiting
+        # - Running: running
+        # - Finished: finished
+        # - Failed: failed
+        # - Closed: closed
+        # - Cancel: canceled
+        # - Retry: retry
+        # - Pause: paused
+        # - Stop: interrupted
         self.status = status
         # The task ID.
         self.task_id = task_id

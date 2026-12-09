@@ -10,12 +10,13 @@ class ModifyAuditLogConfigResponseBody(DaraModel):
         request_id: str = None,
         update_succeed: bool = None,
     ):
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the status of SQL audit is updated. Valid values:
+        # Indicates whether the status of the SQL audit feature is updated. Valid values:
         # 
-        # *   **true**: The status of SQL audit is updated.
-        # *   **false**: The status of SQL audit is not updated.
+        # - **true**: The status is updated.
+        # 
+        # - **false**: The status failed to be updated.
         self.update_succeed = update_succeed
 
     def validate(self):

@@ -26,87 +26,78 @@ class ModifyDBClusterRequest(DaraModel):
         resource_owner_id: int = None,
         storage_resource: str = None,
     ):
-        # The computing resources of the cluster. You can call the [DescribeAvailableResource](https://help.aliyun.com/document_detail/190632.html) operation to query the computing resources that are available within a region.
-        # 
-        # > This parameter must be specified when Mode is set to Flexible.
+        # The compute resource. You can call the [DescribeAvailableResource](https://help.aliyun.com/document_detail/190632.html) operation to query available compute resources in a specified region.
+        # > This parameter is required when Mode is set to Flexible (elastic mode).
         self.compute_resource = compute_resource
-        # The edition of the cluster. Valid values:
+        # The edition. Valid values:
+        # - **Cluster**: Cluster Edition in reserved mode.
         # 
-        # *   **Cluster**: reserved mode for Cluster Edition.
-        # *   **MixedStorage**: elastic mode for Cluster Edition.
+        # <props="china">
+        # > You can purchase Cluster Edition in reserved mode only in regions in the Chinese mainland and the Singapore region. In the Singapore region, you can purchase Cluster Edition in reserved mode only in pay-as-you-go mode.
         # 
-        # > If you set DBClusterCategory to Cluster, you must set Mode to Reserver. If you set DBClusterCategory to MixedStorage, you must set Mode to Flexible. Otherwise, you fail to change the specifications of the cluster.
+        # - **MixedStorage**: Cluster Edition in elastic mode (new version).
+        # > If DBClusterCategory is set to Cluster, Mode must be set to Reserver. If DBClusterCategory is set to MixedStorage, Mode must be set to Flexible. Otherwise, the cluster fails to be created.
         self.dbcluster_category = dbcluster_category
-        # The ID of the AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.
+        # The ID of the Data Warehouse Edition cluster.
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
-        # The node specifications of the cluster. Valid values:
-        # 
-        # *   **C8**
-        # *   **C32**
-        # 
-        # > This parameter must be specified when Mode is set to Reserver.
+        # The node specifications. Valid values:
+        # - **C8**
+        # - **C32**
+        # > This parameter is required when Mode is set to Reserver (reserved mode).
         self.dbnode_class = dbnode_class
         # The number of node groups. Valid values: 1 to 200.
-        # 
-        # > This parameter must be specified when Mode is set to Reserver.
+        # > This parameter is required when Mode is set to Reserver (reserved mode).
         self.dbnode_group_count = dbnode_group_count
-        # The storage capacity per node. Unit: GB.
+        # The storage space of a node. Valid values:
+        # <props="china">
+        # - If the node class is C8, valid values are 100 to 1000 GB.
+        # <props="intl">
+        # - If the node class is C8, valid values are 100 to 2000 GB.
+        # - If the node class is C32, valid values are 100 to 8000 GB.
         # 
-        # *   Valid values when DBClusterClass is set to C8: 100 to 2000.
-        # *   Valid values when DBClusterClass is set to C32: 100 to 8000.
-        # 
-        # > 
-        # 
-        # *   This parameter must be specified when Mode is set to Reserver.
-        # 
-        # *   The storage capacity less than 1,000 GB increases in 100 GB increments. The storage capacity greater than 1,000 GB increases in 1,000 GB increments.
+        # > - This parameter is required when Mode is set to Reserver (reserved mode).
+        # > - The step size is 100 GB for values less than 1000 GB, and 1000 GB for values of 1000 GB or greater.
         self.dbnode_storage = dbnode_storage
-        # The Enterprise SSD (ESSD) performance level of the cluster. Valid values:
-        # 
-        # *   PL0
-        # *   PL1
-        # *   PL2
-        # *   PL3
+        # The performance level (PL) of the cloud disk. Valid values:
+        # - PL0
+        # - PL1
+        # - PL2
+        # - PL3
         self.disk_performance_level = disk_performance_level
-        # The number of EIUs. The number of EIUs that you can purchase varies based on the single-node EIU specifications.
-        # 
-        # *   If the single-node EIU specifications are 8 cores and 64 GB, you can purchase up to 32 EIUs.
-        # *   If the single-node EIU specifications are 12 cores and 96 GB, you can purchase up to 16 EIUs.
+        # The number of elastic I/O resources. The maximum number of elastic I/O resources that you can purchase varies based on the specification.
+        # - If the elastic I/O resource specification is 8 cores and 64 GB, you can purchase up to 32 groups.
+        # - If the elastic I/O resource specification is 12 cores and 96 GB, you can purchase up to 16 groups.
         self.elastic_ioresource = elastic_ioresource
-        # The single-node specifications of an elastic I/O unit (EIU). Valid values:
+        # The node specifications for a single node of elastic I/O resources. Valid values:
+        # - **8Core64GB**: If the node specifications for a single node are set to **8Core64GB**, the specifications of a group of elastic I/O resources are 24 cores and 192 GB.
+        # - **12Core96GB**: If the node specifications for a single node are set to **12Core96GB**, the specifications of a group of elastic I/O resources are 36 cores and 288 GB.
         # 
-        # *   **8Core64GB**: If you set the parameter to **8Core64GB**, the specifications of an EIU are 24 cores and 192 GB memory.
-        # *   **12Core96GB**: If you set the parameter to **12Core96GB**, the specifications of an EIU are 36 cores and 288 GB memory.
-        # 
-        # >  This parameter takes effect only when your cluster meets the following requirements:
-        # 
-        # *   The cluster is in elastic mode.
-        # 
-        # *   If the cluster resides in the China (Guangzhou), China (Shenzhen), China (Hangzhou), China (Shanghai), China (Qingdao), China (Beijing), or China (Zhangjiakou) region, the cluster has 16 cores and 64 GB memory or higher specifications.
-        # 
-        # *   If the cluster resides in another region, the cluster has 32 cores and 128 GB memory or higher specifications.
+        # > This configuration is supported only when the cluster meets the following conditions:
+        # > - The cluster must be in elastic mode.
+        # > - The cluster is in the China (Guangzhou), China (Shenzhen), China (Hangzhou), China (Shanghai), China (Qingdao), China (Beijing), or China (Zhangjiakou) region, and has a compute resource of 16 cores and 64 GB (Cluster Edition) or higher specifications.
+        # > - The cluster is in other regions and has a compute resource of 32 cores and 128 GB or higher specifications.
         self.elastic_ioresource_size = elastic_ioresource_size
-        # N/A
+        # Not applicable.
         self.executor_count = executor_count
-        # The mode of the cluster. Valid values:
+        # The mode. Valid values:
         # 
-        # *   **Reserver**: the reserved mode.
-        # *   **Flexible**: the elastic mode.
+        # - **Reserver**: reserved mode.
+        # - **Flexible**: elastic mode.
         self.mode = mode
-        # The change type. Valid values:
+        # The modification type. Valid values:
         # 
-        # *   **Upgrade**
-        # *   **Downgrade**
+        # - **Upgrade**: Upgrades the cluster.
+        # - **Downgrade**: Downgrades the cluster.
         self.modify_type = modify_type
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The region ID of the cluster. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+        # The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query available regions.
         self.region_id = region_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # N/A
+        # Not applicable.
         self.storage_resource = storage_resource
 
     def validate(self):

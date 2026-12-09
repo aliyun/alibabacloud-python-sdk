@@ -15,13 +15,13 @@ class DescribeSQLPlanResponseBody(DaraModel):
         request_id: str = None,
         stage_list: List[main_models.DescribeSQLPlanResponseBodyStageList] = None,
     ):
-        # The execution information about the SQL statement.
+        # The detailed execution information of the target SQL statement.
         self.detail = detail
-        # The original information about the SQL statement.
+        # The detailed raw data of the SQL plan.
         self.origin_info = origin_info
         # The request ID.
         self.request_id = request_id
-        # The queried plan in different stages.
+        # The list of plan stage information.
         self.stage_list = stage_list
 
     def validate(self):
@@ -93,42 +93,41 @@ class DescribeSQLPlanResponseBodyStageList(DaraModel):
         stage_id: int = None,
         state: str = None,
     ):
-        # The average `CPU Time` value on each compute node in the stage. Unit: milliseconds.
+        # The average CPU time of the stage across all compute nodes, in milliseconds.
         self.cputime_avg = cputime_avg
-        # The maximum `CPU Time` value on each compute node in the stage. Unit: milliseconds.
+        # The maximum CPU time of the stage across all compute nodes, in milliseconds.
         self.cputime_max = cputime_max
-        # The minimum `CPU Time` value on each compute node in the stage. Unit: milliseconds.
+        # The minimum CPU time of the stage across all compute nodes, in milliseconds.
         self.cputime_min = cputime_min
-        # The average amount of input data on each compute node in the stage. Unit: bytes.
+        # The average input data size across all compute nodes for the stage, in bytes.
         self.input_size_avg = input_size_avg
-        # The maximum amount of input data on each compute node in the stage. Unit: byte.
+        # The maximum input data size across all compute nodes for the stage, in bytes.
         self.input_size_max = input_size_max
-        # The minimum amount of input data on each compute node in the stage. Unit: bytes.
+        # The minimum input data size across all compute nodes for the stage, in bytes.
         self.input_size_min = input_size_min
-        # The total CPU time consumed by all operators in the stage, which is equivalent to the total CPU time of the stage. You can use this parameter to determine which parts of the stage consume a large amount of computing resources. Unit: milliseconds.
+        # The total operator duration within the stage, which is equivalent to the CPU time of the stage and is active in identifying which parts of the query consume more compute resources, in milliseconds.
         self.operator_cost = operator_cost
-        # The maximum memory usage when the SQL statement is executed. Unit: bytes.
+        # The peak memory usage when the target SQL statement is executed, in bytes.
         self.peak_memory = peak_memory
-        # The average amount of data scanned by a scan operator on each storage node in the stage. Unit: bytes.
+        # The average scanned data size across all storage nodes for stages with data scan operators, in bytes.
         self.scan_size_avg = scan_size_avg
-        # The maximum amount of data scanned by a scan operator on each storage node in the stage. Unit: bytes.
+        # The maximum scanned data size across all storage nodes for stages with data scan operators, in bytes.
         self.scan_size_max = scan_size_max
-        # The minimum amount of data scanned by a scan operator on each storage node in the stage. Unit: bytes.
+        # The minimum scanned data size across all storage nodes for stages with data scan operators, in bytes.
         self.scan_size_min = scan_size_min
-        # The average amount of time consumed by a scan operator to read data on each storage node in the stage. Unit: milliseconds.
+        # The average time consumed to read data across all storage nodes for stages with data scan operators, in milliseconds.
         self.scan_time_avg = scan_time_avg
-        # The maximum amount of time consumed by a scan operator to read data on each storage node in the stage. Unit: milliseconds.
+        # The maximum time consumed to read data across all storage nodes for stages with data scan operators, in milliseconds.
         self.scan_time_max = scan_time_max
-        # The minimum amount of time consumed by a scan operator to read data on each storage node in the stage. Unit: milliseconds.
+        # The minimum time consumed to read data across all storage nodes for stages with data scan operators, in milliseconds.
         self.scan_time_min = scan_time_min
         # The stage ID.
         self.stage_id = stage_id
-        # The final execution state of the stage. Valid values:
-        # 
-        # *   FINISHED
-        # *   CANCELED
-        # *   ABORTED
-        # *   FAILED
+        # The final execution state of the plan stage. Valid values:
+        # * FINISHED: completed
+        # * CANCELED: canceled
+        # * ABORTED: aborted
+        # * FAILED: failed
         self.state = state
 
     def validate(self):
@@ -260,38 +259,37 @@ class DescribeSQLPlanResponseBodyDetail(DaraModel):
         total_time: int = None,
         user: str = None,
     ):
-        # The total CPU time consumed by all operators on multithreaded servers when the SQL statement is executed. Unit: milliseconds.
+        # The total time consumed by operators to process data units when the target SQL statement is executed. This value is accumulated across multiple servers and threads, in milliseconds.
         self.cputime = cputime
-        # The IP address of the client that is used to execute the SQL statement.
+        # The IP address of the client that submitted the target SQL statement.
         self.client_ip = client_ip
-        # The name of the database on which the SQL statement was executed.
+        # The name of the database where the target SQL statement is executed.
         self.database = database
-        # The total number of rows generated by the SQL statement.
+        # The total number of output rows of the target SQL statement.
         self.output_rows = output_rows
-        # The total amount of data generated by the SQL statement. Unit: bytes.
+        # The total output data size of the target SQL statement, in bytes.
         self.output_size = output_size
-        # The maximum memory usage when the SQL statement is executed. Unit: bytes.
+        # The peak memory usage when the target SQL statement is executed, in bytes.
         self.peak_memory = peak_memory
-        # The amount of time consumed to generate the execution plan of the SQL statement. Unit: milliseconds.
+        # The time consumed to generate the execution plan for the target SQL statement, in milliseconds.
         self.planning_time = planning_time
-        # The amount of time consumed to queue the SQL statement. Unit: milliseconds.
+        # The queuing time for executing the target SQL statement, in milliseconds.
         self.queued_time = queued_time
         # The SQL statement.
         self.sql = sql
-        # The execution start time of the SQL statement. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+        # The start time of the execution of the target SQL statement. The value is a UNIX timestamp in milliseconds.
         self.start_time = start_time
-        # The final execution state of the SQL statement. Valid values:
-        # 
-        # *   FINISHED
-        # *   FAILED
+        # The final execution state of the target SQL statement. Valid values:
+        # * FINISHED: completed
+        # * FAILED: failed
         self.state = state
-        # The total number of stages in the SQL statement.
+        # The total number of stages included in the target SQL statement.
         self.total_stage = total_stage
-        # The total number of tasks in the SQL statement.
+        # The total number of tasks included in the target SQL statement.
         self.total_task = total_task
-        # The total amount of time consumed to execute the SQL statement. Unit: milliseconds.
+        # The total execution time of the target SQL statement, in milliseconds.
         self.total_time = total_time
-        # The name of the user who submitted the SQL statement.
+        # The username of the user who submitted the target SQL statement.
         self.user = user
 
     def validate(self):

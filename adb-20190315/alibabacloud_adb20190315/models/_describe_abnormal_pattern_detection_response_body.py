@@ -17,11 +17,11 @@ class DescribeAbnormalPatternDetectionResponseBody(DaraModel):
     ):
         # The cluster ID.
         self.dbcluster_id = dbcluster_id
-        # The queried detection items and detection results.
+        # The list of detection items and detection results.
         self.detection_items = detection_items
         # The request ID.
         self.request_id = request_id
-        # The total number of entries returned.
+        # The total number of records.
         self.total_count = total_count
 
     def validate(self):
@@ -78,17 +78,17 @@ class DescribeAbnormalPatternDetectionResponseBodyDetectionItems(DaraModel):
         results: List[main_models.DescribeAbnormalPatternDetectionResponseBodyDetectionItemsResults] = None,
         status: str = None,
     ):
-        # The description of the detection result.
+        # The detection result information.
         self.message = message
         # The name of the detection item.
         self.name = name
-        # The detection result.
+        # The detection results.
         self.results = results
-        # The severity level of the detection result. Valid values:
+        # The status of the detection result. Valid values:
         # 
-        # *   NORMAL
-        # *   WARNING
-        # *   CRITICAL
+        # - NORMAL
+        # - WARNING
+        # - CRITICAL
         self.status = status
 
     def validate(self):
@@ -150,23 +150,23 @@ class DescribeAbnormalPatternDetectionResponseBodyDetectionItemsResults(DaraMode
         tables: str = None,
         user: str = None,
     ):
-        # The IP address of the SQL client that submits the SQL pattern.
+        # The IP address of the SQL client that submitted the pattern.
         self.access_ip = access_ip
-        # The details about the detection report of the SQL pattern.
+        # The details of the detection report for the current pattern.
         self.detail = detail
-        # The number of failed SQL patterns within the time range.
+        # The number of failures of the pattern within the queried time range.
         self.failed_count = failed_count
-        # The SQL pattern ID.
+        # The ID of the SQL pattern.
         self.pattern_id = pattern_id
-        # The number of executed SQL patterns within the time range.
+        # The number of executions of the pattern within the queried time range.
         self.query_count = query_count
-        # The metrics related to the SQL pattern.
+        # The metrics related to the pattern.
         self.related_metrics = related_metrics
-        # The SQL statement that represents the SQL pattern.
+        # The specific statement of the SQL pattern.
         self.sqlpattern = sqlpattern
-        # The names of tables.
+        # The table name.
         self.tables = tables
-        # The name of the database account that is used to submit the query.
+        # The username of the user who submitted the query pattern.
         self.user = user
 
     def validate(self):

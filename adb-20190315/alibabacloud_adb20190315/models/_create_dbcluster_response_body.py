@@ -12,13 +12,13 @@ class CreateDBClusterResponseBody(DaraModel):
         request_id: str = None,
         resource_group_id: str = None,
     ):
-        # The ID of the AnalyticDB for MySQL Data Warehouse Edition cluster.
+        # The ID of the Data Warehouse Edition cluster.
         self.dbcluster_id = dbcluster_id
-        # The ID of the order.
+        # The order ID.
         self.order_id = order_id
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # The ID of the resource group to which the cluster belongs.
+        # The resource group ID.
         self.resource_group_id = resource_group_id
 
     def validate(self):

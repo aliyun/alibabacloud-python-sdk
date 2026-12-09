@@ -15,19 +15,19 @@ class DescribeSQLPlanTaskRequest(DaraModel):
         resource_owner_id: int = None,
         stage_id: str = None,
     ):
-        # The cluster ID.
+        # The instance ID.
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The task ID.
+        # The ID of the query task.
         # 
         # This parameter is required.
         self.process_id = process_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The stage of the task.
+        # The stage to which the task belongs.
         # 
         # This parameter is required.
         self.stage_id = stage_id

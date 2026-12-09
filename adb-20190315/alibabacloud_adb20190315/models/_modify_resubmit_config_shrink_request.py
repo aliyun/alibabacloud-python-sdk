@@ -17,7 +17,7 @@ class ModifyResubmitConfigShrinkRequest(DaraModel):
     ):
         # The cluster ID.
         # 
-        # >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the information about all AnalyticDB for MySQL clusters within a region, including cluster IDs.
+        # > Call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to view the details of all AnalyticDB for MySQL clusters in the destination region. The details include the cluster ID.
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
@@ -27,7 +27,7 @@ class ModifyResubmitConfigShrinkRequest(DaraModel):
         self.resource_group_id = resource_group_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The job resubmission rules.
+        # The job delivery rules.
         # 
         # This parameter is required.
         self.rules_shrink = rules_shrink

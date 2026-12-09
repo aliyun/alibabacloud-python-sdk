@@ -10,7 +10,7 @@ class CancelActiveOperationTasksResponseBody(DaraModel):
         ids: str = None,
         request_id: str = None,
     ):
-        # The cluster ID.
+        # The cluster IDs.
         self.ids = ids
         # The request ID.
         self.request_id = request_id

@@ -10,12 +10,11 @@ class ApplyAdviceByIdResponseBody(DaraModel):
         message: str = None,
         request_id: str = None,
     ):
-        # The message returned for the operation. Valid values:
-        # 
-        # *   **SUCCESS** is returned if the operation is successful.
-        # *   An error message is returned if the operation fails.
+        # The execution result of applying the suggestion. Value description:
+        # - If the request is normal, **SUCCESS** is returned. 
+        # - If the request is abnormal, the specific error message is returned.
         self.message = message
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):

@@ -14,21 +14,19 @@ class ApplyAdviceByIdRequest(DaraModel):
         dbcluster_id: str = None,
         region_id: str = None,
     ):
-        # The date when the suggestion is generated. Specify the date in the yyyyMMdd format. The date must be in UTC.
+        # The date when the suggestion was generated. Format: yyyyMMdd (UTC).
         self.advice_date = advice_date
         # The suggestion ID.
         self.advice_id = advice_id
+        # The adoption type.
         self.apply_type = apply_type
+        # Specifies whether to immediately start the build task.
         self.build_immediately = build_immediately
-        # The cluster ID.
-        # 
-        # >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition clusters within a region.
+        # The cluster ID. You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the cluster ID of a Data Warehouse Edition cluster.
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
-        # The region ID of the cluster.
-        # 
-        # >  You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+        # The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query available regions.
         # 
         # This parameter is required.
         self.region_id = region_id

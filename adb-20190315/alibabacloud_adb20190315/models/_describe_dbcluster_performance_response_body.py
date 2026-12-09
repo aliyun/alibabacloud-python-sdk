@@ -17,17 +17,17 @@ class DescribeDBClusterPerformanceResponseBody(DaraModel):
         request_id: str = None,
         start_time: str = None,
     ):
-        # The information about the request denial. This parameter is returned only if Resource Access Management (RAM) permission verification failed.
+        # The details of the access denial. This field is returned only if RAM authentication fails.
         self.access_denied_detail = access_denied_detail
-        # The cluster ID.
+        # The ID of the cluster.
         self.dbcluster_id = dbcluster_id
-        # The end time of the query. The time follows the ISO 8601 standard in the *yyyy-MM-ddTHH:mm:ssZ* format. The time is displayed in UTC.
+        # The end time of the query. Specify the time in the <i>yyyy-MM-ddTHH:mm:ssZ</i> format. The time must be in UTC.
         self.end_time = end_time
-        # The queried performance metrics.
+        # The list of cluster performance metrics.
         self.performances = performances
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # The start time of the query. The time follows the ISO 8601 standard in the *yyyy-MM-ddTHH:mm:ssZ* format. The time is displayed in UTC.
+        # The start time of the query. Specify the time in the <i>yyyy-MM-ddTHH:mm:ssZ</i> format. The time must be in UTC.
         self.start_time = start_time
 
     def validate(self):
@@ -97,9 +97,9 @@ class DescribeDBClusterPerformanceResponseBodyPerformances(DaraModel):
     ):
         # The name of the performance metric.
         self.key = key
-        # The queried performance metric data.
+        # The list of performance data.
         self.series = series
-        # The unit of the performance metric.
+        # The data unit.
         self.unit = unit
 
     def validate(self):
@@ -150,13 +150,13 @@ class DescribeDBClusterPerformanceResponseBodyPerformancesSeries(DaraModel):
         translate_key: str = None,
         values: List[str] = None,
     ):
-        # The name of the performance metric value. For more information about the performance metrics, see [Metric overview](https://help.aliyun.com/document_detail/2863211.html).
+        # The name of the performance metric, which is the value name of the monitoring metric. For more information about the metrics, see [Overview of monitoring items](https://help.aliyun.com/document_detail/2863211.html).
         self.name = name
-        # The tags that are added to the cluster.
+        # The tags.
         self.tags = tags
-        # The key that is used to obtain the name of the performance metric value.
+        # The English name of the corresponding metric.
         self.translate_key = translate_key
-        # The values of the queried performance metric.
+        # The details of the performance metric values.
         self.values = values
 
     def validate(self):

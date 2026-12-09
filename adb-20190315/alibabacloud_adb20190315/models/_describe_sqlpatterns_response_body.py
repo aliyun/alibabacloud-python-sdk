@@ -18,13 +18,13 @@ class DescribeSQLPatternsResponseBody(DaraModel):
     ):
         # The page number.
         self.page_number = page_number
-        # The number of entries per page.
+        # The number of entries on the current page.
         self.page_size = page_size
-        # The queried SQL patterns.
+        # The detailed information of the SQL patterns.
         self.pattern_details = pattern_details
         # The request ID.
         self.request_id = request_id
-        # The total number of entries returned.
+        # The total number of entries.
         self.total_count = total_count
 
     def validate(self):
@@ -114,72 +114,70 @@ class DescribeSQLPatternsResponseBodyPatternDetails(DaraModel):
         tables: str = None,
         user: str = None,
     ):
-        # The IP address of the SQL client that commits the SQL pattern.
+        # The IP address of the client that submitted the SQL statement related to the pattern.
         self.access_ip = access_ip
-        # The average execution duration of the SQL pattern within the query time range. Unit: milliseconds.
+        # The average time taken to execute the pattern within the query time range. Unit: milliseconds.
         self.average_execution_time = average_execution_time
-        # The average operation duration.
+        # The average CPU cost. Unit: milliseconds.
         self.average_operator_cost = average_operator_cost
-        # The average peak memory usage of the SQL pattern within the query time range. Unit: bytes.
+        # The average peak memory usage of the pattern within the query time range. Unit: bytes.
         self.average_peak_memory = average_peak_memory
-        # The average total amount of time consumed by the SQL pattern within the query time range. Unit: milliseconds.
+        # The average total time consumed by the pattern within the query time range. Unit: milliseconds.
         self.average_query_time = average_query_time
-        # The average scan duration.
+        # The average CPU cost for table scans. Unit: milliseconds.
         self.average_scan_cost = average_scan_cost
-        # The average amount of data scanned based on the SQL pattern within the query time range. Unit: bytes.
+        # The average amount of data scanned by the pattern within the query time range. Unit: bytes.
         self.average_scan_size = average_scan_size
-        # Indicates whether the execution of the SQL pattern can be blocked. Valid values:
-        # 
-        # *   **true**
-        # *   **false**
-        # 
-        # > Only SELECT and INSERT statements can be blocked.
+        # Specifies whether the execution of the current SQL pattern can be blocked. Valid values:
+        # * **true**: The execution can be blocked.
+        # * **false**: The execution cannot be blocked.
+        # > Currently, AnalyticDB for MySQL only supports blocking SELECT and INSERT statements.
         self.blockable = blockable
-        # The number of failed queries executed in association with the SQL pattern within the query time range.
+        # The number of failures of the pattern within the query time range.
         self.failed_count = failed_count
-        # The maximum execution duration of the SQL pattern within the query time range. Unit: milliseconds.
+        # The maximum time taken to execute the pattern within the query time range. Unit: milliseconds.
         self.max_execution_time = max_execution_time
-        # The maximum operation duration.
+        # The maximum CPU cost. Unit: milliseconds.
         self.max_operator_cost = max_operator_cost
-        # The maximum peak memory usage of the SQL pattern within the query time range. Unit: bytes.
+        # The maximum peak memory usage of the pattern within the query time range. Unit: bytes.
         self.max_peak_memory = max_peak_memory
-        # The maximum total amount of time consumed by the SQL pattern within the query time range. Unit: milliseconds.
+        # The maximum total time consumed by the pattern within the query time range. Unit: milliseconds.
         self.max_query_time = max_query_time
-        # The maximum scan duration.
+        # The maximum CPU cost for table scans. Unit: milliseconds.
         self.max_scan_cost = max_scan_cost
-        # The maximum amount of data scanned based on the SQL pattern within the query time range. Unit: bytes.
+        # The maximum amount of data scanned by the pattern within the query time range. Unit: bytes.
         self.max_scan_size = max_scan_size
-        # The operation duration percentage.
+        # The percentage of the total CPU cost. Unit: %.
         self.operator_cost_percentage = operator_cost_percentage
-        # The total operation duration.
+        # The total CPU cost. Unit: milliseconds.
         self.operator_cost_sum = operator_cost_sum
-        # The earliest commit time of the SQL pattern within the query time range. Unit: milliseconds.
+        # The earliest submission time of the pattern within the query time range. Unit: milliseconds.
         self.pattern_creation_time = pattern_creation_time
         # The ID of the SQL pattern.
         self.pattern_id = pattern_id
-        # The peak memory percentage.
+        # The percentage of the total peak memory usage. Unit: %.
         self.peak_memory_percentage = peak_memory_percentage
-        # The total peak memory.
+        # The total peak memory usage. Unit: bytes.
         self.peak_memory_sum = peak_memory_sum
-        # The number of queries executed in association with the SQL pattern within the query time range.
+        # The number of executions of the pattern within the query time range.
         self.query_count = query_count
-        # The queue duration of the SQL statement. Unit: milliseconds.
+        # The percentage of the total time consumed by a single pattern within the query time range out of the total time consumed by all patterns. Unit: %.
         self.query_time_percentage = query_time_percentage
-        # The total query duration.
+        # The total time consumed. Unit: milliseconds.
         self.query_time_sum = query_time_sum
-        # The statement of the SQL pattern.
+        # The specific statement of the SQL pattern.
         self.sqlpattern = sqlpattern
-        # The scan duration percentage.
+        # The percentage of the total data scan cost. Unit: %.
         self.scan_cost_percentage = scan_cost_percentage
-        # The total scan duration.
+        # The total data scan cost. Unit: bytes.
         self.scan_cost_sum = scan_cost_sum
-        # The amount of time consumed to scan data from a data source in the task. Unit: milliseconds.
+        # The percentage of the total amount of data scanned. Unit: %.
         self.scan_size_percentage = scan_size_percentage
-        # Total total scan size.
+        # The total amount of data scanned. Unit: bytes.
         self.scan_size_sum = scan_size_sum
-        # The tables scanned based on the SQL pattern.
+        # The names of the database tables scanned by the SQL pattern.
         self.tables = tables
-        # The database username that is used to commit the SQL pattern.
+        # The database username that submitted the SQL statement related to the pattern.
         self.user = user
 
     def validate(self):

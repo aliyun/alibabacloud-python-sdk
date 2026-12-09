@@ -11,11 +11,11 @@ class CreateAccountResponseBody(DaraModel):
         request_id: str = None,
         task_id: int = None,
     ):
-        # The ID of the AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.
+        # The ID of the Data Warehouse Edition cluster.
         self.dbcluster_id = dbcluster_id
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # The task ID.
+        # The ID of the task.
         self.task_id = task_id
 
     def validate(self):

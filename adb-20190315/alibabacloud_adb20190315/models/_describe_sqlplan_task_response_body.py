@@ -13,9 +13,9 @@ class DescribeSQLPlanTaskResponseBody(DaraModel):
         request_id: str = None,
         task_list: List[main_models.DescribeSQLPlanTaskResponseBodyTaskList] = None,
     ):
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # The queried task.
+        # The list of tasks.
         self.task_list = task_list
 
     def validate(self):
@@ -68,34 +68,33 @@ class DescribeSQLPlanTaskResponseBodyTaskList(DaraModel):
         state: str = None,
         task_id: int = None,
     ):
-        # The time elapsed from when the task was created to when the task was complete. Unit: milliseconds.
+        # The time elapsed from the creation to the completion of the task. Unit: milliseconds.
         self.elapsed_time = elapsed_time
-        # The number of input rows in the task.
+        # The number of input data rows for the task.
         self.input_rows = input_rows
-        # The amount of input data in the task. Unit: bytes.
+        # The amount of input data for the task. Unit: bytes.
         self.input_size = input_size
-        # The total amount of time consumed by all operators in the task on a specific node. This parameter can be used to determine whether long tails occur in computing. Unit: milliseconds.
+        # The total time consumed by operators of the task on a specific node. This is an accumulated value across multiple threads and can be used to determine whether long-tail computing exists. Unit: milliseconds.
         self.operator_cost = operator_cost
-        # The number of output rows in the task.
+        # The number of output data rows for the task.
         self.output_rows = output_rows
-        # The amount of output data in the task. Unit: bytes.
+        # The amount of output data for the task. Unit: bytes.
         self.output_size = output_size
-        # The peak memory of the task on a specific node. Unit: bytes.
+        # The peak memory usage of the task on a specific node. Unit: bytes.
         self.peak_memory = peak_memory
-        # The amount of time consumed to scan data from a data source in the task. Unit: milliseconds.
+        # The time consumed to scan data for tasks with data sources. Unit: milliseconds.
         self.scan_cost = scan_cost
-        # The number of rows scanned from a data source in the task.
+        # The number of scanned data rows for tasks with data sources.
         self.scan_rows = scan_rows
-        # The amount of data scanned from a data source in the task. Unit: bytes.
+        # The amount of scanned data for tasks with data sources. Unit: bytes.
         self.scan_size = scan_size
-        # The final execution status of the task. Valid values:
-        # 
-        # *   FINISHED
-        # *   CANCELED
-        # *   ABORTED
-        # *   FAILED
+        # The final execution state of the task. Valid values:
+        # - FINISHED: The task is completed.
+        # - CANCELED: The task is canceled.
+        # - ABORTED: The task is aborted.
+        # - FAILED: The task failed.
         self.state = state
-        # The task ID.
+        # The ID of the task.
         self.task_id = task_id
 
     def validate(self):

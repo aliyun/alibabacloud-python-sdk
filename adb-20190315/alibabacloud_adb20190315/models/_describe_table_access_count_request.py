@@ -15,46 +15,38 @@ class DescribeTableAccessCountRequest(DaraModel):
         start_time: str = None,
         table_name: str = None,
     ):
-        # The ID of the cluster.
-        # 
-        # >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the details of all AnalyticDB for MySQL clusters within a specified region, including cluster IDs.
+        # The cluster ID.
+        # > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the details of all AnalyticDB for MySQL clusters in a specified region, including the cluster ID.
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
-        # The order by which to sort query results. Specify the parameter value in the JSON string format. Example: `[{"Field":"TableSchema","Type":"Asc"}]`.
+        # Sorts the query results by a specified field. The value is a JSON string. Example: `[{"Field":"TableSchema","Type":"Asc"}]`. where:
+        # - `Field`: the field by which to sort the results. Valid values:
+        #     - `TableSchema`: the name of the database to which the table belongs.
+        #     - `TableName`: the table name.
+        #     - `AccessCount`: the number of accesses to the table.
+        # - `Type`: the sort order. Valid values:
+        #     - `Asc`: ascending order.
+        #     - `Desc`: descending order.
         # 
-        # *   `Field` indicates the field that is used to sort the retrieved entries. Valid values:
-        # 
-        #     *   `TableSchema`: the name of the database to which the table belongs.
-        #     *   `TableName`: the name of the table.
-        #     *   `AccessCount`: the number of accesses to the table.
-        # 
-        # *   `Type` indicates the sorting method. Valid values:
-        # 
-        #     *   `Asc`: ascending order.
-        #     *   `Desc`: descending order.
-        # 
-        # >  If this parameter is not specified, query results are sorted in ascending order of the database to which a specific table belongs.
+        # > If you do not specify this parameter, the results are sorted in ascending order by the database to which the table belongs.
         self.order = order
-        # The number of the page to return. The value must be an integer that is greater than 0. Default value: **1**.
+        # The page number. The value must be a positive integer that does not exceed the maximum value of the Integer data type. Default value: **1**.
         self.page_number = page_number
-        # The number of entries to return on each page. The value must be a positive integer. Default value: **30**.
+        # The number of entries per page. The value must be a positive integer. Default value: **30**.
         self.page_size = page_size
-        # The ID of the region.
-        # 
-        # >  You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the regions and zones supported by AnalyticDB for MySQL, including region IDs.
+        # The region ID.
+        # > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the regions and zones supported by AnalyticDB for MySQL, including the region ID.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The date to query. Specify the time in the *yyyy-MM-dd* format. The time must be in UTC.
-        # 
-        # >  Only data for the last 30 days can be queried.
+        # The date to be queried. The date must be in the <i>yyyy-MM-dd</i> format (UTC).
+        # > You can query only data within the last 30 days.
         # 
         # This parameter is required.
         self.start_time = start_time
-        # The name of the specific table.
-        # 
-        # >  If this parameter is not specified, the number of accesses to all tables within the specified cluster for a specified date is returned.
+        # The name of the target table.
+        # > If this parameter is left empty, the access frequency data of all tables in the cluster on the specified date is returned.
         self.table_name = table_name
 
     def validate(self):

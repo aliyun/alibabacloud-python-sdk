@@ -23,39 +23,34 @@ class DescribeBackupsRequest(DaraModel):
     ):
         # The ID of the backup set.
         self.backup_id = backup_id
-        # The Resource Access Management (RAM) role of the Alibaba Cloud account to which the backup set belongs.
-        # 
-        # >  This parameter must be specified only when cross-account backup operations are performed.
+        # The name of the RAM role under the Alibaba Cloud account that owns the backup set in cross-account backup scenarios. 
+        # > Specify this parameter only for cross-account backups.
         self.cross_role = cross_role
-        # The Alibaba Cloud account to which the backup set belongs.
-        # 
-        # >  This parameter must be specified only when cross-account backup operations are performed.
+        # The Alibaba Cloud account that owns the backup set in cross-account backup scenarios. 
+        # > Specify this parameter only for cross-account backups.
         self.cross_uid = cross_uid
-        # The ID of the AnalyticDB for MySQL Data Warehouse Edition cluster.
-        # 
-        # > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition clusters within a region.
+        # The ID of the Data Warehouse Edition cluster.
+        # > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of Data Warehouse Edition clusters in a specified region.
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
-        # The end of the time range to query. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mmZ format. The time must be in UTC. The end time must be later than the start time.
+        # The end time of the query. The end time must be later than the start time. Format: yyyy-MM-ddTHH:mmZ.
         self.end_time = end_time
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The page number. Pages start from page 1. Default value: 1.
+        # The page number. Valid values: positive integers that are greater than 0 and do not exceed the maximum value of the Integer data type. Default value: 1.
         self.page_number = page_number
         # The number of entries per page. Valid values:
-        # 
-        # *   **30** (default)
-        # *   **50**
-        # *   **100**
+        # - **30** (default)
+        # - **50**
+        # - **100**
         self.page_size = page_size
         # The region ID.
-        # 
-        # >  You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+        # > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the regions and zones supported by AnalyticDB for MySQL, including region IDs.
         self.region_id = region_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The beginning of the time range to query. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mmZ format. The time must be in UTC.
+        # The start time of the query. Format: yyyy-MM-ddTHH:mmZ.
         self.start_time = start_time
 
     def validate(self):

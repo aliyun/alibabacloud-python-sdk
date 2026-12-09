@@ -17,17 +17,16 @@ class ModifyLogHubStatusRequest(DaraModel):
         resource_owner_id: int = None,
         status: str = None,
     ):
-        # The ID of the AnalyticDB for MySQL Data Warehouse Edition cluster.
-        # 
-        # >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition clusters within a region.
+        # The ID of the Data Warehouse Edition cluster.
+        # >You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the ID of the Data Warehouse Edition cluster.
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
-        # The name of the log shipping job.
+        # The name of the delivery task.
         # 
         # This parameter is required.
         self.deliver_name = deliver_name
-        # The name of the Logstore.
+        # The name of the Simple Log Service Logstore.
         # 
         # This parameter is required.
         self.log_store_name = log_store_name
@@ -39,13 +38,7 @@ class ModifyLogHubStatusRequest(DaraModel):
         self.project_name = project_name
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The status of the log shipping job.
-        # 
-        # Valid values:
-        # 
-        # *   Delete
-        # *   Pause
-        # *   Restart
+        # The SLS status.
         # 
         # This parameter is required.
         self.status = status

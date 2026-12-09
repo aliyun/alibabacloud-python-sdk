@@ -16,10 +16,9 @@ class ModifyDBClusterPayTypeResponseBody(DaraModel):
         self.dbcluster_id = dbcluster_id
         # The order ID.
         self.order_id = order_id
-        # The billing method of the cluster. Valid values:
-        # 
-        # *   **Postpaid**: pay-as-you-go
-        # *   **Prepaid**: subscription
+        # The billing method. Valid values:
+        # - **Postpaid**: pay-as-you-go.
+        # - **Prepaid**: subscription.
         self.pay_type = pay_type
         # The request ID.
         self.request_id = request_id

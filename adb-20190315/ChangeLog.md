@@ -1,3 +1,8 @@
+2026-12-09 Version: 5.0.14
+- Update API DescribeDBClusterAttribute: add response parameters Body.Items.$.McpAccessEnabled.
+- Update API DescribeDBClusterAttribute: add response parameters Body.Items.$.SupportedFeatures.
+
+
 2026-05-15 Version: 5.0.12
 - Update API ModifyDBClusterShardNumber: add request parameters IsRollback.
 

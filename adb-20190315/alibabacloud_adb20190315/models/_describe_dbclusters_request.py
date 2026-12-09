@@ -25,50 +25,49 @@ class DescribeDBClustersRequest(DaraModel):
         resource_owner_id: int = None,
         tag: List[main_models.DescribeDBClustersRequestTag] = None,
     ):
-        # The description of the cluster.
-        # 
-        # *   The description cannot start with `http://` or `https://`.
-        # *   The description must be 2 to 256 characters in length
+        # The cluster description.
+        # - It cannot start with `http://` or `https://`.
+        # - It must be 2 to 256 characters in length.
         self.dbcluster_description = dbcluster_description
-        # The cluster IDs.
-        # 
-        # > You can specify the ID of one cluster or IDs of more clusters within the preceding region.
+        # The cluster ID.
+        # > You can enter the ID of any cluster in the specified region.
         self.dbcluster_ids = dbcluster_ids
-        # The state of the cluster. Valid values:
-        # 
-        # *   **Preparing**: The cluster is being prepared.
-        # *   **Creating**: The cluster is being created.
-        # *   **Restoring**: The cluster is being restored from a backup.
-        # *   **Running**: The cluster is running.
-        # *   **Deleting**: The cluster is being deleted.
-        # *   **ClassChanging**: The cluster specifications are being changed.
-        # *   **NetAddressCreating**: A network connection is being created.
-        # *   **NetAddressDeleting**: A network connection is being deleted.
+        # The cluster status. Valid values:
+        # - **Preparing**: Preparing.
+        # - **Creating**: Creating.
+        # - **Restoring**: Restoring from a backup.
+        # - **Running**: Running.
+        # - **Deleting**: Deleting.
+        # - **ClassChanging**: Changing specifications.
+        # - **NetAddressCreating**: Creating a network.
+        # - **NetAddressDeleting**: Deleting a network.
         self.dbcluster_status = dbcluster_status
+        # The cluster version. Valid values:
+        # - **3.0**: Data Warehouse Edition.
+        # - **5.0** (default): Data Lakehouse Edition, Enterprise Edition, and Basic Edition.
+        # - **All**: All editions, including Data Warehouse Edition, Data Lakehouse Edition, Enterprise Edition, and Basic Edition.
         self.dbcluster_version = dbcluster_version
-        # The version of the cluster. Set the value to **3.0**.
+        # The cluster version. Set the value to **3.0**.
         self.dbversion = dbversion
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The page number. Pages start from page 1. Default value: **1**.
+        # The page number. The value must be a positive integer that does not exceed the maximum value of the Integer data type. Default value: **1**.
         self.page_number = page_number
         # The number of entries per page. Valid values:
-        # 
-        # *   **30** (default)
-        # *   **50**
-        # *   **100**
+        # - **30** (default)
+        # - **50**
+        # - **100**
         self.page_size = page_size
-        # The region ID of the clusters.
-        # 
-        # > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+        # The region ID.
+        # > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the region IDs of available regions.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The ID of the resource group.
+        # The resource group ID.
         self.resource_group_id = resource_group_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The tags that are added to the cluster.
+        # The list of tags.
         self.tag = tag
 
     def validate(self):
@@ -183,13 +182,13 @@ class DescribeDBClustersRequestTag(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The key of tag N that is added to the cluster. You can use tags to filter clusters. A tag is a key-value pair. You can specify up to 20 tags in one request. The letter N specifies the sequence number of each key-value pair and must be unique. The values of N must be consecutive integers that start from 1. Each value of `Tag.N.Key` is paired with a value of `Tag.N.Value`.
+        # The tag key. You can filter the cluster list by tag. You can specify up to 20 tag key-value pairs. The number N in each tag key-value pair must be unique and must be a consecutive integer starting from 1. The value of `Tag.N.Key` corresponds to the value of `Tag.N.Value`.
         # 
         # > The tag key can be up to 64 characters in length and cannot start with `aliyun`, `acs:`, `http://`, or `https://`.
         self.key = key
-        # The value of tag N that is added to the cluster. You can use tags to filter clusters. A tag is a key-value pair. You can specify up to 20 tags in one request. The letter N specifies the sequence number of each key-value pair and must be unique. The values of N must be consecutive integers that start from 1. Each value of `Tag.N.Key` is paired with a value of `Tag.N.Value`.
+        # The tag value. You can filter the cluster list by tag. You can specify up to 20 tag key-value pairs. The number N in each tag key-value pair must be unique and must be a consecutive integer starting from 1. The value of `Tag.N.Key` corresponds to the value of `Tag.N.Value`.
         # 
-        # > The tag key can be up to 64 characters in length and cannot start with `aliyun`, `acs:`, `http://`, or `https://`.
+        # > The tag value can be up to 64 characters in length and cannot start with `aliyun`, `acs:`, `http://`, or `https://`.
         self.value = value
 
     def validate(self):

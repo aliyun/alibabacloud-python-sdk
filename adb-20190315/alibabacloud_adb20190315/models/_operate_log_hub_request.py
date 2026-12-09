@@ -29,46 +29,41 @@ class OperateLogHubRequest(DaraModel):
         table_name: str = None,
         user_name: str = None,
     ):
-        # Specifies whether to create the log shipping job.
+        # Specifies whether to create the rule.
         # 
         # This parameter is required.
         self.create = create
         # The cluster ID.
         # 
-        # >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition clusters within a region.
+        # > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of AnalyticDB for MySQL clusters in your account.
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
-        # The name of the log shipping job.
+        # The delivery name.
         # 
         # This parameter is required.
         self.deliver_name = deliver_name
-        # The shipping time.
+        # The delivery time.
         # 
         # This parameter is required.
         self.deliver_time = deliver_time
-        # The description of the log shipping job.
+        # The description.
         # 
         # This parameter is required.
         self.description = description
         # Specifies whether to filter dirty data.
-        # 
-        # Valid values:
-        # 
-        # *   true
-        # *   false
         self.filter_dirty_data = filter_dirty_data
-        # The log keywords.
+        # An array of field mappings.
         # 
         # This parameter is required.
         self.log_hub_stores = log_hub_stores
-        # The name of the Logstore.
+        # The name of the Simple Log Service (SLS) Logstore.
         # 
         # This parameter is required.
         self.log_store_name = log_store_name
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The password of the database account.
+        # The password.
         # 
         # This parameter is required.
         self.password = password
@@ -76,19 +71,19 @@ class OperateLogHubRequest(DaraModel):
         # 
         # This parameter is required.
         self.project_name = project_name
-        # The channel of the log shipping job.
+        # The provider.
         self.provider = provider
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The name of the database.
+        # The database name.
         # 
         # This parameter is required.
         self.schema_name = schema_name
-        # The name of the table.
+        # The table name.
         # 
         # This parameter is required.
         self.table_name = table_name
-        # The name of the database account.
+        # The username.
         # 
         # This parameter is required.
         self.user_name = user_name
@@ -229,7 +224,7 @@ class OperateLogHubRequestLogHubStores(DaraModel):
         field_key: str = None,
         log_key: str = None,
     ):
-        # The value of the log keyword.
+        # The value that corresponds to the keyword.
         # 
         # This parameter is required.
         self.field_key = field_key

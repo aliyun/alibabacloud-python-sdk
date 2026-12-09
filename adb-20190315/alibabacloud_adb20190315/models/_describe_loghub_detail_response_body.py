@@ -13,7 +13,7 @@ class DescribeLoghubDetailResponseBody(DaraModel):
         loghub_info: main_models.DescribeLoghubDetailResponseBodyLoghubInfo = None,
         request_id: str = None,
     ):
-        # The queried log collection information.
+        # The log collection information.
         self.loghub_info = loghub_info
         # The request ID.
         self.request_id = request_id
@@ -67,30 +67,30 @@ class DescribeLoghubDetailResponseBodyLoghubInfo(DaraModel):
     ):
         # The cluster ID.
         self.dbcluster_id = dbcluster_id
-        # The database type.
+        # The instance type.
         self.dbtype = dbtype
-        # The name of the log shipping job.
+        # The delivery name.
         self.deliver_name = deliver_name
-        # The log shipping time.
+        # The delivery time.
         self.deliver_time = deliver_time
         # The description.
         self.description = description
-        # The endpoint.
+        # The domain name.
         self.domain_url = domain_url
         # Indicates whether dirty data is filtered.
         self.filter_dirty_data = filter_dirty_data
         self.log_hub_stores = log_hub_stores
-        # The name of the Logstore.
+        # The name of the Simple Log Service Logstore.
         self.log_store_name = log_store_name
-        # The name of the Simple Log Service project.
+        # The name of the log project.
         self.project_name = project_name
         # The region ID.
         self.region_id = region_id
-        # The name of the database.
+        # The database name.
         self.schema_name = schema_name
-        # The name of the table.
+        # The table name.
         self.table_name = table_name
-        # The name of the database account.
+        # The username.
         self.user_name = user_name
         # The zone ID.
         self.zone_id = zone_id

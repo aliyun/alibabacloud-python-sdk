@@ -17,21 +17,20 @@ class DescribeAppliedAdvicesResponseBody(DaraModel):
         schema_table_names: List[str] = None,
         total_count: int = None,
     ):
-        # The queried suggestions.
+        # The details.
         self.items = items
-        # The page number. Pages start from page 1. Default value: 1.
+        # The page number. The value must be greater than 0 and less than or equal to the maximum value of the Integer data type. Default value: 1.
         self.page_number = page_number
         # The number of entries per page. Valid values:
-        # 
-        # *   **30** (default)
-        # *   **50**
-        # *   **100**
+        # - **30** (default)
+        # - **50**
+        # - **100**
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
-        # The names of the tables in the DatabaseName.TableName format.
+        # The list of concatenated strings of database names and table names.
         self.schema_table_names = schema_table_names
-        # The total number of entries returned. The value is an integer that is greater than or equal to 0. Default value: 0.
+        # The total number of returned results. The value is greater than or equal to 0 and less than or equal to the maximum value of the Integer data type. Default value: 0.
         self.total_count = total_count
 
     def validate(self):
@@ -110,42 +109,42 @@ class DescribeAppliedAdvicesResponseBodyItems(DaraModel):
         table_name: str = None,
         total_count: int = None,
     ):
-        # The suggestion ID.
+        # The ID of the suggestion.
         self.advice_id = advice_id
         # The benefit of the suggestion.
         self.benefit = benefit
-        # The SQL statement that is used to execute the BUILD job.
+        # The SQL statement used to execute the build task.
         self.build_sql = build_sql
+        # The index fields.
         self.index_fields = index_fields
-        # The state of the suggestion execution job. Valid values:
-        # 
-        # *   **SUCCEED**
-        # *   **FAILED**
+        # The status of the task that executes the suggestion.
+        # Valid values:
+        # - **SUCCEED**: The task succeeded.
+        # - **FAILED**: The task failed.
         self.job_status = job_status
-        # The page number. Pages start from 1. Default value: 1.
+        # The page number. The value must be greater than 0 and less than or equal to the maximum value of the Integer data type. Default value: 1.
         self.page_number = page_number
         # The number of entries per page. Valid values:
-        # 
-        # *   **30** (default)
-        # *   **50**
-        # *   **100**
+        # - **30** (default)
+        # - **50**
+        # - **100**
         self.page_size = page_size
-        # The SQL statement that is used to roll back the suggestion.
+        # The SQL statement used to roll back the suggestion.
         self.rollback_sql = rollback_sql
-        # The SQL statement that is used to apply the suggestion.
+        # The SQL statement used to apply the suggestion.
         self.sql = sql
-        # The name of the database.
+        # The database name.
         self.schema_name = schema_name
-        # The submission state of the suggestion. Valid values:
-        # 
-        # *   **SUCCEED**
-        # *   **FAILED**
+        # The delivery status of the suggestion.
+        # Valid values:
+        # - **SUCCEED**: The delivery succeeded.
+        # - **FAILED**: The delivery failed.
         self.submit_status = submit_status
-        # The time when the suggestion was submitted. The time follows the ISO 8601 standard in the yyMMddHHmm format. The time is displayed in UTC.
+        # The time when the suggestion was delivered. The format is yyMMddHHmm (UTC).
         self.submit_time = submit_time
-        # The name of the table.
+        # The table name.
         self.table_name = table_name
-        # The total number of entries returned. Minimum value: 0. Default value: 0.
+        # The total number of returned suggestions. The value is greater than or equal to 0 and less than or equal to the maximum value of the Integer data type. Default value: 0.
         self.total_count = total_count
 
     def validate(self):

@@ -15,48 +15,38 @@ class DescribeDiagnosisSQLInfoRequest(DaraModel):
         process_state: str = None,
         region_id: str = None,
     ):
-        # The ID of the cluster.
-        # 
-        # >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the cluster IDs of all AnalyticDB for MySQL Data Warehouse Edition clusters within a specific region.
+        # The cluster ID.
+        # > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the ID of an AnalyticDB for MySQL Data Warehouse Edition cluster in a specified region.
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
-        # The language of file titles and error messages. Valid values:
-        # 
-        # *   **zh**: simplified Chinese
-        # *   **en**: English
-        # *   **ja**: Japanese
-        # *   **zh-tw**: traditional Chinese
+        # The language of the downloaded file title and some error messages. Valid values:
+        # - **zh**: Simplified Chinese.
+        # - **en**: English.
+        # - **ja**: Japanese.
+        # - **zh-tw**: Traditional Chinese.
         # 
         # This parameter is required.
         self.lang = lang
-        # The ID of the query.
-        # 
-        # >  You can call the [DescribeDiagnosisRecords](https://help.aliyun.com/document_detail/308207.html) operation to query the SQL summary information of a specified AnalyticDB for MySQL cluster, including the query ID.
+        # The query ID.
+        # > You can call the [DescribeDiagnosisRecords](https://help.aliyun.com/document_detail/308207.html) operation to query the SQL statement summary of a specified AnalyticDB for MySQL cluster, including the query ID.
         # 
         # This parameter is required.
         self.process_id = process_id
-        # The IP address and port number of the AnalyticDB for MySQL frontend node on which the SQL statement is executed.
-        # 
-        # >  You can call the [DescribeDiagnosisRecords](https://help.aliyun.com/document_detail/308207.html) operation to query the SQL summary information of a specified AnalyticDB for MySQL cluster, including the IP address and port number of the frontend node.
+        # The IP address and port of the AnalyticDB for MySQL frontend node that executes the SQL statement.
+        # > You can call the [DescribeDiagnosisRecords](https://help.aliyun.com/document_detail/308207.html) operation to query the SQL statement summary of a specified AnalyticDB for MySQL cluster, including the IP address and port of the frontend node.
         self.process_rc_host = process_rc_host
-        # The execution start time of the SQL statement. Specify the time in the UNIX timestamp format. Unit: milliseconds.
-        # 
-        # >  You can call the [DescribeDiagnosisRecords](https://help.aliyun.com/document_detail/308207.html) operation to query the SQL summary information of a specified AnalyticDB for MySQL cluster, including the execution start time of the SQL statement.
+        # The start time of the SQL statement execution. The time is a UNIX timestamp in milliseconds.
+        # > You can call the [DescribeDiagnosisRecords](https://help.aliyun.com/document_detail/308207.html) operation to query the SQL statement summary of a specified AnalyticDB for MySQL cluster, including the start time of the SQL statement execution.
         self.process_start_time = process_start_time
-        # The state of the SQL statement. Valid values:
-        # 
-        # *   **running**
-        # 
-        # *   **finished**
-        # 
-        # *   **failed**
-        # 
-        # > You can call the [DescribeDiagnosisRecords](https://help.aliyun.com/document_detail/308207.html) operation to query the SQL summary information of a specified AnalyticDB for MySQL cluster, including the state of the SQL statement.
+        # The status of the SQL statement. Valid values:
+        # - **running**: Running.
+        # - **finished**: Completed.
+        # - **failed**: Failed.
+        # > You can call the [DescribeDiagnosisRecords](https://help.aliyun.com/document_detail/308207.html) operation to query the SQL statement summary of a specified AnalyticDB for MySQL cluster, including the status of the SQL statement.
         self.process_state = process_state
-        # The region ID of the cluster.
-        # 
-        # >  You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+        # The region ID.
+        # > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the region IDs supported by AnalyticDB for MySQL.
         # 
         # This parameter is required.
         self.region_id = region_id

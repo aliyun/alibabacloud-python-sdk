@@ -14,10 +14,10 @@ class DescribeDBClusterNetInfoResponseBody(DaraModel):
         items: main_models.DescribeDBClusterNetInfoResponseBodyItems = None,
         request_id: str = None,
     ):
-        # The network type of the cluster.
+        # Cluster network type.
         self.cluster_network_type = cluster_network_type
         self.items = items
-        # The request ID.
+        # Request ID.
         self.request_id = request_id
 
     def validate(self):

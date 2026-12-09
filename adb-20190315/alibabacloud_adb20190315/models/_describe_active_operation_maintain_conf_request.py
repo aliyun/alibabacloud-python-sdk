@@ -16,7 +16,7 @@ class DescribeActiveOperationMaintainConfRequest(DaraModel):
         resource_owner_id: int = None,
         security_token: str = None,
     ):
-        # The cluster ID.
+        # The cluster IDs.
         self.ids = ids
         self.owner_account = owner_account
         self.owner_id = owner_id

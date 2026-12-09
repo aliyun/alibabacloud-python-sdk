@@ -15,13 +15,13 @@ class DescribeDBClusterShardNumberResponseBody(DaraModel):
         request_id: str = None,
         shard_number: int = None,
     ):
-        # The supported numbers of shards, including the number of current shards and the number of desired shards.
+        # The list of all supported shard counts, including the current shard count and the target shard counts to which the instance can be changed.
         self.available_shard_number_list = available_shard_number_list
-        # The number of desired shards, excluding the number of current shards.
+        # The target shard counts to which the instance can be changed, excluding the current shard count.
         self.available_shard_numbers = available_shard_numbers
         # The request ID.
         self.request_id = request_id
-        # The number of shards that you want to change during the data migration.
+        # The number of shards for the instance.
         self.shard_number = shard_number
 
     def validate(self):

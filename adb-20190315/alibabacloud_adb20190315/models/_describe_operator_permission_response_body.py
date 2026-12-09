@@ -13,13 +13,13 @@ class DescribeOperatorPermissionResponseBody(DaraModel):
         privileges: str = None,
         request_id: str = None,
     ):
-        # The time when the permissions take effect.
+        # The effective period of the authorization.
         self.created_time = created_time
-        # The cluster ID.
+        # The instance ID.
         self.dbcluster_id = dbcluster_id
-        # The time when the permissions expire.
+        # The expiration time of the authorization.
         self.expired_time = expired_time
-        # The types of the permissions. Valid values: Control and Data.
+        # The granted authorization types. Valid values: Control and Data.
         self.privileges = privileges
         # The request ID.
         self.request_id = request_id

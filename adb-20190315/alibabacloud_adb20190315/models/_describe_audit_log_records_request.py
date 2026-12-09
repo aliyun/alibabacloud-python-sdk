@@ -17,6 +17,7 @@ class DescribeAuditLogRecordsRequest(DaraModel):
         owner_id: int = None,
         page_number: int = None,
         page_size: int = None,
+        process_id: str = None,
         query_keyword: str = None,
         region_id: str = None,
         resource_owner_account: str = None,
@@ -26,88 +27,79 @@ class DescribeAuditLogRecordsRequest(DaraModel):
         succeed: str = None,
         user: str = None,
     ):
-        # The ID of the AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.
-        # 
-        # > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters within a region.
+        # The ID of the Data Warehouse Edition cluster.
+        # > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to view the IDs of all Data Warehouse Edition clusters in the target region.
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
-        # The name of the database on which you want to execute the SQL statement.
+        # The name of the database where the SQL statement is executed.
         self.dbname = dbname
-        # The end of the time range to query. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mmZ format. The time must be in UTC.
+        # The end time of the query. The time is in UTC and follows the yyyy-MM-ddTHH:mmZ format.
         # 
         # > - The end time must be later than the start time.
-        # > - The maximum time range that can be specified is 24 hours.
+        # > - The interval between the start time and the end time cannot exceed 24 hours.
         self.end_time = end_time
-        # The IP address and port number of the client that is used to execute the SQL statement.
+        # The IP address and port number of the client that executed the target SQL statement.
         self.host_address = host_address
-        # The order in which specified fields are sorted. Specify this parameter as an ordered JSON array that consists of the Field and Type fields.
-        # 
-        # *   Field specifies the field that is used to sort the retrieved entries. Valid values:
-        # 
-        #     *   HostAddress: the IP address of the client that is used to connect to the database.
-        #     *   Succeed: specifies whether the SQL statement is successfully executed.
-        #     *   TotalTime: the total amount of time that is consumed to execute the SQL statement.
-        #     *   DBName: the name of the database on which the SQL statement is executed.
-        #     *   SQLType: the type of the SQL statement.
-        #     *   User: the username that is used to execute the SQL statement.
-        #     *   ExecuteTime: the time to start executing the SQL statement.
-        # 
-        # *   Type specifies the sorting order. Valid values:
-        # 
-        #     *   Desc: descending order.
-        #     *   Asc: ascending order.
+        # The sorting criteria based on specified fields. The value is a JSON array that defines a composite sort order based on the sequence of the input array. It contains the Field and Type fields.
+        # - Field: the name of the field to sort by. Valid values:
+        #     - HostAddress: the address of the client connected to the database.
+        #     - Succeed: whether the target SQL statement was executed successfully.
+        #     - TotalTime: the total execution duration of the target SQL statement.
+        #     - DBName: the name of the database where the target SQL statement is executed.
+        #     - SQLType: the SQL statement type.
+        #     - User: the username of the user who executed the target SQL statement.
+        #     - ExecuteTime: the start time of the target SQL statement execution.
+        # - Type: the sort order. Valid values:
+        #     - Desc: descending order.
+        #     - Asc: ascending order.
         self.order = order
-        # The sorting order of the retrieved entries. Valid values:
-        # 
-        # *   **asc**: sorts the retrieved entries by time in ascending order.
-        # *   **desc**: sorts the retrieved entries by time in descending order.
+        # The sort order of SQL statements by execution time. Valid values:
+        # * **asc**: ascending order.
+        # * **desc**: descending order.
         self.order_type = order_type
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The number of the page to return. The value is an integer that is greater than 0. Default value: **1**.
+        # The page number. The value must be a positive integer that does not exceed the maximum value of the Integer data type. Default value: **1**.
         self.page_number = page_number
         # The number of entries per page. Valid values:
-        # 
-        # *   **10**
-        # *   **30**
-        # *   **50**
-        # *   **100**
-        # 
-        # >  If you leave this parameter empty, the value 10 is used.
+        # - **10**
+        # - **30**
+        # - **50**
+        # - **100**
+        # > If you do not specify this parameter, the default value is 10.
         self.page_size = page_size
-        # The keywords that are included in the SQL statement to query.
+        # The process ID of the SQL query, used to filter audit logs for a specified process.
+        self.process_id = process_id
+        # The keyword used to query SQL statements that contain the specified keyword.
         self.query_keyword = query_keyword
-        # The region ID of the cluster.
-        # 
-        # > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+        # The region ID.
+        # > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the regions and zones supported by AnalyticDB for MySQL, including region IDs.
         # 
         # This parameter is required.
         self.region_id = region_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The type of the SQL statement. Valid values:
+        # The SQL statement type. Valid values:
+        # - **DELETE**
+        # - **SELECT**
+        # - **UPDATE**
+        # - **INSERT_INTO_SELECT**
+        # - **ALTER**
+        # - **DROP**
+        # - **CREATE**
         # 
-        # *   **DELETE**
-        # *   **SELECT**
-        # *   **UPDATE**
-        # *   **INSERT_INTO_SELECT**
-        # *   **ALTER**
-        # *   **DROP**
-        # *   **CREATE**
         # 
-        # > You can query only a single type of SQL statements at a time. If you leave this parameter empty, the **SELECT** statements are queried.
+        # > Only one type can be specified per query. If this parameter is left empty, all types are queried by default.
         self.sql_type = sql_type
-        # The beginning of the time range to query. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mmZ format. The time must be in UTC.
-        # 
-        # > SQL audit logs can be queried only when SQL audit is enabled. Only SQL audit logs within the last 30 days can be queried. If SQL audit was disabled and re-enabled, only SQL audit logs from the time when SQL audit was re-enabled can be queried.
+        # The start time of the query. The time is in UTC and follows the yyyy-MM-ddTHH:mmZ format.
+        # > SQL audit logs can be queried only when SQL audit is enabled, and only logs within the last 30 days are supported. If SQL audit is disabled and then re-enabled, only the logs generated after it is re-enabled can be queried.
         self.start_time = start_time
-        # Specifies whether the execution of the SQL statement succeeds. Valid values:
-        # 
-        # *   **true**
-        # *   **false**
+        # Specifies whether the target SQL statement was executed successfully. Valid values:
+        # * **true**: The execution was successful.
+        # * **false**: The execution failed.
         self.succeed = succeed
-        # The name of the user who executed the SQL statement.
+        # The username of the user who executed the target SQL statement.
         self.user = user
 
     def validate(self):
@@ -147,6 +139,9 @@ class DescribeAuditLogRecordsRequest(DaraModel):
 
         if self.page_size is not None:
             result['PageSize'] = self.page_size
+
+        if self.process_id is not None:
+            result['ProcessId'] = self.process_id
 
         if self.query_keyword is not None:
             result['QueryKeyword'] = self.query_keyword
@@ -205,6 +200,9 @@ class DescribeAuditLogRecordsRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('ProcessId') is not None:
+            self.process_id = m.get('ProcessId')
 
         if m.get('QueryKeyword') is not None:
             self.query_keyword = m.get('QueryKeyword')

@@ -13,9 +13,9 @@ class DescribeElasticPlanResponseBody(DaraModel):
         elastic_plan_list: List[main_models.DescribeElasticPlanResponseBodyElasticPlanList] = None,
         request_id: str = None,
     ):
-        # The queried scaling plans.
+        # The list of elastic plans.
         self.elastic_plan_list = elastic_plan_list
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -68,47 +68,53 @@ class DescribeElasticPlanResponseBodyElasticPlanList(DaraModel):
         start_time: str = None,
         weekly_repeat: str = None,
     ):
-        # The number of nodes that are involved in the scaling plan.
+        # The number of nodes in the elastic plan.
         # 
-        # *   If ElasticPlanType is set to **worker**, a value of 0 or null is returned.
-        # *   If ElasticPlanType is set to **executorcombineworker** or **executor**, a value greater than 0 is returned.
+        # - If ElasticPlanType is set to **worker**, this parameter is not returned or 0 is returned.
+        # 
+        # - If ElasticPlanType is set to **executorcombineworker** or **executor**, a value greater than 0 is returned.
         self.elastic_node_num = elastic_node_num
-        # The type of the scaling plan. Valid values:
+        # The resource type of the elastic plan. Valid values:
         # 
-        # *   **worker**: scales only elastic I/O resources.
-        # *   **executor**: scales only computing resources.
-        # *   **executorcombineworker** (default): scales both elastic I/O resources and computing resources by proportion.
+        # - **worker**: Elastic I/O resources are scaled separately.
+        # - **executor**: Compute resources are scaled separately.
+        # - **executorcombineworker** (default): Compute and elastic I/O resources are scaled at the default ratio.
         self.elastic_plan_type = elastic_plan_type
-        # The resource specifications that can be scaled up by the scaling plan. Valid values:
+        # The resource specifications supported for scale-out in the elastic plan. Valid values:
         # 
-        # *   8 Core 64 GB (default)
-        # *   16 Core 64 GB
-        # *   32 Core 64 GB
-        # *   64 Core 128 GB
-        # *   12 Core 96 GB
-        # *   24 Core 96 GB
-        # *   52 Core 86 GB
+        # - 8 cores, 64 GB (default)
+        # 
+        # - 16 cores, 64 GB
+        # 
+        # - 32 cores, 64 GB
+        # 
+        # - 64 cores, 128 GB
+        # 
+        # - 12 cores, 96 GB
+        # 
+        # - 24 cores, 96 GB
+        # 
+        # - 52 cores, 86 GB
         self.elastic_plan_worker_spec = elastic_plan_worker_spec
-        # Indicates whether the scaling plan takes effect. Valid values:
-        # 
-        # *   **true** (default)
-        # *   **false**
+        # Specifies whether the elastic plan is enabled. Valid values:
+        # - **true** (default): The elastic plan is enabled.
+        # - **false**: The elastic plan is disabled.
         self.enable = enable
-        # The end date of the scaling plan. This parameter is returned only if the end date of the scaling plan is set. The date is in the yyyy-MM-dd format.
+        # The end date of the elastic plan. This parameter is returned only when the end date of the elastic plan is specified. Format: yyyy-MM-dd.
         self.end_day = end_day
-        # The restoration time of the scaling plan. The interval between the scale-up time and the restoration time cannot be more than 24 hours. The time is in the HH:mm:ss format.
+        # The restoration time of the elastic plan. The interval between the restoration time and the scale-out time of the elastic plan cannot exceed 24 hours. Format: HH:mm:ss.
         self.end_time = end_time
-        # The days of the month when the scaling plan was executed. A value indicates a day of the month. Multiple values are separated by commas (,).
+        # The monthly execution cycle of the elastic plan. The value indicates the day of the month. Separate multiple days with commas (,).
         self.monthly_repeat = monthly_repeat
-        # The name of the scaling plan.
+        # The name of the elastic plan.
         self.plan_name = plan_name
         # The name of the resource group.
         self.resource_pool_name = resource_pool_name
-        # The start date of the scaling plan. This parameter is returned only if the start date of the scaling plan is set. The date is in the yyyy-MM-dd format.
+        # The start date of the elastic plan. This parameter is returned only when the start date of the elastic plan is specified. Format: yyyy-MM-dd.
         self.start_day = start_day
-        # The scale-up time of the scaling plan. The time is in the HH:mm:ss format.
+        # The scale-out time of the elastic plan. Format: HH:mm:ss.
         self.start_time = start_time
-        # The days of the week when the scaling plan was executed. Valid values: 0 to 6, which indicate Sunday to Saturday. Multiple values are separated by commas (,).
+        # The weekly execution cycle of the elastic plan. Valid values: 0 to 6, which indicate Sunday to Saturday. Separate multiple days with commas (,).
         self.weekly_repeat = weekly_repeat
 
     def validate(self):

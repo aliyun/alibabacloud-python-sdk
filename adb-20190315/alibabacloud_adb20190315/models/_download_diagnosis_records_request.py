@@ -23,74 +23,62 @@ class DownloadDiagnosisRecordsRequest(DaraModel):
         start_time: str = None,
         user_name: str = None,
     ):
-        # The source IP addresses.
-        # 
-        # > You can call the [DescribeDiagnosisDimensions](https://help.aliyun.com/document_detail/308210.html) operation to query the resource group, database name, username, and source IP address of the SQL statements to be queried.
+        # The source IP address.
+        # > You can call the [DescribeDiagnosisDimensions](https://help.aliyun.com/document_detail/308210.html) operation to query the resource group, database name, username, and source IP address of SQL statements that meet specified search conditions.
         self.client_ip = client_ip
         # The cluster ID.
-        # 
-        # > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the information about all AnalyticDB for MySQL clusters within a region, including cluster IDs.
+        # > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the details of all AnalyticDB for MySQL clusters in the target region, including the cluster IDs.
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
-        # The name of the database on which the SQL statements are executed.
-        # 
-        # > You can call the [DescribeDiagnosisDimensions](https://help.aliyun.com/document_detail/308210.html) operation to query the resource group, database name, username, and source IP address of the SQL statements to be queried.
+        # The database in which the target SQL statement is executed.
+        # > You can call the [DescribeDiagnosisDimensions](https://help.aliyun.com/document_detail/308210.html) operation to query the resource group, database name, username, and source IP address of SQL statements that meet specified search conditions.
         self.database = database
-        # The end of the time range to query. Specify a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+        # The end time of the query. The value is a UNIX timestamp in milliseconds.
         # 
-        # > 
-        # 
-        # *   The end time must be later than the start time.
-        # 
-        # *   The maximum time range that can be specified is 24 hours.
+        # > * The end time must be later than the start time.
+        # > * The interval between the start time and the end time cannot exceed 24 hours.
         # 
         # This parameter is required.
         self.end_time = end_time
-        # The keyword that is used for the query.
+        # The query keyword.
         self.keyword = keyword
-        # The language of file titles and error messages. Valid values:
-        # 
-        # *   **zh** (default): simplified Chinese.
-        # *   **en**: English.
-        # *   **ja**: Japanese.
-        # *   **zh-tw**: traditional Chinese.
+        # The language of the file title and some error messages in the downloaded file. Valid values:
+        # - **zh**: Simplified Chinese (default).
+        # - **en**: English.
+        # - **ja**: Japanese.
+        # - **zh-tw**: Traditional Chinese.
         self.lang = lang
-        # The maximum peak memory of the SQL statements. Unit: bytes.
+        # The Peak Volume of memory for the target SQL statement. Unit: bytes.
         self.max_peak_memory = max_peak_memory
-        # The maximum scan size of the SQL statements. Unit: bytes.
+        # The maximum scan size of the target SQL statement. Unit: bytes.
         self.max_scan_size = max_scan_size
-        # The minimum peak memory of the SQL statements. Unit: bytes.
+        # The minimum peak memory of the target SQL statement. Unit: bytes.
         self.min_peak_memory = min_peak_memory
-        # The minimum scan size of the SQL statements. Unit: bytes.
+        # The minimum scan size of the target SQL statement. Unit: bytes.
         self.min_scan_size = min_scan_size
-        # The query condition for SQL statements, which can be a combination of the `Type` and `Value` fields or a combination of the Type, `Min`, and `Max` fields. Specify the conditions in the JSON format. `Type` specifies the query dimension. Valid values for Type: `maxCost`, `status`, and `cost`. `Value`, `Min`, or `Max` specifies the query range for the dimension. Valid values:
-        # 
-        # *   `{"Type":"maxCost","Value":"100"}`: queries the top 100 most time-consuming SQL statements. Set `Value` to 100.
-        # *   `{"Type":"status","Value":"finished"}`: queries the executed SQL statements, **including successful and failed SQL statements**. You can set `Value` to `running` to query the SQL statements that are being executed. You can also set Value to `failed` to query the SQL statements that failed to be executed.
-        # *   `{"Type":"cost","Min":"10","Max":"200"}`: queries the SQL statements whose execution duration is in the range of 10 to 200 milliseconds. You can also specify custom values for the Min and Max fields.
+        # The conditions for the SQL query. The value is a JSON string that contains fields such as `Type`, `Value`, `Min`, and `Max`. The `Type` field specifies the query dimension. Valid values: `maxCost`, `status`, and `cost`. The `Value`, `Min`, or `Max` field specifies the query range for the dimension. The supported value ranges are as follows:
+        # - `{"Type":"maxCost","Value":"100"}`: queries the details of the top 100 SQL statements with the longest execution duration. Currently, the `Value` field can only be set to 100.
+        # - `{"Type":"status","Value":"finished"}`: queries the details of completed SQL statements (**including both successful and failed SQL statements**). You can also set `Value` to `running` or `failed` to query the details of running or failed SQL statements.
+        # - `{"Type":"cost","Min":"10","Max":"200"}`: queries the details of SQL statements whose execution duration is between 10 milliseconds and 200 milliseconds. You can also customize the maximum and minimum execution duration in milliseconds.
         # 
         # This parameter is required.
         self.query_condition = query_condition
-        # The region ID of the cluster.
-        # 
-        # > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+        # The region ID.
+        # > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the regions and zones supported by AnalyticDB for MySQL, including the region IDs.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The resource group to which the SQL statements belong.
-        # 
-        # > You can call the [DescribeDiagnosisDimensions](https://help.aliyun.com/document_detail/308210.html) operation to query the resource group, database name, username, and source IP address of the SQL statements to be queried.
+        # The resource group to which the target SQL statement belongs.
+        # > You can call the [DescribeDiagnosisDimensions](https://help.aliyun.com/document_detail/308210.html) operation to query the resource group, database name, username, and source IP address of SQL statements that meet specified search conditions.
         self.resource_group = resource_group
-        # The beginning of the time range to query. Specify a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
-        # 
-        # > Only data within the last 14 days can be queried.
+        # The start time of the query. The value is a UNIX timestamp in milliseconds.
+        # > You can query data from up to 14 days ago.
         # 
         # This parameter is required.
         self.start_time = start_time
-        # The username that is used to execute the SQL statements.
-        # 
-        # > You can call the [DescribeDiagnosisDimensions](https://help.aliyun.com/document_detail/308210.html) operation to query the resource group, database name, username, and source IP address of the SQL statements to be queried.
+        # The username that executes the target SQL statement.
+        # > You can call the [DescribeDiagnosisDimensions](https://help.aliyun.com/document_detail/308210.html) operation to query the resource group, database name, username, and source IP address of SQL statements that meet specified search conditions.
         self.user_name = user_name
 
     def validate(self):

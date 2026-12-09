@@ -15,7 +15,7 @@ class DescribeVSwitchsResponseBody(DaraModel):
     ):
         # The request ID.
         self.request_id = request_id
-        # The queried vSwitches.
+        # The details of the vSwitches.
         self.v_switches = v_switches
 
     def validate(self):
@@ -51,7 +51,7 @@ class DescribeVSwitchsResponseBodyVSwitches(DaraModel):
         self,
         v_switch: List[main_models.DescribeVSwitchsResponseBodyVSwitchesVSwitch] = None,
     ):
-        # The queried vSwitch.
+        # The details of the vSwitches.
         self.v_switch = v_switch
 
     def validate(self):
@@ -97,25 +97,29 @@ class DescribeVSwitchsResponseBodyVSwitchesVSwitch(DaraModel):
         v_switch_id: str = None,
         v_switch_name: str = None,
     ):
-        # The ID of the Resource Access Management (RAM) user.
+        # The user ID.
         self.ali_uid = ali_uid
-        # The ID of the user channel.
+        # The user channel ID.
         self.bid = bid
         # The IPv4 CIDR block of the vSwitch.
         self.cidr_block = cidr_block
-        # The time when the vSwitch was created.
+        # The creation time of the vSwitch.
         self.gmt_create = gmt_create
-        # The time when the vSwitch was modified.
+        # The update time of the vSwitch.
         self.gmt_modified = gmt_modified
-        # Indicates whether the vSwitch is the default vSwitch. Valid values: **true**: The vSwitch is the default vSwitch. **false**: The vSwitch is not the default vSwitch.
+        # Indicates whether the vSwitch is the default vSwitch. Valid values:
+        # **true**: The vSwitch is the default vSwitch.
+        # **false**: The vSwitch is not the default vSwitch.
         self.is_default = is_default
-        # The zone ID of the vSwitch.
+        # The zone ID.
         self.iz_no = iz_no
-        # The region ID of the vSwitch.
+        # The ID of the region to which the vSwitch belongs.
         self.region_no = region_no
-        # The state of the vSwitch. Valid values: **Pending**: the vSwitch is being configured. **Available**: the vSwitch is available.
+        # The status of the vSwitch. Valid values:
+        # **Pending**: Configuring.
+        # **Available**: Available.
         self.status = status
-        # The vSwitch ID.
+        # The ID of the vSwitch.
         self.v_switch_id = v_switch_id
         # The name of the vSwitch.
         self.v_switch_name = v_switch_name

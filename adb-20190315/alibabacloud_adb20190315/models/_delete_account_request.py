@@ -15,14 +15,15 @@ class DeleteAccountRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # The account of the database.
+        # The database account name.
         # 
         # This parameter is required.
         self.account_name = account_name
-        # *   Normal: standard account
-        # *   Super: privileged account
+        # Valid values:
+        # - Normal: standard account
+        # - Super: privileged account
         self.account_type = account_type
-        # The ID of the cluster.
+        # The instance ID.
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id

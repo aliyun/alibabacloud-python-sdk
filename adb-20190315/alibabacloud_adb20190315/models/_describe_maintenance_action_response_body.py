@@ -16,7 +16,7 @@ class DescribeMaintenanceActionResponseBody(DaraModel):
         request_id: str = None,
         total_record_count: int = None,
     ):
-        # The queried O\\&M events.
+        # The list of events.
         self.items = items
         # The page number.
         self.page_number = page_number
@@ -24,7 +24,7 @@ class DescribeMaintenanceActionResponseBody(DaraModel):
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
-        # The total number of entries returned.
+        # The total number of entries.
         self.total_record_count = total_record_count
 
     def validate(self):
@@ -97,47 +97,42 @@ class DescribeMaintenanceActionResponseBodyItems(DaraModel):
         switch_time: str = None,
         task_type: str = None,
     ):
-        # The time when the O\\&M event was created. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
+        # The creation time of the O&M event. The time is in the `yyyy-MM-ddTHH:mm:ssZ` format (UTC time).
         self.created_time = created_time
-        # The ID of the cluster that is involved in the O\\&M event.
+        # The ID of the cluster involved in the O&M event.
         self.dbcluster_id = dbcluster_id
-        # The database engine.
+        # The engine type of the database.
         self.dbtype = dbtype
-        # The version of the database engine.
+        # The database engine version number.
         self.dbversion = dbversion
-        # The deadline before which the event can be executed. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
+        # The latest time within the adjustable range for the execution time of the O&M event. The time is in the `yyyy-MM-ddTHH:mm:ssZ` format (UTC time).
         self.deadline = deadline
-        # The ID of the O\\&M event.
+        # The ID of the O&M event.
         self.id = id
-        # The point in time at which the switchover time of the O\\&M event was modified. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
+        # The time when the switchover time of the O&M event is modified. The time is in the `yyyy-MM-ddTHH:mm:ssZ` format (UTC time).
         self.modified_time = modified_time
-        # The preparation time that is required before the pending O\\&M event can be switched. The time is in the `HH:mm:ss` format.
+        # The preparation time required before the switchover of the O&M event. The time is in the `HH:mm:ss` format.
         self.prepare_interval = prepare_interval
-        # The ID of the region where the O\\&M event occurs.
+        # The region ID of the region where the O&M event occurs.
         self.region = region
-        # The execution result of the O\\&M event.
-        # 
-        # > This parameter is returned only when the value of `Status` is **FAILED** or **CANCEL**.
+        # The execution result of the O&M event.
+        # > This parameter is returned only when the value of `Status` is **FAILED** (the event is completed but the execution failed) or **CANCEL** (the event is canceled).
         self.result_info = result_info
-        # The time when the task was executed in the backend. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
+        # The time when the O&M event is executed in the background. The time is in the `yyyy-MM-ddTHH:mm:ssZ` format (UTC time).
         self.start_time = start_time
-        # The state of the event.
-        # 
-        # *   If you set `IsHistory` to **0**, the state of the pending O\\&M event is returned. Valid values:
-        # 
-        #     *   **WAITING_MODIFY**: The start time of the O\\&M event is waiting to be set.
-        #     *   **WAITING**: The O\\&M event is waiting to be processed.
-        #     *   **PROCESSING**: The O\\&M event is being processed. The switchover time of an event in this state cannot be changed.
-        # 
-        # *   If you set `IsHistory` to **1**, the state of the historical O\\&M event is returned. Valid values:
-        # 
-        #     *   **SUCCESS**: The event ended and the execution succeeded.
-        #     *   **FAILED**: The event ended but the execution failed.
-        #     *   **CANCEL**: The event was canceled.
+        # The status of the event.
+        # - If you set `IsHistory` to **0**, the status details of pending O&M events are returned. Valid values:
+        #     - **WAITING_MODIFY**: waiting for the user to set the start time of the O&M event
+        #     - **WAITING**: the O&M event is waiting to be processed
+        #     - **PROCESSING**: the O&M event is being processed (you cannot modify the switchover time of an event in this state)
+        # - If you set `IsHistory` to **1**, the status details of historical O&M events are returned. Valid values:
+        #      - **SUCCESS**: the event is completed and executed successfully
+        #      - **FAILED**: the event is completed but the execution failed
+        #      - **CANCEL**: the event is canceled
         self.status = status
-        # The time when the pending O\\&M event is switched. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
+        # The expected switchover time of the O&M event. The time is in the `yyyy-MM-ddTHH:mm:ssZ` format (UTC time).
         self.switch_time = switch_time
-        # The type of the O\\&M event.
+        # The type of the O&M event.
         self.task_type = task_type
 
     def validate(self):

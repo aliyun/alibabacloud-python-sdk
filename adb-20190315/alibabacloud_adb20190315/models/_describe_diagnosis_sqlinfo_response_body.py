@@ -14,11 +14,11 @@ class DescribeDiagnosisSQLInfoResponseBody(DaraModel):
         request_id: str = None,
         stage_infos: List[main_models.DescribeDiagnosisSQLInfoResponseBodyStageInfos] = None,
     ):
-        # Execution details of the SQL statement, including the SQL statement text, statistics, execution plan, and operator information.
+        # The execute details of the SQL statement, including the detailed SQL statement, statistics information, execute plan, and operator information.
         self.diagnosis_sqlinfo = diagnosis_sqlinfo
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # Execution details of the query by stage.
+        # The stage execution information of the query.
         self.stage_infos = stage_infos
 
     def validate(self):
@@ -74,23 +74,23 @@ class DescribeDiagnosisSQLInfoResponseBodyStageInfos(DaraModel):
         stage_id: str = None,
         state: str = None,
     ):
-        # The total amount of input data in the stage. Unit: bytes.
+        # The total amount of input data for the stage, in bytes.
         self.input_data_size = input_data_size
-        # The total number of input rows in the stage.
+        # The total number of input rows for the stage.
         self.input_rows = input_rows
-        # The total amount of time consumed by all operators in the stage. Unit: milliseconds.
+        # The cumulative execution duration of operators in the stage, in milliseconds.
         self.operator_cost = operator_cost
-        # The total amount of output data in the stage. Unit: bytes.
+        # The total amount of output data for the stage, in bytes.
         self.output_data_size = output_data_size
-        # The total number of output rows in the stage.
+        # The total number of output rows for the stage.
         self.output_rows = output_rows
-        # The total peak memory of the stage. Unit: bytes.
+        # The peak memory usage for the stage, in bytes.
         self.peak_memory = peak_memory
         # The execution progress of the stage.
         self.progress = progress
-        # The ID of the stage.
+        # The stage ID.
         self.stage_id = stage_id
-        # The state of the stage.
+        # The status of the stage.
         self.state = state
 
     def validate(self):

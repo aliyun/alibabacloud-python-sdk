@@ -17,17 +17,17 @@ class DescribeInclinedTablesResponseBody(DaraModel):
         request_id: str = None,
         total_count: str = None,
     ):
-        # The queried detection items and detection results.
+        # The list of check items and check results.
         self.detection_items = detection_items
-        # The queried tables.
+        # The list of tables.
         self.items = items
         # The page number.
         self.page_number = page_number
         # The number of entries per page.
         self.page_size = page_size
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # The total number of entries returned.
+        # The total number of entries.
         self.total_count = total_count
 
     def validate(self):
@@ -96,7 +96,7 @@ class DescribeInclinedTablesResponseBodyItems(DaraModel):
         self,
         table: List[main_models.DescribeInclinedTablesResponseBodyItemsTable] = None,
     ):
-        # The queried table.
+        # The list of database tables.
         self.table = table
 
     def validate(self):
@@ -139,19 +139,19 @@ class DescribeInclinedTablesResponseBodyItemsTable(DaraModel):
         total_size: int = None,
         type: str = None,
     ):
-        # Indicates whether data is skewed in the table.
+        # Indicates whether the table is skewed.
         self.is_incline = is_incline
-        # The name of the table.
+        # The name.
         self.name = name
         # The number of rows in the table.
         self.row_count = row_count
         # The name of the database.
         self.schema = schema
-        # The number of rows in the table.
+        # The size of the table and the number of rows.
         self.size = size
-        # The percentage of the table size.
+        # The space ratio.
         self.space_ratio = space_ratio
-        # The total data size of the table.
+        # The total size.
         self.total_size = total_size
         # The column type.
         self.type = type
@@ -225,11 +225,11 @@ class DescribeInclinedTablesResponseBodyDetectionItems(DaraModel):
         name: str = None,
         status: str = None,
     ):
-        # The message of the detection result.
+        # The check result message.
         self.message = message
-        # The name of the detection item.
+        # The name of the check item.
         self.name = name
-        # The severity level of the detection result. Valid values:
+        # The status of the check result. Valid values:
         # 
         # - NORMAL
         # - WARNING

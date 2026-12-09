@@ -15,7 +15,7 @@ class DescribeSyncAvailableDBClusterListResponseBody(DaraModel):
     ):
         # The request ID.
         self.request_id = request_id
-        # The queried instances or clusters.
+        # The list of available clusters.
         self.sync_available_dbclusters = sync_available_dbclusters
 
     def validate(self):
@@ -61,13 +61,13 @@ class DescribeSyncAvailableDBClusterListResponseBodySyncAvailableDBClusters(Dara
         storage_size: float = None,
         table_number: int = None,
     ):
-        # The description of the instance or cluster.
+        # The description of the cluster.
         self.dbcluster_description = dbcluster_description
-        # The instance or cluster ID.
+        # The instance ID.
         self.dbcluster_id = dbcluster_id
-        # The database type of the instance or cluster.
+        # The instance type.
         self.dbtype = dbtype
-        # The storage size.
+        # The storage space.
         self.storage_size = storage_size
         # The number of tables.
         self.table_number = table_number

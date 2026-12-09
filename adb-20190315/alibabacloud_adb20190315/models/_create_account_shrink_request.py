@@ -18,38 +18,33 @@ class CreateAccountShrinkRequest(DaraModel):
         resource_owner_id: int = None,
         tag_shrink: str = None,
     ):
-        # The description of the database account.
-        # 
-        # *   The description cannot start with `http://` or `https://`.
-        # *   The description can be up to 256 characters in length.
+        # The description of the account.
+        # - It cannot start with `http://` or `https://`.
+        # - It can be up to 256 characters in length.
         self.account_description = account_description
-        # The name of the database account.
-        # 
-        # *   The name must start with a lowercase letter and end with a lowercase letter or a digit.
-        # *   The name can contain lowercase letters, digits, and underscores (_).
-        # *   The name must be 2 to 16 characters in length.
-        # *   Reserved account names such as root, admin, and opsadmin cannot be used.
+        # The name of the database account. The name must meet the following requirements:
+        # - It must start with a lowercase letter and end with a lowercase letter or a digit.
+        # - It can contain only lowercase letters, digits, and underscores (_).
+        # - It must be 2 to 16 characters in length.
+        # - It cannot be a reserved account name, such as root, admin, or opsadmin.
         # 
         # This parameter is required.
         self.account_name = account_name
-        # The password of the database account.
-        # 
-        # *   The password must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters.
-        # *   Special characters include `! @ # $ % ^ & * ( ) _ + - =`
-        # *   The password must be 8 to 32 characters in length.
+        # The password of the database account. The password must meet the following requirements:
+        # - It must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters.
+        # - Special characters include: `!@#$%^&*()_+-=`
+        # - It must be 8 to 32 characters in length.
         # 
         # This parameter is required.
         self.account_password = account_password
-        # The type of the database account. Valid values:
-        # 
-        # *   **Normal**: standard account. Up to 256 standard accounts can be created for a cluster.
-        # *   **Super** (default): privileged account. Only a single privileged account can be created for a cluster.
-        # 
-        # >  If a cluster does not have accounts, you can specify this parameter to create a privileged account or standard account. If a cluster has a privileged account, you must set this parameter to Normal to create a standard account. Otherwise, the operation fails. After an account is created, the privileged account has permissions on all databases of the cluster. The standard account does not have permissions and must be granted permissions on specific databases by the privileged account. For more information, see GRANT.
+        # The type of the account. Valid values:
+        # - **Normal**: standard account. You can create up to 256 standard accounts in a cluster.
+        # - **Super** (default): privileged account. You can create only one privileged account in a cluster.
+        # > - If the cluster does not have any accounts, you can create either a privileged account or a standard account when you call this operation. If the cluster already has a privileged account, you must set this parameter to Normal to create a standard account.
+        # > - After an account is created, the privileged account has permissions on all databases in the cluster. By default, a standard account does not have any permissions. You must use the privileged account to manually grant permissions on specific databases to the standard account. For more information, see [Grant permissions to a user](https://help.aliyun.com/document_detail/123662.html).
         self.account_type = account_type
-        # The ID of the AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.
-        # 
-        # > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to view cluster IDs.
+        # The ID of the Data Warehouse Edition cluster.
+        # > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the cluster ID.
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
@@ -57,6 +52,7 @@ class CreateAccountShrinkRequest(DaraModel):
         self.owner_id = owner_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
+        # The list of tags.
         self.tag_shrink = tag_shrink
 
     def validate(self):

@@ -17,28 +17,28 @@ class ModifyDBClusterPayTypeRequest(DaraModel):
         # 
         # This parameter is required.
         self.db_cluster_id = db_cluster_id
-        # The billing method of the cluster. Valid values:
-        # *   **Postpaid**: pay-as-you-go.
-        # *   **Prepaid**: subscription.
+        # The billing method. Valid values:
+        # - **Postpaid**: pay-as-you-go.
+        # - **Prepaid**: subscription.
         # 
         # This parameter is required.
         self.pay_type = pay_type
-        # The subscription type of the subscription cluster. Valid values:
+        # Specifies the billing cycle of a subscription cluster. Valid values:
+        # - **Year**: yearly.
+        # - **Month**: monthly.
         # 
-        # *   **Year**: subscription on a yearly basis.
-        # *   **Month**: subscription on a monthly basis.
-        # 
-        # >  This parameter must be specified when PayType is set to Prepaid.
+        # > This parameter is required when PayType is set to Prepaid.
         self.period = period
-        # The order ID.
+        # The region ID.
+        # > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the region ID.
         self.region_id = region_id
-        # The subscription period of the subscription cluster.
+        # The subscription duration for a subscription cluster. Valid values:
         # 
-        # *   Valid values when Period is set to Year: 1, 2, and 3 (integer)
-        # *   Valid values when Period is set to Month: 1 to 9 (integer)
+        # - When Period is set to Year, valid values are 1, 2, 3, and 5.
+        # - When Period is set to Month, valid values are 1 to 11.
         # 
-        # > * This parameter is required if the PayType parameter is set to Prepaid.
-        # > * Longer subscription periods offer more savings. Purchasing a cluster for one year is more cost-effective than purchasing the cluster for 10 or 11 months.
+        # > - This parameter is required when PayType is set to Prepaid.
+        # > - A longer subscription duration provides a greater discount. Purchasing a one-year subscription is more cost-effective than purchasing a 10-month or 11-month subscription.
         self.used_time = used_time
 
     def validate(self):

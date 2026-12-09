@@ -16,10 +16,10 @@ class BindDBResourcePoolWithUserRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
+        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must ensure that it is unique among different requests. The token is case-sensitive and can contain up to 64 ASCII characters.
         self.client_token = client_token
-        # The ID of the AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.
-        # 
-        # >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the cluster IDs of all AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters within a specific region.
+        # The ID of the Data Warehouse Edition cluster.
+        # > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all Data Warehouse Edition clusters in the specified region.
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
@@ -29,7 +29,7 @@ class BindDBResourcePoolWithUserRequest(DaraModel):
         # 
         # This parameter is required.
         self.pool_name = pool_name
-        # The database account with which to associate the resource group. It can be a standard account or a privileged account.
+        # The database account to bind. You can bind a standard database account or a privileged database account.
         # 
         # This parameter is required.
         self.pool_user = pool_user

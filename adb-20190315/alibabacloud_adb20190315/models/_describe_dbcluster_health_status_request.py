@@ -10,15 +10,13 @@ class DescribeDBClusterHealthStatusRequest(DaraModel):
         dbcluster_id: str = None,
         region_id: str = None,
     ):
-        # The ID of the AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.
-        # 
-        # >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the cluster IDs of all AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters within a specific region.
+        # The ID of the Data Warehouse Edition cluster.
+        # >You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all Data Warehouse Edition clusters in the specified region.
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
-        # The ID of the region.
-        # 
-        # >  You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+        # The region ID.
+        # >You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the IDs of available regions.
         # 
         # This parameter is required.
         self.region_id = region_id

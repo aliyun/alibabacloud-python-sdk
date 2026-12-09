@@ -23,11 +23,11 @@ class DescribeColumnsRequest(DaraModel):
         self.owner_id = owner_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The name of the database.
+        # The database name.
         # 
         # This parameter is required.
         self.schema_name = schema_name
-        # The name of the table.
+        # The table name.
         # 
         # This parameter is required.
         self.table_name = table_name

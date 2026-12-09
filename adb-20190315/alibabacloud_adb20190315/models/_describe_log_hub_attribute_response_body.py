@@ -69,24 +69,24 @@ class DescribeLogHubAttributeResponseBodyLoghubInfo(DaraModel):
     ):
         # The cluster ID.
         self.dbcluster_id = dbcluster_id
-        # The database type.
+        # The instance type.
         self.dbtype = dbtype
-        # The synchronization latency, which is the latency between the latest update time of the synchronization job and the current system time. Unit: seconds.
+        # The synchronization latency, which is the delay between the latest update time of the synchronization task and the current system time. Unit: seconds.
         self.delay = delay
-        # The name of the log shipping job.
+        # The delivery name.
         self.deliver_name = deliver_name
-        # The log shipping time.
+        # The delivery time.
         self.deliver_time = deliver_time
         # The description.
         self.description = description
-        # Indicates whether dirty data is filtered.
+        # Specifies whether to filter out dirty data.
         self.filter_dirty_data = filter_dirty_data
         self.log_hub_stores = log_hub_stores
         # The name of the Logstore.
         self.log_store_name = log_store_name
-        # The returned message.
+        # The additional information about the call result.
         self.message = message
-        # The name of the Simple Log Service project.
+        # The name of the log project.
         self.project_name = project_name
         # The region ID.
         self.region_id = region_id
@@ -94,9 +94,9 @@ class DescribeLogHubAttributeResponseBodyLoghubInfo(DaraModel):
         self.schema_name = schema_name
         # The synchronization status.
         self.sync_status = sync_status
-        # The name of the table.
+        # The name of the data table.
         self.table_name = table_name
-        # The name of the database account.
+        # The username.
         self.user_name = user_name
         # The zone ID.
         self.zone_id = zone_id

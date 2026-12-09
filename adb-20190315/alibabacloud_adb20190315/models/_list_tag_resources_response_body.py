@@ -14,7 +14,7 @@ class ListTagResourcesResponseBody(DaraModel):
         request_id: str = None,
         tag_resources: main_models.ListTagResourcesResponseBodyTagResources = None,
     ):
-        # The pagination token that is used in the next request to retrieve a new page of results. You must specify the token that is obtained from the previous query as the value of NextToken.
+        # The token used to retrieve more results. If a query does not return all results, you can pass the token returned from the previous query in a subsequent query to continue the query.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id

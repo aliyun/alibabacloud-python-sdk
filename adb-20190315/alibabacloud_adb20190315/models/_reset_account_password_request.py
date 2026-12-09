@@ -23,7 +23,7 @@ class ResetAccountPasswordRequest(DaraModel):
         # The password of the database account.
         # 
         # *   The password can contain uppercase letters, lowercase letters, digits, and special characters.
-        # *   Special characters include ! @ # $ % ^ & \\* ( ) _ + - =
+        # *   Special characters include ! @ # $ % ^ & \* ( ) _ + - =
         # *   The password must be 8 to 32 characters in length.
         # 
         # This parameter is required.

@@ -12,9 +12,8 @@ class DescribeSQAConfigResponseBody(DaraModel):
         request_id: str = None,
         sqastatus: str = None,
     ):
-        # The ID of the AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.
-        # 
-        # >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters within a region.
+        # The ID of the Data Warehouse Edition cluster.
+        # > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of Data Warehouse Edition clusters in the target region.
         self.dbcluster_id = dbcluster_id
         # The name of the resource group.
         self.group_name = group_name

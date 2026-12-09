@@ -24,31 +24,52 @@ class MigrateDBClusterRequest(DaraModel):
         storage_resource: str = None,
         storage_resource_size: str = None,
     ):
-        # The amount of reserved computing resources.
-        # Valid values: 0ACU to 4096ACU. Step size: 16. Each AnalyticDB compute unit (ACU) is approximately equal to 1 core and 4 GB memory.
+        # The reserved compute resources. Valid values: 0 ACU to 4096 ACU. Step size: 16. 1 ACU is approximately equal to 1 core and 4 GB of memory.
+        # > You must include the unit when you specify this parameter. Specify this parameter only when ProductForm is set to LegacyForm.
         self.compute_resource = compute_resource
-        # The ID of the AnalyticDB for MySQL Data Warehouse Edition cluster.
+        # The ID of the Data Warehouse Edition cluster.
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
+        # Specifies whether to only precheck the request. Default value: false. Valid values:
+        # - **true**: Sends a check request to verify whether the migration requirements are met, and does **not** perform the actual migration.
+        # - **false** (default): Sends a normal request.
         self.dry_run = dry_run
         self.owner_account = owner_account
         self.owner_id = owner_id
+        # The product form. Valid values:
+        # - **IntegrationForm**: Integration form
+        # - **LegacyForm**: Data Lakehouse Edition
         self.product_form = product_form
+        # The product edition. Valid values:
+        # - **BasicVersion**: Basic Edition
+        # - **EnterpriseVersion**: Enterprise Edition
+        # > Specify this parameter only when ProductForm is set to IntegrationForm.
         self.product_version = product_version
+        # The number of reserved nodes. 
+        # - For Enterprise Edition, the default value is 3 and the step size is 3.
+        # - For Basic Edition, the default value is 1.
+        # > Specify this parameter only when ProductForm is set to IntegrationForm.
         self.reserved_node_count = reserved_node_count
+        # The node specifications for reserved storage resources. Valid values: 8 ACU, 12 ACU, and 16 ACU.
+        # > You must include the unit when you specify this parameter. Specify this parameter only when ProductForm is set to IntegrationForm.
         self.reserved_node_size = reserved_node_size
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
+        # The ID of the secondary vSwitch.
+        # > This parameter cannot be the same as the VSwitchId parameter.
         self.secondary_vswitch_id = secondary_vswitch_id
+        # The ID of the secondary zone.
+        # > This parameter cannot be the same as the ZoneId parameter.
         self.secondary_zone_id = secondary_zone_id
-        # The number of shards that you want to change during the data migration.
+        # The number of shards. Specifies the number of shards for the instance after the migration.
+        # > Specify this parameter only when ProductForm is set to LegacyForm.
         self.shard_number = shard_number
-        # The amount of reserved storage resources. Valid values: 0ACU to 2064ACU. The value must be in increments of the number of ACUs specified by the StorageResourceSize parameter × 3 (default value: 24ACU). Each ACU is approximately equal to 1 core and 4 GB memory.
-        # 
-        # >  This parameter must be specified with a unit.
+        # The reserved storage resources. Valid values: 0 ACU to 2064 ACU. The step size is equal to the number of ACUs specified by the StorageResourceSize parameter multiplied by 3 (default: 24 ACUs). 1 ACU is approximately equal to 1 core and 4 GB of memory.
+        # > You must include the unit when you specify this parameter. Specify this parameter only when ProductForm is set to LegacyForm.
         self.storage_resource = storage_resource
-        # The node specifications of reserved storage resources. Valid values: 8ACU, 12ACU, and 16ACU.
+        # The node specifications for reserved storage resources. Valid values: 8 ACU, 12 ACU, and 16 ACU.
+        # > You must include the unit when you specify this parameter. Specify this parameter only when ProductForm is set to LegacyForm.
         self.storage_resource_size = storage_resource_size
 
     def validate(self):

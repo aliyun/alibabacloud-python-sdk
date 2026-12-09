@@ -10,7 +10,7 @@ class DownloadDiagnosisRecordsResponseBody(DaraModel):
         download_id: int = None,
         request_id: str = None,
     ):
-        # The ID of the download task.
+        # The download ID.
         self.download_id = download_id
         # The request ID.
         self.request_id = request_id

@@ -18,68 +18,59 @@ class DescribeAvailableAdvicesRequest(DaraModel):
         region_id: str = None,
         schema_table_name: str = None,
     ):
-        # The date when the suggestion is generated. Specify the date in the yyyyMMdd format. The date must be in UTC.
+        # The generation date of the suggestion, in the yyyyMMdd format (UTC).
         # 
-        # >  Suggestions are generated after analysis after midnight every day. You must specify a date that is at least one day earlier than the current date. For example, if the current date is 20240627, you must specify 20240626 or an earlier date.
+        # > Data is generated after analysis in the early morning every day. Therefore, you must specify a date of T-1 or earlier to query the data. For example, if the current date is 20240627, you must specify 20240626 or an earlier date.
         # 
         # This parameter is required.
         self.advice_date = advice_date
         # The type of the suggestion. Valid values:
-        # 
-        # *   **INDEX**: index optimization.
-        # *   **TIERING**: hot and cold data optimization.
+        # - **INDEX**: Index optimization.
+        # - **TIERING**: Hot and cold data optimization.
         self.advice_type = advice_type
-        # The ID of the cluster.
-        # 
-        # >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of Data Warehouse Edition (V3.0) clusters.
+        # The cluster ID.
+        # > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the cluster ID of a Data Warehouse Edition cluster.
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
-        # The keyword that is used to query information by table name.
+        # The query keyword. Fuzzy search by table name is supported.
         self.keyword = keyword
-        # The display language of the suggestion. Default value: zh. Valid values:
-        # 
-        # *   **zh**: simplified Chinese
-        # *   **en**: English
-        # *   **ja**: Japanese
-        # *   **zh-tw**: traditional Chinese
+        # The display language of the suggestions. Valid values:
+        # - **zh**: Simplified Chinese (default).
+        # - **en**: English.
+        # - **ja**: Japanese.
+        # - **zh-tw**: Traditional Chinese.
         # 
         # This parameter is required.
         self.lang = lang
-        # The order by which to sort query results. Specify the parameter value in the JSON format. Example: `[{"Field":"SchemaName","Type":"Asc"}]`.
+        # The field by which to sort the query results. The value is a JSON string, such as `[{"Field":"SchemaName","Type":"Asc"}]`.
+        # - `Field`: the sort field. Valid values:
+        #     - `SchemaName`: the database name.
+        #     - `TableName`: the table name.
+        #     - `Benefit`: the expected optimization benefit.
+        # - `Type`: the sort order. Valid values:
+        #     - `Asc`: ascending order.
+        #     - `Desc`: descending order.
         # 
-        # *   `Field` specifies the field by which to sort the query results. Valid values:
-        # 
-        #     *   `SchemaName`: the name of the database.
-        #     *   `TableName`: the name of the table.
-        #     *   `Benefit`: the expected benefits of the applied optimization suggestion.
-        # 
-        # *   `Type` specifies the sorting order. Valid values:
-        # 
-        #     *   `Asc`: ascending order.
-        #     *   `Desc`: descending order.
-        # 
-        # >  If you do not specify this parameter, the query results are sorted in descending order based on the Benefit field.
+        # > If this parameter is not specified, the results are sorted in descending order of the expected optimization benefit by default.
         self.order = order
-        # The number of the page to return. The value must be an integer that is greater than 0. Default value: 1.
+        # The page number. The value must be greater than 0 and less than or equal to the maximum value of the Integer data type. Default value: 1.
         # 
         # This parameter is required.
         self.page_number = page_number
-        # The number of entries to return on each page. Default value: 30. Valid values:
-        # 
-        # *   **30**
-        # *   **50**
-        # *   **100**
+        # The number of entries per page. Valid values:
+        # - **30** (default)
+        # - **50**
+        # - **100**
         # 
         # This parameter is required.
         self.page_size = page_size
-        # The region ID of the cluster.
-        # 
-        # >  You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+        # The region ID.
+        # > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the IDs of available regions.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The name of the table in the **DatabaseName.TableName** format.
+        # The concatenated string of the database name and table name.
         self.schema_table_name = schema_table_name
 
     def validate(self):

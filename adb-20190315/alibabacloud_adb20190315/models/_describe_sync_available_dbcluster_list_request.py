@@ -24,11 +24,6 @@ class DescribeSyncAvailableDBClusterListRequest(DaraModel):
         self.owner_id = owner_id
         # The query type.
         # 
-        # Valid values:
-        # 
-        # *   Target
-        # *   Source
-        # 
         # This parameter is required.
         self.query_type = query_type
         # The region ID.
@@ -39,7 +34,7 @@ class DescribeSyncAvailableDBClusterListRequest(DaraModel):
         self.resource_group_id = resource_group_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The source instances or clusters.
+        # The list of key-value pairs for source instances.
         self.source_dbcluster = source_dbcluster
         # The synchronization platform.
         self.sync_platform = sync_platform
@@ -127,17 +122,11 @@ class DescribeSyncAvailableDBClusterListRequestSourceDBCluster(DaraModel):
         region_id: str = None,
         type: str = None,
     ):
-        # The ID of the source instance or cluster. Separate multiple IDs with commas (,).
+        # The cluster IDs. Separate multiple IDs with commas (,).
         self.cluster_ids = cluster_ids
         # The region ID.
         self.region_id = region_id
-        # The database type of the source instance or cluster.
-        # 
-        # Valid values:
-        # 
-        # *   rds: ApsaraDB RDS.
-        # *   sls: Simple Log Service.
-        # *   polardb: PolarDB.
+        # The source instance type.
         self.type = type
 
     def validate(self):

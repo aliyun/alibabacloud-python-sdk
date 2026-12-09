@@ -20,7 +20,7 @@ class KillProcessRequest(DaraModel):
         self.dbcluster_id = dbcluster_id
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The unique ID of the query. You can call the [DescribeProcessList](https://help.aliyun.com/document_detail/190092.html) operation to obtain the unique ID of a query.
+        # The unique identifier of the task to be terminated, which is returned by the [DescribeProcessList](https://help.aliyun.com/document_detail/190092.html) operation.
         self.process_id = process_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id

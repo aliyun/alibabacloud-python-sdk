@@ -25,9 +25,9 @@ class DescribeSyncJobListResponseBody(DaraModel):
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
-        # The queried synchronization jobs.
+        # The list of synchronization jobs.
         self.sync_jobs = sync_jobs
-        # The total number of entries returned.
+        # The total number of entries.
         self.total_count = total_count
 
     def validate(self):
@@ -100,21 +100,19 @@ class DescribeSyncJobListResponseBodySyncJobs(DaraModel):
         source_table_number: int = None,
         sync_platform: str = None,
     ):
-        # The ID of the Spark job.
+        # The ID of the synchronization job.
         self.job_id = job_id
         # The region ID.
         self.region_id = region_id
-        # The description of the source instance or cluster.
+        # The description of the source instance.
         self.source_dbcluster_description = source_dbcluster_description
-        # The ID of the source cluster. You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/170879.html) operation to query backup set IDs.
-        # 
-        # >  If you want to restore the data of an ApsaraDB for ClickHouse cluster, this parameter is required.
+        # The source instance ID.
         self.source_dbcluster_id = source_dbcluster_id
-        # The database type of the source instance or cluster.
+        # The database type of the source instance.
         self.source_dbtype = source_dbtype
-        # The storage size of the source instance or cluster.
+        # The source instance storage size.
         self.source_storage_size = source_storage_size
-        # The number of tables in the source instance or cluster.
+        # The number of tables in the source instance.
         self.source_table_number = source_table_number
         # The synchronization platform.
         self.sync_platform = sync_platform

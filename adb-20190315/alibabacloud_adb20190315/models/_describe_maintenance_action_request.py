@@ -18,38 +18,34 @@ class DescribeMaintenanceActionRequest(DaraModel):
         resource_owner_id: int = None,
         task_type: str = None,
     ):
-        # Specifies whether to return the information about pending or historical O\\&M events. Valid values:
+        # Specifies whether to return the details of pending or historical O&M events. Valid values:
+        # * **0**: returns the details of pending O&M events
+        # * **1**: returns the details of historical O&M events
         # 
-        # *   **0**: returns the information about pending O\\&M event.
-        # *   **1**: returns the information about historical O\\&M event.
-        # 
-        # If you do not specify this parameter, the information about pending O\\&M event are returned.
+        # If this parameter is left empty, the details of pending O&M events are returned by default.
         self.is_history = is_history
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The page number. Pages start from page 1. Default value: **1**.
+        # The page number. The value must be a positive integer that does not exceed the maximum value of the Integer data type. Default value: **1**.
         self.page_number = page_number
-        # The number of entries per page. Valid values: **30**, **50**, and **100**. Default value: 30.
+        # The number of entries per page. Valid values: **30** (default), **50**, and **100**.
         self.page_size = page_size
-        # The region ID. Valid values:
-        # 
-        # *   The ID of the region where the O\\&M event occurs. Example: `cn-hangzhou`. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
-        # *   You can also set Region to `all` to query the O\\&M events in all regions. If you set `Region` to `all`, you must set `TaskType` to `all`.
+        # The region. Valid values:
+        # * The region ID of the region where the O&M event occurs, such as `cn-hangzhou`. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the regions and zones supported by AnalyticDB for MySQL, including region IDs.
+        # * You can also enter `all` to view all O&M events in all regions under the current account. When `Region` is set to `all`, `TaskType` must also be set to `all`.
         # 
         # This parameter is required.
         self.region = region
-        # The ID of the region where the O\\&M event occurs.
-        # 
-        # > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+        # The region ID of the region where the O&M event occurs.
+        # > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the regions and zones supported by AnalyticDB for MySQL, including region IDs.
         # 
         # This parameter is required.
         self.region_id = region_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The type of the O\\&M event. Valid values:
-        # 
-        # *   **rds_apsaradb_upgrade**: database software upgrades.
-        # *   **all**: all the O\\&M events in all regions within the current account. If you set `Region` to `all`, you must set `TaskType` to `all`.
+        # The type of the O&M event. Valid values:
+        # * **rds_apsaradb_upgrade**: database software upgrade
+        # * **all**: all O&M events in all regions under the current account. When `Region` is set to `all`, `TaskType` must also be set to `all`.
         # 
         # This parameter is required.
         self.task_type = task_type

@@ -16,31 +16,26 @@ class DescribeElasticPlanRequest(DaraModel):
         resource_owner_id: int = None,
         resource_pool_name: str = None,
     ):
-        # The ID of the AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.
-        # 
-        # > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters within a region.
+        # The ID of the Data Warehouse Edition cluster.
+        # > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all Data Warehouse Edition clusters in the specified region.
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
-        # Specifies whether the scaling plan takes effect. Valid values:
-        # 
-        # *   **true** (default)
-        # *   **false**
+        # Specifies whether the elastic plan is enabled. Valid values:
+        # - **true** (default): The elastic plan is enabled.
+        # - **false**: The elastic plan is disabled.
         self.elastic_plan_enable = elastic_plan_enable
-        # The name of the scaling plan.
-        # 
-        # *   The name must be 2 to 30 characters in length.
-        # *   The name can contain letters, digits, and underscores (_).
-        # 
-        # > If you do not specify this parameter, the information about all scaling plans for the specified cluster is returned.
+        # The name of the elastic plan. Valid values:
+        # - The name must be 2 to 30 characters in length.
+        # - The name can contain uppercase letters, lowercase letters, digits, and underscores (_).
+        # > If you do not specify this parameter, the details of all elastic plans in the specified cluster are returned.
         self.elastic_plan_name = elastic_plan_name
         self.owner_account = owner_account
         self.owner_id = owner_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
         # The name of the resource group.
-        # 
-        # > You can call the [DescribeDBResourceGroup](https://help.aliyun.com/document_detail/466685.html) operation to query the resource group name.
+        # > - You can call the [DescribeDBResourceGroup](https://help.aliyun.com/document_detail/466685.html) operation to query the name of the resource group.
         self.resource_pool_name = resource_pool_name
 
     def validate(self):

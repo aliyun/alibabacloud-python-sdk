@@ -15,7 +15,7 @@ class DescribeVpcsResponseBody(DaraModel):
     ):
         # The request ID.
         self.request_id = request_id
-        # The queried VPCs.
+        # The details of the VPCs.
         self.vpcs = vpcs
 
     def validate(self):
@@ -51,7 +51,7 @@ class DescribeVpcsResponseBodyVpcs(DaraModel):
         self,
         vpc: List[main_models.DescribeVpcsResponseBodyVpcsVpc] = None,
     ):
-        # The queried VPC.
+        # The details of the VPCs.
         self.vpc = vpc
 
     def validate(self):
@@ -97,7 +97,7 @@ class DescribeVpcsResponseBodyVpcsVpc(DaraModel):
         vpc_id: str = None,
         vpc_name: str = None,
     ):
-        # The ID of the Alibaba Cloud account.
+        # The Alibaba Cloud account ID.
         self.ali_uid = ali_uid
         # The user channel ID.
         self.bid = bid
@@ -109,17 +109,17 @@ class DescribeVpcsResponseBodyVpcsVpc(DaraModel):
         self.gmt_modified = gmt_modified
         # Indicates whether the VPC is the default VPC in the region. Valid values:
         # 
-        # *   true
-        # *   false
+        # - true: The VPC is the default VPC in the region.
+        # - false: The VPC is not the default VPC in the region.
         self.is_default = is_default
-        # The region in which the VPC resides.
+        # The region where the VPC is located.
         self.region_no = region_no
         # The status of the VPC. Valid values:
         # 
-        # *   Pending
-        # *   Available
+        # - Pending: The VPC is being configured.
+        # - Available: The VPC is available.
         self.status = status
-        # The vSwitches in the VPC.
+        # The IDs of the vSwitches.
         self.v_switchs = v_switchs
         # The ID of the VPC.
         self.vpc_id = vpc_id
@@ -232,16 +232,18 @@ class DescribeVpcsResponseBodyVpcsVpcVSwitchs(DaraModel):
         self.gmt_create = gmt_create
         # The time when the vSwitch was modified.
         self.gmt_modified = gmt_modified
-        # Indicates whether the vSwitch is the default vSwitch. Valid values: **true** **false**
+        # Indicates whether the vSwitch is the default vSwitch. Valid values:
+        # **true**: The vSwitch is the default vSwitch.
+        # **false**: The vSwitch is not the default vSwitch.
         self.is_default = is_default
         # The zone ID of the vSwitch.
         self.iz_no = iz_no
-        # The status of the vSwitch. Valid values:
+        # The status of the VPC. Valid values:
         # 
-        # *   Pending
-        # *   Available
+        # - Pending: The VPC is being configured.
+        # - Available: The VPC is available.
         self.status = status
-        # The vSwitch ID.
+        # The IDs of the vSwitches.
         self.v_switch_id = v_switch_id
         # The name of the vSwitch.
         self.v_switch_name = v_switch_name

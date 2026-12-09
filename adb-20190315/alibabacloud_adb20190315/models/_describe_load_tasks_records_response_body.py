@@ -19,15 +19,15 @@ class DescribeLoadTasksRecordsResponseBody(DaraModel):
     ):
         # The cluster ID.
         self.dbcluster_id = dbcluster_id
-        # The queried asynchronous import and export tasks.
+        # The list of task information.
         self.load_tasks_records = load_tasks_records
         # The page number.
         self.page_number = page_number
-        # The number of entries per page.
+        # The number of entries on the current page.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
-        # The total number of entries returned.
+        # The total number of tasks.
         self.total_count = total_count
 
     def validate(self):
@@ -100,21 +100,21 @@ class DescribeLoadTasksRecordsResponseBodyLoadTasksRecords(DaraModel):
         state: str = None,
         update_time: str = None,
     ):
-        # The start time of the task. The time is accurate to milliseconds. The time follows the ISO 8601 standard in the *yyyy-MM-ddTHH:mm:ss.SSSZ* format. The time is displayed in UTC.
+        # The start time of the task, accurate to milliseconds. Format: <i>yyyy-MM-ddTHH:mm:ss.SSSZ</i>.
         self.create_time = create_time
-        # The name of the database that is involved in the import or export task.
+        # The name of the database involved in the import and export task.
         self.dbname = dbname
         # The task ID.
         self.job_name = job_name
         # The process ID.
         self.process_id = process_id
-        # The number of rows that are processed in the asynchronous import or export task.
+        # The number of data rows processed by the asynchronous import and export task.
         self.process_rows = process_rows
-        # The SQL statement that is used in the asynchronous import or export task.
+        # The details of the SQL statement used in the asynchronous import and export task.
         self.sql = sql
-        # The state of the task.
+        # The task status.
         self.state = state
-        # The time when the task state was updated. The time is accurate to milliseconds. The time follows the ISO 8601 standard in the *yyyy-MM-ddTHH:mm:ss.SSSZ* format. The time is displayed in UTC.
+        # The time when the task status was updated, accurate to milliseconds. Format: <i>yyyy-MM-ddTHH:mm:ss.SSSZ</i>.
         self.update_time = update_time
 
     def validate(self):

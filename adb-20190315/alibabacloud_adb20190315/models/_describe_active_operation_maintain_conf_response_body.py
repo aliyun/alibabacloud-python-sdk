@@ -12,12 +12,12 @@ class DescribeActiveOperationMaintainConfResponseBody(DaraModel):
         has_config: int = None,
         request_id: str = None,
     ):
-        # The queried configuration information.
+        # The instance configuration information.
         self.config = config
-        # Indicates whether the O\\&M task is configured. Valid values:
+        # Indicates whether the configuration is applied. Valid values:
         # 
-        # *   1: yes.
-        # *   0: no.
+        # - 1: Configured.
+        # - 0: Not configured.
         self.has_config = has_config
         # The request ID.
         self.request_id = request_id
@@ -67,25 +67,25 @@ class DescribeActiveOperationMaintainConfResponseBodyConfig(DaraModel):
         modified_time: str = None,
         status: int = None,
     ):
-        # The time when the O\\&M task was created. The time follows the ISO 8601 standard in the *yyyy-mm-dd*T*hh:mm:ss*Z format. The time is displayed in UTC.
+        # The time when the O&M task configuration was created. The time is in the <i>yyyy-mm-dd</i>T<i>hh:mm:ss</i>Z format (UTC).
         self.created_time = created_time
-        # The days on which the O\\&M task is executed every week.
+        # The cycle time.
         self.cycle_time = cycle_time
-        # The unit of the O\\&M task cycle. Valid values:
+        # The cycle type. Valid values:
         # 
-        # *   Month
-        # *   Week
+        # - Month: Monthly.
+        # - Week: Weekly.
         self.cycle_type = cycle_type
-        # The end time of the maintenance window.
+        # The O&M end time.
         self.maintain_end_time = maintain_end_time
-        # The start time of the maintenance window.
+        # The O&M start time.
         self.maintain_start_time = maintain_start_time
-        # The time when the O\\&M task was modified.
+        # The modification time.
         self.modified_time = modified_time
-        # Indicates whether the configuration takes effect. Valid values:
+        # Indicates whether the configuration is effective. Valid values:
         # 
-        # *   1: yes.
-        # *   2: no.
+        # - 1: Effective.
+        # - 2: Invalid.
         self.status = status
 
     def validate(self):

@@ -25,59 +25,56 @@ class CreateDBResourceGroupShrinkRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
+        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The value is case-sensitive and can be up to 64 ASCII characters in length.
         self.client_token = client_token
-        # The working mode of the resource group. Valid values:
+        # The resource group mode. Valid values:
         # 
-        # *   **Disable** (default)
-        # *   **AutoScale**
+        # - **Disable** (default): regular mode
+        # - **AutoScale**: auto scaling mode
+        # - **ServerlessAutoScale**: serverless auto scaling mode
+        # > For more information about the ServerlessAutoScale mode, see [Overview of serverless auto-scaling resource groups](https://help.aliyun.com/document_detail/3024701.html).
         self.cluster_mode = cluster_mode
-        # The resource specifications of a single compute cluster. Unit: ACU.
+        # The resource specifications of a single cluster, in ACUs.
         self.cluster_size_resource = cluster_size_resource
-        # The ID of the AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.
-        # 
-        # >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the cluster IDs of all AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters within a specific region.
+        # The cluster ID.
+        # > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all Data Warehouse Edition clusters in the specified region.
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
-        # The engine of the resource group. Valid values:
+        # The resource group engine. Valid values:
         # 
-        # *   **AnalyticDB** (default)
-        # *   **SparkWarehouse**
+        # - **AnalyticDB** (default): AnalyticDB for MySQL engine
+        # - **SparkWarehouse**: SparkWarehouse engine
         self.engine = engine
-        # The Spark application configuration parameters that can be applied to all Spark jobs executed in the resource group. If you want to configure parameters for a specific Spark job, you can specify values for the parameters in the code editor when you submit the job.
+        # The configuration parameters for Spark applications, which apply to all Spark jobs executed in this resource group. To configure parameters for a specific Spark job, you can set them in the code when submitting the job.
         self.engine_params_shrink = engine_params_shrink
         # The name of the resource group.
-        # 
-        # *   The name can be up to 255 characters in length.
-        # *   The name must start with an uppercase letter or a digit.
-        # *   The name can contain uppercase letters, digits, hyphens (-), and underscores (_).
+        # - The name can be up to 255 characters in length.
+        # - The name must start with a digit or an uppercase letter.
+        # - The name can contain digits, uppercase letters, hyphens (-), and underscores (_).
         # 
         # This parameter is required.
         self.group_name = group_name
-        # The query execution mode. Valid values:
-        # 
-        # *   **interactive** (default)
-        # *   **batch**
-        # *   **job**
+        # The query type. Valid values:
+        # - **interactive** (default): interactive query mode
+        # - **batch**: batch query mode
+        # - **Job**: offline query mode
         self.group_type = group_type
-        # The maximum number of compute clusters that are allowed in the resource group. Maximum value: 10.
+        # The maximum number of clusters that can run in the resource group. The maximum value is 10.
         self.max_cluster_count = max_cluster_count
-        # The maximum amount of reserved computing resources, which refers to the amount of resources that are not allocated in the cluster. Unit: ACU.
-        # 
-        # *   When GroupType is set to interactive, set this parameter to a value in increments of 16ACU.
-        # *   When GroupType is set to job, set this parameter to a value in increments of 8ACU.
+        # The maximum reserved compute resources, in ACUs.
+        # - When the resource group type is Interactive, the maximum reserved compute resources is the currently unallocated resources of the cluster, and the step size is 16 ACUs.
+        # - When the resource group type is Job, the maximum reserved compute resources is the currently unallocated resources of the cluster, and the step size is 8 ACUs.
         self.max_compute_resource = max_compute_resource
-        # The minimum number of compute clusters that are required in the resource group. Minimum value: 1.
+        # The minimum number of clusters that must run in the resource group. The minimum value is 1.
         self.min_cluster_count = min_cluster_count
-        # The minimum amount of reserved computing resources. Unit: AnalyticDB compute unit (ACU).
-        # 
-        # *   When GroupType is set to interactive, set this parameter to 16ACU.
-        # *   When GroupType is set to job, set this parameter to 0ACU.
+        # The minimum reserved compute resources, in ACUs.
+        # - When the resource group type is Interactive, the minimum reserved compute resources is 16 ACUs.
+        # - When the resource group type is Job, the minimum reserved compute resources is 0 ACUs.
         self.min_compute_resource = min_compute_resource
         # The number of nodes. Default value: 0.
-        # 
-        # *   Each node is configured with the resources of 16 cores and 64 GB memory.
-        # *   Make sure that the amount of resources of the nodes (Number of nodes × 16 cores and 64 GB memory) is less than or equal to the amount of unused resources of the cluster.
+        # - Each node provides 16 cores and 64 GB of resources.
+        # - The number of nodes cannot be excessively large. The total resources (number of nodes × 16 cores and 64 GB) must be less than or equal to the remaining available resources of the cluster.
         self.node_num = node_num
         self.owner_account = owner_account
         self.owner_id = owner_id

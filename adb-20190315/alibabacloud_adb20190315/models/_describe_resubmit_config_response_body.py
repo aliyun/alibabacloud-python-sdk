@@ -14,13 +14,13 @@ class DescribeResubmitConfigResponseBody(DaraModel):
         request_id: str = None,
         rules: List[main_models.DescribeResubmitConfigResponseBodyRules] = None,
     ):
-        # The ID of the AnalyticDB for MySQL Data Warehouse Edition cluster.
+        # The ID of the Data Warehouse Edition (V3.0) cluster.
         # 
-        # >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition clusters within a region.
+        # > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all Data Warehouse Edition (V3.0) clusters in the destination region.
         self.dbcluster_id = dbcluster_id
         # The request ID.
         self.request_id = request_id
-        # The job resubmission rules.
+        # The list of rules.
         self.rules = rules
 
     def validate(self):
@@ -72,13 +72,13 @@ class DescribeResubmitConfigResponseBodyRules(DaraModel):
         query_time: str = None,
         target_group_name: str = None,
     ):
-        # Indicates whether out-of-memory (OOM) check is configured.
+        # Indicates whether an out-of-memory (OOM) exception is configured.
         self.exceed_memory_exception = exceed_memory_exception
         # The name of the source resource group.
         self.group_name = group_name
         # The peak memory usage.
         self.peak_memory = peak_memory
-        # The duration of the SQL statement. Unit: milliseconds.
+        # The execution duration of the SQL statement. Unit: milliseconds (ms).
         self.query_time = query_time
         # The name of the destination resource group.
         self.target_group_name = target_group_name

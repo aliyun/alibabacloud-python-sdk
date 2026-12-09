@@ -17,12 +17,12 @@ class ModifyActiveOperationTasksRequest(DaraModel):
         security_token: str = None,
         switch_time: str = None,
     ):
-        # The ID of the O\\&M event.
+        # The ID of the O\&M event.
         self.ids = ids
-        # Specifies whether to immediately execute the O\\&M event. Valid values:
+        # Specifies whether to immediately execute the O\&M event. Valid values:
         # 
-        # *   1: immediately executes the O\\&M event.
-        # *   0: executes the O\\&M event at a specific point in time.
+        # *   1: immediately executes the O\&M event.
+        # *   0: executes the O\&M event at a specific point in time.
         self.immediate_start = immediate_start
         self.owner_account = owner_account
         self.owner_id = owner_id
@@ -31,7 +31,7 @@ class ModifyActiveOperationTasksRequest(DaraModel):
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
         self.security_token = security_token
-        # The time from which you want to execute the O\\&M event.
+        # The time from which you want to execute the O\&M event.
         self.switch_time = switch_time
 
     def validate(self):

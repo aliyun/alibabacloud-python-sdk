@@ -14,23 +14,19 @@ class DescribeDBClusterHealthStatusResponseBody(DaraModel):
         request_id: str = None,
         worker: main_models.DescribeDBClusterHealthStatusResponseBodyWorker = None,
     ):
-        # Health state details of access nodes.
+        # The list of instance access node statuses.
         self.cs = cs
-        # Health state details of compute node groups.
+        # The list of compute node group health statuses.
         self.executor = executor
-        # The health state of the cluster. Valid values:
-        # 
-        # *   **RISK**: risky
-        # 
-        # *   **NORMAL**: healthy
-        # 
-        # *   **UNAVAILABLE**: unavailable
-        # 
-        # > If the health states of access nodes, compute node groups, and storage node groups are all **healthy** and the cluster is detected to be alive, the health state of the cluster is **healthy**. If the preceding three health states include **risky**, the health state of the cluster is **risky**. If the preceding three health states include **unavailable**, the health state of the cluster is **unavailable**.
+        # The health status of the cluster. Valid values:
+        # - **RISK**: at risk
+        # - **NORMAL**: healthy
+        # - **UNAVAILABLE**: unavailable
+        # >If the instance access node status, compute node group health status, and storage node group health status are all **healthy** and the instance health check succeeds, the cluster health status is **healthy**. If any of the three statuses is **at risk**, the cluster health status is **at risk**. If any of the three statuses is **unavailable**, the cluster health status is **unavailable**.
         self.instance_status = instance_status
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # Health state details of storage node groups.
+        # The list of storage node group health statuses.
         self.worker = worker
 
     def validate(self):
@@ -98,13 +94,12 @@ class DescribeDBClusterHealthStatusResponseBodyWorker(DaraModel):
         self.active_count = active_count
         # The total number of storage node groups.
         self.expected_count = expected_count
-        # The number of risky storage node groups.
+        # The number of at-risk storage node groups.
         self.risk_count = risk_count
-        # The health state of storage node groups. Valid values:
-        # 
-        # *   **RISK**: risky
-        # *   **NORMAL**: healthy
-        # *   **UNAVAILABLE**: unavailable
+        # The health status of the storage node group. Valid values:
+        # - **RISK**: at risk
+        # - **NORMAL**: healthy
+        # - **UNAVAILABLE**: unavailable
         self.status = status
         # The number of unavailable storage node groups.
         self.unavailable_count = unavailable_count
@@ -166,13 +161,12 @@ class DescribeDBClusterHealthStatusResponseBodyExecutor(DaraModel):
         self.active_count = active_count
         # The total number of compute node groups.
         self.expected_count = expected_count
-        # The number of risky compute node groups.
+        # The number of at-risk compute node groups.
         self.risk_count = risk_count
-        # The health state of compute node groups. Valid values:
-        # 
-        # *   **RISK**: risky
-        # *   **NORMAL**: healthy
-        # *   **UNAVAILABLE**: unavailable
+        # The health status of the compute node group. Valid values:
+        # - **RISK**: at risk
+        # - **NORMAL**: healthy
+        # - **UNAVAILABLE**: unavailable
         self.status = status
         # The number of unavailable compute node groups.
         self.unavailable_count = unavailable_count
@@ -230,19 +224,18 @@ class DescribeDBClusterHealthStatusResponseBodyCS(DaraModel):
         status: str = None,
         unavailable_count: int = None,
     ):
-        # The number of healthy access nodes.
+        # The number of healthy nodes.
         self.active_count = active_count
         # The total number of access nodes.
         self.expected_count = expected_count
-        # The number of risky access nodes.
+        # The number of at-risk nodes.
         self.risk_count = risk_count
-        # The health state of access nodes. Valid values:
-        # 
-        # *   **RISK**: risky
-        # *   **NORMAL**: healthy
-        # *   **UNAVAILABLE**: unavailable
+        # The status of the instance access node. Valid values:
+        # - **RISK**: at risk
+        # - **NORMAL**: healthy
+        # - **UNAVAILABLE**: unavailable
         self.status = status
-        # The number of unavailable access nodes.
+        # The number of unavailable nodes.
         self.unavailable_count = unavailable_count
 
     def validate(self):

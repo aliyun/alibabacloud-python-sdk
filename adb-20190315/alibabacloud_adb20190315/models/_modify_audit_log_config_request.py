@@ -15,20 +15,21 @@ class ModifyAuditLogConfigRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # The status of SQL audit. Valid values:
+        # The status of the SQL audit feature. Valid values:
         # 
-        # *   **on**: SQL audit is enabled.
-        # *   **off**: SQL audit is disabled.
+        # - **on**: Enable SQL audit.
+        # 
+        # - **off**: Disable SQL audit.
         # 
         # This parameter is required.
         self.audit_log_status = audit_log_status
-        # The ID of the cluster.
+        # The cluster ID.
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The ID of the region. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+        # The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to view available region IDs.
         # 
         # This parameter is required.
         self.region_id = region_id

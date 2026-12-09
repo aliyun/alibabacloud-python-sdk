@@ -16,10 +16,11 @@ class UnbindDBResourceGroupWithUserRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
+        # A client token that is used to ensure the idempotence of the request. The client generates this value to make sure that the value is unique among different requests. The token is case-sensitive and cannot exceed 64 ASCII characters in length.
         self.client_token = client_token
-        # The ID of the AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.
+        # The ID of the Data Warehouse Edition cluster.
         # 
-        # > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters within a region.
+        # > Call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all Data Warehouse Edition clusters in the destination region.
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
@@ -27,7 +28,7 @@ class UnbindDBResourceGroupWithUserRequest(DaraModel):
         # 
         # This parameter is required.
         self.group_name = group_name
-        # The database account with which the resource group is associated.
+        # The database account to detach.
         # 
         # This parameter is required.
         self.group_user = group_user

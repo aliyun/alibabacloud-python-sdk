@@ -22,30 +22,30 @@ class DescribeEIURangeRequest(DaraModel):
         sub_operation: str = None,
         zone_id: str = None,
     ):
-        # The specifications of computing resources.
-        # 
-        # >  You can call the [DescribeComputeResource](https://help.aliyun.com/document_detail/469002.html) operation to query the specifications of computing resources.
+        # The compute resource specifications.
+        # >You can call the [DescribeComputeResource](https://help.aliyun.com/document_detail/469002.html) operation to query the compute resource specifications.
         self.compute_resource = compute_resource
-        # The ID of the AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.
-        # 
-        # *   This parameter can be left empty when **Operation** is set to **Buy**.
-        # *   This parameter must be specified when **Operation** is set to **Upgrade** or **Downgrade**.
-        # 
-        # >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters within a region.
+        # The ID of the Data Warehouse Edition cluster.
+        # - If **Operation** is **Buy**, this parameter can be left empty.
+        # - If **Operation** is **Upgrade** or **Downgrade**, this parameter is required.
+        # >You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the ID of the Data Warehouse Edition cluster.
         self.dbcluster_id = dbcluster_id
-        # The version of the AnalyticDB for MySQL Data Warehouse Edition cluster. Set the value to **3.0**.
+        # The cluster version. Valid values:
+        # - **3.0** (default): Data Warehouse Edition.
+        # - **5.0**: includes Data Lakehouse Edition, Enterprise Edition, and Basic Edition.
         self.dbcluster_version = dbcluster_version
-        # The type of the operation. Valid values:
-        # 
-        # *   **Buy**: purchases a cluster.
-        # *   **Modify**: changes configurations of a cluster.
+        # The operation type. Valid values:
+        # - **Buy**: creates a cluster.
+        # - **Modify**: modifies the specifications of a cluster.
         self.operation = operation
         self.owner_account = owner_account
         self.owner_id = owner_id
+        # The product edition. Valid values:
+        # - **EnterpriseVersion**: Enterprise Edition.
+        # - **BasicVersion**: Basic Edition.
         self.product_version = product_version
-        # The region ID of the cluster.
-        # 
-        # >  You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+        # The region ID.
+        # >You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the region ID of the cluster.
         # 
         # This parameter is required.
         self.region_id = region_id
@@ -53,20 +53,17 @@ class DescribeEIURangeRequest(DaraModel):
         self.resource_group_id = resource_group_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The specifications of storage resources. Default value: **8ACU**. Valid values:
-        # 
-        # *   **8ACU**
-        # *   **12ACU**
-        # *   **16ACU**
+        # The storage resource specifications. Default value: **8ACU**. Valid values:
+        # - **8ACU**
+        # - **12ACU**
+        # - **16ACU**
         self.storage_size = storage_size
-        # The type of the sub-operation. Valid values:
-        # 
-        # *   **Upgrade**: upgrades a cluster.
-        # *   **Downgrade**: downgrades a cluster.
+        # The sub-operation type. Valid values:
+        # - **Upgrade**: upgrades the specifications of a cluster.
+        # - **Downgrade**: downgrades the specifications of a cluster.
         self.sub_operation = sub_operation
-        # The zone ID of the cluster.
-        # 
-        # >  You can call the [DescribeRegions](https://help.aliyun.com/document_detail/612293.html) operation to query the most recent zone list.
+        # The zone ID.
+        # >You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/612293.html) operation to query the zone ID of the cluster.
         self.zone_id = zone_id
 
     def validate(self):

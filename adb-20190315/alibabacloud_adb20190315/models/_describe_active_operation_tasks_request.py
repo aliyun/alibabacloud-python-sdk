@@ -25,31 +25,37 @@ class DescribeActiveOperationTasksRequest(DaraModel):
         status: int = None,
         task_type: str = None,
     ):
-        # Specifies whether the O\\&M task can be canceled. Valid values:
+        # Specifies whether the event can be canceled. Valid values:
         # 
-        # *   \\-1: yes for all O\\&M tasks.
-        # *   0: no.
-        # *   1: yes.
+        # - -1: allows canceling all O&M events
+        # 
+        # - 0: not allowed
+        # 
+        # - 1: allowed
         self.allow_cancel = allow_cancel
-        # Specifies whether the execution time of the O\\&M task can be changed. Valid values:
+        # Specifies whether the time can be modified. Valid values:
         # 
-        # *   \\-1: yes for all O\\&M tasks.
-        # *   0: no.
-        # *   1: yes.
+        # - -1: allows modifying the time of all O&M events
+        # 
+        # - 0: not allowed
+        # 
+        # - 1: allowed
         self.allow_change = allow_change
-        # The trigger level of the O\\&M task. Default value: all. Valid values:
+        # The change level. Default value: all. Valid values:
         # 
-        # *   all: all task levels.
-        # *   S0: exception fixing.
-        # *   S1: system O\\&M.
+        # - all: all exception recovery and system O&M levels
+        # 
+        # - S0: exception recovery
+        # 
+        # - S1: system O&M
         self.change_level = change_level
         # The database type.
         self.db_type = db_type
-        # The name of the cluster.
+        # The instance name.
         self.ins_name = ins_name
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The page number. Pages start from page 1. Default value: 1.
+        # The page number. The value must be greater than 0. Default value: 1.
         self.page_number = page_number
         # The number of entries per page. Default value: 25.
         self.page_size = page_size
@@ -62,13 +68,15 @@ class DescribeActiveOperationTasksRequest(DaraModel):
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
         self.security_token = security_token
-        # The status of the O\\&M task. Valid values:
+        # The task status. Valid values:
         # 
-        # *   \\-1: all statuses.
-        # *   3: pending.
-        # *   4: executing.
+        # - -1: all pending and running tasks
+        # 
+        # - 3: pending
+        # 
+        # - 4: running
         self.status = status
-        # The type of the O\\&M tasks that you want to query. Set the value to all to query all O\\&M tasks configured by the Alibaba Cloud account.
+        # The task type. Set the value to all to query all tasks under the current user.
         self.task_type = task_type
 
     def validate(self):

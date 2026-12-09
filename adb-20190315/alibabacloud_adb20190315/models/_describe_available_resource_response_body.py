@@ -14,7 +14,7 @@ class DescribeAvailableResourceResponseBody(DaraModel):
         region_id: str = None,
         request_id: str = None,
     ):
-        # The supported zones.
+        # The list of supported zones.
         self.available_zone_list = available_zone_list
         # The region ID.
         self.region_id = region_id
@@ -70,15 +70,15 @@ class DescribeAvailableResourceResponseBodyAvailableZoneList(DaraModel):
         zone_id: str = None,
         zone_name: str = None,
     ):
-        # A reserved parameter.
+        # Not applicable.
         self.supported_compute_resource = supported_compute_resource
-        # The supported modes.
+        # The list of supported modes.
         self.supported_mode = supported_mode
-        # A reserved parameter.
+        # Not applicable.
         self.supported_storage_resource = supported_storage_resource
         # The zone ID.
         self.zone_id = zone_id
-        # The name of the zone.
+        # The zone name.
         self.zone_name = zone_name
 
     def validate(self):
@@ -140,11 +140,10 @@ class DescribeAvailableResourceResponseBodyAvailableZoneListSupportedMode(DaraMo
         supported_serial_list: List[main_models.DescribeAvailableResourceResponseBodyAvailableZoneListSupportedModeSupportedSerialList] = None,
     ):
         # The supported mode. Valid values:
-        # 
-        # *   **flexible**: elastic mode.
-        # *   **reserver**: reserved mode.
+        # - **flexible**: elastic mode
+        # - **reserver**: reserved mode
         self.mode = mode
-        # The supported editions.
+        # The list of supported editions.
         self.supported_serial_list = supported_serial_list
 
     def validate(self):
@@ -189,14 +188,13 @@ class DescribeAvailableResourceResponseBodyAvailableZoneListSupportedModeSupport
         supported_instance_class_list: List[main_models.DescribeAvailableResourceResponseBodyAvailableZoneListSupportedModeSupportedSerialListSupportedInstanceClassList] = None,
     ):
         # The supported edition. Valid values:
-        # 
-        # *   **basic**: Basic Edition.
-        # *   **cluster**: Cluster Edition.
-        # *   **mixed_storage**: elastic mode for Cluster Edition.
+        # - **basic**: basic edition
+        # - **cluster**: cluster edition
+        # - **mixed_storage**: cluster edition (new version)
         self.serial = serial
-        # The supported resources in elastic mode.
+        # The list of resources supported in elastic mode.
         self.supported_flexible_resource = supported_flexible_resource
-        # The supported resources in reserved mode.
+        # The list of resources supported in reserved mode.
         self.supported_instance_class_list = supported_instance_class_list
 
     def validate(self):
@@ -258,9 +256,9 @@ class DescribeAvailableResourceResponseBodyAvailableZoneListSupportedModeSupport
     ):
         # The supported instance type.
         self.instance_class = instance_class
-        # A reserved parameter.
+        # Not applicable.
         self.supported_executor_list = supported_executor_list
-        # The supported compute nodes.
+        # The supported number of compute nodes.
         self.supported_node_count_list = supported_node_count_list
         # The description of the instance type.
         self.tips = tips
@@ -326,9 +324,9 @@ class DescribeAvailableResourceResponseBodyAvailableZoneListSupportedModeSupport
         node_count: main_models.DescribeAvailableResourceResponseBodyAvailableZoneListSupportedModeSupportedSerialListSupportedInstanceClassListSupportedNodeCountListNodeCount = None,
         storage_size: List[str] = None,
     ):
-        # The number of the supported compute nodes.
+        # The supported number of nodes.
         self.node_count = node_count
-        # The support storage capacity. Unit: GB.
+        # The supported storage size. Unit: GB.
         self.storage_size = storage_size
 
     def validate(self):
@@ -366,9 +364,9 @@ class DescribeAvailableResourceResponseBodyAvailableZoneListSupportedModeSupport
         min_count: str = None,
         step: str = None,
     ):
-        # The maximum number of compute nodes.
+        # The maximum value.
         self.max_count = max_count
-        # The minimum number of compute nodes.
+        # The minimum value.
         self.min_count = min_count
         # The step size.
         self.step = step
@@ -410,7 +408,7 @@ class DescribeAvailableResourceResponseBodyAvailableZoneListSupportedModeSupport
         self,
         node_count: main_models.DescribeAvailableResourceResponseBodyAvailableZoneListSupportedModeSupportedSerialListSupportedInstanceClassListSupportedExecutorListNodeCount = None,
     ):
-        # The information about the supported compute nodes.
+        # The details of the node count.
         self.node_count = node_count
 
     def validate(self):
@@ -442,11 +440,11 @@ class DescribeAvailableResourceResponseBodyAvailableZoneListSupportedModeSupport
         min_count: str = None,
         step: str = None,
     ):
-        # A reserved parameter.
+        # Not applicable.
         self.max_count = max_count
-        # A reserved parameter.
+        # Not applicable.
         self.min_count = min_count
-        # A reserved parameter.
+        # Not applicable.
         self.step = step
 
     def validate(self):
@@ -489,12 +487,11 @@ class DescribeAvailableResourceResponseBodyAvailableZoneListSupportedModeSupport
         supported_elastic_ioresource: main_models.DescribeAvailableResourceResponseBodyAvailableZoneListSupportedModeSupportedSerialListSupportedFlexibleResourceSupportedElasticIOResource = None,
         supported_storage_resource: List[str] = None,
     ):
-        # The disk storage type. Valid values:
-        # 
-        # *   **hdd**
-        # *   **ssd**
+        # The disk type. Valid values:
+        # - **hdd**: hard disk drive
+        # - **ssd**: solid state disk
         self.storage_type = storage_type
-        # The supported computing resources.
+        # The supported compute resources.
         self.supported_compute_resource = supported_compute_resource
         # The supported elastic I/O resources.
         self.supported_elastic_ioresource = supported_elastic_ioresource
@@ -548,9 +545,9 @@ class DescribeAvailableResourceResponseBodyAvailableZoneListSupportedModeSupport
         min_count: str = None,
         step: str = None,
     ):
-        # The maximum amount of elastic I/O resources.
+        # The maximum value.
         self.max_count = max_count
-        # The minimum amount of elastic I/O resources.
+        # The minimum value.
         self.min_count = min_count
         # The step size.
         self.step = step

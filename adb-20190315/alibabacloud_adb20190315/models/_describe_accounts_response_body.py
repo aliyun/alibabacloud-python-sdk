@@ -13,6 +13,7 @@ class DescribeAccountsResponseBody(DaraModel):
         account_list: main_models.DescribeAccountsResponseBodyAccountList = None,
         request_id: str = None,
     ):
+        # The information about the database accounts.
         self.account_list = account_list
         # The request ID.
         self.request_id = request_id

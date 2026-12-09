@@ -20,78 +20,68 @@ class DescribeSQLPatternsRequest(DaraModel):
         user_name: str = None,
     ):
         # The cluster ID.
-        # 
-        # > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the information about all AnalyticDB for MySQL clusters in a region, including cluster IDs.
+        # > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the details of all AnalyticDB for MySQL clusters in a specified region, including the cluster ID.
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
-        # The end of the time range to query. Specify the time in the ISO 8601 standard in the *yyyy-MM-ddTHH:mm:ssZ* format. The time must be in UTC.
-        # 
+        # The end time of the query. Format: <i>yyyy-MM-ddTHH:mm:ssZ</i> (UTC time).
         # > The end time must be later than the start time.
         # 
         # This parameter is required.
         self.end_time = end_time
-        # The keyword that is used for the query.
+        # The SQL keyword.
         self.keyword = keyword
-        # The language of file titles and error messages. Valid values:
-        # 
-        # *   **zh** (default): simplified Chinese.
-        # *   **en**: English.
-        # *   **ja**: Japanese.
-        # *   **zh-tw**: traditional Chinese.
+        # The language of the file title for downloaded files and some error messages. Valid values:
+        # - **zh**: Simplified Chinese (default).
+        # - **en**: English.
+        # - **ja**: Japanese.
+        # - **zh-tw**: Traditional Chinese.
         self.lang = lang
-        # The order by which to sort query results. Specify the parameter value in the JSON format. Example: `[{"Field":"AverageQueryTime","Type":"Asc"}]`.
+        # Specifies the sorting of the query results by a specified field. The format is a JSON string. Example: `[{"Field":"AverageQueryTime","Type":"Asc"}]`. The parameters are as follows:
+        # - `Field`: the sorting field. Valid values:
+        #     - `PatternCreationTime`: the earliest commit time of the pattern within the query time range.
+        #     - `AverageQueryTime`: the average total time consumed by the pattern within the query time range.
+        #     - `MaxQueryTime`: the maximum total time consumed by the pattern within the query time range.
+        #     - `AverageExecutionTime`: the average time taken to execute the pattern within the query time range.
+        #     - `MaxExecutionTime`: the maximum time taken to execute the pattern within the query time range.
+        #     - `AveragePeakMemory`: the average peak memory of the pattern within the query time range.
+        #     - `MaxPeakMemory`: the maximum peak memory of the pattern within the query time range.
+        #     - `AverageScanSize`: the average amount of data read by the pattern within the query time range.
+        #     - `MaxScanSize`: the maximum amount of data read by the pattern within the query time range.
+        #     - `QueryCount`: the number of executions of the pattern within the query time range.
+        #     - `FailedCount`: the number of failures of the pattern within the query time range.
         # 
-        # *   `Field` specifies the field by which to sort the query results. Valid values:
-        # 
-        #     *   `PatternCreationTime`: the earliest commit time of the SQL pattern within the time range to query.
-        #     *   `AverageQueryTime`: the average total amount of time consumed by the SQL pattern within the time range to query.
-        #     *   `MaxQueryTime`: the maximum total amount of time consumed by the SQL pattern within the time range to query.
-        #     *   `AverageExecutionTime`: the average execution duration of the SQL pattern within the time range to query.
-        #     *   `MaxExecutionTime`: the maximum execution duration of the SQL pattern within the time range to query.
-        #     *   `AveragePeakMemory`: the average peak memory usage of the SQL pattern within the time range to query.
-        #     *   `MaxPeakMemory`: the maximum peak memory usage of the SQL pattern within the time range to query.
-        #     *   `AverageScanSize`: the average amount of data scanned based on the SQL pattern within the time range to query.
-        #     *   `MaxScanSize`: the maximum amount of data scanned based on the SQL pattern within the time range to query.
-        #     *   `QueryCount`: the number of queries performed in association with the SQL pattern within the time range to query.
-        #     *   `FailedCount`: the number of failed queries performed in association with the SQL pattern within the time range to query.
-        # 
-        # *   `Type` specifies the sorting order. Valid values (case-insensitive):
-        # 
-        #     *   `Asc`: ascending order.
-        #     *   `Desc`: descending order.
+        # - `Type`: the sorting order. Valid values (case-insensitive):
+        #     - `Asc`: ascending order.
+        #     - `Desc`: descending order.
         # 
         # This parameter is required.
         self.order = order
-        # The page number. Pages start from page 1.
-        # 
-        # > If you do not specify this parameter, the value **1** is used.
+        # The page number. The value must be a positive integer that does not exceed the maximum value of the Integer data type.
+        # > If you do not specify this parameter, the default value is **1**.
         self.page_number = page_number
         # The number of entries per page. Valid values:
+        # - **30**
+        # - **50**
+        # - **100**
         # 
-        # *   **30**
-        # *   **50**
-        # *   **100**
-        # 
-        # > If you do not specify this parameter, the value **30** is used.
+        # > If you do not specify this parameter, the default value is **30**.
         self.page_size = page_size
-        # The region ID of the cluster.
-        # 
-        # > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+        # The region ID.
+        # > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the regions and zones supported by AnalyticDB for MySQL, including the region ID.
         # 
         # This parameter is required.
         self.region_id = region_id
+        # The hash value of the SQL pattern, which is used to filter specific SQL patterns.
         self.sql_pattern_hash = sql_pattern_hash
-        # The beginning of the time range to query. Specify the time in the ISO 8601 standard in the *yyyy-MM-ddTHH:mm:ssZ* format. The time must be in UTC.
+        # The start time of the query. Format: <i>yyyy-MM-ddTHH:mm:ssZ</i> (UTC time).
         # 
-        # > 
-        # 
-        # *   Only data within the last 14 days can be queried. For example, if the current time is 2021-11-22T12:00:00Z, you can query SQL patterns at a point in time as early as 2021-11-09T12:00:00Z.
-        # 
-        # *   The maximum time range that can be specified is 24 hours.
+        # > - You can only query data from the last 14 days. For example, if the current time is 2021-11-22T12:00:00Z, the earliest data you can query is from 2021-11-09T12:00:00Z.
+        # > - The interval between the start time and the end time of the query cannot exceed 24 hours.
         # 
         # This parameter is required.
         self.start_time = start_time
+        # The username.
         self.user_name = user_name
 
     def validate(self):

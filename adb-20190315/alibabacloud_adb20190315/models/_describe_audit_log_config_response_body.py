@@ -12,12 +12,11 @@ class DescribeAuditLogConfigResponseBody(DaraModel):
         dbcluster_id: str = None,
         request_id: str = None,
     ):
-        # The details about the access denial. This parameter is returned only if Resource Access Management (RAM) permission verification failed.
+        # The details of the access denial. This field is returned only when RAM authentication fails.
         self.access_denied_detail = access_denied_detail
-        # The status of SQL audit. Valid values:
-        # 
-        # *   **on**: SQL audit is enabled.
-        # *   **off**: SQL audit is disabled.
+        # The enabling status of SQL audit. Valid values:
+        # - **on**: SQL audit is enabled.
+        # - **off**: SQL audit is disabled.
         self.audit_log_status = audit_log_status
         # The cluster ID.
         self.dbcluster_id = dbcluster_id

@@ -45,139 +45,129 @@ class CreateDBClusterRequest(DaraModel):
         v_switch_id: str = None,
         zone_id: str = None,
     ):
-        # A reserved parameter.
+        # The reserved parameter. This parameter is not applicable.
         self.backup_set_id = backup_set_id
-        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that it is unique among different requests. The value is case-sensitive and can contain a maximum of 64 ASCII characters in length.
+        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token is case-sensitive and can be up to 64 ASCII characters in length.
         self.client_token = client_token
-        # The computing resources of the cluster. You can use computing resources to compute data. The increase in the computing resources can accelerate data queries. The computing resources are available for Cluster Edition and Basic Edition.
+        # The compute resources that are used for data computing. Increasing compute resources can accelerate data queries. Compute resources are divided into Cluster Edition and Single-node Edition.
+        # - Cluster Edition provides specifications such as 16 cores and 64 GB memory (Cluster Edition), 24 cores and 96 GB memory (Cluster Edition), and 32 cores or more. Cluster Edition supports resource pool isolation, time-based elastic scaling, and tiered storage for hot and cold data.
+        # - Single-node Edition provides specifications such as 8 cores and 32 GB memory, and 16 cores and 64 GB memory (Single-node Edition). Single-node Edition does not provide SLA commitments and requires a long time for fault recovery (approximately 4 to 8 hours). Single-node Edition is not recommended for production environments.
         # 
-        # *   Computing resources for Cluster Edition include 16 cores and 64 GB memory, 24 cores and 96 GB memory, and 32 cores or more. Cluster Edition supports resource isolation, scheduled scaling, and tiered storage of hot and cold data.
-        # *   Computing resources for Basic Edition include 8 cores and 32 GB memory and 16 cores and 64 GB memory. Alibaba Cloud does not provide an SLA guarantee for Basic Edition, and 4 to 8 hours are required for a failover. We recommend that you do not use Basic Edition in production environments.
-        # 
-        # > 
-        # 
-        # *   You can call the [DescribeAvailableResource](https://help.aliyun.com/document_detail/190632.html) operation to query the available computing resources in a region.
-        # 
-        # *   This parameter must be specified when Mode is set to **Flexible**.
+        # > - You can call the [DescribeAvailableResource](https://help.aliyun.com/document_detail/190632.html) operation to query the available compute resources in a specified region.
+        # > - This parameter is required when Mode is set to **Flexible** (elastic mode).
         self.compute_resource = compute_resource
-        # The edition of the cluster. Valid values:
+        # The edition. Valid values:
+        # - **Cluster**: Cluster Edition in reserved mode.
         # 
-        # *   **Cluster**: reserved mode for Cluster Edition
+        # <props="china">
+        # > Cluster Edition in reserved mode is available only in regions in the Chinese mainland and the Singapore region. In the Singapore region, Cluster Edition in reserved mode can be purchased only on a pay-as-you-go basis.
         # 
-        # <!---->
+        # - **MixedStorage**: Cluster Edition in elastic mode (new version).
         # 
-        # *   **MixedStorage**: elastic mode for Cluster Edition
-        # 
-        # >  If the DBClusterCategory parameter is set to Cluster, you must set the Mode parameter to Reserver. If the DBClusterCategory parameter is set to MixedStorage, you must set the Mode parameter to Flexible. Otherwise, the cluster fails to be created.
+        # > If DBClusterCategory is set to Cluster, the Mode parameter must be set to Reserver. If DBClusterCategory is set to MixedStorage, the Mode parameter must be set to Flexible. Otherwise, the cluster fails to be created.
         # 
         # This parameter is required.
         self.dbcluster_category = dbcluster_category
-        # The specification of the cluster. Valid values:
+        # The cluster specifications. Valid values:
         # 
-        # *   **C8**
-        # *   **C32**
+        # - **C8**
+        # - **C32**
         # 
-        # >  This parameter is required if the Mode parameter is set to Reserver.
+        # > This parameter is required when Mode is set to Reserver (reserved mode).
         self.dbcluster_class = dbcluster_class
         # The description of the cluster.
-        # 
-        # *   The description cannot start with `http://` or `https`.
-        # *   The description must be 2 to 256 characters in length.
+        # - It cannot start with `http://` or `https://`.
+        # - It must be 2 to 256 characters in length.
         self.dbcluster_description = dbcluster_description
-        # The network type of the cluster. Set the value to **VPC**.
+        # The network type. Valid value: **VPC**.
         # 
         # This parameter is required.
         self.dbcluster_network_type = dbcluster_network_type
-        # The version of the cluster. Set the value to **3.0**.
+        # The version of the AnalyticDB for MySQL Data Warehouse Edition cluster. Valid value: **3.0**.
         # 
         # This parameter is required.
         self.dbcluster_version = dbcluster_version
-        # The number of node groups. Valid values: 1 to 200 (integer).
-        # 
-        # >  This parameter is required if the Mode parameter is set to Reserver.
+        # The number of node groups. Valid values: 1 to 200. The value must be an integer.
+        # > This parameter is required when Mode is set to Reserver (reserved mode).
         self.dbnode_group_count = dbnode_group_count
-        # The storage capacity of the cluster. Unit: GB.
+        # The storage space of a node. Unit: GB. Valid values:
         # 
-        # *   Valid values when DBClusterClass is set to C8: 100 to 1000
-        # *   Valid values when DBClusterClass is set to C32: 100 to 8000
+        # - If the cluster specifications are C8, valid values are 100 to 1000.
+        # - If the cluster specifications are C32, valid values are 100 to 8000.
         # 
-        # > * This parameter is required if the Mode parameter is set to Reserver.
-        # > * 1000 The storage capacity less than 1,000 GB increases in 100 GB increments. The storage capacity greater than 1,000 GB increases in 1,000 GB increments.
+        # > - This parameter is required when Mode is set to Reserver (reserved mode).
+        # > - The step size is 100 GB for values less than or equal to 1000 GB, and 1000 GB for values greater than 1000 GB.
         self.dbnode_storage = dbnode_storage
-        # Indicates whether disk encryption is enabled. Valid values:
+        # Specifies whether to enable cloud disk encryption. Valid values:
         # 
-        # *   true
-        # *   false
+        # - true: yes.
+        # - false: no.
         self.disk_encryption = disk_encryption
-        # The number of elastic I/O units (EIUs). For more information, see [Elasticity of the storage layer](https://help.aliyun.com/document_detail/189505.html).
+        # The elastic I/O resource (EIU). For more information, see [EIU overview](https://help.aliyun.com/document_detail/189505.html).
         self.elastic_ioresource = elastic_ioresource
         # Specifies whether to enable SSL encryption. Valid values:
         # 
-        # *   **true**
-        # *   **false**
+        # - **true**: enables SSL encryption.
+        # - **false**: disables SSL encryption.
         self.enable_ssl = enable_ssl
-        # A reserved parameter.
+        # The reserved parameter. This parameter is not applicable.
         self.executor_count = executor_count
-        # The Key Management Service (KMS) ID that is used for disk encryption. This parameter takes effect only when DiskEncryption is set to true.
+        # The KMS ID that is used for cloud disk encryption. This parameter takes effect only when DiskEncryption is set to true.
         self.kms_id = kms_id
-        # The mode of the cluster. Valid values:
-        # 
-        # *   **Reserver**: the reserved mode.
-        # *   **Flexible**: the elastic mode.
+        # The mode. Valid values:
+        # - **Reserver**: reserved mode.
+        # - **Flexible**: elastic mode.
         self.mode = mode
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The billing method of the cluster. Valid values:
+        # The billing method. Valid values:
         # 
-        # *   **Postpaid**: pay-as-you-go
-        # *   **Prepaid**: subscription
+        # - **Postpaid**: pay-as-you-go.
+        # - **Prepaid**: subscription.
         # 
         # This parameter is required.
         self.pay_type = pay_type
-        # The subscription type of the subscription cluster. Valid values:
+        # The subscription period of the subscription cluster. Valid values:
+        # - **Year**: yearly subscription.
+        # - **Month**: monthly subscription.
         # 
-        # *   **Year**: subscription on a yearly basis
-        # *   **Month**: subscription on a monthly basis
-        # 
-        # >  This parameter is required if the PayType parameter is set to Prepaid.
+        # > This parameter is required when PayType is set to Prepaid (subscription).
         self.period = period
-        # The region ID of the cluster.
-        # 
-        # >  You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+        # The region ID.
+        # > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the region ID.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The ID of the resource group to which the cluster belongs.
+        # The resource group ID.
         self.resource_group_id = resource_group_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # A reserved parameter.
+        # The reserved parameter. This parameter is not applicable.
         self.restore_time = restore_time
-        # A reserved parameter.
+        # The reserved parameter. This parameter is not applicable.
         self.restore_type = restore_type
-        # A reserved parameter.
+        # The reserved parameter. This parameter is not applicable.
         self.source_dbinstance_name = source_dbinstance_name
-        # A reserved parameter.
+        # The reserved parameter. This parameter is not applicable.
         self.storage_resource = storage_resource
-        # A reserved parameter.
+        # The reserved parameter. This parameter is not applicable.
         self.storage_type = storage_type
-        # The tags to add to the cluster.
+        # The list of tags.
         self.tag = tag
-        # The subscription period of the subscription cluster.
+        # The subscription duration of the subscription cluster. Valid values:
         # 
-        # *   Valid values when Period is set to Year: 1, 2, and 3 (integer)
-        # *   Valid values when Period is set to Month: 1 to 9 (integer)
+        # - If Period is set to Year, valid values are 1, 2, 3, and 5. The value must be an integer.
+        # - If Period is set to Month, valid values are 1 to 11. The value must be an integer.
         # 
-        # > * This parameter is required if the PayType parameter is set to Prepaid.
-        # > * Longer subscription periods offer more savings. Purchasing a cluster for one year is more cost-effective than purchasing the cluster for 10 or 11 months.
+        # > - This parameter is required when PayType is set to Prepaid (subscription).
+        # > - A longer subscription duration provides a larger discount. The actual price of a one-year subscription is more cost-effective than that of a 10-month or 11-month subscription.
         self.used_time = used_time
-        # The virtual private cloud (VPC) ID of the cluster.
+        # The VPC ID.
         self.vpcid = vpcid
-        # The vSwitch ID of the cluster.
+        # The vSwitch ID.
         self.v_switch_id = v_switch_id
-        # The zone ID of the cluster.
-        # 
-        # >  You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent zone list.
+        # The zone ID.
+        # > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the zone ID.
         self.zone_id = zone_id
 
     def validate(self):
@@ -412,13 +402,13 @@ class CreateDBClusterRequestTag(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The key of tag N to add to the cluster. You can use tags to filter clusters. Valid values of N: 1 to 20. The values that you specify for N must be unique and consecutive integers that start from 1. Each value of `Tag.N.Key` is paired with a value of `Tag.N.Value`.
+        # The tag key. You can filter the cluster list by tag. You can specify up to 20 tag key-value pairs. The number n in each tag key-value pair must be different and must be a consecutive integer starting from 1. The value of `Tag.N.Key` corresponds to `Tag.N.Value`.
         # 
-        # >  The tag key can be up to 64 characters in length and cannot start with `aliyun`, `acs:`, `http://`, or `https://`.
+        # > The tag key can be up to 64 characters in length and cannot start with `aliyun`, `acs:`, `http://`, or `https://`.
         self.key = key
-        # The value of tag N to add to the cluster. You can use tags to filter clusters. Valid values of N: 1 to 20. The values that you specify for N must be unique and consecutive integers that start from 1. Each value of `Tag.N.Key` is paired with a value of `Tag.N.Value`.
+        # The tag value. You can filter the cluster list by tag. You can specify up to 20 tag key-value pairs. The number n in each tag key-value pair must be different and must be a consecutive integer starting from 1. The value of `Tag.N.Key` corresponds to `Tag.N.Value`.
         # 
-        # >  The tag value can be up to 64 characters in length and cannot start with `aliyun`, `acs:`, `http://`, or `https://`.
+        # > The tag value can be up to 64 characters in length and cannot start with `aliyun`, `acs:`, `http://`, or `https://`.
         self.value = value
 
     def validate(self):
