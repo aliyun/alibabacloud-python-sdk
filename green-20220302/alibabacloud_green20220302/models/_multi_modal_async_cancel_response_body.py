@@ -13,7 +13,7 @@ class MultiModalAsyncCancelResponseBody(DaraModel):
     ):
         # The return code. A value of 200 indicates success.
         self.code = code
-        # The response message for the request.
+        # The response message for the current request.
         self.msg = msg
         # Id of the request
         self.request_id = request_id

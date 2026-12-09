@@ -10,10 +10,10 @@ class MultiModalAsyncCancelRequest(DaraModel):
         service: str = None,
         service_parameters: str = None,
     ):
-        # The moderation service type. Valid values:
+        # The type of the moderation service. Valid values:
         # audio_stream_security_check
         self.service = service
-        # The parameter set required for the moderation service, in JSON string format.
+        # The set of parameters required by the moderation service, in JSON string format.
         # 
         # taskId: required. The task ID.
         self.service_parameters = service_parameters
