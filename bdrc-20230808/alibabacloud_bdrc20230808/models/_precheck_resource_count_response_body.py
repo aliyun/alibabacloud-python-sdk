@@ -11,7 +11,9 @@ class PrecheckResourceCountResponseBody(DaraModel):
         data: main_models.PrecheckResourceCountResponseBodyData = None,
         request_id: str = None,
     ):
+        # The response data.
         self.data = data
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):
@@ -47,6 +49,7 @@ class PrecheckResourceCountResponseBodyData(DaraModel):
         self,
         task_id: str = None,
     ):
+        # The ID of the asynchronous task.
         self.task_id = task_id
 
     def validate(self):

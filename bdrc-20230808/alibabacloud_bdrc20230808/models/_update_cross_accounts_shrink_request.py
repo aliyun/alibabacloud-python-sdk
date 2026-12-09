@@ -10,7 +10,9 @@ class UpdateCrossAccountsShrinkRequest(DaraModel):
         create_targets_shrink: str = None,
         delete_targets_shrink: str = None,
     ):
+        # The cross-account management relationships to add.
         self.create_targets_shrink = create_targets_shrink
+        # The cross-account management relationships to remove.
         self.delete_targets_shrink = delete_targets_shrink
 
     def validate(self):

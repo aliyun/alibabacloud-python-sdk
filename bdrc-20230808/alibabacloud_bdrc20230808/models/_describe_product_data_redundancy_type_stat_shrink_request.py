@@ -11,12 +11,13 @@ class DescribeProductDataRedundancyTypeStatShrinkRequest(DaraModel):
         resource_category_id: str = None,
         resource_owner_ids_shrink: str = None,
     ):
-        # The type of the cloud service.
+        # The cloud service type.
         # 
         # This parameter is required.
         self.product_type = product_type
-        # The resource category ID.
+        # The resource category ID. Filters the computation results by the specified resource category. If this parameter is not specified, no filtering is applied. Separate multiple resource category IDs with commas (,).
         self.resource_category_id = resource_category_id
+        # The list of resource owner IDs, used in cross-account unified management. Filters the computation results by the specified accounts. If this parameter is not specified, data for the current logon account is returned.
         self.resource_owner_ids_shrink = resource_owner_ids_shrink
 
     def validate(self):

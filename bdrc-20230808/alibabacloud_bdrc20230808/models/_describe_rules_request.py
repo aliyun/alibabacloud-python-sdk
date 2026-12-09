@@ -18,12 +18,13 @@ class DescribeRulesRequest(DaraModel):
     ):
         # The maximum number of entries per page for a paged query. Maximum value: 50. Default value: 10.
         self.max_results = max_results
-        # Specifies whether a next query token exists. Valid values: If NextToken is empty, no more results exist. If NextToken is returned, the value indicates the token for the next query.
+        # The pagination token. Valid values: If NextToken is empty, no next query exists. If NextToken is returned, the value indicates the token for the next query.
         self.next_token = next_token
-        # The resource category ID.
+        # The resource category ID. Filters the resource calculation results by the specified resource category. If this parameter is not specified, no filtering is applied. You can specify multiple resource category IDs separated by commas (,).
         self.resource_category_id = resource_category_id
+        # The list of resource owner IDs, used in cross-account unified management. Filters the resource calculation results by the specified accounts. If this parameter is not specified, data of the current logon account is returned.
         self.resource_owner_ids = resource_owner_ids
-        # The region ID of the resource.
+        # The region ID of the resource. Filters the resource calculation results by the specified region. If this parameter is not specified, no filtering is applied. You can specify multiple region IDs separated by commas (,).
         self.resource_region_id = resource_region_id
         # The resource type.
         self.resource_type = resource_type

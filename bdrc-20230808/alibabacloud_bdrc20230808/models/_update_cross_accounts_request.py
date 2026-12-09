@@ -13,7 +13,9 @@ class UpdateCrossAccountsRequest(DaraModel):
         create_targets: List[main_models.UpdateCrossAccountsRequestCreateTargets] = None,
         delete_targets: List[main_models.UpdateCrossAccountsRequestDeleteTargets] = None,
     ):
+        # The cross-account management relationships to add.
         self.create_targets = create_targets
+        # The cross-account management relationships to remove.
         self.delete_targets = delete_targets
 
     def validate(self):
@@ -65,8 +67,12 @@ class UpdateCrossAccountsRequestDeleteTargets(DaraModel):
         target_id: str = None,
         target_type: str = None,
     ):
+        # The ID of the cross-account management target.
+        # 
         # This parameter is required.
         self.target_id = target_id
+        # The type of the cross-account management target.
+        # 
         # This parameter is required.
         self.target_type = target_type
 
@@ -102,8 +108,12 @@ class UpdateCrossAccountsRequestCreateTargets(DaraModel):
         target_id: str = None,
         target_type: str = None,
     ):
+        # The ID of the cross-account management target.
+        # 
         # This parameter is required.
         self.target_id = target_id
+        # The type of the cross-account management target.
+        # 
         # This parameter is required.
         self.target_type = target_type
 

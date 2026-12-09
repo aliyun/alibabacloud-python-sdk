@@ -11,9 +11,9 @@ class CheckRulesResponseBody(DaraModel):
         data: main_models.CheckRulesResponseBodyData = None,
         request_id: str = None,
     ):
-        # The returned data.
+        # The response data.
         self.data = data
-        # The unique ID of the request.
+        # The unique identifier of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -51,7 +51,7 @@ class CheckRulesResponseBodyData(DaraModel):
         self,
         task_id: str = None,
     ):
-        # The unique ID of the asynchronous task.
+        # The unique identifier of the asynchronous task.
         self.task_id = task_id
 
     def validate(self):

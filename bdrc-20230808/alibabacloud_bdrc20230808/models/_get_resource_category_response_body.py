@@ -13,7 +13,7 @@ class GetResourceCategoryResponseBody(DaraModel):
         data: main_models.GetResourceCategoryResponseBodyData = None,
         request_id: str = None,
     ):
-        # The returned data.
+        # The response data.
         self.data = data
         # The unique ID of the request.
         self.request_id = request_id
@@ -57,23 +57,21 @@ class GetResourceCategoryResponseBodyData(DaraModel):
         resource_matcher: str = None,
         resource_type: str = None,
     ):
-        # Applicable product type. If empty, matches all products.
+        # The applicable product type. An empty value indicates that all products are matched.
         self.product_type = product_type
-        # Resource category ID, globally unique.
+        # The globally unique ID of the resource category.
         self.resource_category_id = resource_category_id
-        # Resource name, unique within the namespace.
+        # The name of the resource category. The name is unique within a namespace.
         self.resource_category_name = resource_category_name
-        # Resource category type. Valid values:
-        # 
-        # - DEFAULT: default group, created by the system, cannot be deleted.
-        # 
-        # - CUSTOM: custom group, can be deleted.
+        # The type of the resource category. Valid values:
+        # - DEFAULT: The default group. It is created by the system and cannot be deleted.
+        # - CUSTOM: The custom group. It can be deleted.
         self.resource_category_type = resource_category_type
-        # Number of resources by type.
+        # The resource count of each type.
         self.resource_count = resource_count
-        # Resource matcher. If empty, no resources are matched.
+        # The resource matcher. An empty value indicates that no resources are matched.
         self.resource_matcher = resource_matcher
-        # Applicable resource type. If empty, matches all resources.
+        # The applicable resource type. An empty value indicates that all resources are matched.
         self.resource_type = resource_type
 
     def validate(self):
@@ -146,9 +144,9 @@ class GetResourceCategoryResponseBodyDataResourceCount(DaraModel):
         count: int = None,
         resource_type: str = None,
     ):
-        # Number of resources by type.
+        # The resource count of each type.
         self.count = count
-        # Resource type.
+        # The type of the resource.
         self.resource_type = resource_type
 
     def validate(self):

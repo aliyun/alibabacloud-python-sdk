@@ -1,3 +1,21 @@
+2026-12-09 Version: 2.3.0
+- Support API ArchiveAgentSession.
+- Support API CreateAgentSession.
+- Support API DeleteAgentSession.
+- Support API GenerateAgentFileDownloadLink.
+- Support API GetAgentSession.
+- Support API GetBdrcAgentService.
+- Support API InterruptAgentSession.
+- Support API ListAgentEvents.
+- Support API ListAgentSessions.
+- Support API ListAgentSkills.
+- Support API OpenBdrcAgentService.
+- Support API SendAgentMessage.
+- Support API StreamAgentEvents.
+- Support API SubmitAgentToolResult.
+- Support API UpdateAgentSession.
+
+
 2026-08-08 Version: 2.2.0
 - Support API EnableCrossAccountManagement.
 - Support API ListCrossAccounts.

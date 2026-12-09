@@ -9,7 +9,7 @@ class EnableCheckResourceRequest(DaraModel):
         self,
         resource_arn: str = None,
     ):
-        # Unique resource identity.
+        # The unique identifier of the resource.
         # 
         # This parameter is required.
         self.resource_arn = resource_arn

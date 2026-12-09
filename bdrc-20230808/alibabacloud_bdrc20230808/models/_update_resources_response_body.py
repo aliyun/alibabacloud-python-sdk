@@ -11,9 +11,9 @@ class UpdateResourcesResponseBody(DaraModel):
         data: main_models.UpdateResourcesResponseBodyData = None,
         request_id: str = None,
     ):
-        # The returned data.
+        # The response data.
         self.data = data
-        # The unique identity of the request.
+        # The unique identifier of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -49,7 +49,7 @@ class UpdateResourcesResponseBodyData(DaraModel):
         self,
         task_id: str = None,
     ):
-        # The unique identity of the asynchronous task.
+        # The unique identifier of the asynchronous task.
         self.task_id = task_id
 
     def validate(self):

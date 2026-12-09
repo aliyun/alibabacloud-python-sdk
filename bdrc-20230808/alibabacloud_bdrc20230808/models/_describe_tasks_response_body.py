@@ -15,7 +15,7 @@ class DescribeTasksResponseBody(DaraModel):
     ):
         # The returned data.
         self.data = data
-        # The unique ID of the request.
+        # The unique identifier of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -54,13 +54,13 @@ class DescribeTasksResponseBodyData(DaraModel):
         next_token: str = None,
         total_count: int = None,
     ):
-        # The list of tasks.
+        # The collection of records returned in this request.
         self.content = content
-        # The maximum number of entries returned per page.
+        # The maximum number of records returned in this request.
         self.max_results = max_results
-        # The pagination token used to retrieve the next page of results. If this parameter is empty, no more results are available.
+        # The position to which the current call has read. An empty value indicates that all data has been read.
         self.next_token = next_token
-        # The total number of entries matching the request criteria. This parameter is optional and is not returned by default.
+        # The total number of records that match the request conditions. This is an optional parameter and may not be returned by default.
         self.total_count = total_count
 
     def validate(self):
@@ -128,19 +128,19 @@ class DescribeTasksResponseBodyDataContent(DaraModel):
         task_status: str = None,
         task_type: str = None,
     ):
-        # The task\\"s completion time, represented as a Unix timestamp in seconds.
+        # The task completion time in UNIX timestamp format. Unit: seconds.
         self.complete_time = complete_time
-        # The error message returned if the task fails.
+        # The error message returned when the call fails.
         self.error_message = error_message
-        # The execution ID. This parameter is currently unused and returns an empty string.
+        # The execution ID. This field is not currently used and returns an empty value.
         self.execution_id = execution_id
-        # The task\\"s expiration time, represented as a Unix timestamp in seconds.
+        # The expiration time in UNIX timestamp format. Unit: seconds.
         self.expire_time = expire_time
-        # The progress of the task, ranging from 0 to 10,000.
+        # The progress (0 to 10000).
         self.progress = progress
         # The request ID.
         self.request_id = request_id
-        # The task\\"s start time, represented as a Unix timestamp in seconds.
+        # The start time in UNIX timestamp format. Unit: seconds.
         self.start_time = start_time
         # The task description.
         self.task_description = task_description
@@ -150,13 +150,13 @@ class DescribeTasksResponseBodyDataContent(DaraModel):
         self.task_id = task_id
         # The task name.
         self.task_name = task_name
-        # The task priority. Valid values: `HIGH` (high-priority, for user-initiated tasks) and `LOW` (low-priority, for background tasks).
+        # The task priority.
         self.task_priority = task_priority
-        # The result of the task.
+        # The task execution result.
         self.task_result = task_result
-        # The task status. Valid values: `CREATED`, `RUNNING`, `COMPLETE`, `FAILED`, `EXPIRED`, and `CANCELED`.
+        # The task status.
         self.task_status = task_status
-        # The task type. Valid values: `TEST`, `UPDATE_RESOURCES`, and `CHECK_RULES`.
+        # The task type.
         self.task_type = task_type
 
     def validate(self):

@@ -14,17 +14,17 @@ class ListMessagesRequest(DaraModel):
         message_type: str = None,
         next_token: str = None,
     ):
-        # The maximum number of records to return in this request.
+        # The maximum number of records returned in this request.
         self.max_results = max_results
         # The message level.
         self.message_level = message_level
-        # Filters messages with a time earlier than the specified value.
+        # Filters messages with a time earlier than the specified value. UNIX timestamp. Unit: seconds.
         self.message_time_earlier_than = message_time_earlier_than
-        # Filters messages with a time later than the specified value.
+        # Filters messages with a time later than the specified value. UNIX timestamp. Unit: seconds.
         self.message_time_later_than = message_time_later_than
         # The message type.
         self.message_type = message_type
-        # The pagination token. If there is a next page, this field has a return value. This parameter indicates that there is a next page as long as data is returned. You can use the returned NextToken as a request parameter to obtain the next page of data until Null is returned, which indicates that all data has been retrieved.
+        # The pagination token. If there is a next page, this field has a return value. As long as this parameter returns data, there is a next page. You can use the returned NextToken as a request parameter to obtain the next page of data until the return value is Null, which indicates that all data has been retrieved.
         self.next_token = next_token
 
     def validate(self):

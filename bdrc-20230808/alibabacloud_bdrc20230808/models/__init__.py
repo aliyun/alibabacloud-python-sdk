@@ -2,11 +2,19 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
+from ._agent_event_content import AgentEventContent
+from ._agent_event_stop_reason import AgentEventStopReason
+from ._archive_agent_session_request import ArchiveAgentSessionRequest
+from ._archive_agent_session_response_body import ArchiveAgentSessionResponseBody
+from ._archive_agent_session_response import ArchiveAgentSessionResponse
 from ._check_rules_request import CheckRulesRequest
 from ._check_rules_response_body import CheckRulesResponseBody
 from ._check_rules_response import CheckRulesResponse
 from ._close_bdrc_service_response_body import CloseBdrcServiceResponseBody
 from ._close_bdrc_service_response import CloseBdrcServiceResponse
+from ._create_agent_session_request import CreateAgentSessionRequest
+from ._create_agent_session_response_body import CreateAgentSessionResponseBody
+from ._create_agent_session_response import CreateAgentSessionResponse
 from ._create_protection_policy_request import CreateProtectionPolicyRequest
 from ._create_protection_policy_shrink_request import CreateProtectionPolicyShrinkRequest
 from ._create_protection_policy_response_body import CreateProtectionPolicyResponseBody
@@ -14,6 +22,9 @@ from ._create_protection_policy_response import CreateProtectionPolicyResponse
 from ._create_resource_category_request import CreateResourceCategoryRequest
 from ._create_resource_category_response_body import CreateResourceCategoryResponseBody
 from ._create_resource_category_response import CreateResourceCategoryResponse
+from ._delete_agent_session_request import DeleteAgentSessionRequest
+from ._delete_agent_session_response_body import DeleteAgentSessionResponseBody
+from ._delete_agent_session_response import DeleteAgentSessionResponse
 from ._delete_protection_policy_request import DeleteProtectionPolicyRequest
 from ._delete_protection_policy_response_body import DeleteProtectionPolicyResponseBody
 from ._delete_protection_policy_response import DeleteProtectionPolicyResponse
@@ -66,6 +77,15 @@ from ._enable_check_resource_response import EnableCheckResourceResponse
 from ._enable_cross_account_management_request import EnableCrossAccountManagementRequest
 from ._enable_cross_account_management_response_body import EnableCrossAccountManagementResponseBody
 from ._enable_cross_account_management_response import EnableCrossAccountManagementResponse
+from ._generate_agent_file_download_link_request import GenerateAgentFileDownloadLinkRequest
+from ._generate_agent_file_download_link_response_body import GenerateAgentFileDownloadLinkResponseBody
+from ._generate_agent_file_download_link_response import GenerateAgentFileDownloadLinkResponse
+from ._get_agent_session_request import GetAgentSessionRequest
+from ._get_agent_session_response_body import GetAgentSessionResponseBody
+from ._get_agent_session_response import GetAgentSessionResponse
+from ._get_bdrc_agent_service_request import GetBdrcAgentServiceRequest
+from ._get_bdrc_agent_service_response_body import GetBdrcAgentServiceResponseBody
+from ._get_bdrc_agent_service_response import GetBdrcAgentServiceResponse
 from ._get_bdrc_service_response_body import GetBdrcServiceResponseBody
 from ._get_bdrc_service_response import GetBdrcServiceResponse
 from ._get_message_request import GetMessageRequest
@@ -77,6 +97,18 @@ from ._get_protection_policy_response import GetProtectionPolicyResponse
 from ._get_resource_category_request import GetResourceCategoryRequest
 from ._get_resource_category_response_body import GetResourceCategoryResponseBody
 from ._get_resource_category_response import GetResourceCategoryResponse
+from ._interrupt_agent_session_request import InterruptAgentSessionRequest
+from ._interrupt_agent_session_response_body import InterruptAgentSessionResponseBody
+from ._interrupt_agent_session_response import InterruptAgentSessionResponse
+from ._list_agent_events_request import ListAgentEventsRequest
+from ._list_agent_events_response_body import ListAgentEventsResponseBody
+from ._list_agent_events_response import ListAgentEventsResponse
+from ._list_agent_sessions_request import ListAgentSessionsRequest
+from ._list_agent_sessions_response_body import ListAgentSessionsResponseBody
+from ._list_agent_sessions_response import ListAgentSessionsResponse
+from ._list_agent_skills_request import ListAgentSkillsRequest
+from ._list_agent_skills_response_body import ListAgentSkillsResponseBody
+from ._list_agent_skills_response import ListAgentSkillsResponse
 from ._list_cross_accounts_request import ListCrossAccountsRequest
 from ._list_cross_accounts_response_body import ListCrossAccountsResponseBody
 from ._list_cross_accounts_response import ListCrossAccountsResponse
@@ -92,12 +124,27 @@ from ._list_protection_policy_applications_response import ListProtectionPolicyA
 from ._list_resource_categories_request import ListResourceCategoriesRequest
 from ._list_resource_categories_response_body import ListResourceCategoriesResponseBody
 from ._list_resource_categories_response import ListResourceCategoriesResponse
+from ._open_bdrc_agent_service_request import OpenBdrcAgentServiceRequest
+from ._open_bdrc_agent_service_response_body import OpenBdrcAgentServiceResponseBody
+from ._open_bdrc_agent_service_response import OpenBdrcAgentServiceResponse
 from ._open_bdrc_service_response_body import OpenBdrcServiceResponseBody
 from ._open_bdrc_service_response import OpenBdrcServiceResponse
 from ._precheck_resource_count_request import PrecheckResourceCountRequest
 from ._precheck_resource_count_shrink_request import PrecheckResourceCountShrinkRequest
 from ._precheck_resource_count_response_body import PrecheckResourceCountResponseBody
 from ._precheck_resource_count_response import PrecheckResourceCountResponse
+from ._send_agent_message_request import SendAgentMessageRequest
+from ._send_agent_message_response_body import SendAgentMessageResponseBody
+from ._send_agent_message_response import SendAgentMessageResponse
+from ._stream_agent_events_request import StreamAgentEventsRequest
+from ._stream_agent_events_response_body import StreamAgentEventsResponseBody
+from ._stream_agent_events_response import StreamAgentEventsResponse
+from ._submit_agent_tool_result_request import SubmitAgentToolResultRequest
+from ._submit_agent_tool_result_response_body import SubmitAgentToolResultResponseBody
+from ._submit_agent_tool_result_response import SubmitAgentToolResultResponse
+from ._update_agent_session_request import UpdateAgentSessionRequest
+from ._update_agent_session_response_body import UpdateAgentSessionResponseBody
+from ._update_agent_session_response import UpdateAgentSessionResponse
 from ._update_cross_accounts_request import UpdateCrossAccountsRequest
 from ._update_cross_accounts_shrink_request import UpdateCrossAccountsShrinkRequest
 from ._update_cross_accounts_response_body import UpdateCrossAccountsResponseBody
@@ -113,6 +160,7 @@ from ._update_resources_request import UpdateResourcesRequest
 from ._update_resources_response_body import UpdateResourcesResponseBody
 from ._update_resources_response import UpdateResourcesResponse
 from ._check_rules_response_body import CheckRulesResponseBodyData
+from ._create_agent_session_response_body import CreateAgentSessionResponseBodyData
 from ._create_protection_policy_request import CreateProtectionPolicyRequestSubProtectionPolicies
 from ._create_protection_policy_response_body import CreateProtectionPolicyResponseBodyData
 from ._create_resource_category_response_body import CreateResourceCategoryResponseBodyData
@@ -135,12 +183,21 @@ from ._describe_tasks_response_body import DescribeTasksResponseBodyDataContent
 from ._describe_tasks_response_body import DescribeTasksResponseBodyData
 from ._describe_top_risky_resources_response_body import DescribeTopRiskyResourcesResponseBodyDataContent
 from ._describe_top_risky_resources_response_body import DescribeTopRiskyResourcesResponseBodyData
+from ._generate_agent_file_download_link_response_body import GenerateAgentFileDownloadLinkResponseBodyData
+from ._get_agent_session_response_body import GetAgentSessionResponseBodyData
+from ._get_bdrc_agent_service_response_body import GetBdrcAgentServiceResponseBodyData
 from ._get_bdrc_service_response_body import GetBdrcServiceResponseBodyData
 from ._get_message_response_body import GetMessageResponseBodyData
 from ._get_protection_policy_response_body import GetProtectionPolicyResponseBodyDataSubProtectionPolicies
 from ._get_protection_policy_response_body import GetProtectionPolicyResponseBodyData
 from ._get_resource_category_response_body import GetResourceCategoryResponseBodyDataResourceCount
 from ._get_resource_category_response_body import GetResourceCategoryResponseBodyData
+from ._list_agent_events_response_body import ListAgentEventsResponseBodyDataContent
+from ._list_agent_events_response_body import ListAgentEventsResponseBodyData
+from ._list_agent_sessions_response_body import ListAgentSessionsResponseBodyDataContent
+from ._list_agent_sessions_response_body import ListAgentSessionsResponseBodyData
+from ._list_agent_skills_response_body import ListAgentSkillsResponseBodyDataContent
+from ._list_agent_skills_response_body import ListAgentSkillsResponseBodyData
 from ._list_cross_accounts_response_body import ListCrossAccountsResponseBodyDataContent
 from ._list_cross_accounts_response_body import ListCrossAccountsResponseBodyData
 from ._list_messages_response_body import ListMessagesResponseBodyDataContent
@@ -158,6 +215,10 @@ from ._list_resource_categories_response_body import ListResourceCategoriesRespo
 from ._list_resource_categories_response_body import ListResourceCategoriesResponseBodyData
 from ._precheck_resource_count_request import PrecheckResourceCountRequestTagResourceMatchers
 from ._precheck_resource_count_response_body import PrecheckResourceCountResponseBodyData
+from ._send_agent_message_response_body import SendAgentMessageResponseBodyData
+from ._stream_agent_events_response_body import StreamAgentEventsResponseBodyDelta
+from ._submit_agent_tool_result_response_body import SubmitAgentToolResultResponseBodyDataContent
+from ._submit_agent_tool_result_response_body import SubmitAgentToolResultResponseBodyData
 from ._update_cross_accounts_request import UpdateCrossAccountsRequestCreateTargets
 from ._update_cross_accounts_request import UpdateCrossAccountsRequestDeleteTargets
 from ._update_cross_accounts_response_body import UpdateCrossAccountsResponseBodyData
@@ -165,11 +226,19 @@ from ._update_protection_policy_request import UpdateProtectionPolicyRequestSubP
 from ._update_resources_response_body import UpdateResourcesResponseBodyData
 
 __all__ = [
+    AgentEventContent,
+    AgentEventStopReason,
+    ArchiveAgentSessionRequest,
+    ArchiveAgentSessionResponseBody,
+    ArchiveAgentSessionResponse,
     CheckRulesRequest,
     CheckRulesResponseBody,
     CheckRulesResponse,
     CloseBdrcServiceResponseBody,
     CloseBdrcServiceResponse,
+    CreateAgentSessionRequest,
+    CreateAgentSessionResponseBody,
+    CreateAgentSessionResponse,
     CreateProtectionPolicyRequest,
     CreateProtectionPolicyShrinkRequest,
     CreateProtectionPolicyResponseBody,
@@ -177,6 +246,9 @@ __all__ = [
     CreateResourceCategoryRequest,
     CreateResourceCategoryResponseBody,
     CreateResourceCategoryResponse,
+    DeleteAgentSessionRequest,
+    DeleteAgentSessionResponseBody,
+    DeleteAgentSessionResponse,
     DeleteProtectionPolicyRequest,
     DeleteProtectionPolicyResponseBody,
     DeleteProtectionPolicyResponse,
@@ -229,6 +301,15 @@ __all__ = [
     EnableCrossAccountManagementRequest,
     EnableCrossAccountManagementResponseBody,
     EnableCrossAccountManagementResponse,
+    GenerateAgentFileDownloadLinkRequest,
+    GenerateAgentFileDownloadLinkResponseBody,
+    GenerateAgentFileDownloadLinkResponse,
+    GetAgentSessionRequest,
+    GetAgentSessionResponseBody,
+    GetAgentSessionResponse,
+    GetBdrcAgentServiceRequest,
+    GetBdrcAgentServiceResponseBody,
+    GetBdrcAgentServiceResponse,
     GetBdrcServiceResponseBody,
     GetBdrcServiceResponse,
     GetMessageRequest,
@@ -240,6 +321,18 @@ __all__ = [
     GetResourceCategoryRequest,
     GetResourceCategoryResponseBody,
     GetResourceCategoryResponse,
+    InterruptAgentSessionRequest,
+    InterruptAgentSessionResponseBody,
+    InterruptAgentSessionResponse,
+    ListAgentEventsRequest,
+    ListAgentEventsResponseBody,
+    ListAgentEventsResponse,
+    ListAgentSessionsRequest,
+    ListAgentSessionsResponseBody,
+    ListAgentSessionsResponse,
+    ListAgentSkillsRequest,
+    ListAgentSkillsResponseBody,
+    ListAgentSkillsResponse,
     ListCrossAccountsRequest,
     ListCrossAccountsResponseBody,
     ListCrossAccountsResponse,
@@ -255,12 +348,27 @@ __all__ = [
     ListResourceCategoriesRequest,
     ListResourceCategoriesResponseBody,
     ListResourceCategoriesResponse,
+    OpenBdrcAgentServiceRequest,
+    OpenBdrcAgentServiceResponseBody,
+    OpenBdrcAgentServiceResponse,
     OpenBdrcServiceResponseBody,
     OpenBdrcServiceResponse,
     PrecheckResourceCountRequest,
     PrecheckResourceCountShrinkRequest,
     PrecheckResourceCountResponseBody,
     PrecheckResourceCountResponse,
+    SendAgentMessageRequest,
+    SendAgentMessageResponseBody,
+    SendAgentMessageResponse,
+    StreamAgentEventsRequest,
+    StreamAgentEventsResponseBody,
+    StreamAgentEventsResponse,
+    SubmitAgentToolResultRequest,
+    SubmitAgentToolResultResponseBody,
+    SubmitAgentToolResultResponse,
+    UpdateAgentSessionRequest,
+    UpdateAgentSessionResponseBody,
+    UpdateAgentSessionResponse,
     UpdateCrossAccountsRequest,
     UpdateCrossAccountsShrinkRequest,
     UpdateCrossAccountsResponseBody,
@@ -276,6 +384,7 @@ __all__ = [
     UpdateResourcesResponseBody,
     UpdateResourcesResponse,
     CheckRulesResponseBodyData,
+    CreateAgentSessionResponseBodyData,
     CreateProtectionPolicyRequestSubProtectionPolicies,
     CreateProtectionPolicyResponseBodyData,
     CreateResourceCategoryResponseBodyData,
@@ -298,12 +407,21 @@ __all__ = [
     DescribeTasksResponseBodyData,
     DescribeTopRiskyResourcesResponseBodyDataContent,
     DescribeTopRiskyResourcesResponseBodyData,
+    GenerateAgentFileDownloadLinkResponseBodyData,
+    GetAgentSessionResponseBodyData,
+    GetBdrcAgentServiceResponseBodyData,
     GetBdrcServiceResponseBodyData,
     GetMessageResponseBodyData,
     GetProtectionPolicyResponseBodyDataSubProtectionPolicies,
     GetProtectionPolicyResponseBodyData,
     GetResourceCategoryResponseBodyDataResourceCount,
     GetResourceCategoryResponseBodyData,
+    ListAgentEventsResponseBodyDataContent,
+    ListAgentEventsResponseBodyData,
+    ListAgentSessionsResponseBodyDataContent,
+    ListAgentSessionsResponseBodyData,
+    ListAgentSkillsResponseBodyDataContent,
+    ListAgentSkillsResponseBodyData,
     ListCrossAccountsResponseBodyDataContent,
     ListCrossAccountsResponseBodyData,
     ListMessagesResponseBodyDataContent,
@@ -321,6 +439,10 @@ __all__ = [
     ListResourceCategoriesResponseBodyData,
     PrecheckResourceCountRequestTagResourceMatchers,
     PrecheckResourceCountResponseBodyData,
+    SendAgentMessageResponseBodyData,
+    StreamAgentEventsResponseBodyDelta,
+    SubmitAgentToolResultResponseBodyDataContent,
+    SubmitAgentToolResultResponseBodyData,
     UpdateCrossAccountsRequestCreateTargets,
     UpdateCrossAccountsRequestDeleteTargets,
     UpdateCrossAccountsResponseBodyData,

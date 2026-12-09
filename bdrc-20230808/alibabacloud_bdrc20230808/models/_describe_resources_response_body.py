@@ -13,9 +13,9 @@ class DescribeResourcesResponseBody(DaraModel):
         data: main_models.DescribeResourcesResponseBodyData = None,
         request_id: str = None,
     ):
-        # The response data.
+        # The returned data.
         self.data = data
-        # The request ID.
+        # The unique identifier of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -54,13 +54,13 @@ class DescribeResourcesResponseBodyData(DaraModel):
         next_token: str = None,
         total_count: int = None,
     ):
-        # The list of returned resources.
+        # The collection of records returned in this request.
         self.content = content
-        # The maximum number of resources to return on each page.
+        # The maximum number of records returned in this request.
         self.max_results = max_results
-        # The pagination token to retrieve the next page of results. If this parameter is empty, all results have been returned.
+        # The position from which the current call starts reading. An empty value indicates that all data has been read.
         self.next_token = next_token
-        # The total number of resources that match the query criteria. This parameter is optional and is not returned by default.
+        # The total number of records that match the request conditions. This parameter is optional and may not be returned by default.
         self.total_count = total_count
 
     def validate(self):
@@ -137,53 +137,53 @@ class DescribeResourcesResponseBodyDataContent(DaraModel):
         vpc_id: str = None,
         zone_id: str = None,
     ):
-        # The amount of data in the Archive storage class.
+        # The data volume of the Archive storage type.
         self.archive_data_size = archive_data_size
         # The number of failed check items.
         self.check_failed_count = check_failed_count
-        # The amount of data in the Cold Archive storage class.
+        # The data volume of the Cold Archive storage type.
         self.cold_archive_data_size = cold_archive_data_size
-        # The UNIX timestamp that indicates when the resource was created.
+        # The creation time of the resource. This value is a UNIX timestamp in seconds.
         self.create_time = create_time
         # The data redundancy type.
         self.data_redundancy_type = data_redundancy_type
-        # Indicates whether data protection scoring is enabled for the resource.
+        # Indicates whether data protection score assessment is enabled.
         self.enable_check = enable_check
-        # The amount of data in the Infrequent Access (IA) storage class.
+        # The data volume of the Infrequent Access storage type.
         self.ia_data_size = ia_data_size
-        # The type of the cloud service.
+        # The cloud product type.
         self.product_type = product_type
-        # The data protection score of the resource.
+        # The resource protection score.
         self.protection_score = protection_score
-        # The UNIX timestamp that indicates when the score was last updated.
+        # The time when the protection score was last updated. This value is a UNIX timestamp in seconds.
         self.protection_score_updated_time = protection_score_updated_time
-        # The region ID.
+        # The region.
         self.region_id = region_id
-        # The unique resource ARN.
+        # The resource ARN (globally unique).
         self.resource_arn = resource_arn
-        # The resource ID.
+        # The unique identifier of the resource.
         self.resource_id = resource_id
-        # The name of the resource.
+        # The resource name.
         self.resource_name = resource_name
         # The resource owner ID.
         self.resource_owner_id = resource_owner_id
         # The resource type.
         self.resource_type = resource_type
-        # The number of check items with potential risks.
+        # The number of check items with risks.
         self.risk_count = risk_count
-        # The amount of data in the Standard storage class.
+        # The data volume of the Standard storage type.
         self.standard_data_size = standard_data_size
         # The resource status.
         self.status = status
-        # The storage class of the resource.
+        # The data storage class.
         self.storage_class = storage_class
-        # The total amount of data.
+        # The total data volume.
         self.total_data_size = total_data_size
-        # The vSwitch ID.
+        # The ID of the vSwitch.
         self.v_switch_id = v_switch_id
-        # The VPC ID.
+        # The ID of the VPC.
         self.vpc_id = vpc_id
-        # The zone ID.
+        # The zone.
         self.zone_id = zone_id
 
     def validate(self):

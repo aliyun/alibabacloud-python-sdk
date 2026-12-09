@@ -15,7 +15,7 @@ class ListResourceCategoriesResponseBody(DaraModel):
     ):
         # The returned data.
         self.data = data
-        # The unique ID of the request.
+        # The unique identifier of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -56,11 +56,11 @@ class ListResourceCategoriesResponseBodyData(DaraModel):
     ):
         # The collection of records returned in this request.
         self.content = content
-        # The maximum number of records returned in this request.
+        # The maximum number of records to return in this request.
         self.max_results = max_results
-        # Indicates the position where the current call returns data from. An empty value indicates that all data has been read.
+        # The position to which the current call has read. An empty value indicates that all data has been read.
         self.next_token = next_token
-        # The total number of data entries under the current request conditions. This parameter is optional and can be left unspecified by default.
+        # The total number of records that match the request criteria. This parameter is optional and may not be returned by default.
         self.total_count = total_count
 
     def validate(self):
@@ -120,23 +120,21 @@ class ListResourceCategoriesResponseBodyDataContent(DaraModel):
         resource_matcher: str = None,
         resource_type: str = None,
     ):
-        # The applicable product type. If this parameter is empty, all products are matched.
+        # The applicable product type. If empty, all products are matched.
         self.product_type = product_type
         # The resource category ID, which is globally unique.
         self.resource_category_id = resource_category_id
         # The resource name, which is unique within the namespace.
         self.resource_category_name = resource_category_name
         # The resource category type. Valid values:
-        # 
-        # - DEFAULT: default group created by the system, cannot be deleted.
-        # 
-        # - CUSTOM: custom group, can be deleted.
+        # - DEFAULT: a default group that is created by the system and cannot be deleted.
+        # - CUSTOM: a custom group that can be deleted.
         self.resource_category_type = resource_category_type
-        # The number of resources of each type.
+        # The resource count for each resource type.
         self.resource_count = resource_count
-        # The resource matcher. If this parameter is empty, no resources are matched.
+        # The resource matcher. If empty, no resources are matched.
         self.resource_matcher = resource_matcher
-        # The applicable resource type. If this parameter is empty, all resources are matched.
+        # The applicable resource type. If empty, all resources are matched.
         self.resource_type = resource_type
 
     def validate(self):
@@ -209,7 +207,7 @@ class ListResourceCategoriesResponseBodyDataContentResourceCount(DaraModel):
         count: int = None,
         resource_type: str = None,
     ):
-        # The number of resources of each type.
+        # The resource count for each resource type.
         self.count = count
         # The resource type.
         self.resource_type = resource_type

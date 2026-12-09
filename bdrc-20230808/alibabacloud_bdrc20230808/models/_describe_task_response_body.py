@@ -13,7 +13,7 @@ class DescribeTaskResponseBody(DaraModel):
     ):
         # The returned data.
         self.data = data
-        # The ID of the request.
+        # The unique identifier of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -63,35 +63,35 @@ class DescribeTaskResponseBodyData(DaraModel):
         task_status: str = None,
         task_type: str = None,
     ):
-        # The completion time, formatted as a Unix timestamp in seconds.
+        # The task completion time. This value is a UNIX timestamp in seconds.
         self.complete_time = complete_time
-        # The error message returned if the task fails.
+        # The error message if the task fails.
         self.error_message = error_message
-        # The execution ID. This parameter is deprecated and always returns an empty string.
+        # The execution ID. This parameter is not currently used and returns an empty value.
         self.execution_id = execution_id
-        # The expiration time, formatted as a Unix timestamp in seconds.
+        # The expiration time. This value is a UNIX timestamp in seconds.
         self.expire_time = expire_time
-        # The task\\"s progress, measured on a scale of 0 to 10,000.
+        # The progress (0 - 10000).
         self.progress = progress
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # The start time, formatted as a Unix timestamp in seconds.
+        # The start time. This value is a UNIX timestamp in seconds.
         self.start_time = start_time
         # The task description.
         self.task_description = task_description
-        # The details of the task execution.
+        # The detailed information about the task execution.
         self.task_detail = task_detail
-        # The ID of the task.
+        # The task ID.
         self.task_id = task_id
         # The task name.
         self.task_name = task_name
-        # The task priority. Valid values: `HIGH` (typically for user-initiated tasks) and `LOW` (typically for background tasks).
+        # The task priority.
         self.task_priority = task_priority
-        # The result of the task.
+        # The task execution result.
         self.task_result = task_result
-        # The status of the task. Valid values: `CREATED` (Created), `RUNNING` (Running), `COMPLETE` (Completed), `FAILED` (Failed), `EXPIRED` (Expired), and `CANCELED` (Canceled).
+        # The task status.
         self.task_status = task_status
-        # The task type. Valid values: `UPDATE_RESOURCES` (updates resources and their statuses) and `CHECK_RULES`.
+        # The task type.
         self.task_type = task_type
 
     def validate(self):

@@ -15,7 +15,7 @@ class ListProtectionPolicyApplicationsResponseBody(DaraModel):
     ):
         # The response data.
         self.data = data
-        # The request ID.
+        # The unique identifier of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -56,11 +56,11 @@ class ListProtectionPolicyApplicationsResponseBodyData(DaraModel):
     ):
         # The response content.
         self.content = content
-        # The maximum number of results to return.
+        # The maximum number of results requested.
         self.max_results = max_results
-        # The pagination token for retrieving the next page of results. If this parameter is empty, all results have been returned.
+        # The pagination token.
         self.next_token = next_token
-        # The total number of entries.
+        # The total number of results.
         self.total_count = total_count
 
     def validate(self):
@@ -124,26 +124,27 @@ class ListProtectionPolicyApplicationsResponseBodyDataContent(DaraModel):
         sub_protection_policy_type: str = None,
         task_id: str = None,
     ):
-        # The error details, returned when the application fails.
+        # The error message.
         self.apply_detail = apply_detail
-        # The policy application status.
+        # The status of the policy application.
         self.apply_status = apply_status
-        # The time the policy was applied.
+        # The time when the policy was applied. This value is a UNIX timestamp. Unit: seconds.
         self.apply_time = apply_time
-        # The product type.
+        # The type of the product.
         self.product_type = product_type
-        # The protection policy ID.
+        # The ID of the protection policy.
         self.protection_policy_id = protection_policy_id
-        # The resource ARN.
+        # The Alibaba Cloud Resource Name (ARN) of the resource.
         self.resource_arn = resource_arn
-        # The resource ID.
+        # The ID of the resource.
         self.resource_id = resource_id
+        # The owner of the resource.
         self.resource_owner_id = resource_owner_id
-        # The resource type.
+        # The type of the resource.
         self.resource_type = resource_type
-        # The sub-protection policy type.
+        # The type of the sub-protection policy.
         self.sub_protection_policy_type = sub_protection_policy_type
-        # The task ID.
+        # The ID of the task.
         self.task_id = task_id
 
     def validate(self):

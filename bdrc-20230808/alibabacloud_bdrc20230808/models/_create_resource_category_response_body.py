@@ -13,7 +13,7 @@ class CreateResourceCategoryResponseBody(DaraModel):
     ):
         # The response data.
         self.data = data
-        # The unique identifier of the request.
+        # The unique ID of the request.
         self.request_id = request_id
 
     def validate(self):

@@ -13,7 +13,9 @@ class ListCrossAccountsResponseBody(DaraModel):
         data: main_models.ListCrossAccountsResponseBodyData = None,
         request_id: str = None,
     ):
+        # The response data.
         self.data = data
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -52,9 +54,13 @@ class ListCrossAccountsResponseBodyData(DaraModel):
         next_token: str = None,
         total_count: int = None,
     ):
+        # The response content.
         self.content = content
+        # The maximum number of results requested.
         self.max_results = max_results
+        # The pagination token.
         self.next_token = next_token
+        # The total number of results.
         self.total_count = total_count
 
     def validate(self):
@@ -112,10 +118,15 @@ class ListCrossAccountsResponseBodyDataContent(DaraModel):
         target_id: str = None,
         target_type: str = None,
     ):
+        # The creation time. The value is a UNIX timestamp in seconds.
         self.created_time = created_time
+        # The management mode.
         self.management_mode = management_mode
+        # The ID of the parent target that triggers the automatic management of the current target. This parameter takes effect only when ManagementMode is set to AUTO.
         self.parent_target_id = parent_target_id
+        # The ID of the cross-account management target.
         self.target_id = target_id
+        # The type of the cross-account management target.
         self.target_type = target_type
 
     def validate(self):

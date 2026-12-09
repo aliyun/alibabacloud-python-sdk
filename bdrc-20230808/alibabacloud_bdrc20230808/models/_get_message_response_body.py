@@ -11,9 +11,9 @@ class GetMessageResponseBody(DaraModel):
         data: main_models.GetMessageResponseBodyData = None,
         request_id: str = None,
     ):
-        # The data returned.
+        # The response data.
         self.data = data
-        # The unique ID of the request.
+        # The unique identifier of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -57,23 +57,23 @@ class GetMessageResponseBodyData(DaraModel):
         message_time: int = None,
         message_type: str = None,
     ):
-        # Message content.
+        # The message content.
         self.message_content = message_content
-        # Message ID.
+        # The message ID.
         self.message_id = message_id
-        # Message level.
+        # The message level.
         self.message_level = message_level
-        # Message name.
+        # The message name.
         self.message_name = message_name
-        # Message source ID.
+        # The message source ID.
         self.message_source_id = message_source_id
-        # Message source region ID.
+        # The message source region ID.
         self.message_source_region_id = message_source_region_id
-        # Message source type.
+        # The message source type.
         self.message_source_type = message_source_type
-        # Message time.
+        # The message time. This value is a UNIX timestamp. Unit: seconds.
         self.message_time = message_time
-        # Message type.
+        # The message type.
         self.message_type = message_type
 
     def validate(self):

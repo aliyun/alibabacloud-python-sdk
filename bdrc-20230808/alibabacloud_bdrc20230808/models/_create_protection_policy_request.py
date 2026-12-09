@@ -16,13 +16,13 @@ class CreateProtectionPolicyRequest(DaraModel):
         protection_policy_region_id: str = None,
         sub_protection_policies: List[main_models.CreateProtectionPolicyRequestSubProtectionPolicies] = None,
     ):
-        # The IDs of associated resource categories.
+        # The IDs of the associated resource categories.
         self.bound_resource_category_ids = bound_resource_category_ids
-        # The client token used to ensure the idempotence of the request.
+        # The client token that is used to ensure the idempotence of the request.
         # 
-        # You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters.
+        # You can generate the value from your client to ensure that the value is unique among different requests. The ClientToken parameter supports only ASCII characters.
         # 
-        # > If you do not specify this parameter, the system automatically uses the **RequestId** as the **ClientToken**. The **RequestId** may be different for each API request.
+        # > If you do not specify this parameter, the system automatically uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** of each API request may be different.
         self.client_token = client_token
         # The name of the protection policy.
         # 

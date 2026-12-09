@@ -12,13 +12,13 @@ class UpdateProtectionPolicyShrinkRequest(DaraModel):
         protection_policy_name: str = None,
         sub_protection_policies_shrink: str = None,
     ):
-        # The list of associated resource category IDs.
+        # The IDs of the associated resource categories.
         self.bound_resource_category_ids_shrink = bound_resource_category_ids_shrink
-        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters. If you do not specify this parameter, the system automatically uses the request ID as the client token. The request ID may be different for each request.
+        # The client token that is used to ensure the idempotence of the request. You can generate the value from your client and ensure that the value is unique across different requests. The client token can contain only ASCII characters. Note: If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request may be different.
         self.client_token = client_token
-        # The protection policy name.
+        # The name of the protection policy.
         self.protection_policy_name = protection_policy_name
-        # The list of enabled sub-protection policies.
+        # The enabled sub-protection policies.
         self.sub_protection_policies_shrink = sub_protection_policies_shrink
 
     def validate(self):

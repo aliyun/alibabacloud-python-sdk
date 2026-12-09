@@ -14,9 +14,9 @@ class ListProtectionPoliciesRequest(DaraModel):
     ):
         # The maximum number of results to return.
         self.max_results = max_results
-        # The paging token.
+        # The pagination token.
         self.next_token = next_token
-        # The protection policy ID.
+        # The ID of the protection policy.
         self.protection_policy_id = protection_policy_id
         # The region ID of the protection policy.
         self.protection_policy_region_id = protection_policy_region_id

@@ -13,7 +13,7 @@ class DescribeRegionsResponseBody(DaraModel):
         data: main_models.DescribeRegionsResponseBodyData = None,
         request_id: str = None,
     ):
-        # Response parameters
+        # The response data.
         self.data = data
         # The request ID.
         self.request_id = request_id
@@ -51,7 +51,7 @@ class DescribeRegionsResponseBodyData(DaraModel):
         self,
         regions: List[main_models.DescribeRegionsResponseBodyDataRegions] = None,
     ):
-        # Regions
+        # The list of regions.
         self.regions = regions
 
     def validate(self):
@@ -88,6 +88,7 @@ class DescribeRegionsResponseBodyDataRegions(DaraModel):
         local_name: str = None,
         region_id: str = None,
     ):
+        # The region name.
         self.local_name = local_name
         # The region ID.
         self.region_id = region_id

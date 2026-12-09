@@ -58,9 +58,9 @@ class DescribeProductsResponseBodyData(DaraModel):
         self.content = content
         # The maximum number of records returned in this request.
         self.max_results = max_results
-        # The position from which the current call starts reading. An empty value indicates that all data has been read.
+        # The token that marks the position from which the current call starts reading. An empty value indicates that all data has been read.
         self.next_token = next_token
-        # The total number of records that match the request conditions. This is an optional parameter and may not be returned by default.
+        # The total number of records that match the request conditions. This parameter is optional and may not be returned by default.
         self.total_count = total_count
 
     def validate(self):
@@ -137,7 +137,7 @@ class DescribeProductsResponseBodyDataContent(DaraModel):
         self.product_type = product_type
         # The data protection score (0 to 100).
         self.protection_score = protection_score
-        # The distribution of resources across different score ranges.
+        # The distribution of resource counts by score range.
         self.protection_score_distribution = protection_score_distribution
         # The time when the data protection score was last updated (UNIX timestamp).
         self.protection_score_updated_time = protection_score_updated_time

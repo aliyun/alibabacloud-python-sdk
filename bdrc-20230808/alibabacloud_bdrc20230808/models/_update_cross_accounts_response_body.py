@@ -11,7 +11,9 @@ class UpdateCrossAccountsResponseBody(DaraModel):
         data: main_models.UpdateCrossAccountsResponseBodyData = None,
         request_id: str = None,
     ):
+        # The response data.
         self.data = data
+        # The unique ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -47,6 +49,7 @@ class UpdateCrossAccountsResponseBodyData(DaraModel):
         self,
         task_id: str = None,
     ):
+        # The ID of the asynchronous task.
         self.task_id = task_id
 
     def validate(self):

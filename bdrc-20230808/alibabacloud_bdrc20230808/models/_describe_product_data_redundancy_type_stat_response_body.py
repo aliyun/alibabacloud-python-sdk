@@ -13,9 +13,9 @@ class DescribeProductDataRedundancyTypeStatResponseBody(DaraModel):
         data: main_models.DescribeProductDataRedundancyTypeStatResponseBodyData = None,
         request_id: str = None,
     ):
-        # The response data.
+        # The returned data.
         self.data = data
-        # The unique request ID.
+        # The unique identifier of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -51,7 +51,7 @@ class DescribeProductDataRedundancyTypeStatResponseBodyData(DaraModel):
         self,
         content: List[main_models.DescribeProductDataRedundancyTypeStatResponseBodyDataContent] = None,
     ):
-        # The list of records returned by the request.
+        # The collection of records returned in this request.
         self.content = content
 
     def validate(self):
@@ -93,7 +93,7 @@ class DescribeProductDataRedundancyTypeStatResponseBodyDataContent(DaraModel):
         self.data_redundancy_type = data_redundancy_type
         # The resource count.
         self.resource_count = resource_count
-        # The storage class.
+        # The data storage type.
         self.storage_class = storage_class
 
     def validate(self):

@@ -10,11 +10,11 @@ class CheckRulesRequest(DaraModel):
         resource_arn: str = None,
         rule_id: str = None,
     ):
-        # The unique identifier of the resource.
+        # The unique identifier of the resource. Required. You can specify multiple resource ARNs separated by commas (,).
         # 
         # This parameter is required.
         self.resource_arn = resource_arn
-        # The ID of the rule to update. If you do not specify this parameter, all rules are updated.
+        # The ID of the rule to check. If this parameter is not specified, all rules are checked.
         self.rule_id = rule_id
 
     def validate(self):

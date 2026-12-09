@@ -11,15 +11,15 @@ class CreateResourceCategoryRequest(DaraModel):
         resource_matcher: str = None,
         resource_type: str = None,
     ):
-        # The resource category name.
+        # The resource category name. Required.
         # 
         # This parameter is required.
         self.resource_category_name = resource_category_name
-        # The resource matcher.
+        # The resource matcher. Required. A matching rule in JSON format that supports TAG (tag) conditions and BOOL (Boolean) combinations. TAG conditions support three operators: EQUAL (tag key-value pair is equal), KEY_EXIST (tag key exists), and KEY_EXIST_NOT_EQUAL (tag key exists but the value is not equal). BOOL conditions support only the AND operator, which indicates that all sub-conditions must be matched.
         # 
         # This parameter is required.
         self.resource_matcher = resource_matcher
-        # The resource type.
+        # The resource type. Optional. If specified, the resource category matches only resources of this type. If not specified, the resource type is not restricted, and the matcher can match resources of all types.
         self.resource_type = resource_type
 
     def validate(self):

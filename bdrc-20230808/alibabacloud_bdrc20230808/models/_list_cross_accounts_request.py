@@ -14,11 +14,17 @@ class ListCrossAccountsRequest(DaraModel):
         target_id: str = None,
         target_type: str = None,
     ):
+        # The owner of the cross-account management relationship.
         self.cross_account_owner_id = cross_account_owner_id
+        # The cross-account management mode.
         self.management_mode = management_mode
+        # The maximum number of results to return.
         self.max_results = max_results
+        # The pagination token.
         self.next_token = next_token
+        # The ID of the cross-account management target.
         self.target_id = target_id
+        # The type of the cross-account management target.
         self.target_type = target_type
 
     def validate(self):

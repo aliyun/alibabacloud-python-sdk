@@ -9,7 +9,7 @@ class DeleteResourceCategoryRequest(DaraModel):
         self,
         resource_category_id: str = None,
     ):
-        # Resource category ID
+        # The ID of the resource category.
         # 
         # This parameter is required.
         self.resource_category_id = resource_category_id

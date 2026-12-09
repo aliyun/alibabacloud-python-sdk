@@ -13,9 +13,9 @@ class GetProtectionPolicyResponseBody(DaraModel):
         data: main_models.GetProtectionPolicyResponseBodyData = None,
         request_id: str = None,
     ):
-        # The data returned.
+        # The response data.
         self.data = data
-        # The unique ID of the request.
+        # The unique identifier of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -59,13 +59,13 @@ class GetProtectionPolicyResponseBodyData(DaraModel):
     ):
         # The list of associated resource category IDs.
         self.bound_resource_category_ids = bound_resource_category_ids
-        # The time when the policy was last applied.
+        # The most recent application time. This value is a UNIX timestamp. Unit: seconds.
         self.latest_apply_time = latest_apply_time
-        # The ID of the latest application task.
+        # The ID of the most recent application task.
         self.latest_task_id = latest_task_id
         # The protection policy ID.
         self.protection_policy_id = protection_policy_id
-        # The protection policy name.
+        # The name of the protection policy.
         self.protection_policy_name = protection_policy_name
         # The region ID of the protection policy.
         self.protection_policy_region_id = protection_policy_region_id
@@ -142,9 +142,9 @@ class GetProtectionPolicyResponseBodyDataSubProtectionPolicies(DaraModel):
         config: str = None,
         sub_protection_policy_type: str = None,
     ):
-        # The sub-protection policy configuration.
+        # The configuration of the sub-protection policy.
         self.config = config
-        # The sub-protection policy type.
+        # The type of the sub-protection policy.
         self.sub_protection_policy_type = sub_protection_policy_type
 
     def validate(self):

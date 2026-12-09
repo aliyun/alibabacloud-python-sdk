@@ -58,7 +58,7 @@ class DescribeRulesResponseBodyData(DaraModel):
         self.content = content
         # The maximum number of records returned in this request.
         self.max_results = max_results
-        # The position from which the current call starts reading. An empty value indicates that all data has been read.
+        # The position from which the current call starts to read. An empty value indicates that all data has been read.
         self.next_token = next_token
         # The total number of records that match the request conditions. This parameter is optional and may not be returned by default.
         self.total_count = total_count
@@ -122,22 +122,17 @@ class DescribeRulesResponseBodyDataContent(DaraModel):
         rule_template: str = None,
         total_resource_count: int = None,
     ):
-        # The number of resources for which the check failed.
+        # The number of resources that failed the check.
         self.check_failed_resource_count = check_failed_resource_count
-        # The check status. Valid values:
-        # - NOT_CHECKED: not checked.
-        # - PASSED: check passed.
-        # - FAILED: check failed.
-        # - CHECKING: checking in progress.
-        # - CHECK_FAILED: check execution failed.
+        # The check status. Valid values: NOT_CHECKED: not checked. PASSED: passed. FAILED: failed. CHECKING: checking. CHECK_FAILED: check failed.
         self.check_status = check_status
-        # The check time.
+        # The check time. This value is a UNIX timestamp in seconds.
         self.check_time = check_time
         # The applicable product type.
         self.product_type = product_type
         # The applicable resource type.
         self.resource_type = resource_type
-        # The number of resources with risks.
+        # The number of risky resources.
         self.risky_resource_count = risky_resource_count
         # The unique identifier of the rule.
         self.rule_id = rule_id

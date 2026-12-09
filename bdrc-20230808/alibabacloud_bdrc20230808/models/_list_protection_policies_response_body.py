@@ -13,9 +13,9 @@ class ListProtectionPoliciesResponseBody(DaraModel):
         data: main_models.ListProtectionPoliciesResponseBodyData = None,
         request_id: str = None,
     ):
-        # The data returned.
+        # The response data.
         self.data = data
-        # The request ID.
+        # The unique ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -54,13 +54,13 @@ class ListProtectionPoliciesResponseBodyData(DaraModel):
         next_token: str = None,
         total_count: int = None,
     ):
-        # The response parameters.
+        # The response content.
         self.content = content
         # The maximum number of results requested.
         self.max_results = max_results
-        # The paging token.
+        # The pagination token.
         self.next_token = next_token
-        # The total number of entries returned.
+        # The total number of results.
         self.total_count = total_count
 
     def validate(self):
@@ -121,17 +121,17 @@ class ListProtectionPoliciesResponseBodyDataContent(DaraModel):
         protection_policy_region_id: str = None,
         sub_protection_policies: List[main_models.ListProtectionPoliciesResponseBodyDataContentSubProtectionPolicies] = None,
     ):
-        # The attached resource category IDs.
+        # The IDs of the bound resource categories.
         self.bound_resource_category_ids = bound_resource_category_ids
-        # The summary of the latest application result.
+        # The summary of the most recent application result.
         self.latest_apply_summary = latest_apply_summary
-        # The time when the policy was last applied.
+        # The most recent time when the policy was applied. This value is a UNIX timestamp in seconds.
         self.latest_apply_time = latest_apply_time
-        # The task ID of the latest policy application.
+        # The task ID of the most recent policy application.
         self.latest_task_id = latest_task_id
-        # The protection policy ID.
+        # The ID of the protection policy.
         self.protection_policy_id = protection_policy_id
-        # The protection policy name.
+        # The name of the protection policy.
         self.protection_policy_name = protection_policy_name
         # The region ID of the protection policy.
         self.protection_policy_region_id = protection_policy_region_id
@@ -217,9 +217,9 @@ class ListProtectionPoliciesResponseBodyDataContentSubProtectionPolicies(DaraMod
         config: str = None,
         sub_protection_policy_type: str = None,
     ):
-        # The sub-protection policy configuration.
+        # The configuration of the sub-protection policy.
         self.config = config
-        # The sub-protection policy type.
+        # The type of the sub-protection policy.
         self.sub_protection_policy_type = sub_protection_policy_type
 
     def validate(self):
@@ -255,11 +255,11 @@ class ListProtectionPoliciesResponseBodyDataContentLatestApplySummary(DaraModel)
         complete_time: int = None,
         resource_count: List[main_models.ListProtectionPoliciesResponseBodyDataContentLatestApplySummaryResourceCount] = None,
     ):
-        # The count statistics of application status.
+        # The count of application statuses.
         self.apply_status_count = apply_status_count
-        # The time when the task was completed. Unix timestamp format, in seconds.
+        # The time when the task was completed. This value is a UNIX timestamp in seconds.
         self.complete_time = complete_time
-        # The count of resources by type.
+        # The resource count by type.
         self.resource_count = resource_count
 
     def validate(self):
@@ -317,7 +317,7 @@ class ListProtectionPoliciesResponseBodyDataContentLatestApplySummaryResourceCou
         count: int = None,
         resource_type: str = None,
     ):
-        # The count of resources by type.
+        # The resource count by type.
         self.count = count
         # The resource type.
         self.resource_type = resource_type
@@ -356,7 +356,7 @@ class ListProtectionPoliciesResponseBodyDataContentLatestApplySummaryApplyStatus
     ):
         # The application status.
         self.apply_status = apply_status
-        # The count of resources by type.
+        # The resource count by type.
         self.count = count
 
     def validate(self):

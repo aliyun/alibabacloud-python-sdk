@@ -13,8 +13,9 @@ class DescribeTopRiskyResourcesRequest(DaraModel):
         resource_owner_ids: List[int] = None,
         resource_type: str = None,
     ):
-        # The ID of the resource category.
+        # The resource category ID. Filters the computation results by the specified resource category. If this parameter is not specified, no filtering is applied. You can specify multiple resource category IDs separated by commas (,).
         self.resource_category_id = resource_category_id
+        # The list of resource owner IDs, used in cross-account unified management. Filters the computation results by the specified accounts. If this parameter is not specified, data of the current logon account is returned.
         self.resource_owner_ids = resource_owner_ids
         # The resource type.
         self.resource_type = resource_type

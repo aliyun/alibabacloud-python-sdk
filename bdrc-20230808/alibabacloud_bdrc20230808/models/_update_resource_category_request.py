@@ -11,13 +11,13 @@ class UpdateResourceCategoryRequest(DaraModel):
         resource_category_name: str = None,
         resource_matcher: str = None,
     ):
-        # Resource category ID.
+        # The resource categorization ID.
         # 
         # This parameter is required.
         self.resource_category_id = resource_category_id
-        # Resource category name.
+        # The resource categorization name. Optional. If this parameter is not specified, the resource categorization name is not modified. The name of the default resource categorization cannot be modified.
         self.resource_category_name = resource_category_name
-        # Resource matcher.
+        # The resource matcher. Optional. If this parameter is not specified, the matching rule is not modified. The format is the same as the ResourceMatcher parameter of the CreateResourceCategory operation.
         self.resource_matcher = resource_matcher
 
     def validate(self):

@@ -9,7 +9,7 @@ class UpdateResourcesRequest(DaraModel):
         self,
         resource_type: str = None,
     ):
-        # The resource type. If this parameter is not specified, all types of resources are updated.
+        # The resource type. If left empty, all types are updated. You can specify multiple resource types separated by commas (,).
         self.resource_type = resource_type
 
     def validate(self):

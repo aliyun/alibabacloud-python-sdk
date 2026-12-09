@@ -9,7 +9,7 @@ class DisableCheckResourceResponseBody(DaraModel):
         self,
         request_id: str = None,
     ):
-        # Unique request identity
+        # The unique identifier of the request.
         self.request_id = request_id
 
     def validate(self):

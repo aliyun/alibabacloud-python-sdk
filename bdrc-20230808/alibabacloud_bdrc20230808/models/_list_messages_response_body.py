@@ -133,7 +133,7 @@ class ListMessagesResponseBodyDataContent(DaraModel):
         self.message_source_region_id = message_source_region_id
         # The message source type.
         self.message_source_type = message_source_type
-        # The message time.
+        # The message time. UNIX timestamp. Unit: seconds.
         self.message_time = message_time
         # The message type.
         self.message_type = message_type

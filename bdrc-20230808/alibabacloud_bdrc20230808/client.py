@@ -2,9 +2,12 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
-from typing import Dict
+import json
+
+from typing import Dict, Generator, AsyncGenerator
 
 from alibabacloud_bdrc20230808 import models as main_models
+from alibabacloud_gateway_pop.client import Client as GatewayClientClient
 from alibabacloud_tea_openapi import utils_models as open_api_util_models
 from alibabacloud_tea_openapi.client import Client as OpenApiClient
 from alibabacloud_tea_openapi.utils import Utils
@@ -21,12 +24,10 @@ class Client(OpenApiClient):
         config: open_api_util_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'BDRC'
+        gateway_client = GatewayClientClient()
+        self._spi = gateway_client
         self._endpoint_rule = 'regional'
-        self._endpoint_map = {
-            'cn-shanghai-finance-1': 'bdrc.cn-shanghai-finance-1.aliyuncs.com',
-            'cn-shanghai': 'bdrc.cn-shanghai.aliyuncs.com',
-            'ap-southeast-1': 'bdrc.ap-southeast-1.aliyuncs.com'
-        }
         self.check_config(config)
         self._endpoint = self.get_endpoint('bdrc', self._region_id, self._endpoint_rule, self._network, self._suffix, self._endpoint_map, self._endpoint)
 
@@ -45,6 +46,78 @@ class Client(OpenApiClient):
         if not DaraCore.is_null(endpoint_map) and not DaraCore.is_null(endpoint_map.get(region_id)):
             return endpoint_map.get(region_id)
         return Utils.get_endpoint_rules(product_id, region_id, endpoint_rule, network, suffix)
+
+    def archive_agent_session_with_options(
+        self,
+        session_id: str,
+        request: main_models.ArchiveAgentSessionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ArchiveAgentSessionResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'ArchiveAgentSession',
+            version = '2023-08-08',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/agent/sessions/{DaraURL.percent_encode(session_id)}/archive',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ArchiveAgentSessionResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def archive_agent_session_with_options_async(
+        self,
+        session_id: str,
+        request: main_models.ArchiveAgentSessionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ArchiveAgentSessionResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'ArchiveAgentSession',
+            version = '2023-08-08',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/agent/sessions/{DaraURL.percent_encode(session_id)}/archive',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ArchiveAgentSessionResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def archive_agent_session(
+        self,
+        session_id: str,
+        request: main_models.ArchiveAgentSessionRequest,
+    ) -> main_models.ArchiveAgentSessionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.archive_agent_session_with_options(session_id, request, headers, runtime)
+
+    async def archive_agent_session_async(
+        self,
+        session_id: str,
+        request: main_models.ArchiveAgentSessionRequest,
+    ) -> main_models.ArchiveAgentSessionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.archive_agent_session_with_options_async(session_id, request, headers, runtime)
 
     def check_rules_with_options(
         self,
@@ -183,6 +256,86 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.close_bdrc_service_with_options_async(headers, runtime)
+
+    def create_agent_session_with_options(
+        self,
+        request: main_models.CreateAgentSessionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateAgentSessionResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.client_token):
+            body['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.title):
+            body['Title'] = request.title
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateAgentSession',
+            version = '2023-08-08',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/agent/sessions',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateAgentSessionResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_agent_session_with_options_async(
+        self,
+        request: main_models.CreateAgentSessionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateAgentSessionResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.client_token):
+            body['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.title):
+            body['Title'] = request.title
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateAgentSession',
+            version = '2023-08-08',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/agent/sessions',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateAgentSessionResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_agent_session(
+        self,
+        request: main_models.CreateAgentSessionRequest,
+    ) -> main_models.CreateAgentSessionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.create_agent_session_with_options(request, headers, runtime)
+
+    async def create_agent_session_async(
+        self,
+        request: main_models.CreateAgentSessionRequest,
+    ) -> main_models.CreateAgentSessionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.create_agent_session_with_options_async(request, headers, runtime)
 
     def create_protection_policy_with_options(
         self,
@@ -371,6 +524,78 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.create_resource_category_with_options_async(request, headers, runtime)
+
+    def delete_agent_session_with_options(
+        self,
+        session_id: str,
+        request: main_models.DeleteAgentSessionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteAgentSessionResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteAgentSession',
+            version = '2023-08-08',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/agent/sessions/{DaraURL.percent_encode(session_id)}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteAgentSessionResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def delete_agent_session_with_options_async(
+        self,
+        session_id: str,
+        request: main_models.DeleteAgentSessionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteAgentSessionResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteAgentSession',
+            version = '2023-08-08',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/agent/sessions/{DaraURL.percent_encode(session_id)}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteAgentSessionResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def delete_agent_session(
+        self,
+        session_id: str,
+        request: main_models.DeleteAgentSessionRequest,
+    ) -> main_models.DeleteAgentSessionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.delete_agent_session_with_options(session_id, request, headers, runtime)
+
+    async def delete_agent_session_async(
+        self,
+        session_id: str,
+        request: main_models.DeleteAgentSessionRequest,
+    ) -> main_models.DeleteAgentSessionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.delete_agent_session_with_options_async(session_id, request, headers, runtime)
 
     def delete_protection_policy_with_options(
         self,
@@ -1718,6 +1943,226 @@ class Client(OpenApiClient):
         headers = {}
         return await self.enable_cross_account_management_with_options_async(request, headers, runtime)
 
+    def generate_agent_file_download_link_with_options(
+        self,
+        file_id: str,
+        request: main_models.GenerateAgentFileDownloadLinkRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GenerateAgentFileDownloadLinkResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.session_id):
+            query['SessionId'] = request.session_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GenerateAgentFileDownloadLink',
+            version = '2023-08-08',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/agent/files/{DaraURL.percent_encode(file_id)}/generate-download-link',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GenerateAgentFileDownloadLinkResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def generate_agent_file_download_link_with_options_async(
+        self,
+        file_id: str,
+        request: main_models.GenerateAgentFileDownloadLinkRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GenerateAgentFileDownloadLinkResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.session_id):
+            query['SessionId'] = request.session_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GenerateAgentFileDownloadLink',
+            version = '2023-08-08',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/agent/files/{DaraURL.percent_encode(file_id)}/generate-download-link',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GenerateAgentFileDownloadLinkResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def generate_agent_file_download_link(
+        self,
+        file_id: str,
+        request: main_models.GenerateAgentFileDownloadLinkRequest,
+    ) -> main_models.GenerateAgentFileDownloadLinkResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.generate_agent_file_download_link_with_options(file_id, request, headers, runtime)
+
+    async def generate_agent_file_download_link_async(
+        self,
+        file_id: str,
+        request: main_models.GenerateAgentFileDownloadLinkRequest,
+    ) -> main_models.GenerateAgentFileDownloadLinkResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.generate_agent_file_download_link_with_options_async(file_id, request, headers, runtime)
+
+    def get_agent_session_with_options(
+        self,
+        session_id: str,
+        request: main_models.GetAgentSessionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAgentSessionResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetAgentSession',
+            version = '2023-08-08',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/agent/sessions/{DaraURL.percent_encode(session_id)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAgentSessionResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_agent_session_with_options_async(
+        self,
+        session_id: str,
+        request: main_models.GetAgentSessionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAgentSessionResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetAgentSession',
+            version = '2023-08-08',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/agent/sessions/{DaraURL.percent_encode(session_id)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAgentSessionResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_agent_session(
+        self,
+        session_id: str,
+        request: main_models.GetAgentSessionRequest,
+    ) -> main_models.GetAgentSessionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_agent_session_with_options(session_id, request, headers, runtime)
+
+    async def get_agent_session_async(
+        self,
+        session_id: str,
+        request: main_models.GetAgentSessionRequest,
+    ) -> main_models.GetAgentSessionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_agent_session_with_options_async(session_id, request, headers, runtime)
+
+    def get_bdrc_agent_service_with_options(
+        self,
+        request: main_models.GetBdrcAgentServiceRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetBdrcAgentServiceResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetBdrcAgentService',
+            version = '2023-08-08',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/agent/service',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetBdrcAgentServiceResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_bdrc_agent_service_with_options_async(
+        self,
+        request: main_models.GetBdrcAgentServiceRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetBdrcAgentServiceResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetBdrcAgentService',
+            version = '2023-08-08',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/agent/service',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetBdrcAgentServiceResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_bdrc_agent_service(
+        self,
+        request: main_models.GetBdrcAgentServiceRequest,
+    ) -> main_models.GetBdrcAgentServiceResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_bdrc_agent_service_with_options(request, headers, runtime)
+
+    async def get_bdrc_agent_service_async(
+        self,
+        request: main_models.GetBdrcAgentServiceRequest,
+    ) -> main_models.GetBdrcAgentServiceResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_bdrc_agent_service_with_options_async(request, headers, runtime)
+
     def get_bdrc_service_with_options(
         self,
         headers: Dict[str, str],
@@ -1995,6 +2440,326 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.get_resource_category_with_options_async(request, headers, runtime)
+
+    def interrupt_agent_session_with_options(
+        self,
+        session_id: str,
+        request: main_models.InterruptAgentSessionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.InterruptAgentSessionResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'InterruptAgentSession',
+            version = '2023-08-08',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/agent/sessions/{DaraURL.percent_encode(session_id)}/interrupt',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.InterruptAgentSessionResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def interrupt_agent_session_with_options_async(
+        self,
+        session_id: str,
+        request: main_models.InterruptAgentSessionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.InterruptAgentSessionResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'InterruptAgentSession',
+            version = '2023-08-08',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/agent/sessions/{DaraURL.percent_encode(session_id)}/interrupt',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.InterruptAgentSessionResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def interrupt_agent_session(
+        self,
+        session_id: str,
+        request: main_models.InterruptAgentSessionRequest,
+    ) -> main_models.InterruptAgentSessionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.interrupt_agent_session_with_options(session_id, request, headers, runtime)
+
+    async def interrupt_agent_session_async(
+        self,
+        session_id: str,
+        request: main_models.InterruptAgentSessionRequest,
+    ) -> main_models.InterruptAgentSessionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.interrupt_agent_session_with_options_async(session_id, request, headers, runtime)
+
+    def list_agent_events_with_options(
+        self,
+        session_id: str,
+        request: main_models.ListAgentEventsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListAgentEventsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.order):
+            query['Order'] = request.order
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListAgentEvents',
+            version = '2023-08-08',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/agent/sessions/{DaraURL.percent_encode(session_id)}/events',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListAgentEventsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_agent_events_with_options_async(
+        self,
+        session_id: str,
+        request: main_models.ListAgentEventsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListAgentEventsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.order):
+            query['Order'] = request.order
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListAgentEvents',
+            version = '2023-08-08',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/agent/sessions/{DaraURL.percent_encode(session_id)}/events',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListAgentEventsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_agent_events(
+        self,
+        session_id: str,
+        request: main_models.ListAgentEventsRequest,
+    ) -> main_models.ListAgentEventsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_agent_events_with_options(session_id, request, headers, runtime)
+
+    async def list_agent_events_async(
+        self,
+        session_id: str,
+        request: main_models.ListAgentEventsRequest,
+    ) -> main_models.ListAgentEventsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_agent_events_with_options_async(session_id, request, headers, runtime)
+
+    def list_agent_sessions_with_options(
+        self,
+        request: main_models.ListAgentSessionsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListAgentSessionsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListAgentSessions',
+            version = '2023-08-08',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/agent/sessions',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListAgentSessionsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_agent_sessions_with_options_async(
+        self,
+        request: main_models.ListAgentSessionsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListAgentSessionsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListAgentSessions',
+            version = '2023-08-08',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/agent/sessions',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListAgentSessionsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_agent_sessions(
+        self,
+        request: main_models.ListAgentSessionsRequest,
+    ) -> main_models.ListAgentSessionsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_agent_sessions_with_options(request, headers, runtime)
+
+    async def list_agent_sessions_async(
+        self,
+        request: main_models.ListAgentSessionsRequest,
+    ) -> main_models.ListAgentSessionsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_agent_sessions_with_options_async(request, headers, runtime)
+
+    def list_agent_skills_with_options(
+        self,
+        request: main_models.ListAgentSkillsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListAgentSkillsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListAgentSkills',
+            version = '2023-08-08',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/agent/skills',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListAgentSkillsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_agent_skills_with_options_async(
+        self,
+        request: main_models.ListAgentSkillsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListAgentSkillsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListAgentSkills',
+            version = '2023-08-08',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/agent/skills',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListAgentSkillsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_agent_skills(
+        self,
+        request: main_models.ListAgentSkillsRequest,
+    ) -> main_models.ListAgentSkillsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_agent_skills_with_options(request, headers, runtime)
+
+    async def list_agent_skills_async(
+        self,
+        request: main_models.ListAgentSkillsRequest,
+    ) -> main_models.ListAgentSkillsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_agent_skills_with_options_async(request, headers, runtime)
 
     def list_cross_accounts_with_options(
         self,
@@ -2460,6 +3225,74 @@ class Client(OpenApiClient):
         headers = {}
         return await self.list_resource_categories_with_options_async(request, headers, runtime)
 
+    def open_bdrc_agent_service_with_options(
+        self,
+        request: main_models.OpenBdrcAgentServiceRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.OpenBdrcAgentServiceResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'OpenBdrcAgentService',
+            version = '2023-08-08',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/agent/service/open',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.OpenBdrcAgentServiceResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def open_bdrc_agent_service_with_options_async(
+        self,
+        request: main_models.OpenBdrcAgentServiceRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.OpenBdrcAgentServiceResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'OpenBdrcAgentService',
+            version = '2023-08-08',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/agent/service/open',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.OpenBdrcAgentServiceResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def open_bdrc_agent_service(
+        self,
+        request: main_models.OpenBdrcAgentServiceRequest,
+    ) -> main_models.OpenBdrcAgentServiceResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.open_bdrc_agent_service_with_options(request, headers, runtime)
+
+    async def open_bdrc_agent_service_async(
+        self,
+        request: main_models.OpenBdrcAgentServiceRequest,
+    ) -> main_models.OpenBdrcAgentServiceResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.open_bdrc_agent_service_with_options_async(request, headers, runtime)
+
     def open_bdrc_service_with_options(
         self,
         headers: Dict[str, str],
@@ -2605,6 +3438,418 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.precheck_resource_count_with_options_async(request, headers, runtime)
+
+    def send_agent_message_with_options(
+        self,
+        session_id: str,
+        request: main_models.SendAgentMessageRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.SendAgentMessageResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.message):
+            body['Message'] = request.message
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'SendAgentMessage',
+            version = '2023-08-08',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/agent/sessions/{DaraURL.percent_encode(session_id)}/send-message',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SendAgentMessageResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def send_agent_message_with_options_async(
+        self,
+        session_id: str,
+        request: main_models.SendAgentMessageRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.SendAgentMessageResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.message):
+            body['Message'] = request.message
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'SendAgentMessage',
+            version = '2023-08-08',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/agent/sessions/{DaraURL.percent_encode(session_id)}/send-message',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SendAgentMessageResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def send_agent_message(
+        self,
+        session_id: str,
+        request: main_models.SendAgentMessageRequest,
+    ) -> main_models.SendAgentMessageResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.send_agent_message_with_options(session_id, request, headers, runtime)
+
+    async def send_agent_message_async(
+        self,
+        session_id: str,
+        request: main_models.SendAgentMessageRequest,
+    ) -> main_models.SendAgentMessageResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.send_agent_message_with_options_async(session_id, request, headers, runtime)
+
+    def stream_agent_events_with_sse(
+        self,
+        session_id: str,
+        request: main_models.StreamAgentEventsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> Generator[main_models.StreamAgentEventsResponse, None, None]:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.last_event_id):
+            query['LastEventId'] = request.last_event_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'StreamAgentEvents',
+            version = '2023-08-08',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/agent/sessions/{DaraURL.percent_encode(session_id)}/events/stream',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        sse_resp = self.call_sseapi(params, req, runtime)
+        for resp in sse_resp:
+            if not DaraCore.is_null(resp.event) and not DaraCore.is_null(resp.event.data):
+                data = json.loads(resp.event.data)
+                yield  DaraCore.from_map(
+                    main_models.StreamAgentEventsResponse(),
+                    {
+                    'statusCode': resp.status_code,
+                    'headers': resp.headers,
+                    'id': resp.event.id,
+                    'event': resp.event.event,
+                    'body': data
+                })
+
+    async def stream_agent_events_with_sse_async(
+        self,
+        session_id: str,
+        request: main_models.StreamAgentEventsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> AsyncGenerator[main_models.StreamAgentEventsResponse, None, None]:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.last_event_id):
+            query['LastEventId'] = request.last_event_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'StreamAgentEvents',
+            version = '2023-08-08',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/agent/sessions/{DaraURL.percent_encode(session_id)}/events/stream',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        sse_resp = self.call_sseapi_async(params, req, runtime)
+        async for resp in sse_resp:
+            if not DaraCore.is_null(resp.event) and not DaraCore.is_null(resp.event.data):
+                data = json.loads(resp.event.data)
+                yield  DaraCore.from_map(
+                    main_models.StreamAgentEventsResponse(),
+                    {
+                    'statusCode': resp.status_code,
+                    'headers': resp.headers,
+                    'id': resp.event.id,
+                    'event': resp.event.event,
+                    'body': data
+                })
+
+    def stream_agent_events_with_options(
+        self,
+        session_id: str,
+        request: main_models.StreamAgentEventsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.StreamAgentEventsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.last_event_id):
+            query['LastEventId'] = request.last_event_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'StreamAgentEvents',
+            version = '2023-08-08',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/agent/sessions/{DaraURL.percent_encode(session_id)}/events/stream',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.StreamAgentEventsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def stream_agent_events_with_options_async(
+        self,
+        session_id: str,
+        request: main_models.StreamAgentEventsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.StreamAgentEventsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.last_event_id):
+            query['LastEventId'] = request.last_event_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'StreamAgentEvents',
+            version = '2023-08-08',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/agent/sessions/{DaraURL.percent_encode(session_id)}/events/stream',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.StreamAgentEventsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def stream_agent_events(
+        self,
+        session_id: str,
+        request: main_models.StreamAgentEventsRequest,
+    ) -> main_models.StreamAgentEventsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.stream_agent_events_with_options(session_id, request, headers, runtime)
+
+    async def stream_agent_events_async(
+        self,
+        session_id: str,
+        request: main_models.StreamAgentEventsRequest,
+    ) -> main_models.StreamAgentEventsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.stream_agent_events_with_options_async(session_id, request, headers, runtime)
+
+    def submit_agent_tool_result_with_options(
+        self,
+        session_id: str,
+        request: main_models.SubmitAgentToolResultRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.SubmitAgentToolResultResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.content):
+            body['Content'] = request.content
+        if not DaraCore.is_null(request.custom_tool_use_id):
+            body['CustomToolUseId'] = request.custom_tool_use_id
+        if not DaraCore.is_null(request.is_error):
+            body['IsError'] = request.is_error
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'SubmitAgentToolResult',
+            version = '2023-08-08',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/agent/sessions/{DaraURL.percent_encode(session_id)}/submit-tool-result',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SubmitAgentToolResultResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def submit_agent_tool_result_with_options_async(
+        self,
+        session_id: str,
+        request: main_models.SubmitAgentToolResultRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.SubmitAgentToolResultResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.content):
+            body['Content'] = request.content
+        if not DaraCore.is_null(request.custom_tool_use_id):
+            body['CustomToolUseId'] = request.custom_tool_use_id
+        if not DaraCore.is_null(request.is_error):
+            body['IsError'] = request.is_error
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'SubmitAgentToolResult',
+            version = '2023-08-08',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/agent/sessions/{DaraURL.percent_encode(session_id)}/submit-tool-result',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SubmitAgentToolResultResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def submit_agent_tool_result(
+        self,
+        session_id: str,
+        request: main_models.SubmitAgentToolResultRequest,
+    ) -> main_models.SubmitAgentToolResultResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.submit_agent_tool_result_with_options(session_id, request, headers, runtime)
+
+    async def submit_agent_tool_result_async(
+        self,
+        session_id: str,
+        request: main_models.SubmitAgentToolResultRequest,
+    ) -> main_models.SubmitAgentToolResultResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.submit_agent_tool_result_with_options_async(session_id, request, headers, runtime)
+
+    def update_agent_session_with_options(
+        self,
+        session_id: str,
+        request: main_models.UpdateAgentSessionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateAgentSessionResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.client_token):
+            body['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.title):
+            body['Title'] = request.title
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateAgentSession',
+            version = '2023-08-08',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/agent/sessions/{DaraURL.percent_encode(session_id)}',
+            method = 'PATCH',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateAgentSessionResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_agent_session_with_options_async(
+        self,
+        session_id: str,
+        request: main_models.UpdateAgentSessionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateAgentSessionResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.client_token):
+            body['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.title):
+            body['Title'] = request.title
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateAgentSession',
+            version = '2023-08-08',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/agent/sessions/{DaraURL.percent_encode(session_id)}',
+            method = 'PATCH',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateAgentSessionResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_agent_session(
+        self,
+        session_id: str,
+        request: main_models.UpdateAgentSessionRequest,
+    ) -> main_models.UpdateAgentSessionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.update_agent_session_with_options(session_id, request, headers, runtime)
+
+    async def update_agent_session_async(
+        self,
+        session_id: str,
+        request: main_models.UpdateAgentSessionRequest,
+    ) -> main_models.UpdateAgentSessionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.update_agent_session_with_options_async(session_id, request, headers, runtime)
 
     def update_cross_accounts_with_options(
         self,

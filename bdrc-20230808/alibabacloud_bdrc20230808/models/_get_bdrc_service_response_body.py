@@ -11,9 +11,9 @@ class GetBdrcServiceResponseBody(DaraModel):
         data: main_models.GetBdrcServiceResponseBodyData = None,
         request_id: str = None,
     ):
-        # The data that is returned if the call is successful.
+        # The data returned when the call is successful.
         self.data = data
-        # The unique identity of the request.
+        # The unique ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -52,13 +52,13 @@ class GetBdrcServiceResponseBodyData(DaraModel):
         service_initialize_status: str = None,
         service_status: str = None,
     ):
-        # The time when the service was enabled (UNIX timestamp).
+        # The time when the service was activated. This value is a UNIX timestamp in seconds.
         self.open_time = open_time
-        # The time when the data protection score was updated (UNIX timestamp).
+        # The time when the data protection score was last updated. This value is a UNIX timestamp in seconds.
         self.protection_score_updated_time = protection_score_updated_time
-        # The initialization status of the service.
+        # The service initialization status.
         self.service_initialize_status = service_initialize_status
-        # The enabling status of the service.
+        # The service enabling status.
         self.service_status = service_status
 
     def validate(self):
