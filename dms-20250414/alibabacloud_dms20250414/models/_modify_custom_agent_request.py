@@ -21,6 +21,7 @@ class ModifyCustomAgentRequest(DaraModel):
         knowledge_config_list: List[main_models.ModifyCustomAgentRequestKnowledgeConfigList] = None,
         knowledge_semantic_config_list: List[main_models.ModifyCustomAgentRequestKnowledgeSemanticConfigList] = None,
         name: str = None,
+        ontology_config_list: List[main_models.ModifyCustomAgentRequestOntologyConfigList] = None,
         recommend_question_list: List[str] = None,
         related_session_id: str = None,
         schedule_task_config: main_models.ModifyCustomAgentRequestScheduleTaskConfig = None,
@@ -32,19 +33,19 @@ class ModifyCustomAgentRequest(DaraModel):
     ):
         # The callback feature configuration.
         self.callback_config = callback_config
-        # The ID of the custom agent.
+        # The custom agent ID.
         # 
         # This parameter is required.
         self.custom_agent_id = custom_agent_id
         # The current DMS unit.
         self.dmsunit = dmsunit
         # The specified data scope in **JSON character string format**.
-        # - General metric descriptions
-        #   - tableFlag: true indicates that the data scope is specified.
+        # - General parameter description:
+        #   - tableFlag: true indicates a specified data scope.
         #   - scope: personal is a fixed value.
         #   - personal: parameters for file and database types.
         # 
-        # **File type**: Pass parameters in the following format:
+        # **File type**, pass parameters in the following format:
         # - DataSourceType: remote_data_center is a fixed value.
         # - FileId: the file ID.
         # - Database: the database name returned by the ListDataCenterTable operation, which is usually the file name.
@@ -70,16 +71,16 @@ class ModifyCustomAgentRequest(DaraModel):
         # }
         # ```
         # 
-        # **Database type**: Pass parameters in the following format:
+        # **Database type**, pass parameters in the following format:
         # - DataSourceType: database is a fixed value.
-        # - DmsInstanceId: the DMS instance ID returned by the data center API.
-        # - DmsDatabaseId: the DMS database ID returned by the data center API.
-        # - FileId: **[Deprecated]** The instance name.
-        # - DbName: the database name returned by the data center API.
-        # - Database: the database name returned by the data center API.
-        # - Tables: the table names returned by the data center API.
-        # - TableIds: the table IDs returned by the data center API.
-        # - Engine: the DPI engine type, such as mysql or postgresql.
+        # - DmsInstanceId: the DMS instance ID returned by the data center operation.
+        # - DmsDatabaseId: the DMS database ID returned by the data center operation.
+        # - FileId: the instance name (deprecated).
+        # - DbName: the database name returned by the data center operation.
+        # - Database: the database name returned by the data center operation.
+        # - Tables: the table names returned by the data center operation.
+        # - TableIds: the table IDs returned by the data center operation.
+        # - Engine: the engine type (mysql, postgresql).
         # - RegionId: the current region.
         # ```
         # {
@@ -120,6 +121,8 @@ class ModifyCustomAgentRequest(DaraModel):
         self.knowledge_semantic_config_list = knowledge_semantic_config_list
         # The name of the custom agent.
         self.name = name
+        # The ontology configuration list.
+        self.ontology_config_list = ontology_config_list
         # The list of recommended questions.
         # - You can configure up to 10 recommended questions.
         self.recommend_question_list = recommend_question_list
@@ -128,7 +131,7 @@ class ModifyCustomAgentRequest(DaraModel):
         # The scheduled task configuration.
         self.schedule_task_config = schedule_task_config
         # The text report format.
-        # - Input limit: up to 10,000 characters.
+        #  - Input limit: up to 10,000 characters.
         self.text_report_config = text_report_config
         # The list of user-specified skills.
         self.user_specified_skill_list = user_specified_skill_list
@@ -136,11 +139,11 @@ class ModifyCustomAgentRequest(DaraModel):
         # - Input limit: up to 50,000 characters.
         self.web_report_config = web_report_config
         # The web report theme. Valid values:
-        # - default: Default.
-        # - journal: Journal.
-        # - legacy: Legacy.
-        # - neobrutalism: Neobrutalism.
-        # - infographic: Infographic.
+        # - default: default
+        # - journal: journal
+        # - legacy: legacy
+        # - neobrutalism: neobrutalism
+        # - infographic: infographic
         self.web_report_theme = web_report_theme
         # The workspace ID.
         self.workspace_id = workspace_id
@@ -156,6 +159,10 @@ class ModifyCustomAgentRequest(DaraModel):
                     v1.validate()
         if self.knowledge_semantic_config_list:
             for v1 in self.knowledge_semantic_config_list:
+                 if v1:
+                    v1.validate()
+        if self.ontology_config_list:
+            for v1 in self.ontology_config_list:
                  if v1:
                     v1.validate()
         if self.schedule_task_config:
@@ -202,6 +209,11 @@ class ModifyCustomAgentRequest(DaraModel):
 
         if self.name is not None:
             result['Name'] = self.name
+
+        result['OntologyConfigList'] = []
+        if self.ontology_config_list is not None:
+            for k1 in self.ontology_config_list:
+                result['OntologyConfigList'].append(k1.to_map() if k1 else None)
 
         if self.recommend_question_list is not None:
             result['RecommendQuestionList'] = self.recommend_question_list
@@ -271,6 +283,12 @@ class ModifyCustomAgentRequest(DaraModel):
 
         if m.get('Name') is not None:
             self.name = m.get('Name')
+
+        self.ontology_config_list = []
+        if m.get('OntologyConfigList') is not None:
+            for k1 in m.get('OntologyConfigList'):
+                temp_model = main_models.ModifyCustomAgentRequestOntologyConfigList()
+                self.ontology_config_list.append(temp_model.from_map(k1))
 
         if m.get('RecommendQuestionList') is not None:
             self.recommend_question_list = m.get('RecommendQuestionList')
@@ -345,6 +363,52 @@ class ModifyCustomAgentRequestScheduleTaskConfig(DaraModel):
 
         return self
 
+class ModifyCustomAgentRequestOntologyConfigList(DaraModel):
+    def __init__(
+        self,
+        business_space_id: str = None,
+        instance_uuid: str = None,
+        knowledge_space_id: str = None,
+    ):
+        # The business space ID.
+        self.business_space_id = business_space_id
+        # The ontology instance ID.
+        self.instance_uuid = instance_uuid
+        # The ontology knowledge space ID.
+        self.knowledge_space_id = knowledge_space_id
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.business_space_id is not None:
+            result['BusinessSpaceId'] = self.business_space_id
+
+        if self.instance_uuid is not None:
+            result['InstanceUuid'] = self.instance_uuid
+
+        if self.knowledge_space_id is not None:
+            result['KnowledgeSpaceId'] = self.knowledge_space_id
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('BusinessSpaceId') is not None:
+            self.business_space_id = m.get('BusinessSpaceId')
+
+        if m.get('InstanceUuid') is not None:
+            self.instance_uuid = m.get('InstanceUuid')
+
+        if m.get('KnowledgeSpaceId') is not None:
+            self.knowledge_space_id = m.get('KnowledgeSpaceId')
+
+        return self
+
 class ModifyCustomAgentRequestKnowledgeSemanticConfigList(DaraModel):
     def __init__(
         self,
@@ -360,8 +424,8 @@ class ModifyCustomAgentRequestKnowledgeSemanticConfigList(DaraModel):
         # The knowledge UUID.
         self.knowledge_uuid = knowledge_uuid
         # The knowledge semantic type. Valid values:
-        # - sql_template: SQL template.
-        # - ossie_model: Ossie semantic view.
+        # - sql_template: SQL template
+        # - ossie_model: Ossie semantic view
         self.type = type
 
     def validate(self):
@@ -410,8 +474,8 @@ class ModifyCustomAgentRequestKnowledgeConfigList(DaraModel):
         mcp_server_id: str = None,
     ):
         # The access type. If you do not specify this parameter, the default value is mcp. Valid values:
-        # - mcp: Access through MCP. You must specify the McpServerId parameter.
-        # - dms_kb: Access through DMS knowledge base. You must specify the KbUuid parameter.
+        # - mcp: Access through MCP. You must pass the McpServerId parameter.
+        # - dms_kb: Access through DMS knowledge base. You must pass the KbUuid parameter.
         self.access_type = access_type
         # The knowledge base ID.
         self.kb_uuid = kb_uuid
@@ -460,16 +524,16 @@ class ModifyCustomAgentRequestExecutionConfig(DaraModel):
         skip_sql_confirm: bool = None,
         skip_web_report_confirm: bool = None,
     ):
-        # The tendency of the agent to ask follow-up questions to clarify requirements. **This parameter takes effect only when SkipAskHuman is false and SkipPlan is false.** Valid values: [0, 1].
+        # The tendency of the agent to ask follow-up questions to clarify requirements. **This parameter takes effect only when SkipAskHuman is set to false and SkipPlan is set to false**. Valid values: [0, 1].
         # 
-        # Descriptions of specific values:
+        # The following are descriptions of some tendency values:
         # - 0.0: Do not ask questions at all. The agent does not ask the user any questions, skips confirmation after generating the plan, and executes it directly.
         # - 0.1: Confirm the plan only. The agent confirms the generated plan only once and does not ask additional questions about requirements or details.
         # - 0.4: Ask questions when the task is blocked. The agent handles the task autonomously by default and asks questions only when the task cannot proceed or be completed.
-        # - 0.7: Ask questions when key criteria are uncertain. The agent proactively asks questions when there is critical ambiguity in the goals, scope, business criteria, or acceptance standards.
+        # - 0.7: Ask questions when key criteria are uncertain. The agent proactively asks questions when there are critical ambiguities in the goals, scope, business criteria, or acceptance standards.
         # - 1.0: Fully align throughout the process. The agent proactively clarifies requirements during planning and execution, and continuously confirms when encountering important ambiguities, assumptions, or solution branches.
         self.clarification_tendency = clarification_tendency
-        # Specifies whether to disable appending data sources during the session.
+        # Specifies whether to prohibit appending data sources in the session.
         self.forbidden_append_data_source = forbidden_append_data_source
         # Specifies whether to disable user inquiries during the process.
         self.skip_ask_human = skip_ask_human
@@ -539,11 +603,11 @@ class ModifyCustomAgentRequestCallbackConfig(DaraModel):
         tool_id: str = None,
         type: str = None,
     ):
-        # The callback tool calling parameters used to invoke the callback tool.
+        # The parameters to invoke the callback tool.
         self.callback_args = callback_args
-        # The prompt for generating callback tool calling parameters to invoke the callback tool.
+        # The prompt for generating parameters to invoke the callback tool.
         self.callback_prompt = callback_prompt
-        # The timing of callback tool calling to invoke the callback tool.
+        # The timing to invoke the callback tool.
         self.callback_time = callback_time
         # The callback tool identifier.
         self.tool_id = tool_id

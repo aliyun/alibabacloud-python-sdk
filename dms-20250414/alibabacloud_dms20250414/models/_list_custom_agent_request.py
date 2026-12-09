@@ -15,19 +15,19 @@ class ListCustomAgentRequest(DaraModel):
         status: str = None,
         workspace_id: str = None,
     ):
-        # The custom agent type. Valid values:
-        # - Default: built-in custom agent
-        # - Common: regular custom agent
+        # The custom agent type.
+        # - Default: System built-in custom agent.
+        # - Common: Regular custom agent.
         self.agent_type = agent_type
-        # The page number. Pages start from 1.
+        # The page number. Pages start from page 1.
         self.page_number = page_number
         # The number of entries per page. Default value: 20.
         self.page_size = page_size
-        # Specifies whether to query all published custom agents. Default value: false.
+        # Specifies whether to query all custom agents in the released state. Default value: false.
         self.query_all_released = query_all_released
-        # The search keyword. Supports fuzzy search for custom agent names and descriptions.
+        # The search keyword. Supports fuzzy search by custom agent name and description.
         self.search_key = search_key
-        # The custom agent status.
+        # The status of the custom agent.
         self.status = status
         # The workspace ID.
         self.workspace_id = workspace_id

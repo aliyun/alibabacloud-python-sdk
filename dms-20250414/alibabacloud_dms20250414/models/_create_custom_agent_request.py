@@ -22,6 +22,7 @@ class CreateCustomAgentRequest(DaraModel):
         knowledge_config_list: List[main_models.CreateCustomAgentRequestKnowledgeConfigList] = None,
         knowledge_semantic_config_list: List[main_models.CreateCustomAgentRequestKnowledgeSemanticConfigList] = None,
         name: str = None,
+        ontology_config_list: List[main_models.CreateCustomAgentRequestOntologyConfigList] = None,
         recommend_question_list: List[str] = None,
         related_session_id: str = None,
         schedule_task_config: main_models.CreateCustomAgentRequestScheduleTaskConfig = None,
@@ -32,30 +33,30 @@ class CreateCustomAgentRequest(DaraModel):
         workspace_id: str = None,
     ):
         # The type of the custom agent. Valid values:
-        # - Default: the system-built-in custom agent. Each workspace can have at most one Default agent, which cannot be deleted.
-        # - Common: a common custom agent.
+        # - Default: The system-built-in custom agent. Each space can have at most one Default agent, which cannot be deleted.
+        # - Common: A regular custom agent.
         self.agent_type = agent_type
         # The callback feature configuration items.
         self.callback_config = callback_config
         # The creation source. Valid values:
-        # - Default (leave empty): created by using a form.
-        # - SmartNew: intelligent development.
+        # - Default: Created by using a form. This is the default value if the parameter is left empty.
+        # - SmartNew: Created by using intelligent development.
         self.create_from = create_from
         # The current DMS unit.
         self.dmsunit = dmsunit
-        # The specified data scope in **JSON string format**.
-        # - General parameter description:
+        # The specified data scope in **JSON character string format**.
+        # - Common parameter descriptions:
         #   - tableFlag: true indicates that the data scope is specified.
-        #   - scope: personal is a fixed value.
-        #   - personal: the parameters passed for file and database types.
+        #   - scope: personal, which is a fixed value.
+        #   - personal: The parameters passed for file and database types.
         # 
         # **File type**. Pass parameters in the following format:
-        # - DataSourceType: remote_data_center is a fixed value.
-        # - FileId: the file ID.
-        # - Database: the database name returned by the ListDataCenterTable operation, which is usually the file name.
-        # - Tables: the table names returned by the ListDataCenterTable operation.
-        # - TableIds: the table IDs returned by the ListDataCenterTable operation.
-        # - RegionId: the current region.
+        # - DataSourceType: remote_data_center, which is a fixed value.
+        # - FileId: The file ID.
+        # - Database: The database name returned by the ListDataCenterTable operation, which is usually the file name.
+        # - Tables: The table names returned by the ListDataCenterTable operation.
+        # - TableIds: The table IDs returned by the ListDataCenterTable operation.
+        # - RegionId: The current region.
         # ```
         # {
         #   "tableFlag": true,
@@ -76,16 +77,16 @@ class CreateCustomAgentRequest(DaraModel):
         # ```
         # 
         # **Database type**. Pass parameters in the following format:
-        # - DataSourceType: database is a fixed value.
-        # - DmsInstanceId: the DMS instance ID returned by the data center operation.
-        # - DmsDatabaseId: the DMS database ID returned by the data center operation.
-        # - FileId: the instance name. (Deprecated)
-        # - DbName: the database name returned by the data center operation.
-        # - Database: the database name returned by the data center operation.
-        # - Tables: the table names returned by the data center operation.
-        # - TableIds: the table IDs returned by the data center operation.
-        # - Engine: the engine type (mysql or postgresql).
-        # - RegionId: the current region.
+        # - DataSourceType: database, which is a fixed value.
+        # - DmsInstanceId: The DMS instance ID returned by the data center operation.
+        # - DmsDatabaseId: The DMS database ID returned by the data center operation.
+        # - FileId: The instance name. **[Deprecated]**
+        # - DbName: The database name returned by the data center operation.
+        # - Database: The database name returned by the data center operation.
+        # - Tables: The table names returned by the data center operation.
+        # - TableIds: The table IDs returned by the data center operation.
+        # - Engine: The engine type, such as mysql or postgresql.
+        # - RegionId: The current region.
         # ```
         # {
         #   "tableFlag": true,
@@ -113,11 +114,11 @@ class CreateCustomAgentRequest(DaraModel):
         self.description = description
         # The execution configuration.
         self.execution_config = execution_config
-        # The instruction.
-        # - Input limit: up to 10,000 characters.
+        # The instructions.
+        # - Input limit: A maximum of 10,000 characters.
         self.instruction = instruction
         # The knowledge.
-        # - Input limit: up to 10,000 characters.
+        # - Input limit: A maximum of 10,000 characters.
         self.knowledge = knowledge
         # The external knowledge bases.
         self.knowledge_config_list = knowledge_config_list
@@ -125,8 +126,10 @@ class CreateCustomAgentRequest(DaraModel):
         self.knowledge_semantic_config_list = knowledge_semantic_config_list
         # The name of the custom agent.
         self.name = name
+        # The ontology configuration list.
+        self.ontology_config_list = ontology_config_list
         # The list of recommended questions.
-        # - You can configure up to 10 recommended questions.
+        # - You can configure a maximum of 10 recommended questions.
         self.recommend_question_list = recommend_question_list
         # The ID of the referenced historical session.
         self.related_session_id = related_session_id
@@ -154,6 +157,10 @@ class CreateCustomAgentRequest(DaraModel):
                     v1.validate()
         if self.knowledge_semantic_config_list:
             for v1 in self.knowledge_semantic_config_list:
+                 if v1:
+                    v1.validate()
+        if self.ontology_config_list:
+            for v1 in self.ontology_config_list:
                  if v1:
                     v1.validate()
         if self.schedule_task_config:
@@ -203,6 +210,11 @@ class CreateCustomAgentRequest(DaraModel):
 
         if self.name is not None:
             result['Name'] = self.name
+
+        result['OntologyConfigList'] = []
+        if self.ontology_config_list is not None:
+            for k1 in self.ontology_config_list:
+                result['OntologyConfigList'].append(k1.to_map() if k1 else None)
 
         if self.recommend_question_list is not None:
             result['RecommendQuestionList'] = self.recommend_question_list
@@ -276,6 +288,12 @@ class CreateCustomAgentRequest(DaraModel):
         if m.get('Name') is not None:
             self.name = m.get('Name')
 
+        self.ontology_config_list = []
+        if m.get('OntologyConfigList') is not None:
+            for k1 in m.get('OntologyConfigList'):
+                temp_model = main_models.CreateCustomAgentRequestOntologyConfigList()
+                self.ontology_config_list.append(temp_model.from_map(k1))
+
         if m.get('RecommendQuestionList') is not None:
             self.recommend_question_list = m.get('RecommendQuestionList')
 
@@ -310,9 +328,9 @@ class CreateCustomAgentRequestScheduleTaskConfig(DaraModel):
         query: str = None,
         related_session_id: str = None,
     ):
-        # The cron expression for periodic scheduling.
+        # The cron expression for time-based scheduling.
         self.cron_expression = cron_expression
-        # The query for the periodic task.
+        # The question for the scheduled task.
         self.query = query
         # The ID of the referenced historical session.
         self.related_session_id = related_session_id
@@ -346,6 +364,52 @@ class CreateCustomAgentRequestScheduleTaskConfig(DaraModel):
 
         if m.get('RelatedSessionId') is not None:
             self.related_session_id = m.get('RelatedSessionId')
+
+        return self
+
+class CreateCustomAgentRequestOntologyConfigList(DaraModel):
+    def __init__(
+        self,
+        business_space_id: str = None,
+        instance_uuid: str = None,
+        knowledge_space_id: str = None,
+    ):
+        # The ontology business space ID.
+        self.business_space_id = business_space_id
+        # The ontology instance ID.
+        self.instance_uuid = instance_uuid
+        # The ontology knowledge space ID.
+        self.knowledge_space_id = knowledge_space_id
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.business_space_id is not None:
+            result['BusinessSpaceId'] = self.business_space_id
+
+        if self.instance_uuid is not None:
+            result['InstanceUuid'] = self.instance_uuid
+
+        if self.knowledge_space_id is not None:
+            result['KnowledgeSpaceId'] = self.knowledge_space_id
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('BusinessSpaceId') is not None:
+            self.business_space_id = m.get('BusinessSpaceId')
+
+        if m.get('InstanceUuid') is not None:
+            self.instance_uuid = m.get('InstanceUuid')
+
+        if m.get('KnowledgeSpaceId') is not None:
+            self.knowledge_space_id = m.get('KnowledgeSpaceId')
 
         return self
 
@@ -413,9 +477,9 @@ class CreateCustomAgentRequestKnowledgeConfigList(DaraModel):
         kb_uuid: str = None,
         mcp_server_id: str = None,
     ):
-        # The access type. If you do not specify this parameter, the default value is mcp. Valid values:
-        # - mcp: access by using MCP. You must pass the McpServerId parameter.
-        # - dms_kb: access by using a DMS knowledge base. You must pass the KbUuid parameter.
+        # The access type. If this parameter is not specified, the default value is mcp. Valid values:
+        # - mcp: Access by using MCP. The McpServerId parameter must be passed.
+        # - dms_kb: Access by using a DMS knowledge base. The KbUuid parameter must be passed.
         self.access_type = access_type
         # The knowledge base ID.
         self.kb_uuid = kb_uuid
@@ -464,18 +528,18 @@ class CreateCustomAgentRequestExecutionConfig(DaraModel):
         skip_sql_confirm: bool = None,
         skip_web_report_confirm: bool = None,
     ):
-        # The tendency of the agent to ask follow-up questions to clarify requirements. **This parameter takes effect only when SkipAskHuman is set to false and SkipPlan is set to false**. Valid values: [0, 1].
+        # The tendency of the agent to ask follow-up questions to clarify requirements. **This parameter takes effect only when SkipAskHuman is set to false and SkipPlan is set to false.** Valid values: [0, 1].
         # 
         # The following are descriptions of some tendency values:
         # - 0.0: Do not ask questions at all. The agent does not ask the user any questions, skips confirmation after generating the plan, and executes it directly.
         # - 0.1: Confirm the plan only. The agent confirms the generated plan only once and does not ask additional questions about requirements or details.
         # - 0.4: Ask questions when the task is blocked. The agent handles the task autonomously by default and asks questions only when the task cannot proceed or be completed.
-        # - 0.7: Ask questions when key criteria are uncertain. The agent proactively asks questions when there are critical ambiguities in the goals, scope, business criteria, or acceptance criteria.
+        # - 0.7: Ask questions when key criteria are uncertain. The agent proactively asks questions when there are critical ambiguities in the objectives, scope, business criteria, or acceptance criteria.
         # - 1.0: Fully align throughout the process. The agent proactively clarifies requirements during planning and execution, and continuously confirms when encountering important ambiguities, assumptions, or solution branches.
         self.clarification_tendency = clarification_tendency
         # Specifies whether to prohibit appending data sources in the session.
         self.forbidden_append_data_source = forbidden_append_data_source
-        # Specifies whether to disable user inquiries during the process.
+        # Specifies whether to prohibit user inquiries during the process.
         self.skip_ask_human = skip_ask_human
         # Specifies whether to skip the plan confirmation step.
         self.skip_plan = skip_plan
@@ -543,11 +607,11 @@ class CreateCustomAgentRequestCallbackConfig(DaraModel):
         tool_id: str = None,
         type: str = None,
     ):
-        # The parameters to invoke the callback tool.
+        # The callback tool invocation parameters.
         self.callback_args = callback_args
-        # The prompt for generating parameters to invoke the callback tool.
+        # The prompt for generating callback tool invocation parameters.
         self.callback_prompt = callback_prompt
-        # The timing to invoke the callback tool.
+        # The invocation timing for the callback tool.
         self.callback_time = callback_time
         # The callback tool identifier.
         self.tool_id = tool_id

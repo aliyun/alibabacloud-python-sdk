@@ -18,6 +18,7 @@ class ModifyCustomAgentShrinkRequest(DaraModel):
         knowledge_config_list_shrink: str = None,
         knowledge_semantic_config_list_shrink: str = None,
         name: str = None,
+        ontology_config_list_shrink: str = None,
         recommend_question_list_shrink: str = None,
         related_session_id: str = None,
         schedule_task_config_shrink: str = None,
@@ -29,19 +30,19 @@ class ModifyCustomAgentShrinkRequest(DaraModel):
     ):
         # The callback feature configuration.
         self.callback_config_shrink = callback_config_shrink
-        # The ID of the custom agent.
+        # The custom agent ID.
         # 
         # This parameter is required.
         self.custom_agent_id = custom_agent_id
         # The current DMS unit.
         self.dmsunit = dmsunit
         # The specified data scope in **JSON character string format**.
-        # - General metric descriptions
-        #   - tableFlag: true indicates that the data scope is specified.
+        # - General parameter description:
+        #   - tableFlag: true indicates a specified data scope.
         #   - scope: personal is a fixed value.
         #   - personal: parameters for file and database types.
         # 
-        # **File type**: Pass parameters in the following format:
+        # **File type**, pass parameters in the following format:
         # - DataSourceType: remote_data_center is a fixed value.
         # - FileId: the file ID.
         # - Database: the database name returned by the ListDataCenterTable operation, which is usually the file name.
@@ -67,16 +68,16 @@ class ModifyCustomAgentShrinkRequest(DaraModel):
         # }
         # ```
         # 
-        # **Database type**: Pass parameters in the following format:
+        # **Database type**, pass parameters in the following format:
         # - DataSourceType: database is a fixed value.
-        # - DmsInstanceId: the DMS instance ID returned by the data center API.
-        # - DmsDatabaseId: the DMS database ID returned by the data center API.
-        # - FileId: **[Deprecated]** The instance name.
-        # - DbName: the database name returned by the data center API.
-        # - Database: the database name returned by the data center API.
-        # - Tables: the table names returned by the data center API.
-        # - TableIds: the table IDs returned by the data center API.
-        # - Engine: the DPI engine type, such as mysql or postgresql.
+        # - DmsInstanceId: the DMS instance ID returned by the data center operation.
+        # - DmsDatabaseId: the DMS database ID returned by the data center operation.
+        # - FileId: the instance name (deprecated).
+        # - DbName: the database name returned by the data center operation.
+        # - Database: the database name returned by the data center operation.
+        # - Tables: the table names returned by the data center operation.
+        # - TableIds: the table IDs returned by the data center operation.
+        # - Engine: the engine type (mysql, postgresql).
         # - RegionId: the current region.
         # ```
         # {
@@ -117,6 +118,8 @@ class ModifyCustomAgentShrinkRequest(DaraModel):
         self.knowledge_semantic_config_list_shrink = knowledge_semantic_config_list_shrink
         # The name of the custom agent.
         self.name = name
+        # The ontology configuration list.
+        self.ontology_config_list_shrink = ontology_config_list_shrink
         # The list of recommended questions.
         # - You can configure up to 10 recommended questions.
         self.recommend_question_list_shrink = recommend_question_list_shrink
@@ -125,7 +128,7 @@ class ModifyCustomAgentShrinkRequest(DaraModel):
         # The scheduled task configuration.
         self.schedule_task_config_shrink = schedule_task_config_shrink
         # The text report format.
-        # - Input limit: up to 10,000 characters.
+        #  - Input limit: up to 10,000 characters.
         self.text_report_config = text_report_config
         # The list of user-specified skills.
         self.user_specified_skill_list_shrink = user_specified_skill_list_shrink
@@ -133,11 +136,11 @@ class ModifyCustomAgentShrinkRequest(DaraModel):
         # - Input limit: up to 50,000 characters.
         self.web_report_config = web_report_config
         # The web report theme. Valid values:
-        # - default: Default.
-        # - journal: Journal.
-        # - legacy: Legacy.
-        # - neobrutalism: Neobrutalism.
-        # - infographic: Infographic.
+        # - default: default
+        # - journal: journal
+        # - legacy: legacy
+        # - neobrutalism: neobrutalism
+        # - infographic: infographic
         self.web_report_theme = web_report_theme
         # The workspace ID.
         self.workspace_id = workspace_id
@@ -182,6 +185,9 @@ class ModifyCustomAgentShrinkRequest(DaraModel):
 
         if self.name is not None:
             result['Name'] = self.name
+
+        if self.ontology_config_list_shrink is not None:
+            result['OntologyConfigList'] = self.ontology_config_list_shrink
 
         if self.recommend_question_list_shrink is not None:
             result['RecommendQuestionList'] = self.recommend_question_list_shrink
@@ -243,6 +249,9 @@ class ModifyCustomAgentShrinkRequest(DaraModel):
 
         if m.get('Name') is not None:
             self.name = m.get('Name')
+
+        if m.get('OntologyConfigList') is not None:
+            self.ontology_config_list_shrink = m.get('OntologyConfigList')
 
         if m.get('RecommendQuestionList') is not None:
             self.recommend_question_list_shrink = m.get('RecommendQuestionList')

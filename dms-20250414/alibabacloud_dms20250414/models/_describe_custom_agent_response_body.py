@@ -24,10 +24,10 @@ class DescribeCustomAgentResponseBody(DaraModel):
         self.error_message = error_message
         # Id of the request
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
+        # Indicates whether the request is successful. Valid values:
         # 
-        # - **true**: The request was successful.                                 
-        # - **false**: The request failed.
+        # - **true**: The request is successful.                                 
+        # - **false**: The request fails.
         self.success = success
 
     def validate(self):
@@ -103,6 +103,7 @@ class DescribeCustomAgentResponseBodyData(DaraModel):
         name: str = None,
         next_runtime: int = None,
         offline_time: str = None,
+        ontology_config_list: List[main_models.DescribeCustomAgentResponseBodyDataOntologyConfigList] = None,
         recommend_question_list: List[str] = None,
         region: str = None,
         related_session_id: str = None,
@@ -116,18 +117,18 @@ class DescribeCustomAgentResponseBodyData(DaraModel):
         workspace_id: str = None,
     ):
         # The type of the custom agent. Valid values:
-        # - Default: The system-built-in custom agent.
-        # - Common: A common custom agent.
+        # - Default: system-built-in custom agent
+        # - Common: regular custom agent
         self.agent_type = agent_type
-        # The primary Alibaba Cloud account ID.
+        # The ID of the primary Alibaba Cloud account.
         self.aliyun_parent_uid = aliyun_parent_uid
         # The Alibaba Cloud account ID.
         self.aliyun_uid = aliyun_uid
-        # The callback configuration.
+        # The callback feature configuration item.
         self.callback_config = callback_config
         # The name of the creator.
         self.creator_user_name = creator_user_name
-        # The custom agent ID.
+        # The ID of the custom agent.
         self.custom_agent_id = custom_agent_id
         # The current DMS unit.
         self.dmsunit = dmsunit
@@ -165,11 +166,13 @@ class DescribeCustomAgentResponseBodyData(DaraModel):
         self.next_runtime = next_runtime
         # The offline time.
         self.offline_time = offline_time
+        # The ontology configuration list.
+        self.ontology_config_list = ontology_config_list
         # The list of recommended questions. You can configure up to 10 recommended questions.
         self.recommend_question_list = recommend_question_list
         # The region.
         self.region = region
-        # The referenced historical session ID.
+        # The ID of the referenced historical session.
         self.related_session_id = related_session_id
         # The release time.
         self.release_time = release_time
@@ -184,11 +187,11 @@ class DescribeCustomAgentResponseBodyData(DaraModel):
         # The web report format.
         self.web_report_config = web_report_config
         # The web report theme. Valid values:
-        # - default: Default.
-        # - journal: Journal.
-        # - legacy: Legacy.
-        # - neobrutalism: Neobrutalism.
-        # - infographic: Infographic.
+        # - default: default
+        # - journal: journal
+        # - legacy: classic
+        # - neobrutalism: stylized
+        # - infographic: infographic
         self.web_report_theme = web_report_theme
         # The workspace ID.
         self.workspace_id = workspace_id
@@ -204,6 +207,10 @@ class DescribeCustomAgentResponseBodyData(DaraModel):
                     v1.validate()
         if self.knowledge_semantic_config_list:
             for v1 in self.knowledge_semantic_config_list:
+                 if v1:
+                    v1.validate()
+        if self.ontology_config_list:
+            for v1 in self.ontology_config_list:
                  if v1:
                     v1.validate()
         if self.schedule_task_config:
@@ -289,6 +296,11 @@ class DescribeCustomAgentResponseBodyData(DaraModel):
 
         if self.offline_time is not None:
             result['OfflineTime'] = self.offline_time
+
+        result['OntologyConfigList'] = []
+        if self.ontology_config_list is not None:
+            for k1 in self.ontology_config_list:
+                result['OntologyConfigList'].append(k1.to_map() if k1 else None)
 
         if self.recommend_question_list is not None:
             result['RecommendQuestionList'] = self.recommend_question_list
@@ -407,6 +419,12 @@ class DescribeCustomAgentResponseBodyData(DaraModel):
         if m.get('OfflineTime') is not None:
             self.offline_time = m.get('OfflineTime')
 
+        self.ontology_config_list = []
+        if m.get('OntologyConfigList') is not None:
+            for k1 in m.get('OntologyConfigList'):
+                temp_model = main_models.DescribeCustomAgentResponseBodyDataOntologyConfigList()
+                self.ontology_config_list.append(temp_model.from_map(k1))
+
         if m.get('RecommendQuestionList') is not None:
             self.recommend_question_list = m.get('RecommendQuestionList')
 
@@ -452,9 +470,9 @@ class DescribeCustomAgentResponseBodyDataScheduleTaskConfig(DaraModel):
     ):
         # The cron expression for time-based scheduling.
         self.cron_expression = cron_expression
-        # The question for the scheduled task.
+        # The query for the scheduled task.
         self.query = query
-        # The referenced historical session ID.
+        # The ID of the referenced historical session.
         self.related_session_id = related_session_id
 
     def validate(self):
@@ -489,6 +507,52 @@ class DescribeCustomAgentResponseBodyDataScheduleTaskConfig(DaraModel):
 
         return self
 
+class DescribeCustomAgentResponseBodyDataOntologyConfigList(DaraModel):
+    def __init__(
+        self,
+        business_space_id: str = None,
+        instance_uuid: str = None,
+        knowledge_space_id: str = None,
+    ):
+        # The ontology business space ID.
+        self.business_space_id = business_space_id
+        # The ontology instance ID.
+        self.instance_uuid = instance_uuid
+        # The ontology knowledge space ID.
+        self.knowledge_space_id = knowledge_space_id
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.business_space_id is not None:
+            result['BusinessSpaceId'] = self.business_space_id
+
+        if self.instance_uuid is not None:
+            result['InstanceUuid'] = self.instance_uuid
+
+        if self.knowledge_space_id is not None:
+            result['KnowledgeSpaceId'] = self.knowledge_space_id
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('BusinessSpaceId') is not None:
+            self.business_space_id = m.get('BusinessSpaceId')
+
+        if m.get('InstanceUuid') is not None:
+            self.instance_uuid = m.get('InstanceUuid')
+
+        if m.get('KnowledgeSpaceId') is not None:
+            self.knowledge_space_id = m.get('KnowledgeSpaceId')
+
+        return self
+
 class DescribeCustomAgentResponseBodyDataKnowledgeSemanticConfigList(DaraModel):
     def __init__(
         self,
@@ -504,8 +568,8 @@ class DescribeCustomAgentResponseBodyDataKnowledgeSemanticConfigList(DaraModel):
         # The knowledge UUID.
         self.knowledge_uuid = knowledge_uuid
         # The knowledge semantic type. Valid values:
-        # - sql_template: SQL template.
-        # - ossie_model: Ossie semantic view.
+        # - sql_template: SQL template
+        # - ossie_model: Ossie semantic view
         self.type = type
 
     def validate(self):
@@ -554,8 +618,8 @@ class DescribeCustomAgentResponseBodyDataKnowledgeConfigList(DaraModel):
         mcp_server_id: str = None,
     ):
         # The access type. Valid values:
-        # - mcp: Accessed through MCP.
-        # - dms_kb: Accessed through the DMS knowledge base.
+        # - mcp: accessed through MCP
+        # - dms_kb: accessed through DMS knowledge base
         self.access_type = access_type
         # The knowledge base ID.
         self.kb_uuid = kb_uuid
@@ -607,11 +671,11 @@ class DescribeCustomAgentResponseBodyDataExecutionConfig(DaraModel):
         # The tendency of the agent to ask follow-up questions to clarify requirements. **This parameter takes effect only when SkipAskHuman is set to false and SkipPlan is set to false**. Valid values: [0, 1].
         # 
         # The following are descriptions of some tendency values:
-        # - 0.0: Do not ask questions at all. The agent does not ask the user any questions, skips confirmation after generating the plan, and executes it directly.
-        # - 0.1: Confirm the plan only. The agent confirms the generated plan only once and does not ask additional questions about requirements or details.
-        # - 0.4: Ask questions when the task is blocked. The agent handles the task autonomously by default and asks questions only when the task cannot proceed or be completed.
-        # - 0.7: Ask questions when key criteria are uncertain. The agent proactively asks questions when there are critical ambiguities in the goals, scope, business criteria, or acceptance criteria.
-        # - 1.0: Fully align throughout the process. The agent proactively clarifies requirements during planning and execution, and continuously confirms when encountering important ambiguities, assumptions, or solution branches.
+        # - 0.0: No questions asked. The agent does not ask the user any questions, skips confirmation after generating the plan, and executes it directly.
+        # - 0.1: Plan confirmation only. The agent confirms the generated plan only once and does not ask additional questions about requirements or details.
+        # - 0.4: Questions asked when the task is blocked. The agent handles the task autonomously by default and asks questions only when the task cannot proceed or be completed.
+        # - 0.7: Questions asked when key criteria are uncertain. The agent proactively asks questions when there are critical ambiguities in the goals, scope, business criteria, or acceptance criteria.
+        # - 1.0: Full alignment throughout the process. The agent proactively clarifies requirements during planning and execution, and continuously confirms when encountering important ambiguities, assumptions, or solution branches.
         self.clarification_tendency = clarification_tendency
         # Specifies whether to prohibit appending data sources during the session.
         self.forbidden_append_data_source = forbidden_append_data_source
@@ -621,7 +685,7 @@ class DescribeCustomAgentResponseBodyDataExecutionConfig(DaraModel):
         self.skip_plan = skip_plan
         # Specifies whether to skip all SQL confirmations.
         self.skip_sql_confirm = skip_sql_confirm
-        # Specifies whether to skip the web report rendering confirmation.
+        # Specifies whether to skip the web report generation confirmation.
         self.skip_web_report_confirm = skip_web_report_confirm
 
     def validate(self):
@@ -683,11 +747,11 @@ class DescribeCustomAgentResponseBodyDataCallbackConfig(DaraModel):
         tool_id: str = None,
         type: str = None,
     ):
-        # The callback tool invocation parameters.
+        # The parameters to invoke the callback tool.
         self.callback_args = callback_args
-        # The prompt for generating callback tool invocation parameters.
+        # The prompt for generating parameters to invoke the callback tool.
         self.callback_prompt = callback_prompt
-        # The timing of callback tool invocation.
+        # The timing for callback tool calling.
         self.callback_time = callback_time
         # The callback tool identifier.
         self.tool_id = tool_id

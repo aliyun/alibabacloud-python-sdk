@@ -2,6 +2,8 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
+from typing import List
+
 from darabonba.model import DaraModel
 
 class ListDataAgentSessionRequest(DaraModel):
@@ -12,6 +14,7 @@ class ListDataAgentSessionRequest(DaraModel):
         creator_id: str = None,
         custom_agent_id: str = None,
         dmsunit: str = None,
+        exclude_session_entries: List[str] = None,
         is_saved: bool = None,
         mode: str = None,
         page_number: int = None,
@@ -20,9 +23,9 @@ class ListDataAgentSessionRequest(DaraModel):
         title: str = None,
         workspace_id: str = None,
     ):
-        # The end time of the session creation time range.
+        # The end time for session creation.
         self.create_end_time = create_end_time
-        # The start time of the session creation time range.
+        # The start time for session creation.
         self.create_start_time = create_start_time
         # The ID of the session creator.
         self.creator_id = creator_id
@@ -30,15 +33,15 @@ class ListDataAgentSessionRequest(DaraModel):
         self.custom_agent_id = custom_agent_id
         # The current DMS unit.
         self.dmsunit = dmsunit
+        # The session types to exclude.
+        self.exclude_session_entries = exclude_session_entries
         # Specifies whether to retrieve only favorited sessions.
         self.is_saved = is_saved
-        # The mode. Valid values:
-        # - Analysis
-        # - Coding
+        # The mode. Valid values: Analysis, Coding.
         self.mode = mode
         # The page number.
         self.page_number = page_number
-        # The number of records per page.
+        # The number of entries per page.
         self.page_size = page_size
         # The session type. This parameter is required when a workspace is specified.
         self.query_type = query_type
@@ -69,6 +72,9 @@ class ListDataAgentSessionRequest(DaraModel):
 
         if self.dmsunit is not None:
             result['DMSUnit'] = self.dmsunit
+
+        if self.exclude_session_entries is not None:
+            result['ExcludeSessionEntries'] = self.exclude_session_entries
 
         if self.is_saved is not None:
             result['IsSaved'] = self.is_saved
@@ -109,6 +115,9 @@ class ListDataAgentSessionRequest(DaraModel):
 
         if m.get('DMSUnit') is not None:
             self.dmsunit = m.get('DMSUnit')
+
+        if m.get('ExcludeSessionEntries') is not None:
+            self.exclude_session_entries = m.get('ExcludeSessionEntries')
 
         if m.get('IsSaved') is not None:
             self.is_saved = m.get('IsSaved')

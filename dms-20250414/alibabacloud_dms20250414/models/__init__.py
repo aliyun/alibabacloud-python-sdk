@@ -339,6 +339,7 @@ from ._list_data_agent_memory_request import ListDataAgentMemoryRequest
 from ._list_data_agent_memory_response_body import ListDataAgentMemoryResponseBody
 from ._list_data_agent_memory_response import ListDataAgentMemoryResponse
 from ._list_data_agent_session_request import ListDataAgentSessionRequest
+from ._list_data_agent_session_shrink_request import ListDataAgentSessionShrinkRequest
 from ._list_data_agent_session_response_body import ListDataAgentSessionResponseBody
 from ._list_data_agent_session_response import ListDataAgentSessionResponse
 from ._list_data_agent_skill_meta_request import ListDataAgentSkillMetaRequest
@@ -507,11 +508,13 @@ from ._create_custom_agent_request import CreateCustomAgentRequestCallbackConfig
 from ._create_custom_agent_request import CreateCustomAgentRequestExecutionConfig
 from ._create_custom_agent_request import CreateCustomAgentRequestKnowledgeConfigList
 from ._create_custom_agent_request import CreateCustomAgentRequestKnowledgeSemanticConfigList
+from ._create_custom_agent_request import CreateCustomAgentRequestOntologyConfigList
 from ._create_custom_agent_request import CreateCustomAgentRequestScheduleTaskConfig
 from ._create_custom_agent_response_body import CreateCustomAgentResponseBodyDataCallbackConfig
 from ._create_custom_agent_response_body import CreateCustomAgentResponseBodyDataExecutionConfig
 from ._create_custom_agent_response_body import CreateCustomAgentResponseBodyDataKnowledgeConfigList
 from ._create_custom_agent_response_body import CreateCustomAgentResponseBodyDataKnowledgeSemanticConfigList
+from ._create_custom_agent_response_body import CreateCustomAgentResponseBodyDataOntologyConfigList
 from ._create_custom_agent_response_body import CreateCustomAgentResponseBodyDataScheduleTaskConfig
 from ._create_custom_agent_response_body import CreateCustomAgentResponseBodyData
 from ._create_data_agent_accuracy_test_response_body import CreateDataAgentAccuracyTestResponseBodyData
@@ -538,6 +541,7 @@ from ._describe_custom_agent_response_body import DescribeCustomAgentResponseBod
 from ._describe_custom_agent_response_body import DescribeCustomAgentResponseBodyDataExecutionConfig
 from ._describe_custom_agent_response_body import DescribeCustomAgentResponseBodyDataKnowledgeConfigList
 from ._describe_custom_agent_response_body import DescribeCustomAgentResponseBodyDataKnowledgeSemanticConfigList
+from ._describe_custom_agent_response_body import DescribeCustomAgentResponseBodyDataOntologyConfigList
 from ._describe_custom_agent_response_body import DescribeCustomAgentResponseBodyDataScheduleTaskConfig
 from ._describe_custom_agent_response_body import DescribeCustomAgentResponseBodyData
 from ._describe_custom_agent_monitor_metrics_response_body import DescribeCustomAgentMonitorMetricsResponseBodyDataTrend
@@ -592,6 +596,7 @@ from ._list_custom_agent_response_body import ListCustomAgentResponseBodyDataCon
 from ._list_custom_agent_response_body import ListCustomAgentResponseBodyDataContentExecutionConfig
 from ._list_custom_agent_response_body import ListCustomAgentResponseBodyDataContentKnowledgeConfigList
 from ._list_custom_agent_response_body import ListCustomAgentResponseBodyDataContentKnowledgeSemanticConfigList
+from ._list_custom_agent_response_body import ListCustomAgentResponseBodyDataContentOntologyConfigList
 from ._list_custom_agent_response_body import ListCustomAgentResponseBodyDataContentScheduleTaskConfig
 from ._list_custom_agent_response_body import ListCustomAgentResponseBodyDataContent
 from ._list_custom_agent_response_body import ListCustomAgentResponseBodyData
@@ -624,11 +629,13 @@ from ._modify_custom_agent_request import ModifyCustomAgentRequestCallbackConfig
 from ._modify_custom_agent_request import ModifyCustomAgentRequestExecutionConfig
 from ._modify_custom_agent_request import ModifyCustomAgentRequestKnowledgeConfigList
 from ._modify_custom_agent_request import ModifyCustomAgentRequestKnowledgeSemanticConfigList
+from ._modify_custom_agent_request import ModifyCustomAgentRequestOntologyConfigList
 from ._modify_custom_agent_request import ModifyCustomAgentRequestScheduleTaskConfig
 from ._modify_custom_agent_response_body import ModifyCustomAgentResponseBodyDataCallbackConfig
 from ._modify_custom_agent_response_body import ModifyCustomAgentResponseBodyDataExecutionConfig
 from ._modify_custom_agent_response_body import ModifyCustomAgentResponseBodyDataKnowledgeConfigList
 from ._modify_custom_agent_response_body import ModifyCustomAgentResponseBodyDataKnowledgeSemanticConfigList
+from ._modify_custom_agent_response_body import ModifyCustomAgentResponseBodyDataOntologyConfigList
 from ._modify_custom_agent_response_body import ModifyCustomAgentResponseBodyDataScheduleTaskConfig
 from ._modify_custom_agent_response_body import ModifyCustomAgentResponseBodyData
 from ._operate_custom_agent_response_body import OperateCustomAgentResponseBodyData
@@ -999,6 +1006,7 @@ __all__ = [
     ListDataAgentMemoryResponseBody,
     ListDataAgentMemoryResponse,
     ListDataAgentSessionRequest,
+    ListDataAgentSessionShrinkRequest,
     ListDataAgentSessionResponseBody,
     ListDataAgentSessionResponse,
     ListDataAgentSkillMetaRequest,
@@ -1167,11 +1175,13 @@ __all__ = [
     CreateCustomAgentRequestExecutionConfig,
     CreateCustomAgentRequestKnowledgeConfigList,
     CreateCustomAgentRequestKnowledgeSemanticConfigList,
+    CreateCustomAgentRequestOntologyConfigList,
     CreateCustomAgentRequestScheduleTaskConfig,
     CreateCustomAgentResponseBodyDataCallbackConfig,
     CreateCustomAgentResponseBodyDataExecutionConfig,
     CreateCustomAgentResponseBodyDataKnowledgeConfigList,
     CreateCustomAgentResponseBodyDataKnowledgeSemanticConfigList,
+    CreateCustomAgentResponseBodyDataOntologyConfigList,
     CreateCustomAgentResponseBodyDataScheduleTaskConfig,
     CreateCustomAgentResponseBodyData,
     CreateDataAgentAccuracyTestResponseBodyData,
@@ -1198,6 +1208,7 @@ __all__ = [
     DescribeCustomAgentResponseBodyDataExecutionConfig,
     DescribeCustomAgentResponseBodyDataKnowledgeConfigList,
     DescribeCustomAgentResponseBodyDataKnowledgeSemanticConfigList,
+    DescribeCustomAgentResponseBodyDataOntologyConfigList,
     DescribeCustomAgentResponseBodyDataScheduleTaskConfig,
     DescribeCustomAgentResponseBodyData,
     DescribeCustomAgentMonitorMetricsResponseBodyDataTrend,
@@ -1252,6 +1263,7 @@ __all__ = [
     ListCustomAgentResponseBodyDataContentExecutionConfig,
     ListCustomAgentResponseBodyDataContentKnowledgeConfigList,
     ListCustomAgentResponseBodyDataContentKnowledgeSemanticConfigList,
+    ListCustomAgentResponseBodyDataContentOntologyConfigList,
     ListCustomAgentResponseBodyDataContentScheduleTaskConfig,
     ListCustomAgentResponseBodyDataContent,
     ListCustomAgentResponseBodyData,
@@ -1284,11 +1296,13 @@ __all__ = [
     ModifyCustomAgentRequestExecutionConfig,
     ModifyCustomAgentRequestKnowledgeConfigList,
     ModifyCustomAgentRequestKnowledgeSemanticConfigList,
+    ModifyCustomAgentRequestOntologyConfigList,
     ModifyCustomAgentRequestScheduleTaskConfig,
     ModifyCustomAgentResponseBodyDataCallbackConfig,
     ModifyCustomAgentResponseBodyDataExecutionConfig,
     ModifyCustomAgentResponseBodyDataKnowledgeConfigList,
     ModifyCustomAgentResponseBodyDataKnowledgeSemanticConfigList,
+    ModifyCustomAgentResponseBodyDataOntologyConfigList,
     ModifyCustomAgentResponseBodyDataScheduleTaskConfig,
     ModifyCustomAgentResponseBodyData,
     OperateCustomAgentResponseBodyData,

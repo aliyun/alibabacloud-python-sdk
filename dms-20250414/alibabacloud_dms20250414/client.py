@@ -1030,6 +1030,8 @@ class Client(OpenApiClient):
             request.knowledge_config_list_shrink = Utils.array_to_string_with_specified_style(tmp_req.knowledge_config_list, 'KnowledgeConfigList', 'json')
         if not DaraCore.is_null(tmp_req.knowledge_semantic_config_list):
             request.knowledge_semantic_config_list_shrink = Utils.array_to_string_with_specified_style(tmp_req.knowledge_semantic_config_list, 'KnowledgeSemanticConfigList', 'json')
+        if not DaraCore.is_null(tmp_req.ontology_config_list):
+            request.ontology_config_list_shrink = Utils.array_to_string_with_specified_style(tmp_req.ontology_config_list, 'OntologyConfigList', 'json')
         if not DaraCore.is_null(tmp_req.recommend_question_list):
             request.recommend_question_list_shrink = Utils.array_to_string_with_specified_style(tmp_req.recommend_question_list, 'RecommendQuestionList', 'json')
         if not DaraCore.is_null(tmp_req.schedule_task_config):
@@ -1061,6 +1063,8 @@ class Client(OpenApiClient):
             query['KnowledgeSemanticConfigList'] = request.knowledge_semantic_config_list_shrink
         if not DaraCore.is_null(request.name):
             query['Name'] = request.name
+        if not DaraCore.is_null(request.ontology_config_list_shrink):
+            query['OntologyConfigList'] = request.ontology_config_list_shrink
         if not DaraCore.is_null(request.recommend_question_list_shrink):
             query['RecommendQuestionList'] = request.recommend_question_list_shrink
         if not DaraCore.is_null(request.related_session_id):
@@ -1112,6 +1116,8 @@ class Client(OpenApiClient):
             request.knowledge_config_list_shrink = Utils.array_to_string_with_specified_style(tmp_req.knowledge_config_list, 'KnowledgeConfigList', 'json')
         if not DaraCore.is_null(tmp_req.knowledge_semantic_config_list):
             request.knowledge_semantic_config_list_shrink = Utils.array_to_string_with_specified_style(tmp_req.knowledge_semantic_config_list, 'KnowledgeSemanticConfigList', 'json')
+        if not DaraCore.is_null(tmp_req.ontology_config_list):
+            request.ontology_config_list_shrink = Utils.array_to_string_with_specified_style(tmp_req.ontology_config_list, 'OntologyConfigList', 'json')
         if not DaraCore.is_null(tmp_req.recommend_question_list):
             request.recommend_question_list_shrink = Utils.array_to_string_with_specified_style(tmp_req.recommend_question_list, 'RecommendQuestionList', 'json')
         if not DaraCore.is_null(tmp_req.schedule_task_config):
@@ -1143,6 +1149,8 @@ class Client(OpenApiClient):
             query['KnowledgeSemanticConfigList'] = request.knowledge_semantic_config_list_shrink
         if not DaraCore.is_null(request.name):
             query['Name'] = request.name
+        if not DaraCore.is_null(request.ontology_config_list_shrink):
+            query['OntologyConfigList'] = request.ontology_config_list_shrink
         if not DaraCore.is_null(request.recommend_question_list_shrink):
             query['RecommendQuestionList'] = request.recommend_question_list_shrink
         if not DaraCore.is_null(request.related_session_id):
@@ -7822,10 +7830,14 @@ class Client(OpenApiClient):
 
     def list_data_agent_session_with_options(
         self,
-        request: main_models.ListDataAgentSessionRequest,
+        tmp_req: main_models.ListDataAgentSessionRequest,
         runtime: RuntimeOptions,
     ) -> main_models.ListDataAgentSessionResponse:
-        request.validate()
+        tmp_req.validate()
+        request = main_models.ListDataAgentSessionShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.exclude_session_entries):
+            request.exclude_session_entries_shrink = Utils.array_to_string_with_specified_style(tmp_req.exclude_session_entries, 'ExcludeSessionEntries', 'json')
         query = {}
         if not DaraCore.is_null(request.create_end_time):
             query['CreateEndTime'] = request.create_end_time
@@ -7837,6 +7849,8 @@ class Client(OpenApiClient):
             query['CustomAgentId'] = request.custom_agent_id
         if not DaraCore.is_null(request.dmsunit):
             query['DMSUnit'] = request.dmsunit
+        if not DaraCore.is_null(request.exclude_session_entries_shrink):
+            query['ExcludeSessionEntries'] = request.exclude_session_entries_shrink
         if not DaraCore.is_null(request.is_saved):
             query['IsSaved'] = request.is_saved
         if not DaraCore.is_null(request.mode):
@@ -7872,10 +7886,14 @@ class Client(OpenApiClient):
 
     async def list_data_agent_session_with_options_async(
         self,
-        request: main_models.ListDataAgentSessionRequest,
+        tmp_req: main_models.ListDataAgentSessionRequest,
         runtime: RuntimeOptions,
     ) -> main_models.ListDataAgentSessionResponse:
-        request.validate()
+        tmp_req.validate()
+        request = main_models.ListDataAgentSessionShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.exclude_session_entries):
+            request.exclude_session_entries_shrink = Utils.array_to_string_with_specified_style(tmp_req.exclude_session_entries, 'ExcludeSessionEntries', 'json')
         query = {}
         if not DaraCore.is_null(request.create_end_time):
             query['CreateEndTime'] = request.create_end_time
@@ -7887,6 +7905,8 @@ class Client(OpenApiClient):
             query['CustomAgentId'] = request.custom_agent_id
         if not DaraCore.is_null(request.dmsunit):
             query['DMSUnit'] = request.dmsunit
+        if not DaraCore.is_null(request.exclude_session_entries_shrink):
+            query['ExcludeSessionEntries'] = request.exclude_session_entries_shrink
         if not DaraCore.is_null(request.is_saved):
             query['IsSaved'] = request.is_saved
         if not DaraCore.is_null(request.mode):
@@ -9274,6 +9294,8 @@ class Client(OpenApiClient):
             request.knowledge_config_list_shrink = Utils.array_to_string_with_specified_style(tmp_req.knowledge_config_list, 'KnowledgeConfigList', 'json')
         if not DaraCore.is_null(tmp_req.knowledge_semantic_config_list):
             request.knowledge_semantic_config_list_shrink = Utils.array_to_string_with_specified_style(tmp_req.knowledge_semantic_config_list, 'KnowledgeSemanticConfigList', 'json')
+        if not DaraCore.is_null(tmp_req.ontology_config_list):
+            request.ontology_config_list_shrink = Utils.array_to_string_with_specified_style(tmp_req.ontology_config_list, 'OntologyConfigList', 'json')
         if not DaraCore.is_null(tmp_req.recommend_question_list):
             request.recommend_question_list_shrink = Utils.array_to_string_with_specified_style(tmp_req.recommend_question_list, 'RecommendQuestionList', 'json')
         if not DaraCore.is_null(tmp_req.schedule_task_config):
@@ -9303,6 +9325,8 @@ class Client(OpenApiClient):
             query['KnowledgeSemanticConfigList'] = request.knowledge_semantic_config_list_shrink
         if not DaraCore.is_null(request.name):
             query['Name'] = request.name
+        if not DaraCore.is_null(request.ontology_config_list_shrink):
+            query['OntologyConfigList'] = request.ontology_config_list_shrink
         if not DaraCore.is_null(request.recommend_question_list_shrink):
             query['RecommendQuestionList'] = request.recommend_question_list_shrink
         if not DaraCore.is_null(request.related_session_id):
@@ -9354,6 +9378,8 @@ class Client(OpenApiClient):
             request.knowledge_config_list_shrink = Utils.array_to_string_with_specified_style(tmp_req.knowledge_config_list, 'KnowledgeConfigList', 'json')
         if not DaraCore.is_null(tmp_req.knowledge_semantic_config_list):
             request.knowledge_semantic_config_list_shrink = Utils.array_to_string_with_specified_style(tmp_req.knowledge_semantic_config_list, 'KnowledgeSemanticConfigList', 'json')
+        if not DaraCore.is_null(tmp_req.ontology_config_list):
+            request.ontology_config_list_shrink = Utils.array_to_string_with_specified_style(tmp_req.ontology_config_list, 'OntologyConfigList', 'json')
         if not DaraCore.is_null(tmp_req.recommend_question_list):
             request.recommend_question_list_shrink = Utils.array_to_string_with_specified_style(tmp_req.recommend_question_list, 'RecommendQuestionList', 'json')
         if not DaraCore.is_null(tmp_req.schedule_task_config):
@@ -9383,6 +9409,8 @@ class Client(OpenApiClient):
             query['KnowledgeSemanticConfigList'] = request.knowledge_semantic_config_list_shrink
         if not DaraCore.is_null(request.name):
             query['Name'] = request.name
+        if not DaraCore.is_null(request.ontology_config_list_shrink):
+            query['OntologyConfigList'] = request.ontology_config_list_shrink
         if not DaraCore.is_null(request.recommend_question_list_shrink):
             query['RecommendQuestionList'] = request.recommend_question_list_shrink
         if not DaraCore.is_null(request.related_session_id):

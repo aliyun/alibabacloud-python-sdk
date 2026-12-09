@@ -19,6 +19,7 @@ class CreateCustomAgentShrinkRequest(DaraModel):
         knowledge_config_list_shrink: str = None,
         knowledge_semantic_config_list_shrink: str = None,
         name: str = None,
+        ontology_config_list_shrink: str = None,
         recommend_question_list_shrink: str = None,
         related_session_id: str = None,
         schedule_task_config_shrink: str = None,
@@ -29,30 +30,30 @@ class CreateCustomAgentShrinkRequest(DaraModel):
         workspace_id: str = None,
     ):
         # The type of the custom agent. Valid values:
-        # - Default: the system-built-in custom agent. Each workspace can have at most one Default agent, which cannot be deleted.
-        # - Common: a common custom agent.
+        # - Default: The system-built-in custom agent. Each space can have at most one Default agent, which cannot be deleted.
+        # - Common: A regular custom agent.
         self.agent_type = agent_type
         # The callback feature configuration items.
         self.callback_config_shrink = callback_config_shrink
         # The creation source. Valid values:
-        # - Default (leave empty): created by using a form.
-        # - SmartNew: intelligent development.
+        # - Default: Created by using a form. This is the default value if the parameter is left empty.
+        # - SmartNew: Created by using intelligent development.
         self.create_from = create_from
         # The current DMS unit.
         self.dmsunit = dmsunit
-        # The specified data scope in **JSON string format**.
-        # - General parameter description:
+        # The specified data scope in **JSON character string format**.
+        # - Common parameter descriptions:
         #   - tableFlag: true indicates that the data scope is specified.
-        #   - scope: personal is a fixed value.
-        #   - personal: the parameters passed for file and database types.
+        #   - scope: personal, which is a fixed value.
+        #   - personal: The parameters passed for file and database types.
         # 
         # **File type**. Pass parameters in the following format:
-        # - DataSourceType: remote_data_center is a fixed value.
-        # - FileId: the file ID.
-        # - Database: the database name returned by the ListDataCenterTable operation, which is usually the file name.
-        # - Tables: the table names returned by the ListDataCenterTable operation.
-        # - TableIds: the table IDs returned by the ListDataCenterTable operation.
-        # - RegionId: the current region.
+        # - DataSourceType: remote_data_center, which is a fixed value.
+        # - FileId: The file ID.
+        # - Database: The database name returned by the ListDataCenterTable operation, which is usually the file name.
+        # - Tables: The table names returned by the ListDataCenterTable operation.
+        # - TableIds: The table IDs returned by the ListDataCenterTable operation.
+        # - RegionId: The current region.
         # ```
         # {
         #   "tableFlag": true,
@@ -73,16 +74,16 @@ class CreateCustomAgentShrinkRequest(DaraModel):
         # ```
         # 
         # **Database type**. Pass parameters in the following format:
-        # - DataSourceType: database is a fixed value.
-        # - DmsInstanceId: the DMS instance ID returned by the data center operation.
-        # - DmsDatabaseId: the DMS database ID returned by the data center operation.
-        # - FileId: the instance name. (Deprecated)
-        # - DbName: the database name returned by the data center operation.
-        # - Database: the database name returned by the data center operation.
-        # - Tables: the table names returned by the data center operation.
-        # - TableIds: the table IDs returned by the data center operation.
-        # - Engine: the engine type (mysql or postgresql).
-        # - RegionId: the current region.
+        # - DataSourceType: database, which is a fixed value.
+        # - DmsInstanceId: The DMS instance ID returned by the data center operation.
+        # - DmsDatabaseId: The DMS database ID returned by the data center operation.
+        # - FileId: The instance name. **[Deprecated]**
+        # - DbName: The database name returned by the data center operation.
+        # - Database: The database name returned by the data center operation.
+        # - Tables: The table names returned by the data center operation.
+        # - TableIds: The table IDs returned by the data center operation.
+        # - Engine: The engine type, such as mysql or postgresql.
+        # - RegionId: The current region.
         # ```
         # {
         #   "tableFlag": true,
@@ -110,11 +111,11 @@ class CreateCustomAgentShrinkRequest(DaraModel):
         self.description = description
         # The execution configuration.
         self.execution_config_shrink = execution_config_shrink
-        # The instruction.
-        # - Input limit: up to 10,000 characters.
+        # The instructions.
+        # - Input limit: A maximum of 10,000 characters.
         self.instruction = instruction
         # The knowledge.
-        # - Input limit: up to 10,000 characters.
+        # - Input limit: A maximum of 10,000 characters.
         self.knowledge = knowledge
         # The external knowledge bases.
         self.knowledge_config_list_shrink = knowledge_config_list_shrink
@@ -122,8 +123,10 @@ class CreateCustomAgentShrinkRequest(DaraModel):
         self.knowledge_semantic_config_list_shrink = knowledge_semantic_config_list_shrink
         # The name of the custom agent.
         self.name = name
+        # The ontology configuration list.
+        self.ontology_config_list_shrink = ontology_config_list_shrink
         # The list of recommended questions.
-        # - You can configure up to 10 recommended questions.
+        # - You can configure a maximum of 10 recommended questions.
         self.recommend_question_list_shrink = recommend_question_list_shrink
         # The ID of the referenced historical session.
         self.related_session_id = related_session_id
@@ -183,6 +186,9 @@ class CreateCustomAgentShrinkRequest(DaraModel):
 
         if self.name is not None:
             result['Name'] = self.name
+
+        if self.ontology_config_list_shrink is not None:
+            result['OntologyConfigList'] = self.ontology_config_list_shrink
 
         if self.recommend_question_list_shrink is not None:
             result['RecommendQuestionList'] = self.recommend_question_list_shrink
@@ -247,6 +253,9 @@ class CreateCustomAgentShrinkRequest(DaraModel):
 
         if m.get('Name') is not None:
             self.name = m.get('Name')
+
+        if m.get('OntologyConfigList') is not None:
+            self.ontology_config_list_shrink = m.get('OntologyConfigList')
 
         if m.get('RecommendQuestionList') is not None:
             self.recommend_question_list_shrink = m.get('RecommendQuestionList')

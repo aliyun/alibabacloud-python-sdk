@@ -1,3 +1,13 @@
+2026-12-09 Version: 5.0.3
+- Update API CreateCustomAgent: add request parameters OntologyConfigList.
+- Update API CreateCustomAgent: add response parameters Body.Data.OntologyConfigList.
+- Update API DescribeCustomAgent: add response parameters Body.Data.OntologyConfigList.
+- Update API ListCustomAgent: add response parameters Body.Data.Content.$.OntologyConfigList.
+- Update API ListDataAgentSession: add request parameters ExcludeSessionEntries.
+- Update API ModifyCustomAgent: add request parameters OntologyConfigList.
+- Update API ModifyCustomAgent: add response parameters Body.Data.OntologyConfigList.
+
+
 2026-12-08 Version: 5.0.2
 - Update API DescribeDataAgentTheme: add response parameters Body.Data.RelatedCustomAgentIds.
 - Update API ListAgenticGlobalSqlExecutionHistories: add response parameters Body.Data.$.ApiId.
