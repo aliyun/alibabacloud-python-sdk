@@ -15,11 +15,11 @@ class ListSplitSummaryResponseBody(DaraModel):
         next_token: str = None,
         request_id: str = None,
     ):
-        # The array of split bill summary records returned in this request. It may be empty if no matching records are found.
+        # The array of split bill summary records returned in the current request. This array may be empty if no matching records are found.
         self.data = data
-        # The maximum number of records per page used for this query.
+        # The maximum number of records per page for the current query.
         self.max_results = max_results
-        # The query token for the next page. If it is not empty, use it as the NextToken for the next request. If it is empty or not returned, the query ends. Even if the actual number of returned records is less than MaxResults or the current page is empty, continue querying as long as the token is not empty.
+        # The token used to query the next page. If the token is not empty, pass it as the NextToken parameter in the next request. If the token is empty or not returned, no more pages are available. Continue querying as long as the token is not empty, even if the number of returned records is less than MaxResults or the current page is empty.
         self.next_token = next_token
         # The unique identifier of the request, which is used to locate the request.
         self.request_id = request_id
@@ -123,101 +123,101 @@ class ListSplitSummaryResponseBodyData(DaraModel):
         split_item_name: str = None,
         zone: str = None,
     ):
-        # The amount after coupon deduction, which equals AmountAfterPromotionDeduction minus CouponAmount.
+        # The amount after coupon deduction. This value equals AmountAfterPromotionDeduction minus CouponAmount.
         self.amount_after_coupon_deduction = amount_after_coupon_deduction
-        # The amount after discount, which is the amount after official discounts and contract discounts are applied, but before coupon deductions. When savings plan deduction data is complete, it equals ListPrice minus SavingPlanDeductListPrice minus PromotionAmount. When the savings plan deduction list price is unavailable, it is calculated as ListPrice minus PromotionAmount.
+        # The amount after discount. This is the amount after official website discounts and contract discounts are applied, but before coupons are deducted. If the savings plan deduction data is complete, this value equals ListPrice minus SavingPlanDeductListPrice minus PromotionAmount. If the savings plan deduction list price is unavailable, this value equals ListPrice minus PromotionAmount.
         self.amount_after_promotion_deduction = amount_after_promotion_deduction
-        # The amount after savings plan deduction, which equals ListPrice minus SavingPlanDeductListPrice. This field may be empty if there is no data related to savings plan deduction.
+        # The amount after savings plan deduction. This value equals ListPrice minus SavingPlanDeductListPrice. This field may be empty if no savings plan deduction data is available.
         self.amount_after_saving_plan_deduction = amount_after_saving_plan_deduction
-        # The billing date, which is the date when the user consumed the cloud product. Format: yyyy-MM-dd. This field has a value only when data is summarized by day.
+        # The billing date. This is the date when the cloud service was consumed, in the yyyy-MM-dd format. This field has a value only when the data is aggregated by day.
         self.billing_date = billing_date
-        # The billing item code, which is the billing item to which the cloud resource cost belongs. Whether this field has a value depends on the split bill records and summary data.
+        # The billing item code. This is the billing item to which the cloud resource expense belongs. Whether this field has a value depends on the split bill record and summary data.
         self.billing_item_code = billing_item_code
         # The billing item name.
         self.billing_item_name = billing_item_name
-        # The billing month, which is the month to which the cost belongs. Format: yyyy-MM.
+        # The billing month. This is the month to which the expense belongs, in the yyyy-MM format.
         self.billing_month = billing_month
-        # The usage, which is the total usage that is ultimately billed. This field must be understood in combination with the product, billing item, and unit. Do not directly add values if the units or billing rules are different.
+        # The usage. This is the total usage that is billed. You must interpret this value in the context of the product, billing item, and unit. Do not directly add usage values if the units or billing rules differ.
         self.billing_quantity = billing_quantity
-        # The usage unit, used in conjunction with BillingQuantity.
+        # The usage unit. This is used in conjunction with BillingQuantity.
         self.billing_quantity_unit = billing_quantity_unit
-        # The duration, which is the total duration of purchasing or using cloud products. This field is used when the corresponding billing methods include duration.
+        # The usage duration. This is the total duration of purchasing or using the cloud service. This field is used when the corresponding Billable methods include a duration component.
         self.charge_duration = charge_duration
-        # The duration unit, used in conjunction with ChargeDuration.
+        # The duration unit. This is used in conjunction with ChargeDuration.
         self.charge_duration_unit = charge_duration_unit
-        # The display name of the billing method, returned in the requested language, such as subscription or pay-as-you-go. Use Subscription or PayAsYouGo for filtering.
+        # The display name of the billing method. The value is returned based on the language of the request, such as Subscription or Pay-as-you-go. To filter records, use Subscription or PayAsYouGo.
         self.charge_type = charge_type
-        # The commodity code, which is the unique identifier of a specific commodity under a cloud product.
+        # The commodity code. This is the unique identifier of a specific commodity under a cloud service.
         self.commodity_code = commodity_code
         # The commodity name.
         self.commodity_name = commodity_name
-        # The display name of the transaction type, which identifies the transaction corresponding to the bill, such as new purchase, renewal, upgrade, downgrade, unsubscription, pay-as-you-go, and adjustment. Do not use the display name as the ConsumeType filter code.
+        # The display name of the transaction type. This identifies the transaction associated with the bill, such as new purchase, renewal, upgrade, downgrade, unsubscription, pay-as-you-go, or adjustment. Do not use the display name as the filter code for ConsumeType.
         self.consume_type = consume_type
-        # The cost categories, which indicate the cost category and category value to which the record belongs. This field is returned as a string. The specific content depends on the billing record and can be empty.
+        # The cost category. This indicates the cost category and category value to which the record belongs. The value is returned as a string and can be empty. The specific content is subject to the bill record.
         self.cost_categories = cost_categories
         # The coupon deduction amount. This amount cannot be used for invoicing.
         self.coupon_amount = coupon_amount
-        # The currency corresponding to the amounts and prices.
+        # The currency of the amounts and prices.
         self.currency = currency
-        # The finance unit name. A finance unit is a unit used to group or classify expenses and must be maintained by the user.
+        # The financial unit name. A financial unit is used to group or classify expenses and must be maintained by the user.
         self.finance_unit_name = finance_unit_name
-        # The identifier of the summary record, used as an opaque string. It can be empty. This identifier may change when summary dimensions such as resource groups or tags change.
+        # The identifier of the summary record. This is used as an opaque string and can be empty. This identifier may change when summary dimensions such as resource groups and tags change.
         self.hash_key = hash_key
-        # The instance ID at the billing granularity, which is the dimension for cost statistics and summary when a cloud product generates a bill. It may differ from the resource ID.
+        # The instance ID at the billing granularity. This is the dimension used for cost statistics and aggregation when the cloud service generates bills. This ID may differ from the resource ID.
         self.instance_id = instance_id
-        # The resource name, which is the custom name given to the cloud resource by the user. Whether this field has a value depends on whether the product and resource information can be obtained.
+        # The resource name. This is the custom name assigned to the cloud resource by the user. Whether this field has a value depends on whether the product and resource information can be obtained.
         self.instance_name = instance_name
-        # The specifications, which describe the specifications of the resource or billing item associated with this record.
+        # The instance specifications. This describes the specifications of the resource or billing item associated with the current record.
         self.instance_spec = instance_spec
-        # The public IP address. This field is returned only when the product supports it and the relevant resource information can be obtained.
+        # The public IP address. This field is returned only if the product supports it and the relevant resource information can be obtained.
         self.internet_ip = internet_ip
-        # The private IP address. This field is returned only when the product supports it and the relevant resource information can be obtained.
+        # The private IP address. This field is returned only if the product supports it and the relevant resource information can be obtained.
         self.intranet_ip = intranet_ip
-        # The display name of the line item type, which identifies the nature of the cost generated by the bill, such as subscription prepaid fees, subscription unsubscription fees, pay-as-you-go fees for cloud resources, adjustment fees, and round-down fees. Do not use the display name as the LineItemType filter code.
+        # The display name of the line item type. This identifies the nature of the expense on the bill, such as subscription upfront fee, subscription unsubscription fee, pay-as-you-go fee, adjustment fee, or rounding fee. Do not use the display name as the filter code for LineItemType.
         self.line_item_type = line_item_type
-        # The total list price, which is the total list price of the selected configuration.
+        # The total list price. This is the total list price of the selected configuration.
         self.list_price = list_price
-        # The price unit, used in conjunction with ListUnitPrice.
+        # The price unit. This is used in conjunction with ListUnitPrice.
         self.list_price_unit = list_price_unit
-        # The official list price, which is the list unit price of the commodity. Whether this field has a value depends on the split bill and summary data. Do not multiply the total usage by a unit price to recalculate all bills.
+        # The list unit price on the official website. Whether this field has a value depends on the split bill and summary data. Do not multiply the total usage by a single unit price to recalculate all bills.
         self.list_unit_price = list_unit_price
-        # The product code, which is the unique identifier of a specific cloud product on Alibaba Cloud.
+        # The product code. This is the unique identifier of a specific cloud service on Alibaba Cloud.
         self.product_code = product_code
         # The product name.
         self.product_name = product_name
-        # The discount amount, which is the total discount applied to the bill, including official discounts and contract discounts.
+        # The discount amount. This is the total discount applied to the bill, including official website discounts and contract discounts.
         self.promotion_amount = promotion_amount
-        # The billable item selection configuration, which describes the configurations related to the billable item.
+        # The purchase configuration for billable items, which describes the configurations related to the billable item.
         self.purchase_configuration = purchase_configuration
-        # The region code, which is the logical region code where the cloud resource is located.
+        # The region code. This is the code of the logical region where the cloud resource is located.
         self.region_code = region_code
-        # The region name, which indicates the region selected when the order was placed.
+        # The region name. This indicates the region selected when the order was placed.
         self.region_name = region_name
-        # The payable amount (tax-inclusive), which is the actual amount the user needs to pay after various discounts, savings plan deductions, and coupon deductions are applied. When all amounts are complete, it equals ListPrice minus SavingPlanDeductListPrice minus PromotionAmount minus CouponAmount. Use this field for cost verification. If other amount fields are missing, do not treat null values as zero to calculate the payable amount.
+        # The payable amount, including tax. This is the actual amount the user must pay after all discounts, savings plan deductions, and coupons are applied. If all amount fields are populated, this value equals ListPrice minus SavingPlanDeductListPrice minus PromotionAmount minus CouponAmount. Use this field to verify expenses. If other amount fields are missing, do not treat null values as zeros to calculate the payable amount.
         self.require_amount = require_amount
-        # The resource group, which is the group of cloud resources configured by the user in the Resource Management console.
+        # The resource group. This is the group to which the cloud resource belongs, as configured in the Resource Management console.
         self.resource_group = resource_group
-        # The resource ID, which is the identifier used to uniquely identify a resource in a cloud product.
+        # The resource ID. This is the identifier used to uniquely identify a resource in a cloud service.
         self.resource_id = resource_id
-        # The resource ownership account ID, which is the ID of the account that actually uses the resource. It may differ from the purchasing account.
+        # The ID of the resource ownership account. This is the ID of the account that actually uses the resource, which may differ from the purchasing account.
         self.resource_owner_account_id = resource_owner_account_id
-        # The resource ownership account name.
+        # The name of the resource ownership account.
         self.resource_owner_account_name = resource_owner_account_name
-        # The resource purchasing account ID, which is the ID of the account that purchases the resource.
+        # The ID of the purchasing account. This is the ID of the account that purchased the resource.
         self.resource_purchase_account_id = resource_purchase_account_id
-        # The resource purchasing account name.
+        # The name of the purchasing account.
         self.resource_purchase_account_name = resource_purchase_account_name
-        # The resource tags, which are custom tags added by users to Alibaba Cloud resources. This field is returned as a string and can be empty.
+        # The resource tag. This is the custom tag added to the Alibaba Cloud resource. The value is returned as a string and can be empty.
         self.resource_tag = resource_tag
-        # The savings plan deduction amount, which is the committed spend consumed by the savings plan itself. This field differs in meaning from SavingPlanDeductListPrice. They are not interchangeable, and this amount must not be deducted from the payable amount again.
+        # The savings plan deduction amount. This is the committed spend consumed by the savings plan itself. This field has a different meaning from SavingPlanDeductListPrice. The two fields are not interchangeable, and this amount must not be deducted from the payable amount again.
         self.saving_plan_deduct_amount = saving_plan_deduct_amount
-        # The savings plan deduction list price, which is the total list price of the pay-as-you-go cloud resources deducted by the savings plan.
+        # The total list price deducted by the savings plan. This is the total list price of the pay-as-you-go cloud resources that are offset by the savings plan.
         self.saving_plan_deduct_list_price = saving_plan_deduct_list_price
-        # The service entity, which is the name of the company that provides the product or service. Alibaba Cloud sells a wide range of products, and some products may be provided by different companies.
+        # The service entity. This is the name of the company that provides the product or service. Alibaba Cloud offers a wide range of products, and some products may be provided by different companies.
         self.service_entity = service_entity
-        # The split item ID, which is the code corresponding to the specific split granularity of the bill, such as the bucket code when OSS is split by bucket. This field may be empty for records that are not split.
+        # The split item ID. This is the code that corresponds to the specific split granularity of the bill. For example, if OSS is split by bucket, this is the bucket code. This field may be empty for records that are not split.
         self.split_item_id = split_item_id
-        # The split item name, which is the name corresponding to the specific split granularity of the bill.
+        # The split item name. This is the name that corresponds to the specific split granularity of the bill.
         self.split_item_name = split_item_name
         # The zone. A display name may be returned.
         self.zone = zone

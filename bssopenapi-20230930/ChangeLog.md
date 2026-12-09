@@ -1,3 +1,6 @@
+2026-12-09 Version: 3.1.1
+- Generated python 2023-09-30 for BssOpenApi.
+
 2026-12-09 Version: 3.1.0
 - Support API ListConsumeDetailSummary.
 - Support API ListSplitDetailSummary.

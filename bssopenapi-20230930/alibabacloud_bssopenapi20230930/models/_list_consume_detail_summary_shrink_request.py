@@ -15,12 +15,20 @@ class ListConsumeDetailSummaryShrinkRequest(DaraModel):
         next_token: str = None,
         period_shrink: str = None,
     ):
+        # The list of bill filter conditions. Each item specifies a field, a matching method, and candidate values. Multiple fields can be combined for filtering.
         self.common_filters_shrink = common_filters_shrink
+        # The summary dimension. BILLING_ITEM summarizes by billing item, which is the default value. RESOURCE summarizes by resource. PRODUCT summarizes by product. ACCOUNT summarizes by account.
         self.dimension_type = dimension_type
+        # The enterprises and their accounts to query. If omitted or an empty list is passed, the current account is queried.
         self.ec_id_account_ids_shrink = ec_id_account_ids_shrink
+        # The maximum number of summary records returned per page. Pass in a positive integer.
         self.max_results = max_results
+        # The level-1 marketplace ID. If omitted, the marketplace to which the current user belongs is used.
         self.nbid = nbid
+        # The pagination token. Omit this parameter for the first query. For subsequent queries, pass in the NextToken returned in the previous response.
         self.next_token = next_token
+        # The billing period and time granularity for the query. Query a date range within the same billing month by day, or query a single billing month by month.
+        # 
         # This parameter is required.
         self.period_shrink = period_shrink
 

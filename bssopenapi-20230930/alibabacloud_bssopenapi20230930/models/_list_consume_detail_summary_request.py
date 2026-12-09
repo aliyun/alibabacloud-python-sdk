@@ -18,12 +18,20 @@ class ListConsumeDetailSummaryRequest(DaraModel):
         next_token: str = None,
         period: main_models.ListConsumeDetailSummaryRequestPeriod = None,
     ):
+        # The list of bill filter conditions. Each item specifies a field, a matching method, and candidate values. Multiple fields can be combined for filtering.
         self.common_filters = common_filters
+        # The summary dimension. BILLING_ITEM summarizes by billing item, which is the default value. RESOURCE summarizes by resource. PRODUCT summarizes by product. ACCOUNT summarizes by account.
         self.dimension_type = dimension_type
+        # The enterprises and their accounts to query. If omitted or an empty list is passed, the current account is queried.
         self.ec_id_account_ids = ec_id_account_ids
+        # The maximum number of summary records returned per page. Pass in a positive integer.
         self.max_results = max_results
+        # The level-1 marketplace ID. If omitted, the marketplace to which the current user belongs is used.
         self.nbid = nbid
+        # The pagination token. Omit this parameter for the first query. For subsequent queries, pass in the NextToken returned in the previous response.
         self.next_token = next_token
+        # The billing period and time granularity for the query. Query a date range within the same billing month by day, or query a single billing month by month.
+        # 
         # This parameter is required.
         self.period = period
 
@@ -110,8 +118,11 @@ class ListConsumeDetailSummaryRequestPeriod(DaraModel):
         granularity: str = None,
         start_time: str = None,
     ):
+        # Required for daily summary in YYYY-MM-DD format. The end date can be the same as the start date, must be within the same billing month, and must not be earlier than the start date. Optional for monthly summary. If specified, it must be the same as StartTime.
         self.end_time = end_time
+        # Required. DAILY indicates summary by day, and MONTHLY indicates summary by month.
         self.granularity = granularity
+        # Required. Specify the start date in YYYY-MM-DD format for daily summary, or the billing month in YYYY-MM format for monthly summary.
         self.start_time = start_time
 
     def validate(self):
@@ -152,7 +163,9 @@ class ListConsumeDetailSummaryRequestEcIdAccountIds(DaraModel):
         account_ids: List[int] = None,
         ec_id: str = None,
     ):
+        # The list of account IDs to query under the enterprise. Leave it empty to select all accounts that you have permission to query under the enterprise.
         self.account_ids = account_ids
+        # The ID of the enterprise entity to query. Use this parameter together with AccountIds in the same item.
         self.ec_id = ec_id
 
     def validate(self):
@@ -188,8 +201,11 @@ class ListConsumeDetailSummaryRequestCommonFilters(DaraModel):
         operation: str = None,
         values: List[str] = None,
     ):
+        # The name of the filter field. For example, use ProductCode to filter cloud products and CommodityCode to filter commodities. For optional fields and operations, refer to the supplementary description of request parameters.
         self.filter_field = filter_field
+        # The matching method. The operator is case-insensitive. IN indicates including any candidate value, which is the default value. NOT indicates excluding candidate values. PREFIX indicates matching a specified prefix. For operations supported by each field, refer to the supplementary description of request parameters.
         self.operation = operation
+        # The candidate values for the field. The elements are strings. For example, pass in product codes when filtering by cloud product.
         self.values = values
 
     def validate(self):

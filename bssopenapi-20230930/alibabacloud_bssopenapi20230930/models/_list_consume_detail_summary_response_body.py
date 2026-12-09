@@ -15,9 +15,13 @@ class ListConsumeDetailSummaryResponseBody(DaraModel):
         next_token: str = None,
         request_id: str = None,
     ):
+        # The list of consumption bill summary records on the current page. An empty list is returned if no matching records are found within the query scope.
         self.data = data
+        # The maximum number of records per page for this query. The actual number of returned records is determined by the number of elements in Data.
         self.max_results = max_results
+        # The starting token for the next page. If a non-empty value is returned, pass it to the next request. An empty value indicates that the last page has been reached.
         self.next_token = next_token
+        # The request ID of this API call, which can be provided for troubleshooting.
         self.request_id = request_id
 
     def validate(self):
@@ -109,44 +113,92 @@ class ListConsumeDetailSummaryResponseBodyData(DaraModel):
         usage: str = None,
         usage_unit: str = None,
     ):
+        # The amount after discount. The amount after deducting the portion covered by the subscription and the bill discounts, which still includes the portion that can be deducted by coupons.
+        # 
+        # Amount after discount (AmountAfterDiscount) = Gross amount (GrossAmount) - Subscription deducted gross amount (SubscriptionDeductGrossAmount) - Discount amount (DiscountAmount).
         self.amount_after_discount = amount_after_discount
+        # The amount after subscription deduction. The remaining pay-as-you-go fees after deducting the list price of the portion covered by the subscription from the gross amount.
+        # 
+        # Amount after subscription deduction (AmountAfterSubscriptionDeduction) = Gross amount (GrossAmount) - Subscription deducted gross amount (SubscriptionDeductGrossAmount).
         self.amount_after_subscription_deduction = amount_after_subscription_deduction
+        # The billing date. The date when the user incurred consumption for using the cloud product. The API uses the YYYY-MM-DD format. This field may be empty when summarized by month.
         self.billing_date = billing_date
+        # The billing formula. Describes how the list price of this record is calculated. The specific formula depends on the billing item.
         self.billing_formula = billing_formula
+        # The billing item code, which identifies the billing item to which this cloud resource fee belongs. An example is the billing item code for the ECS instance type in the new bill.
         self.billing_item_code = billing_item_code
+        # The billing item name, which is the name of the billing item to which this cloud resource fee belongs in the bill.
         self.billing_item_name = billing_item_name
+        # The billing month. Corresponds to the month to which the bill belongs as listed in the contract. The API uses the YYYY-MM format.
         self.billing_month = billing_month
+        # The duration. The duration involved in billing when purchasing or using the cloud product. If duration deduction occurs, the value is the duration before deduction minus the deducted duration. This field has a value only when the billing formula includes duration.
         self.charge_duration = charge_duration
+        # The duration unit, which indicates the time unit used to measure ChargeDuration, such as hours or days.
         self.charge_duration_unit = charge_duration_unit
+        # The commodity code, used to uniquely identify the specific commodity sold under the cloud product.
         self.commodity_code = commodity_code
+        # The commodity name, which is the name of the specific commodity corresponding to CommodityCode under the cloud product.
         self.commodity_name = commodity_name
+        # The transaction type. Indicates the transaction that generated the bill, including new purchase, renewal, downgrade, upgrade, unsubscription, exchange, fixed-fee installment, postpaid, and adjustment. For example, the transaction type for pay-as-you-go products is postpaid, and a subscription order that is refunded after payment corresponds to unsubscription.
         self.consume_type = consume_type
+        # The coupon deduction amount. The amount deducted by using coupons in the bill. This portion of the amount cannot be invoiced.
         self.coupon_deduction_amount = coupon_deduction_amount
+        # The pricing currency. The currency used for the list price. For example, CNY indicates Chinese Yuan.
         self.currency = currency
+        # The discount amount. The total amount of discounts enjoyed by this bill, including official website discounts and contract discounts.
         self.discount_amount = discount_amount
+        # The gross amount. The total amount calculated based on the list price, according to the resource configuration selected by the user and the corresponding billing formula.
         self.gross_amount = gross_amount
+        # The instance ID (billing granularity). Identifies the instance used by the cloud product to collect and aggregate fees. The billing granularity varies by product. If it is inconsistent with the resource management granularity, fees must be split to reconcile based on actual resources.
         self.instance_id = instance_id
+        # The resource name. The custom name set by the user for the cloud resource, which is displayed as "Resource Name" in the bill details.
         self.instance_name = instance_name
+        # The specification. Describes the specification corresponding to the billing item in the bill, such as the instance type of ECS.
         self.instance_spec = instance_spec
+        # The bill line item ID, used to identify the record in this summary. For examples, refer to the truncated format of the bill detail ID in the Help Center. The actual value is subject to the API response.
         self.line_item_id = line_item_id
+        # The fee type. Indicates the cause of the fee. For example, subscription prepaid fees correspond to the subscription payment made when placing an order, subscription postpaid fees correspond to the postpaid portion of a subscription, and subscription unsubscription fees correspond to refunds. Pay-as-you-go fees for cloud resources are generated based on actual usage within the billing cycle. Adjustment fees, rounding fees, minimum commitment fees, and commission fees correspond to bill adjustments, settlement differences, contract agreements, and platform commissions, respectively.
         self.line_item_type = line_item_type
+        # The list price. The list unit price of the commodity, priced according to the price unit specified by ListPriceUnit.
         self.list_price = list_price
+        # The price unit. Describes the unit used to price the list price. For example, CNY/instance/hour indicates the list price for running one instance for one hour.
         self.list_price_unit = list_price_unit
+        # <props="china">The payable amount (tax-inclusive): the actual amount payable by the user after enjoying subscription deductions, discounts, and coupon deductions.
+        # 
+        # Payable amount = Gross amount (GrossAmount) - Subscription deducted gross amount (SubscriptionDeductGrossAmount) - Discount amount (DiscountAmount) - Coupon deduction amount (CouponDeductionAmount).
+        # <props="intl">The payable amount: the actual amount payable by the user after enjoying subscription deductions, discounts, and coupon deductions. Taxes are listed separately as an independent fee type, so the payable amount in a single bill line is tax-exclusive.
+        # 
+        # Payable amount = Gross amount (GrossAmount) - Subscription deducted gross amount (SubscriptionDeductGrossAmount) - Discount amount (DiscountAmount) - Coupon deduction amount (CouponDeductionAmount).
         self.payable_amount = payable_amount
+        # The product code, used to uniquely identify the Alibaba Cloud product to which the fee belongs.
         self.product_code = product_code
+        # The product name, which is the name of the cloud product corresponding to ProductCode in the bill.
         self.product_name = product_name
+        # The purchase configuration. Describes the configuration adopted when this billing item is billed, such as the selected instance type.
         self.purchase_configuration = purchase_configuration
+        # The region. For products deployed by region, this indicates the region selected when placing the order.
         self.region = region
+        # The region code. The code of the logical region where the cloud resource is located. For example, the code for Beijing is cn-beijing, and the code for Shanghai is cn-shanghai.
         self.region_code = region_code
+        # The resource ID. The unique identity allocated by the cloud product or service for the resource allocation of a specific resource, used to locate the actually used resource.
         self.resource_id = resource_id
+        # The resource ownership account. The name of the account that actually uses the resource instance, which may be different from the account that purchased the resource.
         self.resource_owner_account = resource_owner_account
+        # The resource ownership account ID. The identity of the account that actually uses the resource instance. The purchaser and the user can be different accounts.
         self.resource_owner_account_id = resource_owner_account_id
+        # The account that purchased the resource. The name of the Alibaba Cloud account used to purchase the resource instance.
         self.resource_purchase_account = resource_purchase_account
+        # The ID of the account that purchased the resource. Identifies the Alibaba Cloud account that purchased the resource instance.
         self.resource_purchase_account_id = resource_purchase_account_id
+        # The service entity. The name of the company that provides the cloud product or service. Different products may be provided by different companies.
         self.service_entity = service_entity
+        # The subscription deduction amount. The committed spend actually consumed by the savings plan to cover this pay-as-you-go fee, calculated based on the savings plan discount.
         self.subscription_deduct_amount = subscription_deduct_amount
+        # The subscription deducted gross amount. The amount of pay-as-you-go resource fees covered by the savings plan, converted based on the original list price of the resources.
         self.subscription_deduct_gross_amount = subscription_deduct_gross_amount
+        # The usage. The actual quantity involved in billing after purchasing or using the cloud product. If usage is deducted by using a resource plan or free quota, the value is the usage before deduction minus the deducted usage.
         self.usage = usage
+        # The usage unit, which indicates the measurement unit used for Usage. For example, when measured by the number of instances, the unit is instance.
         self.usage_unit = usage_unit
 
     def validate(self):

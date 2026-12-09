@@ -18,17 +18,17 @@ class ListSplitSummaryRequest(DaraModel):
         period: main_models.ListSplitSummaryRequestPeriod = None,
         tag_filters: List[main_models.ListSplitSummaryRequestTagFilters] = None,
     ):
-        # The common filter conditions. Supports filtering by product, commodity, region, billing item, fee type, resource, account, business unit, resource group, and split item. Different fields are combined by using the AND operator. Pass only one object for the same field. For more information, see the supplementary description of request parameters.
+        # The common filter conditions. Supports filtering by product, commodity, region, billing item, fee type, resource, account, financial unit, resource group, and split item. Different fields are combined by using the AND operator. Pass only one object for the same field. For more information, see the supplementary description of request parameters.
         self.common_filters = common_filters
         # The cost category filter conditions. Different objects in the list and multiple values of the same cost category are matched by using the OR operator. The cost category filters are combined with the tag filters and CommonFilters by using the AND operator.
         self.cost_categories_filters = cost_categories_filters
-        # The query scope for enterprises and accounts. If this parameter is not passed, the bill scope of the current account is queried. Specify only one enterprise object per request. The actual accessible scope is limited by permissions.
+        # The query scope for enterprises and accounts. If this parameter is not specified, the billing scope of the current account is queried. Specify only one enterprise object per request. The actual accessible scope is limited by permissions.
         self.ec_id_account_ids = ec_id_account_ids
-        # The maximum number of records expected to return per page. Used in combination with `NextToken`. Pass a positive integer. We recommend that you explicitly set this parameter. Keep it unchanged during pagination. The actual number of returned records may be less than this value.
+        # The maximum number of records expected to return per page. This parameter is used together with `NextToken`. Pass a positive integer. Explicitly set this parameter and keep it unchanged during pagination. The actual number of returned records may be less than this value.
         self.max_results = max_results
-        # The token for querying the next page. Do not pass this parameter for the first query. For subsequent queries, pass the `NextToken` value returned in the previous response as is. The query ends when the token is empty or no longer returned. Do not construct or parse the token yourself. Keep `Period`, account scope, all filter conditions, and `MaxResults` consistent during pagination.
+        # The token for querying the next page. Do not specify this parameter for the first query. For subsequent queries, pass the `NextToken` value returned in the previous response. The query ends when the token is empty or no longer returned. Do not construct or parse the token yourself. Keep `Period`, account scope, all filter conditions, and `MaxResults` consistent during pagination.
         self.next_token = next_token
-        # The query time range. This parameter is required and includes Granularity, StartTime, and EndTime. You can query only one billing month per request. If this parameter is passed, it overrides the legacy flat time parameters.
+        # The query time range. This parameter is required for business logic and includes Granularity, StartTime, and EndTime. You can query only one billing month per request. If specified, this parameter overrides the legacy flat time parameters.
         self.period = period
         # The resource tag filter conditions. Different objects in the list and multiple values of the same tag key are matched by using the OR operator. The tag filters are combined with the cost category filters and CommonFilters by using the AND operator.
         self.tag_filters = tag_filters
@@ -133,11 +133,11 @@ class ListSplitSummaryRequestTagFilters(DaraModel):
         tag_key: str = None,
         tag_values: List[str] = None,
     ):
-        # The tag key. It cannot be empty or consist only of whitespace characters.
+        # The tag key. It cannot be empty or contain only whitespace characters.
         # 
         # This parameter is required.
         self.tag_key = tag_key
-        # The list of tag values. Matches any given value under the specified tag key. If this parameter is not passed or an empty array is passed, only the existence of the tag key is required.
+        # The list of tag values. The system matches any given value under the specified tag key. If this parameter is not specified or an empty array is passed, only the existence of the tag key is required.
         self.tag_values = tag_values
 
     def validate(self):
@@ -173,11 +173,11 @@ class ListSplitSummaryRequestPeriod(DaraModel):
         granularity: str = None,
         start_time: str = None,
     ):
-        # The end time. This parameter is inclusive. Required when Granularity is `DAILY`. The format is `yyyy-MM-dd`. It cannot be earlier than `StartTime` and must be in the same month as `StartTime`. Optional when Granularity is `MONTHLY`. If passed, it must be the same as `StartTime`.
+        # The end time, which is inclusive. This parameter is required for `DAILY` and must be in the `yyyy-MM-dd` format. It cannot be earlier than `StartTime` and must be in the same month as `StartTime`. For `MONTHLY`, this parameter is optional. If specified, it must be the same as `StartTime`.
         self.end_time = end_time
-        # The time granularity. This parameter is required. DAILY: aggregates by day. MONTHLY: aggregates by month. Case-insensitive.
+        # The time granularity. This parameter is required for business logic and is case-insensitive. Valid values: DAILY (aggregates by day) and MONTHLY (aggregates by month).
         self.granularity = granularity
-        # The start time. This parameter is required and is inclusive. The format is yyyy-MM when Granularity is MONTHLY, and yyyy-MM-dd when Granularity is DAILY.
+        # The start time. This parameter is required for business logic and is inclusive. The format is yyyy-MM for MONTHLY and yyyy-MM-dd for DAILY.
         self.start_time = start_time
 
     def validate(self):
@@ -255,11 +255,11 @@ class ListSplitSummaryRequestCostCategoriesFilters(DaraModel):
         cost_categories_key: str = None,
         cost_categories_values: List[str] = None,
     ):
-        # The cost category name. It cannot be empty or consist only of whitespace characters.
+        # The cost category name. It cannot be empty or contain only whitespace characters.
         # 
         # This parameter is required.
         self.cost_categories_key = cost_categories_key
-        # The list of cost category values. Matches any given value under the specified cost category. If this parameter is not passed or an empty array is passed, only the existence of the cost category is required.
+        # The list of cost category values. The system matches any given value under the specified cost category. If this parameter is not specified or an empty array is passed, only the existence of the cost category is required.
         self.cost_categories_values = cost_categories_values
 
     def validate(self):
@@ -295,9 +295,9 @@ class ListSplitSummaryRequestCommonFilters(DaraModel):
         operation: str = None,
         values: List[str] = None,
     ):
-        # The name of the filter field. This parameter is required when you set conditions. For supported fields and match rules, see the supplementary description of request parameters.
+        # The name of the filter field. This parameter is required when setting conditions. For supported fields and matching rules, see the supplementary description of request parameters.
         self.filter_field = filter_field
-        # The match method. Case-insensitive. If this parameter is not passed or is empty, the default value is IN. IN: includes. NOT: excludes. PREFIX: literal prefix match. For the supported scope of each field, see the supplementary description of request parameters.
+        # The matching method, which is case-insensitive. If this parameter is not specified or is empty, the default value is IN. Valid values: IN (includes), NOT (excludes), and PREFIX (literal prefix match). For the supported scope of each field, see the supplementary description of request parameters.
         self.operation = operation
         # The filter values. This parameter is always a string array. Use an array even for a single value, a Boolean value, or an account ID.
         self.values = values
