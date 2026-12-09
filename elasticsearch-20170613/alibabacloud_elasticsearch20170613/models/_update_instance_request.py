@@ -27,9 +27,9 @@ class UpdateInstanceRequest(DaraModel):
         self.client_node_configuration = client_node_configuration
         # The elastic node configuration.
         self.elastic_data_node_configuration = elastic_data_node_configuration
-        # The index node configuration. This parameter is supported only by AI engine instances.
+        # The index node configuration. This configuration is supported only by AI engine instances.
         self.index_node_configuration = index_node_configuration
-        # The edition type. Valid values:
+        # The edition. Valid values:
         # 
         # - x-pack: Commercial Edition.
         # - advanced: Advanced Edition.
@@ -45,25 +45,26 @@ class UpdateInstanceRequest(DaraModel):
         self.node_amount = node_amount
         # The data node configuration.
         self.node_spec = node_spec
-        # The search node configuration. This parameter is supported only by AI engine instances.
+        # The search node configuration. This configuration is supported only by AI engine instances.
         self.search_node_configuration = search_node_configuration
         # The update type. Valid values:
-        # - normal: In-place update.
-        # - blue_green: Blue-green update.
+        # 
+        # - normal: in-place update.
+        # - blue_green: blue-green update.
         self.update_type = update_type
         # The warm data node configuration.
         self.warm_node_configuration = warm_node_configuration
-        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can be up to 64 ASCII characters in length.
+        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
         self.client_token = client_token
-        # Specifies whether to force a restart. Valid values:
+        # Specifies whether to forcibly restart the cluster. Valid values:
         # 
-        # - true: Yes.
-        # - false: No. This is the default value.
+        # - true: yes.
+        # - false: no. Default value.
         self.force = force
         # The configuration change type. Valid values:
         # 
-        # - upgrade: Upgrades the configuration. This is the default value.
-        # - downgrade: Downgrades the configuration.
+        # - upgrade: upgrades the configuration. Default value.
+        # - downgrade: downgrades the configuration.
         self.order_action_type = order_action_type
 
     def validate(self):

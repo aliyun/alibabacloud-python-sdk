@@ -16,9 +16,9 @@ class ListInstanceHistoryEventsResponseBody(DaraModel):
     ):
         # The response headers.
         self.headers = headers
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # The returned results.
+        # The returned result.
         self.result = result
 
     def validate(self):
@@ -80,16 +80,16 @@ class ListInstanceHistoryEventsResponseBodyResult(DaraModel):
     ):
         # The ECS instance ID.
         self.ecs_id = ecs_id
-        # The creation time of the event. The time is displayed in UTC and follows the ISO 8601 standard.
+        # The event creation time in ISO 8601 format and UTC.
         self.event_create_time = event_create_time
         # The event status. Valid values:
         # - FAILED: failed
         # - EXECUTED: executed
         # - EXECUTING: executing
         self.event_cycle_status = event_cycle_status
-        # The execution time of the event. The time is displayed in UTC and follows the ISO 8601 standard.
+        # The event execution time in ISO 8601 format and UTC.
         self.event_execute_time = event_execute_time
-        # The completion time of the event. The time is displayed in UTC and follows the ISO 8601 standard.
+        # The event completion time in ISO 8601 format and UTC.
         self.event_finash_time = event_finash_time
         # The event level. Valid values:
         # - INFO: information
@@ -97,12 +97,12 @@ class ListInstanceHistoryEventsResponseBodyResult(DaraModel):
         # - CRITICAL: critical
         self.event_level = event_level
         # The event type. Valid values:
-        # - ECS:AUTO_RESTART: The ECS node is automatically restarted.
-        # - Instance:InstanceFailure.Reboot:Executed: The restart of the ECS instance is complete due to an instance error.
-        # - Instance:InstanceFailure.Reboot:Executing: The restart of the ECS instance starts due to an instance error.
-        # - Instance:SystemFailure.Reboot:Executed: The restart of the ECS instance is complete due to a system error.
-        # - Instance:SystemFailure.Reboot:Executing: The restart of the ECS instance starts due to a system error.
-        # - Instance:SystemFailure.Reboot:Failed: The restart of the ECS instance fails due to a system error.
+        # - ECS:AUTO_RESTART: automatic restart of an ECS node
+        # - Instance:InstanceFailure.Reboot:Executed: ECS instance restart completed (instance error)
+        # - Instance:InstanceFailure.Reboot:Executing: ECS instance restart started (instance error)
+        # - Instance:SystemFailure.Reboot:Executed: ECS instance restart completed (system error)
+        # - Instance:SystemFailure.Reboot:Executing: ECS instance restart started (system error)
+        # - Instance:SystemFailure.Reboot:Failed: ECS instance restart failed (system error)
         self.event_type = event_type
         # The instance ID.
         self.instance_id = instance_id

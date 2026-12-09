@@ -105,7 +105,7 @@ class GetElastictaskResponseBodyResultElasticShrinkTask(DaraModel):
         self.replica_count = replica_count
         # The list of target index names for the elastic scaling task. Wildcards are supported.
         self.target_indices = target_indices
-        # The Cause. Currently, only crontab is supported, which indicates scheduled triggering.
+        # The trigger type. Currently, only crontab is supported, which indicates scheduled triggering.
         self.trigger_type = trigger_type
 
     def validate(self):
@@ -169,7 +169,7 @@ class GetElastictaskResponseBodyResultElasticExpansionTask(DaraModel):
         self.replica_count = replica_count
         # The list of target index names for the elastic scaling task. Wildcards are supported.
         self.target_indices = target_indices
-        # The Cause. Currently, only **crontab** is supported, which indicates scheduled triggering.
+        # The trigger type. Currently, only **crontab** is supported, which indicates scheduled triggering.
         self.trigger_type = trigger_type
 
     def validate(self):

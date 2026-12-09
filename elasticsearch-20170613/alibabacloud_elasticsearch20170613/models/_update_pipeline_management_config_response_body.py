@@ -14,8 +14,8 @@ class UpdatePipelineManagementConfigResponseBody(DaraModel):
         self.request_id = request_id
         # The return result. Valid values:
         # 
-        # - true: The update succeeded.
-        # - false: The update failed.
+        # - true: Update succeeded.
+        # - false: Update failed.
         self.result = result
 
     def validate(self):

@@ -12,10 +12,9 @@ class UpdateTemplateResponseBody(DaraModel):
     ):
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the scenario-specific template configuration is updated:
-        # 
-        # - true: The update succeeded.
-        # - false: The update failed.
+        # Indicates whether the scenario-specific template configuration is updated. Valid values:
+        # - true: The configuration is updated.
+        # - false: The configuration fails to be updated.
         self.result = result
 
     def validate(self):

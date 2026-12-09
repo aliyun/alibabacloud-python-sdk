@@ -266,7 +266,7 @@ class ListComponentIndicesResponseBodyResultContentTemplateSettingsIndexLifecycl
         self,
         name: str = None,
     ):
-        # The Policy Name of the lifecycle epoch.
+        # The name of the lifecycle policy.
         self.name = name
 
     def validate(self):

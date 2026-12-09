@@ -11,35 +11,38 @@ class UpgradeEngineVersionRequest(DaraModel):
     def __init__(
         self,
         plugins: List[main_models.UpgradeEngineVersionRequestPlugins] = None,
+        skip_snapshot_check: bool = None,
         type: str = None,
         version: str = None,
         client_token: str = None,
         dry_run: bool = None,
         update_strategy: str = None,
     ):
-        # The list of plug-in configurations to install or uninstall during the version upgrade.
+        # The list of plug-in configurations to be installed or uninstalled during the version upgrade.
         self.plugins = plugins
+        # Specifies whether to skip the snapshot backup check. This parameter takes effect only for the current upgrade.
+        self.skip_snapshot_check = skip_snapshot_check
         # The upgrade type. Valid values:
         # 
-        # - engineVersion: Major engine version upgrade. This is the default value.
-        # - aliVersion: Kernel version upgrade.
+        # - engineVersion: major engine version upgrade. This is the default value.
+        # - aliVersion: kernel version upgrade.
         self.type = type
         # The version after the upgrade. If type is set to engineVersion, the value is the instance version, such as 6.7. If type is set to aliVersion, the value is the kernel version, such as ali1.2.0.
         self.version = version
-        # The client token that is used to ensure the idempotence of the request. You can generate the token on the client side. The token must be unique across different requests and can be up to 64 ASCII characters in length.
+        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
         self.client_token = client_token
         # Specifies whether to perform a pre-upgrade check. Valid values:
         # 
-        # - true: Performs the check.
-        # - false: Does not perform the check. This is the default value.
+        # - true: performs a check.
+        # - false: does not perform a check. This is the default value.
         # 
-        # >Warning:  The version upgrade check includes checks on the cluster YML file, plug-in configurations, cluster status, indexes, and resources. Perform a pre-upgrade check before the upgrade to prevent upgrade issues.
+        # >Warning:  A version upgrade check involves the cluster YML file, plug-in configurations, cluster status, indexes, and resources. Perform a pre-upgrade check before the upgrade to avoid upgrade issues.
         self.dry_run = dry_run
         # The update strategy. Valid values:
         # 
-        # - blue_green: Blue-green deployment.
-        # - normal: In-place update.
-        # - intelligent: Intelligent update.
+        # - blue_green: blue-green deployment.
+        # - normal: in-place update.
+        # - intelligent: intelligent update.
         self.update_strategy = update_strategy
 
     def validate(self):
@@ -57,6 +60,9 @@ class UpgradeEngineVersionRequest(DaraModel):
         if self.plugins is not None:
             for k1 in self.plugins:
                 result['plugins'].append(k1.to_map() if k1 else None)
+
+        if self.skip_snapshot_check is not None:
+            result['skipSnapshotCheck'] = self.skip_snapshot_check
 
         if self.type is not None:
             result['type'] = self.type
@@ -83,6 +89,9 @@ class UpgradeEngineVersionRequest(DaraModel):
                 temp_model = main_models.UpgradeEngineVersionRequestPlugins()
                 self.plugins.append(temp_model.from_map(k1))
 
+        if m.get('skipSnapshotCheck') is not None:
+            self.skip_snapshot_check = m.get('skipSnapshotCheck')
+
         if m.get('type') is not None:
             self.type = m.get('type')
 
@@ -108,10 +117,10 @@ class UpgradeEngineVersionRequestPlugins(DaraModel):
         name: str = None,
         version: str = None,
     ):
-        # Specifies whether to install or uninstall the plug-in. Valid values:
+        # Specifies whether to install the plug-in. Valid values:
         # 
-        # - true: Installs the plug-in.
-        # - false: Uninstalls the plug-in.
+        # - true: installs the plug-in.
+        # - false: uninstalls the plug-in.
         self.enable = enable
         # The file version of the plug-in. For more information, see the response of ListUserPlugin.
         self.file_version = file_version

@@ -28,7 +28,7 @@ class CreateLogstashRequest(DaraModel):
         # 
         # This parameter is required.
         self.node_amount = node_amount
-        # The configuration of data nodes.
+        # The configuration of the data node.
         # 
         # This parameter is required.
         self.node_spec = node_spec
@@ -135,19 +135,19 @@ class CreateLogstashRequestPaymentInfo(DaraModel):
         is_auto_renew: bool = None,
         pricing_cycle: str = None,
     ):
-        # The auto-renewal epoch. Unit: months. This parameter is required when **isAutoRenew** is set to **true**. The valid values are the same as those on the buy page.
+        # The auto-renewal duration. Unit: months. This parameter is required when **isAutoRenew** is set to **true**. The valid values are the same as those on the buy page.
         self.auto_renew_duration = auto_renew_duration
-        # The subscription duration. You can subscribe to the instance on a monthly or yearly basis. Valid values: 1 to 9 for months, and 1 to 3 for years.
+        # The subscription duration. You can specify the duration in months or years. Valid values: 1 to 9 months and 1 to 3 years.
         self.duration = duration
         # Specifies whether to enable auto-renewal. Valid values:
         # 
-        # - true: yes
-        # - false: no
+        # - true: Yes.
+        # - false: No.
         self.is_auto_renew = is_auto_renew
         # The unit of the subscription duration. Valid values:
         # 
-        # - Year: year
-        # - Month: month
+        # - Year
+        # - Month
         self.pricing_cycle = pricing_cycle
 
     def validate(self):
@@ -195,14 +195,14 @@ class CreateLogstashRequestNodeSpec(DaraModel):
         disk_type: str = None,
         spec: str = None,
     ):
-        # The disk size of each node. Unit: GB.
+        # The disk size of the node. Unit: GB.
         self.disk = disk
-        # The disk type of each node. Valid values:
+        # The disk type of the node. Valid values:
         # 
         # - cloud_ssd
         # - cloud_efficiency
         self.disk_type = disk_type
-        # The node specifications. For more information, see [Product specifications](https://help.aliyun.com/document_detail/271718.html).
+        # The specifications of the node. For more information, see [Instance specifications](https://help.aliyun.com/document_detail/271718.html).
         # 
         # This parameter is required.
         self.spec = spec
@@ -247,13 +247,13 @@ class CreateLogstashRequestNetworkConfig(DaraModel):
         vs_area: str = None,
         vswitch_id: str = None,
     ):
-        # The network type. Only virtual private clouds (VPCs) are supported.
+        # The network type. Only virtual private cloud (VPC) is supported.
         self.type = type
         # The ID of the VPC.
         # 
         # This parameter is required.
         self.vpc_id = vpc_id
-        # The zone where the instance resides.
+        # The zone where the instance is deployed.
         # 
         # This parameter is required.
         self.vs_area = vs_area

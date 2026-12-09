@@ -12,7 +12,7 @@ class EnableKibanaPvlNetworkResponseBody(DaraModel):
     ):
         # The ID of the request.
         self.request_id = request_id
-        # Indicates whether private network access to Kibana is successfully created. Valid values:
+        # Indicates whether private network access for Kibana is successfully created. Valid values:
         # - true: Succeeded.
         # - false: Failed.
         self.result = result

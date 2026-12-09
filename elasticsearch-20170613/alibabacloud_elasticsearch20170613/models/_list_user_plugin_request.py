@@ -11,11 +11,11 @@ class ListUserPluginRequest(DaraModel):
         page: str = None,
         size: str = None,
     ):
-        # The plug-in name.
+        # The plugin name.
         self.name = name
-        # The page number of the plug-in list.
+        # The page number of the plugin list.
         self.page = page
-        # The number of records per page.
+        # The number of entries per page.
         self.size = size
 
     def validate(self):

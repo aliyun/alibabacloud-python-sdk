@@ -83,7 +83,7 @@ class ListDataStreamsResponseBodyResult(DaraModel):
         # 
         # - Red: Error.
         self.health = health
-        # The life epoch Policy Name.
+        # The name of the lifecycle policy.
         self.ilm_policy_name = ilm_policy_name
         # The name of the index template.
         self.index_template_name = index_template_name

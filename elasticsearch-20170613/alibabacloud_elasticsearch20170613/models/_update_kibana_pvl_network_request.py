@@ -20,7 +20,7 @@ class UpdateKibanaPvlNetworkRequest(DaraModel):
         self.security_groups = security_groups
         # The client token that is used to ensure the idempotence of the request.
         self.client_token = client_token
-        # The ID of the Kibana private network connection.
+        # The Kibana private link ID.
         self.pvl_id = pvl_id
 
     def validate(self):

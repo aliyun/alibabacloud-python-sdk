@@ -12,7 +12,7 @@ class UpdateAdvancedSettingResponseBody(DaraModel):
     ):
         # The request ID.
         self.request_id = request_id
-        # The return result. Valid values:
+        # The returned result. Valid values:
         # 
         # - true: The garbage collector configuration is updated.
         # - false: The garbage collector configuration fails to be updated.

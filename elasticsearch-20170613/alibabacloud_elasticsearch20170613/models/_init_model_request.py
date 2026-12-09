@@ -16,11 +16,11 @@ class InitModelRequest(DaraModel):
         models: List[main_models.InitModelRequestModels] = None,
         workspace: str = None,
     ):
-        # The API key for the AI Search Open Platform.
+        # The API key for the AI search open platform.
         # 
         # This parameter is required.
         self.api_key = api_key
-        # The service registration address for the AI Search Open Platform.
+        # The service registration address of the AI search open platform.
         # 
         # This parameter is required.
         self.host = host
@@ -102,7 +102,7 @@ class InitModelRequestModels(DaraModel):
         # - doc_analyze: Document content parsing.
         # - img_analyze: Image content parsing.
         self.model_type = model_type
-        # The service ID for the Search Open Platform.
+        # The service ID of the search open platform.
         self.service_id = service_id
 
     def validate(self):

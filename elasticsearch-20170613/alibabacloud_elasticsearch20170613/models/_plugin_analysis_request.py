@@ -12,12 +12,12 @@ class PluginAnalysisRequest(DaraModel):
     ):
         # The request body parameters.
         # 
-        # ```
+        # ```json
         # [
         #   {
-        #     "name": "plugin_name.zip", // plugin name
+        #     "name": "plugin_name.zip",// plugin name
         #     "ossObject": {
-        #       "bucketName": "bucketName", // OSS bucket name
+        #       "bucketName": "bucketName",// OSS bucket name
         #       "key": "my_plugin_dir/plugin_name.zip" // OSS file name 
         #     }
         #   }
@@ -25,8 +25,9 @@ class PluginAnalysisRequest(DaraModel):
         # ```
         self.body = body
         # Specifies whether to perform a pre-upgrade check. Valid values:
-        # - true: performs only the check.
-        # - false: uploads the plugin directly.
+        # 
+        # - true: Perform the check only.
+        # - false: Upload the plugin directly.
         self.dry_run = dry_run
 
     def validate(self):

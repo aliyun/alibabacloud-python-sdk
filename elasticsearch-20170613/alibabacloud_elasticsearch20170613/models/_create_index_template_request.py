@@ -27,7 +27,7 @@ class CreateIndexTemplateRequest(DaraModel):
         # 
         # This parameter is required.
         self.data_stream = data_stream
-        # The life epoch Policy Name.
+        # The name of the lifecycle policy.
         self.ilm_policy = ilm_policy
         # The regular expression for the index pattern.
         # 

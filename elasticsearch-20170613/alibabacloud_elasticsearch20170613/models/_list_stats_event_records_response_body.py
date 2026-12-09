@@ -15,7 +15,7 @@ class ListStatsEventRecordsResponseBody(DaraModel):
     ):
         # The request ID.
         self.request_id = request_id
-        # The returned result.
+        # The returned results.
         self.result = result
 
     def validate(self):
@@ -52,7 +52,7 @@ class ListStatsEventRecordsResponseBodyResult(DaraModel):
         result: List[main_models.ListStatsEventRecordsResponseBodyResultResult] = None,
         total: str = None,
     ):
-        # The returned result.
+        # The returned results.
         self.result = result
         # The total number of entries.
         self.total = total

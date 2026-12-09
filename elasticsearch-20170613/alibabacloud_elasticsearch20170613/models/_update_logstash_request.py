@@ -63,8 +63,8 @@ class UpdateLogstashRequestNodeSpec(DaraModel):
         # The disk size. Unit: GB.
         self.disk = disk
         # The disk type. Valid values:
-        # - cloud_efficiency: ultra cloud disk
-        # - cloud_ssd: SSD cloud disk
+        # - cloud_efficiency: ultra disk
+        # - cloud_ssd: standard SSD
         self.disk_type = disk_type
         # The specification information. For more information, see [Product specifications](https://help.aliyun.com/document_detail/271718.html).
         self.spec = spec

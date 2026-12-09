@@ -69,7 +69,7 @@ class ListLogstashPluginsResponseBodyResult(DaraModel):
         self.source = source
         # The URL of the plugin documentation.
         self.specification_url = specification_url
-        # Creation status of the plugin. Valid values:
+        # The plugin status. Valid values:
         # 
         # - INSTALLED: Installed.
         # - UNINSTALLED: Not installed.

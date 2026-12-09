@@ -14,7 +14,7 @@ class InvokeEsRequestResponseBody(DaraModel):
     ):
         # Id of the request
         self.request_id = request_id
-        # The response content returned as-is from ES. The structure is determined by the ES API being called.
+        # The response content returned as-is by Elasticsearch. The structure is determined by the called Elasticsearch API operation.
         self.result = result
 
     def validate(self):

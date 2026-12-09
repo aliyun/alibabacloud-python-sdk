@@ -10,22 +10,27 @@ class WarmNodeConfiguration(DaraModel):
         amount: int = None,
         disk: int = None,
         disk_encryption: bool = None,
+        disk_preference: str = None,
         disk_type: str = None,
         performance_level: str = None,
         spec: str = None,
     ):
         # The number of cold data nodes.
         self.amount = amount
-        # The storage space size of cold data nodes, in GB.
+        # The storage space of cold data nodes. Unit: GB.
         self.disk = disk
         # Specifies whether to enable cloud disk encryption for cold data nodes. Valid values:
         # 
-        # - true: enabled.
-        # - false: not enabled.
+        # - true: Enables cloud disk encryption.
+        # - false: Does not enable cloud disk encryption.
         self.disk_encryption = disk_encryption
-        # The storage type of cold data nodes. Only cloud_efficiency (ultra cloud disk) is supported.
+        # The storage preference settings. Valid values:
+        # - high_availability: high availability (recommended)
+        # - high_cost_performance: high cost performance
+        self.disk_preference = disk_preference
+        # The storage type of cold data nodes. Only cloud_efficiency (ultra disk) is supported.
         self.disk_type = disk_type
-        # The performance level (PL) of the ESSD cloud disk. This parameter is required when the disk type of cold data nodes is a standard SSD. Valid values: PL1, PL2, and PL3.
+        # The performance level (PL) of the ESSD. Required when the disk type of cold data nodes is ESSD. Valid values: PL1, PL2, and PL3.
         self.performance_level = performance_level
         # The node specifications of cold data nodes. For more information, see [Product specifications](https://help.aliyun.com/document_detail/271718.html).
         # 
@@ -49,6 +54,9 @@ class WarmNodeConfiguration(DaraModel):
         if self.disk_encryption is not None:
             result['diskEncryption'] = self.disk_encryption
 
+        if self.disk_preference is not None:
+            result['diskPreference'] = self.disk_preference
+
         if self.disk_type is not None:
             result['diskType'] = self.disk_type
 
@@ -70,6 +78,9 @@ class WarmNodeConfiguration(DaraModel):
 
         if m.get('diskEncryption') is not None:
             self.disk_encryption = m.get('diskEncryption')
+
+        if m.get('diskPreference') is not None:
+            self.disk_preference = m.get('diskPreference')
 
         if m.get('diskType') is not None:
             self.disk_type = m.get('diskType')

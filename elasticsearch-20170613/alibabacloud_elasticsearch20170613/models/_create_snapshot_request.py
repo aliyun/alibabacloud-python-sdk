@@ -14,7 +14,7 @@ class CreateSnapshotRequest(DaraModel):
         # 
         # This parameter is required.
         self.client_token = client_token
-        # No request body is required. This operation creates a snapshot by using the instance ID in the path.
+        # This operation creates a snapshot based on the instance ID in the path and does not require a request body.
         self.body = body
 
     def validate(self):

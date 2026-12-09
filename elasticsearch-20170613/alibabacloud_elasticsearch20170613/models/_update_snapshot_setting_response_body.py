@@ -57,7 +57,7 @@ class UpdateSnapshotSettingResponseBodyResult(DaraModel):
         self.enable = enable
         # The list of indexes to back up.
         self.indices = indices
-        # The automatic backup start time.
+        # The start time for automatic backups.
         self.quartz_regex = quartz_regex
 
     def validate(self):

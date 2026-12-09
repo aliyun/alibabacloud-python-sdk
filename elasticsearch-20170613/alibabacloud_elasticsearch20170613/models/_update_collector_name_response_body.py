@@ -67,16 +67,16 @@ class UpdateCollectorNameResponseBodyResult(DaraModel):
         self.collector_paths = collector_paths
         # The configuration file information of the collector.
         self.configs = configs
-        # Specifies whether to verify and update the collector. Valid values:
+        # Specifies whether to perform a dry run. Valid values:
         # 
-        # - true: only verifies the request without updating the collector.
-        # - false: verifies and updates the collector.
+        # - true: Performs only a check and does not update the collector.
+        # - false: Performs a check and updates the collector.
         self.dry_run = dry_run
         # The extended configurations of the collector.
         self.extend_configs = extend_configs
-        # The time when the collector was created. The time is in the YYYY-MM-DDTHH:mm:ss.SSS+HHMM format, where the suffix indicates the time zone offset.
+        # The time when the collector was created. The time follows the YYYY-MM-DDTHH:mm:ss.SSS+HHMM format, where the suffix indicates the time zone offset.
         self.gmt_created_time = gmt_created_time
-        # The time when the collector was updated. The time is in the YYYY-MM-DDTHH:mm:ss.SSS+HHMM format, where the suffix indicates the time zone offset.
+        # The time when the collector was updated. The time follows the YYYY-MM-DDTHH:mm:ss.SSS+HHMM format, where the suffix indicates the time zone offset.
         self.gmt_update_time = gmt_update_time
         # The name of the collector.
         self.name = name
@@ -86,12 +86,12 @@ class UpdateCollectorNameResponseBodyResult(DaraModel):
         self.res_id = res_id
         # The type of the collector. Valid values: fileBeat, metricBeat, heartBeat, and audiBeat.
         self.res_type = res_type
-        # The version of the collector. The supported versions vary based on the type of the machine where the collector is deployed. Valid values:
+        # The version of the collector. The supported versions vary based on the type of the machine where the collector is deployed:
         # 
         # - ECS: 6.8.5_with_community
         # - ACK: 6.8.13_with_community
         self.res_version = res_version
-        # The status of the collector. Valid values: activing (activating) and active (activated).
+        # The status of the collector. Valid values: activing (taking effect) and active (effective).
         self.status = status
         # The ID of the virtual private cloud (VPC) where the collector resides.
         self.vpc_id = vpc_id
@@ -229,14 +229,14 @@ class UpdateCollectorNameResponseBodyResultExtendConfigs(DaraModel):
         # - collectorDeployMachine: the machine where the collector is deployed
         # - collectorElasticsearchForKibana: the information about the Elasticsearch instance that supports Kibana Dashboard
         self.config_type = config_type
-        # Specifies whether to enable monitoring. This parameter is displayed when **configType** is set to **collectorTargetInstance** and **instanceType** is set to **elasticsearch**. Valid values:
+        # Specifies whether to enable Monitoring. This parameter is displayed when **configType** is set to **collectorTargetInstance** and **instanceType** is set to **elasticsearch**. Valid values:
         # 
-        # - true: enables monitoring.
-        # - false: disables monitoring.
+        # - true: Enables Monitoring.
+        # - false: Disables Monitoring.
         self.enable_monitoring = enable_monitoring
         # The ID of the machine group. This parameter is displayed when **configType** is set to **collectorDeployMachine**.
         self.group_id = group_id
-        # The internal-facing access address of Kibana on the private network after Kibana Dashboard is enabled. This parameter is displayed when **configType** is set to **collectorElasticsearchForKibana**.
+        # The address for internal-facing access to Kibana over the private network after Kibana Dashboard is enabled. This parameter is displayed when **configType** is set to **collectorElasticsearchForKibana**.
         self.host = host
         # The access endpoints of the instance specified by the collector output. This parameter is displayed when **configType** is set to **collectorTargetInstance**.
         self.hosts = hosts
@@ -244,7 +244,7 @@ class UpdateCollectorNameResponseBodyResultExtendConfigs(DaraModel):
         self.instance_id = instance_id
         # The type of the instance specified by the collector output. Valid values: elasticsearch and logstash. This parameter is displayed when **configType** is set to **collectorTargetInstance**.
         self.instance_type = instance_type
-        # The public network access address of Kibana after Kibana Dashboard is enabled. This parameter is displayed when **configType** is set to **collectorElasticsearchForKibana**.
+        # The address for public network access to Kibana after Kibana Dashboard is enabled. This parameter is displayed when **configType** is set to **collectorElasticsearchForKibana**.
         self.kibana_host = kibana_host
         # The information about the ECS instances where the collector is deployed. This parameter is displayed when **configType** is set to **collectorDeployMachines** and **type** is set to **ECSInstanceId**.
         self.machines = machines
@@ -257,7 +257,7 @@ class UpdateCollectorNameResponseBodyResultExtendConfigs(DaraModel):
         # The type of the machine where the collector is deployed. This parameter is displayed when **configType** is set to **collectorDeployMachine**. Valid values:
         # 
         # - ECSInstanceId: ECS instance
-        # - ACKCluster: Container Service for Kubernetes (ACK) cluster
+        # - ACKCluster: ACK cluster
         self.type = type
         # The username used to access the instance specified by the collector output. Default value: elastic. This parameter is displayed when **configType** is set to **collectorTargetInstance** or **collectorElasticsearchForKibana**.
         self.user_name = user_name
@@ -374,7 +374,7 @@ class UpdateCollectorNameResponseBodyResultExtendConfigsMachines(DaraModel):
         agent_status: str = None,
         instance_id: str = None,
     ):
-        # The status of each collector on the ECS instance. Valid values: **heartOk** (heartbeat normal), **heartLost** (heartbeat abnormal), **uninstalled** (not installed), and **failed** (installation failed).
+        # The status of each collector on the ECS instance. Valid values: **heartOk** (normal heartbeat), **heartLost** (abnormal heartbeat), **uninstalled** (not installed), and **failed** (installation failed).
         self.agent_status = agent_status
         # The IDs of the ECS instances.
         self.instance_id = instance_id

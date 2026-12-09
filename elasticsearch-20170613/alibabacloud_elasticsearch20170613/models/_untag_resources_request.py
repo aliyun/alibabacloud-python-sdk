@@ -13,14 +13,15 @@ class UntagResourcesRequest(DaraModel):
         tag_keys: str = None,
         body: str = None,
     ):
-        # Specifies whether to delete all tags. Default value: **false**. This parameter is valid only when **TagKeys** is empty.
+        # Specifies whether to delete all tags. Default value: **false**. This parameter takes effect only when **TagKeys** is empty.
         self.all = all
-        # The list of resources from which you want to delete tags.
+        # The list of resources to delete.
         self.resource_ids = resource_ids
         # The resource type. Set the value to **INSTANCE**.
         self.resource_type = resource_type
-        # The list of tag keys to delete. A maximum of 20 items can be specified.
+        # The list of tags to delete. You can specify up to 20 tags.
         self.tag_keys = tag_keys
+        # This operation uses the ResourceIds, ResourceType, TagKeys, and All query parameters to delete tags. You do not need to specify the body parameter.
         self.body = body
 
     def validate(self):

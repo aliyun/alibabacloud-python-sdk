@@ -10,9 +10,9 @@ class ListAckNamespacesRequest(DaraModel):
         page: int = None,
         size: int = None,
     ):
-        # The page number. (Deprecated)
+        # **[Deprecated]** The page number.
         self.page = page
-        # The number of records per page. (Deprecated)
+        # **[Deprecated]** The number of entries per page.
         self.size = size
 
     def validate(self):

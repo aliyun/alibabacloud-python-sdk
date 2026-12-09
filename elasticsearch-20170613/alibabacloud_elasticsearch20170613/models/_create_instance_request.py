@@ -37,7 +37,7 @@ class CreateInstanceRequest(DaraModel):
         self.description = description
         # The configuration of the elastic node.
         self.elastic_data_node_configuration = elastic_data_node_configuration
-        # The access password of the instance. The password must be 8 to 32 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters include !@#$%^&*()_+-=.
+        # The access password of the instance. The password must be 8 to 32 characters in length and contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters include !@#$%^&*()_+-=.
         # 
         # This parameter is required.
         self.es_admin_password = es_admin_password
@@ -51,26 +51,26 @@ class CreateInstanceRequest(DaraModel):
         # - 5.6_with_X-Pack
         # - 5.5.3_with_X-Pack
         # 
-        # > The preceding versions may not include all versions supported by Elasticsearch instances. To view the actual supported versions, call the [GetRegionConfiguration](https://help.aliyun.com/document_detail/254099.html) operation.
+        # > The preceding versions may not include all versions supported by Elasticsearch instances. To view the actually supported versions, call the [GetRegionConfiguration](https://help.aliyun.com/document_detail/254099.html) operation.
         # 
         # This parameter is required.
         self.es_version = es_version
-        # Only instances that use the AI engine support the configuration of index nodes.
+        # The configuration of the index node. This parameter is supported only for instances that use the AI engine.
         self.index_node_configuration = index_node_configuration
         # The edition type. Valid values:
-        # - x-pack: Creates a Commercial Edition instance or an Advanced Edition instance with Indexing Service and OpenStore disabled.
-        # - IS: Creates an Advanced Edition instance with Indexing Service or OpenStore enabled.
+        # - x-pack: creates a Commercial Edition instance or an Advanced Edition instance with Indexing Service and OpenStore disabled.
+        # - IS: creates an Advanced Edition instance with Indexing Service or OpenStore enabled.
         self.instance_category = instance_category
         # The configuration of the Kibana node.
         # 
-        # > You are strongly advised to enable the Kibana node.
+        # > We strongly recommend that you enable the Kibana node.
         self.kibana_configuration = kibana_configuration
         # The configuration of the dedicated master node.
-        # > In the Beijing, Shanghai, Hangzhou, and Shenzhen regions, when you call the createInstance operation to create an instance with a new-generation cloud disk-based dedicated master node, you must specify the instance family with the `.new` suffix, such as elasticsearch.sn1ne.large.new.
+        # > In the China (Beijing), China (Shanghai), China (Hangzhou), and China (Shenzhen) regions, when you call the createInstance operation to create an instance with a next-generation cloud disk-based dedicated master node, you must specify the instance family with the `.new` suffix, such as elasticsearch.sn1ne.large.new.
         self.master_configuration = master_configuration
         # The network configuration.
         # 
-        # > You cannot specify an IP address whitelist when you create an instance.
+        # > You cannot specify an IP address whitelist when creating an instance.
         # 
         # This parameter is required.
         self.network_config = network_config
@@ -80,7 +80,7 @@ class CreateInstanceRequest(DaraModel):
         self.node_amount = node_amount
         # The configuration of the data node.
         # 
-        # > In the Beijing, Shanghai, Hangzhou, and Shenzhen regions, when you call the createInstance operation to create an instance with a new-generation cloud disk-based data node, you must specify the instance family with the `.new` suffix, such as elasticsearch.sn1ne.large.new.
+        # > In the China (Beijing), China (Shanghai), China (Hangzhou), and China (Shenzhen) regions, when you call the createInstance operation to create an instance with a next-generation cloud disk-based data node, you must specify the instance family with the `.new` suffix, such as elasticsearch.sn1ne.large.new.
         self.node_spec = node_spec
         # The billing details of the subscription instance. This parameter is required when you create a subscription instance.
         self.payment_info = payment_info
@@ -91,15 +91,15 @@ class CreateInstanceRequest(DaraModel):
         self.payment_type = payment_type
         # The ID of the resource group to which the instance belongs.
         self.resource_group_id = resource_group_id
-        # Only instances that use the AI engine support the configuration of query nodes.
+        # The configuration of the search node. This parameter is supported only for instances that use the AI engine.
         self.search_node_configuration = search_node_configuration
-        # The instance tag labels.
+        # The instance label group.
         self.tags = tags
         # The configuration of the warm data node.
         self.warm_node_configuration = warm_node_configuration
         # The number of zones for the instance. Valid values: 1, 2, and 3. Default value: 1.
         self.zone_count = zone_count
-        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+        # Ensures the idempotence of the request. The value is generated by the client and must be unique across different requests. The value can be up to 64 ASCII characters in length.
         self.client_token = client_token
 
     def validate(self):
@@ -280,9 +280,9 @@ class CreateInstanceRequestTags(DaraModel):
         tag_key: str = None,
         tag_value: str = None,
     ):
-        # The key of the instance tag.
+        # The key of the tag.
         self.tag_key = tag_key
-        # The value of the instance tag.
+        # The value of the tag.
         self.tag_value = tag_value
 
     def validate(self):

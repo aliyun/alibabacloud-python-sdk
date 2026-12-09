@@ -13,9 +13,9 @@ class UpdateInstanceResponseBody(DaraModel):
         request_id: str = None,
         result: main_models.UpdateInstanceResponseBodyResult = None,
     ):
-        # The error code. This parameter is returned only when an exception occurs.
+        # The error code. Returned only when an error occurs.
         self.code = code
-        # The error message. This parameter is returned only when an exception occurs.
+        # The error message. Returned only when an error occurs.
         self.message = message
         # The request ID.
         self.request_id = request_id
@@ -79,21 +79,21 @@ class UpdateInstanceResponseBodyResult(DaraModel):
         search_node_configuration: main_models.UpdateInstanceResponseBodyResultSearchNodeConfiguration = None,
         status: str = None,
     ):
-        # The time when the instance was created. The time is displayed in UTC and formatted in accordance with the ISO 8601 standard.
+        # The time when the instance was created. The time is in UTC and formatted in accordance with the ISO 8601 standard.
         self.created_at = created_at
         # The instance name.
         self.description = description
-        # The internal-facing access domain name of the instance on the private network.
+        # The domain name for internal-facing access to the instance over a private network.
         self.domain = domain
-        # The instance version.
+        # The version of the instance.
         self.es_version = es_version
-        # The index node configuration. This parameter is supported only by AI engine instances.
+        # The index node configuration. This configuration is supported only by AI engine instances.
         self.index_node_configuration = index_node_configuration
         # The instance ID.
         self.instance_id = instance_id
         # The Kibana node configuration.
         self.kibana_configuration = kibana_configuration
-        # The master node configuration.
+        # The dedicated master node configuration.
         self.master_configuration = master_configuration
         # The number of data nodes.
         self.node_amount = node_amount
@@ -104,14 +104,14 @@ class UpdateInstanceResponseBodyResult(DaraModel):
         # - prepaid: subscription.
         # - postpaid: pay-as-you-go.
         self.payment_type = payment_type
-        # The search node configuration. This parameter is supported only by AI engine instances.
+        # The search node configuration. This configuration is supported only by AI engine instances.
         self.search_node_configuration = search_node_configuration
-        # The status of the instance. Valid values:
+        # The instance status. Valid values:
         # 
-        # - active: Normal.
-        # - activating: Activating.
-        # - inactive: Inactive.
-        # - invalid: Invalid.
+        # - active: normal.
+        # - activating: activating.
+        # - inactive: frozen.
+        # - invalid: invalid.
         self.status = status
 
     def validate(self):
@@ -233,9 +233,9 @@ class UpdateInstanceResponseBodyResultSearchNodeConfiguration(DaraModel):
         self.amount = amount
         # The disk size.
         self.disk = disk
-        # The disk type, such as cloud_essd.
+        # The cloud disk type, such as cloud_essd.
         self.disk_type = disk_type
-        # The disk performance level (PL), such as PL0.
+        # The cloud disk performance level (PL), such as PL0.
         self.performance_level = performance_level
         # The node specifications.
         self.spec = spec
@@ -291,7 +291,7 @@ class UpdateInstanceResponseBodyResultNodeSpec(DaraModel):
         disk_type: str = None,
         spec: str = None,
     ):
-        # The storage space size of the node. Unit: GB.
+        # The storage capacity of the node. Unit: GB.
         self.disk = disk
         # The storage type of the node. Valid values:
         # 
@@ -343,7 +343,7 @@ class UpdateInstanceResponseBodyResultMasterConfiguration(DaraModel):
     ):
         # The number of nodes.
         self.amount = amount
-        # The storage space size of the node. Unit: GB.
+        # The storage capacity of the node. Unit: GB.
         self.disk = disk
         # The storage type of the node. Only cloud_ssd (standard SSD) is supported.
         self.disk_type = disk_type
@@ -398,7 +398,7 @@ class UpdateInstanceResponseBodyResultKibanaConfiguration(DaraModel):
     ):
         # The number of nodes.
         self.amount = amount
-        # The storage space size of the node.
+        # The storage capacity of the node.
         self.disk = disk
         # The storage type of the node. You can ignore this parameter.
         self.disk_type = disk_type
@@ -456,9 +456,9 @@ class UpdateInstanceResponseBodyResultIndexNodeConfiguration(DaraModel):
         self.amount = amount
         # The disk size.
         self.disk = disk
-        # The disk type, such as cloud_essd.
+        # The cloud disk type, such as cloud_essd.
         self.disk_type = disk_type
-        # The disk performance level (PL), such as PL0.
+        # The cloud disk performance level (PL), such as PL0.
         self.performance_level = performance_level
         # The node specifications.
         self.spec = spec

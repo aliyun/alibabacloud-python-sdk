@@ -12,10 +12,10 @@ class UpdateReadWritePolicyResponseBody(DaraModel):
     ):
         # The request ID.
         self.request_id = request_id
-        # The result of the operation. Valid values:
+        # The returned result. Valid values:
         # 
-        # - true: The write high-availability feature was enabled or disabled.
-        # - false: The write high-availability feature failed to be enabled or disabled.
+        # - true: The write high availability feature is enabled or disabled.
+        # - false: The write high availability feature fails to be enabled or disabled.
         self.result = result
 
     def validate(self):

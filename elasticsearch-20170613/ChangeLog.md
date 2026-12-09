@@ -1,3 +1,12 @@
+2026-12-09 Version: 5.4.3
+- Update API DescribeInstance: add response parameters Body.Result.nodeSpread.
+- Update API DescribeInstance: add response parameters Body.Result.warmNodeConfiguration.diskPreference.
+- Update API DescribeInstance: add response parameters Body.Result.warmNodeConfiguration.performanceLevel.
+- Update API ListAllNode: add response parameters Body.Result.$.spreadState.
+- Update API ListInstance: add response parameters Body.Result.$.warmNodeConfiguration.
+- Update API UpgradeEngineVersion: add request parameters body.skipSnapshotCheck.
+
+
 2026-11-04 Version: 5.4.2
 - Generated python 2017-06-13 for elasticsearch.
 

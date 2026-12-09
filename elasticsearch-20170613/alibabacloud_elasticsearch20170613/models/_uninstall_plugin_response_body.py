@@ -12,9 +12,9 @@ class UninstallPluginResponseBody(DaraModel):
         request_id: str = None,
         result: List[str] = None,
     ):
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # The names of the Elasticsearch plug-ins uninstalled by this request.
+        # The names of the Elasticsearch plugins uninstalled in the current request.
         self.result = result
 
     def validate(self):

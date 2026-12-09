@@ -12,7 +12,7 @@ class CreateSnapshotResponseBody(DaraModel):
     ):
         # The request ID.
         self.request_id = request_id
-        # The returned result. Valid values:
+        # Indicates whether the manual snapshot backup succeeded. Valid values:
         # 
         # - true: The manual snapshot backup succeeded.
         # - false: The manual snapshot backup failed.

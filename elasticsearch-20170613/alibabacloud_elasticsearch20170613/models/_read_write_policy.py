@@ -17,7 +17,6 @@ class ReadWritePolicy(DaraModel):
         # - false: does not automatically generate a primary key.
         # 
         # >Notice:  autoGeneratePk cannot be modified independently. The autoGeneratePk setting takes effect only when writeHa is changed from false to true.
-        # .
         self.auto_generate_pk = auto_generate_pk
         # Specifies whether to enable the write high-availability feature. Valid values:
         # 

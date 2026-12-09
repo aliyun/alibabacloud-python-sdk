@@ -60,11 +60,11 @@ class DescribeIndexTemplateResponseBodyResult(DaraModel):
         # 
         # - true: Enabled.
         # 
-        # - false: Not enabled.
+        # - false: Disabled.
         # 
         # Default value: false.
         self.data_stream = data_stream
-        # The life epoch Policy Name.
+        # The epoch policy name.
         self.ilm_policy = ilm_policy
         # The list of index name patterns that match this index template.
         self.index_patterns = index_patterns

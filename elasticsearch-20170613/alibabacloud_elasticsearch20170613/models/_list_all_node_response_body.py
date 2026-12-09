@@ -15,7 +15,7 @@ class ListAllNodeResponseBody(DaraModel):
     ):
         # The request ID.
         self.request_id = request_id
-        # The returned results.
+        # The returned result.
         self.result = result
 
     def validate(self):
@@ -63,10 +63,11 @@ class ListAllNodeResponseBodyResult(DaraModel):
         load_one_m: str = None,
         node_type: str = None,
         port: int = None,
+        spread_state: str = None,
         zone_id: str = None,
     ):
         # The CPU usage.
-        # > When **extended** is set to **true** and the monitoring information of the node is being synchronized, the parameter value returns null. In this case, wait 10 seconds and resend the request to obtain the value.
+        # > If **extended** is set to **true** and the monitoring information of the node is being synchronized, this parameter returns null. In this case, wait for 10 seconds and resend the request to obtain the value.
         self.cpu_percent = cpu_percent
         # The disk usage.
         self.disk_used_percent = disk_used_percent
@@ -76,7 +77,7 @@ class ListAllNodeResponseBodyResult(DaraModel):
         self.heap_percent = heap_percent
         # The IP address of the node.
         self.host = host
-        # The one-minute load average.
+        # The 1-minute load.
         self.load_one_m = load_one_m
         # The node type. Valid values:
         # 
@@ -88,7 +89,9 @@ class ListAllNodeResponseBodyResult(DaraModel):
         self.node_type = node_type
         # The access port of the node.
         self.port = port
-        # The zone where the node resides.
+        # The node spread state. Valid values: spread (the node is spread), notSpread (the node is not spread), and notInvolved (spreading is not supported). This parameter is not returned when no data is available. The absence of this parameter does not indicate that spreading is not supported.
+        self.spread_state = spread_state
+        # The zone where the node is located.
         self.zone_id = zone_id
 
     def validate(self):
@@ -123,6 +126,9 @@ class ListAllNodeResponseBodyResult(DaraModel):
         if self.port is not None:
             result['port'] = self.port
 
+        if self.spread_state is not None:
+            result['spreadState'] = self.spread_state
+
         if self.zone_id is not None:
             result['zoneId'] = self.zone_id
 
@@ -153,6 +159,9 @@ class ListAllNodeResponseBodyResult(DaraModel):
 
         if m.get('port') is not None:
             self.port = m.get('port')
+
+        if m.get('spreadState') is not None:
+            self.spread_state = m.get('spreadState')
 
         if m.get('zoneId') is not None:
             self.zone_id = m.get('zoneId')

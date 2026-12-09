@@ -19,13 +19,13 @@ class EnableKibanaPvlNetworkRequest(DaraModel):
     ):
         # The name of the endpoint.
         self.endpoint_name = endpoint_name
-        # Specifies whether to use a managed security group. If you use a managed security group, you do not need to specify the securityGroups parameter, and the system automatically creates a managed security group for you.
+        # Specifies whether to use a managed security group. If you use a managed security group, you do not need to configure the securityGroups parameter, and the system automatically creates a managed security group for you.
         self.managed_security_group = managed_security_group
         # The security groups.
         self.security_groups = security_groups
         # The vSwitch and zone information.
         self.v_switch_ids_zone = v_switch_ids_zone
-        # The VPC instance ID.
+        # The VPC-connected instance ID.
         self.vpc_id = vpc_id
         # The client token that is used to ensure the idempotence of the request.
         self.client_token = client_token
@@ -94,9 +94,9 @@ class EnableKibanaPvlNetworkRequestVSwitchIdsZone(DaraModel):
         vswitch_id: str = None,
         zone_id: str = None,
     ):
-        # The vSwitch ID.
+        # The ID of the vSwitch.
         self.vswitch_id = vswitch_id
-        # The zone ID.
+        # The ID of the zone.
         self.zone_id = zone_id
 
     def validate(self):

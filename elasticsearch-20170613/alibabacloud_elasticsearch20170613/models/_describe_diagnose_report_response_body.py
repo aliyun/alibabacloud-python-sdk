@@ -63,19 +63,19 @@ class DescribeDiagnoseReportResponseBodyResult(DaraModel):
         self.create_time = create_time
         # The list of diagnostic items in the report.
         self.diagnose_items = diagnose_items
-        # The diagnosis mode. Valid values: RULE and AGENT.
+        # The diagnostic mode. Valid values: RULE and AGENT.
         self.diagnosis_mode = diagnosis_mode
         # The overall health status of the cluster in the report. Valid values: GREEN, YELLOW, RED, and UNKNOWN.
         self.health = health
-        # The instance ID.
+        # The instance ID of the diagnosed instance.
         self.instance_id = instance_id
         # The list of diagnostic item details. This parameter may be empty if details are not required.
         self.items = items
         # The report ID.
         self.report_id = report_id
-        # The diagnosis status. Valid values: SUCCESS, FAILED, and RUNNING.
+        # The diagnostic status. Valid values: SUCCESS, FAILED, and RUNNING.
         self.state = state
-        # The trigger method of the health diagnosis. Valid values: SYSTEM (automatically triggered by the system), INNER (internally triggered), and USER (manually triggered by the user).
+        # The trigger method for health diagnostics. Valid values: SYSTEM (automatically triggered by the system), INNER (internally triggered), and USER (manually triggered by the user).
         self.trigger = trigger
 
     def validate(self):

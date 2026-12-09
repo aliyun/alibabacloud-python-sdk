@@ -101,30 +101,35 @@ class ListInstanceResponseBodyResult(DaraModel):
         tags: List[main_models.ListInstanceResponseBodyResultTags] = None,
         updated_at: str = None,
         vpc_instance_id: str = None,
+        warm_node_configuration: main_models.WarmNodeConfiguration = None,
         zone_count: int = None,
         zone_infos: List[main_models.ListInstanceResponseBodyResultZoneInfos] = None,
     ):
         # Indicates whether dedicated master nodes are included. Valid values:
+        # 
         # - true: Included.
+        # 
         # - false: Not included.
         self.advanced_dedicate_master = advanced_dedicate_master
         # The deployment mode and architecture type. Valid values:
         # - exclusive: Basic management and control.
-        # - public: Cloud-native management and control.
+        # - public: Cloud-native new management and control.
         self.arch_type = arch_type
-        # The client node configuration.
+        # The configuration of the client node.
         self.client_node_configuration = client_node_configuration
         # The time when the instance was created.
         self.created_at = created_at
         # **[Deprecated]** Indicates whether dedicated master nodes are included. Valid values:
+        # 
         # - true: Included.
+        # 
         # - false: Not included.
         self.dedicate_master = dedicate_master
         # The name of the instance.
         self.description = description
         # The internal network address of the instance.
         self.domain = domain
-        # The elastic data node configuration.
+        # The configuration of elastic data nodes.
         self.elastic_data_node_configuration = elastic_data_node_configuration
         # The time when the instance expires.
         self.end_time = end_time
@@ -132,63 +137,74 @@ class ListInstanceResponseBodyResult(DaraModel):
         self.es_version = es_version
         # The extension parameter settings of the cluster.
         self.extend_configs = extend_configs
-        # The index node information. This is supported only by AI engine instances.
+        # The index node configuration. This is supported only by AI engine instances.
         self.index_node_configuration = index_node_configuration
         # The instance ID.
         self.instance_id = instance_id
         # Indicates whether the new deployment architecture is used.
         self.is_new_deployment = is_new_deployment
-        # The Kibana node configuration.
+        # The configuration of the Kibana node.
         self.kibana_configuration = kibana_configuration
-        # The public network access whitelist for the Kibana node of the cluster.
+        # The public network access whitelist for Kibana nodes in the cluster.
         self.kibana_ipwhitelist = kibana_ipwhitelist
-        # The private network access whitelist for the Kibana node of the cluster.
+        # The private network access whitelist for Kibana nodes in the cluster.
         self.kibana_private_ipwhitelist = kibana_private_ipwhitelist
-        # The master node configuration.
+        # The configuration of the master node.
         self.master_configuration = master_configuration
         # The network configurations.
         self.network_config = network_config
         # The number of data nodes in the instance.
         self.node_amount = node_amount
-        # The data node configurations.
+        # The configuration of data nodes.
         self.node_spec = node_spec
         # The billing method of the instance. Valid values:
+        # 
         # - **prepaid**: Subscription.
+        # 
         # - **postpaid**: Pay-as-you-go.
         self.payment_type = payment_type
         # The access port of the instance.
         # >Notice: If the instance is being created or is in an abnormal state, this value may be null or 0.
         self.port = port
-        # The status of the pay-as-you-go service attached to a subscription instance. Valid values:
+        # The status of the pay-as-you-go service added to a subscription instance. Valid values:
+        # 
         # - **active**: Normal.
+        # 
         # - **closed**: Disabled.
+        # 
         # - **indebt**: Frozen due to overdue payments.
         self.postpaid_service_status = postpaid_service_status
         # The private network access whitelist for the Elasticsearch cluster.
         self.private_network_ip_white_list = private_network_ip_white_list
         # The access protocol. Valid values: HTTP and HTTPS.
         self.protocol = protocol
-        # The public access whitelist for the Elasticsearch cluster.
+        # The public network access whitelist for the Elasticsearch cluster.
         self.public_ip_whitelist = public_ip_whitelist
-        # The resource group ID.
+        # The ID of the resource group.
         self.resource_group_id = resource_group_id
         # The search node configuration. This is supported only by AI engine instances.
         self.search_node_configuration = search_node_configuration
         # Indicates whether the VPC is a service VPC.
         self.service_vpc = service_vpc
         # The status of the instance. Valid values:
+        # 
         # - active: Normal.
+        # 
         # - activating: Activating.
+        # 
         # - inactive: Frozen.
+        # 
         # - invalid: Invalid. The cluster does not exist or is inaccessible. In this case, some fields such as domain and kibanaDomain may be missing from the response.
+        # 
         # - unknown: Unknown. The cluster does not exist or is inaccessible. In this case, some fields such as domain and kibanaDomain may be missing from the response.
         self.status = status
-        # The instance tags.
+        # The instance labels.
         self.tags = tags
         # The time when the instance was last updated.
         self.updated_at = updated_at
-        # The VPC ID.
+        # The ID of the virtual private cloud (VPC).
         self.vpc_instance_id = vpc_instance_id
+        self.warm_node_configuration = warm_node_configuration
         # The number of zones.
         self.zone_count = zone_count
         # The zone information.
@@ -215,6 +231,8 @@ class ListInstanceResponseBodyResult(DaraModel):
             for v1 in self.tags:
                  if v1:
                     v1.validate()
+        if self.warm_node_configuration:
+            self.warm_node_configuration.validate()
         if self.zone_infos:
             for v1 in self.zone_infos:
                  if v1:
@@ -328,6 +346,9 @@ class ListInstanceResponseBodyResult(DaraModel):
 
         if self.vpc_instance_id is not None:
             result['vpcInstanceId'] = self.vpc_instance_id
+
+        if self.warm_node_configuration is not None:
+            result['warmNodeConfiguration'] = self.warm_node_configuration.to_map()
 
         if self.zone_count is not None:
             result['zoneCount'] = self.zone_count
@@ -454,6 +475,10 @@ class ListInstanceResponseBodyResult(DaraModel):
         if m.get('vpcInstanceId') is not None:
             self.vpc_instance_id = m.get('vpcInstanceId')
 
+        if m.get('warmNodeConfiguration') is not None:
+            temp_model = main_models.WarmNodeConfiguration()
+            self.warm_node_configuration = temp_model.from_map(m.get('warmNodeConfiguration'))
+
         if m.get('zoneCount') is not None:
             self.zone_count = m.get('zoneCount')
 
@@ -471,9 +496,7 @@ class ListInstanceResponseBodyResultZoneInfos(DaraModel):
         status: str = None,
         zone_id: str = None,
     ):
-        # The status of the zone. Valid values:
-        # - NORMAL: Normal.
-        # - ISOLATION: Isolated.
+        # The zone status. Valid values: NORMAL: Normal. ISOLATION: Isolated.
         self.status = status
         # The zone ID, such as cn-hangzhou-i.
         self.zone_id = zone_id
@@ -555,20 +578,23 @@ class ListInstanceResponseBodyResultNodeSpec(DaraModel):
         # The storage space of the node. Unit: GB.
         self.disk = disk
         # Indicates whether disk encryption is enabled. Valid values:
+        # 
         # - true: Enabled.
         # - false: Disabled.
         self.disk_encryption = disk_encryption
-        # The storage preference. Default value: high_availability. Valid values:
+        # The storage preference settings. Default value: high_availability. Valid values:
         # - high_availability: High availability.
-        # - high_cost_performance: High cost-effectiveness.
+        # - high_cost_performance: High cost performance.
         self.disk_preference = disk_preference
         # The storage type of the node. Valid values:
+        # 
         # - cloud_ssd: Standard SSD.
+        # 
         # - cloud_efficiency: Ultra disk.
         self.disk_type = disk_type
-        # The performance level (PL) of the ESSD cloud disk. This parameter is required when diskType is set to cloud_essd, and does not apply to a standard SSD. Valid values: PL1, PL2, and PL3.
+        # The performance level (PL) of the ESSD. This parameter is required when diskType is set to cloud_essd. Valid values: PL1, PL2, and PL3.
         self.performance_level = performance_level
-        # The node specifications. For more information, see [Product specifications](https://help.aliyun.com/document_detail/271718.html).
+        # The node specifications. You can view the specification information in [Product specifications](https://help.aliyun.com/document_detail/271718.html).
         self.spec = spec
         # The description of the node specifications.
         self.spec_info = spec_info
@@ -638,15 +664,15 @@ class ListInstanceResponseBodyResultNetworkConfig(DaraModel):
         vswitch_id: str = None,
         white_ip_group_list: List[main_models.ListInstanceResponseBodyResultNetworkConfigWhiteIpGroupList] = None,
     ):
-        # The network type. Only virtual private clouds (VPCs) are supported.
+        # The network type. Only VPC is supported.
         self.type = type
-        # The VPC ID.
+        # The ID of the virtual private cloud (VPC).
         self.vpc_id = vpc_id
-        # The zone where the instance resides.
+        # The zone where the instance is deployed.
         self.vs_area = vs_area
-        # The vSwitch ID.
+        # The ID of the vSwitch.
         self.vswitch_id = vswitch_id
-        # The public and private network whitelist group settings for the cluster.
+        # The whitelist group settings for the public and internal networks of the cluster.
         self.white_ip_group_list = white_ip_group_list
 
     def validate(self):
@@ -712,11 +738,7 @@ class ListInstanceResponseBodyResultNetworkConfigWhiteIpGroupList(DaraModel):
         self.group_name = group_name
         # The network whitelist.
         self.ips = ips
-        # The network type. Valid values:
-        # - PRIVATE_ES: Elasticsearch private network.
-        # - PUBLIC_KIBANA: Kibana public network.
-        # - PUBLIC_ES: Elasticsearch public network.
-        # - PRIVATE_KIBANA: Kibana private network.
+        # The network type. PRIVATE_ES: Elasticsearch internal network. PUBLIC_KIBANA: Kibana Internet. PUBLIC_ES: Elasticsearch Internet. PRIVATE_KIBANA: Kibana internal network.
         self.white_ip_type = white_ip_type
 
     def validate(self):
@@ -766,7 +788,7 @@ class ListInstanceResponseBodyResultMasterConfiguration(DaraModel):
         self.disk = disk
         # The storage type of the node. Only standard SSDs (cloud_ssd) are supported.
         self.disk_type = disk_type
-        # The node specifications. For more information, see [Product specifications](https://help.aliyun.com/document_detail/271718.html).
+        # The node specifications. You can view the specification information in [Product specifications](https://help.aliyun.com/document_detail/271718.html).
         self.spec = spec
         # The description of the node specifications.
         self.spec_info = spec_info
@@ -830,7 +852,7 @@ class ListInstanceResponseBodyResultKibanaConfiguration(DaraModel):
         self.disk = disk
         # The storage type of the node.
         self.disk_type = disk_type
-        # The node specifications. For more information, see [Product specifications](https://help.aliyun.com/document_detail/271718.html).
+        # The node specifications. You can view the specification information in [Product specifications](https://help.aliyun.com/document_detail/271718.html).
         self.spec = spec
         # The description of the node specifications.
         self.spec_info = spec_info
@@ -894,15 +916,20 @@ class ListInstanceResponseBodyResultElasticDataNodeConfiguration(DaraModel):
         # The storage space of the node. Unit: GB.
         self.disk = disk
         # Indicates whether cloud disk encryption is enabled for the node. Valid values:
+        # 
         # - true: Enabled.
+        # 
         # - false: Disabled.
         self.disk_encryption = disk_encryption
         # The storage type of the node. Valid values:
+        # 
         # - cloud_ssd: Standard SSD.
+        # 
         # - cloud_essd: ESSD.
+        # 
         # - cloud_efficiency: Ultra disk.
         self.disk_type = disk_type
-        # The node specifications. For more information, see [Product specifications](https://help.aliyun.com/document_detail/271718.html).
+        # The node specifications. You can view the specification information in [Product specifications](https://help.aliyun.com/document_detail/271718.html).
         self.spec = spec
         # The description of the node specifications.
         self.spec_info = spec_info
@@ -972,7 +999,7 @@ class ListInstanceResponseBodyResultClientNodeConfiguration(DaraModel):
         self.disk = disk
         # The storage type of the node. Only ultra disks (cloud_efficiency) are supported.
         self.disk_type = disk_type
-        # The node specifications. For more information, see [Product specifications](https://help.aliyun.com/document_detail/271718.html).
+        # The node specifications. You can view the specification information in [Product specifications](https://help.aliyun.com/document_detail/271718.html).
         self.spec = spec
         # The description of the node specifications.
         self.spec_info = spec_info
@@ -1026,7 +1053,7 @@ class ListInstanceResponseBodyHeaders(DaraModel):
         self,
         x_total_count: int = None,
     ):
-        # The total number of instances.
+        # The total number of instance records.
         self.x_total_count = x_total_count
 
     def validate(self):

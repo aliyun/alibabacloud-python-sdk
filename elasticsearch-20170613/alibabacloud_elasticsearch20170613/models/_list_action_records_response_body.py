@@ -78,10 +78,11 @@ class ListActionRecordsResponseBodyResult(DaraModel):
         self.action_name = action_name
         # The parameters used for the change.
         self.action_params = action_params
+        # The list of internal processing paths used to obtain the final status of the change.
         self.action_result_access_list = action_result_access_list
         # The end time of the change. The value is a UNIX timestamp in milliseconds.
         self.end_time = end_time
-        # The ID of the Elasticsearch instance that was changed.
+        # The ID of the Elasticsearch instance where the change occurred.
         self.instance_id = instance_id
         # The instance information after the change, represented as a JSON string.
         self.meta_now = meta_now
@@ -93,17 +94,19 @@ class ListActionRecordsResponseBodyResult(DaraModel):
         self.process = process
         # The field differences before and after the change.
         self.record_diff = record_diff
+        # The list of associated asynchronous task or change order IDs for internal processing pipelines.
         self.record_ids = record_ids
         # The ID of the request that triggered the change.
         self.request_id = request_id
         # The start time of the change. The value is a UNIX timestamp in milliseconds.
         self.start_time = start_time
-        # The current state of the change.
+        # The current status of the change.
         self.state_type = state_type
         # The list of status details for each phase of the change.
         self.status_info = status_info
         # The ID of the user that triggered the change.
         self.user_id = user_id
+        # The additional user information for internal calls, represented as a JSON string.
         self.user_info = user_info
         # The type of the account that triggered the change.
         self.user_type = user_type
@@ -256,7 +259,7 @@ class ListActionRecordsResponseBodyResultStatusInfo(DaraModel):
         self.complete_node_count = complete_node_count
         # The end time of the phase. The value is a UNIX timestamp in milliseconds.
         self.end_time = end_time
-        # The exception information for the phase.
+        # The exception information that occurred in the phase.
         self.exception = exception
         # The time elapsed for the phase, in milliseconds.
         self.latency_mills = latency_mills
@@ -266,7 +269,7 @@ class ListActionRecordsResponseBodyResultStatusInfo(DaraModel):
         self.process = process
         # The start time of the phase. The value is a UNIX timestamp in milliseconds.
         self.start_time = start_time
-        # The current state of the phase.
+        # The current change status of the phase.
         self.state_type = state_type
         # The name of the phase.
         self.sub_state = sub_state
@@ -372,7 +375,7 @@ class ListActionRecordsResponseBodyResultStatusInfoSubStatusInfo(DaraModel):
         self.complete_node_count = complete_node_count
         # The end time of the sub-phase. The value is a UNIX timestamp in milliseconds.
         self.end_time = end_time
-        # The exception information for the sub-phase.
+        # The exception information that occurred in the sub-phase.
         self.exception = exception
         # The time elapsed for the sub-phase, in milliseconds.
         self.latency_mills = latency_mills
@@ -382,7 +385,7 @@ class ListActionRecordsResponseBodyResultStatusInfoSubStatusInfo(DaraModel):
         self.process = process
         # The start time of the sub-phase. The value is a UNIX timestamp in milliseconds.
         self.start_time = start_time
-        # The current state of the sub-phase.
+        # The current change status of the sub-phase.
         self.state_type = state_type
         # The name of the sub-phase.
         self.sub_state = sub_state

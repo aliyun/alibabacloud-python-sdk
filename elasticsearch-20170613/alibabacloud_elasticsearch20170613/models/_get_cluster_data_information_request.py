@@ -9,7 +9,7 @@ class GetClusterDataInformationRequest(DaraModel):
         self,
         body: str = None,
     ):
-        # The cluster type, access endpoint, and index to be queried.
+        # The cluster type, access address, and index information to be queried.
         self.body = body
 
     def validate(self):

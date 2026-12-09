@@ -15,7 +15,7 @@ class ListKibanaPvlNetworkResponseBody(DaraModel):
     ):
         # The request ID.
         self.request_id = request_id
-        # The array of result objects.
+        # The array of returned result objects.
         self.result = result
 
     def validate(self):
@@ -72,14 +72,16 @@ class ListKibanaPvlNetworkResponseBodyResult(DaraModel):
         # The endpoint name.
         self.endpoint_name = endpoint_name
         # The endpoint status. Valid values:
-        # - Disconnected: Not connected.
-        # - Connected: Connected.
+        # 
+        # - Disconnected: not connected
+        # 
+        # - Connected: connected
         self.endpoint_status = endpoint_status
-        # Indicates whether the security group is a managed security group.
+        # Specifies whether the security group is a managed security group.
         self.managed_security_group = managed_security_group
         # The ID of the Kibana private network connection.
         self.pvl_id = pvl_id
-        # The security groups.
+        # The list of security groups.
         self.security_groups = security_groups
         # The vSwitch and zone information.
         self.v_switch_ids_zone = v_switch_ids_zone

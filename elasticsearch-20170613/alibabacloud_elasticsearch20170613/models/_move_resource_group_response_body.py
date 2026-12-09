@@ -15,7 +15,7 @@ class MoveResourceGroupResponseBody(DaraModel):
     ):
         # The request ID.
         self.request_id = request_id
-        # The result.
+        # The returned result.
         self.result = result
 
     def validate(self):
@@ -69,7 +69,7 @@ class MoveResourceGroupResponseBodyResult(DaraModel):
         synonyms_dicts: List[main_models.MoveResourceGroupResponseBodyResultSynonymsDicts] = None,
         updated_at: str = None,
     ):
-        # The time when the instance was created. The time follows the YYYY-MM-DDTHH:mm:ss.SSSZ format, where Z indicates UTC.
+        # The time when the instance was created. The time follows the YYYY-MM-DDTHH:mm:ss.SSSZ format. The trailing Z indicates UTC.
         self.created_at = created_at
         # The name of the instance.
         self.description = description
@@ -93,12 +93,12 @@ class MoveResourceGroupResponseBodyResult(DaraModel):
         self.network_config = network_config
         # The number of data nodes in the instance.
         self.node_amount = node_amount
-        # The data node configurations.
+        # The configurations of data nodes.
         self.node_spec = node_spec
         # The billing method of the instance. Valid values:
         # 
-        # - prepaid: Subscription.
-        # - postpaid: Pay-as-you-go.
+        # - prepaid: subscription.
+        # - postpaid: pay-as-you-go.
         self.payment_type = payment_type
         # The public network access address.
         self.public_domain = public_domain
@@ -113,7 +113,7 @@ class MoveResourceGroupResponseBodyResult(DaraModel):
         self.status = status
         # The synonym dictionary configurations.
         self.synonyms_dicts = synonyms_dicts
-        # The time when the instance was last updated. The time follows the YYYY-MM-DDTHH:mm:ss.SSSZ format, where Z indicates UTC.
+        # The time when the instance was last updated. The time follows the YYYY-MM-DDTHH:mm:ss.SSSZ format. The trailing Z indicates UTC.
         self.updated_at = updated_at
 
     def validate(self):
@@ -292,9 +292,9 @@ class MoveResourceGroupResponseBodyResultSynonymsDicts(DaraModel):
         self.source_type = source_type
         # The dictionary type. Valid values:
         # 
-        # - STOP: Stopword dictionary.
-        # - MAIN: Main dictionary.
-        # - SYNONYMS: Synonym dictionary.
+        # - STOP: stopword dictionary.
+        # - MAIN: main dictionary.
+        # - SYNONYMS: synonym dictionary.
         # - ALI_WS: Alibaba Cloud dictionary.
         self.type = type
 
@@ -566,9 +566,9 @@ class MoveResourceGroupResponseBodyResultDictList(DaraModel):
         self.source_type = source_type
         # The dictionary type. Valid values:
         # 
-        # - STOP: Stopword dictionary.
-        # - MAIN: Main dictionary.
-        # - SYNONYMS: Synonym dictionary.
+        # - STOP: stopword dictionary.
+        # - MAIN: main dictionary.
+        # - SYNONYMS: synonym dictionary.
         # - ALI_WS: Alibaba Cloud dictionary.
         self.type = type
 

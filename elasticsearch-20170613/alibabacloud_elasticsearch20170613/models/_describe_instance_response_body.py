@@ -89,6 +89,7 @@ class DescribeInstanceResponseBodyResult(DaraModel):
         network_config: main_models.DescribeInstanceResponseBodyResultNetworkConfig = None,
         node_amount: int = None,
         node_spec: main_models.DescribeInstanceResponseBodyResultNodeSpec = None,
+        node_spread: List[main_models.DescribeInstanceResponseBodyResultNodeSpread] = None,
         payment_type: str = None,
         port: int = None,
         postpaid_service_status: str = None,
@@ -111,12 +112,14 @@ class DescribeInstanceResponseBodyResult(DaraModel):
         zone_infos: List[main_models.DescribeInstanceResponseBodyResultZoneInfos] = None,
     ):
         # Indicates whether dedicated master nodes are included. Valid values:
+        # 
         # - true: Included.
+        # 
         # - false: Not included.
         self.advanced_dedicate_master = advanced_dedicate_master
         # The advanced settings.
         self.advanced_setting = advanced_setting
-        # The AliWS dictionary configurations.
+        # The Alibaba Cloud tokenizer dictionary configurations.
         self.aliws_dicts = aliws_dicts
         # The deployment mode and architecture type. Valid values:
         # - exclusive: Basic management and control.
@@ -137,22 +140,28 @@ class DescribeInstanceResponseBodyResult(DaraModel):
         # The elastic data node configuration.
         self.elastic_data_node_configuration = elastic_data_node_configuration
         # Indicates whether private network access to Kibana is enabled. Valid values:
+        # 
         # - true: Enabled.
+        # 
         # - false: Disabled.
         self.enable_kibana_private_network = enable_kibana_private_network
         # Indicates whether public network access to Kibana is enabled. Valid values:
+        # 
         # - true: Enabled.
+        # 
         # - false: Disabled.
         self.enable_kibana_public_network = enable_kibana_public_network
         # Indicates whether the public endpoint of the instance is enabled. Valid values:
+        # 
         # - true: Enabled.
+        # 
         # - false: Disabled.
         self.enable_public = enable_public
         # The time when the instance expires. The value is a UNIX timestamp in milliseconds.
         self.end_time = end_time
-        # The private domain names for each zone of an HP_ALILB multi-zone instance.
+        # The private domain names for each zone in a multi-zone HP_ALILB instance.
         self.endpoints = endpoints
-        # The YML file configuration of the instance.
+        # The YML file configuration information of the instance.
         self.es_config = es_config
         # **[Deprecated]** The private network access blacklist.
         self.es_ipblacklist = es_ipblacklist
@@ -163,20 +172,24 @@ class DescribeInstanceResponseBodyResult(DaraModel):
         # The array of extended configurations for the instance.
         self.extend_configs = extend_configs
         # Indicates whether client nodes are included. Valid values:
+        # 
         # - true: Included.
+        # 
         # - false: Not included.
         self.have_client_node = have_client_node
         # Indicates whether Kibana nodes are included. Valid values:
+        # 
         # - true: Included.
+        # 
         # - false: Not included.
         self.have_kibana = have_kibana
-        # The IK dictionary hot update configurations.
+        # The IK dictionary hot update configuration.
         self.ik_hot_dicts = ik_hot_dicts
-        # The index node information. This parameter is supported only by AI engine instances.
+        # The index node information. This parameter is only supported by AI engine instances.
         self.index_node_configuration = index_node_configuration
         # Indicates whether the initialization is complete.
         self.inited = inited
-        # The edition type of the instance. Valid values:
+        # The instance edition. Valid values:
         # - x-pack: Commercial Edition.
         # - advanced/IS: Advanced Edition.
         # - community: Basic Edition.
@@ -189,59 +202,71 @@ class DescribeInstanceResponseBodyResult(DaraModel):
         self.kibana_configuration = kibana_configuration
         # The Kibana endpoint.
         self.kibana_domain = kibana_domain
-        # The public network access whitelist for Kibana.
+        # The Kibana public endpoint access whitelist.
         self.kibana_ipwhitelist = kibana_ipwhitelist
-        # The access port for Kibana.
+        # The access port of Kibana.
         self.kibana_port = kibana_port
-        # The private endpoint for Kibana.
+        # The private endpoint of Kibana.
         self.kibana_private_domain = kibana_private_domain
-        # The private network access whitelist for Kibana.
+        # The Kibana private endpoint access whitelist.
         self.kibana_private_ipwhitelist = kibana_private_ipwhitelist
-        # The private network port for Kibana.
+        # The private port of Kibana.
         self.kibana_private_port = kibana_private_port
         # The master node configuration.
         self.master_configuration = master_configuration
-        # The network configuration.
+        # The network configurations.
         self.network_config = network_config
         # The number of data nodes in the instance.
         self.node_amount = node_amount
-        # The configuration of the data nodes.
+        # The data node configurations.
         self.node_spec = node_spec
+        # The node spread status information.
+        self.node_spread = node_spread
         # The billing method of the instance. Valid values:
+        # 
         # - prepaid: Subscription.
+        # 
         # - postpaid: Pay-as-you-go.
         self.payment_type = payment_type
         # The access port of the instance.
         self.port = port
         # The status of the pay-as-you-go service added to a subscription instance. Valid values:
+        # 
         # - active: Normal.
+        # 
         # - closed: Disabled.
+        # 
         # - indebt: Frozen due to an overdue payment.
         self.postpaid_service_status = postpaid_service_status
-        # The private network IP address whitelist of the instance.
+        # The private endpoint access whitelist of the instance.
         self.private_network_ip_white_list = private_network_ip_white_list
         # The access protocol. Valid values: HTTP and HTTPS.
         self.protocol = protocol
         # The public endpoint of the instance.
         self.public_domain = public_domain
-        # The public network IP address whitelist of the instance.
+        # The public endpoint access whitelist of the instance.
         self.public_ip_whitelist = public_ip_whitelist
         # The public network access port of the instance.
         self.public_port = public_port
         # The ID of the resource group to which the instance belongs.
         self.resource_group_id = resource_group_id
-        # The search node configuration. This feature is only supported by instances with the AI engine.
+        # The search node information. This parameter is only supported by AI engine instances.
         self.search_node_configuration = search_node_configuration
-        # Specifies whether the VPC is a service VPC.
+        # Indicates whether the VPC is a service VPC.
         self.service_vpc = service_vpc
         # The status of the instance. Valid values:
+        # 
         # - active: Normal.
+        # 
         # - activating: Activating.
+        # 
         # - inactive: Frozen.
-        # - invalid: Invalid. The cluster does not exist or is inaccessible. In this case, some fields such as domain and kibanaDomain may be missing in the response.
-        # - unknown: Unknown. The cluster does not exist or is inaccessible. In this case, some fields such as domain and kibanaDomain may be missing in the response.
+        # 
+        # - invalid: Invalid. The cluster does not exist or is inaccessible. In this case, some fields such as domain and kibanaDomain may be missing from the response.
+        # 
+        # - unknown: Unknown. The cluster does not exist or is inaccessible. In this case, some fields such as domain and kibanaDomain may be missing from the response.
         self.status = status
-        # The synonym dictionary configuration.
+        # The synonym dictionary configurations.
         self.synonyms_dicts = synonyms_dicts
         # The instance labels.
         self.tags = tags
@@ -249,11 +274,13 @@ class DescribeInstanceResponseBodyResult(DaraModel):
         self.updated_at = updated_at
         # The VPC ID.
         self.vpc_instance_id = vpc_instance_id
-        # Specifies whether warm data nodes are enabled. Valid values:
+        # Indicates whether warm data nodes are enabled. Valid values:
+        # 
         # - true: Enabled.
+        # 
         # - false: Disabled.
         self.warm_node = warm_node
-        # The configuration of the warm data nodes.
+        # The warm data node configuration.
         self.warm_node_configuration = warm_node_configuration
         # The number of zones for the instance.
         self.zone_count = zone_count
@@ -293,6 +320,10 @@ class DescribeInstanceResponseBodyResult(DaraModel):
             self.network_config.validate()
         if self.node_spec:
             self.node_spec.validate()
+        if self.node_spread:
+            for v1 in self.node_spread:
+                 if v1:
+                    v1.validate()
         if self.search_node_configuration:
             self.search_node_configuration.validate()
         if self.synonyms_dicts:
@@ -442,6 +473,11 @@ class DescribeInstanceResponseBodyResult(DaraModel):
 
         if self.node_spec is not None:
             result['nodeSpec'] = self.node_spec.to_map()
+
+        result['nodeSpread'] = []
+        if self.node_spread is not None:
+            for k1 in self.node_spread:
+                result['nodeSpread'].append(k1.to_map() if k1 else None)
 
         if self.payment_type is not None:
             result['paymentType'] = self.payment_type
@@ -653,6 +689,12 @@ class DescribeInstanceResponseBodyResult(DaraModel):
             temp_model = main_models.DescribeInstanceResponseBodyResultNodeSpec()
             self.node_spec = temp_model.from_map(m.get('nodeSpec'))
 
+        self.node_spread = []
+        if m.get('nodeSpread') is not None:
+            for k1 in m.get('nodeSpread'):
+                temp_model = main_models.DescribeInstanceResponseBodyResultNodeSpread()
+                self.node_spread.append(temp_model.from_map(k1))
+
         if m.get('paymentType') is not None:
             self.payment_type = m.get('paymentType')
 
@@ -733,6 +775,7 @@ class DescribeInstanceResponseBodyResultZoneInfos(DaraModel):
         zone_id: str = None,
     ):
         # The status of the zone. Valid values:
+        # 
         # - ISOLATION: Offline.
         # - NORMAL: Normal.
         self.status = status
@@ -771,7 +814,9 @@ class DescribeInstanceResponseBodyResultWarmNodeConfiguration(DaraModel):
         amount: int = None,
         disk: int = None,
         disk_encryption: bool = None,
+        disk_preference: str = None,
         disk_type: str = None,
+        performance_level: str = None,
         spec: str = None,
         spec_info: str = None,
     ):
@@ -779,13 +824,21 @@ class DescribeInstanceResponseBodyResultWarmNodeConfiguration(DaraModel):
         self.amount = amount
         # The storage space of the node. Unit: GB.
         self.disk = disk
-        # Specifies whether cloud disk encryption is enabled. Valid values:
+        # Specifies whether to enable cloud disk encryption. Valid values:
+        # 
         # - true: Enabled.
+        # 
         # - false: Disabled.
         self.disk_encryption = disk_encryption
-        # The storage type of the node. Only cloud_efficiency (ultra disk) is supported.
+        # The storage preference. Default value: high_availability
+        # high_availability (High availability)
+        # high_cost_performance (High cost-performance)
+        self.disk_preference = disk_preference
+        # The node storage type. Only cloud_efficiency (ultra disk) is supported.
         self.disk_type = disk_type
-        # The node specifications. For more information, see [Instance specifications](https://help.aliyun.com/document_detail/271718.html).
+        # The performance level (PL) of the ESSD.
+        self.performance_level = performance_level
+        # The node specifications. For more information, see [Product specifications](https://help.aliyun.com/document_detail/271718.html).
         self.spec = spec
         # The description of the node specifications.
         self.spec_info = spec_info
@@ -807,8 +860,14 @@ class DescribeInstanceResponseBodyResultWarmNodeConfiguration(DaraModel):
         if self.disk_encryption is not None:
             result['diskEncryption'] = self.disk_encryption
 
+        if self.disk_preference is not None:
+            result['diskPreference'] = self.disk_preference
+
         if self.disk_type is not None:
             result['diskType'] = self.disk_type
+
+        if self.performance_level is not None:
+            result['performanceLevel'] = self.performance_level
 
         if self.spec is not None:
             result['spec'] = self.spec
@@ -829,8 +888,14 @@ class DescribeInstanceResponseBodyResultWarmNodeConfiguration(DaraModel):
         if m.get('diskEncryption') is not None:
             self.disk_encryption = m.get('diskEncryption')
 
+        if m.get('diskPreference') is not None:
+            self.disk_preference = m.get('diskPreference')
+
         if m.get('diskType') is not None:
             self.disk_type = m.get('diskType')
+
+        if m.get('performanceLevel') is not None:
+            self.performance_level = m.get('performanceLevel')
 
         if m.get('spec') is not None:
             self.spec = m.get('spec')
@@ -892,9 +957,13 @@ class DescribeInstanceResponseBodyResultSynonymsDicts(DaraModel):
         # The source type.
         self.source_type = source_type
         # The dictionary type. Valid values:
-        # - STOP: Stopword dictionary.
+        # 
+        # - STOP: Stopwords.
+        # 
         # - MAIN: Main dictionary.
+        # 
         # - SYNONYMS: Synonym dictionary.
+        # 
         # - ALI_WS: Alibaba Cloud dictionary.
         self.type = type
 
@@ -936,6 +1005,65 @@ class DescribeInstanceResponseBodyResultSynonymsDicts(DaraModel):
 
         return self
 
+class DescribeInstanceResponseBodyResultNodeSpread(DaraModel):
+    def __init__(
+        self,
+        node_count: int = None,
+        role: str = None,
+        spread_count: int = None,
+        state: str = None,
+    ):
+        # The number of nodes for the role.
+        self.node_count = node_count
+        # The node role. The value is in lowercase, such as master, worker, worker_warm, or coordinating. This is different from the uppercase nodeType values returned by ListAllNode.
+        self.role = role
+        # The number of spread nodes for the role. The value can be 0.
+        self.spread_count = spread_count
+        # The spread status. Valid values:
+        # - spread: Spread.
+        # - notSpread: Not fully spread (including not configured for spread).
+        # - notInvolved: Spread not supported.
+        # This parameter is not returned when the status is unknown.
+        self.state = state
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.node_count is not None:
+            result['nodeCount'] = self.node_count
+
+        if self.role is not None:
+            result['role'] = self.role
+
+        if self.spread_count is not None:
+            result['spreadCount'] = self.spread_count
+
+        if self.state is not None:
+            result['state'] = self.state
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('nodeCount') is not None:
+            self.node_count = m.get('nodeCount')
+
+        if m.get('role') is not None:
+            self.role = m.get('role')
+
+        if m.get('spreadCount') is not None:
+            self.spread_count = m.get('spreadCount')
+
+        if m.get('state') is not None:
+            self.state = m.get('state')
+
+        return self
+
 class DescribeInstanceResponseBodyResultNodeSpec(DaraModel):
     def __init__(
         self,
@@ -949,21 +1077,23 @@ class DescribeInstanceResponseBodyResultNodeSpec(DaraModel):
     ):
         # The storage space of the node. Unit: GB.
         self.disk = disk
-        # Specifies whether cloud disk encryption is enabled. Valid values:
+        # Indicates whether cloud disk encryption is enabled. Valid values:
+        # 
         # - true: Enabled.
         # - false: Disabled.
         self.disk_encryption = disk_encryption
-        # The storage preference. Default value: high_availability. Valid values:
-        # - high_availability: High availability.
-        # - high_cost_performance: High cost-effectiveness.
+        # The storage preference. Default value: high_availability
+        # high_availability (High availability)
+        # high_cost_performance (High cost-performance)
         self.disk_preference = disk_preference
         # The disk type of the node. Valid values:
+        # 
         # - cloud_ssd: Standard SSD.
         # - cloud_efficiency: Ultra disk.
         self.disk_type = disk_type
         # The performance level (PL) of the ESSD. This parameter is required when diskType is set to cloud_essd. Valid values: PL1, PL2, and PL3.
         self.performance_level = performance_level
-        # The node specifications. For more information, see [Instance specifications](https://help.aliyun.com/document_detail/271718.html).
+        # The node specifications. For more information, see [Product specifications](https://help.aliyun.com/document_detail/271718.html).
         self.spec = spec
         # The description of the node specifications.
         self.spec_info = spec_info
@@ -1033,7 +1163,7 @@ class DescribeInstanceResponseBodyResultNetworkConfig(DaraModel):
         vswitch_id: str = None,
         white_ip_group_list: List[main_models.DescribeInstanceResponseBodyResultNetworkConfigWhiteIpGroupList] = None,
     ):
-        # The network type. Only VPC (Virtual Private Cloud) is supported.
+        # The network type. Only VPC is supported.
         self.type = type
         # The VPC ID.
         self.vpc_id = vpc_id
@@ -1041,7 +1171,7 @@ class DescribeInstanceResponseBodyResultNetworkConfig(DaraModel):
         self.vs_area = vs_area
         # The vSwitch ID.
         self.vswitch_id = vswitch_id
-        # The list of whitelist groups.
+        # The whitelist groups.
         self.white_ip_group_list = white_ip_group_list
 
     def validate(self):
@@ -1108,10 +1238,14 @@ class DescribeInstanceResponseBodyResultNetworkConfigWhiteIpGroupList(DaraModel)
         # The list of IP addresses in the whitelist group.
         self.ips = ips
         # The whitelist type. Valid values:
-        # - PRIVATE_ES: Private network of Elasticsearch.
-        # - PUBLIC_ES: Public network of Elasticsearch.
-        # - PRIVATE_KIBANA: Private network of Kibana.
-        # - PUBLIC_KIBANA: Public network of Kibana.
+        # 
+        # - PRIVATE_ES: Elasticsearch private network.
+        # 
+        # - PUBLIC_ES: Elasticsearch public network.
+        # 
+        # - PRIVATE_KIBANA: Kibana private network.
+        # 
+        # - PUBLIC_KIBANA: Kibana public network.
         self.white_ip_type = white_ip_type
 
     def validate(self):
@@ -1159,9 +1293,9 @@ class DescribeInstanceResponseBodyResultMasterConfiguration(DaraModel):
         self.amount = amount
         # The storage space of the node. Unit: GB.
         self.disk = disk
-        # The storage type of the dedicated master node. Only cloud_ssd (standard SSD) is supported.
+        # The node storage type. Only cloud_ssd (standard SSD) is supported.
         self.disk_type = disk_type
-        # The node specifications. For more information, see [Instance specifications](https://help.aliyun.com/document_detail/271718.html).
+        # The node specifications. For more information, see [Product specifications](https://help.aliyun.com/document_detail/271718.html).
         self.spec = spec
         # The description of the node specifications.
         self.spec_info = spec_info
@@ -1220,9 +1354,9 @@ class DescribeInstanceResponseBodyResultKibanaConfiguration(DaraModel):
     ):
         # The number of nodes.
         self.amount = amount
-        # The storage space of a single node. Unit: GB.
+        # The storage space per node. Unit: GB.
         self.disk = disk
-        # The node specifications. For more information, see [Instance specifications](https://help.aliyun.com/document_detail/271718.html).
+        # The node specifications. For more information, see [Product specifications](https://help.aliyun.com/document_detail/271718.html).
         self.spec = spec
         # The description of the node specifications.
         self.spec_info = spec_info
@@ -1275,15 +1409,17 @@ class DescribeInstanceResponseBodyResultIkHotDicts(DaraModel):
     ):
         # The size of the dictionary file. Unit: bytes.
         self.file_size = file_size
-        # The name of the dictionary file.
+        # The dictionary file name.
         self.name = name
         # The source type of the dictionary file. Valid values:
-        # - OSS: OSS.
-        # - ORIGIN: Previously uploaded dictionary.
+        # 
+        # - OSS: Object Storage Service (OSS).
+        # - ORIGIN: Previously uploaded dictionaries.
         self.source_type = source_type
         # The type of the dictionary to be updated. Valid values:
+        # 
         # - MAIN: IK main dictionary.
-        # - STOP: IK stopword dictionary.
+        # - STOP: IK stop word dictionary.
         self.type = type
 
     def validate(self):
@@ -1333,7 +1469,7 @@ class DescribeInstanceResponseBodyResultEndpoints(DaraModel):
     ):
         # The private endpoint of the zone.
         self.endpoint = endpoint
-        # vswitchId
+        # The vSwitch ID.
         self.vswitch_id = vswitch_id
         # The zone ID.
         self.zone_id = zone_id
@@ -1384,16 +1520,19 @@ class DescribeInstanceResponseBodyResultElasticDataNodeConfiguration(DaraModel):
         self.amount = amount
         # The storage space of the node. Unit: GB.
         self.disk = disk
-        # Indicates whether cloud disk encryption is enabled for the node. Valid values:
+        # Specifies whether to enable cloud disk encryption for the node. Valid values:
+        # 
         # - true: Enabled.
+        # 
         # - false: Disabled.
         self.disk_encryption = disk_encryption
-        # The storage type of the node. Valid values:
-        # - cloud_ssd: Standard SSD.
+        # The node storage type. Valid values:
+        # 
+        # - cloud_ssd: standard SSD.
         # - cloud_essd: ESSD.
-        # - cloud_efficiency: Ultra disk.
+        # - cloud_efficiency: ultra disk.
         self.disk_type = disk_type
-        # The node specifications. For more information, see [Instance specifications](https://help.aliyun.com/document_detail/271718.html).
+        # The node specifications. For more information, see [Product specifications](https://help.aliyun.com/document_detail/271718.html).
         self.spec = spec
         # The description of the node specifications.
         self.spec_info = spec_info
@@ -1461,15 +1600,17 @@ class DescribeInstanceResponseBodyResultDictList(DaraModel):
         # The name of the dictionary file.
         self.name = name
         # The source type of the dictionary file. Valid values:
-        # - OSS: Object Storage Service (OSS). Make sure that the OSS bucket is publicly readable.
+        # 
+        # - OSS: OSS. Make sure the OSS bucket is publicly readable.
         # - ORIGIN: Open-source Elasticsearch.
         # - UPLOAD: Uploaded file.
         self.source_type = source_type
         # The type of the dictionary file. Valid values:
-        # - STOP: Stopword dictionary.
+        # 
+        # - STOP: Stopwords.
         # - MAIN: Main dictionary.
         # - SYNONYMS: Synonym dictionary.
-        # - ALI_WS: AliWS dictionary.
+        # - ALI_WS: Alibaba Cloud dictionary.
         self.type = type
 
     def validate(self):
@@ -1523,9 +1664,9 @@ class DescribeInstanceResponseBodyResultClientNodeConfiguration(DaraModel):
         self.amount = amount
         # The storage space of the node. Unit: GB.
         self.disk = disk
-        # The storage type of the node. Only ultra disks (cloud_efficiency) are supported.
+        # The node storage type. Only cloud_efficiency (ultra disk) is supported.
         self.disk_type = disk_type
-        # The node specifications. For more information, see [Instance specifications](https://help.aliyun.com/document_detail/271718.html).
+        # The node specifications. For more information, see [Product specifications](https://help.aliyun.com/document_detail/271718.html).
         self.spec = spec
         # The description of the node specifications.
         self.spec_info = spec_info
@@ -1587,15 +1728,17 @@ class DescribeInstanceResponseBodyResultAliwsDicts(DaraModel):
         # The name of the dictionary file.
         self.name = name
         # The source type of the dictionary file. Valid values:
-        # - OSS: Object Storage Service (OSS). Make sure that the OSS bucket is publicly readable.
+        # 
+        # - OSS: OSS. Make sure the OSS bucket is publicly readable.
         # - ORIGIN: Open-source Elasticsearch.
         # - UPLOAD: Uploaded file.
         self.source_type = source_type
         # The type of the dictionary file. Valid values:
-        # - STOP: Stopword dictionary.
+        # 
+        # - STOP: Stopwords.
         # - MAIN: Main dictionary.
         # - SYNONYMS: Synonym dictionary.
-        # - ALI_WS: AliWS dictionary.
+        # - ALI_WS: Alibaba Cloud dictionary.
         self.type = type
 
     def validate(self):

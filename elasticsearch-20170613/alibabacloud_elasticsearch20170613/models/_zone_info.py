@@ -12,7 +12,7 @@ class ZoneInfo(DaraModel):
     ):
         # The zone status. Valid values:
         # 
-        # - ISOLATION: offline
+        # - ISOLATION: Offline.
         # - NORMAL: Normal.
         self.status = status
         # The zone ID, which uniquely identifies the zone.

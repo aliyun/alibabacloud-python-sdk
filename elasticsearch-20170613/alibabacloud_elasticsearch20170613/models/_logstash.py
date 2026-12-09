@@ -34,7 +34,7 @@ class Logstash(DaraModel):
         self.config = config
         # The time when the instance was created.
         self.created_at = created_at
-        # Specifies whether to enable data nodes. This parameter must be set to true.
+        # Specifies whether the data node is enabled. This parameter must be set to true.
         self.data_node = data_node
         # The instance name.
         self.description = description
@@ -51,6 +51,7 @@ class Logstash(DaraModel):
         # The data node configuration.
         self.node_spec = node_spec
         # The billing method of the instance. Valid values:
+        # 
         # - prepaid: subscription
         # - postpaid: pay-as-you-go
         self.payment_type = payment_type
@@ -59,6 +60,7 @@ class Logstash(DaraModel):
         # The ID of the resource group to which the instance belongs.
         self.resource_group_id = resource_group_id
         # The zone status. Valid values:
+        # 
         # - ISOLATION: offline
         # - NORMAL: normal
         self.status = status
@@ -67,6 +69,7 @@ class Logstash(DaraModel):
         # The time when the instance was last updated.
         self.updated_at = updated_at
         # The instance version. Valid values:
+        # 
         # - 6.7.0_with_X-Pack
         # - 7.4.0_with_X-Pack
         self.version = version
@@ -242,6 +245,7 @@ class LogstashZoneInfos(DaraModel):
         zone_id: str = None,
     ):
         # The zone status. Valid values:
+        # 
         # - ISOLATION: offline
         # - NORMAL: normal
         self.status = status

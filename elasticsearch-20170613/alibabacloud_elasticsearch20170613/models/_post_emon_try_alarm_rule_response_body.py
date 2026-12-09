@@ -18,7 +18,9 @@ class PostEmonTryAlarmRuleResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the alert message was sent successfully. Valid values: true (sent successfully) and false (failed to send).
+        # Indicates whether the alert message was sent successfully. Valid values:
+        # - true: The message was sent successfully.
+        # - false: The message failed to be sent.
         self.success = success
 
     def validate(self):

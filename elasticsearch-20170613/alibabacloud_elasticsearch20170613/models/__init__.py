@@ -676,6 +676,7 @@ from ._describe_instance_response_body import DescribeInstanceResponseBodyResult
 from ._describe_instance_response_body import DescribeInstanceResponseBodyResultNetworkConfigWhiteIpGroupList
 from ._describe_instance_response_body import DescribeInstanceResponseBodyResultNetworkConfig
 from ._describe_instance_response_body import DescribeInstanceResponseBodyResultNodeSpec
+from ._describe_instance_response_body import DescribeInstanceResponseBodyResultNodeSpread
 from ._describe_instance_response_body import DescribeInstanceResponseBodyResultSynonymsDicts
 from ._describe_instance_response_body import DescribeInstanceResponseBodyResultTags
 from ._describe_instance_response_body import DescribeInstanceResponseBodyResultWarmNodeConfiguration
@@ -1596,6 +1597,7 @@ __all__ = [
     DescribeInstanceResponseBodyResultNetworkConfigWhiteIpGroupList,
     DescribeInstanceResponseBodyResultNetworkConfig,
     DescribeInstanceResponseBodyResultNodeSpec,
+    DescribeInstanceResponseBodyResultNodeSpread,
     DescribeInstanceResponseBodyResultSynonymsDicts,
     DescribeInstanceResponseBodyResultTags,
     DescribeInstanceResponseBodyResultWarmNodeConfiguration,

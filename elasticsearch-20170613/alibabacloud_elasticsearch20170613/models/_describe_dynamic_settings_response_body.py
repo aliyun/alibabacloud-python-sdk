@@ -12,7 +12,7 @@ class DescribeDynamicSettingsResponseBody(DaraModel):
     ):
         # The ID of the request.
         self.request_id = request_id
-        # Id of the request
+        # The dynamic configurations of the instance, including the persistent and transient configuration items.
         self.result = result
 
     def validate(self):

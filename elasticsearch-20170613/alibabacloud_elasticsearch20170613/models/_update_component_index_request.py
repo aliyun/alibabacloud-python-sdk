@@ -15,7 +15,7 @@ class UpdateComponentIndexRequest(DaraModel):
     ):
         # The metadata, which is used to store information such as remarks.
         self.meta = meta
-        # The composite template information.
+        # The composable template information.
         self.template = template
 
     def validate(self):

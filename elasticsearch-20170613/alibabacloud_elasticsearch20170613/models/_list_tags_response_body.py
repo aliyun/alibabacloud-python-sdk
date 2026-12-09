@@ -58,9 +58,9 @@ class ListTagsResponseBodyResult(DaraModel):
         tag_key: str = None,
         tag_value: str = None,
     ):
-        # The label key.
+        # The tag key.
         self.tag_key = tag_key
-        # The label value.
+        # The tag value.
         self.tag_value = tag_value
 
     def validate(self):

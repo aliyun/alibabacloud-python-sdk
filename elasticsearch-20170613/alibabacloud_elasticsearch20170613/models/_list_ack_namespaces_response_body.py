@@ -13,7 +13,7 @@ class ListAckNamespacesResponseBody(DaraModel):
         request_id: str = None,
         result: List[main_models.ListAckNamespacesResponseBodyResult] = None,
     ):
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
         # The returned result.
         self.result = result
@@ -60,7 +60,7 @@ class ListAckNamespacesResponseBodyResult(DaraModel):
     ):
         # The namespace of the cluster.
         self.namespace = namespace
-        # The namespace status.
+        # The status of the namespace.
         self.status = status
 
     def validate(self):

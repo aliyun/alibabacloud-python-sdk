@@ -61,7 +61,7 @@ class DescribeRegionsResponseBodyResult(DaraModel):
         region_id: str = None,
         status: str = None,
     ):
-        # The endpoint of the region exposed in the console.
+        # The endpoint exposed in the console for the region.
         self.console_endpoint = console_endpoint
         # The region name.
         self.local_name = local_name

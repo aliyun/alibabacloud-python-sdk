@@ -14,17 +14,17 @@ class ListEventRecordsRequest(DaraModel):
         term_content: str = None,
         term_type: str = None,
     ):
-        # The start time for the event query. Specify a UNIX timestamp in milliseconds.
+        # The start time of the event query. The time is a UNIX timestamp in milliseconds.
         self.begin_time = begin_time
-        # The end time for the event query. Specify a UNIX timestamp in milliseconds.
+        # The end time of the event query. The time is a UNIX timestamp in milliseconds.
         self.end_time = end_time
-        # The page number in the paging Settings.
+        # The settings for the page number for paging in a paged query.
         self.page = page
-        # The number of entries per page in the paging Settings.
+        # The settings for the number of entries per page for paging in a paged query.
         self.size = size
-        # The content of the object to filter. If this parameter is empty, event records for all instances are returned. Note: Specify the corresponding value based on the filter type.
+        # The content of the filter object. If this parameter is left empty, event records of all instances are returned. Note: Specify the corresponding value based on the filter type.
         self.term_content = term_content
-        # The object type to filter. If this parameter is empty, event records of all types are returned.
+        # The object type for filtering. If this parameter is left empty, event records of all types are returned.
         self.term_type = term_type
 
     def validate(self):

@@ -76,43 +76,43 @@ class ListInstanceIndicesResponseBodyResult(DaraModel):
         phase: str = None,
         size: int = None,
     ):
-        # The creation time of the index, in ISO 8601 format and UTC time.
+        # The time when the index list was queried. The time is in UTC and follows the ISO 8601 standard.
         self.create_time = create_time
-        # The health status of the index. Valid values:
+        # The running status of the index. Valid values:
         # 
-        # - green: healthy.
+        # - green: Healthy.
         # 
-        # - yellow: warning.
+        # - yellow: Warning.
         # 
-        # - red: unhealthy.
+        # - red: Abnormal.
         self.health = health
-        # The full lifecycle status of the index.
+        # The full lifecycle state of the current index.
         self.ilm_explain = ilm_explain
         # **[Deprecated]** This parameter is deprecated and can be ignored.
         self.is_managed = is_managed
-        # The management status of the index. Valid values:
+        # The managed status of the index. Valid values:
         # 
-        # - following: managed.
+        # - following: The index is managed.
         # 
-        # - closing: unmanaging.
+        # - closing: The index is being unmanaged.
         # 
-        # - closed: unmanaged.
+        # - closed: The index is not managed.
         self.managed_status = managed_status
-        # The index name.
+        # The name of the index.
         self.name = name
         # The current storage lifecycle phase. Valid values:
         # 
-        # - warm: the warm phase.
+        # - warm: The warm phase.
         # 
-        # - cold: the cold phase.
+        # - cold: The cold phase.
         # 
-        # - hot: the hot phase.
+        # - hot: The hot phase.
         # 
-        # - delete: the delete phase.
+        # - delete: The delete phase.
         # 
-        # An empty value indicates that the index is not managed by a lifecycle policy.
+        # > If this parameter is empty, the current index is not managed by a lifecycle policy.
         self.phase = phase
-        # The total storage space occupied by the index. Unit: bytes.
+        # The total storage space occupied by the current index. Unit: bytes.
         self.size = size
 
     def validate(self):
@@ -185,13 +185,13 @@ class ListInstanceIndicesResponseBodyHeaders(DaraModel):
         x_osscount: int = None,
         x_ossstorage_size: int = None,
     ):
-        # The total number of indices in cloud-managed storage.
+        # The total number of indexes in cloud-managed storage.
         self.x_managed_count = x_managed_count
-        # The total size of indices in cloud-managed storage. Unit: bytes.
+        # The total size of indexes in cloud-managed storage. Unit: bytes.
         self.x_managed_storage_size = x_managed_storage_size
-        # The total number of OpenStore cold-phase indices.
+        # The total number of OpenStore cold-phase indexes.
         self.x_osscount = x_osscount
-        # The total size of OpenStore cold-phase indices for the instance. Unit: bytes.
+        # The total size of OpenStore cold-phase indexes for the instance. Unit: bytes.
         self.x_ossstorage_size = x_ossstorage_size
 
     def validate(self):

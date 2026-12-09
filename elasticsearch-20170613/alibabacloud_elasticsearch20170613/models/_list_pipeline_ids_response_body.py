@@ -13,9 +13,9 @@ class ListPipelineIdsResponseBody(DaraModel):
         request_id: str = None,
         result: List[main_models.ListPipelineIdsResponseBodyResult] = None,
     ):
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # The list of results.
+        # The list of returned results.
         self.result = result
 
     def validate(self):

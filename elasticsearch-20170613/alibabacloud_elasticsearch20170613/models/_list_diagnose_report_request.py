@@ -17,36 +17,36 @@ class ListDiagnoseReportRequest(DaraModel):
     ):
         # Specifies whether to display the details of diagnostic items.
         self.detail = detail
-        # The end timestamp for the query. Unit: milliseconds.
-        # - Minimum value: 1000000000000
-        # - Maximum value: 2000000000000
+        # The end timestamp of the query. Unit: milliseconds.
+        # - Minimum value: 1000000000000.
+        # - Maximum value: 2000000000000.
         # 
         # This parameter is required.
         self.end_time = end_time
-        # The language of the reports to retrieve. Default value: the browser language. Valid values:
+        # The language of the retrieved reports. Default value: the browser language. Valid values:
         # 
-        # - en: English
-        # - zh: Simplified Chinese
-        # - zt: Traditional Chinese
-        # - es: Spanish
-        # - fr: French
+        # - en: English.
+        # - zh: Simplified Chinese.
+        # - zt: Traditional Chinese.
+        # - es: Spanish.
+        # - fr: French.
         self.lang = lang
         # The page number. Default value: 1. Minimum value: 1. Maximum value: 200.
         self.page = page
         # The number of reports per page. Default value: 10. Minimum value: 1. Maximum value: 500.
         self.size = size
-        # The start timestamp for the query. Unit: milliseconds.
+        # The start timestamp of the query. Unit: milliseconds.
         # 
-        # - Minimum value: 1000000000000
-        # - Maximum value: 2000000000000
+        # - Minimum value: 1000000000000.
+        # - Maximum value: 2000000000000.
         # 
         # This parameter is required.
         self.start_time = start_time
-        # The trigger method for health diagnostics. Valid values:
+        # The trigger method for the health diagnosis. Valid values:
         # 
-        # - SYSTEM (default): automatically triggered by the system
-        # - INNER: internally triggered
-        # - USER: manually triggered by the user
+        # - SYSTEM (default): Automatically triggered by the system.
+        # - INNER: Internally triggered.
+        # - USER: Manually triggered by the user.
         self.trigger = trigger
 
     def validate(self):

@@ -70,15 +70,15 @@ class ListUserPluginResponseBodyResult(DaraModel):
         state: str = None,
         version: str = None,
     ):
-        # The list of plug-ins with the same name.
+        # The list of plugins with the same name.
         self.bingo_plugins = bingo_plugins
-        # The plug-in name.
+        # The plugin name.
         self.name = name
-        # The plug-in source.
+        # The source of the plugin.
         self.source = source
-        # The plug-in status.
+        # The state of the plugin.
         self.state = state
-        # The plug-in version.
+        # The plugin version.
         self.version = version
 
     def validate(self):
@@ -144,20 +144,20 @@ class ListUserPluginResponseBodyResultBingoPlugins(DaraModel):
         state: str = None,
         version: str = None,
     ):
-        # The plug-in description.
+        # The plugin description.
         self.description = description
-        # The Elasticsearch version of the plug-in.
+        # The Elasticsearch version of the plugin.
         self.elasticsearch_version = elasticsearch_version
-        # The unique identifier of the plug-in.
+        # The unique identifier of the plugin.
         self.file_version = file_version
-        # The plug-in name.
+        # The plugin name.
         self.name = name
-        # The plug-in source. Valid values:
+        # The source of the plugin. Valid values:
         # 
-        # - USER: custom plug-in.
-        # - SYSTEM: system preset plug-in.
+        # - USER: custom plugin
+        # - SYSTEM: system preset plugin
         self.source = source
-        # The plug-in status. Valid values: 
+        # The state of the plugin. Valid values: 
         # 
         # - INSTALLED
         # - UNINSTALLED
@@ -168,7 +168,7 @@ class ListUserPluginResponseBodyResultBingoPlugins(DaraModel):
         # - UNKNOWN
         # - UPLOADING
         self.state = state
-        # The plug-in version.
+        # The plugin version.
         self.version = version
 
     def validate(self):

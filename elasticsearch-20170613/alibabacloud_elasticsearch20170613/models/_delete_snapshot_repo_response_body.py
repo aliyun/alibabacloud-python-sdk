@@ -15,7 +15,7 @@ class DeleteSnapshotRepoResponseBody(DaraModel):
         # The returned result. Valid values:
         # 
         # - true: The reference repository is deleted.
-        # - false: The reference repository failed to be deleted.
+        # - false: The reference repository fails to be deleted.
         self.result = result
 
     def validate(self):

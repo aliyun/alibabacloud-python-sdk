@@ -15,7 +15,7 @@ class ListVpcEndpointsResponseBody(DaraModel):
     ):
         # The request ID.
         self.request_id = request_id
-        # The endpoint information.
+        # The endpoint details.
         self.result = result
 
     def validate(self):
@@ -79,9 +79,9 @@ class ListVpcEndpointsResponseBodyResult(DaraModel):
         # 
         # - Deleting: Deleting.
         # 
-        # - ServiceDeleted: The service corresponding to the endpoint is deleted.
+        # - ServiceDeleted: The endpoint service associated with the endpoint is deleted.
         self.connection_status = connection_status
-        # The time when the endpoint was created. The time is in UTC and follows the ISO 8601 standard.
+        # The time when the endpoint was created. The time is displayed in UTC and follows the ISO 8601 standard.
         self.create_time = create_time
         # The business status of the endpoint. Valid values:
         # 
@@ -97,13 +97,13 @@ class ListVpcEndpointsResponseBodyResult(DaraModel):
         self.endpoint_name = endpoint_name
         # The status of the endpoint. Valid values:
         # 
-        # - Creating: The endpoint is being created.
+        # - Creating: Creating.
         # 
-        # - Active: The endpoint is available.
+        # - Active: Active.
         # 
-        # - Pending: The endpoint is being modified.
+        # - Pending: Modifying.
         # 
-        # - Deleting: The endpoint is being deleted.
+        # - Deleting: Deleting.
         self.endpoint_status = endpoint_status
         # The ID of the endpoint service associated with the endpoint.
         self.service_id = service_id

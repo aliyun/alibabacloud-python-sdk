@@ -20,7 +20,7 @@ class ListInstanceRequest(DaraModel):
         vpc_id: str = None,
         zone_id: str = None,
     ):
-        # The instance name. Fuzzy search is supported. For example, if you search for **abc**, instances such as **abc**, **abcde**, **xyabc**, and **xabcy** may be returned.
+        # The instance name. Fuzzy match is supported. For example, if you search for **abc**, instances named **abc**, **abcde**, **xyabc**, and **xabcy** may be returned.
         self.description = description
         # The Elasticsearch version of the instance.
         self.es_version = es_version
@@ -34,7 +34,7 @@ class ListInstanceRequest(DaraModel):
         self.instance_category = instance_category
         # The instance ID.
         self.instance_id = instance_id
-        # The page number of the instance list. Minimum value: **1**. Default value: **1**.
+        # The page number. Starting value: **1**. Default value: **1**.
         self.page = page
         # The billing method of the instance. Valid values:
         # 
@@ -44,15 +44,15 @@ class ListInstanceRequest(DaraModel):
         self.payment_type = payment_type
         # The ID of the resource group to which the instance belongs.
         self.resource_group_id = resource_group_id
-        # The paging Settings for the number of entries per page in a paged query. Maximum value: **100**. Default value: **10**.
+        # The number of entries per page. Maximum value: **100**. Default value: **10**.
         self.size = size
-        # The instance status used for filtering. Valid values: active, activating, inactive, invalid, and unknown.
+        # The instance status. Valid values: active, activating, inactive, invalid, and unknown.
         self.status = status
-        # The instance tags.
+        # The instance labels.
         self.tags = tags
         # The ID of the virtual private cloud (VPC) to which the instance belongs.
         self.vpc_id = vpc_id
-        # The ID of the zone to which the instance belongs.
+        # The ID of the zone where the instance resides.
         self.zone_id = zone_id
 
     def validate(self):

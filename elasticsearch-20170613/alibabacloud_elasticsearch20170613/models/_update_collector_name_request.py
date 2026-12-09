@@ -10,7 +10,7 @@ class UpdateCollectorNameRequest(DaraModel):
         client_token: str = None,
         body: str = None,
     ):
-        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must ensure that the token is unique among different requests. The token can be up to 64 ASCII characters in length.
+        # The client token that is used to ensure the idempotence of the request. The client generates the token and must ensure that it is unique among different requests. The token can be up to 64 ASCII characters in length.
         self.client_token = client_token
         # The updated name of the collector.
         self.body = body

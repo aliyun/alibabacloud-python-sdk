@@ -20,8 +20,8 @@ class GetEmonGrafanaDashboardsResponseBody(DaraModel):
         self.request_id = request_id
         # Indicates whether the list of Grafana dashboards is successfully retrieved. Valid values:
         # 
-        # - true: The retrieval succeeded.
-        # - false: The retrieval failed.
+        # - true: Succeeded.
+        # - false: Failed.
         self.success = success
 
     def validate(self):

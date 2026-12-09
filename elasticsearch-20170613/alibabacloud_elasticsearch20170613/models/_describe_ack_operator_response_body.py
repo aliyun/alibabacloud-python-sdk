@@ -50,14 +50,14 @@ class DescribeAckOperatorResponseBodyResult(DaraModel):
         status: str = None,
         version: str = None,
     ):
-        # The Operator installation status. Valid values:
+        # The installation status of the Operator. Valid values:
         # 
         # - deployed: Installed.
         # - not-deploy: Not installed.
         # - failed: Installation failed.
         # - unknown: Unknown status.
         self.status = status
-        # The Operator version.
+        # The version of the Operator.
         self.version = version
 
     def validate(self):

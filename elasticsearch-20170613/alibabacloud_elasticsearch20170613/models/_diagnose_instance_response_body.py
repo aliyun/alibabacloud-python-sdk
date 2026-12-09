@@ -60,7 +60,7 @@ class DiagnoseInstanceResponseBodyResult(DaraModel):
         self.create_time = create_time
         # The diagnostic mode. Valid values: RULE and AGENT.
         self.diagnosis_mode = diagnosis_mode
-        # The instance ID of the diagnosed instance.
+        # The instance ID.
         self.instance_id = instance_id
         # The list of diagnostic item details. This parameter may be empty if details are not required.
         self.items = items

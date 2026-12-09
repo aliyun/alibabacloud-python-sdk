@@ -647,7 +647,7 @@ class ElasticsearchAdvancedSetting(DaraModel):
         self,
         gc_name: str = None,
     ):
-        # GC垃圾回收器名称。支持CMS和G1。
+        # The name of the garbage collector (GC). Valid values: CMS and G1.
         self.gc_name = gc_name
 
     def validate(self):

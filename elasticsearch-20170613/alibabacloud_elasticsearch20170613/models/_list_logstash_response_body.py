@@ -236,7 +236,7 @@ class ListLogstashResponseBodyResultNodeSpec(DaraModel):
         self.disk_encryption = disk_encryption
         # The disk type.
         self.disk_type = disk_type
-        # The instance type.
+        # The node specifications.
         self.spec = spec
 
     def validate(self):

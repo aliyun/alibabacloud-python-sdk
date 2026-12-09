@@ -13,7 +13,7 @@ class KibanaNodeConfiguration(DaraModel):
     ):
         # The number of Kibana nodes.
         self.amount = amount
-        # The storage space of the Kibana node. Unit: GB.
+        # The storage capacity of the Kibana node. Unit: GB.
         self.disk = disk
         # The Kibana node specifications. For more information, see [Product specifications](https://help.aliyun.com/document_detail/271718.html).
         # 

@@ -14,9 +14,9 @@ class RolloverDataStreamResponseBody(DaraModel):
         self.request_id = request_id
         # The returned result. Valid values:
         # 
-        # - true: The rollover was successful.
+        # - true: The roll-over succeeded.
         # 
-        # - false: The rollover failed.
+        # - false: The roll-over failed.
         self.result = result
 
     def validate(self):

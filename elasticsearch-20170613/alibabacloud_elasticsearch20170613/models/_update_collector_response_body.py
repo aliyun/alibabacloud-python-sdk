@@ -13,9 +13,9 @@ class UpdateCollectorResponseBody(DaraModel):
         request_id: str = None,
         result: main_models.UpdateCollectorResponseBodyResult = None,
     ):
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # The returned result.
+        # The result.
         self.result = result
 
     def validate(self):
@@ -69,10 +69,10 @@ class UpdateCollectorResponseBodyResult(DaraModel):
         self.configs = configs
         # Specifies whether to verify and create the collector. Valid values:
         # 
-        # - true: Only verifies the configuration and does not create the collector.
+        # - true: Verifies the configuration without creating the collector.
         # - false: Verifies the configuration and creates the collector.
         self.dry_run = dry_run
-        # The extended parameter information.
+        # The extended configuration information.
         self.extend_configs = extend_configs
         # The time when the collector was created.
         self.gmt_created_time = gmt_created_time
@@ -80,9 +80,9 @@ class UpdateCollectorResponseBodyResult(DaraModel):
         self.gmt_update_time = gmt_update_time
         # The name of the collector.
         self.name = name
-        # The ID of the account.
+        # The account ID.
         self.owner_id = owner_id
-        # The instance ID of the collector.
+        # The collector instance ID.
         self.res_id = res_id
         # The type of the collector. Valid values: fileBeat, metricBeat, heartBeat, and auditBeat.
         self.res_type = res_type
@@ -90,11 +90,11 @@ class UpdateCollectorResponseBodyResult(DaraModel):
         self.res_version = res_version
         # The status of the collector. Valid values:
         # 
-        # - activing: taking effect
+        # - activing: Taking effect.
         # 
-        # - active: effective
+        # - active: Effective.
         self.status = status
-        # The ID of the virtual private cloud (VPC) where the collector resides.
+        # The ID of the VPC where the collector is deployed.
         self.vpc_id = vpc_id
 
     def validate(self):
@@ -228,15 +228,13 @@ class UpdateCollectorResponseBodyResultExtendConfigs(DaraModel):
         # 
         # - collectorTargetInstance: the output of the collector.
         # - collectorDeployMachine: the machine on which the collector is deployed.
-        # - collectorElasticsearchForKibana: the information about the Elasticsearch instance that supports Kibana Dashboard.
+        # - collectorElasticsearchForKibana: the information about the Elasticsearch instance that supports the Kibana dashboard.
         self.config_type = config_type
-        # Specifies whether to enable monitoring. This parameter is displayed when **configType** is set to **collectorTargetInstance** and **instanceType** is set to **elasticsearch**. Valid values:
-        # - true: Enables monitoring.
-        # - false: Disables monitoring.
+        # Specifies whether to enable monitoring. This parameter is displayed when **configType** is set to **collectorTargetInstance** and **instanceType** is set to **elasticsearch**. Valid values: true (enables monitoring) and false (disables monitoring).
         self.enable_monitoring = enable_monitoring
         # The ID of the machine group. This parameter is displayed when **configType** is set to **collectorDeployMachine**.
         self.group_id = group_id
-        # The internal-facing access address of Kibana over the private network after Kibana Dashboard is enabled. This parameter is displayed when **configType** is set to **collectorElasticsearchForKibana**.
+        # The internal-facing access address of Kibana over the private network after the Kibana dashboard is enabled. This parameter is displayed when **configType** is set to **collectorElasticsearchForKibana**.
         self.host = host
         # The list of host addresses of the target instance for the collector.
         self.hosts = hosts
@@ -244,9 +242,9 @@ class UpdateCollectorResponseBodyResultExtendConfigs(DaraModel):
         self.instance_id = instance_id
         # The type of the instance specified by the collector output. Valid values: elasticsearch and logstash. This parameter is displayed when **configType** is set to **collectorTargetInstance**.
         self.instance_type = instance_type
-        # The public network access address of Kibana after Kibana Dashboard is enabled. This parameter is displayed when **configType** is set to **collectorElasticsearchForKibana**.
+        # The public network access address of Kibana after the Kibana dashboard is enabled. This parameter is displayed when **configType** is set to **collectorElasticsearchForKibana**.
         self.kibana_host = kibana_host
-        # Specific to the collectorDeployMachine type:
+        # Applicable only to the collectorDeployMachine type:
         # 
         # The information about the ECS instances or ACK cluster on which the collector is deployed.
         self.machines = machines

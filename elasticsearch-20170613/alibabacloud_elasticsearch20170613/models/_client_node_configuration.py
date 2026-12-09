@@ -20,7 +20,7 @@ class ClientNodeConfiguration(DaraModel):
         # 
         # This parameter is required.
         self.disk = disk
-        # The storage type of the client node. Only cloud_efficiency (ultra cloud disk) is supported.
+        # The storage type of the client node. Only cloud_efficiency (ultra disk) is supported.
         # 
         # This parameter is required.
         self.disk_type = disk_type
