@@ -20,7 +20,7 @@ class ListGlobalDesktopRuleRelResponseBody(DaraModel):
         success: bool = None,
         total_count: int = None,
     ):
-        # The execution result.
+        # The result code.
         self.code = code
         # The details of the cloud desktops.
         self.desktops = desktops
@@ -36,7 +36,7 @@ class ListGlobalDesktopRuleRelResponseBody(DaraModel):
         self.request_id = request_id
         # Indicates whether the operation is successful.
         self.success = success
-        # The total number of queried entries.
+        # The total number of entries returned.
         self.total_count = total_count
 
     def validate(self):
@@ -133,7 +133,7 @@ class ListGlobalDesktopRuleRelResponseBodyDesktops(DaraModel):
     ):
         # The binding status.
         self.bind_status = bind_status
-        # Indicates whether the cloud desktop is operable.
+        # Indicates whether the cloud desktop can be operated.
         self.can_operate = can_operate
         # The number of vCPUs.
         self.cpu = cpu

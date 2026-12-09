@@ -18,7 +18,7 @@ class ListSkillsResponseBody(DaraModel):
         self.request_id = request_id
         # The list of skill details.
         self.skills = skills
-        # The total number of results.
+        # The total number of query results.
         self.total_count = total_count
 
     def validate(self):
@@ -72,6 +72,7 @@ class ListSkillsResponseBodySkills(DaraModel):
         enable: bool = None,
         env_vars: Dict[str, str] = None,
         gmt_created: str = None,
+        is_built_in: bool = None,
         skill_icon_url: str = None,
         skill_id: str = None,
         skill_name: str = None,
@@ -86,7 +87,7 @@ class ListSkillsResponseBodySkills(DaraModel):
         self.api_key = api_key
         # The author.
         self.author = author
-        # The current effective version number. If no effective version is available, an empty value is returned.
+        # The current effective version number. If no effective version exists, an empty value is returned.
         self.default_version = default_version
         # The detailed description of the skill.
         self.description = description
@@ -98,23 +99,25 @@ class ListSkillsResponseBodySkills(DaraModel):
         self.env_vars = env_vars
         # The creation time.
         self.gmt_created = gmt_created
+        # Indicates whether the skill is a built-in skill. If the skill ID is in the built-in skill configuration, true is returned. Otherwise, false is returned.
+        self.is_built_in = is_built_in
         # The URL of the skill icon.
         self.skill_icon_url = skill_icon_url
-        # The unique identifier of the skill.
+        # The unique ID of the skill.
         self.skill_id = skill_id
         # The name in the SKILL.md file.
         self.skill_name = skill_name
         # The list of skill versions.
         self.skill_versions = skill_versions
-        # The slug identifier of the skill, which is user-defined and unique within a tenant.
+        # The slug identifier of the skill. It is user-defined and unique within a tenant.
         self.slug = slug
-        # The code of the source market.
+        # The code of the source marketplace.
         self.source_market = source_market
-        # The name of the source market.
+        # The name of the source marketplace.
         self.source_market_name = source_market_name
         # The supplier type.
         self.supplier_type = supplier_type
-        # The list of agent tags that support this skill.
+        # The list of agent tags that support using this skill.
         self.support_agent_list = support_agent_list
 
     def validate(self):
@@ -155,6 +158,9 @@ class ListSkillsResponseBodySkills(DaraModel):
 
         if self.gmt_created is not None:
             result['GmtCreated'] = self.gmt_created
+
+        if self.is_built_in is not None:
+            result['IsBuiltIn'] = self.is_built_in
 
         if self.skill_icon_url is not None:
             result['SkillIconUrl'] = self.skill_icon_url
@@ -214,6 +220,9 @@ class ListSkillsResponseBodySkills(DaraModel):
 
         if m.get('GmtCreated') is not None:
             self.gmt_created = m.get('GmtCreated')
+
+        if m.get('IsBuiltIn') is not None:
+            self.is_built_in = m.get('IsBuiltIn')
 
         if m.get('SkillIconUrl') is not None:
             self.skill_icon_url = m.get('SkillIconUrl')
@@ -298,9 +307,9 @@ class ListSkillsResponseBodySkillsSkillVersions(DaraModel):
         security_scan_status: str = None,
         version: str = None,
     ):
-        # The changelog of the skill version.
+        # The change log of the skill version.
         self.change_log = change_log
-        # The creation time of the skill version.
+        # The creation time of the skill version. The value is a UNIX timestamp in milliseconds.
         self.created_at = created_at
         # The publish status of the skill version.
         self.publish_status = publish_status

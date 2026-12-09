@@ -1,3 +1,7 @@
+2026-12-09 Version: 1.2.1
+- Update API ListSkills: add response parameters Body.Skills.$.IsBuiltIn.
+
+
 2026-12-04 Version: 1.2.0
 - Generated python 2021-06-02 for ecd.
 
