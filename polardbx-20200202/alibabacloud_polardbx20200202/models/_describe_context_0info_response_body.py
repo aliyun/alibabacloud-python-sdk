@@ -14,9 +14,9 @@ class DescribeContext0InfoResponseBody(DaraModel):
         data: main_models.DescribeContext0InfoResponseBodyData = None,
         request_id: str = None,
     ):
-        # The access denial details.
+        # The details of the access denied error.
         self.access_denied_detail = access_denied_detail
-        # The data details.
+        # The parameter details.
         self.data = data
         # Id of the request
         self.request_id = request_id
@@ -101,6 +101,7 @@ class DescribeContext0InfoResponseBodyDataInstance(DaraModel):
         open_search_instance_name: str = None,
         region_id: str = None,
         replica_sets: List[main_models.DescribeContext0InfoResponseBodyDataInstanceReplicaSets] = None,
+        sslenabled: bool = None,
         status: str = None,
         storage_type: str = None,
         vpcid: str = None,
@@ -109,7 +110,7 @@ class DescribeContext0InfoResponseBodyDataInstance(DaraModel):
     ):
         # The instance type.
         self.class_code = class_code
-        # The list of endpoints.
+        # The endpoints.
         self.conn_addrs = conn_addrs
         # The creation time.
         self.create_time = create_time
@@ -117,7 +118,7 @@ class DescribeContext0InfoResponseBodyDataInstance(DaraModel):
         self.dbinstance_name = dbinstance_name
         # The instance ID.
         self.instance_id = instance_id
-        # The full tag of the currently confirmed minor version of the service. This parameter is empty if the version is unknown.
+        # The full tag of the currently confirmed minor version of the service. This field is empty when the version is unknown.
         self.minor_version = minor_version
         # The number of nodes.
         self.node_count = node_count
@@ -127,6 +128,8 @@ class DescribeContext0InfoResponseBodyDataInstance(DaraModel):
         self.region_id = region_id
         # The endpoints of the nodes.
         self.replica_sets = replica_sets
+        # The confirmed HTTPS status of the Context0 API and Dashboard. This takes effect after the switchover task is completed. If this field is missing in earlier versions, it should not be considered disabled.
+        self.sslenabled = sslenabled
         # The instance status.
         self.status = status
         # The storage type.
@@ -187,6 +190,9 @@ class DescribeContext0InfoResponseBodyDataInstance(DaraModel):
             for k1 in self.replica_sets:
                 result['ReplicaSets'].append(k1.to_map() if k1 else None)
 
+        if self.sslenabled is not None:
+            result['SSLEnabled'] = self.sslenabled
+
         if self.status is not None:
             result['Status'] = self.status
 
@@ -242,6 +248,9 @@ class DescribeContext0InfoResponseBodyDataInstance(DaraModel):
                 temp_model = main_models.DescribeContext0InfoResponseBodyDataInstanceReplicaSets()
                 self.replica_sets.append(temp_model.from_map(k1))
 
+        if m.get('SSLEnabled') is not None:
+            self.sslenabled = m.get('SSLEnabled')
+
         if m.get('Status') is not None:
             self.status = m.get('Status')
 
@@ -282,17 +291,17 @@ class DescribeContext0InfoResponseBodyDataInstanceReplicaSets(DaraModel):
         self.instance_id = instance_id
         # The number of nodes.
         self.node_count = node_count
-        # The type of the target node: service or dashboard.
+        # The target node type. Valid values: service, dashboard.
         self.node_type = node_type
         # The node status. Valid values:
         # 
-        # - **0**: running.
-        # - **1**: creating.
-        # - **2**: abnormal.
-        # - **3**: expired.
-        # - **4**: releasing.
-        # - **5**: released.
-        # - **6**: locked.
+        # - **0**: Running.
+        # - **1**: Creating.
+        # - **2**: Abnormal.
+        # - **3**: Expired.
+        # - **4**: Releasing.
+        # - **5**: Released.
+        # - **6**: Locked.
         self.status = status
         # The storage type.
         self.storage_type = storage_type
@@ -388,20 +397,20 @@ class DescribeContext0InfoResponseBodyDataInstanceReplicaSetsConnAddrs(DaraModel
     ):
         # The endpoint.
         self.connection_string = connection_string
-        # The type of the target node: service or dashboard.
+        # The target node type. Valid values: service, dashboard.
         self.node_type = node_type
-        # The port number.
+        # The port.
         self.port = port
         # The instance type. Valid values:
         # 
-        # - **ReadWrite**: primary instance.
-        # - **ReadOnly**: read-only instance.
+        # - **ReadWrite**: Primary instance.
+        # - **ReadOnly**: Read-only instance.
         self.type = type
         # VPC ID
         self.vpcid = vpcid
         # The vSwitch ID.
         self.v_switch_id = v_switch_id
-        # The VPC-connected instance ID.
+        # The VPC instance ID.
         self.vpc_instance_id = vpc_instance_id
 
     def validate(self):
@@ -473,17 +482,17 @@ class DescribeContext0InfoResponseBodyDataInstanceConnAddrs(DaraModel):
     ):
         # The endpoint.
         self.connection_string = connection_string
-        # The type of the target node: service or dashboard.
+        # The target node type. Valid values: service, dashboard.
         self.node_type = node_type
-        # The port number.
+        # The port.
         self.port = port
-        # The type of the endpoint.
+        # The endpoint type.
         self.type = type
         # VPC ID
         self.vpcid = vpcid
         # The vSwitch ID.
         self.v_switch_id = v_switch_id
-        # The VPC-connected instance ID.
+        # The VPC instance ID.
         self.vpc_instance_id = vpc_instance_id
 
     def validate(self):
@@ -563,9 +572,9 @@ class DescribeContext0InfoResponseBodyAccessDeniedDetail(DaraModel):
         self.auth_principal_type = auth_principal_type
         # The encoded diagnostic message.
         self.encoded_diagnostic_message = encoded_diagnostic_message
-        # The type of the access denial.
+        # The no-permission type.
         self.no_permission_type = no_permission_type
-        # The type of the policy.
+        # The policy type.
         self.policy_type = policy_type
 
     def validate(self):

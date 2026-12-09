@@ -14,7 +14,7 @@ class DescribeContext0InfoRequest(DaraModel):
         # 
         # This parameter is required.
         self.dbinstance_name = dbinstance_name
-        # The region ID.
+        # The region where the instance resides.
         # 
         # This parameter is required.
         self.region_id = region_id
